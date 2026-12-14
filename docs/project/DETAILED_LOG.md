@@ -4962,3 +4962,14 @@ SHIP: WORKLOG/DETAILED_LOG/PROGRESS/SOURCE_LOG/POINTER/WORK_INVENTORY/.gitignore
 - Ledgers: PROGRESS +engRun9, pointer → RUN 10 (riders first, then ch.6 Virtual Work whole), SOURCE_LOG +eng-ch05-close, WORK_INVENTORY regenerated.
 
 ## 2026-12-13 — MATHS RUN 153 (job 555200): the RUN 152 deferred rider battery paid in full — e2e 8/8 (three environment walls fixed on the way: the agent-browser 0.45.0 expression-eval change, the prod-standalone sandbox-nesting wiring, the lib:pack deploy bridge), 2.2 re-keyed 42321 FIRST-SHIPPED-STANDS against the cs B-trees collision, the ch.2 SVG overlap audit 175→0 over four rounds, the VLM sweep run through a Playwright crop collector (the CDP blank-crop wall) with 5 real diagonal-line footnote crossings fixed + re-verified CLEAR and the halo/dark contrast classes refuted by focused probes; verify 104/104 + 214 harness checks + pack PASS; the ch.1 135-flag pass + ch.3 opening defer to RUN 154.
+
+
+## CHEMISTRY RUN 16 (2026-12-14, 05:35 IST fire): physical-chemistry ch.3 'Chemical Equilibrium' CLOSED COMPLETE 4 of 4 — the RUN 15 bank + the full rider ladder paid in one fire
+step-0: 4ad99f0a..fb987ff0 ff-pulled (the stale fchem-ch04-wip untracked debris rescued to /home/z/my-project/stale-backup/20261214-chemrun-step0 then merged past; the tracked RUN 9/10 versions restored byte-clean).
+rider 1: fix_fphys3_tex.py 0/0; gen_fphys3_harnesses.py -> 212/212 after repairs (302's three bare-string solution figures rebuilt as real SVGs — ICE walk / lime-kiln / forward-run quadratic with the crossed-circle discarded root; 301's four 'Figure N' caption prefixes stripped; fphysL widened to string | string[] for four TS2345s).
+rider 2: gen_fphys3_rasters.py 4 rasters; wm_composites_fphys3.py + z-ai vision strict 4/4 PASS (the double NO-WATERMARK GATE).
+rider 3: assemble_fphys3.py -> ch-03.ts 255,849 chars + book.ts swap + STATUS (evaluated-string caret/TeX arbiter carried).
+rider 4: verify-book-fphys3.ts 78/78 (live-bank disjointness incl.); tsc.fphys-ch03 0; lint 0 errors; lib:pack 863 (+4 on 859) / 6,652,476 words (+26,142); routes 200 x4 + book on the prod-standalone (nested-root fix carried).
+rider 5: audit-fphys3-svg.sh two rounds to 0 issues x4 (3.1 one label lift; 3.2 seven fixes — ladder labels below the circles, kiln labels relocated, strike -> crossed-circle chip; 3.4 three footer rows y 396 -> 412 / viewBox 424); e2e-fphys3.sh 204/204 (KaTeX floors re-derived mid-run: $-chars/2 = the live-pair contract, floors 76/22/16/13).
+ship: ledgers written; WORK_INVENTORY regenerated; pointer -> RUN 17 ch.4 'Ionic Equilibria'.
+push: recorded in WORKLOG below.

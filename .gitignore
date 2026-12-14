@@ -1938,3 +1938,18 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-pol-34.page.js
 !/scripts/e2e-pol-ch3.sh
 !/tsconfig.pol-ch03-wip.json
+# CHEMISTRY RUN 16 (2026-12-14): physical-chemistry ch.3 close-chain scripts — the tex fixer, the harness/raster/e2e generators, the composites gate, the assembler + verifier, the audit runner + battery + four probes, the ledger shipper (the established whitelist pattern)
+!/scripts/assemble_fphys3.py
+!/scripts/verify-book-fphys3.ts
+!/scripts/fix_fphys3_tex.py
+!/scripts/gen_fphys3_harnesses.py
+!/scripts/gen_fphys3_rasters.py
+!/scripts/wm_composites_fphys3.py
+!/scripts/gen_fphys3_e2e.py
+!/scripts/e2e-fphys3.sh
+!/scripts/audit-fphys3-svg.sh
+!/scripts/e2e-fphys-31.page.js
+!/scripts/e2e-fphys-32.page.js
+!/scripts/e2e-fphys-33.page.js
+!/scripts/e2e-fphys-34.page.js
+!/scripts/ship_fphys3_r16_ledgers.py

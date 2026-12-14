@@ -1,14 +1,16 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 /**
  * Physical Chemistry — the second book of the Chemistry shelf (the folds: Electrochemistry, Chemical Kinetics and Advanced Chemical Thermodynamics folded in).
  *
  * STATUS: IN-PROGRESS (the chemistry lane RUN 13 opened the book, 2026-12-13; RUN 14 closed
- * ch.2, 2026-12-13) — ch.1 'Chemical Thermodynamics' COMPLETE (6 lessons, the RUN 13 six-seat
- * close) and ch.2 'Thermodynamics Advanced (the fold)' COMPLETE (4 lessons, the RUN 14
- * four-seat close — opened and closed in the same fire). Lesson ids use the `pchem-` prefix
+ * ch.2, 2026-12-13; RUN 16 closed ch.3, 2026-12-14) — ch.1 'Chemical Thermodynamics' COMPLETE
+ * (6 lessons, the RUN 13 six-seat close), ch.2 'Thermodynamics Advanced (the fold)' COMPLETE
+ * (4 lessons, the RUN 14 four-seat close) and ch.3 'Chemical Equilibrium' COMPLETE (4 lessons,
+ * the RUN 15 seats + RUN 16 rider-ladder close). Lesson ids use the `pchem-` prefix
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Physical Chemistry owns the physical register — the THREE folds live here as full chapter sets: Electrochemistry (the Nernst-and-conductance arc), Chemical Kinetics (the rate-law arc) and Advanced Chemical Thermodynamics (the activity-and-partial-molar graduate register). The physics shelf’s heat-and-thermodynamics owns the pure-physics side; quantum-chemistry owns the quantum register; the mathematics shelf’s OR book owns the pure kinetics mathematics — cross-referenced honestly.
@@ -21,21 +23,7 @@ import { chapter2 } from './ch-02'
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
-  {
-    number: 3,
-    slug: 'chemical-equilibrium',
-    title: 'Chemical Equilibrium',
-    summary:
-      'The equilibrium constant\u2019s arithmetic — Kc and Kp with the relation; the reaction quotient as the direction teller; Le Chatelier\u2019s principle priced honestly through the industrial registers; and the temperature dependence with van\u2019t Hoff named.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Constant Arithmetic',
-      'The Quotient Teller',
-      'Le Chatelier Priced',
-      'van\u2019t Hoff Named',
-    ],
-  },
+  chapter3,
   {
     number: 4,
     slug: 'ionic-equilibria',

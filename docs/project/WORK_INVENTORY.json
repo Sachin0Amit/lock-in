@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-14 05:59:09 (Asia/Kolkata)",
+  "generated": "2026-12-14 06:19:40 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -81005,7 +81005,7 @@
         "description": "The branch’s full register: chemical thermodynamics with the laws’ chemistry dress, chemical and ionic equilibrium with the pH machinery, the folded electrochemistry and chemical-kinetics arcs at full depth, the solid state and solutions registers, gaseous and surface chemistry, and the spectroscopy-and-advanced-thermodynamics doorway to the research register.",
         "status": "in-progress",
         "chaptersPlanned": 12,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -81646,16 +81646,250 @@
             "slug": "chemical-equilibrium",
             "title": "Chemical Equilibrium",
             "summary": "The equilibrium constant’s arithmetic — Kc and Kp with the relation; the reaction quotient as the direction teller; Le Chatelier’s principle priced honestly through the industrial registers; and the temperature dependence with van’t Hoff named.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Constant Arithmetic",
-              "The Quotient Teller",
-              "Le Chatelier Priced",
-              "van’t Hoff Named"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pchem-constant-arithmetic",
+                "number": "3.1",
+                "title": "The Constant Arithmetic",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6574,
+                "readMins": 33,
+                "concepts": [
+                  "law of mass action",
+                  "equilibrium constant Kc",
+                  "the manipulation ladder",
+                  "Kp and the Δn converter",
+                  "pressure-register arithmetic",
+                  "degree of dissociation",
+                  "heterogeneous equilibrium"
+                ],
+                "objectives": [
+                  "Write the law of mass action for a general gas reaction and explain equilibrium as equal forward and reverse rates at constant composition.",
+                  "Run the manipulation ladder on the HI register ($K_c = 57.0$ at 700 K): reverse to the reciprocal, halve to the square root, double to the square, and combine steps by multiplying constants.",
+                  "Convert between Kp and Kc with $K_p = K_c(RT)^{\\Delta n}$, deciding Δn = 0, +1 or −2 from the gas-mole census of the equation.",
+                  "Work the 400 K N₂O₄ pressure register from the pinned start (0.15 mol, 1 L, $p$ = 4.98 bar) through to $K_p = 85.87$ and $K_c = 2.586$.",
+                  "Solve the PCl₅ quadratic register ($x = 1.592$, α = 0.5307) and explain why $K_p = p(\\mathrm{CO_2})$ alone for the calcium carbonate register."
+                ],
+                "prerequisites": [
+                  "pchem-enthalpy-ledger",
+                  "fchem-mole-ledger"
+                ],
+                "sources": [
+                  "ncert-class11-chem-equilibrium",
+                  "devoe-thermodynamics-chemistry"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 38,
+                  "image": 1,
+                  "callout": 6,
+                  "figure": 4,
+                  "table": 3,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 2,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-quotient-teller",
+                "number": "3.2",
+                "title": "The Quotient Teller",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6183,
+                "readMins": 31,
+                "concepts": [
+                  "reaction quotient Q",
+                  "Q versus K direction telling",
+                  "Delta-r-G and RT ln Q",
+                  "Delta-r-G degrees = -RT ln K",
+                  "ICE tables",
+                  "heterogeneous equilibria",
+                  "omission of pure solids",
+                  "the advancement minimum"
+                ],
+                "objectives": [
+                  "Compute the reaction quotient Q from any arbitrary mixture and compare it with K to name the direction the net reaction must run",
+                  "Wire the teller to thermodynamics: read Delta-r-G = Delta-r-G with an RT ln Q term and land on Delta-r-G degrees = -RT ln K at equilibrium",
+                  "Price the ladder: one decade in K costs RT ln 10 = 5,708 J per mol at 298.15 K, up or down",
+                  "Run a full ICE ledger on the HI vessel and carry the arithmetic from initial amounts to equilibrium concentrations without a slip",
+                  "Strip pure solids and pure liquids out of Q and K honestly, and explain why a lime kiln and a sealed flask answer differently"
+                ],
+                "prerequisites": [
+                  "pchem-activity-coefficients",
+                  "pchem-the-gibbs-engine"
+                ],
+                "sources": [
+                  "devoe-thermodynamics-chemistry",
+                  "ncert-class11-chem-equilibrium"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 27,
+                  "image": 1,
+                  "callout": 3,
+                  "example": 3,
+                  "figure": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-le-chatelier-priced",
+                "number": "3.3",
+                "title": "Le Chatelier Priced",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7025,
+                "readMins": 35,
+                "concepts": [
+                  "Le Chatelier’s principle",
+                  "stress and response",
+                  "shift direction",
+                  "quotient arithmetic",
+                  "Δn and compression",
+                  "inert gas addition",
+                  "temperature dependence of K",
+                  "catalyst effect",
+                  "differential enthalpy of solution"
+                ],
+                "objectives": [
+                  "Carry both canonical wordings of Le Chatelier’s principle and translate each named stress into Q-versus-K arithmetic.",
+                  "Compute the quotient immediately after a concentration change or a volume change, including the $2^{\\Delta n}$ law for compression, and name the return shift.",
+                  "Distinguish constant-volume from constant-pressure inert-gas addition and defend the no-shift verdict with partial-pressure arithmetic.",
+                  "Explain why only temperature rewrites K itself, and why a catalyst changes the arrival time but never the equilibrium composition.",
+                  "Recount the sodium acetate witness — integral versus differential enthalpy — and state why the principle is a heuristic that thermodynamics can overrule."
+                ],
+                "prerequisites": [
+                  "pchem-quotient-teller",
+                  "pchem-phase-rule"
+                ],
+                "sources": [
+                  "ncert-class11-chem-equilibrium",
+                  "devoe-thermodynamics-chemistry"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 28,
+                  "image": 1,
+                  "callout": 5,
+                  "figure": 4,
+                  "table": 2,
+                  "example": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "exam": 2,
+                  "warn": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-vant-hoff-named",
+                "number": "3.4",
+                "title": "van't Hoff Named",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6348,
+                "readMins": 32,
+                "concepts": [
+                  "van’t Hoff equation",
+                  "temperature dependence of K",
+                  "integrated van’t Hoff form",
+                  "van’t Hoff plot",
+                  "ΔrH° slope register",
+                  "Haber process register",
+                  "contact process register",
+                  "K = 1 crossover temperature"
+                ],
+                "objectives": [
+                  "Derive the differential van’t Hoff form d ln K/dT = ΔrH°/(RT²) from the Gibbs engine and read its sign discipline for exothermic and endothermic reactions.",
+                  "Apply the integrated form ln(K₂/K₁) = −(ΔrH°/R)(1/T₂ − 1/T₁) to move K between temperatures in the N₂O₄, water, Haber and contact registers.",
+                  "Extract ΔrH° from the slope and ΔrS° from the intercept of a ln K versus 1/T plot, using the pinned Haber slope register +11 089 K.",
+                  "Locate the K = 1 crossover temperature T* = ΔrH°/ΔrS° = 463.6 K for the Haber register and explain the industrial compromise it forces.",
+                  "Name the constant-ΔH approximation honestly through the water model gap: 3.75 kPa modeled versus 3.17 kPa measured, and the Kirchhoff correction it previews."
+                ],
+                "prerequisites": [
+                  "pchem-le-chatelier-priced",
+                  "pchem-the-gibbs-engine"
+                ],
+                "sources": [
+                  "devoe-thermodynamics-chemistry",
+                  "atkins-physical-chemistry"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 31,
+                  "image": 1,
+                  "callout": 5,
+                  "figure": 4,
+                  "example": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "exam": 1,
+                  "historical": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 26130
           },
           {
             "number": 4,
@@ -93941,14 +94175,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 665,
-      "totalLines": 708467,
+      "srcFilesTracked": 667,
+      "totalLines": 711796,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 663572,
+        "src/data/library (content model + books)": 666901,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -175305,33 +175539,190 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "ca1ff8e9205ff7afc491fcf77002f72a9924a321",
+      "short": "ca1ff8e9",
+      "date": "2026-12-14 00:29",
+      "message": "exam-gap RUN 20 run-end: humanities/political-science ch.3 'Ideologies and the Political Economy' CLOSED COMPLETE 4 of 4 — the ALL-SUBJECTS rotation slot 6's third visit ends whole (the chemistry RUN 15 shape, no chapter in flight) — 3.1 'Liberalism and Conservatism' 68/68 from the run-19 bank (the pol3ARect rad-param latent caught by the run-20 scoped tsc and fixed at source); 3.2 'Socialism and Its Variants' 131/131 7,889 words FIRST-TRY SEAT GREEN (the wave's one survivor; surplus value derived at 8-4=4 hours and the 50% share, the 68-year Erfurt-to-Godesberg landing, Clause IV's 77-year revision, the 13-day October slip); 3.3 'Feminism, Ecologism, the Newer Currents' 77/77 ORCHESTRATOR-WRITTEN after two empty deaths (the 72-year suffrage brace 1848->1920, the three waves' census, the climate ladder's 8-year Kyoto and 328-day Paris lags, the SDG 17/169 census, Naess's 1973 shallow/deep split, Chipko 1973 / Reni 26 March 1974); 3.4 'The Political Economy' 103/103 ORCHESTRATOR-WRITTEN after two empty deaths (Ricardo's 1817 opportunity-cost grid with the 0.83-1.13 trade line, the welfare ladder 1936->1952 with Beveridge's five giants and Bretton Woods's 44 nations, the 3-to-12-dollar quadruple, the Washington Consensus's 10 instruments, the poverty census 35.6%->10.0% minus 1.16 billion people with the 3.00-dollar rebase priced as a DIFFERENT series, the LPG dates and the 65-year planning arc); assemble_pol3.py -> ch-03.ts 262,743 chars byte-pass-through, the two registry-debris titles stripped with the book.ts swap, STATUS refreshed; GATES ALL GREEN: lint 0 errors, tsc 0 repo-wide (the 38-error baseline fully retired), lib:pack v2 269 books / 863 written (+4 exactly) + lib:check PASS (the dev-server OOM ride handled the run-10 way, prod-standalone for the live gates), routes 200 x4, SVG audit 16/0 after 14 real findings fixed at source in three rounds (the 1859 branch line, the gate caption, the compass labels, the fork labels, the Butler-handoff arrow rerouted twice, the Bretton-Woods chip, the Thatcher label, the US chip overflow, four CLIP trims), e2e-pol-ch3.sh 192 PASS / 0 FAIL (quiz 5/5 LIVE x12 on the pinned keys [3,2,4,0,2]/[4,0,2,1,4]/[2,3,4,1,2]/[1,4,0,2,0], no overflow 390+1280, dark clean, console clean), verify-pol-ch03 38/38 incl. the WHOLE-BOOK 13-key distinctness, coverage 857/857, toc 4023/4023; RESEARCH DUTY: clat re-verified from the OFFICIAL consortiumofnlus.ac.in CLAT 2027 UG syllabus page (format confirmed unchanged: 120 MCQs / 2 hours / -0.25 marking / five subjects / 450-word passages), SOURCE_LOG += pol-ch03-ground, registry 65 exams / 54 researched; ledgers WORKLOG + DETAILED_LOG + PROGRESS (+examGapRun20) + SOURCE_LOG + the pointer -> slot 7 engineering/thermodynamics ch.3 'Properties of Pure Substances' (the eng-lane collision check NEGATIVE) + WORK_INVENTORY regenerated + .gitignore run-20 register",
+      "filesChanged": 25,
+      "insertions": 5115,
+      "deletions": 70,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 38,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 359,
+          "del": 32
+        },
+        {
+          "path": "docs/research/pol-ch03-wip/part-pol3A.ts",
+          "add": 8,
+          "del": 9
+        },
+        {
+          "path": "docs/research/pol-ch03-wip/part-pol3B.ts",
+          "add": 581,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch03-wip/part-pol3C.ts",
+          "add": 479,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch03-wip/part-pol3D.ts",
+          "add": 476,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch03-wip/v-pol3B.ts",
+          "add": 144,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch03-wip/v-pol3C.ts",
+          "add": 102,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch03-wip/v-pol3D.ts",
+          "add": 111,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_pol3.py",
+          "add": 194,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pol-31.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pol-32.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pol-33.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pol-34.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pol-ch3.sh",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-pol-ch03.ts",
+          "add": 166,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/humanities/political-science/book.ts",
+          "add": 8,
+          "del": 21
+        },
+        {
+          "path": "src/data/library/books/humanities/political-science/ch-03.ts",
+          "add": 2100,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.pol-ch03-wip.json",
+          "add": 16,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "f224e4d157f93b1894469ad2e44bdb674f3ca5c0",
+      "short": "f224e4d1",
+      "date": "2026-12-14 00:30",
+      "message": "exam-gap RUN 20 push record — fb987ff0..ca1ff8e9 synced (clean first try; ls-remote == HEAD == ca1ff8e9; no token)",
+      "filesChanged": 2,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 187,
+    "chaptersWritten": 188,
     "chaptersInProgress": 0,
-    "lessonsWritten": 863,
-    "wordsAuthored": 6652386,
+    "lessonsWritten": 867,
+    "wordsAuthored": 6678516,
     "termsDefined": 8295,
-    "quizItems": 4315,
-    "exerciseQuestions": 9606,
+    "quizItems": 4335,
+    "exerciseQuestions": 9630,
     "blockTotals": {
-      "para": 20294,
-      "callout": 5701,
-      "heading": 5754,
+      "para": 20418,
+      "callout": 5720,
+      "heading": 5782,
       "list": 861,
       "terms": 1222,
-      "image": 89,
+      "image": 93,
       "equation": 1109,
-      "figure": 2904,
+      "figure": 2920,
       "derivation": 1441,
-      "table": 1932,
-      "example": 3320,
-      "quiz": 863,
-      "exercises": 867,
+      "table": 1938,
+      "example": 3329,
+      "quiz": 867,
+      "exercises": 871,
       "formula": 2635,
       "algorithm": 553,
       "glossary": 2,
