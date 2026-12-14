@@ -1953,3 +1953,7 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-fphys-33.page.js
 !/scripts/e2e-fphys-34.page.js
 !/scripts/ship_fphys3_r16_ledgers.py
+
+# CHEMISTRY RUN 17 (2026-12-14): physical-chemistry ch.4 open bank — the pin engine + the key census + SPEC_CORE + the kech106 ground (the run-19 wip register pattern)
+!/docs/research/fphys-ch04-wip/
+!/scripts/fphys4_key_census.ts
