@@ -5273,5 +5273,31 @@
   "passC": "+6 solution SVGs (L1Q1 census, L1Q4 predecessor map, L2Q5 naming-is-compression, L3Q8 neighbours-touch, L4Q10 endpoint pair, L6Q13 strip-cancel), every drawn value code-verified first; solutions/keys untouched",
   "audits": "detector: 3 real DOM catches on new figures (TEXT/PATH label-vs-path, TINY/BADGE font 10<10.5, SMUDGE x2) fixed at source → final DOM 0/11; VLM light+dark on all 7 changed/new + 2 light redesigns (hollow rings, strip pill) → PASS; 2 dark claims refuted (close crop + pixel-identity)",
   "gates": "scoped tsc 0 (tsconfig.ans-ch01.json), lint 0 errors, pack v3 verify PASS 867, route 200 (prod-standalone; dev OOM'd twice), KaTeX 460/0, quiz [2,0,0,1,1] LIVE 5/5 · perfect, raster nw 895 scrolled, console 0, no overflow 1280+390; e2e-ans11.sh banked 11 PASS / 0 FAIL"
+ },
+ "examGapRun21": {
+  "fire": "job 555249, the scheduled 03:20 IST fire of 2026-12-15 (trace cron-agent-loop-202612150320)",
+  "subject": "engineering/thermodynamics ch.3 'Properties of Pure Substances' — the ALL-SUBJECTS rotation slot 7's third visit",
+  "step0": "anonymous ls-remote 082aec72 vs local HEAD c21510be (the RUN 10 line, 224 behind): the recycle had rolled .git back and truncated tracked files vs origin (479k deleted lines, WT pointer/WORKLOG of the run-20 era byte-identical to origin) — all 534 strays backed up zero-loss to /home/z/strays-backup-run21, reset --hard to 082aec72, tree 100% clean",
+  "state": "the payload's stale RUN 3 shape superseded by the live pointer (the run-5 precedent, ninth application); the run-20 close pointed slot 7 ch.3; riders: none carried",
+  "collisionCheck": "NEGATIVE — the eng lane holds engineering-mechanics ch.7; thermodynamics untouched by any lane",
+  "verifyFirst": "pin_check_thermo3.py 93/93 GREEN pre-prose (the orchestrator's 79-check IF97 register rebuilt by the seats into the merged 93-check version — all COMPUTED from IAPWS-IF97 R7-97(2012) via the official iapws implementation, cross-checked against the classical Cengel A-1/A-4/A-5 rows, the 4th-digit spread priced in the chapter head)",
+  "lessons": {
+   "therm-saturation-dome-read-honestly": "7,817 words, engine 57/57, key [3,0,4,1,4], 5 body + 4 solution figures, the five-region reading card, the 0.1 MPa three-leg journey (312.52 + 2257.5 + 200.4 kJ; W 169.30/47.8), the one-to-one saturation ladder to the critical 373.95 C / 22.064 MPa / vc 0.003155, the 92.5/7.5 latent split",
+   "therm-quality-and-the-steam-tables": "8,888 words, engine 62/62, key [2,4,0,1,2], 5 body + 4 solution figures, the lever rule earned, the 200 kPa / v 0.125 tank at x 0.140 -> h 813.2 EXACT, the interpolation chord 74.41 vs 70.183 (+6.02%), the 7.22x boil census, the ideal-gas lie +0.52% / +1.56% / x1372, Z 0.995/0.985/0.943/0.00073 with Zc 0.229"
+  },
+  "swarm": "wave 1 died empty x2 (the documented gateway wall); wave 2 (compact, fast tier) landed BOTH seats first-try with staged saves — the orchestrator audited every flagged value against live IF97 (all TRUE) and fixed 3 SVG-audit findings at source in seat A's P-v figure (the dashed supercritical path rerouted right of both isotherm labels, the bottom caption dropped below the tick row)",
+  "assembly": "assemble_thermo3.py -> ch-03.ts 176,567 chars byte-pass-through + book.ts swap (STATUS refreshed, chapters 4-11 planned); one splice bug caught (ASCII apostrophes in the chapter summary) fixed to the U+2019 convention and re-run",
+  "gates": {
+   "verify-thermo-ch03": "33/33 ALL GREEN",
+   "lint": "0 errors",
+   "tsc": "scoped 0 via tsconfig.thermo-ch03.json",
+   "pack": "865 written (+2 exactly), check PASS (the 1.5 GB next-server OOM hog freed by PID)",
+   "routes": "200 x2",
+   "svgAudit": "3 findings fixed at source; the re-audit re-ride blocked by the dev-OOM wall — FIRST RIDER next fire",
+   "coverage": "857/857",
+   "toc": "4023/4023"
+  },
+  "deferred": "the SVG re-audit confirmation + the browser E2E battery ride the next fire FIRST (the run-17 deferral precedent)",
+  "next": "slot 8 re-derives at STATE time: DBMS stays the cs lane's PAUSED book (3 of 10, ch.4 their resumption step) — SKIP; fallback slot 3 medical-sciences/anatomy ch.4 (the run-17 fallback precedent)"
  }
 }

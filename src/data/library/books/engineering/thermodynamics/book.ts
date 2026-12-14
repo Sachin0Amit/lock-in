@@ -1,16 +1,18 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 /**
  * Thermodynamics — the fifth book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN-PROGRESS (exam-gap lane RUN 16, 2026-12-13) — ch.1 'The Energy
+ * STATUS: IN-PROGRESS (exam-gap lane RUN 21, 2026-12-15) — ch.1 'The Energy
  * Worldview' COMPLETE 3/3 (run 7) + ch.2 'The First Law for Closed Systems'
- * COMPLETE 2/2 (RUN 16, the ALL-SUBJECTS rotation slot 7's second visit; the
- * eng-lane collision check NEGATIVE at STATE time). Chapters 3-11 planned.
- * Lesson ids use the `therm-` prefix (verified unused across all existing
- * lesson ids).
+ * COMPLETE 2/2 (RUN 16) + ch.3 'Properties of Pure Substances' COMPLETE 2/2
+ * (RUN 21, the ALL-SUBJECTS rotation slot 7's third visit; the eng-lane
+ * collision check NEGATIVE at STATE time). Chapters 4-11 planned. Lesson
+ * ids use the `therm-` prefix (verified unused across all existing lesson
+ * ids).
  *
  * POSITIONING (no-duplication contract): Thermodynamics owns the state-and-cycle science. Heat Transfer owns the rate science (its conduction/convection/radiation engines presuppose this book’s property census); Fluid Mechanics owns the flow science (compressible-flow basics live here for the nozzle arcs, cross-referenced both ways); Renewable Energy prices its cycles here; the Mathematics shelf’s Mathematical Methods for Engineering owns the partial-derivative machinery of property relations.
  *
@@ -34,19 +36,7 @@ import { chapter2 } from './ch-02'
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
-  {
-    number: 3,
-    slug: 'pure-substances',
-    title: 'Properties of Pure Substances',
-    summary:
-      'Phase change at constant pressure; the T-v and P-v diagrams with the saturation dome; quality and compressed/liquid-vapour mixtures; the steam tables read fluently (the craft every numerical needs); the ideal-gas equation and when it lies; and compressibility charts for the honest real-gas middle.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Saturation Dome Read Honestly',
-      'Quality and the Steam Tables',
-    ],
-  },
+  chapter3,
   {
     number: 4,
     slug: 'control-volumes',

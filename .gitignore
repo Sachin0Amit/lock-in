@@ -1968,3 +1968,8 @@ docs/research/pf-ch10-wip/*.pdf
 !/docs/research/dm-ch06-wip/
 !/scripts/pins_dm6.py
 !/tsconfig.dm-ch06.json
+
+# exception: the exam-gap lane RUN 21 thermo-ch03 harnesses (the per-run pattern)
+!/scripts/assemble_thermo3.py
+!/scripts/verify-thermo-ch03.ts
+!/docs/research/thermodynamics-ch03-wip/
