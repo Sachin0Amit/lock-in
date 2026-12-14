@@ -127,6 +127,50 @@ pin("72 W4 IC = (x_A, y_B)", 4.0, yB)
 pin("72 W4 v_B via IC = om*x_A", 1.5, om_l * xA)
 pin("72 W4 theta deg", 53.130102, round(math.degrees(math.asin(0.8)), 6))
 
+# ==== 7.2 exercise numbers (extended honestly pre-prose, ENG RUN 14) ====
+# L1-1 rolling wheel R=0.5, vc=4
+pin("72ex L1q1 omega = v/R", 8.0, 4.0 / 0.5)
+pin("72ex L1q1 v_top = 2 v_c", 8.0, 2 * 4.0)
+# L1-2 fixed-axis disc omega=12
+pin("72ex L1q2 v(0.25) at omega=12", 3.0, 12 * 0.25)
+pin("72ex L1q2 v(0.4) at omega=12", 4.8, 12 * 0.4)
+# L2-1 wheel R=0.25 vc=5, rim point at beta=60
+pin("72ex L2q1 omega", 20.0, 5.0 / 0.25)
+pin("72ex L2q1 v_top", 10.0, 2 * 5.0)
+chord60 = 2 * 0.25 * math.sin(math.radians(30))
+pin("72ex L2q1 chord(beta=60) = R", 0.25, chord60)
+pin("72ex L2q1 v_rim(60) = v_c", 5.0, 20.0 * chord60, tol=2e-6)
+# L2-2 flywheel omega=25
+pin("72ex L2q2 v(0.16)", 4.0, 25 * 0.16)
+pin("72ex L2q2 v(0.3)", 7.5, 25 * 0.3)
+# L2-3 crank r=0.15 omega=10
+pin("72ex L2q3 v_A = omega r", 1.5, 10 * 0.15)
+# L3-1 the W2 world read via the IC only (exact chain, tol per the 2e-6 law)
+pin("72ex L3q1 omega via IC", 3.481553, round(2.4 / dIC_A, 6), tol=2e-6)
+pin("72ex L3q1 vB via IC", 2.440275, round(wAB * dIC_B[1], 6), tol=2e-6)
+# L3-2 rolling superposition on the W1 world
+pin("72ex L3q2 v_top = v_O + omega R", 12.0, 6.0 + 15.0 * 0.4)
+pin("72ex L3q2 v_contact = v_O - omega R", 0.0, 6.0 - 15.0 * 0.4)
+pin("72ex L3q2 rim(90) = 6 sqrt2", 8.485281, round(15 * 2 * 0.4 * math.sin(math.radians(45)), 6), tol=2e-6)
+# L4-1 ladder angle read
+pin("72ex L4q1 theta = 53.130102", 53.130102, round(math.degrees(math.asin(0.8)), 6))
+# L4-2 rail wheel R=0.35
+pin("72ex L4q2 v_c cap", 7.0, 14.0 / 2)
+pin("72ex L4q2 omega cap", 20.0, 7.0 / 0.35)
+# L5-1 chord method on the W1 world
+pin("72ex L5q1 v_rim(90) = 6 sqrt2", 8.485281, round(6 * math.sqrt(2), 6), tol=2e-6)
+pin("72ex L5q1 v_rim(180) = v_top", 12.0, 2 * 15 * 0.4 * math.sin(math.radians(90)))
+pin("72ex L5q1 beta for v_rim = v_c", 60.0, round(2 * math.degrees(math.asin(0.5)), 6))
+# L5-2 the ladder's IC both-ways
+pin("72ex L5q2 v_A via IC = om*yB", 2.0, 0.5 * 4.0)
+pin("72ex L5q2 v_B via IC = om*xA", 1.5, 0.5 * 3.0)
+pin("72ex L5q2 dist(IC,A) = yB", 4.0, math.hypot(0.0, 4.0))
+pin("72ex L5q2 ladder legs 3-4-5", 5.0, math.hypot(3.0, 4.0))
+# L6-1 velocity-image midpoint of the W2 rod
+pin("72ex L6q1 vMx", -2.259368, round((vAx + vb) / 2, 6), tol=2e-6)
+pin("72ex L6q1 vMy", 0.6, vAy / 2)
+pin("72ex L6q1 |vM|", 2.337679, round(math.hypot((vAx + vb) / 2, vAy / 2), 6), tol=2e-6)
+
 # ============ quiz-key census: pairwise distinct + disjoint vs chs 1-6 + spread >= 3 ============
 BANKED = [
     (1, 2, 0, 3, 1), (2, 0, 3, 1, 2), (0, 3, 1, 2, 0), (3, 1, 0, 2, 3),
