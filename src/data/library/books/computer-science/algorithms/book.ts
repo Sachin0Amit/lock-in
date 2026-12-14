@@ -1,9 +1,15 @@
 import type { Book, Chapter } from '../../../types'
+import { chapter1 } from './ch-01'
 
 /**
  * Algorithms — the sixth book of the Computer Science shelf.
  *
- * STATUS: PLANNED (CS full-shelf planning pass, 2026-11-15) — 10 chapters /
+ * STATUS: IN PROGRESS — 1 of 10 chapters complete (CS RUN 65,
+ *   2026-12-15: ch.1 'The Algorithm Idea' 6 lessons — the
+ *   definition census, the correctness reasoning, the
+ *   computational thinking, the modeling, the expression
+ *   layer, the unit review). ch.2 'Analysis' is next per
+ *   the owner's finish-the-book directive (2026-12-12).
  * 43 planned lessons, zero written. Lesson ids will use the `alg-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -37,23 +43,7 @@ import type { Book, Chapter } from '../../../types'
  *   CS_EXAM_TOPIC_LEDGER.md; standing gate: scripts/verify-cs-exam-coverage.ts.
  */
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'the-algorithm-idea',
-    title: 'The Algorithm Idea',
-    summary:
-      'What an algorithm owes its user — a finite, definite, effective procedure priced on a first example, correctness reasoning as a first-class skill (induction, contradiction, the loop invariant — cross-referenced to Discrete Mathematics\u2019 proof chapters), modeling: turning a story problem into structure (Skiena\u2019s own discipline), and the expression layer every syllabus asks for — the computational-thinking approaches (decomposition, pattern recognition, abstraction) and the classic notations (pseudocode, flowcharts, trace tables with their identifiers, assignment, constants, variables and data types).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'What an Algorithm Owes',
-      'Correctness Reasoning: Induction and Invariants',
-      'Computational Thinking: Decompose, Pattern, Abstract',
-      'Modeling: from Story to Structure',
-      'Expressing Algorithms: Pseudocode, Flowcharts, Trace Tables',
-      'Unit 1 Completion Review',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'analysis',

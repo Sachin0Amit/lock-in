@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-15 04:22:22 (Asia/Kolkata)",
+  "generated": "2026-12-15 04:33:22 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -32634,25 +32634,383 @@
         "description": "The four-pole algorithms home (CLRS theory, Skiena’s catalog craft, Sedgewick’s implementations, Grokking’s on-ramp). What an algorithm owes plus induction/invariant correctness reasoning and modeling; analysis from the RAM model through Big-Oh to the growth-rate census; divide-and-conquer with recurrences solved three ways (substitution, tree, master) and binary search, Strassen, closest pair; the sorting census to the decision-tree lower bound with linear-time families and selection; searching — BST claims proved, red-black guarantees, augmented structures, randomized hashing; the graph block (BFS/DFS applications, MST with the cut property, Dijkstra derived, flow named); dynamic programming from overlapping subproblems to the canonical census and recognition craft; greedy with its exchange-argument proof duty plus randomized algorithms, Bloom filters and the birthday paradox; amortized analysis and KMP; approximation as NP-coping. Cross-references Data Structures (the engineering), Theory of Computation (the limits); hands off to Machine Learning’s data-bearing cousins.",
         "status": "planned",
         "chaptersPlanned": 10,
-        "chaptersWritten": 0,
+        "chaptersWritten": 1,
         "chapters": [
           {
             "number": 1,
             "slug": "the-algorithm-idea",
             "title": "The Algorithm Idea",
-            "summary": "What an algorithm owes its user — a finite, definite, effective procedure priced on a first example, correctness reasoning as a first-class skill (induction, contradiction, the loop invariant — cross-referenced to Discrete Mathematics’ proof chapters), modeling: turning a story problem into structure (Skiena’s own discipline), and the expression layer every syllabus asks for — the computational-thinking approaches (decomposition, pattern recognition, abstraction) and the classic notations (pseudocode, flowcharts, trace tables with their identifiers, assignment, constants, variables and data types).",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "What an Algorithm Owes",
-              "Correctness Reasoning: Induction and Invariants",
-              "Computational Thinking: Decompose, Pattern, Abstract",
-              "Modeling: from Story to Structure",
-              "Expressing Algorithms: Pseudocode, Flowcharts, Trace Tables",
-              "Unit 1 Completion Review"
+            "summary": "What an algorithm owes its user — a finite, definite, effective procedure priced on a first example (16 versus 5 looks; the two-laptops technology argument), correctness reasoning as a first-class skill (the loop-invariant walk 12/10, induction, contradiction with the honest 30031 wording, the grid-city counterexample 46 vs 58), computational thinking (the four approaches, the 439/500 topper), modeling from story to structure (the objects census; the film festival 4-of-8; the exam clash's two triangles; the courier's 120 tours), and the expression layer (the pseudocode conventions, the 9618 census, the flowchart symbols, the trace table closing at 88).",
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "alg-what-an-algorithm-owes",
+                "number": "1.1",
+                "title": "What an Algorithm Owes",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7833,
+                "readMins": 39,
+                "concepts": [
+                  "A procedure is not yet an algorithm — the shelf hunt as the opening scene",
+                  "The definition census: a well-defined computational procedure, input to output",
+                  "Problem versus instance versus correct — halts with the right output on EVERY instance",
+                  "The five-property census: finiteness, definiteness, input, output, effectiveness",
+                  "The first priced example: the linear scan 16 looks versus the halving scan 5",
+                  "Algorithms as a technology: the two-laptops pricing, the method beats the machine",
+                  "Sorting as the book's running problem"
+                ],
+                "objectives": [
+                  "state the definition census and the five-property census, each priced on the shelf hunt",
+                  "distinguish problem, instance and correct with one example of each",
+                  "price the linear scan against the halving scan (16 versus 5 looks on 16 titles)",
+                  "recount the two-laptops technology argument at n = 10,000 and n = 1,000,000",
+                  "say what an algorithm owes: finite, definite, effective steps and a defensible price"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cs-alg-clrs3e-ch1-2",
+                  "cs-alg-skiena3e-ch1"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 37,
+                  "callout": 9,
+                  "figure": 3,
+                  "list": 1,
+                  "algorithm": 1,
+                  "example": 2,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 3,
+                  "exam": 3,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "alg-correctness-induction-invariants",
+                "number": "1.2",
+                "title": "Correctness Reasoning: Induction and Invariants",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7822,
+                "readMins": 39,
+                "concepts": [
+                  "The proof census: precise statement, assumptions, chain of reasoning, QED",
+                  "The loop invariant walk: initialization, maintenance, termination",
+                  "The witness array walked state by state — 12 comparisons, 10 shifts",
+                  "Induction: the invariant walk is induction on the iteration count",
+                  "Recursion as induction turned inward — decomposition rules and basis cases",
+                  "Contradiction: Euclid's unbounded primes with the honest 30031 wording",
+                  "The counterexample craft: small decisive witnesses break pretenders"
+                ],
+                "objectives": [
+                  "state the proof census and say why correctness is demonstrated, never assumed",
+                  "walk the insertion-sort invariant through its three steps on the witness array",
+                  "recognise the invariant walk as induction and recursion as induction turned inward",
+                  "run the contradiction craft on Euclid's primes with the honest 30031 wording",
+                  "break a pretender algorithm with a small decisive counterexample"
+                ],
+                "prerequisites": [
+                  "alg-what-an-algorithm-owes"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch1-2",
+                  "cs-alg-skiena3e-ch1"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 29,
+                  "callout": 7,
+                  "list": 3,
+                  "figure": 3,
+                  "terms": 1,
+                  "algorithm": 1,
+                  "example": 3,
+                  "table": 2,
+                  "derivation": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "theorem": 1,
+                  "warn": 2,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 12
+              },
+              {
+                "id": "alg-computational-thinking",
+                "number": "1.3",
+                "title": "Computational Thinking: Decompose, Pattern, Abstract",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7440,
+                "readMins": 37,
+                "concepts": [
+                  "The four approaches: decomposition, pattern recognition, abstraction, algorithm design",
+                  "Decomposition: the topper hunt broken into four subproblems",
+                  "Pattern recognition: the repetition IS the pattern",
+                  "Abstraction: the roster reduced to (name, total) pairs — totals 438, 433, 439",
+                  "What is thrown away matters as much as what is kept",
+                  "The chapter's three recurring shapes: halving, running-best, insert-into-sorted-run"
+                ],
+                "objectives": [
+                  "name the four computational-thinking approaches and their order",
+                  "decompose the topper hunt into its four subproblems",
+                  "abstract the roster to (name, total) pairs and say what was thrown away",
+                  "recognise the three recurring shapes across chapter 1's examples",
+                  "bridge the four approaches to modeling (1.4) and expression (1.5)"
+                ],
+                "prerequisites": [
+                  "alg-correctness-induction-invariants"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch1-2",
+                  "cs-alg-skiena3e-ch1"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 36,
+                  "callout": 6,
+                  "terms": 1,
+                  "figure": 3,
+                  "list": 2,
+                  "example": 2,
+                  "algorithm": 1,
+                  "table": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "exam": 2,
+                  "insight": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 5
+              },
+              {
+                "id": "alg-modeling-story-to-structure",
+                "number": "1.4",
+                "title": "Modeling: from Story to Structure",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8499,
+                "readMins": 42,
+                "concepts": [
+                  "Skiena's discipline: the algorithm is the easy part — the modeling is the craft",
+                  "The combinatorial-objects census: permutations, subsets, trees, graphs, points, polygons, strings, sets",
+                  "Recursive descriptions need basis cases — the empty set, the single vertex, the triangle, the empty string",
+                  "The film festival modelled as intervals: earliest-end 4 of 8 against the longest-film trap 2 of 8",
+                  "The exam clash modelled as a graph: two triangles, three exam slots forced",
+                  "The courier story modelled as a permutation question — 120 orderings at 6 stops"
+                ],
+                "objectives": [
+                  "recite the combinatorial-objects census with their basis cases",
+                  "model the film festival as intervals and beat the longest-film trap",
+                  "model the exam clash as a graph and show three slots are forced",
+                  "model the courier story as a permutation question",
+                  "price the object before any algorithm is chosen"
+                ],
+                "prerequisites": [
+                  "alg-computational-thinking"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch1-2",
+                  "cs-alg-skiena3e-ch1"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 31,
+                  "callout": 4,
+                  "table": 3,
+                  "figure": 3,
+                  "list": 2,
+                  "terms": 1,
+                  "example": 3,
+                  "algorithm": 1,
+                  "equation": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 5
+              },
+              {
+                "id": "alg-expressing-algorithms",
+                "number": "1.5",
+                "title": "Expressing Algorithms: Pseudocode, Flowcharts, Trace Tables",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7325,
+                "readMins": 37,
+                "concepts": [
+                  "The pseudocode conventions: indentation as block structure, for/downto/while/repeat-until",
+                  "The 9618 census: identifiers, assignment, constants, variables, the data types",
+                  "The three control structures: sequence, selection, iteration",
+                  "The flowchart census: terminal, process, input/output, decision, flow lines, connector",
+                  "The trace table audit trail: row by row to best = 88 at position 5",
+                  "One hunt, three expressions: English, pseudocode, flowchart — audited by the table"
+                ],
+                "objectives": [
+                  "apply the CLRS pseudocode conventions to a five-line loop",
+                  "recite the 9618 identifier, assignment, constant, variable and data-type census",
+                  "draw the flowchart census symbols with their shapes",
+                  "audit a maximum-finding walk with a full trace table",
+                  "write one hunt in English, pseudocode and a flowchart, then audit it"
+                ],
+                "prerequisites": [
+                  "alg-modeling-story-to-structure"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch1-2",
+                  "cs-alg-skiena3e-ch1"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 28,
+                  "callout": 6,
+                  "algorithm": 1,
+                  "list": 2,
+                  "terms": 1,
+                  "table": 3,
+                  "figure": 3,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 3,
+                  "warn": 2,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 4
+              },
+              {
+                "id": "alg-unit-1-completion-review",
+                "number": "1.R",
+                "title": "Unit 1 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8493,
+                "readMins": 42,
+                "concepts": [
+                  "The unit census: five seats, five engine-verified flagships",
+                  "The concept map: each edge named with the seat that owns it",
+                  "The three bloodlines: definition, reasoning, expression",
+                  "The honest trades recap: simplicity against the 5-look ceiling, greed against the optimum, the traps against the rules",
+                  "The self-test ladder: 10+ worked questions across the unit",
+                  "The doorstep to ch.2 Analysis: the step counts become a calculus"
+                ],
+                "objectives": [
+                  "recite the unit census with all five flagships cold",
+                  "walk the concept map edge by edge",
+                  "trace the three bloodlines through the unit",
+                  "re-price the honest trades",
+                  "take the self-test ladder and name the ch.2 doorstep"
+                ],
+                "prerequisites": [
+                  "alg-what-an-algorithm-owes",
+                  "alg-correctness-induction-invariants",
+                  "alg-computational-thinking",
+                  "alg-modeling-story-to-structure",
+                  "alg-expressing-algorithms"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch1-2",
+                  "cs-alg-skiena3e-ch1"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 27,
+                  "list": 1,
+                  "callout": 6,
+                  "figure": 2,
+                  "example": 2,
+                  "equation": 1,
+                  "algorithm": 1,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 1,
+                  "theorem": 1,
+                  "warn": 1,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 16
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 47412
           },
           {
             "number": 2,
@@ -94433,13 +94791,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 669,
-      "totalLines": 715468,
+      "totalLines": 715458,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 670573,
+        "src/data/library (content model + books)": 670563,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -177557,35 +177915,127 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "28450cc7701d44b51379c8d9e5390d54edbe8ce4",
+      "short": "28450cc7",
+      "date": "2026-12-14 22:53",
+      "message": "figures lane: run 42 — ans-induction-proving-for-every-number 1.2 enriched (Pass A 0/5 after 1 real self-halo fix on the floating-chain badge; Pass B ink-sketch-watercolor raster attempt-2 + scene re-scope 5/5 slot 1; Pass C +5 code-verified solution SVGs; tsc 0 repo-wide, lint 0, pack v4 871, DOM 0/10, KaTeX 0, quiz LIVE, raster nw 895, no overflow 390/1280)",
+      "filesChanged": 13,
+      "insertions": 5632,
+      "deletions": 5319,
+      "files": [
+        {
+          "path": "bun.lock",
+          "add": 27,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 12,
+          "del": 5
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 36,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5307,
+          "del": 5297
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 68,
+          "del": 10
+        },
+        {
+          "path": "package.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "public/figures/arithmetic-and-number-systems/ans-1-2-induction-domino-horizon.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/arithmetic-and-number-systems/ans-1-2-induction-domino-horizon.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-01.ts",
+          "add": 146,
+          "del": 2
+        }
+      ]
+    },
+    {
+      "sha": "c4c22c0101834fad7444b860737c28ed26d3f050",
+      "short": "c4c22c01",
+      "date": "2026-12-14 22:54",
+      "message": "figures lane: run 42 push record — f1a1348d..28450cc7 synced (push first-try, no collision; ls-remote == HEAD == 28450cc7; no token)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 190,
+    "chaptersWritten": 191,
     "chaptersInProgress": 0,
-    "lessonsWritten": 871,
-    "wordsAuthored": 6710302,
-    "termsDefined": 8323,
-    "quizItems": 4355,
-    "exerciseQuestions": 9686,
+    "lessonsWritten": 877,
+    "wordsAuthored": 6757714,
+    "termsDefined": 8376,
+    "quizItems": 4385,
+    "exerciseQuestions": 9730,
     "blockTotals": {
-      "para": 20530,
-      "callout": 5743,
-      "heading": 5812,
-      "list": 862,
-      "terms": 1225,
+      "para": 20718,
+      "callout": 5781,
+      "heading": 5848,
+      "list": 873,
+      "terms": 1231,
       "image": 96,
-      "equation": 1109,
-      "figure": 2942,
-      "derivation": 1447,
-      "table": 1943,
-      "example": 3333,
-      "quiz": 871,
-      "exercises": 875,
-      "formula": 2654,
-      "algorithm": 553,
+      "equation": 1111,
+      "figure": 2959,
+      "derivation": 1448,
+      "table": 1955,
+      "example": 3348,
+      "quiz": 877,
+      "exercises": 881,
+      "formula": 2656,
+      "algorithm": 559,
       "glossary": 2,
       "definition": 2
     }

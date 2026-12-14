@@ -4995,3 +4995,8 @@ push: recorded in WORKLOG below.
 - Gates: tsc 0 repo-wide (wh-ch03-wip closed by a sibling), lint 0, pack v4 verify PASS 871, route 200, expanded-DOM 0/10, KaTeX 415/0, quiz LIVE "Correct.", raster nw 895 scrolled, console 0, no overflow 390/1280, dark legible.
 - Environment: dev OOM ×2 → prod-standalone; CDP wedge ×3 → local @resvg/resvg-js renders for the VLM layer (sharp librsvg drops text).
 - Ledgers: WORKLOG block + FIGURE_AUDIT_LOG (13 lines) + SOURCE_LOG (raster provenance) + FIGURE_AUDIT_QUEUE (entry done, 10 figures, lastAudited 2026-12-15) + FIGURES_LANE_POINTER (run 43 target ans-least-number-principle-recursion, styleCursor slot 2) + PROGRESS figuresRun42 + counts + WORK_INVENTORY regenerated.
+
+## 2026-12-15 — CS RUN 65 ASSEMBLY BANKED (algorithms ch.1 six seats assembled, fast gates green, shelter-committed)
+- assemble_cs65.py: 18 part files → ch-01.ts (4,929 lines) + 6 orchestrator Lesson exports + chapter1 export; book.ts wired (import + entry + STATUS IN PROGRESS 1/10); one assembler escaping bug caught by bun build and fixed (ts_list now TS-escapes apostrophes).
+- Fast gates: esbuild OK, tsc 0 repo-wide, lint 0, scan_cs65 ALL CLEAN 18 files (ROOT path fixed for the remount), pack v5 877 written (+6), routes 200 x6 prod-standalone.
+- Deferral: verifier + figure pass + e2e + exam-coverage + ledgers ride the next cs fire (the CS pointer carries the chain verbatim); shelter-committed and pushed.

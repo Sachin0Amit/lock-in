@@ -10,7 +10,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path('/home/z/my-project/lock-in')
+ROOT = Path('/home/z/my-project')
 WIP = ROOT / 'docs/research/algo-ch01-wip'
 
 SEATS = ['11', '12', '13', '14', '15', '1R']
