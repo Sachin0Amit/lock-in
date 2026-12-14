@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-14 04:38:54 (Asia/Kolkata)",
+  "generated": "2026-12-14 05:59:09 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -54116,7 +54116,7 @@
         "description": "The discipline in one arc. What politics is (power, authority, legitimacy, the state’s definitions) and the approaches; the political theory core — freedom, equality, social justice, rights, citizenship, secularism, nationalism as CONTESTED concepts each with their thinkers; the ideologies — liberalism, conservatism, socialism, nationalism, feminism, ecologism, with political economy and globalisation; democracy’s models and legitimacy, elections, representation, voting behaviour; constitutions, the rule of law, executives, legislatures, judiciaries and the separation of powers; then the Indian spine: the Constitution’s making, salient features, fundamental rights and duties, the federal structure, parliament, the executive and the judiciary, elections and the RPA, constitutional bodies; parties, pressure groups, political culture and identity politics; Indian political thought (Kautilya, Gandhi, Ambedkar, Aurobindo); the comparative glance; and the world-order pointer. Cross-references International Relations (the world-order depth), Public Administration (the governance machinery) and Law and Legal Studies (the constitutional-law depth) and hands off to the Humanities shelf’s Ethics for public-values register.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -54731,18 +54731,273 @@
             "number": 3,
             "slug": "ideologies-and-the-economy",
             "title": "Ideologies and the Political Economy",
-            "summary": "The ideologies’ register: liberalism’s classical and social-democratic wings; conservatism’s disposition; socialism from Marx through the social democrats to the actually-existing question; nationalism’s political work; feminism’s waves and the political; ecologism’s deep and shallow greens; the political economy — capitalism’s variants, the globalisation debate (the GS register’s effects-on-society lines cross-referenced to Sociology), the welfare state’s rise and crisis.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Liberalism and Conservatism",
-              "Socialism and Its Variants",
-              "Feminism, Ecologism, the Newer Currents",
-              "Chapter XII. Philosophical Liberalism",
-              "Chapter XXVII. Karl Marx"
+            "summary": "The ideologies’ register taught as four live arguments: liberalism and conservatism (the family tree from Hobbes’s 1651 Leviathan through Locke’s 1689 consent turn and Smith’s 1776 engine to Rawls’s 1971 veil and Nozick’s 1974 entitlement chain, Burke’s four dispositions and the New Right fusion); socialism and its variants (the utopian trio, Marx’s surplus-value machine at 8−4=4 hours and the 50% share, the 1848 Manifesto’s 178th year, Bernstein’s 1899 evolution against the rupture, the Erfurt-1891-to-Bad-Godesberg-1959 68-year landing, Clause IV’s 1918→1995 revision, the Leninist register with the 13-day October slip); feminism, ecologism and the newer currents (the 72-year suffrage brace 1848→1920, the three waves’ census, Carson 1962 to the Paris 328-day ladder with the 17/169 SDG census, shallow vs deep on Naess’s 1973 split, Chipko 1973 and the Reni 26 March 1974 embrace); and the political economy (Ricardo’s 1817 comparative-advantage grid priced on opportunity costs, the welfare settlement’s six-rung ladder 1936→1952 with Beveridge’s five giants and Bretton Woods’s 44 nations, the 3-to-12-dollar quadruple that broke the Phillips trade-off, the Washington Consensus’s 10 instruments, and the globalisation debate at the poverty census 35.6%→10.0% — 1.16 billion people out — with the 3.00-dollar rebase honesty).",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pol-liberalism-conservatism",
+                "number": "3.1",
+                "title": "Liberalism and Conservatism",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6052,
+                "readMins": 30,
+                "concepts": [
+                  "classical liberalism",
+                  "the harm principle",
+                  "social liberalism",
+                  "the veil of ignorance",
+                  "the entitlement chain",
+                  "conservatism’s dispositions",
+                  "the New Right"
+                ],
+                "objectives": [
+                  "reconstruct the liberal family tree from 1689 to 1974 with every dated node placed",
+                  "state the harm principle as a burden-of-proof rule and apply it to fresh cases",
+                  "derive the social-liberal re-read from the capacity premise and Rawls’s two principles from the veil",
+                  "run Nozick’s three-link entitlement chain against the difference principle",
+                  "name conservatism’s four dispositions and price the New Right fusion’s internal tension",
+                  "classify any policy headline by the four working questions"
+                ],
+                "prerequisites": [
+                  "pol-power-and-its-faces",
+                  "pol-freedom-negative-positive"
+                ],
+                "sources": [
+                  "pol-ch03-ground"
+                ],
+                "blockCounts": {
+                  "para": 22,
+                  "callout": 6,
+                  "heading": 5,
+                  "figure": 4,
+                  "derivation": 1,
+                  "list": 2,
+                  "table": 1,
+                  "example": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "exam": 1,
+                  "historical": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "pol-socialism-and-its-variants",
+                "number": "3.2",
+                "title": "Socialism and Its Variants",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7897,
+                "readMins": 39,
+                "concepts": [
+                  "utopian socialism",
+                  "scientific socialism",
+                  "surplus value",
+                  "class struggle",
+                  "revisionism",
+                  "social democracy",
+                  "democratic centralism",
+                  "the Gotha formula"
+                ],
+                "objectives": [
+                  "reconstruct the socialist lineage from the 1813 blueprint decade to the 1917 rupture and the 1959/1995 revisions",
+                  "derive surplus value from the labour theory of value and compute the rate on fresh numbers",
+                  "state the Gotha two-phase formula and price the distance between the Manifesto and Capital",
+                  "run the revisionist fork: Bernstein against rupture, Erfurt to Bad Godesberg, Clause IV 1918 to 1995",
+                  "classify any programme line by the five-variant table of ownership, route and state"
+                ],
+                "prerequisites": [
+                  "pol-equality-social-justice",
+                  "pol-state-and-sovereignty"
+                ],
+                "sources": [
+                  "pol-ch03-ground"
+                ],
+                "blockCounts": {
+                  "para": 20,
+                  "callout": 6,
+                  "figure": 4,
+                  "heading": 5,
+                  "terms": 2,
+                  "derivation": 1,
+                  "example": 3,
+                  "list": 2,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "historical": 1,
+                  "warn": 1,
+                  "exam": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 15
+              },
+              {
+                "id": "pol-feminism-ecologism-newer-currents",
+                "number": "3.3",
+                "title": "Feminism, Ecologism, the Newer Currents",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6082,
+                "readMins": 30,
+                "concepts": [
+                  "the first wave",
+                  "the personal is the political",
+                  "intersectionality",
+                  "deep ecology",
+                  "shallow ecology",
+                  "sustainable development",
+                  "the politics of recognition"
+                ],
+                "objectives": [
+                  "place the suffrage chronology 1848-1928 with every gap computed on the ladder",
+                  "state the three waves’ axes and classify any demand onto its wave",
+                  "derive the shallow-to-deep move in ecologism and apply it to fresh cases",
+                  "walk the climate regime ladder from Silent Spring to Paris with the two lag gaps",
+                  "run the comparative table over feminism, ecologism, fundamentalism and multiculturalism",
+                  "price the Indian register — Chipko and Reni — as ecologism’s livelihood politics"
+                ],
+                "prerequisites": [
+                  "pol-equality-social-justice",
+                  "pol-secularism-nationalism"
+                ],
+                "sources": [
+                  "pol-ch03-ground"
+                ],
+                "blockCounts": {
+                  "para": 26,
+                  "heading": 3,
+                  "figure": 4,
+                  "callout": 6,
+                  "example": 3,
+                  "terms": 2,
+                  "derivation": 1,
+                  "table": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "pol-political-economy-globalisation",
+                "number": "3.4",
+                "title": "The Political Economy: Capitalism, the Welfare State and Globalisation",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6009,
+                "readMins": 30,
+                "concepts": [
+                  "comparative advantage",
+                  "the General Theory",
+                  "the Beveridge report",
+                  "Bretton Woods",
+                  "stagflation",
+                  "the Washington Consensus",
+                  "the globalisation debate"
+                ],
+                "objectives": [
+                  "derive Ricardo’s comparative advantage from the two-country grid and price the trade line",
+                  "walk the welfare settlement from the General Theory to the NHS with the five giants census",
+                  "compute the Bretton-Woods-to-WTO ladder and the 166-member census",
+                  "recompute the poverty fall (35.6 to 10.0, 1.89 to 0.74 billion) and keep the 3.00-dollar rebase honest",
+                  "place any policy bundle on the four-variants map and defend the placement",
+                  "run the optimist and critic briefs on the globalisation debate without collapsing them"
+                ],
+                "prerequisites": [
+                  "pol-state-and-sovereignty",
+                  "pol-rights-and-citizenship"
+                ],
+                "sources": [
+                  "pol-ch03-ground"
+                ],
+                "blockCounts": {
+                  "para": 22,
+                  "heading": 5,
+                  "callout": 10,
+                  "derivation": 1,
+                  "example": 4,
+                  "terms": 2,
+                  "figure": 4,
+                  "table": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 2,
+                  "warn": 3,
+                  "insight": 3,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 26040
           },
           {
             "number": 4,
@@ -93687,13 +93942,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 665,
-      "totalLines": 708480,
+      "totalLines": 708467,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 663585,
+        "src/data/library (content model + books)": 663572,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -174978,33 +175233,105 @@
           "del": 1
         }
       ]
+    },
+    {
+      "sha": "af60409e889a2ee6eb891beefbfedcaeebe1f179",
+      "short": "af60409e",
+      "date": "2026-12-13 23:07",
+      "message": "figures lane: run 39 — fm-converting-units-without-memorising-tables 9.3 enriched (return-pipeline VLM fix + unit-hops raster + 6 solution SVGs)",
+      "filesChanged": 9,
+      "insertions": 5830,
+      "deletions": 5192,
+      "files": [
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 17,
+          "del": 10
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 194,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5159,
+          "del": 5159
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 217,
+          "del": 10
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-9-3-unit-hops.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-09.ts",
+          "add": 212,
+          "del": 8
+        }
+      ]
+    },
+    {
+      "sha": "fb987ff042fd6d843d702da09e650f94d1302116",
+      "short": "fb987ff0",
+      "date": "2026-12-13 23:09",
+      "message": "figures lane: run 39 push record — 28419744..af60409e synced (first push non-ff vs physics RUN 17, FIRST-SHIPPED-STANDS rebase, PROGRESS unioned; ls-remote == HEAD == af60409e; no token)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 186,
+    "chaptersWritten": 187,
     "chaptersInProgress": 0,
-    "lessonsWritten": 859,
-    "wordsAuthored": 6626346,
-    "termsDefined": 8250,
-    "quizItems": 4295,
-    "exerciseQuestions": 9546,
+    "lessonsWritten": 863,
+    "wordsAuthored": 6652386,
+    "termsDefined": 8295,
+    "quizItems": 4315,
+    "exerciseQuestions": 9606,
     "blockTotals": {
-      "para": 20204,
-      "callout": 5673,
-      "heading": 5736,
-      "list": 855,
-      "terms": 1215,
+      "para": 20294,
+      "callout": 5701,
+      "heading": 5754,
+      "list": 861,
+      "terms": 1222,
       "image": 89,
       "equation": 1109,
-      "figure": 2888,
-      "derivation": 1437,
-      "table": 1928,
-      "example": 3309,
-      "quiz": 859,
-      "exercises": 863,
+      "figure": 2904,
+      "derivation": 1441,
+      "table": 1932,
+      "example": 3320,
+      "quiz": 863,
+      "exercises": 867,
       "formula": 2635,
       "algorithm": 553,
       "glossary": 2,

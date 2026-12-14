@@ -5187,5 +5187,43 @@
   "wall": "the RUN 18/19 seat wall continued lane-wide (the default wave died empty at launch 7/7; fast-tier relaunches landed 3 of 7; the exam-gap RUN 19 block records six empty deaths on its own lane the same night)",
   "close": "the chapter close (seats 3.5/3.6/3.R, assembly, verify-mech-ch03, book.ts swap, pack, e2e, amendment-16 audit, 2 rasters) rides RUN 18 as the named debt-first rider ladder — the chemistry RUN 15 shape, no half-gated close",
   "fourSeatsBanked": "19,450 chapter words banked green and PUSHED per green seat (4 commits)"
+ },
+ "examGapRun20": {
+  "run": "examGapRun20",
+  "date": "2026-12-14",
+  "fire": "job 555249, 07:20 IST",
+  "unit": "political-science ch.3 'Ideologies and the Political Economy' CLOSED COMPLETE 4/4 (the rotation slot 6's third visit)",
+  "seats": {
+   "3.1": {
+    "engine": "v-pol3A 68/68",
+    "note": "run-19 orchestrator bank, rad-param latent fixed at source"
+   },
+   "3.2": {
+    "engine": "v-pol3B 131/131",
+    "words": 7889,
+    "note": "seat agent green first-try"
+   },
+   "3.3": {
+    "engine": "v-pol3C 77/77",
+    "note": "orchestrator-writes after two empty deaths"
+   },
+   "3.4": {
+    "engine": "v-pol3D 103/103",
+    "note": "orchestrator-writes after two empty deaths"
+   }
+  },
+  "gates": {
+   "lint": "0 errors",
+   "tsc": "0 errors repo-wide",
+   "pack": "v2, 863 written (+4 exactly), check PASS",
+   "routes": "200 x4 prod-standalone",
+   "svgAudit": "16 SVGs 0 issues after 14 findings fixed at source",
+   "e2e": "192 PASS / 0 FAIL (quiz 5/5 live x12 on the pinned keys, no overflow 390+1280, dark clean)",
+   "verify-pol-ch03": "38/38 incl. the whole-book 13-key distinctness",
+   "coverage": "857/857",
+   "toc": "4023/4023"
+  },
+  "research": "clat re-verified from the official CLAT 2027 syllabus page (format unchanged); SOURCE_LOG += pol-ch03-ground; registry 65 exams / 54 researched",
+  "next": "slot 7 engineering/thermodynamics ch.3 'Properties of Pure Substances' (collision check NEGATIVE: eng holds mechanics)"
  }
 }

@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": [
+    "docs/research/pol-ch03-wip/part-pol3A.ts",
+    "docs/research/pol-ch03-wip/part-pol3B.ts",
+    "docs/research/pol-ch03-wip/part-pol3C.ts",
+    "docs/research/pol-ch03-wip/v-pol3A.ts",
+    "docs/research/pol-ch03-wip/v-pol3B.ts",
+    "docs/research/pol-ch03-wip/v-pol3C.ts"
+  ]
+}

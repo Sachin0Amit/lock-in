@@ -1,16 +1,18 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 /**
  * Political Science — the first book of the Polity & Governance branch.
  *
-  * STATUS: IN-PROGRESS (exam-gap lane RUN 15, 2026-12-13) — ch.1 'What Is Politics?'
+  * STATUS: IN-PROGRESS (exam-gap lane RUN 20, 2026-12-14) — ch.1 'What Is Politics?'
  * COMPLETE 5/5 (run 6-resume) + ch.2 'The Concepts of Political Theory' COMPLETE
- * 4/4 (RUN 15, the ALL-SUBJECTS rotation slot 6's second visit; the registry-debris
- * title in the old ch.2 plan left with the shipped chapter, the HSS run-13
- * precedent). Chapters 3-10 planned. Lesson ids use the `pol-` prefix (verified
- * unused across all existing lesson ids).
+ * 4/4 (RUN 15) + ch.3 'Ideologies and the Political Economy' COMPLETE 4/4 (RUN 20,
+ * the ALL-SUBJECTS rotation slot 6's third visit; the two registry-debris titles in
+ * the old ch.3 plan left with the shipped chapter, the HSS run-13 precedent).
+ * Chapters 4-10 planned. Lesson ids use the `pol-` prefix (verified unused across
+ * all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Political Science owns the theory-and-polity register. International Relations owns the inter-state order (Heywood’s world-order chapters are named here, priced there); Public Administration owns the administrative machinery (the Wilson-to-New-Public-Management arc); Law and Legal Studies owns the constitutional-law depth (this book’s constitutional chapters are the political reading of the same text — cross-referenced both ways); Ethics owns the public-values register; the Mathematics shelf’s statistics book owns the psephology’s statistical craft (cross-referenced).
  *
@@ -25,22 +27,7 @@ import { chapter2 } from './ch-02'
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
-  {
-    number: 3,
-    slug: 'ideologies-and-the-economy',
-    title: 'Ideologies and the Political Economy',
-    summary:
-      'The ideologies\u2019 register: liberalism\u2019s classical and social-democratic wings; conservatism\u2019s disposition; socialism from Marx through the social democrats to the actually-existing question; nationalism\u2019s political work; feminism\u2019s waves and the political; ecologism\u2019s deep and shallow greens; the political economy — capitalism\u2019s variants, the globalisation debate (the GS register\u2019s effects-on-society lines cross-referenced to Sociology), the welfare state\u2019s rise and crisis.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Liberalism and Conservatism',
-      'Socialism and Its Variants',
-      'Feminism, Ecologism, the Newer Currents',
-      'Chapter XII. Philosophical Liberalism',
-      'Chapter XXVII. Karl Marx',
-    ],
-  },
+  chapter3,
   {
     number: 4,
     slug: 'democracy-and-representation',

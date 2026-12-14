@@ -1922,3 +1922,19 @@ docs/research/pf-ch10-wip/*.pdf
 # EXAM-GAP RUN 19 (2026-12-14): pol-sci ch.3 banked ground — the pin engine, the four seat specs + SPEC_CORE, seat A's orchestrator-written part + engine, the key probe (the run-16 wip register pattern)
 !/docs/research/pol-ch03-wip/
 !/scripts/pol3_key_probe.ts
+
+# EXAM-GAP RUN 20 (2026-12-14): pol-sci ch.3 CLOSE — seats B/C/D parts + engines, the assembler, the shipped-file verifier, the e2e battery (the run-19 register pattern)
+!/docs/research/pol-ch03-wip/part-pol3B.ts
+!/docs/research/pol-ch03-wip/part-pol3C.ts
+!/docs/research/pol-ch03-wip/part-pol3D.ts
+!/docs/research/pol-ch03-wip/v-pol3B.ts
+!/docs/research/pol-ch03-wip/v-pol3C.ts
+!/docs/research/pol-ch03-wip/v-pol3D.ts
+!/scripts/assemble_pol3.py
+!/scripts/verify-pol-ch03.ts
+!/scripts/e2e-pol-31.page.js
+!/scripts/e2e-pol-32.page.js
+!/scripts/e2e-pol-33.page.js
+!/scripts/e2e-pol-34.page.js
+!/scripts/e2e-pol-ch3.sh
+!/tsconfig.pol-ch03-wip.json

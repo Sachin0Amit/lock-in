@@ -40,8 +40,8 @@ const pol3ADot = (x: number, y: number, color = c3A.ink, r = 4): string =>
 const pol3ARrect = (x: number, y: number, w: number, h: number, rad: number, fill: string, stroke: string, sw = 1.8): string =>
   `<rect x="${r3A(x)}" y="${r3A(y)}" width="${r3A(w)}" height="${r3A(h)}" rx="${rad}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`
 
-const pol3ARect = (x: number, y: number, w: number, h: number, fill: string, stroke: string, sw = 1.8): string =>
-  `<rect x="${r3A(x)}" y="${r3A(y)}" width="${r3A(w)}" height="${r3A(h)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`
+const pol3ARect = (x: number, y: number, w: number, h: number, fill: string, stroke: string, sw = 1.8, rad = 0): string =>
+  `<rect x="${r3A(x)}" y="${r3A(y)}" width="${r3A(w)}" height="${r3A(h)}"${rad ? ` rx="${r3A(rad)}"` : ''} fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`
 
 const pol3ABar = pol3ARect
 
@@ -74,7 +74,7 @@ const pol3AFig1 = ({ aria }: { aria: string }): string => {
     p.push(pol3ATxt(n[0], spine + 3.5, n[1], 10.5, c3A.tealInk, 'middle', '700'))
     p.push(pol3ATxt(n[0], spine - 26, n[2], 10.5, c3A.ink, 'middle'))
   })
-  p.push(pol3ALine(465, spine, 465, 110, c3A.mid, 2.2))
+  p.push(pol3ALine(465, spine - 16, 465, 110, c3A.mid, 2.2))
   p.push(`<circle cx="465" cy="100" r="16" fill="${c3A.paper}" stroke="${c3A.red}" stroke-width="2.2"/>`)
   p.push(pol3ATxt(465, 103.5, '1971', 10.5, c3A.red, 'middle', '700'))
   p.push(pol3ATxt(465, 74, 'A Theory of Justice', 10.5, c3A.ink, 'middle'))
@@ -99,9 +99,9 @@ const pol3AFig2 = ({ aria }: { aria: string }): string => {
   const p: string[] = []
   p.push(pol3ARect(6, 6, 688, 386, c3A.paper, c3A.green, 1.6, 12))
   p.push(pol3ATxt(350, 32, 'the harm principle: the gate that closes only on injury to others', 13, c3A.tealInk, 'middle', '700'))
-  p.push(pol3ALine(350, 70, 350, 320, c3A.ink, 3))
+  p.push(pol3ALine(350, 70, 350, 270, c3A.ink, 3))
   p.push(`<rect x="336" y="70" width="14" height="10" fill="${c3A.red}" stroke="${c3A.ink}" stroke-width="1.8"/>`)
-  p.push(pol3ATxt(350, 342, 'the gate: only damage to others opens it — the state\u2019s sole warrant', 11, c3A.red, 'middle', '700'))
+  p.push(pol3ATxt(350, 285, 'the gate: only damage to others opens it — the state\u2019s sole warrant', 11, c3A.red, 'middle', '700'))
   p.push(pol3ARect(40, 90, 250, 44, c3A.panel, c3A.teal, 1.8, 8))
   p.push(pol3ATxt(165, 108, 'self-regarding: speech, faith, taste', 10.5, c3A.tealInk, 'middle', '700'))
   p.push(pol3ATxt(165, 124, 'the gate stays open — no warrant', 9.5, c3A.mid, 'middle'))
@@ -173,10 +173,9 @@ const pol3AFig4 = ({ aria }: { aria: string }): string => {
   quads.forEach((q) => {
     p.push(`<circle cx="${q[0]}" cy="${q[1]}" r="15" fill="${c3A.paper}" stroke="${c3A.amber}" stroke-width="2.2"/>`)
     p.push(pol3ATxt(q[0], q[1] + 3.5, q[2].slice(0, 1), 10.5, c3A.amber, 'middle', '700'))
-    p.push(pol3ATxt(q[0], q[1] + 24, q[2].slice(4), 9.5, c3A.ink, 'middle'))
-    p.push(pol3ATxt(q[0], q[1] + 38, q[3], 9, c3A.mid, 'middle'))
+    p.push(pol3ATxt(q[0], q[1] + 24, q[2].slice(4), 10.5, c3A.ink, 'middle'))
+    p.push(pol3ATxt(q[0], q[1] + 38, q[3], 10.5, c3A.mid, 'middle'))
   })
-  p.push(pol3ATxt(210, 352, 'the four dispositions — a compass, not a creed', 10, c3A.tealInk, 'middle', '700'))
   p.push(pol3AArrow(430, 130, 545, 180, c3A.amber, 2.4))
   p.push(pol3ATxt(455, 116, 'the neoliberal wing', 10, c3A.ink, 'middle', '700'))
   p.push(pol3ATxt(452, 132, 'Hayek, The Road to Serfdom 1944', 9, c3A.mid, 'middle'))
@@ -293,7 +292,7 @@ const pol3ABlocks: Lesson['blocks'] = [
   ] },
   { kind: 'callout', tone: 'exam', title: 'Exam register: the four working questions', text: 'UPSC CSE GS-II prices the ideologies register directly (the nature of the Indian state, the ideologies behind welfare design); the PSIR optional repeats it at depth. UGC-NET Political Science unit on political ideologies asks the classical/social split, Rawls\u2019s two principles and the New Right fusion by name. CUET political science wants the harm principle and Burke\u2019s three-generation contract as two-mark certainties; A-level Politics paper 2 wants the liberal family tree with dates. Write the dates: 1689, 1776, 1859, 1911, 1971, 1974, 1790, 1944 — examiners pay for them.' },
   { kind: 'heading', text: 'The Census Walk: Running the Machine' },
-  { kind: 'example', title: 'Classify a school-voucher bill — state money follows the child into a school the family picks', statement: 'One headline, four working questions, one verdict — run the machine in order and watch every ideology’s position fall out mechanically.', steps: [
+  { kind: 'example', title: 'Classify a school-voucher bill — state money follows the child into a school the family picks', steps: [
     'Take the four working questions in order: freedom from or to; the state small or enabling; change fast or accretive; property absolute or steward.',
     'Question 1: the bill widens freedom from — the family exits the assigned school. The classical wing and the New Right both score it positively.',
     'Question 2: it weakens the enabling state\u2019s direct delivery — the social wing scores the same clause negatively.',
