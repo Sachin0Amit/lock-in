@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-14 15:16:50 (Asia/Kolkata)",
+  "generated": "2026-12-14 22:20:59 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -3429,8 +3429,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5688,
-                "readMins": 28,
+                "words": 6207,
+                "readMins": 31,
                 "concepts": [
                   "Counting as repeated succession",
                   "The successor operation S(n)",
@@ -3456,7 +3456,7 @@
                   "peano-1889-arithmetices"
                 ],
                 "blockCounts": {
-                  "para": 12,
+                  "para": 13,
                   "callout": 7,
                   "heading": 5,
                   "list": 3,
@@ -3465,6 +3465,7 @@
                   "example": 1,
                   "derivation": 2,
                   "figure": 1,
+                  "image": 1,
                   "quiz": 1,
                   "exercises": 1,
                   "formula": 2
@@ -3622,7 +3623,7 @@
                 "termsDefined": 9
               }
             ],
-            "words": 19020
+            "words": 19539
           },
           {
             "number": 2,
@@ -94174,13 +94175,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 667,
-      "totalLines": 712066,
+      "totalLines": 712293,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 667171,
+        "src/data/library (content model + books)": 667398,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -94416,374 +94417,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -176911,6 +176550,159 @@
           "del": 2
         }
       ]
+    },
+    {
+      "sha": "3e3f858dcd05aa61e7325e77076b4a0900bd832d",
+      "short": "3e3f858d",
+      "date": "2026-12-14 09:46",
+      "message": "ENG RUN 13 close: ch.6 VLM rider GREEN (rope-1 label re-seat fixed at source, pack v89) + ch.7 verify-first bank + seat 7.1 authored 6,020 words (6 body + 3 solution figures, quiz [3,0,2,4,1], 13 exercises, verifier 26/26 GREEN) — ledgers + pointer to RUN 14 (seat 7.2 + assembly + full gate battery, debt-first)",
+      "filesChanged": 6,
+      "insertions": 6066,
+      "deletions": 5232,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5235,
+          "del": 5224
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 722,
+          "del": 5
+        },
+        {
+          "path": "scripts/verify-eng-mech-ch07.ts",
+          "add": 91,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "54a1909b986cb647a86c4b7b59d91b476661611e",
+      "short": "54a1909b",
+      "date": "2026-12-14 09:47",
+      "message": "ENG RUN 13 push record: rebased on maths DM RUN 6 pre-flight, d6c52262..3e3f858d synced, ls-remote verified",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "2d13c699025233d6ca4b069e337798f837ca1548",
+      "short": "2d13c699",
+      "date": "2026-12-14 09:50",
+      "message": "maths DM RUN 6 scaffolding banked: discrete-mathematics ch.6 'Graphs: the Mathematics of Connections' — the master plan (SIX seats dm601-dm606 per the book.ts spine), the pins engine pins_dm6.py 81/81 ALL GREEN pre-prose (the friendship graph 5v/7e degrees 3,3,3,2,3 sum 14=2x7 with four odd; the family census K5=10/K4=6/K3,3=9/C6=6/W5=8/Q3 12 edges 3-regular; the C6-vs-C3+C3 same-sequence non-isomorphic pair; the committee graph bipartite with the perfect matching h1-j2/h2-j1/h3-j3 and the Hall violation N({a,b})={x}; Konigsberg degrees 3,5,3,3 four-odd verdict; the envelope exactly-two-odd Euler path + the engine's exhaustive NO-Hamilton verdict with the square sub-register; Euler's formula registers K4 4-6-4/cube 8-12-6/C3 3-3-2/W5 5-8-5 + the K5 10>9 and K3,3 9>8 obstructions + the chromatic census chi(K4)=4/C5=3/C6=2/tree=2; the Dijkstra road network with the engine CATCHING the author's first pin 22 -> d(D)=19 via S-A-B-T-D 7+3+5+4, settling order S0 C2 A7 B10 T15 D19 — the verify-first law at the source), keys 00412/00421/00423/00431/00432/01023 free + one-repeat + pairwise distinct on the live 867-lesson census, all six seat specs + stubs scoped-tsc clean, tsconfig.dm-ch06.json",
+      "filesChanged": 17,
+      "insertions": 831,
+      "deletions": 1,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/research/DM_CH06_MASTER_PLAN.md",
+          "add": 124,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch06-wip/part-dm601.ts",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch06-wip/part-dm602.ts",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch06-wip/part-dm603.ts",
+          "add": 36,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch06-wip/part-dm604.ts",
+          "add": 36,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch06-wip/part-dm605.ts",
+          "add": 36,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch06-wip/part-dm606.ts",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch06-wip/spec-dm601.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch06-wip/spec-dm602.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch06-wip/spec-dm603.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch06-wip/spec-dm604.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch06-wip/spec-dm605.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch06-wip/spec-dm606.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "scripts/dm1_key_census.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/pins_dm6.py",
+          "add": 296,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.dm-ch06.json",
+          "add": 9,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -176920,17 +176712,17 @@
     "chaptersWritten": 188,
     "chaptersInProgress": 0,
     "lessonsWritten": 867,
-    "wordsAuthored": 6679011,
+    "wordsAuthored": 6679530,
     "termsDefined": 8295,
     "quizItems": 4335,
     "exerciseQuestions": 9630,
     "blockTotals": {
-      "para": 20419,
+      "para": 20420,
       "callout": 5720,
       "heading": 5782,
       "list": 861,
       "terms": 1222,
-      "image": 94,
+      "image": 95,
       "equation": 1109,
       "figure": 2920,
       "derivation": 1441,

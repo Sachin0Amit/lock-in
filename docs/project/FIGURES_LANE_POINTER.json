@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-14 (run 40 done — fm-precision-accuracy-and-rounding-in-measurement 9.4 enriched: expanded-DOM 0 over all 11 SVGs (twenty-ninth consecutive clean Pass A, two real detector catches fixed at source); Pass B raster shipped at attempt 2 (attempt 1 rejected: burned '1856' date in the sky — the no-text law; attempt 2 5-point PASS, retro screen-print theodolite survey, slot 5 used, cursor wrapped to 0); Pass C +5 solution SVGs (tens walk / borrowed-testimony panel / five-readings-vs-truth / one-short-of-the-wall zoom / general winning strip), 2 DOM catches fixed, all values code-verified, VLM PASS light+dark; gates: scoped tsc 0 (fm-ch09; repo-wide tsc OOM law), lint 0 errors, pack verify PASS 867 written, quiz keys [1,1,2,1,0] live 5/5, KaTeX 150 nodes 0 errors, console 0, no overflow 390/1280, dark legible; raster naturalWidth probe = lazy-load environmental (scrolled probe 895 OK, 9.3 control identical); NO accuracy catch this run)",
+ "updated": "2026-12-15 (run 41 done — ans-architecture-of-counting-successors-order 1.1 enriched: the walk advances to the SECOND book after foundation-mathematics closed 1.1-9.4 across runs 1-40; Pass A 0/5 after 2 real SMUDGE/SELF-HALO catches fixed at source on the pre-existing count figure; Pass B raster FIRST-ATTEMPT 5/5 — flat vector successor staircase, slot 0, the book's first raster; Pass C +6 solution SVGs (census / predecessor map / naming-is-compression / neighbours-touch / endpoint bookkeeping / strip-cancel), values code-verified, quiz keys [2,0,0,1,1] untouched; detector earned its keep: 3 real DOM catches on the new figures (TEXT/PATH, TINY/BADGE, SMUDGE x2) + 2 VLM redesigns + 2 dark-sheet claims refuted by measurement/close-crop; gates: scoped tsc 0 (ans-ch01), lint 0, pack v3 verify PASS 867, route 200, DOM 0/11, KaTeX 460/0, quiz LIVE 5/5 perfect, raster nw 895 scrolled, console 0, no overflow 390/1280; NO accuracy catch this run)",
  "lane": "figures",
  "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
  "current": {
   "book": "arithmetic-and-number-systems",
-  "bookOrderNote": "second written book of the registry order (foundation-mathematics walked 1.1 through 9.4 COMPLETE across runs 1-40)",
+  "bookOrderNote": "second written book of the registry order (foundation-mathematics walked 1.1 through 9.4 COMPLETE across runs 1-40; ans 1.1 enriched run 41)",
   "chapter": 1,
-  "lessonId": "ans-architecture-of-counting-successors-order",
-  "lessonTitle": "The Architecture of Counting: Successors and Order",
+  "lessonId": "ans-induction-proving-for-every-number",
+  "lessonTitle": "Induction: Proving for Every Number at Once",
   "status": "pending",
-  "statusNote": "run 41 target; foundation-mathematics ch-09 closed the book walk at 9.4 (4 of 4 lessons of the chapter, the pointer order now advances to the next book); styleCursor carries slot 0 (flat vector textbook illustration) after the run-40 wrap"
+  "statusNote": "run 42 target; styleCursor carries slot 1 (hand-drawn ink sketch with warm watercolor wash) after run 41 used slot 0"
  },
  "order": [
   {
@@ -54,8 +54,8 @@
   "paper-cut layered collage",
   "retro screen-print with grain, limited warm palette"
  ],
- "styleCursor": 0,
- "styleCursorNote": "run 40 carried slot 5 (retro screen-print with grain) and shipped the trig-survey screen-print at attempt 2 after the burned-date reject. Run 41 carries slot 0 (flat vector textbook illustration, warm amber-orange-teal palette on cream) — the cycle wraps.",
+ "styleCursor": 1,
+ "styleCursorNote": "run 41 carried slot 0 (flat vector textbook illustration) and shipped the successor-staircase raster first-attempt 5/5. Run 42 carries slot 1 (hand-drawn ink sketch with warm watercolor wash) — the cycle advances.",
  "accuracyCatches": [
   {
    "run": 18,
@@ -85,10 +85,10 @@
   "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
  ],
  "lastDone": {
-  "lessonId": "fm-precision-accuracy-and-rounding-in-measurement",
-  "date": "2026-12-14",
-  "run": "figures lane run 40 (job 557902, 12-14 12:05 +08 fire)",
-  "summary": "Step-0: anonymous fetch, 0 ahead/250 behind; 75 tracked stale mods + 880 colliding untracked strays (a pre-run-39 snapshot) all verified older than origin (514+60 byte-identical, 2 mode-flips, 5 genuinely-larger wip parts proven PRE-fix — origin carries the post-audit versions) — zero-loss checkout + ff-only merge, tree clean on f760a860. Pass A: expanded-DOM 0 over 6 existing SVGs (29th consecutive clean); VLM light+dark PASS on all 6. Pass B: raster attempt 1 REJECTED (burned '1856' in the sky), attempt 2 5/5 PASS (retro screen-print theodolite survey, slot 5); kind:'image' embed + referencing para after the Everest callout; provenance in SOURCE_LOG. Pass C: +5 solution SVGs (L1Q1 tens walk, L3Q1 testimony panel, L3Q2 five-readings-vs-truth, L4Q2 one-short-of-the-wall with zoom x75, L5Q1 general winning strip), 2 real DOM catches fixed at source (tie-brace vs footer; wall label vs leader), values code-verified first. Gates: scoped tsc 0 (fm-ch09), lint 0 errors, pack verify PASS 867, quiz [1,1,2,1,0] live 5/5, KaTeX 0, console 0, no overflow 390/1280, dark legible; raster nw probe lazy-load environmental (scrolled 895 OK). No accuracy catch. No token anywhere."
+  "lessonId": "ans-architecture-of-counting-successors-order",
+  "date": "2026-12-15",
+  "run": "figures lane run 41 (job 557902, 12-15 00:05 +08 fire)",
+  "summary": "Step-0: anonymous fetch 52df6060..2d13c699; recycled tree verified older-or-damaged vs origin (WT pointer byte-identical to origin's run-40 state; 42 WT-only-insertion files all PRE-KaTeX-fix; big deletions recycle truncation; 2 WT-only old ENG pin_checks backed up) — zero-loss reset --hard, tree clean on 2d13c699. Pass A: 2 real SMUDGE/SELF-HALO catches on the existing L2Q7 figure fixed at source (§12 law), re-audit 0/5. Pass B: raster FIRST-ATTEMPT 5/5 (flat vector successor staircase, slot 0, 33,066 B webp; standalone public copy re-synced after the build predated the new figures dir). Pass C: +6 solution SVGs (L1Q1 census, L1Q4 predecessor map, L2Q5 compression, L3Q8 neighbours-touch, L4Q10 endpoint pair, L6Q13 strip-cancel), values code-verified first. Detector: 3 real DOM catches on new figures (TEXT/PATH, TINY/BADGE, SMUDGE x2) fixed at source; VLM: 2 light defects redesigned (S5 hollow rings, S6 strip pill) then PASS light+dark; 2 dark claims refuted (f10 close crop, f1 pixel-identity). Gates: scoped tsc 0 (tsconfig.ans-ch01.json new), lint 0, pack v3 verify PASS 867, route 200 (dev OOM'd twice — prod standalone), DOM 0/11, KaTeX 460/0, quiz [2,0,0,1,1] LIVE 5/5 perfect, raster nw 895 scrolled, console 0, no overflow 390+1280, dark legible; e2e-ans11.sh banked 11/0. No accuracy catch. No token anywhere."
  },
  "history": [
   {
@@ -384,6 +384,13 @@
    "lesson": "fm-precision-accuracy-and-rounding-in-measurement",
    "verdict": "done",
    "figures": "3 body + 3 solution re-audited (0 fixes — twenty-ninth consecutive clean Pass A; VLM light+dark PASS x6) + 1 raster added attempt-2 5/5 (retro screen-print theodolite survey, slot 5; attempt 1 rejected: burned date) + 5 solution SVGs added (2 real DOM catches fixed at source; all values code-verified; VLM PASS light+dark)"
+  },
+  {
+   "run": 41,
+   "date": "2026-12-15",
+   "lesson": "ans-architecture-of-counting-successors-order",
+   "verdict": "done",
+   "figures": "5 existing re-audited (2 real halo fixes — thirtieth consecutive clean Pass A after fixes) + 1 raster added FIRST-ATTEMPT 5/5 (flat vector successor staircase, slot 0; book's first raster) + 6 solution SVGs added (3 real DOM catches + 2 VLM redesigns fixed at source; values code-verified; quiz keys live 5/5 · perfect)"
   }
  ]
 }

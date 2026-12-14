@@ -322,6 +322,17 @@ export const chapter01: Chapter = {
 </svg>`,
         },
         {
+          kind: 'para',
+          text: 'Counting is something the body already knows how to do. The staircase below is the successor chain drawn at walking scale: every identical step is one application of $S$, the single banister admits no forks (axiom iii), the ascent admits no coming back down (the one-way traffic proved above), and the flight runs past the top of the frame because axiom (ii) never runs out of nexts. Comparing two landings on those stairs means counting the steps between them — the run-length definition of $<$, with the distance read off the same picture — and the climb has no top step, which is the no-largest-number corollary drawn as architecture.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/arithmetic-and-number-systems/ans-1-1-successor-staircase.webp',
+          alt: 'A flat vector textbook illustration on cream: a tall staircase of identical warm-amber steps rising from the lower left toward the upper right and continuing past the top edge of the frame, a small child in a teal shirt climbing mid-step with one hand on a slim orange banister, a soft teal ribbon arrow sweeping upward along the stairs, and a pale amber sun disc low on the right.',
+          caption:
+            'The successor staircase. One identical step at a time, one banister, one direction, no top: the picture carries the whole architecture — S applied once per step, injectivity as the single path, one-way traffic as the climb, axiom (ii) as the flight continuing past the frame. No numerals are drawn: comparing two landings here is counting the steps between them, exactly the run-length law the axioms above pin down.',
+        },
+        {
           kind: 'callout',
           tone: 'warn',
           title: 'Three traps on the axiomatic ground floor',
@@ -405,6 +416,34 @@ export const chapter01: Chapter = {
                     'Hence $S(1997) = 1998$, reached from $1$ by a run of $1997$ steps — notice the two numbers in the answer differ by exactly one: the successor *is* one more step.',
                   ],
                   answer: 'S(1997) = 1998; the run from 1 to it has 1997 steps',
+                  figures: [
+                    {
+                      caption:
+                        'The census, drawn: the chain from 1 runs to 1997 (the question\u2019s number), one amber S step lands on 1998, and the green bracket reads the whole walk — the run from 1 to 1998 is 1998 − 1 = 1997 steps. The two answers differ by exactly one: the successor IS one more step than the run count.',
+                      svg: `<svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Compressed successor chain from 1 through 1997 to 1998, an amber S arrow on the final step, and a green run bracket under the whole chain labelled 1997 steps">
+  <defs>
+    <marker id="s1-amber" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#f59e0b"/></marker>
+  </defs>
+  ${(() => {
+    const Y = 100, R = 17, x1 = 70, x1997 = 520, x1998 = 660;
+    let out = '';
+    out += `<line x1="${x1 + R + 2}" y1="${Y}" x2="${x1997 - R - 4}" y2="${Y}" stroke="currentColor" stroke-width="1.1" opacity="0.55" stroke-dasharray="5 5"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x1 + x1997) / 2}" y="${Y + 5}" font-size="15" fill="currentColor" text-anchor="middle" opacity="0.8">…</text>`;
+    for (const [px, lab, fs] of [[x1, '1', 13], [x1997, '1997', 12], [x1998, '1998', 12]] as const) {
+      out += `<circle cx="${px}" cy="${Y}" r="${R}" fill="#fffdf5" stroke="currentColor" stroke-width="1.5"/>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px}" y="${Y + 4.5}" font-size="${fs}" font-weight="700" fill="currentColor" text-anchor="middle">${lab}</text>`;
+    }
+    out += `<path d="M ${x1997},${Y - R - 4} Q ${(x1997 + x1998) / 2},${Y - 56} ${x1998},${Y - R - 4}" fill="none" stroke="#f59e0b" stroke-width="2" marker-end="url(#s1-amber)"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x1997 + x1998) / 2}" y="${Y - 52}" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">S once: the answer is 1998</text>`;
+    const yB = Y + 58;
+    out += `<g stroke="#16a34a" stroke-width="1.8"><line x1="${x1}" y1="${yB}" x2="${x1998}" y2="${yB}"/><line x1="${x1}" y1="${yB - 6}" x2="${x1}" y2="${yB + 6}"/><line x1="${x1998}" y1="${yB - 6}" x2="${x1998}" y2="${yB + 6}"/></g>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x1 + x1998) / 2}" y="${yB + 24}" font-size="12.5" font-weight="700" fill="#166534" text-anchor="middle">run from 1 to 1998: 1997 steps — 1998 − 1 ✓</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="212" font-size="11.5" fill="currentColor" opacity="0.78" text-anchor="middle">the run count and the successor differ by exactly one — the successor is one more step</text>`;
+    return out;
+  })()}
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Is $4 < 11$ in the successor sense? State the run length, and use it also as the distance.',
@@ -436,6 +475,49 @@ export const chapter01: Chapter = {
                     'Hence the predecessor of $1000$ is $999$ — and the full picture: every natural number except $1$ has exactly one predecessor, uniqueness from axiom (iii), the single exception from axiom (iv).',
                   ],
                   answer: '999 — predecessors are unique by axiom (iii); 1 is the only exception, by axiom (iv)',
+                  figures: [
+                    {
+                      caption:
+                        'The predecessor map, drawn: S(999) = 1000 lands the one legal arrow (left); the ghost arrow from a would-be second predecessor is crossed out — axiom (iii) forces it to be 999 itself (centre); and 1 keeps its empty left side, the step back having no landing place, exactly what axiom (iv) says (right).',
+                      svg: `<svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three predecessor facts: an amber arrow from 999 to 1000, a ghost dashed arrow from a would-be second predecessor to 1000 crossed out in red, and the number 1 with no incoming arrow and a red cross on its empty left side">
+  <defs>
+    <marker id="s2-amber" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#f59e0b"/></marker>
+    <marker id="s2-red" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#dc2626"/></marker>
+  </defs>
+  ${(() => {
+    const Y = 108, R = 17;
+    let out = '';
+    // centre cluster: 999 -> 1000, the one legal predecessor
+    const x999 = 250, x1000 = 470;
+    out += `<line x1="${x999 + R + 2}" y1="${Y}" x2="${x1000 - R - 6}" y2="${Y}" stroke="#f59e0b" stroke-width="2" marker-end="url(#s2-amber)"/>`;
+    out += `<circle cx="${x999}" cy="${Y}" r="${R}" fill="#fffdf5" stroke="currentColor" stroke-width="1.5"/>`;
+    out += `<circle cx="${x1000}" cy="${Y}" r="${R}" fill="#fffdf5" stroke="currentColor" stroke-width="1.5"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x999}" y="${Y + 4.5}" font-size="12" font-weight="700" fill="currentColor" text-anchor="middle">999</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x1000}" y="${Y + 4.5}" font-size="12" font-weight="700" fill="currentColor" text-anchor="middle">1000</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="78" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">S — the legal predecessor</text>`;
+    // ghost second arrow, crossed out (axiom iii)
+    const gx = 250, gy = 44;
+    out += `<circle cx="${gx}" cy="${gy}" r="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${gx}" y="${gy + 4}" font-size="11" font-style="italic" fill="currentColor" text-anchor="middle">b?</text>`;
+    out += `<path d="M ${gx + 15},${gy + 4} Q ${(gx + x1000) / 2},${gy - 18} ${x1000 - 6},${Y - R - 3}" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#s2-red)"/>`;
+    out += `<g stroke="#dc2626" stroke-width="2"><line x1="${(gx + x1000) / 2 - 7}" y1="${gy - 14}" x2="${(gx + x1000) / 2 + 7}" y2="${gy}"/><line x1="${(gx + x1000) / 2 - 7}" y1="${gy}" x2="${(gx + x1000) / 2 + 7}" y2="${gy - 14}"/></g>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="${gy + 2}" font-size="11.5" fill="#dc2626" text-anchor="start">axiom (iii): a second arrow</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="${gy + 18}" font-size="11.5" fill="#dc2626" text-anchor="start">would force b = 999 — no</text>`;
+    // left cluster: 1 with no incoming arrow (axiom iv)
+    const x1 = 700, y1 = 168;
+    out += `<circle cx="${x1}" cy="${y1}" r="${R}" fill="#fffdf5" stroke="currentColor" stroke-width="1.5"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x1}" y="${y1 + 4.5}" font-size="12" font-weight="700" fill="currentColor" text-anchor="middle">1</text>`;
+    out += `<line x1="${x1 - 64}" y1="${y1}" x2="${x1 - R - 12}" y2="${y1}" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+    out += `<g stroke="#dc2626" stroke-width="2"><line x1="${x1 - R - 18}" y1="${y1 - 7}" x2="${x1 - R - 4}" y2="${y1 + 7}"/><line x1="${x1 - R - 18}" y1="${y1 + 7}" x2="${x1 - R - 4}" y2="${y1 - 7}"/></g>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="640" y="${y1 + 38}" font-size="11" fill="#dc2626" text-anchor="middle">axiom (iv): 1 is nobody\u2019s successor</text>`;
+    // footers
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="214" font-size="12.5" font-weight="700" fill="currentColor" text-anchor="middle">the predecessor of 1000 is 999 — unique by (iii)</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="232" font-size="11.5" fill="currentColor" opacity="0.78" text-anchor="middle">every natural number except 1 has exactly one predecessor</text>`;
+    return out;
+  })()}
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -451,6 +533,43 @@ export const chapter01: Chapter = {
                     'Hence $999$ and $999{,}999$ — and notice how the *numeral* (a short written name) compresses a run of nearly a million steps: naming is compression.',
                   ],
                   answer: '999 steps; 999,999 steps',
+                  figures: [
+                    {
+                      caption:
+                        'Naming is compression, drawn: the run 1 \u2192 1000 costs 999 steps and the run 1 \u2192 1,000,000 costs 999,999 — the law is the same at every scale (b \u2212 1) \u2014 while the numeral 1,000,000 sits beside the million-step walk as its one short written name.',
+                      svg: `<svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two compressed successor runs: 1 to 1000 labelled 999 steps and 1 to 1,000,000 labelled 999,999 steps, with the numeral 1,000,000 on a plate beside the longer walk as its one short name">
+  ${(() => {
+    let out = '';
+    // row 1: 1 -> 1000, 999 steps
+    const y1 = 64, R1 = 15, xa = 90, xb = 400;
+    out += `<line x1="${xa + R1 + 2}" y1="${y1}" x2="${xb - R1 - 4}" y2="${y1}" stroke="currentColor" stroke-width="1.1" opacity="0.55" stroke-dasharray="5 5"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(xa + xb) / 2}" y="${y1 + 5}" font-size="14" fill="currentColor" text-anchor="middle" opacity="0.8">\u2026</text>`;
+    out += `<circle cx="${xa}" cy="${y1}" r="${R1}" fill="#fffdf5" stroke="currentColor" stroke-width="1.5"/>`;
+    out += `<circle cx="${xb}" cy="${y1}" r="${R1}" fill="#fffdf5" stroke="currentColor" stroke-width="1.5"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xa}" y="${y1 + 4.5}" font-size="12" font-weight="700" fill="currentColor" text-anchor="middle">1</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xb}" y="${y1 + 4.5}" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="middle">1000</text>`;
+    out += `<g stroke="#16a34a" stroke-width="1.6"><line x1="${xa}" y1="${y1 + 28}" x2="${xb}" y2="${y1 + 28}"/><line x1="${xa}" y1="${y1 + 23}" x2="${xa}" y2="${y1 + 33}"/><line x1="${xb}" y1="${y1 + 23}" x2="${xb}" y2="${y1 + 33}"/></g>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(xa + xb) / 2}" y="${y1 + 48}" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">run 1 \u2192 1000: 999 steps</text>`;
+    // row 2: 1 -> 1,000,000, 999,999 steps + the numeral plate
+    const y2 = 152, R2 = 15, xc = 90, xd = 500;
+    out += `<line x1="${xc + R2 + 2}" y1="${y2}" x2="${xd - 58}" y2="${y2}" stroke="currentColor" stroke-width="1.1" opacity="0.55" stroke-dasharray="5 5"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="295" y="${y2 + 5}" font-size="14" fill="currentColor" text-anchor="middle" opacity="0.8">\u2026</text>`;
+    out += `<circle cx="${xc}" cy="${y2}" r="${R2}" fill="#fffdf5" stroke="currentColor" stroke-width="1.5"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xc}" y="${y2 + 4.5}" font-size="12" font-weight="700" fill="currentColor" text-anchor="middle">1</text>`;
+    out += `<rect x="${xd - 60}" y="${y2 - 16}" width="120" height="32" rx="8" fill="#fffdf5" stroke="currentColor" stroke-width="1.5"/>`;
+    out += `<text x="${xd}" y="${y2 + 4.5}" font-size="12.5" font-weight="700" fill="currentColor" text-anchor="middle">1,000,000</text>`;
+    out += `<g stroke="#16a34a" stroke-width="1.6"><line x1="${xc}" y1="${y2 + 28}" x2="${xd}" y2="${y2 + 28}"/><line x1="${xc}" y1="${y2 + 23}" x2="${xc}" y2="${y2 + 33}"/><line x1="${xd}" y1="${y2 + 23}" x2="${xd}" y2="${y2 + 33}"/></g>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(xc + xd) / 2}" y="${y2 + 48}" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">run 1 \u2192 1,000,000: 999,999 steps</text>`;
+    // the compression plate
+    out += `<rect x="620" y="${y2 - 24}" width="122" height="46" rx="9" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="681" y="${y2 - 6}" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">one short name</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="681" y="${y2 + 9}" font-size="11" fill="#92400e" text-anchor="middle">for the whole walk</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="228" font-size="11.5" fill="currentColor" opacity="0.78" text-anchor="middle">same law at every scale \u2014 the run is b \u2212 1; the numeral is its compressed report</text>`;
+    return out;
+  })()}
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Given $2 < 5$ and $5 < 9$, conclude $2 < 9$ and verify the run arithmetic explicitly.',
@@ -516,8 +635,8 @@ export const chapter01: Chapter = {
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(21)}" y="44" font-size="12" fill="currentColor" text-anchor="middle">b = 21</text>`;
     for (let n = 9; n <= 20; n++) out += `<circle cx="${x(n)}" cy="${Y}" r="5" fill="#16a34a"/>`;
     for (let n = 9; n <= 20; n++) out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(n)}" y="${Y + 32}" font-size="10.5" fill="#166534" text-anchor="middle">${n}</text>`;
-    out += `<circle cx="${x(8)}" cy="${Y}" r="${R}" fill="#0f766e"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(8)}" y="${Y + 4.5}" font-size="12.5" font-weight="700" fill="#fffdf5" text-anchor="middle">8</text>`;
-    out += `<circle cx="${x(21)}" cy="${Y}" r="${R}" fill="#0f766e"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(21)}" y="${Y + 4.5}" font-size="12.5" font-weight="700" fill="#fffdf5" text-anchor="middle">21</text>`;
+    out += `<circle cx="${x(8)}" cy="${Y}" r="${R}" fill="#0f766e"/><text x="${x(8)}" y="${Y + 4.5}" font-size="12.5" font-weight="700" fill="#fffdf5" text-anchor="middle">8</text>`;
+    out += `<circle cx="${x(21)}" cy="${Y}" r="${R}" fill="#0f766e"/><text x="${x(21)}" y="${Y + 4.5}" font-size="12.5" font-weight="700" fill="#fffdf5" text-anchor="middle">21</text>`;
     out += `<g stroke="#16a34a" stroke-width="1.6"><line x1="${x(9)}" y1="146" x2="${x(20)}" y2="146"/><line x1="${x(9)}" y1="141" x2="${x(9)}" y2="151"/><line x1="${x(20)}" y1="141" x2="${x(20)}" y2="151"/></g>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x(9) + x(20)) / 2}" y="168" font-size="12" fill="#166534" text-anchor="middle">strictly between: 12 numbers — 20 − 9 + 1 = 12 ✓</text>`;
     out += `<g stroke="#ea580c" stroke-width="1.6"><line x1="${x(8)}" y1="190" x2="${x(21)}" y2="190"/><line x1="${x(8)}" y1="185" x2="${x(8)}" y2="195"/><line x1="${x(21)}" y1="185" x2="${x(21)}" y2="195"/></g>`;
@@ -545,6 +664,42 @@ export const chapter01: Chapter = {
                     'Hence neighbours touch — the number line has no spare seats. (Lesson 1.2 repays the promissory note with the no-return lemma, closing the loophole this sketch leaves open.)',
                   ],
                   answer: 'Nothing fits between n and S(n) — the only possible run lengths there are 0 and 1',
+                  figures: [
+                    {
+                      caption:
+                        'Neighbours touch, drawn: a would-be seat b between n and S(n) would splice a k ≥ 1 run with an m ≥ 1 run and claim k + m ≥ 2 steps — but the true run n → S(n) is exactly 1, so the ghost seat is crossed out and the only run lengths between neighbours are 0 and 1.',
+                      svg: `<svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nodes n and S(n) side by side with a crossed-out ghost seat b between them, dashed arcs labelled k ≥ 1 and m ≥ 1 over the two halves, an amber bracket for the true one-step run, and the spliced-contradiction note below">
+  <defs>
+    <marker id="s4-amber" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#f59e0b"/></marker>
+  </defs>
+  ${(() => {
+    const Y = 104, R = 17, xn = 320, xs = 440, xg = 380;
+    let out = '';
+    out += `<line x1="${xn + R + 2}" y1="${Y}" x2="${xs - R - 4}" y2="${Y}" stroke="currentColor" stroke-width="1.1" opacity="0.55"/>`;
+    out += `<circle cx="${xn}" cy="${Y}" r="${R}" fill="#fffdf5" stroke="currentColor" stroke-width="1.5"/>`;
+    out += `<circle cx="${xs}" cy="${Y}" r="${R}" fill="#fffdf5" stroke="currentColor" stroke-width="1.5"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xn}" y="${Y + 4.5}" font-size="13" font-weight="700" font-style="italic" fill="currentColor" text-anchor="middle">n</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xs}" y="${Y + 4.5}" font-size="12" font-weight="700" font-style="italic" fill="currentColor" text-anchor="middle">S(n)</text>`;
+    // the ghost seat that cannot exist
+    out += `<circle cx="${xg}" cy="${Y}" r="11" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xg}" y="${Y + 4}" font-size="10.5" font-style="italic" fill="currentColor" text-anchor="middle" opacity="0.8">b?</text>`;
+    out += `<g stroke="#dc2626" stroke-width="2"><line x1="${xg - 8}" y1="${Y - 8}" x2="${xg + 8}" y2="${Y + 8}"/><line x1="${xg - 8}" y1="${Y + 8}" x2="${xg + 8}" y2="${Y - 8}"/></g>`;
+    // the two half-runs the detour would claim
+    out += `<path d="M ${xn},${Y - R - 4} Q ${xn + 22},${Y - 54} ${xg - 5},${Y - 13}" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+    out += `<path d="M ${xg + 5},${Y - 13} Q ${xs - 22},${Y - 54} ${xs},${Y - R - 4}" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xn + 22}" y="${Y - 58}" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">k ≥ 1</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xs - 22}" y="${Y - 58}" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">m ≥ 1</text>`;
+    // the true run
+    const yB = Y + 48;
+    out += `<g stroke="#f59e0b" stroke-width="1.8"><line x1="${xn}" y1="${yB}" x2="${xs}" y2="${yB}"/><line x1="${xn}" y1="${yB - 6}" x2="${xn}" y2="${yB + 6}"/><line x1="${xs}" y1="${yB - 6}" x2="${xs}" y2="${yB + 6}"/></g>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="${yB + 22}" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">the true run n → S(n): exactly 1 step</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="204" font-size="12" fill="currentColor" text-anchor="middle">spliced, the detour claims k + m ≥ 2 steps — but only 1 step separates neighbours,</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="224" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">so the ghost seat cannot exist: between neighbours the only run lengths are 0 and 1</text>`;
+    return out;
+  })()}
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'A clock face "counts" 1, 2, …, 12 and then wraps: $S(12) = 1$. Which Peano axiom does the clock violate, and what familiar fact about clocks shows the cost?',
@@ -608,6 +763,38 @@ export const chapter01: Chapter = {
                     'Hence $2025$ inclusive, $2023$ strictly between — a two-mark pair that examiners love because the two answers differ by exactly the two endpoints.',
                   ],
                   answer: '2025 counting both; 2023 counting neither',
+                  figures: [
+                    {
+                      caption:
+                        'The two-mark pair, drawn: with both teal endpoints kept, the bracket reads 2025 numbers; mark both endpoints as not counted (hollow dashed outlines) — the only change — and the same span reads 2025 − 2 = 2023. The two answers differ by exactly the two endpoints, which is the whole trap of the item.',
+                      svg: `<svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two brackets over the span 1 to 2025: the upper keeps both teal endpoints and counts 2025 numbers, the lower marks both endpoints as excluded with dashed red rings and counts 2025 minus 2 equals 2023">
+  ${(() => {
+    let out = '';
+    const xa = 90, xb = 670, R = 16;
+    // row 1: both endpoints kept
+    const y1 = 72;
+    out += `<rect x="${xa + R + 2}" y="${y1 - 18}" width="${xb - xa - 2 * R - 4}" height="36" rx="6" fill="#fef3c7"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="${y1 + 4}" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">2, 3, …, 2024 — every number strictly inside</text>`;
+    out += `<circle cx="${xa}" cy="${y1}" r="${R}" fill="#0f766e"/>`;
+    out += `<circle cx="${xb}" cy="${y1}" r="${R}" fill="#0f766e"/>`;
+    out += `<text x="${xa}" y="${y1 + 4}" font-size="11.5" font-weight="700" fill="#fffdf5" text-anchor="middle">1</text>`;
+    out += `<text x="${xb}" y="${y1 + 4}" font-size="11" font-weight="700" fill="#fffdf5" text-anchor="middle">2025</text>`;
+    out += `<g stroke="#16a34a" stroke-width="1.8"><line x1="${xa}" y1="${y1 + 28}" x2="${xb}" y2="${y1 + 28}"/><line x1="${xa}" y1="${y1 + 23}" x2="${xa}" y2="${y1 + 33}"/><line x1="${xb}" y1="${y1 + 23}" x2="${xb}" y2="${y1 + 33}"/></g>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="${y1 + 50}" font-size="12.5" font-weight="700" fill="#166534" text-anchor="middle">counting both endpoints: 2025 numbers</text>`;
+    // row 2: endpoints excluded (hollow dashed red rings, numbers clear inside)
+    const y2 = 164;
+    out += `<rect x="${xa + R + 2}" y="${y2 - 18}" width="${xb - xa - 2 * R - 4}" height="36" rx="6" fill="#fef3c7"/>`;
+    for (const px of [xa, xb]) {
+      out += `<circle cx="${px}" cy="${y2}" r="${R}" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 4"/>`;
+      out += `<text x="${px}" y="${y2 + 4}" font-size="${px === xa ? 11.5 : 11}" font-weight="700" fill="currentColor" text-anchor="middle">${px === xa ? '1' : '2025'}</text>`;
+    }
+    out += `<g stroke="#ea580c" stroke-width="1.8"><line x1="${xa}" y1="${y2 + 28}" x2="${xb}" y2="${y2 + 28}"/><line x1="${xa}" y1="${y2 + 23}" x2="${xa}" y2="${y2 + 33}"/><line x1="${xb}" y1="${y2 + 23}" x2="${xb}" y2="${y2 + 33}"/></g>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="${y2 + 50}" font-size="12.5" font-weight="700" fill="#c2410c" text-anchor="middle">counting neither: 2025 − 2 = 2023 numbers ✓</text>`;
+    return out;
+  })()}
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: '(Exam-style, foundation level) Use the count formula to find how many whole numbers lie strictly between $1$ and $4725$, and sanity-check the result against the run length.',
@@ -682,9 +869,49 @@ export const chapter01: Chapter = {
                     'With axiom (ii) (the chain never halts) this is the complete architecture of "and so on": endless, and never twice to the same place.',
                   ],
                   answer: 'Sʲ(1) = Sⁱ(1) with i < j forces a successor to equal 1 — contradicting axiom (iv)',
+                  figures: [
+                    {
+                      caption:
+                        'The strip, drawn on the concrete instance i = 2, j = 5: the assumption S⁵(1) = S²(1) ties two seats of the chain together (teal arc); stripping S from both sides — twice — walks the coincidence down to S³(1) = 1, a successor equal to 1, exactly what axiom (iv) forbids (the red cross). Hence no two seats ever coincide.',
+                      svg: `<svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chain of six seats from 1 to S-five-of-1 with a dashed teal arc tying S-five-of-1 to S-two-of-1 as the assumed coincidence, amber strip arrows walking it down two levels, and the post-strip equality S-three-of-1 equals 1 crossed out in red against axiom four">
+  <defs>
+    <marker id="s6-amber" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#f59e0b"/></marker>
+  </defs>
+  ${(() => {
+    const Y = 80, R = 8, PITCH = 124, X0 = 70;
+    const x = (k: number) => X0 + k * PITCH;
+    const names = ['1', 'S(1)', 'S²(1)', 'S³(1)', 'S⁴(1)', 'S⁵(1)'];
+    let out = '';
+    out += `<line x1="${X0}" y1="${Y}" x2="${x(5)}" y2="${Y}" stroke="currentColor" stroke-width="1.1" opacity="0.55"/>`;
+    for (let k = 0; k <= 5; k++) {
+      out += `<circle cx="${x(k)}" cy="${Y}" r="${R}" fill="#fffdf5" stroke="currentColor" stroke-width="1.5"/>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(k)}" y="${Y + 26}" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="middle">${names[k]}</text>`;
+    }
+    // the assumed coincidence
+    out += `<path d="M ${x(5)},${Y - R - 8} Q 504,14 ${x(2)},${Y - R - 8}" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="6 4"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="504" y="30" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">the assumption: S⁵(1) = S²(1)</text>`;
+    // the strip action as a pill between the rows (arrows would cross the seat labels)
+    out += `<rect x="275" y="118" width="210" height="20" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>`;
+    out += `<text x="380" y="131.5" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">strip S from both sides — twice</text>`;
+    // post-strip equality, crossed out
+    const y2 = 168;
+    out += `<path d="M ${x(0)},${y2 - 8} Q 256,130 ${x(3)},${y2 - 8}" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="6 4"/>`;
+    out += `<g stroke="#dc2626" stroke-width="2.2"><line x1="249" y1="138" x2="263" y2="152"/><line x1="249" y1="152" x2="263" y2="138"/></g>`;
+    out += `<circle cx="${x(0)}" cy="${y2}" r="${R}" fill="#fffdf5" stroke="currentColor" stroke-width="1.5"/>`;
+    out += `<circle cx="${x(3)}" cy="${y2}" r="${R}" fill="#fffdf5" stroke="currentColor" stroke-width="1.5"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(0)}" y="${y2 + 24}" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="middle">1</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(3)}" y="${y2 + 24}" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="middle">S³(1)</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="${y2 - 4}" font-size="12" font-weight="700" fill="#0f766e" text-anchor="start">after 2 strips: S³(1) = 1</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="212" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">a successor equal to 1 — axiom (iv) forbids it: the coincidence dies</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="228" font-size="11.5" fill="currentColor" opacity="0.78" text-anchor="middle">hence the chain never repeats a value — endless and injective, "and so on" honoured</text>`;
+    return out;
+  })()}
+</svg>`,
                 },
               ],
             },
+          ],
+        },
           ],
         },
         {
