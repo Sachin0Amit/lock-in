@@ -141,3 +141,4 @@ research: clat re-verified from the OFFICIAL consortiumofnlus.ac.in CLAT 2027 pa
 ship: ledgers + pointer -> slot 7 engineering/thermodynamics ch.3 'Properties of Pure Substances' (collision check NEGATIVE: eng holds mechanics); WORK_INVENTORY regenerated; .gitignore +run-20 register.
 push: recorded after the run-end push.
 push: clean first try; ls-remote verified ca1ff8e9 == HEAD == remote main; no token anywhere.
+- 2026-12-14 ENG RUN 12 (07:35 IST fire, job 551676): ch.6 riders closed — P17 sweep 52 -> 0 on the served site (stale-pack root cause: routes serve the Prisma DB; pack v88 rebuilt post-fix), 20 orchestrator-writes label re-seatings via the new harness scripts/eng12_svg_harness.ts (35 -> 3 -> 0 of 24 svgs, real detector), verify 90/90, e2e 135/135, build clean under heap cap; recycle #9 zero-loss; VLM sample deferred (vision CLI 401 post-recycle); ch.7 deferred by the 35-minute law. Pointer -> RUN 13.

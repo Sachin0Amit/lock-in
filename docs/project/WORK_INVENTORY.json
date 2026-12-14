@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-14 06:19:40 (Asia/Kolkata)",
+  "generated": "2026-12-14 08:29:57 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -81901,13 +81901,10 @@
             "plannedLessons": [
               "Ostwald’s Dilution Law",
               "The pH Families",
-              "Buffers and Henderson",
-              "Solubility Product",
-              "Calculation of pH of Extremely Dilute (<10⁻⁶ M) Solution of Strong Acids and Strong Bases",
-              "DI- and Polybasic Acids and DI- and Polyacidic Bases",
-              "Change in pH of an Acidic Buffer (When an Acid or a Base is Added)",
-              "Calculation of Degree of Hydrolysis (h), Hydrolysis Constant (Kh), and pH of a Salt (ZnCl₂) of Weak Diacidic Base (Zn(OH)₂ and Monobasic Acid (HCl)",
-              "Titration Curves Reveal the pKa of Weak Acids",
+              "Buffers, Henderson and the Titration Map",
+              "Polybasic Acids and Polyacidic Bases",
+              "Solubility Product and the Common Ion",
+              "Salt Hydrolysis Priced",
               "Strength of Binary Acids and Oxyacids"
             ],
             "lessons": [],
@@ -94176,13 +94173,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 667,
-      "totalLines": 711796,
+      "totalLines": 711793,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 666901,
+        "src/data/library (content model + books)": 666898,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -94418,12 +94415,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -175693,6 +176052,285 @@
         {
           "path": "WORKLOG.md",
           "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "38788d3108d2ef3c406f27e4cc6128a130a6e4f6",
+      "short": "38788d31",
+      "date": "2026-12-14 00:48",
+      "message": "CHEMISTRY RUN 16 CLOSE: physical-chemistry ch.3 'Chemical Equilibrium' CLOSED COMPLETE 4 of 4 — the RUN 15 bank + the entire rider ladder paid in one fire: tex sweep clean; harnesses 212/212 after the RUN-15-residue repairs at source (3.2's three bare-string solution figures rebuilt as real SVGs — the HI ICE walk, the lime-kiln 0.100-bar wall register, the forward-run quadratic with the crossed-circle discarded root; 3.1's four Figure-N caption prefixes stripped; fphysL widened to string|string[]); 4 rasters double-gated (corner-zoom composites + z-ai vision strict 4/4 PASS — reactor/bench/field/furnace, no text in raster, provenance in SOURCE_LOG); assemble_fphys3 -> ch-03.ts 255,849 chars + book.ts swap + STATUS; verify-book-fphys3 78/78 (live-bank key disjointness incl., keys 23011/32010/01322/03201); scoped tsc 0 (fphys-ch03 config, RUN-14 lane pattern); lint 0 errors; lib:pack 863 written (+4 exactly on the pre-fire 859) / 6,652,476 words (+26,142 exactly); routes 200 x4 + book on the prod-standalone (nested-root fix carried); amendment-16 audit 0 issues x4 after two fix rounds at source (3.1 label lift; 3.2 ladder/kiln/strike fixes; 3.4 footer re-spacing viewBox 424); e2e-fphys3.sh 204/204 (KaTeX floors honestly re-derived: dollar-chars/2 = the live-pair contract, 76/22/16/13); evaluated-string caret/TeX arbiter carried into the assembler + verifier (the template-literal masking wall); ledgers + pointer -> RUN 17 ch.4 'Ionic Equilibria' whole",
+      "filesChanged": 35,
+      "insertions": 4279,
+      "deletions": 70,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 419,
+          "del": 28
+        },
+        {
+          "path": "docs/research/fphys-ch03-wip/part-fphys301.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/fphys-ch03-wip/part-fphys302.ts",
+          "add": 12,
+          "del": 11
+        },
+        {
+          "path": "docs/research/fphys-ch03-wip/part-fphys304.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/research/fphys-ch03-wip/v-fphys301.ts",
+          "add": 181,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch03-wip/v-fphys302.ts",
+          "add": 171,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch03-wip/v-fphys303.ts",
+          "add": 168,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch03-wip/v-fphys304.ts",
+          "add": 177,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-3-1-reactor.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-3-2-bench.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-3-3-field.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-3-4-furnace.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_fphys3.py",
+          "add": 515,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-fphys3-svg.sh",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-31.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-32.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-33.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-34.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys3.sh",
+          "add": 82,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_fphys3_tex.py",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys3_e2e.py",
+          "add": 181,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys3_harnesses.py",
+          "add": 343,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys3_rasters.py",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "scripts/ship_fphys3_r16_ledgers.py",
+          "add": 64,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book-fphys3.ts",
+          "add": 271,
+          "del": 0
+        },
+        {
+          "path": "scripts/wm_composites_fphys3.py",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/book.ts",
+          "add": 6,
+          "del": 18
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/ch-03.ts",
+          "add": 1239,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.fphys-ch03.json",
+          "add": 17,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5c7f81b4d821a1d23e573debfbe5f84ecdcb9ac5",
+      "short": "5c7f81b4",
+      "date": "2026-12-14 00:50",
+      "message": "CHEMISTRY RUN 16 push record — f224e4d1..38788d31 synced (first push non-ff vs exam-gap RUN 20, FIRST-SHIPPED-STANDS rebase, four shared ledgers unioned NEVER-FORK; re-gated verify-book-fphys3 78/78; ls-remote == HEAD == 38788d31; no token)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "c9b03316c2a6c8f9660e258780e7b8ef13f4cc53",
+      "short": "c9b03316",
+      "date": "2026-12-14 00:58",
+      "message": "CHEMISTRY RUN 17 OPEN BANK: physical-chemistry ch.4 'Ionic Equilibria' OPENS per NEXT-CHAPTER-ON-CLEAN-CLOSE (ch.3 closed + pushed with >=45 min left) — kech106 re-downloaded fresh (the recycle wiped the RUN 15 copy; Table 6.6 Ka census, the 0.02 M quadratic register, problem 6.43's conjugate ladder, the buffer-design + solubility + hydrolysis sections) + OpenStax 2e 14.6 (buffers 4.74/4.75, blood 7.70) + 15.1 (the Ksp salt census) fetched as the internet legs, SOURCE_LOG fphys-ch04-ground; pin_check_fphys4.py 66/66 pre-prose (ONE denominator slip caught: the acetic 5%-rule check carried /2 instead of /2c); the 10-title pool trimmed to the honest SEVEN-SEAT spine (the debris monster title's h/Kh/pH content carried honestly in 4.6 'Salt Hydrolysis Priced'; the five folded lines named leak lines); SPEC_CORE banked (seven seat briefs with the full pinned registers, figure plans, prereq chains to WRITTEN lessons, helper families O-U); keys banked-free 20323/13300/13100/11200/01310/03322/30311 against the live 550-key bank (the first hand-picked batch went 6-of-7 COLLISION — the density named); the seven seats + harnesses + rasters + assembly + e2e ride the next fire (the honest deferral, the RUN 15 shape)",
+      "filesChanged": 10,
+      "insertions": 10001,
+      "deletions": 9,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/fphys-ch04-wip/SPEC_CORE.md",
+          "add": 115,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch04-wip/kech106.pdf",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch04-wip/kech106.txt",
+          "add": 9598,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch04-wip/pin_check_fphys4.py",
+          "add": 176,
+          "del": 0
+        },
+        {
+          "path": "scripts/fphys4_key_census.ts",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/book.ts",
+          "add": 4,
+          "del": 7
+        }
+      ]
+    },
+    {
+      "sha": "b3c677189226eb90657d721a8f7082aea2c2010d",
+      "short": "b3c67718",
+      "date": "2026-12-14 01:26",
+      "message": "CHEMISTRY RUN 17 seat-wall close: the sandbox recycled mid-seat (tree recovered zero-loss from origin c9b03316 — the ch.3 close chain + the open bank were already pushed, the recycle law held); the seven-seat wave + the fast-tier probe died empty at launch (the documented wall), the 4.1 orchestrator-writes pass-1 lost with zero staged bytes, the honest 35-minute-law deferral logged (39 min cannot carry a 6000-word staged write + gates + push); seat 4.1 orchestrator-wrides rides the next fire as the named first action, ch.4 stays OPEN with zero seat files, tree ends clean",
+      "filesChanged": 1,
+      "insertions": 7,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 7,
           "del": 0
         }
       ]

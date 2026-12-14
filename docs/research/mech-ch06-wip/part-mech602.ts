@@ -62,9 +62,9 @@ const mech6BDim = (x1: number, y1: number, x2: number, y2: number, label: string
     : mech6BTxt(x1 + 8, (y1 + y2) / 2 + 4, label, size, color, 'start')
   return line + ticks + txt
 }
-/* amendment-16 badge: light disc, dark ink, the colour on the ring (r = 11 >= 10.5) */
-const mech6BBadge = (x: number, y: number, n: string, ring: string): string =>
-  `<circle cx="${x}" cy="${y}" r="11" fill="${c62.panel}" stroke="${ring}" stroke-width="2"/>` +
+/* amendment-16 badge: light disc, dark ink, the colour on the ring (r >= 10.5; pass r >= 16 for 4-5 char labels so the ring encloses the text) */
+const mech6BBadge = (x: number, y: number, n: string, ring: string, r = 11): string =>
+  `<circle cx="${x}" cy="${y}" r="${r}" fill="${c62.panel}" stroke="${ring}" stroke-width="2"/>` +
   `<text x="${x}" y="${y + 4}" font-family="${f62}" font-size="11.5" fill="${c62.ink}" text-anchor="middle" font-weight="700">${n}</text>`
 /* chip label: computed pill width, text never smaller than 10.5 (P17 floor 9.5) */
 const mech6BPill = (x: number, y: number, s: string, ring: string, ink = c62.ink, fill = c62.panel, size = 10.5): string => {
@@ -183,7 +183,7 @@ const mech6BF2 = (): string => {
   b.push(mech6BArrow(560, 270, 560, 254, c62.teal, 1.6))
   b.push(mech6BTxt(572, 282, 'δ₄ = 0.5 ft·δθ = δ₂/2', 11.5, c62.teal, 'start', '700'))
   b.push(mech6BTxt(330, 124, 'δ₄/δ₁ =', 11.5, c62.orange, 'middle', '700'))
-  b.push(mech6BBadge(262, 196, '0.25', c62.orange))
+  b.push(mech6BBadge(262, 196, '0.25', c62.orange, 16))
   b.push(mech6BTxt(370, 415, 'P·δ₁ = W·δ₄ → P = 400·0.5/2 = 100 lb', 12.5, c62.ink, 'middle', '700'))
   return mech6BSvg(740, 430, 'The pulley-crank schematic: a 2 foot crank whose pin sweeps delta 1 of 2 feet times delta theta, a floating pulley whose rope end sees delta 4 of 0.5 feet times delta theta, ratio 0.25, effort 100 pounds for a 400 pound load', b.join(''))
 }
@@ -200,7 +200,7 @@ const mech6BF3 = (): string => {
   b.push(mech6BRect(330, 172, 40, 110, c62.white, c62.ink, 2))
   for (let i = 0; i < 8; i++) b.push(mech6BLine(330, 184 + i * 12, 370, 184 + i * 12, c62.mid, 1.2))
   b.push(mech6BDim(382, 184, 382, 196, 'p = 6 mm', c62.amber))
-  b.push(mech6BDim(412, 128, 455, 128, 'r = 150 mm', c62.mid))
+  b.push(mech6BDim(376, 216, 436, 216, 'r = 150 mm', c62.mid))
   b.push(mech6BLine(245, 186, 455, 186, c62.ink, 4.5))
   b.push(mech6BDot(455, 186, c62.ink, 4))
   b.push(mech6BArrow(455, 194, 455, 250, c62.amber, 2.6))
@@ -212,8 +212,8 @@ const mech6BF3 = (): string => {
   b.push(mech6BTxt(160, 112, 'one turn = 6 mm rise', 11.5, c62.teal, 'start', '700'))
   b.push(mech6BTxt(560, 166, 'the ideal price —', 11, c62.mid, 'start'))
   b.push(mech6BTxt(560, 184, 'friction taxes it in §4', 11, c62.mid, 'start'))
-  b.push(mech6BTxt(350, 440, 'handle work per turn = P·2πr = 63.661977 × 942.478 mm = 60000 mJ', 11.5, c62.ink, 'middle', '600'))
-  b.push(mech6BTxt(350, 440, '= lift 10000 N × 6 mm ✓ (the 500 N table: 500 × 6 mm = 3000 mJ = 3 J)', 11.5, c62.mid, 'middle'))
+  b.push(mech6BTxt(350, 428, 'handle work per turn = P·2πr = 63.661977 × 942.478 mm = 60000 mJ', 11.5, c62.ink, 'middle', '600'))
+  b.push(mech6BTxt(350, 444, '= lift 10000 N × 6 mm ✓ (the 500 N table: 500 × 6 mm = 3000 mJ = 3 J)', 11.5, c62.mid, 'middle'))
   return mech6BSvg(700, 452, 'The screw jack cross section: a 10 kilonewton load on a screw of 6 millimetre pitch turned by a 150 millimetre handle with ideal effort 63.662 newtons, one turn raising the load 6 millimetres', b.join(''))
 }
 
@@ -280,7 +280,7 @@ const mech6BF6 = (): string => {
   const s = 0.45
   const wI = 63.661977 * s /* 28.6 px */, wA = 1064.339557 * s /* 479.0 px */
   b.push(mech6BTxt(350, 36, 'the friction tax, drawn true to scale (0.45 px per newton)', 12.5, c62.ink, 'middle', '700'))
-  b.push(mech6BBadge(430, 108, 'e = 0.060', c62.red))
+  b.push(mech6BPill(430, 108, 'e = 0.060', c62.red))
   b.push(mech6BPill(430, 84, 'friction tax = 1/e = 16.7×', c62.red))
   b.push(mech6BTxt(180, 135, 'ideal (δU = 0)', 12, c62.ink, 'end', '700'))
   b.push(mech6BRect(190, 110, wI, 40, c62.teal, c62.tealInk, 1.5))
@@ -333,7 +333,7 @@ const mech6BF5 = (): string => {
   b.push(mech6BPill(470, 90, 'two-force members: force along each axis', c62.ink))
   b.push(mech6BPill(470, 118, 'pin forces never enter δU = 0', c62.amber))
   b.push(mech6BTxt(470, 148, 'equal magnitude · opposite direction', 11, c62.mid, 'start'))
-  b.push(mech6BTxt(492, 188, 'same point · zero relative motion', 11, c62.mid, 'start'))
+  b.push(mech6BTxt(566, 166, 'same point · zero relative motion', 11, c62.mid, 'end'))
   b.push(mech6BTxt(370, 312, 'δU = Σ external work only: the pairs R, −R cancel at every pin — Newton\u2019s third law does the bookkeeping', 12, c62.ink, 'middle', '600'))
   return mech6BSvg(740, 326, 'A linked body chain of three two-force links from a wall to a load: at each interior pin the action and reaction pair is equal and opposite at the same point, so only the external load survives the virtual work sum', b.join(''))
 }
@@ -464,11 +464,11 @@ const mech6BS1 = (): string => {
   b.push(mech6BLine(px, py, bx, by, c62.tealInk, 5))
   b.push(mech6BPin(px, py, 9))
   b.push(mech6BDim(150, 60, 280, 60, 'a = 150 mm', c62.mid))
-  b.push(mech6BDim(340, 248, 383, 248, 'b = 50 mm', c62.mid))
+  b.push(mech6BDim(322, 248, 392, 248, 'b = 50 mm', c62.mid))
   b.push(mech6BArc(px, py, 150, Math.PI * 5 / 6, Math.PI * 0.9, c62.amber, 1.6, '5 4'))
   b.push(mech6BArc(px, py, 50, -Math.PI / 6, -Math.PI * 0.2333, c62.teal, 1.6, '5 4'))
   b.push(mech6BArrow(ax + 20, ay - 34.6, ax + 5, ay - 8.7, c62.amber, 2.2))
-  b.push(mech6BPill(170, 66, 'P = 120 N', c62.amber))
+  b.push(mech6BPill(170, 72, 'P = 120 N', c62.amber))
   b.push(mech6BArrow(bx - 95, by + 82, bx - 10, by + 8.7, c62.teal, 2.6))
   b.push(mech6BTxt(130, 296, 'F = 360 N', 12, c62.teal, 'start', '700'))
   b.push(mech6BTxt(430, 130, 'δ_h/δ_f = 3', 11.5, c62.ink, 'start', '700'))
@@ -489,7 +489,7 @@ const mech6BS2 = (): string => {
   for (let i = 0; i < 6; i++) b.push(mech6BLine(295, 132 + i * 14, 325, 132 + i * 14, c62.mid, 1.2))
   b.push(mech6BDim(335, 132, 335, 146, 'p = 8 mm', c62.amber))
   b.push(mech6BLine(215, 130, 405, 130, c62.ink, 4))
-  b.push(mech6BDim(405, 130, 470, 130, 'r = 160 mm', c62.mid))
+  b.push(mech6BDim(390, 126, 450, 126, 'r = 160 mm', c62.mid))
   b.push(mech6BArrow(405, 138, 405, 182, c62.amber, 2.4))
   b.push(mech6BTxt(415, 164, 'P_actual = 1296.524707 N', 11, c62.amber, 'start', '700'))
   b.push(mech6BRect(250, 66, 120, 42, c62.panel, c62.ink, 2))

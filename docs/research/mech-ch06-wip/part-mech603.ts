@@ -147,7 +147,7 @@ const mc4board = (): string => {
   const wx = px(200), wy = py(200)
   b.push(mech6CDot(wx, wy, c63.amber, 5))
   b.push(mech6CArrow(wx, wy + 6, wx, wy + 52, c63.amber))
-  b.push(mech6CTxt(wx + 18, wy + 20, 'W = 40 N', 10.5, c63.amber, 'start', '700'))
+  b.push(mech6CTxt(wx + 9, 372, 'W = 40 N', 10.5, c63.amber, 'start', '700'))
   /* arms dimensioned */
   b.push(mech6CDim(140, 384, 290, 384, 'arm 150 mm'))
   b.push(mech6CDim(140, 404, 340, 404, 'arm 200 mm'))
@@ -173,7 +173,7 @@ const mc4vcurve = (): string => {
   b.push(mech6CDim(102.7, 442, 529.3, 442, '0.2 rad'))
   /* equilibrium dot + register pill */
   b.push(mech6CDot(291.6, 374.0, c63.amber, 6))
-  b.push(mech6CPill(310, 380, 'q_eq = 0.088541, V = −354.624981', c63.amber))
+  b.push(mech6CPill(280, 388, 'q_eq = 0.088541, V = −354.624981', c63.amber))
   b.push(mech6CDot(102.7, 310.5, c63.ink, 4))
   b.push(mech6CTxt(112, 296, 'V(0) = 0 — the spring-free seat', 10.5, c63.ink, 'start', '600'))
   /* slope arrows: drift directions */
@@ -253,7 +253,7 @@ const mc4direction = (): string => {
   b.push(mech6CDot(530, 196, c63.amber, 6))
   b.push(mech6CArrow(530, 196, 570, 216, c63.green))
   b.push(mech6CTxt(574, 284, 'dV/dq < 0: drifts forward', 10.5, c63.green, 'middle', '600'))
-  b.push(mech6CTxt(350, 292, 'the ball rolls downhill in V — equilibrium is where downhill stops', 11, c63.ink, 'middle', '700'))
+  b.push(mech6CTxt(350, 300, 'the ball rolls downhill in V — equilibrium is where downhill stops', 11, c63.ink, 'middle', '700'))
   return mech6CSvg(740, 310, 'The directional rule: on a rising slope the released system drifts back toward smaller q, on a falling slope it drifts forward, and at the flat point it rests with the second derivative deciding whether the rest holds', b.join(''))
 }
 
