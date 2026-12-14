@@ -2983,6 +2983,17 @@ export const chapter09: Chapter = {
           text: 'In 1856 the Great Trigonometrical Survey of India announced the height of Peak XV — later named for a former surveyor-general, George Everest — as **29,002 feet**. The account surveyors have repeated ever since: the computations kept landing on exactly **29,000** — and a perfectly round number invites perfectly reasonable disbelief ("measured to the nearest foot? surely an estimate!") — so two feet were added to make the figure *sound* as exact as it was claimed to be. Tell it the way this book tells the Henry-I yard: the padding story is lore, retold with confidence; what the record states plainly is the **29,002 ft** announcement. The audit with modern instruments is a tribute either way: the 2020 China\u2013Nepal joint survey puts the mountain at **8,848.86 m = 29,031.7 ft**, so the 1856 figure misses by 9.05 m — about 29.7 feet, a relative error of **0.102%**, one part in a thousand, achieved through hundreds of kilometres of theodolite sightlines across the Indian plains. Two feet of story, one-thousandth of error — and both teach the same lesson this chapter closes on: digits are claims, and readers judge claims by their shape. (The honest modern dress, the interval law\u2019s own: report the reading **and** its ceiling.)',
         },
         {
+          kind: 'para',
+          text: 'The craft behind that announcement deserves one picture, because it is this lesson\u2019s argument drawn at survey scale. The screen-print below shows a survey party at work: the theodolite turned on its ridge, the sighting carried in through the eyepiece, the numbers walked down into the notebook. Each sightline was only ever a claim — the instrument\u2019s finest division fixed an interval, and hundreds of chained triangles carried those intervals across the plains until one snow peak stood in digits. The arithmetic never made a reading truer than its division; it only carried the claim honestly.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-9-4-trig-survey.webp',
+          alt: 'A retro screen-print with grain in a limited warm palette: a brass theodolite on a wooden tripod atop a dusty ridge, two nineteenth-century surveyors beside it — one sighting through the instrument, one recording in a notebook — open plains sweeping to a distant snow-capped Himalayan peak under a warm sunrise sky.',
+          caption:
+            'The sightline that carried a claim. A survey party turns the theodolite on its ridge and reads the angle; chained triangles carry the reading across the plains to one snow peak, and the mountain arrives as digits — the 1856 announcement of 29,002 feet. Every sightline is an interval fixed by the instrument\u2019s finest division, exactly the interval law of this lesson; the arithmetic carries the claims faithfully and never beyond. No measurement is a fact; every digit is a claim.',
+        },
+        {
           kind: 'formula',
           name: 'The interval law (what a reading claims)',
           latex: 'm - \\tfrac{u}{2} \\le t < m + \\tfrac{u}{2}',
@@ -3107,6 +3118,64 @@ export const chapter09: Chapter = {
                     'Hence 40, 90 and 300 — the third is the convention doing the only work arithmetic could not.',
                   ],
                   answer: '(i) 40; (ii) 90; (iii) 300 (the half case bumps up)',
+                  figures: [
+                    {
+                      caption:
+                        'Three verdicts on the tens line, drawn to scale. Row 1: 43 sits 3 from 40 and 7 from 50 — 40 wins. Row 2: 87 sits 7 from 80 and 3 from 90 — 90 wins. Row 3: 295 sits exactly 5 from both 290 and 300 — arithmetic ties, and the half-up convention breaks it upward: 300.',
+                      svg: `<svg viewBox="0 0 760 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three number lines rounding 43 to 40, 87 to 90 and 295 to 300 by nearest-ten distances, with the third row an exact tie broken upward by convention">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle">the digit rule is a distance contest — the winner is the nearer ten</text>
+  <g stroke="currentColor" stroke-width="1.6">
+    <line x1="90" y1="88" x2="370" y2="88"/>
+    <line x1="90" y1="188" x2="370" y2="188"/>
+    <line x1="90" y1="288" x2="370" y2="288"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.2">
+    <line x1="150" y1="80" x2="150" y2="96"/><line x1="290" y1="80" x2="290" y2="96"/>
+    <line x1="160" y1="180" x2="160" y2="196"/><line x1="300" y1="180" x2="300" y2="196"/>
+    <line x1="160" y1="280" x2="160" y2="296"/><line x1="300" y1="280" x2="300" y2="296"/>
+  </g>
+  <g font-size="12" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="112">40</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="290" y="112">50</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="212">80</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="212">90</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="312">290</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="312">300</text>
+  </g>
+  <g fill="currentColor">
+    <circle cx="192" cy="88" r="3.4"/><circle cx="258" cy="188" r="3.4"/><circle cx="230" cy="288" r="3.4"/>
+  </g>
+  <g font-size="12" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="192" y="66" text-anchor="middle">43</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="258" y="166" text-anchor="middle">87</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="266" text-anchor="middle">295</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1" fill="none">
+    <path d="M150 118 L150 126 L192 126 L192 118"/>
+    <path d="M192 126 L192 134 L290 134 L290 126"/>
+    <path d="M160 218 L160 226 L258 226 L258 218"/>
+    <path d="M258 226 L258 234 L300 234 L300 226"/>
+    <path d="M160 318 L160 326 L300 326 L300 318"/>
+  </g>
+  <g font-size="10.5" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="171" y="124">3 away</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="241" y="140">7 away</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="209" y="224">7 away</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="279" y="240">3 away</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="324">5 away · 5 away — a tie</text>
+  </g>
+  <g font-size="11.5" font-weight="bold" fill="#166534">
+    <rect x="440" y="74" width="200" height="28" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="540" y="93" text-anchor="middle">43 → 40 — nearer by 4</text>
+    <rect x="440" y="174" width="200" height="28" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="540" y="193" text-anchor="middle">87 → 90 — nearer by 4</text>
+    <rect x="440" y="274" width="220" height="28" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="550" y="293" text-anchor="middle">295 → 300 — tie, bumped up</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="348" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">rows 1–2: arithmetic decides · row 3: the distances tie at 5 and 5 — the convention does the only work left</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Round to the nearest hundred: (i) 328; (ii) 764.',
@@ -3263,6 +3332,62 @@ export const chapter09: Chapter = {
                     'Hence GPE 0.5 mm, interval $[6.75, 6.85)$ — and the extra zero is borrowed testimony: write the claim the ruler earned, 6.8 cm.',
                   ],
                   answer: 'GPE 0.5 mm; $6.75 \\le t < 6.85$ cm; "6.80" claims hundredths the mm ruler cannot support',
+                  figures: [
+                    {
+                      caption:
+                        'One pencil, two claims, drawn on the same millimetre scale. Reading 6.8 cm (unit 0.1 cm) claims the wide strip $[6.75, 6.85)$ — a promise the millimetre marks can testify to, GPE 0.05 cm. Writing "6.80" instead speaks in hundredths and claims $[6.795, 6.805)$ — a strip ten times narrower than any mark on the ruler: borrowed testimony, GPE 0.005 cm.',
+                      svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two claims about the same 6.8 cm pencil drawn on the same scale: 6.8 cm claims the strip 6.75 to 6.85 supported by millimetre marks, while 6.80 claims a tenfold narrower strip 6.795 to 6.805 that no mark supports">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle">one pencil, two claims — the extra zero borrows a testimony no mark supports</text>
+  <g stroke="currentColor" stroke-width="1.6">
+    <line x1="180" y1="88" x2="580" y2="88"/>
+    <line x1="180" y1="218" x2="580" y2="218"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.2">
+    <line x1="180" y1="80" x2="180" y2="96"/>
+    <line x1="380" y1="80" x2="380" y2="96"/>
+    <line x1="580" y1="80" x2="580" y2="96"/>
+    <line x1="180" y1="210" x2="180" y2="226"/>
+    <line x1="380" y1="210" x2="380" y2="226"/>
+    <line x1="580" y1="210" x2="580" y2="226"/>
+  </g>
+  <rect x="280" y="76" width="200" height="24" fill="#f59e0b" opacity="0.18"/>
+  <rect x="370" y="206" width="20" height="24" fill="#f59e0b" opacity="0.4"/>
+  <g stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.7">
+    <line x1="280" y1="76" x2="280" y2="100"/>
+    <line x1="480" y1="76" x2="480" y2="100"/>
+    <line x1="370" y1="206" x2="370" y2="230"/>
+    <line x1="390" y1="206" x2="390" y2="230"/>
+  </g>
+  <circle cx="280" cy="88" r="4" fill="currentColor"/>
+  <circle cx="480" cy="88" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <circle cx="370" cy="218" r="4" fill="currentColor"/>
+  <circle cx="390" cy="218" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <g font-size="12" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="114">6.7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="114">6.8</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="114">6.9</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="244">6.7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="244">6.8</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="244">6.9</text>
+  </g>
+  <g font-size="12.5" fill="currentColor" text-anchor="end">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="84">“6.8 cm”</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="100" font-size="10.5" opacity="0.8">unit 0.1 cm</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="214">“6.80 cm”</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="230" font-size="10.5" opacity="0.8">unit 0.01 cm</text>
+  </g>
+  <g font-size="11.5" font-weight="bold" text-anchor="middle">
+    <rect x="610" y="74" width="130" height="28" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="675" y="93" fill="#166534">GPE = 0.05 cm</text>
+    <rect x="610" y="204" width="130" height="28" rx="5" fill="#ffffff" stroke="#dc2626"/>
+    <text x="675" y="223" fill="#dc2626">GPE = 0.005 cm</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="156" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">the same pencil, read to a tenfold finer unit — the claimed strip narrows ÷10</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="282" font-size="12" fill="#dc2626" text-anchor="middle">the millimetre marks speak only in tenths — “6.80” testifies to hundredths no mark can witness</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="308" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.85">filled wall in (the half-up tie), open wall out — the interval law on both strips</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'The knocked scale of the lesson weighs a true 300 g check-weight five times: 350.0, 350.0, 350.0, 350.0, 350.0. Quantify its precision and its accuracy, name the failing axis, and name the cure.',
@@ -3273,6 +3398,50 @@ export const chapter09: Chapter = {
                     'Hence: precise (spread 0), inaccurate (50 g, 16.7% high); the cure is **calibration** — re-zeroing against a known standard, the keeper\u2019s trade since the cubit rods.',
                   ],
                   answer: 'precision: spread 0; accuracy: error 50 g (16.7% high); the accuracy axis fails — recalibrate',
+                  figures: [
+                    {
+                      caption:
+                        'Five readings of a true 300 g check-weight, drawn on the gram line: every reading lands on the same 350.0 dot — spread zero, precision perfect — while the whole column sits 50 g right of the truth, 16.7% high. Tight and displaced: the precision axis passes, the accuracy axis fails, and the cure is recalibration, not more digits.',
+                      svg: `<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A gram line from 290 to 365 with the true value 300 marked in teal and five identical readings stacked on 350, an error bracket of 50 grams joining them">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle">the knocked scale: tight but wrong — precision without accuracy</text>
+  <line x1="90" y1="140" x2="690" y2="140" stroke="currentColor" stroke-width="1.6"/>
+  <g stroke="currentColor" stroke-width="1.2">
+    <line x1="170" y1="132" x2="170" y2="148"/>
+    <line x1="370" y1="132" x2="370" y2="148"/>
+    <line x1="570" y1="132" x2="570" y2="148"/>
+  </g>
+  <g font-size="12" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="168">300</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="168">325</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="168">350</text>
+  </g>
+  <circle cx="170" cy="140" r="5" fill="#0f766e"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="118" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="bold">true value 300 g</text>
+  <g fill="#16a34a">
+    <circle cx="570" cy="82" r="3.5"/>
+    <circle cx="570" cy="96" r="3.5"/>
+    <circle cx="570" cy="110" r="3.5"/>
+    <circle cx="570" cy="124" r="3.5"/>
+    <circle cx="570" cy="138" r="3.5"/>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="64" font-size="12" fill="#166534" text-anchor="middle" font-weight="bold">five readings: 350.0 · 350.0 · 350.0 · 350.0 · 350.0</text>
+  <g stroke="currentColor" stroke-width="1">
+    <line x1="170" y1="190" x2="570" y2="190"/>
+    <line x1="170" y1="182" x2="170" y2="198"/>
+    <line x1="570" y1="182" x2="570" y2="198"/>
+    <polygon points="170,190 178,186 178,194" fill="currentColor" stroke="none"/>
+    <polygon points="570,190 562,186 562,194" fill="currentColor" stroke="none"/>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="212" font-size="12" fill="currentColor" text-anchor="middle">error = |350.0 − 300| = 50 g — 50/300 × 100 = 16.7% high</text>
+  <g font-size="11" font-weight="bold" text-anchor="middle">
+    <rect x="90" y="224" width="290" height="26" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="235" y="242" fill="#166534">precision: spread 0 — perfectly repeatable</text>
+    <rect x="400" y="224" width="290" height="26" rx="5" fill="#ffffff" stroke="#dc2626"/>
+    <text x="545" y="242" fill="#dc2626">accuracy: error 50 g — recalibrate</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -3334,6 +3503,73 @@ export const chapter09: Chapter = {
                     'Hence 47,000 directly, 48,000 chained — 1,000 apart; the round-once discipline is not pedantry, it is the difference between two claims a thousand wide.',
                   ],
                   answer: '(i) 47,000; (ii) 48,000 — 1,000 apart; round once, from the original',
+                  figures: [
+                    {
+                      caption:
+                        '47,499 lives one unit short of the halfway wall. Top: on the thousands line the wall stands at 47,500 — 47,499 is 499 from 47,000 and 501 from 48,000, so the direct verdict is 47,000. Bottom, zoomed ×75: the chain\u2019s first hop (nearest ten) lands EXACTLY on the wall, manufacturing the tie — and the half-up convention bumps the tie up to 48,000. One hop invented a thousand.',
+                      svg: `<svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A thousands line showing 47,499 one unit left of the 47,500 halfway wall with the direct verdict 47,000, plus a 75-times zoom showing the chained first hop landing exactly on the wall to manufacture the tie that bumps up to 48,000">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle">47,499 — one short of the wall: direct rounds down, the chain manufactures a tie</text>
+  <line x1="90" y1="90" x2="660" y2="90" stroke="currentColor" stroke-width="1.6"/>
+  <g stroke="currentColor" stroke-width="1.2">
+    <line x1="90" y1="82" x2="90" y2="98"/>
+    <line x1="260" y1="82" x2="260" y2="98"/>
+    <line x1="460" y1="82" x2="460" y2="98"/>
+    <line x1="660" y1="82" x2="660" y2="98"/>
+  </g>
+  <line x1="360" y1="74" x2="360" y2="106" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <g font-size="12" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="114">47,000</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="114">48,000</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="64" font-size="11.5" fill="#b45309">47,500 — the halfway wall</text>
+  </g>
+  <circle cx="359.8" cy="90" r="3.4" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="46" font-size="12" fill="currentColor" text-anchor="middle">47,499 (one unit short of the wall)</text>
+  <line x1="340" y1="70" x2="357" y2="86" stroke="currentColor" stroke-width="0.9" opacity="0.6"/>
+  <g stroke="#16a34a" stroke-width="1.4" fill="none">
+    <path d="M352 100 L270 128"/>
+    <polygon points="270,128 281,121 279,131" fill="#16a34a" stroke="none"/>
+  </g>
+  <g stroke="#f59e0b" stroke-width="1.4" fill="none">
+    <path d="M368 100 L452 128"/>
+    <polygon points="452,128 441,121 443,131" fill="#f59e0b" stroke="none"/>
+  </g>
+  <g font-size="11" font-weight="bold" text-anchor="middle">
+    <rect x="100" y="136" width="240" height="26" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="220" y="154" fill="#166534">direct: 47,000 (499 left, 501 right)</text>
+    <rect x="420" y="136" width="240" height="26" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="540" y="154" fill="#166534">chained: 48,000 — 1,000 apart</text>
+  </g>
+  <g stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.6">
+    <line x1="360" y1="98" x2="90" y2="196"/>
+    <line x1="360" y1="98" x2="690" y2="196"/>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="212" font-size="10.5" fill="currentColor" opacity="0.8">zoom ×75</text>
+  <line x1="90" y1="240" x2="690" y2="240" stroke="currentColor" stroke-width="1.6"/>
+  <g stroke="currentColor" stroke-width="1.2">
+    <line x1="90" y1="232" x2="90" y2="248"/>
+    <line x1="240" y1="232" x2="240" y2="248"/>
+    <line x1="540" y1="232" x2="540" y2="248"/>
+    <line x1="690" y1="232" x2="690" y2="248"/>
+  </g>
+  <line x1="390" y1="224" x2="390" y2="256" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <circle cx="375" cy="240" r="3.4" fill="currentColor"/>
+  <g font-size="11.5" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="375" y="274">47,499</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="296" font-size="11" fill="#b45309">47,500 — the wall</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="274" font-size="10.5" opacity="0.8">47,480</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="274" font-size="10.5" opacity="0.8">47,490</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="274" font-size="10.5" opacity="0.8">47,510</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="274" font-size="10.5" opacity="0.8">47,520</text>
+  </g>
+  <g stroke="#f59e0b" stroke-width="1.6" fill="none">
+    <path d="M379 216 L387 216"/>
+    <polygon points="390,216 381,212 381,220" fill="#f59e0b" stroke="none"/>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="220" font-size="11.5" fill="currentColor" text-anchor="middle">the chain\u2019s first hop (nearest ten) lands ON the wall</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="326" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">an exact tie — and the half-up convention bumps every tie UP: the chain lands on 48,000</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -3349,6 +3585,43 @@ export const chapter09: Chapter = {
                     'Hence $m - \\tfrac{u}{2} \\le t < m + \\tfrac{u}{2}$ — verified numerically across 2,000 probe values in the chapter\u2019s verify script; the asymmetry is the half-up convention wearing symbols.',
                   ],
                   answer: '$m - u/2 \\le t < m + u/2$; the left tie rounds to $m$ (in), the right tie rounds to $m + u$ (out)',
+                  figures: [
+                    {
+                      caption:
+                        'The interval law as a picture, for a general reading $m$ to the nearest unit $u$. The contestants $m - u$ and $m + u$ stand one unit out on either side; the territory where $m$ wins is the strip between the halfway walls, $m - u/2$ to $m + u/2$. At the left wall the tie\u2019s larger candidate is $m$ itself — wall in. At the right wall the tie goes to the larger $m + u$ — wall out.',
+                      svg: `<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A general number line with marks at m minus u, m minus u over 2, m, m plus u over 2 and m plus u, the winning strip between the halfway walls shaded, the left wall filled and included, the right wall open and excluded">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle">what a reading to the nearest unit u really claims</text>
+  <rect x="245" y="94" width="270" height="32" fill="#f59e0b" opacity="0.15"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="84" font-size="11.5" fill="currentColor" text-anchor="middle">the winning strip — every t in it reads m</text>
+  <line x1="90" y1="110" x2="690" y2="110" stroke="currentColor" stroke-width="1.6"/>
+  <g stroke="currentColor" stroke-width="1.2">
+    <line x1="110" y1="102" x2="110" y2="118"/>
+    <line x1="380" y1="102" x2="380" y2="118"/>
+    <line x1="650" y1="102" x2="650" y2="118"/>
+  </g>
+  <line x1="245" y1="98" x2="245" y2="122" stroke="currentColor" stroke-width="1.6"/>
+  <line x1="515" y1="98" x2="515" y2="122" stroke="currentColor" stroke-width="1.6"/>
+  <circle cx="245" cy="110" r="4" fill="currentColor"/>
+  <circle cx="515" cy="110" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <g font-size="12" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="140" opacity="0.75">m − u</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="245" y="140">m − u/2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="140" font-weight="bold">m</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="515" y="140">m + u/2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="140" opacity="0.75">m + u</text>
+  </g>
+  <g font-size="11" font-weight="bold" text-anchor="middle">
+    <rect x="110" y="156" width="250" height="40" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="235" y="172" fill="#166534">tie at m − u/2: the larger candidate is m</text>
+    <text x="235" y="188" fill="#166534">— the wall is IN</text>
+    <rect x="400" y="156" width="250" height="40" rx="5" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="525" y="172" fill="#166534">tie at m + u/2: the larger candidate is m + u</text>
+    <text x="525" y="188" fill="#166534">— the wall is OUT</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="228" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">left wall in, right wall out — the half-up convention wearing symbols</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'The 1856 announcement said 29,002 ft. Using $1\\text{ ft} = 0.3048\\text{ m}$ (an exact identity since 1959), convert it to metres, audit it against the modern 8,848.86 m, and comment on the two feet of lore.',

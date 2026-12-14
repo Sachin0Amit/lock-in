@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
   "stats": {
-    "lessonsWithFigures": 859,
-    "figureTotal": 2888,
+    "lessonsWithFigures": 867,
+    "figureTotal": 2920,
     "done": 79,
-    "pending": 780
+    "pending": 788
   },
   "items": [
     {
@@ -376,8 +376,8 @@
       "chapter": 9,
       "figures": 3,
       "status": "done",
-      "lastAudited": "2026-11-13",
-      "note": "job 527779 fire 2 (v2): 2 body figs PASS + NEW sig-fig-rounding body fig (digit-strip, layer-1 clean); pass B added 3 solution figs (nested interval strips, walls number-line, double-round routes — 2 label collisions FIXED in audit); verify-unit-9 extended 534→542 (AP1-AP8 pins green BEFORE prose); 9.4 sig-fig-rounding subsection authored (2 paras + fig + Illustration)."
+      "lastAudited": "2026-12-14",
+      "note": "figures lane run 40: 6 existing figs re-audited (expanded-DOM 0 over all 11 SVGs — twenty-ninth consecutive clean Pass A; VLM light+dark PASS on all) + 1 retro-screen-print hero raster (style slot 5; attempt 1 REJECTED for a burned '1856' date, attempt 2 5-point PASS; webp q88 158 KB; naturalWidth probe lazy-load environmental, scrolled probe nw=895) + referencing para + kind:'image' embed after the Everest callout; +5 solution SVGs (L1Q1 three-verdict tens walk, L3Q1 borrowed-testimony panel, L3Q2 five-readings-vs-truth, L4Q2 one-short-of-the-wall zoom, L5Q1 general winning strip) — 2 real DOM catches fixed at source (tie-brace label vs footer; wall label vs leader), all values code-verified; quiz keys [1,1,2,1,0] re-verified live 5/5"
     },
     {
       "lessonId": "fm-collecting-and-tallying-data",
@@ -4230,6 +4230,34 @@
       "status": "pending"
     },
     {
+      "lessonId": "pol-liberalism-conservatism",
+      "bookId": "political-science",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pol-socialism-and-its-variants",
+      "bookId": "political-science",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pol-feminism-ecologism-newer-currents",
+      "bookId": "political-science",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pol-political-economy-globalisation",
+      "bookId": "political-science",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
       "lessonId": "eng-cefr-six-rungs",
       "bookId": "english",
       "chapter": 1,
@@ -5983,6 +6011,34 @@
       "lessonId": "pchem-phase-rule",
       "bookId": "physical-chemistry",
       "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pchem-constant-arithmetic",
+      "bookId": "physical-chemistry",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pchem-quotient-teller",
+      "bookId": "physical-chemistry",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pchem-le-chatelier-priced",
+      "bookId": "physical-chemistry",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pchem-vant-hoff-named",
+      "bookId": "physical-chemistry",
+      "chapter": 3,
       "figures": 4,
       "status": "pending"
     },
