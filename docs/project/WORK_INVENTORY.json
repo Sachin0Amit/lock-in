@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-15 04:33:22 (Asia/Kolkata)",
+  "generated": "2026-12-15 04:45:07 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -88292,7 +88292,7 @@
         "description": "The medical anatomical discipline: the language and planes first (the anatomical position, the directional terms, the planes and the imaging cross-sections); the regional register — the upper limb from the shoulder’s brachial plexus to the hand’s thenar eminence; the thorax with its walls, the pleural cavities, the mediastinum and the heart’s surface anatomy; the abdomen’s nine-region map with the peritoneal reflections and the retroperitoneal organs; the pelvis and lower limb with the pelvic diaphragm and the femoral triangle; the head and neck with the triangles, the cranial nerves’ exits and the cervical fascia; the neuroanatomy core (the spinal cord’s tracts, the brainstem’s levels, the basal ganglia, the ventricles and the cortical lobes with the internal capsule’s honesty); the embryological view cross-referenced for the congenital register; the sectional-and-imaging correlate (the CT and MRI planes read with the landmarks); and the living-and-clinical craft — the surface projections, the percussion-and-auscultation landmarks and the common nerve-injury registers priced for the ward.",
         "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -89116,16 +89116,249 @@
             "slug": "abdomen-pelvis",
             "title": "The Abdomen and the Pelvis",
             "summary": "The trunk’s register: the anterior abdominal wall’s layers-and-rectus sheath (the surgical plane honesty); the inguinal canal with the hernia’s anatomy (the indirect-and-direct distinction priced as the craft it is); the peritoneum’s reflections (the greater-and-lesser sacs, the mesenteries and the subphrenic spaces); the GI viscera by region (the stomach’s parts-and-nerve supply, the duodenum’s C-loop, the liver’s segments-and-Couinaud honesty, the biliary tree’s Calot triangle, the pancreas, the spleen’s ribs-shielded honesty); the retroperitoneal register (the kidneys-and-ureters, the aorta’s IVC divisions); the pelvis (the pelvic diaphragm, the bladder’s prostate relations, the female-and-male pelvic organs with the perineal pouches); and the lower limb’s clinical core (the femoral triangle, the great saphenous vein, the sciatic nerve’s honesty).",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Wall and the Hernia Craft",
-              "The Peritoneal Reflections Named",
-              "The Retroperitoneal Register Held",
-              "The Femoral Triangle and the Lower-Limb Core"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "anat-the-wall-and-the-hernia-craft",
+                "number": "4.1",
+                "title": "The Wall and the Hernia Craft",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6156,
+                "readMins": 31,
+                "concepts": [
+                  "anterior abdominal wall",
+                  "rectus sheath",
+                  "inguinal canal",
+                  "Hesselbach triangle",
+                  "indirect and direct hernia",
+                  "femoral hernia"
+                ],
+                "objectives": [
+                  "Stack the anterior abdominal wall from skin to peritoneum in its 6 named layers, with the superficial fascia split into Camper and Scarpa.",
+                  "Weave the rectus sheath from its 3 aponeuroses and place the arcuate line where the posterior wall fails.",
+                  "Walk the inguinal canal: 4 cm from deep ring to superficial ring, 4 named walls, and the cord carrying its 3 3 2 1 census.",
+                  "Referee a hernia against the inferior epigastric vessels: indirect lateral through the ring, direct medial through Hesselbach, femoral below the ligament.",
+                  "Price the emergencies: the femoral ring that strangles and the processus vaginalis that never closed."
+                ],
+                "prerequisites": [
+                  "anat-the-surface-anatomy-with-the-auscultation-points"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 15,
+                  "figure": 7,
+                  "callout": 5,
+                  "list": 1,
+                  "derivation": 2,
+                  "formula": 1,
+                  "table": 2,
+                  "example": 1,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "anat-the-peritoneal-reflections-named",
+                "number": "4.2",
+                "title": "The Peritoneal Reflections Named",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6009,
+                "readMins": 30,
+                "concepts": [
+                  "peritoneum",
+                  "lesser sac",
+                  "epiploic foramen",
+                  "portal triad",
+                  "mesentery",
+                  "Morison pouch"
+                ],
+                "objectives": [
+                  "Map the peritoneal cavity into its 2 sacs and pass the epiploic foramen by its 4 named boundaries.",
+                  "Name the portal triad at the free edge of the lesser omentum and price the Pringle manoeuvre against it.",
+                  "Compare the greater omentum’s 4 layer apron with the mesenteries’ 15 cm root carrying 6 m of gut.",
+                  "Read the 2 paracolic gutters and the 4 subphrenic spaces, with Morison’s pouch as the supine drain.",
+                  "Place the viscera by region: stomach, duodenum, liver, biliary tree, pancreas, spleen and appendix — each with its pinned census."
+                ],
+                "prerequisites": [
+                  "anat-the-wall-and-the-hernia-craft"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "figure": 5,
+                  "derivation": 1,
+                  "callout": 4,
+                  "table": 2,
+                  "formula": 1,
+                  "example": 1,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "anat-the-retroperitoneal-register-held",
+                "number": "4.3",
+                "title": "The Retroperitoneal Register Held",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6014,
+                "readMins": 30,
+                "concepts": [
+                  "retroperitoneum",
+                  "SAD PUCKER",
+                  "kidney and ureter",
+                  "aorta and IVC",
+                  "pelvic diaphragm",
+                  "perineal pouches"
+                ],
+                "objectives": [
+                  "Recite the retroperitoneal register of 9 items (SAD PUCKER) and explain why a room without a sling changes surgical access.",
+                  "Measure the kidneys (11 cm, hilum at L1, the right side 1 to 2 cm lower) and walk the ureter’s 25 cm ladder of 3 constrictions.",
+                  "Track the great vessels on the vertebral ladder: aorta in at T12 and out at L4, IVC formed at L5 and piercing at T8, with coeliac T12, SMA L1, IMA L3.",
+                  "Hold the pelvic floor: levator ani’s 3 parts plus coccygeus, the puborectalis sling, the bladder’s trigone of 3 and the prostate’s median lobe.",
+                  "Split the perineum into its 2 pouches, place the pudendal nerve in Alcock’s canal, and read the rectum from S3 with Houston’s 3 valves."
+                ],
+                "prerequisites": [
+                  "anat-the-peritoneal-reflections-named"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 17,
+                  "figure": 4,
+                  "derivation": 2,
+                  "callout": 4,
+                  "example": 1,
+                  "table": 1,
+                  "terms": 1,
+                  "formula": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "anat-the-femoral-triangle-and-the-lower-limb-core",
+                "number": "4.4",
+                "title": "The Femoral Triangle and the Lower-Limb Core",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6014,
+                "readMins": 30,
+                "concepts": [
+                  "femoral triangle",
+                  "femoral sheath",
+                  "femoral canal",
+                  "great saphenous vein",
+                  "sciatic nerve",
+                  "popliteal fossa"
+                ],
+                "objectives": [
+                  "Bound the femoral triangle (inguinal ligament, sartorius, adductor longus) and read its contents as NAVEL lateral to medial.",
+                  "Explain why the femoral nerve lies outside the sheath and how the canal’s 1.25 cm ring prices the femoral hernia.",
+                  "Follow the artery from the mid-inguinal-point pulse through Hunter’s canal and its 4 riders to the adductor hiatus.",
+                  "Trace the great saphenous vein from the medial arch, anterior to the malleolus, to the fossa ovalis with its 5 tributaries.",
+                  "Place the sciatic nerve below piriformis and split the popliteal fossa’s diamond with the artery deepest."
+                ],
+                "prerequisites": [
+                  "anat-the-retroperitoneal-register-held"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "figure": 5,
+                  "callout": 4,
+                  "derivation": 1,
+                  "table": 2,
+                  "example": 1,
+                  "terms": 1,
+                  "formula": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 24193
           },
           {
             "number": 5,
@@ -94790,14 +95023,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 669,
-      "totalLines": 715458,
+      "srcFilesTracked": 671,
+      "totalLines": 723814,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 670563,
+        "src/data/library (content model + books)": 678919,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -178007,34 +178240,117 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "72098aab08ef5cd9e5555d32d2f2c222e7caf58c",
+      "short": "72098aab",
+      "date": "2026-12-14 23:03",
+      "message": "cs: RUN 65 assembly banked — algorithms ch.1 'The Algorithm Idea' assembled from the six banked seats (ch-01.ts 4,929 lines, 6 lessons, chapter1 export), book.ts wired STATUS IN PROGRESS 1/10; fast gates green (esbuild, tsc 0 repo-wide, lint 0, scan_cs65 ALL CLEAN 18 files with the remount-path fix, pack v5 877 written +6, routes 200 x6); the close chain (verifier + figure pass + e2e + exam-coverage) rides the next cs fire per the 35-minute law",
+      "filesChanged": 8,
+      "insertions": 5447,
+      "deletions": 59,
+      "files": [
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 7,
+          "del": 2
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 486,
+          "del": 36
+        },
+        {
+          "path": "scripts/scan_cs65.py",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/book.ts",
+          "add": 8,
+          "del": 18
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/ch-01.ts",
+          "add": 4929,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "2f2019aa520cd99a83492bf8c51a0a803a8c7f0a",
+      "short": "2f2019aa",
+      "date": "2026-12-14 23:04",
+      "message": "cs: RUN 65 post-assembly pre-checks banked — book route 200, verify-cs-exam-coverage 770/770 GREEN with the six alg lessons live (the close chain's exam-coverage step pre-satisfied)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "01820d5cb5bb5b86c65ccfa0f3e9161f4b33a5a1",
+      "short": "01820d5c",
+      "date": "2026-12-14 23:13",
+      "message": "exam-gap RUN 22: anatomy ch.4 'The Abdomen and the Pelvis' CLOSED COMPLETE 4 of 4 — 24,193 words (4.1 the wall and the hernia craft 6,156w 76/76 [1,4,0,1,2]; 4.2 the peritoneal reflections named 6,009w 85/85 [2,1,4,2,0]; 4.3 the retroperitoneal register held 6,014w 82/82 [0,2,1,2,4]; 4.4 the femoral triangle and the lower-limb core 6,014w 77/77 [3,0,1,0,4]) — slot 8 DBMS skip -> fallback slot 3; pin 101/101 pre-prose; the 6-empty-death gateway wall ridden by ORCHESTRATOR-WRITES (runs 5/6/7/14 precedent); assemble_anat4 + book.ts swap (17 lessons / 4 chapters); verify-anat-ch04 79/79 (17-key whole-book distinctness); RIDERS CLEARED: the thermo ch.3 SVG-audit re-ride 10/0 (10 at-source fixes) + the e2e-thermo3 battery 96/0 (quiz 5/5 live, KaTeX floor calibrated); gates: lint 0, scoped tsc 0, pack 875 (+4) check PASS, routes 200 x4, SVG audit 27/0 (12 fixes at source), coverage 857/857, toc 4023/4023; the anatomy E2E battery 156/36 (calibration) rides next fire FIRST; mcat/fmge/usmle rows extended with the ch.4 mapping; pointer -> slot 4 skip -> slot 5 hindi ch.3; no token",
+      "filesChanged": 1,
+      "insertions": 3438,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "src/data/library/books/medical-sciences/anatomy/ch-04.ts",
+          "add": 3438,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 191,
+    "chaptersWritten": 192,
     "chaptersInProgress": 0,
-    "lessonsWritten": 877,
-    "wordsAuthored": 6757714,
-    "termsDefined": 8376,
-    "quizItems": 4385,
-    "exerciseQuestions": 9730,
+    "lessonsWritten": 881,
+    "wordsAuthored": 6781907,
+    "termsDefined": 8400,
+    "quizItems": 4405,
+    "exerciseQuestions": 9790,
     "blockTotals": {
-      "para": 20718,
-      "callout": 5781,
-      "heading": 5848,
-      "list": 873,
-      "terms": 1231,
+      "para": 20786,
+      "callout": 5798,
+      "heading": 5872,
+      "list": 874,
+      "terms": 1235,
       "image": 96,
       "equation": 1111,
-      "figure": 2959,
-      "derivation": 1448,
-      "table": 1955,
-      "example": 3348,
-      "quiz": 877,
-      "exercises": 881,
-      "formula": 2656,
+      "figure": 2980,
+      "derivation": 1454,
+      "table": 1962,
+      "example": 3352,
+      "quiz": 881,
+      "exercises": 885,
+      "formula": 2660,
       "algorithm": 559,
       "glossary": 2,
       "definition": 2

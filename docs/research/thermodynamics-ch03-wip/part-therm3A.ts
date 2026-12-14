@@ -270,9 +270,9 @@ const therm3AFig2 = (o: { aria: string }): string => {
   p.push(therm3ALine(xOf(lg(therm3A_VF.t200)), y200, xg200, y200, c3A.ink, 2.6))
   p.push(`<path d="M ${r3A(xg200)} ${r3A(y200)} C 520 260, 570 290, ${r3A(xOf(lg(2.172)))} ${r3A(yOf(lg(100.5)))}" fill="none" stroke="${c3A.ink}" stroke-width="2"/>`)
   p.push(therm3ADot(xOf(lg(2.172)), yOf(lg(100.5)), c3A.orange, 4.5))
-  p.push(therm3ATxt(330, y200 - 14, '200 °C isotherm — flat at 1554.9 kPa', 10.5, c3A.ink, 'middle', '700'))
+  p.push(therm3ATxt(310, y200 - 14, '200 °C isotherm — flat at 1554.9 kPa', 10.5, c3A.ink, 'middle', '700'))
   /* a supercritical isotherm: no flat anywhere */
-  p.push(`<path d="M ${r3A(xOf(lg(0.002)))} ${r3A(yOf(lg(30000)))} C 500 200, 545 265, ${r3A(xOf(lg(2)))} ${r3A(yOf(lg(100)))}" fill="none" stroke="${c3A.teal}" stroke-width="2" stroke-dasharray="6 4"/>`)
+  p.push(`<path d="M ${r3A(xOf(lg(0.002)))} ${r3A(yOf(lg(30000)))} C 525 185, 548 265, ${r3A(xOf(lg(2)))} ${r3A(yOf(lg(100)))}" fill="none" stroke="${c3A.teal}" stroke-width="2" stroke-dasharray="6 4"/>`)
   p.push(therm3ATxt(560, 150, 'above the critical isotherm: no flat anywhere', 10.5, c3A.teal, 'start', '700'))
   /* the critical point */
   p.push(therm3ADot(xOf(lg(therm3A_VG.vcr)), yOf(lg(22064)), c3A.ink, 6))
@@ -283,7 +283,7 @@ const therm3AFig2 = (o: { aria: string }): string => {
   p.push(therm3ATxt(350, 444, 'BELT', 11, c3A.tealInk, 'middle', '700'))
   p.push(therm3ATxt(700, 200, 'SUPERHEATED', 11, c3A.tealInk, 'middle', '700'))
   p.push(therm3ATxt(700, 214, 'VAPOUR', 11, c3A.tealInk, 'middle', '700'))
-  p.push(therm3ATxt(440, 512, 'each flat IS a boiling isotherm — the temperature sets the height of the flat', 11.5, c3A.ink, 'middle', '700'))
+  p.push(therm3ATxt(440, 504, 'each flat IS a boiling isotherm — the temperature sets the height of the flat', 11.5, c3A.ink, 'middle', '700'))
   return therm3ASvg(W, H, o.aria, p)
 }
 

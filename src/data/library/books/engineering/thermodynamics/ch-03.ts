@@ -314,9 +314,9 @@ const therm3AFig2 = (o: { aria: string }): string => {
   p.push(therm3ALine(xOf(lg(therm3A_VF.t200)), y200, xg200, y200, c3A.ink, 2.6))
   p.push(`<path d="M ${r3A(xg200)} ${r3A(y200)} C 520 260, 570 290, ${r3A(xOf(lg(2.172)))} ${r3A(yOf(lg(100.5)))}" fill="none" stroke="${c3A.ink}" stroke-width="2"/>`)
   p.push(therm3ADot(xOf(lg(2.172)), yOf(lg(100.5)), c3A.orange, 4.5))
-  p.push(therm3ATxt(330, y200 - 14, '200 °C isotherm — flat at 1554.9 kPa', 10.5, c3A.ink, 'middle', '700'))
+  p.push(therm3ATxt(310, y200 - 14, '200 °C isotherm — flat at 1554.9 kPa', 10.5, c3A.ink, 'middle', '700'))
   /* a supercritical isotherm: no flat anywhere */
-  p.push(`<path d="M ${r3A(xOf(lg(0.002)))} ${r3A(yOf(lg(30000)))} C 500 200, 545 265, ${r3A(xOf(lg(2)))} ${r3A(yOf(lg(100)))}" fill="none" stroke="${c3A.teal}" stroke-width="2" stroke-dasharray="6 4"/>`)
+  p.push(`<path d="M ${r3A(xOf(lg(0.002)))} ${r3A(yOf(lg(30000)))} C 525 185, 548 265, ${r3A(xOf(lg(2)))} ${r3A(yOf(lg(100)))}" fill="none" stroke="${c3A.teal}" stroke-width="2" stroke-dasharray="6 4"/>`)
   p.push(therm3ATxt(560, 150, 'above the critical isotherm: no flat anywhere', 10.5, c3A.teal, 'start', '700'))
   /* the critical point */
   p.push(therm3ADot(xOf(lg(therm3A_VG.vcr)), yOf(lg(22064)), c3A.ink, 6))
@@ -327,7 +327,7 @@ const therm3AFig2 = (o: { aria: string }): string => {
   p.push(therm3ATxt(350, 444, 'BELT', 11, c3A.tealInk, 'middle', '700'))
   p.push(therm3ATxt(700, 200, 'SUPERHEATED', 11, c3A.tealInk, 'middle', '700'))
   p.push(therm3ATxt(700, 214, 'VAPOUR', 11, c3A.tealInk, 'middle', '700'))
-  p.push(therm3ATxt(440, 512, 'each flat IS a boiling isotherm — the temperature sets the height of the flat', 11.5, c3A.ink, 'middle', '700'))
+  p.push(therm3ATxt(440, 504, 'each flat IS a boiling isotherm — the temperature sets the height of the flat', 11.5, c3A.ink, 'middle', '700'))
   return therm3ASvg(W, H, o.aria, p)
 }
 
@@ -688,10 +688,10 @@ const therm3BFig1 = (): string => {
   // endpoints
   p.push(therm3BDot(60, 140, c3B.green, 5))
   p.push(therm3BTxt(60, 166, 'saturated liquid', 11.5, c3B.green, 'middle', '700'))
-  p.push(therm3BTxt(60, 184, 'x = 0  (vf = 0.001061 m³/kg)', 11, c3B.mid))
+  p.push(therm3BTxt(14, 184, 'x = 0  (vf = 0.001061 m³/kg)', 11, c3B.mid, 'start'))
   p.push(therm3BDot(540, 140, c3B.red, 5))
   p.push(therm3BTxt(540, 166, 'saturated vapour', 11.5, c3B.red, 'middle', '700'))
-  p.push(therm3BTxt(540, 184, 'x = 1  (vg = 0.8857 m³/kg)', 11, c3B.mid))
+  p.push(therm3BTxt(586, 184, 'x = 1  (vg = 0.8857 m³/kg)', 11, c3B.mid, 'end'))
   // the state dot at x = 0.25 (position: 60 + 0.25*480 = 180)
   p.push(therm3BDot(180, 140, c3B.orange, 6))
   p.push(therm3BRrect(120, 92, 122, 30, 6, c3B.panel, c3B.orange, 2.2))
@@ -725,7 +725,7 @@ const therm3BFig2 = (): string => {
   // the handshake between the two saturation tables
   p.push(therm3BLine(102, 160, 290, 186, c3B.teal, 2))
   p.push(therm3BLine(290, 160, 102, 186, c3B.teal, 2))
-  p.push(therm3BTxt(196, 206, 'one dome crossing, two doors:  Tsat at 100 kPa = 99.63 °C  ↔  Psat at 100 °C = 101.42 kPa', 11.5, c3B.teal))
+  p.push(therm3BTxt(384, 206, 'one dome crossing, two doors:  Tsat at 100 kPa = 99.63 °C  ↔  Psat at 100 °C = 101.42 kPa', 11.5, c3B.teal))
   // the region ladder
   p.push(therm3BLine(102, 228, 666, 228, c3B.sep, 1.6))
   p.push(therm3BTxt(384, 250, 'read left to right:  compressed liquid  →  saturated mixture (x lives here)  →  superheated vapour', 11.5, c3B.mid))
@@ -815,12 +815,12 @@ const therm3BFig5 = (): string => {
   // vf ladder points: 1.0121, 1.0291, 1.043, 1.0905 (all e-3)
   const vfPts: Array<[number, number]> = [[50, 1.0121e-3], [100, 1.043e-3], [150, 1.0905e-3]]
   for (const [t, v] of vfPts) p.push(therm3BDot(xOf(t), yOf(v), c3B.green, 4.5))
-  p.push(therm3BTxt(xOf(60), yOf(1.0121e-3) + 14, 'vf ladder: 0.001012 → 0.001043 → 0.001091 (a near-flat line)', 10.5, c3B.green, 'start'))
+  p.push(therm3BTxt(92, 263, 'vf ladder: 0.001012 → 0.001043 → 0.001091 (a near-flat line)', 10.5, c3B.green, 'start'))
   // critical point marker
   p.push(therm3BRrect(xOf(200) - 70, 44, 176, 44, 8, c3B.panel, c3B.orange, 2.2))
   p.push(therm3BTxt(xOf(200) + 18, 60, 'the critical point', 11.5, c3B.orange, 'middle', '700'))
   p.push(therm3BTxt(xOf(200) + 18, 78, '373.95 °C, 22.064 MPa, vc = 0.003155', 10.5, c3B.orange))
-  p.push(therm3BTxt(384, 272, 'the gap 11900× → 360× → 1: quality has less and less to lever as the dome shuts', 11.5, c3B.tealInk))
+  p.push(therm3BTxt(384, 277, 'the gap 11900× → 360× → 1: quality has less and less to lever as the dome shuts', 11.5, c3B.tealInk))
   return therm3BSvg(768, 288, 'The converging ladders: saturated-liquid volume nearly flat, saturated-vapour volume collapsing, both meeting at the critical point', p)
 }
 

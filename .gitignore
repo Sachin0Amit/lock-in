@@ -1973,3 +1973,16 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/assemble_thermo3.py
 !/scripts/verify-thermo-ch03.ts
 !/docs/research/thermodynamics-ch03-wip/
+
+# exception: the exam-gap lane RUN 22 anatomy-ch04 register (the per-run pattern)
+!/scripts/assemble_anat4.py
+!/scripts/verify-anat-ch04.ts
+!/scripts/gen_engine_43.py
+!/scripts/gen_engine_44.py
+!/scripts/e2e-anat4.sh
+!/scripts/e2e-anat4.page.js
+!/scripts/e2e-thermo3.sh
+!/scripts/e2e-therm-31.page.js
+!/scripts/e2e-therm-32.page.js
+!/docs/research/anatomy-ch04-wip/
+!/tsconfig.anat-ch04.json

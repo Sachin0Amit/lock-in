@@ -3,11 +3,11 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Anatomy — the first book of the Medical Sciences shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane run 17, 2026-12-13) — ch.1 'The
+ * STATUS: IN-PROGRESS (exam-gap lane run 22, 2026-12-15) — ch.1 'The
  * Language and the Planes' + ch.2 'The Upper Limb' + ch.3 'The Thorax'
- * COMPLETE (13 written lessons in 3 written chapters); chapters 4-8
- * planned. Lesson ids use the `anat-` prefix (verified unused across
- * all existing lesson ids).
+ * + ch.4 'The Abdomen and the Pelvis' COMPLETE (17 written lessons in
+ * 4 written chapters); chapters 5-8 planned. Lesson ids use the `anat-`
+ * prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Anatomy owns the human regional-and-clinical register. The general-and-comparative architecture belongs to the biology shelf’s animal-anatomy (the sibling views — the general there, the human clinic here); the embryology’s full arc to developmental-biology with the congenital-abnormality register priced here for the clinic; the physiology belongs to medical-physiology; the histology to histology; the NEET-and-FMGE lines are priced here.
  *
@@ -19,26 +19,13 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
 
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
   chapter3,
-  {
-    number: 4,
-    slug: 'abdomen-pelvis',
-    title: 'The Abdomen and the Pelvis',
-    summary:
-      'The trunk\u2019s register: the anterior abdominal wall\u2019s layers-and-rectus sheath (the surgical plane honesty); the inguinal canal with the hernia\u2019s anatomy (the indirect-and-direct distinction priced as the craft it is); the peritoneum\u2019s reflections (the greater-and-lesser sacs, the mesenteries and the subphrenic spaces); the GI viscera by region (the stomach\u2019s parts-and-nerve supply, the duodenum\u2019s C-loop, the liver\u2019s segments-and-Couinaud honesty, the biliary tree\u2019s Calot triangle, the pancreas, the spleen\u2019s ribs-shielded honesty); the retroperitoneal register (the kidneys-and-ureters, the aorta\u2019s IVC divisions); the pelvis (the pelvic diaphragm, the bladder\u2019s prostate relations, the female-and-male pelvic organs with the perineal pouches); and the lower limb\u2019s clinical core (the femoral triangle, the great saphenous vein, the sciatic nerve\u2019s honesty).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Wall and the Hernia Craft',
-      'The Peritoneal Reflections Named',
-      'The Retroperitoneal Register Held',
-      'The Femoral Triangle and the Lower-Limb Core',
-    ],
-  },
+  chapter4,
   {
     number: 5,
     slug: 'head-neck',

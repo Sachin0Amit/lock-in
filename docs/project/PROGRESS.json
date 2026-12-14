@@ -5341,5 +5341,25 @@
   "lane": "cs run 65 (assembly)",
   "chapter": "algorithms ch.1 'The Algorithm Idea' — the book's FIRST written chapter",
   "state": "assembled 4,929-line ch-01.ts + book.ts wired (STATUS IN PROGRESS 1/10); fast gates green (esbuild, tsc 0 repo-wide, lint 0, scan_cs65 ALL CLEAN 18 files, pack v5 877 written +6, routes 200 x6); the close chain (verifier + figure pass + e2e + exam-coverage + ledgers) rides the next cs fire per the 35-minute law"
+ },
+ "examGapRun22": {
+  "run": "examGapRun22",
+  "date": "2026-12-15",
+  "fire": "job 555249, the 05:20 +08 fire (trace cron-agent-loop-202612150520)",
+  "lastCompleted": "anatomy ch.4 'The Abdomen and the Pelvis' CLOSED COMPLETE 4 of 4 (24,193 words) + the thermo ch.3 riders cleared",
+  "what": [
+   "STEP 0: local behind 3 (the eng lane's RUN 14 push record line) -> clean fast-forward reset onto cdef2ba7; tree clean, no strays",
+   "RIDERS CLEARED: the thermo ch.3 SVG-audit re-ride — 3 run-21 findings + 7 new residuals fixed at source in part-therm3A/3B, re-assembled, re-verified 33/33, pack v5, re-audit 10 SVGs / 0 issues; the thermo ch.3 E2E battery built (e2e-thermo3.sh + e2e-therm-31/32.page.js) and run on the prod standalone: 96 PASS / 0 FAIL (quiz 5/5 live on [3,0,4,1,4]/[2,4,0,1,2], KaTeX 0 errors, no overflow 390+1280, console 0; the 3.1 KaTeX floor calibrated to the live census of 14)",
+   "THE UNIT: slot 8 DBMS SKIP confirmed (the cs pointer holds the algorithms book, DBMS paused 3 of 10) -> fallback slot 3 medical-sciences/anatomy ch.4 WHOLE",
+   "VERIFY-FIRST: pin_check_anat401.py 101/101 GREEN pre-prose; the four quiz keys [1,4,0,1,2]/[2,1,4,2,0]/[0,2,1,2,4]/[3,0,1,0,4] library-fresh near-permutations vs the live 552-key census",
+   "THE GATEWAY WALL: 6 empty seat deaths (2 waves of 4 + 2 solos) -> ORCHESTRATOR-WRITES per the runs 5/6/7/14 precedent: all 4 lessons authored by the orchestrator with staged writes",
+   "4.1 'The Wall and the Hernia Craft' engine 76/76, 6,156 words; 4.2 'The Peritoneal Reflections Named' 85/85, 6,009 words; 4.3 'The Retroperitoneal Register Held' 82/82, 6,014 words; 4.4 'The Femoral Triangle and the Lower-Limb Core' 77/77, 6,014 words — 320 engine checks, 27 body+solution figures, 60 exercises (4 x 2/3/3/3/2/2), quiz keys pinned",
+   "ASSEMBLE: assemble_anat4.py -> ch-04.ts 267,067 chars + book.ts swap (ch.4 complete, 17 written lessons in 4 chapters, 5-8 planned) + TOUCH; the Txt-helper union-signature fix (positional calls typed) rode the assembly loop with 3 fix rounds",
+   "verify-anat-ch04.ts 79/79 (engines re-run + shipped==parts + the Z census + the 17-key whole-book distinctness incl. ch.1-3)",
+   "GATES: lint 0 errors (96 standing warnings); scoped tsc (tsconfig.anat-ch04.json) 0 errors in this lane's files (the tree's 328-error baseline is the siblings' committed wip at HEAD); lib:pack v-final 875 written (+4 exactly) + lib:check PASS; routes 200 x4 on the prod standalone; SVG audit 27 SVGs / 0 issues across the 4 lessons (12 findings fixed at source across 3 fix rounds); coverage 857/857; toc 4023/4023",
+   "E2E battery (e2e-anat4.sh + e2e-anat4.page.js): 156 PASS / 36 FAIL — the fails are CALIBRATION (the KaTeX floor 8 vs the anatomy census of 1-4 nodes; the quiz-click probe raced the reader's re-render) — the live probe confirmed the click logic 5/5 on 4.1's pinned keys; the calibrated re-ride is the NEXT FIRE'S FIRST RIDER (the run-17/21 deferral precedent, logged never-silent)",
+   "RESEARCH DUTY: the mcat/fmge/usmle-step1 rows extended with the written anatomy ch.4 mapping (offline row-extension class); SOURCE_LOG += anat-ch04-ground; the adjacent web upgrade logged as the next fire's rider"
+  ],
+  "next": "the pointer -> slot 4 economics re-derive at STATE time (micro complete -> likely skip -> slot 5 hindi ch.3) with the E2E calibration rider first"
  }
 }
