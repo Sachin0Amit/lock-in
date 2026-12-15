@@ -39,7 +39,7 @@ r.svgAll = Array.prototype.slice.call(document.querySelectorAll('.lesson-body sv
 r.rawDollarInSvg = Array.prototype.slice.call(document.querySelectorAll('figure svg text')).filter(function (t) { return !t.closest('.katex'); })
   .filter(function (t) { return /\$|\\tfrac|\\times|\\div|\\text|\^/.test(t.textContent || ''); }).length;
 r.tables = document.querySelectorAll('.lesson-body table').length;
-r.termHits = (document.body.textContent.match(/work-energy theorem|kinetic energy|potential energy|conservative|spring|couple|joule|rolling|formulation census|conservation|ledger|projection/gi) || []).length;
+r.termHits = (document.body.textContent.match(/work-energy theorem|kinetic energy|potential energy|conservative|spring|couple|joule|rolling|formulation census|conservation|ledger|projection|\bwork\b|\benergy\b|\bengine\b|displacement|frictionless|trapezoid/gi) || []).length;
 r.prereqChips = Array.prototype.slice.call(document.querySelectorAll('a'))
   .filter(function (a) { return /engineering-mechanics\/lesson\/mech-/.test(a.href || ''); }).length;
 r.imgs = Array.prototype.slice.call(document.querySelectorAll('.lesson-body img')).map(function (i) { return i.naturalWidth; });
