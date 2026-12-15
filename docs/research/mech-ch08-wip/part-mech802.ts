@@ -50,12 +50,12 @@ const mech8BDim = (x1: number, y1: number, x2: number, y2: number, label: string
     mech8BTxt(mx, my - 5 - off, label, 11.5, color)
 }
 const mech8BBadge = (x: number, y: number, label: string, fill = c82.green): string => {
-  const wpx = Math.max(26, label.length * 7.4 + 14)
+  const wpx = Math.min(Math.max(26, label.length * 7.4 + 14), 2 * x - 8)
   return `<rect x="${x - wpx / 2}" y="${y - 11}" width="${wpx}" height="22" rx="11" fill="${fill}"/>` +
     mech8BTxt(x, y + 4.5, label, 11, c82.white, 'middle', '700')
 }
 const mech8BPill = (x: number, y: number, label: string, fill = c82.panel, ink = c82.tealInk): string => {
-  const wpx = label.length * 6.6 + 18
+  const wpx = Math.min(label.length * 6.6 + 18, 732 - x)
   return `<rect x="${x}" y="${y - 10}" width="${wpx}" height="20" rx="10" fill="${fill}"/>` +
     mech8BTxt(x + wpx / 2, y + 4.5, label, 10.5, ink, 'middle', '600')
 }
@@ -87,9 +87,9 @@ const mech8BF1 = (): string => {
   const d2x = p2x - ox, d2y = p2y - oy
   const u2x = d2x / Math.hypot(d2x, d2y), u2y = d2y / Math.hypot(d2x, d2y)
   b.push(mech8BLine(ox, oy, ox + u2x * 93, oy + u2y * 93, c82.green, 1.8, '5 4'))
-  b.push(mech8BTxt(p2x - 14, p2y + 22, 'further along, arm STILL 1.5 m', 11, c82.green, 'end'))
-  b.push(mech8BArrow(px + 8, py + 6, px + 74, py - 17, c82.amber, 2.4))
-  b.push(mech8BTxt(px + 80, py - 22, 'v = 4 m s⁻¹', 11.5, c82.amber, 'start'))
+  b.push(mech8BTxt(p2x - 16, p2y - 28, 'further along — arm STILL 1.5 m', 11, c82.green, 'end'))
+  b.push(mech8BArrow(px + 6, py - 6, px + 72, py - 29, c82.amber, 2.4))
+  b.push(mech8BTxt(px + 78, py - 34, 'v = 4 m s⁻¹', 11.5, c82.amber, 'start'))
   b.push(mech8BBadgePill(b))
   b.push(mech8BTxt(370, 300, 'L = m·v·d = 0.5 × 4 × 1.5 = 3.0 kg·m² s⁻¹ — CONSTANT all along the line', 12.5, c82.tealInk))
   return mech8BSvg(740, 322, 'A puck sliding straight past a point: the perpendicular arm of one point five metres is the same at every position, so the angular momentum never changes', b.join(''))
@@ -126,15 +126,15 @@ const mech8BF3 = (): string => {
   b.push(mech8BCirc(cx, cy, R, c82.panel, c82.ink, 2.4))
   b.push(mech8BCirc(cx, cy, R * 0.62, 'none', c82.mid, 1.2, '4 4'))
   b.push(mech8BArc(cx, cy, 30, (-20 * Math.PI) / 180, (200 * Math.PI) / 180, c82.orange, 2))
-  b.push(mech8BTxt(cx + 36, cy - 34, 'ω = 12 rad s⁻¹', 11.5, c82.orange, 'start'))
+  b.push(mech8BTxt(cx + 84, cy - 46, 'ω = 12 rad s⁻¹', 11.5, c82.orange, 'start'))
   b.push(mech8BLine(cx, cy, cx, cy - 118, c82.teal, 2.6))
   b.push(mech8BArrow(cx, cy - 100, cx, cy - 132, c82.teal, 3))
   b.push(mech8BTxt(cx + 8, cy - 128, 'L = I·ω = 8.64', 12, c82.teal, 'start'))
-  b.push(mech8BTxt(cx, cy + 4, 'm = 9 kg', 11.5, c82.ink, 'middle', '700'))
-  b.push(mech8BTxt(cx, cy + 22, 'R = 0.4 m', 11.5, c82.ink))
+  b.push(mech8BTxt(cx + 86, cy + 16, 'm = 9 kg', 11.5, c82.ink, 'start', '700'))
+  b.push(mech8BTxt(cx + 86, cy + 36, 'R = 0.4 m', 11.5, c82.ink, 'start'))
   b.push(mech8BBadge(560, 76, 'the geometry lever'))
-  b.push(mech8BPill(500, 112, 'solid disc: I = mR²/2 = 0.72 → L = 8.64'))
-  b.push(mech8BPill(500, 140, 'same-mass ring: I = mR² = 1.44 → L = 17.28'))
+  b.push(mech8BPill(470, 112, 'disc: I = mR²/2 = 0.72 → L = 8.64'))
+  b.push(mech8BPill(470, 140, 'ring: I = mR² = 1.44 → L = 17.28'))
   b.push(mech8BTxt(370, 286, 'same mass, same radius, same spin — the ring stores DOUBLE the angular momentum because its mass sits at R', 12, c82.mid))
   return mech8BSvg(740, 308, 'A spinning disc with its angular momentum vector along the spin axis and the ring comparison doubling the value', b.join(''))
 }
@@ -178,9 +178,9 @@ const mech8BF5 = (): string => {
     b.push(mech8BTxt(x0 + t * 80, y0 + 20, String(t), 11, c82.mid))
   }
   b.push(mech8BTxt(x0 + 3 * 80 + 8, y0 - 3 * slope + 4, 'L(3) = 18 = M·t', 12, c82.teal, 'start'))
-  b.push(mech8BTxt(x0 + 150, y0 - 120, 'slope = M = 6 N·m', 12, c82.amber, 'start'))
-  b.push(mech8BPill(320, 90, 'I = 2.5 kg·m², α = M/I = 2.4 rad s⁻²'))
-  b.push(mech8BPill(320, 118, 'ω(3) = 2.4 × 3 = 7.2 rad s⁻¹'))
+  b.push(mech8BTxt(x0 + 200, y0 - 175, 'slope = M = 6 N·m', 12, c82.amber, 'start'))
+  b.push(mech8BPill(330, 96, 'I = 2.5, α = M/I = 2.4 rad s⁻²'))
+  b.push(mech8BPill(330, 124, 'ω(3) = 2.4 × 3 = 7.2 rad s⁻¹'))
   b.push(mech8BTxt(370, 288, 'a constant torque writes a straight line on the angular-momentum ledger: L(t) = M·t exactly', 12, c82.mid))
   return mech8BSvg(740, 310, 'A line graph of angular momentum climbing linearly from zero to eighteen over three seconds under a constant six newton metre torque', b.join(''))
 }
@@ -191,16 +191,16 @@ const mech8BF6 = (): string => {
   const cx = 230, cy = 150
   b.push(mech8BCirc(cx, cy, 58, c82.panel, c82.ink, 2.4))
   b.push(mech8BArc(cx, cy, 24, (-25 * Math.PI) / 180, (205 * Math.PI) / 180, c82.orange, 2))
-  b.push(mech8BTxt(cx + 28, cy - 30, 'spin ω_s = 120 rad s⁻¹', 11, c82.orange, 'start'))
+  b.push(mech8BTxt(cx + 66, cy - 28, 'spin ω_s = 120 rad s⁻¹', 11, c82.orange, 'start'))
   b.push(mech8BLine(cx - 96, cy, cx + 96, cy, c82.ink, 3))
   b.push(mech8BLine(cx, cy, cx, cy - 96, c82.teal, 2.6))
   b.push(mech8BArrow(cx, cy - 76, cx, cy - 108, c82.teal, 3))
-  b.push(mech8BTxt(cx + 8, cy - 104, 'L_spin = I·ω_s = 60', 11.5, c82.teal, 'start'))
-  b.push(mech8BArc(cx, cy - 130, 40, (-20 * Math.PI) / 180, (170 * Math.PI) / 180, c82.green, 2.4))
-  b.push(mech8BTxt(cx + 52, cy - 152, 'precession φ̇ = 0.25 rad s⁻¹', 11, c82.green, 'start'))
+  b.push(mech8BTxt(cx + 12, cy - 84, 'L_spin = I·ω_s = 60', 11.5, c82.teal, 'start'))
+  b.push(mech8BArc(cx, cy - 108, 34, (-20 * Math.PI) / 180, (170 * Math.PI) / 180, c82.green, 2.4))
+  b.push(mech8BTxt(cx + 50, cy - 112, 'precession φ̇ = 0.25 rad s⁻¹', 11, c82.green, 'start'))
   b.push(mech8BBadge(560, 96, 'the glimpse'))
-  b.push(mech8BPill(500, 132, 'C = I·ω_s·φ̇ = 0.5 × 120 × 0.25'))
-  b.push(mech8BPill(500, 160, 'C = 15 N·m — turn the axle, pay a couple'))
+  b.push(mech8BPill(460, 132, 'C = I·ω_s·φ̇ = 0.5 × 120 × 0.25'))
+  b.push(mech8BPill(460, 160, 'C = 15 N·m — turn it, pay a couple'))
   b.push(mech8BTxt(370, 286, 'the full pricing — bearing reactions, ships, aircraft — lives in Theory of Machines; here, the door', 12, c82.mid))
   return mech8BSvg(740, 308, 'A spinning disc whose axle is being turned about the vertical at a quarter radian per second, requiring a fifteen newton metre gyroscopic couple', b.join(''))
 }
@@ -462,7 +462,7 @@ const exerciseBlocks: Block[] = [
       { q: 'A disc (I = 0.8 kg·m²) spins at 150 rad s⁻¹ while its axle is precessed at 0.2 rad s⁻¹. Find the gyroscopic couple.',
         solution: ['Split: C = I·ω_s·φ̇ — the glimpse product, linear in both rates.', 'Take: C = 0.8 × 150 × 0.2.', 'So: C = 24 N·m.', 'Check: double the precession to 0.4 and the couple doubles to 48 — linear, never squared ✓.', 'Hence: C = 24 N·m (the consequence story rides Theory of Machines).'],
         answer: 'C = 24 N·m',
-        figures: [{ caption: 'The precession geometry for the 24 N·m read — the spin vector of magnitude 120 kg·m² s⁻¹ being turned at 0.2 rad s⁻¹; the steering couple is the product, not a square', svg: (() => { const s: string[] = []; const cx = 250, cy = 170; s.push(mech8BCirc(cx, cy, 52, c82.panel, c82.ink, 2.4)); s.push(mech8BArc(cx, cy, 22, (-25 * Math.PI) / 180, (205 * Math.PI) / 180, c82.orange, 2)); s.push(mech8BLine(cx - 84, cy, cx + 84, cy, c82.ink, 3)); s.push(mech8BLine(cx, cy, cx, cy - 88, c82.teal, 2.6)); s.push(mech8BArrow(cx, cy - 68, cx, cy - 100, c82.teal, 3)); s.push(mech8BTxt(cx + 8, cy - 96, 'H = I·ω_s = 120', 11.5, c82.teal, 'start')); s.push(mech8BArc(cx, cy - 114, 36, (-20 * Math.PI) / 180, (170 * Math.PI) / 180, c82.green, 2.4)); s.push(mech8BTxt(cx + 46, cy - 136, 'φ̇ = 0.2 rad s⁻¹', 11, c82.green, 'start')); s.push(mech8BPill(460, 120, 'C = 0.8 × 150 × 0.2 = 24 N·m')); s.push(mech8BPill(460, 148, 'linear in ω_s AND φ̇')); s.push(mech8BTxt(370, 284, 'the spin fights the steering with exactly this couple — the door to Theory of Machines', 12, c82.mid)); return mech8BSvg(740, 306, 'A spinning disc with its axle turned at a fifth of a radian per second, requiring a twenty four newton metre couple', s.join('')) })() }] },
+        figures: [{ caption: 'The precession geometry for the 24 N·m read — the spin vector of magnitude 120 kg·m² s⁻¹ being turned at 0.2 rad s⁻¹; the steering couple is the product, not a square', svg: (() => { const s: string[] = []; const cx = 250, cy = 170; s.push(mech8BCirc(cx, cy, 52, c82.panel, c82.ink, 2.4)); s.push(mech8BArc(cx, cy, 22, (-25 * Math.PI) / 180, (205 * Math.PI) / 180, c82.orange, 2)); s.push(mech8BLine(cx - 84, cy, cx + 84, cy, c82.ink, 3)); s.push(mech8BLine(cx, cy, cx, cy - 88, c82.teal, 2.6)); s.push(mech8BArrow(cx, cy - 68, cx, cy - 100, c82.teal, 3)); s.push(mech8BTxt(cx + 16, cy - 80, 'H = I·ω_s = 120', 11.5, c82.teal, 'start')); s.push(mech8BArc(cx, cy - 114, 36, (-20 * Math.PI) / 180, (170 * Math.PI) / 180, c82.green, 2.4)); s.push(mech8BTxt(cx + 46, cy - 136, 'φ̇ = 0.2 rad s⁻¹', 11, c82.green, 'start')); s.push(mech8BPill(460, 120, 'C = 0.8 × 150 × 0.2 = 24 N·m')); s.push(mech8BPill(460, 148, 'linear in ω_s AND φ̇')); s.push(mech8BTxt(370, 284, 'the spin fights the steering with exactly this couple — the door to Theory of Machines', 12, c82.mid)); return mech8BSvg(740, 306, 'A spinning disc with its axle turned at a fifth of a radian per second, requiring a twenty four newton metre couple', s.join('')) })() }] },
       { q: 'A bicycle wheel (I = 0.12 kg·m²) spins at 60 rad s⁻¹; the rider leans the bike into a turn, precessing the axle at 1.5 rad s⁻¹. Find the couple at the rider’s hands.',
         solution: ['Split: C = I·ω_s·φ̇.', 'Take: C = 0.12 × 60 × 1.5.', 'So: C = 10.8 N·m.', 'Check: a slow spin (6 rad s⁻¹) would cut the feel tenfold — the product’s linearity is why a parked bike steers effortlessly ✓.', 'Hence: C = 10.8 N·m at the hands — the twist every rider knows, priced.'],
         answer: 'C = 10.8 N·m' },

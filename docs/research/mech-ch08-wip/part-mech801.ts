@@ -45,10 +45,13 @@ const mech8AHatch = (x: number, y: number, w: number, color = c81.mid): string =
   for (let i = 0; i <= w; i += 9) out.push(mech8ALine(x + i, y + 7, x + i - 6, y, color, 1.3))
   return out.join('')
 }
-const mech8ADim = (x1: number, y1: number, x2: number, y2: number, label: string, color = c81.mid, off = 0): string => {
+const mech8ADim = (x1: number, y1: number, x2: number, y2: number, label: string, color = c81.mid, off = 14): string => {
   const mx = (x1 + x2) / 2, my = (y1 + y2) / 2
-  return mech8ALine(x1, y1, x2, y2, color, 1.2) + mech8ADot(x1, y1, color, 2.2) + mech8ADot(x2, y2, color, 2.2) +
-    mech8ATxt(mx, my - 5 - off, label, 11.5, color)
+  const vertical = Math.abs(x2 - x1) < Math.abs(y2 - y1)
+  const lbl = vertical
+    ? mech8ATxt(mx + 9, my + 4, label, 11.5, color, 'start')
+    : mech8ATxt(mx, my - off, label, 11.5, color)
+  return mech8ALine(x1, y1, x2, y2, color, 1.2) + mech8ADot(x1, y1, color, 2.2) + mech8ADot(x2, y2, color, 2.2) + lbl
 }
 const mech8ABadge = (x: number, y: number, label: string, fill = c81.green): string => {
   const wpx = Math.max(26, label.length * 7.4 + 14)
@@ -62,9 +65,9 @@ const mech8APill = (x: number, y: number, label: string, fill = c81.panel, ink =
 }
 const mech8APin = (x: number, y: number): string =>
   `<circle cx="${x}" cy="${y}" r="7" fill="${c81.white}" stroke="${c81.ink}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="2.6" fill="${c81.ink}"/>`
-/* mech8APinH: fixed hinge — pin on a hatched ground block */
+/* mech8APinH: fixed hinge — pin on a hatched ground block; label clear below the hatch */
 const mech8APinH = (x: number, y: number): string =>
-  mech8APin(x, y) + mech8AHatch(x - 22, y + 9, 44) + mech8ATxt(x, y + 26, 'fixed pivot O', 10.5, c81.mid)
+  mech8APin(x, y) + mech8AHatch(x - 22, y + 9, 44) + mech8ATxt(x, y + 34, 'fixed pivot O', 10.5, c81.mid)
 
 /* ============ figure builders (computed from the pinned bank) ============ */
 /* F1 — W1 crate on the incline: FBD left, kinetic diagram right. Scale: the
@@ -77,159 +80,172 @@ const mech8AF1 = (): string => {
   const x0 = 40, y0 = 240, x1s = 300, y1s = 240
   b.push(mech8ALine(x0, y0, x1s, y1s, c81.ink, 2.6))
   b.push(mech8AHatch(x0, y0, x1s - x0))
-  const bx = 150, by = y0 - 64, bw = 92, bh = 52
-  const rot = `rotate(${-25} ${bx + bw / 2} ${by + bh})`
+  const bx = 150, by = 130, bw = 92, bh = 52
+  const rot = `rotate(${-25} ${bx + bw / 2} ${by + bh / 2})`
   b.push(`<g transform="${rot}">` + mech8ARect(bx, by, bw, bh, c81.panel, c81.ink, 2.2) + mech8ATxt(bx + bw / 2, by + bh / 2 + 4, '12 kg', 13) + '</g>')
   const gxx = bx + bw / 2, gyy = by + bh / 2
-  b.push(mech8AArrow(gxx, gyy - 10, gxx, gyy + 78, c81.red, 2.4))
-  b.push(mech8ATxt(gxx + 6, gyy + 92, 'W = mg = 117.72 N', 11.5, c81.red, 'start'))
-  b.push(mech8AArrow(gxx + 66, gyy + 12, gxx + 10, gyy - 12, c81.teal, 2.4))
-  b.push(mech8ATxt(gxx + 72, gyy + 2, 'P = 90 N', 11.5, c81.teal, 'start'))
-  b.push(mech8AArrow(gxx - 40, gyy + 44, gxx + 8, gyy + 26, c81.orange, 2.4))
-  b.push(mech8ATxt(gxx - 52, gyy + 62, 'f = 26.673 N', 11.5, c81.orange, 'end'))
-  b.push(mech8AArrow(gxx - 62, gyy + 4, gxx - 14, gyy - 22, c81.green, 2.4))
-  b.push(mech8ATxt(gxx - 70, gyy - 6, 'N = 106.691 N', 11.5, c81.green, 'end'))
-  b.push(mech8ABadge(64, 46, 'FREE-BODY DIAGRAM (the forces the world applies)'))
-  b.push(mech8ALine(340, 40, 340, 250, c81.sep, 1.4, '5 4'))
-  b.push(mech8ABadge(420, 46, 'KINETIC DIAGRAM (the response ma)'))
-  const kx = 470, ky = 200
-  b.push(`<g transform="${rot}">` + mech8ARect(kx, ky - 64, 92, 52, c81.panel, c81.ink, 2.2) + mech8ATxt(kx + 46, ky - 30, '12 kg', 13) + '</g>')
+  b.push(mech8AArrow(gxx, gyy - 44, gxx, gyy + 52, c81.red, 2.4))
+  b.push(mech8ATxt(gxx + 8, gyy + 64, 'W = mg = 117.72 N', 11.5, c81.red, 'start'))
+  b.push(mech8AArrow(gxx + 84, gyy - 30, gxx + 26, gyy - 6, c81.teal, 2.4))
+  b.push(mech8ATxt(gxx + 90, gyy - 34, 'P = 90 N', 11.5, c81.teal, 'start'))
+  b.push(mech8AArrow(gxx - 58, gyy + 40, gxx - 10, gyy + 20, c81.orange, 2.4))
+  b.push(mech8ATxt(gxx - 64, gyy + 56, 'f = 26.673 N', 11.5, c81.orange, 'end'))
+  b.push(mech8AArrow(gxx - 72, gyy - 24, gxx - 22, gyy - 44, c81.green, 2.4))
+  b.push(mech8ATxt(gxx - 78, gyy - 32, 'N = 106.691 N', 11.5, c81.green, 'end'))
+  b.push(mech8ABadge(120, 30, 'FREE-BODY DIAGRAM'))
+  b.push(mech8ATxt(120, 58, 'the forces the world applies', 10.5, c81.mid))
+  b.push(mech8ALine(340, 26, 340, 250, c81.sep, 1.4, '5 4'))
+  b.push(mech8ABadge(452, 30, 'KINETIC DIAGRAM'))
+  b.push(mech8ATxt(452, 58, 'the response m·a', 10.5, c81.mid))
+  const kx = 430, ky = 130
+  b.push(`<g transform="${rot}">` + mech8ARect(kx, ky, 92, 52, c81.panel, c81.ink, 2.2) + mech8ATxt(kx + 46, ky + bh / 2 + 4, '12 kg', 13) + '</g>')
+  const kcx = kx + 46, kcy = ky + bh / 2
   const ka = 13.575 * 2.2
-  b.push(mech8AArrow(kx + 46, ky - 30, kx + 46 + ka, ky - 30, c81.amber, 3.4))
-  b.push(mech8ATxt(kx + 52, ky - 44, 'm·a = 13.575 N', 11.5, c81.amber, 'start'))
-  b.push(mech8ATxt(kx + 46, ky + 14, 'a = 1.131395 m s⁻² up-slope', 11.5, c81.tealInk))
-  b.push(mech8ATxt(370, 275, 'the equation is the two panels read together: ΣF (left) = m·a (right)', 12, c81.mid, 'start'))
+  b.push(mech8AArrow(kcx - 20, kcy + 40, kcx - 20 + ka, kcy + 40, c81.amber, 3.2))
+  b.push(mech8ATxt(kcx + 16, kcy + 56, 'm·a = 13.575 N', 11.5, c81.amber, 'start'))
+  b.push(mech8ATxt(kcx - 20, kcy + 76, 'a = 1.131395 m s⁻² up-slope', 11.5, c81.tealInk, 'middle'))
+  b.push(mech8ATxt(370, 282, 'the equation is the two panels read together: ΣF (left) = m·a (right)', 12, c81.mid, 'middle'))
   return mech8ASvg(740, 300, 'Free-body diagram beside the kinetic diagram for a crate pushed up a twenty five degree incline with friction and a ninety newton push', b.join(''))
 }
 /* F2 — W2 crest read: the n-t axes at the crest, mg down, N up, the m·a_n
  * resultant into the arc. Scale 1 m of radius = 3.1 px (rho = 60 -> 186 px). */
 const mech8AF2 = (): string => {
   const b: string[] = []
-  const cx = 370, cy = 348, R = 186
+  const cx = 300, cy = 312, R = 150
   b.push(mech8AArc(cx, cy, R, (35 * Math.PI) / 180, (145 * Math.PI) / 180, c81.ink, 3))
   const tx = cx, ty = cy - R
   b.push(mech8ADot(tx, ty, c81.ink, 4.5))
-  b.push(mech8ATxt(tx + 26, ty - 12, 'crest (v = 12 m s⁻¹)', 12, c81.ink, 'start'))
-  b.push(mech8AArrow(tx, ty, tx, ty + 64, c81.green, 2.6))
-  b.push(mech8ATxt(tx + 8, ty + 40, 'N = 10374 N', 12, c81.green, 'start'))
-  b.push(mech8AArrow(tx, ty, tx, ty + 122, c81.red, 2.6))
-  b.push(mech8ATxt(tx + 8, ty + 116, 'mg = 13734 N', 12, c81.red, 'start'))
-  b.push(mech8AArrow(tx, ty, tx, ty + 74, c81.amber, 3.2))
-  b.push(mech8ATxt(tx - 8, ty + 88, 'm·aₙ = 3360 N', 12, c81.amber, 'end'))
-  b.push(mech8ATxt(cx - R - 8, cy - 60, 'ρ = 60 m', 12, c81.mid, 'end'))
-  b.push(mech8ALine(cx, cy, cx, cy - R, c81.mid, 1.3, '4 3'))
-  b.push(mech8ATxt(tx - 128, ty - 6, 'n (toward the center — inward)', 11.5, c81.mid, 'middle'))
-  b.push(mech8ATxt(tx + 108, ty + 26, 't (the travel direction)', 11.5, c81.mid, 'start'))
-  b.push(mech8ATxt(370, 292, 'the crest eats normal force: N = m(g − v²/ρ); at v = √(gρ) = 24.261080 m s⁻¹ the car floats', 12, c81.mid))
+  b.push(mech8ATxt(tx + 30, ty - 6, 'crest (v = 12 m s⁻¹)', 12, c81.ink, 'start'))
+  b.push(mech8AArrow(tx + 10, ty + 6, tx + 10, ty + 58, c81.green, 2.6))
+  b.push(mech8ATxt(tx + 18, ty + 44, 'N = 10374 N', 12, c81.green, 'start'))
+  b.push(mech8AArrow(tx + 44, ty + 6, tx + 44, ty + 112, c81.red, 2.6))
+  b.push(mech8ATxt(tx + 52, ty + 104, 'mg = 13734 N', 12, c81.red, 'start'))
+  b.push(mech8AArrow(tx - 10, ty + 6, tx - 10, ty + 66, c81.amber, 3.2))
+  b.push(mech8ATxt(tx - 18, ty + 60, 'm·aₙ = 3360 N', 12, c81.amber, 'end'))
+  b.push(mech8ALine(cx, cy, cx + R * Math.cos((100 * Math.PI) / 180), cy - R * Math.sin((100 * Math.PI) / 180), c81.mid, 1.3, '4 3'))
+  b.push(mech8ATxt(cx - 66, cy - 74, 'ρ = 60 m', 12, c81.mid, 'middle'))
+  b.push(mech8ATxt(596, 128, 'n (inward)', 11.5, c81.mid, 'start'))
+  b.push(mech8ATxt(596, 146, '(toward the arc center)', 10.5, c81.mid, 'start'))
+  b.push(mech8ATxt(596, 168, 't (the travel direction)', 11.5, c81.mid, 'start'))
+  b.push(mech8ATxt(370, 296, 'the crest eats normal force: N = m(g − v²/ρ)', 12, c81.mid, 'middle'))
+  b.push(mech8ATxt(370, 252, 'weightless speed: v = √(gρ) = 24.261080 m s⁻¹', 12, c81.tealInk, 'middle'))
   return mech8ASvg(740, 316, 'Car cresting a sixty metre convex arc: the normal force of ten thousand three hundred and seventy four newtons against weight, the resultant pointing inward', b.join(''))
 }
 /* F3 — W3 slab with the shifted normal: N acts x = 0.254842 m in front of G.
  * Scale 1 m = 260 px (slab 0.7 m wide -> 182 px, x -> 66 px). */
 const mech8AF3 = (): string => {
   const b: string[] = []
-  const sx = 120, sy = 170, sw = 182, sh = 56, gx = sx + sw / 2, gy = sy + sh / 2
-  b.push(mech8AHatch(60, sy + sh + 8, 360))
+  const sx = 110, sy = 150, sw = 150, sh = 50, gx = sx + sw / 2, gy = sy + sh / 2
+  b.push(mech8AHatch(90, sy + sh + 16, 260))
   b.push(mech8ARect(sx, sy, sw, sh, c81.panel, c81.ink, 2.4))
   b.push(mech8ADot(gx, gy, c81.ink, 4))
-  b.push(mech8ATxt(gx, gy + 4, 'G', 12, c81.white))
-  b.push(mech8AArrow(gx, gy - 12, gx + 92, gy - 12, c81.teal, 2.6))
-  b.push(mech8ATxt(gx + 96, gy - 8, 'P = 300 N at h = 0.5 m', 11.5, c81.teal, 'start'))
-  b.push(mech8AArrow(gx, gy + 10, gx + 66, gy + 10, c81.amber, 3.2))
-  b.push(mech8ATxt(gx + 8, gy + 2, 'm·a = 123.42 N', 11, c81.amber, 'start'))
-  b.push(mech8AArrow(gx + 66, sy + sh + 4, gx + 66, sy + sh - 34, c81.green, 2.6))
-  b.push(mech8ATxt(gx + 70, sy + sh - 22, 'N = 588.6 N (shifted forward)', 11.5, c81.green, 'start'))
-  b.push(mech8AArrow(gx - 66, sy + sh - 34, gx - 66, sy + sh + 4, c81.orange, 2.6))
-  b.push(mech8ATxt(gx - 74, sy + sh - 22, 'f = 176.58 N', 11.5, c81.orange, 'end'))
-  b.push(mech8ADim(gx, sy + sh + 26, gx + 66, sy + sh + 26, 'x = 0.254842 m'))
-  b.push(mech8ADim(sx + sw + 16, sy, sx + sw + 16, sy + sh, 'h = 0.5 m (P’s line)'))
-  b.push(mech8ATxt(370, 64, 'the moment row ΣM_G = 0 is what MOVES the normal: N·x = P·h', 12.5, c81.tealInk))
-  b.push(mech8ATxt(370, 268, 'translation without rotation is a moment budget, not an accident', 12, c81.mid))
-  return mech8ASvg(740, 292, 'Slab pulled across a floor with the normal force shifted forward of the center of gravity by zero point two five five metres to balance the pull', b.join(''))
+  b.push(mech8ATxt(gx - 12, gy + 4, 'G', 12, c81.ink, 'end', '700'))
+  b.push(mech8AArrow(gx, gy - 16, gx + 62, gy - 16, c81.teal, 2.4))
+  b.push(mech8ATxt(gx + 72, gy - 12, 'P = 300 N', 11.5, c81.teal, 'start'))
+  b.push(mech8AArrow(gx + 44, sy + sh - 2, gx + 44, sy + sh - 30, c81.green, 2.4))
+  b.push(mech8ATxt(gx + 50, sy + sh + 14, 'N = 588.6 N', 11.5, c81.green, 'start'))
+  b.push(mech8ATxt(gx + 50, sy + sh + 30, '(shifted forward of G)', 10.5, c81.green, 'start'))
+  b.push(mech8AArrow(gx - 36, sy + sh - 2, gx - 60, sy + sh - 2, c81.orange, 2.4))
+  b.push(mech8ATxt(gx - 66, sy + sh + 14, 'f = 176.58 N', 11.5, c81.orange, 'end'))
+  b.push(mech8ATxt(205, 58, 'FBD — the pull rides h = 0.5 m above the contact line', 12, c81.tealInk, 'middle'))
+  b.push(mech8ALine(400, 84, 400, 240, c81.sep, 1.4, '5 4'))
+  b.push(mech8ABadge(480, 58, 'KINETIC DIAGRAM'))
+  const kx = 440, ky = 150
+  b.push(mech8AHatch(kx - 20, ky + sh + 16, 240))
+  b.push(mech8ARect(kx, ky, sw, sh, c81.panel, c81.ink, 2.4))
+  b.push(mech8ADot(kx + sw / 2, ky + sh / 2, c81.ink, 4))
+  const kcx = kx + sw / 2, kcy = ky + sh / 2
+  b.push(mech8AArrow(kcx, kcy - 16, kcx + 62, kcy - 16, c81.amber, 3))
+  b.push(mech8ATxt(kcx + 68, kcy - 12, 'm·a = 123.42 N', 11.5, c81.amber, 'start'))
+  b.push(mech8ATxt(kcx - 14, kcy + 40, 'a_G = 2.057', 12, c81.tealInk, 'middle'))
+  b.push(mech8ATxt(kcx - 14, kcy + 56, 'm s⁻²', 12, c81.tealInk, 'middle'))
+  b.push(mech8ATxt(240, 262, 'the moment row ΣM_G = 0 moves the normal:', 12, c81.tealInk, 'middle'))
+  b.push(mech8ATxt(240, 280, 'x = P·h/N = 0.254842 m in front of G', 12, c81.mid, 'middle'))
+  return mech8ASvg(740, 296, 'Slab pulled across a floor drawn in two panels: the free-body side with the shifted normal and the kinetic side with the mass acceleration', b.join(''))
 }
 /* F4 — W4 rod released from horizontal: pin O left, mg at mid-span, kinetic
  * diagram: m·a_G down at G + the I_O·α couple. Scale 1 m = 230 px (L=1.2 ->
  * 276 px, a_G = 7.3575 -> 52 px at 7 px per unit). */
 const mech8AF4 = (): string => {
   const b: string[] = []
-  const ox = 90, oy = 150, L = 276
+  const ox = 80, oy = 140, L = 240
   b.push(mech8APinH(ox, oy))
   b.push(mech8ARect(ox, oy - 9, L, 18, c81.panel, c81.ink, 2.4, 4))
-  b.push(mech8ATxt(ox + L + 44, oy + 4, '6 kg, L = 1.2 m', 12, c81.ink, 'start'))
+  b.push(mech8ATxt(ox + L + 14, oy - 26, '6 kg, L = 1.2 m', 12, c81.ink, 'start'))
   const gx = ox + L / 2
-  b.push(mech8AArrow(gx, oy + 12, gx, oy + 84, c81.red, 2.6))
-  b.push(mech8ATxt(gx + 8, oy + 62, 'mg = 58.86 N at mid-span', 11.5, c81.red, 'start'))
-  b.push(mech8ALine(430, 60, 430, 240, c81.sep, 1.4, '5 4'))
-  b.push(mech8ABadge(480, 46, 'KINETIC DIAGRAM'))
-  const kx = 500
+  b.push(mech8AArrow(gx, oy + 12, gx, oy + 78, c81.red, 2.6))
+  b.push(mech8ATxt(gx + 8, oy + 58, 'mg = 58.86 N', 11.5, c81.red, 'start'))
+  b.push(mech8ALine(390, 50, 390, 240, c81.sep, 1.4, '5 4'))
+  b.push(mech8ABadge(480, 34, 'KINETIC DIAGRAM'))
+  const kx = 410
   b.push(mech8ARect(kx, oy - 9, L, 18, c81.panel, c81.ink, 2.4, 4))
   b.push(mech8APin(kx, oy))
   const kgx = kx + L / 2
-  b.push(mech8AArrow(kgx, oy + 12, kgx, oy + 64, c81.amber, 3.2))
-  b.push(mech8ATxt(kgx + 8, oy + 46, 'm·a_G = 44.145 N (3g/4)', 11.5, c81.amber, 'start'))
+  b.push(mech8AArrow(kgx, oy + 12, kgx, oy + 58, c81.amber, 3.2))
+  b.push(mech8ATxt(kgx + 8, oy + 44, 'm·a_G = 44.145 N (3g/4)', 11.5, c81.amber, 'start'))
   b.push(mech8AArc(kgx, oy, 40, (-30 * Math.PI) / 180, (250 * Math.PI) / 180, c81.orange, 2))
-  b.push(mech8ATxt(kgx, oy - 56, 'I_O·α = 35.316 N·m', 11.5, c81.orange))
-  b.push(mech8ATxt(kx + L / 2, oy + 100, 'α = 3g/2L = 12.2625 rad s⁻²', 12, c81.tealInk))
-  b.push(mech8ATxt(kx + L / 2, oy + 122, 'pin: O_x = 0, O_y = mg/4 = 14.715 N', 12, c81.tealInk))
-  b.push(mech8ATxt(370, 272, 'at the release instant ω = 0, so only gravity’s moment — α comes from τ_O = I_O α', 12, c81.mid))
+  b.push(mech8ATxt(kgx + 6, oy - 62, 'I_O·α = 35.316 N·m', 11.5, c81.orange, 'start'))
+  b.push(mech8ATxt(480, oy + 88, 'α = 3g/2L = 12.2625 rad s⁻²', 12, c81.tealInk, 'middle'))
+  b.push(mech8ATxt(200, oy + 116, 'pin: O_x = 0, O_y = mg/4 = 14.715 N', 12, c81.tealInk, 'middle'))
+  b.push(mech8ATxt(370, 276, 'at the release instant ω = 0, so only gravity’s moment — α comes from τ_O = I_O α', 12, c81.mid, 'middle'))
   return mech8ASvg(740, 296, 'Uniform rod released from horizontal about a fixed pivot: the free-body side and the kinetic diagram side with the mass acceleration and the inertia couple', b.join(''))
 }
 /* F5 — W5 rolling cylinder pulled at its center: FBD left, kinetic diagram
  * right, the no-slip bond a = αR annotated. Scale 1 N = 1.7 px. */
 const mech8AF5 = (): string => {
   const b: string[] = []
-  const cx = 170, cy = 170, R = 62
-  b.push(mech8AHatch(70, cy + R + 10, 240))
+  const cx = 140, cy = 140, R = 52
+  b.push(mech8AHatch(50, cy + R + 8, 200))
   b.push(mech8ACirc(cx, cy, R, c81.panel, c81.ink, 2.4))
   b.push(mech8ADot(cx, cy, c81.ink, 3.5))
-  b.push(mech8AArc(cx, cy, 26, (-25 * Math.PI) / 180, (205 * Math.PI) / 180, c81.orange, 1.8))
-  b.push(mech8AArrow(cx, cy, cx + 84, cy, c81.teal, 2.6))
-  b.push(mech8ATxt(cx + 90, cy + 4, 'F = 48 N', 12, c81.teal, 'start'))
-  b.push(mech8AArrow(cx, cy + R + 4, cx - 28, cy + R + 4, c81.orange, 2.4))
-  b.push(mech8ATxt(cx - 34, cy + R + 20, 'f = 16 N', 11.5, c81.orange, 'end'))
-  b.push(mech8AArrow(cx, cy + R + 4, cx, cy + R + 58, c81.red, 2.2))
-  b.push(mech8ATxt(cx + 6, cy + R + 52, 'mg = 196.2 N', 11.5, c81.red, 'start'))
-  b.push(mech8AArrow(cx, cy + R + 4, cx, cy + R - 40, c81.green, 2.2))
-  b.push(mech8ATxt(cx - 8, cy + R - 46, 'N = 196.2 N', 11.5, c81.green, 'end'))
-  b.push(mech8ALine(320, 56, 320, 250, c81.sep, 1.4, '5 4'))
-  b.push(mech8ABadge(396, 46, 'KINETIC DIAGRAM'))
-  const kx = 420, ky = 170
-  b.push(mech8AHatch(kx - 60, ky + R + 10, 240))
+  b.push(mech8AArc(cx, cy, 22, (-25 * Math.PI) / 180, (205 * Math.PI) / 180, c81.orange, 1.8))
+  b.push(mech8AArrow(cx, cy, cx + 66, cy, c81.teal, 2.6))
+  b.push(mech8ATxt(cx + 72, cy - 16, 'F = 48 N', 12, c81.teal, 'start'))
+  b.push(mech8AArrow(cx - 10, cy + R + 4, cx - 42, cy + R + 4, c81.orange, 2.4))
+  b.push(mech8ATxt(cx + 4, cy + R + 26, 'f = 16 N', 11.5, c81.orange, 'start'))
+  b.push(mech8AArrow(cx - R - 12, cy + R + 2, cx - R - 12, cy - R + 6, c81.green, 2.4))
+  b.push(mech8ATxt(cx - R - 20, cy - R - 4, 'N = 196.2 N', 11.5, c81.green, 'end'))
+  b.push(mech8AArrow(cx + R + 12, cy + 4, cx + R + 12, cy + 58, c81.red, 2.4))
+  b.push(mech8ATxt(cx + R + 18, cy + 44, 'mg = 196.2 N', 11.5, c81.red, 'start'))
+  b.push(mech8ALine(300, 40, 300, 232, c81.sep, 1.4, '5 4'))
+  b.push(mech8ABadge(390, 30, 'KINETIC DIAGRAM'))
+  const kx = 340, ky = 140
+  b.push(mech8AHatch(kx - 40, ky + R + 8, 200))
   b.push(mech8ACirc(kx, ky, R, c81.panel, c81.ink, 2.4))
   b.push(mech8ADot(kx, ky, c81.ink, 3.5))
-  b.push(mech8AArc(kx, ky, 26, (-25 * Math.PI) / 180, (205 * Math.PI) / 180, c81.orange, 1.8))
-  b.push(mech8AArrow(kx, ky, kx + 82, ky, c81.amber, 3.2))
-  b.push(mech8ATxt(kx + 4, ky - 12, 'm·a = 32 N', 12, c81.amber, 'start'))
-  b.push(mech8ATxt(kx + 4, ky + 22, 'I_G·α = 4.8 N·m', 12, c81.amber, 'start'))
-  b.push(mech8ATxt(370, 276, 'the no-slip bond closes the loop: a = αR, so f = I_G a/R² = ma/2 — a = 2F/3m = 1.6 m s⁻²', 12, c81.mid))
-  return mech8ASvg(740, 300, 'Solid cylinder pulled at its center rolling without slipping: free-body with friction at contact beside the kinetic diagram with mass acceleration and inertia couple', b.join(''))
+  b.push(mech8AArc(kx, ky, 22, (-25 * Math.PI) / 180, (205 * Math.PI) / 180, c81.orange, 1.8))
+  b.push(mech8AArrow(kx, ky, kx + 66, ky, c81.amber, 3))
+  b.push(mech8ATxt(kx + 58, ky - 16, 'm·a = 32 N', 12, c81.amber, 'start'))
+  b.push(mech8ATxt(kx + 58, ky + 30, 'I_G·α = 4.8 N·m', 12, c81.amber, 'start'))
+  b.push(mech8ATxt(400, 246, 'the no-slip bond closes the loop: a = αR', 12, c81.tealInk, 'middle'))
+  b.push(mech8ATxt(400, 268, 'f = I_G a/R² = ma/2 — a = 2F/3m = 1.6 m s⁻²', 12, c81.mid, 'middle'))
+  return mech8ASvg(740, 288, 'Solid cylinder pulled at its center rolling without slipping: free-body with friction at contact beside the kinetic diagram with mass acceleration and inertia couple', b.join(''))
 }
 /* F6 — W6 pulley pair: block A on the table + hanging B; each body’s FBD
  * beside its own kinetic diagram; the shared a. Scale 1 N = 1.5 px. */
 const mech8AF6 = (): string => {
   const b: string[] = []
-  b.push(mech8AHatch(50, 208, 250))
-  b.push(mech8ARect(80, 158, 110, 50, c81.panel, c81.ink, 2.4))
-  b.push(mech8ATxt(135, 187, 'A: 8 kg', 12.5))
-  const pul = { x: 300, y: 100 }
+  b.push(mech8AHatch(50, 196, 230))
+  b.push(mech8ARect(80, 146, 110, 50, c81.panel, c81.ink, 2.4))
+  b.push(mech8ATxt(135, 175, 'A: 8 kg', 12.5))
+  const pul = { x: 300, y: 88 }
   b.push(mech8ACirc(pul.x, pul.y, 22, c81.white, c81.ink, 2.2))
   b.push(mech8APin(pul.x, pul.y))
-  b.push(mech8ALine(190, 183, pul.x - 22, pul.y + 6, c81.mid, 1.6))
-  b.push(mech8ALine(pul.x + 22, pul.y + 6, pul.x + 22, 200, c81.mid, 1.6))
-  b.push(mech8ARect(pul.x - 40, 200, 80, 46, c81.panel, c81.ink, 2.4))
-  b.push(mech8ATxt(pul.x, 227, 'B: 5 kg', 12.5))
-  b.push(mech8AArrow(135, 158, 135, 116, c81.green, 2.2))
-  b.push(mech8ATxt(140, 112, 'N', 12, c81.green, 'start'))
-  b.push(mech8AArrow(190, 175, 244, 175, c81.teal, 2.4))
-  b.push(mech8ATxt(218, 168, 'T', 12, c81.teal))
-  b.push(mech8AArrow(135, 208, 135, 244, c81.orange, 2.2))
-  b.push(mech8ATxt(140, 250, 'f = 0 (smooth)', 11.5, c81.orange, 'start'))
-  b.push(mech8AArrow(pul.x + 44, 200, pul.x + 44, 254, c81.red, 2.4))
-  b.push(mech8ATxt(pul.x + 50, 248, 'm_B g = 49.05', 11.5, c81.red, 'start'))
-  b.push(mech8ATxt(60, 300, 'per-body bookkeeping: A pulls T right; B is pulled T up and 49.05 down; BOTH carry a = 3.773077', 12, c81.mid, 'start'))
-  b.push(mech8APill(60, 322, 'add the two kinetic rows: m_B g = (m_A + m_B)·a'))
-  b.push(mech8APill(300, 322, 'a = 5 × 9.81/13 = 3.773077 m s⁻²'))
-  b.push(mech8APill(530, 322, 'T = 8a = 30.184615 N'))
-  return mech8ASvg(740, 344, 'Connected bodies over a light pulley: an eight kilogram block on a smooth table and a five kilogram hanging block sharing one acceleration', b.join(''))
+  b.push(mech8ALine(190, 171, pul.x - 22, pul.y + 8, c81.mid, 1.6))
+  b.push(mech8ALine(pul.x + 22, pul.y + 8, pul.x + 22, 188, c81.mid, 1.6))
+  b.push(mech8ARect(pul.x - 40, 188, 80, 46, c81.panel, c81.ink, 2.4))
+  b.push(mech8ATxt(pul.x, 215, 'B: 5 kg', 12.5))
+  b.push(mech8AArrow(118, 146, 118, 104, c81.green, 2.2))
+  b.push(mech8ATxt(112, 96, 'N', 12, c81.green, 'end'))
+  b.push(mech8AArrow(190, 163, 244, 163, c81.teal, 2.4))
+  b.push(mech8ATxt(218, 156, 'T', 12, c81.teal))
+  b.push(mech8AArrow(96, 196, 96, 232, c81.orange, 2.2))
+  b.push(mech8ATxt(90, 246, 'f = 0 (smooth)', 11.5, c81.orange, 'end'))
+  b.push(mech8AArrow(360, 188, 360, 236, c81.red, 2.4))
+  b.push(mech8ATxt(374, 240, 'm_B g = 49.05 N', 11.5, c81.red, 'start'))
+  b.push(mech8ATxt(370, 282, 'per-body bookkeeping: BOTH bodies carry a = 3.773077 m s⁻²', 12, c81.mid, 'middle'))
+  b.push(mech8ATxt(370, 304, 'add the two kinetic rows: m_B g = (m_A + m_B)·a; T = 8a = 30.184615 N', 12, c81.tealInk, 'middle'))
+  return mech8ASvg(740, 324, 'Connected bodies over a light pulley: an eight kilogram block on a smooth table and a five kilogram hanging block sharing one acceleration', b.join(''))
 }
 
 /* ==================== opening ==================== */
@@ -485,11 +501,11 @@ const exerciseBlocks: Block[] = [
       { q: 'An 80 kg crate is dragged by a rope pulling P = 240 N horizontally at h = 0.6 m above the floor (μk = 0.25). Find the acceleration and the offset x of the normal force from the mass center. Will a base of half-length 0.2 m tip?',
         solution: ['Split: N = mg = 784.8 N; f = 0.25 × 784.8 = 196.2 N; the kinetic diagram carries m·a_G horizontal.', 'Take the horizontal row: P − f = m·a → 240 − 196.2 = 43.8 = 80a → a = 0.5475 m s⁻².', 'So the moment row about G: P·h − N·x = 0 → x = 240 × 0.6/784.8 = 0.183486 m.', 'Check: 0.183486 m < 0.2 m half-length — the shifted normal still lands INSIDE the base, so the crate slides without tipping, but with only 8.3 percent of the half-length in reserve.', 'Hence: a = 0.5475 m s⁻² and x = 0.183486 m forward of G — no tip, by a margin worth checking every time.',],
         answer: 'a = 0.5475 m s⁻²; x = 0.183486 m; no tip (x < 0.2 m half-length)',
-        figures: [{ caption: 'The crate’s two panels: the pull at height h is paid by the normal shifting x = 0.183486 m forward of G — the moment row ΣM_G = 0 drawn to scale (1 m = 240 px).', svg: (() => { const s: string[] = []; const sx = 150, sy = 150, sw = 170, sh = 52, gx = sx + sw / 2, gy = sy + sh / 2; s.push(mech8AHatch(90, sy + sh + 8, 320)); s.push(mech8ARect(sx, sy, sw, sh, c81.panel, c81.ink, 2.4)); s.push(mech8ADot(gx, gy, c81.ink, 4)); s.push(mech8ATxt(gx, gy + 4, 'G', 12, c81.white)); s.push(mech8AArrow(gx, gy - 12, gx + 76, gy - 12, c81.teal, 2.6)); s.push(mech8ATxt(gx + 80, gy - 8, 'P = 240 N', 11.5, c81.teal, 'start')); s.push(mech8AArrow(gx + 44, sy + sh + 4, gx + 44, sy + sh - 32, c81.green, 2.6)); s.push(mech8ATxt(gx + 48, sy + sh - 20, 'N = 784.8 N', 11.5, c81.green, 'start')); s.push(mech8ADim(gx, sy + sh + 24, gx + 44, sy + sh + 24, 'x = 0.183486 m')); s.push(mech8ADim(gx, gy - 26, gx, sy - 26, 'h = 0.6 m')); s.push(mech8ATxt(370, 60, 'P·h = 144 N·m paid by N·x = 784.8 × 0.183486 = 144 N·m', 12.5, c81.tealInk)); return mech8ASvg(740, 230, 'Crate pulled at height with the normal force shifted forward of the center of gravity', s.join('')) })() }] },
+        figures: [{ caption: 'The crate’s two panels: the pull at height h is paid by the normal shifting x = 0.183486 m forward of G — the moment row ΣM_G = 0 drawn to scale (1 m = 240 px).', svg: (() => { const s: string[] = []; const sx = 170, sy = 138, sw = 170, sh = 52, gx = sx + sw / 2, gy = sy + sh / 2; s.push(mech8AHatch(110, sy + sh + 6, 310)); s.push(mech8ARect(sx, sy, sw, sh, c81.panel, c81.ink, 2.4)); s.push(mech8ADot(gx, gy, c81.ink, 4)); s.push(mech8ATxt(gx - 12, gy + 4, 'G', 12, c81.ink, 'end', '700')); s.push(mech8AArrow(gx, gy - 16, gx + 60, gy - 16, c81.teal, 2.4)); s.push(mech8ATxt(gx + 68, gy - 12, 'P = 240 N', 11.5, c81.teal, 'start')); s.push(mech8AArrow(gx + 40, sy + sh + 2, gx + 40, sy + sh - 26, c81.green, 2.4)); s.push(mech8ATxt(gx + 46, sy + sh + 24, 'N = 784.8 N', 11.5, c81.green, 'start')); s.push(mech8ADim(gx, sy + sh + 52, gx + 40, sy + sh + 52, 'x = 0.183486 m')); s.push(mech8ADim(sx + sw + 40, sy, sx + sw + 40, sy + sh, 'h = 0.6 m')); s.push(mech8ATxt(370, 56, 'P·h = 144 N·m paid by N·x = 784.8 × 0.183486 = 144 N·m', 12.5, c81.tealInk, 'middle')); return mech8ASvg(740, 226, 'Crate pulled at height with the normal force shifted forward of the center of gravity', s.join('')) })() }] },
       { q: 'A 4 kg uniform rod of length 0.9 m is pinned at one end and released from rest horizontal. Find α, the acceleration of G, and the pin reaction at that instant.',
         solution: ['Split: I_O = mL²/3 = 4 × 0.81/3 = 1.08 kg·m²; the FBD carries mg = 39.24 N at mid-span plus the pin pair.', 'Take the moment row about the pin: τ_O = mg·(L/2) = 39.24 × 0.45 = 17.658 N·m.', 'So: α = τ/I_O = 17.658/1.08 = 16.35 rad s⁻² — the general 3g/2L wearing these numbers.', 'Check the force row: a_G = (L/2)·α = 0.45 × 16.35 = 7.3575 m s⁻² = 3g/4 down; O_y = m(g − a_G) = 4 × 2.4525 = 9.81 N = mg/4 ✓.',],
         answer: 'α = 16.35 rad s⁻²; a_G = 7.3575 m s⁻² down; O_x = 0, O_y = 9.81 N',
-        figures: [{ caption: 'The 4 kg rod at release: α = 16.35 rad s⁻², a_G = 3g/4, and the pin already carries only a quarter of the weight (1 m = 240 px, arrows at 7 px per unit).', svg: (() => { const s: string[] = []; const ox = 120, oy = 140, L = 216; s.push(mech8APinH(ox, oy)); s.push(mech8ARect(ox, oy - 9, L, 18, c81.panel, c81.ink, 2.4, 4)); const gx = ox + L / 2; s.push(mech8AArrow(gx, oy + 12, gx, oy + 62, c81.red, 2.6)); s.push(mech8ATxt(gx + 8, oy + 48, 'mg = 39.24 N', 11.5, c81.red, 'start')); s.push(mech8ALine(430, 56, 430, 210, c81.sep, 1.4, '5 4')); const kx = 480; s.push(mech8ARect(kx, oy - 9, L, 18, c81.panel, c81.ink, 2.4, 4)); s.push(mech8APin(kx, oy)); const kgx = kx + L / 2; s.push(mech8AArrow(kgx, oy + 12, kgx, oy + 54, c81.amber, 3.2)); s.push(mech8ATxt(kgx + 8, oy + 42, 'm·a_G = 29.43 N (3g/4)', 11.5, c81.amber, 'start')); s.push(mech8AArc(kgx, oy, 34, (-30 * Math.PI) / 180, (250 * Math.PI) / 180, c81.orange, 2)); s.push(mech8ATxt(kgx, oy - 50, 'I_O·α = 17.658 N·m', 11.5, c81.orange)); s.push(mech8ATxt(kx + L / 2, oy + 92, 'α = 16.35 rad s⁻², O_y = 9.81 N = mg/4', 12, c81.tealInk)); return mech8ASvg(740, 240, 'Rod released from horizontal with its kinetic diagram beside the free-body', s.join('')) })() }] },
+        figures: [{ caption: 'The 4 kg rod at release: α = 16.35 rad s⁻², a_G = 3g/4, and the pin already carries only a quarter of the weight (1 m = 240 px, arrows at 7 px per unit).', svg: (() => { const s: string[] = []; const ox = 110, oy = 128, L = 216; s.push(mech8APinH(ox, oy)); s.push(mech8ARect(ox, oy - 9, L, 18, c81.panel, c81.ink, 2.4, 4)); const gx = ox + L / 2; s.push(mech8AArrow(gx, oy + 12, gx, oy + 62, c81.red, 2.6)); s.push(mech8ATxt(gx + 8, oy + 52, 'mg = 39.24 N', 11.5, c81.red, 'start')); s.push(mech8ALine(400, 52, 400, 196, c81.sep, 1.4, '5 4')); const kx = 440; s.push(mech8ARect(kx, oy - 9, L, 18, c81.panel, c81.ink, 2.4, 4)); s.push(mech8APin(kx, oy)); const kgx = kx + L / 2; s.push(mech8AArrow(kgx, oy + 12, kgx, oy + 54, c81.amber, 3.2)); s.push(mech8ATxt(kgx + 8, oy + 44, 'm·a_G = 29.43 N (3g/4)', 11.5, c81.amber, 'start')); s.push(mech8AArc(kgx, oy, 34, (-30 * Math.PI) / 180, (250 * Math.PI) / 180, c81.orange, 2)); s.push(mech8ATxt(kgx + 6, oy - 52, 'I_O·α = 17.658 N·m', 11.5, c81.orange, 'start')); s.push(mech8ATxt(kx + L / 2, oy + 84, 'α = 16.35 rad s⁻², O_y = 9.81 N = mg/4', 12, c81.tealInk, 'middle')); return mech8ASvg(740, 236, 'Rod released from horizontal with its kinetic diagram beside the free-body', s.join('')) })() }] },
     ] },
     { level: 'L4', questions: [
       { q: 'A solid cylinder (m = 30 kg, R = 0.2 m) is pulled at its hub by F = 90 N on a floor with grip. Find a, f, α, and the minimum μs for no slip.',
