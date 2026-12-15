@@ -2036,3 +2036,9 @@ docs/research/pf-ch10-wip/*.pdf
 !/tsconfig.eng-ch09.json
 !/docs/research/mech-ch09-wip/keph105.pdf
 !/docs/research/mech-ch09-wip/keph105.txt
+!/scripts/verify-eng-mech-ch09.ts
+!/scripts/e2e-mech-ch9.sh
+!/scripts/e2e-mech-91.page.js
+!/scripts/e2e-mech-92.page.js
+!/scripts/assemble_eng9.py
+!/tsconfig.eng-ch09.json

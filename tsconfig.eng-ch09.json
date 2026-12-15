@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "incremental": false
+  },
+  "include": [
+    "src/data/library/books/engineering/engineering-mechanics/ch-09.ts",
+    "src/data/library/books/engineering/engineering-mechanics/book.ts",
+    "src/data/library/types.ts",
+    "docs/research/mech-ch09-wip/part-mech901.ts",
+    "docs/research/mech-ch09-wip/part-mech902.ts"
+  ]
+}

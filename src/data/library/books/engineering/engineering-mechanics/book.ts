@@ -3,7 +3,7 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Engineering Mechanics — the first book of the Engineering shelf (Mechanical branch, the shelf’s foundation).
  *
- * STATUS: IN-PROGRESS (ENG RUN 15, 2026-12-15 — chs 1-8 COMPLETE:
+ * STATUS: IN-PROGRESS (ENG RUN 16, 2026-12-15 — chs 1-9 COMPLETE:
  * ch.1 'The Statics Frame' 3/3 (28,410 words); ch.2 'Moments and
  * Rigid-Body Equilibrium' 2/2 (20,068 words); ch.3 'Structural
  * Analysis' 3/3 (31,752 words); ch.4 'Friction and Its Applications'
@@ -11,13 +11,14 @@ import type { Book, Chapter } from '../../../types'
  * 4/4 (RUNS 8-9); ch.6 'Virtual Work' 3/3 (21,334 words, RUN 11 +
  * the RUN 12/13 figure/VLM riders); ch.7 'Kinematics of Particles
  * and Rigid Bodies' 2/2 (RUNS 13-14, 13,484 words); ch.8 'Kinetics:
- * Force and Acceleration' CLOSED COMPLETE 2 of 2 THIS RUN — 8.1
- * 'The Kinetic Diagram Beside the Free-Body' (mech801, 7,633 counted
- * words), 8.2 'Angular Momentum and the Gyroscopic Glimpse' (mech802,
- * 6,387 counted words), both orchestrator-writes after the 7th+8th
- * empty swarm deaths, staged saves commit+pushed per stage; the ground
- * rebuilt after the ninth sandbox recycle; pin_check_mech8 123/123
- * (extended pre-prose); 2 chapters remain planned).
+ * Force and Acceleration' 2/2 (RUN 15, 7,633 + 6,387 words);
+ * ch.9 'Work, Energy and Impulse-Momentum' CLOSED COMPLETE 2 of 2
+ * THIS RUN — 9.1 'The Work-Energy Engine' (mech901, 6,183 counted
+ * words), 9.2 'Linear and Angular Impulse-Momentum' (mech902, 6,059
+ * counted words), both orchestrator-writes after the 9th+10th empty
+ * swarm deaths, staged saves commit+pushed per stage; the ground
+ * recovered after the tenth sandbox recycle; pin_check_mech9 148/148
+ * (extended pre-prose); 1 chapter remains planned).
  *
  * POSITIONING (no-duplication contract): Engineering Mechanics owns the pure mechanics of rigid bodies — equilibrium and plane motion. Strength of Materials grows the deformable body from its statics; Theory of Machines applies its dynamics to links and gears; Lagrange’s equation hands off to the mathematics shelf’s variational arc (Mathematical Methods for Engineering). Physics mechanics belongs to the future Physics shelf (cross-reference when planned).
  *
@@ -42,6 +43,7 @@ import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
 import { chapter8 } from './ch-08'
+import { chapter9 } from './ch-09'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -60,19 +62,8 @@ const chapters: Chapter[] = [
 
   chapter8,
 
-  {
-    number: 9,
-    slug: 'work-energy-and-impulse',
-    title: 'Work, Energy and Impulse-Momentum',
-    summary:
-      'The energy formulation — work of a force and a couple, kinetic energy of bodies in plane motion, conservative forces and potential energy, conservation of energy and the work-energy relation — and the impulse-momentum formulation, linear and angular, impact of rigid bodies included. The formulation census the GATE register names: when each engine is the honest tool.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Work-Energy Engine',
-      'Linear and Angular Impulse-Momentum',
-    ],
-  },
+  chapter9,
+
   {
     number: 10,
     slug: 'lagrange-and-the-doorstep',
