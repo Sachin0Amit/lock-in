@@ -191,7 +191,7 @@ export const algorithms: Book = {
   level: 'First algorithms course → reference-shelf doorstep',
   description:
     'The four-pole algorithms home (CLRS theory, Skiena\u2019s catalog craft, Sedgewick\u2019s implementations, Grokking\u2019s on-ramp). What an algorithm owes plus induction/invariant correctness reasoning and modeling; analysis from the RAM model through Big-Oh to the growth-rate census; divide-and-conquer with recurrences solved three ways (substitution, tree, master) and binary search, Strassen, closest pair; the sorting census to the decision-tree lower bound with linear-time families and selection; searching — BST claims proved, red-black guarantees, augmented structures, randomized hashing; the graph block (BFS/DFS applications, MST with the cut property, Dijkstra derived, flow named); dynamic programming from overlapping subproblems to the canonical census and recognition craft; greedy with its exchange-argument proof duty plus randomized algorithms, Bloom filters and the birthday paradox; amortized analysis and KMP; approximation as NP-coping. Cross-references Data Structures (the engineering), Theory of Computation (the limits); hands off to Machine Learning\u2019s data-bearing cousins.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#c2410c', '#9a3412'],
   chapters,
 }
