@@ -12,8 +12,11 @@ import type { Book, Chapter } from '../../../types'
  * 'Relations: Order and Equivalence' COMPLETE (RUN 5, 4/4, 55,128 words);
  * ch.6 'Graphs: the Mathematics of Connections' COMPLETE (RUN 6, 6/6, the
  * book's largest chapter at 90,429 words, six seats, pins 81/81, keys
- * 00412/00421/00423/00431/00432/01023). Chapters 7-10 planned (ch.7
- * 'Trees' next per the pointer). Lesson ids use the `dm-` prefix
+ * 00412/00421/00423/00431/00432/01023); ch.7 'Trees' COMPLETE (RUN 7,
+ * 3/3, 47,591 words — the recycle disaster ridden with dm701/dm702
+ * re-authored and dm703 rescued, pins 66/66, keys
+ * 01032/01302/01034). Chapters 8-10 planned (ch.8 'Boolean Algebra and
+ * Logic Circuits' next per the pointer). Lesson ids use the `dm-` prefix
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): the book of finite structures,
@@ -63,6 +66,7 @@ import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
+import { chapter7 } from './ch-07'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -71,20 +75,7 @@ const chapters: Chapter[] = [
   chapter4,
   chapter5,
   chapter6,
-  {
-    number: 7,
-    slug: 'trees',
-    title: 'Trees',
-    summary:
-      'The connected acyclic structure: rooted trees and their vocabulary, binary trees and their counting, tree traversals, spanning trees and minimum spanning trees (Prim and Kruskal — the greedy algorithm\u2019s first triumph, owned jointly with Operations Research), and the applications census (search trees, decision trees, prefix codes).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Rooted and Binary Trees',
-      'Traversals and Applications',
-      'Spanning Trees: Prim and Kruskal',
-    ],
-  },
+  chapter7,
   {
     number: 8,
     slug: 'boolean-algebra-and-circuits',

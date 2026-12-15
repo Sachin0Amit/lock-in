@@ -1244,7 +1244,7 @@ export const lessonDm703: Lesson = {
       kind: 'formula',
       name: "Cayley's spanning census",
       latex: '\\text{spanning trees of } K_n = n^{n-2} \\qquad K_3: 3,\\; K_4: 16',
-      note: 'The complete graph K\u2099 owns n^(n\u22122) spanning trees — Cayley’s formula, its proof (Pr\u00fcfer sequences) owned by Combinatorics, named forward. The small registers cash it: K\u2083 owns 3 (the three paths), K\u2084 owns 16 — and the pinned register, a six-vertex subgraph of near-K\u2086, owns far fewer (the engine counts them), which is why spanning-tree COUNTING is its own subject while this chapter owns spanning-tree FINDING.',
+      note: 'The complete graph K\u2099 owns the count n to the n minus 2 spanning trees — Cayley’s formula, its proof (Pr\u00fcfer sequences) owned by Combinatorics, named forward. The small registers cash it: K\u2083 owns 3 (the three paths), K\u2084 owns 16 — and the pinned register, a six-vertex subgraph of near-K\u2086, owns far fewer (the engine counts them), which is why spanning-tree COUNTING is its own subject while this chapter owns spanning-tree FINDING.',
     },
 
     /* -------------------------------------------------------------- */

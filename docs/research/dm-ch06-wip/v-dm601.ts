@@ -7,6 +7,7 @@ import { lessonDm606 } from './part-dm606'
 import { countLessonWords } from '../../../src/data/library/types'
 
 export {}
+declare const process: any
 
 /**
  * v-dm601.ts — the DM chapter harness for the six seats of

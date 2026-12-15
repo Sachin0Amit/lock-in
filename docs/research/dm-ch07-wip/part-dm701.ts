@@ -558,7 +558,7 @@ const dm701F9 = (title: string, desc: string): string => {
   parts.push(dm701Halo(104, 204, '2nd', 9, dm701c.orange, 'end', '700'))
   parts.push(dm701Halo(146, 284, '3rd', 9, dm701c.orange, 'end', '700'))
   parts.push(dm701Txt(226, 330, 'the walk: 5 → 3 → 4', 10.5, dm701c.ink, 'middle', '700'))
-  parts.push(dm701Txt(226, 348, '4 < 5 go left · 4 > 3 go right · found', 9, dm701c.mid, 'middle'))
+  parts.push(dm701Txt(226, 348, '4 &lt; 5 go left · 4 &gt; 3 go right · found', 9, dm701c.mid, 'middle'))
   parts.push(dm701Txt(226, 368, 'each comparison halves the world: 7 → 3 → 1', 9, dm701c.mid, 'middle'))
   // right panel — the bound
   parts.push(dm701Rect(446, 38, 288, 372, 10, dm701c.white, 0.9, dm701c.sep, 1.6))
@@ -611,7 +611,7 @@ const dm701S1 = (): string => {
   parts.push(dm701Txt(590, 130, 'by parents: E = 2i = 2 × 3 = 6', 10, dm701c.ink, 'middle', '700'))
   parts.push(dm701Txt(590, 154, 'by children: E = n − 1 = 7 − 1 = 6', 10, dm701c.ink, 'middle', '700'))
   parts.push(dm701Txt(590, 182, 'the law: i = l − 1 — 3 = 4 − 1 ✓', 10.5, dm701c.ink, 'middle', '700'))
-  parts.push(dm701Txt(590, 208, 'leaves 4 < the ceiling 2³ = 8', 9.5, dm701c.mid, 'middle'))
+  parts.push(dm701Txt(590, 208, 'leaves 4 below the ceiling 2³ = 8', 9.5, dm701c.mid, 'middle'))
   parts.push(dm701Txt(590, 230, 'the law does not need completeness', 9, dm701c.mid, 'middle'))
   parts.push(dm701Badge(590, 262, 'TWO COUNTS, ONE EDGE SET — THEY AGREE', dm701c.panel, dm701c.green, dm701c.green, 8))
   // census strip
@@ -706,7 +706,7 @@ export const lessonDm701: Lesson = {
     'the m-ary and binary trees',
     'the full and complete registers',
     'the counting laws — leaves, levels, i and l',
-    "Cayley's n^(n−2) named forward",
+    "Cayley's $n^{n-2}$ named forward",
   ],
   objectives: [
     'Define the tree twice — connected and acyclic — and verify all four characterizations on the pinned register of 7 vertices and 6 edges, reading the unique-path guarantee through the engine\u2019s own C-to-E walk.',
@@ -1499,7 +1499,7 @@ export const lessonDm701: Lesson = {
       kind: 'formula',
       name: 'The level bound and the leaf ceiling',
       latex: '\\big| \\text{level } i \\big| \\leq m^i, \\qquad l \\leq m^h, \\qquad n \\leq \\frac{m^{h+1} - 1}{m - 1}',
-      note: 'Level i carries at most m to the i vertices (induction on the level); a binary tree of height h carries at most 2^h leaves and at most 2 to the h+1, minus 1, vertices. At h = 2: at most 4 leaves and 7 vertices — the register\u2019s census 1, 2, 4 wears both maxima: it IS the complete tree.',
+      note: 'Level i carries at most m to the i vertices (induction on the level); a binary tree of height $h$ carries at most $2^h$ leaves and at most $2^{h+1} - 1$ h+1, minus 1, vertices. At h = 2: at most 4 leaves and 7 vertices — the register\u2019s census 1, 2, 4 wears both maxima: it IS the complete tree.',
     },
     {
       kind: 'formula',
@@ -1526,7 +1526,7 @@ export const lessonDm701: Lesson = {
         { term: 'internal vertex', def: 'A rooted-tree vertex with at least one child. The register\u2019s internal census: R, A, B — three internal vertices, each owning exactly two children. The partition with the leaves gives n = i + l, read 7 = 3 + 4; the two-edge-count on a full binary tree gives i = l − 1, read 3 = 4 − 1.' },
         { term: 'level and height', def: 'The level of v is the edge-length of the path from the root down to v (the root sits at level 0); the height h is the deepest level reached. The register: levels 0, 1, 2 with census 1, 2, 4, height h = 2 — counted in edges, the convention every bound uses. Re-rooted at C: levels 0..4, census 1, 1, 2, 1, 2, height 4.' },
         { term: 'm-ary tree, full, complete', def: 'An m-ary tree bounds every internal vertex at m children (binary: m = 2, ordered left and right); full means exactly m children per internal vertex; complete means full with every leaf at the same level. The register is full binary and complete: R owns A, B; A owns C, D; B owns E, F; the four leaves all at level 2 — the census 1, 2, 4.' },
-        { term: 'the counting laws', def: 'n = i + l always; full m-ary: n = mi + 1, i = (n − 1)/m, l = (m − 1)i + 1; full binary: i = l − 1. The register: 7 = 3 + 4, (7 − 1)/2 = 3, 3 = 4 − 1. The level bound: level i carries at most m to the i vertices; at height h: at most 2^h leaves and 2^(h+1) − 1 vertices (binary) — the register wears both maxima: 4 leaves, 7 vertices, the complete tree.' },
+        { term: 'the counting laws', def: 'n = i + l always; full m-ary: n = mi + 1, i = (n − 1)/m, l = (m − 1)i + 1; full binary: i = l − 1. The register: 7 = 3 + 4, (7 − 1)/2 = 3, 3 = 4 − 1. The level bound: level i carries at most m to the i vertices; at height $h$: at most $2^h$ leaves and $2^{h+1} - 1$ vertices (binary) — the register wears both maxima: 4 leaves, 7 vertices, the complete tree.' },
         { term: 'Cayley\u2019s formula', def: 'The number of labelled trees on n vertices is n to the n − 2: 3 on 3 vertices, 16 on 4, 125 on 5. Equivalently Kₙ owns n to the n − 2 spanning trees — K₃ owns 3, K₄ owns 16. Met honestly here by exhaustion; the proof — Prüfer\u2019s 1918 sequence correspondence — is named forward to Combinatorics, which owns it.' },
         { term: 'binary search tree', def: 'A binary tree carrying keys with the property: at every vertex, the left subtree\u2019s keys are smaller and the right subtree\u2019s larger. The pinned register: keys 5, 3, 8, 1, 4, 7, 9 landing as the complete tree; search 4 walks 5 → 3 → 4 in three comparisons, at most h + 1 = 3 = ⌈log2 8⌉ on 7 keys. Data Structures owns the implementations — named, never re-taught.' },
         { term: 'subtree', def: 'The tree rooted at any vertex v: v together with all its descendants and the edges between them. The register: the subtree at A is {A, C, D} with edges AC, AD; the subtree at a leaf is the single vertex. Every subtree of a tree is a tree — the fact the recursive definition (basis: one vertex; recursion: a new root above existing roots) is built on.' },
