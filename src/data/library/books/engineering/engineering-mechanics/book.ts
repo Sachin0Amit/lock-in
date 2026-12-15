@@ -3,20 +3,21 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Engineering Mechanics — the first book of the Engineering shelf (Mechanical branch, the shelf’s foundation).
  *
- * STATUS: IN-PROGRESS (ENG RUN 14, 2026-12-15 — chs 1-7 COMPLETE:
+ * STATUS: IN-PROGRESS (ENG RUN 15, 2026-12-15 — chs 1-8 COMPLETE:
  * ch.1 'The Statics Frame' 3/3 (28,410 words); ch.2 'Moments and
  * Rigid-Body Equilibrium' 2/2 (20,068 words); ch.3 'Structural
  * Analysis' 3/3 (31,752 words); ch.4 'Friction and Its Applications'
  * 4/4; ch.5 'Centroids, Centre of Gravity and Moments of Inertia'
  * 4/4 (RUNS 8-9); ch.6 'Virtual Work' 3/3 (21,334 words, RUN 11 +
  * the RUN 12/13 figure/VLM riders); ch.7 'Kinematics of Particles
- * and Rigid Bodies' CLOSED COMPLETE 2 of 2 THIS RUN — 7.1 'Curvilinear
- * Motion and Its Components' (mech701, 6,369 counted words, RUN 13
- * orchestrator-writes after 5 empty swarm deaths), 7.2 'General Plane
- * Motion: the Velocity Construction' (mech702, 7,115 counted words,
- * RUN 14 orchestrator-writes after a 6th empty death); pin_check_mech7
- * 87/87 (extended pre-prose this run); verify-eng-mech-ch07 52/52;
- * 3 chapters remain planned).
+ * and Rigid Bodies' 2/2 (RUNS 13-14, 13,484 words); ch.8 'Kinetics:
+ * Force and Acceleration' CLOSED COMPLETE 2 of 2 THIS RUN — 8.1
+ * 'The Kinetic Diagram Beside the Free-Body' (mech801, 7,633 counted
+ * words), 8.2 'Angular Momentum and the Gyroscopic Glimpse' (mech802,
+ * 6,387 counted words), both orchestrator-writes after the 7th+8th
+ * empty swarm deaths, staged saves commit+pushed per stage; the ground
+ * rebuilt after the ninth sandbox recycle; pin_check_mech8 123/123
+ * (extended pre-prose); 2 chapters remain planned).
  *
  * POSITIONING (no-duplication contract): Engineering Mechanics owns the pure mechanics of rigid bodies — equilibrium and plane motion. Strength of Materials grows the deformable body from its statics; Theory of Machines applies its dynamics to links and gears; Lagrange’s equation hands off to the mathematics shelf’s variational arc (Mathematical Methods for Engineering). Physics mechanics belongs to the future Physics shelf (cross-reference when planned).
  *
@@ -40,6 +41,7 @@ import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
+import { chapter8 } from './ch-08'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -56,19 +58,8 @@ const chapters: Chapter[] = [
 
   chapter7,
 
-  {
-    number: 8,
-    slug: 'kinetics-force-and-acceleration',
-    title: 'Kinetics: Force and Acceleration',
-    summary:
-      'Newton\u2019s second law for particles and for rigid bodies in plane motion (translation, fixed-axis rotation, general plane motion with the kinetic diagram drawn beside the free-body diagram), angular momentum of a rigid body, and the gyroscopic effect named here and priced fully in Theory of Machines.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Kinetic Diagram Beside the Free-Body',
-      'Angular Momentum and the Gyroscopic Glimpse',
-    ],
-  },
+  chapter8,
+
   {
     number: 9,
     slug: 'work-energy-and-impulse',
