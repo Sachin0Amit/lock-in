@@ -204,3 +204,66 @@ const mech8BF6 = (): string => {
   b.push(mech8BTxt(370, 286, 'the full pricing — bearing reactions, ships, aircraft — lives in Theory of Machines; here, the door', 12, c82.mid))
   return mech8BSvg(740, 308, 'A spinning disc whose axle is being turned about the vertical at a quarter radian per second, requiring a fifteen newton metre gyroscopic couple', b.join(''))
 }
+
+/* ==================== opening ==================== */
+const openingBlocks: Block[] = [
+  { kind: 'heading', text: 'The angular ledger: momentum the world cannot take quietly' },
+  { kind: 'para', text: 'Seat 8.1 armed you with the instant engine — forces in, acceleration out, the kinetic diagram beside the free-body diagram. This seat arms you with the other half of the formulation census: angular momentum, the quantity that a spinning or orbiting body carries and that the outside world can only change through a TORQUE. The two seats are one subject read from two sides: ΣF = m·a answers “why is it accelerating NOW”, while the angular-momentum ledger answers a question the force rows handle clumsily — “what does the motion do when the world LEAVES IT ALONE?” The conservation reads in this lesson (the stool rider, the clay capture) are the exam’s favourite way to test that distinction.' },
+  { kind: 'para', text: 'The method is the same two-panel discipline as 8.1, dressed in angular clothes. Where the linear ledger carried momentum p = m·v, the angular ledger about a point O carries L_O — for a particle, m times the moment of the velocity about O; for a rigid body spinning about a fixed axis, the moment of inertia times the spin rate. The outside world’s influence is torque, and the rate law is the angular twin of Newton’s second law: the net external torque equals the rate of change of angular momentum. When the torque is zero the ledger does not move — and THAT sentence, not any formula, is what makes a figure skater spin faster by folding her arms and a neutron star spin in milliseconds by collapsing.' },
+  { kind: 'para', text: 'The lesson closes at a doorway. A spinning body whose axis is being TURNED — precessed — demands a couple to steer it, and the couple’s magnitude is the product of the spin’s angular momentum and the turning rate. That product, the gyroscopic couple, is named and priced once here in its simplest form; the full treatment — the reactive couple’s direction rule, bearing reactions on ships’ engines, aircraft propellers, wheels on a turning bicycle — is Theory of Machines territory, exactly as the chapter summary promised. What this lesson buys you is the honest size of the effect and the ability to say WHY a spinning thing resists being steered.' },
+  { kind: 'callout', tone: 'insight', title: 'The seat in one sentence', text: 'Angular momentum is the motion a torque alone can touch: L_O = m·v·d for a particle, H_O = I_O·ω for a fixed-axis body, τ_ext = dL/dt as the rate law, L = constant when τ_ext = 0 — and a turning spin axis costs a couple C = I·ω_s·φ̇ (the glimpse; the full price in Theory of Machines).' },
+]
+
+/* ==================== sec 1 — the particle's angular momentum ==================== */
+const sec1Blocks: Block[] = [
+  { kind: 'heading', text: '1 · Angular momentum of a particle: the arm decides' },
+  { kind: 'para', text: 'Take a particle of mass m moving with velocity v, and a point O. The particle’s linear momentum p = m·v is fixed by the motion — but its angular momentum about O depends on WHERE O sits, because L_O = r × p, the moment of the momentum about the chosen point. Its magnitude has the form L = m·v·d, where d is the perpendicular arm from O to the LINE of motion — the same moment-of-a-force geometry chapter 2 drilled, applied to momentum instead of force. A particle sliding directly toward or away from O carries ZERO angular momentum about O (the arm is zero); the same particle sliding past O on a near-miss line carries a large one. The quantity is chosen-point-dependent, and every conservation claim in this lesson is a claim about ONE named point at a time.' },
+  { kind: 'example', title: 'Witness W1 — the straight-line puck (angular momentum that refuses to change)', steps: [
+    'Split: a 0.5 kg puck slides in a straight line at v = 4 m s⁻¹; its line of motion passes at perpendicular distance d = 1.5 m from the point O. Wanted: L_O.',
+    'Take: L = m·v·d = 0.5 × 4 × 1.5 = 3.0 kg·m² s⁻¹ — no angle needed, the arm does all the work.',
+    'Now slide the puck 2.5 m along its line from closest approach: the distance to O grows to r = √(1.5² + 2.5²) = √8.5 = 2.915476 m, but the velocity now MEETS that radius at an angle with sin φ = d/r = 1.5/2.915476 = 0.514496 (φ = 30.963757°).',
+    'So: L = m·v·r·sin φ = 0.5 × 4 × 2.915476 × 0.514496 = 3.0 kg·m² s⁻¹ — the SAME value, because r·sin φ = d always: as r grows, the arm shrinks to pay.',
+    'Check: no force acts on the puck (smooth ice), so no torque about O, so the ledger cannot move — the constancy is the conservation law, verified twice ✓.',
+    'Hence: a straight line past a point carries CONSTANT angular momentum about that point (figure F1) — the fact Kepler’s second law wears for planets and the fact the clay-capture exam question will spend.',
+  ] },
+  { kind: 'para', text: 'On a circular path the arm is always the radius, so the ledger reads at its simplest: L = m·v·r, and since v = ω·r it also reads L = m·ω·r². That double form is worth a second look because it previews the rigid body’s formula: the rigid body is just MANY particles at many radii sharing one ω, so its angular momentum is the SUM of m·ω·r² over all particles — and the sum Σm·r² is exactly the moment of inertia I that chapter 5 mass-produced. The circular-orbit bead below is the one-particle version of the spinning disc in section 2; the two formulas differ only in whether the radius list has one entry or a million.' },
+  { kind: 'example', title: 'Witness W2 — the circular-orbit bead', steps: [
+    'Split: a 0.2 kg bead rides a circular track of r = 0.8 m at v = 2.4 m s⁻¹. Wanted: L about the center.',
+    'Take: L = m·v·r = 0.2 × 2.4 × 0.8 = 0.384 kg·m² s⁻¹.',
+    'So: ω = v/r = 3 rad s⁻¹, and the second form replays it: L = m·ω·r² = 0.2 × 3 × 0.64 = 0.384 ✓.',
+    'Check: the track’s normal force points at the center — zero arm, zero torque about O — so this L is conserved while the bead coasts on the track.',
+    'Hence: both forms agree (figure F2); the bead is the one-entry preview of the body that follows.',
+  ] },
+  { kind: 'callout', tone: 'definition', title: 'The arm, formally', text: 'L_O = m·(r × v): magnitude m·v·d with d the perpendicular distance from O to the velocity’s line of action. Equivalently m·v·r·sin φ where φ is the angle between r and v. The direction is normal to the plane of r and v — for our plane problems, out of the page or into it.' },
+]
+
+/* ==================== sec 2 — the rigid body's fixed-axis stock ==================== */
+const sec2Blocks: Block[] = [
+  { kind: 'heading', text: '2 · The rigid body’s fixed-axis stock: H = I·ω' },
+  { kind: 'para', text: 'A rigid body spinning about a fixed axis carries the sum of all its particles’ ledgers: H = Σm·ω·r² = ω·Σm·r² = I·ω. Every particle shares the same ω, so the spin rate factors out and the geometry term — the moment of inertia — takes over as the body’s angular-momentum capacity. The NCERT rotation register carries the honest fine print and this lesson keeps it: L and ω are not necessarily parallel vectors in general, but for rotation about a fixed axis that is an AXIS OF SYMMETRY of the body (our discs, rods and wheels — every plane body this shelf spins), the scalar relation H = I·ω holds exactly. That is the register every engineering exam writes in, and the two rows above it — τ = I·α from seat 8.1 and H = I·ω here — are the same body seen at an instant and as a stock.' },
+  { kind: 'example', title: 'Witness W3 — the spinning disc (and the geometry lever)', steps: [
+    'Split: a solid disc, m = 9 kg and R = 0.4 m, spins at ω = 12 rad s⁻¹ about its symmetry axis. Wanted: H and the rotational kinetic energy.',
+    'Take: I = mR²/2 = 9 × 0.16/2 = 0.72 kg·m².',
+    'So: H = I·ω = 0.72 × 12 = 8.64 kg·m² s⁻¹.',
+    'The energy side: K = I·ω²/2 = 0.72 × 144/2 = 51.84 J — the stock and the energy are different ledgers on the same motion.',
+    'Check with the ring: the same mass and radius as a RING (all mass at R) gives I = mR² = 1.44 and H = 1.44 × 12 = 17.28 kg·m² s⁻¹ — DOUBLE the disc’s, at the same spin rate.',
+    'Hence: geometry, not mass alone, stores angular momentum (figure F3) — the same lever seat 8.1’s rolling closed form showed from the force side: the ring is hardest to spin up and hardest to stop.',
+  ] },
+  { kind: 'para', text: 'Bodies stacked on ONE shaft simply add their stocks: a flywheel of I₁ plus a coupling disc of I₂ spinning together at ω carries (I₁ + I₂)·ω. This is the exercise roster’s shaft-pair read, and it is also the design intuition behind flywheels — the reason a punch press stores its motor’s work in a heavy disc and spends it in one stroke. Note what the stock formula does NOT say: it does not say the body is in equilibrium, and it does not say the motion continues by itself forever — it says the spin exists, the rate law below says how it changes, and conservation says when it cannot.' },
+  { kind: 'callout', tone: 'exam', title: 'H = I·ω holds on the symmetry axis — quote the fine print', text: 'Exam questions love the phrase “rotating about its symmetry axis.” For plane bodies (discs, rods in the plane, wheels) the axis of spin IS a symmetry axis and the scalar law is exact. The exotic cases — a spinning top tilted off its symmetry line, the gyroscope’s three-dimensional ballet — are Theory of Machines territory; if an engineering-mechanics exam asks for H on a plane body, H = I·ω is the law, no apology needed.' },
+]
+
+/* ==================== sec 3 — the rate law ==================== */
+const sec3Blocks: Block[] = [
+  { kind: 'heading', text: '3 · The rate law: torque writes on the ledger' },
+  { kind: 'para', text: 'The angular twin of Newton’s second law is one line: τ_ext = dH/dt. The net external torque about a point equals the rate at which that point’s angular-momentum ledger changes. Seat 8.1 already used its fixed-axis face — τ_O = I_O·α — because with H = I·ω on a symmetry axis, dH/dt = I·dω/dt = I·α. But the general line is stronger: it works even when I changes with time (the stool rider of section 4), and it works for particles (the straight-line puck’s zero-torque/zero-rate read). Every conservation claim in engineering mechanics is this line with the left side set to zero.' },
+  { kind: 'example', title: 'Witness W5 — the constant torque writes a straight line', steps: [
+    'Split: a body with I = 2.5 kg·m² about its axis is driven by a constant torque M = 6 N·m. Wanted: α, ω(3), L(3).',
+    'Take: α = M/I = 6/2.5 = 2.4 rad s⁻² — the 8.1 row, honestly.',
+    'So: ω(t) = α·t = 2.4·t, and the ledger climbs L(t) = I·ω = 6·t — exactly M·t, to the last decimal, for any t.',
+    'At t = 3 s: L(3) = 18 kg·m² s⁻¹ and ω(3) = 7.2 rad s⁻¹ (figure F5).',
+    'Check: the slope of the L-line IS the torque — 6 N·m drawn as 6 units per second; the graph and the algebra are the same statement ✓.',
+    'Hence: a constant torque writes a straight line on the ledger, L(t) = M·t — the seed of the angular impulse-momentum engine that chapter 9 integrates: ∫M dt = ΔH over any interval.',
+  ] },
+  { kind: 'para', text: 'The same law read BACKWARD prices braking: a flywheel spinning with H = I·ω against a constant opposing torque M loses its stock at rate M, so the stopping time is I·ω/M. That one-line result is the roster’s brake question, and it is the angular cousin of the linear “how long does friction take to stop this block” — the same division, dressed in rotational units. What the rate law does NOT do is tell you how far the body TURNED while stopping (that is an energy question) or what the speed is after a COLLISION (that is the conservation read of the next section, because collisions are torque-free at the instant they act).' },
+]
