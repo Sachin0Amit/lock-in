@@ -67,6 +67,7 @@ import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
+import { chapter8 } from './ch-08'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -76,20 +77,7 @@ const chapters: Chapter[] = [
   chapter5,
   chapter6,
   chapter7,
-  {
-    number: 8,
-    slug: 'boolean-algebra-and-circuits',
-    title: 'Boolean Algebra and Logic Circuits',
-    summary:
-      'The two-valued world: Boolean expressions and their algebra, truth-functional completeness, logic gates and combinational circuits, minimization (Karnaugh maps), and the honest note that this is Mathematical Logic\u2019s propositional calculus wearing silicon — the computer-science doorstep in its most concrete form.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Boolean Expressions and Their Algebra',
-      'Gates and Combinational Circuits',
-      'Boolean Algebra',
-    ],
-  },
+  chapter8,
   {
     number: 9,
     slug: 'models-of-computation',

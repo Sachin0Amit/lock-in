@@ -1,7 +1,7 @@
 {
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-15 (maths DM RUN 7: discrete-mathematics ch.7 Trees CLOSED COMPLETE 3 of 3 — 47,591 words; the recycle disaster ridden (dm701/dm702 re-authored, dm703 rescued); harness v-dm701 115/115; pack v2 905 lessons; the DM SVG audit 319/0)",
+ "updated": "2026-12-15 (maths DM RUN 8: discrete-mathematics ch.8 Boolean Algebra and Logic Circuits CLOSED COMPLETE 3 of 3 — 43,740 words; harness v-dm801 109/109; pack v3 908 lessons; the DM SVG audit 353/0)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -5536,5 +5536,18 @@
   "gates": "pins_dm7 66/66; v-dm701 harness 115/115; v-dm601 re-run 216/216; tsc scoped 0 both; eslint 0; lib:pack + lib:check PASS 905 lessons (+3) / 6,982,591 words; routes 200",
   "push": "a4301fea the rescue / 37eca426 A+B rebuilds / 416879de dm703 completed — every seat pushed at landing; close + ledgers at run end",
   "next": "DM RUN 8 — ch.8 'Boolean Algebra and Logic Circuits' (Boolean Expressions and Their Algebra / Gates and Combinational Circuits / Boolean Algebra), then ch.9-10, then the next mathematics book per the owner's whole-shelf directive"
+ },
+ "mathsRun8": {
+  "run": "DM RUN 8",
+  "closed": "2026-12-15",
+  "chapter": "discrete-mathematics ch.8 'Boolean Algebra and Logic Circuits'",
+  "seats": {
+   "dm801": "Boolean Expressions and Their Algebra — 15,183 words, key 01233 (the law census with BOTH distributives, De Morgan both directions, the pinned F table, duality)",
+   "dm802": "Gates and Combinational Circuits — 13,857 words, key 01332 (the six-gate census, the adders with the eight-row audit, the ripple, NAND completeness, the mux; orchestrator-completed tail)",
+   "dm803": "Boolean Algebra: Minimization and the Karnaugh Map — 14,700 words, key 01341 (the consensus theorem, the quad collapse, the majority function with the engine's minimality certificate, Stone's theorem; orchestrator-completed tail)"
+  },
+  "chapterTotal": "43,740 words / 34 SVGs 0 XML errors / 45 exercises / keys 01233+01332+01341 pairwise distinct",
+  "gates": "pins_dm8 61/61; v-dm801 harness 109/109; tsc 0; eslint 0; pack PASS 908 lessons (+3); routes 200 x4",
+  "next": "DM RUN 9 — ch.9 'Models of Computation', then ch.10 'The Synthesis and the Doorstep' — the book closes; then the next mathematics book per the owner's whole-shelf directive"
  }
 }

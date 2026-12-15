@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-15 16:36:46 (Asia/Kolkata)",
+  "generated": "2026-12-15 17:52:02 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -19491,7 +19491,7 @@
         "description": "The book of finite structures. The discrete viewpoint against the continuous shelf; algorithms with their growth and complexity (big-O and the census); recursion and induction industrialized (strong induction, structural induction, program correctness); advanced counting — pigeonhole at depth, combinations with repetition, inclusion-exclusion with derangements, linear recurrences; relations deepened into order and equivalence (partitions, Hasse diagrams, lattices); graphs with isomorphism, connectivity, Euler and Hamilton paths and shortest paths; trees with traversals and spanning trees; and Boolean algebra wearing silicon — gates, circuits, Karnaugh maps. The overlaps with its neighbours are cross-referenced, never duplicated: logic to Mathematical Logic, sets to Set Theory, number theory to Number Theory, counting fundamentals to Advanced Algebra. Hands off to Combinatorics, Probability and the computer-science shelf.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 7,
+        "chaptersWritten": 8,
         "chapters": [
           {
             "number": 1,
@@ -21453,15 +21453,211 @@
             "slug": "boolean-algebra-and-circuits",
             "title": "Boolean Algebra and Logic Circuits",
             "summary": "The two-valued world: Boolean expressions and their algebra, truth-functional completeness, logic gates and combinational circuits, minimization (Karnaugh maps), and the honest note that this is Mathematical Logic’s propositional calculus wearing silicon — the computer-science doorstep in its most concrete form.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Boolean Expressions and Their Algebra",
-              "Gates and Combinational Circuits",
-              "Boolean Algebra"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "dm-boolean-expressions-and-their-algebra",
+                "number": "8.1",
+                "title": "Boolean Expressions and Their Algebra",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 15183,
+                "readMins": 76,
+                "concepts": [
+                  "Boolean variables and the two-valued world",
+                  "the Boolean operations AND, OR, NOT",
+                  "the law census — identity, domination, idempotent, complement",
+                  "the distributive pair (BOTH laws)",
+                  "De Morgan and involution",
+                  "the duality principle"
+                ],
+                "objectives": [
+                  "Define the Boolean variable and the two-valued world — 0 as false, 1 as true, never as numbers — and build the AND, OR and NOT tables the whole algebra stands on, reading the set-theory mirror beside them.",
+                  "State the full law census — identity, domination, idempotent, complement, commutative, associative, absorption — and verify every law by the standing proof technique: exhaustive table check on the two rows, the four pairs, or the eight triples.",
+                  "Prove both distributive laws and recognize them as the algebra’s signature, marking exactly where the ordinary-arithmetic analogy holds and where it breaks — one distributive is arithmetic’s own, the other is Boolean-only.",
+                  "Apply De Morgan’s laws in both directions, name the involution law for double negation, and walk the pinned reduction x AND (NOT x OR y) = x AND y through its two-case audit on x.",
+                  "Build the eight-row truth table of the pinned F = (x OR y) AND z, read its minterms 3, 5 and 7, construct the three-minterm nine-literal disjunctive normal form, and census the 8 input triples and the 256 functions of three variables.",
+                  "Write the dual of any law by swapping AND with OR and 0 with 1, check that the dual of every census law is another law, and place the chapter arc — 8.2 the silicon, 8.3 the minimization — with the GATE CS shapes priced."
+                ],
+                "prerequisites": [
+                  "dm-the-logic-toolkit-assembled",
+                  "dm-properties-and-closures"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 24,
+                  "heading": 6,
+                  "callout": 14,
+                  "figure": 8,
+                  "example": 3,
+                  "derivation": 3,
+                  "table": 3,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 4,
+                  "historical": 1,
+                  "warn": 4,
+                  "theorem": 4,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 16
+              },
+              {
+                "id": "dm-gates-and-combinational-circuits",
+                "number": "8.2",
+                "title": "Gates and Combinational Circuits",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 13857,
+                "readMins": 69,
+                "concepts": [
+                  "the gate census — AND, OR, NOT, XOR, NAND, NOR",
+                  "the half and full adders",
+                  "the ripple carry",
+                  "NAND completeness (the universal gate)",
+                  "the multiplexer",
+                  "combinational versus sequential (the honest door)"
+                ],
+                "objectives": [
+                  "Draw the six-gate census — AND, OR, NOT, XOR, NAND, NOR — reading each gate’s full input table as the engine verified it, and define the combinational circuit as outputs from inputs alone, naming the sequential boundary honestly.",
+                  "Build the half adder from the algebra — sum = x XOR y, carry = x AND y — auditing its two-gate census and four-row register, then lift to the full adder: five gates, the eight-row audit, 1+1+1 = 11.",
+                  "Chain full adders into the ripple-carry register, walking 11 + 1 = 100 bit by bit as the carry ripples through, and price the honest cost — the longest carry chain on n bits — naming Digital Logic Design as the timing owner.",
+                  "Prove NAND completeness — NOT from x NAND x, AND from the double NAND, OR from the two self-NANDs — as De Morgan in silicon, verified on every input pair, and explain the transistor economics of the universal gate.",
+                  "Wire the 2-to-1 multiplexer from its selector equation out = (s AND x) OR (NOT s AND y), count the gate census of every circuit in the lesson, and climb the abstraction ladder from gates to processors, naming Computer Organization.",
+                  "Read the GATE CS register’s three costumes — gate-table identification, adder outputs on given inputs, and the NAND-construction item — pricing every distractor with the pinned censuses, and place lesson 8.3’s minimization as the next door."
+                ],
+                "prerequisites": [
+                  "dm-boolean-expressions-and-their-algebra",
+                  "dm-algorithms-as-objects"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 27,
+                  "heading": 6,
+                  "callout": 12,
+                  "figure": 8,
+                  "table": 3,
+                  "example": 2,
+                  "derivation": 2,
+                  "equation": 1,
+                  "algorithm": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "formula": 6,
+                  "terms": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 5,
+                  "historical": 1,
+                  "warn": 2,
+                  "theorem": 2,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "dm-boolean-algebra-minimization",
+                "number": "8.3",
+                "title": "Boolean Algebra: Minimization and the Karnaugh Map",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 14700,
+                "readMins": 74,
+                "concepts": [
+                  "the consensus theorem",
+                  "the minterm canonical form",
+                  "Karnaugh maps and the grouping law",
+                  "prime implicants and the minimal cover",
+                  "the majority function as the pinned register",
+                  "the abstract Boolean algebra and Stone’s theorem named"
+                ],
+                "objectives": [
+                  "State and prove the consensus theorem $xy + x'z + yz = xy + x'z$ twice — by exhaustive verification over all eight input triples and by the absorption algebra — then apply it to delete redundant terms from a sum of products.",
+                  "Read the Karnaugh map as the truth table rearranged on Gray-code axes — adjacent cells differ in exactly one bit — and apply the grouping law: groups of 1, 2, 4, 8, 16 cells only, the wrap-around pairing the left column with the right.",
+                  "Walk the two pinned registers on the eight-cell map — the quad $m(1, 3, 5, 7)$ reading as the single literal $z$ (twelve literals collapsing to one) and the majority function $m(3, 5, 6, 7)$ reading as $xy + xz + yz$ (three terms, six literals) — and verify each reading against the engine.",
+                  "Define implicant and prime implicant, enumerate the majority function’s seven implicants — the three two-literal primes plus the four minterms — and solve the cover problem, landing on the minimum the engine certified: six literals, three terms, no cheaper DNF.",
+                  "Build the abstract Boolean algebra from the two-element algebra as the atom, draw the four-element algebra as the powerset of {a, b} — union as OR, intersection as AND, complement as NOT — and name Stone’s representation theorem: every finite Boolean algebra is a powerset algebra.",
+                  "Read the GATE CS register’s three costumes — the K-map reading item, the minimal DNF item, the consensus costume — pricing every distractor with the pinned registers, and place the book’s closing arc: chapter 9’s machines and chapter 10’s synthesis."
+                ],
+                "prerequisites": [
+                  "dm-boolean-expressions-and-their-algebra",
+                  "dm-gates-and-combinational-circuits"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 24,
+                  "heading": 6,
+                  "callout": 14,
+                  "derivation": 1,
+                  "example": 3,
+                  "figure": 8,
+                  "table": 3,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 8,
+                  "theorem": 3,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 43740
           },
           {
             "number": 9,
@@ -96542,14 +96738,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 676,
-      "totalLines": 740138,
+      "srcFilesTracked": 677,
+      "totalLines": 744587,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 695243,
+        "src/data/library (content model + books)": 699692,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -181458,35 +181654,215 @@
           "del": 1
         }
       ]
+    },
+    {
+      "sha": "f6ee2d0f85b3adffaf25509de7bb638a974a31ac",
+      "short": "f6ee2d0f",
+      "date": "2026-12-15 11:10",
+      "message": "maths DM RUN 7: discrete-mathematics ch.7 'Trees' CLOSED COMPLETE 3 of 3 — 47,591 words — the seats: dm701 'Rooted and Binary Trees' 15,165w key 01032 (the R..F register 7v 6e, the handshake audit 12 = 2 x 6, the full-binary law, the extremal laws 2^h = 4 and 2^(h+1) - 1 = 7, the four characterizations with the unique path C-A-R-B-E, Cayley 3/16 by exhaustion named forward to Combinatorics, the BST register 5-3-8-1-4-7-9) + dm702 'Traversals and Applications' 16,955w key 01302 (the expression tree (a+b)x(c-d) with all three orders engine-verified, the postfix evaluation 25 on the stack, the 8-coin decision tree at 3 weighings, the BST walks with the inorder = sorted-order theorem, the prefix census with the Kraft equality) + dm703 'Spanning Trees: Prim and Kruskal' 15,471w key 01034 (the register a..f weights 1..9 all distinct, Kruskal's b-c 1/a-c 2/d-e 3/e-f 4/b-d 6 total 16 with the union-find census, Prim's settling a(0) c(2) b(1) d(6) e(3) f(4) AGREEING, the cut and cycle properties proved by the exchange argument, the exhaustive uniqueness, the MST != shortest-paths warn, Boruvka 1926) — THE DISASTER RIDDEN: the mid-run recycle killed the original dm701/dm702 (committed unpushed) and the run re-authored both from the banked specs with dm703 rescued (11,104-word partial) and completed by the orchestrator; every seat pushed the moment it landed thereafter — GATES: pins_dm7 66/66, the chapter harness v-dm701.ts 115/115 (written this run; three plain-text carets caught and fixed, two raw < in SVG text fixed at source), v-dm601 re-run 216/216, 319 DM SVGs 0 XML errors (audit grown for ch-07), tsc 0 both wip configs, eslint 0, lib:pack + lib:check PASS 905 lessons (+3 exactly), routes 200 x5 on the fresh post-recycle prod build (one OOM ridden); ledgers (WORKLOG + PROGRESS mathsRun7 + DETAILED_LOG + RESUME_POINTER -> DM RUN 8 ch.8 'Boolean Algebra and Logic Circuits' + WORK_INVENTORY regenerated) + the STATUS comment brought true (chs 1-7 COMPLETE, 8-10 planned)",
+      "filesChanged": 12,
+      "insertions": 10701,
+      "deletions": 5919,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5512,
+          "del": 5497
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 403,
+          "del": 396
+        },
+        {
+          "path": "docs/research/dm-ch06-wip/v-dm601.ts",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch07-wip/part-dm701.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/dm-ch07-wip/part-dm703.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/dm-ch07-wip/v-dm701.ts",
+          "add": 291,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-dm-shipped-svg.ts",
+          "add": 2,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/book.ts",
+          "add": 7,
+          "del": 16
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-07.ts",
+          "add": 4460,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "9e78bc2ad32fe74e7b1f8aa5b8088ff953451c80",
+      "short": "9e78bc2a",
+      "date": "2026-12-15 11:14",
+      "message": "maths DM RUN 8 scaffolding banked: discrete-mathematics ch.8 'Boolean Algebra and Logic Circuits' — the master plan (THREE seats dm801-dm803 per the book.ts spine), the pins engine pins_dm8.py 61/61 ALL GREEN pre-prose (the law census — identity/domination/idempotent/complement/commutative/associative/BOTH distributives/absorption both ways/De Morgan both directions/involution — every law exhaustively verified; the pinned F = (x OR y) AND z with its eight-row table and the minterms 3,5,7; the gate census AND/OR/NOT/XOR/NAND/NOR; the half adder's 2-gane census and the full adder's 5-gate census with the eight-row arithmetic audit (x+y+cin as binary); the ripple 11+1 = 100; the NAND-completeness trio engine-verified; the multiplexer; the consensus theorem; the quad m(1,3,5,7) = z collapsing 12 literals to 1; the majority function m(3,5,6,7) with the engine's exhaustive minimality certificate — 7 implicants, minimum-literal DNF = 6, minimum term count = 3; the K-map structure censuses; the powerset algebra with Stone's theorem named), keys 01233/01332/01341 free + one-repeat + pairwise distinct on the live 905-lesson registry, all three seat specs + stubs scoped-tsc clean, tsconfig.dm-ch08.json",
+      "filesChanged": 10,
+      "insertions": 405,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/DM_CH08_MASTER_PLAN.md",
+          "add": 33,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch08-wip/part-dm801.ts",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch08-wip/part-dm802.ts",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch08-wip/part-dm803.ts",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch08-wip/spec-dm801.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch08-wip/spec-dm802.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch08-wip/spec-dm803.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_dm8.py",
+          "add": 197,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.dm-ch08.json",
+          "add": 9,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "8528774bd05c81b8980fd8fa423e97c0ccc134d3",
+      "short": "8528774b",
+      "date": "2026-12-15 11:45",
+      "message": "maths DM RUN 8 shelter: seat A dm801 'Boolean Expressions and Their Algebra' banked COMPLETE — 15,183 words key 01233 (8 body + 3 solution figures, 15 exercises, the full law census engine-verified with BOTH distributives, De Morgan both directions, the pinned F = (x OR y) AND z eight-row table with the minterms 3/5/7, the nine-literal DNF, duality, the two atoms; the agent's report died at the deadline, the file complete on disk — the filesystem-is-truth law)",
+      "filesChanged": 1,
+      "insertions": 1443,
+      "deletions": 7,
+      "files": [
+        {
+          "path": "docs/research/dm-ch08-wip/part-dm801.ts",
+          "add": 1443,
+          "del": 7
+        }
+      ]
+    },
+    {
+      "sha": "de280559d3f1ce728249c4c4d2d73eb336546521",
+      "short": "de280559",
+      "date": "2026-12-15 11:47",
+      "message": "maths DM RUN 8 shelter: seat B dm802 'Gates and Combinational Circuits' COMPLETE — the agent died at the wall after section vi with all figure builders banked and the ORCHESTRATOR completed the tail (formula cards + terms + the 15-exercise ladder with S1 full-adder-traced / S2 XOR-from-four-NANDs / S3 two-bit-ripple solution figures wired) — 13,857 words key 01332 (8 body + 3 solution figures, the six-gate census, the half adder's 2-gate and full adder's 5-gate censuses with the eight-row arithmetic audit, the ripple 11+1 = 100, the NAND-completeness trio engine-verified, the multiplexer, the abstraction ladder)",
+      "filesChanged": 1,
+      "insertions": 1539,
+      "deletions": 5,
+      "files": [
+        {
+          "path": "docs/research/dm-ch08-wip/part-dm802.ts",
+          "add": 1539,
+          "del": 5
+        }
+      ]
+    },
+    {
+      "sha": "471c306619b47fec6f9ff644ce547474e4245624",
+      "short": "471c3066",
+      "date": "2026-12-15 12:19",
+      "message": "maths DM RUN 8 shelter: seat C dm803 'Boolean Algebra: Minimization and the Karnaugh Map' COMPLETE — the agent died at the wall after the exercises and the ORCHESTRATOR completed the tail (formula cards + terms) — 14,700 words key 01341 (8 body + 4 solution figures, 15 exercises, the consensus theorem, the quad m(1,3,5,7) = z collapsing 12 literals to one, the majority function with the engine's exhaustive minimality certificate — 7 implicants, minimum-literal DNF 6, minimum term count 3, the K-map structure censuses, the powerset algebra with Stone's theorem named)",
+      "filesChanged": 1,
+      "insertions": 1607,
+      "deletions": 5,
+      "files": [
+        {
+          "path": "docs/research/dm-ch08-wip/part-dm803.ts",
+          "add": 1607,
+          "del": 5
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 198,
+    "chaptersWritten": 199,
     "chaptersInProgress": 0,
-    "lessonsWritten": 905,
-    "wordsAuthored": 7013953,
-    "termsDefined": 8573,
-    "quizItems": 4525,
-    "exerciseQuestions": 10079,
+    "lessonsWritten": 908,
+    "wordsAuthored": 7057693,
+    "termsDefined": 8609,
+    "quizItems": 4540,
+    "exerciseQuestions": 10124,
     "blockTotals": {
-      "para": 21375,
-      "callout": 5999,
-      "heading": 6020,
-      "list": 876,
-      "terms": 1252,
+      "para": 21450,
+      "callout": 6039,
+      "heading": 6038,
+      "list": 877,
+      "terms": 1255,
       "image": 104,
-      "equation": 1111,
-      "figure": 3129,
-      "derivation": 1481,
-      "table": 2007,
-      "example": 3410,
-      "quiz": 905,
-      "exercises": 909,
-      "formula": 2745,
-      "algorithm": 566,
+      "equation": 1112,
+      "figure": 3153,
+      "derivation": 1487,
+      "table": 2016,
+      "example": 3418,
+      "quiz": 908,
+      "exercises": 912,
+      "formula": 2763,
+      "algorithm": 568,
       "glossary": 2,
       "definition": 2
     }
