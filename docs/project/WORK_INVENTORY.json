@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-15 06:19:32 (Asia/Kolkata)",
+  "generated": "2026-12-15 07:32:08 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -81865,7 +81865,7 @@
         "description": "The branch’s full register: chemical thermodynamics with the laws’ chemistry dress, chemical and ionic equilibrium with the pH machinery, the folded electrochemistry and chemical-kinetics arcs at full depth, the solid state and solutions registers, gaseous and surface chemistry, and the spectroscopy-and-advanced-thermodynamics doorway to the research register.",
         "status": "in-progress",
         "chaptersPlanned": 12,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -82756,19 +82756,430 @@
             "slug": "ionic-equilibria",
             "title": "Ionic Equilibria",
             "summary": "The acid-base register deepened — the Ostwald dilution law for weak electrolytes; pH computed across the families; buffers solved with the Henderson craft; solubility product with common-ion arithmetic; and salt hydrolysis with the titration-curve preview.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Ostwald’s Dilution Law",
-              "The pH Families",
-              "Buffers, Henderson and the Titration Map",
-              "Polybasic Acids and Polyacidic Bases",
-              "Solubility Product and the Common Ion",
-              "Salt Hydrolysis Priced",
-              "Strength of Binary Acids and Oxyacids"
+            "status": "complete",
+            "lessonsWritten": 7,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pchem-ostwald-dilution",
+                "number": "4.1",
+                "title": "Ostwald’s Dilution Law",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6277,
+                "readMins": 31,
+                "concepts": [
+                  "degree of dissociation α",
+                  "Ostwald dilution law",
+                  "weak-acid approximation",
+                  "the 5% rule",
+                  "quadratic in α",
+                  "pKa ladder",
+                  "NCERT 0.02 M HF register"
+                ],
+                "objectives": [
+                  "Write the dilution law $K_a = \\frac{c\\alpha^2}{1-\\alpha}$ for a weak monobasic acid and reduce it honestly to $\\alpha = \\sqrt{K_a/c}$ only when the physics allows.",
+                  "Solve the NCERT 0.02 M HF register end to end: the quadratic $\\alpha^2 + 1.6 \\times 10^{-2}\\alpha - 1.6 \\times 10^{-2} = 0$, α = 0.1187, [H₃O⁺] = 2.375 × 10⁻³ M, pH = 2.624.",
+                  "Apply the 5% rule as a working test: the approximation held for 0.10 M acetic acid (0.66% error) and failed for 0.02 M HF (6.5% error), and say why in each case.",
+                  "Convert the Table 6.6 constants to the pKa ladder — HF 3.456, acetic 4.759, HCN 9.310 — and read strength directly off the log scale.",
+                  "Replay every computed register through the Ostwald form $c\\alpha^2/(1-\\alpha)$ to confirm the constant returns, the professional habit that catches arithmetic slips."
+                ],
+                "prerequisites": [
+                  "pchem-constant-arithmetic",
+                  "pchem-quotient-teller"
+                ],
+                "sources": [
+                  "ncert-class11-chem-equilibrium",
+                  "openstax-chemistry-2e"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 25,
+                  "image": 1,
+                  "callout": 4,
+                  "figure": 4,
+                  "example": 1,
+                  "derivation": 1,
+                  "table": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-ph-families",
+                "number": "4.2",
+                "title": "The pH Families",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6108,
+                "readMins": 31,
+                "concepts": [
+                  "pH and pOH",
+                  "pKw = 14 at 298.15 K",
+                  "strong-acid and strong-base registers",
+                  "the weak-acid pH ladder",
+                  "conjugate pair identities pKa + pKb = pKw",
+                  "the extreme-dilute water correction",
+                  "the NH₄⁺/NH₃ register"
+                ],
+                "objectives": [
+                  "Run the strong registers without machinery: 0.01 M HCl to pH 2, 0.01 M NaOH to pH 12, and say why no constant is needed.",
+                  "Seat the weak-acid family on its pH ladder using $[\\mathrm{H_3O^+}] = \\sqrt{K_a\\,c}$ — acetic at 0.10 M to pH 2.880 — with the licence check from the previous lesson attached.",
+                  "Carry the conjugate identities: pKa + pKb = pKw at 298.15 K, priced on the NCERT problem-6.43 ladder (Kb(F⁻) = 1.47 × 10⁻¹¹, Kb(HCOO⁻) = 5.56 × 10⁻¹¹, Kb(CN⁻) = 2.08 × 10⁻⁶) and on the NH₄⁺/NH₃ register (5.6 × 10⁻¹⁰ × 1.8 × 10⁻⁵ = 1.008 × 10⁻¹⁴).",
+                  "Solve the extreme-dilute register honestly: 1 × 10⁻⁸ M HCl needs the water correction, $[\\mathrm{H^+}] = (c + \\sqrt{c^2 + 4K_w})/2 = 1.05 \\times 10^{-7}$, pH = 6.979 — the acid never makes anything basic.",
+                  "Read any pH against the 0-14 thermometer and name the family — strong, weak, neutral, basic — that owns that seat."
+                ],
+                "prerequisites": [
+                  "pchem-ostwald-dilution",
+                  "pchem-phase-rule"
+                ],
+                "sources": [
+                  "ncert-class11-chem-equilibrium",
+                  "openstax-chemistry-2e"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 24,
+                  "image": 1,
+                  "callout": 5,
+                  "figure": 4,
+                  "table": 1,
+                  "example": 1,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "exam": 1,
+                  "historical": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-buffers-henderson",
+                "number": "4.3",
+                "title": "Buffers, Henderson and the Titration Map",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6038,
+                "readMins": 30,
+                "concepts": [
+                  "buffer solutions",
+                  "the Henderson-Hasselbalch equation",
+                  "equal-ratio seat pH = pKa",
+                  "the mol-ledger walk",
+                  "blood bicarbonate register",
+                  "half-equivalence and the titration map",
+                  "the pKa ± 1 working band"
+                ],
+                "objectives": [
+                  "Write the Henderson-Hasselbalch relation $\\mathrm{pH} = \\mathrm{p}K_a + \\log([\\mathrm{A^-}]/[\\mathrm{HA}])$ and read it as a ratio-to-pH converter with the equal-ratio seat pH = pKa.",
+                  "Price the OpenStax register: 0.10 M acetic + 0.10 M acetate holds pH 4.74, and the 1.0 mL of 0.10 M NaOH strike into 100 mL moves it only to 4.75 — the resistance witness.",
+                  "Run the mol ledger honestly: 0.0100 mol of each partner, 0.0001 mol of hydroxide consumed, 0.0101/0.0099, log 1.0202 = 0.0087, pH 4.749.",
+                  "Carry the named registers — the blood bicarbonate buffer at pH 7.701 from ratio 20:1, the ammonia buffer at pH 9.25 = pKa(NH₄⁺) — and name the NCERT/OpenStax pKa rounding honestly.",
+                  "Read the titration map: at half-equivalence [A⁻] = [HA] and pH = pKa exactly; the working band spans pKa ± 1; the S-curve shape is the pKa meter."
+                ],
+                "prerequisites": [
+                  "pchem-ph-families",
+                  "pchem-the-gibbs-engine"
+                ],
+                "sources": [
+                  "openstax-chemistry-2e",
+                  "ncert-class11-chem-equilibrium"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 22,
+                  "image": 1,
+                  "callout": 5,
+                  "figure": 5,
+                  "example": 3,
+                  "derivation": 1,
+                  "table": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "exam": 2,
+                  "warn": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-polybasic-acids",
+                "number": "4.4",
+                "title": "Polybasic Acids and Polyacidic Bases",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6135,
+                "readMins": 31,
+                "concepts": [
+                  "stepwise ionization",
+                  "Ka1 and Ka2",
+                  "the Ka2 << Ka1 rule",
+                  "first-proton dominance",
+                  "the carbonic register from the blood pKa",
+                  "speciation zones",
+                  "polyacidic bases run in reverse"
+                ],
+                "objectives": [
+                  "Write the stepwise ionization of a diprotic acid and state the universal stepwise rule: each successive constant is smaller because the next proton leaves a more negative species.",
+                  "Price the carbonic register honestly: Ka1 = 10⁻⁶·⁴ = 3.98 × 10⁻⁷ (from the verified blood pKa 6.4), and 0.01 M H₂CO₃ → [H⁺] = √(Ka1·c) = 6.31 × 10⁻⁵, pH 4.20.",
+                  "Apply the first-proton dominance and say exactly when Ka2 may be ignored — and build the honesty callout: the unverified Table 6.8 rows are NOT fabricated here.",
+                  "Read the speciation fork: H₂CO₃ left of the verified pH 6.4 boundary, HCO₃⁻ right of it, the CO₃²⁻ zone carried qualitatively.",
+                  "Run the polyacidic ladder in reverse — carbonate taking two protons with Kb1 >> Kb2 — and connect the cation register (Zn(OH)₂) to the salt-hydrolysis lesson."
+                ],
+                "prerequisites": [
+                  "pchem-buffers-henderson",
+                  "pchem-constant-arithmetic"
+                ],
+                "sources": [
+                  "ncert-class11-chem-equilibrium",
+                  "openstax-chemistry-2e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 22,
+                  "image": 1,
+                  "callout": 3,
+                  "figure": 4,
+                  "table": 2,
+                  "example": 2,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-solubility-product",
+                "number": "4.5",
+                "title": "Solubility Product and the Common Ion",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6275,
+                "readMins": 31,
+                "concepts": [
+                  "solubility product Ksp",
+                  "molar solubility s",
+                  "the Ksp↔s converter",
+                  "stoichiometry branches s² and 4s³",
+                  "the Q versus Ksp teller",
+                  "the common-ion effect",
+                  "hydroxide salts and the pH register"
+                ],
+                "objectives": [
+                  "Write Ksp expressions for sparingly soluble salts: exclude the pure solid, census the ions the formula unit releases, and raise each to its coefficient.",
+                  "Convert between Ksp and molar solubility s across the AB, AB₂, A₂B and A₂B₂ branches, including the cube-root walk that prices Ca(OH)₂ at 6.87×10⁻³ mol L⁻¹.",
+                  "Read the six-salt census on a log axis and explain why Ksp rankings can disagree with solubility rankings across stoichiometry classes (CaF₂ versus CuBr).",
+                  "Apply the Q teller — Q > Ksp precipitates, Q = Ksp is saturated, Q < Ksp unsaturated — to the AgCl mix where Q = 1.0×10⁻⁸ against Ksp = 1.6×10⁻¹⁰.",
+                  "Compute the common-ion suppression of AgCl in 0.10 M NaCl (1.26×10⁻⁵ → 1.6×10⁻⁹ mol L⁻¹, about 7900×) and connect it to Le Châtelier in concentration form.",
+                  "Walk a hydroxide salt from Ksp to solution pH: Mg(OH)₂ gives s = 1.31×10⁻⁴, [OH⁻] = 2.61×10⁻⁴, pOH 3.583 and pH 10.417."
+                ],
+                "prerequisites": [
+                  "pchem-constant-arithmetic",
+                  "pchem-ph-families"
+                ],
+                "sources": [
+                  "ncert-class11-chem-equilibrium",
+                  "openstax-chemistry-2e"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 33,
+                  "image": 1,
+                  "callout": 6,
+                  "table": 2,
+                  "figure": 4,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 2,
+                  "exam": 2,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-salt-hydrolysis",
+                "number": "4.6",
+                "title": "Salt Hydrolysis Priced",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6073,
+                "readMins": 30,
+                "concepts": [
+                  "salt hydrolysis",
+                  "the four salt families",
+                  "hydrolysis constant Kh",
+                  "degree of hydrolysis h",
+                  "the closed-form pH = 7 + ½(pKa + log c)",
+                  "the NH₄Cl acidic register",
+                  "the weak-weak verdict register"
+                ],
+                "objectives": [
+                  "Classify any salt into its family from the strengths of its parent acid and parent base, and name the verdict before any arithmetic — neutral, basic, acidic, or decided by Ka versus Kb.",
+                  "Price the named basic register end to end: 0.10 M CH₃COONa with Kh = Kw/Ka = 5.75 × 10⁻¹⁰, h = √(Kh/c) = 7.58 × 10⁻⁵, [OH⁻] = 7.58 × 10⁻⁶, pH 8.88.",
+                  "Derive and replay the closed form pH = 7 + ½(pKa + log c) — 7 + ½(4.759 − 1) = 8.879 — against the h-route census.",
+                  "Price the acidic mirror: 0.10 M NH₄Cl with [H⁺] = √(Ka·c) = 7.48 × 10⁻⁶, pH 5.126, and carry the ZnCl₂-family honesty (the diacidic-base cation hydrolyzes stepwise, first step dominates, no fabricated constants).",
+                  "Run the weak-weak verdict register: NH₄CN is basic because Kb(NH₃) 1.8 × 10⁻⁵ outvotes Ka(HCN) 4.9 × 10⁻¹⁰."
+                ],
+                "prerequisites": [
+                  "pchem-solubility-product",
+                  "pchem-ph-families"
+                ],
+                "sources": [
+                  "ncert-class11-chem-equilibrium",
+                  "openstax-chemistry-2e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 21,
+                  "image": 1,
+                  "callout": 4,
+                  "figure": 5,
+                  "example": 3,
+                  "derivation": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-acid-strength",
+                "number": "4.7",
+                "title": "Strength of Binary Acids and Oxyacids",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6004,
+                "readMins": 30,
+                "concepts": [
+                  "binary acid strength down the group",
+                  "bond strength versus polarity",
+                  "acid strength across the period",
+                  "oxyacid strength and oxygen count",
+                  "the Table 6.6 pKa census",
+                  "the electronegativity-bond-strength competition",
+                  "HClO to HClO₄ ladder"
+                ],
+                "objectives": [
+                  "State the group rule for binary acids — HF < HCl < HBr < HI — and attribute it to the FALLING bond strength down the group, with polarity outranked.",
+                  "State the period rule — CH₄ < NH₃ < H₂O < HF — and attribute it to RISING bond polarity across the period, with bond strength outranked.",
+                  "Read the oxyacid rule — for the same central atom, more oxygen means stronger acid: HClO < HClO₂ < HClO₃ < HClO₄ — and seat HClO on its verified census value (Ka 3.0 × 10⁻⁸, pKa 7.523).",
+                  "Run the Table 6.6 ordering honestly: HNO₂ (4.5 × 10⁻⁴) > HF (3.5 × 10⁻⁴) > HCOOH (1.8 × 10⁻⁴) among the same-row family, with the full eight-acid pKa census seated on the strip.",
+                  "Apply the two-competition anatomy — which force wins where — to predict any binary or oxyacid comparison the register asks for."
+                ],
+                "prerequisites": [
+                  "pchem-salt-hydrolysis",
+                  "pchem-quotient-teller"
+                ],
+                "sources": [
+                  "ncert-class11-chem-equilibrium",
+                  "openstax-chemistry-2e"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 22,
+                  "image": 1,
+                  "callout": 4,
+                  "figure": 5,
+                  "example": 2,
+                  "derivation": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "exam": 2,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 42910
           },
           {
             "number": 5,
@@ -95265,14 +95676,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 671,
-      "totalLines": 723802,
+      "srcFilesTracked": 673,
+      "totalLines": 728258,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 678907,
+        "src/data/library (content model + books)": 683363,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -178772,33 +179183,467 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "b35911fa470f67550fe140f0401b2770230021f7",
+      "short": "b35911fa",
+      "date": "2026-12-15 00:50",
+      "message": "exam-gap RUN 23: hindi ch.3 'The Verbal System' CLOSED COMPLETE 4 of 4 — 24,246 words (3.1 the TAM census hin-tam-census 6,035w 56/56 key [0,1,2,4,0]; 3.2 the transitive-ne rule hin-transitive-ne-rule 6,061w 50/50 key [1,4,3,0,1]; 3.3 the participles and the compounds hin-participles-compounds 6,050w 44/44 key [1,0,4,3,4]; 3.4 the conjunctive participle's craft hin-conjunctive-participle 6,100w 39/39 key [4,3,2,0,3]) — pin 72/72 pre-prose; the 4-seat gateway wall ridden by ORCHESTRATOR-WRITES; the key-census trap fixed (3.1/3.2 re-keyed vs the in-process allBooks census after the dump undercount); assemble_hin3.py -> ch-03.ts 240,795 chars + book.ts swap (21 written lessons / 3 chapters); verify-hindi-ch03 89/89 (13-key whole-book distinctness); RIDER CLEARED: the anatomy ch.4 E2E calibration re-ride 192/0 (KaTeX floors = the live census 1/2/2/2; the section-finder defect fixed); gates: lint 0, scoped tsc 0 hindi, pack v20 885 (+4) check PASS, routes 200 x4, SVG audit 25/0 (25 at-source fixes), coverage 857/857, toc 4023/4023, e2e-hin-ch3 battery 192/0; clat row reverified + the hindi-written-coverage mapping; pointer -> slot 6 political-science ch.3; no token",
+      "filesChanged": 30,
+      "insertions": 7218,
+      "deletions": 91,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 14,
+          "del": 14
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 4,
+          "del": 2
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 18,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 479,
+          "del": 30
+        },
+        {
+          "path": "docs/research/hindi-ch03-wip/SPEC_CORE.md",
+          "add": 154,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch03-wip/part-hin301.ts",
+          "add": 600,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch03-wip/part-hin302.ts",
+          "add": 573,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch03-wip/part-hin303.ts",
+          "add": 570,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch03-wip/part-hin304.ts",
+          "add": 563,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch03-wip/pin_check_hin301.py",
+          "add": 360,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch03-wip/v-hin301.ts",
+          "add": 188,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch03-wip/v-hin302.ts",
+          "add": 180,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch03-wip/v-hin303.ts",
+          "add": 160,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch03-wip/v-hin304.ts",
+          "add": 156,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_hin3.py",
+          "add": 196,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat4.page.js",
+          "add": 1,
+          "del": 18
+        },
+        {
+          "path": "scripts/e2e-anat4.sh",
+          "add": 19,
+          "del": 8
+        },
+        {
+          "path": "scripts/e2e-hin-31.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-32.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-33.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-34.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-ch3.sh",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-hindi-ch03.ts",
+          "add": 272,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/languages/hindi/book.ts",
+          "add": 6,
+          "del": 18
+        },
+        {
+          "path": "src/data/library/books/languages/hindi/ch-03.ts",
+          "add": 2351,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.hin-ch03.json",
+          "add": 20,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4d2f64193e70f70b4c08bc2eef979665743989df",
+      "short": "4d2f6419",
+      "date": "2026-12-15 00:50",
+      "message": "exam-gap RUN 23 push record: 75e90f76..b35911fa synced first-attempt (anonymous ls-remote == HEAD == b35911fa; no retry; no token)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "f7fd5c107417e514769eb65b475c6806a7b1e1a1",
+      "short": "f7fd5c10",
+      "date": "2026-12-15 02:00",
+      "message": "chemistry: RUN 17 — physical-chemistry ch.4 'Ionic Equilibria' CLOSED COMPLETE 7 of 7 (the whole chapter in one fire): THE SECOND-EMPTY-DEATH LAW ran (the 7-agent wave + the 3-agent relaunch wave returned 9 empty subagent responses with nothing staged; orchestrator-writes per the runs 5/6/7/14/22 precedent — every seat staged-written then engine-gated): 4.1 Ostwald's Dilution Law 6,277w (the NCERT 0.02 M HF register alpha 0.1187/pH 2.624, the shortcut honest at 6.5%, the 5% rule priced with the alpha/2 bound derived); 4.2 The pH Families 6,108w (the extreme-dilute water correction 1.05e-7 -> pH 6.979, the conjugate lock on the 6.43 ladder + the NH4+/NH3 pair); 4.3 Buffers, Henderson and the Titration Map 6,038w (the 0.0101/0.0099 mol-ledger strike 4.74 -> 4.75, the blood register 7.701, the half-equivalence pKa meter, the +/-1 band); 4.4 Polybasic Acids and Polyacidic Bases 6,135w (Ka1 3.98e-7 from the blood pKa, 0.01 M H2CO3 -> pH 4.20, the honest sliver — NO fabricated Ka2, the speciation fork, the Kb1>>Kb2 mirror); 4.5 Solubility Product and the Common Ion 6,275w (the six-salt Ksp census, the Q teller, the AgCl 7900x suppression, the Mg(OH)2 pH 10.417 — the agent-surviving seat, sources order repaired to SPEC); 4.6 Salt Hydrolysis Priced 6,073w (the four-family map, the acetate register Kh 5.75e-10 -> pH 8.88 with the closed form 8.879 derived, the NH4Cl mirror 5.126, the NH4CN verdict, the ZnCl2 honesty chip); 4.7 Strength of Binary Acids and Oxyacids 6,004w (the two-competition anatomy, the O-count ladder with HClO at 3.0e-8/pKa 7.523, the eight-seat pKa census, the levelling effect) — 42,910 chapter words; the seven keys 20323/13300/13100/11200/01310/03322/30311 banked-free, pairwise distinct, disjoint from the live bank. LADDER: fix_fphys4_tex.py 0 residuals; gen_fphys4_harnesses.py 382/382 (ENGINE + PINS with the derivation-formula exemption + the caption-prefix scope fix + the 405 sources repair); 7 rasters through the DOUBLE NO-WATERMARK GATE (one regeneration ride: the salts 'PH'-text candidate rejected, re-sourced clean); assemble_fphys4.py -> ch-04.ts 401,182 chars (72 consts disjoint, the TDZ reorder caught) + book.ts swap (8 planned chapters remain) + STATUS refresh; verify-book-fphys4.ts 109/109; scoped tsc 0 new; lint 0 errors (96 standing); lib:pack v48 888 lessons (+7 exactly on 881)/6,824,817 words; routes 200 x7 prod-standalone (the fresh-static + fresh-pack lesson banked); audit-fphys4-svg.sh two rounds 15 -> 0 issues x7; e2e-fphys4.sh 357/357 (quiz 5/5 LIVE on all seven keys, KaTeX floors from the body-zone census, desktop+mobile+dark). Bank: 7 seats + harnesses + rider scripts + tsconfig.fphys-ch04.json + the e2e battery + audit script TRACKED (recycle-proof); pointer -> RUN 18 ch.5 'Electrochemistry (the fold)' in the ledger commit.",
+      "filesChanged": 42,
+      "insertions": 6997,
+      "deletions": 23,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 27,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch04-wip/part-fphys401.ts",
+          "add": 266,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch04-wip/part-fphys402.ts",
+          "add": 297,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch04-wip/part-fphys403.ts",
+          "add": 288,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch04-wip/part-fphys404.ts",
+          "add": 251,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch04-wip/part-fphys405.ts",
+          "add": 343,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch04-wip/part-fphys406.ts",
+          "add": 305,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch04-wip/part-fphys407.ts",
+          "add": 305,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch04-wip/v-fphys401.ts",
+          "add": 151,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch04-wip/v-fphys402.ts",
+          "add": 147,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch04-wip/v-fphys403.ts",
+          "add": 145,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch04-wip/v-fphys404.ts",
+          "add": 140,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch04-wip/v-fphys405.ts",
+          "add": 144,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch04-wip/v-fphys406.ts",
+          "add": 141,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch04-wip/v-fphys407.ts",
+          "add": 142,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-4-1-flask.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-4-2-indicator.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-4-3-buffer.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-4-4-carbonate.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-4-5-kettle.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-4-6-salts.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-4-7-ladder.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_fphys4.py",
+          "add": 192,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-fphys4-svg.sh",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "scripts/check_part4.py",
+          "add": 107,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-41.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-42.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-43.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-44.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-45.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-46.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-47.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys4.sh",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_fphys4_tex.py",
+          "add": 36,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys4_e2e.py",
+          "add": 187,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys4_harnesses.py",
+          "add": 327,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys4_rasters.py",
+          "add": 63,
+          "del": 0
+        },
+        {
+          "path": "scripts/ship_fphys4_r17_ledgers.py",
+          "add": 67,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book-fphys4.ts",
+          "add": 286,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/book.ts",
+          "add": 9,
+          "del": 23
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/ch-04.ts",
+          "add": 2117,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.fphys-ch04.json",
+          "add": 18,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "87a533b8c35d7a702eae050a646500e282cfb82d",
+      "short": "87a533b8",
+      "date": "2026-12-15 02:00",
+      "message": "chemistry: RUN 17 run-end — ledgers WORKLOG + PROGRESS chemistryRun17 + SOURCE_LOG fphys-ch04-rasters + DETAILED_LOG + WORK_INVENTORY regenerated + the pointer -> CHEMISTRY RUN 18 physical-chemistry ch.5 'Electrochemistry (the fold)' (5 planned lessons; the ladder + the empty-death precedent banked in the nextAction)",
+      "filesChanged": 5,
+      "insertions": 36,
+      "deletions": 4,
+      "files": [
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 14,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 193,
+    "chaptersWritten": 194,
     "chaptersInProgress": 0,
-    "lessonsWritten": 885,
-    "wordsAuthored": 6806153,
+    "lessonsWritten": 892,
+    "wordsAuthored": 6849063,
     "termsDefined": 8432,
-    "quizItems": 4425,
-    "exerciseQuestions": 9850,
+    "quizItems": 4460,
+    "exerciseQuestions": 9892,
     "blockTotals": {
-      "para": 20867,
-      "callout": 5818,
-      "heading": 5896,
+      "para": 21036,
+      "callout": 5849,
+      "heading": 5938,
       "list": 874,
       "terms": 1239,
-      "image": 96,
+      "image": 103,
       "equation": 1111,
-      "figure": 2996,
-      "derivation": 1458,
-      "table": 1966,
-      "example": 3357,
-      "quiz": 885,
-      "exercises": 889,
+      "figure": 3027,
+      "derivation": 1464,
+      "table": 1977,
+      "example": 3372,
+      "quiz": 892,
+      "exercises": 896,
       "formula": 2664,
       "algorithm": 559,
       "glossary": 2,
