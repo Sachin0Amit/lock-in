@@ -1441,6 +1441,7 @@ server.log
 !/scripts/check-dm6-seat.ts
 !/scripts/assemble_dm6.py
 !/scripts/pins_dm7.py
+!/scripts/pins_dm8.py
 !/scripts/assemble_eng3_close.py
 !/scripts/verify-english-ch03.ts
 !/scripts/assemble_thermo1.py
@@ -1969,11 +1970,14 @@ docs/research/pf-ch10-wip/*.pdf
 # MATHS DM RUN 6 (2026-12-14): the ch.6 'Graphs' scaffolding bank — master plan, specs, stubs, pins engine, scoped tsconfig (the run-5 wip register pattern)
 !/docs/research/DM_CH06_MASTER_PLAN.md
 !/docs/research/DM_CH07_MASTER_PLAN.md
+!/docs/research/DM_CH08_MASTER_PLAN.md
 !/docs/research/dm-ch06-wip/
 !/docs/research/dm-ch07-wip/
+!/docs/research/dm-ch08-wip/
 !/scripts/pins_dm6.py
 !/tsconfig.dm-ch06.json
 !/tsconfig.dm-ch07.json
+!/tsconfig.dm-ch08.json
 
 # exception: the exam-gap lane RUN 21 thermo-ch03 harnesses (the per-run pattern)
 !/scripts/assemble_thermo3.py
