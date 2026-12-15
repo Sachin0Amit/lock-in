@@ -1711,7 +1711,7 @@ export const chapter01: Chapter = {
         : `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${lx}" y="${ly}" font-size="11.5" fill="#b45309" text-anchor="middle">+${p}</text>`;
       acc += p;
     });
-    const marks = [[0, '0', 'start'], [31, '31 = 2⁵ − 1 — the hypothesis, cashed', 'middle'], [63, '63 = 2⁶ − 1 ✓', 'end']];
+    const marks: [number, string, string][] = [[0, '0', 'start'], [31, '31 = 2⁵ − 1 — the hypothesis, cashed', 'middle'], [63, '63 = 2⁶ − 1 ✓', 'end']];
     marks.forEach(([v, lab, anch]) => {
       const x = X0 + v * SC;
       out += `<line x1="${x}" y1="${BAR_Y + BAR_H}" x2="${x}" y2="${BAR_Y + BAR_H + 9}" stroke="currentColor" stroke-width="1.2"/>`;
@@ -1750,7 +1750,7 @@ export const chapter01: Chapter = {
   ${(() => {
     const S = [1, 2, 3, 4, 5, 6], SC = 14, BASE = 150, X0 = 40, GAP = 8;
     let out = '', x = X0;
-    const centers = [];
+    const centers: number[] = [];
     S.forEach((k, i) => {
       const side = k * SC;
       out += `<rect x="${x}" y="${BASE - side}" width="${side}" height="${side}" fill="#fef3c7" fill-opacity="${0.55 + i * 0.08}" stroke="#f59e0b" stroke-width="1.5"/>`;

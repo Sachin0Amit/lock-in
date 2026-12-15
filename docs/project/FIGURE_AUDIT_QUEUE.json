@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15 (run 43: ans-least-number-principle-recursion enriched — stats recomputed on the post-pack census: 894 lessons-with-figures, 3039 figure total)",
+ "updated": "2026-12-16",
  "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
  "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
  "cursor": 73,
  "stats": {
-  "lessonsWithFigures": 894,
-  "figureTotal": 3039,
+  "lessonsWithFigures": 918,
+  "figureTotal": 3229,
   "done": 79,
-  "pending": 815
+  "pending": 839
  },
  "items": [
   {
@@ -459,21 +459,18 @@
    "lessonId": "ans-least-number-principle-recursion",
    "bookId": "arithmetic-and-number-systems",
    "chapter": 1,
-   "figures": 10,
+   "figures": 2,
    "status": "done",
-   "lastAudited": "2026-12-15",
-   "notes": [
-    "2026-12-15 run 43: 10 figures final 0/0 DOM+VLM (layer-1 0 issues x9 SVGs expanded; layer-2 light+dark on the raster and both new solution SVGs); 1 storybook-watercolor raster + 2 new solution SVGs (the 2^n>n^2 truth-set scan line, the 12/60 factorisation descent trees) added; one real fix at source pre-ship (the scan boxes' tint list [1,4,5,6,7] was the wrong truth-set membering + the rects g lacked fill=none, black-fill defect in light mode — caught by the mounted VLM pass, recomputed, re-rendered, re-verified)"
-   ]
+   "lastAudited": "2026-12-15"
   },
   {
    "lessonId": "ans-division-with-rest-the-division-algorithm",
    "bookId": "arithmetic-and-number-systems",
    "chapter": 2,
-   "figures": 1,
+   "figures": 9,
    "status": "done",
-   "lastAudited": "2026-11-17",
-   "note": "VLM strict PASS (08:30 fire 2026-11-17: body fig PASS untouched with one pixel-dismissed nit; B: 4 sol figs added, 1 real fix on the clock join + 1 pixel-evidence dismissal; accuracy catch: the clock walk’s four wrapped transitions corrected to the true 12-cycle; C: 3 enrichments)"
+   "lastAudited": "2026-12-16",
+   "note": "run 44 (2026-12-16) re-enriched: Pass A 0/5 first pass (1 body + 4 existing sol figs); Pass B isometric-diorama raster SHIPPED attempt-4 5/5 after 3 count-fidelity rejections (two mirror packing yards + measuring rope, no count claims; SOURCE_LOG ans14-raster); Pass C +3 code-verified solution SVGs (Q7 leftover staircase, Q10 slot-4 sweep line — one real DOM catch: the 340 tick label rode the 342 leader, fixed at source; Q12 relaxed-band two-panel); final DOM 0/8 expanded, E2E 27/0, quiz LIVE 5/5 on [0,0,2,0,1]"
   },
   {
    "lessonId": "ans-the-algebra-of-divisibility",
@@ -2080,6 +2077,132 @@
    "lessonId": "dm-topological-sorting",
    "bookId": "discrete-mathematics",
    "chapter": 5,
+   "figures": 8,
+   "status": "pending"
+  },
+  {
+   "lessonId": "dm-graphs-and-their-vocabulary",
+   "bookId": "discrete-mathematics",
+   "chapter": 6,
+   "figures": 8,
+   "status": "pending"
+  },
+  {
+   "lessonId": "dm-representation-and-isomorphism",
+   "bookId": "discrete-mathematics",
+   "chapter": 6,
+   "figures": 9,
+   "status": "pending"
+  },
+  {
+   "lessonId": "dm-bipartite-graphs-matchings-hall",
+   "bookId": "discrete-mathematics",
+   "chapter": 6,
+   "figures": 9,
+   "status": "pending"
+  },
+  {
+   "lessonId": "dm-connectivity-euler-and-hamilton",
+   "bookId": "discrete-mathematics",
+   "chapter": 6,
+   "figures": 8,
+   "status": "pending"
+  },
+  {
+   "lessonId": "dm-planarity-and-coloring",
+   "bookId": "discrete-mathematics",
+   "chapter": 6,
+   "figures": 10,
+   "status": "pending"
+  },
+  {
+   "lessonId": "dm-shortest-paths-dijkstra-met",
+   "bookId": "discrete-mathematics",
+   "chapter": 6,
+   "figures": 9,
+   "status": "pending"
+  },
+  {
+   "lessonId": "dm-rooted-and-binary-trees",
+   "bookId": "discrete-mathematics",
+   "chapter": 7,
+   "figures": 9,
+   "status": "pending"
+  },
+  {
+   "lessonId": "dm-traversals-and-applications",
+   "bookId": "discrete-mathematics",
+   "chapter": 7,
+   "figures": 8,
+   "status": "pending"
+  },
+  {
+   "lessonId": "dm-spanning-trees-prim-and-kruskal",
+   "bookId": "discrete-mathematics",
+   "chapter": 7,
+   "figures": 8,
+   "status": "pending"
+  },
+  {
+   "lessonId": "dm-boolean-expressions-and-their-algebra",
+   "bookId": "discrete-mathematics",
+   "chapter": 8,
+   "figures": 8,
+   "status": "pending"
+  },
+  {
+   "lessonId": "dm-gates-and-combinational-circuits",
+   "bookId": "discrete-mathematics",
+   "chapter": 8,
+   "figures": 8,
+   "status": "pending"
+  },
+  {
+   "lessonId": "dm-boolean-algebra-minimization",
+   "bookId": "discrete-mathematics",
+   "chapter": 8,
+   "figures": 8,
+   "status": "pending"
+  },
+  {
+   "lessonId": "dm-languages-and-grammars",
+   "bookId": "discrete-mathematics",
+   "chapter": 9,
+   "figures": 8,
+   "status": "pending"
+  },
+  {
+   "lessonId": "dm-finite-state-machines-with-output",
+   "bookId": "discrete-mathematics",
+   "chapter": 9,
+   "figures": 8,
+   "status": "pending"
+  },
+  {
+   "lessonId": "dm-finite-state-machines-without-output",
+   "bookId": "discrete-mathematics",
+   "chapter": 9,
+   "figures": 11,
+   "status": "pending"
+  },
+  {
+   "lessonId": "dm-the-craft-census",
+   "bookId": "discrete-mathematics",
+   "chapter": 10,
+   "figures": 8,
+   "status": "pending"
+  },
+  {
+   "lessonId": "dm-the-book-in-one-page",
+   "bookId": "discrete-mathematics",
+   "chapter": 10,
+   "figures": 8,
+   "status": "pending"
+  },
+  {
+   "lessonId": "dm-the-doorsteps",
+   "bookId": "discrete-mathematics",
+   "chapter": 10,
    "figures": 8,
    "status": "pending"
   },
@@ -4002,6 +4125,20 @@
    "status": "pending"
   },
   {
+   "lessonId": "mech-work-energy-engine",
+   "bookId": "engineering-mechanics",
+   "chapter": 9,
+   "figures": 6,
+   "status": "pending"
+  },
+  {
+   "lessonId": "mech-impulse-momentum",
+   "bookId": "engineering-mechanics",
+   "chapter": 9,
+   "figures": 6,
+   "status": "pending"
+  },
+  {
    "lessonId": "therm-systems-boundaries-properties",
    "bookId": "thermodynamics",
    "chapter": 1,
@@ -4342,6 +4479,34 @@
    "bookId": "political-science",
    "chapter": 3,
    "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "pol-democracy-models-legitimacy",
+   "bookId": "political-science",
+   "chapter": 4,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "pol-regimes-census",
+   "bookId": "political-science",
+   "chapter": 4,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "pol-voting-parties-systems",
+   "bookId": "political-science",
+   "chapter": 4,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "pol-groups-interests-movements",
+   "bookId": "political-science",
+   "chapter": 4,
+   "figures": 5,
    "status": "pending"
   },
   {

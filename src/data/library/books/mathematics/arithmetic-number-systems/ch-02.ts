@@ -284,6 +284,17 @@ export const chapter02: Chapter = {
           text: 'Notice what the proof used: nothing but the band. The squeeze argument never mentions how big $a$ is — uniqueness is bought entirely by insisting $r$ fits strictly inside one group of $b$. Drop the upper bound and the theorem dies on the spot: $10 = 1 \\cdot 5 + 5 = 2 \\cdot 5 + 0$ are two *different* descriptions, both arithmetically true, both with nonnegative remainders. The impostor remainder $r = 5$ is exactly one $b$ too fat; the uniqueness proof\u2019s case 1 catches it — the difference $r_2 - r_1 = 0 - 5 = -5$ reaches magnitude $b$, and the squeeze collapses. The band is not a technicality. It is the theorem.',
         },
         {
+          kind: 'para',
+          text: 'The picture below restages that squeeze as a pair of packing yards. Two packers are handed the same harvest and the same divisor: crates leave each table only in full groups of $b$, and whatever a full crate cannot take waits in the small dish beside the crates. Now point the squeeze at the two dishes. The difference of the two leftovers is a multiple of $b$ — both yards rebuilt the identical dividend $a = qb + r$ — and it is also smaller than $b$ in size, because each leftover alone fits strictly inside one group of $b$. No positive multiple of $b$ is smaller than $b$, so the difference is $0$: same crates, same dish, the same pair $(q, r)$. The rope lying in the gap between the tables is the proof\u2019s only tool — measuring one yard\u2019s leftovers against the other\u2019s and finding nothing to measure.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/arithmetic-and-number-systems/ans-1-4-division-packing-yard.webp',
+          alt: 'An isometric miniature diorama in warm amber and sage: two mirror-image packing tables facing each other across a narrow gap, each table holding wooden slatted crates filled with oranges and a small shallow dish of loose oranges, and a coiled measuring rope lying in the gap between the two tables.',
+          caption:
+            'Uniqueness as a yard. Two packers, one harvest, one divisor: each table lands full crates plus a small leftover dish, and the rope between them measures one leftover against the other. The squeeze argument says the dishes must match — a difference of leftovers is a multiple of $b$, and no positive multiple of $b$ fits strictly inside one group of $b$ — so the two yards land one and the same pair $(q, r)$: never two.',
+        },
+        {
           kind: 'example',
           title: 'The impostor hunt: how many pairs $(q, r)$ with $0 \\le r < 4$ solve $31 = 4q + r$?',
           steps: [
@@ -572,6 +583,46 @@ export const chapter02: Chapter = {
                     'At the bottom, $3 < 5$: one more full group would demand $3 - 5 < 0$, which $S$\u2019s membership clause forbids — the staircase has no next step.',
                     'Hence $r = 3$, with witness $q = 4$: the descent proof\u2019s anatomy, executed on one division.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The leftover staircase of S = {23, 18, 13, 8, 3}, drawn for THIS solution: four minus-5 hops carry 23 down to the least element 3, so q = 4 and r = 3 = min S; the witness strip shows why the staircase has no next step — one more full group would land at 3 − 5 = −2, below zero, which S\u2019s membership clause forbids. The rebuild check 5 · 4 + 3 = 23 certifies the pair.',
+                      svg: `<svg viewBox="0 0 780 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The descent walk of the leftover set for 23 divided by 5: five boxes 23, 18, 13, 8 and 3 joined by arrows labelled minus 5, the last box green as r equals 3 the least element, the reading q equals 4 hops with the rebuild check 5 times 4 plus 3 equals 23, and a witness strip showing 3 minus 5 equals minus 2 forbidden below zero">
+  <defs>
+    <marker id="q7-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="currentColor"/></marker>
+  </defs>
+  ${(() => {
+    const BW = 68, GAP = 26, X0 = 60, Y = 58, BH = 44;
+    const VALS = [23, 18, 13, 8, 3];
+    const xs = VALS.map((_v, i) => X0 + i * (BW + GAP));
+    let out = '';
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="34" font-size="12.5" fill="currentColor" opacity="0.85" text-anchor="middle">the leftover staircase of S = {23, 18, 13, 8, 3} — each arrow hands back one full group of 5</text>`;
+    for (let i = 0; i < VALS.length; i++) {
+      const bottom = i === VALS.length - 1;
+      out += `<rect x="${xs[i]}" y="${Y}" width="${BW}" height="${BH}" rx="7" fill="${bottom ? '#dcfce7' : '#fef3c7'}" stroke="${bottom ? '#16a34a' : '#f59e0b'}" stroke-width="${bottom ? 2 : 1.5}"/>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xs[i] + BW / 2}" y="${Y + BH / 2 + 5}" font-size="14.5" font-weight="700" fill="currentColor" text-anchor="middle">${VALS[i]}</text>`;
+    }
+    for (let i = 0; i < VALS.length - 1; i++) {
+      const gx = xs[i] + BW;
+      out += `<line x1="${gx + 2.5}" y1="${Y + BH / 2}" x2="${gx + GAP - 2.5}" y2="${Y + BH / 2}" stroke="currentColor" stroke-width="1.6" marker-end="url(#q7-arrow)"/>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${gx + GAP / 2}" y="${Y + BH + 18}" font-size="11" fill="currentColor" opacity="0.85" text-anchor="middle">−5</text>`;
+    }
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xs[4] + BW / 2}" y="${Y + BH + 36}" font-size="12.5" font-weight="700" fill="#166534" text-anchor="middle">r = 3 = min S</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="${Y + BH + 62}" font-size="12.5" font-weight="700" fill="currentColor" text-anchor="middle">q = 4 — count the hops; the rebuild check: 5 · 4 + 3 = 23 ✓</text>`;
+    out += `<rect x="60" y="196" width="56" height="40" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="88" y="221" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">3</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="132" y="222" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">−</text>`;
+    out += `<rect x="156" y="196" width="56" height="40" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="221" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">5</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="238" y="222" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">=</text>`;
+    out += `<rect x="262" y="196" width="64" height="40" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 3"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="294" y="221" font-size="14" font-weight="700" fill="#dc2626" text-anchor="middle">−2</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="221" font-size="12.5" fill="currentColor" opacity="0.85" text-anchor="start">one more group would land below zero — no next step (−2 &lt; 0)</text>`;
+    return out;
+  })()}
+</svg>`,
+                    },
+                  ],
                   answer: 'S = {23, 18, 13, 8, 3}; least element 3 = r; q = 4',
                 },
                 {
@@ -604,6 +655,40 @@ export const chapter02: Chapter = {
                     'Ceiling: $350 = 13 \\cdot 26 + 12$ — slot 12; the last member up to 350 is $13 \\cdot 26 + 4 = 342$.',
                     'Count the k-run: $k$ runs from 4 to 26 — $26 - 4 + 1 = 23$ numbers; the shortcut agrees: $(342 - 56)/13 + 1 = 22 + 1 = 23$.',
                     'Hence the form is $13k + 4$ and the count is 23 — first 56, last 342, each one certified by the rebuild check.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The sweep of slot 4 on division by 13, drawn for THIS solution: the teal strip is the asked range 50 to 350, every amber dot is one member 13k + 4 spaced exactly 13 apart, the first dot is 56 = 13 · 4 + 4 (the candidate 43 fell short) and the last is 342 = 13 · 26 + 4 — so k runs 4 through 26 and 26 − 4 + 1 = 23 dots, the same count the shortcut (342 − 56)/13 + 1 returns.',
+                      svg: `<svg viewBox="0 0 780 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The sweep of numbers 13k plus 4 between 50 and 350: a number line from 40 to 360 with a teal strip marking the asked range 50 to 350, twenty-three amber dots spaced 13 apart from the first member 56 to the last member 342, the endpoints labelled, and the count read both as 26 minus 4 plus 1 equals 23 and as 342 minus 56 over 13 plus 1 equals 23">
+  ${(() => {
+    const LO = 40, HI = 360, X0 = 60, XW = 660, LY = 108;
+    const X = (v: number) => X0 + ((v - LO) / (HI - LO)) * XW;
+    let out = '';
+    out += `<rect x="${X(50)}" y="${LY - 22}" width="${X(350) - X(50)}" height="44" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.3"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(X(50) + X(350)) / 2}" y="40" font-size="12.5" fill="#0f766e" text-anchor="middle">the asked range: 50 … 350 — 50 = 13 · 3 + 11 (slot 11), 350 = 13 · 26 + 12 (slot 12)</text>`;
+    out += `<line x1="${X0 - 12}" y1="${LY}" x2="${X0 + XW + 12}" y2="${LY}" stroke="currentColor" stroke-width="1.6"/>`;
+    for (const v of [40, 90, 140, 190, 240, 290]) {
+      out += `<line x1="${X(v)}" y1="${LY - 5}" x2="${X(v)}" y2="${LY + 5}" stroke="currentColor" stroke-width="1.2"/>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(v)}" y="${LY + 22}" font-size="10.5" fill="currentColor" opacity="0.7" text-anchor="middle">${v}</text>`;
+    }
+    for (const v of [50, 350]) {
+      out += `<line x1="${X(v)}" y1="${LY - 9}" x2="${X(v)}" y2="${LY + 9}" stroke="#0f766e" stroke-width="1.8"/>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(v)}" y="${LY - 14}" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">${v}</text>`;
+    }
+    for (let k = 4; k <= 26; k++) {
+      const v = 13 * k + 4;
+      out += `<circle cx="${X(v)}" cy="${LY}" r="4.2" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>`;
+    }
+    out += `<line x1="${X(56)}" y1="${LY + 12}" x2="${X(56)}" y2="${LY + 34}" stroke="#b45309" stroke-width="1.3"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(56)}" y="${LY + 50}" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">first 56 = 13·4+4</text>`;
+    out += `<line x1="${X(342)}" y1="${LY + 12}" x2="${X(342)}" y2="${LY + 34}" stroke="#b45309" stroke-width="1.3"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(342) - 6}" y="${LY + 50}" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">last 342 = 13 · 26 + 4</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="196" font-size="12.5" font-weight="700" fill="currentColor" text-anchor="middle">every dot is 13k + 4, spaced exactly 13 apart — k runs 4 … 26: 26 − 4 + 1 = 23 = (342 − 56)/13 + 1 ✓</text>`;
+    return out;
+  })()}
+</svg>`,
+                    },
                   ],
                   answer: '13k + 4; 23 of them between 50 and 350 (first 56, last 342)',
                 },
@@ -669,6 +754,37 @@ export const chapter02: Chapter = {
                     'Run the uniqueness algebra on them: $b(q_1 - q_2) = 5(1 - 2) = -5$ and $r_2 - r_1 = 0 - 5 = -5$ — the equation *holds*; the contradiction is gone.',
                     'Where did it die? Case 1 needed $r_2 - r_1 \\le b - 1 = 4$; here $r_2 - r_1 = -5$ reaches magnitude $b$ — the squeeze fails.',
                     'Hence the strict inequality $r < b$ is exactly what uniqueness consumes: admit $r = b$ and answers stop being forced.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The relaxed band on ONE division, drawn for THIS solution: with r = b admitted, 10 = 1 · 5 + 5 and 10 = 2 · 5 + 0 are both legal — the edge-leftover square of 5 rides at the band\u2019s rim, exactly where the strict band forbids it — so the left yard ships two descriptions while the right yard, back under r < b, ships only 2 · 5 + 0; the algebra row shows the squeeze\u2019s death: r₂ − r₁ = 0 − 5 = −5 reaches magnitude b = 5, and case 1\u2019s bound r₂ − r₁ ≤ b − 1 = 4 has no grip.',
+                      svg: `<svg viewBox="0 0 780 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels for 10 divided by 5: the left panel under the relaxed band shows two descriptions, one group of 5 plus an edge leftover of 5 outlined in red, and two groups of 5 with nothing left; the right panel under the strict band crosses out the edge leftover and keeps only two groups of 5 plus zero; a bottom algebra row shows r2 minus r1 equals minus 5 reaching magnitude 5 so the squeeze bound of 4 is dead">
+  ${(() => {
+    const U = 34, Y1 = 52, Y2 = 106, BH = 34;
+    let out = '';
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="34" font-size="12.5" font-weight="700" fill="currentColor" text-anchor="middle">the relaxed band (r ≤ b): two descriptions</text>`;
+    out += `<rect x="60" y="${Y1}" width="${U}" height="${BH}" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>`;
+    out += `<rect x="${60 + U + 4}" y="${Y1}" width="${U}" height="${BH}" rx="5" fill="#fff" stroke="#dc2626" stroke-width="1.7" stroke-dasharray="5 3"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${60 + U + 4 + U / 2}" y="${Y1 + BH / 2 + 5}" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="middle">5</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${60 + 2 * U + 24}" y="${Y1 + BH / 2 + 5}" font-size="12.5" fill="currentColor" text-anchor="start">= 1 · 5 + 5 — rim rides the band\u2019s edge</text>`;
+    for (let i = 0; i < 2; i++) out += `<rect x="${60 + i * (U + 4)}" y="${Y2}" width="${U}" height="${BH}" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${60 + 2 * U + 24}" y="${Y2 + BH / 2 + 5}" font-size="12.5" fill="currentColor" text-anchor="start">= 2 · 5 + 0 — nothing left over</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="34" font-size="12.5" font-weight="700" fill="currentColor" text-anchor="middle">the strict band (r &lt; b): one description</text>`;
+    for (let i = 0; i < 2; i++) out += `<rect x="${450 + i * (U + 4)}" y="${Y1}" width="${U}" height="${BH}" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>`;
+    out += `<rect x="${450 + 2 * (U + 4)}" y="${Y1}" width="${U}" height="${BH}" rx="5" fill="#fff" stroke="#dc2626" stroke-width="1.7"/>`;
+    out += `<line x1="${450 + 2 * (U + 4)}" y1="${Y1}" x2="${450 + 3 * (U + 4)}" y2="${Y1 + BH}" stroke="#dc2626" stroke-width="1.7"/>`;
+    out += `<line x1="${450 + 3 * (U + 4)}" y1="${Y1}" x2="${450 + 2 * (U + 4)}" y2="${Y1 + BH}" stroke="#dc2626" stroke-width="1.7"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${450 + 3 * (U + 4) + 12}" y="${Y1 + BH / 2 + 5}" font-size="12.5" fill="#dc2626" text-anchor="start">= 1 · 5 + 5 ✗ (r = b)</text>`;
+    for (let i = 0; i < 2; i++) out += `<rect x="${450 + i * (U + 4)}" y="${Y2}" width="${U}" height="${BH}" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${450 + 2 * (U + 4) + 12}" y="${Y2 + BH / 2 + 5}" font-size="12.5" fill="#166534" text-anchor="start">= 2 · 5 + 0 ✓ — the only answer</text>`;
+    out += `<line x1="40" y1="176" x2="740" y2="176" stroke="currentColor" stroke-width="1" opacity="0.4"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="206" font-size="12.5" fill="currentColor" text-anchor="middle">the uniqueness algebra: b(q₁ − q₂) = −5 and r₂ − r₁ = −5 — the equation holds, the contradiction is gone</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="234" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="middle">case 1 needed r₂ − r₁ ≤ b − 1 = 4; here |r₂ − r₁| = 5 reaches b — the squeeze fails</text>`;
+    return out;
+  })()}
+</svg>`,
+                    },
                   ],
                   answer: '10 = 1·5 + 5 = 2·5 + 0; the squeeze r₂ − r₁ ≤ b − 1 collapses',
                 },

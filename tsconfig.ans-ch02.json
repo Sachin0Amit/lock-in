@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "src/data/library/books/mathematics/arithmetic-number-systems/ch-02.ts",
+    "src/data/library/books/mathematics/arithmetic-number-systems/book.ts",
+    "src/data/library/types.ts"
+  ]
+}

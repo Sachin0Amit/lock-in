@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-16 03:57:29 (Asia/Kolkata)",
+  "generated": "2026-12-16 04:16:51 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -3643,8 +3643,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6009,
-                "readMins": 30,
+                "words": 6520,
+                "readMins": 33,
                 "concepts": [
                   "The division algorithm a = bq + r",
                   "Existence by descent",
@@ -3671,13 +3671,14 @@
                   "khattar-qa-4e"
                 ],
                 "blockCounts": {
-                  "para": 14,
+                  "para": 15,
                   "callout": 5,
                   "list": 2,
                   "heading": 3,
                   "derivation": 2,
                   "figure": 1,
                   "example": 3,
+                  "image": 1,
                   "terms": 1,
                   "quiz": 1,
                   "exercises": 1,
@@ -3910,7 +3911,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 23537
+            "words": 24048
           },
           {
             "number": 3,
@@ -97634,13 +97635,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 682,
-      "totalLines": 762324,
+      "totalLines": 762440,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 717429,
+        "src/data/library (content model + books)": 717545,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -183544,6 +183545,178 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "829750fa17c4f1fecf845e7c4cc931ddf97963d8",
+      "short": "829750fa",
+      "date": "2026-12-15 22:26",
+      "message": "exam-gap RUN 25: thermodynamics ch.4 'Control Volumes' CLOSED COMPLETE 4/4 — 25,567 words, orchestrator-writes, library-fresh keys after the live-census collision catch",
+      "filesChanged": 28,
+      "insertions": 12177,
+      "deletions": 6058,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 27,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 13,
+          "del": 8
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5685,
+          "del": 5630
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 342,
+          "del": 397
+        },
+        {
+          "path": "docs/research/THERM_CH04_MASTER_PLAN.md",
+          "add": 129,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch04-wip/part-therm4A.ts",
+          "add": 558,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch04-wip/part-therm4B.ts",
+          "add": 553,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch04-wip/part-therm4C.ts",
+          "add": 551,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch04-wip/part-therm4D.ts",
+          "add": 571,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch04-wip/pin_check_thermo4.py",
+          "add": 265,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch04-wip/tsconfig.thermo-ch04.json",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch04-wip/v-therm4A.ts",
+          "add": 130,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch04-wip/v-therm4B.ts",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch04-wip/v-therm4C.ts",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch04-wip/v-therm4D.ts",
+          "add": 104,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_thermo4.py",
+          "add": 189,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-therm-41.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-therm-42.page.js",
+          "add": 47,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-therm-43.page.js",
+          "add": 47,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-therm-44.page.js",
+          "add": 47,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-thermo4.sh",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-thermo-ch04.ts",
+          "add": 189,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/thermodynamics/book.ts",
+          "add": 7,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/engineering/thermodynamics/ch-04.ts",
+          "add": 2290,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "08040d61a9b841b0451a4e625c4c0040c3eefc23",
+      "short": "08040d61",
+      "date": "2026-12-15 22:28",
+      "message": "exam-gap RUN 25 push record: 9a5d9cd7..829750fa synced, anonymous ls-remote verified; no token anywhere",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -183553,17 +183726,17 @@
     "chaptersWritten": 203,
     "chaptersInProgress": 0,
     "lessonsWritten": 922,
-    "wordsAuthored": 7206247,
+    "wordsAuthored": 7206758,
     "termsDefined": 8793,
     "quizItems": 4610,
     "exerciseQuestions": 10334,
     "blockTotals": {
-      "para": 21757,
+      "para": 21758,
       "callout": 6147,
       "heading": 6095,
       "list": 879,
       "terms": 1269,
-      "image": 104,
+      "image": 105,
       "equation": 1116,
       "figure": 3237,
       "derivation": 1502,
