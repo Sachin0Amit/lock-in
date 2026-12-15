@@ -2024,3 +2024,15 @@ docs/research/pf-ch10-wip/*.pdf
 !/public/figures/physical-chemistry/fphys-4-5-kettle.webp
 !/public/figures/physical-chemistry/fphys-4-6-salts.webp
 !/public/figures/physical-chemistry/fphys-4-7-ladder.webp
+
+# ENG RUN 16 (2026-12-15): engineering-mechanics ch.9 'Work, Energy and Impulse-Momentum' — the ground + the seats + the close chain (the per-run pattern)
+!/scripts/pin_check_mech9.py
+!/scripts/assemble_eng9.py
+!/scripts/verify-eng-mech-ch09.ts
+!/scripts/e2e-mech-ch9.sh
+!/scripts/e2e-mech-91.page.js
+!/scripts/e2e-mech-92.page.js
+!/scripts/audit-eng-ch9-svg.sh
+!/tsconfig.eng-ch09.json
+!/docs/research/mech-ch09-wip/keph105.pdf
+!/docs/research/mech-ch09-wip/keph105.txt
