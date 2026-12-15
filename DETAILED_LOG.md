@@ -160,3 +160,19 @@ SEATS (orchestrator-writes, the wall ridden by precedent): 4.1 pol-democracy-mod
 ASSEMBLE assemble_pol4.py -> ch-04.ts 254,460 chars + book.ts swap + pack 918 (+4). verify-pol-ch04.ts 58/58. GATES: eslint 0 lane errors; scoped tsc 0 lane errors (3 real fixes at source: B's Rect-order calls, C's 5-tuple rows + 2 Rrect->Rect; ch-01 baseline untouched); lib:pack v2 + check PASS; routes 200 x4 prod-standalone; SVG audit 16/0 after 14 at-source fixes over three rounds; coverage 857/857; toc 4023/4023; E2E 192 PASS / 0 FAIL (e2e-pol-ch4.sh + 4 probes; quiz 5/5 live x4 keys x3 viewports).
 
 RESEARCH DUTY: cds row re-verified (UPSC notice No.F.8/01/2025-E.I(B)) + the written-coverage mapping extended; SOURCE_LOG += cds extension + pol-ch04-ground (7 legs). POINTER: current -> slot 7 thermodynamics ch.4 (the eng lane holds mechanics ch.9; the STATE-time check rides next fire); history += run 24; the stale-current repair logged. WORK_INVENTORY regenerated. No token in any file.
+
+## 2026-12-16 — EXAM-GAP RUN 25 (job 555249, the 05:20 +08 / 02:50 IST fire): thermodynamics ch.4 'Control Volumes' CLOSED COMPLETE 4/4
+
+STEP 0: strictly behind (311) — stashes backed up, reset --hard to origin/main fa594b55. STATE: the pointer's current (slot 7 thermo ch.4) governed over the stale run-3-era payload template (recorded); collision checks NEGATIVE (eng = mechanics, cs = algorithms). Riders: no pending E2E debt; gate + fe-ncees rows extended with the ch.4 written mapping (NCEES live fetch 5x unreachable — logged never-silent).
+
+THE UNIT (25,567 words; orchestrator-writes per the seven-fire 100%-empty wall precedent):
+- 4.1 therm-steady-flow-device-census 6,303w engine 39/39 key [3,2,0,4,0] — the CV map, the seven-device census + decision table, the turbine 557.26 kJ/kg → 2229 kW, the 51.1 °C diffuser, the 104.5 two-stream closure.
+- 4.2 therm-throttles-mixing-chambers 6,335w 35/35 key [4,0,3,1,0] — h₁ = h₂, the R-134a flash x 0.2769 at −10.08 °C, the JT effect + Linde, the flash-or-not verdict, the 55 °C mix, the FWH 0.5366 kg/s.
+- 4.3 therm-unsteady-filling-emptying 6,498w 33/33 key [2,4,1,3,1] — u₂ = h_line (3051.7 = 2793.7 + 258.0), T₂ = γT_line = 420 K, the steam fill 456.6 °C, the charging solve 8.6293 kg / 403.8 K, the blowdown law to 246.1 K.
+- 4.4 therm-compressors-intercooling 6,431w 36/36 key [3,1,4,2,4] — the band 179.04/244.65/305.81, π = sqrt(P₁P₂) = 282.84, two-stage 208.58 + duty 104.29, saving 36.07 = 14.74%, the pump contrast 0.9.
+
+VERIFY-FIRST: pin_check_thermo4 92/92 pre-prose (iapws IF97 + CoolProp R-134a computed; 5 hand slips caught; the [1,3,2,0,3] key caught SHIPPED in the live census and replaced by [3,2,0,4,0] before prose). Assembly: assemble_thermo4.py → ch-04.ts 241,380 chars + book.ts swap + TOUCH (three apostrophe breaks fixed at source). Verifier: verify-thermo-ch04 40/40 (engines re-run, 11-key whole-book census, library-fresh B09c probe, 2/3/3/3/2/2, figure floors, prereqs, slate, escapes).
+
+GATES: scoped eslint 0; scoped tsc 0; pack 922 (+4) check PASS; routes 200 ×4 prod-standalone; SVG audit 0 after 8 at-source fixes (3 rounds; the P-v actual-path constant 244→168 was the off-canvas CLIP); E2E 192/0 (3 viewports ×4 lessons, quiz 5/5 live ×4 keys); coverage 857/857; toc 4023/4023.
+
+RESEARCH: SOURCE_LOG += therm-ch04-ground. POINTER: current -> slot 8 dbms (re-derive at STATE time); history += run 25. PROGRESS += examGapRun25. WORK_INVENTORY regenerated. No token in any file.

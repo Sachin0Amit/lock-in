@@ -2,17 +2,18 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
 
 /**
  * Thermodynamics — the fifth book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN-PROGRESS (exam-gap lane RUN 21, 2026-12-15) — ch.1 'The Energy
+ * STATUS: IN-PROGRESS (exam-gap lane RUN 25, 2026-12-16) — ch.1 'The Energy
  * Worldview' COMPLETE 3/3 (run 7) + ch.2 'The First Law for Closed Systems'
  * COMPLETE 2/2 (RUN 16) + ch.3 'Properties of Pure Substances' COMPLETE 2/2
- * (RUN 21, the ALL-SUBJECTS rotation slot 7's third visit; the eng-lane
- * collision check NEGATIVE at STATE time). Chapters 4-11 planned. Lesson
- * ids use the `therm-` prefix (verified unused across all existing lesson
- * ids).
+ * (RUN 21) + ch.4 'Control Volumes' COMPLETE 4/4 (RUN 25, the ALL-SUBJECTS
+ * rotation slot 7's fourth visit; the eng-lane collision check NEGATIVE at
+ * STATE time). Chapters 5-11 planned. Lesson ids use the `therm-` prefix
+ * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Thermodynamics owns the state-and-cycle science. Heat Transfer owns the rate science (its conduction/convection/radiation engines presuppose this book’s property census); Fluid Mechanics owns the flow science (compressible-flow basics live here for the nozzle arcs, cross-referenced both ways); Renewable Energy prices its cycles here; the Mathematics shelf’s Mathematical Methods for Engineering owns the partial-derivative machinery of property relations.
  *
@@ -37,21 +38,7 @@ const chapters: Chapter[] = [
   chapter1,
   chapter2,
   chapter3,
-  {
-    number: 4,
-    slug: 'control-volumes',
-    title: 'Control Volumes',
-    summary:
-      'The steady-flow engineering devices priced one by one — nozzles and diffusers, turbines and compressors, pumps, heat exchangers, mixing chambers, throttles — with the mass and energy balances set honestly; then unsteady control-volume work: filling and emptying tanks; air and gas compressors with multistage intercooling.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Steady-Flow Device Census',
-      'Throttles and Mixing Chambers',
-      'Unsteady Flows: Filling and Emptying',
-      'Compressors and Intercooling',
-    ],
-  },
+  chapter4,
   {
     number: 5,
     slug: 'the-second-law',

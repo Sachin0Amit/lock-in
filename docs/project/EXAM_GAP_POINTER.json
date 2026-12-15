@@ -1,7 +1,7 @@
 {
  "lane": "exam-gap (the eighth lane)",
  "created": "2026-11-29 (owner directive: research the world's examinations on the internet, find any topic of the books/lessons missing against them, INCLUDE the missing and AUTHOR those chapters/lessons; improve pre-written lessons where the research shows a gap; think of own enrichments)",
- "updated": "2026-12-16 (run 24, the 555249 fire 03:20 +08: slot 6 humanities' fourth visit — political-science ch.4 'Democracy and Representation' CLOSED COMPLETE 4 of 4 — 4.1 'Democracy's Models and Legitimacy' pol-democracy-models-legitimacy 6,001w engine 65/65 key [3,0,4,2,0]; 4.2 'Regimes: The Census' pol-regimes-census 6,206w 81/81 key [0,3,4,1,4]; 4.3 'Voting, Parties and Party Systems' pol-voting-parties-systems 6,010w 82/82 key [3,4,0,1,3]; 4.4 'Groups, Interests and Movements' pol-groups-interests-movements 5,786w 79/79 key [2,0,1,4,4] — 24,003 chapter words; pin_check_pol4 112/112 pre-prose; the four keys probed FREE vs the live 592-census; THE STALE-CURRENT REPAIR: run 20 had already closed pol ch.3 — the pointer's slot-6/current re-derived to ch.4 at STATE time; the wall ridden by precedent (orchestrator-writes, the 100% empty rate over five fires); verify-pol-ch04 58/58 with the 17-key whole-book census; lint 0, scoped tsc 0 lane files (314 baseline = siblings' wip), pack 918 written (+4) check PASS, routes 200 x4 prod-standalone, SVG audit 16/0 (14 at-source fixes), coverage 857/857, toc 4023/4023; the ch.4 E2E battery 192/0; RIDERS: the cds row re-verified from the official UPSC notice + pol-ch04-ground banked (EIU/FH/V-Dem/PIB-ECI legs) -> current = slot 7 engineering/thermodynamics ch.4 (the eng lane holds mechanics ch.9 — the STATE-time collision check rides the next fire)",
+ "updated": "2026-12-16 (run 25, the 555249 fire 05:20 +08 / 02:50 IST: slot 7 engineering's fourth visit — thermodynamics ch.4 'Control Volumes' CLOSED COMPLETE 4 of 4 — 4.1 'The Steady-Flow Device Census' therm-steady-flow-device-census 6,303w engine 39/39 key [3,2,0,4,0]; 4.2 'Throttles and Mixing Chambers' therm-throttles-mixing-chambers 6,335w 35/35 key [4,0,3,1,0]; 4.3 'Unsteady Flows: Filling and Emptying' therm-unsteady-filling-emptying 6,498w 33/33 key [2,4,1,3,1]; 4.4 'Compressors and Intercooling' therm-compressors-intercooling 6,431w 36/36 key [3,1,4,2,4] — 25,567 chapter words; pin_check_thermo4 92/92 pre-prose (iapws IF97 + CoolProp R-134a rows computed, not transcribed); THE KEY-CENSUS TRAP RIDING AGAIN: the first 4.1 key candidate [1,3,2,0,3] was caught SHIPPED by two other books and replaced by [3,2,0,4,0] before any prose — the four keys probed FREE vs the live 915-lesson census; the WALL ridden by precedent (orchestrator-writes over the seven-fire 100%-empty swarm record); verify-thermo-ch04 40/40 with the 11-key whole-book census; lint 0, scoped tsc 0 (tsconfig.thermo-ch04.json), pack 922 written (+4) check PASS, routes 200 x4 prod-standalone, SVG audit 0 findings after 8 at-source fixes (two label/curve re-seats and the P-v band's off-canvas actual-path constant), E2E battery 192 PASS / 0 FAIL (3 viewports x4 lessons, quiz 5/5 live on all four pinned keys), coverage 857/857, toc 4023/4023; RESEARCH DUTY: gate + fe-ncees rows extended with the written ch.4 mapping (the offline row-extension class; the NCEES live re-fetch timed out 5x — logged never-silent) -> current = slot 8 computer-science/dbms (re-derive at STATE time: DBMS paused 3 of 10, the cs lane holds the algorithms book — the collision check rides the next fire)",
  "mandate": "Three repeating duties: (1) RESEARCH - keep re-verifying the world's exam syllabi against the library (the registry is never done: new courses, new syllabi, un-researched 'adjacent' entries); (2) AUTHOR - close the highest exam-demand UNWRITTEN units, one complete chapter per fire, whole-chapter swarm per RUN_PROTOCOL; (3) ENRICH - where the research shows a gap inside ALREADY-WRITTEN lessons, add the missing ground add-only (quiz keys and answers untouched unless a real error is proven; never collide with the figures lane's in-flight lesson).",
  "allSubjectsLaw": "OWNER DIRECTIVE 2026-11-30, BINDING: this lane is NOT specific to any one subject - it serves ALL SUBJECTS. The rotation below cycles through every discipline of the library; CONSECUTIVE FIRES MUST AUTHOR UNITS OF DIFFERENT SUBJECTS; no subject may own two consecutive fires, and a full cycle touches every shelf before any shelf repeats. Within a cycle the discipline order is fixed (the queue below); at STATE time each fire collision-checks its queued unit against the seven sibling lanes' pointers (RESUME_POINTER / CS_ / ENG_ / HSS_ / PHYSICS_ / CHEMISTRY_AUTHORING_POINTER / FIGURES_LANE_POINTER): if the queued book or its opening chapter is a sibling lane's current or plausibly-next unit, SKIP that rotation slot this fire (log the swap, do not delete the entry) and take the NEXT rotation slot - the skipped slot rejoins its place next cycle. The standing law 'one unit of one subject at a time' is unchanged: each FIRE still authors exactly one unit of one subject.",
  "rotation": [
@@ -85,13 +85,13 @@
   "sourcesBlock": "SOURCE_LOG.md '2026-11-29 exam-gap lane run 1'"
  },
  "current": {
-  "book": "thermodynamics",
+  "book": "database-management-systems",
   "chapter": 4,
-  "discipline": "engineering (rotation slot 7)",
-  "title": "ch.4 (re-derive the title from book.ts at STATE time)",
-  "why": "the all-subjects rotation: slot 6's fourth visit closed pol ch.4 (the stale-current repair: ch.3 was already complete at run 20); slot 7 engineering advances the thermodynamics book (this lane's own shelf book: ch.1-2 written runs 7/16, ch.3 written run 21 per the shared WORKLOG); the eng lane is on engineering-mechanics ch.9 — read ENG_AUTHORING_POINTER.json at STATE time and SKIP-AND-LOG only if the eng lane has reached or plans thermodynamics",
-  "riders": "FIRST: the adjacent registry upgrade (one official-source row, the ibps-po/sbi-po class per the remainingResearch list); THEN the unit",
-  "plannedLessons": "re-derive from src/data/library/books/engineering/thermodynamics/book.ts at STATE time"
+  "discipline": "computer-science (rotation slot 8)",
+  "title": "ch.4 (re-derive the title and the DBMS pause state from book.ts at STATE time)",
+  "why": "the all-subjects rotation: slot 7's fourth visit closed thermodynamics ch.4; slot 8 advances the DBMS book (ch.1-3 written by this lane per the shared WORKLOG; DBMS paused 3 of 10 at the run-22 skip); the cs lane is on the algorithms book — read CS_AUTHORING_POINTER.json at STATE time and SKIP-AND-LOG to the fallback slot if the cs lane has reached or plans DBMS",
+  "riders": "FIRST: the adjacent registry upgrade (one official-source row or a re-verify ride); THEN the unit",
+  "plannedLessons": "re-derive from src/data/library/books/computer-science/database-management-systems/book.ts at STATE time"
  },
  "queue": [],
  "enrichmentQueue": [
@@ -208,6 +208,11 @@
    "run": 24,
    "date": "2026-12-16",
    "what": "slot 6's fourth visit — political-science ch.4 'Democracy and Representation' CLOSED COMPLETE 4 of 4 (24,003 words; keys [3,0,4,2,0]/[0,3,4,1,4]/[3,4,0,1,3]/[2,0,1,4,4] library-fresh vs the live 592-census; pin 112/112 pre-prose; the STALE-CURRENT REPAIR — run 20 had closed ch.3, the pointer re-derived to ch.4 at STATE time; the wall ridden by precedent, orchestrator-writes; verify-pol-ch04 58/58; pack 918 (+4); SVG audit 16/0; E2E 192/0; the cds row re-verified + pol-ch04-ground banked) -> slot 7 thermodynamics ch.4"
+  },
+  {
+   "run": 25,
+   "date": "2026-12-16",
+   "what": "slot 7's fourth visit — thermodynamics ch.4 'Control Volumes' CLOSED COMPLETE 4 of 4 (25,567 words; engines 39+35+33+36; pin 92/92; keys [3,2,0,4,0]/[4,0,3,1,0]/[2,4,1,3,1]/[3,1,4,2,4] library-fresh vs the live 915-census after the [1,3,2,0,3] collision catch; orchestrator-writes per the standing wall precedent; verify-thermo-ch04 40/40; pack 922 (+4); SVG audit 0; E2E 192/0; coverage 857/857, toc 4023/4023; gate + fe-ncees rows extended) -> slot 8 dbms re-derive at STATE time"
   }
  ]
 }

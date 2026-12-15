@@ -2078,3 +2078,14 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-pol-44.page.js
 !/tsconfig.pol-ch04.json
 !/scripts/pin_check_mech10.py
+
+# exception: the exam-gap lane RUN 25 thermodynamics-ch04 harnesses (the per-run pattern)
+!/docs/research/THERM_CH04_MASTER_PLAN.md
+!/docs/research/thermodynamics-ch04-wip/
+!/scripts/assemble_thermo4.py
+!/scripts/verify-thermo-ch04.ts
+!/scripts/e2e-thermo4.sh
+!/scripts/e2e-therm-41.page.js
+!/scripts/e2e-therm-42.page.js
+!/scripts/e2e-therm-43.page.js
+!/scripts/e2e-therm-44.page.js

@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-16 02:58:34 (Asia/Kolkata)",
+  "generated": "2026-12-16 03:57:29 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -48145,7 +48145,7 @@
         "description": "The energy discipline: systems, processes and the zeroth law; the first law for closed systems with work and heat as path functions; properties of pure substances read from tables and charts (the T-v and P-v census, quality, the ideal-gas honest limits); control volumes at steady state — nozzles, turbines, compressors, pumps, heat exchangers, throttles — and unsteady fills; the second law as the direction law (Kelvin-Planck and Clausius, reversibility, the Carnot ceiling); entropy with the Clausius inequality, the TdS relations and isentropic processes; exergy and irreversibility; gas power cycles — Otto, Diesel, dual and Brayton with regeneration and reheat; vapour power and refrigeration cycles (Rankine and its improvements, vapour-compression refrigeration and heat pumps); gas mixtures and psychrometry with the psychrometric chart’s honest processes; air-standard engines and compressors; compressible flow through nozzles; and the thermodynamic property relations that close the science. Cross-references Mathematical Methods for Engineering, Heat Transfer (the rate science to this book’s state science) and hands off to Fluid Mechanics and Renewable Energy.",
         "status": "in-progress",
         "chaptersPlanned": 11,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -48654,17 +48654,272 @@
             "number": 4,
             "slug": "control-volumes",
             "title": "Control Volumes",
-            "summary": "The steady-flow engineering devices priced one by one — nozzles and diffusers, turbines and compressors, pumps, heat exchangers, mixing chambers, throttles — with the mass and energy balances set honestly; then unsteady control-volume work: filling and emptying tanks; air and gas compressors with multistage intercooling.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Steady-Flow Device Census",
-              "Throttles and Mixing Chambers",
-              "Unsteady Flows: Filling and Emptying",
-              "Compressors and Intercooling"
+            "summary": "The steady-flow engineering devices priced one by one: the control-volume boundary and its four doors with the steady-flow energy balance Q̇ − Ẇ = m·(Δh + Δke + Δpe) and the seven-device census as a strike-through procedure (the 4 kg/s steam turbine priced end to end — h₁ 3051.6 → h₂ 2494.34, w 557.26 kJ/kg, Ẇ 2229 kW, exit 6.23 m³/s; the 250 m/s diffuser banking 31.25 kJ/kg into a 31.09 K climb; the two-stream exchanger closing 104.5 = 104.5 to the watt); throttles and mixing chambers (h₁ = h₂ exact; the R-134a 800 → 200 kPa flash at x 0.2769 and −10.08 °C, the water flash-or-not verdict against hf, the ideal-gas isothermal honesty and the Joule-Thomson effect, the shared-cp weighted average, the open feedwater heater’s 0.5366 kg/s steam demand); unsteady fills and blowdowns (the integrated ledger m₂u₂ = m₁u₁ + mᵢₙh_line; u₂ = h_line; T₂ = γ·T_line = 420 K from a 300 K line, the steam fill’s 456.6 °C superheated verdict, the 8.6293 kg charging solve at 403.8 K, the blowdown power law T₂/T₁ = (m₂/m₁)^(γ−1) to 246.1 K — the porter’s fee banked and taxed); and compressors with intercooling (the three-path band 179.04 isothermal < 244.65 isentropic < 305.81 actual at η 0.80; the geometric-mean optimum π = sqrt(P₁P₂) = 282.84 kPa, two-stage 208.58 with the 104.29 intercooler duty, the saving 36.07 = 14.74%; the pump contrast 0.9 kJ/kg — v decides the bill).",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "therm-steady-flow-device-census",
+                "number": "4.1",
+                "title": "The Steady-Flow Device Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6303,
+                "readMins": 32,
+                "concepts": [
+                  "control volume",
+                  "steady-flow energy balance",
+                  "mass flow rate m· = ρAV",
+                  "the device census",
+                  "flow work and enthalpy",
+                  "the two-stream ledger",
+                  "adiabatic work devices",
+                  "the diffuser conversion"
+                ],
+                "objectives": [
+                  "draw a control volume for any steady-flow device and name the doors mass, heat and work cross",
+                  "derive and apply the steady-flow mass and energy balances, striking the terms each device retires",
+                  "price a steam turbine end to end from two table states to kilowatts and an exit volume flow",
+                  "run the two-stream heat-exchanger ledger and close it to the watt",
+                  "read the seven-device census as a checklist that converts any word problem into one equation"
+                ],
+                "prerequisites": [
+                  "therm-closed-system-energy-balance",
+                  "therm-processes-and-cycles"
+                ],
+                "sources": [
+                  "gate2026-me-syllabus",
+                  "fe-mechanical-specs",
+                  "cengel-boles-toc"
+                ],
+                "blockCounts": {
+                  "heading": 3,
+                  "para": 15,
+                  "figure": 4,
+                  "derivation": 1,
+                  "callout": 4,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "therm-throttles-mixing-chambers",
+                "number": "4.2",
+                "title": "Throttles and Mixing Chambers",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6335,
+                "readMins": 32,
+                "concepts": [
+                  "throttling",
+                  "the isenthalpic line",
+                  "Joule-Thomson effect",
+                  "flash evaporation",
+                  "the mixing chamber",
+                  "adiabatic mixing",
+                  "the open feedwater heater",
+                  "refrigerant expansion"
+                ],
+                "objectives": [
+                  "derive the throttle’s h₁ = h₂ from the census and state exactly which terms died and why",
+                  "price a refrigerant flash across an expansion valve: conserved h, exit quality, temperature drop",
+                  "explain why throttling an ideal gas is isothermal but throttling a real fluid cools it, naming the Joule-Thomson effect",
+                  "run adiabatic mixing as two ledgers and read the shared-cp weighted average honestly",
+                  "size the steam flow an open feedwater heater demands from its two balances"
+                ],
+                "prerequisites": [
+                  "therm-steady-flow-device-census"
+                ],
+                "sources": [
+                  "gate2026-me-syllabus",
+                  "fe-mechanical-specs",
+                  "cengel-boles-toc"
+                ],
+                "blockCounts": {
+                  "heading": 2,
+                  "para": 13,
+                  "figure": 4,
+                  "callout": 4,
+                  "table": 1,
+                  "derivation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "therm-unsteady-filling-emptying",
+                "number": "4.3",
+                "title": "Unsteady Flows: Filling and Emptying",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6498,
+                "readMins": 32,
+                "concepts": [
+                  "unsteady (transient) flow",
+                  "the uniform-state approximation",
+                  "charging an evacuated tank",
+                  "u₂ = h_line",
+                  "T₂ = γ·T_line",
+                  "tank charging with initial gas",
+                  "adiabatic blowdown",
+                  "the power-law cooldown"
+                ],
+                "objectives": [
+                  "write the general unsteady mass and energy balances and name the inventory terms the steady craft retired",
+                  "derive and apply the evacuated-tank fill law u₂ = h_line and its ideal-gas consequence T₂ = γ·T_line",
+                  "solve the two-unknown charging problem with initial gas by pairing the mass and energy ledgers",
+                  "derive the adiabatic blowdown power law and price the tank’s self-cooling",
+                  "state honestly when the uniform-state approximation holds and when it fails"
+                ],
+                "prerequisites": [
+                  "therm-steady-flow-device-census",
+                  "therm-throttles-mixing-chambers"
+                ],
+                "sources": [
+                  "gate2026-me-syllabus",
+                  "fe-mechanical-specs",
+                  "cengel-boles-toc"
+                ],
+                "blockCounts": {
+                  "heading": 3,
+                  "para": 15,
+                  "derivation": 1,
+                  "figure": 4,
+                  "callout": 4,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "therm-compressors-intercooling",
+                "number": "4.4",
+                "title": "Compressors and Intercooling",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6431,
+                "readMins": 32,
+                "concepts": [
+                  "the compressor census",
+                  "isentropic compression work",
+                  "the isothermal benchmark",
+                  "two-stage compression",
+                  "perfect intercooling",
+                  "the geometric-mean optimum",
+                  "isentropic efficiency",
+                  "the pump contrast"
+                ],
+                "objectives": [
+                  "price single-stage isentropic compression from the ideal-gas relations and read the P-v band honestly",
+                  "derive the two-stage work with perfect intercooling and locate the geometric-mean optimum",
+                  "quantify the intercooler’s duty and the saving it buys at the pinned register",
+                  "apply isentropic efficiency and trace its exit-temperature consequence",
+                  "explain the pump-versus-compressor contrast with the v·ΔP honesty and connect the chapter’s porter-fee arc"
+                ],
+                "prerequisites": [
+                  "therm-steady-flow-device-census",
+                  "therm-unsteady-filling-emptying"
+                ],
+                "sources": [
+                  "gate2026-me-syllabus",
+                  "fe-mechanical-specs",
+                  "cengel-boles-toc"
+                ],
+                "blockCounts": {
+                  "heading": 3,
+                  "para": 17,
+                  "figure": 4,
+                  "callout": 4,
+                  "table": 1,
+                  "derivation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 7
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 25567
           },
           {
             "number": 5,
@@ -97378,14 +97633,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 681,
-      "totalLines": 760046,
+      "srcFilesTracked": 682,
+      "totalLines": 762324,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 715151,
+        "src/data/library (content model + books)": 717429,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -97621,374 +97876,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -183599,34 +183492,86 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "ba2e41cff19c2273166c9d5da96d2bf3c5eb3941",
+      "short": "ba2e41cf",
+      "date": "2026-12-15 21:28",
+      "message": "ENG RUN 17 ledger close: WORKLOG run-17 block (riders 91->0 CLEAN + ground banked + seats 10.1/10.4 authored + the 15-empty-death record + the 10.2/10.3 deferral under the 35-minute law) + PROGRESS engRun17 + DETAILED_LOG run-17 block + WORK_INVENTORY regenerated + pointer -> ENG RUN 18 (finish seats 10.2+10.3 from the banked specs, assemble_eng10, the book-close: engineering-mechanics is one chapter from COMPLETE) — no token in any file",
+      "filesChanged": 5,
+      "insertions": 6271,
+      "deletions": 5632,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5630,
+          "del": 5620
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 616,
+          "del": 8
+        }
+      ]
+    },
+    {
+      "sha": "9a5d9cd7487d1cd2352e0ee43c7595449d282bc3",
+      "short": "9a5d9cd7",
+      "date": "2026-12-15 21:29",
+      "message": "ENG RUN 17 push record: synced sha noted in WORKLOG (no token anywhere)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 202,
+    "chaptersWritten": 203,
     "chaptersInProgress": 0,
-    "lessonsWritten": 918,
-    "wordsAuthored": 7180680,
-    "termsDefined": 8753,
-    "quizItems": 4590,
-    "exerciseQuestions": 10274,
+    "lessonsWritten": 922,
+    "wordsAuthored": 7206247,
+    "termsDefined": 8793,
+    "quizItems": 4610,
+    "exerciseQuestions": 10334,
     "blockTotals": {
-      "para": 21697,
-      "callout": 6131,
-      "heading": 6084,
+      "para": 21757,
+      "callout": 6147,
+      "heading": 6095,
       "list": 879,
-      "terms": 1265,
+      "terms": 1269,
       "image": 104,
       "equation": 1116,
-      "figure": 3221,
-      "derivation": 1498,
-      "table": 2036,
+      "figure": 3237,
+      "derivation": 1502,
+      "table": 2040,
       "example": 3436,
-      "quiz": 918,
-      "exercises": 922,
-      "formula": 2799,
+      "quiz": 922,
+      "exercises": 926,
+      "formula": 2824,
       "algorithm": 571,
       "glossary": 2,
       "definition": 2

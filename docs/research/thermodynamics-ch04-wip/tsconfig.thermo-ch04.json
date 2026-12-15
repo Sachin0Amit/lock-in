@@ -1,0 +1,21 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": [
+      "node",
+      "bun"
+    ]
+  },
+  "include": [
+    "./part-therm4A.ts",
+    "./part-therm4B.ts",
+    "./part-therm4C.ts",
+    "./part-therm4D.ts",
+    "./v-therm4A.ts",
+    "./v-therm4B.ts",
+    "./v-therm4C.ts",
+    "./v-therm4D.ts"
+  ]
+}
