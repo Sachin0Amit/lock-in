@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-15 17:52:02 (Asia/Kolkata)",
+  "generated": "2026-12-15 19:00:47 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -19491,7 +19491,7 @@
         "description": "The book of finite structures. The discrete viewpoint against the continuous shelf; algorithms with their growth and complexity (big-O and the census); recursion and induction industrialized (strong induction, structural induction, program correctness); advanced counting — pigeonhole at depth, combinations with repetition, inclusion-exclusion with derangements, linear recurrences; relations deepened into order and equivalence (partitions, Hasse diagrams, lattices); graphs with isomorphism, connectivity, Euler and Hamilton paths and shortest paths; trees with traversals and spanning trees; and Boolean algebra wearing silicon — gates, circuits, Karnaugh maps. The overlaps with its neighbours are cross-referenced, never duplicated: logic to Mathematical Logic, sets to Set Theory, number theory to Number Theory, counting fundamentals to Advanced Algebra. Hands off to Combinatorics, Probability and the computer-science shelf.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 8,
+        "chaptersWritten": 9,
         "chapters": [
           {
             "number": 1,
@@ -21664,15 +21664,213 @@
             "slug": "models-of-computation",
             "title": "Models of Computation",
             "summary": "Rosen’s closing arc given its own room: languages and grammars (phrase-structure grammars, the hierarchy of language types), finite-state machines with output (Mealy machines and their state diagrams), and finite-state machines without output with language recognition (Kleene’s theorem named, regular languages and their limits) — the discrete bridge to the computer-science shelf’s Theory of Computation, with the Turing machine named forward to Mathematical Logic’s computability chapter.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Languages and Grammars",
-              "Finite-State Machines with Output",
-              "Finite-State Machines without Output and Language Recognition"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "dm-languages-and-grammars",
+                "number": "9.1",
+                "title": "Languages and Grammars",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 17840,
+                "readMins": 89,
+                "concepts": [
+                  "the alphabet, string, and language",
+                  "the phrase-structure grammar",
+                  "derivations and parse trees",
+                  "the Chomsky hierarchy (types 0-3)",
+                  "the balanced world as the pinned register",
+                  "ambiguity named"
+                ],
+                "objectives": [
+                  "Define the alphabet, the string, the empty string ε and the language as a set of strings, run the countability census over a finite alphabet, and read the chapter’s owned languages — $0^n 1^n$, the balanced world, $0^*1^*$ — as sets first and machines second.",
+                  "Write a phrase-structure grammar $G = (V, T, S, P)$ as a finite machine for making strings, derive strings production by production, and draw the parse tree each derivation leaves behind.",
+                  "Derive 01, 0011 and 000111 in the pinned grammar $S \\to 0S1 \\mid 01$, price the derivation census — $n$ steps, $2n$ symbols, and at $n = 3$ exactly 3 steps and 6 symbols — and state the unique-parse guarantee the engine counted.",
+                  "Place a grammar on the Chomsky hierarchy by its production restrictions — type 0 phrase-structure, type 1 context-sensitive, type 2 context-free, type 3 regular — and price the strict inclusions with the witness pair $0^n 1^n$ and $a^n b^n c^n$.",
+                  "Decide membership in the balanced world $S \\to aSb \\mid bSa \\mid SS \\mid \\varepsilon$ — the eight engine-enumerated strings, the four refused — and read the SS production as the concatenation closure with the compiler’s parser at the door.",
+                  "Define ambiguity — one string, two parse trees — exhibit the classic $E \\to E + E \\mid E * E$ on $a + b * c$, name the disambiguation move, and price the GATE CS register’s derivation, classification and membership-census items."
+                ],
+                "prerequisites": [
+                  "dm-sets-functions-and-sequences-at-work",
+                  "dm-boolean-expressions-and-their-algebra"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 28,
+                  "heading": 6,
+                  "callout": 14,
+                  "example": 5,
+                  "table": 3,
+                  "figure": 8,
+                  "derivation": 2,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 6,
+                  "insight": 1,
+                  "theorem": 4,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 17
+              },
+              {
+                "id": "dm-finite-state-machines-with-output",
+                "number": "9.2",
+                "title": "Finite-State Machines with Output",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 16300,
+                "readMins": 82,
+                "concepts": [
+                  "the finite-state machine as a transducer",
+                  "Mealy machines — output on transitions",
+                  "Moore machines — output on states",
+                  "the state diagram",
+                  "the unit-delay register",
+                  "the vending-machine register"
+                ],
+                "objectives": [
+                  "Define the finite-state machine with output as a five-part transducer — states, input alphabet, output alphabet, transition function, output function — and trace a string in becoming a string out, with the Mealy and Moore output-length censuses priced.",
+                  "Run the pinned two-state Mealy register — A even, B odd, output 1 exactly on the transition into odd — through the engine-verified runs 0, 1010 and 1001000, and read its state diagram: two circles, four labelled arrows.",
+                  "Distinguish the Moore machine — output on states, printed on entry — from the Mealy machine, run the Moore twin on 1010 to meet the census |output| = |input| + 1, and convert either form into the other.",
+                  "Build the unit-delay register — two states, one bit of memory, 1011 in and 0101 out — and argue why finitely many states can delay any fixed number of steps yet never remember an unbounded past.",
+                  "Read the vending-machine register — coins in, change out, credit levels as states — and census the model family: elevator controllers, traffic lights, protocol handlers, each a finite-state transducer with an output tape.",
+                  "State the honest boundary — output machines compute functions, not languages; recognition is lesson 9.3’s business — and price the GATE CS trace-the-machine items with the pinned runs and the Mealy/Moore distinction."
+                ],
+                "prerequisites": [
+                  "dm-languages-and-grammars",
+                  "dm-gates-and-combinational-circuits"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 25,
+                  "heading": 6,
+                  "callout": 13,
+                  "algorithm": 1,
+                  "table": 3,
+                  "figure": 8,
+                  "example": 3,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 4,
+                  "insight": 3,
+                  "historical": 2,
+                  "theorem": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "dm-finite-state-machines-without-output",
+                "number": "9.3",
+                "title": "Finite-State Machines without Output and Language Recognition",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 15913,
+                "readMins": 80,
+                "concepts": [
+                  "the deterministic finite automaton",
+                  "acceptance and rejection",
+                  "Kleene’s theorem named",
+                  "the pumping lemma named",
+                  "the non-regular witness $0^n 1^n$",
+                  "the Turing doorstep"
+                ],
+                "objectives": [
+                  "Define the deterministic finite automaton as a five-part object — states, input alphabet, total transition function, start state, accepting set — and run words through it to the verdict census: every word accepted or rejected, no third answer.",
+                  "Trace the pinned mod-3 recognizer on the census words 0, 1, 10, 11, 110, 111 and 1001, derive its six transitions from the doubling rule, and audit it against int(w, 2) % 3 == 0 on all 512 words up to length 9.",
+                  "State Kleene’s theorem — a language is regular exactly when some finite automaton recognizes it — completing 9.1’s type-3 bridge, and build the closure census: union, complement and intersection of regular languages are regular.",
+                  "Name the NFA and its some-path acceptance, run the subset construction to a DFA, and prove the mod-3 machine minimal — three states, no two equivalent, each pair distinguished by some suffix.",
+                  "State the pumping lemma as the pigeonhole price of finiteness, apply it to the classic witness $0^n 1^n$ — 9.1’s G1 derives it, no automaton recognizes it — and bring down the balanced world with the same argument.",
+                  "Meet the Turing machine at the doorstep — unbounded tape, read/write head — name the Church–Turing thesis, census the strict chain DFA ⊂ PDA ⊂ TM with each class witnessed, and price the GATE CS register."
+                ],
+                "prerequisites": [
+                  "dm-languages-and-grammars",
+                  "dm-finite-state-machines-with-output"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 23,
+                  "heading": 6,
+                  "callout": 11,
+                  "example": 3,
+                  "figure": 11,
+                  "algorithm": 1,
+                  "table": 2,
+                  "derivation": 2,
+                  "equation": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 4,
+                  "insight": 1,
+                  "theorem": 2,
+                  "historical": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 16
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 50053
           },
           {
             "number": 10,
@@ -96738,14 +96936,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 677,
-      "totalLines": 744587,
+      "srcFilesTracked": 678,
+      "totalLines": 749260,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 699692,
+        "src/data/library (content model + books)": 704365,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -181834,35 +182032,200 @@
           "del": 5
         }
       ]
+    },
+    {
+      "sha": "196950618457bd20a8ea675b62769d878be2ce65",
+      "short": "19695061",
+      "date": "2026-12-15 12:22",
+      "message": "maths DM RUN 8: discrete-mathematics ch.8 'Boolean Algebra and Logic Circuits' CLOSED COMPLETE 3 of 3 — 43,740 words — the seats: dm801 'Boolean Expressions and Their Algebra' 15,183w key 01233 (the law census engine-verified with BOTH distributive laws, De Morgan both directions, the pinned F = (x OR y) AND z eight-row table with the minterms 3/5/7, the nine-literal DNF, the duality principle, the two atoms) + dm802 'Gates and Combinational Circuits' 13,857w key 01332 (the six-gate census, the half adder's 2-gate and the full adder's 5-gate censuses with the eight-row arithmetic audit (x+y+cin as binary), the ripple 11+1 = 100, the NAND-completeness trio engine-verified, the multiplexer, the abstraction ladder — the agent died after section vi and the ORCHESTRATOR completed the tail) + dm803 'Boolean Algebra: Minimization and the Karnaugh Map' 14,700w key 01341 (the consensus theorem, the quad m(1,3,5,7) = z collapsing 12 literals to one, the majority function with the engine's exhaustive minimality certificate — 7 implicants, minimum-literal DNF 6, minimum term count 3 — the K-map structure censuses, the powerset algebra with Stone's theorem — the agent died after the exercises and the ORCHESTRATOR completed the tail) — GATES: pins_dm8 61/61, the chapter harness v-dm801.ts 109/109 (written this run, green first pass), 353 DM SVGs 0 XML errors (audit grown for ch-08), tsc 0, eslint 0, lib:pack + lib:check PASS 908 lessons (+3 exactly), routes 200 x4; ledgers (WORKLOG + PROGRESS mathsRun8 + DETAILED_LOG + RESUME_POINTER -> DM RUN 9 ch.9 'Models of Computation' + WORK_INVENTORY regenerated) + the STATUS comment brought true (chs 1-8 COMPLETE, 9-10 planned)",
+      "filesChanged": 9,
+      "insertions": 5411,
+      "deletions": 52,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 14,
+          "del": 1
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 409,
+          "del": 33
+        },
+        {
+          "path": "docs/research/dm-ch08-wip/v-dm801.ts",
+          "add": 285,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-dm-shipped-svg.ts",
+          "add": 2,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/book.ts",
+          "add": 2,
+          "del": 14
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-08.ts",
+          "add": 4684,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "485b19f230fbc16c9e41d655b4041fe24b5db061",
+      "short": "485b19f2",
+      "date": "2026-12-15 12:25",
+      "message": "maths DM RUN 9 scaffolding banked: discrete-mathematics ch.9 'Models of Computation' — the master plan (THREE seats dm901-dm903 per the book.ts spine), the pins engine pins_dm9.py 38/38 ALL GREEN pre-prose (G1 S -> 0S1 | 01 deriving 0^n 1^n with the unique parse; G2's balanced world engine-enumerated with the eight derivable and four refused strings; the Chomsky hierarchy with the witness pair; the pinned Mealy machine with its three engine-verified runs (1010 -> A/0100, 1001000 -> B/0100101) and the Moore twin's 00110; the unit delay 1011 -> 0101; the mod-3 recognizer with the 512-word engine audit; Kleene's theorem, the pumping lemma, the NFA, and the Turing doorstep named), keys 01343/01344/01413 free + one-repeat + pairwise distinct on the live 908-lesson registry, all three seat specs + stubs scoped-tsc clean, tsconfig.dm-ch09.json",
+      "filesChanged": 10,
+      "insertions": 367,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/DM_CH09_MASTER_PLAN.md",
+          "add": 33,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch09-wip/part-dm901.ts",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch09-wip/part-dm902.ts",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch09-wip/part-dm903.ts",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch09-wip/spec-dm901.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch09-wip/spec-dm902.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch09-wip/spec-dm903.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_dm9.py",
+          "add": 159,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.dm-ch09.json",
+          "add": 9,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c0a3711ed20de6fabf1770eec3e6c893be2a087d",
+      "short": "c0a3711e",
+      "date": "2026-12-15 12:55",
+      "message": "maths DM RUN 9 shelter: seat A dm901 'Languages and Grammars' banked COMPLETE — 17,840 words key 01343 (8 body + 3 solution figures, 15 exercises, G1's derivations 01/0011/000111 with the unique parse, G2's balanced world with the eight derivable and four refused strings, the Chomsky hierarchy with the witness pair, the regular register, ambiguity named; both agents' reports died at the deadline — the files complete on disk, the filesystem-is-truth law)",
+      "filesChanged": 1,
+      "insertions": 1484,
+      "deletions": 8,
+      "files": [
+        {
+          "path": "docs/research/dm-ch09-wip/part-dm901.ts",
+          "add": 1484,
+          "del": 8
+        }
+      ]
+    },
+    {
+      "sha": "f2dfada5af515552f7dc1d942fc5d26618b40521",
+      "short": "f2dfada5",
+      "date": "2026-12-15 12:56",
+      "message": "maths DM RUN 9 shelter: seat B dm902 'Finite-State Machines with Output' COMPLETE — the agent died at the wall after the exercises and the ORCHESTRATOR completed the tail (formula cards + terms) — 16,301 words key 01344 (8 body + 3 solution figures, 15 exercises, the pinned Mealy machine with the runs 1010 -> A/0100 and 1001000 -> B/0100101, the Moore twin's 00110, the unit delay 1011 -> 0101, the vending machine, the transducer census, the finiteness wall previewing 9.3)",
+      "filesChanged": 1,
+      "insertions": 1399,
+      "deletions": 8,
+      "files": [
+        {
+          "path": "docs/research/dm-ch09-wip/part-dm902.ts",
+          "add": 1399,
+          "del": 8
+        }
+      ]
+    },
+    {
+      "sha": "ba4c3f4e6349db4aa28385215ea39e635977a844",
+      "short": "ba4c3f4e",
+      "date": "2026-12-15 13:27",
+      "message": "maths DM RUN 9 shelter: seat C dm903 'Finite-State Machines without Output and Language Recognition' banked COMPLETE — 15,913 words key 01413 (11 body + 5 solution figures, 15 exercises, the mod-3 recognizer with the 512-word engine audit, Kleene's theorem, the pumping lemma with the 0^n 1^n witness, the NFA, the minimal-machine census, the Turing doorstep named forward; the agent's report died at the deadline, the file complete on disk)",
+      "filesChanged": 1,
+      "insertions": 1628,
+      "deletions": 7,
+      "files": [
+        {
+          "path": "docs/research/dm-ch09-wip/part-dm903.ts",
+          "add": 1628,
+          "del": 7
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 199,
+    "chaptersWritten": 200,
     "chaptersInProgress": 0,
-    "lessonsWritten": 908,
-    "wordsAuthored": 7057693,
-    "termsDefined": 8609,
-    "quizItems": 4540,
-    "exerciseQuestions": 10124,
+    "lessonsWritten": 911,
+    "wordsAuthored": 7107746,
+    "termsDefined": 8652,
+    "quizItems": 4555,
+    "exerciseQuestions": 10169,
     "blockTotals": {
-      "para": 21450,
-      "callout": 6039,
-      "heading": 6038,
+      "para": 21526,
+      "callout": 6077,
+      "heading": 6056,
       "list": 877,
-      "terms": 1255,
+      "terms": 1258,
       "image": 104,
-      "equation": 1112,
-      "figure": 3153,
-      "derivation": 1487,
-      "table": 2016,
-      "example": 3418,
-      "quiz": 908,
-      "exercises": 912,
-      "formula": 2763,
-      "algorithm": 568,
+      "equation": 1113,
+      "figure": 3180,
+      "derivation": 1492,
+      "table": 2024,
+      "example": 3429,
+      "quiz": 911,
+      "exercises": 915,
+      "formula": 2781,
+      "algorithm": 570,
       "glossary": 2,
       "definition": 2
     }

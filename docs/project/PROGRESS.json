@@ -1,7 +1,7 @@
 {
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-15 (maths DM RUN 8: discrete-mathematics ch.8 Boolean Algebra and Logic Circuits CLOSED COMPLETE 3 of 3 — 43,740 words; harness v-dm801 109/109; pack v3 908 lessons; the DM SVG audit 353/0)",
+ "updated": "2026-12-15 (maths DM RUN 9: discrete-mathematics ch.9 Models of Computation CLOSED COMPLETE 3 of 3 — 50,054 words; harness v-dm901 102/102; pack 911 lessons; the DM SVG audit 391/0)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -5549,5 +5549,18 @@
   "chapterTotal": "43,740 words / 34 SVGs 0 XML errors / 45 exercises / keys 01233+01332+01341 pairwise distinct",
   "gates": "pins_dm8 61/61; v-dm801 harness 109/109; tsc 0; eslint 0; pack PASS 908 lessons (+3); routes 200 x4",
   "next": "DM RUN 9 — ch.9 'Models of Computation', then ch.10 'The Synthesis and the Doorstep' — the book closes; then the next mathematics book per the owner's whole-shelf directive"
+ },
+ "mathsRun9": {
+  "run": "DM RUN 9",
+  "closed": "2026-12-15",
+  "chapter": "discrete-mathematics ch.9 'Models of Computation'",
+  "seats": {
+   "dm901": "Languages and Grammars — 17,840 words, key 01343 (G1/G2, the hierarchy, ambiguity)",
+   "dm902": "Finite-State Machines with Output — 16,301 words, key 01344 (the Mealy/Moore registers; orchestrator-completed tail)",
+   "dm903": "Finite-State Machines without Output and Language Recognition — 15,913 words, key 01413 (the mod-3 recognizer, Kleene, the pumping lemma, the Turing doorstep)"
+  },
+  "chapterTotal": "50,054 words / 38 SVGs 0 XML errors / 45 exercises / keys 01343+01344+01413 pairwise distinct",
+  "gates": "pins_dm9 38/38; v-dm901 harness 102/102; tsc 0; eslint 0; pack PASS 911 lessons (+3); routes 200 x4",
+  "next": "DM RUN 10 — ch.10 'The Synthesis and the Doorstep' (the book's closing chapter: The Craft Census / The Book in One Page / The Doorsteps), then the next mathematics book per the owner's whole-shelf directive"
  }
 }

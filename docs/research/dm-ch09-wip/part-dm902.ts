@@ -1394,7 +1394,7 @@ export const lessonDm902: Lesson = {
       kind: 'formula',
       name: 'The finiteness wall (the honest limit)',
       latex: 'n \text{ states} \implies \text{after } n{+}1 \text{ symbols some state has repeated}',
-      note: 'The pigeonhole law that 9.3 sharpens into the pumping lemma: a machine with n states reading n+1 symbols must revisit a state — the loop it closes is pumpable. Finiteness is the resource and the cage: it makes the machine real (finite hardware, 8.2\u2019s gates) and it caps what the machine can remember (the 0^n 1^n wall).',
+      note: 'The pigeonhole law that 9.3 sharpens into the pumping lemma: a machine with n states reading n+1 symbols must revisit a state — the loop it closes is pumpable. Finiteness is the resource and the cage: it makes the machine real (finite hardware, 8.2\u2019s gates) and it caps what the machine can remember (the $0^n 1^n$ wall).',
     },
     {
       kind: 'terms',

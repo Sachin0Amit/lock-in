@@ -68,6 +68,7 @@ import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
 import { chapter8 } from './ch-08'
+import { chapter9 } from './ch-09'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -78,20 +79,7 @@ const chapters: Chapter[] = [
   chapter6,
   chapter7,
   chapter8,
-  {
-    number: 9,
-    slug: 'models-of-computation',
-    title: 'Models of Computation',
-    summary:
-      'Rosen\u2019s closing arc given its own room: languages and grammars (phrase-structure grammars, the hierarchy of language types), finite-state machines with output (Mealy machines and their state diagrams), and finite-state machines without output with language recognition (Kleene\u2019s theorem named, regular languages and their limits) — the discrete bridge to the computer-science shelf\u2019s Theory of Computation, with the Turing machine named forward to Mathematical Logic\u2019s computability chapter.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Languages and Grammars',
-      'Finite-State Machines with Output',
-      'Finite-State Machines without Output and Language Recognition',
-    ],
-  },
+  chapter9,
   {
     number: 10,
     slug: 'the-synthesis-and-the-doorstep',

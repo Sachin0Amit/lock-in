@@ -1,5 +1,5 @@
 // audit-dm-shipped-svg.ts — dump every rendered svg string from the SHIPPED
-// discrete-mathematics chapter files (ch-01..ch-08) for the standing XML audit.
+// discrete-mathematics chapter files (ch-01..ch-09) for the standing XML audit.
 // usage: bun scripts/audit-dm-shipped-svg.ts <out.json>
 import * as fs from 'fs'
 
@@ -12,6 +12,7 @@ const chapters = [
   ['ch-06', 'chapter6'],
   ['ch-07', 'chapter7'],
   ['ch-08', 'chapter8'],
+  ['ch-09', 'chapter9'],
 ] as const
 
 const base = `${process.cwd()}/src/data/library/books/mathematics/discrete-mathematics`

@@ -877,7 +877,7 @@ export const lessonDm903: Lesson = {
     'acceptance and rejection',
     'Kleene’s theorem named',
     'the pumping lemma named',
-    'the non-regular witness 0^n 1^n',
+    'the non-regular witness $0^n 1^n$',
     'the Turing doorstep'
   ],
   objectives: [
