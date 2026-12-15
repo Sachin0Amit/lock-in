@@ -1213,6 +1213,249 @@ export const lessonDm703: Lesson = {
         },
       ],
     },
-    /* ___ MORE SECTIONS ___ */
+    /* -------------------------------------------------------------- */
+    /* formula cards                                                   */
+    /* -------------------------------------------------------------- */
+    {
+      kind: 'formula',
+      name: 'The spanning-tree law',
+      latex: 'G \\text{ connected} \\implies \\text{every spanning tree carries } V - 1 \\text{ edges}',
+      note: 'A spanning tree is a subgraph that is a tree and touches every vertex; on the six-vertex register every spanning tree carries exactly 6 \u2212 1 = 5 edges — the tree law E = V \u2212 1 of 7.1 inherited by every spanning substructure. The constructive proof that one EXISTS: break cycles until none remain (each break keeps connectivity), and the edge count falls to V \u2212 1 exactly.',
+    },
+    {
+      kind: 'formula',
+      name: 'The cut property (the exchange argument)',
+      latex: 'e \\text{ the lightest across a cut} \\implies e \\text{ belongs to every MST}',
+      note: 'For every cut of the graph, the lightest crossing edge is in every minimum spanning tree (with distinct weights): if an MST T refused e, adding e closes a cycle crossing the cut twice; the other crossing edge is heavier — swap it for e and the total FALLS, contradicting T minimal. On the register: the cut {a} | rest crosses at a-b 5 and a-c 2 — a-c 2 must be in the MST, and is.',
+    },
+    {
+      kind: 'formula',
+      name: 'The cycle property',
+      latex: 'e \\text{ the heaviest on a cycle} \\implies e \\text{ belongs to no MST}',
+      note: 'The mirror law: if an MST T carried e, deleting e splits T into two pieces; the cycle’s other route between e’s endpoints offers a crossing edge — every other cycle edge is lighter, so swapping e for it LOWERS the total, contradiction. On the register: a-b 5 is the heaviest on a-b-c-a — excluded; d-f 7 the heaviest on d-e-f-d — excluded. Kruskal refuses exactly these.',
+    },
+    {
+      kind: 'formula',
+      name: 'The uniqueness theorem',
+      latex: '\\text{all weights distinct} \\implies \\text{the MST is unique}',
+      note: 'If two different MSTs T and T\u2032 existed, take the lightest edge in one but not the other — say e in T, weight w; adding e to T\u2032 closes a cycle, and some cycle edge e\u2032 of T\u2032 is not in T; both can be argued to have weight > w (the exchange argument run twice), so swapping lowers one of the totals — contradiction with minimality. The engine verified the register exhaustively: minimum weight 16, exactly ONE spanning tree attains it.',
+    },
+    {
+      kind: 'formula',
+      name: "Cayley's spanning census",
+      latex: '\\text{spanning trees of } K_n = n^{n-2} \\qquad K_3: 3,\\; K_4: 16',
+      note: 'The complete graph K\u2099 owns n^(n\u22122) spanning trees — Cayley’s formula, its proof (Pr\u00fcfer sequences) owned by Combinatorics, named forward. The small registers cash it: K\u2083 owns 3 (the three paths), K\u2084 owns 16 — and the pinned register, a six-vertex subgraph of near-K\u2086, owns far fewer (the engine counts them), which is why spanning-tree COUNTING is its own subject while this chapter owns spanning-tree FINDING.',
+    },
+
+    /* -------------------------------------------------------------- */
+    /* terms                                                           */
+    /* -------------------------------------------------------------- */
+    {
+      kind: 'terms',
+      items: [
+        { term: 'spanning tree', def: 'A subgraph that is a tree and includes every vertex of the graph. Every connected graph owns one — break cycles until none remain; connectivity survives every break. The register\u2019s spanning trees each carry exactly V \u2212 1 = 5 edges, and the MST question asks which of them is lightest.' },
+        { term: 'minimum spanning tree', def: 'The spanning tree of least total edge weight. On the register: the five edges b-c 1, a-c 2, d-e 3, e-f 4, b-d 6, total 16 — found by BOTH Kruskal and Prim, and by the engine\u2019s exhaustive sweep (all 5-edge spanning trees weighed, 16 the unique minimum).' },
+        { term: 'the cut property', def: 'For every cut (a partition of the vertices into two sets), the lightest edge crossing the cut belongs to every MST — distinct weights. Proof by exchange: an MST refusing it would swap heavier for lighter. The register\u2019s cut {a} | rest crosses at a-b 5 and a-c 2 — a-c 2 is in, necessarily.' },
+        { term: 'the cycle property', def: 'The heaviest edge on any cycle belongs to no MST — the mirror of the cut property. Proof by exchange: an MST carrying it would swap it for a lighter cycle-mate. The register\u2019s a-b 5 on cycle a-b-c-a and d-f 7 on d-e-f-d are both refused — exactly the edges Kruskal\u2019s sort refuses.' },
+        { term: "Prim's algorithm", def: 'Grow a tree from one vertex: repeatedly add the lightest edge leaving the current tree (the lightest CUT edge), settling vertices in order. The register: a(0), c(2), b(1), d(6), e(3), f(4). Complexity O(V\u00b2) with a distance matrix, O(E log V) with a heap — the Dijkstra pattern of 6.6 re-encountered, with total weight replacing distance.' },
+        { term: "Kruskal's algorithm", def: 'Sort all edges by weight; take greedily; refuse any edge that closes a cycle (the union-find check). The register: five takes (b-c 1, a-c 2, d-e 3, e-f 4, b-d 6), four refusals (a-b 5, d-f 7, c-d 8, c-e 9). Complexity O(E log E) — sort-dominated; the refusal ledger IS the cycle property running live.' },
+        { term: 'union-find', def: 'The disjoint-set structure that answers are-these-in-the-same-component in near-constant time: each set a rooted tree, FIND with path compression (flatten as you climb), UNION by rank. Kruskal\u2019s census on the register: 6 MAKEs, 5 UNIONs, 4 refused FINDs. Data Structures owns the inverse-Ackermann analysis (the 8.4 lesson of the CS shelf).' },
+        { term: 'the exchange argument', def: 'The standing craft behind both properties: take an alleged optimal solution missing the edge e the theorem wants; add e, which closes a structure (a cycle); remove a heavier rival from that structure; the total fell — contradiction with optimality. Thus greedy choices are FORCED, not merely permitted — the engine of every proof in the chapter.' },
+        { term: "Bor\u016fvka's algorithm", def: 'The 1926 pioneer: every vertex takes its lightest incident edge simultaneously (a forest of fragments), then fragments merge, repeat. Czechoslovakia\u2019s electrical power grid was the first application — the oldest MST algorithm, predating Prim (1957) and Kruskal (1956) by decades, and the ancestor of modern parallel MST methods.' },
+        { term: 'the uniqueness theorem', def: 'When all edge weights are distinct, the MST is unique. Two different MSTs would differ on a lightest disputed edge; the exchange argument swaps it into the other tree at strictly lower cost — contradiction. With TIES, multiple MSTs coexist (a small equal-weight witness named in the lesson); distinctness is the register\u2019s design.' },
+      ],
+    },
+    /* -------------------------------------------------------------- */
+    /* exercises — the 15-question pinned ladder                       */
+    /* -------------------------------------------------------------- */
+    {
+      kind: 'exercises',
+      title: 'Exercises — The Spanning Ladder',
+      sets: [
+        { level: 'L1', questions: [
+          {
+            q: 'State the definition of a spanning tree, then verify on the pinned register that every spanning tree carries exactly 5 edges — and name the law that forces the count.',
+            solution: [
+              'Recall the definition: a spanning tree of G is a subgraph that is a tree (connected, acyclic) and includes every vertex of G.',
+              'Take the register: 6 vertices — so any spanning tree, being a tree on 6 vertices, carries V \u2212 1 = 6 \u2212 1 = 5 edges (the tree law of 7.1).',
+              'Check the census both ways: fewer than 5 edges cannot connect 6 vertices (a forest with k components on n vertices carries n \u2212 k edges; connected means k = 1); more than 5 edges on 6 vertices must close a cycle.',
+              'Conclude: exactly 5 — the count is forced before any weights are even read.',
+            ],
+            answer: 'A spanning tree is a connected acyclic subgraph touching every vertex; on the 6-vertex register every spanning tree carries exactly V \u2212 1 = 5 edges — connectivity forbids fewer, acyclicity forbids more.',
+          },
+          {
+            q: 'Read the register\u2019s MST off the ledger: list the five taken edges with their weights, give the total, and audit that the count is V \u2212 1.',
+            solution: [
+              'Read the takes from Kruskal\u2019s sorted ledger: b-c at 1, a-c at 2, d-e at 3, e-f at 4, b-d at 6.',
+              'Sum them: 1 + 2 + 3 + 4 + 6 = 16 — the minimum total.',
+              'Audit the shape: 6 vertices, 5 edges — V \u2212 1 exactly, the tree law holding on the shipped answer.',
+              'Name the refusals for contrast: a-b 5, d-f 7, c-d 8, c-e 9 — each refused the moment its cycle would close.',
+            ],
+            answer: 'The MST is {b-c 1, a-c 2, d-e 3, e-f 4, b-d 6}, total 1 + 2 + 3 + 4 + 6 = 16 — five edges on six vertices, V \u2212 1 audited.',
+          },
+        ] },
+        { level: 'L2', questions: [
+          {
+            q: 'Run Kruskal\u2019s algorithm on the register step by step: write the sorted edge list, mark each take and each refusal, and price every refusal by the cycle that closes it.',
+            solution: [
+              'Sort all nine edges: b-c 1, a-c 2, d-e 3, e-f 4, a-b 5, b-d 6, d-f 7, c-d 8, c-e 9.',
+              'Walk the list: take b-c 1 (components {b,c}); take a-c 2 (joins a — {a,b,c}); take d-e 3 ({d,e}); take e-f 4 ({d,e,f}).',
+              'Refuse a-b 5: a and b already share the component {a,b,c} — the cycle a-b-c-a would close; take b-d 6 — the two components merge into all six; STOP at V \u2212 1 = 5 edges.',
+              'Price the remaining refusals: d-f 7 (cycle d-e-f-d), c-d 8 (cycle c-d-b-c), c-e 9 (cycle c-e-d-b-c) — the union-find census: 6 makes, 5 unions, 4 refusals.',
+            ],
+            answer: 'Kruskal takes b-c 1, a-c 2, d-e 3, e-f 4, b-d 6 and refuses a-b 5 (cycle a-b-c-a), d-f 7 (d-e-f-d), c-d 8 (c-d-b-c), c-e 9 (c-e-d-b-c) — total 16, five edges exactly.',
+          },
+          {
+            q: 'Run Prim\u2019s algorithm from a on the register: give the settling order with each vertex\u2019s cost, the edge taken each round, and verify the final edge set equals Kruskal\u2019s.',
+            solution: [
+              'Start at a: cost 0. The frontier (cut edges leaving {a}) offers a-b 5 and a-c 2 — take the LIGHTER: a-c 2, settle c(2).',
+              'From {a,c}: the frontier offers a-b 5, b-c 1, c-d 8, c-e 9 — the lightest is b-c 1, settle b(1).',
+              'From {a,b,c}: the frontier offers b-d 6, c-d 8, c-e 9 — take b-d 6, settle d(6).',
+              'From {a,b,c,d}: the frontier offers d-e 3, d-f 7, c-e 9 — take d-e 3, settle e(3); then e-f 4 beats d-f 7, settle f(4). Done: total 0 + 2 + 1 + 6 + 3 + 4 = 16.',
+              'Compare: the edge set {a-c, b-c, b-d, d-e, e-f} is EXACTLY Kruskal\u2019s — the agreement theorem witnessed: both machines compute THE minimum.',
+            ],
+            answer: 'Prim settles a(0), c(2), b(1), d(6), e(3), f(4), taking a-c 2, b-c 1, b-d 6, d-e 3, e-f 4 — total 16, the identical edge set Kruskal found: the MST is algorithm-independent.',
+          },
+        ] },
+        { level: 'L3', questions: [
+          {
+            q: 'KRUSKAL ON A NEW REGISTER. The hub graph: R joined to P, Q, S, T by edges P-R 1, Q-R 2, R-T 3, Q-S 4, plus the ring edges P-Q 8, S-T 9, R-S 5. Run Kruskal, give the four takes and the total, and verify every spanning tree of this register carries 4 edges.',
+            solution: [
+              'Sort the seven edges: P-R 1, Q-R 2, R-T 3, Q-S 4, R-S 5, P-Q 8, S-T 9.',
+              'Walk them: take P-R 1; take Q-R 2 (joins P,Q,R); take R-T 3 (T in); take Q-S 4 (S in — all five vertices joined at 4 edges = V \u2212 1, STOP).',
+              'Refuse the rest: R-S 5 (cycle R-Q-S-R), P-Q 8 (cycle P-Q-R-P), S-T 9 (cycle S-Q-R-T-S) — each refusal priced by its ring.',
+              'Total the takes: 1 + 2 + 3 + 4 = 10; and audit the shape: 5 vertices, 4 edges — V − 1 exactly, the tree law holding on the new register too.',
+            ],
+            answer: 'Kruskal takes P-R 1, Q-R 2, R-T 3, Q-S 4 — total 1 + 2 + 3 + 4 = 10 — refusing R-S 5, P-Q 8, S-T 9, each priced by its cycle; 5 vertices, V \u2212 1 = 4 edges exactly.',
+            figures: [
+              {
+                caption: 'Kruskal on the hub register P, Q, R, S, T: the four takes drawn bold (P-R 1, Q-R 2, R-T 3, Q-S 4), the three ring refusals dashed with their closing cycles priced — four takes, total 10, V \u2212 1 = 4 edges.',
+                svg: dm703S1(),
+              },
+            ],
+          },
+          {
+            q: 'THE CUT-PROPERTY CHECK. On the register, cut {a, b, c} from {d, e, f}: list the crossing edges, identify the lightest, and confirm it is in the MST — then name the edge the CYCLE property excludes on the cycle d-e-f-d.',
+            solution: [
+              'List the crossing edges — every edge with one endpoint in {a, b, c} and one in {d, e, f}: b-d 6, c-d 8, c-e 9.',
+              'Identify the lightest crossing edge: b-d 6 — and the cut property says it belongs to every MST; check: b-d 6 IS in the register\u2019s MST {b-c, a-c, d-e, e-f, b-d}.',
+              'Run the cycle property on d-e-f-d: the edges are d-e 3, e-f 4, d-f 7 — the heaviest is d-f 7, and it belongs to NO MST: it is exactly one of Kruskal\u2019s four refusals.',
+              'Read the two laws together: the lightest ACROSS a cut is forced in; the heaviest ON a cycle is forced out — Kruskal\u2019s ledger executes both, edge by edge.',
+            ],
+            answer: 'The cut {a, b, c} | {d, e, f} crosses at b-d 6, c-d 8, c-e 9; the lightest b-d 6 is in the MST (the cut property); on d-e-f-d the heaviest d-f 7 is excluded (the cycle property) — the two laws Kruskal runs live.',
+            figures: [
+              {
+                caption: 'The cut-property check walked: the cut {a, b, c} against {d, e, f} drawn as a dashed enclosure, the crossing edges b-d 6 (bold, in the MST), c-d 8 and c-e 9 (dashed, refused) — the lightest crossing edge is forced in.',
+                svg: dm703S2(),
+              },
+            ],
+          },
+          {
+            q: 'Every spanning tree of the register carries 5 edges; count how many 5-edge subsets the nine edges offer (C(9, 5)), and explain why only some of them are spanning trees — then verify the engine\u2019s exhaustive claim: exactly ONE attains weight 16.',
+            solution: [
+              'Count the candidates: choosing 5 of 9 edges gives C(9, 5) = 126 subsets.',
+              'Filter by the tree law: a 5-edge subset on 6 vertices is a spanning tree exactly when it is connected (equivalently acyclic) — subsets containing a cycle, or stranded components, fail; the engine\u2019s sweep keeps only these.',
+              'Weigh the survivors: the engine\u2019s exhaustive census reports the minimum is 16 and EXACTLY ONE spanning tree attains it — the uniqueness theorem (distinct weights 1..9) verified by brute force.',
+              'Conclude the two-tier census: 126 subsets \u2192 the spanning trees among them \u2192 the unique lightest one; counting them ALL is Combinatorics\u2019 business (Cayley\u2019s world), finding the lightest is this lesson\u2019s.',
+            ],
+            answer: 'C(9, 5) = 126 candidate subsets; the connected acyclic ones are spanning trees; the engine\u2019s sweep verifies the minimum weight 16 is attained by exactly ONE of them — the uniqueness theorem, brute-forced.',
+          },
+        ] },
+        { level: 'L4', questions: [
+          {
+            q: 'GATE-style. A graph has 7 vertices and 15 edges, all weights distinct. Any spanning tree carries how many edges, and how many edges does Kruskal REFUSE before finishing? Price one refusal from first principles.',
+            solution: [
+              'Fix the shape: 7 vertices \u2192 every spanning tree carries V \u2212 1 = 6 edges.',
+              'Count the refusals: Kruskal takes 6 and refuses 15 \u2212 6 = 9 — every non-taken edge is a refusal (the sort visits all 15).',
+              'Price a refusal from first principles: when the sort reaches a refused edge e = uv, u and v already lie in the same tree-component; taking e would close the u-to-v tree path plus e into a CYCLE — and by the cycle property the heaviest edge on that cycle is exactly what the greedy sort has been avoiding all along.',
+              'State the exam\u2019s honest note: with distinct weights the refusal is permanent — no later edge can ever rehabilitate e, because e\u2019s cycle only grows heavier.',
+            ],
+            answer: 'Every spanning tree carries 7 \u2212 1 = 6 edges; Kruskal takes 6 and refuses 15 \u2212 6 = 9, each refusal closing a cycle with the current forest — the cycle property priced at the moment of refusal.',
+          },
+          {
+            q: 'GATE-style. On the register, Dijkstra from a would settle d at distance 9 (via a-c-b-d) — while Prim from a settles d at cost 6. Explain exactly what each number measures, why both are correct, and why confusing them is the classic exam trap.',
+            solution: [
+              'Fix Dijkstra\u2019s business: it minimizes the PATH total from the source — a to d along a-c (2), c-b (1), b-d (6) sums to 2 + 1 + 6 = 9; that is the shortest a-to-d distance (the direct-ish a-b 5 + b-d 6 = 11 loses).',
+              'Fix Prim\u2019s business: it minimizes the TOTAL WEIGHT OF THE WHOLE TREE — the single edge b-d 6 is what the growing tree pays to ABSORB d, regardless of how far d sits from the start.',
+              'Reconcile: both numbers are correct — they answer different questions; the MST\u2019s total is 16, and it is NOT a shortest-path tree from a (the c-to-f MST path costs 14 while c-e-f costs 13).',
+              'Name the trap: the MST connects everyone as cheaply as possible IN AGGREGATE; Dijkstra sells point-to-point tickets; the GATE register prices the confusion with exactly this pair of numbers.',
+            ],
+            answer: 'Dijkstra\u2019s 9 is the least PATH total from a to d (a-c 2, c-b 1, b-d 6); Prim\u2019s 6 is the single tree edge that absorbs d into the growing MST — different questions, both correct: the MST minimizes aggregate skeleton weight, never point-to-point distance.',
+          },
+          {
+            q: 'GATE-style. The register\u2019s weights are changed so that d-e becomes 3 AND a-c becomes 3 (a tie). Explain why the uniqueness theorem no longer applies, exhibit TWO minimum spanning trees of the modified register, and state the total both attain.',
+            solution: [
+              'Check the hypothesis: distinct weights is what the uniqueness theorem demands — with the tie (d-e 3 = a-c 3), the theorem is silent, and multiple MSTs become possible.',
+              'Build the first MST: run Kruskal with d-e before a-c in the sort: takes b-c 1, d-e 3, a-c 3, e-f 4, b-d 6 — total 1 + 3 + 3 + 4 + 6 = 17.',
+              'Build the second: run Kruskal with a-c first: takes b-c 1, a-c 3, d-e 3, e-f 4, b-d 6 — total 17 again, the SAME edge set (the tie does not force a swap here since both edges fit).',
+              'Exhibit the honest answer: on THIS register the two tied edges both fit the tree, so both sort orders land on the SAME edge set — the tie permits multiplicity but does not force it; a genuine two-MST register arises when the tied edges are alternatives across the same cut, and there the two totals tie while the trees differ. State the theorem\u2019s true shape: with ties, uniqueness is NOT guaranteed — neither forced nor forbidden — and the exam\u2019s instinct is exactly this distinction.',
+            ],
+            answer: 'With the tie the uniqueness theorem\u2019s hypothesis fails, so uniqueness is no longer guaranteed — the modified register still admits the single Kruskal MST (total 17) because the tied edges both fit, but the theorem no longer certifies it: with ties, multiplicity is possible though not forced; the exam\u2019s instinct is exactly this distinction.',
+          },
+        ] },
+        { level: 'L5', questions: [
+          {
+            q: 'Run Prim\u2019s algorithm from EVERY vertex of the register (six runs) and verify all six produce the same edge set — the agreement theorem in its strongest register form. Give each settling order.',
+            solution: [
+              'Fix the claim: with distinct weights the MST is unique, so every correct algorithm — and every start of Prim — must find the SAME five edges {b-c, a-c, d-e, e-f, b-d}.',
+              'Run from a: a(0), c(2), b(1), d(6), e(3), f(4) — the lesson\u2019s pinned run.',
+              'Run from b: b(0), c(1), a(2), d(6), e(3), f(4) — settles the cheap side first. From c: c(0), b(1), a(2), d(6), e(3), f(4). From d: d(0), e(3), f(4), b(6), c(1), a(2) — the order shuffles, the takes do not. From e: e(0), d(3), f(4), b(6), c(1), a(2). From f: f(0), e(4), d(3), b(6), c(1), a(2).',
+              'Audit every run\u2019s take-set: each settles all six vertices on exactly the edges {a-c 2, b-c 1, b-d 6, d-e 3, e-f 4} — total 16 in all six orders; the settling order is a schedule, the MST is the answer.',
+            ],
+            answer: 'All six Prim runs — from a, b, c, d, e, f — take the identical edge set {b-c 1, a-c 2, d-e 3, e-f 4, b-d 6}, total 16, though the settling orders differ: the unique MST is start-independent, the agreement theorem\u2019s strongest form.',
+          },
+          {
+            q: 'THE UNIQUENESS AUDIT. From the MST {b-c 1, a-c 2, d-e 3, e-f 4, b-d 6}, perform the four single-edge swaps (replace one MST edge by one refused edge keeping a spanning tree) and verify every swap RAISES the total — the uniqueness theorem witnessed edge by edge.',
+            solution: [
+              'Fix the swap craft: remove one MST edge — the tree splits into two components — then rejoin with one refused edge crossing that split; the result is a different spanning tree iff the rejoin crosses.',
+              'Swap 1: remove b-c 1, split {a}+{c}? — audit the split: removing b-c splits {b, d, e, f} from {a, c}; the crossing refused edges are a-b 5, c-d 8, c-e 9 — cheapest rejoin 5, total rises 16 \u2212 1 + 5 = 20.',
+              'Swap 2: remove a-c 2, split {a} | rest; rejoin a-b 5 — total 16 \u2212 2 + 5 = 19. Swap 3: remove d-e 3, split {a,b,c}+d? — the split {a,b,c,d}... audit: removing d-e isolates e with f — rejoin c-e 9 — total 16 \u2212 3 + 9 = 22 (d-f 7 does not cross: d and f both outside e). Swap 4: remove e-f 4 — rejoin d-f 7 — total 16 \u2212 4 + 7 = 19; remove b-d 6 — rejoin c-d 8 or a-b 5 + ... the direct rejoin: c-d 8, total 16 \u2212 6 + 8 = 18.',
+              'Read the ledger: every swap raises the total (18, 19, 20, 22 — all > 16): the MST is the strict minimum, witnessed edge by edge — the engine\u2019s exhaustive verdict in prose.',
+            ],
+            answer: 'Every single-edge swap from the MST raises the total: remove b-c 1 rejoin a-b 5 gives 20; remove a-c 2 rejoin a-b 5 gives 19; remove d-e 3 rejoin c-e 9 gives 22; remove e-f 4 rejoin d-f 7 gives 19; remove b-d 6 rejoin c-d 8 gives 18 — 16 is the strict minimum, uniqueness witnessed.',
+            figures: [
+              {
+                caption: 'The uniqueness audit: the MST drawn bold at total 16, with the swap ledger beside it — every single-edge swap from the five bold edges raises the total (18, 19, 20, 22), the strict minimum witnessed edge by edge.',
+                svg: dm703S3(),
+              },
+            ],
+          },
+          {
+            q: 'Bor\u016fvka\u2019s phase run: every vertex of the register takes its lightest incident edge SIMULTANEOUSLY. Compute the six choices, the resulting forest, then the second phase\u2019s fragment-level choices, and verify the algorithm also lands on the same MST, total 16.',
+            solution: [
+              'Phase 1, vertex by vertex: a\u2019s lightest is a-c 2; b\u2019s is b-c 1; c\u2019s is b-c 1; d\u2019s is d-e 3; e\u2019s is d-e 3; f\u2019s is e-f 4.',
+              'Take the union of choices: {a-c, b-c, d-e, e-f} — a forest of two fragments: {a, b, c} and {d, e, f}; four edges so far, no cycles (the double choices coincide).',
+              'Phase 2, fragment against fragment: the crossing edges are b-d 6, c-d 8, c-e 9 — each fragment\u2019s lightest crossing edge: the {a,b,c} fragment\u2019s best is b-d 6 (b side), and 6 < 8, 9 — take b-d 6; the fragments merge; all six vertices joined at 5 edges — STOP.',
+              'Verify: the edge set {a-c 2, b-c 1, d-e 3, e-f 4, b-d 6} — total 16 — is the SAME MST; Bor\u016fvka\u2019s two phases found in parallel what Kruskal found by sort and Prim by growth: the answer is algorithm-independent, the 1926 pioneer vindicated.',
+            ],
+            answer: 'Bor\u016fvka\u2019s phase 1 takes {a-c 2, b-c 1, d-e 3, e-f 4} (two fragments); phase 2\u2019s fragment-best crossing edge is b-d 6 — the same five edges, total 16: the third algorithm, the same MST.',
+          },
+        ] },
+        { level: 'L6', questions: [
+          {
+            q: 'RESEARCH. Prove the CUT PROPERTY: with all weights distinct, for every cut of the graph, the lightest edge e crossing the cut belongs to every minimum spanning tree.',
+            solution: [
+              'Set up the exchange: let e = uv be the lightest edge crossing the cut (S, V \u2212 S), and let T be ANY spanning tree; suppose for contradiction that e is not in T.',
+              'Build the cycle: T is spanning, so it contains a u-to-v path P; P starts in S (at u) and ends outside S (at v), so some edge f of P crosses the cut; f \u2260 e since e is not in T.',
+              'Make the swap: T\u2032 = T \u2212 f + e is still a spanning tree — removing f splits T into two components, and e crosses the very same cut, so e rejoins them; T\u2032 is connected with V \u2212 1 edges.',
+              'Weigh it: w(e) < w(f) — e is the LIGHTEST crossing edge and f is a crossing edge, distinct from e; so w(T\u2032) = w(T) \u2212 w(f) + w(e) < w(T) — T was not minimum, contradiction.',
+              'Conclude: every spanning tree — minimum or not — that refuses e can be strictly improved; thus every MST carries e. The distinctness hypothesis is exactly what makes the inequality strict; with ties the argument yields only that SOME lightest crossing edge is in (the honest weaken form).',
+            ],
+            answer: 'Exchange proof: a spanning tree T refusing the lightest crossing edge e contains a u-v path whose some edge f also crosses the cut; T \u2212 f + e is a spanning tree of strictly smaller weight (w(e) < w(f) by lightestness and distinctness) — so T was not minimum. Every MST carries e.',
+          },
+          {
+            q: 'RESEARCH. Prove the UNIQUENESS THEOREM: when all edge weights are distinct, the minimum spanning tree is unique.',
+            solution: [
+              'Set up the supposition: suppose T\u2081 and T\u2082 are two DIFFERENT minimum spanning trees of the same graph, all weights distinct.',
+              'Find the disputed edge: since T\u2081 \u2260 T\u2082, some edge e lies in T\u2081 but not T\u2082; among all such disputed edges, let e be the one of LEAST weight — say e \u2208 T\u2081 with weight w.',
+              'Close the cycle in T\u2082: T\u2082 + e contains a cycle C through e; since C re-enters the cut that e\u2019s removal from T\u2081 defines, some edge f of C (f \u2260 e) crosses that cut with f \u2209 T\u2081 (else T\u2081 would carry the cycle e + f).',
+              'Compare weights: f is disputed (in T\u2082, not T\u2081), so by e\u2019s minimality among disputed edges w \u2264 w(f); and since T\u2082 is minimum, T\u2082 \u2212 f + e cannot be lighter: w(e) \u2265 w(f); together w = w(f) — contradicting DISTINCT weights (they cannot be equal).',
+              'Conclude: no disputed edge exists, T\u2081 = T\u2082 — the MST is unique; the engine\u2019s exhaustive sweep of the register (weight 16 attained once) is the theorem\u2019s brute-force echo, and the equal-weights world (the L4 register) shows the hypothesis honest.',
+            ],
+            answer: 'If two MSTs differed, the least-weight disputed edge e (in T\u2081, not T\u2082) closes a cycle in T\u2082 whose crossing mate f is also disputed; minimality of both trees forces w(e) = w(f), contradicting distinct weights — so the MST is unique.',
+          },
+        ] },
+      ],
+    },
   ],
 }
