@@ -5040,3 +5040,13 @@ The three-seat swarm: dm901 and dm903 landed whole (reports dead at the deadline
 ## 2026-12-15 — DM RUN 10 — THE DISCRETE MATHEMATICS BOOK CLOSES (ch.10 3/3, the whole book 10 chapters / 33 lessons / 539,243 words)
 
 The closing chapter: dm1001 (the craft census) and dm1002 (the book in one page) landed whole — dm1002's agent died at the report stage with the file complete; dm1003 (the doorsteps) landed through the third recycle (the recovery drill: rescue, reset, restore, push). Gates: pins_dm10 31/31; the final harness v-dm1001.ts 101/101; the SVG audit grown for ch-10 (424 DM SVGs, 0 parse errors); tsc 0; eslint 0; pack PASS 914 (+3); routes 200. Close: assemble_dm10 -> ch-10.ts + book.ts chapter10 swap + THE BOOK'S STATUS: COMPLETE. THE BOOK'S CENSUS: 10 chapters, 33 lessons, 539,243 words, 424 SVGs, 495 exercises, 33 keys — the discrete viewpoint, finite, countable, computable, from the toolkit to the doorsteps. NEXT: the next mathematics book per the owner's whole-shelf directive.
+
+## ENG RUN 17 (2026-12-16, the 01:35 IST fire) — engineering-mechanics: riders closed + ch.10 ground + seats 10.1/10.4
+
+**Pull-first:** 354e402c ff clean; mid-fire collision with exam-gap RUN 24 rebased union-resolved (1085df61). **Riders:** the rendered P17 audit (solutions expanded) found 91 defects (9.1 28 / 9.2 15 / 8.1 48 / 8.2 0) — label re-layouts by the detector's exact rules (strike-exception dim flips, band/ledger re-anchors, viewBox 300/260 extensions killing the CLIP sets, inside-the-disc enclose-skips, inside-the-slab intentional-box reads) drove 91 → 4 → 0; final audit TOTAL issues: 0 across mech-kinetic-diagram-free-body, mech-angular-momentum-gyroscopic-glimpse, mech-work-energy-engine, mech-impulse-momentum. Build OOM'd twice (exit 137), the solo foreground retry passed both times.
+
+**Ground:** pin_check_mech10.py 78/78 (18 hand-slips caught pre-prose); keys [0,1,1,4,2]/[0,1,4,0,1]/[0,2,2,0,4]/[0,3,0,1,1]; master plan + seat specs committed pre-prose; MIT OCW Lagrange register downloaded (5,294 words) + the banked Chula/IIT registers re-carried in SOURCE_LOG.
+
+**Seats:** the wave returned 3 empties + one DELIVERY (mech1004, the first subagent survival in 15 waves); the 10.2+10.3 relaunch returned 2 more empties. mech1004 orchestrator-verified (7,345 words, 6+2 figures, keys exact, 13 exercises) and banked fa594b55. mech1001 orchestrator-writes (6,011 words, 6 body figures, keys [0,1,1,4,2], 13 exercises, scoped tsc clean) banked c7413ea4. Seats 10.2/10.3 deferred inside the < 35-minute wall — the ground stands banked for RUN 18.
+
+**Ledgers:** WORKLOG run-17 block; PROGRESS engRun17; SOURCE_LOG eng-mech-ch10-ground; WORK_INVENTORY regenerated; pointer → ENG RUN 18.
