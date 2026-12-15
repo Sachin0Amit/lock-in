@@ -1817,4 +1817,4 @@ A parallel physics fire closed the SAME chapter concurrently and shipped first: 
 
 **LEDGERS + POINTER:** PROGRESS.json += examGapRun23; WORK_INVENTORY regenerated on the tree; the pointer's current → **slot 6 humanities/political-science ch.3** (the hss lane's pointer to be collision-checked at STATE time; skip-and-log if the hss lane holds political-science); the anatomy E2E re-ride debt is CLOSED. No token in any file.
 
-**RUN 23 push record:** (the push line lands here after the run-end push.)
+**RUN 23 push record:** the single push at run end carried the full 30-file commit clean on the first attempt - **75e90f76..b35911fa synced; anonymous ls-remote verified (b35911fa470f67550fe140f0401b2770230021f7 == local HEAD == remote main).** No non-fast-forward, no retry needed. The PAT lived only inside the single-use push command URL (never written to any file, config, log, message or commit); all push output was credential-masked; no token anywhere.
