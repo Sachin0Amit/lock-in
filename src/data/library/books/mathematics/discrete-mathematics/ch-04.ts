@@ -189,8 +189,8 @@ const dm401F1 = (title: string, desc: string): string => {
   parts.push(dm401Txt(380, 286, 'THE PROOF BY CONTRADICTION (lesson 1.4’s engine): suppose every box holds at most one object;', 11, dm401c.ink, 'middle', '700'))
   parts.push(dm401Txt(380, 304, 'then 12 boxes hold at most 12 objects — but 13 arrived. Impossible. Hence some box holds at least two.', 10.5, dm401c.ink, 'middle', '700'))
   // footnotes
-  parts.push(dm401Txt(380, 342, 'the placement is a function from objects to boxes — 1.3’s ground; the proof is one contradiction — 1.4’s engine; and the statute never says WHICH box, WHICH pair — only that the collision exists', 10.5, dm401c.ink, 'middle'))
-  parts.push(dm401Txt(380, 358, 'the room-sized census: 367 = 366 + 1 — 365 common days plus February 29, the leap day earning its own box; three socks of three colours dodge, the fourth cannot', 10.5, dm401c.tealInk, 'middle'))
+  parts.push(dm401Txt(380, 342, 'the placement is a function from objects to boxes — 1.3’s ground; the proof is one contradiction — 1.4’s engine; and the statute never says WHICH box, WHICH pair — only that the collision exists', 8.02, dm401c.ink, 'middle'))
+  parts.push(dm401Txt(380, 358, 'the room-sized census: 367 = 366 + 1 — 365 common days plus February 29, the leap day earning its own box; three socks of three colours dodge, the fourth cannot', 9.52, dm401c.tealInk, 'middle'))
   return dm401Svg(760, 376, title, desc, parts)
 }
 
@@ -275,8 +275,8 @@ const dm401F2 = (title: string, desc: string): string => {
   parts.push(dm401Rect(36, 416, 688, 30, dm401c.red, 0.06, dm401c.red, 1.2))
   parts.push(dm401Txt(380, 435, '12 cards can sit 3 · 3 · 3 · 3 — no suit forced to 4 — the + 1 in kn + 1 is the whole magic', 10, dm401c.ink, 'middle', '700'))
   // footnotes
-  parts.push(dm401Txt(380, 462, 'the law is the average made honest: 13 cards over 4 suits average 3.25, and a box holding a whole number of cards meets the ceiling — the guarantee is the CEILING of the average, never the floor', 10.5, dm401c.ink, 'middle'))
-  parts.push(dm401Txt(380, 478, 'the hinge of section four is here already: five edges into two colour boxes force three of one colour — the same law with k = 2, n = 2, the argument that closes Ramsey R(3,3) = 6', 10.5, dm401c.tealInk, 'middle'))
+  parts.push(dm401Txt(380, 462, 'the law is the average made honest: 13 cards over 4 suits average 3.25, and a box holding a whole number of cards meets the ceiling — the guarantee is the CEILING of the average, never the floor', 8.0, dm401c.ink, 'middle'))
+  parts.push(dm401Txt(380, 478, 'the hinge of section four is here already: five edges into two colour boxes force three of one colour — the same law with k = 2, n = 2, the argument that closes Ramsey R(3,3) = 6', 8.88, dm401c.tealInk, 'middle'))
   return dm401Svg(760, 490, title, desc, parts)
 }
 
@@ -324,7 +324,7 @@ const dm401F3 = (title: string, desc: string): string => {
   parts.push(dm401Txt(388, 390, 'any 5 chosen → two share an odd part → the smaller divides the larger (quotient a power of two)', 10.5, dm401c.ink, 'middle', '700'))
   // footnotes
   parts.push(dm401Txt(380, 424, 'why divisibility follows: a = m · 2ʲ and b = m · 2ⁱ with j &lt; i — then b is a times a power of two, so a divides b: the shared odd part IS the divisibility', 10.5, dm401c.ink, 'middle'))
-  parts.push(dm401Txt(380, 440, 'the writes are unique — strip the factors of 2 and an odd number must remain (unique factorization, Advanced Algebra’s ground); {5, 6, 7, 8} writes odd parts 5, 3, 7, 1 — four numbers, four different boxes, the dodge at its ceiling', 10.5, dm401c.tealInk, 'middle'))
+  parts.push(dm401Txt(380, 440, 'the writes are unique — strip the factors of 2 and an odd number must remain (unique factorization, Advanced Algebra’s ground); {5, 6, 7, 8} writes odd parts 5, 3, 7, 1 — four numbers, four different boxes, the dodge at its ceiling', 8.0, dm401c.tealInk, 'middle'))
   return dm401Svg(760, 456, title, desc, parts)
 }
 
@@ -417,10 +417,10 @@ const dm401F5 = (title: string, desc: string): string => {
   parts.push(dm401Txt(658, 162, '→ two share one', 9.5, dm401c.tealInk, 'middle', '700'))
   // the argument panel
   parts.push(dm401Rect(36, 324, 688, 46, dm401c.panel, 0.8, dm401c.amber, 2))
-  parts.push(dm401Txt(380, 344, 'THE ARGUMENT: 5 points into 4 quadrants → two share one → both lie in a side-1/2 square → their distance ≤ its diagonal √2/2 = 0.7071068', 10.5, dm401c.ink, 'middle', '700'))
+  parts.push(dm401Txt(380, 344, 'THE ARGUMENT: 5 points into 4 quadrants → two share one → both lie in a side-1/2 square → their distance ≤ its diagonal √2/2 = 0.7071068', 10.29, dm401c.ink, 'middle', '700'))
   parts.push(dm401Txt(380, 362, 'existence only — WHICH pair is never named; this configuration measures 0.4, comfortably inside the ceiling', 10, dm401c.tealInk, 'middle'))
   // footnotes
-  parts.push(dm401Txt(380, 388, 'the quadrant cut is the DEPTH move: the boxes are designed, not given — the principle never names your boxes for you, and half the craft is choosing them', 10.5, dm401c.ink, 'middle'))
+  parts.push(dm401Txt(380, 388, 'the quadrant cut is the DEPTH move: the boxes are designed, not given — the principle never names your boxes for you, and half the craft is choosing them', 10.02, dm401c.ink, 'middle'))
   parts.push(dm401Txt(380, 404, 'the same cut prices bigger boards: divide the square into a 3 × 3 grid of side-1/3 squares and 10 points force two within the diagonal √2/3 = 0.4714045', 10.5, dm401c.tealInk, 'middle'))
   return dm401Svg(760, 420, title, desc, parts)
 }
@@ -514,7 +514,7 @@ const dm401F6 = (title: string, desc: string): string => {
   parts.push(dm401Txt(640, 330, 'red — every triple mixes', 9, dm401c.tealInk, 'middle'))
   parts.push(dm401Txt(640, 352, 'so R(3,3) &gt; 5', 11, dm401c.amber, 'middle', '700'))
   // footnotes
-  parts.push(dm401Txt(380, 386, 'the pin engine checked every 2-colouring of K₆ — 2¹⁵ = 32768 — and every one holds a monochromatic triangle; K₅ has 2¹⁰ = 1024 colourings and the pentagon among them escapes', 10.5, dm401c.ink, 'middle'))
+  parts.push(dm401Txt(380, 386, 'the pin engine checked every 2-colouring of K₆ — 2¹⁵ = 32768 — and every one holds a monochromatic triangle; K₅ has 2¹⁰ = 1024 colourings and the pentagon among them escapes', 8.65, dm401c.ink, 'middle'))
   parts.push(dm401Txt(380, 402, 'the hinge is the generalized law at k = 2, n = 2: five edges into two colour boxes force three of one colour — the same kn + 1 that forced 4 of a suit', 10.5, dm401c.ink, 'middle'))
   parts.push(dm401Txt(380, 418, 'the deeper Ramsey ground — R(3,4), R(4,4), the probabilistic bounds — belongs to the Combinatorics book, named forward at the door', 10.5, dm401c.tealInk, 'middle'))
   return dm401Svg(760, 432, title, desc, parts)
@@ -564,7 +564,7 @@ const dm401F7 = (title: string, desc: string): string => {
   parts.push(dm401Rect(96, 84, 226, 48, dm401c.panel, 0.85, dm401c.sep, 1.6))
   parts.push(dm401Txt(209, 104, 'THE CROSSING: 22 stays under (0.4756953),', 10, dm401c.ink, 'middle', '700'))
   parts.push(dm401Txt(209, 122, '23 clears (0.5072972) — just past even', 10, dm401c.ink, 'middle', '700'))
-  parts.push(dm401Txt(380, 362, 'the complement method: P(shared) = 1 − P(no shared); the product falls as each new person must dodge every earlier birthday — 365, 364, ⋯, 343 at n = 23', 10.5, dm401c.ink, 'middle'))
+  parts.push(dm401Txt(380, 362, 'the complement method: P(shared) = 1 − P(no shared); the product falls as each new person must dodge every earlier birthday — 365, 364, ⋯, 343 at n = 23', 10.09, dm401c.ink, 'middle'))
   parts.push(dm401Txt(380, 378, 'why 23 and not 183: the census asks about PAIRS — C(23,2) = 253 pairs, each a 1-in-365 shot; the even crossing arrives where the pairs pile up', 10.5, dm401c.ink, 'middle'))
   parts.push(dm401Txt(380, 394, 'the 90% crossing needs 41 people (0.9031516) — the register the exam shape quotes; at 50 people the shared birthday is 0.9703736 likely', 10.5, dm401c.tealInk, 'middle'))
   return dm401Svg(760, 408, title, desc, parts)
@@ -617,8 +617,9 @@ const dm401F8 = (title: string, desc: string): string => {
     parts.push(dm401Rect(36 + k * 114, 332, 108, 28, hot ? dm401c.panel2 : dm401c.white, hot ? 0.9 : 1, hot ? dm401c.amber : dm401c.tealInk, hot ? 2.2 : 1.5))
     parts.push(dm401Txt(36 + k * 114 + 54, 350, reg[k], 9.5, dm401c.ink, 'middle', '700'))
   }
-  parts.push(dm401Txt(380, 382, 'read the census top to bottom: the guarantee column (13 people, 4 socks, 367 people, 13 cards, any n + 1 numbers, 5 points, 6 people) and the likelihood register (the birthday chips) — two genres of answer: CERTAINTY and PROBABILITY', 10.5, dm401c.ink, 'middle'))
-  parts.push(dm401Txt(380, 398, 'the birthday census is the one witness that is not a guarantee — 23 people make the shared birthday better-than-even (0.5072972), never certain; 367 people are the certainty', 10.5, dm401c.tealInk, 'middle'))
+  parts.push(dm401Txt(380, 382.1, 'read the census top to bottom: the guarantee column (13 people, 4 socks, 367 people, 13 cards, any n + 1 numbers, 5 points,', 8.0, dm401c.ink, 'middle'),
+  dm401Txt(380, 392.6, '6 people) and the likelihood register (the birthday chips) — two genres of answer: CERTAINTY and PROBABILITY', 8.0, dm401c.ink, 'middle'))
+  parts.push(dm401Txt(380, 398, 'the birthday census is the one witness that is not a guarantee — 23 people make the shared birthday better-than-even (0.5072972), never certain; 367 people are the certainty', 9.06, dm401c.tealInk, 'middle'))
   return dm401Svg(760, 414, title, desc, parts)
 }
 
@@ -1857,7 +1858,7 @@ const dm402F3 = (title: string, desc: string): string => {
   parts.push(dm402Txt(556, 266, 'divisible by 3 or 5 — 47 cells of the hundred', 10.5, dm402c.tealInk, 'middle'))
   parts.push(dm402Txt(556, 294, 'neither: 100 − 47 = 53', 11.5, dm402c.ink, 'middle', '700'))
   /* the footnotes */
-  parts.push(dm402Txt(380, 340, 'the six orange cells — 15, 30, 45, 60, 75, 90 — are the census’s hinge: paid once by the 3-register, once by the 5-register, refunded once by the law', 10.5, dm402c.ink, 'middle'))
+  parts.push(dm402Txt(380, 340, 'the six orange cells — 15, 30, 45, 60, 75, 90 — are the census’s hinge: paid once by the 3-register, once by the 5-register, refunded once by the law', 8.0, dm402c.ink, 'middle'))
   parts.push(dm402Txt(380, 362, 'the register generalises: 2, 3 or 5 runs the same grid through three sets — the 74 of the alternating census, next figure', 10.5, dm402c.tealInk, 'middle'))
   return dm402Svg(760, 382, title, desc, parts)
 }
@@ -2093,7 +2094,7 @@ const dm402F8 = (title: string, desc: string): string => {
   parts.push(dm402Txt(651, 226, 'φ(60) = 16', 12, dm402c.ink, 'middle', '700'))
   parts.push(dm402Txt(651, 252, 'φ(360) = 96', 12, dm402c.ink, 'middle', '700'))
   /* the footnotes */
-  parts.push(dm402Txt(380, 262, 'the non-coprimes are exactly the union of the 2-register and the 3-register — the two-set law with the overlap {6, 12}: 6 + 4 − 2 = 8, and 12 − 8 = 4', 10.5, dm402c.ink, 'middle'))
+  parts.push(dm402Txt(380, 262, 'the non-coprimes are exactly the union of the 2-register and the 3-register — the two-set law with the overlap {6, 12}: 6 + 4 − 2 = 8, and 12 − 8 = 4', 8.0, dm402c.ink, 'middle'))
   parts.push(dm402Txt(380, 284, 'φ(60) = 60·(1/2)·(2/3)·(4/5) = 16 and φ(360) = 360·(1/2)·(2/3)·(4/5) = 96 — the same prime skeleton {2, 3, 5} at a different width', 10.5, dm402c.tealInk, 'middle'))
   return dm402Svg(760, 306, title, desc, parts)
 }
@@ -2201,7 +2202,7 @@ const dm402S3 = (): string => {
   parts.push(dm402Txt(618, 198, 'the running count dips to −12', 10, dm402c.red, 'middle'))
   parts.push(dm402Txt(618, 216, 'before the pairs restore it —', 10, dm402c.red, 'middle'))
   parts.push(dm402Txt(618, 234, 'the overshoot is the census, honest', 10, dm402c.red, 'middle'))
-  parts.push(dm402Txt(380, 292, 'the 30-multiples {30, 60, ⋯, 360} were subtracted three times as singles and restored three times as pairs — net zero — so the last term restores ONE seat: −12; the coprimes are what survives: 96', 10.5, dm402c.ink, 'middle'))
+  parts.push(dm402Txt(380, 292, 'the 30-multiples {30, 60, ⋯, 360} were subtracted three times as singles and restored three times as pairs — net zero — so the last term restores ONE seat: −12; the coprimes are what survives: 96', 8.03, dm402c.ink, 'middle'))
   parts.push(dm402Txt(380, 312, 'the same skeleton as φ(60) = 16: 60 = 2²·3·5 and 60·(1/2)·(2/3)·(4/5) = 16 — both densities 4/15, the totient’s structural tell', 10.5, dm402c.tealInk, 'middle'))
   return dm402Svg(760, 332, 'A totient computed: phi of 360 equals 96, the alternating census 360 minus 180 minus 120 minus 72 plus 60 plus 36 plus 24 minus 12 with running subtotals', 'An eight-row ledger. Row one: 360, every number from 1 to 360, running 360. Row two: minus 180, multiples of 2, running 180. Row three: minus 120, multiples of 3, running 60. Row four: minus 72, multiples of 5, running minus 12. Row five: plus 60, multiples of 6 paid twice and refunded, running 48. Row six: plus 36, multiples of 10, running 84. Row seven: plus 24, multiples of 15, running 108. Row eight: minus 12, multiples of 30 with net zero, running 96. A side panel gives the product form: 360 = 2 cubed times 3 squared times 5, phi of 360 = 360 times one half times two thirds times four fifths equals 96. Footnotes explain the negative dip and the shared skeleton with phi of 60.', parts)
 }
@@ -3252,7 +3253,7 @@ const dm403F1 = (title: string, desc: string): string => {
   parts.push(dm403Txt(85, 158, 'the rule, the anchors', 9.5, dm403c.mid, 'middle'))
   // box 2 — the characteristic
   parts.push(dm403Txt(229, 108, 'r² − 5r + 6 = 0', 12.5, dm403c.ink, 'middle', '700'))
-  parts.push(dm403Txt(229, 132, 'try the pure power aₙ = rⁿ —', 9.5, dm403c.mid, 'middle'))
+  parts.push(dm403Txt(229, 132, 'try the pure power aₙ = rⁿ —', 8.35, dm403c.mid, 'middle'))
   parts.push(dm403Txt(229, 148, 'the one shape a linear rule', 9.5, dm403c.mid, 'middle'))
   parts.push(dm403Txt(229, 162, 'echoes unchanged', 9.5, dm403c.mid, 'middle'))
   // box 3 — the roots

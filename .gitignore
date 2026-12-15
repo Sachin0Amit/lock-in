@@ -2059,3 +2059,10 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-mech-92.page.js
 !/scripts/assemble_eng9.py
 !/tsconfig.eng-ch09.json
+!/scripts/audit-dm-svg-static.py
+!/scripts/audit-dm-svg-harness.py
+!/scripts/audit-dm-svg-severity.page.js
+!/scripts/audit-dm-svg-severity.sh
+!/scripts/audit-dm-svg-patch.py
+!/scripts/audit-dm-svg-split.py
+!/scripts/audit-dm-svg-split-repair.py

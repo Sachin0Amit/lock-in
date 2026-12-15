@@ -1584,7 +1584,7 @@ const dm502F1 = (title: string, desc: string): string => {
   // the strip
   parts.push(dm502Rect(26, 356, 708, 30, 8, dm502c.panel2, 0.9, dm502c.amber, 1.8))
   parts.push(dm502Txt(380, 376, 'the three classes are disjoint and exhaustive — every element of {0, …, 11} sits in exactly one class: they partition the ground', 10, dm502c.ink, 'middle', '700'))
-  parts.push(dm502Txt(380, 406, 'read the squares: each class spans the clock in 90-degree steps — 0, 3, 6, 9 the green square; 1, 4, 7, 10 the teal; 2, 5, 8, 11 the orange — one turn of the divisor, one member', 10.5, dm502c.ink, 'middle'))
+  parts.push(dm502Txt(380, 406, 'read the squares: each class spans the clock in 90-degree steps — 0, 3, 6, 9 the green square; 1, 4, 7, 10 the teal; 2, 5, 8, 11 the orange — one turn of the divisor, one member', 9.06, dm502c.ink, 'middle'))
   parts.push(dm502Txt(380, 424, 'the class of 7 is the teal square: [7] = {1, 4, 7, 10}, and 7 shares it with 1, 4 and 10 — same remainder, same box', 10.5, dm502c.tealInk, 'middle'))
   return dm502Svg(760, 448, title, desc, parts)
 }
@@ -1786,8 +1786,8 @@ const dm502F5 = (title: string, desc: string): string => {
   parts.push(dm502Txt(610, 292, 'IMPOSSIBLE — NO THIRD PICTURE', 10, dm502c.red, 'middle', '700'))
   // the strip
   parts.push(dm502Rect(26, 306, 708, 30, 8, dm502c.panel2, 0.9, dm502c.amber, 1.8))
-  parts.push(dm502Txt(380, 326, 'DISJOINT (no element in two classes) AND EXHAUSTIVE (every element in at least one) — together: every element in EXACTLY one class: the partition', 10, dm502c.ink, 'middle', '700'))
-  parts.push(dm502Txt(380, 356, 'the forbidden third is the definition law at work: an overlap x would give a ~ x ~ b, transitivity would give a ~ b, and the two classes would merge — overlap destroys itself', 10.5, dm502c.ink, 'middle'))
+  parts.push(dm502Txt(380, 326, 'DISJOINT (no element in two classes) AND EXHAUSTIVE (every element in at least one) — together: every element in EXACTLY one class: the partition', 9.79, dm502c.ink, 'middle', '700'))
+  parts.push(dm502Txt(380, 356, 'the forbidden third is the definition law at work: an overlap x would give a ~ x ~ b, transitivity would give a ~ b, and the two classes would merge — overlap destroys itself', 9.23, dm502c.ink, 'middle'))
   return dm502Svg(760, 372, title, desc, parts)
 }
 
@@ -1832,7 +1832,7 @@ const dm502F6 = (title: string, desc: string): string => {
   // the strip + footnotes
   parts.push(dm502Rect(26, 296, 708, 30, 8, dm502c.panel2, 0.9, dm502c.amber, 1.8))
   parts.push(dm502Txt(380, 316, 'π(a) = [a] — the quotient map: every element lands in EXACTLY ONE class, which is precisely the statement that the classes partition A', 10, dm502c.ink, 'middle', '700'))
-  parts.push(dm502Txt(380, 346, 'well-defined because the classes are disjoint (no element lands twice) and exhaustive (every element lands) — the function property and the partition property are one law in two grammars', 10.5, dm502c.ink, 'middle'))
+  parts.push(dm502Txt(380, 346, 'well-defined because the classes are disjoint (no element lands twice) and exhaustive (every element lands) — the function property and the partition property are one law in two grammars', 8.33, dm502c.ink, 'middle'))
   parts.push(dm502Txt(380, 364, 'the kernel of π is ~ itself: π(a) = π(b) iff a ~ b — every equivalence relation is the kernel of its own quotient map', 10.5, dm502c.tealInk, 'middle'))
   return dm502Svg(760, 378, title, desc, parts)
 }
@@ -2881,7 +2881,7 @@ const dm503F1 = (title: string, desc: string): string => {
     `<circle cx="${x}" cy="${y - 12}" r="7" fill="none" stroke="${dm503c.faint}" stroke-width="1.8"/>`
   // transitive edge 1 to 6, drawn and crossed
   parts.push(dm503Arrow(166, 232, 166, 108, dm503c.red, 2, '5,4'))
-  parts.push(dm503Halo(166, 168, '1 | 6 — TRANSITIVE: DELETE', 9, dm503c.red, 'middle', '700'))
+  parts.push(dm503Halo(166, 168, '1 | 6 — TRANSITIVE: DELETE', 8.0, dm503c.red, 'middle', '700'))
   // the four honest arrows: 1-2, 1-3, 2-6, 3-6
   parts.push(dm503Arrow(158, 234, 116, 184, dm503c.teal, 2.2))
   parts.push(dm503Arrow(174, 234, 216, 184, dm503c.teal, 2.2))
@@ -2980,8 +2980,8 @@ const dm503F2 = (title: string, desc: string): string => {
   // the census strip
   parts.push(dm503Rect(370, 420, 364, 56, 9, dm503c.panel2, 0.9, dm503c.amber, 1.8))
   parts.push(dm503Txt(552, 442, '12 covers = 3 + 6 + 3 by level — every climb adds exactly one letter', 10, dm503c.ink, 'middle', '700'))
-  parts.push(dm503Txt(552, 462, 'from ∅ to the top every maximal chain climbs three levels, one per letter — in any of 3! = 6 orders', 9.5, dm503c.tealInk, 'middle'))
-  parts.push(dm503Txt(380, 500, 'the cube reads as a cube: ∅ at the bottom vertex, {a, b, c} at the top, and each of the three letters pointing in its own direction — the belt of six zigzags between', 10.5, dm503c.ink, 'middle'))
+  parts.push(dm503Txt(552, 462, 'from ∅ to the top every maximal chain climbs three levels, one per letter — in any of 3! = 6 orders', 8.0, dm503c.tealInk, 'middle'))
+  parts.push(dm503Txt(380, 500, 'the cube reads as a cube: ∅ at the bottom vertex, {a, b, c} at the top, and each of the three letters pointing in its own direction — the belt of six zigzags between', 9.82, dm503c.ink, 'middle'))
   parts.push(dm503Txt(380, 518, 'comparability is reachability: X ⊆ Y exactly when a path climbs from X to Y — and {a} versus {b} has no path either way', 10.5, dm503c.tealInk, 'middle'))
   return dm503Svg(760, 532, title, desc, parts)
 }
@@ -3024,9 +3024,9 @@ const dm503F3 = (title: string, desc: string): string => {
   parts.push(dm503Txt(559, 274, '1 — the MINIMUM ✓ — 1 divides all four', 9.5, dm503c.tealInk, 'middle', '700'))
   // the verdict strip
   parts.push(dm503Rect(26, 298, 708, 34, 8, dm503c.panel2, 0.9, dm503c.amber, 1.8))
-  parts.push(dm503Txt(380, 312, 'MAXIMAL is local — nothing strictly above ME; MAXIMUM is global — above EVERY element. Minimal and minimum ask the same questions upside down.', 10, dm503c.ink, 'middle', '700'))
+  parts.push(dm503Txt(380, 312, 'MAXIMAL is local — nothing strictly above ME; MAXIMUM is global — above EVERY element. Minimal and minimum ask the same questions upside down.', 9.56, dm503c.ink, 'middle', '700'))
   parts.push(dm503Txt(380, 326, 'the witness: {2, 3, 6} keeps both minimals (2 and 3) and loses the minimum; {1, 2, 3, 6} owns both extremes — 1 the minimum, 6 the maximum.', 10, dm503c.tealInk, 'middle'))
-  parts.push(dm503Txt(380, 352, 'read it off the Hasse diagram at a glance: a maximal element has no edge leaving it upward; a maximum is reached from every node by climbing — 6 and only 6', 10.5, dm503c.ink, 'middle'))
+  parts.push(dm503Txt(380, 352, 'read it off the Hasse diagram at a glance: a maximal element has no edge leaving it upward; a maximum is reached from every node by climbing — 6 and only 6', 9.83, dm503c.ink, 'middle'))
   return dm503Svg(760, 366, title, desc, parts)
 }
 
@@ -3136,7 +3136,7 @@ const dm503F5 = (title: string, desc: string): string => {
   parts.push(dm503Line(190, 198, 212, 222, dm503c.red, 2.2))
   parts.push(dm503Line(212, 198, 190, 222, dm503c.red, 2.2))
   parts.push(dm503Halo(201, 192, '2 ∤ 3 and 3 ∤ 2', 10, dm503c.red, 'middle', '700'))
-  parts.push(dm503Halo(201, 238, 'NO EDGE · NO PATH EITHER WAY', 8.5, dm503c.red, 'middle', '700'))
+  parts.push(dm503Halo(201, 238, 'NO EDGE · NO PATH EITHER WAY', 8.0, dm503c.red, 'middle', '700'))
   // right panel — the number line
   parts.push(dm503Rect(384, 38, 350, 230, 10, dm503c.panel, 0.35, dm503c.sep, 1.6))
   parts.push(dm503Txt(559, 60, 'THE NUMBER LINE ≤ ON ℤ — RANKED', 10.5, dm503c.tealInk, 'middle', '700'))
@@ -3156,8 +3156,8 @@ const dm503F5 = (title: string, desc: string): string => {
   parts.push(dm503Badge(559, 240, 'EVERY PAIR COMPARABLE — TOTAL', dm503c.white, dm503c.green, dm503c.green, 9))
   // the verdict strip
   parts.push(dm503Rect(26, 280, 708, 30, 8, dm503c.panel2, 0.9, dm503c.amber, 1.8))
-  parts.push(dm503Txt(380, 300, 'the same two numbers, two relations: | leaves 2 and 3 unranked — PARTIAL; ≤ ranks every pair — TOTAL. The relation decides; the numbers only witness.', 10, dm503c.ink, 'middle', '700'))
-  parts.push(dm503Txt(380, 328, 'the Hasse diagram shows it as pure geometry: no edge between 2 and 3, and no path either way — nothing climbed from 2 ever lands on 3, and the reading is a proof, not a glance', 10.5, dm503c.ink, 'middle'))
+  parts.push(dm503Txt(380, 300, 'the same two numbers, two relations: | leaves 2 and 3 unranked — PARTIAL; ≤ ranks every pair — TOTAL. The relation decides; the numbers only witness.', 9.55, dm503c.ink, 'middle', '700'))
+  parts.push(dm503Txt(380, 328, 'the Hasse diagram shows it as pure geometry: no edge between 2 and 3, and no path either way — nothing climbed from 2 ever lands on 3, and the reading is a proof, not a glance', 8.77, dm503c.ink, 'middle'))
   return dm503Svg(760, 342, title, desc, parts)
 }
 
@@ -3230,7 +3230,7 @@ const dm503F6 = (title: string, desc: string): string => {
   // the census strip
   parts.push(dm503Rect(26, 352, 708, 32, 8, dm503c.panel2, 0.9, dm503c.amber, 1.8))
   parts.push(dm503Txt(380, 372, 'a CHAIN is a subset total under the inherited order — here every pair ranked by ⊂; the longest chains climb from ∅ to {a, b, c} in 4 elements', 10, dm503c.ink, 'middle', '700'))
-  parts.push(dm503Txt(380, 404, 'every maximal chain in the cube has length 4 — the letters can be added in any of the 3! = 6 orders, and nothing stretches a chain to five: each step climbs exactly one level, and four levels is all there are', 10.5, dm503c.ink, 'middle'))
+  parts.push(dm503Txt(380, 404.1, 'every maximal chain in the cube has length 4 — the letters can be added in any of the 3! = 6 orders, and nothing stretches a chain to five: each step climbs exactly one level, and four levels is all there are', 7.0, dm503c.ink, 'middle'))
   return dm503Svg(760, 418, title, desc, parts)
 }
 
@@ -3282,7 +3282,7 @@ const dm503F7 = (title: string, desc: string): string => {
   // the theorem strip
   parts.push(dm503Rect(26, 352, 708, 32, 8, dm503c.panel2, 0.9, dm503c.amber, 1.8))
   parts.push(dm503Txt(380, 372, 'SPERNER\u2019S THEOREM: the largest antichain in the powerset of an n-set is the middle level, C(n, ⌊n/2⌋) — at n = 3: C(3,1) = C(3,2) = 3; at n = 4: C(4,2) = 6', 10, dm503c.ink, 'middle', '700'))
-  parts.push(dm503Txt(380, 402, 'the n = 4 middle level is the six pairs {a, b}, {a, c}, {a, d}, {b, c}, {b, d}, {c, d} — and the level-six exercise proves no cleverer mixed antichain beats it, by the chain-counting argument of the derivation', 10.5, dm503c.ink, 'middle'))
+  parts.push(dm503Txt(380, 402, 'the n = 4 middle level is the six pairs {a, b}, {a, c}, {a, d}, {b, c}, {b, d}, {c, d} — and the level-six exercise proves no cleverer mixed antichain beats it, by the chain-counting argument of the derivation', 8.0, dm503c.ink, 'middle'))
   return dm503Svg(760, 414, title, desc, parts)
 }
 
@@ -3310,7 +3310,7 @@ const dm503F8 = (title: string, desc: string): string => {
   parts.push(dm503Line(280, 200, 200, 300, dm503c.teal, 2.4))
   parts.push(dm503Txt(200, 180, '2 ∨ 3 = 6', 10.5, dm503c.amber, 'middle', '700'))
   parts.push(dm503Txt(200, 250, '2 ∧ 3 = 1', 10.5, dm503c.tealInk, 'middle', '700'))
-  parts.push(dm503Txt(200, 348, 'every pair owns both bounds: lub(2,3) = 6, glb(2,3) = 1, lub(2,6) = 6, glb(2,6) = 2', 9.5, dm503c.ink, 'middle'))
+  parts.push(dm503Txt(200, 348, 'every pair owns both bounds: lub(2,3) = 6, glb(2,3) = 1, lub(2,6) = 6, glb(2,6) = 2', 8.92, dm503c.ink, 'middle'))
   // right panel: the pentagon N5 — the pair {b, c} owns no join
   parts.push(dm503Rect(390, 40, 340, 330, 6, dm503c.panel2, 0.55, dm503c.orange, 1.4))
   parts.push(dm503Txt(560, 64, 'the pentagon N₅ — NOT a lattice ✗', 11.5, dm503c.red, 'middle', '700'))
@@ -3331,8 +3331,8 @@ const dm503F8 = (title: string, desc: string): string => {
   parts.push(dm503Line(560, 220, 560, 300, dm503c.teal, 2.4))
   parts.push(dm503Txt(560, 262, 'b ∨ c: the upper bounds are 1 only? no —', 9.5, dm503c.red, 'middle', '700'))
   parts.push(dm503Txt(560, 278, 'b and c have NO join below the top: the pair fails', 9.5, dm503c.red, 'middle'))
-  parts.push(dm503Txt(560, 348, 'the pair {b, c}: upper bounds b? no, c? no — only the top 1 covers both, so 1 IS the lub — but {a, b} fails: two incomparable minimal uppers', 9, dm503c.ink, 'middle'))
-  parts.push(dm503Txt(380, 402, 'THE LATTICE LAW: a poset is a lattice when EVERY pair owns a join ∨ and a meet ∧ — the diamond passes at every pair; the pentagon is the smallest standard failure, the witness that the law has teeth', 10.5, dm503c.tealInk, 'middle', '600'))
+  parts.push(dm503Txt(560, 348.1, 'the pair {b, c}: upper bounds b? no, c? no — only the top 1 covers both, so 1 IS the lub — but {a, b} fails: two incomparable minimal uppers', 8.0, dm503c.ink, 'middle'))
+  parts.push(dm503Txt(380, 402, 'THE LATTICE LAW: a poset is a lattice when EVERY pair owns a join ∨ and a meet ∧ — the diamond passes at every pair; the pentagon is the smallest standard failure, the witness that the law has teeth', 8.0, dm503c.tealInk, 'middle', '600'))
   return dm503Svg(760, 418, title, desc, parts)
 }
 
@@ -3359,7 +3359,7 @@ const dm503S1 = (): string => {
   parts.push(dm503Txt(230, 240, 'the join: {a, b} ∨ {b, c} = {a, b, c} — the smallest set holding both', 10, dm503c.amber, 'start', '700'))
   parts.push(dm503Txt(470, 300, 'the meet: {a, b} ∧ {b, c} = {b} — the largest set inside both', 10, dm503c.tealInk, 'start', '700'))
   parts.push(dm503Line(150, 193, 150, 167, dm503c.teal, 2.6))
-  parts.push(dm503Txt(380, 420, 'join = UNION, meet = INTERSECTION on the inclusion cube — the lattice law holds at every pair of the powerset, and the two hot nodes are the pair being joined and met', 10, dm503c.ink, 'middle'))
+  parts.push(dm503Txt(380, 420, 'join = UNION, meet = INTERSECTION on the inclusion cube — the lattice law holds at every pair of the powerset, and the two hot nodes are the pair being joined and met', 9.27, dm503c.ink, 'middle'))
   return dm503Svg(760, 436, 'A join and a meet computed on the powerset cube: {a, b} joined with {b, c} is {a, b, c}, met is {b}', 'A four-level lattice diagram of the eight subsets of {a, b, c}. Two nodes highlighted: {a, b} and {b, c}. An amber arrow climbs from them to the top node {a, b, c}, labelled as the join — the smallest set holding both. A teal arrow points down from the {b} node, labelled as the meet — the largest set inside both. Footnotes state join equals union and meet equals intersection on the inclusion cube.', parts)
 }
 

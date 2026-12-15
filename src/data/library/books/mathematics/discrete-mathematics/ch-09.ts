@@ -219,7 +219,7 @@ const dm901F1 = (title: string, desc: string): string => {
   sentBox(224, [['0', false], ['0', false], ['1', false], ['1', false]], '0011 — the yield')
   // census strip
   parts.push(dm901Rect(26, 258, 708, 46, 8, dm901c.panel2, 0.9, dm901c.amber, 1.8))
-  parts.push(dm901Txt(380, 276, 'the derivation census: n = 2 applies S → 0S1 once then the base once — 2 steps, 4 symbols; at n = 3 it applies the wrap exactly 2 times then the base once — 3 steps, 6 symbols', 9.5, dm901c.ink, 'middle', '700'))
+  parts.push(dm901Txt(380, 276, 'the derivation census: n = 2 applies S → 0S1 once then the base once — 2 steps, 4 symbols; at n = 3 it applies the wrap exactly 2 times then the base once — 3 steps, 6 symbols', 8.35, dm901c.ink, 'middle', '700'))
   parts.push(dm901Txt(380, 294, 'the general law: n steps and 2n symbols for 0ⁿ1ⁿ — the engine computed every line of this chain before the prose existed', 9.5, dm901c.tealInk, 'middle'))
   return dm901Svg(760, 312, title, desc, parts)
 }
@@ -336,7 +336,7 @@ const dm901F3 = (title: string, desc: string): string => {
   // census strip — engine-verified
   parts.push(dm901Rect(26, 396, 708, 46, 8, dm901c.panel2, 0.9, dm901c.amber, 1.8))
   parts.push(dm901Txt(380, 414, 'the census, engine-enumerated: ' + (dm901EightIn ? 'all eight strings are IN the closure' : 'closure check failed') + ' — ab, ba, abab, abba, baab, baba, aabb, bbaa — and ' + (dm901FourOut ? 'all four refused strings are OUTSIDE it' : 'refusal check failed') + ': aa, bb, aba, abb', 9.5, dm901c.ink, 'middle', '700'))
-  parts.push(dm901Txt(380, 432, 'three of the eight are well-nested brackets (ab, abab, aabb) — the counting contract is what G2 pins; the nesting contract is the parser\u2019s door, and the prose below prices it', 9.5, dm901c.tealInk, 'middle'))
+  parts.push(dm901Txt(380, 432, 'three of the eight are well-nested brackets (ab, abab, aabb) — the counting contract is what G2 pins; the nesting contract is the parser\u2019s door, and the prose below prices it', 8.62, dm901c.tealInk, 'middle'))
   return dm901Svg(760, 458, title, desc, parts)
 }
 
@@ -427,7 +427,7 @@ const dm901F5 = (title: string, desc: string): string => {
   parts.push(dm901Txt(380, 374, 'beyond type 1 — the Turing ground: Theory of Computation\u2019s shelf, named forward', 9.3, dm901c.red, 'middle', '700'))
   // census strip
   parts.push(dm901Rect(26, 398, 708, 44, 8, dm901c.panel2, 0.9, dm901c.amber, 1.8))
-  parts.push(dm901Txt(380, 416, 'the chain: regular ⊊ context-free ⊊ context-sensitive ⊊ phrase-structure — every inclusion STRICT, each wall priced by a witness language of the outer type that no inner grammar can reach', 9.5, dm901c.ink, 'middle', '700'))
+  parts.push(dm901Txt(380, 416, 'the chain: regular ⊊ context-free ⊊ context-sensitive ⊊ phrase-structure — every inclusion STRICT, each wall priced by a witness language of the outer type that no inner grammar can reach', 8.0, dm901c.ink, 'middle', '700'))
   parts.push(dm901Txt(380, 434, 'G1 and G2 both sit in type 2 — the mirrored wrap is exactly the shape right-linear productions cannot afford', 9.5, dm901c.tealInk, 'middle'))
   return dm901Svg(760, 456, title, desc, parts)
 }
@@ -467,8 +467,9 @@ const dm901F6 = (title: string, desc: string): string => {
   })
   // census strip
   parts.push(dm901Rect(26, 330, 708, 44, 8, dm901c.panel2, 0.9, dm901c.amber, 1.8))
-  parts.push(dm901Txt(380, 348, 'reading the register bottom-up is the honest order: type 3 is the most restricted and the most mechanizable — 9.2 and 9.3 build its machines — and each step outward buys power and pays in machinery', 9.5, dm901c.ink, 'middle', '700'))
-  parts.push(dm901Txt(380, 366, 'the pairing is exact at every rung: the languages a type\u2019s grammars generate are precisely the languages the paired machines recognize — Kleene\u2019s theorem names the type-3 rung', 9.5, dm901c.tealInk, 'middle'))
+  parts.push(dm901Txt(380, 348.1, 'reading the register bottom-up is the honest order: type 3 is the most restricted and the most mechanizable', 8.0, dm901c.ink, 'middle', '700'),
+  dm901Txt(380, 358.6, '— 9.2 and 9.3 build its machines — and each step outward buys power and pays in machinery', 8.0, dm901c.ink, 'middle', '700'))
+  parts.push(dm901Txt(380, 366, 'the pairing is exact at every rung: the languages a type\u2019s grammars generate are precisely the languages the paired machines recognize — Kleene\u2019s theorem names the type-3 rung', 8.19, dm901c.tealInk, 'middle'))
   return dm901Svg(760, 386, title, desc, parts)
 }
 
@@ -503,7 +504,8 @@ const dm901F8 = (title: string, desc: string): string => {
   })
   // census strip
   parts.push(dm901Rect(26, 372, 708, 44, 8, dm901c.panel2, 0.9, dm901c.amber, 1.8))
-  parts.push(dm901Txt(380, 390, 'the chapter\u2019s contract: 9.2 owns the machines with output (the transducers — Mealy, Moore); 9.3 owns the recognizers (the DFA, Kleene\u2019s theorem, the pumping lemma); this lesson owns the generators', 9.5, dm901c.ink, 'middle', '700'))
+  parts.push(dm901Txt(380, 389.5, 'the chapter’s contract: 9.2 owns the machines with output (the transducers — Mealy, Moore); 9.3 owns', 9.5, dm901c.ink, 'middle', '700'),
+  dm901Txt(380, 402.1, 'the recognizers (the DFA, Kleene’s theorem, the pumping lemma); this lesson owns the generators', 9.5, dm901c.ink, 'middle', '700'))
   parts.push(dm901Txt(380, 408, 'a grammar makes a string, a machine tests one — the two directions of the bridge — and the pairing is exact at every rung of the hierarchy', 9.5, dm901c.tealInk, 'middle'))
   return dm901Svg(760, 428, title, desc, parts)
 }
@@ -620,7 +622,7 @@ const dm901S1 = (): string => {
   parts.push(dm901Txt(597, 272, 'so exactly ONE tree per n', 9, dm901c.tealInk, 'middle', '700'))
   // census strip
   parts.push(dm901Rect(26, 308, 708, 40, 8, dm901c.panel2, 0.9, dm901c.amber, 1.8))
-  parts.push(dm901Txt(380, 331, 'the same census at n = 1, 2, 3: 01 (1 step, 2 symbols), 0011 (2 steps, 4 symbols), 000111 (3 steps, 6 symbols) — the pattern the exam prices, and the engine pinned before the prose', 9.5, dm901c.ink, 'middle', '700'))
+  parts.push(dm901Txt(380, 331, 'the same census at n = 1, 2, 3: 01 (1 step, 2 symbols), 0011 (2 steps, 4 symbols), 000111 (3 steps, 6 symbols) — the pattern the exam prices, and the engine pinned before the prose', 8.24, dm901c.ink, 'middle', '700'))
   return dm901Svg(760, 356, 'The derivation of 00001111 in G1 — the wrap three times then the base, 4 steps, 8 symbols', 'Left panel: the rewrite chain of sentential forms — S, then 0S1, then 00S11, then 000S111, then the yield 00001111 — each arrow one production, the surviving S highlighted. Right panel: the engine-computed census — the wrap exactly 3 times then the base once, 4 steps, 8 symbols; the general law n steps, 2n symbols; and the unique-parse note. A strip prices the n = 1, 2, 3 cases: 01 in 1 step, 0011 in 2 steps, 000111 in 3 steps and 6 symbols.', parts)
 }
 
@@ -683,7 +685,8 @@ const dm901S2 = (): string => {
   parts.push(dm901Txt(587, 300, 'no derivation attempt needed', 9.5, dm901c.red, 'middle', '700'))
   // census strip
   parts.push(dm901Rect(26, 340, 708, 40, 8, dm901c.panel2, 0.9, dm901c.amber, 1.8))
-  parts.push(dm901Txt(380, 363, 'the decision walk: counts first — bal ≠ 0 refuses at once; then prefix scan — a balanced proper prefix means SS, none means the matching wrap; the induction closes either way (the balance theorem as an algorithm)', 9.5, dm901c.ink, 'middle', '700'))
+  parts.push(dm901Txt(380, 363.1, 'the decision walk: counts first — bal ≠ 0 refuses at once; then prefix scan — a balanced proper prefix means', 8.0, dm901c.ink, 'middle', '700'),
+  dm901Txt(380, 373.6, 'SS, none means the matching wrap; the induction closes either way (the balance theorem as an algorithm)', 8.0, dm901c.ink, 'middle', '700'))
   return dm901Svg(760, 388, 'A membership decision on new balanced-world strings: aababb accepted with its parse tree, abbaa refused by the count invariant', 'Left panel: accepting aababb — the prefix-scan ledger a, aa, aab, aaba, aabab, aababb with running balances +1, +2, +1, +2, +1, 0 — no proper prefix balances, so the wrap aSb applies over the inside abab, which splits: the parse tree drawn beneath, frontier aababb. Right panel: refusing abbaa — the count ledger a-count 3, b-count 2, balance +1, and the balance-neutral invariant of the four productions: unreachable, refused at every length at once. A strip states the decision walk: counts first, prefix scan second, the two-case induction closing either way.', parts)
 }
 
@@ -1919,7 +1922,7 @@ const dm902F5 = (title: string, desc: string): string => {
   parts.push(dm902Txt(92, 262, 'the initial print — before any input', 8, dm902c.mid, 'middle', '700'))
   parts.push(dm902Rect(26, 276, 708, 84, 8, dm902c.panel, 0.55, dm902c.sep, 1.6))
   parts.push(dm902Txt(380, 298, 'the tape 00110, read as it prints: the initial state\u2019s 0, then 0 on re-entering A, 1 on entering B, 1 on staying in B, 0 on returning to A', 9.5, dm902c.ink, 'middle', '700'))
-  parts.push(dm902Txt(380, 318, 'the twin announces the RUNNING PARITY — the parity of every prefix, the empty one included — where the Mealy register announces only the zeros that tip odd', 9.5, dm902c.tealInk, 'middle'))
+  parts.push(dm902Txt(380, 318, 'the twin announces the RUNNING PARITY — the parity of every prefix, the empty one included — where the Mealy register announces only the zeros that tip odd', 9.19, dm902c.tealInk, 'middle'))
   parts.push(dm902Txt(380, 338, 'census: four inputs, five prints — |output| = |input| + 1, the +1 the initial state\u2019s own', 9.5, dm902c.mid, 'middle', '700'))
   return dm902Svg(760, 374, title, desc, parts)
 }
@@ -3165,8 +3168,9 @@ const dm903F1 = (title: string, desc: string): string => {
     parts.push(dm903Txt(x, 256, rn[1], 9, i === 0 ? dm903c.orange : dm903c.red, 'middle', '700'))
   })
   parts.push(dm903Rect(26, 276, 708, 56, 8, dm903c.panel2, 0.9, dm903c.amber, 1.8))
-  parts.push(dm903Txt(380, 296, 'the same diagram 9.2 drew — two circles, four arrows, the output labels dropped — with the question changed: not WHAT DOES IT PRINT but WHERE DOES IT END', 9.5, dm903c.ink, 'middle', '700'))
-  parts.push(dm903Txt(380, 315, 'the census: every word over {0, 1} now receives a VERDICT — accept when the run ends in the double circle A, reject when it ends in B — no third answer; and the empty string accepts, for it ends where it starts: in A', 9.5, dm903c.tealInk, 'middle'))
+  parts.push(dm903Txt(380, 296, 'the same diagram 9.2 drew — two circles, four arrows, the output labels dropped — with the question changed: not WHAT DOES IT PRINT but WHERE DOES IT END', 8.99, dm903c.ink, 'middle', '700'))
+  parts.push(dm903Txt(380, 315.1, 'the census: every word over {0, 1} now receives a VERDICT — accept when the run ends in the double circle A,', 8.0, dm903c.tealInk, 'middle'),
+  dm903Txt(380, 325.6, 'reject when it ends in B — no third answer; and the empty string accepts, for it ends where it starts: in A', 8.0, dm903c.tealInk, 'middle'))
   return dm903Svg(760, 348, title, desc, parts)
 }
 
@@ -3194,7 +3198,7 @@ const dm903F2 = (title: string, desc: string): string => {
   parts.push(dm903Txt(s1x, s1y + 62, '\u2261 1 (mod 3) — reject', 9.5, dm903c.mid, 'middle', '700'))
   parts.push(dm903Txt(s2x, s2y + 62, '\u2261 2 (mod 3) — reject', 9.5, dm903c.mid, 'middle', '700'))
   parts.push(dm903Rect(26, 404, 708, 58, 8, dm903c.panel2, 0.9, dm903c.amber, 1.8))
-  parts.push(dm903Txt(380, 424, 'the census: 3 circles, 6 arrows, 1 accepting state — S0 drawn as the DOUBLE circle — and every state owns exactly one arrow per symbol: the map is complete, the machine never stalls', 9.5, dm903c.ink, 'middle', '700'))
+  parts.push(dm903Txt(380, 424, 'the census: 3 circles, 6 arrows, 1 accepting state — S0 drawn as the DOUBLE circle — and every state owns exactly one arrow per symbol: the map is complete, the machine never stalls', 8.0, dm903c.ink, 'middle', '700'))
   parts.push(dm903Txt(380, 445, 'the empty string: its run has no steps and ends where it begins — in S0 — so ε IS accepted: its value is 0, and 0 IS divisible by 3', 9.5, dm903c.tealInk, 'middle'))
   return dm903Svg(760, 474, title, desc, parts)
 }
@@ -3253,7 +3257,7 @@ const dm903F3 = (title: string, desc: string): string => {
   parts.push(dm903Txt(602, 292, 'the state is always the value mod 3', 8.8, dm903c.mid, 'middle', '700'))
   // census strip
   parts.push(dm903Rect(26, 322, 708, 46, 8, dm903c.panel2, 0.9, dm903c.amber, 1.8))
-  parts.push(dm903Txt(380, 342, 'reading a bit b transforms the value v into 2v + b — the old bits shift one place left, the new bit rides in at the units place — so the residue r becomes (2r + b) mod 3', 9.5, dm903c.ink, 'middle', '700'))
+  parts.push(dm903Txt(380, 342, 'reading a bit b transforms the value v into 2v + b — the old bits shift one place left, the new bit rides in at the units place — so the residue r becomes (2r + b) mod 3', 9.02, dm903c.ink, 'middle', '700'))
   parts.push(dm903Txt(380, 360, 'six cells of arithmetic ARE the machine\u2019s six arrows — nothing was memorized: the transition table is the doubling rule worn as a diagram', 9.5, dm903c.tealInk, 'middle'))
   return dm903Svg(760, 380, title, desc, parts)
 }
@@ -3338,8 +3342,9 @@ const dm903F5 = (title: string, desc: string): string => {
   parts.push(dm903Txt(590, 324, 'by 3: S0\u2019s double circle is earned', 9.5, dm903c.tealInk, 'middle', '700'))
   // census strip
   parts.push(dm903Rect(26, 380, 708, 46, 8, dm903c.panel2, 0.9, dm903c.amber, 1.8))
-  parts.push(dm903Txt(380, 400, 'the engine wrote out the 512 binary numerals from 0 to 111111111 — every word up to length 9 — ran each through the machine and through the arithmetic, and the recognizer agreed with int(w, 2) % 3 == 0 on every one', 9.5, dm903c.ink, 'middle', '700'))
-  parts.push(dm903Txt(380, 418, '512 checks, 512 agreements — and the L6 proof explains why the census could never have failed: the state is always the value mod 3, so agreement is a theorem, not a lucky sample', 9.5, dm903c.tealInk, 'middle'))
+  parts.push(dm903Txt(380, 400.1, 'the engine wrote out the 512 binary numerals from 0 to 111111111 — every word up to length 9 — ran each through', 8.0, dm903c.ink, 'middle', '700'),
+  dm903Txt(380, 410.6, 'the machine and through the arithmetic, and the recognizer agreed with int(w, 2) % 3 == 0 on every one', 8.0, dm903c.ink, 'middle', '700'))
+  parts.push(dm903Txt(380, 418, '512 checks, 512 agreements — and the L6 proof explains why the census could never have failed: the state is always the value mod 3, so agreement is a theorem, not a lucky sample', 8.13, dm903c.tealInk, 'middle'))
   return dm903Svg(760, 438, title, desc, parts)
 }
 
@@ -3388,7 +3393,8 @@ const dm903F6 = (title: string, desc: string): string => {
   parts.push(dm903Txt(566, 306, 'same states, same six arrows, one flipped set', 8.5, dm903c.mid, 'middle', '700'))
   // census strip
   parts.push(dm903Rect(26, 336, 708, 46, 8, dm903c.panel2, 0.9, dm903c.amber, 1.8))
-  parts.push(dm903Txt(380, 356, 'union: the product machine, both at once · complement: swap A with S \u2212 A · intersection: the product with BOTH accepting, or De Morgan — L\u2081 \u2229 L\u2082 = complement of (complement of L\u2081 \u222a complement of L\u2082)', 9.5, dm903c.ink, 'middle', '700'))
+  parts.push(dm903Txt(380, 356.1, 'union: the product machine, both at once · complement: swap A with S − A · intersection: the product', 8.0, dm903c.ink, 'middle', '700'),
+  dm903Txt(380, 366.6, 'with BOTH accepting, or De Morgan — L₁ ∩ L₂ = complement of (complement of L₁ ∪ complement of L₂)', 8.0, dm903c.ink, 'middle', '700'))
   parts.push(dm903Txt(380, 374, 'each construction is ONE LINE, and each stays finite — the regular languages are CLOSED under union, complement and intersection', 9.5, dm903c.tealInk, 'middle'))
   return dm903Svg(760, 394, title, desc, parts)
 }
@@ -3464,8 +3470,9 @@ const dm903F7 = (title: string, desc: string): string => {
   parts.push(dm903Txt(588, 310, 'same language: strings ending in 01', 8.8, dm903c.green, 'middle', '700'))
   // census strip
   parts.push(dm903Rect(26, 352, 708, 46, 8, dm903c.panel2, 0.9, dm903c.amber, 1.8))
-  parts.push(dm903Txt(380, 372, 'the NFA is easier to DESIGN — guess and check — and the DFA is easier to RUN: the subset construction converts any NFA into a DFA whose states are SETS of NFA states', 9.5, dm903c.ink, 'middle', '700'))
-  parts.push(dm903Txt(380, 390, 'the two models recognize EXACTLY the same languages — nondeterminism buys no new language, only shorter designs — and the depth belongs to the CS shelf\u2019s Theory of Computation, named forward', 9.5, dm903c.tealInk, 'middle'))
+  parts.push(dm903Txt(380, 372, 'the NFA is easier to DESIGN — guess and check — and the DFA is easier to RUN: the subset construction converts any NFA into a DFA whose states are SETS of NFA states', 8.55, dm903c.ink, 'middle', '700'))
+  parts.push(dm903Txt(380, 390.1, 'the two models recognize EXACTLY the same languages — nondeterminism buys no new language, only', 8.0, dm903c.tealInk, 'middle'),
+  dm903Txt(380, 400.6, 'shorter designs — and the depth belongs to the CS shelf’s Theory of Computation, named forward', 8.0, dm903c.tealInk, 'middle'))
   return dm903Svg(760, 410, title, desc, parts)
 }
 
@@ -3515,8 +3522,8 @@ const dm903F8 = (title: string, desc: string): string => {
   parts.push(dm903Txt(634, 226, '3 states is the census — MINIMAL', 9, dm903c.orange, 'middle', '700'))
   // census strip
   parts.push(dm903Rect(26, 258, 708, 46, 8, dm903c.panel2, 0.9, dm903c.amber, 1.8))
-  parts.push(dm903Txt(380, 278, 'three states, no two equivalent, each pair distinguished by a suffix of length 1 — the mod-3 machine is MINIMAL: merging any two would break the suffix witness and change the language', 9.5, dm903c.ink, 'middle', '700'))
-  parts.push(dm903Txt(380, 296, 'the method — distinguish every pair, merge the indistinguishable, keep the survivors — is machine minimization; the theorem behind it (Myhill\u2013Nerode) is the CS shelf\u2019s register, named forward', 9.5, dm903c.tealInk, 'middle'))
+  parts.push(dm903Txt(380, 278, 'three states, no two equivalent, each pair distinguished by a suffix of length 1 — the mod-3 machine is MINIMAL: merging any two would break the suffix witness and change the language', 8.0, dm903c.ink, 'middle', '700'))
+  parts.push(dm903Txt(380, 296, 'the method — distinguish every pair, merge the indistinguishable, keep the survivors — is machine minimization; the theorem behind it (Myhill\u2013Nerode) is the CS shelf\u2019s register, named forward', 8.0, dm903c.tealInk, 'middle'))
   return dm903Svg(760, 314, title, desc, parts)
 }
 
@@ -3575,8 +3582,8 @@ const dm903F9 = (title: string, desc: string): string => {
   })
   // census strip
   parts.push(dm903Rect(26, 372, 708, 46, 8, dm903c.panel2, 0.9, dm903c.amber, 1.8))
-  parts.push(dm903Txt(380, 392, 'every pumped variant lands the machine in the SAME final state — cut the loop out (i = 0) or repeat it (i = 2, 3, ...): after the loop the machine is exactly where it was, and the rest of the run is identical', 9.5, dm903c.ink, 'middle', '700'))
-  parts.push(dm903Txt(380, 410, 'the pigeonhole reading of finiteness: p states, an accepted word of length at least p, a repeated state — the segment between the two visits is the pumpable loop y, with |xy| at most p', 9.5, dm903c.tealInk, 'middle'))
+  parts.push(dm903Txt(380, 392, 'every pumped variant lands the machine in the SAME final state — cut the loop out (i = 0) or repeat it (i = 2, 3, ...): after the loop the machine is exactly where it was, and the rest of the run is identical', 8.0, dm903c.ink, 'middle', '700'))
+  parts.push(dm903Txt(380, 410, 'the pigeonhole reading of finiteness: p states, an accepted word of length at least p, a repeated state — the segment between the two visits is the pumpable loop y, with |xy| at most p', 8.11, dm903c.tealInk, 'middle'))
   return dm903Svg(760, 430, title, desc, parts)
 }
 
@@ -3606,7 +3613,7 @@ const dm903F10 = (title: string, desc: string): string => {
   // census strip
   parts.push(dm903Rect(26, 356, 708, 42, 8, dm903c.panel2, 0.9, dm903c.amber, 1.8))
   parts.push(dm903Txt(380, 374, 'each inclusion strict, each class witnessed: a STACK beats finite memory (matched counting), and a TAPE beats a stack (three matched blocks)', 9.5, dm903c.ink, 'middle', '700'))
-  parts.push(dm903Txt(380, 391, 'the proofs and the machines above the wall belong to the CS shelf\u2019s Theory of Computation and Mathematical Logic\u2019s computability chapter \u2014 named forward, never re-taught', 9.5, dm903c.tealInk, 'middle'))
+  parts.push(dm903Txt(380, 391, 'the proofs and the machines above the wall belong to the CS shelf\u2019s Theory of Computation and Mathematical Logic\u2019s computability chapter \u2014 named forward, never re-taught', 8.41, dm903c.tealInk, 'middle'))
   return dm903Svg(760, 406, title, desc, parts)
 }
 
@@ -3736,7 +3743,7 @@ const dm903S3 = (): string => {
   parts.push(dm903Txt(288, 82, '0 ... 0', 10, dm903c.ink, 'middle', '700'))
   parts.push(dm903Rect(340, 60, 220, 34, 5, dm903c.teal, 0.25, dm903c.tealInk, 1.8))
   parts.push(dm903Txt(450, 82, '1 ... 1', 10, dm903c.ink, 'middle', '700'))
-  parts.push(dm903Txt(210, 112, 'the window |xy| at most p keeps x and y inside the 0-block, and |y| at least 1 forces y = a block of k zeros', 8.6, dm903c.ink, 'middle', '700'))
+  parts.push(dm903Txt(210, 111.8, 'the window |xy| at most p keeps x and y inside the 0-block, and |y| at least 1 forces y = a block of k zeros', 8.6, dm903c.ink, 'middle', '700'))
   parts.push(dm903Txt(211, 128, 'y = 0 ... 0 \u2014 k zeros, 1 \u2264 k \u2264 p \u2014 the loop, pumpable', 8.6, dm903c.amber, 'middle', '700'))
   // the pumped word at i = 0
   parts.push(dm903Txt(380, 168, 'pump at i = 0 \u2014 the loop cut out:', 10, dm903c.ink, 'middle', '700'))

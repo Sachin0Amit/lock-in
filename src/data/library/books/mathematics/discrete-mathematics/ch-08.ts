@@ -192,7 +192,7 @@ const dm801F1 = (title: string, desc: string): string => {
   // the bit census strip
   parts.push(dm801Rect(26, 330, 708, 52, 8, dm801c.panel2, 0.9, dm801c.amber, 1.8))
   parts.push(dm801Txt(380, 350, 'the bit census: 0 reads FALSE and 1 reads TRUE — truth values, never numbers — and the two atoms of the algebra are 0 and 1 themselves', 9.5, dm801c.ink, 'middle', '700'))
-  parts.push(dm801Txt(380, 368, 'the whole domain: every Boolean variable ranges over exactly these two values, so every one-variable identity is checked on 2 rows, every two-variable identity on the 4 input pairs', 9.5, dm801c.tealInk, 'middle'))
+  parts.push(dm801Txt(380, 368, 'the whole domain: every Boolean variable ranges over exactly these two values, so every one-variable identity is checked on 2 rows, every two-variable identity on the 4 input pairs', 8.2, dm801c.tealInk, 'middle'))
   return dm801Svg(760, 392, title, desc, parts)
 }
 
@@ -233,8 +233,8 @@ const dm801F2 = (title: string, desc: string): string => {
   })
   // census strip
   parts.push(dm801Rect(26, 590, 708, 50, 8, dm801c.panel2, 0.9, dm801c.amber, 1.8))
-  parts.push(dm801Txt(380, 610, 'twelve laws, each with its dual — swap ∧ with ∨ and 0 with 1 and every row flips into its partner: the engine verified every statement exhaustively before the prose', 9.5, dm801c.ink, 'middle', '700'))
-  parts.push(dm801Txt(380, 628, 'the one-variable laws on the 2 rows of the bit census, the two-variable laws on the 4 input pairs, the three-variable laws on the 8 triples — exhaustion is the standing proof technique', 9.5, dm801c.tealInk, 'middle'))
+  parts.push(dm801Txt(380, 610, 'twelve laws, each with its dual — swap ∧ with ∨ and 0 with 1 and every row flips into its partner: the engine verified every statement exhaustively before the prose', 9.09, dm801c.ink, 'middle', '700'))
+  parts.push(dm801Txt(380, 628, 'the one-variable laws on the 2 rows of the bit census, the two-variable laws on the 4 input pairs, the three-variable laws on the 8 triples — exhaustion is the standing proof technique', 8.16, dm801c.tealInk, 'middle'))
   return dm801Svg(760, 652, title, desc, parts)
 }
 
@@ -279,8 +279,9 @@ const dm801F3 = (title: string, desc: string): string => {
     (x, y, z) => dm801OR(x, dm801AND(y, z)), (x, y, z) => dm801AND(dm801OR(x, y), dm801OR(x, z)))
   // census strip — where the arithmetic analogy breaks
   parts.push(dm801Rect(26, 384, 708, 56, 8, dm801c.panel2, 0.9, dm801c.amber, 1.8))
-  parts.push(dm801Txt(380, 404, 'both laws hold on all 8 triples — 16 checks, engine-verified. The first is arithmetic\u2019s own: × distributes over +. The second is the signature: in ordinary arithmetic 2 + (3 × 4) = 14 but (2 + 3) × (2 + 4) = 30', 9.5, dm801c.ink, 'middle', '700'))
-  parts.push(dm801Txt(380, 424, 'the two-valued world is so small that AND distributes over OR and OR over AND at once — no other familiar algebra does this, and it is why every Boolean expression can be re-dressed in either costume', 9.5, dm801c.tealInk, 'middle'))
+  parts.push(dm801Txt(380, 404, 'both laws hold on all 8 triples — 16 checks, engine-verified. The first is arithmetic\u2019s own: × distributes over +. The second is the signature: in ordinary arithmetic 2 + (3 × 4) = 14 but (2 + 3) × (2 + 4) = 30', 8.0, dm801c.ink, 'middle', '700'))
+  parts.push(dm801Txt(380, 424.1, 'the two-valued world is so small that AND distributes over OR and OR over AND at once — no other familiar', 8.0, dm801c.tealInk, 'middle'),
+  dm801Txt(380, 434.6, 'algebra does this, and it is why every Boolean expression can be re-dressed in either costume', 8.0, dm801c.tealInk, 'middle'))
   return dm801Svg(760, 452, title, desc, parts)
 }
 
@@ -325,8 +326,8 @@ const dm801F4 = (title: string, desc: string): string => {
     (x, y) => dm801OR(x, y), (x, y) => dm801AND(dm801NOT(x), dm801NOT(y)))
   // census strip
   parts.push(dm801Rect(26, 350, 708, 52, 8, dm801c.panel2, 0.9, dm801c.amber, 1.8))
-  parts.push(dm801Txt(380, 370, 'the reading: break the bar and flip the operation — NOT distributes over ∧ as ∨, over ∨ as ∧ — the complement of a join is the meet of the complements, and vice versa', 9.5, dm801c.ink, 'middle', '700'))
-  parts.push(dm801Txt(380, 388, 'the walk on one pair, both directions: at (x, y) = (0, 1): NOT(0 ∧ 1) = NOT 0 = 1, and NOT 0 ∨ NOT 1 = 1 ∨ 0 = 1 ✓; NOT(0 ∨ 1) = NOT 1 = 0, and NOT 0 ∧ NOT 1 = 1 ∧ 0 = 0 ✓', 9.5, dm801c.tealInk, 'middle'))
+  parts.push(dm801Txt(380, 370, 'the reading: break the bar and flip the operation — NOT distributes over ∧ as ∨, over ∨ as ∧ — the complement of a join is the meet of the complements, and vice versa', 8.79, dm801c.ink, 'middle', '700'))
+  parts.push(dm801Txt(380, 388, 'the walk on one pair, both directions: at (x, y) = (0, 1): NOT(0 ∧ 1) = NOT 0 = 1, and NOT 0 ∨ NOT 1 = 1 ∨ 0 = 1 ✓; NOT(0 ∨ 1) = NOT 1 = 0, and NOT 0 ∧ NOT 1 = 1 ∧ 0 = 0 ✓', 8.73, dm801c.tealInk, 'middle'))
   return dm801Svg(760, 412, title, desc, parts)
 }
 
@@ -390,8 +391,8 @@ const dm801F5 = (title: string, desc: string): string => {
   parts.push(dm801Badge(575, 448, 'TRUE ON 3 OF 8 ROWS — MINTERMS 3, 5, 7', dm801c.panel, dm801c.green, dm801c.green, 8.5))
   // census strip
   parts.push(dm801Rect(26, 484, 708, 50, 8, dm801c.panel2, 0.9, dm801c.amber, 1.8))
-  parts.push(dm801Txt(380, 504, 'the engine ran all 8 triples before the prose: the F column reads 0, 0, 0, 1, 0, 1, 0, 1 — true exactly on rows 3 (0, 1, 1), 5 (1, 0, 1) and 7 (1, 1, 1), the three ON cells of the minterm census', 9.5, dm801c.ink, 'middle', '700'))
-  parts.push(dm801Txt(380, 522, 'read the z-column first: F never fires when z = 0 (rows 0, 1, 2, 4), and misses only the 0, 0, 1 row when z = 1 — the z-row census that makes the DNF assembly of section four a three-term job', 9.5, dm801c.tealInk, 'middle'))
+  parts.push(dm801Txt(380, 504, 'the engine ran all 8 triples before the prose: the F column reads 0, 0, 0, 1, 0, 1, 0, 1 — true exactly on rows 3 (0, 1, 1), 5 (1, 0, 1) and 7 (1, 1, 1), the three ON cells of the minterm census', 8.14, dm801c.ink, 'middle', '700'))
+  parts.push(dm801Txt(380, 522, 'read the z-column first: F never fires when z = 0 (rows 0, 1, 2, 4), and misses only the 0, 0, 1 row when z = 1 — the z-row census that makes the DNF assembly of section four a three-term job', 8.0, dm801c.tealInk, 'middle'))
   return dm801Svg(760, 544, title, desc, parts)
 }
 
@@ -458,8 +459,9 @@ const dm801F6 = (title: string, desc: string): string => {
   parts.push(dm801Txt(590, 362, '256 functions of three variables, F one of them', 9, dm801c.mid, 'middle'))
   // census strip
   parts.push(dm801Rect(26, 402, 708, 52, 8, dm801c.panel2, 0.9, dm801c.amber, 1.8))
-  parts.push(dm801Txt(380, 422, 'the 8 input triples are the whole domain — one cube vertex each — and F lights exactly three: m3, m5, m7, every one carrying z = 1; the minterm index convention (4x + 2y + z) turns each ON cell into one AND-clause', 9.5, dm801c.ink, 'middle', '700'))
-  parts.push(dm801Txt(380, 440, 'OR the three clauses and the DNF is built: three minterms, nine literals — the disjunctive normal form every truth table owns, and the form 8.3\u2019s maps will collapse', 9.5, dm801c.tealInk, 'middle'))
+  parts.push(dm801Txt(380, 422.1, 'the 8 input triples are the whole domain — one cube vertex each — and F lights exactly three: m3, m5, m7, every', 8.0, dm801c.ink, 'middle', '700'),
+  dm801Txt(380, 432.6, 'one carrying z = 1; the minterm index convention (4x + 2y + z) turns each ON cell into one AND-clause', 8.0, dm801c.ink, 'middle', '700'))
+  parts.push(dm801Txt(380, 440, 'OR the three clauses and the DNF is built: three minterms, nine literals — the disjunctive normal form every truth table owns, and the form 8.3\u2019s maps will collapse', 9.07, dm801c.tealInk, 'middle'))
   return dm801Svg(760, 464, title, desc, parts)
 }
 
@@ -488,8 +490,10 @@ const dm801F7 = (title: string, desc: string): string => {
   band(204, 'THE PINNED REDUCTION', 'x ∧ (x′ ∨ y) = x ∧ y', 'x ∨ (x′ ∧ y) = x ∨ y', 'DUALS OF EQUATIONS, TOO', 12)
   // census strip
   parts.push(dm801Rect(26, 288, 708, 56, 8, dm801c.panel2, 0.9, dm801c.amber, 1.8))
-  parts.push(dm801Txt(380, 308, 'the principle: the dual of every law in the census IS another law — identity flips into identity, domination into domination, one distributive into the other, De Morgan into De Morgan — and the engine\u2019s exhaustive check of BOTH distributive laws is the witness in action', 9.5, dm801c.ink, 'middle', '700'))
-  parts.push(dm801Txt(380, 328, 'the honest note: duality is a SYNTACTIC principle — a fact about how the laws are written, a symmetry of the symbol strings — not a semantic theorem about circuits; what dual circuits compute is 8.2\u2019s register', 9.5, dm801c.tealInk, 'middle'))
+  parts.push(dm801Txt(380, 308.1, 'the principle: the dual of every law in the census IS another law — identity flips into identity, domination into domination, one distributive', 8.0, dm801c.ink, 'middle', '700'),
+  dm801Txt(380, 318.6, 'into the other, De Morgan into De Morgan — and the engine’s exhaustive check of BOTH distributive laws is the witness in action', 8.0, dm801c.ink, 'middle', '700'))
+  parts.push(dm801Txt(380, 328.1, 'the honest note: duality is a SYNTACTIC principle — a fact about how the laws are written, a symmetry of the', 8.0, dm801c.tealInk, 'middle'),
+  dm801Txt(380, 338.6, 'symbol strings — not a semantic theorem about circuits; what dual circuits compute is 8.2’s register', 8.0, dm801c.tealInk, 'middle'))
   return dm801Svg(760, 352, title, desc, parts)
 }
 
@@ -522,7 +526,7 @@ const dm801F8 = (title: string, desc: string): string => {
   })
   // census strip
   parts.push(dm801Rect(26, 392, 708, 58, 8, dm801c.panel2, 0.9, dm801c.amber, 1.8))
-  parts.push(dm801Txt(380, 412, 'the mirror runs on membership: a truth table runs each row over {0, 1} exactly as a membership table runs each element over {out, in} — and every law of the census wears a set costume, line for line', 9.5, dm801c.ink, 'middle', '700'))
+  parts.push(dm801Txt(380, 412, 'the mirror runs on membership: a truth table runs each row over {0, 1} exactly as a membership table runs each element over {out, in} — and every law of the census wears a set costume, line for line', 8.0, dm801c.ink, 'middle', '700'))
   parts.push(dm801Txt(380, 432, 'run it on U = {1, 2, 3, 4}, A = {1, 2}, B = {2, 3}: A ∩ B = {2} so (A ∩ B)′ = {1, 3, 4}; A′ = {3, 4}, B′ = {1, 4}, and A′ ∪ B′ = {1, 3, 4} — De Morgan, mirrored', 9.5, dm801c.tealInk, 'middle'))
   parts.push(dm801Txt(380, 452, 'Set Theory owns the set-side depth — the powerset algebra lesson 8.3 names in its abstract register — named forward here, never re-taught', 9.5, dm801c.tealInk, 'middle'))
   return dm801Svg(760, 462, title, desc, parts)
@@ -624,7 +628,7 @@ const dm801S2 = (): string => {
   parts.push(dm801Txt(380, hy + 34 + 4 * 40, '4 pairs each — both the law and its dual hold: the duality principle witnessed on this row pair', 9.5, dm801c.mid, 'middle', '700'))
   // census strip
   parts.push(dm801Rect(26, 330, 708, 40, 8, dm801c.panel2, 0.9, dm801c.amber, 1.8))
-  parts.push(dm801Txt(380, 354, 'the dual was written by the swap alone — ∧ became ∨, and nothing else moved: no bar flipped, no variable renamed — and the dual is a law too, checked on the same four pairs', 9.5, dm801c.ink, 'middle', '700'))
+  parts.push(dm801Txt(380, 354, 'the dual was written by the swap alone — ∧ became ∨, and nothing else moved: no bar flipped, no variable renamed — and the dual is a law too, checked on the same four pairs', 8.33, dm801c.ink, 'middle', '700'))
   return dm801Svg(760, 380, 'The pinned reduction and its dual, both verified on the four input pairs', 'A pair band at the top shows the law x AND (x-prime OR y) equals x AND y with a two-headed orange arrow to its dual x OR (x-prime AND y) equals x OR y. Beneath, a four-row table verifies both equations on every input pair, green columns for the law and orange columns for the dual. A strip states that the dual was written by the swap alone and is a law too.', parts)
 }
 
@@ -689,7 +693,8 @@ const dm801S3 = (): string => {
   parts.push(dm801Txt(587, 366, 'x′z ∨ xy — named forward', 10, dm801c.tealInk, 'middle', '700'))
   // census strip
   parts.push(dm801Rect(26, 424, 708, 40, 8, dm801c.panel2, 0.9, dm801c.amber, 1.8))
-  parts.push(dm801Txt(380, 448, 'the conversion recipe: table the function, mark the ON cells, write one minterm per ON cell, OR them — four minterms, twelve literals here; the Karnaugh map of 8.3 collapses it to two terms, four literals', 9.5, dm801c.ink, 'middle', '700'))
+  parts.push(dm801Txt(380, 448.1, 'the conversion recipe: table the function, mark the ON cells, write one minterm per ON cell, OR them —', 8.0, dm801c.ink, 'middle', '700'),
+  dm801Txt(380, 458.6, 'four minterms, twelve literals here; the Karnaugh map of 8.3 collapses it to two terms, four literals', 8.0, dm801c.ink, 'middle', '700'))
   return dm801Svg(760, 472, 'The truth-table-to-DNF conversion for G, with minterms 1, 3, 6 and 7 assembled into the four-minterm form', 'Left panel: an eight-row table with columns row, x, y, z, x AND y, x-prime AND z, G, minterm — the ON rows 1, 3, 6, 7 highlighted with their minterm labels. Right panel: the DNF assembly — one minterm per ON cell, OR them together: four minterms, twelve literals, with the note that lesson 8.3 owns the collapse to x-prime z OR x y. A strip states the recipe.', parts)
 }
 
@@ -1727,7 +1732,7 @@ const dm802F1 = (title: string, desc: string): string => {
     parts.push(dm802Badge(cx, py + 182, g.role, dm802c.white, dm802c.teal, dm802c.tealInk, 8.5))
   })
   parts.push(dm802Rect(16, 448, 728, 48, 8, dm802c.panel2, 0.9, dm802c.amber, 1.8))
-  parts.push(dm802Txt(380, 468, 'the census the engine ran before the prose: AND 0,0,0,1 · OR 0,1,1,1 · NOT 1,0 · XOR 0,1,1,0 — the inequality detector · NAND 1,1,1,0 — the universal gate · NOR 1,0,0,0', 9.5, dm802c.ink, 'middle', '700'))
+  parts.push(dm802Txt(380, 468, 'the census the engine ran before the prose: AND 0,0,0,1 · OR 0,1,1,1 · NOT 1,0 · XOR 0,1,1,0 — the inequality detector · NAND 1,1,1,0 — the universal gate · NOR 1,0,0,0', 9.1, dm802c.ink, 'middle', '700'))
   parts.push(dm802Txt(380, 486, 'read a gate by its table, not its name — the table IS the gate: the physical law mapping input voltage bands to an output voltage band, one row at a time', 9.5, dm802c.tealInk, 'middle'))
   return dm802Svg(760, 502, title, desc, parts)
 }
@@ -1878,7 +1883,7 @@ const dm802F4 = (title: string, desc: string): string => {
   parts.push(dm802Txt(408, 282, 'the new column', 9, dm802c.tealInk, 'start', '600'))
   // the rippling carry c1
   parts.push(dm802Wire([[300, 170], [348, 170], [348, 312], [96, 312], [96, 278], [110, 278]], dm802c.orange, 2.6))
-  parts.push(dm802Halo(222, 303, 'c1 = 1 — THE CARRY RIPPLES INTO POSITION 1', 9.5, dm802c.orange, 'middle', '700'))
+  parts.push(dm802Halo(222, 303, 'c1 = 1 — THE CARRY RIPPLES INTO POSITION 1', 8.0, dm802c.orange, 'middle', '700'))
   // the answer register
   parts.push(dm802Txt(522, 112, 'THE ANSWER REGISTER', 10, dm802c.tealInk, 'middle', '700'))
   const cells: Array<[string, string]> = [['c2', '1'], ['s1', '0'], ['s0', '0']]
@@ -1992,7 +1997,7 @@ const dm802F5 = (title: string, desc: string): string => {
   parts.push(dm802Badge(610, 460, 'THREE GATES — DE MORGAN', dm802c.panel, dm802c.green, dm802c.green, 8.5))
   // strip
   parts.push(dm802Rect(26, 476, 708, 46, 8, dm802c.panel2, 0.9, dm802c.amber, 1.8))
-  parts.push(dm802Txt(380, 494, 'De Morgan in silicon: the OR construction IS NOT(NOT x AND NOT y) = x OR y — the 8.1 law wearing gates; all three constructions engine-verified on the full input table', 9, dm802c.ink, 'middle', '700'))
+  parts.push(dm802Txt(380, 494, 'De Morgan in silicon: the OR construction IS NOT(NOT x AND NOT y) = x OR y — the 8.1 law wearing gates; all three constructions engine-verified on the full input table', 8.79, dm802c.ink, 'middle', '700'))
   parts.push(dm802Txt(380, 512, 'the NOR mirror: x NOR x = NOT x, with the dual constructions building OR and AND — NOR is the other universal gate', 9, dm802c.tealInk, 'middle'))
   return dm802Svg(760, 528, title, desc, parts)
 }
@@ -2045,8 +2050,9 @@ const dm802F6 = (title: string, desc: string): string => {
   parts.push(dm802Txt(610, 332, '1 NOT + 2 AND + 1 OR, engine-verified on all 8 triples', 8.5, dm802c.mid, 'middle', '600'))
   // strip
   parts.push(dm802Rect(26, 376, 708, 46, 8, dm802c.panel2, 0.9, dm802c.amber, 1.8))
-  parts.push(dm802Txt(380, 394, 'the decoder does the inverse job — n inputs, 2 to the n one-hot outputs, exactly one of them 1; and a 4-to-1 mux trees THREE of these switches: 3 × 4 = 12 gates on two selector bits', 9, dm802c.ink, 'middle', '700'))
-  parts.push(dm802Txt(380, 412, 'the data path\u2019s grammar: the mux routes one of many sources to one destination; the decoder turns an address into a one-hot select — together they are the steering layer of every datapath', 9, dm802c.tealInk, 'middle'))
+  parts.push(dm802Txt(380, 394, 'the decoder does the inverse job — n inputs, 2 to the n one-hot outputs, exactly one of them 1; and a 4-to-1 mux trees THREE of these switches: 3 × 4 = 12 gates on two selector bits', 8.17, dm802c.ink, 'middle', '700'))
+  parts.push(dm802Txt(380, 411.8, 'the data path’s grammar: the mux routes one of many sources to one destination; the decoder turns', 9, dm802c.tealInk, 'middle'),
+  dm802Txt(380, 423.6, 'an address into a one-hot select — together they are the steering layer of every datapath', 9, dm802c.tealInk, 'middle'))
   return dm802Svg(760, 434, title, desc, parts)
 }
 
@@ -2114,7 +2120,7 @@ const dm802F8 = (title: string, desc: string): string => {
     }
   })
   parts.push(dm802Rect(26, 452, 708, 44, 8, dm802c.panel2, 0.9, dm802c.amber, 1.8))
-  parts.push(dm802Txt(380, 470, 'this lesson owns rung two outright and the census of rung three; Computer Organization owns the upper ladder — the datapath, the ALU\u2019s full arithmetic and the ISA — named, never re-taught', 9, dm802c.ink, 'middle', '700'))
+  parts.push(dm802Txt(380, 470, 'this lesson owns rung two outright and the census of rung three; Computer Organization owns the upper ladder — the datapath, the ALU\u2019s full arithmetic and the ISA — named, never re-taught', 8.0, dm802c.ink, 'middle', '700'))
   parts.push(dm802Txt(380, 488, 'the ladder\u2019s whole point: once a rung is certified, the one below stops mattering — the adder user never counts its five gates, the programmer never counts transistors', 9, dm802c.tealInk, 'middle'))
   return dm802Svg(760, 502, title, desc, parts)
 }
@@ -2245,7 +2251,7 @@ const dm802S3 = (): string => {
   parts.push(dm802Wire([[300, 208], [344, 208]])); parts.push(dm802Txt(350, 212, 'c2 = 0', 9.5, dm802c.ink, 'start', '700'))
   // the rippling carry
   parts.push(dm802Wire([[300, 100], [348, 100], [348, 244], [96, 244], [96, 208], [110, 208]], dm802c.orange, 2.6))
-  parts.push(dm802Halo(222, 236, 'c1 = 1 — THE CARRY RIPPLES INTO POSITION 1', 9.5, dm802c.orange, 'middle', '700'))
+  parts.push(dm802Halo(222, 236, 'c1 = 1 — THE CARRY RIPPLES INTO POSITION 1', 8.0, dm802c.orange, 'middle', '700'))
   // the answer register
   parts.push(dm802Txt(522, 42, 'THE ANSWER REGISTER', 10, dm802c.tealInk, 'middle', '700'))
   const cells: Array<[string, string]> = [['c2', '0'], ['s1', '1'], ['s0', '0']]
@@ -3364,7 +3370,7 @@ const dm803F2 = (title: string, desc: string): string => {
   // census strip
   p.push(dm803Rect(24, 300, 712, 50, 8, dm803c.panel2, 0.9, dm803c.amber, 1.8))
   p.push(dm803Txt(380, 318, 'the map is the truth table folded: each cell is one minterm, and the fold is chosen so that every pair of edge-neighbouring cells differs in exactly one bit', 9.5, dm803c.ink, 'middle', '700'))
-  p.push(dm803Txt(380, 334, 'the Gray axes 00, 01, 11, 10 replace the counting order — in the counting order, 01 and 10 would be neighbours differing in two bits, and the eye would lose the merge', 9.5, dm803c.tealInk, 'middle'))
+  p.push(dm803Txt(380, 334, 'the Gray axes 00, 01, 11, 10 replace the counting order — in the counting order, 01 and 10 would be neighbours differing in two bits, and the eye would lose the merge', 8.94, dm803c.tealInk, 'middle'))
   return dm803Svg(760, 362, title, desc, p)
 }
 
@@ -3432,7 +3438,7 @@ const dm803F4 = (title: string, desc: string): string => {
   p.push(dm803Ring(ox, oy, cw, ch, 0, 1, 2, 2, dm803c.green, 3.4))
   p.push(dm803Ring(ox, oy, cw, ch, 1, 1, 1, 2, dm803c.teal, 3.4, 12))
   p.push(dm803Ring(ox, oy, cw, ch, 1, 1, 2, 3, dm803c.orange, 3.4, 19))
-  p.push(dm803Halo(ox + 2 * cw + cw / 2, oy + ch + ch / 2, 'm7 wears all three rings', 8.5, dm803c.red, 'middle', '700'))
+  p.push(dm803Halo(ox + 2 * cw + cw / 2, oy + ch + ch / 2, 'm7 wears all three rings', 8.0, dm803c.red, 'middle', '700'))
   const pairRows: Array<[string, string]> = [
     ['yz — m3 + m7: x drops', 'green'],
     ['xz — m5 + m7: y drops', 'teal'],
@@ -3465,9 +3471,9 @@ const dm803F4 = (title: string, desc: string): string => {
   p.push(dm803Badge(641, 318, 'THE VOTE OF THREE', dm803c.panel, dm803c.green, dm803c.green, 8.5))
   // census strip
   p.push(dm803Rect(24, 346, 712, 62, 8, dm803c.panel2, 0.9, dm803c.amber, 1.8))
-  p.push(dm803Txt(380, 364, 'why not one big group: the four ON cells form no rectangle — m3 sits alone in the top row — so the best legal groups are the three pairs, and the three pairs overlap at m7', 9.5, dm803c.ink, 'middle', '700'))
-  p.push(dm803Txt(380, 380, 'the overlap is legal and necessary: dropping any pair uncovers a cell — m3, m5 and m6 are each covered exactly once, m7 three times — so all three terms must stay', 9.5, dm803c.ink, 'middle', '700'))
-  p.push(dm803Txt(380, 396, 'the engine certified the census before the prose: seven implicants, the minimum-literal DNF at exactly six, the minimum term count at three — the map\u2019s visual answer is the true minimum', 9.5, dm803c.tealInk, 'middle'))
+  p.push(dm803Txt(380, 364, 'why not one big group: the four ON cells form no rectangle — m3 sits alone in the top row — so the best legal groups are the three pairs, and the three pairs overlap at m7', 8.69, dm803c.ink, 'middle', '700'))
+  p.push(dm803Txt(380, 380, 'the overlap is legal and necessary: dropping any pair uncovers a cell — m3, m5 and m6 are each covered exactly once, m7 three times — so all three terms must stay', 8.95, dm803c.ink, 'middle', '700'))
+  p.push(dm803Txt(380, 396, 'the engine certified the census before the prose: seven implicants, the minimum-literal DNF at exactly six, the minimum term count at three — the map\u2019s visual answer is the true minimum', 8.0, dm803c.tealInk, 'middle'))
   return dm803Svg(760, 420, title, desc, p)
 }
 
@@ -3553,11 +3559,11 @@ const dm803F6 = (title: string, desc: string): string => {
   p.push(dm803Halo(638, 148, 'the seam', 9.5, dm803c.red, 'middle', '700'))
   p.push(dm803Txt(638, 292, 'the left edge and the right edge are the SAME', 8.5, dm803c.ink, 'middle', '600'))
   p.push(dm803Txt(638, 305, 'line — column 10 meets column 00 there, and', 8.5, dm803c.ink, 'middle', '600'))
-  p.push(dm803Txt(638, 318, 'they differ in y alone: a legal pair through the seam', 8.5, dm803c.ink, 'middle', '600'))
+  p.push(dm803Txt(638, 318, 'they differ in y alone: a legal pair through the seam', 8.0, dm803c.ink, 'middle', '600'))
   p.push(dm803Txt(638, 332, '— the cylinder the flat drawing cannot show', 8.5, dm803c.ink, 'middle', '600'))
   // census strip
   p.push(dm803Rect(24, 360, 712, 58, 8, dm803c.panel2, 0.9, dm803c.amber, 1.8))
-  p.push(dm803Txt(380, 378, 'the wrap-around register: m0 + m2 = x′z′ and m4 + m6 = xz′ — pairs through the seam, legal because Gray order makes the outer columns differ in exactly one bit', 9.5, dm803c.ink, 'middle', '700'))
+  p.push(dm803Txt(380, 378, 'the wrap-around register: m0 + m2 = x′z′ and m4 + m6 = xz′ — pairs through the seam, legal because Gray order makes the outer columns differ in exactly one bit', 9.21, dm803c.ink, 'middle', '700'))
   p.push(dm803Txt(380, 394, 'the mirror quad: together the four cells m(0, 2, 4, 6) read z′ — the left and right columns, both rows, the same twelve-to-one collapse the pinned quad performs', 9.5, dm803c.ink, 'middle', '700'))
   p.push(dm803Txt(380, 410, 'on the sixteen-cell map the top edge meets the bottom too — rows wrap as columns do, the torus reading the corner quad of Figure F5 owns', 9.5, dm803c.tealInk, 'middle'))
   return dm803Svg(760, 430, title, desc, p)
@@ -3597,7 +3603,7 @@ const dm803F7 = (title: string, desc: string): string => {
   p.push(dm803Arrow(226, 278, 254, 216, dm803c.teal, 2))
   p.push(dm803Halo(210, 248, 'MEET — AND: {a} ∩ {b} = ∅', 8.5, dm803c.tealInk, 'middle', '700'))
   p.push(dm803Arrow(184, 200, 236, 200, dm803c.red, 2.2, '4 3', true))
-  p.push(dm803Halo(210, 188, 'NOT: {a}′ = {b}', 8.5, dm803c.red, 'middle', '700'))
+  p.push(dm803Halo(210, 188, 'NOT: {a}′ = {b}', 8.0, dm803c.red, 'middle', '700'))
   const notes: Array<[number, string]> = [
     [96, 'THE TOP PLAYS 1'],
     [112, 'X ∪ X′ = {a, b}'],
@@ -3639,7 +3645,7 @@ const dm803F7 = (title: string, desc: string): string => {
   p.push(dm803Txt(633, 319, 'algebra is a powerset algebra', 8.5, dm803c.ink, 'middle', '600'))
   // census strip
   p.push(dm803Rect(24, 356, 712, 62, 8, dm803c.panel2, 0.9, dm803c.amber, 1.8))
-  p.push(dm803Txt(380, 374, 'the four elements ∅, {a}, {b}, {a, b} under ∪, ∩, ′ satisfy every law 8.1 audited on bits — identity, both distributives, both absorptions, De Morgan both directions', 9.5, dm803c.ink, 'middle', '700'))
+  p.push(dm803Txt(380, 374, 'the four elements ∅, {a}, {b}, {a, b} under ∪, ∩, ′ satisfy every law 8.1 audited on bits — identity, both distributives, both absorptions, De Morgan both directions', 9.3, dm803c.ink, 'middle', '700'))
   p.push(dm803Txt(380, 390, 'the two-element algebra of the whole chapter is the n = 1 case: ∅ and {a} — THE building block, the atom every other finite algebra is built from', 9.5, dm803c.ink, 'middle', '700'))
   p.push(dm803Txt(380, 406, 'Stone\u2019s representation theorem: every finite Boolean algebra is (isomorphic to) a powerset algebra — the census 2, 4, 8, 16 is forced, and no other sizes occur', 9.5, dm803c.tealInk, 'middle'))
   return dm803Svg(760, 430, title, desc, p)
@@ -3693,9 +3699,10 @@ const dm803F8 = (title: string, desc: string): string => {
   })
   // census strip
   p.push(dm803Rect(24, 276, 712, 76, 8, dm803c.panel2, 0.9, dm803c.amber, 1.8))
-  p.push(dm803Txt(380, 294, 'the census the engine ran: every product term over x, y, z — each variable absent, positive or negated, 27 candidates — screened, and exactly 7 imply the function', 9.5, dm803c.ink, 'middle', '700'))
+  p.push(dm803Txt(380, 294, 'the census the engine ran: every product term over x, y, z — each variable absent, positive or negated, 27 candidates — screened, and exactly 7 imply the function', 9.12, dm803c.ink, 'middle', '700'))
   p.push(dm803Txt(380, 310, 'the three primes cover m6 + m7, m5 + m7, m3 + m7 — the union is all four ON cells, with m7 triply covered and every other ON cell exactly once', 9.5, dm803c.ink, 'middle', '700'))
-  p.push(dm803Txt(380, 326, 'the certificate: the minimum-literal DNF uses exactly 6 literals and the minimum term count is 3 — the engine tested every DNF buildable from the seven implicants, one to five terms, and none cheaper exists', 9.5, dm803c.tealInk, 'middle'))
+  p.push(dm803Txt(380, 326.1, 'the certificate: the minimum-literal DNF uses exactly 6 literals and the minimum term count is 3 — the engine', 8.0, dm803c.tealInk, 'middle'),
+  dm803Txt(380, 336.6, 'tested every DNF buildable from the seven implicants, one to five terms, and none cheaper exists', 8.0, dm803c.tealInk, 'middle'))
   return dm803Svg(760, 364, title, desc, p)
 }
 
@@ -3789,7 +3796,7 @@ const dm803S2 = (
   p.push(dm803Badge(620, 92, '4 GATES — 1 NOT + 2 AND + 1 OR', dm803c.panel, dm803c.green, dm803c.green, 9))
   // bottom panel — the wasteful variant
   p.push(dm803Rect(24, 172, 712, 134, 10, dm803c.white, 0.9, dm803c.sep, 1.6))
-  p.push(dm803Txt(380, 190, 'THE WASTEFUL VARIANT — sx + s′y + xy: THE THIRD AND GATE BUYS NOTHING', 10, dm803c.tealInk, 'middle', '700'))
+  p.push(dm803Txt(380, 190, 'THE WASTEFUL VARIANT — sx + s′y + xy: THE THIRD AND GATE BUYS NOTHING', 8.0, dm803c.tealInk, 'middle', '700'))
   p.push(dm803Txt(46, 194, 'x', 11, dm803c.ink, 'middle', '700'))
   p.push(dm803Txt(46, 226, 's', 11, dm803c.ink, 'middle', '700'))
   p.push(dm803Txt(46, 293, 'y', 11, dm803c.ink, 'middle', '700'))
@@ -3812,7 +3819,7 @@ const dm803S2 = (
   p.push(gate(190, 265, 60, 34, 'AND', dm803c.amber))
   p.push(dm803Line(188, 224, 252, 262, dm803c.red, 2.6))
   p.push(dm803Line(188, 262, 252, 224, dm803c.red, 2.6))
-  p.push(dm803Txt(221, 220, 'CONSENSUS — ABSORBED', 8.5, dm803c.red, 'middle', '700'))
+  p.push(dm803Txt(221, 220, 'CONSENSUS — ABSORBED', 8.0, dm803c.red, 'middle', '700'))
   p.push(dm803Txt(266, 240, 'xy', 9, dm803c.mid, 'middle', '700'))
   p.push(dm803Line(250, 199, 284, 199, dm803c.orange, 2))
   p.push(dm803Line(284, 199, 284, 232, dm803c.orange, 2))
@@ -3824,12 +3831,12 @@ const dm803S2 = (
   p.push(dm803Txt(266, 276, 's′y', 9, dm803c.orange, 'middle', '700'))
   p.push(gate(320, 222, 56, 52, 'OR', dm803c.amber))
   p.push(dm803Line(376, 248, 404, 248, dm803c.orange, 2.4))
-  p.push(dm803Txt(412, 252, 'out — identical on all eight (s, x, y) triples', 10, dm803c.ink, 'start', '700'))
+  p.push(dm803Txt(412, 252, 'out — identical on all eight (s, x, y) triples', 8.51, dm803c.ink, 'start', '700'))
   p.push(dm803Badge(620, 248, '5 GATES — ONE OF THEM WASTED', dm803c.panel2, dm803c.red, dm803c.red, 9))
   // census strip
   p.push(dm803Rect(24, 318, 712, 52, 8, dm803c.panel2, 0.9, dm803c.amber, 1.8))
   p.push(dm803Txt(380, 336, 'the consensus theorem names the waste: xy is the consensus of sx and s′y (drop the opposed pair s, s′) — sx + s′y + xy = sx + s′y, on all eight input triples', 9.5, dm803c.ink, 'middle', '700'))
-  p.push(dm803Txt(380, 352, 'the honest formula is already minimal: delete sx and the input (s, x, y) = (1, 1, 0) reads 0 instead of 1; delete s′y and (0, 0, 1) reads 0 instead of 1 — 8.2\u2019s register stands', 9.5, dm803c.tealInk, 'middle'))
+  p.push(dm803Txt(380, 352, 'the honest formula is already minimal: delete sx and the input (s, x, y) = (1, 1, 0) reads 0 instead of 1; delete s′y and (0, 0, 1) reads 0 instead of 1 — 8.2\u2019s register stands', 8.91, dm803c.tealInk, 'middle'))
   return dm803Svg(760, 382, title, desc, p)
 }
 
@@ -3883,8 +3890,8 @@ const dm803S3 = (
   p.push(dm803Badge(623, 288, 'PRIMality IS NOT NECESSITY', dm803c.panel, dm803c.red, dm803c.red, 8))
   // census strip
   p.push(dm803Rect(24, 312, 712, 48, 8, dm803c.panel2, 0.9, dm803c.amber, 1.8))
-  p.push(dm803Txt(380, 330, 'the method: plot the ON cells, find the primes, mark the essentials (a cell only one prime covers), then audit — here the essentials already cover every cell, so the third prime stays on the shelf', 9.5, dm803c.ink, 'middle', '700'))
-  p.push(dm803Txt(380, 346, 'a prime implicant need not be used: xz is a largest legal group, yet the minimal cover leaves it out — the cover problem, not the grouping problem, is where the choice lives', 9.5, dm803c.tealInk, 'middle'))
+  p.push(dm803Txt(380, 330, 'the method: plot the ON cells, find the primes, mark the essentials (a cell only one prime covers), then audit — here the essentials already cover every cell, so the third prime stays on the shelf', 8.0, dm803c.ink, 'middle', '700'))
+  p.push(dm803Txt(380, 346, 'a prime implicant need not be used: xz is a largest legal group, yet the minimal cover leaves it out — the cover problem, not the grouping problem, is where the choice lives', 8.63, dm803c.tealInk, 'middle'))
   return dm803Svg(760, 372, title, desc, p)
 }
 
@@ -3939,8 +3946,8 @@ const dm803S4 = (
   p.push(dm803Badge(623, 326, 'THE COVER IS FORCED', dm803c.panel, dm803c.green, dm803c.green, 8.5))
   // census strip
   p.push(dm803Rect(24, 356, 712, 50, 8, dm803c.panel2, 0.9, dm803c.amber, 1.8))
-  p.push(dm803Txt(380, 374, 'the row wrap pairs the top edge with the bottom: rows 00 and 10 differ in w alone, so the x′y′ quad is legal — and the four corners are one group, wrapping both directions at once', 9.5, dm803c.ink, 'middle', '700'))
-  p.push(dm803Txt(380, 390, 'every prime is essential — each owns a cell no other prime covers — so the cover is forced: F = x′y′ + x′z′ + w′yz′; check m1 (0001): x′y′ = 1, and m4 (0100): all three terms 0', 9.5, dm803c.tealInk, 'middle'))
+  p.push(dm803Txt(380, 374, 'the row wrap pairs the top edge with the bottom: rows 00 and 10 differ in w alone, so the x′y′ quad is legal — and the four corners are one group, wrapping both directions at once', 8.31, dm803c.ink, 'middle', '700'))
+  p.push(dm803Txt(380, 390, 'every prime is essential — each owns a cell no other prime covers — so the cover is forced: F = x′y′ + x′z′ + w′yz′; check m1 (0001): x′y′ = 1, and m4 (0100): all three terms 0', 8.66, dm803c.tealInk, 'middle'))
   return dm803Svg(760, 418, title, desc, p)
 }
 

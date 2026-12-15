@@ -197,7 +197,7 @@ const dm301F1 = (title: string, desc: string): string => {
   parts.push(dm301Txt(569, 386, 'g(n) = g(n+1) − n reads a LATER value:', 9.5, dm301c.ink, 'middle'))
   parts.push(dm301Txt(569, 400, 'the descent climbs forever — no argument ever lands', 9.5, dm301c.ink, 'middle'))
   // footnotes
-  parts.push(dm301Txt(380, 432, 'the Collatz odd step x → 3x+1 fails exactly this way — it reads a later value, so Collatz is a process, not a recursive definition; 2.1 drew its path of 6 in 8 steps', 10.5, dm301c.ink, 'middle'))
+  parts.push(dm301Txt(380, 432, 'the Collatz odd step x → 3x+1 fails exactly this way — it reads a later value, so Collatz is a process, not a recursive definition; 2.1 drew its path of 6 in 8 steps', 9.97, dm301c.ink, 'middle'))
   parts.push(dm301Txt(380, 448, 'the contract is what 3.2 certifies: the induction that proves every reading lands is the domino principle Advanced Algebra banked, industrialized', 10.5, dm301c.tealInk, 'middle'))
   return dm301Svg(760, 460, title, desc, parts)
 }
@@ -246,7 +246,7 @@ const dm301F2 = (title: string, desc: string): string => {
   parts.push(dm301Txt(380, 421, 'six values, five unfoldings, one anchor — 0! = 1 prices the empty start', 10, dm301c.tealInk, 'middle', '600'))
   // footnotes
   parts.push(dm301Txt(380, 452, 'why 0! = 1: a product of zero factors is the multiplicative identity 1, exactly as a sum of zero terms is 0 — and the clause needs 1! = 1·0! = 1 to hold', 10.5, dm301c.ink, 'middle'))
-  parts.push(dm301Txt(380, 468, 'the unpack reads the definition top-down; the rebuild computes bottom-up — the same six values 120, 24, 6, 2, 1, 1 either way, the recursion run in two directions', 10.5, dm301c.tealInk, 'middle'))
+  parts.push(dm301Txt(380, 468, 'the unpack reads the definition top-down; the rebuild computes bottom-up — the same six values 120, 24, 6, 2, 1, 1 either way, the recursion run in two directions', 9.72, dm301c.tealInk, 'middle'))
   return dm301Svg(760, 484, title, desc, parts)
 }
 
@@ -291,9 +291,9 @@ const dm301F3 = (title: string, desc: string): string => {
   parts.push(dm301Smooth(pts, dm301c.amber, 2.2))
   parts.push(dm301Txt(64, base + 18, 'index', 9.5, dm301c.mid, 'start'))
   // footnotes
-  parts.push(dm301Txt(380, 444, 'the bars are drawn TRUE TO SCALE — 144 is twice 72, so the last bars dominate: the register bends toward the doubling habit, the ratio story of the next figure', 10.5, dm301c.ink, 'middle'))
+  parts.push(dm301Txt(380, 444, 'the bars are drawn TRUE TO SCALE — 144 is twice 72, so the last bars dominate: the register bends toward the doubling habit, the ratio story of the next figure', 9.84, dm301c.ink, 'middle'))
   parts.push(dm301Txt(380, 460, 'F10 = 55 and F12 = 144 are the exam register’s two quoted values — the tenth and twelfth chips, drawn orange', 10.5, dm301c.ink, 'middle'))
-  parts.push(dm301Txt(380, 476, 'ten additions built the ten clause applications F3 through F12 — one pass, no repetition; the naive call-tree version repeats work, and 3.3 prices that census', 10.5, dm301c.tealInk, 'middle'))
+  parts.push(dm301Txt(380, 476, 'ten additions built the ten clause applications F3 through F12 — one pass, no repetition; the naive call-tree version repeats work, and 3.3 prices that census', 10.05, dm301c.tealInk, 'middle'))
   return dm301Svg(760, 490, title, desc, parts)
 }
 
@@ -338,10 +338,10 @@ const dm301F4 = (title: string, desc: string): string => {
   for (let i = 0; i < 11; i++) parts.push(dm301Txt(px(i), 338, `${i + 1}`, 9, dm301c.mid, 'middle'))
   parts.push(dm301Txt(64, 338, 'F(k+1)/Fk', 9, dm301c.mid, 'end'))
   // the verdict strip
-  parts.push(dm301Txt(380, 364, 'the ratios ALTERNATE — below φ, above φ, below — and CLOSE IN: the pinned pair 55/34 = 1.6176471 lands below; 89/55 lands above; 144/89 below again', 10.5, dm301c.ink, 'middle', '700'))
+  parts.push(dm301Txt(380, 364, 'the ratios ALTERNATE — below φ, above φ, below — and CLOSE IN: the pinned pair 55/34 = 1.6176471 lands below; 89/55 lands above; 144/89 below again', 10.14, dm301c.ink, 'middle', '700'))
   // footnotes
-  parts.push(dm301Txt(380, 388, 'the convergence is CHECKED here — seven decimals deep at the pinned pair — and the derivation shows φ is the only possible limit; the machinery that certifies the limit EXISTS is Real Analysis’s, named at the door', 10.5, dm301c.ink, 'middle'))
-  parts.push(dm301Txt(380, 404, 'the alternation itself is provable — each ratio sits on the opposite side of φ from its predecessor, a consequence of Cassini’s identity, the ground Advanced Algebra’s recurring-series lessons own and 3.2 re-proves', 10.5, dm301c.tealInk, 'middle'))
+  parts.push(dm301Txt(380, 388.1, 'the convergence is CHECKED here — seven decimals deep at the pinned pair — and the derivation shows φ is the only possible limit; the machinery that certifies the limit EXISTS is Real Analysis’s, named at the door', 7.0, dm301c.ink, 'middle'))
+  parts.push(dm301Txt(380, 397.3, 'the alternation itself is provable — each ratio sits on the opposite side of φ from its predecessor, a consequence of Cassini’s identity, the ground Advanced Algebra’s recurring-series lessons own and 3.2 re-proves', 7.0, dm301c.tealInk, 'middle'))
   return dm301Svg(760, 420, title, desc, parts)
 }
 
@@ -405,8 +405,9 @@ const dm301F5 = (title: string, desc: string): string => {
   // the verdict
   parts.push(dm301Halo(380, 500, 'T(3) = 3 + 1 + 3 = 2·T(2) + 1 = 7 — the recursion drawn as a run', 11.5, dm301c.amber, 'middle', '700'))
   // footnotes
-  parts.push(dm301Txt(380, 526, 'read the trace as the recursion: moves 1–3 shift the two-disk tower A→B (itself a miniature Hanoi), move 4 walks the great disk, moves 5–7 rebuild B→C — the definition and the run agree move for move', 10.5, dm301c.ink, 'middle'))
-  parts.push(dm301Txt(380, 542, 'and the shape generalizes: four disks = the 7-move trace onto B, cross the fourth, redo it onto C — 15 moves; the doubling has begun, and the law 2ⁿ − 1 with 10 disks = 1023 and 20 disks = 1,048,575 is the next figure’s business', 10.5, dm301c.tealInk, 'middle'))
+  parts.push(dm301Txt(380, 526.1, 'read the trace as the recursion: moves 1–3 shift the two-disk tower A→B (itself a miniature Hanoi), move 4 walks the great disk, moves 5–7 rebuild B→C — the definition and the run agree move for move', 7.0, dm301c.ink, 'middle'))
+  parts.push(dm301Txt(380, 535.3, 'and the shape generalizes: four disks = the 7-move trace onto B, cross the fourth, redo it onto C — 15 moves; the doubling', 7.0, dm301c.tealInk, 'middle'),
+  dm301Txt(380, 544.5, 'has begun, and the law 2ⁿ − 1 with 10 disks = 1023 and 20 disks = 1,048,575 is the next figure’s business', 7.0, dm301c.tealInk, 'middle'))
   return dm301Svg(760, 556, title, desc, parts)
 }
 
@@ -447,9 +448,9 @@ const dm301F6 = (title: string, desc: string): string => {
     parts.push(dm301Txt(cx + 30, 430, `n = ${k + 1}`, 8.5, dm301c.mid, 'middle'))
   }
   // footnotes
-  parts.push(dm301Txt(380, 452, 'each added disk doubles the work: past a thousand at ten disks, past a million at twenty — the exponential wall lesson 2.2 built around 2ⁿ, met again in a physical game you can hold in one hand', 10.5, dm301c.ink, 'middle'))
-  parts.push(dm301Txt(380, 468, 'the exam register’s trap lives here: the counts are 2ⁿ − 1, and the engineered distractors are 2ⁿ (1024, 1,048,576 — the shifted register) and 2ⁿ⁻¹ (one doubling short)', 10.5, dm301c.ink, 'middle'))
-  parts.push(dm301Txt(380, 484, 'at one move per second: 7 seconds for 3 disks, about 17 minutes for 10, about 12 days for 20 — and the temple’s 64 disks about 585 billion years, the legend priced honestly', 10.5, dm301c.tealInk, 'middle'))
+  parts.push(dm301Txt(380, 452, 'each added disk doubles the work: past a thousand at ten disks, past a million at twenty — the exponential wall lesson 2.2 built around 2ⁿ, met again in a physical game you can hold in one hand', 8.09, dm301c.ink, 'middle'))
+  parts.push(dm301Txt(380, 468, 'the exam register’s trap lives here: the counts are 2ⁿ − 1, and the engineered distractors are 2ⁿ (1024, 1,048,576 — the shifted register) and 2ⁿ⁻¹ (one doubling short)', 9.59, dm301c.ink, 'middle'))
+  parts.push(dm301Txt(380, 484, 'at one move per second: 7 seconds for 3 disks, about 17 minutes for 10, about 12 days for 20 — and the temple’s 64 disks about 585 billion years, the legend priced honestly', 9.06, dm301c.tealInk, 'middle'))
   return dm301Svg(760, 498, title, desc, parts)
 }
 
@@ -487,8 +488,9 @@ const dm301F7 = (title: string, desc: string): string => {
   parts.push(dm301Txt(380, 276, 'all of ℕ is closed too (1 ∈ ℕ, k ∈ ℕ → k+2 ∈ ℕ) — but it is NOT the smallest: the evens were never forced in', 10, dm301c.ink, 'middle'))
   parts.push(dm301Txt(380, 294, 'so the definition names the odds — no evens, no exceptions, no visitors', 10, dm301c.tealInk, 'middle', '600'))
   // footnotes
-  parts.push(dm301Txt(380, 328, 'why 4 can never join: to enter, 4 would need 2 ∈ S (the clause only ever adds 2); 2 would need 0 ∈ S; the descent 4 → 2 → 0 never meets the base 1 — and the oddness invariant (1 is odd; k odd ⇒ k+2 odd) bars every even at once', 10.5, dm301c.ink, 'middle'))
-  parts.push(dm301Txt(380, 344, 'membership is certifiable by a FINITE certificate — a chain of clause applications ending at the base: 11 is in S because 9 is, because 7 is, … because 1 is, because the base says so', 10.5, dm301c.tealInk, 'middle'))
+  parts.push(dm301Txt(380, 328.1, 'why 4 can never join: to enter, 4 would need 2 ∈ S (the clause only ever adds 2); 2 would need 0 ∈ S; the descent', 8.0, dm301c.ink, 'middle'),
+  dm301Txt(380, 338.6, '4 → 2 → 0 never meets the base 1 — and the oddness invariant (1 is odd; k odd ⇒ k+2 odd) bars every even at once', 8.0, dm301c.ink, 'middle'))
+  parts.push(dm301Txt(380, 344, 'membership is certifiable by a FINITE certificate — a chain of clause applications ending at the base: 11 is in S because 9 is, because 7 is, … because 1 is, because the base says so', 8.67, dm301c.tealInk, 'middle'))
   return dm301Svg(760, 358, title, desc, parts)
 }
 
@@ -536,9 +538,9 @@ const dm301F8 = (title: string, desc: string): string => {
   chip(420, 156, '1 seed · calls itself twice')
   chip(608, 152, '1 base · one closure')
   // footnotes
-  parts.push(dm301Txt(380, 390, 'the seed census equals the clause’s reach: pin as many base values as the clause reads back — the Fibonacci clause reads two, so two seeds; the factorial reads one, so one', 10.5, dm301c.ink, 'middle'))
-  parts.push(dm301Txt(380, 406, 'the CALL census is the cost story: a clause that calls itself twice doubles the work every level — Hanoi’s 2ⁿ − 1 — while a clause that merely READS back runs in one pass', 10.5, dm301c.ink, 'middle'))
-  parts.push(dm301Txt(380, 422, 'the set species trades values for elements: one base element, one closure clause, the smallest-set law as the reading — the odds 1, 3, 5, 7, 9, 11 its pinned register', 10.5, dm301c.tealInk, 'middle'))
+  parts.push(dm301Txt(380, 390, 'the seed census equals the clause’s reach: pin as many base values as the clause reads back — the Fibonacci clause reads two, so two seeds; the factorial reads one, so one', 9.0, dm301c.ink, 'middle'))
+  parts.push(dm301Txt(380, 406, 'the CALL census is the cost story: a clause that calls itself twice doubles the work every level — Hanoi’s 2ⁿ − 1 — while a clause that merely READS back runs in one pass', 9.19, dm301c.ink, 'middle'))
+  parts.push(dm301Txt(380, 422, 'the set species trades values for elements: one base element, one closure clause, the smallest-set law as the reading — the odds 1, 3, 5, 7, 9, 11 its pinned register', 9.63, dm301c.tealInk, 'middle'))
   return dm301Svg(760, 436, title, desc, parts)
 }
 
@@ -602,7 +604,7 @@ const dm301S1 = (): string => {
   parts.push(dm301Halo(380, 258, 'the tree’s census: 1 + 2 + 4 + 8 = 15 nodes — T(4) = 2⁴ − 1 — every level doubles', 11.5, dm301c.amber, 'middle', '700'))
   // footnotes
   parts.push(dm301Txt(380, 290, 'each call at level n spawns two at level n−1 — the doubling that 2.2’s wall prices; the move count and the call count share this register', 10.5, dm301c.ink, 'middle'))
-  parts.push(dm301Txt(380, 306, 'check the unpack against the tree: T(4)’s box holds one root, its two T(3) children hold the two subcalls, and the eight T(1) leaves are the base cases — the box count and the node count agree at 15', 10.5, dm301c.tealInk, 'middle'))
+  parts.push(dm301Txt(380, 306, 'check the unpack against the tree: T(4)’s box holds one root, its two T(3) children hold the two subcalls, and the eight T(1) leaves are the base cases — the box count and the node count agree at 15', 8.0, dm301c.tealInk, 'middle'))
   return dm301Svg(760, 324, 'A recursion traced to its base: T(4) = 15 unpacked on the left as T(4) = 2T(3) + 1 down to T(1) = 1, and drawn on the right as a call tree with 1 + 2 + 4 + 8 = 15 nodes', 'Two halves. On the left, four stacked boxes unpack the Hanoi recursion: T(4) = 2T(3) + 1, T(3) = 2T(2) + 1, T(2) = 2T(1) + 1 and the amber base T(1) = 1, with teal down arrows for the unpacking and orange up arrows returning the values 1, 3, 7 and 15. On the right, a binary call tree: a root T(4) with two children T(3), four grandchildren T(2) and eight leaves T(1), level badges reading 1, 2, 4 and 8. A halo verdict reads the tree census 1 + 2 + 4 + 8 = 15 nodes, T(4) = 2 to the 4 minus 1, every level doubles.', parts)
 }
 
@@ -674,7 +676,7 @@ const dm301S3 = (): string => {
   parts.push(dm301Halo(380, 222, 'F12 = 144 both ways — the clause summed (89 + 55) and the register totaled (F1 + ⋯ + F10 = 143, then + 1)', 11, dm301c.amber, 'middle', '700'))
   // footnotes
   parts.push(dm301Txt(380, 250, 'the sum pattern F1 + F2 + ⋯ + F10 = F12 − 1 is the identity 3.2 proves by induction — checked here by direct addition: 1+1+2+3+5+8+13+21+34+55 = 143', 10.5, dm301c.ink, 'middle'))
-  parts.push(dm301Txt(380, 266, 'two independent routes to one value is the house audit habit — the recursion’s answer cross-checked by a different machine, exactly as 2.1 audited the AP total by the pairing', 10.5, dm301c.tealInk, 'middle'))
+  parts.push(dm301Txt(380, 266, 'two independent routes to one value is the house audit habit — the recursion’s answer cross-checked by a different machine, exactly as 2.1 audited the AP total by the pairing', 8.99, dm301c.tealInk, 'middle'))
   return dm301Svg(760, 282, 'A register value verified two ways: F12 = 144 by the register ladder above (89 + 55) and by the column sum of the first ten values below, 143 plus 1', 'Two rows. The upper row shows twelve chips holding the Fibonacci values 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89 and 144, the last chip amber, with the clause spelled out as F12 = F11 + F10 = 89 + 55 = 144. The lower row shows ten chips holding 1, 1, 2, 3, 5, 8, 13, 21, 34 and 55 joined by plus signs, with running totals 1, 2, 4, 7, 12, 20, 33, 54, 88 and 143 beneath, and the note plus 1 = 144. A verdict reads F12 = 144 both ways, and footnotes name the identity lesson 3.2 proves and the audit habit of two independent routes.', parts)
 }
 
@@ -1639,7 +1641,7 @@ const dm302F1 = (title: string, desc: string): string => {
   parts.push(dm302Arrow(126, 128, 126, 144, dm302c.amber, 2))
   parts.push(dm302Txt(198, 104, 'the base case: the hand pushes P(1)', 10.5, dm302c.amber, 'start', '700'))
   parts.push(dm302Arrow(468, 178, 548, 178, dm302c.red, 2.4))
-  parts.push(dm302Halo(506, 166, 'the step: P(k) alone tips P(k+1)', 10.5, dm302c.red, 'middle', '700'))
+  parts.push(dm302Halo(506, 166, 'the step: P(k) alone tips P(k+1)', 8.0, dm302c.red, 'middle', '700'))
   parts.push(dm302Txt(380, 250, 'the hypothesis clause carries ONE case: P(k) → P(k+1)', 10.5, dm302c.tealInk, 'middle'))
   /* machine B — the strong principle */
   parts.push(dm302Txt(380, 288, 'MACHINE B — THE STRONG PRINCIPLE: EVERY FALLEN DOMINO TIPS THE NEXT', 11.5, dm302c.tealInk, 'middle', '700'))
@@ -1742,9 +1744,9 @@ const dm302F3 = (title: string, desc: string): string => {
   parts.push(dm302Txt(625, 98, 'every n ≥ 12 — payable', 10, dm302c.tealInk, 'middle', '700'))
   const wx = gx(11) + 20
   parts.push(`<rect x="${(wx - 3).toFixed(1)}" y="108" width="6" height="130" rx="2" fill="${dm302c.red}" fill-opacity="0.9"/>`)
-  parts.push(dm302Txt(wx, 226, 'the Frobenius wall: 11 = 4·5 − 4 − 5', 10.5, dm302c.red, 'middle', '700'))
-  parts.push(dm302Txt(wx, 242, 'the largest unpayable value', 10, dm302c.red, 'middle'))
-  parts.push(dm302Txt(380, 274, 'below the wall the register is honest: 6 of the 16 values shown are unpayable — three below both stamps (1, 2, 3), two middle failures (6, 7), and the wall itself (11)', 10.5, dm302c.ink, 'middle'))
+  parts.push(dm302Txt(wx, 226, 'the Frobenius wall: 11 = 4·5 − 4 − 5', 8.0, dm302c.red, 'middle', '700'))
+  parts.push(dm302Txt(wx, 242, 'the largest unpayable value', 8.0, dm302c.red, 'middle'))
+  parts.push(dm302Txt(380, 274, 'below the wall the register is honest: 6 of the 16 values shown are unpayable — three below both stamps (1, 2, 3), two middle failures (6, 7), and the wall itself (11)', 9.7, dm302c.ink, 'middle'))
   parts.push(dm302Txt(380, 294, 'Sylvester’s count: (4−1)(5−1)/2 = 6 unpayable values in all — and the Frobenius formula ab − a − b prices the top of them at 11', 10.5, dm302c.tealInk, 'middle'))
   return dm302Svg(760, 314, title, desc, parts)
 }
@@ -1875,7 +1877,7 @@ const dm302F6 = (title: string, desc: string): string => {
   parts.push(dm302Txt(560, 352, 'the decagon: 10 − 2 = 8 triangles', 12, dm302c.tealInk, 'middle', '700'))
   parts.push(dm302Txt(560, 372, 'interior: 8·180° = 1440°', 11, dm302c.ink, 'middle', '700'))
   parts.push(dm302Txt(380, 398, 'the regular pentagon’s angles run 108° each (5 × 108° = 540°); the regular decagon’s run 144° each (10 × 144° = 1440°) — the fan dissects the same totals', 10.5, dm302c.ink, 'middle'))
-  parts.push(dm302Txt(380, 418, 'the direct costume: the fan builds all n − 2 triangles in one chain from one vertex — no induction needed for existence; counting the ways is Combinatorics’s street', 10.5, dm302c.tealInk, 'middle'))
+  parts.push(dm302Txt(380, 418, 'the direct costume: the fan builds all n − 2 triangles in one chain from one vertex — no induction needed for existence; counting the ways is Combinatorics’s street', 9.59, dm302c.tealInk, 'middle'))
   return dm302Svg(760, 436, title, desc, parts)
 }
 
@@ -1918,7 +1920,7 @@ const dm302F7 = (title: string, desc: string): string => {
   parts.push(dm302Txt(560, 352, 'WELL-ORDERING — no infinite descending chain', 11, dm302c.green, 'middle', '700'))
   parts.push(dm302Txt(560, 370, 'of positive integers: the ladder cannot continue', 10.5, dm302c.tealInk, 'middle'))
   parts.push(dm302Txt(560, 388, '— so no representation ever started', 10.5, dm302c.tealInk, 'middle'))
-  parts.push(dm302Txt(380, 420, 'the echo, run on the honest 7/5 = 1.4: the machine returns 3/2, then 1/1 — denominators 5, 2, 1 — and then demands a rung below 1, which the floor forbids', 10.5, dm302c.ink, 'middle'))
+  parts.push(dm302Txt(380, 420, 'the echo, run on the honest 7/5 = 1.4: the machine returns 3/2, then 1/1 — denominators 5, 2, 1 — and then demands a rung below 1, which the floor forbids', 10.1, dm302c.ink, 'middle'))
   parts.push(dm302Txt(380, 440, 'had 7/5 equalled √2, every rung would have to equal √2 as well — and the ladder would never stop descending: contradiction', 10.5, dm302c.tealInk, 'middle'))
   return dm302Svg(760, 460, title, desc, parts)
 }
@@ -3294,7 +3296,7 @@ const dm303F6 = (title: string, desc: string): string => {
   parts.push(dm303Arrow(430, 300, 430, 118, dm303c.orange, 2.2))
   parts.push(dm303Txt(448, 300, 'merge: the bill', 10, dm303c.orange, 'start', '700'))
   parts.push(dm303Txt(30, 44, 'SPLIT — free', 10, dm303c.mid, 'start', '700'))
-  parts.push(dm303Txt(30, 332, 'T(1) = 0: a single item is sorted', 10.5, dm303c.orange, 'start', '700'))
+  parts.push(dm303Txt(30, 332, 'T(1) = 0: a single item is sorted', 8.0, dm303c.orange, 'start', '700'))
   // right panel: pattern + law + bill
   parts.push(dm303RRect(470, 44, 254, 118, 10, dm303c.panel, 0.85, dm303c.green, 2))
   parts.push(dm303Txt(597, 64, 'THE PATTERN', 11.5, dm303c.green, 'middle', '700'))

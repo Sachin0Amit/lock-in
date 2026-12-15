@@ -250,8 +250,8 @@ const dm601F2 = (title: string, desc: string): string => {
   parts.push(dm601Txt(569, 380, 'each of the 7 edges paid exactly 2 — one at each end', 9.5, dm601c.tealInk, 'middle', '700'))
   // census strip
   parts.push(dm601Rect(26, 424, 708, 46, 8, dm601c.panel2, 0.9, dm601c.amber, 1.8))
-  parts.push(dm601Txt(380, 444, 'the proof, edge by edge: every undirected edge contributes exactly 1 to each of its two endpoints — so each edge adds exactly 2 to the degree sum, and 7 edges add 14', 9.5, dm601c.ink, 'middle', '700'))
-  parts.push(dm601Txt(380, 462, 'the two countings agree because they count the same pile of edge-ends: vertex by vertex 3 + 3 + 3 + 2 + 3 = 14; edge by edge 7 × 2 = 14 — one pile, two groupings', 9.5, dm601c.tealInk, 'middle'))
+  parts.push(dm601Txt(380, 444, 'the proof, edge by edge: every undirected edge contributes exactly 1 to each of its two endpoints — so each edge adds exactly 2 to the degree sum, and 7 edges add 14', 8.77, dm601c.ink, 'middle', '700'))
+  parts.push(dm601Txt(380, 462, 'the two countings agree because they count the same pile of edge-ends: vertex by vertex 3 + 3 + 3 + 2 + 3 = 14; edge by edge 7 × 2 = 14 — one pile, two groupings', 9.11, dm601c.tealInk, 'middle'))
   parts.push(dm601Txt(380, 492, 'no graph can escape it: the degree sum is always TWICE the edge count — an even number, whatever the graph looks like', 10, dm601c.ink, 'middle'))
   return dm601Svg(760, 504, title, desc, parts)
 }
@@ -382,7 +382,7 @@ const dm601F4 = (title: string, desc: string): string => {
   // census strip
   parts.push(dm601Rect(26, 306, 708, 38, 8, dm601c.panel2, 0.9, dm601c.amber, 1.8))
   parts.push(dm601Txt(380, 326, 'the laws: the complete graph Kₙ carries C(n, 2) = n(n − 1) ÷ 2 edges — K₄ 6, K₅ 10, K₆ 15 · the wheel W₅ = hub + C₄: 4 rim edges + 4 spokes = 8', 9.5, dm601c.ink, 'middle', '700'))
-  parts.push(dm601Txt(380, 356, 'the cycle C₆ is the register: 6 edges, every vertex degree 2 — the wheel wears a cycle on its rim, the cube wears four of them, and Q₃ counts 8 × 3 ÷ 2 = 12 edges by the lemma run backwards', 10, dm601c.ink, 'middle'))
+  parts.push(dm601Txt(380, 356, 'the cycle C₆ is the register: 6 edges, every vertex degree 2 — the wheel wears a cycle on its rim, the cube wears four of them, and Q₃ counts 8 × 3 ÷ 2 = 12 edges by the lemma run backwards', 8.25, dm601c.ink, 'middle'))
   return dm601Svg(760, 368, title, desc, parts)
 }
 
@@ -486,8 +486,9 @@ const dm601F6 = (title: string, desc: string): string => {
   parts.push(dm601Txt(606, 330, 'two camps, all cross, none inside', 9, dm601c.mid, 'middle'))
   // census strip
   parts.push(dm601Rect(26, 380, 708, 40, 8, dm601c.panel2, 0.9, dm601c.amber, 1.8))
-  parts.push(dm601Txt(380, 400, 'the two-camp rule: a BIPARTITE graph splits its vertices into two parts with every edge running between the parts and none within — K(3, 3) is the complete case', 9.5, dm601c.ink, 'middle', '700'))
-  parts.push(dm601Txt(380, 426, 'the preview is honest: 6.3 builds the whole theory of matchings — which cross edges may be chosen so that every camp member is paired — and this lesson only names the shape and counts its 9 edges', 10, dm601c.ink, 'middle'))
+  parts.push(dm601Txt(380, 413.8, 'the two-camp rule: a BIPARTITE graph splits its vertices into two parts V₁ and V₂ with every edge', 8.1, dm601c.ink, 'middle', '700'),
+  dm601Txt(380, 425.8, 'running between the parts and none within — the register is the fest’s eligibility rolls', 8.1, dm601c.ink, 'middle', '700'))
+  parts.push(dm601Txt(380, 426.1, 'the preview is honest: 6.3 builds the whole theory of matchings — which cross edges may be chosen so that every camp member is paired — and this lesson only names the shape and counts its 9 edges', 7.0, dm601c.ink, 'middle'))
   return dm601Svg(760, 438, title, desc, parts)
 }
 
@@ -529,13 +530,13 @@ const dm601F7 = (title: string, desc: string): string => {
   parts.push(dm601Txt(u[0], u[1] + 5.5, 'u', 13, dm601c.ink, 'middle', '700'))
   parts.push(dm601Rect(v[0] - 15, v[1] - 15, 30, 30, 8, dm601c.white, 1, dm601c.tealInk, 2.2))
   parts.push(dm601Txt(v[0], v[1] + 5.5, 'v', 13, dm601c.ink, 'middle', '700'))
-  parts.push(dm601Halo(676, 128, 'parallel: two u–v edges', 9, dm601c.green, 'start', '700'))
+  parts.push(dm601Halo(676, 127.8, 'parallel: two u–v edges', 9, dm601c.green, 'start', '700'))
   parts.push(dm601Halo(548, 96, 'the loop at u', 9, dm601c.orange, 'end', '700'))
-  parts.push(dm601Txt(622, 258, 'deg(u) = 1 + 1 + 2 = 4, deg(v) = 2', 9.5, dm601c.ink, 'middle', '700'))
+  parts.push(dm601Txt(622, 258, 'deg(u) = 1 + 1 + 2 = 4, deg(v) = 2', 8.0, dm601c.ink, 'middle', '700'))
   parts.push(dm601Txt(622, 278, 'the loop pays 2 at u — sum 6 = 2 × 3 edges ✓', 9, dm601c.mid, 'middle'))
   // census strip
   parts.push(dm601Rect(26, 318, 708, 40, 8, dm601c.panel2, 0.9, dm601c.amber, 1.8))
-  parts.push(dm601Txt(380, 338, 'the honest registers: the null graph — 5 vertices, 0 edges, every degree 0; the trivial graph — 1 vertex, 0 edges; the multigraph — parallel edges counted separately, the loop paying 2 to its own vertex', 9.5, dm601c.ink, 'middle', '700'))
+  parts.push(dm601Txt(380, 338, 'the honest registers: the null graph — 5 vertices, 0 edges, every degree 0; the trivial graph — 1 vertex, 0 edges; the multigraph — parallel edges counted separately, the loop paying 2 to its own vertex', 8.0, dm601c.ink, 'middle', '700'))
   parts.push(dm601Txt(380, 368, 'Königsberg\u2019s seven bridges are a multigraph — two bridges land the same pair of banks, so the register needs parallel edges: 6.4 owns the story, and the simple graph stays this lesson\u2019s default', 10, dm601c.ink, 'middle'))
   return dm601Svg(760, 380, title, desc, parts)
 }
@@ -583,8 +584,8 @@ const dm601F8 = (title: string, desc: string): string => {
   row(340, 'molecule', 'the chemistry register', 'atoms', 'C, H, O, N …', 'chemical bonds', 'the valence edges', 'is it the same substance?', 'the isomer question', false)
   // census strip
   parts.push(dm601Rect(26, 414, 708, 40, 8, dm601c.panel2, 0.9, dm601c.amber, 1.8))
-  parts.push(dm601Txt(380, 434, 'one vocabulary, every world: the model chooses what a vertex IS and what an edge MEANS — and once the choice is made, the mathematics is already bought', 9.5, dm601c.ink, 'middle', '700'))
-  parts.push(dm601Txt(380, 462, 'the CS shelf is the standing customer — Data Structures stores the graph, Algorithms walks it, Operating Systems schedules on it — named, never re-taught', 10, dm601c.ink, 'middle'))
+  parts.push(dm601Txt(380, 434, 'one vocabulary, every world: the model chooses what a vertex IS and what an edge MEANS — and once the choice is made, the mathematics is already bought', 9.26, dm601c.ink, 'middle', '700'))
+  parts.push(dm601Txt(380, 462, 'the CS shelf is the standing customer — Data Structures stores the graph, Algorithms walks it, Operating Systems schedules on it — named, never re-taught', 9.4, dm601c.ink, 'middle'))
   return dm601Svg(760, 474, title, desc, parts)
 }
 
@@ -631,7 +632,7 @@ const dm601S1 = (): string => {
   parts.push(dm601Txt(590, 274, '1 at P and 1 at S, lifting both to degree 3', 9, dm601c.mid, 'middle'))
   // census strip
   parts.push(dm601Rect(26, 312, 708, 30, 8, dm601c.panel2, 0.9, dm601c.amber, 1.8))
-  parts.push(dm601Txt(380, 332, 'a register the lesson never drew before: the lemma does not care what the graph looks like — 7 edges force the degree sum 14, and the odd count 2 lands even, as the corollary demands', 9.5, dm601c.ink, 'middle', '700'))
+  parts.push(dm601Txt(380, 332, 'a register the lesson never drew before: the lemma does not care what the graph looks like — 7 edges force the degree sum 14, and the odd count 2 lands even, as the corollary demands', 8.0, dm601c.ink, 'middle', '700'))
   return dm601Svg(760, 352, 'The degree-sum check on the new six-vertex register: a 6-cycle plus one chord, degrees three, two, two, three, two, two, sum fourteen equals two times seven', 'Left panel: a hexagon labelled P, Q, R, S, T, U in cycle order with an orange chord from P to S through the middle. Degree labels: P degree 3, Q degree 2, R degree 2, S degree 3, T degree 2, U degree 2. Right panel: the ledger listing seven edges, the degrees, the sum fourteen equals two times seven, the odd vertices P and S as an even count of two, and the degree sequence two, two, two, two, three, three. A strip confirms the handshake lemma verified.', parts)
 }
 
@@ -677,7 +678,7 @@ const dm601S2 = (): string => {
   parts.push(dm601Txt(580, 274, 'C(6, 2) = 15 pairs is all there is to spend', 9, dm601c.mid, 'middle'))
   // census strip
   parts.push(dm601Rect(26, 312, 708, 30, 8, dm601c.panel2, 0.9, dm601c.amber, 1.8))
-  parts.push(dm601Txt(380, 332, 'the extremal law: no simple graph on 6 vertices can exceed 15 edges — K₆ spends every available pair, and the handshake lemma audits it: degree sum 30 = 2 × 15', 9.5, dm601c.ink, 'middle', '700'))
+  parts.push(dm601Txt(380, 332, 'the extremal law: no simple graph on 6 vertices can exceed 15 edges — K₆ spends every available pair, and the handshake lemma audits it: degree sum 30 = 2 × 15', 9.05, dm601c.ink, 'middle', '700'))
   return dm601Svg(760, 352, 'The K6 edge count walked: six vertices on a ring with all fifteen edges drawn, and the halving argument six times five over two', 'Left panel: six vertices labelled one to six on a ring, every pair joined by a green line — fifteen edges. Right panel: the count walked — each vertex pairs with the other five, first pass six times five equals thirty, each edge counted twice once per end, thirty over two equals fifteen which is C of six choose two; degrees all five and the sum thirty equals two times fifteen. A strip states the extremal law: no simple graph on six vertices exceeds fifteen edges.', parts)
 }
 
@@ -726,7 +727,7 @@ const dm601S3 = (): string => {
   parts.push(dm601Badge(590, 264, 'THE ODD-SHAKERS ARE ALWAYS EVEN IN NUMBER', dm601c.panel, dm601c.green, dm601c.green, 7.5))
   // census strip
   parts.push(dm601Rect(26, 312, 708, 30, 8, dm601c.panel2, 0.9, dm601c.amber, 1.8))
-  parts.push(dm601Txt(380, 332, 'the party question, answered: the number of people who shake hands an odd number of times is even — here four — because handshakes are edges and the odd-vertex corollary never takes a night off', 9.5, dm601c.ink, 'middle', '700'))
+  parts.push(dm601Txt(380, 332, 'the party question, answered: the number of people who shake hands an odd number of times is even — here four — because handshakes are edges and the odd-vertex corollary never takes a night off', 8.0, dm601c.ink, 'middle', '700'))
   return dm601Svg(760, 352, 'The party question walked: the friendship register as five people and seven handshakes, four people with odd handshake counts, an even number', 'Left panel: the five people A, B, C, D, E as vertices with the seven handshake edges drawn; badge labels read shook three, shook three, shook three, shook two, shook three — the four odd counters marked red, D in green. Right panel: the party ledger listing the people, the seven handshakes with fourteen participants, the handshake counts three, three, three, two, three, the four odd counters A, B, C, E as an even number, and the sum fourteen equals two times seven. A strip states the answer: the number of people shaking hands an odd number of times is always even.', parts)
 }
 
@@ -1986,7 +1987,7 @@ const dm602F8 = (title: string, desc: string): string => {
   // the mapping card
   parts.push(dm602Rect(230, 34, 300, 64, 10, dm602c.panel, 0.5, dm602c.sep, 1.6))
   parts.push(dm602Txt(380, 54, 'σ : 1 ↦ P · 2 ↦ Q · 3 ↦ R · 4 ↦ S', 11.5, dm602c.ink, 'middle', '700'))
-  parts.push(dm602Txt(380, 76, 'a bijection of the vertex set — the labels change, the structure rides', 9.5, dm602c.tealInk, 'middle'))
+  parts.push(dm602Txt(380, 76, 'a bijection of the vertex set — the labels change, the structure rides', 9.07, dm602c.tealInk, 'middle'))
   // left path P4
   const lx = [70, 160, 250, 340]
   const leftL = ['1', '2', '3', '4']
@@ -3091,7 +3092,7 @@ const dm603F1 = (title: string, desc: string): string => {
   parts.push(dm603Txt(606, 368, 'two-colouring test passes on all six edges', 8.5, dm603c.mid, 'middle'))
   // census strip
   parts.push(dm603Rect(26, 396, 708, 46, 8, dm603c.panel2, 0.9, dm603c.amber, 1.8))
-  parts.push(dm603Txt(380, 414, 'the two-camp rule: a BIPARTITE graph splits its vertices into two parts V₁ and V₂ with every edge running between the parts and none within — the register is the fest\u2019s eligibility rolls', 9.5, dm603c.ink, 'middle', '700'))
+  parts.push(dm603Txt(380, 414, 'the two-camp rule: a BIPARTITE graph splits its vertices into two parts V₁ and V₂ with every edge running between the parts and none within — the register is the fest\u2019s eligibility rolls', 8.1, dm603c.ink, 'middle', '700'))
   parts.push(dm603Txt(380, 432, 'h₁ can staff j₁ and j₂; h₂ can staff j₁ and j₃; h₃ can staff j₃ and j₄ — six of the twelve possible house-job pairs, each pair chosen by the rolls', 9.5, dm603c.tealInk, 'middle'))
   parts.push(dm603Txt(380, 462, 'the engine pinned this register before the prose: bipartite with parts {h₁, h₂, h₃} and {j₁, j₂, j₃, j₄} — the two-colouring houses teal, jobs amber', 10, dm603c.ink, 'middle'))
   return dm603Svg(760, 474, title, desc, parts)
@@ -3149,8 +3150,8 @@ const dm603F2 = (title: string, desc: string): string => {
   parts.push(dm603Badge(569, 372, 'C₅ IS NOT BIPARTITE — THE OBSTRUCTION', dm603c.panel2, dm603c.red, dm603c.red, 8.5))
   // census strip
   parts.push(dm603Rect(26, 396, 708, 46, 8, dm603c.panel2, 0.9, dm603c.amber, 1.8))
-  parts.push(dm603Txt(380, 414, 'the law, engine-pinned: a graph is bipartite IF AND ONLY IF it contains no odd cycle — C₆\u2019s only cycle has length 6 (even), so it two-colours; C₅ IS an odd cycle, so it cannot', 9.5, dm603c.ink, 'middle', '700'))
-  parts.push(dm603Txt(380, 432, 'walk any cycle and the colours must alternate step by step: after an odd number of steps you are back at the STARTING colour exactly when the closing edge needed the OTHER one', 9.5, dm603c.tealInk, 'middle'))
+  parts.push(dm603Txt(380, 414, 'the law, engine-pinned: a graph is bipartite IF AND ONLY IF it contains no odd cycle — C₆\u2019s only cycle has length 6 (even), so it two-colours; C₅ IS an odd cycle, so it cannot', 8.57, dm603c.ink, 'middle', '700'))
+  parts.push(dm603Txt(380, 432, 'walk any cycle and the colours must alternate step by step: after an odd number of steps you are back at the STARTING colour exactly when the closing edge needed the OTHER one', 8.11, dm603c.tealInk, 'middle'))
   parts.push(dm603Txt(380, 462, 'the exam move: to REFUTE bipartiteness, exhibit one odd cycle; to CERTIFY it, exhibit the two-colouring — C₆ and C₅ are the two canonical witnesses', 10, dm603c.ink, 'middle'))
   return dm603Svg(760, 474, title, desc, parts)
 }
@@ -3200,9 +3201,9 @@ const dm603F3 = (title: string, desc: string): string => {
   parts.push(dm603Txt(569, 348, 'degrees 3, 3 and 2, 2, 2 — sum 12 = 2 × 6', 9.5, dm603c.tealInk, 'middle', '700'))
   // census strip
   parts.push(dm603Rect(26, 388, 708, 44, 8, dm603c.panel2, 0.9, dm603c.amber, 1.8))
-  parts.push(dm603Txt(380, 406, 'the mn law: K(m, n) joins EVERY cross pair — m vertices times n partners each — and no pair is ever counted twice, so the census is exactly m × n with no halving', 9.5, dm603c.ink, 'middle', '700'))
-  parts.push(dm603Txt(380, 424, 'K₃,₃ carries 3 × 3 = 9 edges, every degree 3, degree sum 18 = 2 × 9; K₂,₃ carries 2 × 3 = 6 edges, the 2-camp of degree 3 and the 3-camp of degree 2, sum 12 = 2 × 6', 9.5, dm603c.tealInk, 'middle'))
-  parts.push(dm603Txt(380, 450, 'in K(m, n) the camp sizes SWAP into the degrees: every vertex of the m-camp has degree n, every vertex of the n-camp has degree m — the handshake lemma audits both counts', 10, dm603c.ink, 'middle'))
+  parts.push(dm603Txt(380, 406, 'the mn law: K(m, n) joins EVERY cross pair — m vertices times n partners each — and no pair is ever counted twice, so the census is exactly m × n with no halving', 9.05, dm603c.ink, 'middle', '700'))
+  parts.push(dm603Txt(380, 424, 'K₃,₃ carries 3 × 3 = 9 edges, every degree 3, degree sum 18 = 2 × 9; K₂,₃ carries 2 × 3 = 6 edges, the 2-camp of degree 3 and the 3-camp of degree 2, sum 12 = 2 × 6', 9.11, dm603c.tealInk, 'middle'))
+  parts.push(dm603Txt(380, 450, 'in K(m, n) the camp sizes SWAP into the degrees: every vertex of the m-camp has degree n, every vertex of the n-camp has degree m — the handshake lemma audits both counts', 8.82, dm603c.ink, 'middle'))
   return dm603Svg(760, 462, title, desc, parts)
 }
 
@@ -3261,8 +3262,8 @@ const dm603F4 = (title: string, desc: string): string => {
   parts.push(dm603Txt(569, 356, '12 cells store what 49 once did', 9.5, dm603c.tealInk, 'middle', '700'))
   // census strip
   parts.push(dm603Rect(26, 402, 708, 44, 8, dm603c.panel2, 0.9, dm603c.amber, 1.8))
-  parts.push(dm603Txt(380, 420, 'order the vertices V₁ first, V₂ second, and the adjacency matrix of 6.2 falls into the block shape: the two diagonal blocks all-zero (no edge inside a camp), the off-diagonal blocks B and Bᵀ', 9.5, dm603c.ink, 'middle', '700'))
-  parts.push(dm603Txt(380, 438, 'the zero diagonal blocks ARE the bipartite law made storable — hand a matrix in this form and you have PROVEN the graph bipartite, the parts being the index blocks', 9.5, dm603c.tealInk, 'middle'))
+  parts.push(dm603Txt(380, 420, 'order the vertices V₁ first, V₂ second, and the adjacency matrix of 6.2 falls into the block shape: the two diagonal blocks all-zero (no edge inside a camp), the off-diagonal blocks B and Bᵀ', 8.0, dm603c.ink, 'middle', '700'))
+  parts.push(dm603Txt(380, 438, 'the zero diagonal blocks ARE the bipartite law made storable — hand a matrix in this form and you have PROVEN the graph bipartite, the parts being the index blocks', 8.89, dm603c.tealInk, 'middle'))
   parts.push(dm603Txt(380, 464, 'the storage economy is real: Data Structures stores the register by B alone — 3 × 4 = 12 cells for the committee world, against 7 × 7 = 49 in full adjacency', 10, dm603c.ink, 'middle'))
   return dm603Svg(760, 476, title, desc, parts)
 }
@@ -3318,8 +3319,8 @@ const dm603F5 = (title: string, desc: string): string => {
   parts.push(dm603Txt(606, 348, 'one edge per house at most — 3 houses', 9, dm603c.mid, 'middle'))
   // census strip
   parts.push(dm603Rect(26, 396, 708, 46, 8, dm603c.panel2, 0.9, dm603c.amber, 1.8))
-  parts.push(dm603Txt(380, 414, 'a MATCHING is a set of edges no two of which share an endpoint — each house staffs at most one job, each job is staffed by at most one house: an assignment in the everyday sense', 9.5, dm603c.ink, 'middle', '700'))
-  parts.push(dm603Txt(380, 432, 'the pinned triple {h₁–j₂, h₂–j₁, h₃–j₃} has size 3 — it is maximum (the ceiling min(3, 4) = 3 attained) and complete on the houses, with j₄ the unavoidable leftover', 9.5, dm603c.tealInk, 'middle'))
+  parts.push(dm603Txt(380, 414, 'a MATCHING is a set of edges no two of which share an endpoint — each house staffs at most one job, each job is staffed by at most one house: an assignment in the everyday sense', 8.08, dm603c.ink, 'middle', '700'))
+  parts.push(dm603Txt(380, 432, 'the pinned triple {h₁–j₂, h₂–j₁, h₃–j₃} has size 3 — it is maximum (the ceiling min(3, 4) = 3 attained) and complete on the houses, with j₄ the unavoidable leftover', 9.3, dm603c.tealInk, 'middle'))
   parts.push(dm603Txt(380, 462, 'j₄\u2019s only eligible house is h₃, already busy at j₃ — so the fourth job goes unstaffed: the smaller camp served whole, the larger camp with leftovers', 10, dm603c.ink, 'middle'))
   return dm603Svg(760, 474, title, desc, parts)
 }
@@ -3354,7 +3355,7 @@ const dm603F6 = (title: string, desc: string): string => {
       parts.push(dm603Rect(x - 16, y - 14, 32, 28, 8, dm603c.white, 1, dm603c.green, 2.2))
       parts.push(dm603Txt(x, y + 5, dm603Lab(s), 12, dm603c.ink, 'middle', '700'))
     }
-    parts.push(dm603Txt(96, 316, 'h₂ stranded — j₁ and j₃ both taken', 9, dm603c.red, 'start', '700'))
+    parts.push(dm603Txt(96, 316, 'h₂ stranded — j₁ and j₃ both taken', 8.0, dm603c.red, 'start', '700'))
     parts.push(dm603Txt(96, 334, '× = blocked: an endpoint already matched', 8.5, dm603c.mid, 'start'))
     parts.push(dm603Badge(203, 366, 'NOTHING FITS — MAXIMAL, SIZE 2', dm603c.panel2, dm603c.orange, dm603c.ink, 8.5))
   }
@@ -3382,9 +3383,9 @@ const dm603F6 = (title: string, desc: string): string => {
   }
   // census strip
   parts.push(dm603Rect(26, 410, 708, 44, 8, dm603c.panel2, 0.9, dm603c.amber, 1.8))
-  parts.push(dm603Txt(380, 428, 'the distinction priced: MAXIMAL is local — no single edge can be added; MAXIMUM is global — no larger matching exists anywhere in the register; here the 2 is maximal while the maximum is 3', 9.5, dm603c.ink, 'middle', '700'))
-  parts.push(dm603Txt(380, 446, 'check maximality by exhaustion: h₁–j₂ blocked (h₁ busy), h₂–j₁ blocked (j₁ busy), h₂–j₃ blocked (j₃ busy), h₃–j₄ blocked (h₃ busy) — every edge of the register touches the size-2 choice', 9.5, dm603c.tealInk, 'middle'))
-  parts.push(dm603Txt(380, 472, 'the ceiling: a matching uses at most one edge per vertex of each camp, so the size can never exceed min(|V₁|, |V₂|) — here min(3, 4) = 3, attained by the pinned triple', 10, dm603c.ink, 'middle'))
+  parts.push(dm603Txt(380, 428, 'the distinction priced: MAXIMAL is local — no single edge can be added; MAXIMUM is global — no larger matching exists anywhere in the register; here the 2 is maximal while the maximum is 3', 8.0, dm603c.ink, 'middle', '700'))
+  parts.push(dm603Txt(380, 446, 'check maximality by exhaustion: h₁–j₂ blocked (h₁ busy), h₂–j₁ blocked (j₁ busy), h₂–j₃ blocked (j₃ busy), h₃–j₄ blocked (h₃ busy) — every edge of the register touches the size-2 choice', 8.05, dm603c.tealInk, 'middle'))
+  parts.push(dm603Txt(380, 472, 'the ceiling: a matching uses at most one edge per vertex of each camp, so the size can never exceed min(|V₁|, |V₂|) — here min(3, 4) = 3, attained by the pinned triple', 9.53, dm603c.ink, 'middle'))
   return dm603Svg(760, 484, title, desc, parts)
 }
 
@@ -3453,7 +3454,7 @@ const dm603F7 = (title: string, desc: string): string => {
   parts.push(dm603Txt(645, 412, 'no stranded cluster', 9, dm603c.mid, 'middle'))
   // census strip
   parts.push(dm603Rect(26, 422, 708, 44, 8, dm603c.panel2, 0.9, dm603c.amber, 1.8))
-  parts.push(dm603Txt(380, 440, 'how to run the check: list the non-empty subsets of the house camp in size order; compute N(S) as a UNION (duplicates die — j₁ appears in two neighbourhoods but counts once); compare sizes', 9.5, dm603c.ink, 'middle', '700'))
+  parts.push(dm603Txt(380, 440, 'how to run the check: list the non-empty subsets of the house camp in size order; compute N(S) as a UNION (duplicates die — j₁ appears in two neighbourhoods but counts once); compare sizes', 8.0, dm603c.ink, 'middle', '700'))
   parts.push(dm603Txt(380, 458, 'the seven rows here: singles 2 ≥ 1 three times; pairs 3, 4, 3 against 2; the full set 4 ≥ 3 — every row green, so the complete matching exists', 9.5, dm603c.tealInk, 'middle'))
   parts.push(dm603Txt(380, 484, 'one failing row anywhere kills the verdict — the violation register of the next figure dies on its {a, b} row, and with it every hope of matching all three houses', 10, dm603c.ink, 'middle'))
   return dm603Svg(760, 494, title, desc, parts)
@@ -3510,7 +3511,8 @@ const dm603F8 = (title: string, desc: string): string => {
   // census strip
   parts.push(dm603Rect(26, 410, 708, 44, 8, dm603c.panel2, 0.9, dm603c.amber, 1.8))
   parts.push(dm603Txt(380, 428, 'the singleton check is NOT enough: every house here has a job — a: {x}, b: {x}, c: {x, y} — yet the PAIR {a, b} sees only {x}, and pairs must be counted too', 9.5, dm603c.ink, 'middle', '700'))
-  parts.push(dm603Txt(380, 446, 'Hall\u2019s condition is a census of ALL subsets — one failing subset anywhere is the whole verdict, by the necessity direction: no complete matching can exist on this register', 9.5, dm603c.tealInk, 'middle'))
+  parts.push(dm603Txt(380, 445.5, 'Hall’s condition is a census of ALL subsets — one failing subset anywhere is the whole', 9.5, dm603c.tealInk, 'middle'),
+  dm603Txt(380, 458.1, 'verdict, by the necessity direction: no complete matching can exist on this register', 9.5, dm603c.tealInk, 'middle'))
   parts.push(dm603Txt(380, 472, 'the maximum matching is 2 — a–x with c–y, b stranded (or b–x with c–y, a stranded) — the L5 ladder makes you prove that 2 really is the ceiling', 10, dm603c.ink, 'middle'))
   return dm603Svg(760, 484, title, desc, parts)
 }
@@ -3580,14 +3582,16 @@ const dm603F9 = (title: string, desc: string): string => {
     parts.push(dm603Badge(569, 250, 'SIZE 3 = 2 + 1 — GREW BY EXACTLY ONE', dm603c.panel, dm603c.green, dm603c.green, 8))
     parts.push(dm603Txt(569, 284, 'all three houses matched — the MAXIMUM', 9.5, dm603c.tealInk, 'middle', '700'))
     parts.push(dm603Txt(569, 310, 'no augmenting path remains:', 9.5, dm603c.ink, 'middle', '700'))
-    parts.push(dm603Txt(569, 330, 'every house is matched, so no free', 9.5, dm603c.ink, 'middle', '700'))
+    parts.push(dm603Txt(569, 330, 'every house is matched, so no free', 8.0, dm603c.ink, 'middle', '700'))
     parts.push(dm603Txt(569, 348, 'start exists — Berge\u2019s licence to stop', 9.5, dm603c.ink, 'middle', '700'))
     parts.push(dm603Txt(569, 384, 'this is the pinned maximum of Figure F5', 9, dm603c.mid, 'middle'))
   }
   // census strip
   parts.push(dm603Rect(26, 430, 708, 44, 8, dm603c.panel2, 0.9, dm603c.amber, 1.8))
-  parts.push(dm603Txt(380, 448, 'the flip law: an augmenting path alternates unmatched, matched, unmatched, … and begins and ends at FREE vertices — so it carries one MORE unmatched edge than matched, and the flip nets exactly one new pair', 9.5, dm603c.ink, 'middle', '700'))
-  parts.push(dm603Txt(380, 466, 'the growth is EXACTLY 1, whatever the path\u2019s length — one new pair enters at the two free ends, and everything between is relocation: each internal vertex swaps one matched edge for another', 9.5, dm603c.tealInk, 'middle'))
+  parts.push(dm603Txt(380, 448.1, 'the flip law: an augmenting path alternates unmatched, matched, unmatched, … and begins and ends at FREE', 8.0, dm603c.ink, 'middle', '700'),
+  dm603Txt(380, 458.6, 'vertices — so it carries one MORE unmatched edge than matched, and the flip nets exactly one new pair', 8.0, dm603c.ink, 'middle', '700'))
+  parts.push(dm603Txt(380, 469.2, 'the growth is EXACTLY 1, whatever the path’s length — one new pair enters at the two free ends,', 9.5, dm603c.tealInk, 'middle'),
+  dm603Txt(380, 479.7, 'and everything between is relocation: each internal vertex swaps one matched edge for another', 9.5, dm603c.tealInk, 'middle'))
   parts.push(dm603Txt(380, 492, 'greedy stranded h₂; one flip rescued it — the lesson every matching algorithm teaches, and the engine of Hopcroft–Karp on the CS shelf', 10, dm603c.ink, 'middle'))
   return dm603Svg(760, 502, title, desc, parts)
 }
@@ -3650,7 +3654,7 @@ const dm603S1 = (): string => {
   parts.push(dm603Badge(590, 316, 'HALL HOLDS — THE COMPLETE MATCHING EXISTS', dm603c.panel, dm603c.green, dm603c.green, 7.5))
   // census strip
   parts.push(dm603Rect(26, 346, 708, 30, 8, dm603c.panel2, 0.9, dm603c.amber, 1.8))
-  parts.push(dm603Txt(380, 366, 'a register the lesson never drew before: every subset of houses sees at least as many jobs — the unions grow with the sets — so Hall\u2019s theorem hands over a complete matching, and p–u, q–v, r–w is one', 9.5, dm603c.ink, 'middle', '700'))
+  parts.push(dm603Txt(380, 366.1, 'a register the lesson never drew before: every subset of houses sees at least as many jobs — the unions grow with the sets — so Hall’s theorem hands over a complete matching, and p–u, q–v, r–w is one', 7.0, dm603c.ink, 'middle', '700'))
   return dm603Svg(760, 380, 'The Hall check on a new register: houses p, q, r against jobs u, v, w, x, all seven subset rows passing', 'Left panel: a bipartite drawing with houses p, q, r in a left column and jobs u, v, w, x in a right column, green edges p to u, q to v, q to w, r to w, r to x. Right panel: the seven-row check table — p sees u, one against one; q sees v and w, one against two; r sees w and x, one against two; p and q see u, v, w, two against three; p and r see u, w, x, two against three; q and r see v, w, x, two against three; all three see all four jobs, three against four — every row green, Hall holds, and the matching p to u, q to v, r to w is listed.', parts)
 }
 
@@ -3700,7 +3704,7 @@ const dm603S2 = (): string => {
   parts.push(dm603Badge(569, 306, 'NOT BIPARTITE — ODD CYCLE INSIDE', dm603c.panel2, dm603c.red, dm603c.red, 8))
   // census strip
   parts.push(dm603Rect(26, 346, 708, 30, 8, dm603c.panel2, 0.9, dm603c.amber, 1.8))
-  parts.push(dm603Txt(380, 366, 'the law at work: the chorded hexagon holds only even cycles (the 6-ring, and two 4-rings) so it two-colours; the diagonal creates the triangle A–B–C — length 3 — and one odd cycle is the whole refusal', 9.5, dm603c.ink, 'middle', '700'))
+  parts.push(dm603Txt(380, 366, 'the law at work: the chorded hexagon holds only even cycles (the 6-ring, and two 4-rings) so it two-colours; the diagonal creates the triangle A–B–C — length 3 — and one odd cycle is the whole refusal', 8.0, dm603c.ink, 'middle', '700'))
   return dm603Svg(760, 380, 'The bipartite test on two new registers: a 6-cycle with a chord that two-colours, and a square with a diagonal that contains a triangle', 'Left panel: a hexagon labelled one to six with green cycle edges and an orange chord from one to four; chips alternate teal and amber — one, three, five teal, two, four, six amber — and the badge reads bipartite with parts one, three, five and two, four, six. Right panel: a square A, B, C, D with green top-and-left edges and red edges A to B, B to C, and the red diagonal A to C forming the triangle A, B, C; the badge reads not bipartite — odd cycle inside. A strip states the law: only even cycles in the hexagon with chord, but the diagonal creates a triangle.', parts)
 }
 
@@ -3733,7 +3737,7 @@ const dm603S3 = (): string => {
       parts.push(dm603Rect(x - 15, y - 13, 30, 26, 8, s === 'j2' ? dm603c.panel2 : dm603c.white, 1, s === 'j2' ? dm603c.red : dm603c.green, 2))
       parts.push(dm603Txt(x, y + 4.5, dm603Lab(s), 11.5, dm603c.ink, 'middle', '700'))
     }
-    parts.push(dm603Txt(197, 316, 'h₂ FREE · j₂ FREE — the path h₂–j₁–h₁–j₂ exists', 8.5, dm603c.mid, 'middle'))
+    parts.push(dm603Txt(197, 316, 'h₂ FREE · j₂ FREE — the path h₂–j₁–h₁–j₂ exists', 8.0, dm603c.mid, 'middle'))
   }
   // the flip arrow
   parts.push(dm603Arrow(378, 184, 406, 184, dm603c.orange, 3))
@@ -3756,12 +3760,12 @@ const dm603S3 = (): string => {
       parts.push(dm603Rect(x - 15, y - 13, 30, 26, 8, dm603c.white, 1, s === 'j4' ? dm603c.red : dm603c.orange, 2))
       parts.push(dm603Txt(x, y + 4.5, dm603Lab(s), 11.5, dm603c.ink, 'middle', '700'))
     }
-    parts.push(dm603Txt(577, 316, 'h₂–j₁, h₁–j₂, h₃–j₃ — the pinned maximum', 8.5, dm603c.mid, 'middle'))
+    parts.push(dm603Txt(577, 316, 'h₂–j₁, h₁–j₂, h₃–j₃ — the pinned maximum', 8.0, dm603c.mid, 'middle'))
   }
   parts.push(dm603Badge(577, 344, 'SIZE 3 = 2 + 1 — GREW BY EXACTLY ONE', dm603c.panel, dm603c.green, dm603c.green, 7.5))
   // census strip
   parts.push(dm603Rect(26, 346, 708, 30, 8, dm603c.panel2, 0.9, dm603c.amber, 1.8))
-  parts.push(dm603Txt(380, 366, 'the flip law witnessed: the path carried one more unmatched edge than matched, so the flip grew the matching by exactly 1 — from the stranded greedy 2 to the pinned maximum 3, with j₄ still free', 9.5, dm603c.ink, 'middle', '700'))
+  parts.push(dm603Txt(380, 366, 'the flip law witnessed: the path carried one more unmatched edge than matched, so the flip grew the matching by exactly 1 — from the stranded greedy 2 to the pinned maximum 3, with j₄ still free', 8.0, dm603c.ink, 'middle', '700'))
   return dm603Svg(760, 380, 'A maximum matching grown by an augmenting path: the greedy stranded register, the alternating path, the flip, and the pinned maximum', 'Left panel: the committee register with the greedy matching h one to j one and h three to j three in bold green, h two and j two marked free, and dashed orange arrows tracing the augmenting path h two to j one to h one to j two. A flip arrow leads to the right panel: the same register with the matching h two to j one, h one to j two, h three to j three in bold orange — the pinned maximum. A strip states the flip law: the path carried one more unmatched edge than matched, so the size grew from two to three by exactly one.', parts)
 }
 
@@ -4856,8 +4860,8 @@ const dm604F2 = (title: string, desc: string): string => {
   parts.push(dm604Badge(606, 408, 'NO EULER CIRCUIT, NO EULER PATH', dm604c.panel2, dm604c.red, dm604c.red, 8))
   // census strip
   parts.push(dm604Rect(26, 434, 708, 56, 8, dm604c.panel2, 0.9, dm604c.amber, 1.8))
-  parts.push(dm604Txt(380, 452, 'the modelling move: only the lands and the bridge-pairs matter — not the street lengths, not the walks between bridges — so lands become vertices and bridges become edges', 9.5, dm604c.ink, 'middle', '700'))
-  parts.push(dm604Txt(380, 470, 'two bridges join the same pair of lands, so the honest register is a MULTIGRAPH with parallel edges — the lift 6.1 registered when the vocabulary was first pinned', 9.5, dm604c.tealInk, 'middle'))
+  parts.push(dm604Txt(380, 452, 'the modelling move: only the lands and the bridge-pairs matter — not the street lengths, not the walks between bridges — so lands become vertices and bridges become edges', 8.38, dm604c.ink, 'middle', '700'))
+  parts.push(dm604Txt(380, 470, 'two bridges join the same pair of lands, so the honest register is a MULTIGRAPH with parallel edges — the lift 6.1 registered when the vocabulary was first pinned', 9.11, dm604c.tealInk, 'middle'))
   parts.push(dm604Txt(380, 488, 'the census: north bank 3, island 5, south bank 3, the Lomse 3 — sum 14 = 2 × 7 — and ALL FOUR lands are odd: the count the next section refuses', 10, dm604c.ink, 'middle'))
   return dm604Svg(760, 498, title, desc, parts)
 }
@@ -4906,9 +4910,9 @@ const dm604F3 = (title: string, desc: string): string => {
   parts.push(dm604Badge(568, 318, 'COUNT THE ODD DEGREES — THAT IS THE WHOLE CHECK', dm604c.panel, dm604c.green, dm604c.green, 8))
   // census strip
   parts.push(dm604Rect(26, 372, 708, 56, 8, dm604c.panel2, 0.9, dm604c.amber, 1.8))
-  parts.push(dm604Txt(380, 390, 'run the argument once: write the walk as a sequence of bridge-crossings; each time the walk passes THROUGH a land it burns one bridge-end arriving and one leaving — two ends per visit', 9.5, dm604c.ink, 'middle', '700'))
-  parts.push(dm604Txt(380, 408, 'so every land that is not the start or the end must contribute an even number of ends; only the walk’s two door-ends may burn an unpaired one — the only two odd degrees allowed', 9.5, dm604c.tealInk, 'middle'))
-  parts.push(dm604Txt(380, 426, 'four odd lands — 3, 5, 3, 3 — is two too many: Königsberg admits no cross-every-bridge-once walk at all, the 1736 verdict the whole subject grew from', 10, dm604c.ink, 'middle'))
+  parts.push(dm604Txt(380, 390, 'run the argument once: write the walk as a sequence of bridge-crossings; each time the walk passes THROUGH a land it burns one bridge-end arriving and one leaving — two ends per visit', 8.0, dm604c.ink, 'middle', '700'))
+  parts.push(dm604Txt(380, 408, 'so every land that is not the start or the end must contribute an even number of ends; only the walk’s two door-ends may burn an unpaired one — the only two odd degrees allowed', 8.19, dm604c.tealInk, 'middle'))
+  parts.push(dm604Txt(380, 426, 'four odd lands — 3, 5, 3, 3 — is two too many: Königsberg admits no cross-every-bridge-once walk at all, the 1736 verdict the whole subject grew from', 9.8, dm604c.ink, 'middle'))
   return dm604Svg(760, 444, title, desc, parts)
 }
 
@@ -4968,9 +4972,9 @@ const dm604F4 = (title: string, desc: string): string => {
   parts.push(dm604Txt(606, 380, 'finding one is linear time — the CS shelf', 9, dm604c.tealInk, 'middle'))
   // census strip
   parts.push(dm604Rect(26, 434, 708, 56, 8, dm604c.panel2, 0.9, dm604c.amber, 1.8))
-  parts.push(dm604Txt(380, 452, 'K5 joins every pair of its five vertices — C(5, 2) = 10 edges — and each vertex touches the other four: 4-regular, the degrees read 4, 4, 4, 4, 4, every one even, connected', 9.5, dm604c.ink, 'middle', '700'))
-  parts.push(dm604Txt(380, 470, 'connected plus all even is the circuit side of Euler’s law: the ten steps A-B-C-D-E-A-C-E-B-D-A cross all ten edges exactly once and close — five around the rim, five across the chords', 9.5, dm604c.tealInk, 'middle'))
-  parts.push(dm604Txt(380, 488, 'the audit: degree sum 5 × 4 = 20 = 2 × 10, the handshake lemma of 6.1 pricing the register, and the even-degree law sealing the verdict the census promised', 10, dm604c.ink, 'middle'))
+  parts.push(dm604Txt(380, 452, 'K5 joins every pair of its five vertices — C(5, 2) = 10 edges — and each vertex touches the other four: 4-regular, the degrees read 4, 4, 4, 4, 4, every one even, connected', 8.8, dm604c.ink, 'middle', '700'))
+  parts.push(dm604Txt(380, 470, 'connected plus all even is the circuit side of Euler’s law: the ten steps A-B-C-D-E-A-C-E-B-D-A cross all ten edges exactly once and close — five around the rim, five across the chords', 8.07, dm604c.tealInk, 'middle'))
+  parts.push(dm604Txt(380, 488, 'the audit: degree sum 5 × 4 = 20 = 2 × 10, the handshake lemma of 6.1 pricing the register, and the even-degree law sealing the verdict the census promised', 9.5, dm604c.ink, 'middle'))
   return dm604Svg(760, 498, title, desc, parts)
 }
 
@@ -5077,9 +5081,10 @@ const dm604F6 = (title: string, desc: string): string => {
   parts.push(dm604Badge(606, 408, 'NO HAMILTON CIRCUIT', dm604c.panel2, dm604c.red, dm604c.red, 9))
   // census strip
   parts.push(dm604Rect(26, 434, 708, 56, 8, dm604c.panel2, 0.9, dm604c.amber, 1.8))
-  parts.push(dm604Txt(380, 452, 'the engine ran every candidate ordering — all 24 that start at A — and none closes: the negative verdict is a proof, not a guess; no Hamilton circuit on the envelope', 9.5, dm604c.ink, 'middle', '700'))
-  parts.push(dm604Txt(380, 470, 'the two arguments, priced: (1) E has degree 2, so its circuit-neighbours must be A and C; (2) the remaining chain from A to C through B and D must be A-B-D-C or A-D-B-C — and both demand D-B, which the register refuses', 9.5, dm604c.tealInk, 'middle'))
-  parts.push(dm604Txt(380, 488, 'the honest positive: the square A-B-C-D-A alone IS a 4-circuit on four of the five vertices, and Hamilton paths exist (D-A-E-C-B) — what fails is only the circuit through all five', 10, dm604c.ink, 'middle'))
+  parts.push(dm604Txt(380, 452, 'the engine ran every candidate ordering — all 24 that start at A — and none closes: the negative verdict is a proof, not a guess; no Hamilton circuit on the envelope', 9.03, dm604c.ink, 'middle', '700'))
+  parts.push(dm604Txt(380, 470.1, 'the two arguments, priced: (1) E has degree 2, so its circuit-neighbours must be A and C; (2) the remaining chain', 8.0, dm604c.tealInk, 'middle'),
+  dm604Txt(380, 480.6, 'from A to C through B and D must be A-B-D-C or A-D-B-C — and both demand D-B, which the register refuses', 8.0, dm604c.tealInk, 'middle'))
+  parts.push(dm604Txt(380, 488, 'the honest positive: the square A-B-C-D-A alone IS a 4-circuit on four of the five vertices, and Hamilton paths exist (D-A-E-C-B) — what fails is only the circuit through all five', 8.53, dm604c.ink, 'middle'))
   return dm604Svg(760, 498, title, desc, parts)
 }
 
@@ -5135,9 +5140,9 @@ const dm604F7 = (title: string, desc: string): string => {
   parts.push(dm604Txt(606, 384, '(the previous figure’s argument) — silence, then proof', 9, dm604c.tealInk, 'middle'))
   // census strip
   parts.push(dm604Rect(26, 434, 708, 56, 8, dm604c.panel2, 0.9, dm604c.amber, 1.8))
-  parts.push(dm604Txt(380, 452, 'Dirac’s theorem (1952): a simple graph on n ≥ 3 vertices in which EVERY vertex has degree at least n/2 has a Hamilton circuit — a sufficient bound, checked in one pass over the degree list', 9.5, dm604c.ink, 'middle', '700'))
-  parts.push(dm604Txt(380, 470, 'the envelope (n = 5, degrees A 3, B 2, C 3, D 2, E 2) fails Dirac at B and D — degree 2, below the 2.5 line — with E below as well: the hypothesis is not met, and the theorem says nothing', 9.5, dm604c.tealInk, 'middle'))
-  parts.push(dm604Txt(380, 488, 'the honest census: no Hamilton circuit exists on the envelope anyway — Dirac silent, the argument decisive; on C6 Dirac is silent the other way, and the ring is itself a circuit', 10, dm604c.ink, 'middle'))
+  parts.push(dm604Txt(380, 452, 'Dirac’s theorem (1952): a simple graph on n ≥ 3 vertices in which EVERY vertex has degree at least n/2 has a Hamilton circuit — a sufficient bound, checked in one pass over the degree list', 8.0, dm604c.ink, 'middle', '700'))
+  parts.push(dm604Txt(380, 470, 'the envelope (n = 5, degrees A 3, B 2, C 3, D 2, E 2) fails Dirac at B and D — degree 2, below the 2.5 line — with E below as well: the hypothesis is not met, and the theorem says nothing', 8.03, dm604c.tealInk, 'middle'))
+  parts.push(dm604Txt(380, 488, 'the honest census: no Hamilton circuit exists on the envelope anyway — Dirac silent, the argument decisive; on C6 Dirac is silent the other way, and the ring is itself a circuit', 8.51, dm604c.ink, 'middle'))
   return dm604Svg(760, 498, title, desc, parts)
 }
 
@@ -5267,7 +5272,8 @@ const dm604S1 = (): string => {
   parts.push(dm604Txt(590, 284, 'the parallel footbridges count twice', 9, dm604c.mid, 'middle'))
   // strip
   parts.push(dm604Rect(26, 326, 708, 34, 8, dm604c.panel2, 0.9, dm604c.amber, 1.8))
-  parts.push(dm604Txt(380, 348, 'the census decides before any walking: count the odd degrees first — W and Y are the only odd grounds, so an Euler path must start at one and end at the other, and W-X-Z-W-X-Y-Z-Y delivers all seven crossings', 9.5, dm604c.ink, 'middle', '700'))
+  parts.push(dm604Txt(380, 348.1, 'the census decides before any walking: count the odd degrees first — W and Y are the only odd grounds, so', 8.0, dm604c.ink, 'middle', '700'),
+  dm604Txt(380, 358.6, 'an Euler path must start at one and end at the other, and W-X-Z-W-X-Y-Z-Y delivers all seven crossings', 8.0, dm604c.ink, 'middle', '700'))
   return dm604Svg(760, 372, 'The estate census: a four-vertex multigraph with seven footbridges, degrees three, four, three, four, an Euler path from W to Y traced in seven steps', 'Left panel: four grounds W, X, Y, Z as chips — W and Y red with degree three, X and Z green with degree four. Seven bridges: two parallel curves W to X, the right side X to Y, two parallel curves Y to Z, the left side Z to W, and the diagonal X to Z. Numbered chips one to seven trace the path W to X to Z to W to X to Y to Z to Y. Right panel: the census — degrees three, four, three, four, sum fourteen equals two times seven, exactly two odd grounds W and Y, verdict an Euler path from W to Y and no circuit.', parts)
 }
 
@@ -5317,7 +5323,7 @@ const dm604S2 = (): string => {
   parts.push(dm604Txt(590, 288, 'the classic two-odd shape, priced', 9, dm604c.mid, 'middle'))
   // strip
   parts.push(dm604Rect(26, 326, 708, 34, 8, dm604c.panel2, 0.9, dm604c.amber, 1.8))
-  parts.push(dm604Txt(380, 348, 'count first, walk second: the two odd vertices P and R are the forced door-ends — every Euler path starts at one and ends at the other, and the census takes three seconds where trial walks take hours', 9.5, dm604c.ink, 'middle', '700'))
+  parts.push(dm604Txt(380, 348, 'count first, walk second: the two odd vertices P and R are the forced door-ends — every Euler path starts at one and ends at the other, and the census takes three seconds where trial walks take hours', 8.0, dm604c.ink, 'middle', '700'))
   return dm604Svg(760, 372, 'The pentagon register with one chord: degrees three, two, three, two, two, an Euler path from P to R traced in six steps', 'Left panel: a pentagon P, Q, R, S, T with an orange chord from P to R. Numbered chips one to six trace the path P to T to S to R to Q to P to R. P and R are red chips with degree three; Q, S and T are green chips with degree two. Right panel: the census — six edges, degrees three, two, three, two, two, sum twelve equals two times six, exactly two odd P and R, verdict an Euler path P to R and no circuit, traced P-T-S-R-Q-P-R.', parts)
 }
 
@@ -5384,7 +5390,7 @@ const dm604S3 = (): string => {
   // strip
   parts.push(dm604Rect(26, 372, 708, 46, 8, dm604c.panel2, 0.9, dm604c.amber, 1.8))
   parts.push(dm604Txt(380, 392, 'the check, walked twice: K(3, 3) has n = 6 and every degree 3 clears the bound — Dirac applies, and x1-y1-x2-y2-x3-y3-x1 is the certified circuit', 9.5, dm604c.ink, 'middle', '700'))
-  parts.push(dm604Txt(380, 410, 'C6 has every degree 2 below the bound of 3 — Dirac is silent — yet the ring v1-v2-v3-v4-v5-v6-v1 IS a Hamilton circuit: the bound is sufficient, never necessary, and its failure decides nothing', 9.5, dm604c.tealInk, 'middle'))
+  parts.push(dm604Txt(380, 410, 'C6 has every degree 2 below the bound of 3 — Dirac is silent — yet the ring v1-v2-v3-v4-v5-v6-v1 IS a Hamilton circuit: the bound is sufficient, never necessary, and its failure decides nothing', 8.0, dm604c.tealInk, 'middle'))
   return dm604Svg(760, 430, 'The Dirac check walked twice: K(3,3) passes the bound with a Hamilton circuit traced, C6 fails the bound yet is its own Hamilton circuit', 'Left panel: the complete bipartite graph K(3,3) with parts x one, x two, x three and y one, y two, y three, all nine cross edges drawn, and numbered chips one to six tracing the circuit x one, y one, x two, y two, x three, y three, back to x one; every degree is three, which clears the bound six over two. Right panel: the hexagon v one to v six with its six ring edges numbered one to six; every degree is two, below the bound of three, yet the ring is itself a Hamilton circuit. A strip states sufficiency, not necessity.', parts)
 }
 
@@ -6437,7 +6443,7 @@ const dm605F3 = (title: string, desc: string): string => {
   parts.push(dm605Halo(242, 308, 'f3', 10.5, dm605c.tealInk, 'middle', '700'))
   parts.push(dm605Halo(138, 225, 'f4', 10.5, dm605c.tealInk, 'middle', '700'))
   parts.push(dm605Halo(245, 225, 'f5', 10.5, dm605c.tealInk, 'middle', '700'))
-  parts.push(dm605Txt(46, 96, 'f6 — the outer region', 9, dm605c.mid, 'start', '700'))
+  parts.push(dm605Txt(46, 96, 'f6 — the outer region', 8.0, dm605c.mid, 'start', '700'))
   // vertices: outer 1..4, inner 5..8
   parts.push(dm605V(100, 110, '1', dm605c.teal, dm605c.white, 13))
   parts.push(dm605V(380, 110, '2', dm605c.teal, dm605c.white, 13))
@@ -6647,7 +6653,7 @@ const dm605F6 = (title: string, desc: string): string => {
     parts.push(dm605V(top[i][0], top[i][1], tlab[i], dm605c.teal, dm605c.white, 12))
     parts.push(dm605V(bot[i][0], bot[i][1], blab[i], dm605c.amber, dm605c.panel, 12))
   }
-  parts.push(dm605Txt(565, 318, 'V = 6, E = 3 × 3 = 9 — bipartite, no triangles', 9, dm605c.ink, 'middle', '700'))
+  parts.push(dm605Txt(565, 318, 'V = 6, E = 3 × 3 = 9 — bipartite, no triangles', 8.0, dm605c.ink, 'middle', '700'))
   parts.push(dm605Txt(565, 338, 'ceiling 2V − 4 = 2 × 6 − 4 = 8;  9 > 8 — violated', 9.5, dm605c.red, 'middle', '700'))
   parts.push(dm605Badge(565, 364, 'NOT PLANAR', dm605c.panel2, dm605c.red, dm605c.red, 9.5))
   // census strip
@@ -6930,9 +6936,9 @@ const dm605F10 = (title: string, desc: string): string => {
   parts.push(dm605Txt(478, 234, 'greedy bound Δ + 1 = 4 holds', 9.5, dm605c.green, 'start', '700'))
   parts.push(dm605Txt(478, 262, 'the triangle A–B–C forces χ ≥ 3', 9, dm605c.mid, 'start', '600'))
   parts.push(dm605Txt(478, 282, 'so χ = 3 — greedy was optimal here', 9, dm605c.mid, 'start', '600'))
-  parts.push(dm605Txt(478, 310, 'the order matters: a different order can', 8.5, dm605c.mid, 'start', '600'))
-  parts.push(dm605Txt(478, 326, 'waste colors on other registers — χ never', 8.5, dm605c.mid, 'start', '600'))
-  parts.push(dm605Txt(478, 342, 'depends on the order, greedy’s count can', 8.5, dm605c.mid, 'start', '600'))
+  parts.push(dm605Txt(478, 310, 'the order matters: a different order can', 8.0, dm605c.mid, 'start', '600'))
+  parts.push(dm605Txt(478, 326, 'waste colors on other registers — χ never', 8.0, dm605c.mid, 'start', '600'))
+  parts.push(dm605Txt(478, 342, 'depends on the order, greedy’s count can', 8.0, dm605c.mid, 'start', '600'))
   parts.push(dm605Txt(478, 358, '— the register of the Δ + 1 law', 8.5, dm605c.mid, 'start', '600'))
   parts.push(dm605Badge(628, 322, 'χ = 3 ≤ Δ + 1 = 4', dm605c.panel, dm605c.green, dm605c.green, 8.5))
   // census strip
@@ -8124,7 +8130,7 @@ const dm606F1 = (title: string, desc: string): string => {
   parts.push(dm606Txt(tx, ty + 6, 'T', 15, dm606c.ink, 'middle', '700'))
   parts.push(dm606Txt(tx, ty + 36, 'THE TARGET', 9, dm606c.orange, 'middle', '700'))
   parts.push(dm606Badge(548, 78, 'THE QUESTION: S TO T, CHEAPEST', dm606c.white, dm606c.amber, dm606c.ink, 8.5))
-  parts.push(dm606Txt(380, 386, 'the direct roads out of S cost 7, 14 and 2 — and the cheapest way into T turns out to use none of them directly', 9, dm606c.mid, 'middle'))
+  parts.push(dm606Txt(380, 386, 'the direct roads out of S cost 7, 14 and 2 — and the cheapest way into T turns out to use none of them directly', 8.0, dm606c.mid, 'middle'))
   // census strip
   parts.push(dm606Rect(26, 404, 708, 44, 8, dm606c.panel2, 0.9, dm606c.amber, 1.8))
   parts.push(dm606Txt(380, 422, 'THE NINE ROADS: S–A 7 · S–B 14 · S–C 2 · A–B 3 · C–B 100 · C–D 20 · B–T 5 · D–T 4 · A–T 100', 9.5, dm606c.ink, 'middle', '700'))
@@ -8187,8 +8193,8 @@ const dm606F2 = (title: string, desc: string): string => {
   parts.push(dm606Txt(622, 288, 'in log costume: NEGATIVE weights', 8.5, dm606c.red, 'middle', '700'))
   // census strip
   parts.push(dm606Rect(26, 324, 708, 44, 8, dm606c.panel2, 0.9, dm606c.amber, 1.8))
-  parts.push(dm606Txt(380, 342, 'one mathematics, three worlds: the weight is kilometres, or milliseconds, or an exchange rate — and the cheapest-route question is the same question in all three', 9.5, dm606c.ink, 'middle', '700'))
-  parts.push(dm606Txt(380, 360, 'the honesty of the third world: a profitable cycle of exchanges is a NEGATIVE cycle in disguise — Dijkstra dies there, and Operations Research owns the repair', 9.5, dm606c.tealInk, 'middle'))
+  parts.push(dm606Txt(380, 342, 'one mathematics, three worlds: the weight is kilometres, or milliseconds, or an exchange rate — and the cheapest-route question is the same question in all three', 9.09, dm606c.ink, 'middle', '700'))
+  parts.push(dm606Txt(380, 360, 'the honesty of the third world: a profitable cycle of exchanges is a NEGATIVE cycle in disguise — Dijkstra dies there, and Operations Research owns the repair', 9.26, dm606c.tealInk, 'middle'))
   return dm606Svg(760, 380, title, desc, parts)
 }
 
@@ -8247,7 +8253,7 @@ const dm606F3 = (title: string, desc: string): string => {
   parts.push(dm606Badge(606, 360, 'GREEDY, WITH A PROOF', dm606c.panel, dm606c.green, dm606c.green, 9))
   // census strip
   parts.push(dm606Rect(26, 392, 708, 44, 8, dm606c.panel2, 0.9, dm606c.amber, 1.8))
-  parts.push(dm606Txt(380, 410, 'the principle in one sentence: settle the closest unsettled vertex, relax its edges, never revisit — every settle is certified by the induction of this section\u2019s theorem', 9.5, dm606c.ink, 'middle', '700'))
+  parts.push(dm606Txt(380, 410, 'the principle in one sentence: settle the closest unsettled vertex, relax its edges, never revisit — every settle is certified by the induction of this section\u2019s theorem', 9.12, dm606c.ink, 'middle', '700'))
   parts.push(dm606Txt(380, 428, 'and the certificate is priced honestly: it needs every weight ≥ 0 — the no-negative-weights law that the counterexample of Figure F4 breaks on purpose', 9.5, dm606c.tealInk, 'middle'))
   return dm606Svg(760, 448, title, desc, parts)
 }
@@ -8295,8 +8301,8 @@ const dm606F4 = (title: string, desc: string): string => {
   parts.push(dm606Txt(606, 306, 'wrong — not merely improvable', 9, dm606c.mid, 'middle'))
   // census strip
   parts.push(dm606Rect(26, 378, 708, 52, 8, dm606c.panel2, 0.9, dm606c.amber, 1.8))
-  parts.push(dm606Txt(380, 398, 'THE LAW, WITNESSED: Dijkstra requires every weight ≥ 0. The settled verdict is a promise that no later route can beat it — and a negative edge breaks exactly that promise.', 9.5, dm606c.ink, 'middle', '700'))
-  parts.push(dm606Txt(380, 416, 'Worse: an undirected −9 edge is a negative 2-cycle — A–B–A costs −18, and longer walks dive toward −∞: the cheapest-walk question itself dies before the algorithm does.', 9.5, dm606c.tealInk, 'middle'))
+  parts.push(dm606Txt(380, 398, 'THE LAW, WITNESSED: Dijkstra requires every weight ≥ 0. The settled verdict is a promise that no later route can beat it — and a negative edge breaks exactly that promise.', 8.57, dm606c.ink, 'middle', '700'))
+  parts.push(dm606Txt(380, 416, 'Worse: an undirected −9 edge is a negative 2-cycle — A–B–A costs −18, and longer walks dive toward −∞: the cheapest-walk question itself dies before the algorithm does.', 8.62, dm606c.tealInk, 'middle'))
   return dm606Svg(760, 438, title, desc, parts)
 }
 
@@ -8439,11 +8445,11 @@ const dm606F7 = (title: string, desc: string): string => {
   chip('D', false)
   parts.push(dm606Badge(240, 82, 'S–A–B–T: 7 + 3 + 5 = 15', dm606c.white, dm606c.amber, dm606c.ink, 9))
   parts.push(dm606Badge(560, 320, 'TO D: 7 + 3 + 5 + 4 = 19', dm606c.panel, dm606c.orange, dm606c.ink, 8.5))
-  parts.push(dm606Txt(380, 366, 'the five prev-pointers S→A, A→B, B→T, T→D and S→C form a SPANNING TREE — five edges, six vertices, no cycle', 9, dm606c.mid, 'middle'))
+  parts.push(dm606Txt(380, 366, 'the five prev-pointers S→A, A→B, B→T, T→D and S→C form a SPANNING TREE — five edges, six vertices, no cycle', 8.0, dm606c.mid, 'middle'))
   // census strip
   parts.push(dm606Rect(26, 384, 708, 44, 8, dm606c.panel2, 0.9, dm606c.amber, 1.8))
   parts.push(dm606Txt(380, 402, 'walk prev backwards from T: prev(T) = B, prev(B) = A, prev(A) = S — reverse the list and the route reads S → A → B → T, cost 7 + 3 + 5 = 15', 9.5, dm606c.ink, 'middle', '700'))
-  parts.push(dm606Txt(380, 420, 'the same walk from D runs D → T → B → A → S, reversing to S–A–B–T–D at 19 — every vertex\u2019s prev-chain is its cheapest route, and the whole pointer structure is a tree', 9.5, dm606c.tealInk, 'middle'))
+  parts.push(dm606Txt(380, 420, 'the same walk from D runs D → T → B → A → S, reversing to S–A–B–T–D at 19 — every vertex\u2019s prev-chain is its cheapest route, and the whole pointer structure is a tree', 8.71, dm606c.tealInk, 'middle'))
   return dm606Svg(760, 436, title, desc, parts)
 }
 
@@ -8560,8 +8566,8 @@ const dm606F9 = (title: string, desc: string): string => {
   parts.push(dm606Txt(575, 356, 'DFS = the dive register of the tour questions', 9.5, dm606c.green, 'middle', '700'))
   // census strip
   parts.push(dm606Rect(26, 386, 708, 56, 8, dm606c.panel2, 0.9, dm606c.amber, 1.8))
-  parts.push(dm606Txt(380, 406, 'both traversals build a SPANNING TREE — five edges, six vertices, no cycle — and chapter 7 owns the theory of that shape; both run in O(V + E), no log factor', 9.5, dm606c.ink, 'middle', '700'))
-  parts.push(dm606Txt(380, 424, 'the degeneracy, named: set every weight to 1 and Dijkstra\u2019s priority queue becomes BFS\u2019s plain queue — the levels are the settling order, and the algorithm is BFS in costume', 9.5, dm606c.tealInk, 'middle'))
+  parts.push(dm606Txt(380, 406, 'both traversals build a SPANNING TREE — five edges, six vertices, no cycle — and chapter 7 owns the theory of that shape; both run in O(V + E), no log factor', 9.32, dm606c.ink, 'middle', '700'))
+  parts.push(dm606Txt(380, 424, 'the degeneracy, named: set every weight to 1 and Dijkstra\u2019s priority queue becomes BFS\u2019s plain queue — the levels are the settling order, and the algorithm is BFS in costume', 8.45, dm606c.tealInk, 'middle'))
   return dm606Svg(760, 452, title, desc, parts)
 }
 
@@ -8598,7 +8604,7 @@ const dm606S1 = (): string => {
     parts.push(dm606Rect(x - 16, y - 15, 32, 30, 9, src ? dm606c.panel2 : dm606c.white, 1, src ? dm606c.orange : dm606c.tealInk, src ? 2.4 : 2.2))
     parts.push(dm606Txt(x, y + 5.5, name, 13.5, dm606c.ink, 'middle', '700'))
   }
-  parts.push(dm606Txt(241, 322, 'P is the source; the 15-priced road R–Z is this register\u2019s decoy', 9, dm606c.mid, 'middle'))
+  parts.push(dm606Txt(241, 322, 'P is the source; the 15-priced road R–Z is this register\u2019s decoy', 8.0, dm606c.mid, 'middle'))
   // right panel — the trace
   parts.push(dm606Rect(478, 32, 256, 300, 10, dm606c.white, 0.9, dm606c.sep, 1.6))
   parts.push(dm606Txt(606, 52, 'THE TRACE, ROW BY ROW', 10, dm606c.tealInk, 'middle', '700'))
@@ -8618,7 +8624,7 @@ const dm606S1 = (): string => {
   parts.push(dm606Txt(606, 298, 'prev-chain of Z: P → R → Q → Z', 9, dm606c.tealInk, 'middle', '700'))
   // census strip
   parts.push(dm606Rect(26, 344, 708, 38, 8, dm606c.panel2, 0.9, dm606c.amber, 1.8))
-  parts.push(dm606Txt(380, 362, 'the caught-drop lesson repeats on fresh ground: Z\u2019s first label 16 (from R\u2019s relax) waits two settles, then Q\u2019s settle offers 3 + 6 = 9 and drops it — a label is not a verdict', 9.5, dm606c.ink, 'middle', '700'))
+  parts.push(dm606Txt(380, 362, 'the caught-drop lesson repeats on fresh ground: Z\u2019s first label 16 (from R\u2019s relax) waits two settles, then Q\u2019s settle offers 3 + 6 = 9 and drops it — a label is not a verdict', 8.81, dm606c.ink, 'middle', '700'))
   return dm606Svg(760, 394, 'A Dijkstra trace on a new four-vertex register P, Q, R, Z with the settling order P at 0, R at 1, Q at 3, Z at 9 and the late drop from 16 to 9', 'Left panel: four vertices P, Q, R, Z with priced roads P-R 1, P-Q 4, R-Q 2, R-Z 15 and Q-Z 6; P is the source. Right panel: the trace — labels P 0, Q infinity, R infinity, Z infinity; settle P at 0 landing Q 4 and R 1; settle R at 1 dropping Q to 3 and landing Z 16; settle Q at 3 dropping Z to 9; settle Z at 9. The settling order P 0, R 1, Q 3, Z 9, with d of Z equal to 9 on the walk P-R-Q-Z at 1 plus 2 plus 6, and the prev-chain P to R to Q to Z. A strip: the caught-drop lesson repeats — Z\u2019s label 16 waited two settles before dropping to 9.', parts)
 }
 
@@ -8654,7 +8660,7 @@ const dm606S2 = (): string => {
     parts.push(dm606Rect(x - 16, y - 15, 32, 30, 9, src ? dm606c.panel2 : dm606c.white, 1, src ? dm606c.orange : dm606c.tealInk, src ? 2.4 : 2.2))
     parts.push(dm606Txt(x, y + 5.5, name, 13.5, dm606c.ink, 'middle', '700'))
   }
-  parts.push(dm606Txt(241, 322, 'W is the source; the 10-priced road X–Z is the decoy that loses', 9, dm606c.mid, 'middle'))
+  parts.push(dm606Txt(241, 322, 'W is the source; the 10-priced road X–Z is the decoy that loses', 8.0, dm606c.mid, 'middle'))
   // right panel — the labels evolving
   parts.push(dm606Rect(478, 32, 256, 300, 10, dm606c.white, 0.9, dm606c.sep, 1.6))
   parts.push(dm606Txt(606, 52, 'THE LABELS, SETTLE BY SETTLE', 10, dm606c.tealInk, 'middle', '700'))
@@ -8674,7 +8680,8 @@ const dm606S2 = (): string => {
   parts.push(dm606Txt(606, 298, 'read the order off the least unsettled labels', 9, dm606c.tealInk, 'middle', '700'))
   // census strip
   parts.push(dm606Rect(26, 344, 708, 38, 8, dm606c.panel2, 0.9, dm606c.amber, 1.8))
-  parts.push(dm606Txt(380, 362, 'the order is READ, never memorised: scan each row for the least unsettled label — 0, 2, 3, 6 — and the settling order W(0), X(2), Y(3), Z(6) falls out, with Y dropping 5 → 3 and Z dropping 12 → 6 on the way', 9.5, dm606c.ink, 'middle', '700'))
+  parts.push(dm606Txt(380, 362.1, 'the order is READ, never memorised: scan each row for the least unsettled label — 0, 2, 3, 6 — and the settling', 8.0, dm606c.ink, 'middle', '700'),
+  dm606Txt(380, 372.6, 'order W(0), X(2), Y(3), Z(6) falls out, with Y dropping 5 → 3 and Z dropping 12 → 6 on the way', 8.0, dm606c.ink, 'middle', '700'))
   return dm606Svg(760, 394, 'The settling order read on a second register W, X, Y, Z with roads priced 2, 5, 1, 10 and 3, giving the order W at 0, X at 2, Y at 3, Z at 6', 'Left panel: four vertices W, X, Y, Z with priced roads W-X 2, W-Y 5, X-Y 1, X-Z 10 and Y-Z 3; W is the source. Right panel: the labels evolving — settle W at 0 landing X 2 and Y 5; settle X at 2 dropping Y to 3 and landing Z 12; settle Y at 3 dropping Z to 6; settle Z at 6. The settling order W 0, X 2, Y 3, Z 6 with d of Z equal to 6 on the walk W-X-Y-Z at 2 plus 1 plus 3. A strip: the order is read off the least unsettled labels — 0, 2, 3, 6 — never memorised.', parts)
 }
 
@@ -8731,7 +8738,8 @@ const dm606S3 = (): string => {
   parts.push(dm606Txt(606, 274, 'reversing to S–A–B–T–D at 19', 9, dm606c.mid, 'middle'))
   // census strip
   parts.push(dm606Rect(26, 344, 708, 38, 8, dm606c.panel2, 0.9, dm606c.amber, 1.8))
-  parts.push(dm606Txt(380, 362, 'the prev-chain is the algorithm\u2019s memory: each prev(v) is the last edge of v\u2019s best route; the walk must reach the source (the pointers form a tree, so no cycles), and reversing the walked list recovers the route', 9.5, dm606c.ink, 'middle', '700'))
+  parts.push(dm606Txt(380, 361.5, 'the prev-chain is the algorithm’s memory: each prev(v) is the last edge of v’s best route; the walk must reach', 9.5, dm606c.ink, 'middle', '700'),
+  dm606Txt(380, 374.1, 'the source (the pointers form a tree, so no cycles), and reversing the walked list recovers the route', 9.5, dm606c.ink, 'middle', '700'))
   return dm606Svg(760, 394, 'The prev-chain walked backwards on the pinned network: T to B to A to S, reversed to the route S to A to B to T at 15', 'Left panel: the pinned road network with prev-pointer arrows S to A, A to B, B to T in amber, T to D in orange and S to C in teal — a tree rooted at S; the losing roads faint. Right panel: the walk — ask prev of T: B; ask prev of B: A; ask prev of A: S, the source, stop; reverse to S to A to B to T and price the roads 7 plus 3 plus 5 equals 15; from D the walk reverses to S-A-B-T-D at 19. A strip: the prev-chain is the algorithm\u2019s memory, and the walk must reach the source because the pointers form a tree.', parts)
 }
 

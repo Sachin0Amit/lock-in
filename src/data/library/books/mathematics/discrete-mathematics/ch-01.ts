@@ -1694,7 +1694,7 @@ const dm102F2 = (title: string, desc: string): string => {
   parts.push(dm102Txt(380, 230, 'ringed in red: the p → q column is false ONLY at (T, F) — the lone leak of the implication', 11, dm102c.red, 'middle', '700'))
   parts.push(dm102Txt(380, 256, 'read the table by COLUMN: a connective is its fingerprint — where its T verdicts fall among the four rows', 10.5, dm102c.ink, 'middle'))
   parts.push(dm102Txt(380, 272, '∧ is T at exactly 1 row (T, T); ∨ is F at exactly 1 row (F, F); ⊕ and ↔ are T at exactly 2 rows each', 10.5, dm102c.ink, 'middle'))
-  parts.push(dm102Txt(380, 288, '⊕ takes the mixed rows (T, F) and (F, T); ↔ takes only the matching rows (T, T) and (F, F) — and the census has four rows because p and q carry two values each', 10.5, dm102c.tealInk, 'middle'))
+  parts.push(dm102Txt(380, 288, '⊕ takes the mixed rows (T, F) and (F, T); ↔ takes only the matching rows (T, T) and (F, F) — and the census has four rows because p and q carry two values each', 9.78, dm102c.tealInk, 'middle'))
   return dm102Svg(760, 300, title, desc, parts)
 }
 
@@ -1735,7 +1735,7 @@ const dm102F8 = (title: string, desc: string): string => {
     parts.push(dm102Txt((x1 + x2) / 2, 157, '×2', 11.5, dm102c.amber, 'middle', '700'))
   }
   parts.push(dm102Txt(380, 384, 'the census: 2ⁿ rows for n variables — 1 → 2, 2 → 4, 3 → 8, 4 → 16 — the same doubling 1.1 counted on its way to 2¹⁰ = 1024', 10.5, dm102c.ink, 'middle'))
-  parts.push(dm102Txt(380, 400, 'why doubling: every row of the n-row table returns twice in the (n + 1)-row table — once with the new variable T, once with it F — nothing lost, nothing repeated', 10.5, dm102c.tealInk, 'middle'))
+  parts.push(dm102Txt(380, 400, 'why doubling: every row of the n-row table returns twice in the (n + 1)-row table — once with the new variable T, once with it F — nothing lost, nothing repeated', 9.83, dm102c.tealInk, 'middle'))
   return dm102Svg(760, 414, title, desc, parts)
 }
 
@@ -1885,7 +1885,7 @@ const dm102F6 = (title: string, desc: string): string => {
     parts.push(dm102Txt(xi(x), 148, x > 2 ? 'T' : 'F', 10, x > 2 ? dm102c.green : dm102c.red, 'middle', '700'))
   })
   parts.push(dm102Circ(xi(1), 123, 15, dm102c.red, 2.6))
-  parts.push(dm102Txt(xi(1) + 22, 122, 'x = 1 fails — the witness', 10.5, dm102c.red, 'start', '700'))
+  parts.push(dm102Txt(xi(1) + 22, 122, 'x = 1 fails — the witness', 8.0, dm102c.red, 'start', '700'))
   parts.push(dm102Chip(650, 112, 82, 26, vB ? 'TRUE' : 'FALSE', vB ? dm102c.panel : dm102c.panel3, vB ? dm102c.green : dm102c.red, vB ? dm102c.ink : dm102c.red, 12))
   // the domain line and its six computed dots
   parts.push(dm102Line(70, 204, 656, 204, dm102c.green, 2.8))
@@ -1940,8 +1940,8 @@ const dm102F7 = (title: string, desc: string): string => {
     if (hot) parts.push(dm102Rect(cx - mw / 2 - 5, top + hd - 5, mw + 10, 4 * chh + 10, dm102c.teal, 0, dm102c.teal, 3))
     parts.push(dm102Txt(cx, top + hd + 4 * chh + 17, tags[k], hot ? 11 : 10, hot ? dm102c.amber : dm102c.mid, 'middle', '700'))
   }
-  parts.push(dm102Txt(380, 474, 'index k, written in binary and read from the top row down, IS the output column: k = 8 reads 1000 — T, F, F, F, the ∧ column; k = 14 reads 1110, the ∨ column', 10.5, dm102c.ink, 'middle'))
-  parts.push(dm102Txt(380, 490, 'the five the lesson names — ∧ at 8, ∨ at 14, ⊕ at 6, → at 13, ↔ at 9 — are ringed in teal and tagged in amber; ⊥, ⊤, p, q, ¬p, ¬q, ↑, ↓ and the two one-way conjunctions fill the census', 10.5, dm102c.ink, 'middle'))
+  parts.push(dm102Txt(380, 474, 'index k, written in binary and read from the top row down, IS the output column: k = 8 reads 1000 — T, F, F, F, the ∧ column; k = 14 reads 1110, the ∨ column', 10.09, dm102c.ink, 'middle'))
+  parts.push(dm102Txt(380, 490, 'the five the lesson names — ∧ at 8, ∨ at 14, ⊕ at 6, → at 13, ↔ at 9 — are ringed in teal and tagged in amber; ⊥, ⊤, p, q, ¬p, ¬q, ↑, ↓ and the two one-way conjunctions fill the census', 8.72, dm102c.ink, 'middle'))
   parts.push(dm102Txt(380, 506, 'one variable halves the work: 2 rows, 2 · 2 = 4 unary connectives — ¬, the identity, always-T and always-F', 10.5, dm102c.tealInk, 'middle'))
   return dm102Svg(760, 518, title, desc, parts)
 }
@@ -2034,7 +2034,7 @@ const dm102S3 = (): string => {
   parts.push(dm102Txt(88, 164, '∀x (x > 2):', 11.5, dm102c.tealInk, 'start', '700'))
   parts.push(dm102Rect(196, 152, 424, 14, dm102c.teal, 0.85, dm102c.teal, 1.6))
   parts.push(dm102Circ(xi(1), 159, 15, dm102c.red, 2.6))
-  parts.push(dm102Txt(xi(1) + 22, 158, 'x = 1 fails — the witness', 10.5, dm102c.red, 'start', '700'))
+  parts.push(dm102Txt(xi(1) + 22, 158, 'x = 1 fails — the witness', 8.0, dm102c.red, 'start', '700'))
   parts.push(dm102Chip(650, 148, 82, 26, vAll ? 'TRUE' : 'FALSE', vAll ? dm102c.panel : dm102c.panel3, vAll ? dm102c.green : dm102c.red, vAll ? dm102c.ink : dm102c.red, 12))
   // row 2: its negation
   parts.push(dm102Txt(88, 216, '¬∀x (x > 2):', 11.5, dm102c.tealInk, 'start', '700'))
@@ -3293,7 +3293,7 @@ const dm103F3 = (title: string, desc: string): string => {
   parts.push(dm103Txt(608, 272, '= 9 — outside both', 11.5, dm103c.red, 'start', '700'))
   // footnotes
   parts.push(dm103Txt(380, 428, 'three of the four regions read 9 — both 9, CS only 9, neither 9: the census\u2019s own double-9 joke, and the both-region 13 = 22 − 9 its straight face', 10.5, dm103c.ink, 'middle'))
-  parts.push(dm103Txt(380, 446, 'the law at work: |M ∪ C| = |M| + |C| − |M ∩ C| = 22 + 18 − 9 = 31 study at least one; 40 − 31 = 9 study neither — every number engine-pinned before the prose', 10.5, dm103c.tealInk, 'middle'))
+  parts.push(dm103Txt(380, 446, 'the law at work: |M ∪ C| = |M| + |C| − |M ∩ C| = 22 + 18 − 9 = 31 study at least one; 40 − 31 = 9 study neither — every number engine-pinned before the prose', 10.15, dm103c.tealInk, 'middle'))
   return dm103Svg(760, 456, title, desc, parts)
 }
 
@@ -3329,7 +3329,7 @@ const dm103S1 = (): string => {
   parts.push(dm103Rect(60, 180, 13 * U, 32, dm103c.sep, 0.9, dm103c.green, 1.6))
   parts.push(dm103Rect(60 + 13 * U, 180, 9 * U, 32, dm103c.amber, 0.75, dm103c.green, 1.6))
   parts.push(dm103Rect(60 + 22 * U, 180, 9 * U, 32, dm103c.sep, 0.9, dm103c.teal, 1.6))
-  parts.push(dm103Txt(52, 200, '|M ∪ C| = 31', 11.5, dm103c.ink, 'end', '700'))
+  parts.push(dm103Txt(52, 199.9, '|M ∪ C| = 31', 11.5, dm103c.ink, 'end', '700'))
   parts.push(dm103Txt(60 + 6.5 * U, 200, '13', 12, dm103c.ink, 'middle', '700'))
   parts.push(dm103Txt(60 + 17.5 * U, 200, '9', 12, dm103c.ink, 'middle', '700'))
   parts.push(dm103Txt(60 + 26.5 * U, 200, '9', 12, dm103c.ink, 'middle', '700'))
@@ -3429,7 +3429,7 @@ const dm103F4 = (title: string, desc: string): string => {
     parts.push(dm103Txt(px + 87, py + 196, 'f(a)f(b)f(c)', 9.5, dm103c.tealInk, 'middle', '600'))
   }
   parts.push(dm103Txt(380, 504, 'each machine IS its bit string: three independent choices among two targets, so the census is 2·2·2 = 2³ = 8 — every three-bit string exactly one machine', 10.5, dm103c.ink, 'middle'))
-  parts.push(dm103Txt(380, 522, 'the 1.6 bridge: the same strings name the subsets of {a, b, c} — 101 names {a, c} and the machine with f(a) = 1, f(b) = 0, f(c) = 1 — the characteristic-function pairing, |P(S)| = 2ⁿ named forward', 10.5, dm103c.tealInk, 'middle'))
+  parts.push(dm103Txt(380, 522, 'the 1.6 bridge: the same strings name the subsets of {a, b, c} — 101 names {a, c} and the machine with f(a) = 1, f(b) = 0, f(c) = 1 — the characteristic-function pairing, |P(S)| = 2ⁿ named forward', 8.25, dm103c.tealInk, 'middle'))
   return dm103Svg(760, 536, title, desc, parts)
 }
 
@@ -3457,7 +3457,7 @@ const dm103F5 = (title: string, desc: string): string => {
   parts.push(dm103Txt(160, 84, 'the tenth rung, four above the ninth', 10, dm103c.tealInk, 'middle', '600'))
   parts.push(dm103Rect(330, 30, 400, 40, dm103c.panel2, 0.9, dm103c.amber, 1.6))
   parts.push(dm103Txt(530, 55, 'S₁₀ = 10·(3 + 39)/2 = 210', 13, dm103c.ink, 'middle', '700'))
-  parts.push(dm103Txt(530, 84, 'five pairs, every pair 42 — the Gauss pairing banked by 1.1 at 5050', 10, dm103c.tealInk, 'middle', '600'))
+  parts.push(dm103Txt(530, 84, 'five pairs, every pair 42 — the Gauss pairing banked by 1.1 at 5050', 8.0, dm103c.tealInk, 'middle', '600'))
   // the pairing arcs below: pair k with 9 − k, all summing 42
   for (let p = 0; p < 5; p++) {
     const y = 348 + p * 13
@@ -3488,7 +3488,7 @@ const dm103F6 = (title: string, desc: string): string => {
   parts.push(dm103Txt(230, 55, '1 + 2 + 4 + ⋯ + 2¹⁰ = 2047 = 2¹¹ − 1', 13, dm103c.ink, 'middle', '700'))
   parts.push(dm103Rect(470, 96, 274, 44, dm103c.panel, 0.85, dm103c.orange, 1.6))
   parts.push(dm103Txt(607, 114, 'the last bar alone: 1024', 11.5, dm103c.orange, 'middle', '700'))
-  parts.push(dm103Txt(607, 132, '— bigger than the 1023 every bar before it adds to', 10, dm103c.ink, 'middle', '600'))
+  parts.push(dm103Txt(607, 132, '— bigger than the 1023 every bar before it adds to', 8.0, dm103c.ink, 'middle', '600'))
   parts.push(dm103Txt(380, 372, 'the closed form: (2¹¹ − 1)/(2 − 1) = 2047 — the same law at r = 3 runs the small register 1 + 3 + 9 = 13 = (3³ − 1)/2', 10.5, dm103c.ink, 'middle'))
   parts.push(dm103Txt(380, 390, 'honest scale: the first bars are near-invisible because doubling buries its own past — the dm101 ladder drawn to its last rung', 10.5, dm103c.tealInk, 'middle'))
   return dm103Svg(760, 404, title, desc, parts)
@@ -3531,7 +3531,7 @@ const dm103F7 = (title: string, desc: string): string => {
   parts.push(dm103Txt(650, 190, '= 4/5', 17, dm103c.amber, 'middle', '700'))
   parts.push(dm103Txt(650, 222, '= 0.8000000', 15, dm103c.orange, 'middle', '700'))
   parts.push(dm103Txt(650, 248, 'engine-pinned to 7 dp', 9.5, dm103c.tealInk, 'middle', '600'))
-  parts.push(dm103Txt(200, 366, 'checked at the engine\u2019s own checkpoint k = 4: 1/20 = 1/4 − 1/5 — the split is not a trick, it is arithmetic', 10.5, dm103c.ink, 'middle'))
+  parts.push(dm103Txt(200, 365.4, 'checked at the engine’s own checkpoint k = 4: 1/20 = 1/4 − 1/5 — the split is not a trick, it is arithmetic', 10.5, dm103c.ink, 'middle'))
   parts.push(dm103Txt(380, 386, 'the collapse: (1 − 1/2) + (1/2 − 1/3) + (1/3 − 1/4) + (1/4 − 1/5) = 1 − 1/5 = 4/5 — three interior pairs cancel, the two ends remain', 10.5, dm103c.tealInk, 'middle'))
   return dm103Svg(760, 404, title, desc, parts)
 }
@@ -4659,8 +4659,8 @@ const dm104F2 = (title: string, desc: string): string => {
   parts.push(dm104Txt(286, laneY[2] - 36, route[2], 10.5, dm104c.orange, 'middle', '700'))
   parts.push(dm104Txt(386, laneY[2] + 42, 'the negation of the goal detonates — nothing true can entail the impossible', 10.5, dm104c.mid, 'middle', '600'))
   // the census reading of each costume
-  parts.push(dm104Txt(380, 462, 'costume 1 rules out the leak row (T, F) by marching from p; costume 2 rules it out by marching backward from ¬q; costume 3 assumes the row exists and burns the whole table down', 10.5, dm104c.ink, 'middle'))
-  parts.push(dm104Txt(380, 478, 'the costumes are interchangeable in power — a provable statement is provable in each — the choice is made for the richness of the assumption, never for the truth', 10.5, dm104c.tealInk, 'middle'))
+  parts.push(dm104Txt(380, 462, 'costume 1 rules out the leak row (T, F) by marching from p; costume 2 rules it out by marching backward from ¬q; costume 3 assumes the row exists and burns the whole table down', 8.63, dm104c.ink, 'middle'))
+  parts.push(dm104Txt(380, 478, 'the costumes are interchangeable in power — a provable statement is provable in each — the choice is made for the richness of the assumption, never for the truth', 9.58, dm104c.tealInk, 'middle'))
   return dm104Svg(760, 488, title, desc, parts)
 }
 
@@ -4712,8 +4712,8 @@ const dm104F3 = (title: string, desc: string): string => {
   const sevenSq = 7 * 7
   parts.push(dm104Chip(120, 400, 520, 36, `the census pair: 6² = ${sixSq} EVEN (6 even), 7² = ${sevenSq} ODD (7 odd)`, dm104c.panel, dm104c.ink, dm104c.ink, 12))
   // footnotes
-  parts.push(dm104Txt(380, 458, 'the odd lane is the contrapositive costume at work: from “n² even → n even” the march moves to “n odd → n² odd”, where the form 2k + 1 is fuel for algebra', 10.5, dm104c.ink, 'middle'))
-  parts.push(dm104Txt(380, 474, 'the expansion (2k+1)² = 4k² + 4k + 1 is the load-bearing rung: both middle terms are even, so the pair factors as 2(2k² + 2k) and the square is 2·(integer) + 1 — odd', 10.5, dm104c.ink, 'middle'))
+  parts.push(dm104Txt(380, 458, 'the odd lane is the contrapositive costume at work: from “n² even → n even” the march moves to “n odd → n² odd”, where the form 2k + 1 is fuel for algebra', 10.03, dm104c.ink, 'middle'))
+  parts.push(dm104Txt(380, 474, 'the expansion (2k+1)² = 4k² + 4k + 1 is the load-bearing rung: both middle terms are even, so the pair factors as 2(2k² + 2k) and the square is 2·(integer) + 1 — odd', 9.72, dm104c.ink, 'middle'))
   parts.push(dm104Txt(380, 490, 'the census pair is an audit, not a proof — the lemma proves the lane for EVERY integer at once; 1.1’s law recalled: verification is never proof', 10.5, dm104c.tealInk, 'middle'))
   return dm104Svg(760, 500, title, desc, parts)
 }
@@ -4762,7 +4762,7 @@ const dm104F4 = (title: string, desc: string): string => {
   parts.push(dm104Txt(672, 381, 'the hinge', 10.5, dm104c.orange, 'middle', '700'))
   parts.push(dm104Txt(672, 395, 'of the proof', 10.5, dm104c.orange, 'middle', '700'))
   // footnotes
-  parts.push(dm104Txt(380, 548, 'nine rungs, one borrowed lemma, and a promise broken: every rung is reversible arithmetic except the first — which is why the assumption, not the arithmetic, is what dies', 10.5, dm104c.ink, 'middle'))
+  parts.push(dm104Txt(380, 548, 'nine rungs, one borrowed lemma, and a promise broken: every rung is reversible arithmetic except the first — which is why the assumption, not the arithmetic, is what dies', 9.14, dm104c.ink, 'middle'))
   parts.push(dm104Txt(380, 564, 'the descent step is the hinge: it carries the evenness from the numerator down into the denominator — p = 2m → 4m² = 2q² → q² = 2m²', 10.5, dm104c.ink, 'middle'))
   parts.push(dm104Txt(380, 580, 'rungs 4 and 8 wear the parity lemma of section (iii) inside a contradiction costume — proof costumes compose', 10.5, dm104c.tealInk, 'middle'))
   return dm104Svg(760, 592, title, desc, parts)
@@ -4815,7 +4815,7 @@ const dm104F5 = (title: string, desc: string): string => {
   parts.push(dm104Chip(140, 310, 480, 36, 'the bracketing with exact decimal witnesses: 1.4² = 1.96 &lt; 2 &lt; 2.25 = 1.5²', dm104c.paper, dm104c.ink, dm104c.ink, 12))
   // footnotes
   parts.push(dm104Txt(380, 368, 'both squares are EXACT decimals — 1.96 and 2.25 are witnesses, not approximations — so the root is pinned strictly between 1.4 and 1.5', 10.5, dm104c.ink, 'middle'))
-  parts.push(dm104Txt(380, 384, 'the decimals narrow the cage forever but never finish: the proof question is not WHERE the root lives but WHETHER any fraction lands on it — section (iv)', 10.5, dm104c.tealInk, 'middle'))
+  parts.push(dm104Txt(380, 384, 'the decimals narrow the cage forever but never finish: the proof question is not WHERE the root lives but WHETHER any fraction lands on it — section (iv)', 10.13, dm104c.tealInk, 'middle'))
   return dm104Svg(760, 396, title, desc, parts)
 }
 
@@ -6417,7 +6417,7 @@ const dm105F8 = (title: string, desc: string): string => {
   }
   // level labels
   parts.push(dm105Txt(44, 68, 'level 0 — the identity', 9.5, dm105c.mid, 'start', '700'))
-  parts.push(dm105Txt(44, 164, 'level 1 — one swap away', 9.5, dm105c.mid, 'start', '700'))
+  parts.push(dm105Txt(44, 164, 'level 1 — one swap away', 8.0, dm105c.mid, 'start', '700'))
   parts.push(dm105Txt(44, 272, 'level 2 — two swaps away', 9.5, dm105c.mid, 'start', '700'))
   // nodes
   node(380, 64, '123', true)
@@ -7499,7 +7499,7 @@ const dm106F2 = (title: string, desc: string): string => {
   parts.push(dm106Txt(656, 340, '3 + 6 = 9 — the split', 10.5, dm106c.tealInk, 'middle', '700'))
   parts.push(dm106Txt(656, 356, 'is structural, not lucky', 10.5, dm106c.tealInk, 'middle', '700'))
   // footnotes
-  parts.push(dm106Txt(380, 424, 'the diagonal three — (0,0), (1,1), (2,2) — are the ordered pairs whose coordinates match: section three names this the IDENTITY relation, one pair per element', 10.5, dm106c.ink, 'middle'))
+  parts.push(dm106Txt(380, 424, 'the diagonal three — (0,0), (1,1), (2,2) — are the ordered pairs whose coordinates match: section three names this the IDENTITY relation, one pair per element', 9.97, dm106c.ink, 'middle'))
   parts.push(dm106Txt(380, 440, 'the ringed six are the ordered pairs of DISTINCT elements: 3 choices for the first coordinate, then 2 for the second — 6 = 3·2 again', 10.5, dm106c.ink, 'middle'))
   parts.push(dm106Txt(380, 456, '3 + 6 = 9 = 3² — the square grid is the census of A × A, and both halves of the split are structural', 10.5, dm106c.tealInk, 'middle'))
   return dm106Svg(760, 470, title, desc, parts)
@@ -7698,8 +7698,8 @@ const dm106F6 = (title: string, desc: string): string => {
   // the doubling strip
   parts.push(dm106Txt(380, 410, 'the doubling census: 2⁰, 2¹, 2², 2³ = 1, 2, 4, 8', 12.5, dm106c.ink, 'middle', '700'))
   // footnotes
-  parts.push(dm106Txt(380, 438, 'the ladder: 1 → 2 → 4 → 8 — each element added to A DOUBLES the subset census, because every existing subset returns twice: once with the newcomer out, once with it in', 10.5, dm106c.ink, 'middle'))
-  parts.push(dm106Txt(380, 454, 'rung two carries the full roster: ℘({1,2}) = ∅, {1}, {2}, {1,2} — four subsets of a two-element set; rung three lists all eight, with {1,3} highlighted as the bit-string bridge of Figure F7', 10.5, dm106c.ink, 'middle'))
+  parts.push(dm106Txt(380, 438, 'the ladder: 1 → 2 → 4 → 8 — each element added to A DOUBLES the subset census, because every existing subset returns twice: once with the newcomer out, once with it in', 9.03, dm106c.ink, 'middle'))
+  parts.push(dm106Txt(380, 454, 'rung two carries the full roster: ℘({1,2}) = ∅, {1}, {2}, {1,2} — four subsets of a two-element set; rung three lists all eight, with {1,3} highlighted as the bit-string bridge of Figure F7', 8.84, dm106c.ink, 'middle'))
   parts.push(dm106Txt(380, 470, 'the subset census |℘(A)| = 2ⁿ — argued by the bit-string bijection of section five, and proved by induction in chapter 3, the door named forward', 10.5, dm106c.tealInk, 'middle'))
   return dm106Svg(760, 484, title, desc, parts)
 }
@@ -7730,9 +7730,9 @@ const dm106F7 = (title: string, desc: string): string => {
   parts.push(dm106Txt(380, 400, 'a BIJECTION — one arrow per subset, one arrow per string, both directions honest', 11.5, dm106c.tealInk, 'middle', '700'))
   parts.push(dm106Txt(380, 420, 'position 1 · position 2 · position 3 — a 1 means the element is IN the subset, a 0 means it is OUT', 10.5, dm106c.ink, 'middle'))
   // footnotes
-  parts.push(dm106Txt(380, 444, 'the dictionary, both directions: ∅ ↔ 000, {2} ↔ 010, {1,3} ↔ 101, {1,2,3} ↔ 111 — four of the eight pairings, engine-pinned; the other four fill the same table', 10.5, dm106c.ink, 'middle'))
-  parts.push(dm106Txt(380, 460, '8 subsets on the left, 8 strings on the right, ONE pairing between them: the same census 2³ = 8 read on both sides — subsets, functions, strings, one bijection in three costumes', 10.5, dm106c.ink, 'middle'))
-  parts.push(dm106Txt(380, 476, 'the ch.8 door: the right-hand column is the Boolean algebra of chapter 8 — union is OR, intersection is AND, complement is NOT; 1.2’s connectives return as set operations', 10.5, dm106c.tealInk, 'middle'))
+  parts.push(dm106Txt(380, 444, 'the dictionary, both directions: ∅ ↔ 000, {2} ↔ 010, {1,3} ↔ 101, {1,2,3} ↔ 111 — four of the eight pairings, engine-pinned; the other four fill the same table', 10.17, dm106c.ink, 'middle'))
+  parts.push(dm106Txt(380, 460, '8 subsets on the left, 8 strings on the right, ONE pairing between them: the same census 2³ = 8 read on both sides — subsets, functions, strings, one bijection in three costumes', 8.87, dm106c.ink, 'middle'))
+  parts.push(dm106Txt(380, 476, 'the ch.8 door: the right-hand column is the Boolean algebra of chapter 8 — union is OR, intersection is AND, complement is NOT; 1.2’s connectives return as set operations', 9.13, dm106c.tealInk, 'middle'))
   return dm106Svg(760, 490, title, desc, parts)
 }
 
@@ -7783,8 +7783,8 @@ const dm106F8 = (title: string, desc: string): string => {
     parts.push(dm106Txt(d.x, 306, d.t2, 9.5, dm106c.mid, 'middle', '600'))
   }
   // footnotes
-  parts.push(dm106Txt(380, 352, 'the chapter in one page: 1.1 the viewpoint, 1.2 the logic, 1.3 the sets and functions, 1.4 the proof costumes, 1.5 the machines, 1.6 the products and power sets — six stations, one spine', 10.5, dm106c.ink, 'middle'))
-  parts.push(dm106Txt(380, 368, 'the doors: ch.2 algorithms, ch.3 induction (the 2ⁿ proof’s formal home), ch.4 counting, ch.5 relations (ground laid in this lesson), ch.6–7 graphs and trees, ch.8 Boolean algebra, ch.9 machines', 10.5, dm106c.ink, 'middle'))
+  parts.push(dm106Txt(380, 352, 'the chapter in one page: 1.1 the viewpoint, 1.2 the logic, 1.3 the sets and functions, 1.4 the proof costumes, 1.5 the machines, 1.6 the products and power sets — six stations, one spine', 8.53, dm106c.ink, 'middle'))
+  parts.push(dm106Txt(380, 368, 'the doors: ch.2 algorithms, ch.3 induction (the 2ⁿ proof’s formal home), ch.4 counting, ch.5 relations (ground laid in this lesson), ch.6–7 graphs and trees, ch.8 Boolean algebra, ch.9 machines', 8.21, dm106c.ink, 'middle'))
   parts.push(dm106Txt(380, 384, 'the synthesis census table carries the cargoes; the registers 6, 9, 18, 24 and the ladder 1, 2, 4, 8 are the chapter’s cash — every door ahead spends them', 10.5, dm106c.tealInk, 'middle'))
   return dm106Svg(760, 398, title, desc, parts)
 }
@@ -7829,7 +7829,7 @@ const dm106S1 = (): string => {
   parts.push(dm106Txt(588, 346, 'full 9 = |A × A|;', 10.5, dm106c.tealInk, 'middle', '700'))
   parts.push(dm106Txt(588, 362, 'divisibility 18 of 36 on D', 10.5, dm106c.tealInk, 'middle', '700'))
   // footnotes
-  parts.push(dm106Txt(380, 392, 'the honest method: take the census row by row — 1 divides all 6; 2 divides 4; 3 divides 3; 4 divides 2; 6 divides 2; 12 divides 1 — and never trust a shortcut over the running total', 10.5, dm106c.ink, 'middle'))
+  parts.push(dm106Txt(380, 392, 'the honest method: take the census row by row — 1 divides all 6; 2 divides 4; 3 divides 3; 4 divides 2; 6 divides 2; 12 divides 1 — and never trust a shortcut over the running total', 8.83, dm106c.ink, 'middle'))
   parts.push(dm106Txt(380, 408, '18 is not half of 36 by law: it is the SUM of the row counts — a coincidence worth noticing, and worth refusing as a method', 10.5, dm106c.tealInk, 'middle'))
   return dm106Svg(760, 424, 'The 18 divisibility pairs worked on the matrix: the running total 6, 10, 13, 15, 17, 18 with row additions and the diagonal split of 6 plus 12', 'A six-by-six zero-one matrix with teal filled cells where the row value divides the column value, the diagonal stroked amber. To the right of each row, a red addition label reads plus 6, plus 4, plus 3, plus 2, plus 2 and plus 1, with the running totals 6, 10, 13, 15, 17 and 18. A right-hand panel states the sum 6 + 4 + 3 + 2 + 2 + 1 = 18, that the diagonal contributes 6 of the 18 with 12 off it, and the extremes identity 3, full 9 and divisibility 18 of 36. Footnotes advise the row-by-row method and warn against the half-of-36 shortcut.', parts)
 }
@@ -7870,7 +7870,7 @@ const dm106S2 = (): string => {
   parts.push(dm106Arrow(400, 330, 470, 356, dm106c.amber, 2))
   parts.push(dm106Arrow(400, 200, 470, 176, dm106c.amber, 2))
   // footnotes
-  parts.push(dm106Txt(380, 396, 'the listing is the proof of no-overcounting: eight DISTINCT subsets, each appearing exactly once — the roster and the ladder agree at 8, and the bijection of section five explains WHY they must', 10.5, dm106c.ink, 'middle'))
+  parts.push(dm106Txt(380, 396, 'the listing is the proof of no-overcounting: eight DISTINCT subsets, each appearing exactly once — the roster and the ladder agree at 8, and the bijection of section five explains WHY they must', 8.13, dm106c.ink, 'middle'))
   parts.push(dm106Txt(380, 412, 'each rung doubles: |℘(∅)| = 1, |℘({1})| = 2, |℘({1,2})| = 4, |℘({1,2,3})| = 8 — and the ladder continues 16, 32, 64, ⋯ by the same split', 10.5, dm106c.tealInk, 'middle'))
   return dm106Svg(760, 428, 'The eight subsets of {1,2,3} listed as chips on the left against the doubling ladder 1, 2, 4, 8 on the right, joined as one census of 8 = 2³', 'A left panel lists the eight subsets as chips: ∅, {1}, {2}, {3}, {1,2}, {1,3}, {2,3}, {1,2,3}, arranged two by four. A right panel shows a vertical ladder of chips 1, 2, 4 and 8 labelled as 2⁰, 2¹, 2² and 2³, joined by red times-two arrows. Amber arrows connect the two panels, and a haloed line reads eight rosters = 2³ = 8 — one census. Footnotes state that the listing proves no overcounting and that each rung doubles.', parts)
 }
@@ -7909,7 +7909,7 @@ const dm106S3 = (): string => {
   parts.push(dm106Txt(578, 328, 'one chip per unordered pair', 10.5, dm106c.tealInk, 'middle', '600'))
   // footnotes
   parts.push(dm106Txt(380, 356, 'each unordered pair was counted TWICE in the grid — (A,B) at one cell and (B,A) at its mirror — so the honest unordered census halves the ordered one', 10.5, dm106c.ink, 'middle'))
-  parts.push(dm106Txt(380, 372, 'the grid is People × People: 36 cells, diagonal 6 (the identity relation in costume), off-diagonal 30 = 6·5 — the product census and the order law doing the counting', 10.5, dm106c.ink, 'middle'))
+  parts.push(dm106Txt(380, 372, 'the grid is People × People: 36 cells, diagonal 6 (the identity relation in costume), off-diagonal 30 = 6·5 — the product census and the order law doing the counting', 9.66, dm106c.ink, 'middle'))
   parts.push(dm106Txt(380, 388, 'divide by 2 exactly when the pair is unordered — the handshake law, chapter 4’s first client and this lesson’s closing contrast', 10.5, dm106c.tealInk, 'middle'))
   return dm106Svg(760, 402, 'The handshake contrast: a six-by-six ordered grid with 30 orange off-diagonal cells and 6 amber diagonal cells against fifteen unordered pair chips, 30 versus 15', 'Left: a six-by-six grid labelled A through F on both axes, with the thirty off-diagonal cells filled orange and the six diagonal cells filled amber, annotated off-diagonal 6·5 = 30 ordered pairs and the diagonal 6 = no self-handshakes. Right: fifteen chips AB, AC, AD, AE, AF, BC, BD, BE, BF, CD, CE, CF, DE, DF, EF arranged in three columns, annotated 30 ÷ 2 = 15 = C(6,2). Footnotes explain the double counting, the product census reading, and the divide-by-two law for unordered pairs.', parts)
 }

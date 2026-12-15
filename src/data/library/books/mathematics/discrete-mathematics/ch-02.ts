@@ -167,7 +167,7 @@ const dm201F1 = (title: string, desc: string): string => {
   parts.push(dm201Arrow(184, 140, 214, 140, dm201c.orange, 2.6))
   parts.push(dm201Arrow(546, 140, 576, 140, dm201c.orange, 2.6))
   // the gate law
-  parts.push(dm201Halo(380, 348, 'PASS ALL FIVE OR YOU ARE NOT AN ALGORITHM — THE GATE', 11.5, dm201c.red, 'middle', '700'))
+  parts.push(dm201Halo(380, 348, 'PASS ALL FIVE OR YOU ARE NOT AN ALGORITHM — THE GATE', 10.53, dm201c.red, 'middle', '700'))
   // footnotes
   parts.push(dm201Txt(380, 372, 'input and output are the contract’s two ends; definiteness, finiteness and effectiveness are the three demands on every instruction between them', 10.5, dm201c.ink, 'middle'))
   parts.push(dm201Txt(380, 388, 'the recipe fails definiteness — "a pinch" and "until done" are judgements, not instructions; the endless loop fails finiteness — it never returns at all', 10.5, dm201c.ink, 'middle'))
@@ -217,7 +217,7 @@ const dm201F2 = (title: string, desc: string): string => {
   parts.push(dm201Txt(380, 404, 'after all six comparisons the register is exhausted — absence is CERTIFIED, not-found returned', 10.5, dm201c.red, 'middle', '700'))
   // footnotes
   parts.push(dm201Txt(380, 428, 'the census of the hunt: a hit at position p costs p comparisons — the 41 at position 4 costs 4; the last-placed 29 costs 6 = n; the absent 99 costs all six', 10.5, dm201c.ink, 'middle'))
-  parts.push(dm201Txt(380, 444, 'the probe advances one box per comparison and exits the moment it hits — but no early exit exists for absence: only the exhausted register certifies a miss', 10.5, dm201c.tealInk, 'middle'))
+  parts.push(dm201Txt(380, 444, 'the probe advances one box per comparison and exits the moment it hits — but no early exit exists for absence: only the exhausted register certifies a miss', 10.05, dm201c.tealInk, 'middle'))
   return dm201Svg(760, 456, title, desc, parts)
 }
 
@@ -312,8 +312,8 @@ const dm201F4 = (title: string, desc: string): string => {
   parts.push(dm201Txt(380, base + 36, 'term index — the running sum after each addition', 10.5, dm201c.ink, 'middle'))
   parts.push(dm201Halo(xc(9) - 10, 156, 'the terminal sum: 210', 11, dm201c.orange, 'end', '700'))
   // footnotes
-  parts.push(dm201Txt(380, 472, 'the accumulator builds the running sum one term at a time: 3, 10, 21, 36, 55, 78, 105, 136, 171, 210 — nine = n − 1 additions for ten terms, the first term entering free', 10.5, dm201c.ink, 'middle'))
-  parts.push(dm201Txt(380, 488, 'the amber brackets are the fold: 3 + 39 = 42, 7 + 35 = 42, 11 + 31 = 42, 15 + 27 = 42, 19 + 23 = 42 — five pair-sums of 42, so 5 × 42 = 210 (the derivation below)', 10.5, dm201c.tealInk, 'middle'))
+  parts.push(dm201Txt(380, 472, 'the accumulator builds the running sum one term at a time: 3, 10, 21, 36, 55, 78, 105, 136, 171, 210 — nine = n − 1 additions for ten terms, the first term entering free', 9.61, dm201c.ink, 'middle'))
+  parts.push(dm201Txt(380, 488, 'the amber brackets are the fold: 3 + 39 = 42, 7 + 35 = 42, 11 + 31 = 42, 15 + 27 = 42, 19 + 23 = 42 — five pair-sums of 42, so 5 × 42 = 210 (the derivation below)', 10.09, dm201c.tealInk, 'middle'))
   return dm201Svg(760, 502, title, desc, parts)
 }
 
@@ -347,7 +347,7 @@ const dm201F5 = (title: string, desc: string): string => {
   parts.push(dm201Txt(380, 443, '50 pair-sums × 101 = 5050', 13, dm201c.ink, 'middle', '700'))
   parts.push(dm201Txt(380, 461, 'the same total the accumulator would take 99 additions to build', 10.5, dm201c.tealInk, 'middle'))
   // footnote
-  parts.push(dm201Txt(380, 490, 'the fold: write 1 + 2 + ⋯ + 100 forwards, write it again reversed underneath, and read the columns — fifty columns, each 101, so the pairing census is 50 × 101 = 5050', 10.5, dm201c.ink, 'middle'))
+  parts.push(dm201Txt(380, 490, 'the fold: write 1 + 2 + ⋯ + 100 forwards, write it again reversed underneath, and read the columns — fifty columns, each 101, so the pairing census is 50 × 101 = 5050', 9.51, dm201c.ink, 'middle'))
   return dm201Svg(760, 502, title, desc, parts)
 }
 
@@ -395,8 +395,8 @@ const dm201F8 = (title: string, desc: string): string => {
   chip(328, 120, 'f(n) = n − 1')
   chip(556, 136, 'f(n) = n/2')
   // footnotes
-  parts.push(dm201Txt(380, 386, 'read the picture as the census table it replaces: search worst present 6, absent 6, maximum 4, pairing 50 — every count engine-pinned before the figure was drawn', 10.5, dm201c.ink, 'middle'))
-  parts.push(dm201Txt(380, 402, 'the counts are FUNCTIONS OF THE INPUT SIZE n — double the register and the search doubles, the maximum doubles, the pairing halves — the growth question 2.2 owns', 10.5, dm201c.ink, 'middle'))
+  parts.push(dm201Txt(380, 386, 'read the picture as the census table it replaces: search worst present 6, absent 6, maximum 4, pairing 50 — every count engine-pinned before the figure was drawn', 9.61, dm201c.ink, 'middle'))
+  parts.push(dm201Txt(380, 402, 'the counts are FUNCTIONS OF THE INPUT SIZE n — double the register and the search doubles, the maximum doubles, the pairing halves — the growth question 2.2 owns', 9.16, dm201c.ink, 'middle'))
   parts.push(dm201Txt(380, 418, 'seconds depend on the shop; steps belong to the mathematics — the census is the machine’s own, and it is discrete all the way down', 10.5, dm201c.tealInk, 'middle'))
   return dm201Svg(760, 430, title, desc, parts)
 }
@@ -1754,8 +1754,8 @@ const dm202F4 = (title: string, desc: string): string => {
   parts.push(dm202Halo(px(10) + 10, lg(fac10) - 4, 'n! = 3,628,800', 10, dm202c.ink, 'start', '700'))
   parts.push(dm202Halo(px(10) + 10, lg(1024) + 12, 'n³ = 1000 and 2ⁿ = 1024 — the 2.4% pair', 10, dm202c.red, 'start', '700'))
   // footnotes
-  parts.push(dm202Txt(380, 398, 'log scale, honest: each gridline a factor of ten — the SLOPE of a curve is its class; the flattest (log₂ n) climbs slowest, and n! leaves the frame before n = 14', 10.5, dm202c.ink, 'middle'))
-  parts.push(dm202Txt(380, 414, 'the braided pair: log₂ n (teal) and √n (dashed green) run within a hair of each other on this scale — they cross at n = 16; the census order between them is an eventual promise', 10.5, dm202c.tealInk, 'middle'))
+  parts.push(dm202Txt(380, 398, 'log scale, honest: each gridline a factor of ten — the SLOPE of a curve is its class; the flattest (log₂ n) climbs slowest, and n! leaves the frame before n = 14', 10.09, dm202c.ink, 'middle'))
+  parts.push(dm202Txt(380, 414, 'the braided pair: log₂ n (teal) and √n (dashed green) run within a hair of each other on this scale — they cross at n = 16; the census order between them is an eventual promise', 8.97, dm202c.tealInk, 'middle'))
   return dm202Svg(760, 426, title, desc, parts)
 }
 
@@ -1799,8 +1799,8 @@ const dm202F5 = (title: string, desc: string): string => {
   parts.push(dm202Txt(431, 184, '≈ 2.32 trillion copies of the exponential', 10, dm202c.ink, 'middle'))
   parts.push(dm202Arrow(574, 158, 596, 158, dm202c.red, 2))
   // footnotes
-  parts.push(dm202Txt(380, 434, 'heights on an honest log₁₀ scale — each gridline a factor of ten; drawn linearly, the 20! bar would stand about 2.32 trillion times taller than the 2²⁰ bar and no page could hold it', 10.5, dm202c.ink, 'middle'))
-  parts.push(dm202Txt(380, 452, 'the quotient is exact integer arithmetic, engine-computed: 20! ÷ 2²⁰ = 2,320,196,159,531 — the factorial dwarfs the exponential by twelve orders of magnitude', 10.5, dm202c.tealInk, 'middle'))
+  parts.push(dm202Txt(380, 434, 'heights on an honest log₁₀ scale — each gridline a factor of ten; drawn linearly, the 20! bar would stand about 2.32 trillion times taller than the 2²⁰ bar and no page could hold it', 8.95, dm202c.ink, 'middle'))
+  parts.push(dm202Txt(380, 452, 'the quotient is exact integer arithmetic, engine-computed: 20! ÷ 2²⁰ = 2,320,196,159,531 — the factorial dwarfs the exponential by twelve orders of magnitude', 10.03, dm202c.tealInk, 'middle'))
   return dm202Svg(760, 464, title, desc, parts)
 }
 
@@ -1934,11 +1934,11 @@ const dm202F7 = (title: string, desc: string): string => {
   parts.push(dm202Txt(587, 192, 'f(x) + (x² + x + 1) = 4x² + 8x + 3', 11, dm202c.ink, 'middle', '700'))
   parts.push(dm202Txt(587, 216, 'O(x²) with C = 24 = 12 + 12', 11, dm202c.red, 'middle', '700'))
   // the law
-  parts.push(dm202Txt(380, 262, 'the machine’s law: 4x² + 8x + 3 ≤ 24x² for all x ≥ 1 — the constants ADD, the class stays', 11, dm202c.tealInk, 'middle', '700'))
+  parts.push(dm202Txt(380, 262, 'the machine’s law: 4x² + 8x + 3 ≤ 24x² for all x ≥ 1 — the constants ADD, the class stays', 8.0, dm202c.tealInk, 'middle', '700'))
   // the check panel
   parts.push(dm202Rect(120, 288, 520, 60, dm202c.panel, 0.5, dm202c.sep, 1.4))
-  parts.push(dm202Txt(380, 310, 'run it at x = 10: the exact pair sum (f + g)(10) = 372 + 110 = 482 with the partner g(x) = x² + x —', 10.5, dm202c.ink, 'middle'))
-  parts.push(dm202Txt(380, 330, 'and the engine’s witness polynomial 4x² + 8x + 3 runs 483 there — both inside the allowance 24·10² = 2400', 10.5, dm202c.ink, 'middle'))
+  parts.push(dm202Txt(380, 310, 'run it at x = 10: the exact pair sum (f + g)(10) = 372 + 110 = 482 with the partner g(x) = x² + x —', 8.0, dm202c.ink, 'middle'))
+  parts.push(dm202Txt(380, 330, 'and the engine’s witness polynomial 4x² + 8x + 3 runs 483 there — both inside the allowance 24·10² = 2400', 8.0, dm202c.ink, 'middle'))
   // footnotes
   parts.push(dm202Txt(380, 374, 'the sum rule in one line: f ≤ C₁g and h ≤ C₂g beyond k give f + h ≤ (C₁ + C₂)g — sums add constants, never classes', 10.5, dm202c.ink, 'middle'))
   return dm202Svg(760, 390, title, desc, parts)

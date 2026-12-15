@@ -235,7 +235,7 @@ const dm701F1 = (title: string, desc: string): string => {
   // census strip
   parts.push(dm701Rect(26, 396, 708, 46, 8, dm701c.panel2, 0.9, dm701c.amber, 1.8))
   parts.push(dm701Txt(380, 414, 'the register the whole lesson audits: root R at level 0, children A and B at level 1, the leaves C, D, E, F at level 2 — 7 vertices joined by 6 edges, E = V − 1', 9.5, dm701c.ink, 'middle', '700'))
-  parts.push(dm701Txt(380, 432, 'the degree census: R 2, A 3, B 3 and the four leaves at degree 1 — the handshake audit 12 = 2 × 6 ran before the prose; the level census reads 1, 2, 4 and the height h = 2', 9.5, dm701c.tealInk, 'middle'))
+  parts.push(dm701Txt(380, 432, 'the degree census: R 2, A 3, B 3 and the four leaves at degree 1 — the handshake audit 12 = 2 × 6 ran before the prose; the level census reads 1, 2, 4 and the height h = 2', 8.75, dm701c.tealInk, 'middle'))
   parts.push(dm701Txt(380, 460, 'read the graph first — connected (one component) and acyclic (no cycle anywhere): the rooted vocabulary arrives in section two', 10, dm701c.ink, 'middle'))
   return dm701Svg(760, 474, title, desc, parts)
 }
@@ -291,8 +291,8 @@ const dm701F2 = (title: string, desc: string): string => {
   parts.push(dm701Badge(606, 396, 'ONE ROOTING NAMES EVERY RELATION', dm701c.panel, dm701c.green, dm701c.green, 8))
   // census strip
   parts.push(dm701Rect(26, 426, 708, 44, 8, dm701c.panel2, 0.9, dm701c.amber, 1.8))
-  parts.push(dm701Txt(380, 446, 'one drawing, every relation: the root R parents A and B; A parents C and D; B parents E and F — every arrow runs parent to child, and every vertex but the root is exactly one parent\u2019s child', 9.5, dm701c.ink, 'middle', '700'))
-  parts.push(dm701Txt(380, 464, 'the census: siblings share a parent — A with B, C with D, E with F; the ancestors of E are B then R; R, A, B internal (three), C, D, E, F leaves (four); the level of D is 2, the height 2', 9.5, dm701c.tealInk, 'middle'))
+  parts.push(dm701Txt(380, 446, 'one drawing, every relation: the root R parents A and B; A parents C and D; B parents E and F — every arrow runs parent to child, and every vertex but the root is exactly one parent\u2019s child', 8.0, dm701c.ink, 'middle', '700'))
+  parts.push(dm701Txt(380, 464, 'the census: siblings share a parent — A with B, C with D, E with F; the ancestors of E are B then R; R, A, B internal (three), C, D, E, F leaves (four); the level of D is 2, the height 2', 8.36, dm701c.tealInk, 'middle'))
   return dm701Svg(760, 486, title, desc, parts)
 }
 
@@ -337,8 +337,9 @@ const dm701F3 = (title: string, desc: string): string => {
   parts.push(panel(566, '4 · UNIQUE PATHS', 'THE ENGINE\u2019S OWN CHECK', mini(649, 106, true), 'C to E: C–A–R–B–E', 'the ONLY simple path', 'ALL THE REST FOLLOWS', dm701c.orange))
   // census strip
   parts.push(dm701Rect(26, 354, 708, 46, 8, dm701c.panel2, 0.9, dm701c.amber, 1.8))
-  parts.push(dm701Txt(380, 374, 'the equivalence: a forest on V vertices with c components carries E = V − c — so acyclic with E = V − 1 forces c = 1 (panel 3), and a connected graph with a cycle could spare an edge, so E = V − 1 forbids cycles (panel 2)', 9, dm701c.ink, 'middle', '700'))
-  parts.push(dm701Txt(380, 392, 'the engine checked the register on all four before the prose: one component, no cycle, 6 = 7 − 1, and exactly one simple path from C to E — C-A-R-B-E; the full finite proof is the L6 ladder\u2019s summit', 9, dm701c.tealInk, 'middle'))
+  parts.push(dm701Txt(380, 374.1, 'the equivalence: a forest on V vertices with c components carries E = V − c — so acyclic with E = V − 1 forces c', 8.0, dm701c.ink, 'middle', '700'),
+  dm701Txt(380, 384.6, '= 1 (panel 3), and a connected graph with a cycle could spare an edge, so E = V − 1 forbids cycles (panel 2)', 8.0, dm701c.ink, 'middle', '700'))
+  parts.push(dm701Txt(380, 392, 'the engine checked the register on all four before the prose: one component, no cycle, 6 = 7 − 1, and exactly one simple path from C to E — C-A-R-B-E; the full finite proof is the L6 ladder\u2019s summit', 8.0, dm701c.tealInk, 'middle'))
   return dm701Svg(760, 408, title, desc, parts)
 }
 
@@ -382,7 +383,7 @@ const dm701F4 = (title: string, desc: string): string => {
   // comparison strip
   parts.push(dm701Rect(26, 430, 708, 46, 8, dm701c.panel2, 0.9, dm701c.amber, 1.8))
   parts.push(dm701Txt(380, 450, 'the GRAPH never moved: the same 7 vertices and 6 edges — degrees still R 2, A 3, B 3 and the four leaves at 1, the handshake audit 12 = 2 × 6 unchanged', 9.5, dm701c.ink, 'middle', '700'))
-  parts.push(dm701Txt(380, 468, 'the READING moved: rooted at C the level census becomes 1, 1, 2, 1, 2, the height climbs from 2 to 4, R drops to an internal vertex at level 2, and the leaf census shrinks to D, E, F — three', 9.5, dm701c.tealInk, 'middle'))
+  parts.push(dm701Txt(380, 468, 'the READING moved: rooted at C the level census becomes 1, 1, 2, 1, 2, the height climbs from 2 to 4, R drops to an internal vertex at level 2, and the leaf census shrinks to D, E, F — three', 8.0, dm701c.tealInk, 'middle'))
   parts.push(dm701Txt(380, 492, 'rooting is a choice of vantage point, not a new graph — the tree-world (levels, parents, the rooted census) is the reading, and the graph is the object', 10, dm701c.ink, 'middle'))
   return dm701Svg(760, 502, title, desc, parts)
 }
@@ -427,7 +428,7 @@ const dm701F5 = (title: string, desc: string): string => {
   parts.push(dm701Badge(590, 366, 'AUDIT: 2+3+3+1+1+1+1 = 12 = 2 × 6', dm701c.panel, dm701c.green, dm701c.green, 8.5))
   // census strip
   parts.push(dm701Rect(26, 424, 708, 46, 8, dm701c.panel2, 0.9, dm701c.amber, 1.8))
-  parts.push(dm701Txt(380, 444, 'the two-edge-count proof: E = n − 1 (every vertex but the root is one parent\u2019s child) and E = 2i (every internal vertex owns exactly two children) — one pile of edges, two groupings, so 2i = n − 1', 9.5, dm701c.ink, 'middle', '700'))
+  parts.push(dm701Txt(380, 444, 'the two-edge-count proof: E = n − 1 (every vertex but the root is one parent\u2019s child) and E = 2i (every internal vertex owns exactly two children) — one pile of edges, two groupings, so 2i = n − 1', 8.0, dm701c.ink, 'middle', '700'))
   parts.push(dm701Txt(380, 462, 'substitute n = i + l and cancel: i = l − 1 — three internal vertices force exactly four leaves, the census 3 ⟹ 4 the engine pinned before the prose', 9.5, dm701c.tealInk, 'middle'))
   parts.push(dm701Txt(380, 488, 'the m-ary lift runs the same count: every internal owns m children, so mi = n − 1 and i = (n − 1)/m — the binary case m = 2 reads (7 − 1)/2 = 3 internal vertices', 10, dm701c.ink, 'middle'))
   return dm701Svg(760, 496, title, desc, parts)
@@ -523,8 +524,9 @@ const dm701F7 = (title: string, desc: string): string => {
   parts.push(dm701Badge(590, 362, 'COUNTED HERE, PROVED FORWARD', dm701c.panel, dm701c.green, dm701c.green, 8.5))
   // census strip
   parts.push(dm701Rect(26, 420, 708, 44, 8, dm701c.panel2, 0.9, dm701c.amber, 1.8))
-  parts.push(dm701Txt(380, 440, 'why labelled matters: with the name-tags off, the three drawings on the left are one tree — the path on 3 vertices; with the tags on, the census reads 3 = 3¹, and it is the tags, not the shape, that do the counting', 9.5, dm701c.ink, 'middle', '700'))
-  parts.push(dm701Txt(380, 458, 'the honest meeting: this lesson counts by exhaustion and states the law nⁿ⁻² — the bijection that proves it, Pr\u00fcfer\u2019s sequence encoding, belongs to the Combinatorics book: named forward, never re-taught', 9.5, dm701c.tealInk, 'middle'))
+  parts.push(dm701Txt(380, 440.1, 'why labelled matters: with the name-tags off, the three drawings on the left are one tree — the path on 3 vertices;', 8.0, dm701c.ink, 'middle', '700'),
+  dm701Txt(380, 450.6, 'with the tags on, the census reads 3 = 3¹, and it is the tags, not the shape, that do the counting', 8.0, dm701c.ink, 'middle', '700'))
+  parts.push(dm701Txt(380, 458.1, 'the honest meeting: this lesson counts by exhaustion and states the law nⁿ⁻² — the bijection that proves it, Prüfer’s sequence encoding, belongs to the Combinatorics book: named forward, never re-taught', 7.0, dm701c.tealInk, 'middle'))
   return dm701Svg(760, 470, title, desc, parts)
 }
 
@@ -570,8 +572,9 @@ const dm701F8 = (title: string, desc: string): string => {
   row(274, 'parse tree', 'the compiler register', 'tokens, symbols', 'every symbol a vertex', 'symbol → constituent', 'the grammar, downward', 'what structure does it carry?', 'the syntax question', true)
   // census strip
   parts.push(dm701Rect(26, 348, 708, 40, 8, dm701c.panel2, 0.9, dm701c.amber, 1.8))
-  parts.push(dm701Txt(380, 366, 'four worlds, one shape: each names a ROOT — the ancestor, the root folder, the CEO, the start symbol — and reads the whole structure downward from it: one root, every other vertex exactly one parent\u2019s child', 9.5, dm701c.ink, 'middle', '700'))
-  parts.push(dm701Txt(380, 384, 'the CS shelf lives here: file systems and parse trees are first-class data structures — Data Structures owns the implementations and Operating Systems the file systems: named, never re-taught', 9.5, dm701c.tealInk, 'middle'))
+  parts.push(dm701Txt(380, 366.1, 'four worlds, one shape: each names a ROOT — the ancestor, the root folder, the CEO, the start symbol — and', 8.0, dm701c.ink, 'middle', '700'),
+  dm701Txt(380, 376.6, 'reads the whole structure downward from it: one root, every other vertex exactly one parent’s child', 8.0, dm701c.ink, 'middle', '700'))
+  parts.push(dm701Txt(380, 384, 'the CS shelf lives here: file systems and parse trees are first-class data structures — Data Structures owns the implementations and Operating Systems the file systems: named, never re-taught', 8.0, dm701c.tealInk, 'middle'))
   return dm701Svg(760, 400, title, desc, parts)
 }
 
@@ -622,9 +625,9 @@ const dm701F9 = (title: string, desc: string): string => {
   parts.push(dm701Txt(590, 374, 'Data Structures owns the craft', 9, dm701c.mid, 'middle'))
   // census strip
   parts.push(dm701Rect(26, 424, 708, 46, 8, dm701c.panel2, 0.9, dm701c.amber, 1.8))
-  parts.push(dm701Txt(380, 444, 'the doorstep idea: keep every left subtree smaller and every right subtree larger, and each comparison sends the search down a single path — binary search on a sorted array, wearing a tree', 9.5, dm701c.ink, 'middle', '700'))
-  parts.push(dm701Txt(380, 462, 'the bound, engine-pinned: a complete tree on 7 keys has height 2, so no search exceeds 3 comparisons — the ceiling ⌈log2 8⌉ = 3 that binary search on 7 sorted items pays', 9.5, dm701c.tealInk, 'middle'))
-  parts.push(dm701Txt(380, 488, 'the register is the R..F tree relabelled: 7 vertices, 6 edges, E = V − 1 — the same complete shape carrying sorted keys; the traversals that read it are lesson 7.2\u2019s own', 10, dm701c.ink, 'middle'))
+  parts.push(dm701Txt(380, 444, 'the doorstep idea: keep every left subtree smaller and every right subtree larger, and each comparison sends the search down a single path — binary search on a sorted array, wearing a tree', 8.0, dm701c.ink, 'middle', '700'))
+  parts.push(dm701Txt(380, 462, 'the bound, engine-pinned: a complete tree on 7 keys has height 2, so no search exceeds 3 comparisons — the ceiling ⌈log2 8⌉ = 3 that binary search on 7 sorted items pays', 8.59, dm701c.tealInk, 'middle'))
+  parts.push(dm701Txt(380, 488, 'the register is the R..F tree relabelled: 7 vertices, 6 edges, E = V − 1 — the same complete shape carrying sorted keys; the traversals that read it are lesson 7.2\u2019s own', 9.54, dm701c.ink, 'middle'))
   return dm701Svg(760, 496, title, desc, parts)
 }
 
@@ -660,7 +663,7 @@ const dm701S1 = (): string => {
   parts.push(dm701Badge(590, 262, 'TWO COUNTS, ONE EDGE SET — THEY AGREE', dm701c.panel, dm701c.green, dm701c.green, 8))
   // census strip
   parts.push(dm701Rect(26, 318, 708, 30, 8, dm701c.panel2, 0.9, dm701c.amber, 1.8))
-  parts.push(dm701Txt(380, 338, 'the law never needed completeness: any full binary tree counts its edges once by parents (2i) and once by children (n − 1), and the two counts agree — so i = l − 1 holds on every full binary tree, complete or not', 9.5, dm701c.ink, 'middle', '700'))
+  parts.push(dm701Txt(380, 338.1, 'the law never needed completeness: any full binary tree counts its edges once by parents (2i) and once by children (n − 1), and the two counts agree — so i = l − 1 holds on every full binary tree, complete or not', 7.0, dm701c.ink, 'middle', '700'))
   return dm701Svg(760, 352, 'The full-binary law audited on a new register: internal P, Q, T and leaves S, U, Y, Z, the two edge counts agreeing at six', 'Left panel: a full binary tree — P at the top, Q and S at level one, T and U at level two, Y and Z at level three; the internal vertices P, Q and T are amber, the leaves S, U, Y and Z green, with the note height three, census one, two, two, two, not complete. Right panel: the audit — three internal and four leaves, n equals seven with six edges, edges by parents two times three equals six, edges by children seven minus one equals six, the law i equals l minus one reading three equals four minus one, and four leaves under the ceiling eight. A strip states that the law holds on every full binary tree.', parts)
 }
 
@@ -695,7 +698,7 @@ const dm701S2 = (): string => {
   parts.push(dm701Txt(590, 230, 'any three would have sufficed', 9, dm701c.mid, 'middle'))
   // census strip
   parts.push(dm701Rect(26, 300, 708, 30, 8, dm701c.panel2, 0.9, dm701c.amber, 1.8))
-  parts.push(dm701Txt(380, 320, 'the equivalence at work: each pair certified P6 a tree without mentioning the other two — any three of the four characterizations imply the fourth, and the L6 ladder proves it on the finite case', 9.5, dm701c.ink, 'middle', '700'))
+  parts.push(dm701Txt(380, 320, 'the equivalence at work: each pair certified P6 a tree without mentioning the other two — any three of the four characterizations imply the fourth, and the L6 ladder proves it on the finite case', 8.0, dm701c.ink, 'middle', '700'))
   return dm701Svg(760, 340, 'All four characterizations checked on the six-vertex path: connected, acyclic, five edges on six vertices, and the unique path from one to six', 'Left panel: six chips labelled one to six in a horizontal row joined left to right by green edges — the path P6 — with the note six vertices, five edges, and E equals V minus one reading five equals six minus one. Right panel: the four checks — connected with one component, acyclic with no cycle to walk, E equals V minus one, and unique paths with the one-to-six route one through six the only one. A strip states that any three of the four would have certified the tree.', parts)
 }
 
@@ -733,7 +736,7 @@ const dm701S3 = (): string => {
   parts.push(dm701Badge(590, 212, 'FOUND AT THE CEILING OF THE BOUND', dm701c.panel, dm701c.green, dm701c.green, 8))
   // census strip
   parts.push(dm701Rect(26, 300, 708, 30, 8, dm701c.panel2, 0.9, dm701c.amber, 1.8))
-  parts.push(dm701Txt(380, 320, 'the worst case is honest: the complete tree on 7 keys has height 2, so every search — found or absent — costs at most 3 comparisons: the logarithmic doorstep, engine-pinned as ⌈log2 8⌉ = 3', 9.5, dm701c.ink, 'middle', '700'))
+  parts.push(dm701Txt(380, 320, 'the worst case is honest: the complete tree on 7 keys has height 2, so every search — found or absent — costs at most 3 comparisons: the logarithmic doorstep, engine-pinned as ⌈log2 8⌉ = 3', 8.0, dm701c.ink, 'middle', '700'))
   return dm701Svg(760, 340, 'The binary-search walk for nine on the seven-key register: five then eight then nine, found at the third comparison', 'Left panel: the complete binary search tree on the keys five, three, eight, one, four, seven, nine — five at the root, three and eight at level one, one, four, seven and nine at level two — with the walk from five to eight to nine traced in orange through the orange-stroked chips. Right panel: the walk counted — compare with five, go right; compare with eight, go right; compare with nine, found — three comparisons, the ceiling log two of eight equals three. A strip states the worst case: no search on seven keys pays more than three comparisons.', parts)
 }
 
@@ -3262,7 +3265,7 @@ const dm703F2 = (title: string, desc: string): string => {
   parts.push(dm703Txt(586, 404, 'Kruskal may stop at V − 1 edges; the census still prices all four refusals', 8.5, dm703c.mid, 'middle'))
   // census strip
   parts.push(dm703Rect(26, 456, 708, 46, 8, dm703c.panel2, 0.9, dm703c.amber, 1.8))
-  parts.push(dm703Txt(380, 474, 'the refusal audit: a-b 5 refused on a-b-c-a (heaviest there — 5 beats 2 and 1); d-f 7 on d-e-f-d; c-d 8 on c-d-b-c; c-e 9 on c-e-d-b-c — each refusal priced by its cycle', 9.5, dm703c.ink, 'middle', '700'))
+  parts.push(dm703Txt(380, 474, 'the refusal audit: a-b 5 refused on a-b-c-a (heaviest there — 5 beats 2 and 1); d-f 7 on d-e-f-d; c-d 8 on c-d-b-c; c-e 9 on c-e-d-b-c — each refusal priced by its cycle', 9.11, dm703c.ink, 'middle', '700'))
   parts.push(dm703Txt(380, 492, 'the takes total 1 + 2 + 3 + 4 + 6 = 16 over exactly V − 1 = 5 edges — the cost census the engine pinned before the prose', 9.5, dm703c.tealInk, 'middle'))
   return dm703Svg(760, 514, title, desc, parts)
 }
@@ -3403,7 +3406,7 @@ const dm703F5 = (title: string, desc: string): string => {
   // census strip
   parts.push(dm703Rect(26, 474, 708, 46, 8, dm703c.panel2, 0.9, dm703c.amber, 1.8))
   parts.push(dm703Txt(380, 492, 'the agreement: both machines take exactly {b-c 1, a-c 2, d-e 3, e-f 4, b-d 6} — five edges, V − 1, total 16 — Kruskal lightest-first, Prim nearest-first', 9.5, dm703c.ink, 'middle', '700'))
-  parts.push(dm703Txt(380, 510, 'the answer is algorithm-independent: the uniqueness theorem (section five) makes these five edges the ONLY minimum, so every correct machine must agree', 9.5, dm703c.tealInk, 'middle'))
+  parts.push(dm703Txt(380, 510, 'the answer is algorithm-independent: the uniqueness theorem (section five) makes these five edges the ONLY minimum, so every correct machine must agree', 9.3, dm703c.tealInk, 'middle'))
   return dm703Svg(760, 532, title, desc, parts)
 }
 
@@ -3490,8 +3493,8 @@ const dm703F7 = (title: string, desc: string): string => {
   parts.push(dm703Badge(565, 318, 'd-f 7 — HEAVIEST ON d-e-f-d — EXCLUDED', dm703c.panel2, dm703c.red, dm703c.red, 8))
   // census strip
   parts.push(dm703Rect(26, 356, 708, 46, 8, dm703c.panel2, 0.9, dm703c.amber, 1.8))
-  parts.push(dm703Txt(380, 374, 'the cycle property: for any cycle of any connected weighted graph, the heaviest edge on the cycle belongs to no minimum spanning tree (distinct weights make it unique)', 9.5, dm703c.ink, 'middle', '700'))
-  parts.push(dm703Txt(380, 392, 'witnessed twice on the register: a-b 5 heaviest on a-b-c-a (5 > 2 > 1) — excluded; d-f 7 heaviest on d-e-f-d (7 > 4 > 3) — excluded. Kruskal\u2019s refusals ARE this property at work', 9.5, dm703c.tealInk, 'middle'))
+  parts.push(dm703Txt(380, 374, 'the cycle property: for any cycle of any connected weighted graph, the heaviest edge on the cycle belongs to no minimum spanning tree (distinct weights make it unique)', 8.68, dm703c.ink, 'middle', '700'))
+  parts.push(dm703Txt(380, 392, 'witnessed twice on the register: a-b 5 heaviest on a-b-c-a (5 > 2 > 1) — excluded; d-f 7 heaviest on d-e-f-d (7 > 4 > 3) — excluded. Kruskal\u2019s refusals ARE this property at work', 8.5, dm703c.tealInk, 'middle'))
   return dm703Svg(760, 418, title, desc, parts)
 }
 
@@ -3532,8 +3535,8 @@ const dm703F8 = (title: string, desc: string): string => {
   parts.push(dm703Txt(621, 344, 'distances are 6.6\u2019s business', 9, dm703c.mid, 'middle'))
   // census strip
   parts.push(dm703Rect(26, 396, 708, 46, 8, dm703c.panel2, 0.9, dm703c.amber, 1.8))
-  parts.push(dm703Txt(380, 414, 'the warn, pinned: a to d along the MST path a-c-b-d costs 2 + 1 + 6 = 9, while the naive a-b-d burns the refused a-b 5 for 5 + 6 = 11 — and the 9 is not what the tree is FOR', 9.5, dm703c.ink, 'middle', '700'))
-  parts.push(dm703Txt(380, 432, 'the MST minimizes the TOTAL 16, not point-to-point distance — on this very register the c-to-f MST path costs 14 while the shortest path c-e-f costs 13: Dijkstra\u2019s 6.6 world owns distances', 9.5, dm703c.tealInk, 'middle'))
+  parts.push(dm703Txt(380, 414, 'the warn, pinned: a to d along the MST path a-c-b-d costs 2 + 1 + 6 = 9, while the naive a-b-d burns the refused a-b 5 for 5 + 6 = 11 — and the 9 is not what the tree is FOR', 8.76, dm703c.ink, 'middle', '700'))
+  parts.push(dm703Txt(380, 432, 'the MST minimizes the TOTAL 16, not point-to-point distance — on this very register the c-to-f MST path costs 14 while the shortest path c-e-f costs 13: Dijkstra\u2019s 6.6 world owns distances', 8.0, dm703c.tealInk, 'middle'))
   return dm703Svg(760, 460, title, desc, parts)
 }
 
@@ -3585,7 +3588,7 @@ const dm703S1 = (): string => {
   parts.push(dm703Txt(579, 258, 'every refusal is the heaviest edge on its cycle', 9, dm703c.mid, 'middle'))
   // census strip
   parts.push(dm703Rect(26, 306, 708, 32, 8, dm703c.panel2, 0.9, dm703c.amber, 1.8))
-  parts.push(dm703Txt(380, 326, 'a register the lesson never drew: the same machine runs — sort, take, refuse — and it lands the same way it did on a..f, with every refusal the heaviest edge on its cycle', 9.5, dm703c.ink, 'middle', '700'))
+  parts.push(dm703Txt(380, 326, 'a register the lesson never drew: the same machine runs — sort, take, refuse — and it lands the same way it did on a..f, with every refusal the heaviest edge on its cycle', 8.78, dm703c.ink, 'middle', '700'))
   return dm703Svg(760, 352, 'Kruskal on a new five-vertex register P, Q, R, S, T: takes P-R 1, Q-R 2, R-T 3 and Q-S 5, total eleven, three refusals priced', 'Left panel: a graph with vertices P top left, Q bottom left, R centre, S bottom right, T top right — bold green edges P-R 1, Q-R 2, R-T 3 and Q-S 5; dashed red edges P-Q 4, S-T 6 and R-S 7, each labelled. Right panel: the ledger — takes with total one plus two plus three plus five equals eleven; refusals P-Q 4 closing P-Q-R-P, S-T 6 closing S-T-R-Q-S, R-S 7 closing R-S-Q-R; a badge reads V minus one equals four edges, total eleven. A strip beneath notes that the same machine runs on any register.', parts)
 }
 
@@ -3623,7 +3626,7 @@ const dm703S2 = (): string => {
   parts.push(dm703Txt(621, 274, 'a-b 5, a-c 2, d-e 3, e-f 4, d-f 7: not crossing', 8.5, dm703c.mid, 'middle'))
   // census strip
   parts.push(dm703Rect(26, 308, 708, 32, 8, dm703c.panel2, 0.9, dm703c.amber, 1.8))
-  parts.push(dm703Txt(380, 328, 'a second cut, checked: the three crossing edges price at 6, 8 and 9, the lightest is b-d 6, and it sits in the MST — the cut property holds on every cut, not just {a} | rest', 9.5, dm703c.ink, 'middle', '700'))
+  parts.push(dm703Txt(380, 328, 'a second cut, checked: the three crossing edges price at 6, 8 and 9, the lightest is b-d 6, and it sits in the MST — the cut property holds on every cut, not just {a} | rest', 8.9, dm703c.ink, 'middle', '700'))
   return dm703Svg(760, 352, 'The cut-property check on a second cut {a, b, c} against {d, e, f}: crossing edges b-d 6, c-d 8 and c-e 9, the lightest b-d 6 is in the MST', 'Left panel: the register drawn with a dashed amber boundary enclosing a, b and c labelled the cut {a, b, c} against {d, e, f} — the crossing edge b-d 6 drawn bold green and in the MST, the crossing edges c-d 8 and c-e 9 dashed red, the interior and far-side edges solid, d-f faint. Right panel: the check walked in four steps — the cut; the crossing edges b-d 6, c-d 8, c-e 9; the lightest b-d 6; the verdict that b-d 6 is in the MST — a badge reads the cut property cashed. A strip beneath notes the property holds on every cut.', parts)
 }
 
@@ -3663,7 +3666,7 @@ const dm703S3 = (): string => {
   parts.push(dm703Badge(588, 256, 'EVERY SWAP RISES — UNIQUE', dm703c.panel, dm703c.green, dm703c.green, 9))
   // census strip
   parts.push(dm703Rect(26, 308, 708, 32, 8, dm703c.panel2, 0.9, dm703c.amber, 1.8))
-  parts.push(dm703Txt(380, 328, 'the audit by hand: three representative swaps re-total at 19, 20 and 19 — every neighbouring tree is heavier, so 16 is a strict, isolated minimum: the uniqueness theorem witnessed edge by edge', 9.5, dm703c.ink, 'middle', '700'))
+  parts.push(dm703Txt(380, 328, 'the audit by hand: three representative swaps re-total at 19, 20 and 19 — every neighbouring tree is heavier, so 16 is a strict, isolated minimum: the uniqueness theorem witnessed edge by edge', 8.0, dm703c.ink, 'middle', '700'))
   return dm703Svg(760, 352, 'The uniqueness audit: three swaps out of the MST re-total at nineteen, twenty and nineteen — every swap rises, so sixteen is a strict isolated minimum', 'Left panel: the register drawn with the five MST edges bold green and the four refused edges faint. Right panel: the swap ledger — three rows, each a swap with its rising total: e-f 4 out and d-f 7 in gives sixteen minus four plus seven equals nineteen; b-c 1 out and a-b 5 in gives twenty; a-c 2 out and a-b 5 in gives nineteen — a badge reads every swap rises, unique. A strip beneath states the audit: every neighbouring tree is heavier, so sixteen is a strict isolated minimum.', parts)
 }
 
