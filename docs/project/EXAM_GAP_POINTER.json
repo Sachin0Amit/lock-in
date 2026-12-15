@@ -1,7 +1,7 @@
 {
  "lane": "exam-gap (the eighth lane)",
  "created": "2026-11-29 (owner directive: research the world's examinations on the internet, find any topic of the books/lessons missing against them, INCLUDE the missing and AUTHOR those chapters/lessons; improve pre-written lessons where the research shows a gap; think of own enrichments)",
- "updated": "2026-12-15 (run 23, the 555249 fire 07:20 +08: slot 5 languages' third visit — hindi ch.3 'The Verbal System' CLOSED COMPLETE 4 of 4 — 3.1 'The Tense-Aspect-Mood Census' hin-tam-census 6,035w engine 56/56 key [0,1,2,4,0]; 3.2 'The Transitive-ne Rule' hin-transitive-ne-rule 6,061w 50/50 key [1,4,3,0,1]; 3.3 'The Participles and the Compounds' hin-participles-compounds 6,050w 44/44 key [1,0,4,3,4]; 3.4 'The Conjunctive Participle's Craft' hin-conjunctive-participle 6,100w 39/39 key [4,3,2,0,3] — 24,246 chapter words; pin_check_hin301 72/72 pre-prose; the 4-seat gateway wall -> ORCHESTRATOR-WRITES; the KEY-CENSUS TRAP caught by verify Z05c (dump_quiz_keys undercounts vs the in-process allBooks census; two keys collided with sibling books) -> re-keyed + re-assembled + re-verified; verify-hindi-ch03 89/89 with the 13-key whole-book distinctness; lint 0, scoped tsc 0 hindi (257 baseline = siblings' wip), pack v20 885 written (+4) check PASS, routes 200 x4, SVG audit 25/0 (25 at-source fixes), coverage 857/857, toc 4023/4023; the hindi ch.3 E2E battery 192/0; RIDERS CLEARED FIRST: the anatomy ch.4 E2E calibration re-ride 192/0 (the KaTeX floors = the live census 1/2/2/2; the real root cause was the probe's section finder grabbing the 15-question Drills section — now pinned to the 5-wrapper Check-yourself quiz + shell-driven clicks); clat row reverified (2027 format unchanged) + the hindi-written-coverage mapping; the anatomy E2E debt CLOSED -> current = slot 6 political-science ch.3 (the hss lane collision-checked at STATE time)",
+ "updated": "2026-12-16 (run 24, the 555249 fire 03:20 +08: slot 6 humanities' fourth visit — political-science ch.4 'Democracy and Representation' CLOSED COMPLETE 4 of 4 — 4.1 'Democracy's Models and Legitimacy' pol-democracy-models-legitimacy 6,001w engine 65/65 key [3,0,4,2,0]; 4.2 'Regimes: The Census' pol-regimes-census 6,206w 81/81 key [0,3,4,1,4]; 4.3 'Voting, Parties and Party Systems' pol-voting-parties-systems 6,010w 82/82 key [3,4,0,1,3]; 4.4 'Groups, Interests and Movements' pol-groups-interests-movements 5,786w 79/79 key [2,0,1,4,4] — 24,003 chapter words; pin_check_pol4 112/112 pre-prose; the four keys probed FREE vs the live 592-census; THE STALE-CURRENT REPAIR: run 20 had already closed pol ch.3 — the pointer's slot-6/current re-derived to ch.4 at STATE time; the wall ridden by precedent (orchestrator-writes, the 100% empty rate over five fires); verify-pol-ch04 58/58 with the 17-key whole-book census; lint 0, scoped tsc 0 lane files (314 baseline = siblings' wip), pack 918 written (+4) check PASS, routes 200 x4 prod-standalone, SVG audit 16/0 (14 at-source fixes), coverage 857/857, toc 4023/4023; the ch.4 E2E battery 192/0; RIDERS: the cds row re-verified from the official UPSC notice + pol-ch04-ground banked (EIU/FH/V-Dem/PIB-ECI legs) -> current = slot 7 engineering/thermodynamics ch.4 (the eng lane holds mechanics ch.9 — the STATE-time collision check rides the next fire)",
  "mandate": "Three repeating duties: (1) RESEARCH - keep re-verifying the world's exam syllabi against the library (the registry is never done: new courses, new syllabi, un-researched 'adjacent' entries); (2) AUTHOR - close the highest exam-demand UNWRITTEN units, one complete chapter per fire, whole-chapter swarm per RUN_PROTOCOL; (3) ENRICH - where the research shows a gap inside ALREADY-WRITTEN lessons, add the missing ground add-only (quiz keys and answers untouched unless a real error is proven; never collide with the figures lane's in-flight lesson).",
  "allSubjectsLaw": "OWNER DIRECTIVE 2026-11-30, BINDING: this lane is NOT specific to any one subject - it serves ALL SUBJECTS. The rotation below cycles through every discipline of the library; CONSECUTIVE FIRES MUST AUTHOR UNITS OF DIFFERENT SUBJECTS; no subject may own two consecutive fires, and a full cycle touches every shelf before any shelf repeats. Within a cycle the discipline order is fixed (the queue below); at STATE time each fire collision-checks its queued unit against the seven sibling lanes' pointers (RESUME_POINTER / CS_ / ENG_ / HSS_ / PHYSICS_ / CHEMISTRY_AUTHORING_POINTER / FIGURES_LANE_POINTER): if the queued book or its opening chapter is a sibling lane's current or plausibly-next unit, SKIP that rotation slot this fire (log the swap, do not delete the entry) and take the NEXT rotation slot - the skipped slot rejoins its place next cycle. The standing law 'one unit of one subject at a time' is unchanged: each FIRE still authors exactly one unit of one subject.",
  "rotation": [
@@ -85,13 +85,13 @@
   "sourcesBlock": "SOURCE_LOG.md '2026-11-29 exam-gap lane run 1'"
  },
  "current": {
-  "book": "political-science",
-  "chapter": 3,
-  "discipline": "humanities (rotation slot 6)",
-  "title": "ch.3 (re-derive the title from book.ts at STATE time)",
-  "why": "the all-subjects rotation: slot 5's third visit closed hindi ch.3; slot 6 humanities advances the political-science book (this lane's own shelf book: ch.1-2 written runs 8/12 per the pointer history); the hss lane is on world-history — read HSS_AUTHORING_POINTER.json at STATE time and SKIP-AND-LOG only if the hss lane has reached or plans political-science",
-  "riders": "FIRST: the anatomy ch.4 E2E debt is CLOSED (192/0 this run) — no E2E re-ride pending; the adjacent registry upgrade (one official-source row, the cds/ibps-po class); THEN the unit",
-  "plannedLessons": "re-derive from src/data/library/books/humanities/political-science/book.ts at STATE time"
+  "book": "thermodynamics",
+  "chapter": 4,
+  "discipline": "engineering (rotation slot 7)",
+  "title": "ch.4 (re-derive the title from book.ts at STATE time)",
+  "why": "the all-subjects rotation: slot 6's fourth visit closed pol ch.4 (the stale-current repair: ch.3 was already complete at run 20); slot 7 engineering advances the thermodynamics book (this lane's own shelf book: ch.1-2 written runs 7/16, ch.3 written run 21 per the shared WORKLOG); the eng lane is on engineering-mechanics ch.9 — read ENG_AUTHORING_POINTER.json at STATE time and SKIP-AND-LOG only if the eng lane has reached or plans thermodynamics",
+  "riders": "FIRST: the adjacent registry upgrade (one official-source row, the ibps-po/sbi-po class per the remainingResearch list); THEN the unit",
+  "plannedLessons": "re-derive from src/data/library/books/engineering/thermodynamics/book.ts at STATE time"
  },
  "queue": [],
  "enrichmentQueue": [
@@ -203,6 +203,11 @@
    "run": 23,
    "date": "2026-12-15",
    "what": "slot 5 languages' third visit — hindi ch.3 'The Verbal System' CLOSED COMPLETE 4 of 4 (24,246 words; engines 56+50+44+39; pin 72/72; keys [0,1,2,4,0]/[1,4,3,0,1]/[1,0,4,3,4]/[4,3,2,0,3] library-fresh vs the IN-PROCESS census after the key-census trap fix; the 4-seat gateway wall -> ORCHESTRATOR-WRITES; verify-hindi-ch03 89/89; pack v20 885 (+4); SVG audit 25/0; the hindi E2E battery 192/0; the anatomy ch.4 E2E re-ride cleared 192/0 closing the run-22 debt; clat row reverified) -> slot 6 political-science ch.3"
+  },
+  {
+   "run": 24,
+   "date": "2026-12-16",
+   "what": "slot 6's fourth visit — political-science ch.4 'Democracy and Representation' CLOSED COMPLETE 4 of 4 (24,003 words; keys [3,0,4,2,0]/[0,3,4,1,4]/[3,4,0,1,3]/[2,0,1,4,4] library-fresh vs the live 592-census; pin 112/112 pre-prose; the STALE-CURRENT REPAIR — run 20 had closed ch.3, the pointer re-derived to ch.4 at STATE time; the wall ridden by precedent, orchestrator-writes; verify-pol-ch04 58/58; pack 918 (+4); SVG audit 16/0; E2E 192/0; the cds row re-verified + pol-ch04-ground banked) -> slot 7 thermodynamics ch.4"
   }
  ]
 }

@@ -2066,3 +2066,14 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/audit-dm-svg-patch.py
 !/scripts/audit-dm-svg-split.py
 !/scripts/audit-dm-svg-split-repair.py
+
+# exception: the exam-gap lane RUN 24 pol-ch04 harnesses (the per-run pattern)
+!/docs/research/pol-ch04-wip/
+!/scripts/assemble_pol4.py
+!/scripts/verify-pol-ch04.ts
+!/scripts/e2e-pol-ch4.sh
+!/scripts/e2e-pol-41.page.js
+!/scripts/e2e-pol-42.page.js
+!/scripts/e2e-pol-43.page.js
+!/scripts/e2e-pol-44.page.js
+!/tsconfig.pol-ch04.json

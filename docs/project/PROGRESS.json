@@ -1,7 +1,7 @@
 {
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-15 (maths DM RUN 10 — THE DISCRETE MATHEMATICS BOOK CLOSES: all ten chapters complete, 33 lessons, 539,243 words, 424 SVGs clean, 495 exercises, the third recycle ridden with the recovery drill; pack 914 lessons)",
+ "updated": "2026-12-16 (exam-gap RUN 24: political-science ch.4 Democracy and Representation CLOSED COMPLETE 4/4 — 24,003 words, verify 58/58, E2E 192/0, SVG audit 16/0, pack 918 (+4); pointer -> slot 7 thermodynamics ch.4)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -5575,5 +5575,70 @@
   "bookCensus": "THE WHOLE BOOK: 10 chapters, 33 lessons, 539,243 words, 424 SVGs 0 XML errors, 495 exercises, 33 keys pairwise distinct, the five no-duplication contracts honored, the GATE CS register priced throughout",
   "gates": "pins_dm10 31/31; v-dm1001 harness 101/101; tsc 0; eslint 0; pack PASS 914 lessons; routes 200",
   "next": "the next mathematics book per the owner's whole-shelf directive"
+ },
+ "examGapRun24": {
+  "date": "2026-12-16",
+  "fire": "job 555249, the 03:20 +08 fire, trace cron-agent-loop-202612160320",
+  "unit": "political-science ch.4 'Democracy and Representation' CLOSED COMPLETE 4/4 (slot 6's fourth visit; 24,003 words)",
+  "lessons": {
+   "pol-democracy-models-legitimacy": {
+    "words": 6001,
+    "engine": 65,
+    "key": [
+     3,
+     0,
+     4,
+     2,
+     0
+    ]
+   },
+   "pol-regimes-census": {
+    "words": 6206,
+    "engine": 81,
+    "key": [
+     0,
+     3,
+     4,
+     1,
+     4
+    ]
+   },
+   "pol-voting-parties-systems": {
+    "words": 6010,
+    "engine": 82,
+    "key": [
+     3,
+     4,
+     0,
+     1,
+     3
+    ]
+   },
+   "pol-groups-interests-movements": {
+    "words": 5786,
+    "engine": 79,
+    "key": [
+     2,
+     0,
+     1,
+     4,
+     4
+    ]
+   }
+  },
+  "gates": {
+   "pin_check": "112/112 pre-prose",
+   "verify": "58/58",
+   "pack": "918 written (+4), check PASS",
+   "svg_audit": "16/0",
+   "e2e": "192 PASS / 0 FAIL",
+   "routes": "200 x4 prod-standalone",
+   "coverage": "857/857",
+   "toc": "4023/4023",
+   "lint": "0 lane errors",
+   "tsc": "0 lane errors (314 baseline = siblings wip)"
+  },
+  "research": "cds row re-verified from the official UPSC notice + the written-coverage mapping extended; SOURCE_LOG += pol-ch04-ground (EIU/FH/V-Dem/PIB-ECI/IDEA/UPSC legs)",
+  "pointer": "current -> slot 7 engineering/thermodynamics ch.4; the stale-current repair (run 20 had closed pol ch.3) logged"
  }
 }

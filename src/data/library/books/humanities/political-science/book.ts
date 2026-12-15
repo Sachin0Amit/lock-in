@@ -2,17 +2,19 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
 
 /**
  * Political Science — the first book of the Polity & Governance branch.
  *
-  * STATUS: IN-PROGRESS (exam-gap lane RUN 20, 2026-12-14) — ch.1 'What Is Politics?'
+  * STATUS: IN-PROGRESS (exam-gap lane RUN 24, 2026-12-16) — ch.1 'What Is Politics?'
  * COMPLETE 5/5 (run 6-resume) + ch.2 'The Concepts of Political Theory' COMPLETE
- * 4/4 (RUN 15) + ch.3 'Ideologies and the Political Economy' COMPLETE 4/4 (RUN 20,
- * the ALL-SUBJECTS rotation slot 6's third visit; the two registry-debris titles in
- * the old ch.3 plan left with the shipped chapter, the HSS run-13 precedent).
- * Chapters 4-10 planned. Lesson ids use the `pol-` prefix (verified unused across
- * all existing lesson ids).
+ * 4/4 (RUN 15) + ch.3 'Ideologies and the Political Economy' COMPLETE 4/4 (RUN 20)
+ * + ch.4 'Democracy and Representation' COMPLETE 4/4 (RUN 24, the ALL-SUBJECTS
+ * rotation slot 6's fourth visit; the two registry-debris titles in the old ch.4
+ * plan left with the shipped chapter as named leak lines, the HSS run-13 and
+ * pol run-20 precedents). Chapters 5-10 planned. Lesson ids use the `pol-`
+ * prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Political Science owns the theory-and-polity register. International Relations owns the inter-state order (Heywood’s world-order chapters are named here, priced there); Public Administration owns the administrative machinery (the Wilson-to-New-Public-Management arc); Law and Legal Studies owns the constitutional-law depth (this book’s constitutional chapters are the political reading of the same text — cross-referenced both ways); Ethics owns the public-values register; the Mathematics shelf’s statistics book owns the psephology’s statistical craft (cross-referenced).
  *
@@ -28,23 +30,7 @@ const chapters: Chapter[] = [
   chapter1,
   chapter2,
   chapter3,
-  {
-    number: 4,
-    slug: 'democracy-and-representation',
-    title: 'Democracy and Representation',
-    summary:
-      'Democracy\u2019s models — direct, representative, participatory, deliberative — with legitimacy\u2019s performance crisis; the regime census (democratic, authoritarian, hybrid — the third-wave and its reversals); elections and representation\u2019s theories (the trustee against the delegate, the mandate theory); voting behaviour\u2019s sociological and economic models; parties and party systems (the Sartori census; India\u2019s party system\u2019s evolution from the Congress system to coalition to the present); and the pressure groups, movements and interests — Heywood\u2019s register carried whole.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Democracy\u2019s Models and Legitimacy',
-      'Regimes: The Census',
-      'Voting, Parties and Party Systems',
-      'Groups, Interests and Movements',
-      'Civil Liberties, Civil Rights and American Political Culture',
-      'The RPA and the Elections',
-    ],
-  },
+  chapter4,
   {
     number: 5,
     slug: 'constitutions-and-institutions',

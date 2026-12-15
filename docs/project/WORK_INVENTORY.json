@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-15 20:09:40 (Asia/Kolkata)",
+  "generated": "2026-12-16 01:47:48 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -56187,7 +56187,7 @@
         "description": "The discipline in one arc. What politics is (power, authority, legitimacy, the state’s definitions) and the approaches; the political theory core — freedom, equality, social justice, rights, citizenship, secularism, nationalism as CONTESTED concepts each with their thinkers; the ideologies — liberalism, conservatism, socialism, nationalism, feminism, ecologism, with political economy and globalisation; democracy’s models and legitimacy, elections, representation, voting behaviour; constitutions, the rule of law, executives, legislatures, judiciaries and the separation of powers; then the Indian spine: the Constitution’s making, salient features, fundamental rights and duties, the federal structure, parliament, the executive and the judiciary, elections and the RPA, constitutional bodies; parties, pressure groups, political culture and identity politics; Indian political thought (Kautilya, Gandhi, Ambedkar, Aurobindo); the comparative glance; and the world-order pointer. Cross-references International Relations (the world-order depth), Public Administration (the governance machinery) and Law and Legal Studies (the constitutional-law depth) and hands off to the Humanities shelf’s Ethics for public-values register.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -57074,19 +57074,268 @@
             "number": 4,
             "slug": "democracy-and-representation",
             "title": "Democracy and Representation",
-            "summary": "Democracy’s models — direct, representative, participatory, deliberative — with legitimacy’s performance crisis; the regime census (democratic, authoritarian, hybrid — the third-wave and its reversals); elections and representation’s theories (the trustee against the delegate, the mandate theory); voting behaviour’s sociological and economic models; parties and party systems (the Sartori census; India’s party system’s evolution from the Congress system to coalition to the present); and the pressure groups, movements and interests — Heywood’s register carried whole.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Democracy’s Models and Legitimacy",
-              "Regimes: The Census",
-              "Voting, Parties and Party Systems",
-              "Groups, Interests and Movements",
-              "Civil Liberties, Civil Rights and American Political Culture",
-              "The RPA and the Elections"
+            "summary": "The representation register taught as four live audits: democracy’s models and legitimacy (Rousseau’s 1762 assembly, Mill’s 1861 representative turn, Schumpeter’s 1942 minimalist floor, Pateman’s 1970 participation and Habermas’s 1992 deliberation; Weber’s three wells of obedience, Scharpf’s input/output ledger, Dahl’s polyarchy map with its eight requirements; the 2024 data rows — EIU 5.17, Freedom House’s 19th decline year, V-Dem’s 72% — and the Citizens’ Assembly’s 99+1 pipeline); the regimes census (Huntington’s three waves 1828–1926, 1943–1962, 1974→ with the Carnation start and the reverse waves, Linz’s four authoritarian traits against Friedrich-Brzezinski’s six-syndrome total, Levitsky-Way’s competitive authoritarianism, Linz-Stepan’s five arenas, Almond-Verba’s 1963 civic culture, India’s 1975–77 Emergency as the slippage case); voting, parties and party systems (Burke’s 1774 trustee, the delegate, the mandate and the party proxy; the 1944/1957/1960 behaviour trio; Duverger’s two gears, Sartori’s seven-shelf census, the Congress system’s 1952 anchor — 17.3 crore electors, 489 seats, 364 at 45% — through 1967’s 283 of 520, 1977’s Janata verdict, the 1989–2014 coalition era to 2014’s 282 and 2024’s 97.97 crore electors at 65.79%); and the groups register (Madison’s 1787 factions, Bentley 1908 and Truman 1951, Dahl’s 1961 New Haven, Schmitter’s five-adjective corporatism, Olson’s 1965 free rider with the worked 10,000-member ledger, Lowi’s 1969 capture critique, the insider–outsider spectrum, the NSM trio, India’s chambers 1895/1927, the 1926 unions frame, the 2011→26 November 2012 movement-to-party career, and the farm-laws borders 26 November 2020 – 19 November 2021).",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pol-democracy-models-legitimacy",
+                "number": "4.1",
+                "title": "Democracy’s Models and Legitimacy",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6001,
+                "readMins": 30,
+                "concepts": [
+                  "direct democracy",
+                  "representative democracy",
+                  "the minimalist model",
+                  "participatory democracy",
+                  "deliberative democracy",
+                  "Weber’s legitimacy types",
+                  "input and output legitimacy",
+                  "polyarchy"
+                ],
+                "objectives": [
+                  "reconstruct the four democracy models from their charter texts (1762, 1861, 1942, 1970, 1992)",
+                  "state Schumpeter’s 1942 definition and derive the minimalist floor’s two conditions",
+                  "run Weber’s three-well typology as a diagnostic on any command’s obedience",
+                  "score any headline on Scharpf’s input/output ledger and name the failure mode",
+                  "apply Dahl’s two dimensions and eight requirements as a working audit",
+                  "price the 2024 democracy-data rows (EIU, Freedom House, V-Dem) on the ledger"
+                ],
+                "prerequisites": [
+                  "pol-authority-and-legitimacy",
+                  "pol-power-and-its-faces"
+                ],
+                "sources": [
+                  "pol-ch04-ground"
+                ],
+                "blockCounts": {
+                  "heading": 4,
+                  "para": 22,
+                  "figure": 4,
+                  "callout": 5,
+                  "terms": 1,
+                  "derivation": 1,
+                  "table": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "historical": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "pol-regimes-census",
+                "number": "4.2",
+                "title": "Regimes: The Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6001,
+                "readMins": 30,
+                "concepts": [
+                  "the three waves",
+                  "authoritarianism’s four traits",
+                  "the totalitarian syndrome",
+                  "competitive authoritarianism",
+                  "the five arenas",
+                  "the civic culture",
+                  "the democracy indices"
+                ],
+                "objectives": [
+                  "date Huntington’s three waves and their reversals, and compute each wave’s length",
+                  "distinguish Linz’s authoritarian four from the Friedrich-Brzezinski six-syndrome total by the residue principle",
+                  "run the EIU band ladder and the 2024–2026 data rows (EIU, Freedom House, V-Dem) as a classification drill",
+                  "audit any country with Linz-Stepan’s five arenas and name the failing one",
+                  "price India’s 2024 election and the 1975–1977 Emergency as the census’s largest instrument and its slippage case",
+                  "state why the ballot alone cannot boundary the democratic shelf"
+                ],
+                "prerequisites": [
+                  "pol-authority-and-legitimacy",
+                  "pol-democracy-models-legitimacy"
+                ],
+                "sources": [
+                  "pol-ch04-ground"
+                ],
+                "blockCounts": {
+                  "heading": 2,
+                  "para": 24,
+                  "figure": 4,
+                  "callout": 5,
+                  "table": 1,
+                  "derivation": 1,
+                  "terms": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "pol-voting-parties-systems",
+                "number": "4.3",
+                "title": "Voting, Parties and Party Systems",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6000,
+                "readMins": 30,
+                "concepts": [
+                  "the trustee against the delegate",
+                  "the mandate theory",
+                  "voting behaviour’s three models",
+                  "Duverger’s law",
+                  "Sartori’s seven-system census",
+                  "the Congress system",
+                  "the coalition era"
+                ],
+                "objectives": [
+                  "state the four representation theories with their charters (1774 and after) and the judgement’s home",
+                  "run the three behaviour models (1944, 1957, 1960) as layers on a fresh result",
+                  "derive Duverger’s two-party tendency from the mechanical and psychological gears",
+                  "sort party systems on Sartori’s two axes and seven shelves",
+                  "price India’s party-system phases (1952, 1967, 1977, 1989, 2014, 2024) with the census numbers",
+                  "name where the mandate theory lives in a coalition era"
+                ],
+                "prerequisites": [
+                  "pol-democracy-models-legitimacy",
+                  "pol-regimes-census"
+                ],
+                "sources": [
+                  "pol-ch04-ground"
+                ],
+                "blockCounts": {
+                  "heading": 2,
+                  "para": 24,
+                  "figure": 4,
+                  "callout": 4,
+                  "derivation": 1,
+                  "table": 1,
+                  "example": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "pol-groups-interests-movements",
+                "number": "4.4",
+                "title": "Groups, Interests and Movements",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6001,
+                "readMins": 30,
+                "concepts": [
+                  "protective and promotional groups",
+                  "pluralism",
+                  "corporatism",
+                  "the free rider",
+                  "insider and outsider tactics",
+                  "the new social movements",
+                  "the movement-to-party career"
+                ],
+                "objectives": [
+                  "classify any named group on both cuts (protective/promotional; insider/outsider)",
+                  "run Olson’s free-rider ledger on a fresh group size and name the escapes",
+                  "state Schmitter’s five-adjective corporatism definition and the pluralist alternative",
+                  "price the movement-to-party career with India’s 2011–2014 sequence",
+                  "map a policy file’s three influence stages and the tactics each stage buys",
+                  "apply the 2020–21 farm-laws case across every register of the seat"
+                ],
+                "prerequisites": [
+                  "pol-voting-parties-systems",
+                  "pol-state-and-sovereignty"
+                ],
+                "sources": [
+                  "pol-ch04-ground"
+                ],
+                "blockCounts": {
+                  "heading": 2,
+                  "para": 24,
+                  "figure": 5,
+                  "table": 1,
+                  "derivation": 1,
+                  "example": 1,
+                  "callout": 4,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 13
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 24003
           },
           {
             "number": 5,
@@ -97129,14 +97378,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 679,
-      "totalLines": 753845,
+      "srcFilesTracked": 680,
+      "totalLines": 758065,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 708950,
+        "src/data/library (content model + books)": 713170,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -182554,33 +182803,221 @@
           "del": 8
         }
       ]
+    },
+    {
+      "sha": "830d70e3bf02c6b738fd1b201d1ba6ab19f747b7",
+      "short": "830d70e3",
+      "date": "2026-12-15 14:39",
+      "message": "maths DM RUN 10 — THE DISCRETE MATHEMATICS BOOK CLOSES: ch.10 'The Synthesis and the Doorstep' COMPLETE 3 of 3, the whole book ten chapters, 33 lessons, 539,243 words — dm1001 'The Craft Census' 16,088w key 01421 + dm1002 'The Book in One Page' 16,365w key 01431 + dm1003 'The Doorsteps' 16,478w key 01434 (the third recycle ridden with the recovery drill — rescue, reset, restore, push; every seat pushed at landing) — GATES: pins_dm10 31/31, the final harness v-dm1001.ts 101/101, 424 DM SVGs 0 XML errors (audit grown for ch-10), tsc 0, eslint 0, lib:pack + lib:check PASS 914 lessons (+3), routes 200 x5; the close: assemble_dm10 -> ch-10.ts (544,223 chars) + book.ts chapter10 swap + THE BOOK'S STATUS: COMPLETE — the whole-book census: 10 chapters, 33 lessons, 539,243 words, 424 code-computed SVGs clean, 495 exercises, 33 quiz keys all one-repeat pairwise distinct, the five no-duplication contracts honored, the GATE CS register priced throughout, the pins engines dm1-dm10 all green; THE BOOK-CLOSE LEDGERS: WORKLOG + PROGRESS mathsRun10 + DETAILED_LOG + RESUME_POINTER -> the next mathematics book per the owner's whole-shelf directive + WORK_INVENTORY regenerated",
+      "filesChanged": 9,
+      "insertions": 4903,
+      "deletions": 52,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 14,
+          "del": 1
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 390,
+          "del": 33
+        },
+        {
+          "path": "docs/research/dm-ch10-wip/v-dm1001.ts",
+          "add": 277,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-dm-shipped-svg.ts",
+          "add": 2,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/book.ts",
+          "add": 2,
+          "del": 14
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-10.ts",
+          "add": 4202,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "29894149ca84bc08f10eee4fac858341582f2475",
+      "short": "29894149",
+      "date": "2026-12-15 18:35",
+      "message": "OWNER-DIRECTED DM SVG AUDIT (the 23:35 IST chemistry-lane fire): all 424 shipped discrete-mathematics SVGs audited — static battery 424/424 CLEAN (XML, viewBox, NaN, raster/hotlink/watermark, dangling refs, dup ids, degenerate paths; 4 flags all false positives: 'source:', 'credit', 'null graph') — rendered battery (real-font getBBox severity, the audit-svg-overlaps lineage) found 237/424 figures with real defects (201 CLIP / 510 RECT / 63 T2T / 115 TINY); FIXED + re-verified per round: 264 shrink-to-fit font patches + 107 balanced caption line-splits + the deterministic splice repair (119 calls) -> residuals 156/424 (CLIP 20 / RECT 376 / T2T 53 / TINY 125 pill-resize rides); GATES: static 424/424 every round, all 10 DM chapter modules execute under bun, DM tsc 0 (tsconfig.dm-ch10.json exit 0 + full-repo DM files clean), eslint 0 DM book, lib:pack v51 + lib:check PASS 914 lessons exactly; BANKED: docs/research/dm-svg-audit-20261216.md (method + before/after + 60-row fix-queue) + scripts/audit-dm-svg-* tooling whitelist-added for the maths lane's shelter ride; CHEMISTRY RUN 18 (Electrochemistry) DEFERS to the next honored fire, pointer unchanged, no chemistry files touched; ledgers WORKLOG + CHEMISTRY_AUTHORING_POINTER updated",
+      "filesChanged": 21,
+      "insertions": 1208,
+      "deletions": 281,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/dm-svg-audit-20261216.md",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-dm-svg-harness.py",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-dm-svg-patch.py",
+          "add": 137,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-dm-svg-severity.page.js",
+          "add": 98,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-dm-svg-severity.sh",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-dm-svg-split-repair.py",
+          "add": 78,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-dm-svg-split.py",
+          "add": 227,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-dm-svg-static.py",
+          "add": 156,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-01.ts",
+          "add": 30,
+          "del": 30
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-02.ts",
+          "add": 14,
+          "del": 14
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-03.ts",
+          "add": 28,
+          "del": 26
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-04.ts",
+          "add": 16,
+          "del": 15
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-05.ts",
+          "add": 18,
+          "del": 18
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-06.ts",
+          "add": 83,
+          "del": 75
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-07.ts",
+          "add": 29,
+          "del": 26
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-08.ts",
+          "add": 49,
+          "del": 42
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-09.ts",
+          "add": 31,
+          "del": 24
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-10.ts",
+          "add": 9,
+          "del": 6
+        }
+      ]
+    },
+    {
+      "sha": "354e402c072039192f83c1959797eb618ab5d4d2",
+      "short": "354e402c",
+      "date": "2026-12-15 18:35",
+      "message": "DM-SVG-AUDIT push record: 830d70e3..29894149 synced, anonymous ls-remote verified; no token anywhere",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 201,
+    "chaptersWritten": 202,
     "chaptersInProgress": 0,
-    "lessonsWritten": 914,
-    "wordsAuthored": 7156677,
-    "termsDefined": 8708,
-    "quizItems": 4570,
-    "exerciseQuestions": 10214,
+    "lessonsWritten": 918,
+    "wordsAuthored": 7180680,
+    "termsDefined": 8753,
+    "quizItems": 4590,
+    "exerciseQuestions": 10274,
     "blockTotals": {
-      "para": 21603,
-      "callout": 6113,
-      "heading": 6074,
+      "para": 21697,
+      "callout": 6131,
+      "heading": 6084,
       "list": 879,
-      "terms": 1261,
+      "terms": 1265,
       "image": 104,
       "equation": 1116,
-      "figure": 3204,
-      "derivation": 1494,
-      "table": 2032,
-      "example": 3432,
-      "quiz": 914,
-      "exercises": 918,
+      "figure": 3221,
+      "derivation": 1498,
+      "table": 2036,
+      "example": 3436,
+      "quiz": 918,
+      "exercises": 922,
       "formula": 2799,
       "algorithm": 571,
       "glossary": 2,
