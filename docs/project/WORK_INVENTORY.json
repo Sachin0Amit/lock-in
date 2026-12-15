@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-15 07:32:08 (Asia/Kolkata)",
+  "generated": "2026-12-15 09:05:34 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -44713,7 +44713,7 @@
         "description": "The shelf’s foundation stone: everything mechanical, electrical and civil that follows assumes this book’s discipline. Force vectors and the free-body diagram as the engineer’s first instrument; equilibrium of particles and rigid bodies; moments, couples and force system resultants; structural analysis by trusses (joints and sections), frames and machines; friction with its honest applications — rolling resistance, belt-pulley, brakes, clutches, the screw jack and wedges; centroids, centres of gravity and area moments of inertia; virtual work as the elegant end of statics; then the dynamics arc — plane kinematics of particles and rigid bodies, force and acceleration, work-energy and impulse-momentum (linear and angular), and Lagrange’s equations as the gateway to analytical mechanics. Cross-references Mathematical Methods for Engineering (the vector calculus) and hands off to Strength of Materials (Statics earns its stress) and Theory of Machines (the dynamics of engineered links).",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 7,
+        "chaptersWritten": 8,
         "chapters": [
           {
             "number": 1,
@@ -46171,14 +46171,155 @@
             "slug": "kinetics-force-and-acceleration",
             "title": "Kinetics: Force and Acceleration",
             "summary": "Newton’s second law for particles and for rigid bodies in plane motion (translation, fixed-axis rotation, general plane motion with the kinetic diagram drawn beside the free-body diagram), angular momentum of a rigid body, and the gyroscopic effect named here and priced fully in Theory of Machines.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Kinetic Diagram Beside the Free-Body",
-              "Angular Momentum and the Gyroscopic Glimpse"
+            "status": "complete",
+            "lessonsWritten": 2,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "mech-kinetic-diagram-free-body",
+                "number": "8.1",
+                "title": "The Kinetic Diagram Beside the Free-Body",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7633,
+                "readMins": 38,
+                "concepts": [
+                  "kinetics",
+                  "free-body diagram",
+                  "kinetic diagram",
+                  "newton second law",
+                  "equations of motion",
+                  "translation",
+                  "rotation about a fixed axis",
+                  "general plane motion",
+                  "normal-tangential components",
+                  "rolling without slipping"
+                ],
+                "objectives": [
+                  "Draw the free-body diagram and the kinetic diagram as two equal panels and read the second law as the equality between them, for a particle (m·a) and for a rigid body (m·a_G + I_G·α).",
+                  "Price the incline read end to end: the W1 crate’s N = 106.691 N, f = 26.673 N and a = 1.131395 m s⁻² from one perpendicular row and one along-slope row.",
+                  "Run the n-t form where the path curves: the W2 crest read N = 10374 N = 0.7554 mg and the weightless speed √(gρ) = 24.261080 m s⁻¹, with the dip’s sign flip named.",
+                  "Enforce the translation row ΣM_G = 0: the W3 slab’s normal shifting x = 0.254842 m forward of G to pay a pull applied at h = 0.5 m.",
+                  "Take moment rows about the pin to retire reactions, then sell them by force rows: the W4 rod’s α = 3g/2L = 12.2625 rad s⁻², a_G = 3g/4 and the dynamic pin reaction O_y = mg/4 = 14.715 N.",
+                  "Close the rolling loop with the no-slip bond: the W5 cylinder’s a = F/(m + I/R²) = 2F/3m = 1.6 m s⁻² with f = 16 N and μ_min = 0.081549, and the W6 pulley pair’s shared a = 3.773077 m s⁻² with T = 30.184615 N."
+                ],
+                "prerequisites": [
+                  "mech-curvilinear-motion-components",
+                  "mech-general-plane-motion-velocity",
+                  "mech-force-vectors-and-their-resultants"
+                ],
+                "sources": [
+                  "ncert-keph104-laws-of-motion",
+                  "ncert-keph106-particles-rotation",
+                  "hibbeler-14e-dynamics",
+                  "beer-johnston-dynamics"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 15,
+                  "callout": 7,
+                  "derivation": 1,
+                  "example": 6,
+                  "figure": 6,
+                  "table": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 1,
+                  "exam": 2,
+                  "warn": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 10
+              },
+              {
+                "id": "mech-angular-momentum-gyroscopic-glimpse",
+                "number": "8.2",
+                "title": "Angular Momentum and the Gyroscopic Glimpse",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6580,
+                "readMins": 33,
+                "concepts": [
+                  "angular momentum",
+                  "rigid body",
+                  "fixed-axis rotation",
+                  "conservation of angular momentum",
+                  "moment of inertia",
+                  "angular impulse",
+                  "gyroscopic couple",
+                  "precession",
+                  "spin rate"
+                ],
+                "objectives": [
+                  "Compute a particle’s angular momentum about a named point from the arm — L = m·v·d — and prove its constancy along a straight line with the r·sin φ = d identity (W1: 3.0 kg·m² s⁻¹ at every position).",
+                  "Move from the one-particle ledger to the rigid body’s stock H = I·ω on the symmetry-axis register, with the geometry lever priced (W3: disc 8.64 vs ring 17.28 at the same spin).",
+                  "Apply the rate law τ = dH/dt forward and backward — the constant-torque line L(t) = M·t (W5: 18 at t = 3) and the brake time I·ω/M (6 s for the roster’s flywheel).",
+                  "Run the conservation audit honestly: name the axis, verify zero torque, then price I₁·ω₁ = I₂·ω₂ (W4: 5.25 rad s⁻¹) and the KE rise the rider’s own muscles paid (8.4 → 22.05 J).",
+                  "Bookkeep a capture event: angular momentum conserved (1.5 kg·m² s⁻¹ lands), kinetic energy not (15 J → 1.2857 J), the merged I grown by m·r².",
+                  "Price the gyroscopic couple C = I·ω_s·φ̇ once (W6: 15 N·m; bicycle 10.8; ship 16.2) and hand the direction story to Theory of Machines as the chapter summary promises."
+                ],
+                "prerequisites": [
+                  "mech-kinetic-diagram-free-body",
+                  "mech-general-plane-motion-velocity",
+                  "mech-force-vectors-and-their-resultants"
+                ],
+                "sources": [
+                  "ncert-keph106-particles-rotation",
+                  "ncert-keph104-laws-of-motion",
+                  "hibbeler-14e-dynamics",
+                  "beer-johnston-dynamics"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 16,
+                  "callout": 6,
+                  "example": 6,
+                  "figure": 6,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 1,
+                  "exam": 2,
+                  "warn": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 14213
           },
           {
             "number": 9,
@@ -95676,14 +95817,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 673,
-      "totalLines": 728258,
+      "srcFilesTracked": 674,
+      "totalLines": 729358,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 683363,
+        "src/data/library (content model + books)": 684463,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -95919,12 +96060,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -179617,34 +180120,348 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "0030e5c3205256d45d2522b75045a63e43396050",
+      "short": "0030e5c3",
+      "date": "2026-12-15 02:02",
+      "message": "chemistry: RUN 17 post-rebase — WORK_INVENTORY regenerated on the merged exam-gap RUN 23 tree",
+      "filesChanged": 1,
+      "insertions": 877,
+      "deletions": 32,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 877,
+          "del": 32
+        }
+      ]
+    },
+    {
+      "sha": "494e58692bcaf24541dc1bfc9750863b0efcaa3a",
+      "short": "494e5869",
+      "date": "2026-12-15 02:02",
+      "message": "chemistry: RUN 17 push record: 4d2f6419..0030e5c3 synced (FIRST-SHIPPED-STANDS rebase over the exam-gap RUN 23 line; the union-resolved ledgers never-fork; ls-remote == HEAD == remote main; PAT one-time URLs only, no token in any file)",
+      "filesChanged": 1,
+      "insertions": 3,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 3,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "921d121b467b8fffd29fa9446be6071fd8859c6c",
+      "short": "921d121b",
+      "date": "2026-12-15 02:32",
+      "message": "ENG RUN 15 ground REBANKED after the ninth sandbox recycle (the first ground commit 42607dd9 was erased locally, never pushed): pin_check_mech8.py 123/123 GREEN pre-prose (same numbers re-derived; quiz keys 8.1 [0,0,1,1,4] / 8.2 [0,0,2,2,3], disjoint from all 21 banked, spread >=3, within-key variety); MECH_CH08_MASTER_PLAN.md (committed this time); references re-downloaded: keph104 Laws of Motion + keph106 rotation (two REAL BOOKS) + UW ME230 week7 (Hibbeler ch.17 register); EVERYTHING PUSHED AT EVERY STAGE per the recycle-proofing law",
+      "filesChanged": 5,
+      "insertions": 8159,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/mech-ch08-wip/MECH_CH08_MASTER_PLAN.md",
+          "add": 146,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch08-wip/keph104-laws-of-motion.txt",
+          "add": 2144,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch08-wip/keph106.txt",
+          "add": 3792,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch08-wip/week7-planar-kinetics.txt",
+          "add": 1775,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_mech8.py",
+          "add": 302,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "3ed1bce2305d9e74ec02bb43026d391ceafacad6",
+      "short": "3ed1bce2",
+      "date": "2026-12-15 02:34",
+      "message": "ENG RUN 15 seat 8.1 STAGE A banked (orchestrator-writes after the 7th+8th empty swarm deaths): part-mech801.ts header + mech8A helper family (14 fns) + c81 DLD slate + figure builders F1-F6 computed from the pinned bank",
+      "filesChanged": 1,
+      "insertions": 233,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/mech-ch08-wip/part-mech801.ts",
+          "add": 233,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "57898b23bf65774b2d90102437ea8795eedbcc5b",
+      "short": "57898b23",
+      "date": "2026-12-15 02:36",
+      "message": "ENG RUN 15 seat 8.1 STAGE B banked: opening + sec1 (the second law as engine + the kinetic-diagram definition + the translation moment-row derivation) + sec2 (W1 incline 1.131395 + W2 crest 10374/0.7554/24.261080) + sec3 (W3 slab N-shift 0.254842 + the species table)",
+      "filesChanged": 1,
+      "insertions": 71,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/mech-ch08-wip/part-mech801.ts",
+          "add": 71,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "3f9f41b0c4a53526e178994092d45881604125e2",
+      "short": "3f9f41b0",
+      "date": "2026-12-15 02:47",
+      "message": "ENG RUN 15 seat 8.1 COMPLETE (orchestrator-writes, 7th+8th empty swarm deaths): part-mech801.ts 7,633 counted words — 6 body figures mech8AF1-F6 wired + 2 solution figures (L3-1 slab N-shift, L3-2 rod release), quiz [0,0,1,1,4] 5x5 with explains >= 60 chars, 13 exercises L1..L6 census 3/3/2/2/2/1 Cengage-voice, all numbers riding pin_check_mech8 123 GREEN, caret law 0 hits, DLD slate pure, mech8A family disjoint",
+      "filesChanged": 1,
+      "insertions": 234,
+      "deletions": 3,
+      "files": [
+        {
+          "path": "docs/research/mech-ch08-wip/part-mech801.ts",
+          "add": 234,
+          "del": 3
+        }
+      ]
+    },
+    {
+      "sha": "58434e83ca10b0f1b9e60f2d0567787461424eb6",
+      "short": "58434e83",
+      "date": "2026-12-15 02:49",
+      "message": "ENG RUN 15 seat 8.2 STAGE A banked: part-mech802.ts header + mech8B helper family (14 fns) + c82 DLD slate + figure builders F1-F6 computed from the pinned bank",
+      "filesChanged": 1,
+      "insertions": 206,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/mech-ch08-wip/part-mech802.ts",
+          "add": 206,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "811a2aec8200fdd29837c37fd5939770660eb928",
+      "short": "811a2aec",
+      "date": "2026-12-15 02:50",
+      "message": "ENG RUN 15 seat 8.2 STAGE B banked: opening + sec1 (the arm decides: W1 puck 3.0 constant via r sin-phi = d, W2 bead 0.384 both forms) + sec2 (W3 disc 8.64 vs ring 17.28, the symmetry-axis fine print) + sec3 (W5 rate law L(t) = M·t, the backward brake read)",
+      "filesChanged": 1,
+      "insertions": 63,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/mech-ch08-wip/part-mech802.ts",
+          "add": 63,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "322b2beae3ba3944bcf05c521ae1a7e2939ed484",
+      "short": "322b2bea",
+      "date": "2026-12-15 02:54",
+      "message": "ENG RUN 15 seat 8.2 COMPLETE (orchestrator-writes): part-mech802.ts 6,387 counted words — 6 body figures mech8BF1-F6 wired + 2 solution figures (L3-2 clay capture, L4-2 brake ledger), quiz [0,0,2,2,3] 5x5, 13 exercises L1..L6 census 3/3/2/2/2/1 Cengage-voice, all numbers riding pin_check_mech8 123 GREEN, caret law 0 hits, DLD slate pure, mech8B family disjoint",
+      "filesChanged": 1,
+      "insertions": 227,
+      "deletions": 3,
+      "files": [
+        {
+          "path": "docs/research/mech-ch08-wip/part-mech802.ts",
+          "add": 227,
+          "del": 3
+        }
+      ]
+    },
+    {
+      "sha": "36d9b56cf6699325695c08460e6348a4395698ee",
+      "short": "36d9b56c",
+      "date": "2026-12-15 02:55",
+      "message": "ENG RUN 15 seat 8.2 family-purity fix: the F1 badge-row helper renamed mech8ABadgePill -> mech8BBadgePill (the mech8A prefix belongs to part-mech801; mech8B now fully self-named)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 2,
+      "files": [
+        {
+          "path": "docs/research/mech-ch08-wip/part-mech802.ts",
+          "add": 2,
+          "del": 2
+        }
+      ]
+    },
+    {
+      "sha": "9b47ce2143da5b1e9c0e4e88498e17be3658fde9",
+      "short": "9b47ce21",
+      "date": "2026-12-15 02:57",
+      "message": "ENG RUN 15 assembly banked: assemble_eng8.py -> ch-08.ts 1090 lines (palette guard c81/c82 value-identical, 11 DLD colors 0 strays, section-const rename + Block[] annotation + import strip) + book.ts chapter8 swap + STATUS refreshed (chs 1-8 COMPLETE, 2 planned remain); verify-eng-mech-ch08.ts 57/57 ALL GREEN (both seats' censuses, key seating [0,0,1,1,4]/[0,0,2,2,3] disjoint from all 21 banked with spread >=3, figure floors, word floors 7633/6541, caret law, ch-08 + book integration checks); seat 8.2 deepened (the conservation-audit ritual para) past the 60k bar",
+      "filesChanged": 7,
+      "insertions": 1505,
+      "deletions": 21,
+      "files": [
+        {
+          "path": "docs/research/mech-ch08-wip/part-mech802.ts",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_eng8.py",
+          "add": 216,
+          "del": 0
+        },
+        {
+          "path": "scripts/check801.ts",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "scripts/check802.ts",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-eng-mech-ch08.ts",
+          "add": 163,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/book.ts",
+          "add": 12,
+          "del": 21
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-08.ts",
+          "add": 1090,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "bec746628ab3505c4daecbc3a4f285dc682a7220",
+      "short": "bec74662",
+      "date": "2026-12-15 02:57",
+      "message": "ENG RUN 15: ch-08.ts re-assembled on the deepened seat 8.2 (verifier still 57/57)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-08.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "02ff3a01d5d678eec7671ac274f94ca91b577ce8",
+      "short": "02ff3a01",
+      "date": "2026-12-15 02:58",
+      "message": "ENG RUN 15 gates: question-level level fields stripped from both seats (13+13; the field belongs on the SET per ExerciseQuestion), the L3-2 clay-capture solution figure relocated to the figures prop (the 8.1 relocation pattern applied cleanly this time), ch-08.ts re-assembled; scoped tsc (tsconfig.eng-ch08.json) CLEAN; verifier 57/57 after re-assembly",
+      "filesChanged": 4,
+      "insertions": 70,
+      "deletions": 56,
+      "files": [
+        {
+          "path": "docs/research/mech-ch08-wip/part-mech801.ts",
+          "add": 13,
+          "del": 13
+        },
+        {
+          "path": "docs/research/mech-ch08-wip/part-mech802.ts",
+          "add": 16,
+          "del": 15
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-08.ts",
+          "add": 29,
+          "del": 28
+        },
+        {
+          "path": "tsconfig.eng-ch08.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4eb45987c9aa728667577ce517a561229d1c95bb",
+      "short": "4eb45987",
+      "date": "2026-12-15 03:33",
+      "message": "ENG RUN 15: ch.8 P17 round-1+2 fix pass banked (58 -> 43 defects: svg0/1/3/5/7 of 8.1 at ZERO, 8.2 svgs 0/1/3/4/6/7/8 at ZERO, F3-slab two-panel relayout + F5 relayout landed; the F3-801 iteration continues as the deferred P17 rider per the DEBT-FIRST law — the figures lane's standing Pass-A job); e2e battery scripts tracked",
+      "filesChanged": 6,
+      "insertions": 480,
+      "deletions": 260,
+      "files": [
+        {
+          "path": "docs/research/mech-ch08-wip/part-mech801.ts",
+          "add": 126,
+          "del": 110
+        },
+        {
+          "path": "docs/research/mech-ch08-wip/part-mech802.ts",
+          "add": 20,
+          "del": 20
+        },
+        {
+          "path": "scripts/e2e-mech-81.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-82.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-ch8.sh",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-08.ts",
+          "add": 146,
+          "del": 130
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 194,
+    "chaptersWritten": 195,
     "chaptersInProgress": 0,
-    "lessonsWritten": 892,
-    "wordsAuthored": 6849063,
-    "termsDefined": 8432,
-    "quizItems": 4460,
-    "exerciseQuestions": 9892,
+    "lessonsWritten": 894,
+    "wordsAuthored": 6863276,
+    "termsDefined": 8452,
+    "quizItems": 4470,
+    "exerciseQuestions": 9918,
     "blockTotals": {
-      "para": 21036,
-      "callout": 5849,
-      "heading": 5938,
-      "list": 874,
-      "terms": 1239,
+      "para": 21067,
+      "callout": 5862,
+      "heading": 5952,
+      "list": 876,
+      "terms": 1241,
       "image": 103,
       "equation": 1111,
-      "figure": 3027,
-      "derivation": 1464,
-      "table": 1977,
-      "example": 3372,
-      "quiz": 892,
-      "exercises": 896,
-      "formula": 2664,
+      "figure": 3039,
+      "derivation": 1465,
+      "table": 1978,
+      "example": 3384,
+      "quiz": 894,
+      "exercises": 898,
+      "formula": 2676,
       "algorithm": 559,
       "glossary": 2,
       "definition": 2
