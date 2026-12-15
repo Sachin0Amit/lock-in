@@ -187,12 +187,12 @@ const mech8AF3 = (): string => {
   b.push(mech8ADot(gx, gy, c81.ink, 4))
   b.push(mech8ATxt(gx - 12, gy + 4, 'G', 12, c81.ink, 'end', '700'))
   b.push(mech8AArrow(gx, gy - 16, gx + 62, gy - 16, c81.teal, 2.4))
-  b.push(mech8ATxt(gx + 72, gy - 12, 'P = 300 N', 11.5, c81.teal, 'start'))
+  b.push(mech8ATxt(gx + 72, gy - 49, 'P = 300 N', 11.5, c81.teal, 'start'))
   b.push(mech8AArrow(gx + 44, sy + sh - 2, gx + 44, sy + sh - 30, c81.green, 2.4))
-  b.push(mech8ATxt(gx + 50, sy + sh + 14, 'N = 588.6 N', 11.5, c81.green, 'start'))
-  b.push(mech8ATxt(gx + 50, sy + sh + 30, '(shifted forward of G)', 10.5, c81.green, 'start'))
+  b.push(mech8ATxt(gx + 81, sy + sh - 22, 'N = 588.6 N', 11.5, c81.green, 'start'))
+  b.push(mech8ATxt(gx + 81, sy + sh - 6, '(shifted forward of G)', 10.5, c81.green, 'start'))
   b.push(mech8AArrow(gx - 36, sy + sh - 2, gx - 60, sy + sh - 2, c81.orange, 2.4))
-  b.push(mech8ATxt(gx - 66, sy + sh + 14, 'f = 176.58 N', 11.5, c81.orange, 'end'))
+  b.push(mech8ATxt(gx - 85, sy + sh - 10, 'f = 176.58 N', 11.5, c81.orange, 'end'))
   b.push(mech8ATxt(205, 58, 'FBD — the pull rides h = 0.5 m above the contact line', 12, c81.tealInk, 'middle'))
   b.push(mech8ALine(400, 84, 400, 240, c81.sep, 1.4, '5 4'))
   b.push(mech8ABadge(480, 58, 'KINETIC DIAGRAM'))
@@ -202,9 +202,9 @@ const mech8AF3 = (): string => {
   b.push(mech8ADot(kx + sw / 2, ky + sh / 2, c81.ink, 4))
   const kcx = kx + sw / 2, kcy = ky + sh / 2
   b.push(mech8AArrow(kcx, kcy - 16, kcx + 62, kcy - 16, c81.amber, 3))
-  b.push(mech8ATxt(kcx + 68, kcy - 12, 'm·a = 123.42 N', 11.5, c81.amber, 'start'))
-  b.push(mech8ATxt(kcx - 14, kcy + 40, 'a_G = 2.057', 12, c81.tealInk, 'middle'))
-  b.push(mech8ATxt(kcx - 14, kcy + 56, 'm s⁻²', 12, c81.tealInk, 'middle'))
+  b.push(mech8ATxt(kcx + 68, kcy - 49, 'm·a = 123.42 N', 11.5, c81.amber, 'start'))
+  b.push(mech8ATxt(kcx - 39, kcy - 9, 'a_G = 2.057', 12, c81.tealInk, 'middle'))
+  b.push(mech8ATxt(kcx, kcy + 19, 'm s⁻²', 12, c81.tealInk, 'middle'))
   b.push(mech8ATxt(240, 262, 'the moment row ΣM_G = 0 moves the normal:', 12, c81.tealInk, 'middle'))
   b.push(mech8ATxt(240, 280, 'x = P·h/N = 0.254842 m in front of G', 12, c81.mid, 'middle'))
   return mech8ASvg(740, 296, 'Slab pulled across a floor drawn in two panels: the free-body side with the shifted normal and the kinetic side with the mass acceleration', b.join(''))
@@ -248,7 +248,7 @@ const mech8AF5 = (): string => {
   b.push(mech8AArrow(cx, cy, cx + 66, cy, c81.teal, 2.6))
   b.push(mech8ATxt(cx + 72, cy - 16, 'F = 48 N', 12, c81.teal, 'start'))
   b.push(mech8AArrow(cx - 10, cy + R + 4, cx - 42, cy + R + 4, c81.orange, 2.4))
-  b.push(mech8ATxt(cx + 4, cy + R + 26, 'f = 16 N', 11.5, c81.orange, 'start'))
+  b.push(mech8ATxt(cx - 40, cy + 92, 'f = 16 N', 11.5, c81.orange, 'end'))
   b.push(mech8AArrow(cx - R - 12, cy + R + 2, cx - R - 12, cy - R + 6, c81.green, 2.4))
   b.push(mech8ATxt(cx - R - 20, cy - R - 4, 'N = 196.2 N', 11.5, c81.green, 'end'))
   b.push(mech8AArrow(cx + R + 12, cy + 4, cx + R + 12, cy + 58, c81.red, 2.4))
@@ -547,7 +547,7 @@ const exerciseBlocks: Block[] = [
       { q: 'An 80 kg crate is dragged by a rope pulling P = 240 N horizontally at h = 0.6 m above the floor (μk = 0.25). Find the acceleration and the offset x of the normal force from the mass center. Will a base of half-length 0.2 m tip?',
         solution: ['Split: N = mg = 784.8 N; f = 0.25 × 784.8 = 196.2 N; the kinetic diagram carries m·a_G horizontal.', 'Take the horizontal row: P − f = m·a → 240 − 196.2 = 43.8 = 80a → a = 0.5475 m s⁻².', 'So the moment row about G: P·h − N·x = 0 → x = 240 × 0.6/784.8 = 0.183486 m.', 'Check: 0.183486 m < 0.2 m half-length — the shifted normal still lands INSIDE the base, so the crate slides without tipping, but with only 8.3 percent of the half-length in reserve.', 'Hence: a = 0.5475 m s⁻² and x = 0.183486 m forward of G — no tip, by a margin worth checking every time.',],
         answer: 'a = 0.5475 m s⁻²; x = 0.183486 m; no tip (x < 0.2 m half-length)',
-        figures: [{ caption: 'The crate’s two panels: the pull at height h is paid by the normal shifting x = 0.183486 m forward of G — the moment row ΣM_G = 0 drawn to scale (1 m = 240 px).', svg: (() => { const s: string[] = []; const sx = 170, sy = 138, sw = 170, sh = 52, gx = sx + sw / 2, gy = sy + sh / 2; s.push(mech8AHatch(110, sy + sh + 6, 310)); s.push(mech8ARect(sx, sy, sw, sh, c81.panel, c81.ink, 2.4)); s.push(mech8ADot(gx, gy, c81.ink, 4)); s.push(mech8ATxt(gx - 12, gy + 4, 'G', 12, c81.ink, 'end', '700')); s.push(mech8AArrow(gx, gy - 16, gx + 60, gy - 16, c81.teal, 2.4)); s.push(mech8ATxt(gx + 68, gy - 12, 'P = 240 N', 11.5, c81.teal, 'start')); s.push(mech8AArrow(gx + 40, sy + sh + 2, gx + 40, sy + sh - 26, c81.green, 2.4)); s.push(mech8ATxt(gx + 46, sy + sh + 24, 'N = 784.8 N', 11.5, c81.green, 'start')); s.push(mech8ADim(gx, sy + sh + 52, gx + 40, sy + sh + 52, 'x = 0.183486 m')); s.push(mech8ADim(sx + sw + 40, sy, sx + sw + 40, sy + sh, 'h = 0.6 m')); s.push(mech8ATxt(370, 56, 'P·h = 144 N·m paid by N·x = 784.8 × 0.183486 = 144 N·m', 12.5, c81.tealInk, 'middle')); return mech8ASvg(740, 226, 'Crate pulled at height with the normal force shifted forward of the center of gravity', s.join('')) })() }] },
+        figures: [{ caption: 'The crate’s two panels: the pull at height h is paid by the normal shifting x = 0.183486 m forward of G — the moment row ΣM_G = 0 drawn to scale (1 m = 240 px).', svg: (() => { const s: string[] = []; const sx = 170, sy = 138, sw = 170, sh = 52, gx = sx + sw / 2, gy = sy + sh / 2; s.push(mech8AHatch(110, sy + sh + 6, 310)); s.push(mech8ARect(sx, sy, sw, sh, c81.panel, c81.ink, 2.4)); s.push(mech8ADot(gx, gy, c81.ink, 4)); s.push(mech8ATxt(gx - 12, gy + 4, 'G', 12, c81.ink, 'end', '700')); s.push(mech8AArrow(gx, gy - 16, gx + 60, gy - 16, c81.teal, 2.4)); s.push(mech8ATxt(gx + 68, gy - 32, 'P = 240 N', 11.5, c81.teal, 'start')); s.push(mech8AArrow(gx + 40, sy + sh + 2, gx + 40, sy + sh - 26, c81.green, 2.4)); s.push(mech8ATxt(gx + 46, sy + sh + 24, 'N = 784.8 N', 11.5, c81.green, 'start')); s.push(mech8ADim(gx, sy + sh + 52, gx + 40, sy + sh + 52, 'x = 0.183486 m')); s.push(mech8ADim(sx + sw + 40, sy, sx + sw + 40, sy + sh, 'h = 0.6 m')); s.push(mech8ATxt(370, 56, 'P·h = 144 N·m paid by N·x = 784.8 × 0.183486 = 144 N·m', 12.5, c81.tealInk, 'middle')); return mech8ASvg(740, 260, 'Crate pulled at height with the normal force shifted forward of the center of gravity', s.join('')) })() }] },
       { q: 'A 4 kg uniform rod of length 0.9 m is pinned at one end and released from rest horizontal. Find α, the acceleration of G, and the pin reaction at that instant.',
         solution: ['Split: I_O = mL²/3 = 4 × 0.81/3 = 1.08 kg·m²; the FBD carries mg = 39.24 N at mid-span plus the pin pair.', 'Take the moment row about the pin: τ_O = mg·(L/2) = 39.24 × 0.45 = 17.658 N·m.', 'So: α = τ/I_O = 17.658/1.08 = 16.35 rad s⁻² — the general 3g/2L wearing these numbers.', 'Check the force row: a_G = (L/2)·α = 0.45 × 16.35 = 7.3575 m s⁻² = 3g/4 down; O_y = m(g − a_G) = 4 × 2.4525 = 9.81 N = mg/4 ✓.',],
         answer: 'α = 16.35 rad s⁻²; a_G = 7.3575 m s⁻² down; O_x = 0, O_y = 9.81 N',
