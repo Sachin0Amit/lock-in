@@ -2077,3 +2077,4 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-pol-43.page.js
 !/scripts/e2e-pol-44.page.js
 !/tsconfig.pol-ch04.json
+!/scripts/pin_check_mech10.py
