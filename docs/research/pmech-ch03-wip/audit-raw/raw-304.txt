@@ -1,0 +1,7 @@
+FIG part-mech304/pmech-banking-turning/figure-1 [720x360] «Two panels: a top view of a flat circle with a»
+   TEXT/LINE: a="centre of mass" g="line#5"
+   TINY/BADGE: a="r = 50 m"
+   TINY/BADGE: a="f = m\u00b7v\u00b2/r"
+FIG part-mech304/pmech-banking-turning/figure-2 [720x400] «A cross-section of a road banked at forty-five»
+   TEXT/LINE: a="only N and mg act at the design speed \u2014 friction retires;  g="line#0"
+TOTAL raw issues: 4

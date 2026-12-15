@@ -1,0 +1,9 @@
+FIG part-mech30R/pmech-the-force-register/ex-L2-solfig-0 [720x336] «A lamp hanging from two wires at seventy and t»
+   TEXT/RECT: a="T_right = 13.68 N" g="rect#1"
+FIG part-mech30R/pmech-the-force-register/ex-L6-solfig-0 [760x380] «A composite free-body pair for an incline pull»
+   TEXT/TEXT: a="N = 17.32 N" b="T = 21.12 N \u2713"
+   TEXT/LINE: a="2 kg" g="line#9"
+   TEXT/LINE: a="2 kg" g="line#11"
+   TEXT/LINE: a="2 kg" g="line#12"
+   TEXT/LINE: a="2 kg" g="line#13"
+TOTAL raw issues: 6

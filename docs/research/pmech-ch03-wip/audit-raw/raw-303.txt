@@ -1,0 +1,11 @@
+FIG part-mech303/pmech-friction-full-dress/figure-3 [760x380] «The minimum-force geometry for World C3 with t»
+   TEXT/CIRCLE: a="8 kg" g="circle#2"
+FIG part-mech303/pmech-friction-full-dress/figure-4 [760x400] «The braking-distance curve of stopping distanc»
+   TEXT/RECT: a="\u03bc 0.1 \u2192 200 m" g="rect#0"
+FIG part-mech303/pmech-friction-full-dress/ex-L3-solfig-0 [640x360] «A free-body diagram of a four kilogram block s»
+   TEXT/LINE: a="4 kg" g="line#2"
+   TEXT/LINE: a="4 kg" g="line#3"
+   TEXT/LINE: a="4 kg" g="line#4"
+FIG part-mech303/pmech-friction-full-dress/ex-L4-solfig-0 [640x360] «The minimum-force construction for a ten kilog»
+   CLIP/text: a="F_min = 51.45 N at 30.96\u00b0"
+TOTAL raw issues: 6

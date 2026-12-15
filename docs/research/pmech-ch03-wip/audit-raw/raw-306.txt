@@ -1,0 +1,13 @@
+FIG part-mech306/pmech-multi-surface-friction/figure-1 [720x430] «A stack of a two-kilogram block on a three-kil»
+   TEXT/TEXT: a="N_AB = 20 N (A\u2019s weight alone)" b="W_A = 20 N down"
+FIG part-mech306/pmech-multi-surface-friction/figure-2 [720x420] «A chart of acceleration against applied force »
+   TEXT/TEXT: a="threshold F = 30: a = 4 = \u03bcs\u00b7g" b="A: flat at 3 (f_AB,k = 6 drives it)"
+FIG part-mech306/pmech-multi-surface-friction/figure-3 [720x380] «Two panels of a block held against walls by ho»
+   TEXT/TEXT: a="F = 40 N" b="F = 20 N"
+FIG part-mech306/pmech-multi-surface-friction/ex-L4-solfig-0 [720x380] «A stack of a three-kilogram block on a two-kil»
+   TEXT/TEXT: a="floor" b="N_floor = 50 N \u2014 kinetic 10 N (sliding
+   TEXT/LINE: a="floor" g="line#2"
+   TEXT/CIRCLE: a="floor" g="circle#1"
+   CLIP/text: a="A\u2019s book: demand 3 \u00d7 4 = 12 = ceiling"
+   CLIP/text: a="threshold: M\u00b7\u03bcs_AB\u00b7g + \u03bck\u00b7M\u00b7g = 3
+TOTAL raw issues: 8

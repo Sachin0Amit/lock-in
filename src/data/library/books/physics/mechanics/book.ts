@@ -1,23 +1,21 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 /**
  * Mechanics — the second book of the Physics shelf.
  *
- * STATUS: IN-PROGRESS (PHYSICS RUN 17, 2026-12-14 — ch.3 'Newton's Laws in Full'
- * OPENED: the 8-title Drive-TOC pool trimmed at the open to the honest
- * seven-seat spine — 3.1 Constraint Relations (Lami's Theorem folded IN as
- * the three-force equilibrium register), 3.2 Pulleys and Wedges, 3.3
- * Friction's Full Dress (the angle of repose riding the friction ladder),
- * 3.4 Banking and Turning, 3.5 Two Blocks in Contact Moving on an Inclined
- * Plane, 3.6 Friction Acting on Multiple Surfaces, 3.R The Force Registers
- * (the unit review); 'Constraints on a Rod Having Combined Translational
- * and Rotational Motion' folded OUT to the rotational-dynamics chapter
- * (ch.7) where it honestly lives. ch.2 'Kinematics in Two Dimensions'
- * CLOSED COMPLETE 6 of 6 (~44k chapter words, two gated rasters) by PHYSICS
- * RUN 16 (2026-12-13); ch.1 'Kinematics in One Dimension' CLOSED COMPLETE
- * 6 of 6 by PHYSICS RUN 15 (2026-12-12). Nine chapters planned remain.
+ * STATUS: IN-PROGRESS (PHYSICS RUN 19, 2026-12-16 — ch.3 'Newton's Laws in Full'
+ * CLOSED COMPLETE 7 of 7 (~47k chapter words, seven gated seats, two gated
+ * rasters, the honest kinetic-floor model shipped everywhere — breakaway
+ * 12.5 N static / 10 N kinetic toll / slip threshold F = M·g·(μs_AB +
+ * μk_floor) = 30 N, the old 32.5 static-mid-band misread kept ONLY as a
+ * teaching distractor) by the RUN 17/18 seat swarm + the RUN 19 close
+ * chain. ch.2 'Kinematics in Two Dimensions' CLOSED COMPLETE 6 of 6
+ * (~44k chapter words, two gated rasters) by PHYSICS RUN 16 (2026-12-13);
+ * ch.1 'Kinematics in One Dimension' CLOSED COMPLETE 6 of 6 by PHYSICS
+ * RUN 15 (2026-12-12). Seven chapters planned remain.
  * POSITIONING (no-duplication contract): Mechanics owns the calculus-based classical register (the JEE units Kinematics, Laws of Motion, Work Power Energy, Rotational Motion, Gravitation; the GATE PH Classical Mechanics section incl. the Lagrangian/Hamiltonian formulations read this pass). The fluid-mechanics backlog line is FOLDED here (fluid statics + dynamics chapters) with the engineering shelf’s fluid-mechanics book cross-referenced for the thermo-fluids applied side; properties-of-matter owns the matter-side (viscosity and surface tension deep).
  *
  * RESEARCH PHASE (2026-11-16):
@@ -30,24 +28,8 @@ const chapters: Chapter[] = [
 
   chapter2,
 
-  {
-    number: 3,
-    slug: 'newtons-laws-deep',
-    title: 'Newton\u2019s Laws in Full',
-    summary:
-      'The full free-body discipline: constraint relations, pulleys and wedges, friction\u2019s angle of repose and banking of roads; pseudo-forces previewed for the circular chapter; the assertion-reason registers of the competitive papers priced.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Constraint Relations',
-      'Pulleys and Wedges',
-      'Friction\u2019s Full Dress',
-      'Banking and Turning',
-      'Two Blocks in Contact Moving on an Inclined Plane',
-      'Friction Acting on Multiple Surfaces',
-      'The Force Registers',
-    ],
-  },
+  chapter3,
+
   {
     number: 4,
     slug: 'circular-and-noninertial',

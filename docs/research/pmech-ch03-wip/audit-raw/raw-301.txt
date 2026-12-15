@@ -1,0 +1,15 @@
+FIG part-mech301/pmech-constraint-relations/figure-1 [760x400] «World A1: a 4 kilogram block on a smooth table»
+   TEXT/TEXT: a="the two free-body diagrams" b="N = 40 N"
+FIG part-mech301/pmech-constraint-relations/figure-2 [760x430] «World A2: a 2 kilogram block on a smooth 30 de»
+   TEXT/LINE: a="2 kg" g="line#6"
+   TEXT/LINE: a="2 kg" g="line#7"
+   TEXT/LINE: a="2 kg" g="line#8"
+   TEXT/LINE: a="2 kg" g="line#9"
+   TEXT/LINE: a="2 kg" g="line#16"
+   TEXT/LINE: a="2 kg" g="line#17"
+FIG part-mech301/pmech-constraint-relations/figure-4 [760x330] «The string-length ladder: a 4 kilogram block o»
+   TEXT/RECT: a="y (grows by 3 m)" g="rect#2"
+   CLIP/text: a="x + y = L, so every metre the hanging block falls, the table bl
+FIG part-mech301/pmech-constraint-relations/ex-L6-solfig-0 [640x320] «A ring point with three forces: tension up-lef»
+   TEXT/TEXT: a="lamp: \u03b1 = 60\u00b0, \u03b2 = 30\u00b0" b="Lami witnessed: 30/sin120\u00b0 = 17.32/sin
+TOTAL raw issues: 10

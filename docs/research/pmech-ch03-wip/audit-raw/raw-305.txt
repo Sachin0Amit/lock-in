@@ -1,0 +1,14 @@
+FIG part-mech305/pmech-two-blocks-incline/figure-1 [720x430] «A thirty-degree incline with a two-kilogram re»
+   TINY/PILL: a="2 kg"
+   TINY/PILL: a="3 kg"
+FIG part-mech305/pmech-two-blocks-incline/figure-2 [720x400] «A chart of the contact force against the appli»
+   TEXT/CIRCLE: a="N = 0.6 F" g="circle#0"
+FIG part-mech305/pmech-two-blocks-incline/figure-3 [720x420] «A thirty-degree incline with two blocks slidin»
+   TINY/PILL: a="2 kg"
+   TINY/PILL: a="3 kg"
+FIG part-mech305/pmech-two-blocks-incline/ex-L3-solfig-0 [720x360] «A thirty-degree incline with a three-kilogram »
+   TINY/PILL: a="3 kg"
+   TINY/PILL: a="1 kg"
+FIG part-mech305/pmech-two-blocks-incline/ex-L5-solfig-0 [720x360] «Two free-body diagrams of blocks sliding down »
+   TEXT/LINE: a="2 kg" g="line#4"
+TOTAL raw issues: 8
