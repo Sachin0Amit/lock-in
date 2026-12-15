@@ -176,3 +176,5 @@ VERIFY-FIRST: pin_check_thermo4 92/92 pre-prose (iapws IF97 + CoolProp R-134a co
 GATES: scoped eslint 0; scoped tsc 0; pack 922 (+4) check PASS; routes 200 ×4 prod-standalone; SVG audit 0 after 8 at-source fixes (3 rounds; the P-v actual-path constant 244→168 was the off-canvas CLIP); E2E 192/0 (3 viewports ×4 lessons, quiz 5/5 live ×4 keys); coverage 857/857; toc 4023/4023.
 
 RESEARCH: SOURCE_LOG += therm-ch04-ground. POINTER: current -> slot 8 dbms (re-derive at STATE time); history += run 25. PROGRESS += examGapRun25. WORK_INVENTORY regenerated. No token in any file.
+
+RUN 25 PUSH: first attempt rejected non-ff (ENG RUN 17's close landed mid-fire); anonymous fetch + rebase; PROGRESS union-resolved (engRun17 + examGapRun25 both kept), WORK_INVENTORY regenerated on the merged tree; re-gated 40/40 + pack PASS + coverage 857/857; retry synced 9a5d9cd7..829750fa; ls-remote verified == local HEAD. No token anywhere.
