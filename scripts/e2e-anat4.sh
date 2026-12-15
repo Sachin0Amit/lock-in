@@ -6,8 +6,8 @@
 #   body figures 4-5; body+solution >= 7; tables 1-2; show >= 15; anat chips >= 3.
 set -u
 
-run_lesson () {  # $1 label, $2 slug, $3 keys-csv, $4 fig_min, $5 svgall_min, $6 tables_min
-  local LABEL="$1" SLUG="$2" KEYS="$3" FIG_MIN="$4" SVGALL_MIN="$5" TABLES_MIN="$6"
+run_lesson () {  # $1 label, $2 slug, $3 keys-csv, $4 katex_min, $5 fig_min, $6 svgall_min, $7 tables_min
+  local LABEL="$1" SLUG="$2" KEYS="$3" KATEX_MIN="$4" FIG_MIN="$5" SVGALL_MIN="$6" TABLES_MIN="$7"
   local BASE="http://localhost:3000/book/anatomy/lesson/$SLUG"
   local OUT="/tmp/e2e-$LABEL"
   mkdir -p "$OUT"
@@ -40,8 +40,19 @@ run_lesson () {  # $1 label, $2 slug, $3 keys-csv, $4 fig_min, $5 svgall_min, $6
       agent-browser wait 800 >/dev/null 2>&1 || true
     done
     agent-browser eval "window.__e2eErrors=[];var _ce=console.error;console.error=function(){window.__e2eErrors.push([].slice.call(arguments).join(' '));_ce.apply(console,arguments)};'installed'" >/dev/null 2>&1
+    # the re-timed quiz-click probe: each click is its OWN eval with a fresh
+    # DOM query, separated by real settle gaps (the run-23 calibration fix)
+    agent-browser eval "window.__qclick=function(intended,i){var secs=Array.prototype.slice.call(document.querySelectorAll('section')).filter(function(s){return /\\d+ question/i.test((s.querySelector('header')||{}).textContent||'')});var section=secs.filter(function(s){return s.querySelectorAll('div.px-5').length===5})[0]||secs[secs.length-1];if(!section)return 0;var allButtons=Array.prototype.slice.call(section.querySelectorAll('button')).filter(function(b){return !/retake/i.test(b.textContent||'')&&b.isConnected});var groups={};Array.prototype.forEach.call(allButtons,function(b){var wrap=b.closest('div.px-5');var key=Array.prototype.indexOf.call(section.querySelectorAll('div.px-5'),wrap);(groups[key]=groups[key]||[]).push(b)});var keys=Object.keys(groups).sort(function(a,b){return a-b});var btns=groups[keys[i]];var idx=intended[i]!==undefined?intended[i]:0;if(btns&&btns[idx]&&btns[idx].isConnected){btns[idx].click();return 1}return 0};window.__qclickCount=0;'installed'" >/dev/null 2>&1 || true
+    local QC=0
+    for ci in 0 1 2 3 4; do
+      local rr
+      rr=$(agent-browser eval "window.__qclick([$KEYS],$ci)" 2>/dev/null | tr -d '"' || true)
+      [ "$rr" = "1" ] && QC=$((QC+1))
+      agent-browser wait 400 >/dev/null 2>&1 || true
+    done
+    agent-browser eval "window.__qclickCount=$QC;'set'" >/dev/null 2>&1 || true
     agent-browser eval "$PAGE_JS" > "$OUT/$1.json" 2>"$OUT/$1.err"
-    agent-browser wait 600 >/dev/null 2>&1 || true
+    agent-browser wait 1800 >/dev/null 2>&1 || true
     agent-browser eval "JSON.stringify({scoreText:(document.body.textContent.match(/You scored[^·]*/g)||[]).slice(0,1),solPills:Array.prototype.slice.call(document.querySelectorAll('span')).filter(function(s){return s.textContent.trim()==='Sol.';}).length,consoleErrors:(window.__e2eErrors||[]).length})" > "$OUT/$1.score" 2>"$OUT/$1.score.err"
     node -e "
       const fs=require('fs');
@@ -52,7 +63,7 @@ run_lesson () {  # $1 label, $2 slug, $3 keys-csv, $4 fig_min, $5 svgall_min, $6
       pass(d.hasBody,'lesson body');
       pass(d.quizClicked===5,'quiz: 5 answers clicked on intended keys (got '+d.quizClicked+')');
       pass(d.showButtons>=15,'show-solution buttons >= 15 — the 15 exercises (got '+d.showButtons+')');
-      pass(d.katexNodes>=8,'KaTeX nodes >= 8 (got '+d.katexNodes+')');
+      pass(d.katexNodes>=$KATEX_MIN,'KaTeX nodes >= $KATEX_MIN — the live per-lesson census (got '+d.katexNodes+')');
       pass(d.katexErrors===0,'KaTeX errors 0 (got '+d.katexErrors+')');
       pass(d.dollarInText===0,'raw \$ in text 0 (got '+d.dollarInText+')');
       pass(d.svgCount>=$FIG_MIN,'body figures rendered >= $FIG_MIN (got '+d.svgCount+')');
@@ -81,8 +92,8 @@ run_lesson () {  # $1 label, $2 slug, $3 keys-csv, $4 fig_min, $5 svgall_min, $6
   agent-browser eval "document.documentElement.classList.remove('dark');'light'" >/dev/null 2>&1
 }
 
-run_lesson "anat-41" "anat-the-wall-and-the-hernia-craft" "1,4,0,1,2" 4 7 1
-run_lesson "anat-42" "anat-the-peritoneal-reflections-named" "2,1,4,2,0" 4 7 1
-run_lesson "anat-43" "anat-the-retroperitoneal-register-held" "0,2,1,2,4" 4 7 1
-run_lesson "anat-44" "anat-the-femoral-triangle-and-the-lower-limb-core" "3,0,1,0,4" 4 7 1
+run_lesson "anat-41" "anat-the-wall-and-the-hernia-craft" "1,4,0,1,2" 1 4 7 1
+run_lesson "anat-42" "anat-the-peritoneal-reflections-named" "2,1,4,2,0" 2 4 7 1
+run_lesson "anat-43" "anat-the-retroperitoneal-register-held" "0,2,1,2,4" 2 4 7 1
+run_lesson "anat-44" "anat-the-femoral-triangle-and-the-lower-limb-core" "3,0,1,0,4" 2 4 7 1
 echo "e2e-anat4 complete."

@@ -1,13 +1,15 @@
 import type { Book, Chapter } from '../../../types'
+import { chapter3 } from './ch-03'
 import { chapter2 } from './ch-02'
 import { chapter1 } from './ch-01'
 
 /**
  * Hindi — the second book of the Languages shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane, 2026-12-14) — ch.1 'The Devanagari and
- * the Sounds' COMPLETE (4 written lessons, run 14) and ch.2 'The Nominal
- * System' COMPLETE (5 written lessons, the run after 17); chapters 3-9 planned.
+ * STATUS: IN-PROGRESS (exam-gap lane, 2026-12-15) — ch.1 'The Devanagari and
+ * the Sounds' COMPLETE (4 written lessons, run 14), ch.2 'The Nominal System'
+ * COMPLETE (5 written lessons, run 18) and ch.3 'The Verbal System' COMPLETE
+ * (4 written lessons, run 23); chapters 4-9 planned.
  * Lesson ids use the `hin-` prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Hindi owns the Hindi register (the standard Khari Boli line and its registers). Sanskrit owns the classical parent (the two share Devanagari — the script’s lessons cross-referenced; the tatsama vocabulary’s deep etymons live in the Sanskrit book); the Urdu register’s shared Khari Boli base is named honestly (the future Urdu book, if promoted, will cross-reference — the Hindustani’s one-spoken-two-written register priced); the Cultural Studies book’s Indian popular register cross-references for the media’s Hindi; the Indian History book’s culture thread names the Bhakti literature’s Hindi antecedents.
@@ -21,21 +23,7 @@ import { chapter1 } from './ch-01'
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
-  {
-    number: 3,
-    slug: 'verbal-system',
-    title: 'The Verbal System',
-    summary:
-      'The verb\u2019s full engine: the root and the stem\u2019s anatomy (the dhatu\u2019s craft); the tense-aspect-mood census in full (the simple past\u2019s transitive-ne rule — the ergative\u2019s Hindi surprise priced and drilled; the present habitual and its negative nahin forms; the continuous\u2019s rahaa construction; the perfect\u2019s possessive-ena geometry; the future\u2019s craft and its presumptive ga/ge/gii; the subjunctive\u2019s humility register); the imperative\u2019s three politenesses (the tu-tum-aap commands); the participles\u2019 census (the present, past, agentive — the adjectival\u2019s inflection); the compound verbs\u2019 craft (the vector\u2019s aspectual nuance — the kar dena-kar lena-kar jaana\u2019s fine shades); and the conjunctive participle\u2019s \u2019having done\u2019 engine.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Tense-Aspect-Mood Census',
-      'The Transitive-ne Rule',
-      'The Participles and the Compounds',
-      'The Conjunctive Participle\u2019s Craft',
-    ],
-  },
+  chapter3,
   {
     number: 4,
     slug: 'sentence-craft',

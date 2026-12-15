@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-15 04:45:07 (Asia/Kolkata)",
+  "generated": "2026-12-15 06:19:32 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -58881,7 +58881,7 @@
         "description": "Hindi as a complete course for the learner who wants the real thing. The Devanagari script first (the vowels and consonants’ full census, the matras, the conjuncts — the script’s celebrated one-sound-one-letter honesty priced as the learner’s luck); the phonetics (the nasalisation, the aspirated’s pairs, the stress); the nominal system (the gender’s logic with its honest exceptions, the case’s postpositional engine — the vibhakti census, the pronouns’ forms, the adjectives’s agreement); the verbal system (the root and stem, the tense-aspect-mood census — the habitual, continuous, perfect family, the participles, the compound verbs’ craft); the sentence’s order (the SOV core, the negation and interrogation, the complex sentence’s conjunctive participle craft); the vocabulary’s registers (the tadbhava-tatsama-deshaja triad as Hindi’s own three-storey house, the synonyms’ craft, the idioms and proverbs’ census); the reading and writing (the story and essay’s craft, the letter and nibandh’s frames); the listening and speaking (the media’s Hindi, the conversation’s registers — the honorifics’ tum-tum-aap ladder); the literature’s survey (the Adi kal to the present — Kabir, Tulsidas, Premchand, the Nayi Kavita named); and the exam door (the boards, the competitive Hindi register). Cross-references Sanskrit (the parent’s script and the tatsama treasury) and hands off to the reader’s own Hindustani ear.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -59486,16 +59486,258 @@
             "slug": "verbal-system",
             "title": "The Verbal System",
             "summary": "The verb’s full engine: the root and the stem’s anatomy (the dhatu’s craft); the tense-aspect-mood census in full (the simple past’s transitive-ne rule — the ergative’s Hindi surprise priced and drilled; the present habitual and its negative nahin forms; the continuous’s rahaa construction; the perfect’s possessive-ena geometry; the future’s craft and its presumptive ga/ge/gii; the subjunctive’s humility register); the imperative’s three politenesses (the tu-tum-aap commands); the participles’ census (the present, past, agentive — the adjectival’s inflection); the compound verbs’ craft (the vector’s aspectual nuance — the kar dena-kar lena-kar jaana’s fine shades); and the conjunctive participle’s ’having done’ engine.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Tense-Aspect-Mood Census",
-              "The Transitive-ne Rule",
-              "The Participles and the Compounds",
-              "The Conjunctive Participle’s Craft"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "hin-tam-census",
+                "number": "3.1",
+                "title": "The Tense-Aspect-Mood Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6035,
+                "readMins": 30,
+                "concepts": [
+                  "the 8-root infinitive mint (धातु dhātu + ना)",
+                  "the 6-person present grid on 4 aux endings",
+                  "the नहीं slot: negate by one word, never a new ending",
+                  "the continuous echo: रहा/रही/रहे reads the subject",
+                  "the perfect bridge: खाया है on honaa",
+                  "the future ग promise and the तुम -ो- rung",
+                  "the subjunctive’s humility register"
+                ],
+                "objectives": [
+                  "Mint the infinitive of any root with the root + ना law.",
+                  "Conjugate the present habitual across all 6 persons with the 4-ending grid.",
+                  "Negate any sentence by slotting नहीं without touching the echo.",
+                  "Build continuous, perfect and future forms, and read the ग marker in every future."
+                ],
+                "prerequisites": [
+                  "hin-cardinal-numbers"
+                ],
+                "sources": [
+                  "hin-ch03-ground"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 16,
+                  "callout": 5,
+                  "figure": 4,
+                  "table": 1,
+                  "formula": 1,
+                  "derivation": 1,
+                  "example": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "exam": 1,
+                  "insight": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "hin-transitive-ne-rule",
+                "number": "3.2",
+                "title": "The Transitive-ne Rule",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6061,
+                "readMins": 30,
+                "concepts": [
+                  "the 3 ne-windows: simple past, perfect, pluperfect",
+                  "the agreement redirect: the verb echoes the OBJECT",
+                  "the intransitive exemption: no ने ever",
+                  "the verb-class census: 8 transitive + 6 intransitive",
+                  "the labile pair पकना/पकाना and the -ā transitiviser",
+                  "the ko-default: the marked object frees the verb",
+                  "the 8 ne-pronoun forms"
+                ],
+                "objectives": [
+                  "Decide in two gates whether a sentence takes ने.",
+                  "Redirect the verb’s echo to the object across all four number-gender cells.",
+                  "Split any verb into the transitive or intransitive class, and name the labile pair.",
+                  "Pick the 3mp default when the object carries को, and recite the 8 ne-pronoun forms."
+                ],
+                "prerequisites": [
+                  "hin-tam-census"
+                ],
+                "sources": [
+                  "hin-ch03-ground"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 17,
+                  "callout": 5,
+                  "figure": 4,
+                  "table": 1,
+                  "formula": 1,
+                  "derivation": 1,
+                  "example": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "exam": 1,
+                  "insight": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "hin-participles-compounds",
+                "number": "3.3",
+                "title": "The Participles and the Compounds",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6050,
+                "readMins": 30,
+                "concepts": [
+                  "the 3-species participle family off one root",
+                  "the imperfective echo grid: 4 cells, 3 forms",
+                  "the perfective participle as the ne-window engine",
+                  "the agentive बोलने वाला: the doer mint",
+                  "the 6-vector compound census",
+                  "the benefactive split: देना out, लेना in"
+                ],
+                "objectives": [
+                  "Identify the 3 participle species and their ending sets.",
+                  "Deploy imperfective and perfective participles as adjectives with the 4-cell echo.",
+                  "Mint the agentive with the immobile ने stem and the echoing वाला.",
+                  "Choose among the 6 compound vectors by shade, and split देना/लेना by benefit direction."
+                ],
+                "prerequisites": [
+                  "hin-transitive-ne-rule"
+                ],
+                "sources": [
+                  "hin-ch03-ground"
+                ],
+                "blockCounts": {
+                  "heading": 4,
+                  "para": 22,
+                  "callout": 5,
+                  "figure": 4,
+                  "table": 1,
+                  "formula": 1,
+                  "derivation": 1,
+                  "example": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "exam": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "hin-conjunctive-participle",
+                "number": "3.4",
+                "title": "The Conjunctive Participle’s Craft",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6100,
+                "readMins": 31,
+                "concepts": [
+                  "the -कर mint: root + कर, 8 drilled chains",
+                  "the sequencing law: the कर action precedes the main verb",
+                  "the means sense: पैदल जा कर — by doing, the instrument",
+                  "the ne-spanning law: one ने covers both clauses",
+                  "the colloquial -के variant vs the written -कर",
+                  "the craft total: 16 drilled frames"
+                ],
+                "objectives": [
+                  "Mint the -कर chain of any root and read its two jobs (sequence, means).",
+                  "Order two actions correctly around कर in narration.",
+                  "Span the ergative ने across both clauses with one marker.",
+                  "Choose the written -कर register over the colloquial -के in exam work."
+                ],
+                "prerequisites": [
+                  "hin-participles-compounds"
+                ],
+                "sources": [
+                  "hin-ch03-ground"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 26,
+                  "callout": 5,
+                  "figure": 4,
+                  "table": 1,
+                  "formula": 1,
+                  "derivation": 1,
+                  "example": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "exam": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 24246
           },
           {
             "number": 4,
@@ -95024,13 +95266,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 671,
-      "totalLines": 723814,
+      "totalLines": 723802,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 678919,
+        "src/data/library (content model + books)": 678907,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -178323,34 +178565,241 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "aa2354a010dd36e4855be05f6f0e28fc7edb548d",
+      "short": "aa2354a0",
+      "date": "2026-12-14 23:15",
+      "message": "exam-gap RUN 22 post-rebase: the union resolved on the cs RUN 65 line — WORKLOG/PROGRESS/DETAILED_LOG never-fork unioned (the cs blocks kept + my run-22 blocks re-applied), WORK_INVENTORY regenerated on the merged tree; no token",
+      "filesChanged": 36,
+      "insertions": 7063,
+      "deletions": 75,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 13,
+          "del": 8
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 33,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 348,
+          "del": 32
+        },
+        {
+          "path": "docs/research/anatomy-ch04-wip/BRIEF-4A.md",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch04-wip/BRIEF-4B.md",
+          "add": 58,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch04-wip/BRIEF-4C.md",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch04-wip/BRIEF-4D.md",
+          "add": 57,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch04-wip/SPEC-CORE.md",
+          "add": 120,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch04-wip/part-anat401.ts",
+          "add": 894,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch04-wip/part-anat402.ts",
+          "add": 824,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch04-wip/part-anat403.ts",
+          "add": 831,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch04-wip/part-anat404.ts",
+          "add": 839,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch04-wip/pin_check_anat401.py",
+          "add": 231,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch04-wip/v-anat401.ts",
+          "add": 403,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch04-wip/v-anat402.ts",
+          "add": 424,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch04-wip/v-anat403.ts",
+          "add": 417,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch04-wip/v-anat404.ts",
+          "add": 404,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch03-wip/part-therm3A.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/thermodynamics-ch03-wip/part-therm3B.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "scripts/assemble_anat4.py",
+          "add": 200,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat4.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat4.sh",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-therm-31.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-therm-32.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-thermo3.sh",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_engine_43.py",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_engine_44.py",
+          "add": 93,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-anat-ch04.ts",
+          "add": 256,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/thermodynamics/ch-03.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "src/data/library/books/medical-sciences/anatomy/book.ts",
+          "add": 6,
+          "del": 19
+        },
+        {
+          "path": "tsconfig.anat-ch04.json",
+          "add": 13,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "75e90f761bb6707fc1786bac4f5408bc780151a0",
+      "short": "75e90f76",
+      "date": "2026-12-14 23:16",
+      "message": "exam-gap RUN 22 push record: 2f2019aa..aa2354a0 synced (FIRST-SHIPPED-STANDS rebase over the cs RUN 65 line; the WORK_INVENTORY conflict resolved to the remote base + regenerated; WORKLOG/PROGRESS union-resolved never-fork; re-gated on the merged tree 79/79; ls-remote == HEAD == aa2354a0; no token)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 192,
+    "chaptersWritten": 193,
     "chaptersInProgress": 0,
-    "lessonsWritten": 881,
-    "wordsAuthored": 6781907,
-    "termsDefined": 8400,
-    "quizItems": 4405,
-    "exerciseQuestions": 9790,
+    "lessonsWritten": 885,
+    "wordsAuthored": 6806153,
+    "termsDefined": 8432,
+    "quizItems": 4425,
+    "exerciseQuestions": 9850,
     "blockTotals": {
-      "para": 20786,
-      "callout": 5798,
-      "heading": 5872,
+      "para": 20867,
+      "callout": 5818,
+      "heading": 5896,
       "list": 874,
-      "terms": 1235,
+      "terms": 1239,
       "image": 96,
       "equation": 1111,
-      "figure": 2980,
-      "derivation": 1454,
-      "table": 1962,
-      "example": 3352,
-      "quiz": 881,
-      "exercises": 885,
-      "formula": 2660,
+      "figure": 2996,
+      "derivation": 1458,
+      "table": 1966,
+      "example": 3357,
+      "quiz": 885,
+      "exercises": 889,
+      "formula": 2664,
       "algorithm": 559,
       "glossary": 2,
       "definition": 2

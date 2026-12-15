@@ -1986,3 +1986,13 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-therm-32.page.js
 !/docs/research/anatomy-ch04-wip/
 !/tsconfig.anat-ch04.json
+!/scripts/assemble_hin3.py
+!/scripts/verify-hindi-ch03.ts
+!/scripts/e2e-hin-ch3.sh
+!/scripts/e2e-hin-31.page.js
+!/scripts/e2e-hin-32.page.js
+!/scripts/e2e-hin-33.page.js
+!/scripts/e2e-hin-34.page.js
+!/scripts/e2e-anat4.sh
+!/scripts/e2e-anat4.page.js
+!/tsconfig.hin-ch03.json

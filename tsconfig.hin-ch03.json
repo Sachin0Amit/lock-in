@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": [
+      "node",
+      "bun"
+    ]
+  },
+  "include": [
+    "src/data/library/books/languages/hindi/ch-01.ts",
+    "src/data/library/books/languages/hindi/ch-02.ts",
+    "src/data/library/books/languages/hindi/ch-03.ts",
+    "src/data/library/books/languages/hindi/book.ts",
+    "scripts/verify-hindi-ch03.ts",
+    "scripts/verify-hindi-ch02.ts",
+    "scripts/verify-hindi-ch01.ts"
+  ]
+}

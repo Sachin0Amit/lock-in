@@ -1,7 +1,7 @@
 {
  "lane": "exam-gap (the eighth lane)",
  "created": "2026-11-29 (owner directive: research the world's examinations on the internet, find any topic of the books/lessons missing against them, INCLUDE the missing and AUTHOR those chapters/lessons; improve pre-written lessons where the research shows a gap; think of own enrichments)",
- "updated": "2026-12-15 (run 22, the 555249 fire 05:20 +08: rotation slot 8 DBMS SKIP confirmed (the cs pointer holds the algorithms book, DBMS paused 3 of 10) -> fallback slot 3 medical-sciences/anatomy ch.4 'The Abdomen and the Pelvis' CLOSED COMPLETE 4 of 4 — 4.1 'The Wall and the Hernia Craft' 6,156w engine 76/76 key [1,4,0,1,2]; 4.2 'The Peritoneal Reflections Named' 6,009w 85/85 key [2,1,4,2,0]; 4.3 'The Retroperitoneal Register Held' 6,014w 82/82 key [0,2,1,2,4]; 4.4 'The Femoral Triangle and the Lower-Limb Core' 6,014w 77/77 key [3,0,1,0,4] — 24,193 chapter words; keys library-fresh near-permutations vs the live 552-key census; pin_check_anat401 101/101 pre-prose; the GATEWAY WALL rode 6 empty seat deaths -> ORCHESTRATOR-WRITES (the runs 5/6/7/14 precedent); assemble_anat4.py -> ch-04.ts 267,067 chars + book.ts swap (17 written lessons in 4 chapters, 5-8 planned); verify-anat-ch04 79/79 with the 17-key whole-book distinctness; lint 0, scoped tsc 0 (the tree's 328-error baseline = the siblings' committed wip), pack 875 written (+4 exactly) check PASS, routes 200 x4 prod-standalone, SVG audit 27 SVGs / 0 issues (12 findings fixed at source over 3 rounds), coverage 857/857, toc 4023/4023; RIDERS CLEARED FIRST: the thermo ch.3 SVG-audit re-ride 10 SVGs / 0 issues (the run-21 findings + 7 residuals fixed at source in part-therm3A/3B) + the thermo ch.3 E2E battery 96/0 (quiz 5/5 live on both pinned keys; the 3.1 KaTeX floor calibrated to the live census of 14); the anatomy E2E battery rode 156/36 (calibration: the KaTeX floor 8 vs the anatomy census of 1-4; the click probe raced the reader) — its calibrated re-ride is the NEXT FIRE'S FIRST RIDER (the run-17/21 deferral precedent); the pointer -> slot 4 economics re-derive at STATE time (micro complete -> likely skip -> slot 5 hindi ch.3)",
+ "updated": "2026-12-15 (run 23, the 555249 fire 07:20 +08: slot 5 languages' third visit — hindi ch.3 'The Verbal System' CLOSED COMPLETE 4 of 4 — 3.1 'The Tense-Aspect-Mood Census' hin-tam-census 6,035w engine 56/56 key [0,1,2,4,0]; 3.2 'The Transitive-ne Rule' hin-transitive-ne-rule 6,061w 50/50 key [1,4,3,0,1]; 3.3 'The Participles and the Compounds' hin-participles-compounds 6,050w 44/44 key [1,0,4,3,4]; 3.4 'The Conjunctive Participle's Craft' hin-conjunctive-participle 6,100w 39/39 key [4,3,2,0,3] — 24,246 chapter words; pin_check_hin301 72/72 pre-prose; the 4-seat gateway wall -> ORCHESTRATOR-WRITES; the KEY-CENSUS TRAP caught by verify Z05c (dump_quiz_keys undercounts vs the in-process allBooks census; two keys collided with sibling books) -> re-keyed + re-assembled + re-verified; verify-hindi-ch03 89/89 with the 13-key whole-book distinctness; lint 0, scoped tsc 0 hindi (257 baseline = siblings' wip), pack v20 885 written (+4) check PASS, routes 200 x4, SVG audit 25/0 (25 at-source fixes), coverage 857/857, toc 4023/4023; the hindi ch.3 E2E battery 192/0; RIDERS CLEARED FIRST: the anatomy ch.4 E2E calibration re-ride 192/0 (the KaTeX floors = the live census 1/2/2/2; the real root cause was the probe's section finder grabbing the 15-question Drills section — now pinned to the 5-wrapper Check-yourself quiz + shell-driven clicks); clat row reverified (2027 format unchanged) + the hindi-written-coverage mapping; the anatomy E2E debt CLOSED -> current = slot 6 political-science ch.3 (the hss lane collision-checked at STATE time)",
  "mandate": "Three repeating duties: (1) RESEARCH - keep re-verifying the world's exam syllabi against the library (the registry is never done: new courses, new syllabi, un-researched 'adjacent' entries); (2) AUTHOR - close the highest exam-demand UNWRITTEN units, one complete chapter per fire, whole-chapter swarm per RUN_PROTOCOL; (3) ENRICH - where the research shows a gap inside ALREADY-WRITTEN lessons, add the missing ground add-only (quiz keys and answers untouched unless a real error is proven; never collide with the figures lane's in-flight lesson).",
  "allSubjectsLaw": "OWNER DIRECTIVE 2026-11-30, BINDING: this lane is NOT specific to any one subject - it serves ALL SUBJECTS. The rotation below cycles through every discipline of the library; CONSECUTIVE FIRES MUST AUTHOR UNITS OF DIFFERENT SUBJECTS; no subject may own two consecutive fires, and a full cycle touches every shelf before any shelf repeats. Within a cycle the discipline order is fixed (the queue below); at STATE time each fire collision-checks its queued unit against the seven sibling lanes' pointers (RESUME_POINTER / CS_ / ENG_ / HSS_ / PHYSICS_ / CHEMISTRY_AUTHORING_POINTER / FIGURES_LANE_POINTER): if the queued book or its opening chapter is a sibling lane's current or plausibly-next unit, SKIP that rotation slot this fire (log the swap, do not delete the entry) and take the NEXT rotation slot - the skipped slot rejoins its place next cycle. The standing law 'one unit of one subject at a time' is unchanged: each FIRE still authors exactly one unit of one subject.",
  "rotation": [
@@ -77,21 +77,21 @@
   }
  ],
  "researchPassState": {
-  "lastRun": 4,
-  "date": "2026-11-29",
+  "lastRun": 23,
+  "date": "2026-12-15",
   "verdict": "the PLANNED shelf TOCs have zero hard topic gaps against the 35 researched exams (the 2026-11-10 guarantee held under the fresh 2025-26 re-check); the real gap is WRITTEN coverage - the rotation above exists to close it shelf by shelf",
-  "registryGrowth": "run 16: gate-me + fe-mechanical rows extended with the written ch.2 mapping (the run-15 row-extension class); cengel-a2-air-heat-capacities + joule-1849-mechanical-equivalent ground banked; every adjacent entry in the old remainingResearch list is researched — the per-fire duty is now ROW EXTENSIONS from official sources (the mht-cet state-cets extension deferred on the image-only PDF + the 429 wall)",
+  "registryGrowth": "run 23: the clat row re-verified from the consortium's official pages (the 2027 format confirmed unchanged; the written-coverage mapping extended with the hindi ch.3 compulsory-Hindi grammar register) — the per-fire duty remains ROW EXTENSIONS from official sources",
   "remainingResearch": "the adjacent entries still un-researched (clat, cds, ibps-po, sbi-po, state-pscs, state-cets, ipho, icho, ibio, ioi, ntse-inspire) - one or two per fire, only when a fire's authoring unit closes early; plus re-verify passes each quarter; the all-subjects law adds per-rotation duty: when a slot opens a NEW discipline, the researching fire first verifies that discipline's flagship exams in the registry (upgrade or add from official sources, logged in SOURCE_LOG.md)",
   "sourcesBlock": "SOURCE_LOG.md '2026-11-29 exam-gap lane run 1'"
  },
  "current": {
-  "book": "hindi",
+  "book": "political-science",
   "chapter": 3,
-  "discipline": "languages (rotation slot 5, re-derived per the run-18 pattern: slot 4's micro book is COMPLETE 11/11 -> skip)",
+  "discipline": "humanities (rotation slot 6)",
   "title": "ch.3 (re-derive the title from book.ts at STATE time)",
-  "why": "the all-subjects rotation: slot 4 economics skips on the micro book's completeness; slot 5 languages advances the hindi book (ch.1-2 written: runs 14/18); the lang-lane sibling holds english — re-check LANG_AUTHORING_POINTER.json at STATE time",
-  "plannedLessons": "re-derive from src/data/library/books/languages/hindi/book.ts at STATE time (ch.3 planned per the book plan)",
-  "riders": "FIRST: the anatomy ch.4 E2E calibration re-ride (bash scripts/e2e-anat4.sh — recalibrate the KaTeX floor to the live per-lesson census and re-time the quiz-click probe after full hydration; the 156/36 calibration record is in the WORKLOG) + the adjacent registry upgrade (one official-source row, the clat/cds class); THEN the unit"
+  "why": "the all-subjects rotation: slot 5's third visit closed hindi ch.3; slot 6 humanities advances the political-science book (this lane's own shelf book: ch.1-2 written runs 8/12 per the pointer history); the hss lane is on world-history — read HSS_AUTHORING_POINTER.json at STATE time and SKIP-AND-LOG only if the hss lane has reached or plans political-science",
+  "riders": "FIRST: the anatomy ch.4 E2E debt is CLOSED (192/0 this run) — no E2E re-ride pending; the adjacent registry upgrade (one official-source row, the cds/ibps-po class); THEN the unit",
+  "plannedLessons": "re-derive from src/data/library/books/humanities/political-science/book.ts at STATE time"
  },
  "queue": [],
  "enrichmentQueue": [
@@ -108,11 +108,6 @@
   "time budget: if fewer than ~35 minutes remain, finish/gate/log what is complete and defer; never thin, never half-gate"
  ],
  "history": [
-  {
-   "run": 1,
-   "date": "2026-11-29",
-   "what": "the research pass + statistics ch.1 'Data and Its Shapes' CLOSED COMPLETE 3/3 (stat101 80/80 + stat102 111/111 + stat103 111/111; 30,753 words; verify-stat-ch01 50/50; e2e 144/144; registry grown to 59/35)"
-  },
   {
    "run": 2,
    "date": "2026-11-29/30",
@@ -203,6 +198,11 @@
    "run": 22,
    "date": "2026-12-15",
    "what": "slot 8 skip -> fallback slot 3 — anatomy ch.4 'The Abdomen and the Pelvis' CLOSED COMPLETE 4 of 4 (24,193 words; engines 76+85+82+77; pin 101/101; keys [1,4,0,1,2]/[2,1,4,2,0]/[0,2,1,2,4]/[3,0,1,0,4] library-fresh; the 6-empty-death gateway wall ridden by ORCHESTRATOR-WRITES; verify-anat-ch04 79/79; lint 0, scoped tsc 0, pack 875 (+4) check PASS, routes 200 x4, SVG audit 27/0, coverage 857/857, toc 4023/4023; the thermo ch.3 riders cleared first: SVG-audit re-ride 10/0 + E2E battery 96/0; the anatomy E2E calibration re-ride rides next fire first; mcat/fmge/usmle rows extended with the written ch.4 mapping) -> slot 4 skip -> slot 5 hindi ch.3"
+  },
+  {
+   "run": 23,
+   "date": "2026-12-15",
+   "what": "slot 5 languages' third visit — hindi ch.3 'The Verbal System' CLOSED COMPLETE 4 of 4 (24,246 words; engines 56+50+44+39; pin 72/72; keys [0,1,2,4,0]/[1,4,3,0,1]/[1,0,4,3,4]/[4,3,2,0,3] library-fresh vs the IN-PROCESS census after the key-census trap fix; the 4-seat gateway wall -> ORCHESTRATOR-WRITES; verify-hindi-ch03 89/89; pack v20 885 (+4); SVG audit 25/0; the hindi E2E battery 192/0; the anatomy ch.4 E2E re-ride cleared 192/0 closing the run-22 debt; clat row reverified) -> slot 6 political-science ch.3"
   }
  ]
 }
