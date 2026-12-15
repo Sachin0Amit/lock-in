@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-15 19:00:47 (Asia/Kolkata)",
+  "generated": "2026-12-15 20:09:40 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -19491,7 +19491,7 @@
         "description": "The book of finite structures. The discrete viewpoint against the continuous shelf; algorithms with their growth and complexity (big-O and the census); recursion and induction industrialized (strong induction, structural induction, program correctness); advanced counting — pigeonhole at depth, combinations with repetition, inclusion-exclusion with derangements, linear recurrences; relations deepened into order and equivalence (partitions, Hasse diagrams, lattices); graphs with isomorphism, connectivity, Euler and Hamilton paths and shortest paths; trees with traversals and spanning trees; and Boolean algebra wearing silicon — gates, circuits, Karnaugh maps. The overlaps with its neighbours are cross-referenced, never duplicated: logic to Mathematical Logic, sets to Set Theory, number theory to Number Theory, counting fundamentals to Advanced Algebra. Hands off to Combinatorics, Probability and the computer-science shelf.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 9,
+        "chaptersWritten": 10,
         "chapters": [
           {
             "number": 1,
@@ -21877,15 +21877,208 @@
             "slug": "the-synthesis-and-the-doorstep",
             "title": "The Synthesis and the Doorstep",
             "summary": "The closing synthesis: the craft census (which structure, which proof — induction, pigeonhole, or counting), the book in one page (the map from toolkit to circuits and machines), and the doorsteps named honestly: the theory of computation the CS shelf owns (Turing machines, decidability — Mathematical Logic’s computability chapter carries them) and the deeper counting machines (generating functions, Pólya) that Combinatorics owns.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Craft Census",
-              "The Book in One Page: from Toolkit to Circuits",
-              "The Doorsteps: Computation and Deeper Counting"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "dm-the-craft-census",
+                "number": "10.1",
+                "title": "The Craft Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 16088,
+                "readMins": 80,
+                "concepts": [
+                  "which structure, which question — the census table",
+                  "the proof-method census — seven methods, each with its home",
+                  "the induction certificate",
+                  "the exhaustion craft (the Boolean world)",
+                  "the exchange argument (the MST craft)",
+                  "the synthesis habit: registers before laws"
+                ],
+                "objectives": [
+                  "Read any task through the census table — count it, prove it, compute it, decide it — and name the chapters and the pinned registers each question class owns before reaching for any tool or law.",
+                  "Re-pin the structure registers from their home chapters — the friendship graph with the handshake sum $14 = 2 \\times 7$, the mod-3 classes, the pigeonhole $16 = 3 \\times 5 + 1$ — and say which question each answers.",
+                  "Run the recurrence spine $1, 5, 19, 65, 211, 665 = 3^{n+1} - 2^{n+1}$ with $729 - 64 = 665$, the derangement ratio $265/720 = 0.3680556$ closing on $1/e = 0.3678794$, and the Hanoi law $2^n - 1$ at $n = 10$: 1023.",
+                  "Census the seven proof methods with their home chapters, write the four-part induction certificate — base, hypothesis, step, conclusion — and select methods by claim shape: universes induct, nonexistence contradicts, small worlds exhaust.",
+                  "Run the exchange argument on the MST register — the swap that lowers the total — and explain why the cut and cycle properties make every greedy proof an exchange proof in disguise.",
+                  "Assemble the synthesis habit — registers before laws, count before you walk, census before search — and price the GATE CS synthesis items: which method fits which claim, and the register-census mixed items."
+                ],
+                "prerequisites": [
+                  "dm-finite-state-machines-without-output",
+                  "dm-boolean-algebra-minimization"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 26,
+                  "heading": 6,
+                  "callout": 13,
+                  "figure": 8,
+                  "table": 3,
+                  "example": 2,
+                  "derivation": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "insight": 2,
+                  "theorem": 4,
+                  "historical": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 14
+              },
+              {
+                "id": "dm-the-book-in-one-page",
+                "number": "10.2",
+                "title": "The Book in One Page: from Toolkit to Circuits",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 16365,
+                "readMins": 82,
+                "concepts": [
+                  "the ten-chapter spine census",
+                  "the register map",
+                  "the counting census",
+                  "the algorithm census with the complexity families",
+                  "the machine census — algebra to computation",
+                  "the no-duplication ledger"
+                ],
+                "objectives": [
+                  "Walk the ten-chapter spine in one page, stating each chapter’s one-line contribution and its engine-pinned register, and audit the nine-chapter word census 490,312, component sum by component sum, as honest arithmetic.",
+                  "Read the register map as the book’s memory: the eight registers from the pigeonhole census and the friendship graph to the majority function and the mod-3 machine, each with its home chapter, its question, and its engine-audited witness.",
+                  "Re-assemble the book’s four counting tools, the $\\binom{n}{2}$ edge census, Sperner’s $\\binom{4}{2} = 6$, the $2^{\\binom{n}{2}}$ labelled-graph census and the $\\binom{9}{5} = 126$ MST candidates, and name the Advanced Algebra handoff honestly.",
+                  "Census the six algorithm blocks with their complexity families, from $O(\\log n)$ search and $O(n \\log n)$ merge sort to $O(E \\log E)$ Kruskal and $O(n^3)$ Warshall, and price the tractability wall at $2^{50}$ and $2^{60}$.",
+                  "Trace the algebra-to-machines arc, Boolean algebra through gates, minimization, grammars and machines, as one road, then read the CS doorstep census with its five named customers and the no-duplication ledger’s five honored contracts.",
+                  "Price the GATE CS exam census across the whole book, the seven shapes from the parity census and the family edge counts to the K-map reading and the DFA traces, and name the arc forward to the doorsteps of 10.3."
+                ],
+                "prerequisites": [
+                  "dm-the-craft-census"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 28,
+                  "heading": 6,
+                  "equation": 2,
+                  "callout": 12,
+                  "figure": 8,
+                  "table": 2,
+                  "derivation": 1,
+                  "example": 1,
+                  "algorithm": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 5,
+                  "insight": 2,
+                  "warn": 2,
+                  "historical": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 23
+              },
+              {
+                "id": "dm-the-doorsteps",
+                "number": "10.3",
+                "title": "The Doorsteps: Computation and Deeper Counting",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 16478,
+                "readMins": 82,
+                "concepts": [
+                  "the Chomsky chain and the Turing doorstep",
+                  "the halting problem named",
+                  "P vs NP named honestly",
+                  "generating functions named (Combinatorics)",
+                  "Polya named (counting up to symmetry)",
+                  "the reading list census — the library as syllabus"
+                ],
+                "objectives": [
+                  "Read the Chomsky chain as a flight of doorsteps — regular, context-free, context-sensitive, recursively enumerable, every inclusion proper — and name the Turing machine, its unbounded tape and read/write head, as type 0’s exact recognizer.",
+                  "State the halting problem honestly as the first wall — no Turing machine decides it — and present P versus NP as the open million-dollar question, with Hamilton circuits NP-complete from 6.4’s honesty.",
+                  "Name generating functions as Combinatorics’ register for sequences — re-reading the derangement register 1, 0, 1, 2, 9, 44, 265 as the preview — and name Polya enumeration as counting up to symmetry.",
+                  "Re-read 5.3’s diamond and 8.3’s powerset algebra as one structure — the lattice, meet and join — and name Stone’s representation as the doorstep Abstract Algebra’s lattice chapter completes.",
+                  "Re-read 7.3’s MST and 6.3’s matching at scale as the optimization doorstep — network flows, the assignment problem — and the birthday census 0.4927028 as the probability doorstep.",
+                  "Walk the library as a syllabus — each doorstep opening a named book — audit the book’s final census of chapters, lessons, words, figures, exercises and keys, and close at the discrete viewpoint: finite, countable, computable."
+                ],
+                "prerequisites": [
+                  "dm-the-book-in-one-page"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 23,
+                  "heading": 6,
+                  "callout": 11,
+                  "figure": 8,
+                  "table": 3,
+                  "equation": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 7,
+                  "historical": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 19
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 48931
           }
         ]
       },
@@ -96936,14 +97129,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 678,
-      "totalLines": 749260,
+      "srcFilesTracked": 679,
+      "totalLines": 753845,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 704365,
+        "src/data/library (content model + books)": 708950,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -182197,35 +182390,199 @@
           "del": 7
         }
       ]
+    },
+    {
+      "sha": "706d2e053fa87b2f5e17b05491ffd9805fdce7a6",
+      "short": "706d2e05",
+      "date": "2026-12-15 13:30",
+      "message": "maths DM RUN 9: discrete-mathematics ch.9 'Models of Computation' CLOSED COMPLETE 3 of 3 — 50,054 words — dm901 'Languages and Grammars' 17,840w key 01343 (G1 deriving 0^n 1^n, G2's balanced world engine-enumerated, the Chomsky hierarchy with the witness pair, ambiguity) + dm902 'Finite-State Machines with Output' 16,301w key 01344 (the pinned Mealy machine 1010 -> A/0100 and 1001000 -> B/0100101, the Moore twin's 00110, the unit delay, the vending machine — orchestrator-completed tail) + dm903 'FSMs without Output and Language Recognition' 15,913w key 01413 (the mod-3 recognizer with the 512-word engine audit, Kleene's theorem, the pumping lemma, the NFA, the Turing doorstep) — GATES: pins_dm9 38/38, harness v-dm901 102/102 (two carets caught), 391 DM SVGs 0 XML errors, tsc 0, eslint 0, pack PASS 911 lessons (+3), routes 200 x4; ledgers + STATUS true (chs 1-9 COMPLETE, ch.10 remains — the book's closing chapter)",
+      "filesChanged": 11,
+      "insertions": 5304,
+      "deletions": 53,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 14,
+          "del": 1
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 395,
+          "del": 32
+        },
+        {
+          "path": "docs/research/dm-ch09-wip/part-dm902.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/dm-ch09-wip/part-dm903.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/dm-ch09-wip/v-dm901.ts",
+          "add": 278,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-dm-shipped-svg.ts",
+          "add": 2,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/book.ts",
+          "add": 2,
+          "del": 14
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-09.ts",
+          "add": 4596,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c794ac6a8879ade0d441575583441157e0e98565",
+      "short": "c794ac6a",
+      "date": "2026-12-15 13:33",
+      "message": "maths DM RUN 10 scaffolding banked: discrete-mathematics ch.10 'The Synthesis and the Doorstep' — the book's CLOSING chapter — the master plan (THREE seats dm1001-dm1003 per the book.ts spine), the pins engine pins_dm10.py 31/31 ALL GREEN pre-prose (the synthesis censuses: the re-pinned registers from all nine shipped chapters — the friendship graph, the mod-3 classes, the pigeonhole, the recurrence spine 1,5,19,65,211,665, the derangement ratio 0.3680556, the Hanoi 1023; the nine-chapter word total 490,312 engine-audited; the proof-method census with seven methods; the doorsteps named — the Chomsky chain, Turing, the halting problem, P vs NP honestly open, generating functions, Polya, Stone, the flows; the book's final census), keys 01421/01431/01434 free + one-repeat + pairwise distinct on the live 911-lesson registry, all three seat specs + stubs scoped-tsc clean, tsconfig.dm-ch10.json",
+      "filesChanged": 10,
+      "insertions": 272,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/DM_CH10_MASTER_PLAN.md",
+          "add": 33,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch10-wip/part-dm1001.ts",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch10-wip/part-dm1002.ts",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch10-wip/part-dm1003.ts",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch10-wip/spec-dm1001.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch10-wip/spec-dm1002.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch10-wip/spec-dm1003.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_dm10.py",
+          "add": 64,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.dm-ch10.json",
+          "add": 9,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "9e720f11135474553459ce8e6f4d5137f743e961",
+      "short": "9e720f11",
+      "date": "2026-12-15 14:04",
+      "message": "maths DM RUN 10 shelter: seats A+B banked COMPLETE — dm1001 'The Craft Census' 16,088 words key 01421 (8 body + 3 solution figures, the re-pinned registers from all nine chapters, the seven-method proof census with homes, the induction certificate, the synthesis habit) + dm1002 'The Book in One Page: from Toolkit to Circuits' 16,365 words key 01431 (8 body + 3 solution figures, the ten-chapter spine with the 490,312 word audit, the register map, the counting census, the algorithm census with the complexity families, the algebra-to-machines arc, the no-duplication ledger) — both tsc 0, keys exact, censuses complete (dm1002's agent died at the report stage; the file complete on disk)",
+      "filesChanged": 2,
+      "insertions": 2675,
+      "deletions": 16,
+      "files": [
+        {
+          "path": "docs/research/dm-ch10-wip/part-dm1001.ts",
+          "add": 1388,
+          "del": 8
+        },
+        {
+          "path": "docs/research/dm-ch10-wip/part-dm1002.ts",
+          "add": 1287,
+          "del": 8
+        }
+      ]
+    },
+    {
+      "sha": "b6f339c795e42d6e27d4f65d26488f8a7635273f",
+      "short": "b6f339c7",
+      "date": "2026-12-15 14:35",
+      "message": "maths DM RUN 10 shelter (the third recycle ridden — the recovery drill: the file rescued, the tree reset to origin, the restore clean): seat C dm1003 'The Doorsteps: Computation and Deeper Counting' banked COMPLETE — THE BOOK'S FINAL LESSON — 16,478 words key 01434 (8 body + 3 solution figures, 15 exercises, the Chomsky chain with the Turing extension, the halting problem named, P vs NP honestly open, generating functions and Polya named, the lattice/Stone doorstep, the library-as-syllabus map, the book's final census, the closing register — the discrete viewpoint, the opening promise kept)",
+      "filesChanged": 1,
+      "insertions": 1439,
+      "deletions": 8,
+      "files": [
+        {
+          "path": "docs/research/dm-ch10-wip/part-dm1003.ts",
+          "add": 1439,
+          "del": 8
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 200,
+    "chaptersWritten": 201,
     "chaptersInProgress": 0,
-    "lessonsWritten": 911,
-    "wordsAuthored": 7107746,
-    "termsDefined": 8652,
-    "quizItems": 4555,
-    "exerciseQuestions": 10169,
+    "lessonsWritten": 914,
+    "wordsAuthored": 7156677,
+    "termsDefined": 8708,
+    "quizItems": 4570,
+    "exerciseQuestions": 10214,
     "blockTotals": {
-      "para": 21526,
-      "callout": 6077,
-      "heading": 6056,
-      "list": 877,
-      "terms": 1258,
+      "para": 21603,
+      "callout": 6113,
+      "heading": 6074,
+      "list": 879,
+      "terms": 1261,
       "image": 104,
-      "equation": 1113,
-      "figure": 3180,
-      "derivation": 1492,
-      "table": 2024,
-      "example": 3429,
-      "quiz": 911,
-      "exercises": 915,
-      "formula": 2781,
-      "algorithm": 570,
+      "equation": 1116,
+      "figure": 3204,
+      "derivation": 1494,
+      "table": 2032,
+      "example": 3432,
+      "quiz": 914,
+      "exercises": 918,
+      "formula": 2799,
+      "algorithm": 571,
       "glossary": 2,
       "definition": 2
     }

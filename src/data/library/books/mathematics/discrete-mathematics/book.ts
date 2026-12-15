@@ -69,6 +69,7 @@ import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
 import { chapter8 } from './ch-08'
 import { chapter9 } from './ch-09'
+import { chapter10 } from './ch-10'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -80,20 +81,7 @@ const chapters: Chapter[] = [
   chapter7,
   chapter8,
   chapter9,
-  {
-    number: 10,
-    slug: 'the-synthesis-and-the-doorstep',
-    title: 'The Synthesis and the Doorstep',
-    summary:
-      'The closing synthesis: the craft census (which structure, which proof — induction, pigeonhole, or counting), the book in one page (the map from toolkit to circuits and machines), and the doorsteps named honestly: the theory of computation the CS shelf owns (Turing machines, decidability — Mathematical Logic\u2019s computability chapter carries them) and the deeper counting machines (generating functions, P\u00f3lya) that Combinatorics owns.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Craft Census',
-      'The Book in One Page: from Toolkit to Circuits',
-      'The Doorsteps: Computation and Deeper Counting',
-    ],
-  },
+  chapter10,
 ]
 
 export const discreteMathematics: Book = {
