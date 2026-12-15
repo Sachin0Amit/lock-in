@@ -1439,6 +1439,7 @@ server.log
 !/scripts/ledger_pf12.py
 !/scripts/check-eng304-seat.ts
 !/scripts/check-dm6-seat.ts
+!/scripts/assemble_dm6.py
 !/scripts/assemble_eng3_close.py
 !/scripts/verify-english-ch03.ts
 !/scripts/assemble_thermo1.py

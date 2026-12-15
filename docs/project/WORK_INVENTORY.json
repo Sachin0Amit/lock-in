@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-15 10:16:13 (Asia/Kolkata)",
+  "generated": "2026-12-15 14:43:08 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -19491,7 +19491,7 @@
         "description": "The book of finite structures. The discrete viewpoint against the continuous shelf; algorithms with their growth and complexity (big-O and the census); recursion and induction industrialized (strong induction, structural induction, program correctness); advanced counting — pigeonhole at depth, combinations with repetition, inclusion-exclusion with derangements, linear recurrences; relations deepened into order and equivalence (partitions, Hasse diagrams, lattices); graphs with isomorphism, connectivity, Euler and Hamilton paths and shortest paths; trees with traversals and spanning trees; and Boolean algebra wearing silicon — gates, circuits, Karnaugh maps. The overlaps with its neighbours are cross-referenced, never duplicated: logic to Mathematical Logic, sets to Set Theory, number theory to Number Theory, counting fundamentals to Advanced Algebra. Hands off to Combinatorics, Probability and the computer-science shelf.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 5,
+        "chaptersWritten": 6,
         "chapters": [
           {
             "number": 1,
@@ -20830,18 +20830,410 @@
             "slug": "graphs",
             "title": "Graphs: the Mathematics of Connections",
             "summary": "Vertices, edges and the models they carry: graph terminology and types, representation (adjacency matrices — Linear Algebra cross-referenced), isomorphism, connectivity, Euler and Hamilton paths (the Königsberg story verified), and shortest paths (Dijkstra’s algorithm met here, owned formally by Operations Research’s network chapter — cross-referenced both ways). Planar graphs (Euler’s formula and the non-planarity pair) and graph coloring (the chromatic number, the map-coloring story) — the two classic gates.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Graphs and Their Vocabulary",
-              "Representation and Isomorphism",
-              "Bipartite Graphs, Matchings and Hall’s Theorem",
-              "Connectivity, Euler and Hamilton",
-              "Planarity and Coloring: Euler’s Formula at Work",
-              "Shortest Paths: Dijkstra Met"
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "dm-graphs-and-their-vocabulary",
+                "number": "6.1",
+                "title": "Graphs and Their Vocabulary",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 14325,
+                "readMins": 72,
+                "concepts": [
+                  "graph, vertex, edge",
+                  "the handshake lemma",
+                  "degree and degree sequence",
+                  "the special families — complete, cycle, wheel, cube, bipartite",
+                  "simple versus multigraph",
+                  "subgraph and the census mindset"
+                ],
+                "objectives": [
+                  "Define a graph as an ordered pair G = (V, E) — a vertex set with an edge set of two-element subsets — and read the pinned friendship register A, B, C, D, E with its seven edges as sets and as a drawing.",
+                  "State the handshake lemma, prove it edge by edge — every undirected edge contributes exactly 1 to each of its two endpoints — and verify it on the friendship register, whose degree sum 14 = 2 × 7 the engine pinned before the prose.",
+                  "Apply the odd-vertex corollary — every graph carries an even number of odd-degree vertices — to the friendship graph’s four odd vertices A, B, C and E, and answer the classic party question from it.",
+                  "Count the edges of the special families from their laws — K4 6, K5 10, K6 15 by C(n, 2); C6 6; W5 8; Q3 12; K(3, 3) 9 — and audit each family against the handshake lemma, degree sums against edge counts.",
+                  "Distinguish simple graphs from multigraphs with loops, register the null graph and the trivial graph honestly, define the subgraph, and run the census mindset that counts 1024 labelled simple graphs on five vertices.",
+                  "Name the model worlds — social networks, road maps, the web graph, dependency graphs, molecules — with their vertices, edges and central questions, and place the CS shelf as the standing customer that consumes them."
+                ],
+                "prerequisites": [
+                  "dm-the-discrete-viewpoint",
+                  "dm-sets-functions-and-sequences-at-work"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 31,
+                  "heading": 6,
+                  "callout": 18,
+                  "figure": 8,
+                  "example": 2,
+                  "derivation": 1,
+                  "table": 2,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 10,
+                  "warn": 2,
+                  "historical": 1,
+                  "theorem": 2,
+                  "insight": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "dm-representation-and-isomorphism",
+                "number": "6.2",
+                "title": "Representation and Isomorphism",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 14031,
+                "readMins": 70,
+                "concepts": [
+                  "adjacency list",
+                  "adjacency matrix",
+                  "incidence matrix",
+                  "matrix powers count walks",
+                  "isomorphism as relabelling",
+                  "invariants"
+                ],
+                "objectives": [
+                  "Represent one and the same graph in the three storages — adjacency list, adjacency matrix, incidence matrix — and translate between them on the pinned friendship register of five friends and seven handshakes.",
+                  "Compute the adjacency matrix of the friendship register, read its row sums as the degree register 3, 3, 3, 2, 3, and use its symmetry and zero diagonal as the fingerprints a simple undirected graph leaves in storage.",
+                  "Square the adjacency matrix and price the 2-walk census — the lone A-to-B walk through C at A2[A][B] = 1, the three closed walks A-B-A, A-C-A, A-E-A at A2[A][A] = 3 — then state the general n-walk law with its induction proof.",
+                  "Define graph isomorphism as a relabelling — a bijection of the vertices carrying edges to edges — exhibit the 4! = 24 relabellings of P4 as one isomorphism class, and confirm sameness by constructing the bijection.",
+                  "Run the seven invariants — vertex count, edge count, degree sequence, connectivity, cycle lengths, bipartiteness, chromatic number — on the classic pair C6 versus C3+C3, where the component census 1 versus 2 is the witness that equal degrees never force isomorphism.",
+                  "Explain the method’s honest limit — invariants refute, never confirm — and hand the adjacency-matrix product to the Linear Algebra book by name, keeping for this chapter only what the product counts."
+                ],
+                "prerequisites": [
+                  "dm-graphs-and-their-vocabulary",
+                  "aa-matrices-the-rectangular-census"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 29,
+                  "heading": 6,
+                  "table": 3,
+                  "callout": 14,
+                  "figure": 9,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 5,
+                  "theorem": 4,
+                  "warn": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "dm-bipartite-graphs-matchings-hall",
+                "number": "6.3",
+                "title": "Bipartite Graphs, Matchings and Hall's Theorem",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 16133,
+                "readMins": 81,
+                "concepts": [
+                  "bipartite graph",
+                  "the two-coloring test",
+                  "complete bipartite K_{m,n}",
+                  "matching and maximum matching",
+                  "Hall's marriage theorem",
+                  "the augmenting path"
+                ],
+                "objectives": [
+                  "Define a bipartite graph as a vertex set split into two parts with every edge crossing, and certify the pinned committee register — houses {h₁, h₂, h₃} against jobs {j₁, j₂, j₃, j₄}, six edges — bipartite by the two-colouring test.",
+                  "Prove the no-odd-cycle characterization in both directions — alternation around any cycle forces even length; distance-parity colouring builds the parts — and witness it on C₆ bipartite and C₅ not.",
+                  "Count the complete bipartite family by the mn law — K₃,₃ carries 9 edges, K₂,₃ carries 6 — and audit every census by the handshake lemma of lesson 6.1.",
+                  "Distinguish maximal from maximum matchings — the committee register’s maximal 2 that cannot grow beside the maximum 3 — and read perfect matchings honestly: every house paired, j₄ left free.",
+                  "State Hall's marriage theorem, prove the necessity direction by pigeonhole, and verify the condition subset by subset on the committee register's seven house subsets — against the violation register N({a, b}) = {x}.",
+                  "Explain the augmenting-path flip law — flipping an alternating free-to-free path grows a matching by exactly 1 — and name the algorithm homes honestly: Hopcroft–Karp on the CS shelf, the assignment problem in Operations Research."
+                ],
+                "prerequisites": [
+                  "dm-graphs-and-their-vocabulary",
+                  "dm-representation-and-isomorphism",
+                  "dm-equivalence-relations-and-partitions"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 26,
+                  "heading": 6,
+                  "callout": 16,
+                  "figure": 9,
+                  "derivation": 2,
+                  "example": 3,
+                  "table": 2,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 8,
+                  "theorem": 3,
+                  "warn": 2,
+                  "insight": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 13
+              },
+              {
+                "id": "dm-connectivity-euler-and-hamilton",
+                "number": "6.4",
+                "title": "Connectivity, Euler and Hamilton",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 14562,
+                "readMins": 73,
+                "concepts": [
+                  "paths, circuits, connectivity",
+                  "cut vertices and bridges",
+                  "Euler circuits and paths — the even-degree law",
+                  "Hamilton circuits",
+                  "Dirac's theorem",
+                  "the Königsberg verdict"
+                ],
+                "objectives": [
+                  "Define paths, circuits and connected graphs as walks without repetition, identify cut vertices and bridges on the path register P5, and price the removal census with vertex connectivity, κ(K5) = 4 and κ(path) = 1.",
+                  "Tell the Königsberg story once — four lands, seven bridges, degrees 3, 5, 3, 3 summing 14 = 2 × 7 — and derive Euler’s verdict honestly: four odd vertices force no circuit and no path.",
+                  "State and prove the even-degree law for Euler circuits and the 0-or-2 law for Euler paths, then trace a full Euler circuit on K5 edge by edge and an Euler path on the envelope from A to C.",
+                  "Define Hamilton circuits as visits through every vertex exactly once, run the envelope’s negative verdict slowly — E touches only A and C, and D-B is not an edge — and exhibit the square’s 4-circuit on four of the five vertices.",
+                  "State Dirac's theorem with its maximal-path proof idea, check the envelope against the n/2 = 2.5 bound and its failure at B and D, and name Ore's generalization and the Gray-code register.",
+                  "Contrast the two traversals — Euler asks about edges and is settled by a polynomial degree census, Hamilton asks about vertices and is NP-complete — and read the GATE CS exam costumes that price the split."
+                ],
+                "prerequisites": [
+                  "dm-graphs-and-their-vocabulary",
+                  "dm-representation-and-isomorphism",
+                  "dm-properties-and-closures"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 30,
+                  "heading": 6,
+                  "callout": 10,
+                  "figure": 8,
+                  "derivation": 3,
+                  "table": 2,
+                  "example": 1,
+                  "algorithm": 1,
+                  "terms": 1,
+                  "formula": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 4,
+                  "theorem": 3,
+                  "historical": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "dm-planarity-and-coloring",
+                "number": "6.5",
+                "title": "Planarity and Coloring: Euler’s Formula at Work",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 16650,
+                "readMins": 83,
+                "concepts": [
+                  "planar graph",
+                  "Euler’s formula V − E + F = 2",
+                  "the sparsity bounds",
+                  "K5 and K3,3 the obstructions",
+                  "Kuratowski’s theorem",
+                  "the chromatic number and the four-color theorem"
+                ],
+                "objectives": [
+                  "Define planarity honestly — a graph is planar when some drawing of it joins every pair of edges without crossings — and define the face of a planar drawing, counting the unbounded outer region so that the triangle C3 carries F = 2, not 1.",
+                  "State Euler’s formula V − E + F = 2 for connected planar graphs, verify it on the four pinned registers — K4 with 4 − 6 + 4, the cube 8 − 12 + 6, C3 with 3 − 3 + 2, W5 with 5 − 8 + 5 — and prove it by induction on edges.",
+                  "Derive the sparsity bounds E ≤ 3V − 6 for simple planar graphs and E ≤ 2V − 4 for bipartite planar graphs by the 2E ≥ 3F double count, then price both obstructions — K5: 10 > 9, K3,3: 9 > 8 — neither planar.",
+                  "Compute chromatic numbers with the engine census — χ(K4) = 4, χ(C5) = 3, χ(C6) = 2, χ(tree) = 2 — and prove the greedy Δ + 1 bound: order the vertices, give each the smallest color its neighbors have not taken.",
+                  "Prove the six-color theorem by induction from the degree-≤ 5 lemma — every planar graph has a vertex of degree at most 5 — and tell the four-color story honestly: Appel and Haken 1976, 1,936 configurations, Gonthier 2005.",
+                  "Read the dual census — vertices swapped with faces, the cube pairing with the octahedron, Euler’s formula self-dual under the swap — and complete the Platonic census: five solids, every row V − E + F = 2."
+                ],
+                "prerequisites": [
+                  "dm-graphs-and-their-vocabulary",
+                  "dm-connectivity-euler-and-hamilton",
+                  "dm-topological-sorting"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 31,
+                  "heading": 6,
+                  "callout": 14,
+                  "figure": 10,
+                  "table": 3,
+                  "derivation": 4,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 4,
+                  "warn": 3,
+                  "theorem": 4,
+                  "historical": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              },
+              {
+                "id": "dm-shortest-paths-dijkstra-met",
+                "number": "6.6",
+                "title": "Shortest Paths: Dijkstra Met",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 14728,
+                "readMins": 74,
+                "concepts": [
+                  "weighted graph",
+                  "Dijkstra's algorithm",
+                  "the settling order",
+                  "the no-negative-weights law",
+                  "BFS and DFS named",
+                  "the greedy certificate"
+                ],
+                "objectives": [
+                  "Define a weighted graph as a graph carrying a weight function on its edges, census the road, communication and currency worlds it prices, and state the cheapest-walk question the pinned six-vertex road network asks.",
+                  "State Dijkstra’s greedy principle — settle the closest unsettled vertex, relax its edges, never revisit — and carry the correctness induction honestly: any rival route through unsettled territory is already farther.",
+                  "Trace the algorithm on the pinned register table row by row, reading the settling order S(0), C(2), A(7), B(10), T(15), D(19), the verdicts d(T) = 15 and d(D) = 19, and the prev-chain S → A → B → T that earns them.",
+                  "Witness the no-negative-weights law: build the small counterexample register whose −9 edge beats a settled verdict, and explain why greedy settling dies exactly when weights turn negative.",
+                  "Price the cost census — the naive O(V²) trace against the heap’s O((V + E) log V), with BFS exposed as Dijkstra wearing unit weights — and recall the 2.3 probe census ⌊log₂ n⌋ + 1 by number.",
+                  "Name the formal homes honestly — Operations Research’s network chapter for the algorithm depth, the CS shelf’s Data Structures and Algorithms for the priority queue and the heap — and census the chapter this lesson closes."
+                ],
+                "prerequisites": [
+                  "dm-graphs-and-their-vocabulary",
+                  "dm-representation-and-isomorphism",
+                  "dm-topological-sorting",
+                  "dm-the-complexity-census"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 31,
+                  "heading": 6,
+                  "callout": 7,
+                  "figure": 9,
+                  "algorithm": 1,
+                  "table": 3,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "warn": 2,
+                  "theorem": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 90429
           },
           {
             "number": 7,
@@ -32633,7 +33025,7 @@
         "discipline": "computer-science",
         "level": "First algorithms course → reference-shelf doorstep",
         "description": "The four-pole algorithms home (CLRS theory, Skiena’s catalog craft, Sedgewick’s implementations, Grokking’s on-ramp). What an algorithm owes plus induction/invariant correctness reasoning and modeling; analysis from the RAM model through Big-Oh to the growth-rate census; divide-and-conquer with recurrences solved three ways (substitution, tree, master) and binary search, Strassen, closest pair; the sorting census to the decision-tree lower bound with linear-time families and selection; searching — BST claims proved, red-black guarantees, augmented structures, randomized hashing; the graph block (BFS/DFS applications, MST with the cut property, Dijkstra derived, flow named); dynamic programming from overlapping subproblems to the canonical census and recognition craft; greedy with its exchange-argument proof duty plus randomized algorithms, Bloom filters and the birthday paradox; amortized analysis and KMP; approximation as NP-coping. Cross-references Data Structures (the engineering), Theory of Computation (the limits); hands off to Machine Learning’s data-bearing cousins.",
-        "status": "planned",
+        "status": "in-progress",
         "chaptersPlanned": 10,
         "chaptersWritten": 1,
         "chapters": [
@@ -95819,13 +96211,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 674,
-      "totalLines": 729447,
+      "totalLines": 729437,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 684552,
+        "src/data/library (content model + books)": 684542,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -180140,35 +180532,248 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "2483cf7647b8e96ae2887b7c4cdc696c81149b71",
+      "short": "2483cf76",
+      "date": "2026-12-15 04:46",
+      "message": "figures lane: run 43 — ans-least-number-principle-recursion 1.3 enriched (Pass A 0/7 first pass; Pass B storybook-watercolor raster first-attempt 5/5 — the Fibonacci rabbit field; Pass C +2 code-verified solution SVGs with 1 real fill/tint catch fixed at source; tsc 0 repo-wide, lint 0, pack v5 894, DOM 0/9, KaTeX 0, E2E 24/0 scripts/e2e-ans13.sh, quiz LIVE 5/5, raster nw 895; pointer -> 1.4 slot 3)",
+      "filesChanged": 11,
+      "insertions": 5905,
+      "deletions": 5806,
+      "files": [
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 17,
+          "del": 10
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 172,
+          "del": 11
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5420,
+          "del": 5409
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 82,
+          "del": 376
+        },
+        {
+          "path": "public/figures/arithmetic-and-number-systems/ans-1-3-fibonacci-rabbit-field.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/arithmetic-and-number-systems/ans-1-3-fibonacci-rabbit-field.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-ans13.sh",
+          "add": 101,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-01.ts",
+          "add": 89,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "911dca02cf56931665e59136e1d36394955cf7fc",
+      "short": "911dca02",
+      "date": "2026-12-15 05:00",
+      "message": "cs: RUN 66 close-chain stage 1 — verify-cs-alg-ch01.ts written per the ds-ch01 pattern and run ALL GREEN 3218/3218 (Z1 shape 53, Z2 keys 19 incl. the 235-tuple six-book bank disjointness, Z3 content 2957 incl. the exact word census 7833/7822/7440/8499/7325/8493 + the 7,300 build margin 6-of-6, Z4 palette 133 over 33 SVGs, Z5 pins 38 — the 16 vs 5 / 12 comparisons + 10 shifts / 30031=59x509 / 438-433-439 / 46-block vs nearest-neighbour 58 over 120 tours / 4-of-8 vs 2-of-8 / 88 at position 5 / the five-property census / the flowchart symbol set all rendered-true, Z6 book 18); REAL WIRING CATCH: the algorithms Book.status field still read 'planned' while the header comment said IN PROGRESS — fixed to 'in-progress' at source (the ds-book precedent), pack v6 verify PASS 894 written; exam-coverage 770/770 GREEN; scoped tsc (tsconfig.cs-alg-ch01.json) 0 (repo-wide tsc OOM-blocked on this box — the scoped config rides the house pattern); lint 0 errors (96 standing)",
+      "filesChanged": 3,
+      "insertions": 343,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "scripts/verify-cs-alg-ch01.ts",
+          "add": 329,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/book.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "tsconfig.cs-alg-ch01.json",
+          "add": 13,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "71926c4a80077d7fe04ac2494d6e3ea6a7a422e9",
+      "short": "71926c4a",
+      "date": "2026-12-15 05:01",
+      "message": "cs: RUN 66 stage 1 run-end ledgers — CS pointer nextAction -> the close-chain remainder (figure pass + e2e + ledgers, the six pinned keys and the browser rituals banked in nextAction) + WORKLOG stage-1 block + push record",
+      "filesChanged": 2,
+      "insertions": 6,
+      "deletions": 2,
+      "files": [
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c4b64afa45ba2eab8d6afc96e965f17628bdf9a0",
+      "short": "c4b64afa",
+      "date": "2026-12-15 05:01",
+      "message": "figures lane: run 43 push-record correction — the real synced HEAD is 71926c4a (the run-end ledger commit rides the push; never-silent)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c4eeefdb45140518525cad2f62c79d01304405f0",
+      "short": "c4eeefdb",
+      "date": "2026-12-15 07:55",
+      "message": "maths DM RUN 6 shelter: seats A+B banked — dm601 'Graphs and Their Vocabulary' 14,325 words key 00412 (8 body + 3 solution figures, 15 exercises L1..L6, the handshake lemma sum 14 = 2 x 7 with four odd vertices A/B/C/E, the family census K5 10/K4 6/K3,3 9/C6 6/W5 8/Q3 12 edges 3-regular, the C(n,2) law K6 = 15, the BCDE square honestly corrected to A-B-D-E per the engine) + dm602 'Representation and Isomorphism' 14,031 words key 00421 (9 body + 4 solution figures, 15 exercises, the C6-vs-C3+C3 same-sequence non-isomorphic pair, the friendship adjacency matrix row sums 3,3,3,2,3 symmetric zero diagonal, A2[A][B] = 1 via A-C-B honestly corrected per the pinned edge set, A2[A][A] = 3, the incidence matrix columns sum 2, the seven-invariants census) — both orchestrator re-verified: tsc 0, check-dm6-seat ALL GREEN, keys exact, pins engine 81/81; the seat census script whitelisted",
+      "filesChanged": 4,
+      "insertions": 2900,
+      "deletions": 45,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch06-wip/part-dm601.ts",
+          "add": 1433,
+          "del": 25
+        },
+        {
+          "path": "docs/research/dm-ch06-wip/part-dm602.ts",
+          "add": 1421,
+          "del": 20
+        },
+        {
+          "path": "scripts/check-dm6-seat.ts",
+          "add": 45,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "1a0fa3c797acf0eaf4c63cdd35ad2490a75c8cf1",
+      "short": "1a0fa3c7",
+      "date": "2026-12-15 08:26",
+      "message": "maths DM RUN 6 shelter: seat C dm603 'Bipartite Graphs, Matchings and Hall's Theorem' banked COMPLETE — 16,133 words key 00423 (9 body + 4 solution figures, 15 exercises L1..L6, the committee graph h1-j2/h2-j1/h3-j3 perfect matching size 3, the Hall violation register N({a,b}) = {x}, bipartite iff no odd cycle C6 vs C5, K_{m,n} = mn, the augmenting-path law) — orchestrator re-verified: tsc 0, check-dm6-seat ALL GREEN, key exact (the agent's report died at the deadline; the filesystem is truth)",
+      "filesChanged": 1,
+      "insertions": 1672,
+      "deletions": 21,
+      "files": [
+        {
+          "path": "docs/research/dm-ch06-wip/part-dm603.ts",
+          "add": 1672,
+          "del": 21
+        }
+      ]
+    },
+    {
+      "sha": "fbcbad8871167b11b3e1a997abdbf9d6a62202bf",
+      "short": "fbcbad88",
+      "date": "2026-12-15 08:31",
+      "message": "maths DM RUN 6 shelter: seat D dm604 'Connectivity, Euler and Hamilton' COMPLETE — the seat died mid-file at the wall and the ORCHESTRATOR completed the tail per the precedent (cg203/dm102/mech802): sections v-vi + 10 terms + 6 formula cards + quiz key 00431 + the 15-exercise ladder with S1 estate census / S2 pentagon+chord / S3 Dirac-check solution figures wired — 14,562 words, 8 body + 3 solution figures, the Konigsberg verdict 3,5,3,3 four odd, the envelope Euler path A to C + the exhaustive NO-Hamilton with the D-B missing-edge argument, Dirac failing at B and D, kappa(K5) = 4, the 0-or-2 and bridge-cycle laws proved both ways at L6; tsc 0, check-dm6-seat ALL GREEN, key exact",
+      "filesChanged": 1,
+      "insertions": 1530,
+      "deletions": 22,
+      "files": [
+        {
+          "path": "docs/research/dm-ch06-wip/part-dm604.ts",
+          "add": 1530,
+          "del": 22
+        }
+      ]
+    },
+    {
+      "sha": "18e4194e867da257c048bd0b67d30b1bdf8e0fa7",
+      "short": "18e4194e",
+      "date": "2026-12-15 09:03",
+      "message": "maths DM RUN 6 shelter: seats E+F banked COMPLETE — dm605 'Planarity and Coloring' 16,650 words key 00432 (10 body + 4 solution figures, 15 exercises, Euler's formula registers K4 4-6-4 / cube 8-12-6 / C3 3-3-2 / W5 5-8-5, the sparsity bounds E <= 3V-6 and E <= 2V-4 with the K5 10>9 and K3,3 9>8 obstructions, Kuratowski named, chi census K4=4/C5=3/C6=2/tree=2, the six-color induction; the seat died at the wall after the exercises and the ORCHESTRATOR completed the formula cards + terms tail) + dm606 'Shortest Paths: Dijkstra Met' 14,728 words key 01023 (9 body + 3 solution figures, 15 exercises, the road network verdicts d(S)=0/C=2/A=7/B=10/T=15/D=19 via S-A-B-T-D 7+3+5+4, the settling order, prev-chain S-A-B-T, the caught-pin 22 told honestly, the no-negative-weights law with the -9 register, the algorithm block, BFS/DFS named, the 1956->1959 story) — both gated: tsc 0, check-dm6-seat ALL GREEN, keys exact",
+      "filesChanged": 2,
+      "insertions": 3241,
+      "deletions": 41,
+      "files": [
+        {
+          "path": "docs/research/dm-ch06-wip/part-dm605.ts",
+          "add": 1819,
+          "del": 26
+        },
+        {
+          "path": "docs/research/dm-ch06-wip/part-dm606.ts",
+          "add": 1422,
+          "del": 15
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 195,
+    "chaptersWritten": 196,
     "chaptersInProgress": 0,
-    "lessonsWritten": 894,
-    "wordsAuthored": 6863589,
-    "termsDefined": 8452,
-    "quizItems": 4470,
-    "exerciseQuestions": 9918,
+    "lessonsWritten": 900,
+    "wordsAuthored": 6954018,
+    "termsDefined": 8520,
+    "quizItems": 4500,
+    "exerciseQuestions": 10008,
     "blockTotals": {
-      "para": 21068,
-      "callout": 5862,
-      "heading": 5952,
+      "para": 21246,
+      "callout": 5941,
+      "heading": 5988,
       "list": 876,
-      "terms": 1241,
+      "terms": 1247,
       "image": 104,
       "equation": 1111,
-      "figure": 3039,
-      "derivation": 1465,
-      "table": 1978,
-      "example": 3384,
-      "quiz": 894,
-      "exercises": 898,
-      "formula": 2676,
-      "algorithm": 559,
+      "figure": 3092,
+      "derivation": 1475,
+      "table": 1993,
+      "example": 3391,
+      "quiz": 900,
+      "exercises": 904,
+      "formula": 2712,
+      "algorithm": 563,
       "glossary": 2,
       "definition": 2
     }

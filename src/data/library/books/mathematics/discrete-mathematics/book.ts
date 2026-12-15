@@ -3,12 +3,17 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Discrete Mathematics — the thirteenth book of the Mathematics shelf.
  *
- * STATUS: IN-PROGRESS (maths lane DM RUN 1, 2026-12-13 — the owner's whole-book
- * directive) — ch.1 'The Discrete Viewpoint' COMPLETE (6/6 lessons, the
- * whole-chapter swarm; rebuilt after the sandbox-recycle loss, same pins
- * and keys, all gates green) and ch.2 'Algorithms and Their Growth'
- * COMPLETE (DM RUN 2 closed 2026-12-14: the three-seat swarm, 45,116
- * words, pins 52/52, harness 94/94). Chapters 3-10 planned. Lesson ids will use the `dm-` prefix
+ * STATUS: IN-PROGRESS (maths lane DM RUNS 1-6, 2026-12-13/15 — the owner's
+ * whole-book directive) — ch.1 'The Discrete Viewpoint' COMPLETE (6/6,
+ * 86,123 words, rebuilt after the sandbox-recycle loss); ch.2 'Algorithms
+ * and Their Growth' COMPLETE (RUN 2, 3/3, 45,116 words); ch.3 'Recursion
+ * and Induction at Work' COMPLETE (RUN 3, 3/3, 47,727 words); ch.4
+ * 'Advanced Counting' COMPLETE (RUN 4, 3/3, 44,404 words); ch.5
+ * 'Relations: Order and Equivalence' COMPLETE (RUN 5, 4/4, 55,128 words);
+ * ch.6 'Graphs: the Mathematics of Connections' COMPLETE (RUN 6, 6/6, the
+ * book's largest chapter at 90,429 words, six seats, pins 81/81, keys
+ * 00412/00421/00423/00431/00432/01023). Chapters 7-10 planned (ch.7
+ * 'Trees' next per the pointer). Lesson ids use the `dm-` prefix
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): the book of finite structures,
@@ -57,6 +62,7 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -64,23 +70,7 @@ const chapters: Chapter[] = [
   chapter3,
   chapter4,
   chapter5,
-  {
-    number: 6,
-    slug: 'graphs',
-    title: 'Graphs: the Mathematics of Connections',
-    summary:
-      'Vertices, edges and the models they carry: graph terminology and types, representation (adjacency matrices — Linear Algebra cross-referenced), isomorphism, connectivity, Euler and Hamilton paths (the K\u00f6nigsberg story verified), and shortest paths (Dijkstra\u2019s algorithm met here, owned formally by Operations Research\u2019s network chapter — cross-referenced both ways). Planar graphs (Euler\u2019s formula and the non-planarity pair) and graph coloring (the chromatic number, the map-coloring story) — the two classic gates.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Graphs and Their Vocabulary',
-      'Representation and Isomorphism',
-      'Bipartite Graphs, Matchings and Hall\u2019s Theorem',
-      'Connectivity, Euler and Hamilton',
-      'Planarity and Coloring: Euler\u2019s Formula at Work',
-      'Shortest Paths: Dijkstra Met',
-    ],
-  },
+  chapter6,
   {
     number: 7,
     slug: 'trees',

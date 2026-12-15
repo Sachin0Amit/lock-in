@@ -453,7 +453,12 @@ const dm606F7 = (title: string, desc: string): string => {
     parts.push(dm606Rect(x - 17, y - 16, 34, 32, 9, on ? dm606c.panel2 : dm606c.white, 1, on ? dm606c.orange : dm606c.tealInk, on ? 2.6 : 2))
     parts.push(dm606Txt(x, y + 6, name, 15, dm606c.ink, 'middle', '700'))
   }
-  chip('S', true), chip('A', true), chip('B', true), chip('T', true), chip('C', false), chip('D', false)
+  chip('S', true)
+  chip('A', true)
+  chip('B', true)
+  chip('T', true)
+  chip('C', false)
+  chip('D', false)
   parts.push(dm606Badge(240, 82, 'S–A–B–T: 7 + 3 + 5 = 15', dm606c.white, dm606c.amber, dm606c.ink, 9))
   parts.push(dm606Badge(560, 320, 'TO D: 7 + 3 + 5 + 4 = 19', dm606c.panel, dm606c.orange, dm606c.ink, 8.5))
   parts.push(dm606Txt(380, 366, 'the five prev-pointers S→A, A→B, B→T, T→D and S→C form a SPANNING TREE — five edges, six vertices, no cycle', 9, dm606c.mid, 'middle'))

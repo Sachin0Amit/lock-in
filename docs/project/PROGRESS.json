@@ -1,7 +1,7 @@
 {
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-15 (exam-gap RUN 23 shipped: hindi ch.3 'The Verbal System' CLOSED 4/4 — 24,246 words, verify 89/89, pack v20 885 written (+4); the anatomy ch.4 E2E re-ride cleared 192/0; clat row reverified; pointer -> slot 6 political-science ch.3)",
+ "updated": "2026-12-15 (maths DM RUN 6: discrete-mathematics ch.6 Graphs CLOSED COMPLETE 6 of 6 — 90,429 words, the book\\u2019s largest chapter; harness v-dm601 216/216; pack v2 900 lessons / 6,954,018 words; the owner\\u2019s svg + text-errors audit re-verified at the synced tip: 284 DM svgs 0 XML errors, 0 real corruptions library-wide; the shelter law pushed every seat with the fresh PAT)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -5451,5 +5451,23 @@
   "step0": "anonymous fetch 52df6060..22323ee4 (309 commits); stale recycled tree backed up to /tmp/step0-backup + discarded per FIRST-SHIPPED-STANDS; ff-merge clean",
   "date": "2026-12-15"
  },
- "updatedDates": {}
+ "updatedDates": {},
+ "mathsRun6": {
+  "run": "DM RUN 6",
+  "closed": "2026-12-15",
+  "chapter": "discrete-mathematics ch.6 'Graphs: the Mathematics of Connections'",
+  "seats": {
+   "dm601": "Graphs and Their Vocabulary — 14,325 words, key 00412, 8 body + 3 solution figures (agent first-try; the BCDE square honestly corrected to A-B-D-E per the engine)",
+   "dm602": "Representation and Isomorphism — 14,031 words, key 00421, 9 body + 4 solution figures (agent first-try; the 2-walk A-C-B honestly corrected per the pinned edge set)",
+   "dm603": "Bipartite Graphs, Matchings and Hall's Theorem — 16,133 words, key 00423, 9 body + 4 solution figures (agent; report died at deadline, file complete on disk)",
+   "dm604": "Connectivity, Euler and Hamilton — 14,562 words, key 00431, 8 body + 3 solution figures (agent died mid-file after sec iv; ORCHESTRATOR completed the tail)",
+   "dm605": "Planarity and Coloring: Euler's Formula at Work — 16,650 words, key 00432, 10 body + 4 solution figures (agent died at the wall after exercises; ORCHESTRATOR completed the tail)",
+   "dm606": "Shortest Paths: Dijkstra Met — 14,728 words, key 01023, 9 body + 3 solution figures (agent GREEN; the spec's T-label trace micro-corrected min(inf, 107))"
+  },
+  "chapterTotal": "90,429 words / 74 SVGs XML-audited 0 errors / 90 exercises / keys 00412+00421+00423+00431+00432+01023 pairwise distinct",
+  "gates": "pins_dm6 81/81; check-dm6-seat ALL GREEN x6; v-dm601 harness 216/216; tsc scoped 0; eslint 0/0; lib:pack + lib:check PASS 900 lessons (+6) / 6,954,018 words; routes 200",
+  "audit": "the owner's svg + text-errors audit re-verified at the synced tip: 284 DM SVGs 0 XML parse errors; runtime text 1,258 hits all the English-word-'times' class, 0 real corruptions",
+  "push": "shelter law: seats pushed at every stage with the fresh PAT (c4eeefdb A+B, 1a0fa3c7 C, then D/E/F, close + ledgers at run end)",
+  "next": "DM RUN 7 — ch.7 'Trees' (Rooted and Binary Trees / Traversals and Applications / Spanning Trees: Prim and Kruskal), then ch.8-10, then the next mathematics book per the owner's whole-shelf directive"
+ }
 }
