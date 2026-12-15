@@ -1,0 +1,794 @@
+{
+ "chapter": "ch-08",
+ "figures_with_real_findings": 17,
+ "total_real_findings": 131,
+ "figures": [
+  {
+   "where": "ch-08/dm-gates-and-combinational-circuits/figure-1",
+   "cap": "The six-gate census: AND, OR, NOT, XOR, NAND and NOR drawn as circuit symbols with their full input tables",
+   "real": 60,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.9,
+     "a": "0"
+    }
+   ]
+  },
+  {
+   "where": "ch-08/dm-gates-and-combinational-circuits/figure-6",
+   "cap": "The 2-to-1 multiplexer: the selector equation out = (s AND x) OR (NOT s AND y) drawn as a four-gate circuit",
+   "real": 33,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 10.2,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 3.5,
+     "a": "an address into a one-hot select — together they are the steering laye"
+    }
+   ]
+  },
+  {
+   "where": "ch-08/dm-boolean-algebra-minimization/figure-1",
+   "cap": "The consensus theorem: the three-term and two-term expressions compared over all eight input rows, with the absorption a",
+   "real": 8,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 8.8,
+     "a": "drop the opposed pair x, x′ — keep y · z"
+    },
+    {
+     "type": "RECT",
+     "mag": 3.8,
+     "a": "the split by complement"
+    },
+    {
+     "type": "RECT",
+     "mag": 3.8,
+     "a": "xyz is absorbed into xy"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "three terms"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "two terms"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "the split by complement"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "xyz is absorbed into xy"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "x′yz is absorbed into x′z"
+    }
+   ]
+  },
+  {
+   "where": "ch-08/dm-boolean-algebra-minimization/ex-L5-solfig-0",
+   "cap": "Solution figure: the sixteen-cell cover of the minterms 0, 1, 2, 6, 8, 9, 10 — three essential primes",
+   "real": 6,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 5.6,
+     "a": "wx"
+    },
+    {
+     "type": "RECT",
+     "mag": 77.9,
+     "a": "row wrap 00 with 10 — the x′y′ quad"
+    },
+    {
+     "type": "RECT",
+     "mag": 76.1,
+     "a": "the corners — x′z′, wrap both ways"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.9,
+     "a": "w′yz′"
+    },
+    {
+     "type": "T2T",
+     "mag": 5.7,
+     "a": "01",
+     "b": "row wrap 00 with 10 — the x′y′ quad"
+    },
+    {
+     "type": "T2T",
+     "mag": 5.7,
+     "a": "11",
+     "b": "row wrap 00 with 10 — the x′y′ quad"
+    }
+   ]
+  },
+  {
+   "where": "ch-08/dm-boolean-algebra-minimization/figure-6",
+   "cap": "The majority function m(3, 5, 6, 7) on the eight-cell map: three overlapping pairs reading xy + xz + yz, with the engine",
+   "real": 5,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 3,
+     "a": "m7 wears all three rings"
+    },
+    {
+     "type": "RECT",
+     "mag": 5.5,
+     "a": "m7 wears all three rings"
+    },
+    {
+     "type": "RECT",
+     "mag": 12,
+     "a": "m7 wears all three rings"
+    },
+    {
+     "type": "RECT",
+     "mag": 18.5,
+     "a": "m7 wears all three rings"
+    },
+    {
+     "type": "T2T",
+     "mag": 8.7,
+     "a": "m7",
+     "b": "m7 wears all three rings"
+    }
+   ]
+  },
+  {
+   "where": "ch-08/dm-boolean-algebra-minimization/ex-L5-solfig-0",
+   "cap": "Solution figure: the multiplexer with the absorbed consensus gate",
+   "real": 5,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 286.2,
+     "a": "THE WASTEFUL VARIANT — sx + s′y + xy: THE THIRD AND GATE BUYS NOTHING"
+    },
+    {
+     "type": "RECT",
+     "mag": 25.3,
+     "a": "CONSENSUS — ABSORBED"
+    },
+    {
+     "type": "RECT",
+     "mag": 119.9,
+     "a": "out — identical on all eight (s, x, y) triples"
+    },
+    {
+     "type": "T2T",
+     "mag": 5.7,
+     "a": "THE WASTEFUL VARIANT — sx + s′y + xy: THE THIRD AN",
+     "b": "sx"
+    },
+    {
+     "type": "T2T",
+     "mag": 9.7,
+     "a": "out — identical on all eight (s, x, y) triples",
+     "b": "5 GATES — ONE OF THEM WASTED"
+    }
+   ]
+  },
+  {
+   "where": "ch-08/dm-boolean-expressions-and-their-algebra/figure-2",
+   "cap": "The set-theory mirror panel: intersection, union and complement beside AND, OR and NOT, with the mirrored laws",
+   "real": 2,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 23.8,
+     "a": "the mirror runs on membership: a truth table runs each row over {0, 1}"
+    },
+    {
+     "type": "RECT",
+     "mag": 3.9,
+     "a": "Set Theory owns the set-side depth — the powerset algebra lesson 8.3 n"
+    }
+   ]
+  },
+  {
+   "where": "ch-08/dm-gates-and-combinational-circuits/figure-4",
+   "cap": "The ripple-carry register: 11 + 1 = 100 walked bit by bit, the carry rippling through both positions",
+   "real": 2,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 15.3,
+     "a": "c1 = 1 — THE CARRY RIPPLES INTO POSITION 1"
+    },
+    {
+     "type": "RECT",
+     "mag": 6.6,
+     "a": "the honest cost: the answer’s last bit could not settle until the carr"
+    }
+   ]
+  },
+  {
+   "where": "ch-08/dm-boolean-algebra-minimization/ex-L3-solfig-0",
+   "cap": "Solution figure: the prime cover of m(3, 4, 5, 7) — two essential primes, one on the shelf",
+   "real": 2,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 5.9,
+     "a": "xz — prime, unused"
+    },
+    {
+     "type": "RECT",
+     "mag": 7.8,
+     "a": "the method: plot the ON cells, find the primes, mark the essentials (a"
+    }
+   ]
+  },
+  {
+   "where": "ch-08/dm-boolean-expressions-and-their-algebra/figure-3",
+   "cap": "Both distributive laws verified on the eight input triples, side by side panels with match marks on every row",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 24.8,
+     "a": "both laws hold on all 8 triples — 16 checks, engine-verified. The firs"
+    }
+   ]
+  },
+  {
+   "where": "ch-08/dm-boolean-expressions-and-their-algebra/figure-6",
+   "cap": "The eight-row truth table of the pinned F, with the ON rows 3, 5 and 7 highlighted and the census register beside it",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 4.7,
+     "a": "read the z-column first: F never fires when z = 0 (rows 0, 1, 2, 4), a"
+    }
+   ]
+  },
+  {
+   "where": "ch-08/dm-boolean-expressions-and-their-algebra/ex-L4-solfig-0",
+   "cap": "The pinned reduction and its dual, both verified on the four input pairs",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 5.9,
+     "a": "4 pairs each — both the law and its dual hold: the duality principle w"
+    }
+   ]
+  },
+  {
+   "where": "ch-08/dm-gates-and-combinational-circuits/figure-8",
+   "cap": "The abstraction ladder: transistors, gates, cells, datapaths, processors — each rung hides the one below",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 10.4,
+     "a": "this lesson owns rung two outright and the census of rung three; Compu"
+    }
+   ]
+  },
+  {
+   "where": "ch-08/dm-boolean-algebra-minimization/figure-2",
+   "cap": "The eight-cell Karnaugh map with its Gray-code axes, each cell labelled with its minterm and input triple",
+   "real": 1,
+   "items": [
+    {
+     "type": "T2T",
+     "mag": 9.7,
+     "a": "the Gray cycle 00, 01, 11, 10 — every neighbouring",
+     "b": "yz"
+    }
+   ]
+  },
+  {
+   "where": "ch-08/dm-boolean-algebra-minimization/figure-5",
+   "cap": "The pinned quad m(1, 3, 5, 7) on the eight-cell map: the four ON cells ringed as one group, reading the single literal z",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 10.8,
+     "a": "THE ONE GROUP OF FOUR"
+    }
+   ]
+  },
+  {
+   "where": "ch-08/dm-boolean-algebra-minimization/figure-7",
+   "cap": "The seven implicants of the majority function as a census table-figure: three primes marked used, four minterms marked c",
+   "real": 1,
+   "items": [
+    {
+     "type": "T2T",
+     "mag": 5.7,
+     "a": "THE MAP — THE THREE PRIME PAIRS",
+     "b": "yz"
+    }
+   ]
+  },
+  {
+   "where": "ch-08/dm-boolean-algebra-minimization/ex-L3-solfig-0",
+   "cap": "Solution figure: G = m(2, 3, 4, 5) on the eight-cell map — two pairs, the XOR register",
+   "real": 1,
+   "items": [
+    {
+     "type": "T2T",
+     "mag": 5.7,
+     "a": "xy′ — m4 + m5",
+     "b": "the two pairs sit apart: no rectangle — even throu"
+    }
+   ]
+  }
+ ]
+}

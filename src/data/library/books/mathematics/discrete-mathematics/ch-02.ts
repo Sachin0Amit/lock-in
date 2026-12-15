@@ -1917,28 +1917,27 @@ const dm202F7 = (title: string, desc: string): string => {
   parts.push(dm202Txt(76, 76, 'input A', 10.5, dm202c.mid, 'start', '700'))
   parts.push(dm202Txt(176, 100, 'f(x) = 3x² + 7x + 2', 12, dm202c.ink, 'middle', '700'))
   parts.push(dm202Txt(176, 124, 'O(x²) with C = 12, k = 1', 10.5, dm202c.amber, 'middle', '700'))
-  // input B
-  parts.push(dm202Rect(56, 246, 240, 84, dm202c.panel2, 0.6, dm202c.sep, 1.6))
-  parts.push(dm202Txt(76, 266, 'input B', 10.5, dm202c.mid, 'start', '700'))
-  parts.push(dm202Txt(176, 290, 'x² + x + 1', 12, dm202c.ink, 'middle', '700'))
-  parts.push(dm202Txt(176, 314, 'O(x²) with C = 12, k = 1', 10.5, dm202c.amber, 'middle', '700'))
+  // input B (raised clear of the check panel below)
+  parts.push(dm202Rect(56, 196, 240, 84, dm202c.panel2, 0.6, dm202c.sep, 1.6))
+  parts.push(dm202Txt(76, 216, 'input B', 10.5, dm202c.mid, 'start', '700'))
+  parts.push(dm202Txt(176, 240, 'x² + x + 1', 12, dm202c.ink, 'middle', '700'))
+  parts.push(dm202Txt(176, 264, 'O(x²) with C = 12, k = 1', 10.5, dm202c.amber, 'middle', '700'))
   // the Σ node
   parts.push(dm202Circ(410, 190, 26, dm202c.teal, 3.5))
   parts.push(dm202Txt(410, 198, 'Σ', 20, dm202c.tealInk, 'middle', '700'))
   parts.push(dm202Arrow(298, 98, 386, 172, dm202c.orange, 2.4))
-  parts.push(dm202Arrow(298, 288, 386, 208, dm202c.orange, 2.4))
+  parts.push(dm202Arrow(298, 238, 386, 208, dm202c.orange, 2.4))
   // the output pipe
   parts.push(dm202Arrow(438, 190, 466, 190, dm202c.orange, 2.4))
   parts.push(dm202Rect(470, 146, 234, 88, dm202c.faint, 0.4, dm202c.green, 1.6))
   parts.push(dm202Txt(587, 168, 'the sum', 10.5, dm202c.mid, 'middle', '700'))
   parts.push(dm202Txt(587, 192, 'f(x) + (x² + x + 1) = 4x² + 8x + 3', 11, dm202c.ink, 'middle', '700'))
   parts.push(dm202Txt(587, 216, 'O(x²) with C = 24 = 12 + 12', 11, dm202c.red, 'middle', '700'))
-  // the law
-  parts.push(dm202Txt(380, 262, 'the machine’s law: 4x² + 8x + 3 ≤ 24x² for all x ≥ 1 — the constants ADD, the class stays', 8.0, dm202c.tealInk, 'middle', '700'))
-  // the check panel
+  // the law (first line of the check panel)
   parts.push(dm202Rect(120, 288, 520, 60, dm202c.panel, 0.5, dm202c.sep, 1.4))
-  parts.push(dm202Txt(380, 310, 'run it at x = 10: the exact pair sum (f + g)(10) = 372 + 110 = 482 with the partner g(x) = x² + x —', 8.0, dm202c.ink, 'middle'))
-  parts.push(dm202Txt(380, 330, 'and the engine’s witness polynomial 4x² + 8x + 3 runs 483 there — both inside the allowance 24·10² = 2400', 8.0, dm202c.ink, 'middle'))
+  parts.push(dm202Txt(380, 302, 'the machine’s law: 4x² + 8x + 3 ≤ 24x² for all x ≥ 1 — the constants ADD, the class stays', 8.0, dm202c.tealInk, 'middle', '700'))
+  parts.push(dm202Txt(380, 320, 'run it at x = 10: the exact pair sum (f + g)(10) = 372 + 110 = 482 with the partner g(x) = x² + x —', 8.0, dm202c.ink, 'middle'))
+  parts.push(dm202Txt(380, 340, 'and the engine’s witness polynomial 4x² + 8x + 3 runs 483 there — both inside the allowance 24·10² = 2400', 8.0, dm202c.ink, 'middle'))
   // footnotes
   parts.push(dm202Txt(380, 374, 'the sum rule in one line: f ≤ C₁g and h ≤ C₂g beyond k give f + h ≤ (C₁ + C₂)g — sums add constants, never classes', 10.5, dm202c.ink, 'middle'))
   return dm202Svg(760, 390, title, desc, parts)
@@ -3006,9 +3005,9 @@ const dm203F1 = (title: string, desc: string): string => {
   parts.push(dm203Line(672, 104, 684, 104, dm203c.red, 2.6))
   parts.push(dm203Line(672, 186, 684, 186, dm203c.red, 2.6))
   parts.push(dm203Txt(680, 98, 'THE WALL', 10, dm203c.red, 'middle', '700'))
-  parts.push(dm203Txt(380, 486, 'each rung eventually dominates every rung below it — at n = 50 the cubic rung reads 125,000 while 2⁵⁰ reads 1,125,899,906,842,624', 10.5, dm203c.ink, 'middle'))
-  parts.push(dm203Txt(380, 506, 'the top two rungs are the tractability wall of this lesson: 2⁵⁰ operations at one per nanosecond ≈ 13.0 days; 2⁶⁰ ≈ 36.53 years', 10.5, dm203c.tealInk, 'middle'))
-  return dm203Svg(760, 516, title, desc, parts)
+  parts.push(dm203Txt(380, 496, 'each rung eventually dominates every rung below it — at n = 50 the cubic rung reads 125,000 while 2⁵⁰ reads 1,125,899,906,842,624', 10.5, dm203c.ink, 'middle'))
+  parts.push(dm203Txt(380, 516, 'the top two rungs are the tractability wall of this lesson: 2⁵⁰ operations at one per nanosecond ≈ 13.0 days; 2⁶⁰ ≈ 36.53 years', 10.5, dm203c.tealInk, 'middle'))
+  return dm203Svg(760, 526, title, desc, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -3087,7 +3086,7 @@ const dm203F3 = (title: string, desc: string): string => {
     parts.push(dm203Dot(x, y(P[i]), dm203c.amber, 6))
     parts.push(dm203Halo(x, y(P[i]) - 14, `${P[i]}`, 12.5, dm203c.amber, 'middle', '700'))
   })
-  parts.push(dm203Halo(214, 254, 'the census curve: ⌊log₂ n⌋ + 1', 11, dm203c.amber, 'middle', '700'))
+  parts.push(dm203Halo(228, 268, 'the census curve: ⌊log₂ n⌋ + 1', 11, dm203c.amber, 'middle', '700'))
   // the linear scan leaves the chart between the first two stations
   const l1 = y(16)
   parts.push(dm203Line(140, l1, 244, 70, dm203c.green, 2.2, '7 5'))
@@ -3175,7 +3174,8 @@ const dm203F5 = (title: string, desc: string): string => {
   for (const [n, c, s, a] of W) {
     parts.push(dm203Dot(nx(n), cy(c), dm203c.amber, 6))
     parts.push(dm203Dot(nx(n), cy(n), dm203c.green, 4))
-    parts.push(dm203Halo(nx(n) + (a === 'end' ? -12 : 12), cy(c) - 12, s, 11.5, dm203c.amber, a, '700'))
+    const wy = n === 5 ? Y0 + 14 : cy(c) - 12
+    parts.push(dm203Halo(nx(n) + (a === 'end' ? -12 : 12), wy, s, 11.5, dm203c.amber, a, '700'))
   }
   parts.push(dm203Halo(nx(46), cy(40) - 10, 'the linear scan: n comparisons', 11, dm203c.green, 'middle', '700'))
   parts.push(dm203Halo(nx(64), cy(2016) - 12, 'bubble sort: n(n−1)/2 comparisons', 11.5, dm203c.orange, 'middle', '700'))

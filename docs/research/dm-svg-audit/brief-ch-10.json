@@ -1,0 +1,586 @@
+{
+ "chapter": "ch-10",
+ "figures_with_real_findings": 14,
+ "total_real_findings": 85,
+ "figures": [
+  {
+   "where": "ch-10/dm-the-doorsteps/figure-8",
+   "cap": "The book’s final census dashboard: six tiles of honest arithmetic with the closing register beneath",
+   "real": 22,
+   "items": [
+    {
+     "type": "CLIP",
+     "mag": 97.1,
+     "side": "left",
+     "a": "the toolkit, the algorithm ground, recursion, counting, relations, gra"
+    },
+    {
+     "type": "CLIP",
+     "mag": 46.4,
+     "side": "right",
+     "a": "490,312 across chapters 1-9, engine-audited, + 14,688 in chapter 10 — "
+    },
+    {
+     "type": "CLIP",
+     "mag": 65.5,
+     "side": "left",
+     "a": "every figure drawn from arithmetic computed in code before the prose e"
+    },
+    {
+     "type": "CLIP",
+     "mag": 13.2,
+     "side": "right",
+     "a": "one five-item quiz per lesson, every key pinned against the library’s "
+    },
+    {
+     "type": "RECT",
+     "mag": 123.5,
+     "a": "the toolkit, the algorithm ground, recursion, counting, relations, gra"
+    },
+    {
+     "type": "RECT",
+     "mag": 364.1,
+     "a": "the toolkit, the algorithm ground, recursion, counting, relations, gra"
+    },
+    {
+     "type": "RECT",
+     "mag": 272,
+     "a": "three or four per chapter — this one the last of them, the book’s fina"
+    },
+    {
+     "type": "RECT",
+     "mag": 31,
+     "a": "three or four per chapter — this one the last of them, the book’s fina"
+    },
+    {
+     "type": "RECT",
+     "mag": 272,
+     "a": "three or four per chapter — this one the last of them, the book’s fina"
+    },
+    {
+     "type": "RECT",
+     "mag": 313.4,
+     "a": "490,312 across chapters 1-9, engine-audited, + 14,688 in chapter 10 — "
+    },
+    {
+     "type": "RECT",
+     "mag": 72.4,
+     "a": "490,312 across chapters 1-9, engine-audited, + 14,688 in chapter 10 — "
+    },
+    {
+     "type": "RECT",
+     "mag": 91.5,
+     "a": "every figure drawn from arithmetic computed in code before the prose e"
+    },
+    {
+     "type": "RECT",
+     "mag": 332.5,
+     "a": "every figure drawn from arithmetic computed in code before the prose e"
+    },
+    {
+     "type": "RECT",
+     "mag": 284.4,
+     "a": "the fifteen-question ladder at every lesson — 33 lessons at 15 questio"
+    },
+    {
+     "type": "RECT",
+     "mag": 43.4,
+     "a": "the fifteen-question ladder at every lesson — 33 lessons at 15 questio"
+    },
+    {
+     "type": "RECT",
+     "mag": 284.4,
+     "a": "the fifteen-question ladder at every lesson — 33 lessons at 15 questio"
+    },
+    {
+     "type": "RECT",
+     "mag": 280.2,
+     "a": "one five-item quiz per lesson, every key pinned against the library’s "
+    },
+    {
+     "type": "RECT",
+     "mag": 39.2,
+     "a": "one five-item quiz per lesson, every key pinned against the library’s "
+    },
+    {
+     "type": "T2T",
+     "mag": 8.8,
+     "a": "the toolkit, the algorithm ground, recursion, coun",
+     "b": "three or four per chapter — this one the last of t"
+    },
+    {
+     "type": "T2T",
+     "mag": 8.8,
+     "a": "three or four per chapter — this one the last of t",
+     "b": "490,312 across chapters 1-9, engine-audited, + 14,"
+    },
+    {
+     "type": "T2T",
+     "mag": 8.8,
+     "a": "every figure drawn from arithmetic computed in cod",
+     "b": "the fifteen-question ladder at every lesson — 33 l"
+    },
+    {
+     "type": "T2T",
+     "mag": 8.8,
+     "a": "the fifteen-question ladder at every lesson — 33 l",
+     "b": "one five-item quiz per lesson, every key pinned ag"
+    }
+   ]
+  },
+  {
+   "where": "ch-10/dm-the-craft-census/figure-2",
+   "cap": "The structure register wall: eight chapter-labelled registers drawn small",
+   "real": 17,
+   "items": [
+    {
+     "type": "T2T",
+     "mag": 4.8,
+     "a": "in this lesson’s structure census, the MST and maj",
+     "b": "a register is a SMALL pinned witness — drawn, coun"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "engine-audited, pinned in the"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "chapter named above"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "engine-audited, pinned in the"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "chapter named above"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "engine-audited, pinned in the"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "chapter named above"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "engine-audited, pinned in the"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "chapter named above"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "engine-audited, pinned in the"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "chapter named above"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "engine-audited, pinned in the"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "chapter named above"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "engine-audited, pinned in the"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "chapter named above"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "engine-audited, pinned in the"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "chapter named above"
+    }
+   ]
+  },
+  {
+   "where": "ch-10/dm-the-doorsteps/ex-L2-solfig-0",
+   "cap": "The reading-list completion: eight shelves, four given and four restored from their grounds alone",
+   "real": 8,
+   "items": [
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "given — the green cell"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "completed from the ground alone — the am"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "given — the green cell"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "completed from the ground alone — the am"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "given — the green cell"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "completed from the ground alone — the am"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "given — the green cell"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "completed from the ground alone — the am"
+    }
+   ]
+  },
+  {
+   "where": "ch-10/dm-the-craft-census/ex-L4-solfig-0",
+   "cap": "A method-selection audit on five new claims: class, method and home chapter for each",
+   "real": 7,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 3.7,
+     "a": "6.4 — the irrationality’s camp"
+    },
+    {
+     "type": "RECT",
+     "mag": 25.8,
+     "a": "the audit’s law: the claim’s SHAPE names the method — a universe over "
+    },
+    {
+     "type": "TINY",
+     "mag": 2.1,
+     "fs": 7.4,
+     "a": "the chapter that owns it"
+    },
+    {
+     "type": "TINY",
+     "mag": 2.1,
+     "fs": 7.4,
+     "a": "the chapter that owns it"
+    },
+    {
+     "type": "TINY",
+     "mag": 2.1,
+     "fs": 7.4,
+     "a": "the chapter that owns it"
+    },
+    {
+     "type": "TINY",
+     "mag": 2.1,
+     "fs": 7.4,
+     "a": "the chapter that owns it"
+    },
+    {
+     "type": "TINY",
+     "mag": 2.1,
+     "fs": 7.4,
+     "a": "the chapter that owns it"
+    }
+   ]
+  },
+  {
+   "where": "ch-10/dm-the-book-in-one-page/figure-8",
+   "cap": "The no-duplication ledger: five contracts with owners, grounds and the book’s uses",
+   "real": 5,
+   "items": [
+    {
+     "type": "TINY",
+     "mag": 2.2,
+     "fs": 7.3,
+     "a": "OWNS"
+    },
+    {
+     "type": "TINY",
+     "mag": 2.2,
+     "fs": 7.3,
+     "a": "OWNS"
+    },
+    {
+     "type": "TINY",
+     "mag": 2.2,
+     "fs": 7.3,
+     "a": "OWNS"
+    },
+    {
+     "type": "TINY",
+     "mag": 2.2,
+     "fs": 7.3,
+     "a": "OWNS"
+    },
+    {
+     "type": "TINY",
+     "mag": 2.2,
+     "fs": 7.3,
+     "a": "OWNS"
+    }
+   ]
+  },
+  {
+   "where": "ch-10/dm-the-doorsteps/figure-3",
+   "cap": "P versus NP drawn honestly, with Hamilton circuits NP-complete and the open question marked",
+   "real": 5,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 126.9,
+     "a": "one million dollars — Clay, 2000 — unclaimed"
+    },
+    {
+     "type": "RECT",
+     "mag": 6.4,
+     "a": "check a proposed circuit: walk it,"
+    },
+    {
+     "type": "RECT",
+     "mag": 17.8,
+     "a": "tick every vertex, close the loop — fast"
+    },
+    {
+     "type": "RECT",
+     "mag": 149.6,
+     "a": "tick every vertex, close the loop — fast"
+    },
+    {
+     "type": "T2T",
+     "mag": 4.7,
+     "a": "check a proposed circuit: walk it,",
+     "b": "and whether it exists: OPEN"
+    }
+   ]
+  },
+  {
+   "where": "ch-10/dm-the-book-in-one-page/ex-L4-solfig-0",
+   "cap": "The complexity-classification walk: seven algorithmic shapes matched to their growth families and home blocks",
+   "real": 4,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 223.2,
+     "a": "the walk’s rule: read the SHAPE, not the stopwatch — halving is logari"
+    },
+    {
+     "type": "RECT",
+     "mag": 354.9,
+     "a": "the walk’s rule: read the SHAPE, not the stopwatch — halving is logari"
+    },
+    {
+     "type": "T2T",
+     "mag": 6.7,
+     "a": "read the string, one state step per symbol",
+     "b": "the walk’s rule: read the SHAPE, not the stopwatch"
+    },
+    {
+     "type": "T2T",
+     "mag": 7.7,
+     "a": "the machine trace · 9.2",
+     "b": "the walk’s rule: read the SHAPE, not the stopwatch"
+    }
+   ]
+  },
+  {
+   "where": "ch-10/dm-the-doorsteps/figure-1",
+   "cap": "The Chomsky chain re-read as four rungs and four machine classes with the Turing extension drawn beside",
+   "real": 4,
+   "items": [
+    {
+     "type": "CLIP",
+     "mag": 3.4,
+     "side": "right",
+     "a": "the UNBOUNDED tape — one symbol per cell, both directions forever"
+    },
+    {
+     "type": "RECT",
+     "mag": 243.4,
+     "a": "the UNBOUNDED tape — one symbol per cell, both directions forever"
+    },
+    {
+     "type": "RECT",
+     "mag": 29.4,
+     "a": "the UNBOUNDED tape — one symbol per cell, both directions forever"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "the UNBOUNDED tape — one symbol per cell"
+    }
+   ]
+  },
+  {
+   "where": "ch-10/dm-the-doorsteps/figure-5",
+   "cap": "The Polya necklace panel: one orbit drawn, the symmetry discount, and Burnside previewed",
+   "real": 4,
+   "items": [
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "every bead coloured, one of two"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "turn the loop: the honest necklace"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "the mirror read as the same necklace"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "ENGINE-VERIFIED BOTH WAYS"
+    }
+   ]
+  },
+  {
+   "where": "ch-10/dm-the-doorsteps/ex-L5-solfig-0",
+   "cap": "The necklace census by Burnside’s average, with the rotation table and the dihedral extension",
+   "real": 4,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 8.8,
+     "a": "rotate by"
+    },
+    {
+     "type": "RECT",
+     "mag": 8.8,
+     "a": "cycles gcd(6, k)"
+    },
+    {
+     "type": "RECT",
+     "mag": 8.8,
+     "a": "fixed = 2 to the gcd"
+    },
+    {
+     "type": "TINY",
+     "mag": 2.3,
+     "fs": 7.2,
+     "a": "ENGINE CROSS-CHECK: 14 AND 13 BY CANONIC"
+    }
+   ]
+  },
+  {
+   "where": "ch-10/dm-the-craft-census/figure-7",
+   "cap": "The exchange argument on the MST register: the graph, the cut, and the swap that lowers the total",
+   "real": 2,
+   "items": [
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "five edges"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "still spanning"
+    }
+   ]
+  },
+  {
+   "where": "ch-10/dm-the-craft-census/figure-1",
+   "cap": "The census table drawn as four rows: the question classes with their chapters and pinned registers",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 19.9,
+     "a": "the census discipline: name the question first — count it, prove it, c"
+    }
+   ]
+  },
+  {
+   "where": "ch-10/dm-the-craft-census/figure-3",
+   "cap": "The proof-method panel: seven methods with home chapters, signature examples and claim shapes",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 8.6,
+     "a": "THE CLAIM SHAPE IT OWNS"
+    }
+   ]
+  },
+  {
+   "where": "ch-10/dm-the-craft-census/figure-5",
+   "cap": "The contradiction register: the bridge law drawn in both directions, each a two-line refusal",
+   "real": 1,
+   "items": [
+    {
+     "type": "T2T",
+     "mag": 9.7,
+     "a": "e — the supposed bridge",
+     "b": "but a bridge is an edge whose removal DISCONNECTS."
+    }
+   ]
+  }
+ ]
+}

@@ -238,7 +238,8 @@ const dm401F2 = (title: string, desc: string): string => {
       parts.push(dm401Txt(cx + 23, r.top + 22, r.cards[i], 12.5, dm401c.ink, 'middle', '700'))
       parts.push(dm401Txt(cx + 23, r.top + 44, r.glyph, 13, r.color, 'middle', '700'))
     }
-    parts.push(dm401Txt(470, r.top + 30, '3 — below the ceiling', 8.5, dm401c.mid, 'start'))
+    parts.push(dm401Txt(470, r.top + 30, '3 — below', 8.5, dm401c.mid, 'start'))
+    parts.push(dm401Txt(470, r.top + 42, 'the ceiling', 8.5, dm401c.mid, 'start'))
   }
   // the ceiling panel
   parts.push(dm401Rect(556, 48, 168, 306, dm401c.white, 1, dm401c.tealInk, 1.8))
@@ -324,8 +325,9 @@ const dm401F3 = (title: string, desc: string): string => {
   parts.push(dm401Txt(388, 390, 'any 5 chosen → two share an odd part → the smaller divides the larger (quotient a power of two)', 10.5, dm401c.ink, 'middle', '700'))
   // footnotes
   parts.push(dm401Txt(380, 424, 'why divisibility follows: a = m · 2ʲ and b = m · 2ⁱ with j &lt; i — then b is a times a power of two, so a divides b: the shared odd part IS the divisibility', 10.5, dm401c.ink, 'middle'))
-  parts.push(dm401Txt(380, 440, 'the writes are unique — strip the factors of 2 and an odd number must remain (unique factorization, Advanced Algebra’s ground); {5, 6, 7, 8} writes odd parts 5, 3, 7, 1 — four numbers, four different boxes, the dodge at its ceiling', 8.0, dm401c.tealInk, 'middle'))
-  return dm401Svg(760, 456, title, desc, parts)
+  parts.push(dm401Txt(380, 440, 'the writes are unique — strip the factors of 2 and an odd number must remain (unique factorization, Advanced Algebra’s ground);', 8.0, dm401c.tealInk, 'middle'))
+  parts.push(dm401Txt(380, 451.2, '{5, 6, 7, 8} writes odd parts 5, 3, 7, 1 — four numbers, four different boxes, the dodge at its ceiling', 8.0, dm401c.tealInk, 'middle'))
+  return dm401Svg(760, 466, title, desc, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -619,7 +621,7 @@ const dm401F8 = (title: string, desc: string): string => {
   }
   parts.push(dm401Txt(380, 382.1, 'read the census top to bottom: the guarantee column (13 people, 4 socks, 367 people, 13 cards, any n + 1 numbers, 5 points,', 8.0, dm401c.ink, 'middle'),
   dm401Txt(380, 392.6, '6 people) and the likelihood register (the birthday chips) — two genres of answer: CERTAINTY and PROBABILITY', 8.0, dm401c.ink, 'middle'))
-  parts.push(dm401Txt(380, 398, 'the birthday census is the one witness that is not a guarantee — 23 people make the shared birthday better-than-even (0.5072972), never certain; 367 people are the certainty', 9.06, dm401c.tealInk, 'middle'))
+  parts.push(dm401Txt(380, 406, 'the birthday census is the one witness that is not a guarantee — 23 people make the shared birthday better-than-even (0.5072972), never certain; 367 people are the certainty', 9.06, dm401c.tealInk, 'middle'))
   return dm401Svg(760, 414, title, desc, parts)
 }
 
@@ -1858,9 +1860,10 @@ const dm402F3 = (title: string, desc: string): string => {
   parts.push(dm402Txt(556, 266, 'divisible by 3 or 5 — 47 cells of the hundred', 10.5, dm402c.tealInk, 'middle'))
   parts.push(dm402Txt(556, 294, 'neither: 100 − 47 = 53', 11.5, dm402c.ink, 'middle', '700'))
   /* the footnotes */
-  parts.push(dm402Txt(380, 340, 'the six orange cells — 15, 30, 45, 60, 75, 90 — are the census’s hinge: paid once by the 3-register, once by the 5-register, refunded once by the law', 8.0, dm402c.ink, 'middle'))
-  parts.push(dm402Txt(380, 362, 'the register generalises: 2, 3 or 5 runs the same grid through three sets — the 74 of the alternating census, next figure', 10.5, dm402c.tealInk, 'middle'))
-  return dm402Svg(760, 382, title, desc, parts)
+  parts.push(dm402Txt(380, 354, 'the six orange cells — 15, 30, 45, 60, 75, 90 — are the census’s hinge: paid once by the 3-register,', 8.0, dm402c.ink, 'middle'))
+  parts.push(dm402Txt(380, 365.2, 'once by the 5-register, refunded once by the law', 8.0, dm402c.ink, 'middle'))
+  parts.push(dm402Txt(380, 380, 'the register generalises: 2, 3 or 5 runs the same grid through three sets — the 74 of the alternating census, next figure', 10.5, dm402c.tealInk, 'middle'))
+  return dm402Svg(760, 392, title, desc, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -1871,7 +1874,7 @@ const dm402F3 = (title: string, desc: string): string => {
 const dm402F4 = (title: string, desc: string): string => {
   const parts: string[] = []
   parts.push(dm402Txt(380, 20, 'THE SURJECTION MACHINE — ONTO FROM A 6-SET TO A 3-SET', 13, dm402c.ink, 'middle', '700'))
-  parts.push(dm402Txt(180, 44, 'THE DOMAIN — SIX INPUTS', 10.5, dm402c.tealInk, 'middle', '700'))
+  parts.push(dm402Txt(140, 44, 'THE DOMAIN — SIX INPUTS', 10.5, dm402c.tealInk, 'middle', '700'))
   parts.push(dm402Txt(330, 44, 'THE CODOMAIN — THREE BOXES', 10.5, dm402c.tealInk, 'middle', '700'))
   const names = ['a', 'b', 'c', 'd', 'e', 'f']
   const dy = [92, 128, 164, 200, 236, 272]
@@ -2051,7 +2054,7 @@ const dm402F7 = (title: string, desc: string): string => {
   parts.push(dm402Badge(vx(6), vy(265 / 720) - 36, '!6', dm402c.orange))
   parts.push(dm402Halo(vx(6), vy(265 / 720) - 16, '0.3680556', 10, dm402c.orange, 'middle', '700'))
   parts.push(dm402Halo(vx(7) + 12, vy(1854 / 5040) + 22, '0.3678571', 9, dm402c.tealInk, 'start', '600'))
-  parts.push(dm402Halo(vx(8), vy(14833 / 40320) - 14, '0.3678819', 9, dm402c.tealInk, 'end', '600'))
+  parts.push(dm402Halo(vx(8), vy(14833 / 40320) - 26, '0.3678819', 9, dm402c.tealInk, 'end', '600'))
   /* the footnotes */
   parts.push(dm402Txt(380, 434, 'the register zigzags onto its limit: 0, 0.5, 0.3333333, 0.375, 0.3666667, 0.3680556, 0.3678571, 0.3678819 — each swing smaller than the last', 10.5, dm402c.ink, 'middle'))
   parts.push(dm402Txt(380, 456, 'the series behind it: !n/n! = 1 − 1 + 1/2! − 1/3! + ⋯ ± 1/n! — the partial sums of 1/e, Real Analysis’s constant, converging from both sides', 10.5, dm402c.tealInk, 'middle'))
@@ -2094,8 +2097,9 @@ const dm402F8 = (title: string, desc: string): string => {
   parts.push(dm402Txt(651, 226, 'φ(60) = 16', 12, dm402c.ink, 'middle', '700'))
   parts.push(dm402Txt(651, 252, 'φ(360) = 96', 12, dm402c.ink, 'middle', '700'))
   /* the footnotes */
-  parts.push(dm402Txt(380, 262, 'the non-coprimes are exactly the union of the 2-register and the 3-register — the two-set law with the overlap {6, 12}: 6 + 4 − 2 = 8, and 12 − 8 = 4', 8.0, dm402c.ink, 'middle'))
-  parts.push(dm402Txt(380, 284, 'φ(60) = 60·(1/2)·(2/3)·(4/5) = 16 and φ(360) = 360·(1/2)·(2/3)·(4/5) = 96 — the same prime skeleton {2, 3, 5} at a different width', 10.5, dm402c.tealInk, 'middle'))
+  parts.push(dm402Txt(380, 260, 'the non-coprimes are exactly the union of the 2-register and the 3-register —', 8.0, dm402c.ink, 'middle'))
+  parts.push(dm402Txt(380, 271.2, 'the two-set law with the overlap {6, 12}: 6 + 4 − 2 = 8, and 12 − 8 = 4', 8.0, dm402c.ink, 'middle'))
+  parts.push(dm402Txt(380, 289, 'φ(60) = 60·(1/2)·(2/3)·(4/5) = 16 and φ(360) = 360·(1/2)·(2/3)·(4/5) = 96 — the same prime skeleton {2, 3, 5} at a different width', 10.5, dm402c.tealInk, 'middle'))
   return dm402Svg(760, 306, title, desc, parts)
 }
 
@@ -3336,7 +3340,7 @@ const dm403F3 = (title: string, desc: string): string => {
   parts.push(dm403Rect(290, 38, 200, 40, 8, dm403c.panel, 1, dm403c.green, 2))
   parts.push(dm403Txt(390, 63, '(r − 2)(r − 3) = 0', 13, dm403c.ink, 'middle', '700'))
   parts.push(dm403Arrow(494, 58, 526, 58, dm403c.amber, 2.2))
-  parts.push(dm403Halo(510, 50, 'read the roots', 9, dm403c.amber, 'middle', '700'))
+  parts.push(dm403Halo(510, 33, 'read the roots', 9, dm403c.amber, 'middle', '700'))
   parts.push(dm403Rect(530, 38, 170, 40, 8, dm403c.panel2, 1, dm403c.orange, 2))
   parts.push(dm403Txt(615, 63, 'r = 2,  r = 3', 13, dm403c.orange, 'middle', '700'))
   // the parabola y = r² − 5r + 6
@@ -3566,7 +3570,7 @@ const dm403F8 = (title: string, desc: string): string => {
     '55/34 = 1.6176471 → φ, explained',
   ])
   parts.push(dm403Arrow(242, 152, 273, 152, dm403c.orange, 2.4))
-  parts.push(dm403Txt(258, 140, 'corrects', 10, dm403c.orange, 'middle', '700'))
+  parts.push(dm403Txt(258, 38, 'corrects', 10, dm403c.orange, 'middle', '700'))
   parts.push(dm403Arrow(487, 152, 518, 152, dm403c.orange, 2.4))
   parts.push(dm403Txt(503, 140, 'closes', 10, dm403c.orange, 'middle', '700'))
   parts.push(dm403Rect(30, 288, 700, 150, 10, dm403c.panel2, 0.75, dm403c.orange, 2.2))
@@ -3604,7 +3608,7 @@ const dm403S1 = (): string => {
   parts.push(dm403Rect(410, 38, 120, 36, 8, dm403c.panel2, 1, dm403c.orange, 2))
   parts.push(dm403Txt(470, 61, 'r = 3, r = −2', 12, dm403c.orange, 'middle', '700'))
   parts.push(dm403Arrow(534, 56, 564, 56, dm403c.amber, 2))
-  parts.push(dm403Halo(549, 48, 'the census', 9, dm403c.amber, 'middle', '700'))
+  parts.push(dm403Halo(549, 33, 'the census', 9, dm403c.amber, 'middle', '700'))
   parts.push(dm403Rect(570, 38, 180, 36, 8, dm403c.panel, 1, dm403c.teal, 2))
   parts.push(dm403Txt(660, 61, 'A·3ⁿ + B·(−2)ⁿ', 12, dm403c.tealInk, 'middle', '700'))
   parts.push(dm403Arrow(100, 120, 660, 120, dm403c.mid, 2))

@@ -1,0 +1,235 @@
+{
+ "chapter": "ch-04",
+ "figures_with_real_findings": 12,
+ "total_real_findings": 28,
+ "figures": [
+  {
+   "where": "ch-04/dm-inclusion-exclusion-and-derangements/figure-2",
+   "cap": "The divisibility register: the 1..100 grid with multiples of 3 in teal, multiples of 5 in amber, and the six multiples o",
+   "real": 8,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 536.6,
+     "a": "the six orange cells — 15, 30, 45, 60, 75, 90 — are the census’s hinge"
+    },
+    {
+     "type": "RECT",
+     "mag": 507.6,
+     "a": "the six orange cells — 15, 30, 45, 60, 75, 90 — are the census’s hinge"
+    },
+    {
+     "type": "RECT",
+     "mag": 478.6,
+     "a": "the six orange cells — 15, 30, 45, 60, 75, 90 — are the census’s hinge"
+    },
+    {
+     "type": "RECT",
+     "mag": 449.6,
+     "a": "the six orange cells — 15, 30, 45, 60, 75, 90 — are the census’s hinge"
+    },
+    {
+     "type": "RECT",
+     "mag": 420.6,
+     "a": "the six orange cells — 15, 30, 45, 60, 75, 90 — are the census’s hinge"
+    },
+    {
+     "type": "RECT",
+     "mag": 391.6,
+     "a": "the six orange cells — 15, 30, 45, 60, 75, 90 — are the census’s hinge"
+    },
+    {
+     "type": "RECT",
+     "mag": 362.6,
+     "a": "the six orange cells — 15, 30, 45, 60, 75, 90 — are the census’s hinge"
+    },
+    {
+     "type": "RECT",
+     "mag": 333.6,
+     "a": "the six orange cells — 15, 30, 45, 60, 75, 90 — are the census’s hinge"
+    }
+   ]
+  },
+  {
+   "where": "ch-04/dm-inclusion-exclusion-and-derangements/figure-6",
+   "cap": "The hat-check story: six hats returned along a 6-cycle with nobody right, and the ledger 720 total returns, 265 nobody r",
+   "real": 5,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 6.8,
+     "a": "hat 1"
+    },
+    {
+     "type": "RECT",
+     "mag": 6.8,
+     "a": "hat 2"
+    },
+    {
+     "type": "RECT",
+     "mag": 6.8,
+     "a": "hat 3"
+    },
+    {
+     "type": "RECT",
+     "mag": 6.8,
+     "a": "hat 4"
+    },
+    {
+     "type": "RECT",
+     "mag": 6.8,
+     "a": "hat 5"
+    }
+   ]
+  },
+  {
+   "where": "ch-04/dm-the-pigeonhole-principle-at-depth/figure-2",
+   "cap": "The generalized pigeonhole as a card register: 13 cards among 4 suits force 4 of a suit, with the ceiling form ⌈13/4⌉ = ",
+   "real": 3,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 86,
+     "a": "3 — below the ceiling"
+    },
+    {
+     "type": "RECT",
+     "mag": 86,
+     "a": "3 — below the ceiling"
+    },
+    {
+     "type": "RECT",
+     "mag": 86,
+     "a": "3 — below the ceiling"
+    }
+   ]
+  },
+  {
+   "where": "ch-04/dm-linear-recurrence-relations/figure-3",
+   "cap": "The characteristic factored: an algebra strip from r squared minus five r plus six equals zero through the factored form",
+   "real": 2,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 50,
+     "a": "read the roots"
+    },
+    {
+     "type": "RECT",
+     "mag": 50,
+     "a": "read the roots"
+    }
+   ]
+  },
+  {
+   "where": "ch-04/dm-linear-recurrence-relations/figure-8",
+   "cap": "The chapter in one map: three stations — lesson 4.1 the guarantees, lesson 4.2 the corrections, lesson 4.3 the dynamics ",
+   "real": 2,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 38,
+     "a": "corrects"
+    },
+    {
+     "type": "RECT",
+     "mag": 36.7,
+     "a": "corrects"
+    }
+   ]
+  },
+  {
+   "where": "ch-04/dm-linear-recurrence-relations/ex-L3-solfig-0",
+   "cap": "A characteristic solved: the polynomial r squared minus r minus six factors as (r minus 3)(r plus 2), roots three and mi",
+   "real": 2,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 42.5,
+     "a": "the census"
+    },
+    {
+     "type": "RECT",
+     "mag": 44.5,
+     "a": "the census"
+    }
+   ]
+  },
+  {
+   "where": "ch-04/dm-the-pigeonhole-principle-at-depth/figure-3",
+   "cap": "The odd-part write ladder: each number 1 to 8 written as odd times 2 to the j, sorted into the four odd-part boxes 1, 3,",
+   "real": 1,
+   "items": [
+    {
+     "type": "CLIP",
+     "mag": 51.5,
+     "side": "left",
+     "a": "the writes are unique — strip the factors of 2 and an odd number must "
+    }
+   ]
+  },
+  {
+   "where": "ch-04/dm-the-pigeonhole-principle-at-depth/figure-5",
+   "cap": "The unit square theorem: five points among four side-half quadrants force two within the quadrant diagonal, the square r",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 6,
+     "a": "(1/2, 1/2)"
+    }
+   ]
+  },
+  {
+   "where": "ch-04/dm-the-pigeonhole-principle-at-depth/figure-8",
+   "cap": "The principle census: four panels for the basics census, the generalized law, the divisibility theorem and geometry and ",
+   "real": 1,
+   "items": [
+    {
+     "type": "T2T",
+     "mag": 4.3,
+     "a": "6 people) and the likelihood register (the birthda",
+     "b": "the birthday census is the one witness that is not"
+    }
+   ]
+  },
+  {
+   "where": "ch-04/dm-inclusion-exclusion-and-derangements/figure-4",
+   "cap": "The surjection machine: six inputs into three boxes, a sample onto function drawn, and the ledger building 729 − 192 + 3",
+   "real": 1,
+   "items": [
+    {
+     "type": "T2T",
+     "mag": 7.4,
+     "a": "THE DOMAIN — SIX INPUTS",
+     "b": "THE CODOMAIN — THREE BOXES"
+    }
+   ]
+  },
+  {
+   "where": "ch-04/dm-inclusion-exclusion-and-derangements/figure-7",
+   "cap": "The proportion curve: !n over n! from one to eight hats, zigzagging onto the dashed limit line at 1/e = 0.3678794, with ",
+   "real": 1,
+   "items": [
+    {
+     "type": "T2T",
+     "mag": 7.7,
+     "a": "the limit: 1/e = 0.3678794",
+     "b": "0.3678819"
+    }
+   ]
+  },
+  {
+   "where": "ch-04/dm-inclusion-exclusion-and-derangements/figure-8",
+   "cap": "The totient machine: phi of 12 equals 4 — the coprimes 1, 5, 7 and 11 in green among the twelve cells, the 2-sharers tea",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 449.3,
+     "a": "the non-coprimes are exactly the union of the 2-register and the 3-reg"
+    }
+   ]
+  }
+ ]
+}

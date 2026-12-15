@@ -277,9 +277,9 @@ const dm1001F2 = (title: string, desc: string): string => {
   })
   // census strip
   parts.push(dm1001Rect(26, 356, 708, 44, 8, dm1001c.panel2, 0.9, dm1001c.amber, 1.8))
-  parts.push(dm1001Txt(380, 373.5, 'the wall’s census: eight registers, one per spine chapter from 3 to 9 — the six re-pinned in full', 9.5, dm1001c.ink, 'middle', '700'),
-  dm1001Txt(380, 386.1, 'in this lesson’s structure census, the MST and majority registers arriving with the proof census', 9.5, dm1001c.ink, 'middle', '700'))
-  parts.push(dm1001Txt(380, 392, 'a register is a SMALL pinned witness — drawn, counted, and engine-checked — that carries a whole chapter\u2019s structure in the head', 9.5, dm1001c.tealInk, 'middle'))
+  parts.push(dm1001Txt(380, 367.5, 'the wall’s census: eight registers, one per spine chapter from 3 to 9 — the six re-pinned in full', 9.5, dm1001c.ink, 'middle', '700'),
+  dm1001Txt(380, 381, 'in this lesson’s structure census, the MST and majority registers arriving with the proof census', 9.5, dm1001c.ink, 'middle', '700'))
+  parts.push(dm1001Txt(380, 394.5, 'a register is a SMALL pinned witness — drawn, counted, and engine-checked — that carries a whole chapter\u2019s structure in the head', 9.5, dm1001c.tealInk, 'middle'))
   return dm1001Svg(760, 404, title, desc, parts)
 }
 
@@ -381,7 +381,7 @@ const dm1001F5 = (title: string, desc: string): string => {
   parts.push(dm1001Dot(v1[0], v1[1], dm1001c.ink, 4.5)); parts.push(dm1001Dot(y1[0], y1[1], dm1001c.ink, 4.5))
   parts.push(dm1001Txt(122, 234, 'u', 10, dm1001c.ink, 'middle', '700'))
   parts.push(dm1001Txt(232, 234, 'v', 10, dm1001c.ink, 'middle', '700'))
-  parts.push(dm1001Halo(177, 306, 'e — the supposed bridge', 8.8, dm1001c.red))
+  parts.push(dm1001Halo(177, 230, 'e — the supposed bridge', 8.8, dm1001c.red))
   parts.push(dm1001Halo(285, 216, 'the detour: the rest of C', 8.8, dm1001c.green))
   parts.push(dm1001Txt(202, 290, 'So removing e leaves the graph connected —', 8.8, dm1001c.ink, 'middle', '700'))
   parts.push(dm1001Txt(202, 306, 'but a bridge is an edge whose removal DISCONNECTS.', 8.8, dm1001c.ink, 'middle', '700'))
@@ -1969,10 +1969,10 @@ const dm1002S2 = (): string => {
     parts.push(dm1002Txt(600, y + 16, r[1], 10.5, dm1002c.orange, 'middle', '700'))
     parts.push(dm1002Txt(600, y + 30, r[2], 8.3, dm1002c.mid, 'middle'))
   })
-  parts.push(dm1002Rect(26, 310, 708, 42, 8, dm1002c.panel2, 0.9, dm1002c.amber, 1.8))
-  parts.push(dm1002Txt(380, 330, 'the walk\u2019s rule: read the SHAPE, not the stopwatch — halving is logarithmic, merging is linearithmic, one pass is linear,', 9.5, dm1002c.ink, 'middle', '700'))
-  parts.push(dm1002Txt(380, 348, 'sorting leads the greedy, the triple loop cubes, and the machine\u2019s read steps once per symbol — the census\u2019s six blocks, all told', 8.0, dm1002c.tealInk, 'middle'))
-  return dm1002Svg(760, 366, 'The complexity-classification walk: seven algorithmic shapes matched to their growth families and home blocks', 'Seven rows, each with a costed algorithmic shape on the left — halve the range each step; sort two halves and merge; peel off a source and repeat; walk every vertex and edge once; sort the edges and take the cheapest that joins; the i-j-k triple loop over vertices; read the string one state step per symbol — each joined by an orange arrow to its family verdict on the right: O(log n) for the search ground at 2.1-2.2, O(n log n) for divide and conquer at 3.3, O(V + E) for the order algorithms at 5.4, O(V + E) for the traversal at 7.2, O(E log E) for the greedy at 7.3, O(n cubed) for Warshall\u2019s closure at 6.6, and O(n) for the machine trace at 9.2. A strip states the rule: read the shape, not the stopwatch.', parts)
+  parts.push(dm1002Rect(26, 348, 708, 42, 8, dm1002c.panel2, 0.9, dm1002c.amber, 1.8))
+  parts.push(dm1002Txt(380, 368, 'the walk\u2019s rule: read the SHAPE, not the stopwatch — halving is logarithmic, merging is linearithmic, one pass is linear,', 9.5, dm1002c.ink, 'middle', '700'))
+  parts.push(dm1002Txt(380, 386, 'sorting leads the greedy, the triple loop cubes, and the machine\u2019s read steps once per symbol — the census\u2019s six blocks, all told', 8.0, dm1002c.tealInk, 'middle'))
+  return dm1002Svg(760, 400, 'The complexity-classification walk: seven algorithmic shapes matched to their growth families and home blocks', 'Seven rows, each with a costed algorithmic shape on the left — halve the range each step; sort two halves and merge; peel off a source and repeat; walk every vertex and edge once; sort the edges and take the cheapest that joins; the i-j-k triple loop over vertices; read the string one state step per symbol — each joined by an orange arrow to its family verdict on the right: O(log n) for the search ground at 2.1-2.2, O(n log n) for divide and conquer at 3.3, O(V + E) for the order algorithms at 5.4, O(V + E) for the traversal at 7.2, O(E log E) for the greedy at 7.3, O(n cubed) for Warshall\u2019s closure at 6.6, and O(n) for the machine trace at 9.2. A strip states the rule: read the shape, not the stopwatch.', parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -2996,7 +2996,8 @@ const dm1003F1 = (title: string, desc: string): string => {
     parts.push(dm1003Rect(cx, 98, 19.5, 24, 3, dm1003c.white, 1, dm1003c.green, 1.4))
     parts.push(dm1003Txt(cx + 9.7, 114, sym, 10.5, dm1003c.ink, 'middle', '700'))
   })
-  parts.push(dm1003Txt(635, 138.1, 'the UNBOUNDED tape — one symbol per cell, both directions forever', 7.8, dm1003c.mid, 'middle'))
+  parts.push(dm1003Txt(635, 138.1, 'the UNBOUNDED tape — one symbol per cell,', 7.8, dm1003c.mid, 'middle'))
+  parts.push(dm1003Txt(635, 148.6, 'both directions forever', 7.8, dm1003c.mid, 'middle'))
   // the head above cell 5 (index 4)
   const hx = 558 + 4 * 19.5 + 9.7
   parts.push(dm1003Arrow(hx, 168, hx, 156, dm1003c.orange, 2))
@@ -3112,16 +3113,16 @@ const dm1003F3 = (title: string, desc: string): string => {
   parts.push(dm1003Txt(328, 250, 'is P = NP?', 10, dm1003c.amber, 'middle', '700'))
   parts.push(dm1003Txt(328, 264, 'OPEN', 10, dm1003c.red, 'middle', '700'))
   parts.push(dm1003Line(292, 252, 252, 252, dm1003c.amber, 1.4, '5 4'))
-  parts.push(dm1003Txt(328, 176, 'one million dollars — Clay, 2000 — unclaimed', 8.2, dm1003c.amber, 'middle', '700'))
+  parts.push(dm1003Txt(385, 176, 'one million dollars — Clay, 2000 — unclaimed', 8.2, dm1003c.amber, 'middle', '700'))
   // Hamilton's dot — inside NP, outside P
   parts.push(dm1003Dot(452, 258, dm1003c.orange, 9))
   parts.push(dm1003Txt(452, 236, 'HAMILTON CIRCUITS', 10, dm1003c.orange, 'middle', '700'))
   parts.push(dm1003Txt(452, 250, 'NP-complete — 6.4\u2019s honesty', 8.6, dm1003c.orange, 'middle', '700'))
-  parts.push(dm1003Txt(452, 284, 'check a proposed circuit: walk it,', 8.2, dm1003c.ink, 'middle'))
-  parts.push(dm1003Txt(452, 297, 'tick every vertex, close the loop — fast', 8.2, dm1003c.ink, 'middle'))
+  parts.push(dm1003Txt(434, 284, 'check a proposed circuit: walk it,', 8.2, dm1003c.ink, 'middle'))
+  parts.push(dm1003Txt(434, 297, 'tick every vertex, close the loop — fast', 8.2, dm1003c.ink, 'middle'))
   parts.push(dm1003Line(443, 262, 300, 262, dm1003c.orange, 1.3, '4 3'))
-  parts.push(dm1003Txt(376, 276, 'fast Hamilton ⇒ every NP problem fast', 8.2, dm1003c.orange, 'middle', '700'))
-  parts.push(dm1003Txt(376, 289, 'and whether it exists: OPEN', 8.2, dm1003c.orange, 'middle', '700'))
+  parts.push(dm1003Txt(400, 312, 'fast Hamilton ⇒ every NP problem fast', 8.2, dm1003c.orange, 'middle', '700'))
+  parts.push(dm1003Txt(400, 325, 'and whether it exists: OPEN', 8.2, dm1003c.orange, 'middle', '700'))
   // right panel — the honesty ledger
   parts.push(dm1003Rect(526, 40, 208, 300, 12, dm1003c.white, 0.95, dm1003c.sep, 1.6))
   parts.push(dm1003Txt(630, 62, 'THE HONESTY LEDGER', 10.5, dm1003c.tealInk, 'middle', '700'))
@@ -3404,13 +3405,14 @@ const dm1003F7 = (title: string, desc: string): string => {
 const dm1003F8 = (title: string, desc: string): string => {
   const parts: string[] = []
   parts.push(dm1003Txt(380, 18, 'THE BOOK\u2019S FINAL CENSUS — THE HONEST ARITHMETIC', 12.5, dm1003c.ink, 'middle', '700'))
-  const tiles: Array<[string, string, string]> = [
-    ['10', 'CHAPTERS', 'the toolkit, the algorithm ground, recursion, counting, relations, graphs, trees, Boolean algebra, the machines, the synthesis'],
-    ['33', 'LESSONS', 'three or four per chapter — this one the last of them, the book\u2019s final lesson'],
-    ['~505,000', 'WORDS', '490,312 across chapters 1-9, engine-audited, + 14,688 in chapter 10 — computed, never estimated'],
-    ['300+', 'CODE-COMPUTED SVGS', 'every figure drawn from arithmetic computed in code before the prose existed — never the other way round'],
-    ['450+', 'EXERCISES', 'the fifteen-question ladder at every lesson — 33 lessons at 15 questions: 495 in all'],
-    ['33', 'QUIZ KEYS', 'one five-item quiz per lesson, every key pinned against the library\u2019s live registry'],
+  // each tile description pre-wrapped to the tile's inner width (226 − 2×16px padding)
+  const tiles: Array<[string, string, string[]]> = [
+    ['10', 'CHAPTERS', ['the toolkit, the algorithm ground, recursion,', 'counting, relations, graphs, trees,', 'Boolean algebra, the machines, the synthesis']],
+    ['33', 'LESSONS', ['three or four per chapter — this one', 'the last of them, the book\u2019s final lesson']],
+    ['~505,000', 'WORDS', ['490,312 across chapters 1-9, engine-audited,', '+ 14,688 in chapter 10 — computed, never estimated']],
+    ['300+', 'CODE-COMPUTED SVGS', ['every figure drawn from arithmetic computed', 'in code before the prose existed —', 'never the other way round']],
+    ['450+', 'EXERCISES', ['the fifteen-question ladder at every lesson —', '33 lessons at 15 questions: 495 in all']],
+    ['33', 'QUIZ KEYS', ['one five-item quiz per lesson, every key', 'pinned against the library\u2019s live registry']],
   ]
   tiles.forEach((t, i) => {
     const col = i % 3, row = Math.floor(i / 3)
@@ -3418,7 +3420,7 @@ const dm1003F8 = (title: string, desc: string): string => {
     parts.push(dm1003Rect(x, y, 226, 130, 10, row === 0 ? dm1003c.white : dm1003c.panel, row === 0 ? 0.97 : 0.5, row === 0 ? dm1003c.green : dm1003c.amber, 1.8))
     parts.push(dm1003Txt(x + 113, y + 46, t[0], 26, i === 2 ? dm1003c.amber : dm1003c.green, 'middle', '700'))
     parts.push(dm1003Txt(x + 113, y + 68, t[1], 11, dm1003c.tealInk, 'middle', '700'))
-    parts.push(dm1003Txt(x + 113, y + 88, t[2], 8, dm1003c.ink, 'middle'))
+    t[2].forEach((line, li) => parts.push(dm1003Txt(x + 113, y + 88 + li * 11, line, 8, dm1003c.ink, 'middle')))
   })
   // verdict strip
   parts.push(dm1003Rect(26, 328, 708, 44, 8, dm1003c.panel2, 0.95, dm1003c.red, 2))

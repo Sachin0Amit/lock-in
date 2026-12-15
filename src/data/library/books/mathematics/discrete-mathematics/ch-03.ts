@@ -490,8 +490,8 @@ const dm301F7 = (title: string, desc: string): string => {
   // footnotes
   parts.push(dm301Txt(380, 328.1, 'why 4 can never join: to enter, 4 would need 2 ∈ S (the clause only ever adds 2); 2 would need 0 ∈ S; the descent', 8.0, dm301c.ink, 'middle'),
   dm301Txt(380, 338.6, '4 → 2 → 0 never meets the base 1 — and the oddness invariant (1 is odd; k odd ⇒ k+2 odd) bars every even at once', 8.0, dm301c.ink, 'middle'))
-  parts.push(dm301Txt(380, 344, 'membership is certifiable by a FINITE certificate — a chain of clause applications ending at the base: 11 is in S because 9 is, because 7 is, … because 1 is, because the base says so', 8.67, dm301c.tealInk, 'middle'))
-  return dm301Svg(760, 358, title, desc, parts)
+  parts.push(dm301Txt(380, 356, 'membership is certifiable by a FINITE certificate — a chain of clause applications ending at the base: 11 is in S because 9 is, because 7 is, … because 1 is, because the base says so', 8.67, dm301c.tealInk, 'middle'))
+  return dm301Svg(760, 364, title, desc, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -1641,7 +1641,7 @@ const dm302F1 = (title: string, desc: string): string => {
   parts.push(dm302Arrow(126, 128, 126, 144, dm302c.amber, 2))
   parts.push(dm302Txt(198, 104, 'the base case: the hand pushes P(1)', 10.5, dm302c.amber, 'start', '700'))
   parts.push(dm302Arrow(468, 178, 548, 178, dm302c.red, 2.4))
-  parts.push(dm302Halo(506, 166, 'the step: P(k) alone tips P(k+1)', 8.0, dm302c.red, 'middle', '700'))
+  parts.push(dm302Halo(584, 166, 'the step: P(k) alone tips P(k+1)', 8.0, dm302c.red, 'start', '700'))
   parts.push(dm302Txt(380, 250, 'the hypothesis clause carries ONE case: P(k) → P(k+1)', 10.5, dm302c.tealInk, 'middle'))
   /* machine B — the strong principle */
   parts.push(dm302Txt(380, 288, 'MACHINE B — THE STRONG PRINCIPLE: EVERY FALLEN DOMINO TIPS THE NEXT', 11.5, dm302c.tealInk, 'middle', '700'))
@@ -1744,8 +1744,8 @@ const dm302F3 = (title: string, desc: string): string => {
   parts.push(dm302Txt(625, 98, 'every n ≥ 12 — payable', 10, dm302c.tealInk, 'middle', '700'))
   const wx = gx(11) + 20
   parts.push(`<rect x="${(wx - 3).toFixed(1)}" y="108" width="6" height="130" rx="2" fill="${dm302c.red}" fill-opacity="0.9"/>`)
-  parts.push(dm302Txt(wx, 226, 'the Frobenius wall: 11 = 4·5 − 4 − 5', 8.0, dm302c.red, 'middle', '700'))
-  parts.push(dm302Txt(wx, 242, 'the largest unpayable value', 8.0, dm302c.red, 'middle'))
+  parts.push(dm302Txt(wx - 10, 226, 'the Frobenius wall: 11 = 4·5 − 4 − 5', 8.0, dm302c.red, 'end', '700'))
+  parts.push(dm302Txt(wx - 10, 242, 'the largest unpayable value', 8.0, dm302c.red, 'end'))
   parts.push(dm302Txt(380, 274, 'below the wall the register is honest: 6 of the 16 values shown are unpayable — three below both stamps (1, 2, 3), two middle failures (6, 7), and the wall itself (11)', 9.7, dm302c.ink, 'middle'))
   parts.push(dm302Txt(380, 294, 'Sylvester’s count: (4−1)(5−1)/2 = 6 unpayable values in all — and the Frobenius formula ab − a − b prices the top of them at 11', 10.5, dm302c.tealInk, 'middle'))
   return dm302Svg(760, 314, title, desc, parts)
@@ -3222,7 +3222,7 @@ const dm303F4 = (title: string, desc: string): string => {
       parts.push(dm303Txt(x + 22, y + 21, `${v}`, 12.5, isHead ? dm303c.orange : dm303c.ink, 'middle', '700'))
     })
     parts.push(dm303Txt(476, y + 21, r.verdict, 10.5, r.hit ? dm303c.orange : dm303c.ink, 'start'))
-    parts.push(dm303Txt(716, y + 21, r.count, 10.5, r.hit ? dm303c.orange : dm303c.amber, 'end', '700'))
+    parts.push(dm303Txt(716, r.hit ? y + 40 : y + 21, r.count, 10.5, r.hit ? dm303c.orange : dm303c.amber, 'end', '700'))
     if (i < 5) parts.push(dm303Arrow(140, y + 32, 140, y + 46, dm303c.green, 2))
   })
   parts.push(dm303Txt(140, 330, 'the head tested,', 9.5, dm303c.green, 'middle'))
@@ -3296,7 +3296,7 @@ const dm303F6 = (title: string, desc: string): string => {
   parts.push(dm303Arrow(430, 300, 430, 118, dm303c.orange, 2.2))
   parts.push(dm303Txt(448, 300, 'merge: the bill', 10, dm303c.orange, 'start', '700'))
   parts.push(dm303Txt(30, 44, 'SPLIT — free', 10, dm303c.mid, 'start', '700'))
-  parts.push(dm303Txt(30, 332, 'T(1) = 0: a single item is sorted', 8.0, dm303c.orange, 'start', '700'))
+  parts.push(dm303Txt(30, 340, 'T(1) = 0: a single item is sorted', 8.0, dm303c.orange, 'start', '700'))
   // right panel: pattern + law + bill
   parts.push(dm303RRect(470, 44, 254, 118, 10, dm303c.panel, 0.85, dm303c.green, 2))
   parts.push(dm303Txt(597, 64, 'THE PATTERN', 11.5, dm303c.green, 'middle', '700'))
@@ -3398,9 +3398,9 @@ const dm303F8 = (title: string, desc: string): string => {
     'precondition + invariant + variant',
   ])
   parts.push(dm303Arrow(242, 152, 273, 152, dm303c.orange, 2.4))
-  parts.push(dm303Txt(258, 140, 'defines', 10, dm303c.orange, 'middle', '700'))
+  parts.push(dm303Txt(258, 278, 'defines', 10, dm303c.orange, 'middle', '700'))
   parts.push(dm303Arrow(487, 152, 518, 152, dm303c.orange, 2.4))
-  parts.push(dm303Txt(503, 140, 'certifies', 10, dm303c.orange, 'middle', '700'))
+  parts.push(dm303Txt(503, 278, 'certifies', 10, dm303c.orange, 'middle', '700'))
   // the book ahead
   parts.push(dm303RRect(30, 290, 700, 148, 10, dm303c.panel2, 0.75, dm303c.orange, 2.2))
   parts.push(dm303Txt(380, 314, 'THE BOOK AHEAD', 12.5, dm303c.orange, 'middle', '700'))

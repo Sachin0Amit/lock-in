@@ -1,0 +1,365 @@
+{
+ "chapter": "ch-07",
+ "figures_with_real_findings": 17,
+ "total_real_findings": 47,
+ "figures": [
+  {
+   "where": "ch-07/dm-traversals-and-applications/figure-1",
+   "cap": "The three traversal orders drawn as numbered walks on the seven-vertex R..F register",
+   "real": 21,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 4.3,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.3,
+     "a": "2"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.3,
+     "a": "5"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.3,
+     "a": "3"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.3,
+     "a": "4"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.3,
+     "a": "6"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.3,
+     "a": "7"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.3,
+     "a": "4"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.3,
+     "a": "2"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.3,
+     "a": "6"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.3,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.3,
+     "a": "3"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.3,
+     "a": "5"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.3,
+     "a": "7"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.3,
+     "a": "7"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.3,
+     "a": "3"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.3,
+     "a": "6"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.3,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.3,
+     "a": "2"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.3,
+     "a": "4"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.3,
+     "a": "5"
+    }
+   ]
+  },
+  {
+   "where": "ch-07/dm-traversals-and-applications/figure-6",
+   "cap": "Three search walks on the BST register: 4 found, 6 absent, 9 found — three comparisons each",
+   "real": 11,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 3.3,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 3.3,
+     "a": "2"
+    },
+    {
+     "type": "RECT",
+     "mag": 3.3,
+     "a": "3"
+    },
+    {
+     "type": "RECT",
+     "mag": 3.3,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 3.3,
+     "a": "2"
+    },
+    {
+     "type": "RECT",
+     "mag": 3.3,
+     "a": "3"
+    },
+    {
+     "type": "RECT",
+     "mag": 12.2,
+     "a": "ABSENT — 3 comparisons"
+    },
+    {
+     "type": "RECT",
+     "mag": 3.3,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 3.3,
+     "a": "2"
+    },
+    {
+     "type": "RECT",
+     "mag": 3.3,
+     "a": "3"
+    },
+    {
+     "type": "T2T",
+     "mag": 8.7,
+     "a": "null — the slot",
+     "b": "ABSENT — 3 comparisons"
+    }
+   ]
+  },
+  {
+   "where": "ch-07/dm-rooted-and-binary-trees/figure-1",
+   "cap": "The pinned register: root R with children A and B, leaves C to F — 7 vertices, 6 edges, degrees labelled at every vertex",
+   "real": 1,
+   "items": [
+    {
+     "type": "T2T",
+     "mag": 6.7,
+     "a": "deg 3",
+     "b": "in edges"
+    }
+   ]
+  },
+  {
+   "where": "ch-07/dm-rooted-and-binary-trees/figure-2",
+   "cap": "The four characterizations of a tree as four panels, each audited on the pinned register, with the unique C to E path hi",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 18,
+     "a": "the engine checked the register on all four before the prose: one comp"
+    }
+   ]
+  },
+  {
+   "where": "ch-07/dm-rooted-and-binary-trees/figure-5",
+   "cap": "The model census: family trees, file systems, org charts and parse trees as one drawn table of four rooted worlds",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 12.7,
+     "a": "the CS shelf lives here: file systems and parse trees are first-class "
+    }
+   ]
+  },
+  {
+   "where": "ch-07/dm-rooted-and-binary-trees/figure-6",
+   "cap": "The counting laws: the internal and leaf census drawn, the two edge counts equated, the audit run",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 10.4,
+     "a": "the two-edge-count proof: E = n − 1 (every vertex but the root is one "
+    }
+   ]
+  },
+  {
+   "where": "ch-07/dm-rooted-and-binary-trees/figure-8",
+   "cap": "Cayley by exhaustion: the three labelled trees on three vertices drawn, the sixteen-on-four census named, the formula st",
+   "real": 1,
+   "items": [
+    {
+     "type": "TINY",
+     "mag": 2.5,
+     "fs": 7,
+     "a": "the honest meeting: this lesson counts b"
+    }
+   ]
+  },
+  {
+   "where": "ch-07/dm-rooted-and-binary-trees/figure-9",
+   "cap": "The binary search tree on the keys 5, 3, 8, 1, 4, 7, 9 with the search walk for 4 highlighted in orange",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 6.6,
+     "a": "the doorstep idea: keep every left subtree smaller and every right sub"
+    }
+   ]
+  },
+  {
+   "where": "ch-07/dm-rooted-and-binary-trees/ex-L3-solfig-0",
+   "cap": "The full-binary law audited on a new register: internal P, Q, T and leaves S, U, Y, Z, the two edge counts agreeing at s",
+   "real": 1,
+   "items": [
+    {
+     "type": "TINY",
+     "mag": 2.5,
+     "fs": 7,
+     "a": "the law never needed completeness: any f"
+    }
+   ]
+  },
+  {
+   "where": "ch-07/dm-rooted-and-binary-trees/ex-L3-solfig-0",
+   "cap": "All four characterizations checked on the six-vertex path: connected, acyclic, five edges on six vertices, and the uniqu",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 7.1,
+     "a": "the equivalence at work: each pair certified P6 a tree without mention"
+    }
+   ]
+  },
+  {
+   "where": "ch-07/dm-rooted-and-binary-trees/ex-L5-solfig-0",
+   "cap": "The binary-search walk for nine on the seven-key register: five then eight then nine, found at the third comparison",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 9.2,
+     "a": "the worst case is honest: the complete tree on 7 keys has height 2, so"
+    }
+   ]
+  },
+  {
+   "where": "ch-07/dm-traversals-and-applications/figure-4",
+   "cap": "The eight-coin decision tree: three weighings, eight verdict leaves, height exactly three",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 14.2,
+     "a": "h = 3"
+    }
+   ]
+  },
+  {
+   "where": "ch-07/dm-traversals-and-applications/ex-L6-solfig-0",
+   "cap": "The height-bound ladder: binary trees of heights zero, one and two holding at most one, two and four leaves",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 3.9,
+     "a": "and 8 at height 3, 16 at height 4 …"
+    }
+   ]
+  },
+  {
+   "where": "ch-07/dm-spanning-trees-prim-and-kruskal/figure-4",
+   "cap": "Prim's run from vertex a: the settling order a(0), c(2), b(1), d(6), e(3), f(4), the MST bold, total sixteen",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 6.1,
+     "a": "5"
+    }
+   ]
+  },
+  {
+   "where": "ch-07/dm-spanning-trees-prim-and-kruskal/figure-6",
+   "cap": "The cut property witnessed: the cut {a} against the rest crosses at a-b 5 and a-c 2, and the lightest crossing edge a-c ",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 7.7,
+     "a": "a-c 2"
+    }
+   ]
+  },
+  {
+   "where": "ch-07/dm-spanning-trees-prim-and-kruskal/ex-L3-solfig-0",
+   "cap": "Kruskal on a new five-vertex register P, Q, R, S, T: takes P-R 1, Q-R 2, R-T 3 and Q-S 5, total eleven, three refusals p",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 11.6,
+     "a": "S-T 6"
+    }
+   ]
+  },
+  {
+   "where": "ch-07/dm-spanning-trees-prim-and-kruskal/ex-L5-solfig-0",
+   "cap": "The uniqueness audit: three swaps out of the MST re-total at nineteen, twenty and nineteen — every swap rises, so sixtee",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 12.9,
+     "a": "the audit by hand: three representative swaps re-total at 19, 20 and 1"
+    }
+   ]
+  }
+ ]
+}

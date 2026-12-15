@@ -184,7 +184,8 @@ const dm101F1 = (title: string, desc: string): string => {
   parts.push(dm101Halo(tx(10.6) + 8, ty(25.1) - 12, '25.1 °C', 10.5, dm101c.orange, 'start', '700'))
   parts.push(dm101Dot(tx(10.3), ty(24.9), dm101c.white, 8))
   parts.push(dm101Circ(tx(10.3), ty(24.9), 8, dm101c.amber, 2))
-  parts.push(dm101Txt(tx(10.3) + 2, ty(24.9) + 22, '24.9 °C — between, and the supply never runs out', 10, dm101c.tealInk, 'middle'))
+  parts.push(dm101Txt(tx(10.3) + 2, ty(24.9) + 22, '24.9 °C — between, and the supply', 10, dm101c.tealInk, 'middle'))
+  parts.push(dm101Txt(tx(10.3) + 2, ty(24.9) + 36, 'never runs out', 10, dm101c.tealInk, 'middle'))
   parts.push(dm101Txt(208, 298, 'between ANY two readings a third exists', 10.5, dm101c.tealInk, 'middle', '700'))
   // right panel: the discrete census
   parts.push(dm101Rect(380, 34, 344, 320, dm101c.panel2, 0.55, dm101c.sep, 1.4))
@@ -392,7 +393,7 @@ const dm101F5 = (title: string, desc: string): string => {
   parts.push(`<path d="${dPath}" fill="none" stroke="${dm101c.amber}" stroke-width="1.8" stroke-dasharray="6 4"/>`)
   parts.push(dm101Txt((bx(8) + 38 + bx(9)) / 2, 252, '×2', 11, dm101c.red, 'middle', '700'))
   parts.push(dm101Txt((bx(9) + 38 + bx(10)) / 2, 150, '×2', 11, dm101c.red, 'middle', '700'))
-  parts.push(dm101Halo(bx(8) + 19, base - 86, 'the byte — 2⁸', 10.5, dm101c.amber, 'middle', '700'))
+  parts.push(dm101Halo(bx(8) + 19, base - 98, 'the byte — 2⁸', 10.5, dm101c.amber, 'middle', '700'))
   parts.push(dm101Halo(bx(10) + 38, 53, '10 bits = 1024 patterns', 11, dm101c.orange, 'end', '700'))
   // footnotes
   parts.push(dm101Txt(380, 430, 'true to scale: each bar is drawn at its exact share of the tallest bar’s height — the first four bars nearly vanish, which is the honest shape of doubling', 10.5, dm101c.ink, 'middle'))
@@ -1746,11 +1747,11 @@ const dm102F8 = (title: string, desc: string): string => {
 const dm102F3 = (title: string, desc: string): string => {
   const parts: string[] = []
   parts.push(dm102Txt(380, 16, 'THE IMPLICATION AS A PROMISE — ONE LEAK IN FOUR LANES', 12.5, dm102c.ink, 'middle', '700'))
-  const notes = [
-    'both honest: premise kept, promise kept',
-    'premise KEPT, promise BROKEN — the leak',
-    'premise failed — vacuously T',
-    'premise failed — vacuously T',
+  const noteLines = [
+    ['both honest: premise', 'kept, promise kept'],
+    ['premise KEPT, promise', 'BROKEN — the leak'],
+    ['premise failed — vacuously T'],
+    ['premise failed — vacuously T'],
   ]
   dm102Rows.forEach((row, i) => {
     const p = row[0], q = row[1]
@@ -1768,7 +1769,7 @@ const dm102F3 = (title: string, desc: string): string => {
     } else {
       parts.push(dm102Chip(400, y - 18, 166, 36, p ? 'T — promise kept' : 'T — vacuous', dm102c.panel, dm102c.green, dm102c.ink, 12))
     }
-    parts.push(dm102Txt(578, y + 4, notes[i], 10.5, leak ? dm102c.red : dm102c.tealInk, 'start', '600'))
+    noteLines[i].forEach((ln, j) => parts.push(dm102Txt(578, y + 4 + j * 14, ln, 10.5, leak ? dm102c.red : dm102c.tealInk, 'start', '600')))
   })
   parts.push(dm102Txt(380, 290, 'the census of the conditional, top to bottom: T, F, T, T — false ONLY at (T, F), the red lane', 10.5, dm102c.ink, 'middle'))
   parts.push(dm102Txt(380, 306, 'the two bottom lanes are the vacuous rows: a false premise promises nothing, so F → anything = T — Figure F4 prices the extreme case', 10.5, dm102c.ink, 'middle'))
@@ -1885,7 +1886,7 @@ const dm102F6 = (title: string, desc: string): string => {
     parts.push(dm102Txt(xi(x), 148, x > 2 ? 'T' : 'F', 10, x > 2 ? dm102c.green : dm102c.red, 'middle', '700'))
   })
   parts.push(dm102Circ(xi(1), 123, 15, dm102c.red, 2.6))
-  parts.push(dm102Txt(xi(1) + 22, 122, 'x = 1 fails — the witness', 8.0, dm102c.red, 'start', '700'))
+  parts.push(dm102Txt(xi(1) + 22, 111, 'x = 1 fails — the witness', 8.0, dm102c.red, 'start', '700'))
   parts.push(dm102Chip(650, 112, 82, 26, vB ? 'TRUE' : 'FALSE', vB ? dm102c.panel : dm102c.panel3, vB ? dm102c.green : dm102c.red, vB ? dm102c.ink : dm102c.red, 12))
   // the domain line and its six computed dots
   parts.push(dm102Line(70, 204, 656, 204, dm102c.green, 2.8))
@@ -2034,7 +2035,7 @@ const dm102S3 = (): string => {
   parts.push(dm102Txt(88, 164, '∀x (x > 2):', 11.5, dm102c.tealInk, 'start', '700'))
   parts.push(dm102Rect(196, 152, 424, 14, dm102c.teal, 0.85, dm102c.teal, 1.6))
   parts.push(dm102Circ(xi(1), 159, 15, dm102c.red, 2.6))
-  parts.push(dm102Txt(xi(1) + 22, 158, 'x = 1 fails — the witness', 8.0, dm102c.red, 'start', '700'))
+  parts.push(dm102Txt(xi(1) + 22, 147, 'x = 1 fails — the witness', 8.0, dm102c.red, 'start', '700'))
   parts.push(dm102Chip(650, 148, 82, 26, vAll ? 'TRUE' : 'FALSE', vAll ? dm102c.panel : dm102c.panel3, vAll ? dm102c.green : dm102c.red, vAll ? dm102c.ink : dm102c.red, 12))
   // row 2: its negation
   parts.push(dm102Txt(88, 216, '¬∀x (x > 2):', 11.5, dm102c.tealInk, 'start', '700'))
@@ -3329,7 +3330,8 @@ const dm103S1 = (): string => {
   parts.push(dm103Rect(60, 180, 13 * U, 32, dm103c.sep, 0.9, dm103c.green, 1.6))
   parts.push(dm103Rect(60 + 13 * U, 180, 9 * U, 32, dm103c.amber, 0.75, dm103c.green, 1.6))
   parts.push(dm103Rect(60 + 22 * U, 180, 9 * U, 32, dm103c.sep, 0.9, dm103c.teal, 1.6))
-  parts.push(dm103Txt(52, 199.9, '|M ∪ C| = 31', 11.5, dm103c.ink, 'end', '700'))
+  parts.push(dm103Txt(52, 199.9, '|M ∪ C|', 11.5, dm103c.ink, 'end', '700'))
+  parts.push(dm103Txt(52, 213.9, '= 31', 11.5, dm103c.ink, 'end', '700'))
   parts.push(dm103Txt(60 + 6.5 * U, 200, '13', 12, dm103c.ink, 'middle', '700'))
   parts.push(dm103Txt(60 + 17.5 * U, 200, '9', 12, dm103c.ink, 'middle', '700'))
   parts.push(dm103Txt(60 + 26.5 * U, 200, '9', 12, dm103c.ink, 'middle', '700'))
@@ -3457,7 +3459,7 @@ const dm103F5 = (title: string, desc: string): string => {
   parts.push(dm103Txt(160, 84, 'the tenth rung, four above the ninth', 10, dm103c.tealInk, 'middle', '600'))
   parts.push(dm103Rect(330, 30, 400, 40, dm103c.panel2, 0.9, dm103c.amber, 1.6))
   parts.push(dm103Txt(530, 55, 'S₁₀ = 10·(3 + 39)/2 = 210', 13, dm103c.ink, 'middle', '700'))
-  parts.push(dm103Txt(530, 84, 'five pairs, every pair 42 — the Gauss pairing banked by 1.1 at 5050', 8.0, dm103c.tealInk, 'middle', '600'))
+  parts.push(dm103Txt(460, 84, 'five pairs, every pair 42 — the Gauss pairing banked by 1.1 at 5050', 8.0, dm103c.tealInk, 'middle', '600'))
   // the pairing arcs below: pair k with 9 − k, all summing 42
   for (let p = 0; p < 5; p++) {
     const y = 348 + p * 13
@@ -3488,7 +3490,7 @@ const dm103F6 = (title: string, desc: string): string => {
   parts.push(dm103Txt(230, 55, '1 + 2 + 4 + ⋯ + 2¹⁰ = 2047 = 2¹¹ − 1', 13, dm103c.ink, 'middle', '700'))
   parts.push(dm103Rect(470, 96, 274, 44, dm103c.panel, 0.85, dm103c.orange, 1.6))
   parts.push(dm103Txt(607, 114, 'the last bar alone: 1024', 11.5, dm103c.orange, 'middle', '700'))
-  parts.push(dm103Txt(607, 132, '— bigger than the 1023 every bar before it adds to', 8.0, dm103c.ink, 'middle', '600'))
+  parts.push(dm103Txt(573, 132, '— bigger than the 1023 every bar before it adds to', 8.0, dm103c.ink, 'middle', '600'))
   parts.push(dm103Txt(380, 372, 'the closed form: (2¹¹ − 1)/(2 − 1) = 2047 — the same law at r = 3 runs the small register 1 + 3 + 9 = 13 = (3³ − 1)/2', 10.5, dm103c.ink, 'middle'))
   parts.push(dm103Txt(380, 390, 'honest scale: the first bars are near-invisible because doubling buries its own past — the dm101 ladder drawn to its last rung', 10.5, dm103c.tealInk, 'middle'))
   return dm103Svg(760, 404, title, desc, parts)
@@ -3531,7 +3533,7 @@ const dm103F7 = (title: string, desc: string): string => {
   parts.push(dm103Txt(650, 190, '= 4/5', 17, dm103c.amber, 'middle', '700'))
   parts.push(dm103Txt(650, 222, '= 0.8000000', 15, dm103c.orange, 'middle', '700'))
   parts.push(dm103Txt(650, 248, 'engine-pinned to 7 dp', 9.5, dm103c.tealInk, 'middle', '600'))
-  parts.push(dm103Txt(200, 365.4, 'checked at the engine’s own checkpoint k = 4: 1/20 = 1/4 − 1/5 — the split is not a trick, it is arithmetic', 10.5, dm103c.ink, 'middle'))
+  parts.push(dm103Txt(262, 365.4, 'checked at the engine’s own checkpoint k = 4: 1/20 = 1/4 − 1/5 — the split is not a trick, it is arithmetic', 10.5, dm103c.ink, 'middle'))
   parts.push(dm103Txt(380, 386, 'the collapse: (1 − 1/2) + (1/2 − 1/3) + (1/3 − 1/4) + (1/4 − 1/5) = 1 − 1/5 = 4/5 — three interior pairs cancel, the two ends remain', 10.5, dm103c.tealInk, 'middle'))
   return dm103Svg(760, 404, title, desc, parts)
 }
@@ -4601,10 +4603,10 @@ const dm104F1 = (title: string, desc: string): string => {
     // the row-to-row comparison marks in the middle corridor
     if (dm104Orig[i] === dm104Conv[i]) {
       parts.push(dm104Line(336, rowY[i], 436, rowY[i], dm104c.green, 2, '5 4'))
-      parts.push(dm104Halo(386, rowY[i] + 4, '≡', 15, dm104c.green, 'middle', '700'))
+      parts.push(dm104Halo(426, rowY[i] + 4, '≡', 15, dm104c.green, 'middle', '700'))
     } else {
       parts.push(dm104Line(336, rowY[i], 436, rowY[i], dm104c.red, 2.4, '5 4'))
-      parts.push(dm104Halo(386, rowY[i] + 5, '≠', 15, dm104c.red, 'middle', '700'))
+      parts.push(dm104Halo(426, rowY[i] + 5, '≠', 15, dm104c.red, 'middle', '700'))
     }
   })
   // the disagreement rows ringed in red at the spine
@@ -4827,13 +4829,16 @@ const dm104F5 = (title: string, desc: string): string => {
 const dm104F6 = (title: string, desc: string): string => {
   const parts: string[] = []
   parts.push(dm104Txt(380, 16, 'THE COUNTEREXAMPLE DART — ONE WITNESS, ONE WALL', 13, dm104c.ink, 'middle', '700'))
-  // the wall of bricks
+  // the wall of bricks — bricks fully hidden behind the opaque plaque
+  // chip (84, 168, 232, 40) are not drawn: the plaque replaces them, and
+  // its label then never crosses a brick border
   for (let row = 0; row < 10; row++) {
     const by = 76 + row * 26
     const off = row % 2 === 0 ? 0 : 27
     for (let col = 0; col < 6; col++) {
       const bx = 66 + off + col * 54
-      if (bx + 54 <= 336) parts.push(dm104Rect(bx, by, 52, 24, dm104c.panel, 0.7, dm104c.sep, 1.4))
+      if (bx + 54 <= 336 && !(bx >= 84 && bx + 52 <= 316 && by >= 168 && by + 24 <= 208))
+        parts.push(dm104Rect(bx, by, 52, 24, dm104c.panel, 0.7, dm104c.sep, 1.4))
     }
   }
   parts.push(dm104Rect(64, 74, 272, 262, dm104c.paper, 0, dm104c.green, 2.6))
@@ -4847,7 +4852,9 @@ const dm104F6 = (title: string, desc: string): string => {
   parts.push(dm104Txt(560, 128, 'the dart: 2 — even AND prime', 12, dm104c.orange, 'middle', '700'))
   // the impact
   parts.push(dm104Circ(296, 205, 14, dm104c.red, 2.4, '3 3'))
-  parts.push(dm104Chip(128, 244, 144, 36, 'REFUTED', dm104c.panel3, dm104c.red, dm104c.red, 14))
+  // the verdict stamp, seated below the wall (inside the wall every seat
+  // crosses a brick border)
+  parts.push(dm104Chip(128, 338, 144, 36, 'REFUTED', dm104c.panel3, dm104c.red, dm104c.red, 14))
   // the surviving census
   parts.push(dm104Rect(380, 180, 360, 158, dm104c.sep, 0.5, dm104c.teal, 1.8))
   parts.push(dm104Txt(560, 200, 'THE SURVIVING CENSUS', 11.5, dm104c.tealInk, 'middle', '700'))
@@ -4857,9 +4864,9 @@ const dm104F6 = (title: string, desc: string): string => {
   })
   parts.push(dm104Txt(560, 330, 'a thousand green checks cannot repair one red X', 10.5, dm104c.red, 'middle', '700'))
   // footnotes
-  parts.push(dm104Txt(380, 362, 'the refutation law at work: ¬∀x F(x) = ∃x ¬F(x) — the claim dies the moment ONE prime is found even, and 2 is prime (divisors 1 and 2 only)', 10.5, dm104c.ink, 'middle'))
-  parts.push(dm104Txt(380, 378, 'the wall was built from infinitely many green checks — 3, 5, 7, 11, … all odd — and it took ONE number to knock it down: the witness economy', 10.5, dm104c.tealInk, 'middle'))
-  return dm104Svg(760, 392, title, desc, parts)
+  parts.push(dm104Txt(380, 386, 'the refutation law at work: ¬∀x F(x) = ∃x ¬F(x) — the claim dies the moment ONE prime is found even, and 2 is prime (divisors 1 and 2 only)', 10.5, dm104c.ink, 'middle'))
+  parts.push(dm104Txt(380, 402, 'the wall was built from infinitely many green checks — 3, 5, 7, 11, … all odd — and it took ONE number to knock it down: the witness economy', 10.5, dm104c.tealInk, 'middle'))
+  return dm104Svg(760, 410, title, desc, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -4920,8 +4927,10 @@ const dm104F8 = (title: string, desc: string): string => {
   parts.push(dm104Txt(140, 322, 'classic: n even → n² even', 10.5, dm104c.green, 'middle', '700'))
   parts.push(dm104Txt(380, 322, 'classic: n² even → n even', 10.5, dm104c.tealInk, 'middle', '700'))
   parts.push(dm104Txt(620, 322, 'classic: √2 is not a fraction p/q', 10.5, dm104c.orange, 'middle', '700'))
-  // the honesty note
-  parts.push(dm104Chip(60, 346, 640, 36, 'the costume is chosen for the convenience of the march — every provable statement is provable in each costume; pick the one whose assumption is richest', dm104c.paper, dm104c.ink, dm104c.ink, 11))
+  // the honesty note (two wrapped lines inside the chip)
+  parts.push(dm104Chip(60, 346, 640, 36, '', dm104c.paper, dm104c.ink, dm104c.ink, 11))
+  parts.push(dm104Txt(380, 361, 'the costume is chosen for the convenience of the march — every provable statement', 11, dm104c.ink, 'middle'))
+  parts.push(dm104Txt(380, 375, 'is provable in each costume; pick the one whose assumption is richest', 11, dm104c.ink, 'middle'))
   // footnotes
   parts.push(dm104Txt(380, 402, 'when the goal is an equivalence, prove two implications and read each separately; when it is a disjunction, try the cases first', 10.5, dm104c.ink, 'middle'))
   parts.push(dm104Txt(380, 418, 'the fourth costume — induction for infinite families — is the Domino Principle lesson’s ground; this book’s chapter 3 industrializes it', 10.5, dm104c.tealInk, 'middle'))
@@ -7768,10 +7777,10 @@ const dm106F8 = (title: string, desc: string): string => {
   parts.push(dm106Halo(638, 216, 'the bit strings cashed', 10, dm106c.orange, 'middle', '700'))
   // the doors ahead
   parts.push(dm106Txt(380, 252, 'THE BOOK AHEAD — seven doors, one spine', 10.5, dm106c.tealInk, 'middle', '700'))
-  const doors: Array<{ x: number; t1: string; t2: string; ring: string; hot: boolean }> = [
+  const doors: Array<{ x: number; t1: string; t2: string | string[]; ring: string; hot: boolean }> = [
     { x: 92, t1: 'ch.2 — algorithms', t2: 'growth, complexity', ring: dm106c.teal, hot: false },
     { x: 188, t1: 'ch.3 — induction', t2: 'the 2ⁿ proof’s home', ring: dm106c.teal, hot: false },
-    { x: 284, t1: 'ch.4 — counting', t2: 'handshakes industrial', ring: dm106c.teal, hot: false },
+    { x: 284, t1: 'ch.4 — counting', t2: ['handshakes', 'industrial'], ring: dm106c.teal, hot: false },
     { x: 380, t1: 'ch.5 — relations', t2: 'ground: THIS lesson', ring: dm106c.amber, hot: true },
     { x: 476, t1: 'ch.6–7 — graphs', t2: 'vertices, edges, trees', ring: dm106c.teal, hot: false },
     { x: 572, t1: 'ch.8 — Boolean', t2: 'the strings’ algebra', ring: dm106c.orange, hot: true },
@@ -7780,7 +7789,9 @@ const dm106F8 = (title: string, desc: string): string => {
   for (const d of doors) {
     parts.push(dm106Rect(d.x - 46, 266, 92, 56, d.hot ? dm106c.panel2 : dm106c.panel, 0.55, d.ring, d.hot ? 2.2 : 1.4))
     parts.push(dm106Txt(d.x, 288, d.t1, 10.5, dm106c.ink, 'middle', '700'))
-    parts.push(dm106Txt(d.x, 306, d.t2, 9.5, dm106c.mid, 'middle', '600'))
+    const t2Lines = Array.isArray(d.t2) ? d.t2 : [d.t2]
+    const t2y = (j: number): number => (Array.isArray(d.t2) ? 304 + j * 14 : 306)
+    t2Lines.forEach((t2, j) => parts.push(dm106Txt(d.x, t2y(j), t2, 9.5, dm106c.mid, 'middle', '600')))
   }
   // footnotes
   parts.push(dm106Txt(380, 352, 'the chapter in one page: 1.1 the viewpoint, 1.2 the logic, 1.3 the sets and functions, 1.4 the proof costumes, 1.5 the machines, 1.6 the products and power sets — six stations, one spine', 8.53, dm106c.ink, 'middle'))

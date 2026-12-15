@@ -1,0 +1,103 @@
+{
+ "chapter": "ch-02",
+ "figures_with_real_findings": 6,
+ "total_real_findings": 10,
+ "figures": [
+  {
+   "where": "ch-02/dm-the-growth-of-functions-big-o-and-its-kin/figure-7",
+   "cap": "The sum-rule machine: two O(x²) inputs merging at a sigma node, the constants adding to C = 24 = 12 + 12, the class unch",
+   "real": 5,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 8.7,
+     "a": "x² + x + 1"
+    },
+    {
+     "type": "RECT",
+     "mag": 249.3,
+     "a": "the machine’s law: 4x² + 8x + 3 ≤ 24x² for all x ≥ 1 — the constants A"
+    },
+    {
+     "type": "RECT",
+     "mag": 261.5,
+     "a": "run it at x = 10: the exact pair sum (f + g)(10) = 372 + 110 = 482 wit"
+    },
+    {
+     "type": "RECT",
+     "mag": 285.8,
+     "a": "and the engine’s witness polynomial 4x² + 8x + 3 runs 483 there — both"
+    },
+    {
+     "type": "T2T",
+     "mag": 7.7,
+     "a": "O(x²) with C = 12, k = 1",
+     "b": "run it at x = 10: the exact pair sum (f + g)(10) ="
+    }
+   ]
+  },
+  {
+   "where": "ch-02/dm-the-growth-of-functions-big-o-and-its-kin/figure-1",
+   "cap": "The definition machine: the C and k gate, with the spine polynomial checked at x = 0, x = 1 and x = 10",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 3.6,
+     "a": "k"
+    }
+   ]
+  },
+  {
+   "where": "ch-02/dm-the-growth-of-functions-big-o-and-its-kin/figure-8",
+   "cap": "The leading-term law: the ratio 7 + 2/n falling toward 7, the gap halving at every doubling of n",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 20,
+     "a": "gap 2"
+    }
+   ]
+  },
+  {
+   "where": "ch-02/dm-the-complexity-census/figure-1",
+   "cap": "The census tower: eight rungs, each labelled with its complexity class, its canonical chapter algorithm and its doubling",
+   "real": 1,
+   "items": [
+    {
+     "type": "T2T",
+     "mag": 7.7,
+     "a": "cheapest",
+     "b": "each rung eventually dominates every rung below it"
+    }
+   ]
+  },
+  {
+   "where": "ch-02/dm-the-complexity-census/figure-3",
+   "cap": "The probe census chart: the flattening curve of binary-search probes 5, 7, 10 and 20 at the pinned register sizes 16, 10",
+   "real": 1,
+   "items": [
+    {
+     "type": "T2T",
+     "mag": 6.8,
+     "a": "5",
+     "b": "the census curve: ⌊log₂ n⌋ + 1"
+    }
+   ]
+  },
+  {
+   "where": "ch-02/dm-the-complexity-census/figure-5",
+   "cap": "The comparison census: the quadratic curve n times n minus one over two drawn point by point against the near-flat linea",
+   "real": 1,
+   "items": [
+    {
+     "type": "T2T",
+     "mag": 11.8,
+     "a": "n = 5: 10",
+     "b": "n = 10: 45"
+    }
+   ]
+  }
+ ]
+}

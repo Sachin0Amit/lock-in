@@ -1,0 +1,192 @@
+{
+ "chapter": "ch-03",
+ "figures_with_real_findings": 9,
+ "total_real_findings": 23,
+ "figures": [
+  {
+   "where": "ch-03/dm-recursive-algorithms-and-their-correctness/figure-2",
+   "cap": "The stack price: the iterative factorial computes one hundred twenty in four multiplications with no stack, while the re",
+   "real": 5,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 17.9,
+     "a": "k = 2"
+    },
+    {
+     "type": "RECT",
+     "mag": 17.9,
+     "a": "k = 3"
+    },
+    {
+     "type": "RECT",
+     "mag": 17.9,
+     "a": "k = 4"
+    },
+    {
+     "type": "RECT",
+     "mag": 17.9,
+     "a": "k = 5"
+    },
+    {
+     "type": "RECT",
+     "mag": 11.1,
+     "a": "push"
+    }
+   ]
+  },
+  {
+   "where": "ch-03/dm-recursive-algorithms-and-their-correctness/figure-6",
+   "cap": "The divide-and-conquer machine at eight items: a split tree from one register of eight down to four of four, eight of tw",
+   "real": 4,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 22,
+     "a": "merge: the bill"
+    },
+    {
+     "type": "RECT",
+     "mag": 76,
+     "a": "T(1) = 0: a single item is sorted"
+    },
+    {
+     "type": "RECT",
+     "mag": 55,
+     "a": "T(1) = 0: a single item is sorted"
+    },
+    {
+     "type": "RECT",
+     "mag": 107,
+     "a": "T(1) = 0: a single item is sorted"
+    }
+   ]
+  },
+  {
+   "where": "ch-03/dm-recursive-algorithms-and-their-correctness/figure-8",
+   "cap": "The chapter synthesis map: three stations — lesson 3.1 the objects, lesson 3.2 the certificates, lesson 3.3 the machines",
+   "real": 4,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 35.8,
+     "a": "defines"
+    },
+    {
+     "type": "RECT",
+     "mag": 34.5,
+     "a": "defines"
+    },
+    {
+     "type": "RECT",
+     "mag": 37.4,
+     "a": "certifies"
+    },
+    {
+     "type": "RECT",
+     "mag": 36.2,
+     "a": "certifies"
+    }
+   ]
+  },
+  {
+   "where": "ch-03/dm-recursive-definitions/figure-5",
+   "cap": "The Towers of Hanoi 3-disk trace as a state ladder: the start plus seven moves, disks drawn to scale on three pegs, with",
+   "real": 3,
+   "items": [
+    {
+     "type": "TINY",
+     "mag": 2.5,
+     "fs": 7,
+     "a": "read the trace as the recursion: moves 1"
+    },
+    {
+     "type": "TINY",
+     "mag": 2.5,
+     "fs": 7,
+     "a": "and the shape generalizes: four disks = "
+    },
+    {
+     "type": "TINY",
+     "mag": 2.5,
+     "fs": 7,
+     "a": "has begun, and the law 2ⁿ − 1 with 10 di"
+    }
+   ]
+  },
+  {
+   "where": "ch-03/dm-recursive-definitions/figure-4",
+   "cap": "The ratio convergence: the successive Fibonacci ratios as dots zigzagging above and below the dashed golden-ratio line a",
+   "real": 2,
+   "items": [
+    {
+     "type": "TINY",
+     "mag": 2.5,
+     "fs": 7,
+     "a": "the convergence is CHECKED here — seven "
+    },
+    {
+     "type": "TINY",
+     "mag": 2.5,
+     "fs": 7,
+     "a": "the alternation itself is provable — eac"
+    }
+   ]
+  },
+  {
+   "where": "ch-03/dm-strong-induction-well-ordering-and-the-proof-census/figure-3",
+   "cap": "The not-payable number line: 1, 2, 3, 6, 7 and 11 in red, the payable values in green with their payments shown, and the",
+   "real": 2,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 63.1,
+     "a": "the Frobenius wall: 11 = 4·5 − 4 − 5"
+    },
+    {
+     "type": "RECT",
+     "mag": 49.8,
+     "a": "the largest unpayable value"
+    }
+   ]
+  },
+  {
+   "where": "ch-03/dm-recursive-definitions/figure-7",
+   "cap": "The set recursion ladder: the base 1 ∈ S stepping by +2 through the odds 3, 5, 7, 9 and 11, each carrying its membership",
+   "real": 1,
+   "items": [
+    {
+     "type": "T2T",
+     "mag": 4.3,
+     "a": "4 → 2 → 0 never meets the base 1 — and the oddness",
+     "b": "membership is certifiable by a FINITE certificate "
+    }
+   ]
+  },
+  {
+   "where": "ch-03/dm-strong-induction-well-ordering-and-the-proof-census/figure-1",
+   "cap": "The two domino machines: weak induction tips each domino with its predecessor alone; strong induction tips it with every",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 110.3,
+     "a": "the step: P(k) alone tips P(k+1)"
+    }
+   ]
+  },
+  {
+   "where": "ch-03/dm-recursive-algorithms-and-their-correctness/figure-4",
+   "cap": "The recursive linear search traced on the register seventeen, twenty-three, eight, forty-one, fifteen, twenty-nine, hunt",
+   "real": 1,
+   "items": [
+    {
+     "type": "T2T",
+     "mag": 11.7,
+     "a": "29 = 29? YES — found at seat 6",
+     "b": "6 head tests — the worst"
+    }
+   ]
+  }
+ ]
+}

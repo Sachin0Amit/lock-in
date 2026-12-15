@@ -1,0 +1,309 @@
+{
+ "chapter": "ch-05",
+ "figures_with_real_findings": 13,
+ "total_real_findings": 41,
+ "figures": [
+  {
+   "where": "ch-05/dm-partial-orderings-and-hasse-diagrams/figure-1",
+   "cap": "The diamond of divisibility on one, two, three, six: the nine-pair digraph decluttered into the four-cover Hasse diagram",
+   "real": 6,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 102.5,
+     "a": "1 | 6 — TRANSITIVE: DELETE"
+    },
+    {
+     "type": "RECT",
+     "mag": 102,
+     "a": "1 | 6 — TRANSITIVE: DELETE"
+    },
+    {
+     "type": "RECT",
+     "mag": 66.3,
+     "a": "delete the clutter"
+    },
+    {
+     "type": "RECT",
+     "mag": 65.9,
+     "a": "delete the clutter"
+    },
+    {
+     "type": "RECT",
+     "mag": 64,
+     "a": "keep the covers"
+    },
+    {
+     "type": "RECT",
+     "mag": 64,
+     "a": "keep the covers"
+    }
+   ]
+  },
+  {
+   "where": "ch-05/dm-topological-sorting/figure-1",
+   "cap": "The course register: six nodes in four layers joined by six directed edges A to C, B to C, C to D, D to E, B to F, F to ",
+   "real": 6,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 17.1,
+     "a": "A→C"
+    },
+    {
+     "type": "RECT",
+     "mag": 14.4,
+     "a": "A→C"
+    },
+    {
+     "type": "RECT",
+     "mag": 9.1,
+     "a": "B→C"
+    },
+    {
+     "type": "RECT",
+     "mag": 22.4,
+     "a": "B→C"
+    },
+    {
+     "type": "RECT",
+     "mag": 15.9,
+     "a": "B→F"
+    },
+    {
+     "type": "RECT",
+     "mag": 13.9,
+     "a": "B→F"
+    }
+   ]
+  },
+  {
+   "where": "ch-05/dm-partial-orderings-and-hasse-diagrams/figure-2",
+   "cap": "Incomparability: 2 and 3 under divisibility with no edge either way, set against the total order where every pair is com",
+   "real": 4,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 110.5,
+     "a": "NO EDGE · NO PATH EITHER WAY"
+    },
+    {
+     "type": "RECT",
+     "mag": 110,
+     "a": "NO EDGE · NO PATH EITHER WAY"
+    },
+    {
+     "type": "RECT",
+     "mag": 50.5,
+     "a": "NO EDGE · NO PATH EITHER WAY"
+    },
+    {
+     "type": "T2T",
+     "mag": 7,
+     "a": "1",
+     "b": "NO EDGE · NO PATH EITHER WAY"
+    }
+   ]
+  },
+  {
+   "where": "ch-05/dm-partial-orderings-and-hasse-diagrams/figure-4",
+   "cap": "Incomparability: two and three with no edge either way under divisibility, against two less than or equal three on the n",
+   "real": 4,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 110.5,
+     "a": "NO EDGE · NO PATH EITHER WAY"
+    },
+    {
+     "type": "RECT",
+     "mag": 110,
+     "a": "NO EDGE · NO PATH EITHER WAY"
+    },
+    {
+     "type": "RECT",
+     "mag": 50.5,
+     "a": "NO EDGE · NO PATH EITHER WAY"
+    },
+    {
+     "type": "T2T",
+     "mag": 7,
+     "a": "1",
+     "b": "NO EDGE · NO PATH EITHER WAY"
+    }
+   ]
+  },
+  {
+   "where": "ch-05/dm-partial-orderings-and-hasse-diagrams/figure-6",
+   "cap": "The lattice census: the diamond holds with every pair owning join and meet, the pentagon fails with one pair owning no l",
+   "real": 4,
+   "items": [
+    {
+     "type": "CLIP",
+     "mag": 64.9,
+     "side": "right",
+     "a": "the pair {b, c}: upper bounds b? no, c? no — only the top 1 covers bot"
+    },
+    {
+     "type": "RECT",
+     "mag": 454.9,
+     "a": "the pair {b, c}: upper bounds b? no, c? no — only the top 1 covers bot"
+    },
+    {
+     "type": "RECT",
+     "mag": 94.9,
+     "a": "the pair {b, c}: upper bounds b? no, c? no — only the top 1 covers bot"
+    },
+    {
+     "type": "T2T",
+     "mag": 8.7,
+     "a": "every pair owns both bounds: lub(2,3) = 6, glb(2,3",
+     "b": "the pair {b, c}: upper bounds b? no, c? no — only "
+    }
+   ]
+  },
+  {
+   "where": "ch-05/dm-properties-and-closures/figure-7",
+   "cap": "The zero-one matrices of R and of its symmetric closure, with the two added cells highlighted",
+   "real": 3,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 7.6,
+     "a": "0"
+    },
+    {
+     "type": "RECT",
+     "mag": 7.9,
+     "a": "1"
+    },
+    {
+     "type": "RECT",
+     "mag": 7.9,
+     "a": "1"
+    }
+   ]
+  },
+  {
+   "where": "ch-05/dm-equivalence-relations-and-partitions/ex-L2-solfig-0",
+   "cap": "A class computed from a new modulus: congruence mod 4 on the ground zero to eleven, four classes of three members each",
+   "real": 3,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 7.1,
+     "a": "remainder 0 — the multiples of 4"
+    },
+    {
+     "type": "RECT",
+     "mag": 148,
+     "a": "remainder 0 — the multiples of 4"
+    },
+    {
+     "type": "RECT",
+     "mag": 9.1,
+     "a": "remainder 3 — and [7] = {3, 7, 11}"
+    }
+   ]
+  },
+  {
+   "where": "ch-05/dm-partial-orderings-and-hasse-diagrams/figure-3",
+   "cap": "The powerset cube: the eight subsets of a, b, c ordered by inclusion, drawn as a cube standing on the empty set, twelve ",
+   "real": 3,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 276,
+     "a": "a b-edge — adds b (4) · a c-edge — adds c (4): 12 covers in all"
+    },
+    {
+     "type": "RECT",
+     "mag": 3.5,
+     "a": "from ∅ to the top every maximal chain climbs three levels, one per let"
+    },
+    {
+     "type": "T2T",
+     "mag": 8.8,
+     "a": "a b-edge — adds b (4) · a c-edge — adds c (4): 12 ",
+     "b": "from ∅ to the top every maximal chain climbs three"
+    }
+   ]
+  },
+  {
+   "where": "ch-05/dm-topological-sorting/figure-8",
+   "cap": "The chapter in one map: four stations — the grammar, the partitions, the lattices, the sequences — joined by splits, ran",
+   "real": 3,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 20.9,
+     "a": "splits"
+    },
+    {
+     "type": "RECT",
+     "mag": 21.1,
+     "a": "ranks"
+    },
+    {
+     "type": "RECT",
+     "mag": 22.7,
+     "a": "ranks"
+    }
+   ]
+  },
+  {
+   "where": "ch-05/dm-equivalence-relations-and-partitions/figure-5",
+   "cap": "The bridge: equivalence relations and partitions are one subject, two arrows — take the classes forward, same block back",
+   "real": 2,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 108.3,
+     "a": "TAKE THE CLASSES [a]"
+    },
+    {
+     "type": "RECT",
+     "mag": 108.3,
+     "a": "TAKE THE CLASSES [a]"
+    }
+   ]
+  },
+  {
+   "where": "ch-05/dm-partial-orderings-and-hasse-diagrams/figure-7",
+   "cap": "The chain ladder: the four-element chain empty set to singleton a to pair a b to the full set, climbing through the cube",
+   "real": 1,
+   "items": [
+    {
+     "type": "TINY",
+     "mag": 2.5,
+     "fs": 7,
+     "a": "every maximal chain in the cube has leng"
+    }
+   ]
+  },
+  {
+   "where": "ch-05/dm-partial-orderings-and-hasse-diagrams/figure-8",
+   "cap": "The antichain levels: the middle levels of the three-set and four-set powersets, sized three and six, with Sperner’s the",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 4.7,
+     "a": "SPERNER’S THEOREM: the largest antichain in the powerset of an n-set i"
+    }
+   ]
+  },
+  {
+   "where": "ch-05/dm-topological-sorting/ex-L3-solfig-0",
+   "cap": "Solution figure: Kahn’s run on the modified register with the edge A to B added — the queue opens with A alone, the run ",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 3.3,
+     "a": "A→B — new"
+    }
+   ]
+  }
+ ]
+}

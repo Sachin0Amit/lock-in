@@ -1857,7 +1857,8 @@ const dm502F7 = (title: string, desc: string): string => {
   parts.push(dm502Txt(584, 116, 'a tiling of the ground', 9.5, dm502c.mid, 'middle', '600'))
   // the forward arrow — take the classes
   parts.push(dm502Arrow(336, 74, 424, 74, dm502c.green, 2.4))
-  parts.push(dm502Halo(380, 56, 'TAKE THE CLASSES [a]', 9.5, dm502c.green, 'middle', '700'))
+  parts.push(dm502Halo(380, 56, 'TAKE THE CLASSES', 9.5, dm502c.green, 'middle', '700'))
+  parts.push(dm502Halo(380, 69.3, '[a]', 9.5, dm502c.green, 'middle', '700'))
   // the backward arrow — same block
   parts.push(dm502Arrow(424, 118, 336, 118, dm502c.orange, 2.4))
   parts.push(dm502Halo(380, 138, 'SAME BLOCK', 9.5, dm502c.orange, 'middle', '700'))
@@ -1943,8 +1944,8 @@ const dm502S1 = (): string => {
       parts.push(dm502Rect(x + 30 + i * 52 - 13, y + 22, 26, 26, 7, dm502c.white, 1, color, 1.8))
       parts.push(dm502Txt(x + 30 + i * 52, y + 40, `${members[i]}`, 11.5, dm502c.ink, 'middle', '700'))
     }
-    parts.push(dm502Txt(x + 210, y + 36, `[${members[0]}] = {${members.join(', ')}}`, 10.5, dm502c.ink, 'start', '700'))
-    parts.push(dm502Txt(x + 210, y + 58, rem, 9.5, hot ? dm502c.orange : dm502c.tealInk, 'start', '600'))
+    parts.push(dm502Txt(x + 196, y + 36, `[${members[0]}] = {${members.join(', ')}}`, 10.5, dm502c.ink, 'start', '700'))
+    parts.push(dm502Txt(x + 196, y + 58, rem, 9.5, hot ? dm502c.orange : dm502c.tealInk, 'start', '600'))
   }
   box(26, 40, [0, 4, 8], dm502c.green, 'remainder 0 — the multiples of 4', false)
   box(384, 40, [1, 5, 9], dm502c.teal, 'remainder 1', false)
@@ -2881,7 +2882,8 @@ const dm503F1 = (title: string, desc: string): string => {
     `<circle cx="${x}" cy="${y - 12}" r="7" fill="none" stroke="${dm503c.faint}" stroke-width="1.8"/>`
   // transitive edge 1 to 6, drawn and crossed
   parts.push(dm503Arrow(166, 232, 166, 108, dm503c.red, 2, '5,4'))
-  parts.push(dm503Halo(166, 168, '1 | 6 — TRANSITIVE: DELETE', 8.0, dm503c.red, 'middle', '700'))
+  parts.push(dm503Halo(166, 168, '1 | 6 —', 8.0, dm503c.red, 'middle', '700'))
+  parts.push(dm503Halo(166, 179.2, 'TRANSITIVE: DELETE', 8.0, dm503c.red, 'middle', '700'))
   // the four honest arrows: 1-2, 1-3, 2-6, 3-6
   parts.push(dm503Arrow(158, 234, 116, 184, dm503c.teal, 2.2))
   parts.push(dm503Arrow(174, 234, 216, 184, dm503c.teal, 2.2))
@@ -2898,8 +2900,10 @@ const dm503F1 = (title: string, desc: string): string => {
   parts.push(dm503Txt(166, 282, '4 loops — reflexivity stays SILENT', 9.5, dm503c.mid, 'middle', '600'))
   // the declutter arrow between panels
   parts.push(dm503Arrow(310, 166, 362, 166, dm503c.amber, 2.4))
-  parts.push(dm503Halo(336, 148, 'delete the clutter', 9, dm503c.amber, 'middle', '700'))
-  parts.push(dm503Halo(336, 188, 'keep the covers', 9, dm503c.amber, 'middle', '700'))
+  parts.push(dm503Halo(336, 148, 'delete the', 9, dm503c.amber, 'middle', '700'))
+  parts.push(dm503Halo(336, 160.6, 'clutter', 9, dm503c.amber, 'middle', '700'))
+  parts.push(dm503Halo(336, 188, 'keep the', 9, dm503c.amber, 'middle', '700'))
+  parts.push(dm503Halo(336, 200.6, 'covers', 9, dm503c.amber, 'middle', '700'))
   // right panel — the Hasse diagram, 4 covers
   parts.push(dm503Rect(366, 40, 368, 252, 10, dm503c.panel, 0.35, dm503c.sep, 1.6))
   parts.push(dm503Txt(550, 62, 'MOVES 1 + 2 — THE HASSE DIAGRAM, 4 COVERS', 10.5, dm503c.tealInk, 'middle', '700'))
@@ -2976,7 +2980,8 @@ const dm503F2 = (title: string, desc: string): string => {
   parts.push(dm503Line(56, 436, 86, 436, dm503c.teal, 3))
   parts.push(dm503Txt(94, 440, 'an a-edge — climbing it ADDS the letter a (4 of them)', 10, dm503c.ink, 'start'))
   parts.push(dm503Line(56, 458, 86, 458, dm503c.green, 3))
-  parts.push(dm503Txt(94, 462, 'a b-edge — adds b (4) · a c-edge — adds c (4): 12 covers in all', 10, dm503c.ink, 'start'))
+  parts.push(dm503Txt(94, 462, 'a b-edge — adds b (4) · a c-edge — adds c (4):', 10, dm503c.ink, 'start'))
+  parts.push(dm503Txt(94, 476, '12 covers in all', 10, dm503c.ink, 'start'))
   // the census strip
   parts.push(dm503Rect(370, 420, 364, 56, 9, dm503c.panel2, 0.9, dm503c.amber, 1.8))
   parts.push(dm503Txt(552, 442, '12 covers = 3 + 6 + 3 by level — every climb adds exactly one letter', 10, dm503c.ink, 'middle', '700'))
@@ -3136,7 +3141,7 @@ const dm503F5 = (title: string, desc: string): string => {
   parts.push(dm503Line(190, 198, 212, 222, dm503c.red, 2.2))
   parts.push(dm503Line(212, 198, 190, 222, dm503c.red, 2.2))
   parts.push(dm503Halo(201, 192, '2 ∤ 3 and 3 ∤ 2', 10, dm503c.red, 'middle', '700'))
-  parts.push(dm503Halo(201, 238, 'NO EDGE · NO PATH EITHER WAY', 8.0, dm503c.red, 'middle', '700'))
+  parts.push(dm503Halo(201, 255, 'NO EDGE · NO PATH EITHER WAY', 8.0, dm503c.red, 'middle', '700'))
   // right panel — the number line
   parts.push(dm503Rect(384, 38, 350, 230, 10, dm503c.panel, 0.35, dm503c.sep, 1.6))
   parts.push(dm503Txt(559, 60, 'THE NUMBER LINE ≤ ON ℤ — RANKED', 10.5, dm503c.tealInk, 'middle', '700'))
@@ -3331,7 +3336,8 @@ const dm503F8 = (title: string, desc: string): string => {
   parts.push(dm503Line(560, 220, 560, 300, dm503c.teal, 2.4))
   parts.push(dm503Txt(560, 262, 'b ∨ c: the upper bounds are 1 only? no —', 9.5, dm503c.red, 'middle', '700'))
   parts.push(dm503Txt(560, 278, 'b and c have NO join below the top: the pair fails', 9.5, dm503c.red, 'middle'))
-  parts.push(dm503Txt(560, 348.1, 'the pair {b, c}: upper bounds b? no, c? no — only the top 1 covers both, so 1 IS the lub — but {a, b} fails: two incomparable minimal uppers', 8.0, dm503c.ink, 'middle'))
+  parts.push(dm503Txt(560, 348.1, 'the pair {b, c}: upper bounds b? no, c? no — only the top 1 covers both,', 8.0, dm503c.ink, 'middle'))
+  parts.push(dm503Txt(560, 359.3, 'so 1 IS the lub — but {a, b} fails: two incomparable minimal uppers', 8.0, dm503c.ink, 'middle'))
   parts.push(dm503Txt(380, 402, 'THE LATTICE LAW: a poset is a lattice when EVERY pair owns a join ∨ and a meet ∧ — the diamond passes at every pair; the pentagon is the smallest standard failure, the witness that the law has teeth', 8.0, dm503c.tealInk, 'middle', '600'))
   return dm503Svg(760, 418, title, desc, parts)
 }

@@ -1,0 +1,2764 @@
+{
+ "audit": "discrete-mathematics rendered SVG zero-overlap audit (the dm severity classifier, repo-standard thresholds: CLIP>=3, T2T>=4, RECT>=3, TINY pill/badge floors)",
+ "date": "2026-12-16",
+ "scope_this_run": "fixed to zero: CLIP (20), T2T>=4 (53), RECT>=30 (108); recorded debt: RECT 3-30 and TINY classes",
+ "totals": {
+  "baseline_real": 574,
+  "after_real": 377,
+  "clip": 0,
+  "t2t": 0,
+  "rect_ge_30": 0,
+  "debt_rect_lt_30": 253,
+  "debt_tiny": 124
+ },
+ "chapters": {
+  "ch-01": {
+   "baseline": 53,
+   "after": 23,
+   "figures": [
+    {
+     "where": "ch-01/dm-the-logic-toolkit-assembled/figure-8",
+     "cap": "The connective census: all sixteen binary truth functions as a four-by-four panel of output columns indexed 0 to 15, wit",
+     "real": 5,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 8.8,
+       "a": "k = 6"
+      },
+      {
+       "type": "RECT",
+       "mag": 8.8,
+       "a": "k = 8"
+      },
+      {
+       "type": "RECT",
+       "mag": 8.8,
+       "a": "k = 9"
+      },
+      {
+       "type": "RECT",
+       "mag": 8.8,
+       "a": "k = 13"
+      },
+      {
+       "type": "RECT",
+       "mag": 8.8,
+       "a": "k = 14"
+      }
+     ]
+    },
+    {
+     "where": "ch-01/dm-continuous-versus-discrete/figure-3",
+     "cap": "The density picture: between the rationals 1/2 and 2/3 the witness 7/12 = 0.5833333 is marked on a number line, and belo",
+     "real": 4,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 6.9,
+       "a": "0.5"
+      },
+      {
+       "type": "RECT",
+       "mag": 5.9,
+       "a": "0.6"
+      },
+      {
+       "type": "RECT",
+       "mag": 5.9,
+       "a": "3"
+      },
+      {
+       "type": "RECT",
+       "mag": 5.9,
+       "a": "4"
+      }
+     ]
+    },
+    {
+     "where": "ch-01/dm-implication-contrapositive-and-contradiction/figure-1",
+     "cap": "The four-way compass: two equivalence classes of conditionals compared row by row on the four-row census, with the disag",
+     "real": 4,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 4.7,
+       "a": "p → q"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.7,
+       "a": "¬q → ¬p"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.7,
+       "a": "q → p"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.7,
+       "a": "¬p → ¬q"
+      }
+     ]
+    },
+    {
+     "where": "ch-01/dm-continuous-versus-discrete/ex-L3-solfig-0",
+     "cap": "The floor and ceiling quartet resolved on the negative side: the clause test at −2.7 passes m = −3, refuses m = −2, and ",
+     "real": 2,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 9.9,
+       "a": "the stair below: −3 ≤ −2.7 < −2"
+      },
+      {
+       "type": "RECT",
+       "mag": 9.9,
+       "a": "the stair below: 2 ≤ 2.7 < 3"
+      }
+     ]
+    },
+    {
+     "where": "ch-01/dm-continuous-versus-discrete/ex-L3-solfig-0",
+     "cap": "The doubling census verified: the eight three-bit strings spawn two children each into the sixteen four-bit strings, wit",
+     "real": 2,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 5.4,
+       "a": "append 0"
+      },
+      {
+       "type": "RECT",
+       "mag": 5.4,
+       "a": "append 1"
+      }
+     ]
+    },
+    {
+     "where": "ch-01/dm-cartesian-products-and-power-sets/figure-3",
+     "cap": "The order law versus the set law: two distinct grid dots for the pairs (1,2) and (2,1) on the left, one blob for the set",
+     "real": 2,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 18.4,
+       "a": "≠"
+      },
+      {
+       "type": "RECT",
+       "mag": 13.9,
+       "a": "≠"
+      }
+     ]
+    },
+    {
+     "where": "ch-01/dm-continuous-versus-discrete/ex-L2-solfig-0",
+     "cap": "The density midpoint computation drawn: the average of 1/2 and 2/3 computed step by step and marked as 7/12, then iterat",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 7.9,
+       "a": "the first average: 7/12"
+      }
+     ]
+    },
+    {
+     "where": "ch-01/dm-the-logic-toolkit-assembled/figure-5",
+     "cap": "The vacuous-truth empty room: a universal claim over an empty room, with the scan finding no occupants and the verdict T",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 13.8,
+       "a": "EMPTY"
+      }
+     ]
+    },
+    {
+     "where": "ch-01/dm-sets-functions-and-sequences-at-work/ex-L5-solfig-0",
+     "cap": "The geometric sum checked against 2¹¹ − 1: the ladder of running totals 1, 3, 7, …, 2047 each one under a power of two, ",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 22.7,
+       "a": "← +1"
+      }
+     ]
+    },
+    {
+     "where": "ch-01/dm-implication-contrapositive-and-contradiction/ex-L5-solfig-0",
+     "cap": "The descent step drawn both ways: from p equals two m to four m squared equals two q squared to q squared equals two m s",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 7.9,
+       "a": "the engine check at m = 3: 36 = 36 — the halving is exact, both direct"
+      }
+     ]
+    }
+   ]
+  },
+  "ch-02": {
+   "baseline": 10,
+   "after": 2,
+   "figures": [
+    {
+     "where": "ch-02/dm-the-growth-of-functions-big-o-and-its-kin/figure-1",
+     "cap": "The definition machine: the C and k gate, with the spine polynomial checked at x = 0, x = 1 and x = 10",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 3.6,
+       "a": "k"
+      }
+     ]
+    },
+    {
+     "where": "ch-02/dm-the-growth-of-functions-big-o-and-its-kin/figure-8",
+     "cap": "The leading-term law: the ratio 7 + 2/n falling toward 7, the gap halving at every doubling of n",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 20,
+       "a": "gap 2"
+      }
+     ]
+    }
+   ]
+  },
+  "ch-03": {
+   "baseline": 23,
+   "after": 11,
+   "figures": [
+    {
+     "where": "ch-03/dm-recursive-algorithms-and-their-correctness/figure-2",
+     "cap": "The stack price: the iterative factorial computes one hundred twenty in four multiplications with no stack, while the re",
+     "real": 5,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 17.9,
+       "a": "k = 2"
+      },
+      {
+       "type": "RECT",
+       "mag": 17.9,
+       "a": "k = 3"
+      },
+      {
+       "type": "RECT",
+       "mag": 17.9,
+       "a": "k = 4"
+      },
+      {
+       "type": "RECT",
+       "mag": 17.9,
+       "a": "k = 5"
+      },
+      {
+       "type": "RECT",
+       "mag": 11.1,
+       "a": "push"
+      }
+     ]
+    },
+    {
+     "where": "ch-03/dm-recursive-definitions/figure-5",
+     "cap": "The Towers of Hanoi 3-disk trace as a state ladder: the start plus seven moves, disks drawn to scale on three pegs, with",
+     "real": 3,
+     "items": [
+      {
+       "type": "TINY",
+       "mag": 2.5,
+       "fs": 7,
+       "a": "read the trace as the recursion: moves 1"
+      },
+      {
+       "type": "TINY",
+       "mag": 2.5,
+       "fs": 7,
+       "a": "and the shape generalizes: four disks = "
+      },
+      {
+       "type": "TINY",
+       "mag": 2.5,
+       "fs": 7,
+       "a": "has begun, and the law 2ⁿ − 1 with 10 di"
+      }
+     ]
+    },
+    {
+     "where": "ch-03/dm-recursive-definitions/figure-4",
+     "cap": "The ratio convergence: the successive Fibonacci ratios as dots zigzagging above and below the dashed golden-ratio line a",
+     "real": 2,
+     "items": [
+      {
+       "type": "TINY",
+       "mag": 2.5,
+       "fs": 7,
+       "a": "the convergence is CHECKED here — seven "
+      },
+      {
+       "type": "TINY",
+       "mag": 2.5,
+       "fs": 7,
+       "a": "the alternation itself is provable — eac"
+      }
+     ]
+    },
+    {
+     "where": "ch-03/dm-recursive-algorithms-and-their-correctness/figure-6",
+     "cap": "The divide-and-conquer machine at eight items: a split tree from one register of eight down to four of four, eight of tw",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 22,
+       "a": "merge: the bill"
+      }
+     ]
+    }
+   ]
+  },
+  "ch-04": {
+   "baseline": 28,
+   "after": 6,
+   "figures": [
+    {
+     "where": "ch-04/dm-inclusion-exclusion-and-derangements/figure-6",
+     "cap": "The hat-check story: six hats returned along a 6-cycle with nobody right, and the ledger 720 total returns, 265 nobody r",
+     "real": 5,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 6.8,
+       "a": "hat 1"
+      },
+      {
+       "type": "RECT",
+       "mag": 6.8,
+       "a": "hat 2"
+      },
+      {
+       "type": "RECT",
+       "mag": 6.8,
+       "a": "hat 3"
+      },
+      {
+       "type": "RECT",
+       "mag": 6.8,
+       "a": "hat 4"
+      },
+      {
+       "type": "RECT",
+       "mag": 6.8,
+       "a": "hat 5"
+      }
+     ]
+    },
+    {
+     "where": "ch-04/dm-the-pigeonhole-principle-at-depth/figure-5",
+     "cap": "The unit square theorem: five points among four side-half quadrants force two within the quadrant diagonal, the square r",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 6,
+       "a": "(1/2, 1/2)"
+      }
+     ]
+    }
+   ]
+  },
+  "ch-05": {
+   "baseline": 41,
+   "after": 16,
+   "figures": [
+    {
+     "where": "ch-05/dm-topological-sorting/figure-1",
+     "cap": "The course register: six nodes in four layers joined by six directed edges A to C, B to C, C to D, D to E, B to F, F to ",
+     "real": 6,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 17.1,
+       "a": "A→C"
+      },
+      {
+       "type": "RECT",
+       "mag": 14.4,
+       "a": "A→C"
+      },
+      {
+       "type": "RECT",
+       "mag": 9.1,
+       "a": "B→C"
+      },
+      {
+       "type": "RECT",
+       "mag": 22.4,
+       "a": "B→C"
+      },
+      {
+       "type": "RECT",
+       "mag": 15.9,
+       "a": "B→F"
+      },
+      {
+       "type": "RECT",
+       "mag": 13.9,
+       "a": "B→F"
+      }
+     ]
+    },
+    {
+     "where": "ch-05/dm-properties-and-closures/figure-7",
+     "cap": "The zero-one matrices of R and of its symmetric closure, with the two added cells highlighted",
+     "real": 3,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 7.6,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 7.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 7.9,
+       "a": "1"
+      }
+     ]
+    },
+    {
+     "where": "ch-05/dm-topological-sorting/figure-8",
+     "cap": "The chapter in one map: four stations — the grammar, the partitions, the lattices, the sequences — joined by splits, ran",
+     "real": 3,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 20.9,
+       "a": "splits"
+      },
+      {
+       "type": "RECT",
+       "mag": 21.1,
+       "a": "ranks"
+      },
+      {
+       "type": "RECT",
+       "mag": 22.7,
+       "a": "ranks"
+      }
+     ]
+    },
+    {
+     "where": "ch-05/dm-partial-orderings-and-hasse-diagrams/figure-3",
+     "cap": "The powerset cube: the eight subsets of a, b, c ordered by inclusion, drawn as a cube standing on the empty set, twelve ",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 3.5,
+       "a": "from ∅ to the top every maximal chain climbs three levels, one per let"
+      }
+     ]
+    },
+    {
+     "where": "ch-05/dm-partial-orderings-and-hasse-diagrams/figure-7",
+     "cap": "The chain ladder: the four-element chain empty set to singleton a to pair a b to the full set, climbing through the cube",
+     "real": 1,
+     "items": [
+      {
+       "type": "TINY",
+       "mag": 2.5,
+       "fs": 7,
+       "a": "every maximal chain in the cube has leng"
+      }
+     ]
+    },
+    {
+     "where": "ch-05/dm-partial-orderings-and-hasse-diagrams/figure-8",
+     "cap": "The antichain levels: the middle levels of the three-set and four-set powersets, sized three and six, with Sperner’s the",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 4.7,
+       "a": "SPERNER’S THEOREM: the largest antichain in the powerset of an n-set i"
+      }
+     ]
+    },
+    {
+     "where": "ch-05/dm-topological-sorting/ex-L3-solfig-0",
+     "cap": "Solution figure: Kahn’s run on the modified register with the edge A to B added — the queue opens with A alone, the run ",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 3.3,
+       "a": "A→B — new"
+      }
+     ]
+    }
+   ]
+  },
+  "ch-06": {
+   "baseline": 97,
+   "after": 68,
+   "figures": [
+    {
+     "where": "ch-06/dm-graphs-and-their-vocabulary/ex-L3-solfig-0",
+     "cap": "The degree-sum check on the new six-vertex register: a 6-cycle plus one chord, degrees three, two, two, three, two, two,",
+     "real": 6,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 9.7,
+       "a": "deg 3"
+      },
+      {
+       "type": "RECT",
+       "mag": 17.7,
+       "a": "deg 2"
+      },
+      {
+       "type": "RECT",
+       "mag": 17.7,
+       "a": "deg 2"
+      },
+      {
+       "type": "RECT",
+       "mag": 9.7,
+       "a": "deg 3"
+      },
+      {
+       "type": "RECT",
+       "mag": 17.7,
+       "a": "deg 2"
+      },
+      {
+       "type": "RECT",
+       "mag": 17.7,
+       "a": "deg 2"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-connectivity-euler-and-hamilton/ex-L3-solfig-0",
+     "cap": "The pentagon register with one chord: degrees three, two, three, two, two, an Euler path from P to R traced in six steps",
+     "real": 6,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 25.9,
+       "a": "count first, walk second: the two odd vertices P and R are the forced "
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 3"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 2"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 3"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 2"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 2"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-bipartite-graphs-matchings-hall/figure-9",
+     "cap": "The augmenting path: before, the stranded size-2 matching with the alternating path traced; after the flip, the pinned m",
+     "real": 5,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 7,
+       "a": "h₂"
+      },
+      {
+       "type": "RECT",
+       "mag": 7.6,
+       "a": "and everything between is relocation: each internal vertex swaps one m"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "FREE"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "FREE"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "PATH h₂–j₁–h₁–j₂ — ALTERNATES, ENDS FREE"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-connectivity-euler-and-hamilton/figure-5",
+     "cap": "The envelope graph: square plus crease, two odd vertices, the Euler path from A to C traced in six steps",
+     "real": 5,
+     "items": [
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 3"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 2"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 3"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 2"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 2"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-connectivity-euler-and-hamilton/figure-6",
+     "cap": "The envelope has no Hamilton circuit: E pinned between A and C, and the missing edge D-B",
+     "real": 5,
+     "items": [
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 3"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 2"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 3"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 2"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 2"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-connectivity-euler-and-hamilton/ex-L3-solfig-0",
+     "cap": "The estate census: a four-vertex multigraph with seven footbridges, degrees three, four, three, four, an Euler path from",
+     "real": 4,
+     "items": [
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 3"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 4"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 3"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 4"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-planarity-and-coloring/figure-3",
+     "cap": "The cube graph drawn planar: a square within a square, V = 8, E = 12, F = 6",
+     "real": 4,
+     "items": [
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 3"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 3"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 3"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "deg 3"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-graphs-and-their-vocabulary/figure-7",
+     "cap": "The complete bipartite graph K(3, 3): two parts of three vertices with all nine cross edges drawn",
+     "real": 3,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 12.9,
+       "a": "PART Y — 3 vertices"
+      },
+      {
+       "type": "RECT",
+       "mag": 7.7,
+       "a": "running between the parts and none within — the register is the fest’s"
+      },
+      {
+       "type": "TINY",
+       "mag": 2.5,
+       "fs": 7,
+       "a": "the preview is honest: 6.3 builds the wh"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-bipartite-graphs-matchings-hall/ex-L3-solfig-0",
+     "cap": "The bipartite test on two new registers: a 6-cycle with a chord that two-colours, and a square with a diagonal that cont",
+     "real": 3,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 11.7,
+       "a": "4"
+      },
+      {
+       "type": "RECT",
+       "mag": 27.6,
+       "a": "the law at work: the chorded hexagon holds only even cycles (the 6-rin"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "BIPARTITE — PARTS {1, 3, 5} AND {2, 4, 6"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-bipartite-graphs-matchings-hall/ex-L5-solfig-0",
+     "cap": "A maximum matching grown by an augmenting path: the greedy stranded register, the alternating path, the flip, and the pi",
+     "real": 3,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 4.8,
+       "a": "SIZE 3 = 2 + 1 — GREW BY EXACTLY ONE"
+      },
+      {
+       "type": "RECT",
+       "mag": 18.1,
+       "a": "the flip law witnessed: the path carried one more unmatched edge than "
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "SIZE 3 = 2 + 1 — GREW BY EXACTLY ONE"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-graphs-and-their-vocabulary/figure-2",
+     "cap": "The definitions census: the null graph, the trivial graph, and a multigraph carrying parallel edges and a loop",
+     "real": 2,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 15.4,
+       "a": "the loop at u"
+      },
+      {
+       "type": "RECT",
+       "mag": 24.3,
+       "a": "the honest registers: the null graph — 5 vertices, 0 edges, every degr"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-graphs-and-their-vocabulary/ex-L5-solfig-0",
+     "cap": "The party question walked: the friendship register as five people and seven handshakes, four people with odd handshake c",
+     "real": 2,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 28.2,
+       "a": "the party question, answered: the number of people who shake hands an "
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "THE ODD-SHAKERS ARE ALWAYS EVEN IN NUMBE"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-representation-and-isomorphism/figure-3",
+     "cap": "The squared adjacency matrix with its two pinned entries, and the walks drawn on the graph",
+     "real": 2,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 12.2,
+       "a": "D"
+      },
+      {
+       "type": "RECT",
+       "mag": 12.2,
+       "a": "E"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-representation-and-isomorphism/figure-9",
+     "cap": "The seven-invariants census table: C6 against two disjoint triangles, three matches then four differences",
+     "real": 2,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 4.9,
+       "a": "THE WITNESS"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "THE WITNESS"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-bipartite-graphs-matchings-hall/figure-5",
+     "cap": "The pinned matching drawn bold: h1 to j2, h2 to j1, h3 to j3 — size 3, every house paired, j4 free",
+     "real": 2,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 10.5,
+       "a": "FREE — NO HOUSE LEFT"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "FREE — NO HOUSE LEFT"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-bipartite-graphs-matchings-hall/figure-6",
+     "cap": "Maximal versus maximum: the size-2 matching that cannot grow, beside the size-3 maximum",
+     "real": 2,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 13,
+       "a": "the distinction priced: MAXIMAL is local — no single edge can be added"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "FREE"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-bipartite-graphs-matchings-hall/ex-L5-solfig-0",
+     "cap": "The Hall check on a new register: houses p, q, r against jobs u, v, w, x, all seven subset rows passing",
+     "real": 2,
+     "items": [
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "HALL HOLDS — THE COMPLETE MATCHING EXIST"
+      },
+      {
+       "type": "TINY",
+       "mag": 2.5,
+       "fs": 7,
+       "a": "a register the lesson never drew before:"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-connectivity-euler-and-hamilton/figure-3",
+     "cap": "The entry-exit parity argument: a degree-3 land whose third bridge-end can never pair off",
+     "real": 2,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 9,
+       "a": "THE THIRD END — no partner"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.2,
+       "a": "run the argument once: write the walk as a sequence of bridge-crossing"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-planarity-and-coloring/figure-1",
+     "cap": "K4 drawn planar: the diagonal inside, the other curved outside, all four faces labelled",
+     "real": 2,
+     "items": [
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "outside the square,"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "inside the arc"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-graphs-and-their-vocabulary/figure-8",
+     "cap": "The model census: five worlds — social network, road map, web graph, dependency graph, molecule — each with its vertices",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 9.9,
+       "a": "the CS shelf is the standing customer — Data Structures stores the gra"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-representation-and-isomorphism/figure-6",
+     "cap": "Isomorphism as relabelling: the path P4 under a bijection of its vertex set is still P4",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 7.9,
+       "a": "σ carries the edges along"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-bipartite-graphs-matchings-hall/figure-1",
+     "cap": "The committee register drawn bipartite: three houses left, four jobs right, six crossing edges",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 17.3,
+       "a": "THE JOBS — PART V₂"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-bipartite-graphs-matchings-hall/figure-7",
+     "cap": "Hall's condition verified on the committee register: seven subset rows, seven passes",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 14.9,
+       "a": "how to run the check: list the non-empty subsets of the house camp in "
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-bipartite-graphs-matchings-hall/figure-8",
+     "cap": "The Hall violation register: N({a, b}) = {x} — two houses, one neighbour, no complete matching",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 6,
+       "a": "verdict, by the necessity direction: no complete matching can exist on"
+      }
+     ]
+    },
+    {
+     "where": "ch-06/dm-connectivity-euler-and-hamilton/ex-L4-solfig-0",
+     "cap": "The Dirac check walked twice: K(3,3) passes the bound with a Hamilton circuit traced, C6 fails the bound yet is its own ",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 7.3,
+       "a": "C6 has every degree 2 below the bound of 3 — Dirac is silent — yet the"
+      }
+     ]
+    }
+   ]
+  },
+  "ch-07": {
+   "baseline": 47,
+   "after": 44,
+   "figures": [
+    {
+     "where": "ch-07/dm-traversals-and-applications/figure-1",
+     "cap": "The three traversal orders drawn as numbered walks on the seven-vertex R..F register",
+     "real": 21,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 4.3,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.3,
+       "a": "2"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.3,
+       "a": "5"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.3,
+       "a": "3"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.3,
+       "a": "4"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.3,
+       "a": "6"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.3,
+       "a": "7"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.3,
+       "a": "4"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.3,
+       "a": "2"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.3,
+       "a": "6"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.3,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.3,
+       "a": "3"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.3,
+       "a": "5"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.3,
+       "a": "7"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.3,
+       "a": "7"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.3,
+       "a": "3"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.3,
+       "a": "6"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.3,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.3,
+       "a": "2"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.3,
+       "a": "4"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.3,
+       "a": "5"
+      }
+     ]
+    },
+    {
+     "where": "ch-07/dm-traversals-and-applications/figure-6",
+     "cap": "Three search walks on the BST register: 4 found, 6 absent, 9 found — three comparisons each",
+     "real": 9,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 3.3,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 3.3,
+       "a": "2"
+      },
+      {
+       "type": "RECT",
+       "mag": 3.3,
+       "a": "3"
+      },
+      {
+       "type": "RECT",
+       "mag": 3.3,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 3.3,
+       "a": "2"
+      },
+      {
+       "type": "RECT",
+       "mag": 3.3,
+       "a": "3"
+      },
+      {
+       "type": "RECT",
+       "mag": 3.3,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 3.3,
+       "a": "2"
+      },
+      {
+       "type": "RECT",
+       "mag": 3.3,
+       "a": "3"
+      }
+     ]
+    },
+    {
+     "where": "ch-07/dm-rooted-and-binary-trees/figure-2",
+     "cap": "The four characterizations of a tree as four panels, each audited on the pinned register, with the unique C to E path hi",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 18,
+       "a": "the engine checked the register on all four before the prose: one comp"
+      }
+     ]
+    },
+    {
+     "where": "ch-07/dm-rooted-and-binary-trees/figure-5",
+     "cap": "The model census: family trees, file systems, org charts and parse trees as one drawn table of four rooted worlds",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 12.7,
+       "a": "the CS shelf lives here: file systems and parse trees are first-class "
+      }
+     ]
+    },
+    {
+     "where": "ch-07/dm-rooted-and-binary-trees/figure-6",
+     "cap": "The counting laws: the internal and leaf census drawn, the two edge counts equated, the audit run",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 10.4,
+       "a": "the two-edge-count proof: E = n − 1 (every vertex but the root is one "
+      }
+     ]
+    },
+    {
+     "where": "ch-07/dm-rooted-and-binary-trees/figure-8",
+     "cap": "Cayley by exhaustion: the three labelled trees on three vertices drawn, the sixteen-on-four census named, the formula st",
+     "real": 1,
+     "items": [
+      {
+       "type": "TINY",
+       "mag": 2.5,
+       "fs": 7,
+       "a": "the honest meeting: this lesson counts b"
+      }
+     ]
+    },
+    {
+     "where": "ch-07/dm-rooted-and-binary-trees/figure-9",
+     "cap": "The binary search tree on the keys 5, 3, 8, 1, 4, 7, 9 with the search walk for 4 highlighted in orange",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 6.6,
+       "a": "the doorstep idea: keep every left subtree smaller and every right sub"
+      }
+     ]
+    },
+    {
+     "where": "ch-07/dm-rooted-and-binary-trees/ex-L3-solfig-0",
+     "cap": "The full-binary law audited on a new register: internal P, Q, T and leaves S, U, Y, Z, the two edge counts agreeing at s",
+     "real": 1,
+     "items": [
+      {
+       "type": "TINY",
+       "mag": 2.5,
+       "fs": 7,
+       "a": "the law never needed completeness: any f"
+      }
+     ]
+    },
+    {
+     "where": "ch-07/dm-rooted-and-binary-trees/ex-L3-solfig-0",
+     "cap": "All four characterizations checked on the six-vertex path: connected, acyclic, five edges on six vertices, and the uniqu",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 7.1,
+       "a": "the equivalence at work: each pair certified P6 a tree without mention"
+      }
+     ]
+    },
+    {
+     "where": "ch-07/dm-rooted-and-binary-trees/ex-L5-solfig-0",
+     "cap": "The binary-search walk for nine on the seven-key register: five then eight then nine, found at the third comparison",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 9.2,
+       "a": "the worst case is honest: the complete tree on 7 keys has height 2, so"
+      }
+     ]
+    },
+    {
+     "where": "ch-07/dm-traversals-and-applications/figure-4",
+     "cap": "The eight-coin decision tree: three weighings, eight verdict leaves, height exactly three",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 14.2,
+       "a": "h = 3"
+      }
+     ]
+    },
+    {
+     "where": "ch-07/dm-traversals-and-applications/ex-L6-solfig-0",
+     "cap": "The height-bound ladder: binary trees of heights zero, one and two holding at most one, two and four leaves",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 3.9,
+       "a": "and 8 at height 3, 16 at height 4 …"
+      }
+     ]
+    },
+    {
+     "where": "ch-07/dm-spanning-trees-prim-and-kruskal/figure-4",
+     "cap": "Prim's run from vertex a: the settling order a(0), c(2), b(1), d(6), e(3), f(4), the MST bold, total sixteen",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 6.1,
+       "a": "5"
+      }
+     ]
+    },
+    {
+     "where": "ch-07/dm-spanning-trees-prim-and-kruskal/figure-6",
+     "cap": "The cut property witnessed: the cut {a} against the rest crosses at a-b 5 and a-c 2, and the lightest crossing edge a-c ",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 7.7,
+       "a": "a-c 2"
+      }
+     ]
+    },
+    {
+     "where": "ch-07/dm-spanning-trees-prim-and-kruskal/ex-L3-solfig-0",
+     "cap": "Kruskal on a new five-vertex register P, Q, R, S, T: takes P-R 1, Q-R 2, R-T 3 and Q-S 5, total eleven, three refusals p",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 11.6,
+       "a": "S-T 6"
+      }
+     ]
+    },
+    {
+     "where": "ch-07/dm-spanning-trees-prim-and-kruskal/ex-L5-solfig-0",
+     "cap": "The uniqueness audit: three swaps out of the MST re-total at nineteen, twenty and nineteen — every swap rises, so sixtee",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 12.9,
+       "a": "the audit by hand: three representative swaps re-total at 19, 20 and 1"
+      }
+     ]
+    }
+   ]
+  },
+  "ch-08": {
+   "baseline": 131,
+   "after": 115,
+   "figures": [
+    {
+     "where": "ch-08/dm-gates-and-combinational-circuits/figure-1",
+     "cap": "The six-gate census: AND, OR, NOT, XOR, NAND and NOR drawn as circuit symbols with their full input tables",
+     "real": 60,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.9,
+       "a": "0"
+      }
+     ]
+    },
+    {
+     "where": "ch-08/dm-gates-and-combinational-circuits/figure-6",
+     "cap": "The 2-to-1 multiplexer: the selector equation out = (s AND x) OR (NOT s AND y) drawn as a four-gate circuit",
+     "real": 33,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "0"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 10.2,
+       "a": "1"
+      },
+      {
+       "type": "RECT",
+       "mag": 3.5,
+       "a": "an address into a one-hot select — together they are the steering laye"
+      }
+     ]
+    },
+    {
+     "where": "ch-08/dm-boolean-algebra-minimization/figure-1",
+     "cap": "The consensus theorem: the three-term and two-term expressions compared over all eight input rows, with the absorption a",
+     "real": 8,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 8.8,
+       "a": "drop the opposed pair x, x′ — keep y · z"
+      },
+      {
+       "type": "RECT",
+       "mag": 3.8,
+       "a": "the split by complement"
+      },
+      {
+       "type": "RECT",
+       "mag": 3.8,
+       "a": "xyz is absorbed into xy"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "three terms"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "two terms"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "the split by complement"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "xyz is absorbed into xy"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "x′yz is absorbed into x′z"
+      }
+     ]
+    },
+    {
+     "where": "ch-08/dm-boolean-expressions-and-their-algebra/figure-2",
+     "cap": "The set-theory mirror panel: intersection, union and complement beside AND, OR and NOT, with the mirrored laws",
+     "real": 2,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 23.8,
+       "a": "the mirror runs on membership: a truth table runs each row over {0, 1}"
+      },
+      {
+       "type": "RECT",
+       "mag": 3.9,
+       "a": "Set Theory owns the set-side depth — the powerset algebra lesson 8.3 n"
+      }
+     ]
+    },
+    {
+     "where": "ch-08/dm-gates-and-combinational-circuits/figure-4",
+     "cap": "The ripple-carry register: 11 + 1 = 100 walked bit by bit, the carry rippling through both positions",
+     "real": 2,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 15.3,
+       "a": "c1 = 1 — THE CARRY RIPPLES INTO POSITION 1"
+      },
+      {
+       "type": "RECT",
+       "mag": 6.6,
+       "a": "the honest cost: the answer’s last bit could not settle until the carr"
+      }
+     ]
+    },
+    {
+     "where": "ch-08/dm-boolean-algebra-minimization/ex-L3-solfig-0",
+     "cap": "Solution figure: the prime cover of m(3, 4, 5, 7) — two essential primes, one on the shelf",
+     "real": 2,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 5.9,
+       "a": "xz — prime, unused"
+      },
+      {
+       "type": "RECT",
+       "mag": 7.8,
+       "a": "the method: plot the ON cells, find the primes, mark the essentials (a"
+      }
+     ]
+    },
+    {
+     "where": "ch-08/dm-boolean-algebra-minimization/ex-L5-solfig-0",
+     "cap": "Solution figure: the sixteen-cell cover of the minterms 0, 1, 2, 6, 8, 9, 10 — three essential primes",
+     "real": 2,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 5.6,
+       "a": "wx"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.9,
+       "a": "w′yz′"
+      }
+     ]
+    },
+    {
+     "where": "ch-08/dm-boolean-expressions-and-their-algebra/figure-3",
+     "cap": "Both distributive laws verified on the eight input triples, side by side panels with match marks on every row",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 24.8,
+       "a": "both laws hold on all 8 triples — 16 checks, engine-verified. The firs"
+      }
+     ]
+    },
+    {
+     "where": "ch-08/dm-boolean-expressions-and-their-algebra/figure-6",
+     "cap": "The eight-row truth table of the pinned F, with the ON rows 3, 5 and 7 highlighted and the census register beside it",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 4.7,
+       "a": "read the z-column first: F never fires when z = 0 (rows 0, 1, 2, 4), a"
+      }
+     ]
+    },
+    {
+     "where": "ch-08/dm-boolean-expressions-and-their-algebra/ex-L4-solfig-0",
+     "cap": "The pinned reduction and its dual, both verified on the four input pairs",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 5.9,
+       "a": "4 pairs each — both the law and its dual hold: the duality principle w"
+      }
+     ]
+    },
+    {
+     "where": "ch-08/dm-gates-and-combinational-circuits/figure-8",
+     "cap": "The abstraction ladder: transistors, gates, cells, datapaths, processors — each rung hides the one below",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 10.4,
+       "a": "this lesson owns rung two outright and the census of rung three; Compu"
+      }
+     ]
+    },
+    {
+     "where": "ch-08/dm-boolean-algebra-minimization/figure-5",
+     "cap": "The pinned quad m(1, 3, 5, 7) on the eight-cell map: the four ON cells ringed as one group, reading the single literal z",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 10.8,
+       "a": "THE ONE GROUP OF FOUR"
+      }
+     ]
+    },
+    {
+     "where": "ch-08/dm-boolean-algebra-minimization/ex-L5-solfig-0",
+     "cap": "Solution figure: the multiplexer with the absorbed consensus gate",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 25.3,
+       "a": "CONSENSUS — ABSORBED"
+      }
+     ]
+    }
+   ]
+  },
+  "ch-09": {
+   "baseline": 59,
+   "after": 42,
+   "figures": [
+    {
+     "where": "ch-09/dm-languages-and-grammars/figure-7",
+     "cap": "The type register: four rows — productions, machines, exemplars for each Chomsky type",
+     "real": 12,
+     "items": [
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "the least restriction"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "S → ε allowed at the start"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "the whole computable ocean"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "the least restriction"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "S → ε allowed at the start"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "named forward, 9.3 and the CS shelf"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "the least restriction"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "S → ε allowed at the start"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "both of this lesson’s grammars"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "the least restriction"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "S → ε allowed at the start"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "also: even-length, divisible by 3"
+      }
+     ]
+    },
+    {
+     "where": "ch-09/dm-languages-and-grammars/figure-6",
+     "cap": "The grammar-automaton bridge: generators left, recognizers right, paired by hierarchy type",
+     "real": 11,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 21.6,
+       "a": "a stack — the parser’s machine, Data Structures’ doorstep; the wrap is"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "a finite recipe, top-down from S"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "reads left to right, symbol by symbol"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "a finite recipe, top-down from S"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "a stack — the parser’s machine, Data Str"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "reads left to right, symbol by symbol"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "a finite recipe, top-down from S"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "a tape bounded by the input — the CS she"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "reads left to right, symbol by symbol"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "a finite recipe, top-down from S"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "reads left to right, symbol by symbol"
+      }
+     ]
+    },
+    {
+     "where": "ch-09/dm-languages-and-grammars/ex-L4-solfig-0",
+     "cap": "A type-classification walk: 0-star-1-star, 0-to-the-n 1-to-the-n, and a-to-the-n b-to-the-n c-to-the-n rung by rung",
+     "real": 8,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 26.4,
+       "a": "a never-shrinking grammar (three matched blocks)"
+      },
+      {
+       "type": "RECT",
+       "mag": 5.9,
+       "a": "the walk’s law: ask the rungs in order 3, 2, 1 — and every NO needs it"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "the language"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.9,
+       "fs": 7.6,
+       "a": "Kleene’s theorem pairs it with 9.3’s mac"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "the language"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.9,
+       "fs": 7.6,
+       "a": "the pumping lemma’s classic target"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "the language"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.9,
+       "fs": 7.6,
+       "a": "the CS shelf owns the exhibit"
+      }
+     ]
+    },
+    {
+     "where": "ch-09/dm-finite-state-machines-without-output/figure-7",
+     "cap": "The NFA for strings ending in 01 with some-path acceptance, and the subset construction computing its DFA",
+     "real": 4,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 4.5,
+       "a": "shorter designs — and the depth belongs to the CS shelf’s Theory of Co"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "not accepting"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "not accepting"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "ACCEPTING — contains q2"
+      }
+     ]
+    },
+    {
+     "where": "ch-09/dm-finite-state-machines-without-output/figure-8",
+     "cap": "The pairwise suffix witnesses: each of the three state pairs distinguished by a one-symbol suffix, proving the mod-3 mac",
+     "real": 4,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 4.9,
+       "a": "the same suffix, two different verdicts — the states are NOT equivalen"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.9,
+       "a": "the same suffix, two different verdicts — the states are NOT equivalen"
+      },
+      {
+       "type": "RECT",
+       "mag": 4.9,
+       "a": "the same suffix, two different verdicts — the states are NOT equivalen"
+      },
+      {
+       "type": "RECT",
+       "mag": 12.6,
+       "a": "the method — distinguish every pair, merge the indistinguishable, keep"
+      }
+     ]
+    },
+    {
+     "where": "ch-09/dm-languages-and-grammars/figure-5",
+     "cap": "The Chomsky hierarchy as nested boxes with the witness pair labelled in the rings",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 6.3,
+       "a": "the chain: regular ⊊ context-free ⊊ context-sensitive ⊊ phrase-structu"
+      }
+     ]
+    },
+    {
+     "where": "ch-09/dm-finite-state-machines-with-output/figure-7",
+     "cap": "The unit-delay register: the two-state machine and the tapes 1011 in, 0101 out",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 5.5,
+       "a": "the leading 0 — the start state’s memory"
+      }
+     ]
+    },
+    {
+     "where": "ch-09/dm-finite-state-machines-without-output/figure-9",
+     "cap": "The pumping-lemma panel: a repeated state along a long run, the loop between the two visits, and the pumped family all a",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 21.1,
+       "a": "every pumped variant lands the machine in the SAME final state — cut t"
+      }
+     ]
+    }
+   ]
+  },
+  "ch-10": {
+   "baseline": 85,
+   "after": 50,
+   "figures": [
+    {
+     "where": "ch-10/dm-the-craft-census/figure-2",
+     "cap": "The structure register wall: eight chapter-labelled registers drawn small",
+     "real": 16,
+     "items": [
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "engine-audited, pinned in the"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "chapter named above"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "engine-audited, pinned in the"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "chapter named above"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "engine-audited, pinned in the"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "chapter named above"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "engine-audited, pinned in the"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "chapter named above"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "engine-audited, pinned in the"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "chapter named above"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "engine-audited, pinned in the"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "chapter named above"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "engine-audited, pinned in the"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "chapter named above"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "engine-audited, pinned in the"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "chapter named above"
+      }
+     ]
+    },
+    {
+     "where": "ch-10/dm-the-doorsteps/ex-L2-solfig-0",
+     "cap": "The reading-list completion: eight shelves, four given and four restored from their grounds alone",
+     "real": 8,
+     "items": [
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "given — the green cell"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "completed from the ground alone — the am"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "given — the green cell"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "completed from the ground alone — the am"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "given — the green cell"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "completed from the ground alone — the am"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "given — the green cell"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "completed from the ground alone — the am"
+      }
+     ]
+    },
+    {
+     "where": "ch-10/dm-the-craft-census/ex-L4-solfig-0",
+     "cap": "A method-selection audit on five new claims: class, method and home chapter for each",
+     "real": 7,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 3.7,
+       "a": "6.4 — the irrationality’s camp"
+      },
+      {
+       "type": "RECT",
+       "mag": 25.8,
+       "a": "the audit’s law: the claim’s SHAPE names the method — a universe over "
+      },
+      {
+       "type": "TINY",
+       "mag": 2.1,
+       "fs": 7.4,
+       "a": "the chapter that owns it"
+      },
+      {
+       "type": "TINY",
+       "mag": 2.1,
+       "fs": 7.4,
+       "a": "the chapter that owns it"
+      },
+      {
+       "type": "TINY",
+       "mag": 2.1,
+       "fs": 7.4,
+       "a": "the chapter that owns it"
+      },
+      {
+       "type": "TINY",
+       "mag": 2.1,
+       "fs": 7.4,
+       "a": "the chapter that owns it"
+      },
+      {
+       "type": "TINY",
+       "mag": 2.1,
+       "fs": 7.4,
+       "a": "the chapter that owns it"
+      }
+     ]
+    },
+    {
+     "where": "ch-10/dm-the-book-in-one-page/figure-8",
+     "cap": "The no-duplication ledger: five contracts with owners, grounds and the book’s uses",
+     "real": 5,
+     "items": [
+      {
+       "type": "TINY",
+       "mag": 2.2,
+       "fs": 7.3,
+       "a": "OWNS"
+      },
+      {
+       "type": "TINY",
+       "mag": 2.2,
+       "fs": 7.3,
+       "a": "OWNS"
+      },
+      {
+       "type": "TINY",
+       "mag": 2.2,
+       "fs": 7.3,
+       "a": "OWNS"
+      },
+      {
+       "type": "TINY",
+       "mag": 2.2,
+       "fs": 7.3,
+       "a": "OWNS"
+      },
+      {
+       "type": "TINY",
+       "mag": 2.2,
+       "fs": 7.3,
+       "a": "OWNS"
+      }
+     ]
+    },
+    {
+     "where": "ch-10/dm-the-doorsteps/figure-5",
+     "cap": "The Polya necklace panel: one orbit drawn, the symmetry discount, and Burnside previewed",
+     "real": 4,
+     "items": [
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "every bead coloured, one of two"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "turn the loop: the honest necklace"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "the mirror read as the same necklace"
+      },
+      {
+       "type": "TINY",
+       "mag": 2,
+       "fs": 7.5,
+       "a": "ENGINE-VERIFIED BOTH WAYS"
+      }
+     ]
+    },
+    {
+     "where": "ch-10/dm-the-doorsteps/ex-L5-solfig-0",
+     "cap": "The necklace census by Burnside’s average, with the rotation table and the dihedral extension",
+     "real": 4,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 8.8,
+       "a": "rotate by"
+      },
+      {
+       "type": "RECT",
+       "mag": 8.8,
+       "a": "cycles gcd(6, k)"
+      },
+      {
+       "type": "RECT",
+       "mag": 8.8,
+       "a": "fixed = 2 to the gcd"
+      },
+      {
+       "type": "TINY",
+       "mag": 2.3,
+       "fs": 7.2,
+       "a": "ENGINE CROSS-CHECK: 14 AND 13 BY CANONIC"
+      }
+     ]
+    },
+    {
+     "where": "ch-10/dm-the-craft-census/figure-7",
+     "cap": "The exchange argument on the MST register: the graph, the cut, and the swap that lowers the total",
+     "real": 2,
+     "items": [
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "five edges"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "still spanning"
+      }
+     ]
+    },
+    {
+     "where": "ch-10/dm-the-doorsteps/figure-1",
+     "cap": "The Chomsky chain re-read as four rungs and four machine classes with the Turing extension drawn beside",
+     "real": 2,
+     "items": [
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "the UNBOUNDED tape — one symbol per cell"
+      },
+      {
+       "type": "TINY",
+       "mag": 1.7,
+       "fs": 7.8,
+       "a": "both directions forever"
+      }
+     ]
+    },
+    {
+     "where": "ch-10/dm-the-craft-census/figure-1",
+     "cap": "The census table drawn as four rows: the question classes with their chapters and pinned registers",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 19.9,
+       "a": "the census discipline: name the question first — count it, prove it, c"
+      }
+     ]
+    },
+    {
+     "where": "ch-10/dm-the-craft-census/figure-3",
+     "cap": "The proof-method panel: seven methods with home chapters, signature examples and claim shapes",
+     "real": 1,
+     "items": [
+      {
+       "type": "RECT",
+       "mag": 8.6,
+       "a": "THE CLAIM SHAPE IT OWNS"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

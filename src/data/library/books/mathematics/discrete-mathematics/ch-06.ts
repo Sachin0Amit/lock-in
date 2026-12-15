@@ -488,8 +488,8 @@ const dm601F6 = (title: string, desc: string): string => {
   parts.push(dm601Rect(26, 380, 708, 40, 8, dm601c.panel2, 0.9, dm601c.amber, 1.8))
   parts.push(dm601Txt(380, 413.8, 'the two-camp rule: a BIPARTITE graph splits its vertices into two parts V₁ and V₂ with every edge', 8.1, dm601c.ink, 'middle', '700'),
   dm601Txt(380, 425.8, 'running between the parts and none within — the register is the fest’s eligibility rolls', 8.1, dm601c.ink, 'middle', '700'))
-  parts.push(dm601Txt(380, 426.1, 'the preview is honest: 6.3 builds the whole theory of matchings — which cross edges may be chosen so that every camp member is paired — and this lesson only names the shape and counts its 9 edges', 7.0, dm601c.ink, 'middle'))
-  return dm601Svg(760, 438, title, desc, parts)
+  parts.push(dm601Txt(380, 436, 'the preview is honest: 6.3 builds the whole theory of matchings — which cross edges may be chosen so that every camp member is paired — and this lesson only names the shape and counts its 9 edges', 7.0, dm601c.ink, 'middle'))
+  return dm601Svg(760, 446, title, desc, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -530,15 +530,16 @@ const dm601F7 = (title: string, desc: string): string => {
   parts.push(dm601Txt(u[0], u[1] + 5.5, 'u', 13, dm601c.ink, 'middle', '700'))
   parts.push(dm601Rect(v[0] - 15, v[1] - 15, 30, 30, 8, dm601c.white, 1, dm601c.tealInk, 2.2))
   parts.push(dm601Txt(v[0], v[1] + 5.5, 'v', 13, dm601c.ink, 'middle', '700'))
-  parts.push(dm601Halo(676, 127.8, 'parallel: two u–v edges', 9, dm601c.green, 'start', '700'))
+  parts.push(dm601Halo(630, 127.8, 'parallel: two u–v edges', 9, dm601c.green, 'start', '700'))
   parts.push(dm601Halo(548, 96, 'the loop at u', 9, dm601c.orange, 'end', '700'))
-  parts.push(dm601Txt(622, 258, 'deg(u) = 1 + 1 + 2 = 4, deg(v) = 2', 8.0, dm601c.ink, 'middle', '700'))
+  parts.push(dm601Txt(610, 258, 'deg(u) = 1 + 1 + 2 = 4, deg(v) = 2', 8.0, dm601c.ink, 'middle', '700'))
   parts.push(dm601Txt(622, 278, 'the loop pays 2 at u — sum 6 = 2 × 3 edges ✓', 9, dm601c.mid, 'middle'))
   // census strip
   parts.push(dm601Rect(26, 318, 708, 40, 8, dm601c.panel2, 0.9, dm601c.amber, 1.8))
   parts.push(dm601Txt(380, 338, 'the honest registers: the null graph — 5 vertices, 0 edges, every degree 0; the trivial graph — 1 vertex, 0 edges; the multigraph — parallel edges counted separately, the loop paying 2 to its own vertex', 8.0, dm601c.ink, 'middle', '700'))
-  parts.push(dm601Txt(380, 368, 'Königsberg\u2019s seven bridges are a multigraph — two bridges land the same pair of banks, so the register needs parallel edges: 6.4 owns the story, and the simple graph stays this lesson\u2019s default', 10, dm601c.ink, 'middle'))
-  return dm601Svg(760, 380, title, desc, parts)
+  parts.push(dm601Txt(380, 368, 'Königsberg\u2019s seven bridges are a multigraph — two bridges land the same pair of banks, so the register needs parallel edges:', 10, dm601c.ink, 'middle'))
+  parts.push(dm601Txt(380, 381, '6.4 owns the story, and the simple graph stays this lesson\u2019s default', 10, dm601c.ink, 'middle'))
+  return dm601Svg(760, 394, title, desc, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -1740,7 +1741,7 @@ const dm602F3 = (title: string, desc: string): string => {
   parts.push(dm602Arrow(219, 203, 300, 133, dm602c.amber, 3.2))
   parts.push(dm602Halo(196, 176, 'the only 2-walk A to B: A-C-B', 9.5, dm602c.amber, 'middle', '700'))
   parts.push(dm602Halo(210, 106, 'A-B-A', 9, dm602c.green, 'middle', '700'))
-  parts.push(dm602Halo(146, 178, 'A-C-A', 9, dm602c.green, 'middle', '700'))
+  parts.push(dm602Halo(170, 158, 'A-C-A', 9, dm602c.green, 'middle', '700'))
   parts.push(dm602Halo(142, 214, 'A-E-A', 9, dm602c.green, 'middle', '700'))
   for (const v of dm602Vs) parts.push(dm602Node(pos[v][0], pos[v][1], v, v === 'A' || v === 'C' ? 17 : 15, v === 'A' || v === 'C'))
   parts.push(dm602Txt(196, 268, 'green edges: A’s three closed walks', 9.5, dm602c.green, 'middle', '700'))
@@ -3355,8 +3356,8 @@ const dm603F6 = (title: string, desc: string): string => {
       parts.push(dm603Rect(x - 16, y - 14, 32, 28, 8, dm603c.white, 1, dm603c.green, 2.2))
       parts.push(dm603Txt(x, y + 5, dm603Lab(s), 12, dm603c.ink, 'middle', '700'))
     }
-    parts.push(dm603Txt(96, 316, 'h₂ stranded — j₁ and j₃ both taken', 8.0, dm603c.red, 'start', '700'))
-    parts.push(dm603Txt(96, 334, '× = blocked: an endpoint already matched', 8.5, dm603c.mid, 'start'))
+    parts.push(dm603Txt(120, 316, 'h₂ stranded — j₁ and j₃ both taken', 8.0, dm603c.red, 'start', '700'))
+    parts.push(dm603Txt(120, 334, '× = blocked: an endpoint already matched', 8.5, dm603c.mid, 'start'))
     parts.push(dm603Badge(203, 366, 'NOTHING FITS — MAXIMAL, SIZE 2', dm603c.panel2, dm603c.orange, dm603c.ink, 8.5))
   }
   // right panel — the maximum size 3
@@ -3539,7 +3540,7 @@ const dm603F9 = (title: string, desc: string): string => {
     parts.push(dm603Arrow(H.h1[0] + 6, H.h1[1] + 10, J.j2[0] - 20, J.j2[1] - 4, dm603c.orange, 2.2, '5 4'))
     parts.push(dm603Halo(148, 190, 'unmatched', 8.5, dm603c.orange, 'end', '700'))
     parts.push(dm603Halo(203, 118, 'matched edge', 8.5, dm603c.orange, 'middle', '700'))
-    parts.push(dm603Halo(148, 152, 'unmatched', 8.5, dm603c.orange, 'end', '700'))
+    parts.push(dm603Halo(172, 152, 'unmatched', 8.5, dm603c.orange, 'end', '700'))
     for (const s of ['h1', 'h2', 'h3']) {
       const [x, y] = H[s]
       parts.push(dm603Rect(x - 16, y - 14, 32, 28, 8, s === 'h2' ? dm603c.panel2 : dm603c.white, 1, s === 'h2' ? dm603c.red : dm603c.green, 2.2))
@@ -3579,11 +3580,11 @@ const dm603F9 = (title: string, desc: string): string => {
     parts.push(dm603Txt(569, 160, 'in come h₂–j₁ and h₁–j₂', 9.5, dm603c.ink, 'middle', '700'))
     parts.push(dm603Txt(569, 188, 'M′ = {h₂–j₁, h₁–j₂, h₃–j₃}', 10, dm603c.ink, 'middle', '700'))
     parts.push(dm603Txt(569, 212, 'still a matching — no shared endpoints', 9, dm603c.mid, 'middle'))
-    parts.push(dm603Badge(569, 250, 'SIZE 3 = 2 + 1 — GREW BY EXACTLY ONE', dm603c.panel, dm603c.green, dm603c.green, 8))
+    parts.push(dm603Badge(578, 250, 'SIZE 3 = 2 + 1 — GREW BY EXACTLY ONE', dm603c.panel, dm603c.green, dm603c.green, 8))
     parts.push(dm603Txt(569, 284, 'all three houses matched — the MAXIMUM', 9.5, dm603c.tealInk, 'middle', '700'))
     parts.push(dm603Txt(569, 310, 'no augmenting path remains:', 9.5, dm603c.ink, 'middle', '700'))
     parts.push(dm603Txt(569, 330, 'every house is matched, so no free', 8.0, dm603c.ink, 'middle', '700'))
-    parts.push(dm603Txt(569, 348, 'start exists — Berge\u2019s licence to stop', 9.5, dm603c.ink, 'middle', '700'))
+    parts.push(dm603Txt(582, 348, 'start exists — Berge\u2019s licence to stop', 9.5, dm603c.ink, 'middle', '700'))
     parts.push(dm603Txt(569, 384, 'this is the pinned maximum of Figure F5', 9, dm603c.mid, 'middle'))
   }
   // census strip
@@ -3737,7 +3738,7 @@ const dm603S3 = (): string => {
       parts.push(dm603Rect(x - 15, y - 13, 30, 26, 8, s === 'j2' ? dm603c.panel2 : dm603c.white, 1, s === 'j2' ? dm603c.red : dm603c.green, 2))
       parts.push(dm603Txt(x, y + 4.5, dm603Lab(s), 11.5, dm603c.ink, 'middle', '700'))
     }
-    parts.push(dm603Txt(197, 316, 'h₂ FREE · j₂ FREE — the path h₂–j₁–h₁–j₂ exists', 8.0, dm603c.mid, 'middle'))
+    parts.push(dm603Txt(202, 316, 'h₂ FREE · j₂ FREE — the path h₂–j₁–h₁–j₂ exists', 8.0, dm603c.mid, 'middle'))
   }
   // the flip arrow
   parts.push(dm603Arrow(378, 184, 406, 184, dm603c.orange, 3))
@@ -3760,7 +3761,7 @@ const dm603S3 = (): string => {
       parts.push(dm603Rect(x - 15, y - 13, 30, 26, 8, dm603c.white, 1, s === 'j4' ? dm603c.red : dm603c.orange, 2))
       parts.push(dm603Txt(x, y + 4.5, dm603Lab(s), 11.5, dm603c.ink, 'middle', '700'))
     }
-    parts.push(dm603Txt(577, 316, 'h₂–j₁, h₁–j₂, h₃–j₃ — the pinned maximum', 8.0, dm603c.mid, 'middle'))
+    parts.push(dm603Txt(584, 316, 'h₂–j₁, h₁–j₂, h₃–j₃ — the pinned maximum', 8.0, dm603c.mid, 'middle'))
   }
   parts.push(dm603Badge(577, 344, 'SIZE 3 = 2 + 1 — GREW BY EXACTLY ONE', dm603c.panel, dm603c.green, dm603c.green, 7.5))
   // census strip
@@ -3815,7 +3816,8 @@ const dm603S4 = (): string => {
   parts.push(dm603Txt(569, 310, 'b (or a) must stay unmatched — the pigeonhole verdict', 9, dm603c.mid, 'middle'))
   // census strip
   parts.push(dm603Rect(26, 346, 708, 30, 8, dm603c.panel2, 0.9, dm603c.amber, 1.8))
-  parts.push(dm603Txt(380, 366, 'the two witnesses agree: Hall\u2019s failing subset {a, b} forbids the complete matching, and the job count caps every matching at 2 — the ceiling min(3, 2) = 2, attained, with the stranded house the honest cost', 9.5, dm603c.ink, 'middle', '700'))
+  parts.push(dm603Txt(380, 359.5, 'the two witnesses agree: Hall\u2019s failing subset {a, b} forbids the complete matching, and the job count caps every matching at 2 —', 9.5, dm603c.ink, 'middle', '700'))
+  parts.push(dm603Txt(380, 372.5, 'the ceiling min(3, 2) = 2, attained, with the stranded house the honest cost', 9.5, dm603c.ink, 'middle', '700'))
   return dm603Svg(760, 380, 'The maximum matching of the violation register: a to x and c to y in bold, b stranded, maximum size two', 'Left panel: the violation register with houses a, b, c and jobs x, y; the edges a to x and c to y drawn bold orange, b to x and c to x drawn thin; b carries a red-stranded chip. Right panel: the ceiling argument — the failing subset a, b with neighbour set x forbids matching both; a matching of size two is exhibited; only two jobs exist so at most two edges; the badge reads maximum equals two, Hall violated. A strip states that both witnesses agree on the ceiling of two.', parts)
 }
 
@@ -5343,7 +5345,7 @@ const dm604S3 = (): string => {
   const Y: Array<[number, number]> = [[322, 110], [322, 202], [322, 294]]
   for (const [x1, y1] of X) for (const [x2, y2] of Y) parts.push(dm604Line(x1, y1, x2, y2, dm604c.green, 1.6))
   const tour: Array<[number, number]> = [
-    [0.35, 0], [0.35, 1], [0.35, 2], [0.35, 3], [0.35, 4], [0.35, 5],
+    [0.35, 0], [0.35, 1], [0.35, 2], [0.35, 3], [0.35, 4], [0.62, 5],
   ]
   // circuit x1-y1-x2-y2-x3-y3-x1, chips at t=0.35 along each leg
   const leg = (a: [number, number], b: [number, number], t: number): [number, number] =>
@@ -6334,7 +6336,7 @@ const dm605F1 = (title: string, desc: string): string => {
   parts.push(dm605Halo(352, 240, 'f3', 10.5, dm605c.tealInk, 'middle', '700'))
   parts.push(dm605Txt(352, 258, 'outside the square,', 7.5, dm605c.tealInk, 'middle', '700'))
   parts.push(dm605Txt(352, 270, 'inside the arc', 7.5, dm605c.tealInk, 'middle', '700'))
-  parts.push(dm605Txt(48, 100, 'f4 — the unbounded outer region', 9, dm605c.mid, 'start', '700'))
+  parts.push(dm605Txt(48, 84, 'f4 — the unbounded outer region', 9, dm605c.mid, 'start', '700'))
   // edge labels
   parts.push(dm605Halo(206, 186, 'AC — inside', 8.5, dm605c.teal, 'middle', '700'))
   parts.push(dm605Halo(392, 138, 'BD — curved outside', 8.5, dm605c.orange, 'middle', '700'))
@@ -6443,7 +6445,7 @@ const dm605F3 = (title: string, desc: string): string => {
   parts.push(dm605Halo(242, 308, 'f3', 10.5, dm605c.tealInk, 'middle', '700'))
   parts.push(dm605Halo(138, 225, 'f4', 10.5, dm605c.tealInk, 'middle', '700'))
   parts.push(dm605Halo(245, 225, 'f5', 10.5, dm605c.tealInk, 'middle', '700'))
-  parts.push(dm605Txt(46, 96, 'f6 — the outer region', 8.0, dm605c.mid, 'start', '700'))
+  parts.push(dm605Txt(46, 76, 'f6 — the outer region', 8.0, dm605c.mid, 'start', '700'))
   // vertices: outer 1..4, inner 5..8
   parts.push(dm605V(100, 110, '1', dm605c.teal, dm605c.white, 13))
   parts.push(dm605V(380, 110, '2', dm605c.teal, dm605c.white, 13))
@@ -6653,7 +6655,7 @@ const dm605F6 = (title: string, desc: string): string => {
     parts.push(dm605V(top[i][0], top[i][1], tlab[i], dm605c.teal, dm605c.white, 12))
     parts.push(dm605V(bot[i][0], bot[i][1], blab[i], dm605c.amber, dm605c.panel, 12))
   }
-  parts.push(dm605Txt(565, 318, 'V = 6, E = 3 × 3 = 9 — bipartite, no triangles', 8.0, dm605c.ink, 'middle', '700'))
+  parts.push(dm605Txt(565, 322, 'V = 6, E = 3 × 3 = 9 — bipartite, no triangles', 8.0, dm605c.ink, 'middle', '700'))
   parts.push(dm605Txt(565, 338, 'ceiling 2V − 4 = 2 × 6 − 4 = 8;  9 > 8 — violated', 9.5, dm605c.red, 'middle', '700'))
   parts.push(dm605Badge(565, 364, 'NOT PLANAR', dm605c.panel2, dm605c.red, dm605c.red, 9.5))
   // census strip
@@ -6940,7 +6942,7 @@ const dm605F10 = (title: string, desc: string): string => {
   parts.push(dm605Txt(478, 326, 'waste colors on other registers — χ never', 8.0, dm605c.mid, 'start', '600'))
   parts.push(dm605Txt(478, 342, 'depends on the order, greedy’s count can', 8.0, dm605c.mid, 'start', '600'))
   parts.push(dm605Txt(478, 358, '— the register of the Δ + 1 law', 8.5, dm605c.mid, 'start', '600'))
-  parts.push(dm605Badge(628, 322, 'χ = 3 ≤ Δ + 1 = 4', dm605c.panel, dm605c.green, dm605c.green, 8.5))
+  parts.push(dm605Badge(238, 80, 'χ = 3 ≤ Δ + 1 = 4', dm605c.panel, dm605c.green, dm605c.green, 8.5))
   // census strip
   parts.push(dm605Rect(26, 392, 708, 36, 8, dm605c.panel2, 0.9, dm605c.amber, 1.8))
   parts.push(dm605Txt(380, 414, 'greedy is a certificate machine, not an oracle: it always produces a valid coloring within Δ + 1 — but the count can depend on the order; χ itself never does', 9.5, dm605c.ink, 'middle', '700'))
@@ -8130,7 +8132,8 @@ const dm606F1 = (title: string, desc: string): string => {
   parts.push(dm606Txt(tx, ty + 6, 'T', 15, dm606c.ink, 'middle', '700'))
   parts.push(dm606Txt(tx, ty + 36, 'THE TARGET', 9, dm606c.orange, 'middle', '700'))
   parts.push(dm606Badge(548, 78, 'THE QUESTION: S TO T, CHEAPEST', dm606c.white, dm606c.amber, dm606c.ink, 8.5))
-  parts.push(dm606Txt(380, 386, 'the direct roads out of S cost 7, 14 and 2 — and the cheapest way into T turns out to use none of them directly', 8.0, dm606c.mid, 'middle'))
+  parts.push(dm606Txt(380, 379, 'the direct roads out of S cost 7, 14 and 2 —', 8.0, dm606c.mid, 'middle'))
+  parts.push(dm606Txt(380, 389.5, 'and the cheapest way into T turns out to use none of them directly', 8.0, dm606c.mid, 'middle'))
   // census strip
   parts.push(dm606Rect(26, 404, 708, 44, 8, dm606c.panel2, 0.9, dm606c.amber, 1.8))
   parts.push(dm606Txt(380, 422, 'THE NINE ROADS: S–A 7 · S–B 14 · S–C 2 · A–B 3 · C–B 100 · C–D 20 · B–T 5 · D–T 4 · A–T 100', 9.5, dm606c.ink, 'middle', '700'))
@@ -8445,7 +8448,8 @@ const dm606F7 = (title: string, desc: string): string => {
   chip('D', false)
   parts.push(dm606Badge(240, 82, 'S–A–B–T: 7 + 3 + 5 = 15', dm606c.white, dm606c.amber, dm606c.ink, 9))
   parts.push(dm606Badge(560, 320, 'TO D: 7 + 3 + 5 + 4 = 19', dm606c.panel, dm606c.orange, dm606c.ink, 8.5))
-  parts.push(dm606Txt(380, 366, 'the five prev-pointers S→A, A→B, B→T, T→D and S→C form a SPANNING TREE — five edges, six vertices, no cycle', 8.0, dm606c.mid, 'middle'))
+  parts.push(dm606Txt(380, 360, 'the five prev-pointers S→A, A→B, B→T, T→D and S→C', 8.0, dm606c.mid, 'middle'))
+  parts.push(dm606Txt(380, 370.5, 'form a SPANNING TREE — five edges, six vertices, no cycle', 8.0, dm606c.mid, 'middle'))
   // census strip
   parts.push(dm606Rect(26, 384, 708, 44, 8, dm606c.panel2, 0.9, dm606c.amber, 1.8))
   parts.push(dm606Txt(380, 402, 'walk prev backwards from T: prev(T) = B, prev(B) = A, prev(A) = S — reverse the list and the route reads S → A → B → T, cost 7 + 3 + 5 = 15', 9.5, dm606c.ink, 'middle', '700'))
@@ -8604,7 +8608,7 @@ const dm606S1 = (): string => {
     parts.push(dm606Rect(x - 16, y - 15, 32, 30, 9, src ? dm606c.panel2 : dm606c.white, 1, src ? dm606c.orange : dm606c.tealInk, src ? 2.4 : 2.2))
     parts.push(dm606Txt(x, y + 5.5, name, 13.5, dm606c.ink, 'middle', '700'))
   }
-  parts.push(dm606Txt(241, 322, 'P is the source; the 15-priced road R–Z is this register\u2019s decoy', 8.0, dm606c.mid, 'middle'))
+  parts.push(dm606Txt(241, 325, 'P is the source; the 15-priced road R–Z is this register\u2019s decoy', 8.0, dm606c.mid, 'middle'))
   // right panel — the trace
   parts.push(dm606Rect(478, 32, 256, 300, 10, dm606c.white, 0.9, dm606c.sep, 1.6))
   parts.push(dm606Txt(606, 52, 'THE TRACE, ROW BY ROW', 10, dm606c.tealInk, 'middle', '700'))
@@ -8639,7 +8643,7 @@ const dm606S2 = (): string => {
   parts.push(dm606Rect(26, 32, 430, 300, 10, dm606c.panel, 0.45, dm606c.sep, 1.6))
   parts.push(dm606Txt(241, 52, 'THE SECOND FRESH REGISTER', 10, dm606c.tealInk, 'middle', '700'))
   const pos: Record<string, [number, number]> = {
-    W: [105, 240], X: [270, 130], Y: [270, 310], Z: [400, 220],
+    W: [105, 240], X: [270, 130], Y: [270, 298], Z: [400, 220],
   }
   const roads: Array<[string, string, string]> = [
     ['W', 'X', '2'], ['W', 'Y', '5'], ['X', 'Y', '1'], ['X', 'Z', '10'], ['Y', 'Z', '3'],
@@ -8660,7 +8664,7 @@ const dm606S2 = (): string => {
     parts.push(dm606Rect(x - 16, y - 15, 32, 30, 9, src ? dm606c.panel2 : dm606c.white, 1, src ? dm606c.orange : dm606c.tealInk, src ? 2.4 : 2.2))
     parts.push(dm606Txt(x, y + 5.5, name, 13.5, dm606c.ink, 'middle', '700'))
   }
-  parts.push(dm606Txt(241, 322, 'W is the source; the 10-priced road X–Z is the decoy that loses', 8.0, dm606c.mid, 'middle'))
+  parts.push(dm606Txt(241, 324, 'W is the source; the 10-priced road X–Z is the decoy that loses', 8.0, dm606c.mid, 'middle'))
   // right panel — the labels evolving
   parts.push(dm606Rect(478, 32, 256, 300, 10, dm606c.white, 0.9, dm606c.sep, 1.6))
   parts.push(dm606Txt(606, 52, 'THE LABELS, SETTLE BY SETTLE', 10, dm606c.tealInk, 'middle', '700'))

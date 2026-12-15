@@ -1,0 +1,763 @@
+{
+ "chapter": "ch-06",
+ "figures_with_real_findings": 32,
+ "total_real_findings": 97,
+ "figures": [
+  {
+   "where": "ch-06/dm-bipartite-graphs-matchings-hall/figure-9",
+   "cap": "The augmenting path: before, the stranded size-2 matching with the alternating path traced; after the flip, the pinned m",
+   "real": 8,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 32,
+     "a": "unmatched"
+    },
+    {
+     "type": "RECT",
+     "mag": 3.7,
+     "a": "h₂"
+    },
+    {
+     "type": "RECT",
+     "mag": 155.6,
+     "a": "SIZE 3 = 2 + 1 — GREW BY EXACTLY ONE"
+    },
+    {
+     "type": "RECT",
+     "mag": 159.2,
+     "a": "start exists — Berge’s licence to stop"
+    },
+    {
+     "type": "RECT",
+     "mag": 7.6,
+     "a": "and everything between is relocation: each internal vertex swaps one m"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "FREE"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "FREE"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "PATH h₂–j₁–h₁–j₂ — ALTERNATES, ENDS FREE"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-graphs-and-their-vocabulary/figure-2",
+   "cap": "The definitions census: the null graph, the trivial graph, and a multigraph carrying parallel edges and a loop",
+   "real": 6,
+   "items": [
+    {
+     "type": "CLIP",
+     "mag": 14.9,
+     "side": "right",
+     "a": "parallel: two u–v edges"
+    },
+    {
+     "type": "CLIP",
+     "mag": 80.7,
+     "side": "right",
+     "a": "Königsberg’s seven bridges are a multigraph — two bridges land the sam"
+    },
+    {
+     "type": "RECT",
+     "mag": 40.9,
+     "a": "parallel: two u–v edges"
+    },
+    {
+     "type": "RECT",
+     "mag": 15.4,
+     "a": "the loop at u"
+    },
+    {
+     "type": "RECT",
+     "mag": 113.3,
+     "a": "deg(u) = 1 + 1 + 2 = 4, deg(v) = 2"
+    },
+    {
+     "type": "RECT",
+     "mag": 24.3,
+     "a": "the honest registers: the null graph — 5 vertices, 0 edges, every degr"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-graphs-and-their-vocabulary/ex-L3-solfig-0",
+   "cap": "The degree-sum check on the new six-vertex register: a 6-cycle plus one chord, degrees three, two, two, three, two, two,",
+   "real": 6,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 9.7,
+     "a": "deg 3"
+    },
+    {
+     "type": "RECT",
+     "mag": 17.7,
+     "a": "deg 2"
+    },
+    {
+     "type": "RECT",
+     "mag": 17.7,
+     "a": "deg 2"
+    },
+    {
+     "type": "RECT",
+     "mag": 9.7,
+     "a": "deg 3"
+    },
+    {
+     "type": "RECT",
+     "mag": 17.7,
+     "a": "deg 2"
+    },
+    {
+     "type": "RECT",
+     "mag": 17.7,
+     "a": "deg 2"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-connectivity-euler-and-hamilton/ex-L3-solfig-0",
+   "cap": "The pentagon register with one chord: degrees three, two, three, two, two, an Euler path from P to R traced in six steps",
+   "real": 6,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 25.9,
+     "a": "count first, walk second: the two odd vertices P and R are the forced "
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 3"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 2"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 3"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 2"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 2"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-graphs-and-their-vocabulary/figure-7",
+   "cap": "The complete bipartite graph K(3, 3): two parts of three vertices with all nine cross edges drawn",
+   "real": 5,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 12.9,
+     "a": "PART Y — 3 vertices"
+    },
+    {
+     "type": "RECT",
+     "mag": 7.7,
+     "a": "running between the parts and none within — the register is the fest’s"
+    },
+    {
+     "type": "RECT",
+     "mag": 8,
+     "a": "the preview is honest: 6.3 builds the whole theory of matchings — whic"
+    },
+    {
+     "type": "T2T",
+     "mag": 7.5,
+     "a": "running between the parts and none within — the re",
+     "b": "the preview is honest: 6.3 builds the whole theory"
+    },
+    {
+     "type": "TINY",
+     "mag": 2.5,
+     "fs": 7,
+     "a": "the preview is honest: 6.3 builds the wh"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-bipartite-graphs-matchings-hall/ex-L5-solfig-0",
+   "cap": "A maximum matching grown by an augmenting path: the greedy stranded register, the alternating path, the flip, and the pi",
+   "real": 5,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 180.6,
+     "a": "h₂ FREE · j₂ FREE — the path h₂–j₁–h₁–j₂ exists"
+    },
+    {
+     "type": "RECT",
+     "mag": 154.5,
+     "a": "h₂–j₁, h₁–j₂, h₃–j₃ — the pinned maximum"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.8,
+     "a": "SIZE 3 = 2 + 1 — GREW BY EXACTLY ONE"
+    },
+    {
+     "type": "RECT",
+     "mag": 18.1,
+     "a": "the flip law witnessed: the path carried one more unmatched edge than "
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "SIZE 3 = 2 + 1 — GREW BY EXACTLY ONE"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-connectivity-euler-and-hamilton/figure-5",
+   "cap": "The envelope graph: square plus crease, two odd vertices, the Euler path from A to C traced in six steps",
+   "real": 5,
+   "items": [
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 3"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 2"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 3"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 2"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 2"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-connectivity-euler-and-hamilton/figure-6",
+   "cap": "The envelope has no Hamilton circuit: E pinned between A and C, and the missing edge D-B",
+   "real": 5,
+   "items": [
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 3"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 2"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 3"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 2"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 2"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-planarity-and-coloring/figure-3",
+   "cap": "The cube graph drawn planar: a square within a square, V = 8, E = 12, F = 6",
+   "real": 5,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 41,
+     "a": "f6 — the outer region"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 3"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 3"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 3"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 3"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-bipartite-graphs-matchings-hall/figure-6",
+   "cap": "Maximal versus maximum: the size-2 matching that cannot grow, beside the size-3 maximum",
+   "real": 4,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 113.6,
+     "a": "h₂ stranded — j₁ and j₃ both taken"
+    },
+    {
+     "type": "RECT",
+     "mag": 13,
+     "a": "the distinction priced: MAXIMAL is local — no single edge can be added"
+    },
+    {
+     "type": "T2T",
+     "mag": 6.4,
+     "a": "h₃",
+     "b": "h₂ stranded — j₁ and j₃ both taken"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "FREE"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-connectivity-euler-and-hamilton/ex-L3-solfig-0",
+   "cap": "The estate census: a four-vertex multigraph with seven footbridges, degrees three, four, three, four, an Euler path from",
+   "real": 4,
+   "items": [
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 3"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 4"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 3"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "deg 4"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-representation-and-isomorphism/figure-3",
+   "cap": "The squared adjacency matrix with its two pinned entries, and the walks drawn on the graph",
+   "real": 3,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 12.2,
+     "a": "D"
+    },
+    {
+     "type": "RECT",
+     "mag": 12.2,
+     "a": "E"
+    },
+    {
+     "type": "T2T",
+     "mag": 7.7,
+     "a": "the only 2-walk A to B: A-C-B",
+     "b": "A-C-A"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-bipartite-graphs-matchings-hall/ex-L3-solfig-0",
+   "cap": "The bipartite test on two new registers: a 6-cycle with a chord that two-colours, and a square with a diagonal that cont",
+   "real": 3,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 11.7,
+     "a": "4"
+    },
+    {
+     "type": "RECT",
+     "mag": 27.6,
+     "a": "the law at work: the chorded hexagon holds only even cycles (the 6-rin"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "BIPARTITE — PARTS {1, 3, 5} AND {2, 4, 6"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-planarity-and-coloring/figure-1",
+   "cap": "K4 drawn planar: the diagonal inside, the other curved outside, all four faces labelled",
+   "real": 3,
+   "items": [
+    {
+     "type": "T2T",
+     "mag": 9.7,
+     "a": "deg 3",
+     "b": "f4 — the unbounded outer region"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "outside the square,"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "inside the arc"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-planarity-and-coloring/figure-9",
+   "cap": "Greedy coloring walked on the friendship register: three colors under the Delta plus one ceiling",
+   "real": 3,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 95.2,
+     "a": "the order matters: a different order can"
+    },
+    {
+     "type": "RECT",
+     "mag": 96.2,
+     "a": "waste colors on other registers — χ never"
+    },
+    {
+     "type": "T2T",
+     "mag": 8.8,
+     "a": "waste colors on other registers — χ never",
+     "b": "χ = 3 ≤ Δ + 1 = 4"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-shortest-paths-dijkstra-met/figure-7",
+   "cap": "The cheapest route drawn bold: S to A to B to T at 7 plus 3 plus 5 equals 15, with the prev-tree edges to C and D comple",
+   "real": 3,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 368.1,
+     "a": "the five prev-pointers S→A, A→B, B→T, T→D and S→C form a SPANNING TREE"
+    },
+    {
+     "type": "RECT",
+     "mag": 432.6,
+     "a": "the five prev-pointers S→A, A→B, B→T, T→D and S→C form a SPANNING TREE"
+    },
+    {
+     "type": "T2T",
+     "mag": 5.6,
+     "a": "C",
+     "b": "the five prev-pointers S→A, A→B, B→T, T→D and S→C "
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-graphs-and-their-vocabulary/ex-L5-solfig-0",
+   "cap": "The party question walked: the friendship register as five people and seven handshakes, four people with odd handshake c",
+   "real": 2,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 28.2,
+     "a": "the party question, answered: the number of people who shake hands an "
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "THE ODD-SHAKERS ARE ALWAYS EVEN IN NUMBE"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-representation-and-isomorphism/figure-9",
+   "cap": "The seven-invariants census table: C6 against two disjoint triangles, three matches then four differences",
+   "real": 2,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 4.9,
+     "a": "THE WITNESS"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "THE WITNESS"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-bipartite-graphs-matchings-hall/figure-5",
+   "cap": "The pinned matching drawn bold: h1 to j2, h2 to j1, h3 to j3 — size 3, every house paired, j4 free",
+   "real": 2,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 10.5,
+     "a": "FREE — NO HOUSE LEFT"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "FREE — NO HOUSE LEFT"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-bipartite-graphs-matchings-hall/ex-L4-solfig-0",
+   "cap": "The maximum matching of the violation register: a to x and c to y in bold, b stranded, maximum size two",
+   "real": 2,
+   "items": [
+    {
+     "type": "CLIP",
+     "mag": 80.7,
+     "side": "right",
+     "a": "the two witnesses agree: Hall’s failing subset {a, b} forbids the comp"
+    },
+    {
+     "type": "RECT",
+     "mag": 106.7,
+     "a": "the two witnesses agree: Hall’s failing subset {a, b} forbids the comp"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-bipartite-graphs-matchings-hall/ex-L5-solfig-0",
+   "cap": "The Hall check on a new register: houses p, q, r against jobs u, v, w, x, all seven subset rows passing",
+   "real": 2,
+   "items": [
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "HALL HOLDS — THE COMPLETE MATCHING EXIST"
+    },
+    {
+     "type": "TINY",
+     "mag": 2.5,
+     "fs": 7,
+     "a": "a register the lesson never drew before:"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-connectivity-euler-and-hamilton/figure-3",
+   "cap": "The entry-exit parity argument: a degree-3 land whose third bridge-end can never pair off",
+   "real": 2,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 9,
+     "a": "THE THIRD END — no partner"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.2,
+     "a": "run the argument once: write the walk as a sequence of bridge-crossing"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-connectivity-euler-and-hamilton/ex-L4-solfig-0",
+   "cap": "The Dirac check walked twice: K(3,3) passes the bound with a Hamilton circuit traced, C6 fails the bound yet is its own ",
+   "real": 2,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 7.3,
+     "a": "C6 has every degree 2 below the bound of 3 — Dirac is silent — yet the"
+    },
+    {
+     "type": "T2T",
+     "mag": 5.8,
+     "a": "4",
+     "b": "6"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-graphs-and-their-vocabulary/figure-8",
+   "cap": "The model census: five worlds — social network, road map, web graph, dependency graph, molecule — each with its vertices",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 9.9,
+     "a": "the CS shelf is the standing customer — Data Structures stores the gra"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-representation-and-isomorphism/figure-6",
+   "cap": "Isomorphism as relabelling: the path P4 under a bijection of its vertex set is still P4",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 7.9,
+     "a": "σ carries the edges along"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-bipartite-graphs-matchings-hall/figure-1",
+   "cap": "The committee register drawn bipartite: three houses left, four jobs right, six crossing edges",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 17.3,
+     "a": "THE JOBS — PART V₂"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-bipartite-graphs-matchings-hall/figure-7",
+   "cap": "Hall's condition verified on the committee register: seven subset rows, seven passes",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 14.9,
+     "a": "how to run the check: list the non-empty subsets of the house camp in "
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-bipartite-graphs-matchings-hall/figure-8",
+   "cap": "The Hall violation register: N({a, b}) = {x} — two houses, one neighbour, no complete matching",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 6,
+     "a": "verdict, by the necessity direction: no complete matching can exist on"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-planarity-and-coloring/figure-6",
+   "cap": "The two obstructions priced: K5 breaks 10 > 9, K3,3 breaks 9 > 8",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 69.9,
+     "a": "V = 6, E = 3 × 3 = 9 — bipartite, no triangles"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-shortest-paths-dijkstra-met/figure-2",
+   "cap": "The pinned road network: six vertices and nine weighted edges with every price labelled",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 357.6,
+     "a": "the direct roads out of S cost 7, 14 and 2 — and the cheapest way into"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-shortest-paths-dijkstra-met/ex-L3-solfig-0",
+   "cap": "A Dijkstra trace on a new four-vertex register P, Q, R, Z with the settling order P at 0, R at 1, Q at 3, Z at 9 and the",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 191.5,
+     "a": "P is the source; the 15-priced road R–Z is this register’s decoy"
+    }
+   ]
+  },
+  {
+   "where": "ch-06/dm-shortest-paths-dijkstra-met/ex-L4-solfig-0",
+   "cap": "The settling order read on a second register W, X, Y, Z with roads priced 2, 5, 1, 10 and 3, giving the order W at 0, X ",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 132,
+     "a": "W is the source; the 10-priced road X–Z is the decoy that loses"
+    }
+   ]
+  }
+ ]
+}

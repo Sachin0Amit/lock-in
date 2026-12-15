@@ -207,7 +207,7 @@ const dm701F1 = (title: string, desc: string): string => {
   for (const k of ['C', 'D', 'E', 'F']) parts.push(dm701Txt(P[k][0], P[k][1] + 30, 'deg 1', 9, dm701c.green, 'middle', '700'))
   parts.push(dm701Arrow(424, 122, 424, 290, dm701c.orange, 2, '', true))
   parts.push(dm701Halo(424, 196, 'HEIGHT 2', 9.5, dm701c.orange, 'middle', '700'))
-  parts.push(dm701Halo(424, 212, 'in edges', 8.5, dm701c.orange, 'middle', '700'))
+  parts.push(dm701Halo(424, 224, 'in edges', 8.5, dm701c.orange, 'middle', '700'))
   parts.push(dm701Txt(258, 372, 'levels 0, 1, 2 — the census 1, 2, 4', 9.5, dm701c.tealInk, 'middle', '700'))
   // right panel — the census as sets
   parts.push(dm701Rect(478, 38, 256, 346, 10, dm701c.white, 0.9, dm701c.sep, 1.6))
@@ -1955,7 +1955,7 @@ const dm702F6 = (title: string, desc: string): string => {
       parts.push(dm702Txt(at['7'][0] - 24, at['7'][1] + 71, 'null — the slot', 9, dm702c.red, 'middle', '700'))
     }
     parts.push(dm702Txt(cx, 276, p.walk, 12, p.color, 'middle', '700'))
-    parts.push(dm702Badge(cx, 306, p.verdict, dm702c.panel, p.vcolor, p.vcolor, 8.5))
+    parts.push(dm702Badge(cx, 331, p.verdict, dm702c.panel, p.vcolor, p.vcolor, 8.5))
   }
   parts.push(dm702Rect(26, 356, 708, 58, 8, dm702c.panel2, 0.9, dm702c.amber, 1.8))
   parts.push(dm702Txt(380, 375, 'the walk rule: under the vertex go left, over it go right — the comparisons are the numbered dots: three per walk, found or not', 9.5, dm702c.ink, 'middle', '700'))

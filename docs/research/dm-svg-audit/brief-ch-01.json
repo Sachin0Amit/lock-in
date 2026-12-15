@@ -1,0 +1,439 @@
+{
+ "chapter": "ch-01",
+ "figures_with_real_findings": 22,
+ "total_real_findings": 53,
+ "figures": [
+  {
+   "where": "ch-01/dm-implication-contrapositive-and-contradiction/figure-1",
+   "cap": "The four-way compass: two equivalence classes of conditionals compared row by row on the four-row census, with the disag",
+   "real": 8,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 4.7,
+     "a": "p → q"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.7,
+     "a": "¬q → ¬p"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.7,
+     "a": "q → p"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.7,
+     "a": "¬p → ¬q"
+    },
+    {
+     "type": "T2T",
+     "mag": 8.8,
+     "a": "(T, T)",
+     "b": "≡"
+    },
+    {
+     "type": "T2T",
+     "mag": 8.8,
+     "a": "(T, F)",
+     "b": "≠"
+    },
+    {
+     "type": "T2T",
+     "mag": 8.8,
+     "a": "(F, T)",
+     "b": "≠"
+    },
+    {
+     "type": "T2T",
+     "mag": 8.8,
+     "a": "(F, F)",
+     "b": "≡"
+    }
+   ]
+  },
+  {
+   "where": "ch-01/dm-implication-contrapositive-and-contradiction/figure-7",
+   "cap": "The counterexample dart: the universal claim that all primes are odd, built as a brick wall and pierced by the dart labe",
+   "real": 8,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 92,
+     "a": "∀ primes p : p is odd"
+    },
+    {
+     "type": "RECT",
+     "mag": 38.9,
+     "a": "∀ primes p : p is odd"
+    },
+    {
+     "type": "RECT",
+     "mag": 92.9,
+     "a": "∀ primes p : p is odd"
+    },
+    {
+     "type": "RECT",
+     "mag": 61,
+     "a": "REFUTED"
+    },
+    {
+     "type": "RECT",
+     "mag": 14,
+     "a": "REFUTED"
+    },
+    {
+     "type": "RECT",
+     "mag": 61,
+     "a": "REFUTED"
+    },
+    {
+     "type": "RECT",
+     "mag": 34,
+     "a": "REFUTED"
+    },
+    {
+     "type": "RECT",
+     "mag": 34,
+     "a": "REFUTED"
+    }
+   ]
+  },
+  {
+   "where": "ch-01/dm-the-logic-toolkit-assembled/figure-8",
+   "cap": "The connective census: all sixteen binary truth functions as a four-by-four panel of output columns indexed 0 to 15, wit",
+   "real": 5,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 8.8,
+     "a": "k = 6"
+    },
+    {
+     "type": "RECT",
+     "mag": 8.8,
+     "a": "k = 8"
+    },
+    {
+     "type": "RECT",
+     "mag": 8.8,
+     "a": "k = 9"
+    },
+    {
+     "type": "RECT",
+     "mag": 8.8,
+     "a": "k = 13"
+    },
+    {
+     "type": "RECT",
+     "mag": 8.8,
+     "a": "k = 14"
+    }
+   ]
+  },
+  {
+   "where": "ch-01/dm-continuous-versus-discrete/figure-3",
+   "cap": "The density picture: between the rationals 1/2 and 2/3 the witness 7/12 = 0.5833333 is marked on a number line, and belo",
+   "real": 4,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 6.9,
+     "a": "0.5"
+    },
+    {
+     "type": "RECT",
+     "mag": 5.9,
+     "a": "0.6"
+    },
+    {
+     "type": "RECT",
+     "mag": 5.9,
+     "a": "3"
+    },
+    {
+     "type": "RECT",
+     "mag": 5.9,
+     "a": "4"
+    }
+   ]
+  },
+  {
+   "where": "ch-01/dm-cartesian-products-and-power-sets/figure-8",
+   "cap": "The chapter synthesis map: six station badges 1.1 through 1.6 on a spine, with seven door panels for chapters 2 through ",
+   "real": 3,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 100.4,
+     "a": "handshakes industrial"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.4,
+     "a": "handshakes industrial"
+    },
+    {
+     "type": "RECT",
+     "mag": 100.1,
+     "a": "handshakes industrial"
+    }
+   ]
+  },
+  {
+   "where": "ch-01/dm-continuous-versus-discrete/figure-1",
+   "cap": "The two worlds: a smooth thermometer curve with the reading 24.7 °C on the left, and a bar census of 31 dots with the 30",
+   "real": 2,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 12.4,
+     "a": "24.9 °C — between, and the supply never runs out"
+    },
+    {
+     "type": "RECT",
+     "mag": 225.3,
+     "a": "24.9 °C — between, and the supply never runs out"
+    }
+   ]
+  },
+  {
+   "where": "ch-01/dm-continuous-versus-discrete/ex-L3-solfig-0",
+   "cap": "The floor and ceiling quartet resolved on the negative side: the clause test at −2.7 passes m = −3, refuses m = −2, and ",
+   "real": 2,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 9.9,
+     "a": "the stair below: −3 ≤ −2.7 < −2"
+    },
+    {
+     "type": "RECT",
+     "mag": 9.9,
+     "a": "the stair below: 2 ≤ 2.7 < 3"
+    }
+   ]
+  },
+  {
+   "where": "ch-01/dm-continuous-versus-discrete/ex-L3-solfig-0",
+   "cap": "The doubling census verified: the eight three-bit strings spawn two children each into the sixteen four-bit strings, wit",
+   "real": 2,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 5.4,
+     "a": "append 0"
+    },
+    {
+     "type": "RECT",
+     "mag": 5.4,
+     "a": "append 1"
+    }
+   ]
+  },
+  {
+   "where": "ch-01/dm-the-logic-toolkit-assembled/figure-4",
+   "cap": "The implication as a promise: four lanes for the four census rows, with the (T, F) lane’s broken promise marked in red a",
+   "real": 2,
+   "items": [
+    {
+     "type": "CLIP",
+     "mag": 20.7,
+     "side": "right",
+     "a": "both honest: premise kept, promise kept"
+    },
+    {
+     "type": "CLIP",
+     "mag": 38.4,
+     "side": "right",
+     "a": "premise KEPT, promise BROKEN — the leak"
+    }
+   ]
+  },
+  {
+   "where": "ch-01/dm-the-logic-toolkit-assembled/figure-7",
+   "cap": "The quantifier scan on the domain 1 to 6: two universal sweep bars — one clean and one failing at x = 1 — above a green ",
+   "real": 2,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 64,
+     "a": "x = 1 fails — the witness"
+    },
+    {
+     "type": "T2T",
+     "mag": 6.7,
+     "a": "∀x (x > 2):",
+     "b": "x = 1 fails — the witness"
+    }
+   ]
+  },
+  {
+   "where": "ch-01/dm-the-logic-toolkit-assembled/ex-L5-solfig-0",
+   "cap": "The quantifier negation sweep on the domain 1 to 6: the universal claim failing at x = 1, its negation holding, and the ",
+   "real": 2,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 64,
+     "a": "x = 1 fails — the witness"
+    },
+    {
+     "type": "T2T",
+     "mag": 6.7,
+     "a": "∀x (x > 2):",
+     "b": "x = 1 fails — the witness"
+    }
+   ]
+  },
+  {
+   "where": "ch-01/dm-implication-contrapositive-and-contradiction/figure-3",
+   "cap": "The proof-decision tree: read the shape of the goal to choose between the direct, contrapositive and contradiction costu",
+   "real": 2,
+   "items": [
+    {
+     "type": "CLIP",
+     "mag": 28.9,
+     "side": "right",
+     "a": "the costume is chosen for the convenience of the march — every provabl"
+    },
+    {
+     "type": "RECT",
+     "mag": 88.9,
+     "a": "the costume is chosen for the convenience of the march — every provabl"
+    }
+   ]
+  },
+  {
+   "where": "ch-01/dm-cartesian-products-and-power-sets/figure-3",
+   "cap": "The order law versus the set law: two distinct grid dots for the pairs (1,2) and (2,1) on the left, one blob for the set",
+   "real": 2,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 18.4,
+     "a": "≠"
+    },
+    {
+     "type": "RECT",
+     "mag": 13.9,
+     "a": "≠"
+    }
+   ]
+  },
+  {
+   "where": "ch-01/dm-continuous-versus-discrete/figure-6",
+   "cap": "The powers-of-two census as an eleven-bar doubling chart from 1 to 1024, drawn true to scale, with the byte bar amber an",
+   "real": 1,
+   "items": [
+    {
+     "type": "T2T",
+     "mag": 5.2,
+     "a": "256",
+     "b": "the byte — 2⁸"
+    }
+   ]
+  },
+  {
+   "where": "ch-01/dm-continuous-versus-discrete/ex-L2-solfig-0",
+   "cap": "The density midpoint computation drawn: the average of 1/2 and 2/3 computed step by step and marked as 7/12, then iterat",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 7.9,
+     "a": "the first average: 7/12"
+    }
+   ]
+  },
+  {
+   "where": "ch-01/dm-the-logic-toolkit-assembled/figure-5",
+   "cap": "The vacuous-truth empty room: a universal claim over an empty room, with the scan finding no occupants and the verdict T",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 13.8,
+     "a": "EMPTY"
+    }
+   ]
+  },
+  {
+   "where": "ch-01/dm-sets-functions-and-sequences-at-work/figure-5",
+   "cap": "The arithmetic ladder: bars for the terms 3 through 39 of the progression with common difference 4, the Gauss pairing ar",
+   "real": 1,
+   "items": [
+    {
+     "type": "T2T",
+     "mag": 8.2,
+     "a": "35",
+     "b": "five pairs, every pair 42 — the Gauss pairing bank"
+    }
+   ]
+  },
+  {
+   "where": "ch-01/dm-sets-functions-and-sequences-at-work/figure-6",
+   "cap": "The doubling bars: the powers of two from 1 to 1024 drawn as bars to one honest scale, with the sum 2047 = 2¹¹ − 1 calle",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 166.1,
+     "a": "— bigger than the 1023 every bar before it adds to"
+    }
+   ]
+  },
+  {
+   "where": "ch-01/dm-sets-functions-and-sequences-at-work/figure-8",
+   "cap": "The telescoping collapse: four bands splitting the terms 1/2, 1/6, 1/12 and 1/20 into reciprocal differences, interior c",
+   "real": 1,
+   "items": [
+    {
+     "type": "CLIP",
+     "mag": 52.4,
+     "side": "left",
+     "a": "checked at the engine’s own checkpoint k = 4: 1/20 = 1/4 − 1/5 — the s"
+    }
+   ]
+  },
+  {
+   "where": "ch-01/dm-sets-functions-and-sequences-at-work/ex-L3-solfig-0",
+   "cap": "The inclusion-exclusion arithmetic drawn: the naive sum 22 + 18 double-pays the both-9, the repair subtracts 9 once, and",
+   "real": 1,
+   "items": [
+    {
+     "type": "CLIP",
+     "mag": 13,
+     "side": "left",
+     "a": "|M ∪ C| = 31"
+    }
+   ]
+  },
+  {
+   "where": "ch-01/dm-sets-functions-and-sequences-at-work/ex-L5-solfig-0",
+   "cap": "The geometric sum checked against 2¹¹ − 1: the ladder of running totals 1, 3, 7, …, 2047 each one under a power of two, ",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 22.7,
+     "a": "← +1"
+    }
+   ]
+  },
+  {
+   "where": "ch-01/dm-implication-contrapositive-and-contradiction/ex-L5-solfig-0",
+   "cap": "The descent step drawn both ways: from p equals two m to four m squared equals two q squared to q squared equals two m s",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 7.9,
+     "a": "the engine check at m = 3: 36 = 36 — the halving is exact, both direct"
+    }
+   ]
+  }
+ ]
+}

@@ -3340,7 +3340,7 @@ const dm803F2 = (title: string, desc: string): string => {
   p.push(dm803Rect(24, 44, 506, 240, 10, dm803c.panel, 0.4, dm803c.sep, 1.6))
   p.push(dm803Txt(277, 58, 'THE FURNITURE — TWO ROWS, FOUR GRAY COLUMNS', 10, dm803c.tealInk, 'middle', '700'))
   const ox = 150, oy = 98, cw = 92, ch = 66
-  p.push(dm803Halo(334, 70, 'the Gray cycle 00, 01, 11, 10 — every neighbouring pair (and the seam) differs in exactly one bit', 8.5, dm803c.orange, 'middle', '700'))
+  p.push(dm803Halo(277, 240, 'the Gray cycle 00, 01, 11, 10 — every neighbouring pair (and the seam) differs in exactly one bit', 8.5, dm803c.orange, 'middle', '700'))
   p.push(dm803KGrid(ox, oy, cw, ch, ['0', '1'], dm803Gray, 'x', 'yz',
     (r, c) => 'm' + dm803M3(r, c), undefined,
     (r, c) => {
@@ -3349,8 +3349,8 @@ const dm803F2 = (title: string, desc: string): string => {
     }))
   p.push(dm803Arrow(112, 131, 112, 163, dm803c.teal, 2, '', true))
   p.push(dm803Txt(103, 150, '1 bit', 8, dm803c.tealInk, 'middle', '700'))
-  p.push(dm803Txt(277, 250, 'every cell is one minterm — the map is the truth table, folded', 9.5, dm803c.tealInk, 'middle', '700'))
-  p.push(dm803Txt(277, 268, 'row x = 0: m0 m1 m3 m2 · row x = 1: m4 m5 m7 m6', 9, dm803c.mid, 'middle', '600'))
+  p.push(dm803Txt(277, 258, 'every cell is one minterm — the map is the truth table, folded', 9.5, dm803c.tealInk, 'middle', '700'))
+  p.push(dm803Txt(277, 276, 'row x = 0: m0 m1 m3 m2 · row x = 1: m4 m5 m7 m6', 9, dm803c.mid, 'middle', '600'))
   // right panel — why Gray
   p.push(dm803Rect(546, 44, 190, 240, 10, dm803c.white, 0.9, dm803c.sep, 1.6))
   p.push(dm803Txt(641, 62, 'WHY GRAY CODE', 10, dm803c.tealInk, 'middle', '700'))
@@ -3438,7 +3438,7 @@ const dm803F4 = (title: string, desc: string): string => {
   p.push(dm803Ring(ox, oy, cw, ch, 0, 1, 2, 2, dm803c.green, 3.4))
   p.push(dm803Ring(ox, oy, cw, ch, 1, 1, 1, 2, dm803c.teal, 3.4, 12))
   p.push(dm803Ring(ox, oy, cw, ch, 1, 1, 2, 3, dm803c.orange, 3.4, 19))
-  p.push(dm803Halo(ox + 2 * cw + cw / 2, oy + ch + ch / 2, 'm7 wears all three rings', 8.0, dm803c.red, 'middle', '700'))
+  p.push(dm803Halo(277, 254, 'm7 wears all three rings', 8.0, dm803c.red, 'middle', '700'))
   const pairRows: Array<[string, string]> = [
     ['yz — m3 + m7: x drops', 'green'],
     ['xz — m5 + m7: y drops', 'teal'],
@@ -3660,7 +3660,7 @@ const dm803F8 = (title: string, desc: string): string => {
   p.push(dm803Txt(380, 18, 'THE SEVEN IMPLICANTS OF THE MAJORITY — THREE PRIMES, FOUR MINTERMS', 12.5, dm803c.ink, 'middle', '700'))
   // top-left — the map with the three prime rings
   p.push(dm803Rect(24, 40, 400, 220, 10, dm803c.panel, 0.4, dm803c.sep, 1.6))
-  p.push(dm803Txt(224, 56, 'THE MAP — THE THREE PRIME PAIRS', 10, dm803c.tealInk, 'middle', '700'))
+  p.push(dm803Txt(330, 56, 'THE MAP — THE THREE PRIME PAIRS', 10, dm803c.tealInk, 'middle', '700'))
   const ox = 60, oy = 88, cw = 84, ch = 58
   const maj = [3, 5, 6, 7]
   p.push(dm803KGrid(ox, oy, cw, ch, ['0', '1'], dm803Gray, 'x', 'yz',
@@ -3728,7 +3728,7 @@ const dm803S1 = (
   p.push(dm803Ring(ox, oy, cw, ch, 1, 1, 0, 1, dm803c.orange, 3.4))
   p.push(dm803Halo(ox + 2 * cw + 40, oy - 4, 'x′y — m2 + m3', 9, dm803c.green, 'middle', '700'))
   p.push(dm803Halo(ox + cw + 20, oy + 2 * ch + 18, 'xy′ — m4 + m5', 9, dm803c.orange, 'middle', '700'))
-  p.push(dm803Txt(259, 240, 'the two pairs sit apart: no rectangle — even through the seam — holds all four ON cells', 9, dm803c.mid, 'middle', '600'))
+  p.push(dm803Txt(259, 252, 'the two pairs sit apart: no rectangle — even through the seam — holds all four ON cells', 9, dm803c.mid, 'middle', '600'))
   // right panel — the read
   p.push(dm803Rect(510, 34, 226, 250, 10, dm803c.white, 0.9, dm803c.sep, 1.6))
   p.push(dm803Txt(623, 54, 'THE READ', 10, dm803c.tealInk, 'middle', '700'))
@@ -3796,7 +3796,8 @@ const dm803S2 = (
   p.push(dm803Badge(620, 92, '4 GATES — 1 NOT + 2 AND + 1 OR', dm803c.panel, dm803c.green, dm803c.green, 9))
   // bottom panel — the wasteful variant
   p.push(dm803Rect(24, 172, 712, 134, 10, dm803c.white, 0.9, dm803c.sep, 1.6))
-  p.push(dm803Txt(380, 190, 'THE WASTEFUL VARIANT — sx + s′y + xy: THE THIRD AND GATE BUYS NOTHING', 8.0, dm803c.tealInk, 'middle', '700'))
+  p.push(dm803Txt(400, 180, 'THE WASTEFUL VARIANT — sx + s′y + xy:', 8.0, dm803c.tealInk, 'middle', '700'))
+  p.push(dm803Txt(400, 192, 'THE THIRD AND GATE BUYS NOTHING', 8.0, dm803c.tealInk, 'middle', '700'))
   p.push(dm803Txt(46, 194, 'x', 11, dm803c.ink, 'middle', '700'))
   p.push(dm803Txt(46, 226, 's', 11, dm803c.ink, 'middle', '700'))
   p.push(dm803Txt(46, 293, 'y', 11, dm803c.ink, 'middle', '700'))
@@ -3831,7 +3832,8 @@ const dm803S2 = (
   p.push(dm803Txt(266, 276, 's′y', 9, dm803c.orange, 'middle', '700'))
   p.push(gate(320, 222, 56, 52, 'OR', dm803c.amber))
   p.push(dm803Line(376, 248, 404, 248, dm803c.orange, 2.4))
-  p.push(dm803Txt(412, 252, 'out — identical on all eight (s, x, y) triples', 8.51, dm803c.ink, 'start', '700'))
+  p.push(dm803Txt(460, 246, 'out — identical on all', 8.51, dm803c.ink, 'middle', '700'))
+  p.push(dm803Txt(460, 258, 'eight (s, x, y) triples', 8.51, dm803c.ink, 'middle', '700'))
   p.push(dm803Badge(620, 248, '5 GATES — ONE OF THEM WASTED', dm803c.panel2, dm803c.red, dm803c.red, 9))
   // census strip
   p.push(dm803Rect(24, 318, 712, 52, 8, dm803c.panel2, 0.9, dm803c.amber, 1.8))
@@ -3906,7 +3908,7 @@ const dm803S4 = (
   const p: string[] = []
   p.push(dm803Txt(380, 18, 'SOLUTION — THE 16-CELL COVER OF Σm(0, 1, 2, 6, 8, 9, 10)', 12, dm803c.ink, 'middle', '700'))
   // left panel — the 16-cell map with three rings
-  p.push(dm803Rect(24, 34, 470, 306, 10, dm803c.panel, 0.4, dm803c.sep, 1.6))
+  p.push(dm803Rect(24, 34, 470, 322, 10, dm803c.panel, 0.4, dm803c.sep, 1.6))
   p.push(dm803Txt(259, 52, 'THE MAP — THREE ESSENTIAL PRIMES, ONE FORCED COVER', 10, dm803c.tealInk, 'middle', '700'))
   const ox = 70, oy = 96, cw = 100, ch = 54
   const on = [0, 1, 2, 6, 8, 9, 10]
@@ -3922,11 +3924,11 @@ const dm803S4 = (
   p.push(dm803Corner(ox + 4 * cw, oy + 4 * ch, -1, -1, dm803c.teal))
   // w′yz′ pair — rows 00 and 01, rightmost column
   p.push(dm803Ring(ox, oy, cw, ch, 0, 1, 3, 3, dm803c.orange, 3.4))
-  p.push(dm803Halo(ox + 2 * cw, oy - 8, 'row wrap 00 with 10 — the x′y′ quad', 8.5, dm803c.green, 'middle', '700'))
-  p.push(dm803Halo(ox + 2 * cw, oy + 4 * ch + 14, 'the corners — x′z′, wrap both ways', 8.5, dm803c.tealInk, 'middle', '700'))
+  p.push(dm803Halo(ox + 2 * cw, oy + 4 * ch + 18, 'row wrap 00 with 10 — the x′y′ quad', 8.5, dm803c.green, 'middle', '700'))
+  p.push(dm803Halo(ox + 2 * cw, oy + 4 * ch + 32, 'the corners — x′z′, wrap both ways', 8.5, dm803c.tealInk, 'middle', '700'))
   p.push(dm803Halo(ox + 3.5 * cw + 10, oy + ch, 'w′yz′', 8.5, dm803c.orange, 'start', '700'))
   // right panel — the primes
-  p.push(dm803Rect(510, 34, 226, 306, 10, dm803c.white, 0.9, dm803c.sep, 1.6))
+  p.push(dm803Rect(510, 34, 226, 322, 10, dm803c.white, 0.9, dm803c.sep, 1.6))
   p.push(dm803Txt(623, 54, 'THE THREE PRIMES', 10, dm803c.tealInk, 'middle', '700'))
   p.push(dm803Txt(623, 76, 'x′y′ — m0, m1, m8, m9', 9.5, dm803c.green, 'middle', '700'))
   p.push(dm803Txt(623, 92, 'the ROW wrap: rows 00', 8.5, dm803c.ink, 'middle', '600'))
@@ -3945,10 +3947,10 @@ const dm803S4 = (
   p.push(dm803Txt(623, 306, '3 terms · 7 literals', 9, dm803c.mid, 'middle', '600'))
   p.push(dm803Badge(623, 326, 'THE COVER IS FORCED', dm803c.panel, dm803c.green, dm803c.green, 8.5))
   // census strip
-  p.push(dm803Rect(24, 356, 712, 50, 8, dm803c.panel2, 0.9, dm803c.amber, 1.8))
-  p.push(dm803Txt(380, 374, 'the row wrap pairs the top edge with the bottom: rows 00 and 10 differ in w alone, so the x′y′ quad is legal — and the four corners are one group, wrapping both directions at once', 8.31, dm803c.ink, 'middle', '700'))
-  p.push(dm803Txt(380, 390, 'every prime is essential — each owns a cell no other prime covers — so the cover is forced: F = x′y′ + x′z′ + w′yz′; check m1 (0001): x′y′ = 1, and m4 (0100): all three terms 0', 8.66, dm803c.tealInk, 'middle'))
-  return dm803Svg(760, 418, title, desc, p)
+  p.push(dm803Rect(24, 372, 712, 50, 8, dm803c.panel2, 0.9, dm803c.amber, 1.8))
+  p.push(dm803Txt(380, 390, 'the row wrap pairs the top edge with the bottom: rows 00 and 10 differ in w alone, so the x′y′ quad is legal — and the four corners are one group, wrapping both directions at once', 8.31, dm803c.ink, 'middle', '700'))
+  p.push(dm803Txt(380, 406, 'every prime is essential — each owns a cell no other prime covers — so the cover is forced: F = x′y′ + x′z′ + w′yz′; check m1 (0001): x′y′ = 1, and m4 (0100): all three terms 0', 8.66, dm803c.tealInk, 'middle'))
+  return dm803Svg(760, 434, title, desc, p)
 }
 
 /**

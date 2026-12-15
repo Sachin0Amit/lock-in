@@ -334,9 +334,10 @@ const dm901F3 = (title: string, desc: string): string => {
     parts.push(dm901Txt(x, y + 14, 'a − b = ' + ledgers[s], 8.5, dm901c.mid, 'middle', '700'))
   })
   // census strip — engine-verified
-  parts.push(dm901Rect(26, 396, 708, 46, 8, dm901c.panel2, 0.9, dm901c.amber, 1.8))
-  parts.push(dm901Txt(380, 414, 'the census, engine-enumerated: ' + (dm901EightIn ? 'all eight strings are IN the closure' : 'closure check failed') + ' — ab, ba, abab, abba, baab, baba, aabb, bbaa — and ' + (dm901FourOut ? 'all four refused strings are OUTSIDE it' : 'refusal check failed') + ': aa, bb, aba, abb', 9.5, dm901c.ink, 'middle', '700'))
-  parts.push(dm901Txt(380, 432, 'three of the eight are well-nested brackets (ab, abab, aabb) — the counting contract is what G2 pins; the nesting contract is the parser\u2019s door, and the prose below prices it', 8.62, dm901c.tealInk, 'middle'))
+  parts.push(dm901Rect(26, 396, 708, 60, 8, dm901c.panel2, 0.9, dm901c.amber, 1.8))
+  parts.push(dm901Txt(380, 414, 'the census, engine-enumerated: ' + (dm901EightIn ? 'all eight strings are IN the closure' : 'closure check failed') + ' — ab, ba, abab, abba, baab, baba, aabb, bbaa —', 9.5, dm901c.ink, 'middle', '700'))
+  parts.push(dm901Txt(380, 427, 'and ' + (dm901FourOut ? 'all four refused strings are OUTSIDE it' : 'refusal check failed') + ': aa, bb, aba, abb', 9.5, dm901c.ink, 'middle', '700'))
+  parts.push(dm901Txt(380, 446, 'three of the eight are well-nested brackets (ab, abab, aabb) — the counting contract is what G2 pins; the nesting contract is the parser\u2019s door, and the prose below prices it', 8.62, dm901c.tealInk, 'middle'))
   return dm901Svg(760, 458, title, desc, parts)
 }
 
@@ -484,11 +485,11 @@ const dm901F8 = (title: string, desc: string): string => {
   parts.push(dm901Txt(178, 50, 'THE GRAMMAR SIDE — MAKES STRINGS', 10, dm901c.tealInk, 'middle', '700'))
   parts.push(dm901Rect(430, 32, 304, 28, 7, dm901c.green, 0.1, dm901c.green, 1.6))
   parts.push(dm901Txt(582, 50, 'THE MACHINE SIDE — TESTS STRINGS', 10, dm901c.tealInk, 'middle', '700'))
-  const rows: Array<[string, string, string, string, string]> = [
-    ['type 3 — regular', '0*1*: S → 0S | T, T → 1T | ε', 'the finite-state machine', '9.2\u2019s outputs · 9.3\u2019s recognizers — Kleene\u2019s theorem: regular exactly when some finite automaton recognizes it (9.3 names it)', dm901c.green],
-    ['type 2 — context-free', 'G1: S → 0S1 | 01 · G2: aSb | bSa | SS | ε', 'the pushdown automaton', 'a stack — the parser\u2019s machine, Data Structures\u2019 doorstep; the wrap is what the stack affords', dm901c.amber],
-    ['type 1 — context-sensitive', 'the aⁿbⁿcⁿ grammar — never shrinking', 'the linear bounded automaton', 'a tape bounded by the input — the CS shelf\u2019s ground, named forward', dm901c.orange],
-    ['type 0 — phrase-structure', 'unrestricted productions', 'the Turing machine', 'the unbounded tape — named forward: Theory of Computation and Mathematical Logic\u2019s computability chapter', dm901c.red],
+  const rows: Array<[string, string, string, string[], string]> = [
+    ['type 3 — regular', '0*1*: S → 0S | T, T → 1T | ε', 'the finite-state machine', ['9.2\u2019s outputs · 9.3\u2019s recognizers — Kleene\u2019s theorem:', 'regular exactly when some finite automaton recognizes it (9.3 names it)'], dm901c.green],
+    ['type 2 — context-free', 'G1: S → 0S1 | 01 · G2: aSb | bSa | SS | ε', 'the pushdown automaton', ['a stack — the parser\u2019s machine, Data Structures\u2019 doorstep; the wrap is what the stack affords'], dm901c.amber],
+    ['type 1 — context-sensitive', 'the aⁿbⁿcⁿ grammar — never shrinking', 'the linear bounded automaton', ['a tape bounded by the input — the CS shelf\u2019s ground, named forward'], dm901c.orange],
+    ['type 0 — phrase-structure', 'unrestricted productions', 'the Turing machine', ['the unbounded tape — named forward:', 'Theory of Computation and Mathematical Logic\u2019s computability chapter'], dm901c.red],
   ]
   rows.forEach((r, i) => {
     const y = 72 + i * 74
@@ -499,14 +500,15 @@ const dm901F8 = (title: string, desc: string): string => {
     parts.push(dm901Arrow(338, y + 34, 422, y + 34, dm901c.orange, 2.4, '', true))
     parts.push(dm901Rect(430, y, 304, 68, 9, dm901c.panel, 0.5, r[4], 1.8))
     parts.push(dm901Txt(582, y + 20, r[2], 10, dm901c.ink, 'middle', '700'))
-    parts.push(dm901Txt(582, y + 42, r[3], 7.8, dm901c.tealInk, 'middle'))
+    const detail = r[3]
+    detail.forEach((s, k) => parts.push(dm901Txt(582, detail.length === 1 ? y + 42 : y + 34 + k * 11, s, detail.length === 1 ? 7.8 : 8.0, dm901c.tealInk, 'middle')))
     parts.push(dm901Txt(582, y + 58, 'reads left to right, symbol by symbol', 7.8, dm901c.mid, 'middle'))
   })
   // census strip
   parts.push(dm901Rect(26, 372, 708, 44, 8, dm901c.panel2, 0.9, dm901c.amber, 1.8))
-  parts.push(dm901Txt(380, 389.5, 'the chapter’s contract: 9.2 owns the machines with output (the transducers — Mealy, Moore); 9.3 owns', 9.5, dm901c.ink, 'middle', '700'),
-  dm901Txt(380, 402.1, 'the recognizers (the DFA, Kleene’s theorem, the pumping lemma); this lesson owns the generators', 9.5, dm901c.ink, 'middle', '700'))
-  parts.push(dm901Txt(380, 408, 'a grammar makes a string, a machine tests one — the two directions of the bridge — and the pairing is exact at every rung of the hierarchy', 9.5, dm901c.tealInk, 'middle'))
+  parts.push(dm901Txt(380, 386.5, 'the chapter’s contract: 9.2 owns the machines with output (the transducers — Mealy, Moore); 9.3 owns', 9.5, dm901c.ink, 'middle', '700'),
+  dm901Txt(380, 399, 'the recognizers (the DFA, Kleene’s theorem, the pumping lemma); this lesson owns the generators', 9.5, dm901c.ink, 'middle', '700'))
+  parts.push(dm901Txt(380, 412, 'a grammar makes a string, a machine tests one — the two directions of the bridge — and the pairing is exact at every rung of the hierarchy', 9.5, dm901c.tealInk, 'middle'))
   return dm901Svg(760, 428, title, desc, parts)
 }
 
@@ -3231,7 +3233,7 @@ const dm903F3 = (title: string, desc: string): string => {
       const cell = '2 \u00d7 ' + r + ' + ' + b + ' = ' + val + ' \u2261 ' + res + ' \u2192 S' + res
       const hot = res === 0
       parts.push(dm903Rect(b === 0 ? 176 : 306, y - 12, 148, 25, 5, hot ? dm903c.panel2 : dm903c.white, 0.95, hot ? dm903c.amber : dm903c.sep, 1.2))
-      parts.push(dm903Txt(250, y + 4, cell, 8.6, hot ? dm903c.orange : dm903c.ink, 'middle', '700'))
+      parts.push(dm903Txt(b === 0 ? 250 : 380, y + 4, cell, 8.6, hot ? dm903c.orange : dm903c.ink, 'middle', '700'))
     }
   }
   // right panel — the walk on 1001, computed
@@ -3378,7 +3380,7 @@ const dm903F6 = (title: string, desc: string): string => {
   parts.push(dm903Txt(202, 286, 'at most |S\u2081| \u00d7 |S\u2082| states — finite \u00d7 finite is finite', 8.5, dm903c.mid, 'middle', '700'))
   // right panel — complement by swapping the accepting set
   parts.push(dm903Rect(398, 40, 336, 282, 10, dm903c.white, 0.9, dm903c.sep, 1.6))
-  parts.push(dm903Txt(566, 60, 'COMPLEMENT — SWAP THE DOUBLE CIRCLES', 10.5, dm903c.tealInk, 'middle', '700'))
+  parts.push(dm903Txt(604, 60, 'COMPLEMENT — SWAP THE DOUBLE CIRCLES', 10.5, dm903c.tealInk, 'middle', '700'))
   const c0x = 470, c0y = 128, c1x = 662, c1y = 128, c2x = 566, c2y = 236, rr = 24
   parts.push(dm903State(c0x, c0y, rr, 'S0', false, dm903c.tealInk))
   parts.push(dm903State(c1x, c1y, rr, 'S1', true, dm903c.tealInk))
@@ -3638,12 +3640,13 @@ const dm903F11 = (title: string, desc: string): string => {
   parts.push(dm903Txt(685, 60, 'in both directions', 9, dm903c.mid, 'middle', '700'))
   // the head
   parts.push(dm903Arrow(455, 34, 455, 60, dm903c.orange, 2.6))
-  parts.push(dm903Txt(455, 24, 'the read/write head', 10, dm903c.orange, 'middle', '700'))
+  parts.push(dm903Txt(462, 44, 'the read/write head', 10, dm903c.orange, 'start', '700'))
   // the finite control
   parts.push(dm903Arrow(416, 148, 450, 118, dm903c.orange, 2))
-  parts.push(dm903Rect(250, 150, 260, 52, 8, dm903c.panel, 0.5, dm903c.tealInk, 1.8))
+  parts.push(dm903Rect(250, 150, 260, 62, 8, dm903c.panel, 0.5, dm903c.tealInk, 1.8))
   parts.push(dm903Txt(380, 170, 'THE FINITE CONTROL \u2014 a DFA\u2019s soul: states + transitions', 9.5, dm903c.tealInk, 'middle', '700'))
-  parts.push(dm903Txt(380, 190, 'each step: READ the scanned cell \u00b7 WRITE a symbol \u00b7 move LEFT or RIGHT \u00b7 change state', 8.2, dm903c.ink, 'middle'))
+  parts.push(dm903Txt(380, 188, 'each step: READ the scanned cell \u00b7 WRITE a symbol \u00b7', 8.2, dm903c.ink, 'middle'))
+  parts.push(dm903Txt(380, 200, 'move LEFT or RIGHT \u00b7 change state', 8.2, dm903c.ink, 'middle'))
   // the census of the three machines
   const chips: Array<[number, string, string]> = [
     [140, 'DFA \u2014 finite memory', 'the regular languages'],
@@ -3743,8 +3746,9 @@ const dm903S3 = (): string => {
   parts.push(dm903Txt(288, 82, '0 ... 0', 10, dm903c.ink, 'middle', '700'))
   parts.push(dm903Rect(340, 60, 220, 34, 5, dm903c.teal, 0.25, dm903c.tealInk, 1.8))
   parts.push(dm903Txt(450, 82, '1 ... 1', 10, dm903c.ink, 'middle', '700'))
-  parts.push(dm903Txt(210, 111.8, 'the window |xy| at most p keeps x and y inside the 0-block, and |y| at least 1 forces y = a block of k zeros', 8.6, dm903c.ink, 'middle', '700'))
-  parts.push(dm903Txt(211, 128, 'y = 0 ... 0 \u2014 k zeros, 1 \u2264 k \u2264 p \u2014 the loop, pumpable', 8.6, dm903c.amber, 'middle', '700'))
+  parts.push(dm903Txt(210, 111.8, 'the window |xy| at most p keeps x and y inside the 0-block,', 8.6, dm903c.ink, 'middle', '700'))
+  parts.push(dm903Txt(210, 123.4, 'and |y| at least 1 forces y = a block of k zeros', 8.6, dm903c.ink, 'middle', '700'))
+  parts.push(dm903Txt(211, 136, 'y = 0 ... 0 \u2014 k zeros, 1 \u2264 k \u2264 p \u2014 the loop, pumpable', 8.6, dm903c.amber, 'middle', '700'))
   // the pumped word at i = 0
   parts.push(dm903Txt(380, 168, 'pump at i = 0 \u2014 the loop cut out:', 10, dm903c.ink, 'middle', '700'))
   parts.push(dm903Txt(190, 186, 'p \u2212 k zeros', 9, dm903c.tealInk, 'middle', '700'))
@@ -3802,7 +3806,7 @@ const dm903S5 = (): string => {
     const pre = w.slice(0, k)
     const v = dm903Val(pre)
     const st = dm903Run(pre)
-    const x = 66 + k * 148
+    const x = 26 + k * 148
     const y = 178 - k * 26
     const last = k === 4
     parts.push(dm903Rect(x, y, 132, 48, 7, last ? dm903c.panel2 : dm903c.white, 0.96, last ? dm903c.amber : dm903c.sep, 1.6))

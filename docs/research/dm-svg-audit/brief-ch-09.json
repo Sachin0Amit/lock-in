@@ -1,0 +1,444 @@
+{
+ "chapter": "ch-09",
+ "figures_with_real_findings": 14,
+ "total_real_findings": 59,
+ "figures": [
+  {
+   "where": "ch-09/dm-languages-and-grammars/figure-6",
+   "cap": "The grammar-automaton bridge: generators left, recognizers right, paired by hierarchy type",
+   "real": 18,
+   "items": [
+    {
+     "type": "CLIP",
+     "mag": 54.1,
+     "side": "right",
+     "a": "9.2’s outputs · 9.3’s recognizers — Kleene’s theorem: regular exactly "
+    },
+    {
+     "type": "CLIP",
+     "mag": 28.4,
+     "side": "right",
+     "a": "the unbounded tape — named forward: Theory of Computation and Mathemat"
+    },
+    {
+     "type": "RECT",
+     "mag": 80.1,
+     "a": "9.2’s outputs · 9.3’s recognizers — Kleene’s theorem: regular exactly "
+    },
+    {
+     "type": "RECT",
+     "mag": 21.6,
+     "a": "a stack — the parser’s machine, Data Structures’ doorstep; the wrap is"
+    },
+    {
+     "type": "RECT",
+     "mag": 54.4,
+     "a": "the unbounded tape — named forward: Theory of Computation and Mathemat"
+    },
+    {
+     "type": "T2T",
+     "mag": 4.8,
+     "a": "the recognizers (the DFA, Kleene’s theorem, the pu",
+     "b": "a grammar makes a string, a machine tests one — th"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "a finite recipe, top-down from S"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "9.2’s outputs · 9.3’s recognizers — Klee"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "reads left to right, symbol by symbol"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "a finite recipe, top-down from S"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "a stack — the parser’s machine, Data Str"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "reads left to right, symbol by symbol"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "a finite recipe, top-down from S"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "a tape bounded by the input — the CS she"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "reads left to right, symbol by symbol"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "a finite recipe, top-down from S"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "the unbounded tape — named forward: Theo"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "reads left to right, symbol by symbol"
+    }
+   ]
+  },
+  {
+   "where": "ch-09/dm-languages-and-grammars/figure-7",
+   "cap": "The type register: four rows — productions, machines, exemplars for each Chomsky type",
+   "real": 12,
+   "items": [
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "the least restriction"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "S → ε allowed at the start"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "the whole computable ocean"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "the least restriction"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "S → ε allowed at the start"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "named forward, 9.3 and the CS shelf"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "the least restriction"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "S → ε allowed at the start"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "both of this lesson’s grammars"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "the least restriction"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "S → ε allowed at the start"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "also: even-length, divisible by 3"
+    }
+   ]
+  },
+  {
+   "where": "ch-09/dm-languages-and-grammars/ex-L4-solfig-0",
+   "cap": "A type-classification walk: 0-star-1-star, 0-to-the-n 1-to-the-n, and a-to-the-n b-to-the-n c-to-the-n rung by rung",
+   "real": 8,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 26.4,
+     "a": "a never-shrinking grammar (three matched blocks)"
+    },
+    {
+     "type": "RECT",
+     "mag": 5.9,
+     "a": "the walk’s law: ask the rungs in order 3, 2, 1 — and every NO needs it"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "the language"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.9,
+     "fs": 7.6,
+     "a": "Kleene’s theorem pairs it with 9.3’s mac"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "the language"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.9,
+     "fs": 7.6,
+     "a": "the pumping lemma’s classic target"
+    },
+    {
+     "type": "TINY",
+     "mag": 2,
+     "fs": 7.5,
+     "a": "the language"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.9,
+     "fs": 7.6,
+     "a": "the CS shelf owns the exhibit"
+    }
+   ]
+  },
+  {
+   "where": "ch-09/dm-finite-state-machines-without-output/figure-7",
+   "cap": "The NFA for strings ending in 01 with some-path acceptance, and the subset construction computing its DFA",
+   "real": 4,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 4.5,
+     "a": "shorter designs — and the depth belongs to the CS shelf’s Theory of Co"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "not accepting"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "not accepting"
+    },
+    {
+     "type": "TINY",
+     "mag": 1.7,
+     "fs": 7.8,
+     "a": "ACCEPTING — contains q2"
+    }
+   ]
+  },
+  {
+   "where": "ch-09/dm-finite-state-machines-without-output/figure-8",
+   "cap": "The pairwise suffix witnesses: each of the three state pairs distinguished by a one-symbol suffix, proving the mod-3 mac",
+   "real": 4,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 4.9,
+     "a": "the same suffix, two different verdicts — the states are NOT equivalen"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.9,
+     "a": "the same suffix, two different verdicts — the states are NOT equivalen"
+    },
+    {
+     "type": "RECT",
+     "mag": 4.9,
+     "a": "the same suffix, two different verdicts — the states are NOT equivalen"
+    },
+    {
+     "type": "RECT",
+     "mag": 12.6,
+     "a": "the method — distinguish every pair, merge the indistinguishable, keep"
+    }
+   ]
+  },
+  {
+   "where": "ch-09/dm-finite-state-machines-without-output/figure-3",
+   "cap": "The doubling-rule panel: the value update 2v + b, the residue update (2r + b) mod 3 in six cells, and the walk on 1001",
+   "real": 3,
+   "items": [
+    {
+     "type": "T2T",
+     "mag": 9.7,
+     "a": "2 × 0 + 0 = 0 ≡ 0 → S0",
+     "b": "2 × 0 + 1 = 1 ≡ 1 → S1"
+    },
+    {
+     "type": "T2T",
+     "mag": 9.7,
+     "a": "2 × 1 + 0 = 2 ≡ 2 → S2",
+     "b": "2 × 1 + 1 = 3 ≡ 0 → S0"
+    },
+    {
+     "type": "T2T",
+     "mag": 9.7,
+     "a": "2 × 2 + 0 = 4 ≡ 1 → S1",
+     "b": "2 × 2 + 1 = 5 ≡ 2 → S2"
+    }
+   ]
+  },
+  {
+   "where": "ch-09/dm-languages-and-grammars/figure-3",
+   "cap": "The balanced world of G2 as a bracket census: eight members, four refusals, with derivations and nesting verdicts",
+   "real": 2,
+   "items": [
+    {
+     "type": "CLIP",
+     "mag": 15.6,
+     "side": "right",
+     "a": "the census, engine-enumerated: all eight strings are IN the closure — "
+    },
+    {
+     "type": "RECT",
+     "mag": 41.6,
+     "a": "the census, engine-enumerated: all eight strings are IN the closure — "
+    }
+   ]
+  },
+  {
+   "where": "ch-09/dm-finite-state-machines-without-output/figure-11",
+   "cap": "The Turing doorstep panel: the unbounded tape, the read/write head, the finite control, and the census of the three mach",
+   "real": 2,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 45.5,
+     "a": "each step: READ the scanned cell · WRITE a symbol · move LEFT or RIGHT"
+    },
+    {
+     "type": "T2T",
+     "mag": 5.7,
+     "a": "THE TURING DOORSTEP — UNBOUNDED TAPE, READ/WRITE H",
+     "b": "the read/write head"
+    }
+   ]
+  },
+  {
+   "where": "ch-09/dm-languages-and-grammars/figure-5",
+   "cap": "The Chomsky hierarchy as nested boxes with the witness pair labelled in the rings",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 6.3,
+     "a": "the chain: regular ⊊ context-free ⊊ context-sensitive ⊊ phrase-structu"
+    }
+   ]
+  },
+  {
+   "where": "ch-09/dm-finite-state-machines-with-output/figure-7",
+   "cap": "The unit-delay register: the two-state machine and the tapes 1011 in, 0101 out",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 5.5,
+     "a": "the leading 0 — the start state’s memory"
+    }
+   ]
+  },
+  {
+   "where": "ch-09/dm-finite-state-machines-without-output/figure-6",
+   "cap": "The closure constructions: the product machine for union, and the swapped accepting set for complement",
+   "real": 1,
+   "items": [
+    {
+     "type": "T2T",
+     "mag": 6.8,
+     "a": "COMPLEMENT — SWAP THE DOUBLE CIRCLES",
+     "b": "0"
+    }
+   ]
+  },
+  {
+   "where": "ch-09/dm-finite-state-machines-without-output/figure-9",
+   "cap": "The pumping-lemma panel: a repeated state along a long run, the loop between the two visits, and the pumped family all a",
+   "real": 1,
+   "items": [
+    {
+     "type": "RECT",
+     "mag": 21.1,
+     "a": "every pumped variant lands the machine in the SAME final state — cut t"
+    }
+   ]
+  },
+  {
+   "where": "ch-09/dm-finite-state-machines-without-output/ex-L6-solfig-0",
+   "cap": "The induction ladder on 1001: each prefix with its value, residue and state, climbing to the accepting final state",
+   "real": 1,
+   "items": [
+    {
+     "type": "CLIP",
+     "mag": 3.7,
+     "side": "right",
+     "a": "9 mod 3 = 0 → S0"
+    }
+   ]
+  },
+  {
+   "where": "ch-09/dm-finite-state-machines-without-output/ex-L6-solfig-0",
+   "cap": "The pumping argument on the witness word: y forced into the zero block, pumping at i = 0 breaking the equal counts",
+   "real": 1,
+   "items": [
+    {
+     "type": "CLIP",
+     "mag": 3,
+     "side": "left",
+     "a": "the window |xy| at most p keeps x and y inside the 0-block, and |y| at"
+    }
+   ]
+  }
+ ]
+}
