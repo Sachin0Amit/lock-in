@@ -90,12 +90,12 @@ const mech8BF1 = (): string => {
   b.push(mech8BTxt(p2x - 14, p2y + 22, 'further along, arm STILL 1.5 m', 11, c82.green, 'end'))
   b.push(mech8BArrow(px + 8, py + 6, px + 74, py - 17, c82.amber, 2.4))
   b.push(mech8BTxt(px + 80, py - 22, 'v = 4 m s⁻¹', 11.5, c82.amber, 'start'))
-  b.push(mech8ABadgePill(b))
+  b.push(mech8BBadgePill(b))
   b.push(mech8BTxt(370, 300, 'L = m·v·d = 0.5 × 4 × 1.5 = 3.0 kg·m² s⁻¹ — CONSTANT all along the line', 12.5, c82.tealInk))
   return mech8BSvg(740, 322, 'A puck sliding straight past a point: the perpendicular arm of one point five metres is the same at every position, so the angular momentum never changes', b.join(''))
 }
 /* helper for F1 badge row */
-const mech8ABadgePill = (b: string[]): string =>
+const mech8BBadgePill = (b: string[]): string =>
   mech8BBadge(120, 52, 'moment arm = the perpendicular distance') + mech8BPill(120, 84, 'L_O = m·v·d, no θ in sight')
 /* F2 — W2 the circular-orbit bead: the track circle r = 0.8 m (1 m = 110 px),
  * v tangential, L out of the plane. */
