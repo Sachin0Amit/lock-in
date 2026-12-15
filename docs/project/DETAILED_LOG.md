@@ -5001,3 +5001,15 @@ push: recorded in WORKLOG below.
 - Fast gates: esbuild OK, tsc 0 repo-wide, lint 0, scan_cs65 ALL CLEAN 18 files (ROOT path fixed for the remount), pack v5 877 written (+6), routes 200 x6 prod-standalone.
 - Deferral: verifier + figure pass + e2e + exam-coverage + ledgers ride the next cs fire (the CS pointer carries the chain verbatim); shelter-committed and pushed.
 ## 2026-12-15 — exam-gap lane RUN 22 (job 555249, the 05:20 +08 fire): riders first — the thermo ch.3 SVG-audit re-ride 10/0 after 10 at-source label/path fixes (the run-21 debt) + the e2e-thermo3 battery 96/0 with the KaTeX-floor calibration to the live census — then anatomy ch.4 CLOSED COMPLETE 4 of 4: 6 empty seat deaths -> orchestrator-writes; 4.1 6,156w 76/76 [1,4,0,1,2]; 4.2 6,009w 85/85 [2,1,4,2,0]; 4.3 6,014w 82/82 [0,2,1,2,4]; 4.4 6,014w 77/77 [3,0,1,0,4]; pin 101/101; assemble_anat4 + book.ts swap (17 lessons / 4 chapters); verify-anat-ch04 79/79 (17-key whole-book distinctness); lint 0, scoped tsc 0, pack 875 (+4) check PASS, routes 200 x4 prod-standalone, SVG audit 27/0 (12 fixes at source), coverage 857/857, toc 4023/4023; the anatomy E2E battery 156/36 (calibration: KaTeX floor + click-probe timing) — the calibrated re-ride rides next fire FIRST; mcat/fmge/usmle rows extended with the ch.4 mapping; pointer -> slot 4 skip -> slot 5 hindi ch.3
+
+
+## CHEMISTRY RUN 17 (2026-12-15, 05:35 IST fire): physical-chemistry ch.4 'Ionic Equilibria' CLOSED COMPLETE 7 of 7 — the RUN 16 open bank + the seven seats + the full ladder in one fire
+step-0: 4ad99f0a..75e90f76 ff-pulled (the stale fchem-ch04-wip untracked drafts rescued to /tmp/step0-backup — the remote tracked versions stand per FIRST-SHIPPED-STANDS; the ff-merge completed clean after moving the untracked dirs aside).
+seats: THE SECOND-EMPTY-DEATH LAW — the 7-agent wave + the 3-agent relaunch wave returned 9 empty responses with nothing staged; orchestrator-writes per the runs 5/6/7/14/22 precedent: every seat staged-written, then engine-gated; 4.5 the one agent-survivor (sources order repaired to SPEC).
+rider 1: fix_fphys4_tex.py (doubled 25+16+1 residuals to 0); gen_fphys4_harnesses.py -> 382/382 after two harness-check corrections (runtime-KaTeX exemption; caption-prefix scope) + the 405 sources repair.
+rider 2: gen_fphys4_rasters.py 7 rasters; the double NO-WATERMARK GATE with one regeneration ride (the salts 'PH'-text candidate rejected).
+rider 3: assemble_fphys4.py -> ch-04.ts 401,182 chars + book.ts swap + STATUS (the TDZ reorder caught by the parse gate).
+rider 4: verify-book-fphys4.ts 109/109; tsc.fphys-ch04 0 new; lint 0 errors; lib:pack v48 888 lessons (+7 on 881) / 6,824,817 words; routes 200 x7 prod-standalone (fresh-static + fresh-pack forced).
+rider 5: audit-fphys4-svg.sh two rounds 15 -> 4 -> 0 issues x7 (footers shortened/layered, band chips shortened, the titration badge moved clear of the box text); e2e-fphys4.sh 357/357 (KaTeX floors from the body-zone census 33/27/6/5/32/7/0).
+ship: ledgers written; WORK_INVENTORY regenerated; pointer -> RUN 18 ch.5 'Electrochemistry (the fold)'.
+push: recorded in WORKLOG below.
