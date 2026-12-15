@@ -2302,6 +2302,17 @@ export const chapter01: Chapter = {
         },
         {
           kind: 'para',
+          text: 'The picture below paints the ledger\u2019s twelfth month as Fibonacci\u2019s 1202 problem asked it: one walled Pisan meadow, holding the whole year\u2019s arithmetic at once. The lone pair nibbling by the wooden gate in the foreground is month $1$ — the newborn pair the problem plants in the field. Behind them the meadow thickens in waves: pairs born last month standing beside the mature pairs that produced them, every cluster the sum of the two clusters before it, exactly the table\u2019s column read as a landscape. No numerals are painted: the numbers stay in the ledger above, where a recursion belongs — the field carries the story, the table carries the arithmetic, and the rule joining them is the one this lesson spent its whole length earning.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/arithmetic-and-number-systems/ans-1-3-fibonacci-rabbit-field.webp',
+          alt: 'A soft storybook watercolor scene: a sunlit walled meadow near Pisa in 1202 with golden-green grass and wildflowers, one small pair of young rabbits by a wooden gate in the foreground and larger clusters of rabbit pairs lounging and hopping toward the back, an old stone farmhouse with cypress trees on the hillside beyond a low stone wall, warm afternoon light in amber, sage green and dusty rose washes.',
+          caption:
+            'Fibonacci\u2019s field at the ledger\u2019s twelfth month. The lone pair at the gate is month 1; each cluster behind it is the sum of the two clusters before it — the recursion $F_n = F_{n-1} + F_{n-2}$ drawn as a landscape, with the arithmetic itself kept in the ledger table above.',
+        },
+        {
+          kind: 'para',
           text: 'Properties of recursively defined sequences are proved by induction over the recursion — the ledger\u2019s structure *is* the induction. Three of its facts are banked as exercises: the sum of the first $n$ values is $F_{n+2} - 1$ (swept to $n = 30$; instance $1 + 1 + 2 + 3 + 5 + 8 = 20 = F_8 - 1$); consecutive Fibonacci numbers share no divisor (swept to $25$ — the proof needs Euclid\u2019s algorithm, chapter 3); and Zeckendorf\u2019s theorem, that every natural number is a sum of non-consecutive Fibonaccis ($100 = 89 + 8 + 3$; Exercise L6-2 runs the strong induction). A sequence invented to count rabbits now paces growth models, algorithms and the analysis of spirals — and its engine is precisely this lesson\u2019s ground floor: base, step, and the licence to lean on what came before.',
         },
         {
@@ -2422,6 +2433,30 @@ export const chapter01: Chapter = {
                     'Hence (i) least $11$; (ii) least $1$ — and the truth set $\\{1, 5, 6, 7, \\dots\\}$ is not an interval: a least element needs no neighbourhood.',
                   ],
                   answer: '(i) 11; (ii) 1 (with 2, 3, 4 all failing)',
+                  figures: [
+                    {
+                      caption: 'The least-element scan of part (ii), drawn n = 1 to 8: 2ⁿ beats n² at 1, dies at 2, 3, 4 (equality twice), and never looks back from 5 on. The truth set {1, 5, 6, 7, …} is not an interval — which is the point: a least element needs no neighbourhood, and the upward scan still stops at the first member.',
+                      svg: `<svg viewBox="0 0 760 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eight boxes for n equals 1 to 8 comparing 2 to the n against n squared: true at 1, false at 2, 3, 4, true from 5 to 8 — the truth set is not an interval">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="28" font-size="13" fill="currentColor" text-anchor="middle">the scan for 2ⁿ &gt; n²: true at 1 — dead at 2, 3, 4 — never looks back from 5 on</text>
+  <g stroke="currentColor" stroke-width="1.4" fill="none">
+    ${Array.from({ length: 8 }, (_, i) => `<rect x="${20 + 88 * i}" y="48" width="80" height="84" rx="8"${[1, 5, 6, 7, 8].includes(i + 1) ? ` fill="${i === 0 ? '#f59e0b' : '#16a34a'}" fill-opacity="0.08" stroke="${i === 0 ? '#f59e0b' : '#16a34a'}" stroke-width="1.6"` : ''}/>`).join('\n    ')}
+  </g>
+  <g font-size="11.5" fill="currentColor" opacity="0.8" text-anchor="middle">
+    ${Array.from({ length: 8 }, (_, i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${60 + 88 * i}" y="66">n = ${i + 1}</text>`).join('\n    ')}
+  </g>
+  <g font-size="12.5" fill="currentColor" text-anchor="middle">
+    ${Array.from({ length: 8 }, (_, i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${60 + 88 * i}" y="88">2${'¹²³⁴⁵⁶⁷⁸'[i]} = ${2 ** (i + 1)}</text>`).join('\n    ')}
+    ${Array.from({ length: 8 }, (_, i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${60 + 88 * i}" y="108">${i + 1}² = ${(i + 1) ** 2}</text>`).join('\n    ')}
+  </g>
+  <g font-size="14" text-anchor="middle">
+    ${Array.from({ length: 8 }, (_, i) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${60 + 88 * i}" y="128" fill="${2 ** (i + 1) > (i + 1) ** 2 ? '#16a34a' : '#dc2626'}">${2 ** (i + 1) > (i + 1) ** 2 ? '✓' : '✗'}</text>`).join('\n    ')}
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="160" font-size="12" fill="#166534" text-anchor="middle">least element 1 — an upward scan stops at the first member: 2¹ = 2 &gt; 1 ✓</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="182" font-size="12" fill="currentColor" opacity="0.85" text-anchor="middle">the truth set {1, 5, 6, 7, …} is not an interval: it starts, dies, restarts — a least element needs no neighbourhood</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="212" font-size="12" fill="currentColor" opacity="0.85" text-anchor="middle">part (i): 10² = 100 is not &gt; 100; 11² = 121 ✓ — the least element is 11</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Write out the first eight Fibonacci numbers, and confirm $F_7 = F_6 + F_5$ by direct addition.',
@@ -2547,6 +2582,60 @@ export const chapter01: Chapter = {
                     'Hence the step; with the base, every $n \\ge 2$ factors into primes. Instances: $12 = 2 \\cdot 2 \\cdot 3$; $60 = 2 \\cdot 2 \\cdot 3 \\cdot 5$ ✓ (the script swept the claim to $300$). Chapter 4 upgrades existence to UNIQUENESS — the fundamental theorem of arithmetic.',
                   ],
                   answer: 'every n ≥ 2 is a product of primes; 12 = 2·2·3, 60 = 2·2·3·5',
+                  figures: [
+                    {
+                      caption: 'The composite branch of the strong step as descent trees, run on the two instances: 12 splits 3 · 4 and 60 splits 4 · 15 — each factor strictly smaller — and the descent stops only at primes (green leaves), whose factor lists string together: 12 = 2 · 2 · 3, 60 = 2 · 2 · 3 · 5. Prime nodes are their own one-prime products — case one of the proof.',
+                      svg: `<svg viewBox="0 0 760 304" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two factorisation descent trees: 12 splits into 3 and 4, the 4 splits into 2 and 2; 60 splits into 4 and 15, the 4 into 2 and 2 and the 15 into 3 and 5 — primes as green leaves, with 12 equals 2 times 2 times 3 and 60 equals 2 times 2 times 3 times 5 below">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="28" font-size="13" fill="currentColor" text-anchor="middle">case two: k + 1 = a · b with 2 ≤ a, b ≤ k — both strictly smaller: descend until only primes remain</text>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <line x1="170" y1="92" x2="110" y2="148"/>
+    <line x1="170" y1="92" x2="230" y2="148"/>
+    <line x1="230" y1="186" x2="170" y2="232"/>
+    <line x1="230" y1="186" x2="290" y2="232"/>
+    <line x1="530" y1="92" x2="430" y2="148"/>
+    <line x1="530" y1="92" x2="630" y2="148"/>
+    <line x1="430" y1="186" x2="370" y2="232"/>
+    <line x1="430" y1="186" x2="490" y2="232"/>
+    <line x1="630" y1="186" x2="570" y2="232"/>
+    <line x1="630" y1="186" x2="690" y2="232"/>
+  </g>
+  <g font-size="15" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="80">12</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="174">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="174">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="80">60</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="174">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="630" y="174">15</text>
+  </g>
+  <g font-size="15" fill="#166534" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="256">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="290" y="256">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="256">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="490" y="256">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="256">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="256">5</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1.4" fill="none">
+    <rect x="138" y="56" width="64" height="36" rx="8"/>
+    <rect x="78" y="150" width="64" height="36" rx="8" fill="#16a34a" fill-opacity="0.12" stroke="#16a34a"/>
+    <rect x="198" y="150" width="64" height="36" rx="8"/>
+    <rect x="498" y="56" width="64" height="36" rx="8"/>
+    <rect x="398" y="150" width="64" height="36" rx="8"/>
+    <rect x="598" y="150" width="64" height="36" rx="8"/>
+  </g>
+  <g stroke="#16a34a" stroke-width="1.4" fill="#16a34a" fill-opacity="0.08">
+    <rect x="138" y="234" width="64" height="36" rx="8"/>
+    <rect x="258" y="234" width="64" height="36" rx="8"/>
+    <rect x="338" y="234" width="64" height="36" rx="8"/>
+    <rect x="458" y="234" width="64" height="36" rx="8"/>
+    <rect x="538" y="234" width="64" height="36" rx="8"/>
+    <rect x="658" y="234" width="64" height="36" rx="8"/>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="296" font-size="12.5" fill="#166534" text-anchor="middle">12 = 2 · 2 · 3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="296" font-size="12.5" fill="#166534" text-anchor="middle">60 = 2 · 2 · 3 · 5</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },

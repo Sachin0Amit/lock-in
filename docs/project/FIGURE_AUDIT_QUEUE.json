@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15 (run 43: ans-least-number-principle-recursion enriched — stats recomputed on the post-pack census: 894 lessons-with-figures, 3039 figure total)",
  "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
  "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
  "cursor": 73,
  "stats": {
-  "lessonsWithFigures": 871,
-  "figureTotal": 2942,
+  "lessonsWithFigures": 894,
+  "figureTotal": 3039,
   "done": 79,
-  "pending": 792
+  "pending": 815
  },
  "items": [
   {
@@ -451,20 +451,20 @@
    "lessonId": "ans-induction-proving-for-every-number",
    "bookId": "arithmetic-and-number-systems",
    "chapter": 1,
-   "figures": 10,
+   "figures": 1,
    "status": "done",
-   "lastAudited": "2026-12-15",
-   "notes": [
-    "2026-12-15 run 42: 10 figures final 0/0 DOM+VLM; 1 raster + 5 new solution SVGs added"
-   ]
+   "lastAudited": "2026-12-15"
   },
   {
    "lessonId": "ans-least-number-principle-recursion",
    "bookId": "arithmetic-and-number-systems",
    "chapter": 1,
-   "figures": 2,
+   "figures": 10,
    "status": "done",
-   "lastAudited": "2026-11-11"
+   "lastAudited": "2026-12-15",
+   "notes": [
+    "2026-12-15 run 43: 10 figures final 0/0 DOM+VLM (layer-1 0 issues x9 SVGs expanded; layer-2 light+dark on the raster and both new solution SVGs); 1 storybook-watercolor raster + 2 new solution SVGs (the 2^n>n^2 truth-set scan line, the 12/60 factorisation descent trees) added; one real fix at source pre-ship (the scan boxes' tint list [1,4,5,6,7] was the wrong truth-set membering + the rects g lacked fill=none, black-fill defect in light mode — caught by the mounted VLM pass, recomputed, re-rendered, re-verified)"
+   ]
   },
   {
    "lessonId": "ans-division-with-rest-the-division-algorithm",
@@ -3064,6 +3064,48 @@
    "status": "pending"
   },
   {
+   "lessonId": "alg-what-an-algorithm-owes",
+   "bookId": "algorithms",
+   "chapter": 1,
+   "figures": 3,
+   "status": "pending"
+  },
+  {
+   "lessonId": "alg-correctness-induction-invariants",
+   "bookId": "algorithms",
+   "chapter": 1,
+   "figures": 3,
+   "status": "pending"
+  },
+  {
+   "lessonId": "alg-computational-thinking",
+   "bookId": "algorithms",
+   "chapter": 1,
+   "figures": 3,
+   "status": "pending"
+  },
+  {
+   "lessonId": "alg-modeling-story-to-structure",
+   "bookId": "algorithms",
+   "chapter": 1,
+   "figures": 3,
+   "status": "pending"
+  },
+  {
+   "lessonId": "alg-expressing-algorithms",
+   "bookId": "algorithms",
+   "chapter": 1,
+   "figures": 3,
+   "status": "pending"
+  },
+  {
+   "lessonId": "alg-unit-1-completion-review",
+   "bookId": "algorithms",
+   "chapter": 1,
+   "figures": 2,
+   "status": "pending"
+  },
+  {
    "lessonId": "os-the-manager-layer-and-its-illusions",
    "bookId": "operating-systems",
    "chapter": 1,
@@ -3946,6 +3988,20 @@
    "status": "pending"
   },
   {
+   "lessonId": "mech-kinetic-diagram-free-body",
+   "bookId": "engineering-mechanics",
+   "chapter": 8,
+   "figures": 6,
+   "status": "pending"
+  },
+  {
+   "lessonId": "mech-angular-momentum-gyroscopic-glimpse",
+   "bookId": "engineering-mechanics",
+   "chapter": 8,
+   "figures": 6,
+   "status": "pending"
+  },
+  {
    "lessonId": "therm-systems-boundaries-properties",
    "bookId": "thermodynamics",
    "chapter": 1,
@@ -4432,6 +4488,34 @@
    "lessonId": "hin-cardinal-numbers",
    "bookId": "hindi",
    "chapter": 2,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "hin-tam-census",
+   "bookId": "hindi",
+   "chapter": 3,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "hin-transitive-ne-rule",
+   "bookId": "hindi",
+   "chapter": 3,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "hin-participles-compounds",
+   "bookId": "hindi",
+   "chapter": 3,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "hin-conjunctive-participle",
+   "bookId": "hindi",
+   "chapter": 3,
    "figures": 4,
    "status": "pending"
   },
@@ -6074,6 +6158,55 @@
    "status": "pending"
   },
   {
+   "lessonId": "pchem-ostwald-dilution",
+   "bookId": "physical-chemistry",
+   "chapter": 4,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "pchem-ph-families",
+   "bookId": "physical-chemistry",
+   "chapter": 4,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "pchem-buffers-henderson",
+   "bookId": "physical-chemistry",
+   "chapter": 4,
+   "figures": 5,
+   "status": "pending"
+  },
+  {
+   "lessonId": "pchem-polybasic-acids",
+   "bookId": "physical-chemistry",
+   "chapter": 4,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "pchem-solubility-product",
+   "bookId": "physical-chemistry",
+   "chapter": 4,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "pchem-salt-hydrolysis",
+   "bookId": "physical-chemistry",
+   "chapter": 4,
+   "figures": 5,
+   "status": "pending"
+  },
+  {
+   "lessonId": "pchem-acid-strength",
+   "bookId": "physical-chemistry",
+   "chapter": 4,
+   "figures": 5,
+   "status": "pending"
+  },
+  {
    "lessonId": "qchem-the-crisis-registers",
    "bookId": "quantum-chemistry",
    "chapter": 1,
@@ -6252,6 +6385,34 @@
    "lessonId": "anat-veterinary-anatomy-four-divisions",
    "bookId": "anatomy",
    "chapter": 3,
+   "figures": 5,
+   "status": "pending"
+  },
+  {
+   "lessonId": "anat-the-wall-and-the-hernia-craft",
+   "bookId": "anatomy",
+   "chapter": 4,
+   "figures": 7,
+   "status": "pending"
+  },
+  {
+   "lessonId": "anat-the-peritoneal-reflections-named",
+   "bookId": "anatomy",
+   "chapter": 4,
+   "figures": 5,
+   "status": "pending"
+  },
+  {
+   "lessonId": "anat-the-retroperitoneal-register-held",
+   "bookId": "anatomy",
+   "chapter": 4,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "anat-the-femoral-triangle-and-the-lower-limb-core",
+   "bookId": "anatomy",
+   "chapter": 4,
    "figures": 5,
    "status": "pending"
   }

@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-15 (run 42 done — ans-induction-proving-for-every-number 1.2 enriched, the second lesson of the SECOND book: Pass A 0/5 after 1 real SMUDGE/SELF-HALO fix at source on the pre-existing floating-chain ✗ badge (halo dropped, bold white on the saturated disc per §12); Pass B ink-sketch-watercolor raster shipped attempt-2 + scene re-scope (attempt 1 photoreal FAIL; attempt 2 style-clean but no mid-fall tilt — re-scoped to the standing ready-row per the ≤2-regen law) 5/5 PASS, slot 1, +referencing para + push/spacing caption; Pass C +5 solution SVGs (step-at-k=4-as-area / widening-gap n-vs-2ⁿ / doubling-strip-at-k=5 / squares-stack-to-91 / climb-toward-1), values code-verified, one pre-flight layout fix (L1Q1 y-escape + collision) and one VLM caption shortening (L4Q2 edge clip), quiz keys and answers untouched; gates: tsc 0 REPO-WIDE (wh-ch03-wip closed by a sibling), lint 0, pack v4 verify PASS 871, route 200, DOM 0/10, KaTeX 415/0, quiz LIVE, raster nw 895 scrolled, console 0, no overflow 390/1280; NO accuracy catch this run)",
+ "updated": "2026-12-15 (run 43 done — ans-least-number-principle-recursion 1.3 enriched, the third lesson of the SECOND book: Pass A 0/7 first pass (no fixes needed); Pass B storybook-watercolor raster first-attempt 5/5 (the Fibonacci rabbit field, the ledger's twelfth month as a landscape, no numerals inside the raster); Pass C +2 code-verified solution SVGs (the 2^n>n^2 truth-set scan line with the fill=none + correct-tint fix caught by the mounted VLM pass and recomputed at source; the 12/60 factorisation descent trees), quiz keys and answers untouched; gates: tsc 0 REPO-WIDE, lint 0, pack v5 verify PASS 894, route 200 prod-standalone, DOM 0/9, KaTeX 0, quiz LIVE 5/5 on [1,2,1,0,3], raster nw 895, E2E 24/0 (scripts/e2e-ans13.sh), no overflow 390/1280; NO accuracy catch this run)",
  "lane": "figures",
  "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
  "current": {
   "book": "arithmetic-and-number-systems",
-  "bookOrderNote": "second written book of the registry order (foundation-mathematics walked 1.1-9.4 COMPLETE across runs 1-40; ans 1.1 enriched run 41, ans 1.2 enriched run 42)",
+  "bookOrderNote": "second written book of the registry order (foundation-mathematics walked 1.1-9.4 COMPLETE across runs 1-40; ans 1.1 run 41, 1.2 run 42, 1.3 run 43)",
   "chapter": 1,
-  "lessonId": "ans-least-number-principle-recursion",
-  "lessonTitle": "The Least-Number Principle and Recursion",
+  "lessonId": "ans-division-with-rest-the-division-algorithm",
+  "lessonTitle": "Division with Rest: the Division Algorithm",
   "status": "pending",
-  "statusNote": "run 43 target; styleCursor carries slot 2 (soft storybook watercolor scene) after run 42 used slot 1"
+  "statusNote": "run 44 target; styleCursor carries slot 3 (isometric miniature diorama) after run 43 used slot 2"
  },
  "order": [
   {
@@ -54,8 +54,8 @@
   "paper-cut layered collage",
   "retro screen-print with grain, limited warm palette"
  ],
- "styleCursor": 1,
- "styleCursorNote": "run 41 carried slot 0 (flat vector textbook illustration) and shipped the successor-staircase raster first-attempt 5/5. Run 42 carries slot 1 (hand-drawn ink sketch with warm watercolor wash) — the cycle advances.",
+ "styleCursor": 3,
+ "styleCursorNote": "run 42 carried slot 1 (ink sketch + watercolor wash), run 43 carried slot 2 (soft storybook watercolor scene) — run 44 carries slot 3 (isometric miniature diorama). The cycle advances.",
  "accuracyCatches": [
   {
    "run": 18,
@@ -85,10 +85,10 @@
   "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
  ],
  "lastDone": {
-  "lessonId": "ans-architecture-of-counting-successors-order",
+  "lessonId": "ans-least-number-principle-recursion",
   "date": "2026-12-15",
-  "run": "figures lane run 41 (job 557902, 12-15 00:05 +08 fire)",
-  "summary": "Step-0: anonymous fetch 52df6060..2d13c699; recycled tree verified older-or-damaged vs origin (WT pointer byte-identical to origin's run-40 state; 42 WT-only-insertion files all PRE-KaTeX-fix; big deletions recycle truncation; 2 WT-only old ENG pin_checks backed up) — zero-loss reset --hard, tree clean on 2d13c699. Pass A: 2 real SMUDGE/SELF-HALO catches on the existing L2Q7 figure fixed at source (§12 law), re-audit 0/5. Pass B: raster FIRST-ATTEMPT 5/5 (flat vector successor staircase, slot 0, 33,066 B webp; standalone public copy re-synced after the build predated the new figures dir). Pass C: +6 solution SVGs (L1Q1 census, L1Q4 predecessor map, L2Q5 compression, L3Q8 neighbours-touch, L4Q10 endpoint pair, L6Q13 strip-cancel), values code-verified first. Detector: 3 real DOM catches on new figures (TEXT/PATH, TINY/BADGE, SMUDGE x2) fixed at source; VLM: 2 light defects redesigned (S5 hollow rings, S6 strip pill) then PASS light+dark; 2 dark claims refuted (f10 close crop, f1 pixel-identity). Gates: scoped tsc 0 (tsconfig.ans-ch01.json new), lint 0, pack v3 verify PASS 867, route 200 (dev OOM'd twice — prod standalone), DOM 0/11, KaTeX 460/0, quiz [2,0,0,1,1] LIVE 5/5 perfect, raster nw 895 scrolled, console 0, no overflow 390+1280, dark legible; e2e-ans11.sh banked 11/0. No accuracy catch. No token anywhere."
+  "run": "figures lane run 43 (job 557902, 12-15 12:05 +08 fire)",
+  "summary": "Step-0: anonymous fetch 52df6060..22323ee4 (309 commits: ENG 15, chem 17, exam-gap 22/23, cs 65, physics 18, figures 33-42); stale recycled tree tar-backed-up + reset per FIRST-SHIPPED-STANDS, ff-merge clean on 22323ee4. Pass A 0/7 first pass. Pass B slot-2 storybook watercolor raster first-attempt 5/5 (the Fibonacci rabbit field). Pass C +2 solution SVGs code-verified (truth-set scan line + descent trees); 1 real presentational catch fixed at source (fill=none + tint list). Dev-OOM wall ridden by the prod-standalone remedy; fresh-static + fresh-pack lesson re-learned. Gates: tsc 0 repo-wide, lint 0, pack v5 894, DOM 0/9, KaTeX 0, E2E 24/0, quiz LIVE 5/5, raster nw 895."
  },
  "history": [
   {
@@ -398,6 +398,13 @@
    "lesson": "ans-induction-proving-for-every-number",
    "verdict": "done",
    "figures": "5 existing re-audited (1 real halo fix on the floating-chain ✗ badge — thirty-first consecutive clean Pass A after the fix) + 1 raster shipped attempt-2 + scene re-scope 5/5 (ink sketch + watercolor wash, slot 1) + 5 solution SVGs added (1 pre-flight layout fix + 1 VLM caption shortening fixed at source; values code-verified; quiz keys [0,1,2,1,3] untouched)"
+  },
+  {
+   "run": 43,
+   "date": "2026-12-15",
+   "lesson": "ans-least-number-principle-recursion",
+   "verdict": "done",
+   "figures": "2 body re-audited + 1 raster added (slot 2 storybook watercolor) + 2 solution SVGs added"
   }
  ]
 }
