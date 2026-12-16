@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-17 04:36:41 (Asia/Kolkata)",
+  "generated": "2026-12-17 05:03:10 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -187786,6 +187786,153 @@
           "path": "docs/project/WORKLOG.md",
           "add": 2,
           "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "16fb0010baa9be141f6f6e5cdc5e6a0d8736db6c",
+      "short": "16fb0010",
+      "date": "2026-12-16 23:05",
+      "message": "exam-gap RUN 28: the RUN 27 rider battery cleared (mod ch.2 SVG audit 40->0 at source, KaTeX K_max braces 4->0, e2e-mod2 180/180) + quantum-chemistry ch.2 'Postulates and Operators' CLOSED COMPLETE 4/4 (orchestrator-writes; pin 110/110 pre-prose with 2 live-bank key collisions re-pinned; 24,062 words; verify-qchem-ch02 35/35; new-lesson SVG audit 25->0; e2e-qchem2 180/180; pack 953 written +4 exactly; lint 0 new; tsc 0; coverage 861/861; toc 4023/4023; cuet-pg researched from the official NTA portal; pointer -> RUN 29 slot 1 statistics)",
+      "filesChanged": 24,
+      "insertions": 12211,
+      "deletions": 6152,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 13,
+          "del": 8
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 7,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 6101,
+          "del": 6043
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 466,
+          "del": 38
+        },
+        {
+          "path": "docs/research/qchem-ch02-wip/check_qchem2_all.ts",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch02-wip/part-qchem201.ts",
+          "add": 588,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch02-wip/part-qchem202.ts",
+          "add": 554,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch02-wip/part-qchem203.ts",
+          "add": 530,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch02-wip/part-qchem204.ts",
+          "add": 532,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch02-wip/pin_check_qchem2.py",
+          "add": 256,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_qchem2.py",
+          "add": 158,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod2-lesson.page.js",
+          "add": 47,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod2.sh",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-qchem2-lesson.page.js",
+          "add": 46,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-qchem2.sh",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_mod2_svg.py",
+          "add": 161,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-qchem-ch02.ts",
+          "add": 185,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/quantum-chemistry/book.ts",
+          "add": 10,
+          "del": 13
+        },
+        {
+          "path": "src/data/library/books/chemistry/quantum-chemistry/ch-02.ts",
+          "add": 2261,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/modern-physics/ch-02.ts",
+          "add": 54,
+          "del": 47
+        }
+      ]
+    },
+    {
+      "sha": "9e0ec04a5b762fa7ef4a127a841efb098748a292",
+      "short": "9e0ec04a",
+      "date": "2026-12-16 23:07",
+      "message": "exam-gap RUN 28 push record — 2ff54375..16fb0010 synced (the figures-lane 46/46b mid-fire collision ridden by the FIRST-SHIPPED-STANDS rebase; shared-ledger conflicts union-resolved on the remote base; re-gated on the merged tree: pack PASS 953 written, coverage 861/861, toc 4023/4023, both chapter verifiers 35/35; ls-remote == HEAD == 16fb0010; no token)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 1
         }
       ]
     }

@@ -2150,3 +2150,8 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/fire20_capture.sh
 !/scripts/e2e-ans-23.sh
 !/scripts/e2e-ans-23.page.js
+
+# --- physics lane RUN 20 (mechanics ch.4 ground + rasters) ---
+!/scripts/pmech4_key_census.ts
+!/scripts/gen_mech4_rasters.py
+!/docs/research/pmech-ch04-wip/

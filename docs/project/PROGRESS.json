@@ -1,4 +1,22 @@
-{
+{ "physicsRun20": {
+  "run": 20,
+  "date": "2026-12-17",
+  "fire": "02:35 IST (job 557872)",
+  "lane": "mechanics ch.4 'Circular Motion and Non-Inertial Frames' — ground banked + 4 of 6 seats ALL GREEN (the time-budget deferral: 4.5 + 4.R ride RUN 21)",
+  "trim": "11-title pool -> 6 seats (terminology fold -> 4.1; total-acceleration fold -> 4.2; the THREE vertical-circle condition titles fold -> 4.3; Coriolis duplicate fold -> 4.5)",
+  "seats": [
+   "4.1 pmech-centripetal-ledger banked 7,179 words, key [0,0,0,2,3]",
+   "4.2 pmech-tangential-radial-acceleration banked 8,310 words, key [0,0,2,3,0]",
+   "4.3 pmech-vertical-circles banked 8,785 words, key [0,1,0,1,2]",
+   "4.4 pmech-rotating-frames banked 7,364 words, key [0,1,3,3,1]"
+  ],
+  "empty_deaths": "9 (swarm wave 2 x4, pair wave x2, solo x3 — the gateway wall; solo relaunches recovered 4.2 + 4.4)",
+  "pins": "pin_check_mech4.py 120/120 GREEN pre-prose (caught 6 orchestrator 6dp slips + the real-g fraction class); keys probed FREE vs the live 625-key bank",
+  "rasters": "mech4-3-loop + mech4-4-rotor webp 1344x768, the NO-WATERMARK GATE twice over (composites + z-ai vision strict sweep; the rotor slot REJECTED twice for generated text before PASS) and spliced into 403/404 at the photograph anchors",
+  "deferred": "seats 4.5 + 4.R, assembly, book.ts swap, the full gate battery, the close push — RUN 21's close chain",
+  "pushed": ["this run's banked-ground commit"]
+ },
+
  "engRun19": {
   "run": 19,
   "date": "2026-12-16/17",
