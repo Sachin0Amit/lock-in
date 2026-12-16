@@ -46,7 +46,7 @@ exercises {sets: L1/L3/L5 × 2 questions each}. NO glossary block.
 ## The chapter's pinned arithmetic (pin_check_fphys5.py 87/87 GREEN — write against THESE)
 Ground keys: Table 2.1 potentials (F₂ +2.87 / Cl₂ +1.36 / O₂+4H⁺ +1.23 / Br₂ +1.09 / Ag⁺ +0.80 / Fe³⁺+e⁻ +0.77 / I₂ +0.54 / Cu²⁺ +0.34 / H⁺ 0.00 / Pb²⁺ −0.13 / Sn²⁺ −0.14 / Ni²⁺ −0.25 / Fe²⁺ −0.44 / Cr³⁺ −0.74 / Zn²⁺ −0.76 / 2H₂O+2e⁻ −0.83 / Al³⁺ −1.66 / Mg²⁺ −2.36 [−2.37 the exercise-given] / Na⁺ −2.71 / Ca²⁺ −2.87 / K⁺ −2.93 / Li⁺ −3.05), F = 96487 C mol⁻¹, the Nernst 0.059 V constant at 298 K, Table 2.4 λ° values (H⁺ 349.6 / OH⁻ 199.1 / Na⁺ 50.1 / K⁺ 73.5 / Ca²⁺ 119.0 / Mg²⁺ 106.0 / Cl⁻ 76.3 / Br⁻ 78.1 / CH₃COO⁻ 40.9 / SO₄²⁻ 160.0), Λ°m(NaCl) 126.4 / (HCl) 425.9 / (NaAc) 91.0 / (KCl Λ°m 150.0, A 87.46), the KCl Λm–√c register, OpenStax 17.x (F 96485; the 0.0592 form; Examples 17.6 Fe+2Ag⁺ E° +1.247 → K 1.3×10⁴², ΔG° −240.6 kJ/mol; 17.6-CYL Sn+2Cu²⁺ E° +0.291 → ΔG° −56.2 kJ/mol, K 6.8×10⁹; 17.7 Co/Fe²⁺ E° −0.17, Q 0.077 → E −0.14 V; 17.8 Zn concentration cell 0.10||0.50 → +0.021 V).
 
-### Seat 5.1 The Cell Architecture (id pchem-cell-architecture, key [0,2,1,3,1], prefix fpV/fphysV, raster fphys-5-1-cell.webp)
+### Seat 5.1 The Cell Architecture (id pchem-cell-architecture, key [0,3,3,2,0], prefix fpV/fphysV, raster fphys-5-1-cell.webp)
 - Galvanic cell anatomy: oxidation at the anode (Zn → Zn²⁺ + 2e⁻), reduction at the cathode (Cu²⁺ + 2e⁻ → Cu), the salt bridge completes the circuit and keeps the solutions neutral; electrons flow anode → cathode through the wire, current convention runs the other way.
 - SHE convention: E°(H⁺/H₂) = 0.00 V is the arbitrary zero; a positive E° means the couple is a weaker reducing agent than H₂; negative means stronger.
 - E°cell = E°cathode − E°anode (reduction potentials both sides): Daniell E° = 0.34 − (−0.76) = 1.10 V.
@@ -106,4 +106,4 @@ Ground keys: Table 2.1 potentials (F₂ +2.87 / Cl₂ +1.36 / O₂+4H⁺ +1.23 /
 - Prereqs: ['pchem-kohlrausch-faraday', 'pchem-emf-ledger'].
 
 ## Quiz keys (banked-free, fphys5_key_census.ts evidence — re-probed after the recycle against the live 932-key bank, all seven free)
-- 5.1 [0,2,1,3,1] · 5.2 [0,3,1,2,2] · 5.3 [3,0,1,1,3] · 5.4 [1,0,2,0,1] · 5.5 [2,2,3,0,1] · spares [0,3,3,2,0] / [3,0,1,3,1]
+- 5.1 [0,3,3,2,0] (re-pinned RUN 19: the original [0,2,1,3,1] was banked by the cs lane's alg seat 2.4 after the RUN 18 probe — the live-bank census caught it pre-ship) · 5.2 [0,3,1,2,2] · 5.3 [3,0,1,1,3] · 5.4 [1,0,2,0,1] · 5.5 [2,2,3,0,1] · spares [0,3,3,2,0] / [3,0,1,3,1]

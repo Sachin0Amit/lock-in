@@ -210,7 +210,8 @@ function runCensus(): void {
   chk('Z10f book ch.4 complete with our 7 lessons in order',
     book.chapters[3].status === 'complete' && book.chapters[3].lessons.length === 7 &&
     book.chapters[3].lessons.map((l) => l.id).join() === ids.join())
-  chk('Z10g chapters 5-12 still planned', book.chapters.slice(4).every((c) => c.status === 'planned'))
+  chk('Z10g book ch.5 complete with 5 lessons (the RUN 19 close)', book.chapters[4].status === 'complete' && book.chapters[4].lessons.length === 5)
+  chk('Z10g2 chapters 6-12 still planned (after the RUN 19 ch.5 close)', book.chapters.slice(5).every((c) => c.status === 'planned'))
 
   const allIds = allBooks.flatMap((b) => b.chapters.flatMap((c) => c.lessons.map((l) => l.id)))
   chk('Z11 the seven pchem-4 ids globally unique', ids.every((id) => allIds.filter((x) => x === id).length === 1))

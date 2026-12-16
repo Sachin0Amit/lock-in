@@ -42,7 +42,6 @@ import type { Chapter, Lesson } from '../../../types'
  * pool lines never named), the honesty law (every number pinned or trivially
  * derivable — pin_check_fphys4.py 66/66).
  */
-import type { Lesson } from '../../../src/data/library/types'
 
 // Seat 4.1 · 'Ostwald’s Dilution Law' · helper family O (fpO / fpO2 / fphysO / po*)
 // — names disjoint from every sibling seat's helpers (P owns pp*, Q owns pq*, R owns pr*,
@@ -93,7 +92,6 @@ const poAxis = (x0: number, y0: number, x1: number, y1: number, labelX: string, 
  * maps px 100→540 (1466.7 px per unit); y −0.016→0.03 maps py 300→90 (4565 px per unit);
  * crossings at α = 0.1187 → px 488.5 (kept) and α = −0.1347 → px 126.9 (rejected). */
 
-import type { Lesson } from '../../../src/data/library/types'
 
 // Seat 4.2 · 'The pH Families' · helper family P (fpP / fpP2 / fphysP / pp*)
 // — names disjoint from every sibling seat's helpers (O owns po*, Q owns pq*, R owns pr*,
@@ -142,7 +140,6 @@ const ppAxis = (x0: number, y0: number, x1: number, y1: number, labelX: string, 
 /* Solution figure S2 geometry — the family census map: four zones (strong acid / weak acid /
  * pure water / basic) across the pH strip with the pinned registers seated in each zone. */
 
-import type { Lesson } from '../../../src/data/library/types'
 
 // Seat 4.3 · 'Buffers, Henderson and the Titration Map' · helper family Q (fpQ / fpQ2 / fphysQ / pq*)
 // — names disjoint from every sibling seat's helpers (O owns po*, P owns pp*, R owns pr*,
@@ -190,7 +187,6 @@ const pqAxis = (x0: number, y0: number, x1: number, y1: number, labelX: string, 
 /* Solution figure S2 geometry — the ±1 buffer-region band: the ratio ladder 10:1 → 1:1 → 1:10
  * across pH pKa+1 → pKa−1 with the working band shaded and the 20:1 blood seat outside its edge. */
 
-import type { Lesson } from '../../../src/data/library/types'
 
 // Seat 4.4 · 'Polybasic Acids and Polyacidic Bases' · helper family R (fpR / fpR2 / fphysR / pr*)
 // — names disjoint from every sibling seat's helpers (O owns po*, P owns pp*, Q owns pq*,
@@ -238,7 +234,6 @@ const prAxis = (x0: number, y0: number, x1: number, y1: number, labelX: string, 
 /* Solution figure S2 geometry — the ratio census bar: Ka1 and the (un-numbered) Ka2 seat drawn
  * as a qualitative two-bar register with the 'Ka2 << Ka1' read-out, honest shading, no invented ratio. */
 
-import type { Lesson } from '../../../src/data/library/types'
 
 // Seat 4.5 · 'Solubility Product and the Common Ion' · helper family S (fpS / fpS2 / fphysS / ps*)
 // — names disjoint from every sibling seat's helpers (O owns po*, P owns pp*, Q owns pq*, R owns pr*,
@@ -288,7 +283,6 @@ const psAxis = (x0: number, y0: number, x1: number, y1: number, labelX: string, 
 /* Solution figure S2 geometry — the Mg(OH)₂ pH-register walk: five boxes 360×56 at x=140, y 40/122/204/286/368,
  * chained by arrows at x=320; numbered badges r=10.5 on the light disc at x=118. */
 
-import type { Lesson } from '../../../src/data/library/types'
 
 // Seat 4.6 · 'Salt Hydrolysis Priced' · helper family T (fpT / fpT2 / fphysT / pt*)
 // — names disjoint from every sibling seat's helpers (O owns po*, P owns pp*, Q owns pq*,
@@ -333,7 +327,6 @@ const ptAxis = (x0: number, y0: number, x1: number, y1: number, labelX: string, 
 /* Solution figure S2 geometry — the family census table construction: the 2×2 grid filled with
  * named salts (NaCl, CH₃COONa, NH₄Cl, NH₄CN) and their priced pH registers. */
 
-import type { Lesson } from '../../../src/data/library/types'
 
 // Seat 4.7 · 'Strength of Binary Acids and Oxyacids' · helper family U (fpU / fpU2 / fphysU / pu*)
 // — names disjoint from every sibling seat's helpers (O owns po*, P owns pp*, Q owns pq*,

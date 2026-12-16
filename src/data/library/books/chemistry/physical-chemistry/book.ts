@@ -3,17 +3,20 @@ import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
 
 /**
  * Physical Chemistry — the second book of the Chemistry shelf (the folds: Electrochemistry, Chemical Kinetics and Advanced Chemical Thermodynamics folded in).
  *
  * STATUS: IN-PROGRESS (the chemistry lane RUN 13 opened the book, 2026-12-13; RUN 14 closed
- * ch.2, 2026-12-13; RUN 16 closed ch.3, 2026-12-14; RUN 17 closed ch.4, 2026-12-15) — ch.1
- * 'Chemical Thermodynamics' COMPLETE (6 lessons, the RUN 13 six-seat close), ch.2
- * 'Thermodynamics Advanced (the fold)' COMPLETE (4 lessons, the RUN 14 four-seat close),
- * ch.3 'Chemical Equilibrium' COMPLETE (4 lessons, the RUN 15 seats + RUN 16 rider-ladder
- * close) and ch.4 'Ionic Equilibria' COMPLETE (7 lessons, the RUN 17 seven-seat
- * orchestrator-writes close under the second-empty-death law). Lesson ids use the `pchem-`
+ * ch.2, 2026-12-13; RUN 16 closed ch.3, 2026-12-14; RUN 17 closed ch.4, 2026-12-15; RUN 19
+ * closed ch.5, 2026-12-16) — ch.1 'Chemical Thermodynamics' COMPLETE (6 lessons, the RUN 13
+ * six-seat close), ch.2 'Thermodynamics Advanced (the fold)' COMPLETE (4 lessons, the RUN 14
+ * four-seat close), ch.3 'Chemical Equilibrium' COMPLETE (4 lessons, the RUN 15 seats +
+ * RUN 16 rider-ladder close), ch.4 'Ionic Equilibria' COMPLETE (7 lessons, the RUN 17
+ * seven-seat orchestrator-writes close under the second-empty-death law) and ch.5
+ * 'Electrochemistry (the fold)' COMPLETE (5 lessons, the RUN 18 open bank + the RUN 19
+ * orchestrator-writes finish — the raster wall healed). Lesson ids use the `pchem-`
  * prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Physical Chemistry owns the physical register — the THREE folds live here as full chapter sets: Electrochemistry (the Nernst-and-conductance arc), Chemical Kinetics (the rate-law arc) and Advanced Chemical Thermodynamics (the activity-and-partial-molar graduate register). The physics shelf’s heat-and-thermodynamics owns the pure-physics side; quantum-chemistry owns the quantum register; the mathematics shelf’s OR book owns the pure kinetics mathematics — cross-referenced honestly.
@@ -28,22 +31,7 @@ const chapters: Chapter[] = [
   chapter2,
   chapter3,
   chapter4,
-  {
-    number: 5,
-    slug: 'electrochemistry',
-    title: 'Electrochemistry (the fold)',
-    summary:
-      'The folded line in full: the galvanic cell\u2019s architecture with the electrode registers; the standard-potential ledger and the EMF arithmetic; the Nernst equation applied across the registers; conductance — Kohlrausch\u2019s law with molar conductivity; electrolysis with Faraday\u2019s laws; and the corrosion register priced.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Cell Architecture',
-      'The EMF Ledger',
-      'Nernst Applied',
-      'Kohlrausch and Faraday',
-      'Batteries, Fuel Cells and Corrosion',
-    ],
-  },
+  chapter5,
   {
     number: 6,
     slug: 'chemical-kinetics',

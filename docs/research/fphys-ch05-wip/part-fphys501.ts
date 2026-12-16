@@ -1,0 +1,308 @@
+import type { Lesson } from '../../../src/data/library/types'
+
+// Seat 5.1 · 'The Cell Architecture' · helper family V (fpV / fpV2 / fphysV / pv*)
+// — names disjoint from every sibling seat's helpers (W owns pw*, X owns px*,
+//   Y owns py*, Z owns pz*; ch.4 used O-U: po/pp/pq/pr/ps/pt/pu), per the chapter contract.
+
+const fpV = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5', zn: '#64748b', cu: '#d97706' }
+const fpV2 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+
+const fphysV = (w: number, h: number, aria: string, inner: string | string[]): string =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${Array.isArray(inner) ? inner.join('') : inner}</svg>`
+const pvTxt = (x: number, y: number, s: string, size = 13, color = fpV.ink, anchor = 'middle', weight = '600'): string =>
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fpV2}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+const pvLine = (x1: number, y1: number, x2: number, y2: number, color = fpV.ink, w = 1.8, dash = ''): string =>
+  `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
+const pvBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
+const pvCircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
+  `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
+const pvArrow = (x1: number, y1: number, x2: number, y2: number, color = fpV.ink, w = 1.8, dash = ''): string =>
+  pvLine(x1, y1, x2, y2, color, w, dash) + pvCircle(x2, y2, 3.5, color)
+const pvDot = (cx: number, cy: number, fill = fpV.orange): string => pvCircle(cx, cy, 4.5, fill)
+
+/* Figure 1 geometry — the Daniell anatomy: two beaker boxes joined by a salt-bridge
+ * box and a top wire carrying a voltmeter disc; electrode strips descend from the
+ * wire and END 2px above the liquid zones (no shape crossings); half-reactions and
+ * stock notes live inside the liquid boxes; the 1.10 V read-out seats under the disc. */
+
+/* Figure 2 geometry — the SHE-referenced ladder: a vertical potential axis with a
+ * 42.2 px-per-volt scale from +3.0 down to −3.4, six station rungs at the pinned
+ * values (+2.87, +0.80, +0.34, 0.00, −0.76, −3.05), each named on the right at its
+ * own baseline; a dashed zero line carries the SHE seat. */
+
+/* Figure 3 geometry — the galvanic-vs-electrolytic mirror: two side-by-side panels
+ * with mirrored line censuses, no cross-panel arrows; a centre chip carries the
+ * 'one anatomy' verdict below both. */
+
+/* Figure 4 geometry — the notation strip: the cell's line of type in one wide box,
+ * six read-out rows beneath (left half-cell, the double bar, the right half-cell,
+ * the single bars, the order law, the inert rider), no leader lines. */
+
+/* Solution figure S1 geometry — the zinc-pot verdict walk: three columns (pairing,
+ * seat, verdict) over a ledger box; every number pinned (0.34, −0.76, 1.10). */
+
+/* Solution figure S2 geometry — the Zn | Ag⁺ notation construction: two half boxes,
+ * the assembled notation box, the E° read-out at 1.56 V. */
+
+export const lessonFphysV: Lesson = {
+  id: 'pchem-cell-architecture',
+  number: '5.1',
+  title: 'The Cell Architecture',
+  concepts: ['galvanic cell anatomy', 'the anode-cathode contract', 'the salt bridge and neutrality', 'the SHE zero and the potential ladder', 'E°cell = cathode − anode', 'cell notation left to right', 'the oxidant-reductant strength ladder', 'standard conditions (1 M, 1 bar, 298 K)'],
+  objectives: [
+    'Assemble a working galvanic cell from its parts — two half-cells, the anode where oxidation lives, the cathode where reduction lives, the salt bridge that keeps both stocks neutral — and trace the electrons and the counter-ions around the full circuit.',
+    'Zero the potential scale on the standard hydrogen electrode and read the table of standard reduction potentials as a strength ladder: positive rows accept electrons eagerly, negative rows surrender them eagerly.',
+    'Price any cell from the table with one subtraction — E°cell = E°cathode − E°anode, both reduction potentials — and land the Daniell register 0.34 − (−0.76) = 1.10 V without a sign slip.',
+    'Write and read cell notation left to right (Zn(s)|Zn²⁺(1 M)||Cu²⁺(1 M)|Cu(s)), name every bar and boundary, and carry inert platinum riders for gas-and-ion couples such as Pt(s)|H₂(g)|H⁺(aq).',
+    'Use the ladder as a verdict engine: predict which couple oxidizes which, explain the zinc-pot register (a zinc vessel holding copper sulfate corrodes because E° = 1.10 V > 0), and state the standard conditions every table row assumes — 1 M, 1 bar, 298 K.',
+  ],
+  prerequisites: ['pchem-the-gibbs-engine', 'pchem-constant-arithmetic'],
+  sources: ['ncert-class12-chem-electrochemistry', 'openstax-chemistry-2e'],
+  blocks: [
+    { kind: 'heading', text: 'Two Beakers, One Running Engine' },
+    { kind: 'para', text: 'The previous lessons priced what a redox run is worth — the Gibbs ledger, the equilibrium constant, the arithmetic of spontaneity. This lesson builds the machine that collects the price. A galvanic cell is a redox reaction persuaded to do its two halves in two different places, so that the electrons it trades must travel a wire on the way from partner to partner — and traveling a wire, they are an electric current. The classic demonstration is the Daniell cell, and its anatomy is the anatomy of every galvanic cell since: a zinc strip standing in zinc sulfate solution, a copper strip standing in copper sulfate solution, the two solutions joined by a salt bridge, the two metals joined by a wire through a voltmeter. In the left half-cell the metal gives electrons up — oxidation: Zn → Zn²⁺ + 2e⁻. In the right half-cell the ions take electrons on — reduction: Cu²⁺ + 2e⁻ → Cu. The wire carries the electrons from the dissolving strip to the plating strip; the bridge carries ions between the solutions so that neither half-cell accumulates net charge; and the voltmeter reads 1.10 V under standard conditions.' },
+    { kind: 'image', src: '/figures/physical-chemistry/fphys-5-1-cell.webp', alt: 'A photorealistic Daniell galvanic cell on a laboratory bench: two glass beakers joined by an inverted U-shaped salt bridge, a grey metal strip dipping into a pale solution on the left and a coppery strip into a blue-green solution on the right, connected by wires to a voltmeter', caption: 'the assembled cell: two half-cells, one bridge, one wire — the whole apparatus a single line of chemistry running in two places at once.' },
+    { kind: 'para', text: 'The photograph is worth a slow look, because every labelled part of the schematic diagrams below answers to something real in it. The two beakers are the two half-cells — each a metal and a solution of its own ion, each the home of one half-reaction. The inverted U-tube bridging them is the salt bridge, the quiet diplomat of the whole arrangement: it does not carry the current the voltmeter measures, but without it the current stops within microseconds, because the first electrons to leave the zinc strip would strand the left beaker positively charged and the first arrivals would crowd the right beaker negative, and charge buildup kills the drive. The bridge lets ions shuffle — anions toward the anode, cations toward the cathode — so both stocks stay neutral while the run works. And the meter across the top is the whole point: it converts the chemistry into one honest number, 1.10 volts for this pair of metals, a number the rest of this lesson will derive from a table rather than trust to the meter.' },
+    { kind: 'heading', text: 'The Half-Cell Contract: Anode and Cathode' },
+    { kind: 'para', text: 'Two names organize everything, and the first discipline of the subject is to bind each name to a PROCESS, not to a polarity. The anode is the electrode where oxidation happens — always, in every electrochemical cell ever built. The cathode is where reduction happens — likewise always. In a galvanic cell running spontaneously, the metal that surrenders electrons is the anode (zinc here), and it wears the negative sign on its terminal because the electrons it releases pile up on it, waiting for the wire. The metal that receives electrons is the cathode (copper here), positive, hungry for arrivals. So for a working galvanic cell: anode negative, cathode positive, oxidation at the negative terminal, reduction at the positive terminal. Memorize the process definitions first and the signs follow as consequences — because, as the mirror section below shows, the signs swap in a driven cell while the process definitions never do.' },
+    { kind: 'para', text: 'The salt bridge deserves its own paragraph, because it is the part students most often dismiss and most badly need. Suppose the two solutions are joined by nothing but the wire above. The run starts: one zinc atom dissolves as Zn²⁺, leaving two electrons that march away — and the left solution now carries one extra positive charge. On the right, one Cu²⁺ lands on the strip as copper, removing one positive charge from a solution that now reads one negative short. Two small imbalances, each of a single elementary charge, and the cell is already dying: the left solution repels the next Zn²⁺ trying to form, the right solution clutches its remaining Cu²⁺ too hard to release, and the potential collapses. The bridge is the repair: its own ions migrate out in both directions — anions into the growing-positive left stock, cations into the growing-negative right — and neutrality is maintained continuously. The run is not two half-reactions plus a wire; it is two half-reactions, a wire, AND an ion road, all three working at once.' },
+    { kind: 'figure', caption: 'the Daniell cell anatomy: two half-cells with their electrode strips, the salt bridge joining the solutions, the wire carrying electrons from anode to cathode, and the voltmeter disc reading the standard 1.10 V.', svg: fphysV(680, 390, 'Daniell cell anatomy with zinc anode beaker, copper cathode beaker, salt bridge, wire and a voltmeter reading 1.10 volts', [
+      pvTxt(340, 26, 'the Daniell cell: two half-cells, one circuit, 1.10 V', 15, fpV.ink, 'middle', '700'),
+      pvLine(160, 58, 160, 110, fpV.ink, 1.8),
+      pvLine(160, 58, 318, 58, fpV.ink, 1.8),
+      pvCircle(340, 58, 20, fpV.white, fpV.ink, 2),
+      pvTxt(340, 63, 'V', 13, fpV.ink, 'middle', '700'),
+      pvLine(362, 58, 520, 58, fpV.ink, 1.8),
+      pvLine(520, 58, 520, 110, fpV.ink, 1.8),
+      pvArrow(200, 58, 245, 58, fpV.teal, 2.2),
+      pvTxt(222, 46, 'e⁻', 12.5, fpV.tealInk, 'middle', '700'),
+      pvArrow(435, 58, 480, 58, fpV.teal, 2.2),
+      pvTxt(457, 46, 'e⁻', 12.5, fpV.tealInk, 'middle', '700'),
+      pvTxt(340, 94, 'E°cell = 0.34 − (−0.76) = 1.10 V', 13, fpV.tealInk, 'middle', '700'),
+      pvTxt(138, 104, 'Zn', 12, fpV.zn, 'end', '700'),
+      pvTxt(542, 104, 'Cu', 12, fpV.cu, 'start', '700'),
+      pvBox(70, 140, 190, 160, fpV.white, fpV.sep),
+      pvBox(74, 180, 182, 116, fpV.panel, fpV.sep, 6),
+      pvBox(148, 108, 24, 70, fpV.zn, fpV.ink, 3),
+      pvTxt(165, 204, 'ZnSO₄(aq)', 12.5, fpV.ink, 'middle'),
+      pvTxt(165, 232, 'ANODE: Zn → Zn²⁺ + 2e⁻', 12, fpV.tealInk, 'middle', '700'),
+      pvTxt(165, 254, 'the Zn²⁺ stock rises', 12, fpV.amber, 'middle'),
+      pvBox(420, 140, 190, 160, fpV.white, fpV.sep),
+      pvBox(424, 180, 182, 116, fpV.faint, fpV.sep, 6),
+      pvBox(508, 108, 24, 70, fpV.cu, fpV.ink, 3),
+      pvTxt(535, 204, 'CuSO₄(aq)', 12.5, fpV.ink, 'middle'),
+      pvTxt(535, 232, 'CATHODE: Cu²⁺ + 2e⁻ → Cu', 12, fpV.tealInk, 'middle', '700'),
+      pvTxt(535, 254, 'the Cu²⁺ stock thins', 12, fpV.amber, 'middle'),
+      pvBox(280, 140, 120, 28, fpV.white, fpV.sep, 6),
+      pvTxt(340, 159, 'salt bridge', 12, fpV.ink, 'middle', '700'),
+      pvTxt(340, 190, 'KCl keeps both stocks neutral', 12, fpV.ink, 'middle'),
+      pvTxt(340, 122, 'electron flow: anode → cathode', 12.5, fpV.ink, 'middle', '700'),
+      pvTxt(340, 330, 'standard conditions: every census 1 M, every gas 1 bar, the thermometer at 298 K', 12.5, fpV.ink, 'middle'),
+      pvTxt(340, 356, 'the wire carries the electrons, the bridge carries the ions, the meter names the volts', 12.5, fpV.tealInk, 'middle'),
+    ]) },
+    { kind: 'para', text: 'Read the diagram as a machine with three loops running simultaneously. The electron loop is the visible one: zinc dissolves, electrons ride the wire, copper ions land. The ion loop inside each beaker is the invisible one the bridge services: as Zn²⁺ accumulates on the left, bridge anions migrate in; as Cu²⁺ is consumed on the right, bridge cations migrate in — the bridge is being spent from both ends, which is why real bridges are replenished or the run sags. The information loop is the meter: it reads the electrical pressure difference the two half-reactions establish, and that reading — not the dissolving, not the plating — is the quantity the whole chapter prices. The schematic shows all three at once, which is why the Daniell cell has survived every syllabus reform since 1836: it is the smallest machine that exercises every rule of the subject at the same time.' },
+    { kind: 'callout', tone: 'insight', title: 'The anode is where oxidation lives — whatever the poles say', text: 'Students who memorize “anode negative” are memorizing a coincidence of the galvanic cell. The durable law is process-first: anode = oxidation, cathode = reduction, in batteries being discharged, in batteries being charged, in electrolysis tanks, in corrosion pits on a steel hull. The terminal signs are consequences of which direction the run is being pushed. Hold the process definitions and every cell type in this chapter reads correctly on sight; hold only the signs and the driven cells of the later lessons will quietly lie to you.' },
+    { kind: 'para', text: 'A fair question deserves an answer before the ladder: why TWO solutions instead of one? Volta’s original pile dipped its plates into a single bath, and in a single bath the electron trade happens where the reactants meet — zinc surfaces quietly reduce copper ions directly, atom by atom, with every joule of the run’s energy released as heat at the metal surface and none of it available to a wire. The architecture of this lesson is the repair: the two partners are housed in separate solutions so the oxidized form and the reduced form NEVER meet, and the only road between them is the wire. Force the trade onto the wire and the energy arrives as an electric current instead of waste heat — the difference between a heat hand-warmer and a battery. The salt bridge then replaces the contact the single bath used to provide, completing the ionic circuit without letting the reactants touch. Every galvanic cell, from the Daniell to the lithium coin in a car key, is this one idea wearing different materials: separate the partners, let only the electrons travel.' },
+    { kind: 'heading', text: 'The Zero Point: SHE and the Ladder of Potentials' },
+    { kind: 'para', text: 'A voltmeter reads differences — it has two leads, not one. To quote a single number for one half-cell, the subject had to invent an arbitrary zero, and the zero chosen is the standard hydrogen electrode (SHE): a platinum strip bathed in hydrogen gas at 1 bar, dipping in a solution of H⁺ at 1 M, all at 298 K, assigned by convention the potential E° = 0.00 V. Platinum is the working surface because hydrogen adsorbs onto it readily and platinum itself is inert — it carries the electrons without entering the chemistry. Every table value in this chapter is a potential MEASURED against that zero: hook the couple up to the SHE, read the meter, and the reading is the couple’s standard reduction potential. The SHE’s own half-reaction, 2H⁺ + 2e⁻ → H₂, is the datum the whole ladder hangs from.' },
+    { kind: 'para', text: 'The sign of a table row now means something precise. A positive reduction potential — copper’s +0.34 V, silver’s +0.80 V, fluorine’s +2.87 V — means the couple accepts electrons more readily than hydrogen ions do: each is a WEAKER reducing agent than H₂ on its reduced side, and its oxidized form is an oxidant strong enough to pull electrons off hydrogen. A negative row — zinc’s −0.76 V, magnesium’s −2.36 V, lithium’s −3.05 V — means the couple’s reduced form gives up electrons more eagerly than hydrogen gas: zinc metal dissolves in acid liberating H₂, lithium metal attacks water, and each reduced form is a STRONGER reducing agent than H₂. The table is therefore two verdicts in one column: read a row’s height as oxidant strength of the oxidized form, and read its depth as reductant strength of the reduced form — one ladder, two directions of hunger.' },
+    { kind: 'figure', caption: 'the SHE-referenced ladder: six couples seated at their pinned standard reduction potentials on one vertical scale, fluorine at the top (+2.87 V), lithium at the bottom (−3.05 V), the arbitrary SHE zero dashed across the middle.', svg: fphysV(640, 400, 'Standard reduction potential ladder from plus 2.87 volts for fluorine down to minus 3.05 volts for lithium with the SHE zero marked', [
+      pvTxt(320, 26, 'the ladder of standard reduction potentials (against the SHE)', 15, fpV.ink, 'middle', '700'),
+      pvTxt(100, 56, 'E° (V)', 12.5, fpV.ink, 'middle', '700'),
+      pvLine(100, 70, 100, 350, fpV.ink, 1.8),
+      pvLine(94, 80, 106, 80, fpV.ink, 1.6),
+      pvTxt(86, 84, '3', 11.5, fpV.ink, 'end'),
+      pvLine(94, 207, 106, 207, fpV.ink, 1.6),
+      pvTxt(86, 211, '0', 11.5, fpV.ink, 'end'),
+      pvLine(94, 334, 106, 334, fpV.ink, 1.6),
+      pvTxt(86, 338, '−3', 11.5, fpV.ink, 'end'),
+      pvLine(60, 207, 610, 207, fpV.sep, 1.6, '6 4'),
+      pvLine(100, 86, 240, 86, fpV.teal, 2.2),
+      pvDot(100, 86, fpV.teal),
+      pvTxt(248, 90, 'F₂/F⁻ · +2.87 V — the strongest common oxidant', 12.5, fpV.tealInk, 'start', '700'),
+      pvLine(100, 173, 240, 173, fpV.ink, 2),
+      pvDot(100, 173, fpV.amber),
+      pvTxt(248, 177, 'Ag⁺/Ag · +0.80 V', 12.5, fpV.ink, 'start', '700'),
+      pvLine(100, 192, 240, 192, fpV.ink, 2),
+      pvDot(100, 192, fpV.teal),
+      pvTxt(248, 196, 'Cu²⁺/Cu · +0.34 V — the Daniell cathode', 12.5, fpV.tealInk, 'start', '700'),
+      pvDot(100, 207, fpV.red),
+      pvTxt(248, 220, 'H⁺/H₂ · 0.00 V — the SHE zero, arbitrary but fixed', 12.5, fpV.red, 'start', '700'),
+      pvLine(100, 239, 240, 239, fpV.ink, 2),
+      pvDot(100, 239, fpV.amber),
+      pvTxt(248, 243, 'Zn²⁺/Zn · −0.76 V — the Daniell anode', 12.5, fpV.amber, 'start', '700'),
+      pvLine(100, 333, 240, 333, fpV.ink, 2),
+      pvDot(100, 333, fpV.orange),
+      pvTxt(248, 337, 'Li⁺/Li · −3.05 V — Li metal: the strongest reductant', 12.5, fpV.orange, 'start', '700'),
+      pvTxt(320, 382, 'any couple above oxidizes any couple below — the ladder orders every electron trade', 12.5, fpV.tealInk, 'middle'),
+    ]) },
+    { kind: 'para', text: 'The extremes of the ladder earn their keep. Fluorine sits at +2.87 V because the fluoride ion is as stable as aqueous chemistry gets — F₂ will strip electrons from almost anything put in front of it. Lithium sits at −3.05 V because the lithium ion is small, densely hydrated, and deeply content — Li metal will hand electrons to nearly any acceptor, which is exactly why the most energetic batteries on the market are lithium batteries. Between those poles the whole battery economy of the modern world is arranged: cathode candidates from the top of the ladder, anode candidates from the bottom, and the cell voltage each pairing promises read off as the vertical gap between the two rows — the Daniell gap is 0.34 − (−0.76) = 1.10 V, the lithium-copper gap would be 0.34 − (−3.05) = 3.39 V. A table of sixty numbers and a subtraction: the entire catalogue of possible cells priced at a glance.' },
+    { kind: 'heading', text: 'The Subtraction That Prices a Cell' },
+    { kind: 'derivation', title: 'Why E°cell is cathode minus anode — and why no other order works', statement: 'Both half-cell rows are tabulated as REDUCTION potentials, but a cell runs one reduction and one oxidation. Reversing the anode half-reaction negates its Gibbs energy; dividing by −nF then turns the Gibbs bookkeeping into a potential subtraction.', steps: [
+      { label: 'Write the run as cathode reduction + anode oxidation', explanation: 'The cell reaction is the sum of two half-reactions: the cathode couple reduced (its tabulated direction) and the anode couple oxidized (the reverse of its tabulated row). Gibbs energies of summed runs add.', formula: '\\Delta_r G^{\\circ}_{\\text{cell}} = \\Delta_r G^{\\circ}_{\\text{cathode, red}} + \\Delta_r G^{\\circ}_{\\text{anode, ox}}' },
+      { label: 'Reverse a reaction, negate its Gibbs energy', explanation: 'The anode’s oxidation is its tabulated reduction run backward, so its contribution enters negated — this is the whole origin of the minus sign.', formula: '\\Delta_r G^{\\circ}_{\\text{anode, ox}} = -\\Delta_r G^{\\circ}_{\\text{anode, red}}' },
+      { label: 'Translate every Gibbs energy into a potential', explanation: 'The Gibbs engine of the prerequisite lesson, worn electrically: a half-cell moving n electrons at its standard potential carries ΔrG° = −nFE°. The electron count n is the same on both sides — the same-n law — so it factors out of the subtraction.', formula: '-nFE^{\\circ}_{\\text{cell}} = -nFE^{\\circ}_{\\text{cathode}} - \\left(-nFE^{\\circ}_{\\text{anode}}\\right)' },
+      { label: 'Divide by −nF', explanation: 'One division lands the working rule: subtract the anode’s REDUCTION potential from the cathode’s — never add, never take an absolute value, never use an oxidation potential on either side.', formula: 'E^{\\circ}_{\\text{cell}} = E^{\\circ}_{\\text{cathode}} - E^{\\circ}_{\\text{anode}}' },
+      { label: 'Seat the Daniell register', explanation: 'Copper’s row above zinc’s: the cathode +0.34 V minus the anode −0.76 V gives the standard promise of the cell in the opening photograph.', formula: 'E^{\\circ}_{\\text{cell}} = 0.34 - (-0.76) = 1.10\\,\\text{V}' },
+    ], result: 'E°cell = E°cathode − E°anode, both rows reduction potentials; the Daniell cell prices at 0.34 − (−0.76) = 1.10 V, and a negative result would simply mean the run as written goes the other way' },
+    { kind: 'para', text: 'The subtraction needs its conditions stated, because every number in the table is a promise with fine print: standard conditions — every solute at 1 M, every gas at 1 bar, the thermometer at 298 K. Those are the conditions under which the copper half-cell contributes exactly +0.34 V and the zinc half-cell exactly −0.76 V, and under which the meter in the opening photograph would read exactly 1.10 V. Starve the copper solution or flood the zinc one and the reading drifts — that drift is the next lesson’s whole subject, the correction that carries the cell’s real census. The habit to build now is to say the conditions out loud whenever a table value is quoted: “+0.34 V at 1 M, 1 bar, 298 K” is the full sentence, and the examination’s version of the same discipline is writing the conditions beside the number in every worked answer.' },
+    { kind: 'callout', tone: 'exam', title: 'The subtraction is not symmetric — the order IS the answer', text: 'E°cell = cathode − anode. Swap the rows and 0.34 − (−0.76) becomes −0.76 − 0.34 = −1.10 V, and the negative verdict is not an error but information: the run as written will not go; it runs backward with force 1.10 V. Markers award the sign specifically, so the safe habit is to name the cathode FIRST in writing — “cathode copper +0.34, anode zinc −0.76, so E°cell = 0.34 − (−0.76) = 1.10 V” — and then check the verdict against the ladder: the couple higher on the ladder must be the one being reduced, and if it is not, the subtraction was assembled backward. One line of self-checking catches the single most common sign slip in the whole subject.' },
+    { kind: 'heading', text: 'Cell Notation: the Apparatus on One Line of Type' },
+    { kind: 'para', text: 'A cell with its beakers, bridge and wire is clumsy to write inside a sentence, so the subject compresses the whole apparatus into one line of type with three punctuation rules. The cell is written Zn(s)|Zn²⁺(1 M)||Cu²⁺(1 M)|Cu(s). Single bars | mark phase boundaries — the surface where solid metal meets its solution. The double bar || marks the salt bridge, the junction between the two solutions. And the ORDER carries the meaning: the anode half-cell is written on the LEFT with the metal at the outer edge and its ion toward the bridge; the cathode half-cell on the RIGHT with its ion toward the bridge and the metal at the outer edge. Read left to right, the line is the run: zinc metal becomes zinc ions at the left boundary, the bridge carries the census between the solutions, copper ions become copper metal at the right boundary. Gases and ions that need no solid metal ride an inert electrode — the SHE itself is written Pt(s)|H₂(g)|H⁺(aq), platinum explicitly carried because the couple has no metal of its own to stand on.' },
+    { kind: 'figure', caption: 'the notation strip: the Daniell cell’s line of type in one box, and six read-out rows naming every punctuation mark — the left half-cell, the double bar, the right half-cell, the single bars, the order law, and the inert platinum rider.', svg: fphysV(680, 300, 'Cell notation anatomy strip with the Daniell line of type and six annotation rows', [
+      pvTxt(340, 26, 'the cell’s line of type, read left to right', 15, fpV.ink, 'middle', '700'),
+      pvBox(60, 66, 560, 54, fpV.white, fpV.sep),
+      pvTxt(340, 100, 'Zn(s) | Zn²⁺(1 M) || Cu²⁺(1 M) | Cu(s)', 16, fpV.tealInk, 'middle', '700'),
+      pvTxt(70, 150, 'Zn(s)|Zn²⁺(1 M): the anode half-cell — metal outermost, its own ion at the bridge', 12.5, fpV.ink, 'start'),
+      pvTxt(70, 174, 'the double bar ||: the salt bridge — the junction between the two solutions', 12.5, fpV.ink, 'start'),
+      pvTxt(70, 198, 'Cu²⁺(1 M)|Cu(s): the cathode half-cell — ion at the bridge, metal outermost', 12.5, fpV.ink, 'start'),
+      pvTxt(70, 222, 'single bars |: phase boundaries — where solid meets solution in each half-cell', 12.5, fpV.ink, 'start'),
+      pvTxt(70, 246, 'order law: anode left, cathode right — the run reads as written, left to right', 12.5, fpV.ink, 'start'),
+      pvTxt(70, 270, 'gas/ion couples ride an inert rider: Pt(s)|H₂(g)|H⁺(aq) — platinum carries the electrons', 12.5, fpV.ink, 'start'),
+      pvTxt(340, 294, 'one line of type = the whole apparatus: two half-cells, the bridge, every census at standard', 12.5, fpV.tealInk, 'middle'),
+    ]) },
+    { kind: 'para', text: 'The notation is not decoration — it is an executable specification, and fluency in both directions is tested. Reading direction: given Zn(s)|Zn²⁺(1 M)||Cu²⁺(1 M)|Cu(s), a student should extract the anode metal (zinc, leftmost), the cathode metal (copper, rightmost), both censuses (1 M each — the line itself announces standard conditions), the electron direction (left to right through the external wire, anode to cathode), and the standard potential (1.10 V from the two table rows). Writing direction: given “a cell in which zinc reduces silver ions”, a student should produce Zn(s)|Zn²⁺(1 M)||Ag⁺(1 M)|Ag(s) unprompted — anode left because zinc is oxidized, silver right because Ag⁺ is reduced — and then the same subtraction prices it: 0.80 − (−0.76) = 1.56 V. Both directions appear in the exercises, and the convention never varies: anode left, cathode right, the double bar in the middle.' },
+    { kind: 'example', title: 'Reading a copper-silver cell from its line of type', steps: [
+      'The line: Cu(s)|Cu²⁺(1 M)||Ag⁺(1 M)|Ag(s). Anode on the left: copper metal oxidized — Cu → Cu²⁺ + 2e⁻. Cathode on the right: silver ions reduced — Ag⁺ + e⁻ → Ag.',
+      'Balance the electron ledger: multiply the silver half by 2 so both halves move two electrons — the same-n law before any potential is computed.',
+      'Seat the potentials from the table: cathode silver +0.80 V; anode copper +0.34 V. Both rows are REDUCTION potentials — no sign flips at this stage.',
+      'Subtract: E°cell = 0.80 − 0.34 = 0.46 V.',
+      'Verdict: positive and comfortably so — copper hands its electrons to silver ions willingly; the run proceeds with the meter reading 0.46 V under standard conditions, and the next lesson’s ledger will show this same register priced again in Gibbs energy and again as an equilibrium constant.',
+    ], answer: 'anode Cu, cathode Ag, E°cell = 0.80 − 0.34 = 0.46 V — a positive verdict read straight off the line of type' },
+    { kind: 'callout', tone: 'historical', title: 'Daniell, 1836', text: 'John Frederic Daniell, an English chemist working on the aurora and on gas lighting, built his cell in 1836 to fix the one great defect of Volta’s pile: polarization — hydrogen bubbles coating the positive plate and strangling the current within minutes. Daniell separated the two half-reactions into two solutions and let the copper half quietly consume what the zinc half produced; his cell delivered a steady current for hours and became the first dependable source of electricity for the new telegraph companies. The salt bridge of every modern teaching laboratory is the lineal descendant of his porous pot barrier, and the 1.10 V this lesson prices is, nearly unchanged, the number his cell displayed.' },
+    { kind: 'heading', text: 'The Strength Ladder at Work' },
+    { kind: 'para', text: 'The table of standard reduction potentials is usually met as a long list to be memorized; it is better met as a single ordered verdict machine. Every row is a reduction potential, so the ladder runs from the most eager electron-ACCEPTOR at the top to the most eager electron-DONOR (its reduced form) at the bottom, and one comparison rule answers every pairing question: any couple above oxidizes any couple below. Fluorine oxidizes everything on the page; lithium metal reduces everything on the page. For any two rows the spontaneous direction is always the one that pairs the upper couple’s OXIDIZED form with the lower couple’s REDUCED form, and the cell that harnesses that pairing prices at the gap between the rows. No sign convention to remember beyond the subtraction itself — the ladder’s order does the thinking.' },
+    { kind: 'table', caption: 'the working slice of the standard reduction potential table (298 K, against the SHE) — the rows this chapter prices with, seated on the ladder of the figure above', head: ['couple (reduction)', 'E° (V)', 'the read'], rows: [
+      ['F₂ + 2e⁻ → 2F⁻', '+2.87', 'the strongest common oxidant — strips electrons from nearly everything'],
+      ['Cl₂ + 2e⁻ → 2Cl⁻', '+1.36', 'halogen tier: oxidizes every metal below the middle of the ladder'],
+      ['O₂ + 4H⁺ + 4e⁻ → 2H₂O', '+1.23', 'the oxygen couple — corrosion’s cathodic partner in acid'],
+      ['Br₂ + 2e⁻ → 2Br⁻', '+1.09', 'mid-halogen: still above every common metal'],
+      ['Ag⁺ + e⁻ → Ag', '+0.80', 'precious-metal tier — oxidized by very little, reduced by almost anything'],
+      ['Fe³⁺ + e⁻ → Fe²⁺', '+0.77', 'the iron(III) step — the ladder’s working oxidation register'],
+      ['Cu²⁺ + 2e⁻ → Cu', '+0.34', 'the Daniell cathode — accepts electrons from zinc willingly'],
+      ['2H⁺ + 2e⁻ → H₂', '0.00', 'the SHE zero — the arbitrary datum the whole scale hangs from'],
+      ['Fe²⁺ + 2e⁻ → Fe', '−0.44', 'below hydrogen: iron metal dissolves in acid liberating H₂'],
+      ['Zn²⁺ + 2e⁻ → Zn', '−0.76', 'the Daniell anode — the classic sacrificial electron donor'],
+      ['Mg²⁺ + 2e⁻ → Mg', '−2.36', 'alkaline-earth tier — attacks steam and acid vigorously'],
+      ['Li⁺ + e⁻ → Li', '−3.05', 'the strongest reductant in aqueous registers — the battery metal'],
+    ] },
+    { kind: 'para', text: 'One register from the source text shows the ladder making a practical verdict with no laboratory at all — the zinc pot. Store a copper sulfate solution in a vessel made of zinc and the storage decision is a cell decision: copper’s row (+0.34 V) sits above zinc’s (−0.76 V), so copper ions oxidize zinc metal spontaneously, E°cell = 0.34 − (−0.76) = 1.10 V. The pot plates itself with copper while dissolving from wherever the solution touches — the vessel IS the anode the moment the chemistry starts. The same arithmetic, run in reverse, is the technology of galvanizing: zinc coated on steel sits BELOW iron’s row (−0.76 below −0.44), so even a scratched zinc coat corrodes itself first and protects the steel underneath — the sacrificial anode is the ladder exploited on purpose. Storage, plating, protection: one table, one subtraction, three engineering answers.' },
+    { kind: 'figure', caption: 'the galvanic-versus-electrolytic mirror: the same anode-cathode anatomy run in both directions — spontaneous on the left with chemical energy flowing out, driven on the right with electrical energy flowing in; the process identity holds while the pole signs swap.', svg: fphysV(680, 340, 'Galvanic versus electrolytic cell comparison with mirrored energy flow and pole signs', [
+      pvTxt(340, 26, 'one anatomy, two directions of run', 15, fpV.ink, 'middle', '700'),
+      pvBox(40, 60, 290, 210, fpV.white, fpV.sep),
+      pvBox(350, 60, 290, 210, fpV.white, fpV.sep),
+      pvTxt(185, 88, 'GALVANIC — runs itself', 13.5, fpV.tealInk, 'middle', '700'),
+      pvTxt(185, 114, 'ΔG° < 0 · E° > 0', 13, fpV.ink, 'middle', '700'),
+      pvTxt(185, 138, 'chemical energy → electrical energy', 12.5, fpV.ink, 'middle'),
+      pvTxt(185, 162, 'electrons: anode → cathode by their own drive', 12.5, fpV.ink, 'middle'),
+      pvTxt(185, 186, 'the anode is the negative pole', 12.5, fpV.ink, 'middle'),
+      pvTxt(185, 210, 'the cathode is the positive pole', 12.5, fpV.ink, 'middle'),
+      pvTxt(185, 236, 'the Daniell cell · E° = 1.10 V', 12.5, fpV.tealInk, 'middle', '700'),
+      pvTxt(495, 88, 'ELECTROLYTIC — pushed by a source', 13.5, fpV.amber, 'middle', '700'),
+      pvTxt(495, 114, 'ΔG° > 0 · E° < 0', 13, fpV.ink, 'middle', '700'),
+      pvTxt(495, 138, 'electrical energy → chemical energy', 12.5, fpV.ink, 'middle'),
+      pvTxt(495, 162, 'electrons still: anode → cathode', 12.5, fpV.ink, 'middle'),
+      pvTxt(495, 186, 'the anode is now the positive pole', 12.5, fpV.ink, 'middle'),
+      pvTxt(495, 210, 'the cathode is now the negative pole', 12.5, fpV.ink, 'middle'),
+      pvTxt(495, 236, 'plating tanks and charging batteries', 12.5, fpV.amber, 'middle'),
+      pvBox(295, 282, 90, 28, fpV.panel2, fpV.amber, 6),
+      pvTxt(340, 301, 'one anatomy', 12.5, fpV.ink, 'middle', '700'),
+      pvTxt(340, 332, 'the process identity never moves — only the pole signs and the energy direction do', 12.5, fpV.tealInk, 'middle'),
+    ]) },
+    { kind: 'para', text: 'The mirror earns its place early because corrosion — the chapter’s closing register — is a galvanic cell nobody asked to build, and electroplating is an electrolytic cell built on purpose; both reuse every rule this lesson set. The essential reading is the stability of the PROCESS definitions across the mirror: oxidation is at the anode and reduction at the cathode in BOTH panels, while the terminal signs flip and the energy arrow reverses. A student who has only “anode = negative” misreads the driven panel; a student with the process rule reads both panels correctly forever. The driven panel also explains the language of the battery industry: charging a secondary battery runs it electrolytically (its anode and cathode roles swap internally while the charger pushes electrons backward), and discharging returns it to the galvanic panel of the diagram.' },
+    { kind: 'callout', tone: 'warn', title: 'The two classic slips of this lesson', text: 'Slip one: reading the table as oxidation potentials and subtracting blindly — every row is a REDUCTION potential; the oxidation half is handled by the subtraction itself, never by pre-flipping signs. Slip two: assembling the subtraction backward (anode − cathode), which returns −1.10 V for the Daniell cell and invites the wrong verdict. The repair for both is one habit: name the cathode aloud first (the couple being reduced — the upper row of the ladder), then subtract the anode row from it, then check that the result is positive for a run the ladder endorses. A negative result is information — the run runs backward — but only when it ARRIVES from a correctly assembled subtraction.' },
+    { kind: 'para', text: 'The examination reads this lesson through four question shapes. Shape one: anatomy — name anode, cathode, bridge, electron direction and ion direction for a described cell; the process definitions plus the bridge paragraph answer it. Shape two: the subtraction — compute E°cell for a named pairing, with the sign carrying marks; the derivation’s five steps are the model write-up. Shape three: notation — write the line of type for a described cell or read a cell from its line; the order law plus the inert-rider rule cover every case at this level. Shape four: ladder verdicts — predict spontaneity and direction from two table rows, exactly the zinc-pot register. Across all four shapes the same three-line discipline closes every answer: name the half-reactions with the electron count balanced, subtract cathode − anode, and state the verdict with units and conditions. The chapter’s remaining lessons assume that discipline as their native language.' },
+    { kind: 'para', text: 'The architecture lesson also fixes the vocabulary the whole shelf will use: half-cell, salt bridge, standard conditions, the SHE zero, reduction potential, cell notation. What it deliberately does NOT yet do is explain WHERE the numbers come from — why zinc’s row is −0.76 V rather than −0.7, and what the meter reading would become if the censuses left 1 M. The next lesson opens that ledger: the same subtraction wearing Gibbs-energy units, the equilibrium constant it implies, and the constant that connects the electrical and thermodynamic languages — the Faraday. Then the lesson after prices the drift when conditions depart from standard, and the conductance lessons that follow carry the current through the SOLUTION side of the photograph. Every one of those registers quotes this lesson’s architecture: two half-cells, one bridge, one subtraction — the machine on which the whole subject runs.' },
+    { kind: 'para', text: 'One last note on the meter itself, because the photograph shows a real instrument and real instruments are part of the architecture. A voltmeter built for this work draws almost no current — its resistance is enormous — because any current it draws pushes the cell’s own run forward: zinc dissolves a little faster, copper plates a little faster, the censuses shift, and the reading sags below the value the table promises. The meter is designed to READ the pressure without SPENDING it, the electrical analogue of a thermometer that measures a bath without cooling it. That is why the standard potentials of this lesson are quoted as potentials at all: they are measurements of the run’s drive taken at the threshold of running, before the censuses move. The next lesson makes the census movement itself exact — the correction that carries a cell from its standard promise to its working delivery — and the meter’s honesty there becomes an equation. For now, carry the architectural fact: the reading is 1.10 V because the meter took nothing to get it.' },
+    { kind: 'quiz', title: 'Check yourself', items: [
+      { q: 'In any working electrochemical cell, oxidation always takes place at —',
+        options: ['the anode, by definition — the name is bound to the process, whatever the cell type', 'the cathode, because reduction releases the electrons that oxidation needs', 'the electrode connected to the positive terminal of the meter', 'the salt bridge, where the two solutions trade electrons'],
+        answer: 0,
+        explain: 'The anode is DEFINED as the electrode where oxidation happens — in galvanic cells, electrolytic tanks, charging batteries and corroding surfaces alike. The terminal signs are consequences that flip with the direction of the run; the process identity never does. Option B describes the cathode (reduction), and option C confuses the polarity of a galvanic cell with the definition — in a driven cell the anode is the positive pole. Option D invents a job the bridge does not do: it carries ions, never electrons.' },
+      { q: 'A couple’s standard reduction potential reads −0.76 V (Zn²⁺/Zn). Measured against the SHE (0.00 V), that negative sign means —',
+        options: ['the measurement is unreliable — negative potentials cannot be measured', 'zinc ions are stronger oxidants than hydrogen ions', 'the SHE absorbs 0.76 V whenever it is coupled to zinc', 'zinc metal is a stronger reducing agent than hydrogen gas — it hands electrons to H⁺ spontaneously'],
+        answer: 3,
+        explain: 'A negative reduction potential says the couple’s REDUCED form gives up electrons more eagerly than H₂ does — zinc metal dissolves in acid liberating hydrogen, which is the everyday demonstration of the sign (option D). The zero is arbitrary (the SHE’s own convention), not unreliable, so option A is wrong; option B inverts the reading (a negative row means a WEAKER oxidant than H⁺); and option C garbles the comparison — the SHE is the datum, not a partner that absorbs anything.' },
+      { q: 'The Daniell cell’s standard potential is computed as —',
+        options: ['−0.76 − 0.34 = −1.10 V, the anode row minus the cathode row', '(0.34 + (−0.76))/2 = −0.21 V, the mean of the two rows', '0.34 + 0.76 = 1.10 V — potentials simply add', '0.34 − (−0.76) = 1.10 V — cathode minus anode, both reduction potentials'],
+        answer: 3,
+        explain: 'E°cell = E°cathode − E°anode with BOTH rows read as reduction potentials: 0.34 − (−0.76) = 1.10 V (option D). Option C lands the same digit by an illegal route — adding an oxidation potential hand-flipped from −0.76 — and fails the moment a student applies it to two positive rows. Option A assembles the subtraction backward and reports a spontaneous run running backward; option B averages rows, an operation no law supports. The correct route also self-checks: the couple higher on the ladder (Cu) must be the cathode.' },
+      { q: 'In the notation Zn(s)|Zn²⁺(1 M)||Cu²⁺(1 M)|Cu(s), the double vertical bar stands for —',
+        options: ['the wire that carries the electrons between the electrodes', 'the voltmeter connected across the cell', 'the salt bridge joining the two half-cells', 'the phase boundary where the solid metal meets its solution'],
+        answer: 2,
+        explain: 'The double bar || is the salt bridge — the junction between the two solutions that keeps both stocks neutral (option C). Single bars | mark phase boundaries (option D’s role); the wire and the meter never appear in the line of type at all — options A and B describe the external circuit, which the notation does not carry: it specifies the chemistry, not the hookup. Reading the line left to right — anode, bridge, cathode — reconstructs the whole apparatus, which is why the notation serves as the cell’s compressed specification.' },
+      { q: 'A copper sulfate solution is stored in a vessel made of zinc. What does the ladder predict?',
+        options: ['the vessel corrodes: copper’s row (+0.34 V) sits above zinc’s (−0.76 V), so E°cell = 0.34 − (−0.76) = 1.10 V > 0 — copper plates out while the zinc pot dissolves', 'nothing — copper ions cannot react with the metal that holds them', 'the copper ions revert to bound sulfate and precipitate harmlessly', 'the vessel plates itself with an extra protective zinc layer'],
+        answer: 0,
+        explain: 'Any couple above oxidizes any couple below: copper ions (upper row) oxidize zinc metal (lower row), and the gap prices the drive at 1.10 V — strongly spontaneous (option A). The zinc vessel is the anode of an unintended cell: it dissolves while copper plates onto it. This is the source text’s own storage register, the same arithmetic that makes zinc coatings on steel sacrificial (zinc sits below iron’s −0.44 V and corrodes first). Options B, C and D each contradict the ladder’s one comparison rule.' },
+    ] },
+    { kind: 'exercises', title: 'Exercises', sets: [
+      { level: 'L1', questions: [
+        { q: 'Assemble the Daniell cell on paper: name the anode half-reaction, the cathode half-reaction, the electron path, the ion path through the bridge, and compute E°cell from the table rows (+0.34 V for Cu²⁺/Cu, −0.76 V for Zn²⁺/Zn).',
+          solution: ['Name the halves: oxidation at the anode — Zn → Zn²⁺ + 2e⁻; reduction at the cathode — Cu²⁺ + 2e⁻ → Cu. Both halves move two electrons, so the same-n law is satisfied with n = 2.', 'Trace the electron path: released at the zinc strip, carried by the wire (through the meter) to the copper strip — anode to cathode.', 'Trace the ion path: bridge anions migrate into the left stock as Zn²⁺ accumulates; bridge cations migrate into the right stock as Cu²⁺ is consumed — neutrality held in both beakers.', 'Price it: E°cell = E°cathode − E°anode = 0.34 − (−0.76) = 1.10 V, both rows reduction potentials at 1 M, 1 bar, 298 K.', 'State the verdict: positive with 1.10 V of drive — the run proceeds spontaneously in the direction written.'],
+          answer: 'Zn → Zn²⁺ + 2e⁻ (anode), Cu²⁺ + 2e⁻ → Cu (cathode); electrons anode → cathode by wire, bridge ions keep both stocks neutral; E°cell = 0.34 − (−0.76) = 1.10 V' },
+        { q: 'Fluorine’s couple reads +2.87 V and lithium’s reads −3.05 V. State which species is the strongest common oxidant and which metal is the strongest reductant, and explain how ONE table of reduction potentials serves both verdicts.',
+          solution: ['Read the top of the ladder: F₂ at +2.87 V is the most eager electron acceptor tabulated — the strongest common oxidant; its reduced partner F⁻ is, by the same token, the feeblest reductant on the page.', 'Read the bottom: Li⁺/Li at −3.05 V means Li metal surrenders electrons more eagerly than any other tabulated metal — the strongest reductant; its partner Li⁺ is the feeblest oxidant.', 'One table, two readings: the column is ordered as REDUCTION potentials, so oxidant strength rises with E° (up the ladder) and reductant strength of the reduced form rises as E° falls (down the ladder).', 'Check the pairing rule: any couple above oxidizes any couple below — F₂ oxidizes Li (violently; in practice the two never meet in solution), and the same rule prices every quieter pairing in between.', 'Hence the verdicts and the ladder’s economy: two verdicts, one column, zero extra conventions.'],
+          answer: 'F₂ the strongest oxidant (+2.87 V, top row); Li metal the strongest reductant (−3.05 V, bottom row) — one reduction-potential column serves both because the ladder runs oxidant-strong upward and reductant-strong downward' },
+      ] },
+      { level: 'L3', questions: [
+        { q: 'The zinc-pot register: a copper sulfate solution is kept in a zinc vessel. Identify the unintended cell’s anode and cathode, write the overall reaction, compute E°cell, and state what happens to the vessel.',
+          solution: ['Identify the pairing from the ladder: Cu²⁺ (+0.34 V) above Zn (−0.76 V) — the upper couple’s oxidized form meets the lower couple’s reduced form, and that pairing runs.', 'Assign the roles: zinc metal is oxidized — the vessel wall is the ANODE; copper ions are reduced — the plating surface is the CATHODE.', 'Write the run: Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s), with n = 2 electrons traded.', 'Price it: E°cell = 0.34 − (−0.76) = 1.10 V — strongly positive, so the storage decision is a running cell.', 'Verdict: the pot corrodes wherever solution touches it while copper plates onto it — the vessel is consumed by its own contents; store CuSO₄ in glass or plastic, never in zinc (or iron, at −0.44 V — also below copper).'],
+          answer: 'anode the zinc vessel (Zn → Zn²⁺ + 2e⁻), cathode the plating copper surface; Zn + Cu²⁺ → Zn²⁺ + Cu; E°cell = 0.34 − (−0.76) = 1.10 V — the pot dissolves as copper plates out',
+          figures: [{ caption: 'the zinc-pot verdict walk: the pairing read off the ladder, the seat priced at 1.10 V, and the verdict — the vessel is the anode of its own undoing.', svg: fphysV(640, 340, 'Zinc pot verdict walk in three columns from pairing to seat to verdict at 1.10 volts', [
+            pvTxt(320, 26, 'the zinc-pot verdict: a vessel as an anode', 15, fpV.ink, 'middle', '700'),
+            pvBox(40, 60, 180, 112, fpV.panel, fpV.teal),
+            pvTxt(130, 86, 'the pairing', 13, fpV.tealInk, 'middle', '700'),
+            pvTxt(130, 110, 'Cu²⁺ + 2e⁻ → Cu', 12, fpV.ink, 'middle'),
+            pvTxt(130, 130, 'cathode row +0.34 V', 12, fpV.ink, 'middle'),
+            pvTxt(130, 152, 'Zn → Zn²⁺ + 2e⁻', 12, fpV.ink, 'middle'),
+            pvTxt(130, 166, 'anode row −0.76 V', 12, fpV.ink, 'middle'),
+            pvArrow(228, 116, 252, 116, fpV.mid, 2),
+            pvBox(256, 60, 148, 112, fpV.panel2, fpV.amber),
+            pvTxt(330, 86, 'the seat', 13, fpV.amber, 'middle', '700'),
+            pvTxt(330, 114, 'E°cell = 0.34 − (−0.76)', 12.5, fpV.ink, 'middle', '700'),
+            pvTxt(330, 140, '= 1.10 V', 15, fpV.tealInk, 'middle', '700'),
+            pvTxt(330, 162, 'cathode − anode', 12, fpV.ink, 'middle'),
+            pvArrow(412, 116, 436, 116, fpV.mid, 2),
+            pvBox(440, 60, 160, 112, fpV.white, fpV.sep),
+            pvTxt(520, 86, 'the verdict', 13, fpV.tealInk, 'middle', '700'),
+            pvTxt(520, 110, 'E° > 0: spontaneous', 12.5, fpV.ink, 'middle', '700'),
+            pvTxt(520, 132, 'copper plates out', 12, fpV.ink, 'middle'),
+            pvTxt(520, 152, 'the pot dissolves', 12, fpV.red, 'middle', '700'),
+            pvBox(40, 196, 560, 66, fpV.white, fpV.sep),
+            pvTxt(320, 222, 'the vessel becomes the anode the moment copper ions touch it', 12.5, fpV.ink, 'middle'),
+            pvTxt(320, 246, 'E° = 1.10 V > 0 — chemistry, not defect: store CuSO₄ in glass, never zinc', 12.5, fpV.tealInk, 'middle', '700'),
+            pvTxt(320, 300, 'the same subtraction that priced the Daniell cell now audits a storage decision', 12.5, fpV.tealInk, 'middle'),
+          ]) }] },
+        { q: 'A cell is built in which zinc reduces silver ions. Write both half-reactions with the electron ledger balanced, write the cell notation, and compute E°cell from the table rows (+0.80 V for Ag⁺/Ag, −0.76 V for Zn²⁺/Zn).',
+          solution: ['Write the halves: oxidation Zn → Zn²⁺ + 2e⁻ (anode, left); reduction Ag⁺ + e⁻ → Ag (cathode, right).', 'Balance the ledger: multiply the silver half by 2 — 2Ag⁺ + 2e⁻ → 2Ag — so both halves carry two electrons (the same-n law).', 'Assemble the notation with the order law: Zn(s)|Zn²⁺(1 M)||Ag⁺(1 M)|Ag(s).', 'Price it: E°cell = E°cathode − E°anode = 0.80 − (−0.76) = 1.56 V.', 'Verdict: 1.56 V of drive — stronger than the Daniell cell itself, which is why silver is so easily displaced from its salts by base metals; the next lesson prices this same register in Gibbs energy (−301 kJ mol⁻¹).'],
+          answer: 'Zn → Zn²⁺ + 2e⁻ and 2Ag⁺ + 2e⁻ → 2Ag; Zn(s)|Zn²⁺(1 M)||Ag⁺(1 M)|Ag(s); E°cell = 0.80 − (−0.76) = 1.56 V',
+          figures: [{ caption: 'the Zn | Ag⁺ construction: two half-boxes with the electron ledger balanced, the notation assembled in order, and the read-out at 1.56 V.', svg: fphysV(680, 320, 'Zinc silver cell notation construction with balanced halves and a 1.56 volt read out', [
+            pvTxt(340, 26, 'building the Zn | Ag⁺ cell from the table rows', 15, fpV.ink, 'middle', '700'),
+            pvBox(50, 60, 280, 88, fpV.panel, fpV.teal),
+            pvTxt(190, 86, 'half 1 — oxidation (anode, left)', 12.5, fpV.tealInk, 'middle', '700'),
+            pvTxt(190, 112, 'Zn → Zn²⁺ + 2e⁻', 13, fpV.ink, 'middle', '700'),
+            pvTxt(190, 134, 'anode row: −0.76 V', 12, fpV.ink, 'middle'),
+            pvBox(350, 60, 280, 88, fpV.panel2, fpV.amber),
+            pvTxt(490, 86, 'half 2 — reduction (cathode, right)', 12.5, fpV.amber, 'middle', '700'),
+            pvTxt(490, 112, '2Ag⁺ + 2e⁻ → 2Ag', 13, fpV.ink, 'middle', '700'),
+            pvTxt(490, 134, 'cathode row: +0.80 V', 12, fpV.ink, 'middle'),
+            pvBox(50, 172, 580, 50, fpV.white, fpV.sep),
+            pvTxt(340, 203, 'Zn(s) | Zn²⁺(1 M) || Ag⁺(1 M) | Ag(s)', 15, fpV.tealInk, 'middle', '700'),
+            pvBox(50, 236, 580, 50, fpV.white, fpV.sep),
+            pvTxt(340, 267, 'E°cell = 0.80 − (−0.76) = 1.56 V · n = 2 · the run runs as written', 13, fpV.ink, 'middle', '700'),
+            pvTxt(340, 310, 'the same construction the exercises ask for — halves, ledger, line of type, subtraction', 12.5, fpV.tealInk, 'middle'),
+          ]) }] },
+      ] },
+      { level: 'L5', questions: [
+        { q: 'Construct and price the cell that pairs Fe³⁺ + e⁻ → Fe²⁺ (+0.77 V) with I₂ + 2e⁻ → 2I⁻ (+0.54 V): identify which couple is reduced, balance the overall run, write the notation, compute E°cell, and justify the direction from the ladder.',
+          solution: ['Order the rows: Fe³⁺/Fe²⁺ (+0.77 V) sits ABOVE I₂/I⁻ (+0.54 V), so the upper couple’s oxidized form (Fe³⁺) oxidizes the lower couple’s reduced form (I⁻) — Fe³⁺ is reduced, iodide is oxidized.', 'Write the halves in their run directions: cathode reduction Fe³⁺ + e⁻ → Fe²⁺; anode oxidation 2I⁻ → I₂ + 2e⁻.', 'Balance the ledger: multiply the iron half by 2 — 2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂, n = 2.', 'Write the notation with the inert-rider rule — iodine/iodide has no metal to stand on, so platinum carries it, anode left: Pt(s)|I₂(1 M)|I⁻(1 M)||Fe³⁺(1 M)|Fe²⁺(1 M)|Pt(s).', 'Price it: E°cell = E°cathode − E°anode = 0.77 − 0.54 = 0.23 V — positive, but modest: a real, workable drive, far below the Daniell’s 1.10 V, and a reminder that most ladder pairings are close contests, not blowouts.', 'Sanity-check the direction: the verdict positive AND the upper row reduced — both point the same way; the construction is honest.'],
+          answer: 'Fe³⁺ reduced at the cathode, I⁻ oxidized at a Pt anode; 2Fe³⁺ + 2I⁻ → 2Fe²⁺ + I₂ (n = 2); Pt|I₂|I⁻||Fe³⁺|Fe²⁺|Pt; E°cell = 0.77 − 0.54 = 0.23 V' },
+        { q: 'The magnesium-silver cell: Mg(s) + 2Ag⁺(aq) → Mg²⁺(aq) + 2Ag(s). Price E°cell twice — once with the exercise’s given row E°(Mg²⁺/Mg) = −2.37 V and once with the table’s carried row −2.36 V — write the notation, and state the honesty note that reconciles the two answers.',
+          solution: ['Write the halves: oxidation Mg → Mg²⁺ + 2e⁻ (anode); reduction 2Ag⁺ + 2e⁻ → 2Ag (cathode) — the ledger balanced at n = 2.', 'Notation: Mg(s)|Mg²⁺(1 M)||Ag⁺(1 M)|Ag(s).', 'First pricing, with the given −2.37 V: E°cell = 0.80 − (−2.37) = 3.17 V.', 'Second pricing, with the table row −2.36 V: E°cell = 0.80 − (−2.36) = 3.16 V.', 'The honesty note: the two answers differ by 0.01 V — one hundredth of a volt — because the two source registers carry magnesium’s row to different digits; neither is wrong. Name the row you used, quote your verdict to two decimals, and the discrepancy is a provenance question, not a chemistry question.', 'Chemistry verdict either way: a drive above three volts — the magnesium-silver pairing is one of the strongest the ladder offers, and the Nernst lesson ahead walks this very cell under nonstandard dilution.'],
+          answer: 'E°cell = 3.17 V with the given −2.37 V row; 3.16 V with the table’s −2.36 V row — both carried; Mg(s)|Mg²⁺(1 M)||Ag⁺(1 M)|Ag(s)' },
+      ] },
+    ] },
+  ],
+}
