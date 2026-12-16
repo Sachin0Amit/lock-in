@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-17 00:16:50 (Asia/Kolkata)",
+  "generated": "2026-12-17 01:55:22 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -46319,9 +46319,9 @@
         "discipline": "engineering",
         "level": "First-year engineering mechanics → second-year strength of materials readiness",
         "description": "The shelf’s foundation stone: everything mechanical, electrical and civil that follows assumes this book’s discipline. Force vectors and the free-body diagram as the engineer’s first instrument; equilibrium of particles and rigid bodies; moments, couples and force system resultants; structural analysis by trusses (joints and sections), frames and machines; friction with its honest applications — rolling resistance, belt-pulley, brakes, clutches, the screw jack and wedges; centroids, centres of gravity and area moments of inertia; virtual work as the elegant end of statics; then the dynamics arc — plane kinematics of particles and rigid bodies, force and acceleration, work-energy and impulse-momentum (linear and angular), and Lagrange’s equations as the gateway to analytical mechanics. Cross-references Mathematical Methods for Engineering (the vector calculus) and hands off to Strength of Materials (Statics earns its stress) and Theory of Machines (the dynamics of engineered links).",
-        "status": "in-progress",
+        "status": "complete",
         "chaptersPlanned": 10,
-        "chaptersWritten": 9,
+        "chaptersWritten": 10,
         "chapters": [
           {
             "number": 1,
@@ -48082,16 +48082,265 @@
             "slug": "lagrange-and-the-doorstep",
             "title": "Lagrange’s Equations and the Doorstep",
             "summary": "Generalised coordinates, degrees of freedom and constraints; Lagrange’s equations of motion for holonomic systems derived from the virtual-work principle and worked on particles, pendulums and simple linkages — the analytical-mechanics doorway the register requires. The synthesis maps the whole book and the doorsteps: Strength of Materials (deformable statics), Theory of Machines (mechanism dynamics), Vibrations in Theory of Machines, and the mathematics shelf’s variational arc.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Generalised Coordinates and Constraints",
-              "Lagrange’s Equations, Derived and Worked",
-              "The Synthesis: Four Formulations, One Mechanics",
-              "The Doorstep: from Rigid to Deformable"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "mech-generalised-coordinates-constraints",
+                "number": "10.1",
+                "title": "Generalised Coordinates and Constraints",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6094,
+                "readMins": 30,
+                "concepts": [
+                  "generalised coordinates",
+                  "degrees of freedom",
+                  "holonomic constraint",
+                  "non-holonomic constraint",
+                  "Gruebler criterion",
+                  "configuration"
+                ],
+                "objectives": [
+                  "Name what a coordinate set must do — locate every part of the system at all times (complete) and vary independently (independent) — and price the pendulum both ways: two cartesians with one constraint x² + y² = L², or the single angle θ that needs no constraints at all.",
+                  "Run the holonomic count d = 3N − k on the particle registers: the pendulum d = 2 − 1 = 1, the double pendulum d = 4 − 2 = 2, the bead on a hoop d = 3 − 2 = 1 and the particle gliding on a sphere d = 3 − 1 = 2.",
+                  "Price linkages with the Gruebler register F = 3(n − 1) − 2j: the crank-slider and the four-bar at F = 1 (n = 4, j = 4), the five-bar at F = 2 (n = 5, j = 5), the cam-follower at F = 2 (n = 3, j = 2).",
+                  "Work the crank-slider closure r = 0.10 m, l = 0.30 m: at θ = 50° the rod leans φ = 14.7942° and the piston sits x = 0.3543 m; at θ = 90° x = 0.3828 m; at θ = 0° x = 0.4000 m — one coordinate θ fixes the whole chain.",
+                  "Name the non-holonomic honestly: our rolling bond a = αR integrates because it ties the spin to the travelled arc, but the general rolling disk does not — Lagrange's equations in this book are fed holonomic sets only.",
+                  "Choose sets like an analyst: the rod against the smooth wall is fixed by θ alone, the piston's x and the crank's θ trade algebra for geometry, and every constraint either deletes a coordinate or waits as a Lagrange multiplier in the next lesson."
+                ],
+                "prerequisites": [
+                  "mech-virtual-work-principle",
+                  "mech-potential-energy-reading"
+                ],
+                "sources": [
+                  "mit-ocw-2.003sc-lagrange",
+                  "chula-42-111-virtual-work",
+                  "beer-johnston-dynamics"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 21,
+                  "callout": 4,
+                  "example": 6,
+                  "figure": 6,
+                  "formula": 3,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 6
+              },
+              {
+                "id": "mech-lagrange-equations-derived-worked",
+                "number": "10.2",
+                "title": "Lagrange’s Equations, Derived and Worked",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6003,
+                "readMins": 30,
+                "concepts": [
+                  "Lagrangian L = T − V",
+                  "generalized force",
+                  "virtual work",
+                  "constraint forces retired",
+                  "the five-step procedure",
+                  "equivalent mass",
+                  "small-oscillation frequency"
+                ],
+                "objectives": [
+                  "Derive the two-term engine from the dynamical virtual-work statement δT + δV = δW_nc, state it in both the T,V form and the L = T − V form, and name what each term does on a real system.",
+                  "Run the full Lagrange read of the pinned pendulum (m = 2 kg, L = 0.8 m): one row θ̈ + (g/L)sin θ = 0, ω₀ = 3.501785 rad s⁻¹, T = 1.7943 s, f = 0.5573 Hz, θ̈(20°) = −4.1940 rad s⁻², with the energy closure E = 0.9466 J ↔ v = 0.9729 m s⁻¹.",
+                  "Apply the coordinate-from-equilibrium trick to the pinned hanging spring-mass (m = 2 kg, k = 400 N m⁻¹): static stretch 0.04905 m, gravity folded out, ω = 14.1421 rad s⁻¹ and T = 0.4443 s invariant under the choice of origin.",
+                  "Assemble the massive-pulley Atwood (m₁ = 2 kg, m₂ = 3 kg, I = 0.4 kg m², R = 0.15 m) into one row via M_eq = 22.7778 kg and read a = 0.430683 m s⁻², then price the retired tensions on demand: T₂ = 28.1380 N, T₁ = 20.4814 N, torque-row closure α = 2.8712 rad s⁻².",
+                  "Compute generalized forces as dot products Q_j = Σ Fᵢ·(∂rᵢ/∂q_j) and run the five-step procedure — choose coordinates, census constraints, write T and V, run the engine, read and sanity-check the row.",
+                  "State the advantage-disadvantage register honestly: constraint forces retire themselves, formulation errors hide — the sanity checks (M_eq·a = 9.81 N, E = 0.9466 J, the honesty band 1.007710 at θ₀ = 0.35 rad, undersell 0.771 %) are mandatory before shipping any row."
+                ],
+                "prerequisites": [
+                  "mech-generalised-coordinates-constraints"
+                ],
+                "sources": [
+                  "mit-ocw-2.003sc-lagrange",
+                  "chula-42-111-virtual-work",
+                  "beer-johnston-dynamics"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 26,
+                  "callout": 4,
+                  "figure": 6,
+                  "example": 5,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "exam": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 8
+              },
+              {
+                "id": "mech-four-formulations-one-mechanics",
+                "number": "10.3",
+                "title": "The Synthesis: Four Formulations, One Mechanics",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6055,
+                "readMins": 30,
+                "concepts": [
+                  "formulation census",
+                  "Newton’s rows",
+                  "work-energy",
+                  "impulse-momentum",
+                  "Lagrange’s equation",
+                  "equivalent mass",
+                  "the kept promises"
+                ],
+                "objectives": [
+                  "Restate the shared witness (m₁ = 2 kg, m₂ = 3 kg, I = 0.4 kg m², R = 0.15 m) as its spine numbers — I/R² = 17.7778 kg, M_eq = 22.7778 kg, net drive 9.81 N, a = 0.430683 m s⁻² — and explain the spin-as-mass disguise.",
+                  "Run Newton’s three rows on the witness and price the reactions the other engines never write: T₂ = 28.1380 N, T₁ = 20.4814 N, torque-row closure α = 2.8712 rad s⁻² at 1.14849 N·m.",
+                  "Answer position questions with the work-energy ledger (v = 0.9281 m s⁻¹ after 1 m; 1.3921 m s⁻¹ after 2.25 m) and time questions with the impulse-momentum ledger (v = 0.8614 m s⁻¹, s = 0.8614 m at 2 s; the pulley sweeping θ = 5.7424 rad).",
+                  "Assemble Lagrange’s one-row read (M_eq ÿ = (m₂ − m₁)g) and demonstrate the parity of all four engines on the same digits — the synthesis priced, not asserted.",
+                  "Run the census and the decision chart: reactions → Newton, speed-at-position → work-energy, speed-at-time → impulse-momentum, constraint-heavy equations → Lagrange — then keep the book’s promises (the rod at ω = 4.952272 rad s⁻¹, K = 35.316 J; the crank-slider’s single Lagrange row).",
+                  "Name the doorstep honestly: the rigid model’s one number (40 kN) versus the deformable trio it refuses (σ = 200 MPa, ε = 0.001, δ = 2.000 mm on the steel witness) — where Strength of Materials begins."
+                ],
+                "prerequisites": [
+                  "mech-lagrange-equations-derived-worked",
+                  "mech-work-energy-engine",
+                  "mech-impulse-momentum"
+                ],
+                "sources": [
+                  "mit-ocw-2.003sc-lagrange",
+                  "chula-42-111-virtual-work",
+                  "beer-johnston-dynamics"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 28,
+                  "callout": 4,
+                  "figure": 6,
+                  "example": 5,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 10
+              },
+              {
+                "id": "mech-doorstep-rigid-to-deformable",
+                "number": "10.4",
+                "title": "The Doorstep: from Rigid to Deformable",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7345,
+                "readMins": 37,
+                "concepts": [
+                  "stress σ = F/A",
+                  "strain ε = σ/E and elongation δ = εL",
+                  "the vibration prototype pair (pendulum ↔ spring-mass)",
+                  "degrees of freedom on mechanisms (Gruebler)",
+                  "the variational principle δ∫L dt = 0",
+                  "the whole-book census and the shelf map"
+                ],
+                "objectives": [
+                  "Say exactly what the rigid model answered — one number per member (the 40 kN tie is 40 kN) — and recite the census it closes: vectors to free-bodies, equilibrium, trusses, friction, inertia, energy, momentum, and now Lagrange’s coordinates.",
+                  "Price the deformable door’s three numbers on the witness rod (A = 200 mm², F = 40 kN, E = 200 GPa, L = 2 m): σ = F/A = 200 MPa, ε = σ/E = 0.001, δ = εL = 2.000 mm — and re-price the chain on any new rod (the L1 ladder).",
+                  "Recognize the vibration prototype: θ̈ + (g/L)θ = 0 IS ÿ + (k/m)y = 0 — same mathematics, ω = √(g/L) = 3.501785 vs ω = √(k/m) = 14.1421 rad s⁻¹, T = 1.7943 vs 0.4443 s.",
+                  "Run a dof read on a mechanism: the 10.1 crank-slider (Gruebler n = 4, j = 4) carries 1 dof, so Lagrange writes its dynamics as one equation in θ — with the closure x(50°) = 0.3543 m and φ = 14.7942°.",
+                  "Name the variational principle δ∫L dt = 0 honestly — the deeper form Lagrange’s equations flow from — without pretending this book derived it, and place it on the mathematics shelf’s arc.",
+                  "Re-walk the whole book: the ten chapters’ census (Figure 4’s spine), the shelf map (strength-of-materials → theory-of-machines → machine-design → thermodynamics …, Figure 5), and what “honestly priced” meant across the run."
+                ],
+                "prerequisites": [
+                  "mech-four-formulations-one-mechanics",
+                  "mech-lagrange-equations-derived-worked"
+                ],
+                "sources": [
+                  "mit-ocw-2.003sc-lagrange",
+                  "chula-42-111-virtual-work",
+                  "beer-johnston-dynamics"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 35,
+                  "callout": 4,
+                  "figure": 6,
+                  "example": 3,
+                  "formula": 5,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 6
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 25497
           }
         ]
       },
@@ -98748,14 +98997,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 686,
-      "totalLines": 772334,
+      "srcFilesTracked": 687,
+      "totalLines": 774671,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 727439,
+        "src/data/library (content model + books)": 729776,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -98991,12 +99240,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -186447,34 +187058,219 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "3ed94175dacc98eba1e7e1e791b2e2da2afc8d7b",
+      "short": "3ed94175",
+      "date": "2026-12-16 18:44",
+      "message": "chemistry: RUN 19 ledger close — PROGRESS chemistryRun19 + WORKLOG run-19 block + SOURCE_LOG fphys-ch05-rasters (the z-ai generation + double no-watermark-gate provenance + the OpenStax 17.6-CYL Cu+ live re-verification) + DETAILED_LOG run-19 block + WORK_INVENTORY regenerated + pointer -> RUN 20 (riders FIRST: routes 200 x5 prod-standalone + audit-fphys5-svg.sh + e2e-fphys5 battery, THEN the ch.6 'Chemical Kinetics (the fold)' whole-chapter swarm); no token in any file",
+      "filesChanged": 6,
+      "insertions": 6569,
+      "deletions": 5880,
+      "files": [
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5936,
+          "del": 5844
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 604,
+          "del": 31
+        }
+      ]
+    },
+    {
+      "sha": "bd00cd5f7c2503d60e2f18e1d33940405ab5f491",
+      "short": "bd00cd5f",
+      "date": "2026-12-16 18:48",
+      "message": "chemistry: RUN 19 push record — 4e50ecb6..3ed94175 synced after one FIRST-SHIPPED-STANDS rebase over the cs lane's RUN 67 CLOSE + RUN 68 ground (the shared ledgers union-resolved, both lanes' rows kept; re-gates on the merged tree: pack v56 + lib:check PASS 941, verify-book-fphys5 86/86); ls-remote == HEAD == 3ed94175; no token anywhere",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a8a024387731a0b3396758e18877e41a72e6a49a",
+      "short": "a8a02438",
+      "date": "2026-12-16 18:52",
+      "message": "cs: RUN 68 seat 3.1 'The Divide Idea and Its Checklist' COMPLETE (7,423 counted words; the three-step census + the recurrence frame T(n) = a·T(n/b) + f(n), the base-case honesty + the two-finger merge's linearity as the load-bearing wall, the mergesort archetype priced exactly 4/12/32/80 with the level-sum audit 4×16 + 16 = 80 = n·lg n + n derived by the row law, the row-law induction, the level count riding ch.2's halving quartet ⌊lg n⌋+1, the combine trap priced at one register, the checklist census with the shared-work and combine traps; quiz key [0,2,0,3,1] pinned; 3 body figures incl. the registered three-step funnel + mergesort tree + level-count ladder + 2 solution figures incl. the level-sum ladder + checklist card; 13 exercises L1-L3 incl. the 4T(n/2)+n tree at 496 = 240+256 and the full-tree census); scan_cs68.py written (the scan_cs67 pattern + the NEW transform-group law: nested <g transform> groups flagged — the getBBox local-frame lesson) and seat 31 ALL CLEAN; esbuild clean; no token in any file",
+      "filesChanged": 5,
+      "insertions": 746,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg31-a.ts",
+          "add": 186,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg31-b.ts",
+          "add": 143,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg31-c.ts",
+          "add": 347,
+          "del": 0
+        },
+        {
+          "path": "scripts/scan_cs68.py",
+          "add": 69,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7f1b90d45b654dfdad670423ad234f1894d3d9f2",
+      "short": "7f1b90d4",
+      "date": "2026-12-16 19:11",
+      "message": "cs: RUN 68 seat 3.2 'Recurrences: Substitution, Tree, Master' COMPLETE (7,306 counted words; the substitution proof craft — the guess c·n·lg n closing at c ≥ 1, the base T(2) = 4 forcing the honest witness c = 2, the strengthened-guess repair with its census reading; the tree ledger — the 4T(n/2)+n audit at n = 16 (rows 16/32/64/128 = 240 internal + 256 leaves = 496, the leaves dominating) with the flat/growing/shrinking three-shape dichotomy; the master census — the watershed n^lg a as the leaf census, case 2 derived from the flat-rows audit, the four verdicts priced (Θ(n lg n)/Θ(n)/Θ(n²)/Θ(n^lg 7) at lg 7 = 2.807355), case 3 audited on the tree (256+128+64+32 = 480, the root dominating), the regularity condition, the instruments' blind-spots table, the boundary traps (n lg n combines), the five-cold-moves recipe + the notation para; quiz key [1,0,4,3,1] pinned; 2 body figures (the registered tree ledger + three-cases panel) + 2 solution figures (the substitution ladder + the watershed panel); 13 exercises L1-L3 incl. the leaf-census law proof and the 2,016 numerical); scan seat 32 ALL CLEAN; esbuild clean; no token in any file",
+      "filesChanged": 3,
+      "insertions": 630,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg32-a.ts",
+          "add": 118,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg32-b.ts",
+          "add": 154,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg32-c.ts",
+          "add": 358,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5f3468fe511d2e6d1a49a2653630700b2c0d6e0a",
+      "short": "5f3468fe",
+      "date": "2026-12-16 20:24",
+      "message": "ENG RUN 19 close: engineering-mechanics ch.10 'Lagrange's Equations and the Doorstep' COMPLETE 4 of 4 — THE BOOK COMPLETE (10 chapters, 29 lessons): ch-10.ts assembled from the banked wip seats (assemble_eng10.py: the 1001/1004 schema drift normalized per the pointer — quiz KEYS unchanged —, exports lessonMech1001..1004 typed : Lesson, the 1001 stale prereqs corrected to the live ch.6 ids, the 1004 id/prereqs seated on its chapter siblings, section consts suffixed + : Block[] annotations, palettes value-identical DLD slate 0 strays); word census 10.1=6,094 / 10.2=6,003 / 10.3=6,055 / 10.4=7,345 = 25,497 counted words (all over the 6,000 floor); the RUN 19 named repairs — the 10.1 master plan's two solution figures wired at source (mech10AS1 the to-scale crank closure 1 m = 480 px on L2-Q2, mech10AS2 the dof-count table on L1-Q1, builders banked in fix-mech1001-solution-figures.ts) and the 10.3 four-panel read (mech10CF2, defined-but-unwired while the prose promises Figure 2) wired after F1 with a full in-panel rewrite banked in fix-mech10CF2.ts; the P17/amendment-16 audit debt PAID — 88 findings across 12 SVGs ridden to 0 in three at-source rounds (label/circle crossings moved clear, the F3 asin units slip 0.30*scale=1.38px -> NaN repaired to an lpx=138px rod, the rod-wall scene +14px right, the Atwood labels/arrows de-collided, the witness-circle arrowheads pulled off the text zone, the decision-chart 4th question reworded in-box, the rod-promise Ke ledger re-homed); book.ts: chapter10 import + slot seated, plannedLessons folded out, status complete, STATUS refreshed to the BOOK-COMPLETE census, book status -> complete; gates ALL GREEN: pin_check_mech10 78/78; verify-eng-mech-ch10.ts 81/81 (per-seat censuses, key seating [0,1,1,4,2]/[0,1,4,0,1]/[0,2,2,0,4]/[0,3,0,1,1], banked-key disjointness + spread>=3, the V32 ALL-BOOKS census probe 605 keys 0 collisions — the run-23/25 key-census-trap law standing in the eng verifier, figure floors 6+2, word floors, prereq resolution, 29 unique ids, caret law, palette, integration); scoped tsc (tsconfig.eng-ch10.json) 0; scoped eslint 0 (the cs lane's summarize-alg66-audit.js require() error logged as the repo's standing exception, untouched per the lane law); lib:pack 936 written (+4 exactly on the 932 base) verify PASS; build green; prod-standalone routes 200 x4; e2e-mech10.sh 12 PASS / 0 FAIL (4 lessons x desktop-1280/mobile-390/dark, quiz 5/5 LIVE on all four pinned keys, KaTeX clean, no overflow 390+1280); executed across the sandbox's NINTH recycle (the first window assembled+gated all before dying pre-ledgers; this tree re-derived deterministically from the fetched 7f1b90d4 state — same line count, same word census to the digit); e2e + verifier + assembler tooling banked",
+      "filesChanged": 11,
+      "insertions": 3310,
+      "deletions": 24,
+      "files": [
+        {
+          "path": "docs/research/mech-ch10-wip/fix-mech1001-solution-figures.ts",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch10-wip/fix-mech10CF2.ts",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_eng10.py",
+          "add": 501,
+          "del": 0
+        },
+        {
+          "path": "scripts/count_mech10_ch10.ts",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech10-click.page.js",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech10-read.page.js",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech10.sh",
+          "add": 66,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-eng-mech-ch10.ts",
+          "add": 191,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/book.ts",
+          "add": 17,
+          "del": 24
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-10.ts",
+          "add": 2343,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.eng-ch10.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 207,
+    "chaptersWritten": 208,
     "chaptersInProgress": 0,
-    "lessonsWritten": 941,
-    "wordsAuthored": 7338648,
-    "termsDefined": 8851,
-    "quizItems": 4705,
-    "exerciseQuestions": 10545,
+    "lessonsWritten": 945,
+    "wordsAuthored": 7364145,
+    "termsDefined": 8881,
+    "quizItems": 4725,
+    "exerciseQuestions": 10597,
     "blockTotals": {
-      "para": 22187,
-      "callout": 6196,
-      "heading": 6237,
+      "para": 22297,
+      "callout": 6212,
+      "heading": 6265,
       "list": 886,
-      "terms": 1276,
+      "terms": 1280,
       "image": 113,
       "equation": 1117,
-      "figure": 3312,
+      "figure": 3336,
       "derivation": 1515,
       "table": 2072,
-      "example": 3457,
-      "quiz": 941,
-      "exercises": 945,
-      "formula": 2835,
+      "example": 3476,
+      "quiz": 945,
+      "exercises": 949,
+      "formula": 2853,
       "algorithm": 574,
       "glossary": 2,
       "definition": 2

@@ -1,4 +1,21 @@
 {
+  "engRun19": {
+    "run": 19,
+    "date": "2026-12-16/17",
+    "fire": "13:35 IST + the 04:05 +08 re-derivation fire (the ninth recycle ridden)",
+    "lane": "engineering-mechanics ch.10 CLOSE CHAIN — THE BOOK COMPLETE (10 chapters, 29 lessons)",
+    "assembly": "assemble_eng10.py: ch-10.ts 2,343 lines, drift normalized (keys unchanged), exports/ids/prereqs corrected, consts suffixed, book.ts swap + STATUS book-complete",
+    "named_repairs": [
+      "10.1 solution figures wired at source: mech10AS1 crank closure (L2-Q2) + mech10AS2 dof-count table (L1-Q1), builders banked",
+      "10.3 mech10CF2 (defined-but-unwired) wired after F1 with a full in-panel rewrite banked"
+    ],
+    "p17_audit": "88 findings -> 0 across three at-source rounds; final sweep 24/24 SVGs clean",
+    "word_census": "10.1 = 6,094 / 10.2 = 6,003 / 10.3 = 6,055 / 10.4 = 7,345 = 25,497 (all over the 6,000 floor)",
+    "gates": "pin 78/78; verifier 81/81 (V32 all-books probe 605 keys, 0 collisions); scoped tsc 0; scoped eslint 0; lib:pack 936 (+4 exactly); build green; routes 200 x4; e2e 12 PASS / 0 FAIL",
+    "pushed": [
+      "5f3468fe"
+    ]
+  },
   "engRun18": {
     "run": 18,
     "date": "2026-12-16",
