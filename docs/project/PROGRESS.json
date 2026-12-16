@@ -1,4 +1,5 @@
 {
+  "engRun18": {"run": 18, "date": "2026-12-16", "fire": "07:35 IST", "lane": "engineering-mechanics ch.10 (the book\u2019s closing chapter)", "seats": ["10.2 mech1002 banked 6,003 counted words, key [0,1,4,0,1], orchestrator-writes", "10.3 mech1003 banked 6,008 counted words, key [0,2,2,0,4], orchestrator-writes"], "empty_deaths": "16th+17th consecutive (both swarm seats died empty)", "assembly": "deferred to RUN 19 (the 35-minute law)", "pushed": ["e671d437", "067ce27d"]},
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
  "updated": "2026-12-16",
