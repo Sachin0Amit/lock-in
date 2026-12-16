@@ -35,7 +35,7 @@ function alg23OneSecondSvg(): string {
   ${bars}
   <line x1="${x0}" y1="316" x2="${x0 + 8 * unit}" y2="316" stroke="#64748b" stroke-width="1.4"/>
   ${[0, 2, 4, 6, 8].map((k) => `<line x1="${x0 + k * unit}" y1="312" x2="${x0 + k * unit}" y2="320" stroke="#64748b" stroke-width="1.4"/><text x="${x0 + k * unit}" y="334" text-anchor="middle" font-size="11" fill="#64748b">10${['⁰', '', '²', '', '⁴', '', '⁶', '', '⁸'][k]}</text>`).join('')}
-  <text x="920" y="308" text-anchor="end" font-size="11.5" fill="#64748b">items per second, log scale</text>
+  <text x="920" y="290" text-anchor="end" font-size="11.5" fill="#64748b">items per second, log scale</text>
 </svg>`
 }
 

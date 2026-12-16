@@ -43,10 +43,10 @@ function alg24BillionShelfSvg(): string {
   ]
   let art = ''
   for (const r of rungs) {
-    const y = 78 + (r.k === -1 ? 3 : r.k) * 24 - 24
+    const y = 78 + (r.k === -1 ? 4 : r.k) * 24 - 24
     if (r.k === -1) {
       art += `<text x="330" y="${y + 6}" text-anchor="middle" font-size="16" font-weight="700" fill="#94a3b8">⋮</text>`
-      art += `<text x="452" y="${y + 2}" font-size="11.5" fill="#64748b">the rungs from look 4 to look 9 — each halves the live range again</text>`
+      art += `<text x="348" y="${y + 2}" font-size="11" fill="#64748b">looks 4 to 9 halve the range again</text>`
     } else {
       art += `<rect x="60" y="${y - 14}" width="230" height="20" rx="4" fill="#e2e8f0"/>`
       art += `<text x="175" y="${y}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">${r.n}</text>`

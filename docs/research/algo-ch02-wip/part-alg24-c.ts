@@ -23,14 +23,13 @@ function alg24FactorialLogSvg(): string {
     const cx = x0 + 160 + i * 270
     const h1 = Math.log10(parseFloat(pts[i].g.replace(',', ''))) * 34
     const h2 = Math.log10(parseFloat(pts[i].f.replace(',', ''))) * 34
-    art += `<text x="${cx - 108}" y="${yBase - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">${pts[i].n}</text>`
     art += `<rect x="${cx - 100}" y="${yBase - h1}" width="72" height="${h1}" fill="#2563eb" opacity="0.16"/>`
     art += `<rect x="${cx - 100}" y="${yBase - h1}" width="72" height="${h1}" fill="none" stroke="#2563eb" stroke-width="1.3"/>`
     art += `<text x="${cx - 64}" y="${yBase - h1 - 8}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563eb">${pts[i].g}</text>`
     art += `<rect x="${cx - 12}" y="${yBase - h2}" width="72" height="${h2}" fill="#d97706" opacity="0.16"/>`
     art += `<rect x="${cx - 12}" y="${yBase - h2}" width="72" height="${h2}" fill="none" stroke="#d97706" stroke-width="1.3"/>`
     art += `<text x="${cx + 24}" y="${yBase - h2 - 8}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#d97706">${pts[i].f}</text>`
-    art += `<text x="${cx - 18}" y="${yBase + 22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">${pts[i].r}</text>`
+    art += `<text x="${cx - 18}" y="${yBase + 22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">${pts[i].n} — ${pts[i].r}</text>`
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 310" role="img" aria-label="The factorial-log climb: at n equal 10, the log of ten factorial reads 21.79 against n lg n at 33.22, ratio 0.656; at n equal 100, 524.76 against 664.39, ratio 0.79; at n equal 1,000, 8,529.4 against 9,965.8, ratio 0.856. The ratio climbs toward one — Stirling's honesty — so lg of n factorial is Theta of n lg n: the factorial's logarithm already outruns linear work." font-family="ui-sans-serif, system-ui, sans-serif">
   <text x="470" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE FACTORIAL-LOG CLIMB — lg(n!) chasing n lg n toward 1</text>
@@ -80,15 +79,15 @@ function alg24DriftSvg(): string {
     `<text x="90" y="${y + 20}" font-size="12.5" font-weight="700" fill="#1e293b">${label}</text>` +
     `<rect x="200" y="${y}" width="${hLen}" height="28" rx="4" fill="#7c3aed" opacity="0.14"/>` +
     `<rect x="200" y="${y}" width="${hLen}" height="28" rx="4" fill="none" stroke="#7c3aed" stroke-width="1.3"/>` +
-    `<text x="${208 + hLen}" y="${y + 19}" font-size="12" font-weight="700" fill="#7c3aed">${handy} — handy</text>` +
+    `<text x="${208 + hLen}" y="${y + 19}" font-size="12" font-weight="700" fill="#7c3aed">${handy} (handy)</text>` +
     `<rect x="200" y="${y + 34}" width="${tLen}" height="28" rx="4" fill="#2563eb" opacity="0.14"/>` +
     `<rect x="200" y="${y + 34}" width="${tLen}" height="28" rx="4" fill="none" stroke="#2563eb" stroke-width="1.3"/>` +
-    `<text x="${208 + tLen}" y="${y + 53}" font-size="12" font-weight="700" fill="#2563eb">${trueV} — true lg</text>`
+    `<text x="${208 + tLen}" y="${y + 53}" font-size="12" font-weight="700" fill="#2563eb">${trueV} (true lg)</text>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 320" role="img" aria-label="The handy-conversion drift. At the billion register the field estimate gives 27 against the true 29.90 — a drift of 2.9 looks. At the trillion register the estimate gives 36 against about 39.9 — the drift near 4. Each factor of ten adds a true 3.32 halvings but the handy form only credits 3, so the gap widens by about a third of a look per decade." font-family="ui-sans-serif, system-ui, sans-serif">
   <text x="470" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE HANDY CONVERSION\'S DRIFT — estimate against exact, two registers</text>
   <text x="470" y="48" text-anchor="middle" font-size="12" fill="#64748b">each factor of ten adds a true lg 10 = 3.32 halvings; the handy form credits 3</text>
-  ${pair(84, 'n = 10⁹', '27', '29.90', 27 * 20, 29.9 * 20)}
-  ${pair(178, 'n = 10¹²', '36', '≈ 39.9', 36 * 20, 39.9 * 20)}
+  ${pair(84, 'n = 10⁹', '27', '29.90', 27 * 14, 29.9 * 14)}
+  ${pair(178, 'n = 10¹²', '36', '≈ 39.9', 36 * 14, 39.9 * 14)}
   <text x="470" y="286" text-anchor="middle" font-size="12" fill="#64748b">the estimate stays within about ten percent — a field tool — but never let it inside a floor:</text>
   <text x="470" y="304" text-anchor="middle" font-size="12" fill="#64748b">rounding a halving count downward understates the census, and the census does not forgive it</text>
 </svg>`

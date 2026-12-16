@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-16 21:10:19 (Asia/Kolkata)",
+  "generated": "2026-12-17 00:09:13 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -33814,7 +33814,7 @@
         "description": "The four-pole algorithms home (CLRS theory, Skiena’s catalog craft, Sedgewick’s implementations, Grokking’s on-ramp). What an algorithm owes plus induction/invariant correctness reasoning and modeling; analysis from the RAM model through Big-Oh to the growth-rate census; divide-and-conquer with recurrences solved three ways (substitution, tree, master) and binary search, Strassen, closest pair; the sorting census to the decision-tree lower bound with linear-time families and selection; searching — BST claims proved, red-black guarantees, augmented structures, randomized hashing; the graph block (BFS/DFS applications, MST with the cut property, Dijkstra derived, flow named); dynamic programming from overlapping subproblems to the canonical census and recognition craft; greedy with its exchange-argument proof duty plus randomized algorithms, Bloom filters and the birthday paradox; amortized analysis and KMP; approximation as NP-coping. Cross-references Data Structures (the engineering), Theory of Computation (the limits); hands off to Machine Learning’s data-bearing cousins.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -34196,17 +34196,251 @@
             "number": 2,
             "slug": "analysis",
             "title": "Analysis",
-            "summary": "The RAM model of computation (what we count and why it is honest), Big-Oh/Theta/Omega defined and priced as the asymptotic notation, growth rates and the census table (log through factorial), the time-and-space trade-off priced honestly, logarithms as the slow miracle, and estimation as an engineer’s craft.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The RAM Model and What We Count",
-              "Asymptotic Notation: Big-Oh Honestly, Definitions Priced",
-              "Growth Rates: the Census Table",
-              "Logarithms: the Slow Miracle"
+            "summary": "The random-access machine and what we count (the three-clause contract, the input-size census, the insertion walk priced line by line at 15 · 15 / 12 · 10 / 5 · 0), asymptotic notation honestly — Big-Oh, Big-Omega and Big-Theta defined as sets with their constants, the naive witnesses caught failing and repaired, the sandwich theorem and the duality mirror — the growth census table priced digit for digit with the doubling test and the one-second census, and the logarithm as the slow miracle: the three laws, the base-change identity, the halving census ⌊lg n⌋ + 1, the floor/ceiling discipline, the exponential asymmetry and lg(n!) = Θ(n lg n).",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "alg-ram-model-counting",
+                "number": "2.1",
+                "title": "The RAM Model and What We Count",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7456,
+                "readMins": 37,
+                "concepts": [
+                  "The unit of the calculus: one step under the random-access machine contract — one instruction at a time, no concurrency, each a constant tick",
+                  "The honest instruction set: arithmetic, data movement, control — and the honesty band named (caches, unequal prices, compiler rewrites) rather than hidden",
+                  "Running time = the number of primitive operations executed — counted, never timed in seconds",
+                  "The input-size census: a register by length, a polynomial by degree, a graph by |V| and |E| jointly",
+                  "The worst/average/best trichotomy with the worst case as the usual contract — bounding from above for any input",
+                  "The insertion walk priced line by line on the witness [47, 33, 91, 28, 55, 12]: 15 · 15 worst, 12 · 10 ours, 5 · 0 best — the inner sum n(n−1)/2 derived by the pairing argument",
+                  "The cost model: name the charged operation, count its frequency, let the leading term carry the story — the triple hunt's 56-test guard on eight values"
+                ],
+                "objectives": [
+                  "recite the three-clause RAM contract and its three instruction families",
+                  "define running time as a count of primitive operations and name the input-size measure per problem family",
+                  "price the insertion walk's three cases on the six-key witness with the inner sum derived",
+                  "read a line-by-line cost table and derive its worst-case sum",
+                  "name the charged operation of a method and state its frequency class",
+                  "state the trichotomy and defend the worst case as the default contract"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cs-alg-clrs3e-ch3",
+                  "cs-alg-sedgewick4e-ch14"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 17,
+                  "callout": 4,
+                  "figure": 3,
+                  "algorithm": 1,
+                  "table": 2,
+                  "derivation": 1,
+                  "example": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 5,
+                  "L3": 4
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 11
+              },
+              {
+                "id": "alg-asymptotic-notation-priced",
+                "number": "2.2",
+                "title": "Asymptotic Notation: Big-Oh Honestly, Definitions Priced",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7333,
+                "readMins": 37,
+                "concepts": [
+                  "Why \"about n², eventually, up to a constant\" needs three symbols, not one",
+                  "O priced: the set definition with the constants c and n₀ — the upper bound, eventually, up to a constant",
+                  "Ω priced: the lower-bound mirror — and the blanket Ω(n) every input of the insertion walk inherits from its sorted floor",
+                  "Θ priced: the sandwich c₁g ≤ f ≤ c₂g — our exhibit ½n² − 3n held between ¼n² and ½n² from the verified n₀ = 22, the naive n₀ = 10 having failed at 25 > 20",
+                  "The second exhibit caught failing: 2n² + 3n + 1 = O(n²) with c = 4 — the naive n₀ = 1 fails at 6 > 4, repaired at n₀ = 4 with 45 ≤ 64",
+                  "The Θ theorem: f = Θ(g) iff f = O(g) and f = Ω(g), welded at n₀ = max",
+                  "The duality mirror: f = O(g) iff g = Ω(f) — one inequality, two honest sentences",
+                  "The property census: O and Ω transitive and reflexive but not symmetric; Θ the equivalence relation; transpose symmetry the bridge",
+                  "The abuse of notation — f = O(g) as one-way membership over a set — and the exam trap: O is not the tight bound; only Θ pins"
+                ],
+                "objectives": [
+                  "recite the three set definitions with their quantifier chains",
+                  "verify a bound claim by exhibiting constants and checking the threshold — including catching a naive witness that fails",
+                  "prove the sandwich theorem in both directions and use it to weld one-sided bounds",
+                  "apply the duality mirror to flip a bound claim and read it from the other end",
+                  "recite the property census and say why only Θ classifies",
+                  "answer the exam three-liner with constants and name the O-trap"
+                ],
+                "prerequisites": [
+                  "alg-ram-model-counting"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch3",
+                  "cs-alg-sedgewick4e-ch14"
+                ],
+                "blockCounts": {
+                  "heading": 10,
+                  "para": 20,
+                  "callout": 4,
+                  "table": 2,
+                  "figure": 3,
+                  "example": 1,
+                  "derivation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 5,
+                  "L3": 4
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 10
+              },
+              {
+                "id": "alg-growth-rates-census",
+                "number": "2.3",
+                "title": "Growth Rates: the Census Table",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7326,
+                "readMins": 37,
+                "concepts": [
+                  "The census table: six families priced at n = 10 through 10⁶ — lg [3, 7, 10, 13, 17, 20], √n [3, 10, 32, 100, 316, 1,000], n lg n [33, 664, 9,966, 132,877, 1,660,964, 19,931,569], the polynomial rows scaling by degree, the exponential leaving at 10³⁰",
+                  "The row read and the column read — what each family is, and what it costs where you live",
+                  "The constant family Θ(1) with no column, and the square-root row between log and linear",
+                  "The doubling census: +1, ×2, ×2.2 (22,528/10,240 at n = 2¹⁰), ×4, ×8 — and the exponential squaring itself off every panel",
+                  "The one-second census at 10⁸ ops/s: 100,000,000 / about 4.5 million / 10,000 / 464 — with 465³ already over the line",
+                  "The technology revisit: 10¹² / 19,931,569 = 50,171.7 = n / lg n — machine-independent, growing without limit",
+                  "The monotonicity census: eventually monotone families are why every \"for all n ≥ n₀\" promise stands",
+                  "The estimation craft: name the family, pull the row, take one root or one division"
+                ],
+                "objectives": [
+                  "recite the census table's lg and n lg n rows digit for digit",
+                  "identify a family from two timings via the doubling test",
+                  "derive each one-second census cell with its one-line argument",
+                  "price the technology gap exactly and explain the n/lg n identity",
+                  "prove lg n < n by the doubling argument and conclude n lg n < n²",
+                  "state the monotonicity census and the licence it grants threshold claims"
+                ],
+                "prerequisites": [
+                  "alg-asymptotic-notation-priced"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch3",
+                  "cs-alg-sedgewick4e-ch14"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 21,
+                  "table": 2,
+                  "figure": 3,
+                  "callout": 3,
+                  "example": 3,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "exam": 1,
+                  "definition": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 5,
+                  "L3": 4
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 9
+              },
+              {
+                "id": "alg-logarithms-slow-miracle",
+                "number": "2.4",
+                "title": "Logarithms: the Slow Miracle",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7306,
+                "readMins": 37,
+                "concepts": [
+                  "The slowest-growing useful function: coverage doubling per look is why halving methods pay lg",
+                  "The three laws priced on worked numbers — products to sums, quotients to differences, powers out front — with lg 1000 = 9.9658 bracketed between 2⁹ and 2¹⁰",
+                  "The base-irrelevance law: log_b(n) = lg(n)/lg(b), the constant priced as lg 10 = 29.90/9 = 3.32 — one Θ class, any base",
+                  "The handy conversion lg(n) ≈ 3·log₁₀(n) and its honesty: 27 against the true 29.90 — a field tool, never a pin",
+                  "The halving census: ⌊lg n⌋ + 1 — the quartet 16 → 5, 1,000 → 10, 10⁶ → 20, 10⁹ → 30 — with doubling adding exactly one look, forever",
+                  "The floor/ceiling census: the four worked pairs with the negative trap, and the bracket chain that keeps brackets honest in arithmetic",
+                  "The exponential asymmetry: every polynomial O(aⁿ), every lg n under every polynomial — proved by the doubling census",
+                  "The factorial's logarithm: lg(n!) = Θ(n lg n) — ratios 0.656 / 0.79 / 0.856 climbing to 1 (Stirling) — and the courier's 6! = 120 tours",
+                  "The mod census: a mod n = a − ⌊a/n⌋·n priced on the banked 30,031 = 59 × 509"
+                ],
+                "objectives": [
+                  "price the three log laws on register numbers in both directions",
+                  "apply the base-change identity and price its constant from banked registers",
+                  "distinguish the handy estimate from the exact pin and never let it inside a floor",
+                  "recite and derive the halving census quartet with the +1 examined look",
+                  "price all four floor/ceiling pairs including the negatives, and apply the bracket chain",
+                  "state the exponential asymmetry and the factorial-log verdict with their witnesses"
+                ],
+                "prerequisites": [
+                  "alg-growth-rates-census"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch3",
+                  "cs-alg-sedgewick4e-ch14"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 22,
+                  "callout": 3,
+                  "figure": 4,
+                  "example": 4,
+                  "derivation": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 5,
+                  "L3": 4
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 29421
           },
           {
             "number": 3,
@@ -98214,14 +98448,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 684,
-      "totalLines": 767592,
+      "srcFilesTracked": 685,
+      "totalLines": 770654,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 722697,
+        "src/data/library (content model + books)": 725759,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -185242,35 +185476,433 @@
           "del": 1
         }
       ]
+    },
+    {
+      "sha": "01b47d3b610904fd2530d9ab12eee619c79a0e42",
+      "short": "01b47d3b",
+      "date": "2026-12-16 15:43",
+      "message": "cs: RUN 66 close chain COMPLETE — algorithms ch.1 'The Algorithm Idea' fully gated: the 33-SVG figure pass driven 144->3->0 over 16 at-source fixes (parts + ch-01 twin — the tollgate lifts, the shelf-hunt/ladder row rebuilds, the courier rim-trims, the pill-width laws, the clash graphs re-circled r38/r37 with rim-trimmed edges and rim-pulled tints, the trap-walk label/pill/CLIP fixes, the REAL flowchart shape overlap reboxed, the gallery titles shortened to the prose names); the VLM layer light 33/33 + TRUE-dark 33/33 PASS (round-1 dark crops proved light — the classList-wipe ritual; round 2 via localStorage.theme+reload; four claims adjudicated: the sticky-nav artifact refuted by the nav-hidden capture, the clash caption refuted by geometry, the doorstep dark caption refuted by pixel census + 3x zoom); e2e-cs66 ALL PASS (quiz 5/5 x6 on the pinned keys after the harness key-order fix — the pointer's keys are in PART order, the chapter's lesson order swaps 1.3/1.5); Z2 bank re-pinned 238 (dbms ch.4); exam-coverage 770/770; verifier 3218/3218; scan_cs65 clean; scoped tsc 0; lint 0; pack v2 verify PASS 932 lessons / 7,276,745 words; the audit scripts' alg- prefix cases; the Playwright gap collector; ledgers (PROGRESS csRun66, WORKLOG, DETAILED_LOG, FIGURE_AUDIT_LOG +6 rows, WORK_INVENTORY, pointer -> RUN 67 ch.2 'Analysis'); no token in any file",
+      "filesChanged": 32,
+      "insertions": 1340,
+      "deletions": 127,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 80,
+          "del": 3
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg11-a.ts",
+          "add": 10,
+          "del": 10
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg11-c.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg12-c.ts",
+          "add": 7,
+          "del": 2
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg13-a.ts",
+          "add": 4,
+          "del": 3
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg13-b.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg13-c.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg14-a.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg14-b.ts",
+          "add": 26,
+          "del": 11
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg14-c.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg15-a.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg1R-c.ts",
+          "add": 9,
+          "del": 9
+        },
+        {
+          "path": "scripts/alg1-gap-crops.mjs",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-svg-overlaps-expanded.sh",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-svg-overlaps.sh",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs66.sh",
+          "add": 155,
+          "del": 0
+        },
+        {
+          "path": "scripts/fill_alg1_gaps.sh",
+          "add": 65,
+          "del": 0
+        },
+        {
+          "path": "scripts/fill_alg1_gaps2.sh",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_alg66_figures.py",
+          "add": 310,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_alg66_figures_b.py",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_alg66_figures_c.py",
+          "add": 68,
+          "del": 0
+        },
+        {
+          "path": "scripts/summarize-alg66-audit.js",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_alg1.sh",
+          "add": 80,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_alg1_dark2.sh",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-alg-ch01.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/ch-01.ts",
+          "add": 81,
+          "del": 60
+        }
+      ]
+    },
+    {
+      "sha": "41d1a1c8899933524c2c89f235074756986d6b90",
+      "short": "41d1a1c8",
+      "date": "2026-12-16 15:50",
+      "message": "cs: RUN 67 ground banked BEFORE any prose (the verify-first law) — algorithms ch.2 'Analysis': CLRS 3e ch.3 + Sedgewick 4e §1.4 extracted (the PDFs deleted per the storage law); COMMON_SPEC + the four seat specs (2.1 RAM model, 2.2 asymptotic notation, 2.3 growth census, 2.4 logarithms); pins_alg2.py ALL GREEN (the census rows rounded+floored, the doubling 2.2 pin, the one-second census 464, the halving census 5/10/20/30, the lg(n!) ratios, the exhibits' exact constants 22 and 4); the four quiz keys probed FREE vs the live 244-tuple bank — [0,0,1,3,4] / [0,1,1,3,2] / [0,1,3,4,0] / [0,2,1,3,1] (the one-repeat class: all 120 all-distinct permutations are banked); SOURCE_LOG cs-alg-ch02-ground; no token in any file",
+      "filesChanged": 8,
+      "insertions": 4023,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/COMMON_SPEC.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/clrs3e-ch3-ref.txt",
+          "add": 1220,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/pins-alg2.txt",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/sedgewick4e-ch14-ref.txt",
+          "add": 2435,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/specs-alg2-seats.md",
+          "add": 99,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_alg2.py",
+          "add": 146,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "1f5216931eff0810e90c3c05b7918c0286d6b5a7",
+      "short": "1f521693",
+      "date": "2026-12-16 15:51",
+      "message": "cs: RUN 67 seat 2.1 part-a STAGED (the staged-seats law) — the RAM census + the three-case-ladder SVG builders + the opening third (the unit of the calculus, the three-clause contract, the honesty band, the worst/average/best trichonomy); pointer carries the full resume recipe (parts b/c next, then seats 2.2-2.4, then the assemble/gate/figure/e2e chain); esbuild clean; no token in any file",
+      "filesChanged": 2,
+      "insertions": 105,
+      "deletions": 2,
+      "files": [
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/part-alg21-a.ts",
+          "add": 103,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "2b5bd5d6b109f6b7aab3e4d0df53421e97f3d4a8",
+      "short": "2b5bd5d6",
+      "date": "2026-12-16 17:27",
+      "message": "cs: RUN 67 seat 2.1 'The RAM Model and What We Count' COMPLETE (7,415 counted words; a+b+c: the staged part-a + the line-by-line cost table with the bracketed inner sum + the input-size census + the cost-model frame with the 56-guard triple hunt + close/terms/quiz key [0,0,1,3,4] pinned + 13 exercises L1-L3 with 3 solution figures incl. the registered sorted lane); scan_cs67.py written (the scan_cs65 pattern, --seat flag) and seat 21 ALL CLEAN; esbuild clean; no token in any file",
+      "filesChanged": 4,
+      "insertions": 755,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/part-alg21-b.ts",
+          "add": 226,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/part-alg21-c.ts",
+          "add": 395,
+          "del": 0
+        },
+        {
+          "path": "scripts/scan_cs67.py",
+          "add": 133,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "8beac16f19b8d4ce6a5c2366c2c328041669922d",
+      "short": "8beac16f",
+      "date": "2026-12-16 17:35",
+      "message": "cs: RUN 67 seat 2.2 'Asymptotic Notation: Big-Oh Honestly, Definitions Priced' COMPLETE (7,333 counted words; the O/Omega/Theta set definitions priced, the census-at-a-glance table, the ½n²−3n sandwich exhibit with its verified n₀=22 + the naive n₀=10 fail, the second exhibit 2n²+3n+1=O(n²) with the naive n₀=1 fail caught at 6>4 and repaired at n₀=4, the Theta theorem derived both directions, the duality mirror CLRS 3.1, the property census table, the abuse-of-notation honesty, the exam three-liner + the O-trap; quiz key [0,1,1,3,2] pinned; 3 body figures incl. the registered sandwich + three-bands + 3 solution figures incl. the registered duality mirror; 13 exercises L1-L3); scan seat 22 ALL CLEAN; esbuild clean; no token in any file",
+      "filesChanged": 3,
+      "insertions": 724,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/algo-ch02-wip/part-alg22-a.ts",
+          "add": 204,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/part-alg22-b.ts",
+          "add": 145,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/part-alg22-c.ts",
+          "add": 375,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "19c2be06bfb10aa7eab69dbc531395232c9af154",
+      "short": "19c2be06",
+      "date": "2026-12-16 17:45",
+      "message": "cs: RUN 67 seat 2.3 'Growth Rates: the Census Table' COMPLETE (7,326 counted words; the six-family census table digit for digit incl. lg [3,7,10,13,17,20] and n lg n [33,664,9,966,132,877,1,660,964,19,931,569] + the row/column reads + the constant family + the exponential cliff at 10³⁰; the doubling census with the pinned 22,528/10,240 = 2.2 + the field test card; the one-second census quartet 100M/~4.5M/10,000/464 with 465³ over the line + the census-as-hiring decision; the technology revisit 50,171.7 = n/lg n machine-independent; the monotonicity census banked; quiz key [0,1,3,4,0] pinned; 3 body figures incl. the registered census-table + doubling-panel + one-second builders + 3 solution figures incl. the registered cross-over strip; 13 exercises L1-L3 incl. the floored-twins and the root-law halves); scan seat 23 ALL CLEAN; esbuild clean; no token in any file",
+      "filesChanged": 3,
+      "insertions": 682,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/algo-ch02-wip/part-alg23-a.ts",
+          "add": 174,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/part-alg23-b.ts",
+          "add": 126,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/part-alg23-c.ts",
+          "add": 382,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "15005de6194681494ab026a18aa70df5ed45b3b7",
+      "short": "15005de6",
+      "date": "2026-12-16 17:54",
+      "message": "cs: RUN 67 seat 2.4 'Logarithms: the Slow Miracle' COMPLETE (7,306 counted words; the three laws priced on worked numbers incl. lg 16 + lg 8 = 7 = lg 128; the coverage argument + structure-buys-speed insight; lg 1000 = 9.9658 derived between its bracketing powers; the halving census quartet 5/10/20/30 with the doubling rule +1; the base-change identity derived from the power law with lg 10 = 29.90/9 = 3.32 priced; the handy conversion 27 vs the true 29.90 with the drift panel; the floor/ceiling census with the negative trap and the bracket chain; the exponential asymmetry by the doubling-census proof; lg(n!) = Θ(n lg n) with the ratios 0.656/0.79/0.856 climbing + the courier 6! = 120 tie-in; the mod census on 30,031 = 59 × 509; quiz key [0,2,1,3,1] pinned; 3 body figures incl. the registered three-laws + billion-shelf + base-change builders + 3 solution figures incl. the registered factorial-log climb; 13 exercises L1-L3); ALL FOUR SEATS SCAN-CLEAN (12 parts, keys pairwise distinct); esbuild clean; no token in any file",
+      "filesChanged": 3,
+      "insertions": 712,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/algo-ch02-wip/part-alg24-a.ts",
+          "add": 177,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/part-alg24-b.ts",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/part-alg24-c.ts",
+          "add": 397,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "ca29fde1392317c29fe24328638aa60231a8e1e7",
+      "short": "ca29fde1",
+      "date": "2026-12-16 18:03",
+      "message": "cs: RUN 67 assembly banked — algorithms ch.2 'Analysis' ASSEMBLED (ch-02.ts 3,069 lines / 294,482 chars, 4 lessons 2.1-2.4, chapter2 export status complete; book.ts wired STATUS IN PROGRESS 2 of 10; the staged part-a ladder-figure defect caught and fixed — alg21ThreeCaseLadderSvg was defined-but-unshipped, its figure block now wired after the trichotomy callout); fast gates green (esbuild, scoped tsc 0, scoped eslint 0, scan_cs67 ALL CLEAN 12 files, lib:pack + lib:check PASS 936 written +4 exactly / 7,306,125 words, exam-coverage 770/770, toc 4,023/4,023); verify-cs-alg-ch02.ts written and 2407/2407 ALL GREEN (Z1 shape 37, Z2 keys probed vs the live 244-tuple seven-book bank, Z3 content 2,203 incl. the exact word censuses 7456/7333/7326/7306 + figure census 6x4 + exercise census 13x4 + the L1/L2/L3 ladder + the connective discipline, Z4 palette 24 SVGs / 992 hex calls all-DLD, Z5 pins 43 spot-checks, Z6 book 2-of-10 + the 936-id uniqueness census); the figure pass + VLM + e2e ride the close chain; no token in any file",
+      "filesChanged": 7,
+      "insertions": 3698,
+      "deletions": 18,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/part-alg21-a.ts",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs67.py",
+          "add": 250,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-alg-ch02.ts",
+          "add": 346,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/book.ts",
+          "add": 8,
+          "del": 18
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/ch-02.ts",
+          "add": 3074,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.cs-alg-ch02.json",
+          "add": 13,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 205,
+    "chaptersWritten": 206,
     "chaptersInProgress": 0,
-    "lessonsWritten": 932,
-    "wordsAuthored": 7276745,
-    "termsDefined": 8811,
-    "quizItems": 4660,
-    "exerciseQuestions": 10463,
+    "lessonsWritten": 936,
+    "wordsAuthored": 7306166,
+    "termsDefined": 8851,
+    "quizItems": 4680,
+    "exerciseQuestions": 10515,
     "blockTotals": {
-      "para": 22001,
-      "callout": 6161,
-      "heading": 6175,
-      "list": 885,
-      "terms": 1272,
+      "para": 22081,
+      "callout": 6175,
+      "heading": 6205,
+      "list": 886,
+      "terms": 1276,
       "image": 108,
       "equation": 1117,
-      "figure": 3279,
-      "derivation": 1505,
-      "table": 2061,
-      "example": 3442,
-      "quiz": 932,
-      "exercises": 936,
+      "figure": 3292,
+      "derivation": 1509,
+      "table": 2067,
+      "example": 3452,
+      "quiz": 936,
+      "exercises": 940,
       "formula": 2835,
-      "algorithm": 573,
+      "algorithm": 574,
       "glossary": 2,
       "definition": 2
     }

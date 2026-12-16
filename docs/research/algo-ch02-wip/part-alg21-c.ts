@@ -60,16 +60,18 @@ function alg21SortedLaneSvg(): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 360" role="img" aria-label="The two lanes of the trichotomy on six keys. The already-sorted lane: each arriving key tests once against its smaller left neighbour, fails immediately, and seats — one comparison and zero moves per key, five comparisons and zero moves in total. The reversed lane: each arriving key walks the full ladder of tests — one, two, three, four, five comparisons with a move for every failing test — fifteen comparisons and fifteen moves in total. Both registers are size six; the input, not the size, sets the price." font-family="ui-sans-serif, system-ui, sans-serif">
   <text x="470" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE TWO LANES — already-sorted against reversed (n = 6)</text>
   <text x="470" y="46" text-anchor="middle" font-size="12" fill="#64748b">every cell: comparisons · moves for that key pass</text>
-  <text x="76" y="120" font-size="12.5" font-weight="700" fill="#059669">SORTED LANE</text>
-  <text x="76" y="138" font-size="11.5" fill="#64748b">every first test</text>
-  <text x="76" y="153" font-size="11.5" fill="#64748b">fails at once</text>
+  <text x="76" y="112" font-size="12" font-weight="700" fill="#059669">SORTED</text>
+  <text x="76" y="127" font-size="12" font-weight="700" fill="#059669">LANE</text>
+  <text x="76" y="146" font-size="11" fill="#64748b">every first</text>
+  <text x="76" y="160" font-size="11" fill="#64748b">test fails</text>
   ${bestCells}
   <rect x="762" y="96" width="128" height="58" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
   <text x="826" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">total 5 · 0</text>
   <text x="826" y="140" text-anchor="middle" font-size="11.5" fill="#64748b">the floor</text>
-  <text x="76" y="240" font-size="12.5" font-weight="700" fill="#dc2626">REVERSED LANE</text>
-  <text x="76" y="258" font-size="11.5" fill="#64748b">every key runs</text>
-  <text x="76" y="273" font-size="11.5" fill="#64748b">the full ladder</text>
+  <text x="76" y="232" font-size="12" font-weight="700" fill="#dc2626">REVERSED</text>
+  <text x="76" y="247" font-size="12" font-weight="700" fill="#dc2626">LANE</text>
+  <text x="76" y="266" font-size="11" fill="#64748b">every key runs</text>
+  <text x="76" y="280" font-size="11" fill="#64748b">the full ladder</text>
   ${worstCells}
   <rect x="762" y="216" width="128" height="58" rx="8" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5"/>
   <text x="826" y="240" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">total 15 · 15</text>

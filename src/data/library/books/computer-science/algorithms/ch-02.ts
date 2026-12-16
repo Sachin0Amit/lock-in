@@ -39,12 +39,12 @@ function alg21RamCensusSvg(): string {
     `<rect x="20" y="${y}" width="470" height="44" rx="8" fill="${fill}"/>
 <rect x="20" y="${y}" width="470" height="44" rx="8" fill="none" stroke="${stroke}" stroke-width="1.5"/>
 <text x="34" y="${y + 26}" font-size="12.5" font-weight="700" fill="#1e293b">${name}</text>
-<text x="150" y="${y + 26}" font-size="12" fill="#334155">${items}</text>`
+<text x="168" y="${y + 26}" font-size="11" fill="#334155">${items}</text>`
   return `<svg viewBox="0 0 760 300" role="img" aria-label="The RAM model as three instruction bands over a one-instruction-at-a-time lane: arithmetic (add, subtract, multiply, divide, remainder, floor, ceiling), data movement (load, store, copy), and control (branch, call, return); each instruction costs one constant-time tick; the honesty caveats named below — caches, unequal instruction prices, compiler rewrites." font-family="ui-sans-serif, system-ui, sans-serif">
   <text x="380" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">THE RAM MACHINE — one instruction at a time, each a constant-cost tick</text>
-  ${band(46, 'ARITHMETIC', 'add · subtract · multiply · divide · remainder · floor · ceiling', '#e2e8f0', '#2563eb')}
+  ${band(46, 'ARITHMETIC', 'add · subtract · multiply · divide · floor · ceiling', '#e2e8f0', '#2563eb')}
   ${band(100, 'DATA MOVEMENT', 'load · store · copy — any register, any address', '#e2e8f0', '#059669')}
-  ${band(154, 'CONTROL', 'conditional branch · unconditional branch · call · return', '#e2e8f0', '#7c3aed')}
+  ${band(154, 'CONTROL', 'conditional · unconditional branch · call · return', '#e2e8f0', '#7c3aed')}
   <rect x="510" y="46" width="120" height="152" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
   <text x="570" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">the clock</text>
   <line x1="530" y1="92" x2="610" y2="92" stroke="#d97706" stroke-width="2"/>
@@ -60,28 +60,24 @@ function alg21RamCensusSvg(): string {
 /* Body figure — the three-case ladder: worst / our witness / best as three
    rows of counted comparison cells for insertion sort on n = 6. */
 function alg21ThreeCaseLadderSvg(): string {
-  const cells = (n: number, fill: string, stroke: string): string => {
+  const cells = (y0: number, n: number, fill: string, stroke: string): string => {
     let s = ''
     for (let i = 0; i < n; i++) {
-      s += `<rect x="${130 + i * 26}" y="0" width="22" height="22" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`
+      s += `<rect x="${130 + i * 26}" y="${y0}" width="22" height="22" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`
     }
     return s
   }
-  const row = (y: number, label: string, sub: string, n: number, fill: string, stroke: string, tail: string): string =>
-    `<g transform="translate(0,${y})">
-    ${cells(n, fill, stroke)}
-    <text x="16" y="15" font-size="12.5" font-weight="700" fill="#1e293b">${label}</text>
-    <text x="16" y="30" font-size="11" fill="#64748b">${sub}</text>
-    <text x="${130 + n * 26 + 14}" y="15" font-size="12" fill="#334155">${tail}</text>
-  </g>`
+  const row = (y0: number, label: string, sub: string, n: number, fill: string, stroke: string, tail: string): string =>
+    `${cells(y0, fill, stroke)}
+    <text x="16" y="${y0 + 15}" font-size="12.5" font-weight="700" fill="#1e293b">${label}</text>
+    <text x="16" y="${y0 + 30}" font-size="11" fill="#64748b">${sub}</text>
+    <text x="${130 + n * 26 + 14}" y="${y0 + 15}" font-size="12" fill="#334155">${tail}</text>`
   return `<svg viewBox="0 0 760 320" role="img" aria-label="The three-case ladder for insertion sort on six keys: the worst case (reversed input) costs fifteen comparisons and fifteen moves; the banked chapter-one witness array 47 33 91 28 55 12 sits between at twelve comparisons and ten moves; the best case (already sorted) costs five comparisons and zero moves." font-family="ui-sans-serif, system-ui, sans-serif">
   <text x="380" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">THE THREE-CASE LADDER — insertion sort priced on n = 6</text>
   <text x="380" y="46" text-anchor="middle" font-size="12" fill="#64748b">each cell is one comparison: the inner-loop sum n(n-1)/2 = 15 derived below</text>
-  <g transform="translate(0,64)">
-    ${row(0, 'WORST', 'reversed input', 15, '#e2e8f0', '#dc2626', '15 comparisons · 15 moves')}
-    ${row(44, 'OURS', 'the banked witness', 12, '#e2e8f0', '#2563eb', '12 comparisons · 10 moves')}
-    ${row(88, 'BEST', 'already sorted', 5, '#e2e8f0', '#059669', '5 comparisons · 0 moves')}
-  </g>
+    ${row(64, 'WORST', 'reversed input', 15, '#e2e8f0', '#dc2626', '15 comparisons · 15 moves')}
+    ${row(108, 'OURS', 'the banked witness', 12, '#e2e8f0', '#2563eb', '12 comparisons · 10 moves')}
+    ${row(152, 'BEST', 'already sorted', 5, '#e2e8f0', '#059669', '5 comparisons · 0 moves')}
   <text x="380" y="234" text-anchor="middle" font-size="12" fill="#64748b">the key loop runs n - 1 = 5 times; the worst case walks every key to the front:</text>
   <text x="380" y="252" text-anchor="middle" font-size="12" fill="#64748b">2 + 3 + 4 + 5 + 6 = 20 shifts of position but 1 + 2 + 3 + 4 + 5 = 15 comparisons</text>
   <text x="380" y="270" text-anchor="middle" font-size="12" fill="#64748b">— each key at position j compares against the sorted run until it fails or falls off,</text>
@@ -197,7 +193,7 @@ function alg21CostTableSvg(): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" role="img" aria-label="The line-by-line price of insertion sort on six keys: each cell counts comparisons and moves for one key-loop pass. The worst case, a reversed register, prices its keys at one, two, three, four and five — the bracketed inner sum one plus two plus three plus four plus five equals fifteen comparisons and fifteen moves. Our banked witness register prices between at twelve comparisons and ten moves. The already-sorted best case prices one failing test per key: five comparisons, zero moves." font-family="ui-sans-serif, system-ui, sans-serif">
   <text x="470" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE LINE-BY-LINE PRICE — comparisons · moves per key pass (n = 6)</text>
   <text x="470" y="50" text-anchor="middle" font-size="12" fill="#64748b">the charged operation, counted where it executes — not in seconds</text>
-  <rect x="${xk}" y="72" width="${xr - xk}" height="184" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="${xk}" y="72" width="${xr - xk}" height="174" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
   ${grid}
   <path d="${bracket}" fill="none" stroke="#dc2626" stroke-width="1.5"/>
   <text x="${(bx1 + bx2) / 2}" y="${yb + 34}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">1 + 2 + 3 + 4 + 5 = 15</text>
@@ -431,16 +427,18 @@ function alg21SortedLaneSvg(): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 360" role="img" aria-label="The two lanes of the trichotomy on six keys. The already-sorted lane: each arriving key tests once against its smaller left neighbour, fails immediately, and seats — one comparison and zero moves per key, five comparisons and zero moves in total. The reversed lane: each arriving key walks the full ladder of tests — one, two, three, four, five comparisons with a move for every failing test — fifteen comparisons and fifteen moves in total. Both registers are size six; the input, not the size, sets the price." font-family="ui-sans-serif, system-ui, sans-serif">
   <text x="470" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE TWO LANES — already-sorted against reversed (n = 6)</text>
   <text x="470" y="46" text-anchor="middle" font-size="12" fill="#64748b">every cell: comparisons · moves for that key pass</text>
-  <text x="76" y="120" font-size="12.5" font-weight="700" fill="#059669">SORTED LANE</text>
-  <text x="76" y="138" font-size="11.5" fill="#64748b">every first test</text>
-  <text x="76" y="153" font-size="11.5" fill="#64748b">fails at once</text>
+  <text x="76" y="112" font-size="12" font-weight="700" fill="#059669">SORTED</text>
+  <text x="76" y="127" font-size="12" font-weight="700" fill="#059669">LANE</text>
+  <text x="76" y="146" font-size="11" fill="#64748b">every first</text>
+  <text x="76" y="160" font-size="11" fill="#64748b">test fails</text>
   ${bestCells}
   <rect x="762" y="96" width="128" height="58" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
   <text x="826" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">total 5 · 0</text>
   <text x="826" y="140" text-anchor="middle" font-size="11.5" fill="#64748b">the floor</text>
-  <text x="76" y="240" font-size="12.5" font-weight="700" fill="#dc2626">REVERSED LANE</text>
-  <text x="76" y="258" font-size="11.5" fill="#64748b">every key runs</text>
-  <text x="76" y="273" font-size="11.5" fill="#64748b">the full ladder</text>
+  <text x="76" y="232" font-size="12" font-weight="700" fill="#dc2626">REVERSED</text>
+  <text x="76" y="247" font-size="12" font-weight="700" fill="#dc2626">LANE</text>
+  <text x="76" y="266" font-size="11" fill="#64748b">every key runs</text>
+  <text x="76" y="280" font-size="11" fill="#64748b">the full ladder</text>
   ${worstCells}
   <rect x="762" y="216" width="128" height="58" rx="8" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5"/>
   <text x="826" y="240" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">total 15 · 15</text>
@@ -811,12 +809,10 @@ function alg22SandwichSvg(): string {
   <path d="${path(hi, 2, nMax)}" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6 4"/>
   <line x1="${px(22)}" y1="${yTop - 8}" x2="${px(22)}" y2="${yBase}" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="3 3"/>
   <text x="${px(22)}" y="${yTop - 14}" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed">n₀ = 22 (the verified witness)</text>
-  <text x="${px(12)}" y="${yBase + 22}" text-anchor="middle" font-size="11.5" fill="#64748b">12</text>
-  <text x="${px(30)}" y="${py(f(30)) - 10}" text-anchor="start" font-size="12.5" font-weight="700" fill="#2563eb">f(n) = ½n² − 3n</text>
-  <text x="${px(48)}" y="${py(lo(48)) + 16}" text-anchor="start" font-size="12" font-weight="700" fill="#059669">c₁g = ¼n²</text>
-  <text x="${px(42)}" y="${py(hi(42)) - 10}" text-anchor="start" font-size="12" font-weight="700" fill="#dc2626">c₂g = ½n²</text>
+  <text x="${px(4)}" y="${py(lo(50)) + 18}" text-anchor="start" font-size="12.5" font-weight="700" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">f(n) = ½n² − 3n</text>
+  <text x="${px(4)}" y="${py(lo(50)) + 36}" text-anchor="start" font-size="11" fill="#059669" paint-order="stroke" stroke="#ffffff" stroke-width="3">c₁g = ¼n² beneath · c₂g = ½n² above</text>
   <circle cx="${px(10)}" cy="${py(f(10))}" r="4.5" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.6"/>
-  <text x="${px(10) - 10}" y="${py(f(10)) + 24}" text-anchor="start" font-size="11.5" fill="#dc2626">n = 10: f = 20 &lt; 25 = ¼n² — the naive n₀ fails</text>
+  <text x="${px(2)}" y="${yBase + 22}" text-anchor="start" font-size="11.5" fill="#dc2626">n = 10: f = 20 &lt; 25 = ¼n² — the naive n₀ fails</text>
 </svg>`
 }
 
@@ -1015,11 +1011,11 @@ function alg22ExhibitTwoSvg(): string {
   <line x1="${px(4)}" y1="${yTop - 8}" x2="${px(4)}" y2="${yBase}" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="3 3"/>
   <text x="${px(4)}" y="${yTop - 14}" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed">n₀ = 4 — the honest witness</text>
   <circle cx="${px(1)}" cy="${py(f(1))}" r="4.5" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.6"/>
-  <text x="${px(1) + 12}" y="${py(f(1)) - 12}" text-anchor="start" font-size="11.5" font-weight="700" fill="#dc2626">n = 1: 6 &gt; 4 — the naive n₀ = 1 fails here</text>
+  <text x="100" y="270" text-anchor="start" font-size="11.5" font-weight="700" fill="#dc2626">n = 1: 6 &gt; 4 — the naive n₀ = 1 fails here</text>
   <circle cx="${px(4)}" cy="${py(f(4))}" r="4.5" fill="#e2e8f0" stroke="#059669" stroke-width="1.6"/>
-  <text x="${px(4) + 12}" y="${py(f(4)) + 4}" text-anchor="start" font-size="11.5" font-weight="700" fill="#059669">n = 4: 45 ≤ 64 — the witness holds</text>
-  <text x="${px(13)}" y="${py(f(13)) + 22}" text-anchor="start" font-size="12.5" font-weight="700" fill="#2563eb">f(n) = 2n² + 3n + 1</text>
-  <text x="${px(15)}" y="${py(cg(15)) - 12}" text-anchor="start" font-size="12.5" font-weight="700" fill="#059669">c·g = 4n², c = 4</text>
+  <text x="100" y="290" text-anchor="start" font-size="11.5" font-weight="700" fill="#059669">n = 4: 45 ≤ 64 — the witness holds</text>
+  <text x="${px(10)}" y="${yBase + 22}" text-anchor="start" font-size="12.5" font-weight="700" fill="#2563eb">f(n) = 2n² + 3n + 1</text>
+  <text x="${px(13)}" y="128" text-anchor="start" font-size="12.5" font-weight="700" fill="#059669">c·g = 4n², c = 4</text>
 </svg>`
 }
 
@@ -1161,11 +1157,13 @@ function alg22ExhibitVerifySvg(): string {
    failing on the lower side (25 > 20) against the witness n₀ = 22
    holding (121 ≤ 176 ≤ 242). */
 function alg22SandwichVerifySvg(): string {
-  const bar = (x: number, w: number, h: number, color: string, name: string, val: string): string =>
-    `<rect x="${x}" y="${206 - h}" width="${w}" height="${h}" fill="${color}" opacity="0.16"/>` +
-    `<rect x="${x}" y="${206 - h}" width="${w}" height="3" fill="${color}"/>` +
-    `<text x="${x + w / 2}" y="${206 - h - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="${color}">${val}</text>` +
+  const bar = (x: number, w: number, h: number, color: string, name: string, val: string): string => {
+    const hh = h * 0.45
+    return `<rect x="${x}" y="${206 - hh}" width="${w}" height="${hh}" fill="${color}" opacity="0.16"/>` +
+    `<rect x="${x}" y="${206 - hh}" width="${w}" height="3" fill="${color}"/>` +
+    `<text x="${x + w / 2}" y="${206 - hh - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="${color}">${val}</text>` +
     `<text x="${x + w / 2}" y="226" text-anchor="middle" font-size="11.5" fill="#64748b">${name}</text>`
+  }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 320" role="img" aria-label="The sandwich exhibit verified as value bars. Left, the naive threshold n zero equals 10: the lower multiple one quarter of 100 makes 25 while the curve f of 10 makes only 20 — 25 greater than 20, the lower band is violated. Right, the witness n zero equals 22: the lower multiple 121, the curve 176, the upper multiple 242 — 121 at most 176 at most 242, the sandwich holds." font-family="ui-sans-serif, system-ui, sans-serif">
   <text x="470" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE SANDWICH VERIFIED — both thresholds, value by value</text>
   <text x="255" y="56" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">n₀ = 10 — the lower band FAILS</text>
@@ -1714,7 +1712,7 @@ function alg23OneSecondSvg(): string {
   ${bars}
   <line x1="${x0}" y1="316" x2="${x0 + 8 * unit}" y2="316" stroke="#64748b" stroke-width="1.4"/>
   ${[0, 2, 4, 6, 8].map((k) => `<line x1="${x0 + k * unit}" y1="312" x2="${x0 + k * unit}" y2="320" stroke="#64748b" stroke-width="1.4"/><text x="${x0 + k * unit}" y="334" text-anchor="middle" font-size="11" fill="#64748b">10${['⁰', '', '²', '', '⁴', '', '⁶', '', '⁸'][k]}</text>`).join('')}
-  <text x="920" y="308" text-anchor="end" font-size="11.5" fill="#64748b">items per second, log scale</text>
+  <text x="920" y="290" text-anchor="end" font-size="11.5" fill="#64748b">items per second, log scale</text>
 </svg>`
 }
 
@@ -2236,10 +2234,10 @@ function alg24BillionShelfSvg(): string {
   ]
   let art = ''
   for (const r of rungs) {
-    const y = 78 + (r.k === -1 ? 3 : r.k) * 24 - 24
+    const y = 78 + (r.k === -1 ? 4 : r.k) * 24 - 24
     if (r.k === -1) {
       art += `<text x="330" y="${y + 6}" text-anchor="middle" font-size="16" font-weight="700" fill="#94a3b8">⋮</text>`
-      art += `<text x="452" y="${y + 2}" font-size="11.5" fill="#64748b">the rungs from look 4 to look 9 — each halves the live range again</text>`
+      art += `<text x="348" y="${y + 2}" font-size="11" fill="#64748b">looks 4 to 9 halve the range again</text>`
     } else {
       art += `<rect x="60" y="${y - 14}" width="230" height="20" rx="4" fill="#e2e8f0"/>`
       art += `<text x="175" y="${y}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">${r.n}</text>`
@@ -2537,14 +2535,13 @@ function alg24FactorialLogSvg(): string {
     const cx = x0 + 160 + i * 270
     const h1 = Math.log10(parseFloat(pts[i].g.replace(',', ''))) * 34
     const h2 = Math.log10(parseFloat(pts[i].f.replace(',', ''))) * 34
-    art += `<text x="${cx - 108}" y="${yBase - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">${pts[i].n}</text>`
     art += `<rect x="${cx - 100}" y="${yBase - h1}" width="72" height="${h1}" fill="#2563eb" opacity="0.16"/>`
     art += `<rect x="${cx - 100}" y="${yBase - h1}" width="72" height="${h1}" fill="none" stroke="#2563eb" stroke-width="1.3"/>`
     art += `<text x="${cx - 64}" y="${yBase - h1 - 8}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2563eb">${pts[i].g}</text>`
     art += `<rect x="${cx - 12}" y="${yBase - h2}" width="72" height="${h2}" fill="#d97706" opacity="0.16"/>`
     art += `<rect x="${cx - 12}" y="${yBase - h2}" width="72" height="${h2}" fill="none" stroke="#d97706" stroke-width="1.3"/>`
     art += `<text x="${cx + 24}" y="${yBase - h2 - 8}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#d97706">${pts[i].f}</text>`
-    art += `<text x="${cx - 18}" y="${yBase + 22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">${pts[i].r}</text>`
+    art += `<text x="${cx - 18}" y="${yBase + 22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">${pts[i].n} — ${pts[i].r}</text>`
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 310" role="img" aria-label="The factorial-log climb: at n equal 10, the log of ten factorial reads 21.79 against n lg n at 33.22, ratio 0.656; at n equal 100, 524.76 against 664.39, ratio 0.79; at n equal 1,000, 8,529.4 against 9,965.8, ratio 0.856. The ratio climbs toward one — Stirling's honesty — so lg of n factorial is Theta of n lg n: the factorial's logarithm already outruns linear work." font-family="ui-sans-serif, system-ui, sans-serif">
   <text x="470" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE FACTORIAL-LOG CLIMB — lg(n!) chasing n lg n toward 1</text>
@@ -2594,15 +2591,15 @@ function alg24DriftSvg(): string {
     `<text x="90" y="${y + 20}" font-size="12.5" font-weight="700" fill="#1e293b">${label}</text>` +
     `<rect x="200" y="${y}" width="${hLen}" height="28" rx="4" fill="#7c3aed" opacity="0.14"/>` +
     `<rect x="200" y="${y}" width="${hLen}" height="28" rx="4" fill="none" stroke="#7c3aed" stroke-width="1.3"/>` +
-    `<text x="${208 + hLen}" y="${y + 19}" font-size="12" font-weight="700" fill="#7c3aed">${handy} — handy</text>` +
+    `<text x="${208 + hLen}" y="${y + 19}" font-size="12" font-weight="700" fill="#7c3aed">${handy} (handy)</text>` +
     `<rect x="200" y="${y + 34}" width="${tLen}" height="28" rx="4" fill="#2563eb" opacity="0.14"/>` +
     `<rect x="200" y="${y + 34}" width="${tLen}" height="28" rx="4" fill="none" stroke="#2563eb" stroke-width="1.3"/>` +
-    `<text x="${208 + tLen}" y="${y + 53}" font-size="12" font-weight="700" fill="#2563eb">${trueV} — true lg</text>`
+    `<text x="${208 + tLen}" y="${y + 53}" font-size="12" font-weight="700" fill="#2563eb">${trueV} (true lg)</text>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 320" role="img" aria-label="The handy-conversion drift. At the billion register the field estimate gives 27 against the true 29.90 — a drift of 2.9 looks. At the trillion register the estimate gives 36 against about 39.9 — the drift near 4. Each factor of ten adds a true 3.32 halvings but the handy form only credits 3, so the gap widens by about a third of a look per decade." font-family="ui-sans-serif, system-ui, sans-serif">
   <text x="470" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE HANDY CONVERSION\'S DRIFT — estimate against exact, two registers</text>
   <text x="470" y="48" text-anchor="middle" font-size="12" fill="#64748b">each factor of ten adds a true lg 10 = 3.32 halvings; the handy form credits 3</text>
-  ${pair(84, 'n = 10⁹', '27', '29.90', 27 * 20, 29.9 * 20)}
-  ${pair(178, 'n = 10¹²', '36', '≈ 39.9', 36 * 20, 39.9 * 20)}
+  ${pair(84, 'n = 10⁹', '27', '29.90', 27 * 14, 29.9 * 14)}
+  ${pair(178, 'n = 10¹²', '36', '≈ 39.9', 36 * 14, 39.9 * 14)}
   <text x="470" y="286" text-anchor="middle" font-size="12" fill="#64748b">the estimate stays within about ten percent — a field tool — but never let it inside a floor:</text>
   <text x="470" y="304" text-anchor="middle" font-size="12" fill="#64748b">rounding a halving count downward understates the census, and the census does not forgive it</text>
 </svg>`

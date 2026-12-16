@@ -37,11 +37,13 @@ function alg22ExhibitVerifySvg(): string {
    failing on the lower side (25 > 20) against the witness n₀ = 22
    holding (121 ≤ 176 ≤ 242). */
 function alg22SandwichVerifySvg(): string {
-  const bar = (x: number, w: number, h: number, color: string, name: string, val: string): string =>
-    `<rect x="${x}" y="${206 - h}" width="${w}" height="${h}" fill="${color}" opacity="0.16"/>` +
-    `<rect x="${x}" y="${206 - h}" width="${w}" height="3" fill="${color}"/>` +
-    `<text x="${x + w / 2}" y="${206 - h - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="${color}">${val}</text>` +
+  const bar = (x: number, w: number, h: number, color: string, name: string, val: string): string => {
+    const hh = h * 0.45
+    return `<rect x="${x}" y="${206 - hh}" width="${w}" height="${hh}" fill="${color}" opacity="0.16"/>` +
+    `<rect x="${x}" y="${206 - hh}" width="${w}" height="3" fill="${color}"/>` +
+    `<text x="${x + w / 2}" y="${206 - hh - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="${color}">${val}</text>` +
     `<text x="${x + w / 2}" y="226" text-anchor="middle" font-size="11.5" fill="#64748b">${name}</text>`
+  }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 320" role="img" aria-label="The sandwich exhibit verified as value bars. Left, the naive threshold n zero equals 10: the lower multiple one quarter of 100 makes 25 while the curve f of 10 makes only 20 — 25 greater than 20, the lower band is violated. Right, the witness n zero equals 22: the lower multiple 121, the curve 176, the upper multiple 242 — 121 at most 176 at most 242, the sandwich holds." font-family="ui-sans-serif, system-ui, sans-serif">
   <text x="470" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE SANDWICH VERIFIED — both thresholds, value by value</text>
   <text x="255" y="56" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">n₀ = 10 — the lower band FAILS</text>

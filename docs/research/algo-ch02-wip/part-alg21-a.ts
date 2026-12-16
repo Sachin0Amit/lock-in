@@ -8,12 +8,12 @@ function alg21RamCensusSvg(): string {
     `<rect x="20" y="${y}" width="470" height="44" rx="8" fill="${fill}"/>
 <rect x="20" y="${y}" width="470" height="44" rx="8" fill="none" stroke="${stroke}" stroke-width="1.5"/>
 <text x="34" y="${y + 26}" font-size="12.5" font-weight="700" fill="#1e293b">${name}</text>
-<text x="150" y="${y + 26}" font-size="12" fill="#334155">${items}</text>`
+<text x="168" y="${y + 26}" font-size="11" fill="#334155">${items}</text>`
   return `<svg viewBox="0 0 760 300" role="img" aria-label="The RAM model as three instruction bands over a one-instruction-at-a-time lane: arithmetic (add, subtract, multiply, divide, remainder, floor, ceiling), data movement (load, store, copy), and control (branch, call, return); each instruction costs one constant-time tick; the honesty caveats named below — caches, unequal instruction prices, compiler rewrites." font-family="ui-sans-serif, system-ui, sans-serif">
   <text x="380" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">THE RAM MACHINE — one instruction at a time, each a constant-cost tick</text>
-  ${band(46, 'ARITHMETIC', 'add · subtract · multiply · divide · remainder · floor · ceiling', '#e2e8f0', '#2563eb')}
+  ${band(46, 'ARITHMETIC', 'add · subtract · multiply · divide · floor · ceiling', '#e2e8f0', '#2563eb')}
   ${band(100, 'DATA MOVEMENT', 'load · store · copy — any register, any address', '#e2e8f0', '#059669')}
-  ${band(154, 'CONTROL', 'conditional branch · unconditional branch · call · return', '#e2e8f0', '#7c3aed')}
+  ${band(154, 'CONTROL', 'conditional · unconditional branch · call · return', '#e2e8f0', '#7c3aed')}
   <rect x="510" y="46" width="120" height="152" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
   <text x="570" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">the clock</text>
   <line x1="530" y1="92" x2="610" y2="92" stroke="#d97706" stroke-width="2"/>
@@ -29,28 +29,24 @@ function alg21RamCensusSvg(): string {
 /* Body figure — the three-case ladder: worst / our witness / best as three
    rows of counted comparison cells for insertion sort on n = 6. */
 function alg21ThreeCaseLadderSvg(): string {
-  const cells = (n: number, fill: string, stroke: string): string => {
+  const cells = (y0: number, n: number, fill: string, stroke: string): string => {
     let s = ''
     for (let i = 0; i < n; i++) {
-      s += `<rect x="${130 + i * 26}" y="0" width="22" height="22" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`
+      s += `<rect x="${130 + i * 26}" y="${y0}" width="22" height="22" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`
     }
     return s
   }
-  const row = (y: number, label: string, sub: string, n: number, fill: string, stroke: string, tail: string): string =>
-    `<g transform="translate(0,${y})">
-    ${cells(n, fill, stroke)}
-    <text x="16" y="15" font-size="12.5" font-weight="700" fill="#1e293b">${label}</text>
-    <text x="16" y="30" font-size="11" fill="#64748b">${sub}</text>
-    <text x="${130 + n * 26 + 14}" y="15" font-size="12" fill="#334155">${tail}</text>
-  </g>`
+  const row = (y0: number, label: string, sub: string, n: number, fill: string, stroke: string, tail: string): string =>
+    `${cells(y0, fill, stroke)}
+    <text x="16" y="${y0 + 15}" font-size="12.5" font-weight="700" fill="#1e293b">${label}</text>
+    <text x="16" y="${y0 + 30}" font-size="11" fill="#64748b">${sub}</text>
+    <text x="${130 + n * 26 + 14}" y="${y0 + 15}" font-size="12" fill="#334155">${tail}</text>`
   return `<svg viewBox="0 0 760 320" role="img" aria-label="The three-case ladder for insertion sort on six keys: the worst case (reversed input) costs fifteen comparisons and fifteen moves; the banked chapter-one witness array 47 33 91 28 55 12 sits between at twelve comparisons and ten moves; the best case (already sorted) costs five comparisons and zero moves." font-family="ui-sans-serif, system-ui, sans-serif">
   <text x="380" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">THE THREE-CASE LADDER — insertion sort priced on n = 6</text>
   <text x="380" y="46" text-anchor="middle" font-size="12" fill="#64748b">each cell is one comparison: the inner-loop sum n(n-1)/2 = 15 derived below</text>
-  <g transform="translate(0,64)">
-    ${row(0, 'WORST', 'reversed input', 15, '#e2e8f0', '#dc2626', '15 comparisons · 15 moves')}
-    ${row(44, 'OURS', 'the banked witness', 12, '#e2e8f0', '#2563eb', '12 comparisons · 10 moves')}
-    ${row(88, 'BEST', 'already sorted', 5, '#e2e8f0', '#059669', '5 comparisons · 0 moves')}
-  </g>
+    ${row(64, 'WORST', 'reversed input', 15, '#e2e8f0', '#dc2626', '15 comparisons · 15 moves')}
+    ${row(108, 'OURS', 'the banked witness', 12, '#e2e8f0', '#2563eb', '12 comparisons · 10 moves')}
+    ${row(152, 'BEST', 'already sorted', 5, '#e2e8f0', '#059669', '5 comparisons · 0 moves')}
   <text x="380" y="234" text-anchor="middle" font-size="12" fill="#64748b">the key loop runs n - 1 = 5 times; the worst case walks every key to the front:</text>
   <text x="380" y="252" text-anchor="middle" font-size="12" fill="#64748b">2 + 3 + 4 + 5 + 6 = 20 shifts of position but 1 + 2 + 3 + 4 + 5 = 15 comparisons</text>
   <text x="380" y="270" text-anchor="middle" font-size="12" fill="#64748b">— each key at position j compares against the sorted run until it fails or falls off,</text>

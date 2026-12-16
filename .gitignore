@@ -2124,3 +2124,8 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/scan_cs67.py
 !/scripts/assemble_cs67.py
 !/scripts/verify-cs-alg-ch02.ts
+!/scripts/fix_alg67_figures.py
+!/scripts/e2e-cs67.sh
+!/scripts/sweep_vlm_alg2.sh
+!/scripts/sweep_vlm_alg2b.sh
+!/scripts/alg2-crops.mjs

@@ -42,12 +42,10 @@ function alg22SandwichSvg(): string {
   <path d="${path(hi, 2, nMax)}" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6 4"/>
   <line x1="${px(22)}" y1="${yTop - 8}" x2="${px(22)}" y2="${yBase}" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="3 3"/>
   <text x="${px(22)}" y="${yTop - 14}" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed">n₀ = 22 (the verified witness)</text>
-  <text x="${px(12)}" y="${yBase + 22}" text-anchor="middle" font-size="11.5" fill="#64748b">12</text>
-  <text x="${px(30)}" y="${py(f(30)) - 10}" text-anchor="start" font-size="12.5" font-weight="700" fill="#2563eb">f(n) = ½n² − 3n</text>
-  <text x="${px(48)}" y="${py(lo(48)) + 16}" text-anchor="start" font-size="12" font-weight="700" fill="#059669">c₁g = ¼n²</text>
-  <text x="${px(42)}" y="${py(hi(42)) - 10}" text-anchor="start" font-size="12" font-weight="700" fill="#dc2626">c₂g = ½n²</text>
+  <text x="${px(4)}" y="${py(lo(50)) + 18}" text-anchor="start" font-size="12.5" font-weight="700" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">f(n) = ½n² − 3n</text>
+  <text x="${px(4)}" y="${py(lo(50)) + 36}" text-anchor="start" font-size="11" fill="#059669" paint-order="stroke" stroke="#ffffff" stroke-width="3">c₁g = ¼n² beneath · c₂g = ½n² above</text>
   <circle cx="${px(10)}" cy="${py(f(10))}" r="4.5" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.6"/>
-  <text x="${px(10) - 10}" y="${py(f(10)) + 24}" text-anchor="start" font-size="11.5" fill="#dc2626">n = 10: f = 20 &lt; 25 = ¼n² — the naive n₀ fails</text>
+  <text x="${px(2)}" y="${yBase + 22}" text-anchor="start" font-size="11.5" fill="#dc2626">n = 10: f = 20 &lt; 25 = ¼n² — the naive n₀ fails</text>
 </svg>`
 }
 
