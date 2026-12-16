@@ -309,11 +309,15 @@
    "region": "India",
    "category": "university-entrance",
    "conductor": "NTA",
-   "status": "not-applicable",
-   "researched": "2026-11-10 — discipline-specific papers; no common mathematics section (the UG exit level is the shelf's CUET scope)",
+   "status": "researched",
+   "researched": "2026-12-17 — exam-gap RUN 28 upgrade adjacent->researched from the OFFICIAL source: the NTA CUET (PG) portal (exams.nta.nic.in/cuet-pg) fetched and transcribed this fire — the 2026 cycle ran 6-27 March 2026 (the official admit-card and result notices), syllabi live under the official /cuet-pg/syllabus/ portal, and the Science domain carries the 30 test papers SCQP01-SCQP30 VERBATIM from the official Syllabus-for-Science page: SCQP08 Chemistry, SCQP19 Mathematics, SCQP24 Physics, SCQP05 Biochemistry, SCQP22 Nanoscience, SCQP27 Statistics, SCQP09 CS&IT among them (each paper's syllabus PDF is the per-code official file). The PG exit level sits above the shelf's undergraduate register: its Chemistry paper's quantum-and-structure half is the same ground the quantum-chemistry book covers at first pass — mapped to the written qchem lessons, no topic gap.",
    "mathSection": "-",
    "mathUnits": [],
-   "coverageMap": []
+   "coverageMap": [
+    "quantum-chemistry",
+    "physical-chemistry",
+    "foundation-chemistry"
+   ]
   },
   {
    "id": "cat",

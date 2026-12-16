@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-17 04:18:19 (Asia/Kolkata)",
+  "generated": "2026-12-17 04:36:41 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -3849,8 +3849,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5236,
-                "readMins": 26,
+                "words": 5382,
+                "readMins": 27,
                 "concepts": [
                   "Linear Diophantine equation ax + by = c",
                   "The criterion: solvable ⟺ gcd | c",
@@ -3912,7 +3912,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 24755
+            "words": 24901
           },
           {
             "number": 3,
@@ -87913,7 +87913,7 @@
         "description": "The quantum register priced for chemistry: the postulates-and-operators craft, the model systems solved — the box applied to conjugation and the rotor to rotation, the hydrogen atom’s orbital census, the many-electron approximation register, the molecular-orbital machinery with the LCAO craft, and the spectroscopy-and-DFT doorway.",
         "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -88271,16 +88271,285 @@
             "slug": "postulates-and-operators",
             "title": "Postulates and Operators",
             "summary": "The quantum grammar stated for the chemist: the operator craft with the eigenvalue ledger; the postulates read honestly; the uncertainty register applied to the measurement craft; and the commutator arithmetic told through the position-momentum pair.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Operator Craft",
-              "The Postulates Read",
-              "The Uncertainty Applied",
-              "The Commutator Pair"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "qchem-operator-craft",
+                "number": "2.1",
+                "title": "The Operator Craft",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6008,
+                "readMins": 30,
+                "concepts": [
+                  "operator",
+                  "eigenvalue equation",
+                  "momentum operator",
+                  "Hamiltonian",
+                  "particle in a box ladder",
+                  "free-electron model",
+                  "conjugation",
+                  "standing wave"
+                ],
+                "objectives": [
+                  "Say what an operator is, and read the operator–observable dictionary (x̂, p̂ = −iħ d/dx, Ĥ) as a table of physical questions.",
+                  "Solve the eigenvalue equation Ĥψₙ = Eₙψₙ for the particle in a box and price the ladder Eₙ = n² × 0.376 eV for L = 1 nm.",
+                  "Use p̂ = −iħ d/dx on a plane wave to return ħk, and argue why the box’s standing waves are not momentum eigenfunctions.",
+                  "Run the free-electron census on butadiene: extract L_eff = 5.736 Å from the 217 nm band and reproduce the HOMO–LUMO gap.",
+                  "Price a pulse from the ladder: count 5.533 million 1099 nm photons in 1.0 pJ and defend the arithmetic at every step."
+                ],
+                "prerequisites": [
+                  "qchem-the-wave-honesty",
+                  "qchem-the-dual-register",
+                  "mod-plancks-postulate"
+                ],
+                "sources": [
+                  "gate-cy-2026",
+                  "csir-net-chem",
+                  "nist-codata"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 24,
+                  "callout": 8,
+                  "list": 1,
+                  "table": 2,
+                  "figure": 4,
+                  "derivation": 4,
+                  "example": 3,
+                  "equation": 1,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "definition": 2,
+                  "warn": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "qchem-postulates-read",
+                "number": "2.2",
+                "title": "The Postulates Read",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6012,
+                "readMins": 30,
+                "concepts": [
+                  "postulates of quantum mechanics",
+                  "state function",
+                  "Hermitian operator",
+                  "expectation value",
+                  "zero-point energy",
+                  "harmonic oscillator",
+                  "stationary state",
+                  "orthogonality"
+                ],
+                "objectives": [
+                  "State the five postulates in working language and say what each buys the chemist.",
+                  "Compute an expectation value from ⟨A⟩ = ∫ψ*Âψ dτ and argue why it is the census average a real experiment prints.",
+                  "Show why Hermitian operators are the only legal observable-machines: real eigenvalues, orthogonal eigenfunctions.",
+                  "Price the CO vibrational ladder E_v = (v + ½)hν: spacing 0.269021 eV, zero-point floor 0.134510 eV, and the classical amplitude 4.76 pm.",
+                  "Read the stationary-state clock: |Ψ|² frozen, phase e^(−iEt/ħ) circling once per 11.00 fs for the box ground state."
+                ],
+                "prerequisites": [
+                  "qchem-operator-craft",
+                  "qchem-the-dual-register",
+                  "qchem-bohr-experimental-facts"
+                ],
+                "sources": [
+                  "gate-cy-2026",
+                  "csir-net-chem",
+                  "nist-codata"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 22,
+                  "callout": 11,
+                  "figure": 4,
+                  "example": 2,
+                  "derivation": 3,
+                  "table": 1,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 6,
+                  "warn": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "qchem-uncertainty-applied",
+                "number": "2.3",
+                "title": "The Uncertainty Applied",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6016,
+                "readMins": 30,
+                "concepts": [
+                  "uncertainty principle",
+                  "standard deviation",
+                  "Robertson bound",
+                  "rotational constant",
+                  "rigid rotor",
+                  "momentum spread",
+                  "zero-point confinement energy",
+                  "microwave spectroscopy"
+                ],
+                "objectives": [
+                  "Define a spread honestly as ΔA = √(⟨A²⟩ − ⟨A⟩²) and never again as “measurement error”.",
+                  "Compute the box ground state’s full spread card: Δx = 0.180755 L, Δp = πħ/L, product 0.56786 ħ — beating ħ/2 by 13.57%.",
+                  "Price confinement energy: an electron squeezed to Δx = 1 Å owes a 0.952496 eV kinetic floor.",
+                  "Run the rigid-rotor ladder E_J = J(J+1)B̃ for CO: B̃ = 1.9314 cm⁻¹, equal 2B̃ gaps, the 0→1 line at 2.589 mm.",
+                  "Instrument the trade: the 1 mm slit’s 5.2729 × 10⁻³² kg m/s bill versus the gamma microscope’s 11.4767 × 10⁻²²."
+                ],
+                "prerequisites": [
+                  "qchem-postulates-read",
+                  "qchem-operator-craft",
+                  "qchem-the-wave-honesty"
+                ],
+                "sources": [
+                  "gate-cy-2026",
+                  "csir-net-chem",
+                  "nist-codata"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 26,
+                  "callout": 8,
+                  "figure": 4,
+                  "example": 3,
+                  "derivation": 1,
+                  "table": 1,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "definition": 1,
+                  "theorem": 1,
+                  "insight": 3,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "qchem-commutator-pair",
+                "number": "2.4",
+                "title": "The Commutator Pair",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6026,
+                "readMins": 30,
+                "concepts": [
+                  "commutator",
+                  "canonical pair",
+                  "simultaneous eigenstates",
+                  "Heisenberg equation of motion",
+                  "Ehrenfest theorem",
+                  "conservation law",
+                  "superposition beat",
+                  "order of measurement"
+                ],
+                "objectives": [
+                  "Define the commutator [Â, B̂] = ÂB̂ − B̂Â as the order meter and compute [x̂, p̂] = iħ on a test function.",
+                  "Read the order law: commuting operators share eigenfunctions and may be jointly sharp; non-commuting pairs price the uncertainty trade.",
+                  "Climb the commutator ladder: [x̂, p̂²] = 2iħp̂ and [p̂, V(x)] = −iħV′(x), with CO’s spring k = 1901.6 N/m worked.",
+                  "Run the Heisenberg recipe d⟨A⟩/dt = (i/ħ)⟨[Ĥ, Â]⟩ to recover Ehrenfest’s force law and the conservation of energy eigenstates.",
+                  "Time a superposition: phase 0.571 rad after 1 fs, the beat at 2.7277 × 10¹⁴ Hz, the cross term 0.7071/L at L/4."
+                ],
+                "prerequisites": [
+                  "qchem-uncertainty-applied",
+                  "qchem-postulates-read",
+                  "qchem-operator-craft"
+                ],
+                "sources": [
+                  "gate-cy-2026",
+                  "csir-net-chem",
+                  "nist-codata"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 29,
+                  "callout": 7,
+                  "figure": 4,
+                  "equation": 1,
+                  "example": 2,
+                  "derivation": 1,
+                  "table": 1,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 2,
+                  "exam": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 24062
           },
           {
             "number": 3,
@@ -99262,14 +99531,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 688,
-      "totalLines": 777791,
+      "srcFilesTracked": 689,
+      "totalLines": 780146,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 732896,
+        "src/data/library (content model + books)": 735251,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -99558,11 +99827,11 @@
     "examRegistry": {
       "file": "docs/project/EXAM_REGISTRY.json",
       "target": "50+ examinations (≥10 Indian, ≥20 international)",
-      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 54 researched with mathUnits + coverage maps, 0 adjacent, 11 not-applicable",
+      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 55 researched with mathUnits + coverage maps, 0 adjacent, 10 not-applicable",
       "entries": 65,
-      "researched": 54,
+      "researched": 55,
       "adjacent": 0,
-      "notApplicable": 11,
+      "notApplicable": 10,
       "india": 27,
       "intl": 38,
       "gate": "scripts/verify_topic_coverage.ts section I (standing gate — must stay green on every ship)"
@@ -187360,33 +187629,192 @@
           "del": 1
         }
       ]
+    },
+    {
+      "sha": "db15c7672bff0c39c24ad54baab3279bf7077e3f",
+      "short": "db15c767",
+      "date": "2026-12-16 22:49",
+      "message": "figures lane: run 46 — ans-euclidean-algorithm-proven-bezout-identity (2.3) enriched: Pass A 33rd clean (4/4 existing DOM 0 + VLM light+dark PASS; the double-pass expansion toggle diagnosed, single-pass fire20_capture.sh banked), Pass B SKIPPED per protocol (8 z-ai rejects across 3 scene families, cursor advanced per run-27 law, provenance logged), Pass C +4 code-verified solution SVGs (L1Q1 two-machine cascade 68/51; L2Q1 five-division cascade 4,595/3,570 with carry arrows; L4Q2 Fibonacci descent staircase drawn to scale + Lame line; L5Q1 scaled-reduction two-panel exchange) — 1 real geometry catch fixed at source (the staircase's final 2-arrow started inside the 1-sliver; re-derived + re-audited PASS); DOM 8/8 figures 0 issues; gates green on the prod standalone (dev OOM wall ridden; E2E census settle-wait banked); e2e-ans-23 whitelisted + ALL PASS 1280/390/dark quiz 5/5 on [0,1,1,0,2]; quiz keys untouched; pointer -> 2.4 ans-linear-diophantine-equations, styleCursor 0; ledgers WORKLOG+FIGURE_AUDIT_LOG+SOURCE_LOG+queue+PROGRESS figuresRun46+WORK_INVENTORY; no token in any file",
+      "filesChanged": 12,
+      "insertions": 6926,
+      "deletions": 6062,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 18,
+          "del": 11
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 225,
+          "del": 8
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 6030,
+          "del": 6013
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 164,
+          "del": 7
+        },
+        {
+          "path": "scripts/e2e-ans-23.page.js",
+          "add": 6,
+          "del": 23
+        },
+        {
+          "path": "scripts/e2e-ans-23.sh",
+          "add": 96,
+          "del": 0
+        },
+        {
+          "path": "scripts/fire20_capture.sh",
+          "add": 127,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-02.ts",
+          "add": 230,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "e049661bd4ed29dc07d1cddf8fb54c507ca2c7b3",
+      "short": "e049661b",
+      "date": "2026-12-16 22:49",
+      "message": "figures lane: run 46 push record — 767e1be6..db15c767 synced (push first-try, no collision; ls-remote == HEAD == db15c767; no token)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a7646e2ddd4a46786b582322f9377d9240476a4d",
+      "short": "a7646e2d",
+      "date": "2026-12-16 23:05",
+      "message": "figures lane: run 46b — ans-linear-diophantine-equations (2.4, the chapter's last) enriched: Pass A 4/4 DOM 0 + VLM with ONE real catch fixed at source (the payment lattice's stride arrow ended 25px below (13,5) — re-derived to the +12 parallel-kiss, re-audited SHIP both modes) and ONE dark claim refuted by pixel census (cell 18 green — 18=9+9 makeable); Pass B SKIPPED on the time-budget law (slot 0 unspent, cursor -> 1); Pass C +2 code-verified teaching SVGs (L1Q1 criterion-gate trio; L5Q1 (4,7) Sylvester sweep strip); DOM 6/6 0 issues; tsc 0; pack verify PASS; e2e retargeted to keys [0,2,0,1,2] — 45/45 PASS 1280/390/dark; quiz keys untouched; ans ch.2 COMPLETE on the lane's walk, pointer -> 3.1 ans-representation-theorem-unique-name styleCursor 1; ledgers synced; no token in any file",
+      "filesChanged": 9,
+      "insertions": 158,
+      "deletions": 24,
+      "files": [
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 18,
+          "del": 11
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-ans-23.page.js",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/e2e-ans-23.sh",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-02.ts",
+          "add": 90,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "2ff54375d6f191075f7326195ce1272fd8c7cba1",
+      "short": "2ff54375",
+      "date": "2026-12-16 23:05",
+      "message": "figures lane: run 46b push record — e049661b..a7646e2d synced (push first-try, no collision; ls-remote == HEAD == a7646e2d; no token; ans ch.2 COMPLETE on the lane's walk)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 209,
+    "chaptersWritten": 210,
     "chaptersInProgress": 0,
-    "lessonsWritten": 949,
-    "wordsAuthored": 7392690,
-    "termsDefined": 8910,
-    "quizItems": 4745,
-    "exerciseQuestions": 10657,
+    "lessonsWritten": 953,
+    "wordsAuthored": 7416898,
+    "termsDefined": 8947,
+    "quizItems": 4765,
+    "exerciseQuestions": 10717,
     "blockTotals": {
-      "para": 22381,
-      "callout": 6236,
-      "heading": 6293,
-      "list": 891,
-      "terms": 1285,
+      "para": 22482,
+      "callout": 6270,
+      "heading": 6324,
+      "list": 892,
+      "terms": 1289,
       "image": 113,
-      "equation": 1124,
-      "figure": 3354,
-      "derivation": 1523,
-      "table": 2077,
-      "example": 3491,
-      "quiz": 949,
-      "exercises": 953,
+      "equation": 1126,
+      "figure": 3370,
+      "derivation": 1532,
+      "table": 2082,
+      "example": 3501,
+      "quiz": 953,
+      "exercises": 957,
       "formula": 2864,
       "algorithm": 574,
       "glossary": 2,

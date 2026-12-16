@@ -2137,6 +2137,15 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/verify-mod-ch02.ts
 !/tsconfig.mod-ch02.json
 !/docs/research/mod-ch02-wip/
+# --- exam-gap lane RUN 28 (quantum-chemistry ch.2 + the mod ch.2 rider battery) ---
+!/docs/research/qchem-ch02-wip/
+!/scripts/assemble_qchem2.py
+!/scripts/verify-qchem-ch02.ts
+!/scripts/fix_mod2_svg.py
+!/scripts/e2e-mod2.sh
+!/scripts/e2e-mod2-lesson.page.js
+!/scripts/e2e-qchem2.sh
+!/scripts/e2e-qchem2-lesson.page.js
 # exception: the figures-lane run-46 capture + E2E tools (committed per the lane-script law)
 !/scripts/fire20_capture.sh
 !/scripts/e2e-ans-23.sh

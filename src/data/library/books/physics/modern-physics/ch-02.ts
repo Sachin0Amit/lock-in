@@ -774,6 +774,12 @@ const mod2BTxt = (
 ): string =>
   `<text x="${x}" y="${y}" font-family="${f2B}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}"${style ? ` font-style="${style}"` : ''}>${s}</text>`
 
+const mod2BTxtH = (
+  x: number, y: number, s: string, size = 12, fill = c2B.tealInk,
+  anchor: 'start' | 'middle' | 'end' = 'start', weight = 'normal', style = '',
+): string =>
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f2B}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}"${style ? ` font-style="${style}"` : ''}>${s}</text>`
+
 const mod2BLine = (
   x1: number, y1: number, x2: number, y2: number, stroke = c2B.tealInk, sw = 1.6, dash = '',
 ): string =>
@@ -811,8 +817,8 @@ const mod2BFig1 = (): string => {
   p.push(`<ellipse cx="250" cy="200" rx="150" ry="130" fill="#fffdf5" stroke="${c2B.tealInk}" stroke-width="2"/>`)
   // emitter plate (cathode, left)
   p.push(mod2BRect(170, 110, 14, 180, c2B.orange))
-  p.push(mod2BTxt(150, 92, 'EMITTER (the photocathode)', 12, c2B.orange, 'start', 'bold'))
-  p.push(mod2BTxt(148, 320, 'metal under study', 11, c2B.mid, 'start', 'normal', 'italic'))
+  p.push(mod2BTxtH(150, 92, 'EMITTER (the photocathode)', 12, c2B.orange, 'start', 'bold'))
+  p.push(mod2BTxtH(148, 320, 'metal under study', 11, c2B.mid, 'start', 'normal', 'italic'))
   // collector ring (anode, right)
   p.push(`<path d="M 330 100 L 330 300 M 352 100 L 352 300 M 330 100 L 352 100 M 330 300 L 352 300" stroke="${c2B.teal}" stroke-width="3" fill="none"/>`)
   p.push(mod2BTxt(368, 92, 'COLLECTOR', 12, c2B.teal, 'start', 'bold'))
@@ -822,7 +828,7 @@ const mod2BFig1 = (): string => {
   p.push(mod2BLine(30, 170, 60, 170, c2B.amber, 2, ''))
   p.push(mod2BLine(30, 190, 60, 190, c2B.amber, 2, ''))
   p.push(mod2BArrow(60, 170, 150, 170, c2B.amber))
-  p.push(mod2BTxt(24, 132, 'light of frequency f', 12, c2B.amber, 'start', 'bold'))
+  p.push(mod2BTxtH(24, 132, 'light of frequency f', 12, c2B.amber, 'start', 'bold'))
   // electrons crossing
   p.push(mod2BCirc(250, 160, 5, c2B.orange, c2B.orange, 1))
   p.push(mod2BTxt(244, 148, 'e⁻', 11, c2B.orange))
@@ -835,7 +841,7 @@ const mod2BFig1 = (): string => {
   p.push(mod2BLine(177, 370, 300, 370, c2B.tealInk))
   // microammeter circle on the top wire
   p.push(mod2BCirc(240, 370, 22, c2B.white, c2B.tealInk, 2))
-  p.push(mod2BTxt(228, 375, 'mA', 12, c2B.tealInk, 'middle', 'bold'))
+  p.push(mod2BTxt(196, 372, 'mA', 12, c2B.tealInk, 'middle', 'bold'))
   p.push(mod2BLine(262, 370, 341, 370, c2B.tealInk))
   p.push(mod2BLine(341, 370, 341, 300, c2B.tealInk))
   // variable battery (reverse bias) under the bulb
@@ -846,9 +852,10 @@ const mod2BFig1 = (): string => {
   p.push(mod2BLine(234, 402, 246, 402, c2B.tealInk, 1.6))
   p.push(mod2BLine(246, 402, 246, 370, c2B.tealInk))
   p.push(mod2BLine(246, 370, 262, 370, c2B.tealInk))
-  p.push(mod2BTxt(258, 430, 'variable reverse battery', 11.5, c2B.amber, 'start', 'bold'))
-  p.push(mod2BTxt(30, 402, 'the photocurrent reads zero exactly when the', 11.5, c2B.mid, 'start'))
-  p.push(mod2BTxt(30, 418, 'reverse potential equals the stopping potential V', 11.5, c2B.mid, 'start'))
+  p.push(mod2BTxt(258, 414, 'variable reverse battery', 11.5, c2B.amber, 'start', 'bold'))
+  p.push(mod2BTxt(24, 386, 'the photocurrent reads zero exactly', 10.5, c2B.mid, 'start'))
+  p.push(mod2BTxt(24, 400, 'when the reverse potential', 10.5, c2B.mid, 'start'))
+  p.push(mod2BTxt(24, 414, 'equals the stopping potential V', 10.5, c2B.mid, 'start'))
   return mod2BSvg(720, 440, 'The photocell circuit: light strikes the emitter, photoelectrons cross to the collector, and a variable reverse battery opposes them; the microammeter reads zero at the stopping potential.', p.join(''))
 }
 
@@ -874,8 +881,8 @@ const mod2BFig2 = (): string => {
   // Na: f0 5.5130e14, slope 4.1357 per 1e14 -> V = 4.1357*(f/1e14-5.5130)
   const naV = (f: number): number => 4.135667697 * (f - 5.5130)
   const csV = (f: number): number => 4.135667697 * (f - 4.5942)
-  p.push(mod2BLine(fx(5.6), vy(naV(5.6)), fx(8.3), vy(naV(8.3)), c2B.orange, 2.4))
-  p.push(mod2BLine(fx(4.7), vy(csV(4.7)), fx(8.3), vy(csV(8.3)), c2B.teal, 2.4))
+  p.push(mod2BLine(fx(5.6), vy(naV(5.6)), fx(6.52), vy(naV(6.52)), c2B.orange, 2.4))
+  p.push(mod2BLine(fx(4.7), vy(csV(4.7)), fx(5.6), vy(csV(5.6)), c2B.teal, 2.4))
   // threshold markers
   p.push(mod2BCirc(fx(5.5130), vy(0), 4.5, c2B.white, c2B.orange, 2))
   p.push(mod2BTxt(fx(5.5130), y0 + 26, '5.513', 11, c2B.orange, 'middle', 'bold'))
@@ -887,15 +894,15 @@ const mod2BFig2 = (): string => {
   p.push(mod2BCirc(x0, vy(-2.280), 4.5, c2B.white, c2B.orange, 2))
   p.push(mod2BTxt(x0 + 12, vy(-2.280) + 4, '−2.280 = −φ/e Na', 11, c2B.orange, 'start'))
   p.push(mod2BCirc(x0, vy(-1.900), 4.5, c2B.white, c2B.teal, 2))
-  p.push(mod2BTxt(x0 + 12, vy(-1.900) + 14, '−1.900 = −φ/e Cs', 11, c2B.teal, 'start'))
+  p.push(mod2BTxt(x0 + 12, vy(-1.900) + 34, '−1.900 = −φ/e Cs', 11, c2B.teal, 'start'))
   // slope bracket between the Na line at two f's
-  const bx1 = fx(7.0), by1 = vy(naV(7.0)), bx2 = fx(8.0), by2 = vy(naV(8.0))
+  const bx1 = fx(6.0), by1 = vy(naV(6.0)), bx2 = fx(6.45), by2 = vy(naV(6.45))
   p.push(mod2BLine(bx1, by1 + 26, bx2, by2 + 26, c2B.amber, 1.4, ''))
   p.push(mod2BLine(bx1, by1 + 20, bx1, by1 + 32, c2B.amber, 1.4, ''))
   p.push(mod2BLine(bx2, by2 + 20, bx2, by2 + 32, c2B.amber, 1.4, ''))
-  p.push(mod2BTxt((bx1 + bx2) / 2, by1 + 48, 'slope = h/e = 4.136×10⁻¹⁵ V·s', 11.5, c2B.amber, 'middle', 'bold'))
-  p.push(mod2BTxt(fx(6.1), vy(naV(6.1)) - 12, 'sodium', 12, c2B.orange, 'start', 'bold'))
-  p.push(mod2BTxt(fx(5.1), vy(csV(5.1)) + 24, 'cesium', 12, c2B.teal, 'start', 'bold'))
+  p.push(mod2BTxt(185, 260, 'slope = h/e = 4.136×10⁻¹⁵ V·s', 11.5, c2B.amber, 'middle', 'bold'))
+  p.push(mod2BTxtH(fx(6.1), vy(naV(6.1)) - 12, 'sodium', 12, c2B.orange, 'start', 'bold'))
+  p.push(mod2BTxtH(fx(5.1), vy(csV(5.1)) + 24, 'cesium', 12, c2B.teal, 'start', 'bold'))
   // working-point ticks: the 400 nm and 500 nm photons
   p.push(mod2BLine(fx(7.4948), y0, fx(7.4948), vy(0) - 6, c2B.mid, 1, '3 3'))
   p.push(mod2BTxt(fx(7.4948), y0 + 14, '7.495', 10.5, c2B.mid, 'middle'))
@@ -948,7 +955,7 @@ const mod2BFig4 = (): string => {
   const p: string[] = []
   const x0 = 70, y = 250, x1 = 660
   const fx = (f: number): number => x0 + ((f - 2.5) / (9.0 - 2.5)) * (x1 - x0) // f in 1e14 Hz
-  p.push(mod2BRect(0, 0, 720, 360, c2B.white))
+  p.push(mod2BRect(0, 0, 720, 384, c2B.white))
   // dead-zone bands (below each f0)
   p.push(mod2BRect(x0, y - 44, fx(4.5942) - x0, 44, c2B.panel))
   p.push(mod2BRect(x0, y, fx(5.5130) - x0, 44, c2B.panel2))
@@ -963,14 +970,14 @@ const mod2BFig4 = (): string => {
   p.push(mod2BTxt(fx(5.5130), y - 88, '5.513×10¹⁴ Hz', 11, c2B.orange, 'middle'))
   // the two photon markers
   p.push(mod2BCirc(fx(5.0), y + 22, 5, c2B.white, c2B.red, 2))
-  p.push(mod2BTxt(fx(5.0) + 10, y + 27, '600 nm photon — dead for Na (E 2.066 < φ 2.28)', 11, c2B.red, 'start', 'bold'))
+  p.push(mod2BTxtH(fx(5.0) + 10, y + 27, '600 nm photon — dead for Na (E 2.066 < φ 2.28)', 11, c2B.red, 'start', 'bold'))
   p.push(mod2BCirc(fx(7.4948), y - 26, 5, c2B.white, c2B.teal, 2))
   p.push(mod2BTxt(fx(7.4948) - 10, y - 30, '400 nm photon — ejects from BOTH', 11, c2B.teal, 'end', 'bold'))
   // band labels
   p.push(mod2BTxt(x0 + 8, y - 12, 'no ejection for Cs (any brightness)', 10.5, c2B.mid, 'start'))
   p.push(mod2BTxt(x0 + 8, y + 32, 'no ejection for Na', 10.5, c2B.mid, 'start'))
   p.push(mod2BTxt(x0, y + 128, 'below its threshold a metal stays silent at every intensity — the photon census, not the brightness, decides', 11.5, c2B.mid, 'start', 'normal', 'italic'))
-  return mod2BSvg(720, 360, 'Threshold frequencies of sodium and cesium on the frequency axis with the no-ejection dead zones and the 600 nm and 400 nm photon markers.', p.join(''))
+  return mod2BSvg(720, 384, 'Threshold frequencies of sodium and cesium on the frequency axis with the no-ejection dead zones and the 600 nm and 400 nm photon markers.', p.join(''))
 }
 
 /* ------------------------------------------------------------------ */
@@ -1068,8 +1075,8 @@ export const lessonMod2B: Lesson = {
 
     { kind: 'heading', text: 'From Einstein\u2019s Equation to the Line Law' },
     { kind: 'para', text: 'The bridge from energy accounting to circuit reading is one substitution. Einstein\u2019s equation fixes the fastest electron\u2019s kinetic energy, and the instrument converts kinetic energy into potential. Put the two together and the photon\u2019s frequency appears on one side, the dial reading on the other.' },
-    { kind: 'derivation', title: 'The stopping-potential line', statement: 'Starting from Einstein\u2019s photoelectric equation $K_\\max = h\\nu - \\varphi$ and the photocell reading $K_\\max = eV_s$, show that the stopping potential obeys the line law $V_s = \\dfrac{h}{e}\\,\\nu - \\dfrac{\\varphi}{e}$.', steps: [
-      { label: 'Set the two facts', explanation: 'The physics: the fastest electron leaves the emitter with $K_\\max = h\\nu - \\varphi$, the photon\u2019s energy less the one toll φ. The circuit: the electron climbs the reverse potential difference $V_s$, and the crossing just fails when $K_\\max = eV_s$.' },
+    { kind: 'derivation', title: 'The stopping-potential line', statement: 'Starting from Einstein\u2019s photoelectric equation $K_{\\max} = h\\nu - \\varphi$ and the photocell reading $K_{\\max} = eV_s$, show that the stopping potential obeys the line law $V_s = \\dfrac{h}{e}\\,\\nu - \\dfrac{\\varphi}{e}$.', steps: [
+      { label: 'Set the two facts', explanation: 'The physics: the fastest electron leaves the emitter with $K_{\\max} = h\\nu - \\varphi$, the photon\u2019s energy less the one toll φ. The circuit: the electron climbs the reverse potential difference $V_s$, and the crossing just fails when $K_{\\max} = eV_s$.' },
       { label: 'Equate', explanation: 'Set the two expressions of the same energy equal: $eV_s = h\\nu - \\varphi$ — the dial reading in volts is the photon\u2019s ledger minus the toll.' },
       { label: 'Divide by the charge', explanation: 'Divide both sides by e: $V_s = \\dfrac{h}{e}\\,\\nu - \\dfrac{\\varphi}{e}$ — a STRAIGHT LINE in the frequency ν.' },
       { label: 'Read the graph constants', explanation: 'The slope is h/e = 4.1357×10⁻¹⁵ V·s (no surface property); the V_s-intercept is −φ/e (the metal\u2019s fingerprint); the f-crossing is φ/h (the threshold).' },
@@ -1522,21 +1529,21 @@ const mod2CFig2 = (): string => {
   }
   p.push(mod2CTxt(375, 208, 'wavelength λ (nm)', 11.5, c2C.mid))
   // the seven thresholds: [metal, lambda_0 nm, colour, row]
-  const marks: Array<[string, number, string, number]> = [
+  const marks: Array<[string, number, string, number, number]> = [
     ['Pt · 195.25', 195.25, c2C.red, 0],
     ['Cu · 263.80', 263.80, c2C.red, 1],
     ['Zn · 288.34', 288.34, c2C.red, 0],
-    ['Ag · 291.09', 291.09, c2C.red, 1],
+    ['Ag · 291.09', 291.09, c2C.red, 1, 1],
     ['K · 541.42', 541.42, c2C.teal, 0],
     ['Na · 543.79', 543.79, c2C.teal, 1],
     ['Cs · 652.55', 652.55, c2C.teal, 0],
   ]
-  for (const [lbl, lam, col, row] of marks) {
+  for (const [lbl, lam, col, row, side] of marks) {
     const x = lamX(lam)
     const yLab = row === 0 ? 58 : 88
     p.push(mod2CLine(x, 114, x, 174, col, 2.2))
     p.push(mod2CLine(x, yLab + 8, x, 112, col, 1.2, '3 3'))
-    p.push(mod2CTxt(x, yLab, lbl, 11, col, 'middle', '700'))
+    p.push(mod2CTxt(side ? x + 8 : x, yLab, lbl, 11, col, side ? 'start' : 'middle', '700'))
   }
   // legend
   p.push(mod2CDot(88, 228, c2C.teal, 4.5))
@@ -1569,10 +1576,10 @@ const mod2CFig3 = (): string => {
   p.push(mod2CRect(430, 190, 240, 20, c2C.panelB, c2C.ink, 2))
   p.push(mod2CTxt(550, 232, 'metal surface (sodium, φ = 2.28 eV)', 11, c2C.tealInk))
   p.push(mod2CArrow(455, 60, 540, 180, c2C.orange, 2.6))
-  p.push(mod2CTxt(452, 52, 'one 500-nm photon,', 11, c2C.orange, 'start', '700'))
+  p.push(mod2CTxt(430, 52, 'one 500-nm photon,', 11, c2C.orange, 'start', '700'))
   p.push(mod2CTxt(452, 67, 'hf = 2.480 eV', 11, c2C.orange, 'start', '700'))
-  p.push(mod2CTxt(555, 62, 'quantum verdict', 12, c2C.teal, 'middle', '700'))
-  p.push(mod2CTxt(555, 80, 'ejection < 10⁻⁹ s', 12.5, c2C.tealInk, 'middle', '700'))
+  p.push(mod2CTxt(600, 36, 'quantum verdict', 12, c2C.teal, 'middle', '700'))
+  p.push(mod2CTxt(610, 56, 'ejection < 10⁻⁹ s', 12.5, c2C.tealInk, 'middle', '700'))
   p.push(mod2CDot(585, 183, c2C.teal, 4.5))
   p.push(mod2CArrow(588, 178, 638, 128, c2C.teal, 2.4))
   p.push(mod2CTxt(640, 120, 'e⁻ out:', 11, c2C.tealInk, 'end', '700'))
@@ -1628,7 +1635,7 @@ const mod2CFig5 = (): string => {
   // RIGHT: the bright beam, same colour
   p.push(mod2CRect(420, 180, 240, 20, c2C.panelB, c2C.ink, 2))
   p.push(mod2CTxt(540, 222, 'sodium, λ = 400 nm', 11, c2C.tealInk))
-  p.push(mod2CTxt(424, 58, 'same λ, 8× brighter', 11.5, c2C.orange, 'start', '700'))
+  p.push(mod2CTxt(424, 50, 'same λ, 8× brighter', 11.5, c2C.orange, 'start', '700'))
   for (const [x1, y1, x2, y2] of [[432, 66, 462, 175], [470, 58, 500, 175], [508, 64, 538, 175], [546, 56, 576, 175], [584, 62, 614, 175], [622, 68, 646, 175], [560, 92, 590, 175]] as Array<[number, number, number, number]>) {
     p.push(mod2CArrow(x1, y1, x2, y2, c2C.orange, 2))
   }
@@ -1683,7 +1690,7 @@ const mod2CSol2 = (): string => {
     p.push(mod2CTxt(x0 + w + 6, rows[i] + 13, col === c2C.teal && m === 'Cs' ? 'in — 0.007 eV spare' : 'out', 10, m === 'Cs' ? c2C.teal : c2C.red, 'start', '700'))
   })
   const yLine = base - E650 * scale // 1.907 eV
-  p.push(mod2CLine(50, yLine, 620, yLine, c2C.orange, 2.4, '8 5'))
+  p.push(mod2CLine(62, yLine, 620, yLine, c2C.orange, 2.4, '8 5'))
   p.push(mod2CTxt(620, yLine - 7, 'E(650 nm) = 1.907 eV', 11, c2C.orange, 'end', '700'))
   // the eV axis
   p.push(mod2CLine(x0, 214, x0 + 168, 214, c2C.ink, 1.8))
@@ -1695,11 +1702,11 @@ const mod2CSol2 = (): string => {
   // the zoom bubble on the Cs gap
   p.push(mod2CLine(112, 154, 376, 106, c2C.orange, 1.2, '4 4'))
   p.push(`<circle cx="420" cy="90" r="46" fill="${c2C.white}" stroke="${c2C.orange}" stroke-width="2"/>`)
-  p.push(mod2CTxt(415, 66, '1.907 eV', 9.5, c2C.orange, 'middle', '700'))
+  p.push(mod2CTxt(415, 66, '1.907 eV', 10.5, c2C.orange, 'middle', '700'))
   p.push(mod2CLine(385, 74, 445, 74, c2C.orange, 2.2))
-  p.push(mod2CTxt(415, 90, '0.007 eV', 9, c2C.orange, 'middle', '700'))
+  p.push(mod2CTxt(415, 90, '0.007 eV', 10.5, c2C.orange, 'middle', '700'))
   p.push(mod2CLine(385, 98, 445, 98, c2C.teal, 2.2))
-  p.push(mod2CTxt(415, 114, 'Cs: 1.90', 9.5, c2C.teal, 'middle', '700'))
+  p.push(mod2CTxt(415, 114, 'Cs: 1.90', 10.5, c2C.teal, 'middle', '700'))
   p.push(mod2CTxt(340, 248, 'only caesium clears the bar — by 0.007 eV', 11.5, c2C.orange, 'middle', '700'))
   return mod2CSvg(680, 250, 'The 650-nanometre photon energy line at 1.907 electronvolts drawn across the seven work-function bars: only caesium stays under the line, with a zoom bubble showing the 0.007 electronvolt margin', p)
 }
@@ -2210,7 +2217,7 @@ const mod2DFig1 = (): string => {
   p.push(mod2DDot(450, 144, c2D.orange, 5))
   p.push(mod2DLine(450, 144, 450, y0, c2D.mid, 1.2, '3 4'))
   p.push(mod2DTxt(452, 288, 'p(400 nm) = 1.6565\u00D710\u207B\u00B2\u2077 kg m/s', 10.5, c2D.mid, 'middle'))
-  p.push(mod2DTxt(462, 140, '400 nm photon: E = 3.100 eV', 10.5, c2D.orange, 'start'))
+  p.push(mod2DTxt(470, 184, '400 nm photon: E = 3.100 eV', 10.5, c2D.orange, 'start'))
   // E ticks on the y-axis
   p.push(mod2DTxt(74, 148, '3.100 eV', 10.5, c2D.mid, 'end'))
   p.push(mod2DTxt(74, 216, '1.771 eV', 10.5, c2D.mid, 'end'))
@@ -2240,21 +2247,21 @@ const mod2DFig2 = (): string => {
   }
   p.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c2D.teal}" stroke-width="2.8"/>`)
   // census dots
-  for (const [lam, lbl, lx, anchor] of [
-    [400, '400 nm: 1.6565\u00D710\u207B\u00B2\u2077', 372, 'end'],
-    [500, '500 nm: 1.3252\u00D710\u207B\u00B2\u2077', 447, 'end'],
-    [600, '600 nm: 1.1043\u00D710\u207B\u00B2\u2077', 522, 'end'],
-    [700, '700 nm: 9.4658\u00D710\u207B\u00B2\u2078', 597, 'end'],
-  ] as Array<[number, string, number, string]>) {
+  for (const [lam, lbl, lx, anchor, dy] of [
+    [400, '400 nm: 1.6565\u00D710\u207B\u00B2\u2077', 372, 'end', undefined],
+    [500, '500 nm: 1.3252\u00D710\u207B\u00B2\u2077', 445, 'end', 17],
+    [600, '600 nm: 1.1043\u00D710\u207B\u00B2\u2077', 522, 'end', undefined],
+    [700, '700 nm: 9.4658\u00D710\u207B\u00B2\u2078', 597, 'end', 20],
+  ] as Array<[number, string, number, string, number?]>) {
     const pk = 662.607 / lam
     p.push(mod2DDot(gx(lam), gy(pk), c2D.orange, 4.5))
-    p.push(mod2DTxt(lx, gy(pk) - 8, lbl, 10.5, c2D.orange, anchor))
+    p.push(mod2DTxt(lx, gy(pk) + (dy === undefined ? -8 : dy), lbl, 10.5, c2D.orange, anchor))
   }
   // the ×1.75 bracket between the 400 and 700 census points
   p.push(mod2DLine(gx(400), gy(1.65652), gx(400), 116, c2D.mid, 1.2, '3 4'))
   p.push(mod2DLine(gx(700), gy(0.94658), gx(700), 116, c2D.mid, 1.2, '3 4'))
   p.push(mod2DArrow(gx(400), 110, gx(700), 110, c2D.tealInk, 1.8))
-  p.push(mod2DTxt((gx(400) + gx(700)) / 2, 102, '\u00D71.75 = 700/400', 11.5, c2D.tealInk, 'middle', '700'))
+  p.push(mod2DTxt((gx(400) + gx(700)) / 2, 126, '×1.75 = 700/400', 11.5, c2D.tealInk, 'middle', '700'))
   // the X-ray off-scale note
   p.push(mod2DRect(490, 56, 220, 46, c2D.panel, c2D.sep, 1.6))
   p.push(mod2DTxt(600, 74, 'X-ray at 0.1 nm:', 10.5, c2D.tealInk, 'middle', '700'))
@@ -2264,7 +2271,7 @@ const mod2DFig2 = (): string => {
     p.push(mod2DLine(gx(lam), y0, gx(lam), y0 + 6, c2D.mid, 1.6))
     p.push(mod2DTxt(gx(lam), y0 + 22, `${lam}`, 10.5, c2D.mid, 'middle'))
   }
-  p.push(mod2DTxt(680, y0 + 40, '800 nm \u2192', 10.5, c2D.mid, 'end'))
+  p.push(mod2DTxt(648, y0 + 36, '800 nm \u2192', 10.5, c2D.mid, 'end'))
   return mod2DSvg(720, 280, 'Photon momentum against wavelength: the inverse curve p = h/lambda with the visible census and the X-ray far off scale', p)
 }
 
@@ -2275,7 +2282,7 @@ const mod2DFig3 = (): string => {
   p.push(mod2DTxt(380, 42, 'I = 1361 W/m\u00B2 \u2014 absorbing 4.540\u00D710\u207B\u2076 Pa, reflecting 9.080\u00D710\u207B\u2076 Pa', 11, c2D.mid, 'middle'))
   // left mini-panel: absorbing
   p.push(mod2DRect(40, 60, 320, 120, c2D.panel, c2D.sep, 1.8))
-  p.push(mod2DTxt(200, 80, 'ABSORBING SAIL', 11.5, c2D.tealInk, 'middle', '700'))
+  p.push(mod2DTxt(200, 76, 'ABSORBING SAIL', 11.5, c2D.tealInk, 'middle', '700'))
   for (const yy of [95, 120, 145]) {
     p.push(mod2DArrow(60, yy, 140, yy, c2D.amber, 2.2))
   }
@@ -2285,13 +2292,13 @@ const mod2DFig3 = (): string => {
   p.push(mod2DTxt(245, 112, 'stops: \u0394p = p', 11, c2D.orange, 'start', '700'))
   // right mini-panel: mirror
   p.push(mod2DRect(400, 60, 320, 120, c2D.panel2, c2D.sep, 1.8))
-  p.push(mod2DTxt(560, 80, 'MIRROR SAIL', 11.5, c2D.tealInk, 'middle', '700'))
+  p.push(mod2DTxt(560, 76, 'MIRROR SAIL', 11.5, c2D.tealInk, 'middle', '700'))
   for (const yy of [95, 120, 145]) {
     p.push(mod2DArrow(420, yy, 500, yy, c2D.amber, 2.2))
     p.push(mod2DArrow(540, yy, 620, yy, c2D.amber, 2.2))
   }
   p.push(mod2DRect(520, 82, 14, 78, c2D.teal, c2D.teal, 1.5))
-  p.push(mod2DTxt(527, 172, 'the photon rebounds', 10.5, c2D.tealInk, 'middle'))
+  p.push(mod2DTxt(562, 175, 'the photon rebounds', 10.5, c2D.tealInk, 'middle'))
   p.push(mod2DTxt(580, 112, 'reverses: \u0394p = 2p', 11, c2D.orange, 'middle', '700'))
   // the pressure bars
   const yb = 280
@@ -2322,7 +2329,7 @@ const mod2DFig4 = (): string => {
   // scattered photon at 40 degrees
   const ox = 240 + 150 * Math.cos((40 * Math.PI) / 180)
   const oy = 200 - 150 * Math.sin((40 * Math.PI) / 180)
-  p.push(mod2DWave(240, 200, ox, oy, 6, 5, c2D.orange, 2.4))
+  p.push(mod2DWave(260, 183, ox, oy, 6, 5, c2D.orange, 2.4))
   p.push(mod2DTxt(368, 86, 'scattered photon', 11, c2D.orange, 'start', '700'))
   p.push(mod2DTxt(368, 102, '\u03BB\u2032 = \u03BB + \u0394\u03BB', 11, c2D.orange, 'start'))
   // angle arc
@@ -2332,9 +2339,9 @@ const mod2DFig4 = (): string => {
     arc.push(`${r2D(240 + 45 * Math.cos(rad))},${r2D(200 - 45 * Math.sin(rad))}`)
   }
   p.push(`<polyline points="${arc.join(' ')}" fill="none" stroke="${c2D.amber}" stroke-width="1.8" stroke-dasharray="4 3"/>`)
-  p.push(mod2DTxt(278, 162, '\u03B8', 12.5, c2D.amber, 'middle', '700'))
+  p.push(mod2DTxt(272, 152, '\u03B8', 12.5, c2D.amber, 'middle', '700'))
   // recoiling electron
-  p.push(mod2DArrow(240, 200, 180, 270, c2D.red, 2.6))
+  p.push(mod2DArrow(222, 218, 180, 270, c2D.red, 2.6))
   p.push(mod2DDot(180, 272, c2D.red, 4))
   p.push(mod2DTxt(150, 292, 'recoiling electron', 10.5, c2D.red, 'middle'))
   // the named-shift box

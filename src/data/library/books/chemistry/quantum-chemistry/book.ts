@@ -1,14 +1,17 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 
 /**
  * Quantum Chemistry — the eighth book of the Chemistry shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane RUN 9, 2026-12-10) — ch.1 'The Chemical
- * Origins of Quantum' COMPLETE (5/5 lessons, the ALL-SUBJECTS rotation
- * slot 10; the chemistry-lane collision check NEGATIVE at STATE time).
- * Chapters 2-8 planned. Lesson ids use the `qchem-` prefix (verified
- * unused across all existing lesson ids).
+ * STATUS: IN-PROGRESS (exam-gap lane RUN 28, 2026-12-17) — ch.1 'The Chemical
+ * Origins of Quantum' COMPLETE (5/5, RUN 9) and ch.2 'Postulates and
+ * Operators' COMPLETE (4/4 lessons, the ALL-SUBJECTS rotation slot 10's
+ * chemistry visit; the chemistry-lane collision check NEGATIVE at STATE
+ * time — the chemistry lane is on physical-chemistry ch.6). Chapters 3-8
+ * planned. Lesson ids use the `qchem-` prefix (verified unused across all
+ * existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Quantum Chemistry owns the chemist’s quantum register (the GATE CY Physical Chemistry section’s structure-and-quantum half, read this pass — postulates, operators, the Schrodinger equations). The physics shelf’s quantum-mechanics book owns the formalism deep side; the computational book owns the applied machinery — cross-referenced honestly both ways.
  *
@@ -25,14 +28,8 @@ const chapters: Chapter[] = [
     title: 'Postulates and Operators',
     summary:
       'The quantum grammar stated for the chemist: the operator craft with the eigenvalue ledger; the postulates read honestly; the uncertainty register applied to the measurement craft; and the commutator arithmetic told through the position-momentum pair.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Operator Craft',
-      'The Postulates Read',
-      'The Uncertainty Applied',
-      'The Commutator Pair',
-    ],
+    status: 'complete',
+    lessons: chapter2.lessons,
   },
   {
     number: 3,

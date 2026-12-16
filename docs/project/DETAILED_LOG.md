@@ -5127,3 +5127,10 @@ The close chain the pointer named, executed twice across the sandbox's ninth rec
 - DEFERRAL: the live battery (routes/svg-audit/E2E) rides RUN 28 riders-first (the run-25/19 precedent) — the sandbox's dev server was down and the budget could not carry the prod build honestly.
 - RESEARCH: jee-main row extended from the OFFICIAL NTA Unit-17 line (the government CDN PDF); the register spreads logged; SOURCE_LOG += mod-ch02-ground.
 - POINTER: current -> slot 10 chemistry/quantum-chemistry (the chemistry-lane collision check rides the next fire).
+
+### 2026-12-17 — EXAM-GAP RUN 28 (detailed): riders-first battery + the qchem ch.2 close
+- STEP-0: behind 351, strays stashed, reset to 767e1be6. STATE: stale-current repair (ch.1 done at RUN 9) → ch.2 'Postulates and Operators'; chemistry-lane collision NEGATIVE.
+- Riders (mod ch.2): routes 200 ×4; SVG audit 40 → 0 (two at-source rounds on ch-02.ts; halo helper mod2BTxtH; ladder/bracket/label reseats; canvas 360→384 on the threshold figure); KaTeX 4 → 0 (K_\max → K_{\max}); e2e-mod2.sh 180/180; verify-mod-ch02 35/35.
+- Research: cuet-pg → researched (official NTA portal; SCQP01–30 census; coverageMap book-id form; coverage 861/861).
+- Unit (qchem ch.2): pin 110/110 pre-prose (2 live-bank key collisions re-pinned); seats F/G/H/I 6,008/6,012/6,016/6,026 = 24,062 words; keys [2,0,1,4,2]/[1,4,0,3,1]/[1,3,1,0,1]/[3,0,0,1,1] book-distinct + LIVE-free; assemble_qchem2.py ch-02.ts 255,986 chars; verify-qchem-ch02 35/35; SVG audit 25 → 0 (ladder compression 13, wall labels, node notes, tick clears, fan labels); e2e-qchem2.sh 180/180; pack 953 (+4) PASS; lint 0 new; tsc 0; coverage 861/861; toc 4023/4023.
+- Pointer → RUN 29 slot 1 mathematics/statistics (re-derive at STATE time).
