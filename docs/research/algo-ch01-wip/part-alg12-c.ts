@@ -9,8 +9,13 @@ export function alg12CounterexampleMapSvg(): string {
 <circle cx="${x}" cy="${badgeCy}" r="11" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
 <text x="${x}" y="${badgeCy + 4}" font-size="12" font-weight="600" text-anchor="middle" fill="#1e293b">${badge}</text>`
   }
-  const edge = (x1: number, y1: number, x2: number, y2: number, color: string): string =>
-    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="2"/>`
+  const R = 13
+  const edge = (x1: number, y1: number, x2: number, y2: number, color: string): string => {
+    const d = Math.hypot(x2 - x1, y2 - y1)
+    const ux = (x2 - x1) / d
+    const uy = (y2 - y1) / d
+    return `<line x1="${x1 + ux * R}" y1="${y1 + uy * R}" x2="${x2 - ux * R}" y2="${y2 - uy * R}" stroke="${color}" stroke-width="2"/>`
+  }
   const hop = (x: number, y: number, label: string, color: string): string =>
     `<text x="${x}" y="${y}" font-size="12" font-weight="600" text-anchor="middle" fill="${color}">${label}</text>`
   const green = '#059669'

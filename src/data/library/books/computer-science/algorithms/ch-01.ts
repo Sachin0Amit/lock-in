@@ -57,9 +57,9 @@ function alg11DefinitionCensusSvg(): string {
     tollgates += `<rect x="${x}" y="185" width="170" height="118" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
     tollgates += `<circle cx="${cx}" cy="215" r="14" fill="none" stroke="#2563eb" stroke-width="1.5"/>`
     tollgates += `<text x="${cx}" y="219" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">${i + 1}</text>`
-    tollgates += `<text x="${cx}" y="251" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">${gates[i].name}</text>`
-    tollgates += `<text x="${cx}" y="271" text-anchor="middle" font-size="12" fill="#64748b">${gates[i].l1}</text>`
-    tollgates += `<text x="${cx}" y="287" text-anchor="middle" font-size="12" fill="#64748b">${gates[i].l2}</text>`
+    tollgates += `<text x="${cx}" y="247" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">${gates[i].name}</text>`
+    tollgates += `<text x="${cx}" y="266" text-anchor="middle" font-size="12" fill="#64748b">${gates[i].l1}</text>`
+    tollgates += `<text x="${cx}" y="281" text-anchor="middle" font-size="12" fill="#64748b">${gates[i].l2}</text>`
     tollgates += `<path d="M ${cx - 9} 295 L ${cx - 4} 300 L ${cx + 7} 289" fill="none" stroke="#059669" stroke-width="2"/>`
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 340" role="img" aria-label="Definition census: given input values flow through a sequence of computational steps and leave as produced output values, passing five tollgates: finiteness, definiteness, input, output and effectiveness.">
@@ -119,19 +119,19 @@ function alg11ShelfHuntSvg(): string {
     ticks += `<circle cx="${cx}" cy="210" r="3.5" fill="#2563eb"/>`
   }
   const rows = [
-    { y: 272, w: 768, count: '16 titles', dia: 494, glossAnchor: 'end', glossX: 848, gloss: 'one look: 16 → 8' },
-    { y: 298, w: 384, count: '8 titles', dia: 302, glossAnchor: 'start', glossX: 502, gloss: 'one look: 8 → 4' },
-    { y: 324, w: 192, count: '4 titles', dia: 206, glossAnchor: 'start', glossX: 310, gloss: 'one look: 4 → 2' },
-    { y: 350, w: 96, count: '2 titles', dia: 158, glossAnchor: 'start', glossX: 214, gloss: 'one look: 2 → 1' },
-    { y: 376, w: 48, count: '1 title', dia: 134, glossAnchor: 'start', glossX: 166, gloss: 'the fifth look examines the last title' },
+    { y: 272, w: 704, count: '16 titles', dia: 512, glossAnchor: 'end', glossX: 848, gloss: 'one look: 16 → 8' },
+    { y: 298, w: 352, count: '8 titles', dia: 336, glossAnchor: 'start', glossX: 520, gloss: 'one look: 8 → 4' },
+    { y: 324, w: 176, count: '4 titles', dia: 248, glossAnchor: 'start', glossX: 344, gloss: 'one look: 4 → 2' },
+    { y: 350, w: 88, count: '2 titles', dia: 204, glossAnchor: 'start', glossX: 256, gloss: 'one look: 2 → 1' },
+    { y: 376, w: 44, count: '1 title', dia: 182, glossAnchor: 'start', glossX: 212, gloss: 'the fifth look examines the last title' },
   ]
   let halving = ''
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i]
     const cy = r.y + 8
-    halving += `<rect x="110" y="${r.y}" width="${r.w}" height="16" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
+    halving += `<rect x="160" y="${r.y}" width="${r.w}" height="16" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
     halving += `<text x="48" y="${r.y + 12}" text-anchor="start" font-size="12" fill="#64748b">look ${i + 1}</text>`
-    halving += `<text x="118" y="${r.y + 12}" text-anchor="start" font-size="12" fill="#1e293b">${r.count}</text>`
+    halving += `<text x="84" y="${r.y + 12}" text-anchor="start" font-size="12" fill="#1e293b">${r.count}</text>`
     halving += `<path d="M ${r.dia} ${cy - 5} L ${r.dia + 5} ${cy} L ${r.dia} ${cy + 5} L ${r.dia - 5} ${cy} Z" fill="#d97706"/>`
     halving += `<text x="${r.glossX}" y="${r.y + 12}" text-anchor="${r.glossAnchor}" font-size="12" fill="#64748b">${r.gloss}</text>`
   }
@@ -565,19 +565,19 @@ function alg11PropertyGallerySvg(): string {
    range halving 16 → 8 → 4 → 2 → 1, with the 8-title ladder noted. */
 function alg11HalvingLadderSvg(): string {
   const rows = [
-    { y: 48, w: 736, count: '16 titles', dia: 488, glossAnchor: 'end', glossX: 848, gloss: 'one look: 16 → 8' },
-    { y: 84, w: 368, count: '8 titles', dia: 304, glossAnchor: 'start', glossX: 496, gloss: 'one look: 8 → 4' },
-    { y: 120, w: 184, count: '4 titles', dia: 212, glossAnchor: 'start', glossX: 312, gloss: 'one look: 4 → 2' },
-    { y: 156, w: 92, count: '2 titles', dia: 166, glossAnchor: 'start', glossX: 220, gloss: 'one look: 2 → 1' },
-    { y: 192, w: 46, count: '1 title', dia: 143, glossAnchor: 'start', glossX: 174, gloss: 'the fifth look examines the last title' },
+    { y: 48, w: 704, count: '16 titles', dia: 522, glossAnchor: 'end', glossX: 848, gloss: 'one look: 16 → 8' },
+    { y: 84, w: 352, count: '8 titles', dia: 346, glossAnchor: 'start', glossX: 530, gloss: 'one look: 8 → 4' },
+    { y: 120, w: 176, count: '4 titles', dia: 258, glossAnchor: 'start', glossX: 354, gloss: 'one look: 4 → 2' },
+    { y: 156, w: 88, count: '2 titles', dia: 214, glossAnchor: 'start', glossX: 266, gloss: 'one look: 2 → 1' },
+    { y: 192, w: 44, count: '1 title', dia: 192, glossAnchor: 'start', glossX: 222, gloss: 'the fifth look examines the last title' },
   ]
   let ladder = ''
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i]
     const cy = r.y + 8
-    ladder += `<rect x="120" y="${r.y}" width="${r.w}" height="16" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
+    ladder += `<rect x="170" y="${r.y}" width="${r.w}" height="16" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
     ladder += `<text x="44" y="${r.y + 12}" text-anchor="start" font-size="12" fill="#64748b">look ${i + 1}</text>`
-    ladder += `<text x="128" y="${r.y + 12}" text-anchor="start" font-size="12" fill="#1e293b">${r.count}</text>`
+    ladder += `<text x="84" y="${r.y + 12}" text-anchor="start" font-size="12" fill="#1e293b">${r.count}</text>`
     ladder += `<path d="M ${r.dia} ${cy - 5} L ${r.dia + 5} ${cy} L ${r.dia} ${cy + 5} L ${r.dia - 5} ${cy} Z" fill="#d97706"/>`
     ladder += `<text x="${r.glossX}" y="${r.y + 12}" text-anchor="${r.glossAnchor}" font-size="12" fill="#64748b">${r.gloss}</text>`
   }
@@ -1246,8 +1246,13 @@ export function alg12CounterexampleMapSvg(): string {
 <circle cx="${x}" cy="${badgeCy}" r="11" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
 <text x="${x}" y="${badgeCy + 4}" font-size="12" font-weight="600" text-anchor="middle" fill="#1e293b">${badge}</text>`
   }
-  const edge = (x1: number, y1: number, x2: number, y2: number, color: string): string =>
-    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="2"/>`
+  const R = 13
+  const edge = (x1: number, y1: number, x2: number, y2: number, color: string): string => {
+    const d = Math.hypot(x2 - x1, y2 - y1)
+    const ux = (x2 - x1) / d
+    const uy = (y2 - y1) / d
+    return `<line x1="${x1 + ux * R}" y1="${y1 + uy * R}" x2="${x2 - ux * R}" y2="${y2 - uy * R}" stroke="${color}" stroke-width="2"/>`
+  }
   const hop = (x: number, y: number, label: string, color: string): string =>
     `<text x="${x}" y="${y}" font-size="12" font-weight="600" text-anchor="middle" fill="${color}">${label}</text>`
   const green = '#059669'
@@ -1571,7 +1576,7 @@ export function alg13FourApproachesSvg(): string {
   const pairChips = ['Meera · 438', 'Arjun · 433', 'Sara · 439']
 
   const pill = (cx: number, label: string): string => {
-    const w = label.length * 6.9 + 14
+    const w = label.length * 8.8 + 16
     return (
       `<rect x="${cx - w / 2}" y="108" width="${w}" height="24" rx="12" fill="#1e293b"/>` +
       `<text x="${cx}" y="124" text-anchor="middle" font-family="${font}" font-size="12.5" font-weight="700" fill="#ffffff">${label}</text>`
@@ -1618,13 +1623,14 @@ export function alg13FourApproachesSvg(): string {
       s += `<text x="860" y="150" text-anchor="middle" font-size="12" fill="#64748b">for each of the 40 students</text>`
       for (let j = 0; j < 4; j++) {
         const cy = 170 + j * 24
-        s += `<circle cx="783" cy="${cy}" r="8" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.4"/>`
+        s += `<circle cx="783" cy="${cy}" r="10" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.4"/>`
         s += `<text x="783" y="${cy + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">${j + 1}</text>`
         s += `<text x="797" y="${cy + 4}" font-size="12" fill="#1e293b">${steps4[j]}</text>`
       }
     }
     if (caps[i] !== '') {
-      s += `<text x="${cx}" y="262" text-anchor="middle" font-size="12" fill="#64748b">${caps[i]}</text>`
+      const capX = i === 3 ? cx + 12 : cx
+      s += `<text x="${capX}" y="262" text-anchor="middle" font-size="12" fill="#64748b">${caps[i]}</text>`
     }
   }
   s += hArrow(234, 259, 187)
@@ -1774,8 +1780,8 @@ export function alg13DecomposeGridSvg(): string {
   s += `<rect x="30" y="112" width="570" height="168" rx="12" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="7 5"/>`
   const bl = 'repeats · once per student · ×40'
   const bw = bl.length * 6.6 + 18
-  s += `<rect x="${400 - bw / 2}" y="101" width="${bw}" height="22" rx="11" fill="#d97706"/>`
-  s += `<text x="400" y="116" text-anchor="middle" font-size="12" fill="#ffffff">${bl}</text>`
+  s += `<rect x="${400 - bw / 2}" y="115" width="${bw}" height="22" rx="11" fill="#d97706"/>`
+  s += `<text x="400" y="131" text-anchor="middle" font-size="12" fill="#ffffff">${bl}</text>`
   for (const c of cards) {
     s += `<rect x="${c.x}" y="140" width="160" height="110" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
     s += `<circle cx="${c.x + 80}" cy="163" r="11" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.4"/>`
@@ -1803,7 +1809,7 @@ export function alg13AbstractionFunnelSvg(): string {
     `<svg viewBox="0 0 780 240" role="img" aria-label="The roster table with five subject columns per student collapses through an abstraction arrow into three name and total pairs — Meera 438, Arjun 433, Sara 439 — with Sara the topper at 439 out of 500." font-family="${font}">`
   s += `<rect x="20" y="24" width="346" height="176" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
   const lt = 'THE ROSTER · five marks per student'
-  const lw = lt.length * 6.9 + 14
+  const lw = lt.length * 8.2 + 16
   s += `<rect x="${193 - lw / 2}" y="34" width="${lw}" height="24" rx="12" fill="#1e293b"/>`
   s += `<text x="193" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">${lt}</text>`
   s += `<rect x="28" y="64" width="330" height="24" fill="#64748b"/>`
@@ -1828,7 +1834,7 @@ export function alg13AbstractionFunnelSvg(): string {
   s += `<polygon points="372,98 400,98 428,112 400,126 372,126" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
   s += `<rect x="430" y="24" width="330" height="176" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
   const rt = 'THE ABSTRACTION · (name, total) pairs'
-  const rw = rt.length * 6.9 + 14
+  const rw = rt.length * 8.2 + 16
   s += `<rect x="${595 - rw / 2}" y="34" width="${rw}" height="24" rx="12" fill="#1e293b"/>`
   s += `<text x="595" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">${rt}</text>`
   rows.forEach((r, i) => {
@@ -2007,9 +2013,9 @@ export function alg13PatternGallerySvg(): string {
   const font = 'ui-sans-serif, system-ui, sans-serif'
   const panels = [20, 265, 510]
   const titles = [
-    '1 · THE HALVING PATTERN',
-    '2 · THE RUNNING-BEST PATTERN',
-    '3 · THE SORTED-RUN PATTERN',
+    'HALVING PATTERN',
+    'RUNNING-BEST PATTERN',
+    'SORTED-RUN PATTERN',
   ]
   const readings = [23, 71, 45, 9, 88, 56, 34]
   const cells = [28, 33, 47, 91, 55, 12]
@@ -2019,7 +2025,7 @@ export function alg13PatternGallerySvg(): string {
   for (let i = 0; i < 3; i++) {
     const x = panels[i]
     s += `<rect x="${x}" y="20" width="225" height="252" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
-    const tw = titles[i].length * 6.9 + 14
+    const tw = titles[i].length * 8.8 + 16
     s += `<rect x="${x + 112.5 - tw / 2}" y="28" width="${tw}" height="24" rx="12" fill="#1e293b"/>`
     s += `<text x="${x + 112.5}" y="44" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">${titles[i]}</text>`
   }
@@ -2358,7 +2364,7 @@ export function alg14ObjectsShelfSvg(): string {
   for (const p of panels) {
     const cx = p.x + 109
     s += `<rect x="${p.x}" y="${p.y}" width="218" height="180" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
-    const tw = p.title.length * 7.4 + 16
+    const tw = p.title.length * 9.2 + 18
     s += `<rect x="${cx - tw / 2}" y="${p.y + 8}" width="${tw}" height="22" rx="11" fill="#1e293b"/>`
     s += `<text x="${cx}" y="${p.y + 23.5}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">${p.title}</text>`
     s += `<text x="${cx}" y="${p.y + 166}" text-anchor="middle" font-size="12" fill="#64748b">${p.trigger}</text>`
@@ -2670,19 +2676,34 @@ export function alg14ClashGraphSvg(): string {
   const M: [number, number] = [250, 330]
   const P: [number, number] = [510, 330]
   const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3"'
+  const VR = 38
+  const seg = (A: [number, number], Z: [number, number], stroke: string, sw: number, dash = false): string => {
+    const d = Math.hypot(Z[0] - A[0], Z[1] - A[1])
+    const ux = (Z[0] - A[0]) / d
+    const uy = (Z[1] - A[1]) / d
+    return `<line x1="${A[0] + ux * VR}" y1="${A[1] + uy * VR}" x2="${Z[0] - ux * VR}" y2="${Z[1] - uy * VR}" stroke="${stroke}" stroke-width="${sw}"${dash ? ' stroke-dasharray="6 5"' : ''}/>`
+  }
+  const pull = (V: [number, number], G: [number, number]): string => {
+    const d = Math.hypot(G[0] - V[0], G[1] - V[1])
+    const ux = (G[0] - V[0]) / d
+    const uy = (G[1] - V[1]) / d
+    return `${V[0] + ux * VR},${V[1] + uy * VR}`
+  }
+  const G1: [number, number] = [(B[0] + C[0] + M[0]) / 3, (B[1] + C[1] + M[1]) / 3]
+  const G2: [number, number] = [(B[0] + C[0] + P[0]) / 3, (B[1] + C[1] + P[1]) / 3]
 
   let s =
     `<svg viewBox="0 0 760 424" role="img" aria-label="The exam-clash graph: four subject vertices — Biology, Chemistry, Maths, Physics — joined by five student edges: Ada on Biology-Chemistry, Ben on Biology-Maths, Chen on Biology-Physics, Devi on Chemistry-Maths and Eshwar on Chemistry-Physics. Two shaded triangles — Biology-Chemistry-Maths and Biology-Chemistry-Physics — force three colours, so the graph is not 2-colourable; the missing Maths-Physics edge is dashed, and the slot chips read Biology slot 1, Chemistry slot 2, Maths and Physics slot 3." font-family="${font}">`
   s += `<rect x="20" y="14" width="720" height="30" rx="8" fill="#1e293b"/>`
   s += `<text x="380" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">THE CLASH GRAPH — four subjects, five students as edges</text>`
-  s += `<polygon points="${B[0]},${B[1]} ${C[0]},${C[1]} ${M[0]},${M[1]}" fill="#059669" fill-opacity="0.12"/>`
-  s += `<polygon points="${B[0]},${B[1]} ${C[0]},${C[1]} ${P[0]},${P[1]}" fill="#7c3aed" fill-opacity="0.12"/>`
-  s += `<line x1="${B[0]}" y1="${B[1]}" x2="${M[0]}" y2="${M[1]}" stroke="#059669" stroke-width="1.8"/>`
-  s += `<line x1="${C[0]}" y1="${C[1]}" x2="${M[0]}" y2="${M[1]}" stroke="#059669" stroke-width="1.8"/>`
-  s += `<line x1="${B[0]}" y1="${B[1]}" x2="${P[0]}" y2="${P[1]}" stroke="#7c3aed" stroke-width="1.8"/>`
-  s += `<line x1="${C[0]}" y1="${C[1]}" x2="${P[0]}" y2="${P[1]}" stroke="#7c3aed" stroke-width="1.8"/>`
-  s += `<line x1="${M[0]}" y1="${M[1]}" x2="${P[0]}" y2="${P[1]}" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6 5"/>`
-  s += `<line x1="${B[0]}" y1="${B[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#1e293b" stroke-width="2"/>`
+  s += `<polygon points="${pull(B, G1)} ${pull(C, G1)} ${pull(M, G1)}" fill="#059669" fill-opacity="0.12"/>`
+  s += `<polygon points="${pull(B, G2)} ${pull(C, G2)} ${pull(P, G2)}" fill="#7c3aed" fill-opacity="0.12"/>`
+  s += seg(B, M, '#059669', 1.8)
+  s += seg(C, M, '#059669', 1.8)
+  s += seg(B, P, '#7c3aed', 1.8)
+  s += seg(C, P, '#7c3aed', 1.8)
+  s += seg(M, P, '#94a3b8', 1.4, true)
+  s += seg(B, C, '#1e293b', 2)
   s += `<text x="380" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" ${halo}>Ada</text>`
   s += `<text x="238" y="239" text-anchor="end" font-size="12" font-weight="700" fill="#059669" ${halo}>Ben</text>`
   s += `<text x="416" y="264" text-anchor="start" font-size="12" font-weight="700" fill="#7c3aed" ${halo}>Chen</text>`
@@ -2697,13 +2718,13 @@ export function alg14ClashGraphSvg(): string {
     { c: P, t: 'Physics' },
   ]
   for (const v of vertices) {
-    s += `<circle cx="${v.c[0]}" cy="${v.c[1]}" r="32" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>`
+    s += `<circle cx="${v.c[0]}" cy="${v.c[1]}" r="38" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>`
     s += `<text x="${v.c[0]}" y="${v.c[1] + 4.5}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">${v.t}</text>`
   }
   s += `<text x="380" y="356" text-anchor="middle" font-size="12" fill="#64748b" ${halo}>no edge — no student takes both</text>`
   const chips = [
-    { x: 250, y: 84, t: 'SLOT 1' },
-    { x: 510, y: 84, t: 'SLOT 2' },
+    { x: 250, y: 72, t: 'SLOT 1' },
+    { x: 510, y: 72, t: 'SLOT 2' },
     { x: 250, y: 374, t: 'SLOT 3' },
     { x: 510, y: 374, t: 'SLOT 3' },
   ]
@@ -2882,7 +2903,7 @@ export function alg14TrapWalkSvg(): string {
     s += `<line x1="${x(h)}" y1="66" x2="${x(h)}" y2="368" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 4"/>`
   }
   s += `<line x1="${x(8)}" y1="60" x2="${x(8)}" y2="368" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6 4"/>`
-  s += `<text x="${x(8) + 10}" y="64" font-size="12" fill="#d97706">the hour-8 gate</text>`
+  s += `<text x="${x(8) + 10}" y="58" font-size="12" fill="#d97706">the hour-8 gate</text>`
   rows.forEach((r, i) => {
     const y = 78 + i * 38
     s += `<circle cx="30" cy="${y + 8}" r="10" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.4"/>`
@@ -2891,7 +2912,7 @@ export function alg14TrapWalkSvg(): string {
     s += r.taken
       ? `<rect x="${x(r.s)}" y="${y}" width="${(r.e - r.s) * 64}" height="16" rx="3" fill="#059669"/>`
       : `<rect x="${x(r.s)}" y="${y}" width="${(r.e - r.s) * 64}" height="16" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>`
-    s += `<rect x="838" y="${y - 1}" width="58" height="18" rx="9" fill="${r.taken ? '#059669' : '#dc2626'}"/>`
+    s += `<rect x="832" y="${y - 1}" width="70" height="18" rx="9" fill="${r.taken ? '#059669' : '#dc2626'}"/>`
     s += `<text x="867" y="${y + 12}" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">${r.taken ? 'TAKEN' : 'REFUSED'}</text>`
   })
   s += `<line x1="${x(0)}" y1="374" x2="${x(10)}" y2="374" stroke="#1e293b" stroke-width="1.6"/>`
@@ -2899,7 +2920,7 @@ export function alg14TrapWalkSvg(): string {
     s += `<line x1="${x(h)}" y1="374" x2="${x(h)}" y2="380" stroke="#1e293b" stroke-width="1.2"/>`
     s += `<text x="${x(h)}" y="394" text-anchor="middle" font-size="12" fill="#64748b">${h}</text>`
   }
-  s += `<text x="878" y="394" font-size="12" fill="#64748b">hour</text>`
+  s += `<text x="850" y="394" font-size="12" fill="#64748b">hour</text>`
   s += `<text x="452" y="420" text-anchor="middle" font-size="12" fill="#64748b">the 6-hour epic eats the afternoon whole — only a film starting at or after hour 8 can follow</text>`
   s += '</svg>'
   return s
@@ -2914,7 +2935,7 @@ export function alg14OrderingExplosionSvg(): string {
     }
   }
   const pill = (cx: number, label: string): string => {
-    const w = label.length * 7.2 + 16
+    const w = label.length * 8.8 + 18
     return (
       `<rect x="${cx - w / 2}" y="56" width="${w}" height="24" rx="12" fill="#1e293b"/>` +
       `<text x="${cx}" y="72.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">${label}</text>`
@@ -3250,15 +3271,15 @@ function alg15FlowchartCensusSvg(): string {
 <polygon points="200,398 288,446 200,494 112,446" fill="#e2e8f0" stroke="#d97706" stroke-width="2"/>
 <text x="200" y="450" text-anchor="middle" font-size="12" fill="#1e293b">R[i] &gt; best ?</text>
 <text x="296" y="436" font-size="12" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">no</text>
-<polyline points="288,446 330,446 330,553" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#a15fcArrow)"/>
+<polyline points="288,446 300,446 300,553" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#a15fcArrow)"/>
 <line x1="200" y1="494" x2="200" y2="516" stroke="#64748b" stroke-width="1.5" marker-end="url(#a15fcArrow)"/>
 <text x="210" y="510" font-size="12" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">yes</text>
 <rect x="105" y="518" width="190" height="36" fill="#e2e8f0" stroke="#059669" stroke-width="2"/>
 <text x="200" y="540" text-anchor="middle" font-size="12" fill="#1e293b">best = R[i] · bestPos = i</text>
-<polyline points="200,554 200,574 243,574" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#a15fcArrow)"/>
-<rect x="245" y="556" width="130" height="36" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
-<text x="310" y="578" text-anchor="middle" font-size="12" fill="#1e293b">i = i + 1</text>
-<polyline points="310,592 310,614 48,614 48,322 106,322" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#a15fcArrow)"/>
+<polyline points="200,554 200,574 213,574" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#a15fcArrow)"/>
+<rect x="215" y="556" width="100" height="36" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+<text x="265" y="578" text-anchor="middle" font-size="12" fill="#1e293b">i = i + 1</text>
+<polyline points="265,592 265,614 48,614 48,322 106,322" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#a15fcArrow)"/>
 <text x="177" y="632" text-anchor="middle" font-size="12" fill="#94a3b8">next pass</text>
 <polygon points="347,560 517,560 493,608 323,608" fill="#e2e8f0" stroke="#7c3aed" stroke-width="2"/>
 <text x="420" y="589" text-anchor="middle" font-size="12" fill="#1e293b">OUTPUT best, bestPos</text>
@@ -4364,16 +4385,16 @@ function alg1RClashTrianglesSvg(): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" role="img" aria-label="The exam clash graph: four subject vertices — Biology, Chemistry, Maths and Physics — joined by five edges built from five enrolments, with two lightly tinted triangles, Biology-Chemistry-Maths and Biology-Chemistry-Physics; a triangle cannot be 2-coloured, so three exam slots are forced.">
   <g font-family="ui-sans-serif, system-ui, sans-serif">
     <text x="470" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">The clash graph — four subjects, five edges, two triangles</text>
-    <polygon points="200,230 430,230 570,110" fill="#2563eb" opacity="0.12"/>
-    <polygon points="200,230 430,230 570,350" fill="#7c3aed" opacity="0.12"/>
-    <line x1="200" y1="230" x2="430" y2="230" stroke="#334155" stroke-width="1.5"/>
-    <line x1="200" y1="230" x2="570" y2="110" stroke="#334155" stroke-width="1.5"/>
-    <line x1="200" y1="230" x2="570" y2="350" stroke="#334155" stroke-width="1.5"/>
-    <line x1="430" y1="230" x2="570" y2="110" stroke="#334155" stroke-width="1.5"/>
-    <line x1="430" y1="230" x2="570" y2="350" stroke="#334155" stroke-width="1.5"/>
-    <circle cx="200" cy="230" r="34" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+    <polygon points="236.28,222.74 407.8,200.4 542.85,122.77" fill="#2563eb" opacity="0.12"/>
+    <polygon points="236.28,237.26 407.8,259.6 542.85,337.23" fill="#7c3aed" opacity="0.12"/>
+    <line x1="237" y1="230" x2="393" y2="230" stroke="#334155" stroke-width="1.5"/>
+    <line x1="235.19" y1="218.59" x2="541.46" y2="119.26" stroke="#334155" stroke-width="1.5"/>
+    <line x1="235.19" y1="241.41" x2="541.46" y2="340.74" stroke="#334155" stroke-width="1.5"/>
+    <line x1="458.09" y1="205.92" x2="547.22" y2="129.52" stroke="#334155" stroke-width="1.5"/>
+    <line x1="458.09" y1="254.08" x2="547.22" y2="330.48" stroke="#334155" stroke-width="1.5"/>
+    <circle cx="200" cy="230" r="37" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text x="200" y="235" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Biology</text>
-    <circle cx="430" cy="230" r="34" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+    <circle cx="430" cy="230" r="37" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text x="430" y="235" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Chemistry</text>
     <circle cx="570" cy="110" r="30" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text x="570" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Maths</text>

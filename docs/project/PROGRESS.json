@@ -5842,5 +5842,17 @@
     "domAudit": "0/8 issues on the expanded lesson incl. all 3 new figures first-pass",
     "gates": "scoped tsc 0 (tsconfig.ans-ch02.json; repo-wide tsc OOMs at 4 GB), lint 0 errors (96 standing), lib:pack verify PASS, route 200 prod-standalone, raster naturalWidth 895, overflow 0 at 1280+390, dark legible, quiz keys untouched",
     "date": "2026-12-16"
+  },
+  "csRun66": {
+    "date": "2026-12-16",
+    "fire": "owner-directed continuation: 'keep authoring the computer science books… strat authoring algorithm books completely' — the RUN 66 close chain SERVED",
+    "chapter": "algorithms ch.1 'The Algorithm Idea' — THE CLOSE-CHAIN REMAINDER (figure pass + e2e + ledgers); the book stands 1 of 10",
+    "step0": "the recycled-tree stale-mirror recovery: 743 dirty files vs a remote 8 commits ahead; per-file verification 658/692 byte-identical + 34 older + 0 unique — zero-loss reset --hard to 1e6f2ed0 (FIRST-SHIPPED-STANDS; the stale mirror kept at the local-only backup branch)",
+    "figurePass": "audit-svg-overlaps-expanded on prod-standalone: 144 findings / 33 SVGs -> 16 at-source fixes (parts + ch-01 twin, each asserted once-per-file) -> 3 -> 0 (33/33 zero issues). The 16: tollgate text lift; shelf-hunt + ladder row rebuilds off the midpoint diamonds; courier-map rim-trim (the 72-edge occlusion class made honest); pill-width law (8.8+16 / 8.2+16 / 9.2+18 across five figure families); the decompose pill inset; the gallery titles shortened to the prose names; the clash graphs r32->38 + rim-trim + rim-pull + chips raised; the trap-walk label lift + REFUSED pill widen + the CLIPPED 'hour' axis label moved; the REAL flowchart shape overlap (i=i+1 box vs OUTPUT parallelogram) reboxed [215,315] with its three arrows re-homed; two round-2 grazes (capX+12, Chemistry r34->37)",
+    "vlm": "light 33/33 PASS + TRUE-dark 33/33 PASS (round-1 dark crops proved light — the classList-wipe ritual; round 2 via localStorage.theme + reload); four claims adjudicated (sticky-nav = capture artifact refuted by the nav-hidden capture; the clash caption overlap refuted by geometry; the doorstep dark caption refuted by pixel census 4.5:1 + 3x zoom read-back); the CDP blank-crop wall on the deep figures ridden via the Playwright collector (alg1-gap-crops.mjs, the RUN 153 precedent)",
+    "z2Repin": "the six-book key bank re-pinned 235 -> 238 (the exam-gap lane shipped DBMS ch.4); the six alg keys distinct + disjoint vs the grown bank",
+    "e2e": "e2e-cs66 ALL PASS after the harness wiring fix (the pointer's keys are in PART order; the chapter's lesson order swaps 1.3/1.5 — computational-thinking is 1.3, expressing is 1.5): quiz 5/5 live x6 on the pinned keys, solutions expand, figures 5/7/6/5/5/5 render, KaTeX 0, console 0, overflow 0 at 1280+390, dark clean, routes 200 x7",
+    "gates": "verify-cs-alg-ch01 3218/3218 ALL GREEN (word census 7833/7822/7440/8499/7325/8493 intact); scan_cs65 ALL CLEAN 18 files; exam-coverage 770/770; scoped tsc 0; lint 0; lib:pack v2 + lib:check PASS 932 lessons / 7,276,745 words",
+    "pointer": "CS RUN 67: algorithms ch.2 'Analysis' (CLRS ch.3 + Sedgewick cs-04) — 9 chapters remain to the book close per the owner's finish-the-book directive"
   }
 }

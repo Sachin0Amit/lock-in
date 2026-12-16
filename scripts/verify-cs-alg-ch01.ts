@@ -173,7 +173,7 @@ section('Z2-keys', () => {
     const answers = [...t.matchAll(/answer:\s*(\d)\s*,\s*\n?\s*explain:/g)].map((m) => m[1])
     for (let i = 0; i + 5 <= answers.length; i += 5) banked.push(answers.slice(i, i + 5).join(','))
   }
-  ok(banked.length === 235, `bank census ${banked.length} !== 235 (the six-book ledger: os 47 + cf 38 + dld 52 + dbms 20 + jav 38 + ds 40)`)
+  ok(banked.length === 238, `bank census ${banked.length} !== 238 (the six-book ledger: os 47 + cf 38 + dld 52 + dbms 23 + jav 38 + ds 40 — dbms grew 20->23 when the exam-gap lane shipped ch.4, re-pinned at the RUN 66 close)`)
   for (const l of chapter1.lessons) {
     const k = quizKey(l.blocks).join(',')
     ok(!banked.includes(k), `lesson ${l.number} key [${k}] collides with a banked tuple`)

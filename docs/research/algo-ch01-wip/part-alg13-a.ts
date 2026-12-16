@@ -29,7 +29,7 @@ export function alg13FourApproachesSvg(): string {
   const pairChips = ['Meera · 438', 'Arjun · 433', 'Sara · 439']
 
   const pill = (cx: number, label: string): string => {
-    const w = label.length * 6.9 + 14
+    const w = label.length * 8.8 + 16
     return (
       `<rect x="${cx - w / 2}" y="108" width="${w}" height="24" rx="12" fill="#1e293b"/>` +
       `<text x="${cx}" y="124" text-anchor="middle" font-family="${font}" font-size="12.5" font-weight="700" fill="#ffffff">${label}</text>`
@@ -76,13 +76,14 @@ export function alg13FourApproachesSvg(): string {
       s += `<text x="860" y="150" text-anchor="middle" font-size="12" fill="#64748b">for each of the 40 students</text>`
       for (let j = 0; j < 4; j++) {
         const cy = 170 + j * 24
-        s += `<circle cx="783" cy="${cy}" r="8" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.4"/>`
+        s += `<circle cx="783" cy="${cy}" r="10" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.4"/>`
         s += `<text x="783" y="${cy + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">${j + 1}</text>`
         s += `<text x="797" y="${cy + 4}" font-size="12" fill="#1e293b">${steps4[j]}</text>`
       }
     }
     if (caps[i] !== '') {
-      s += `<text x="${cx}" y="262" text-anchor="middle" font-size="12" fill="#64748b">${caps[i]}</text>`
+      const capX = i === 3 ? cx + 12 : cx
+      s += `<text x="${capX}" y="262" text-anchor="middle" font-size="12" fill="#64748b">${caps[i]}</text>`
     }
   }
   s += hArrow(234, 259, 187)

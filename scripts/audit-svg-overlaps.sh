@@ -50,6 +50,7 @@ for L in "${LESSONS[@]}"; do
     therm-*) BOOK_BASE="http://localhost:3000/book/thermodynamics/lesson" ;;
     qchem-*) BOOK_BASE="http://localhost:3000/book/quantum-chemistry/lesson" ;;
     db-*) BOOK_BASE="http://localhost:3000/book/database-management-systems/lesson" ;;
+    alg-*) BOOK_BASE="http://localhost:3000/book/algorithms/lesson" ;;
     *) BOOK_BASE="$BASE" ;;
   esac
   agent-browser open "$BOOK_BASE/$L" >/dev/null 2>&1

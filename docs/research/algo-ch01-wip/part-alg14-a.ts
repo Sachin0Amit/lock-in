@@ -24,7 +24,7 @@ export function alg14ObjectsShelfSvg(): string {
   for (const p of panels) {
     const cx = p.x + 109
     s += `<rect x="${p.x}" y="${p.y}" width="218" height="180" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
-    const tw = p.title.length * 7.4 + 16
+    const tw = p.title.length * 9.2 + 18
     s += `<rect x="${cx - tw / 2}" y="${p.y + 8}" width="${tw}" height="22" rx="11" fill="#1e293b"/>`
     s += `<text x="${cx}" y="${p.y + 23.5}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">${p.title}</text>`
     s += `<text x="${cx}" y="${p.y + 166}" text-anchor="middle" font-size="12" fill="#64748b">${p.trigger}</text>`

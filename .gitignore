@@ -2105,3 +2105,15 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-db-41.page.js
 !/scripts/e2e-db-42.page.js
 !/scripts/e2e-db-43.page.js
+
+# exception: the cs RUN 66 close-chain figure-pass tooling (the alg ch.1 audit + e2e)
+!/scripts/fix_alg66_figures.py
+!/scripts/fix_alg66_figures_b.py
+!/scripts/fix_alg66_figures_c.py
+!/scripts/summarize-alg66-audit.js
+!/scripts/sweep_vlm_alg1.sh
+!/scripts/sweep_vlm_alg1_dark2.sh
+!/scripts/fill_alg1_gaps.sh
+!/scripts/fill_alg1_gaps2.sh
+!/scripts/alg1-gap-crops.mjs
+!/scripts/e2e-cs66.sh

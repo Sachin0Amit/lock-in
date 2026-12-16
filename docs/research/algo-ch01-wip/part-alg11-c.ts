@@ -72,19 +72,19 @@ function alg11PropertyGallerySvg(): string {
    range halving 16 → 8 → 4 → 2 → 1, with the 8-title ladder noted. */
 function alg11HalvingLadderSvg(): string {
   const rows = [
-    { y: 48, w: 736, count: '16 titles', dia: 488, glossAnchor: 'end', glossX: 848, gloss: 'one look: 16 → 8' },
-    { y: 84, w: 368, count: '8 titles', dia: 304, glossAnchor: 'start', glossX: 496, gloss: 'one look: 8 → 4' },
-    { y: 120, w: 184, count: '4 titles', dia: 212, glossAnchor: 'start', glossX: 312, gloss: 'one look: 4 → 2' },
-    { y: 156, w: 92, count: '2 titles', dia: 166, glossAnchor: 'start', glossX: 220, gloss: 'one look: 2 → 1' },
-    { y: 192, w: 46, count: '1 title', dia: 143, glossAnchor: 'start', glossX: 174, gloss: 'the fifth look examines the last title' },
+    { y: 48, w: 704, count: '16 titles', dia: 522, glossAnchor: 'end', glossX: 848, gloss: 'one look: 16 → 8' },
+    { y: 84, w: 352, count: '8 titles', dia: 346, glossAnchor: 'start', glossX: 530, gloss: 'one look: 8 → 4' },
+    { y: 120, w: 176, count: '4 titles', dia: 258, glossAnchor: 'start', glossX: 354, gloss: 'one look: 4 → 2' },
+    { y: 156, w: 88, count: '2 titles', dia: 214, glossAnchor: 'start', glossX: 266, gloss: 'one look: 2 → 1' },
+    { y: 192, w: 44, count: '1 title', dia: 192, glossAnchor: 'start', glossX: 222, gloss: 'the fifth look examines the last title' },
   ]
   let ladder = ''
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i]
     const cy = r.y + 8
-    ladder += `<rect x="120" y="${r.y}" width="${r.w}" height="16" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
+    ladder += `<rect x="170" y="${r.y}" width="${r.w}" height="16" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
     ladder += `<text x="44" y="${r.y + 12}" text-anchor="start" font-size="12" fill="#64748b">look ${i + 1}</text>`
-    ladder += `<text x="128" y="${r.y + 12}" text-anchor="start" font-size="12" fill="#1e293b">${r.count}</text>`
+    ladder += `<text x="84" y="${r.y + 12}" text-anchor="start" font-size="12" fill="#1e293b">${r.count}</text>`
     ladder += `<path d="M ${r.dia} ${cy - 5} L ${r.dia + 5} ${cy} L ${r.dia} ${cy + 5} L ${r.dia - 5} ${cy} Z" fill="#d97706"/>`
     ladder += `<text x="${r.glossX}" y="${r.y + 12}" text-anchor="${r.glossAnchor}" font-size="12" fill="#64748b">${r.gloss}</text>`
   }

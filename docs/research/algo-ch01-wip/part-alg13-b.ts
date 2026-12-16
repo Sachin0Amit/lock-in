@@ -22,8 +22,8 @@ export function alg13DecomposeGridSvg(): string {
   s += `<rect x="30" y="112" width="570" height="168" rx="12" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="7 5"/>`
   const bl = 'repeats · once per student · ×40'
   const bw = bl.length * 6.6 + 18
-  s += `<rect x="${400 - bw / 2}" y="101" width="${bw}" height="22" rx="11" fill="#d97706"/>`
-  s += `<text x="400" y="116" text-anchor="middle" font-size="12" fill="#ffffff">${bl}</text>`
+  s += `<rect x="${400 - bw / 2}" y="115" width="${bw}" height="22" rx="11" fill="#d97706"/>`
+  s += `<text x="400" y="131" text-anchor="middle" font-size="12" fill="#ffffff">${bl}</text>`
   for (const c of cards) {
     s += `<rect x="${c.x}" y="140" width="160" height="110" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
     s += `<circle cx="${c.x + 80}" cy="163" r="11" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.4"/>`
@@ -51,7 +51,7 @@ export function alg13AbstractionFunnelSvg(): string {
     `<svg viewBox="0 0 780 240" role="img" aria-label="The roster table with five subject columns per student collapses through an abstraction arrow into three name and total pairs — Meera 438, Arjun 433, Sara 439 — with Sara the topper at 439 out of 500." font-family="${font}">`
   s += `<rect x="20" y="24" width="346" height="176" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
   const lt = 'THE ROSTER · five marks per student'
-  const lw = lt.length * 6.9 + 14
+  const lw = lt.length * 8.2 + 16
   s += `<rect x="${193 - lw / 2}" y="34" width="${lw}" height="24" rx="12" fill="#1e293b"/>`
   s += `<text x="193" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">${lt}</text>`
   s += `<rect x="28" y="64" width="330" height="24" fill="#64748b"/>`
@@ -76,7 +76,7 @@ export function alg13AbstractionFunnelSvg(): string {
   s += `<polygon points="372,98 400,98 428,112 400,126 372,126" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
   s += `<rect x="430" y="24" width="330" height="176" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
   const rt = 'THE ABSTRACTION · (name, total) pairs'
-  const rw = rt.length * 6.9 + 14
+  const rw = rt.length * 8.2 + 16
   s += `<rect x="${595 - rw / 2}" y="34" width="${rw}" height="24" rx="12" fill="#1e293b"/>`
   s += `<text x="595" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">${rt}</text>`
   rows.forEach((r, i) => {

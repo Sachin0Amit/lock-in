@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-16 10:22:10 (Asia/Kolkata)",
+  "generated": "2026-12-16 21:10:19 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -98215,13 +98215,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 684,
-      "totalLines": 767571,
+      "totalLines": 767592,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 722676,
+        "src/data/library (content model + books)": 722697,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -185163,6 +185163,83 @@
           "path": "docs/project/ENG_AUTHORING_POINTER.json",
           "add": 3,
           "del": 3
+        }
+      ]
+    },
+    {
+      "sha": "b69a12582051f59a69ce15904ab563319f493a09",
+      "short": "b69a1258",
+      "date": "2026-12-16 04:52",
+      "message": "figures lane: run 45 — ans-the-algebra-of-divisibility 2.2 enriched (the fifth lesson of the SECOND book)",
+      "filesChanged": 10,
+      "insertions": 13269,
+      "deletions": 12795,
+      "files": [
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 422,
+          "del": 415
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 6583,
+          "del": 6583
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5818,
+          "del": 5787
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 287,
+          "del": 10
+        },
+        {
+          "path": "public/figures/arithmetic-and-number-systems/ans-2-2-measuring-rod.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/arithmetic-and-number-systems/ans-2-2-measuring-rod.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-02.ts",
+          "add": 130,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "1e6f2ed012003faebf0556a4e7393b827673ff48",
+      "short": "1e6f2ed0",
+      "date": "2026-12-16 04:52",
+      "message": "figures lane: run 45 push record — fa69d0e7..b69a1258 synced (push first-try, no collision; ls-remote == HEAD == b69a1258; no token)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 1
         }
       ]
     }

@@ -26,7 +26,7 @@ export function alg14TrapWalkSvg(): string {
     s += `<line x1="${x(h)}" y1="66" x2="${x(h)}" y2="368" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 4"/>`
   }
   s += `<line x1="${x(8)}" y1="60" x2="${x(8)}" y2="368" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6 4"/>`
-  s += `<text x="${x(8) + 10}" y="64" font-size="12" fill="#d97706">the hour-8 gate</text>`
+  s += `<text x="${x(8) + 10}" y="58" font-size="12" fill="#d97706">the hour-8 gate</text>`
   rows.forEach((r, i) => {
     const y = 78 + i * 38
     s += `<circle cx="30" cy="${y + 8}" r="10" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.4"/>`
@@ -35,7 +35,7 @@ export function alg14TrapWalkSvg(): string {
     s += r.taken
       ? `<rect x="${x(r.s)}" y="${y}" width="${(r.e - r.s) * 64}" height="16" rx="3" fill="#059669"/>`
       : `<rect x="${x(r.s)}" y="${y}" width="${(r.e - r.s) * 64}" height="16" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>`
-    s += `<rect x="838" y="${y - 1}" width="58" height="18" rx="9" fill="${r.taken ? '#059669' : '#dc2626'}"/>`
+    s += `<rect x="832" y="${y - 1}" width="70" height="18" rx="9" fill="${r.taken ? '#059669' : '#dc2626'}"/>`
     s += `<text x="867" y="${y + 12}" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">${r.taken ? 'TAKEN' : 'REFUSED'}</text>`
   })
   s += `<line x1="${x(0)}" y1="374" x2="${x(10)}" y2="374" stroke="#1e293b" stroke-width="1.6"/>`
@@ -43,7 +43,7 @@ export function alg14TrapWalkSvg(): string {
     s += `<line x1="${x(h)}" y1="374" x2="${x(h)}" y2="380" stroke="#1e293b" stroke-width="1.2"/>`
     s += `<text x="${x(h)}" y="394" text-anchor="middle" font-size="12" fill="#64748b">${h}</text>`
   }
-  s += `<text x="878" y="394" font-size="12" fill="#64748b">hour</text>`
+  s += `<text x="850" y="394" font-size="12" fill="#64748b">hour</text>`
   s += `<text x="452" y="420" text-anchor="middle" font-size="12" fill="#64748b">the 6-hour epic eats the afternoon whole — only a film starting at or after hour 8 can follow</text>`
   s += '</svg>'
   return s
@@ -58,7 +58,7 @@ export function alg14OrderingExplosionSvg(): string {
     }
   }
   const pill = (cx: number, label: string): string => {
-    const w = label.length * 7.2 + 16
+    const w = label.length * 8.8 + 18
     return (
       `<rect x="${cx - w / 2}" y="56" width="${w}" height="24" rx="12" fill="#1e293b"/>` +
       `<text x="${cx}" y="72.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">${label}</text>`

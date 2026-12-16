@@ -15,6 +15,7 @@ for L in "$@"; do
     aa-*)  BB="http://localhost:3000/book/advanced-algebra/lesson" ;;
     geo-*) BB="http://localhost:3000/book/geometry/lesson" ;;
     cg-*)  BB="http://localhost:3000/book/coordinate-geometry/lesson" ;;
+    alg-*) BB="http://localhost:3000/book/algorithms/lesson" ;;
     *)     BB="http://localhost:3000/book/foundation-mathematics/lesson" ;;
   esac
   echo "== $L (solutions expanded) =="

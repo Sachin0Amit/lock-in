@@ -34,15 +34,15 @@ function alg15FlowchartCensusSvg(): string {
 <polygon points="200,398 288,446 200,494 112,446" fill="#e2e8f0" stroke="#d97706" stroke-width="2"/>
 <text x="200" y="450" text-anchor="middle" font-size="12" fill="#1e293b">R[i] &gt; best ?</text>
 <text x="296" y="436" font-size="12" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">no</text>
-<polyline points="288,446 330,446 330,553" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#a15fcArrow)"/>
+<polyline points="288,446 300,446 300,553" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#a15fcArrow)"/>
 <line x1="200" y1="494" x2="200" y2="516" stroke="#64748b" stroke-width="1.5" marker-end="url(#a15fcArrow)"/>
 <text x="210" y="510" font-size="12" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">yes</text>
 <rect x="105" y="518" width="190" height="36" fill="#e2e8f0" stroke="#059669" stroke-width="2"/>
 <text x="200" y="540" text-anchor="middle" font-size="12" fill="#1e293b">best = R[i] · bestPos = i</text>
-<polyline points="200,554 200,574 243,574" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#a15fcArrow)"/>
-<rect x="245" y="556" width="130" height="36" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
-<text x="310" y="578" text-anchor="middle" font-size="12" fill="#1e293b">i = i + 1</text>
-<polyline points="310,592 310,614 48,614 48,322 106,322" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#a15fcArrow)"/>
+<polyline points="200,554 200,574 213,574" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#a15fcArrow)"/>
+<rect x="215" y="556" width="100" height="36" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+<text x="265" y="578" text-anchor="middle" font-size="12" fill="#1e293b">i = i + 1</text>
+<polyline points="265,592 265,614 48,614 48,322 106,322" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#a15fcArrow)"/>
 <text x="177" y="632" text-anchor="middle" font-size="12" fill="#94a3b8">next pass</text>
 <polygon points="347,560 517,560 493,608 323,608" fill="#e2e8f0" stroke="#7c3aed" stroke-width="2"/>
 <text x="420" y="589" text-anchor="middle" font-size="12" fill="#1e293b">OUTPUT best, bestPos</text>

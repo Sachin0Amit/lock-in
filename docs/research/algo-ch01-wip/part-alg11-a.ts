@@ -25,9 +25,9 @@ function alg11DefinitionCensusSvg(): string {
     tollgates += `<rect x="${x}" y="185" width="170" height="118" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
     tollgates += `<circle cx="${cx}" cy="215" r="14" fill="none" stroke="#2563eb" stroke-width="1.5"/>`
     tollgates += `<text x="${cx}" y="219" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">${i + 1}</text>`
-    tollgates += `<text x="${cx}" y="251" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">${gates[i].name}</text>`
-    tollgates += `<text x="${cx}" y="271" text-anchor="middle" font-size="12" fill="#64748b">${gates[i].l1}</text>`
-    tollgates += `<text x="${cx}" y="287" text-anchor="middle" font-size="12" fill="#64748b">${gates[i].l2}</text>`
+    tollgates += `<text x="${cx}" y="247" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">${gates[i].name}</text>`
+    tollgates += `<text x="${cx}" y="266" text-anchor="middle" font-size="12" fill="#64748b">${gates[i].l1}</text>`
+    tollgates += `<text x="${cx}" y="281" text-anchor="middle" font-size="12" fill="#64748b">${gates[i].l2}</text>`
     tollgates += `<path d="M ${cx - 9} 295 L ${cx - 4} 300 L ${cx + 7} 289" fill="none" stroke="#059669" stroke-width="2"/>`
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 340" role="img" aria-label="Definition census: given input values flow through a sequence of computational steps and leave as produced output values, passing five tollgates: finiteness, definiteness, input, output and effectiveness.">
@@ -87,19 +87,19 @@ function alg11ShelfHuntSvg(): string {
     ticks += `<circle cx="${cx}" cy="210" r="3.5" fill="#2563eb"/>`
   }
   const rows = [
-    { y: 272, w: 768, count: '16 titles', dia: 494, glossAnchor: 'end', glossX: 848, gloss: 'one look: 16 → 8' },
-    { y: 298, w: 384, count: '8 titles', dia: 302, glossAnchor: 'start', glossX: 502, gloss: 'one look: 8 → 4' },
-    { y: 324, w: 192, count: '4 titles', dia: 206, glossAnchor: 'start', glossX: 310, gloss: 'one look: 4 → 2' },
-    { y: 350, w: 96, count: '2 titles', dia: 158, glossAnchor: 'start', glossX: 214, gloss: 'one look: 2 → 1' },
-    { y: 376, w: 48, count: '1 title', dia: 134, glossAnchor: 'start', glossX: 166, gloss: 'the fifth look examines the last title' },
+    { y: 272, w: 704, count: '16 titles', dia: 512, glossAnchor: 'end', glossX: 848, gloss: 'one look: 16 → 8' },
+    { y: 298, w: 352, count: '8 titles', dia: 336, glossAnchor: 'start', glossX: 520, gloss: 'one look: 8 → 4' },
+    { y: 324, w: 176, count: '4 titles', dia: 248, glossAnchor: 'start', glossX: 344, gloss: 'one look: 4 → 2' },
+    { y: 350, w: 88, count: '2 titles', dia: 204, glossAnchor: 'start', glossX: 256, gloss: 'one look: 2 → 1' },
+    { y: 376, w: 44, count: '1 title', dia: 182, glossAnchor: 'start', glossX: 212, gloss: 'the fifth look examines the last title' },
   ]
   let halving = ''
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i]
     const cy = r.y + 8
-    halving += `<rect x="110" y="${r.y}" width="${r.w}" height="16" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
+    halving += `<rect x="160" y="${r.y}" width="${r.w}" height="16" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
     halving += `<text x="48" y="${r.y + 12}" text-anchor="start" font-size="12" fill="#64748b">look ${i + 1}</text>`
-    halving += `<text x="118" y="${r.y + 12}" text-anchor="start" font-size="12" fill="#1e293b">${r.count}</text>`
+    halving += `<text x="84" y="${r.y + 12}" text-anchor="start" font-size="12" fill="#1e293b">${r.count}</text>`
     halving += `<path d="M ${r.dia} ${cy - 5} L ${r.dia + 5} ${cy} L ${r.dia} ${cy + 5} L ${r.dia - 5} ${cy} Z" fill="#d97706"/>`
     halving += `<text x="${r.glossX}" y="${r.y + 12}" text-anchor="${r.glossAnchor}" font-size="12" fill="#64748b">${r.gloss}</text>`
   }

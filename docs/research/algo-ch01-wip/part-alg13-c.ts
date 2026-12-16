@@ -8,9 +8,9 @@ export function alg13PatternGallerySvg(): string {
   const font = 'ui-sans-serif, system-ui, sans-serif'
   const panels = [20, 265, 510]
   const titles = [
-    '1 · THE HALVING PATTERN',
-    '2 · THE RUNNING-BEST PATTERN',
-    '3 · THE SORTED-RUN PATTERN',
+    'HALVING PATTERN',
+    'RUNNING-BEST PATTERN',
+    'SORTED-RUN PATTERN',
   ]
   const readings = [23, 71, 45, 9, 88, 56, 34]
   const cells = [28, 33, 47, 91, 55, 12]
@@ -20,7 +20,7 @@ export function alg13PatternGallerySvg(): string {
   for (let i = 0; i < 3; i++) {
     const x = panels[i]
     s += `<rect x="${x}" y="20" width="225" height="252" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>`
-    const tw = titles[i].length * 6.9 + 14
+    const tw = titles[i].length * 8.8 + 16
     s += `<rect x="${x + 112.5 - tw / 2}" y="28" width="${tw}" height="24" rx="12" fill="#1e293b"/>`
     s += `<text x="${x + 112.5}" y="44" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">${titles[i]}</text>`
   }

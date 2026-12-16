@@ -55,19 +55,34 @@ export function alg14ClashGraphSvg(): string {
   const M: [number, number] = [250, 330]
   const P: [number, number] = [510, 330]
   const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3"'
+  const VR = 38
+  const seg = (A: [number, number], Z: [number, number], stroke: string, sw: number, dash = false): string => {
+    const d = Math.hypot(Z[0] - A[0], Z[1] - A[1])
+    const ux = (Z[0] - A[0]) / d
+    const uy = (Z[1] - A[1]) / d
+    return `<line x1="${A[0] + ux * VR}" y1="${A[1] + uy * VR}" x2="${Z[0] - ux * VR}" y2="${Z[1] - uy * VR}" stroke="${stroke}" stroke-width="${sw}"${dash ? ' stroke-dasharray="6 5"' : ''}/>`
+  }
+  const pull = (V: [number, number], G: [number, number]): string => {
+    const d = Math.hypot(G[0] - V[0], G[1] - V[1])
+    const ux = (G[0] - V[0]) / d
+    const uy = (G[1] - V[1]) / d
+    return `${V[0] + ux * VR},${V[1] + uy * VR}`
+  }
+  const G1: [number, number] = [(B[0] + C[0] + M[0]) / 3, (B[1] + C[1] + M[1]) / 3]
+  const G2: [number, number] = [(B[0] + C[0] + P[0]) / 3, (B[1] + C[1] + P[1]) / 3]
 
   let s =
     `<svg viewBox="0 0 760 424" role="img" aria-label="The exam-clash graph: four subject vertices — Biology, Chemistry, Maths, Physics — joined by five student edges: Ada on Biology-Chemistry, Ben on Biology-Maths, Chen on Biology-Physics, Devi on Chemistry-Maths and Eshwar on Chemistry-Physics. Two shaded triangles — Biology-Chemistry-Maths and Biology-Chemistry-Physics — force three colours, so the graph is not 2-colourable; the missing Maths-Physics edge is dashed, and the slot chips read Biology slot 1, Chemistry slot 2, Maths and Physics slot 3." font-family="${font}">`
   s += `<rect x="20" y="14" width="720" height="30" rx="8" fill="#1e293b"/>`
   s += `<text x="380" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">THE CLASH GRAPH — four subjects, five students as edges</text>`
-  s += `<polygon points="${B[0]},${B[1]} ${C[0]},${C[1]} ${M[0]},${M[1]}" fill="#059669" fill-opacity="0.12"/>`
-  s += `<polygon points="${B[0]},${B[1]} ${C[0]},${C[1]} ${P[0]},${P[1]}" fill="#7c3aed" fill-opacity="0.12"/>`
-  s += `<line x1="${B[0]}" y1="${B[1]}" x2="${M[0]}" y2="${M[1]}" stroke="#059669" stroke-width="1.8"/>`
-  s += `<line x1="${C[0]}" y1="${C[1]}" x2="${M[0]}" y2="${M[1]}" stroke="#059669" stroke-width="1.8"/>`
-  s += `<line x1="${B[0]}" y1="${B[1]}" x2="${P[0]}" y2="${P[1]}" stroke="#7c3aed" stroke-width="1.8"/>`
-  s += `<line x1="${C[0]}" y1="${C[1]}" x2="${P[0]}" y2="${P[1]}" stroke="#7c3aed" stroke-width="1.8"/>`
-  s += `<line x1="${M[0]}" y1="${M[1]}" x2="${P[0]}" y2="${P[1]}" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="6 5"/>`
-  s += `<line x1="${B[0]}" y1="${B[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#1e293b" stroke-width="2"/>`
+  s += `<polygon points="${pull(B, G1)} ${pull(C, G1)} ${pull(M, G1)}" fill="#059669" fill-opacity="0.12"/>`
+  s += `<polygon points="${pull(B, G2)} ${pull(C, G2)} ${pull(P, G2)}" fill="#7c3aed" fill-opacity="0.12"/>`
+  s += seg(B, M, '#059669', 1.8)
+  s += seg(C, M, '#059669', 1.8)
+  s += seg(B, P, '#7c3aed', 1.8)
+  s += seg(C, P, '#7c3aed', 1.8)
+  s += seg(M, P, '#94a3b8', 1.4, true)
+  s += seg(B, C, '#1e293b', 2)
   s += `<text x="380" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" ${halo}>Ada</text>`
   s += `<text x="238" y="239" text-anchor="end" font-size="12" font-weight="700" fill="#059669" ${halo}>Ben</text>`
   s += `<text x="416" y="264" text-anchor="start" font-size="12" font-weight="700" fill="#7c3aed" ${halo}>Chen</text>`
@@ -82,13 +97,13 @@ export function alg14ClashGraphSvg(): string {
     { c: P, t: 'Physics' },
   ]
   for (const v of vertices) {
-    s += `<circle cx="${v.c[0]}" cy="${v.c[1]}" r="32" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>`
+    s += `<circle cx="${v.c[0]}" cy="${v.c[1]}" r="38" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>`
     s += `<text x="${v.c[0]}" y="${v.c[1] + 4.5}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">${v.t}</text>`
   }
   s += `<text x="380" y="356" text-anchor="middle" font-size="12" fill="#64748b" ${halo}>no edge — no student takes both</text>`
   const chips = [
-    { x: 250, y: 84, t: 'SLOT 1' },
-    { x: 510, y: 84, t: 'SLOT 2' },
+    { x: 250, y: 72, t: 'SLOT 1' },
+    { x: 510, y: 72, t: 'SLOT 2' },
     { x: 250, y: 374, t: 'SLOT 3' },
     { x: 510, y: 374, t: 'SLOT 3' },
   ]

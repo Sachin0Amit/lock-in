@@ -81,16 +81,16 @@ function alg1RClashTrianglesSvg(): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" role="img" aria-label="The exam clash graph: four subject vertices — Biology, Chemistry, Maths and Physics — joined by five edges built from five enrolments, with two lightly tinted triangles, Biology-Chemistry-Maths and Biology-Chemistry-Physics; a triangle cannot be 2-coloured, so three exam slots are forced.">
   <g font-family="ui-sans-serif, system-ui, sans-serif">
     <text x="470" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">The clash graph — four subjects, five edges, two triangles</text>
-    <polygon points="200,230 430,230 570,110" fill="#2563eb" opacity="0.12"/>
-    <polygon points="200,230 430,230 570,350" fill="#7c3aed" opacity="0.12"/>
-    <line x1="200" y1="230" x2="430" y2="230" stroke="#334155" stroke-width="1.5"/>
-    <line x1="200" y1="230" x2="570" y2="110" stroke="#334155" stroke-width="1.5"/>
-    <line x1="200" y1="230" x2="570" y2="350" stroke="#334155" stroke-width="1.5"/>
-    <line x1="430" y1="230" x2="570" y2="110" stroke="#334155" stroke-width="1.5"/>
-    <line x1="430" y1="230" x2="570" y2="350" stroke="#334155" stroke-width="1.5"/>
-    <circle cx="200" cy="230" r="34" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+    <polygon points="236.28,222.74 407.8,200.4 542.85,122.77" fill="#2563eb" opacity="0.12"/>
+    <polygon points="236.28,237.26 407.8,259.6 542.85,337.23" fill="#7c3aed" opacity="0.12"/>
+    <line x1="237" y1="230" x2="393" y2="230" stroke="#334155" stroke-width="1.5"/>
+    <line x1="235.19" y1="218.59" x2="541.46" y2="119.26" stroke="#334155" stroke-width="1.5"/>
+    <line x1="235.19" y1="241.41" x2="541.46" y2="340.74" stroke="#334155" stroke-width="1.5"/>
+    <line x1="458.09" y1="205.92" x2="547.22" y2="129.52" stroke="#334155" stroke-width="1.5"/>
+    <line x1="458.09" y1="254.08" x2="547.22" y2="330.48" stroke="#334155" stroke-width="1.5"/>
+    <circle cx="200" cy="230" r="37" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text x="200" y="235" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Biology</text>
-    <circle cx="430" cy="230" r="34" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+    <circle cx="430" cy="230" r="37" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text x="430" y="235" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Chemistry</text>
     <circle cx="570" cy="110" r="30" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text x="570" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Maths</text>
