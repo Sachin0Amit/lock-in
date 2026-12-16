@@ -1,4 +1,4 @@
-// e2e-ans-23.page.js — targeted interactivity for ANS lesson 2.3 (Euclidean algorithm + Bézout; intended indices 0,1,1,0,2)
+// e2e-ans-23.page.js — targeted interactivity for ANS lessons 2.3+2.4 (the lane's per-lesson harness; 2.4 intended indices 0,2,0,1,2)
 var r = {};
 var body = document.querySelector('.lesson-body');
 r.hasBody = !!body;
@@ -7,7 +7,7 @@ var quizSection = Array.prototype.slice
   .call(document.querySelectorAll('section'))
   .find(function (s) { return /CHECK YOURSELF/i.test((s.querySelector('header') || {}).textContent || ''); });
 
-var intended = [0, 1, 1, 0, 2];
+var intended = [0, 2, 0, 1, 2];
 var clicked = 0;
 if (quizSection) {
   var allButtons = Array.prototype.slice.call(quizSection.querySelectorAll('button'))

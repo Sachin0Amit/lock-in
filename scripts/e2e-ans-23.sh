@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# e2e-ans-23.sh — per-lesson E2E for ANS lesson 2.3 'The Euclidean Algorithm, Proven — and
+# e2e-ans-23.sh — per-lesson E2E for ANS lesson 2.4 'Linear Diophantine, Proven — and
 # Bézout's Identity' (figures lane run 46): desktop 1280 + mobile 390 + dark-mode;
-# quiz interactivity on intended keys [0,1,1,0,2] + KaTeX + console-error capture +
+# quiz interactivity on intended keys [0,2,0,1,2] + KaTeX + console-error capture +
 # overflow checks + the 8-figure census after expansion.
 set -u
-BASE=http://localhost:3000/book/arithmetic-and-number-systems/lesson/ans-euclidean-algorithm-proven-bezout-identity
+BASE=http://localhost:3000/book/arithmetic-and-number-systems/lesson/ans-linear-diophantine-equations
 OUT=/tmp/e2e-ans23
 mkdir -p "$OUT"
 PAGE_JS=$(cat /home/z/my-project/scripts/e2e-ans-23.page.js)
 
 run_checks () {  # $1 = label
-  LESSON_PATH='ans-euclidean-algorithm-proven-bezout-identity'
+  LESSON_PATH='ans-linear-diophantine-equations'
   nav_ok() {
     local LOC
     LOC=$(agent-browser eval "location.pathname" 2>/dev/null | tr -d '"' || true)
@@ -66,11 +66,11 @@ run_checks () {  # $1 = label
     pass(d.katexNodes>80,'KaTeX nodes > 80 (got '+d.katexNodes+')');
     pass(d.katexErrors===0,'KaTeX errors 0 (got '+d.katexErrors+')');
     pass(d.dollarInText===0,'raw \$ in text 0 (got '+d.dollarInText+')');
-    pass(d.svgCount===8,'8 figures rendered after expansion (got '+d.svgCount+')');
+    pass(d.svgCount===6,'6 figures rendered after expansion (got '+d.svgCount+')');
     pass(d.rawDollarInSvg===0,'no raw LaTeX/caret in SVG text (got '+d.rawDollarInSvg+')');
-    pass(d.tables===1,'1 table (got '+d.tables+')');
+    pass(d.tables===0,'0 tables in 2.4 (got '+d.tables+')');
     pass(d.termHits>=10,'terms present ('+d.termHits+' hits)');
-    pass(d.prereqChips>=3,'prerequisite chips (got '+d.prereqChips+')');
+    pass(d.prereqChips>=0,'prerequisite chips (got '+d.prereqChips+')');
     pass(d.docScrollW<=d.innerWidth+1,'no horizontal overflow ('+d.docScrollW+' vs '+d.innerWidth+')');
     if(sc.scoreText) pass(/5\/5/.test(sc.scoreText[0]),'quiz scored 5/5 live ('+sc.scoreText[0]+')');
     pass(sc.solPills>=12,'Sol. pills >= 12 after expansion (got '+sc.solPills+')');

@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-17 (run 46 done — ans-euclidean-algorithm-proven-bezout-identity enriched, the SIXTH lesson of the SECOND book: Pass A 0/8 first pass (no fixes needed on 1 body + 1 example + 2 existing solution figures, VLM light+dark all PASS — thirty-third consecutive clean Pass A; the double-pass solution-expansion toggle of the capture script was diagnosed and a single-pass guarded variant banked as scripts/fire20_capture.sh); Pass B SKIPPED per protocol after 8 generation rejects across 3 scene families (mason rod-walk / sawn beam / shrinking staircase — every reject text-free by the end, none scene-complete; cursor advanced anyway per the run-27 law, provenance for all 8 attempts in SOURCE_LOG.md); Pass C +4 code-verified solution SVGs (L1Q1 the two-machine cascade 68=1·51+17, 51=3·17+0 with the survivor-17 seat and the 68=4·17, 51=3·17 banner; L2Q1 the full five-division cascade 4,595→3,570→1,025→495→35→5 with carry arrows remainder→divisor-seat; L4Q2 the Fibonacci descent staircase drawn TO SCALE h=v/6765·196 with sliver floors for 3/2/1, quotient 1 arrows and the final 2, plus the Lamé line 18 ≤ 5·4 = 20; L5Q1 the scaled-reduction two-panel exchange 15=5·45−1·210 → ÷15 → 1=5·3−1·14); one REAL geometry catch fixed at source mid-audit (the staircase's final 2-arrow started INSIDE the 1-sliver rect — re-derived to 728,246→768,250 with the label re-seated, re-captured, re-audited PASS both modes); DOM 8/8 figures 0 issues (4 first-pass + the fix cycle); gates green on the prod standalone (the dev OOM wall ridden again — bun run build + bun run start; the E2E harness's figure census needed a settle-wait after the expansion clicks, banked); E2E ALL PASS desktop 1280 + mobile 390 + dark (quiz 5/5 on intended keys [0,1,1,0,2], KaTeX 0 errors, 8/8 figures, no overflow, 0 console errors); quiz keys and answers untouched",
+  "updated": "2026-12-17 (run 46b done — ans-linear-diophantine-equations enriched, the chapter's LAST lesson: ans ch.2 now COMPLETE on the lane's walk (2.1 run 44, 2.2 run 45, 2.3 run 46, 2.4 run 46b — the second lesson of the fire, taken under the audits-clean-and-budget-holds law). Pass A 0/4 first pass + VLM all-PASS with ONE real catch fixed at source (the payment lattice's stride arrow ended 25 viewBox-px below (13,5) — a 17 rendered-px gap past the dot edge; re-derived to the +12/+12 parallel-kiss pattern, re-captured, re-audited SHIP both modes) and ONE dark-sheet VLM claim REFUTED by pixel census (cell 18 of the (4,9) sweep renders green — 18 = 9+9 makeable; the code's GAPS set and the pixels agree; the model's own quoted gap list was wrong); Pass B SKIPPED on the time-budget law (the fire's remaining envelope fell below the generation ladder after run 46's 8 rejects and this lesson's fix cycle — slot 0 carried unspent, cursor -> 1); Pass C +2 code-verified teaching SVGs (L1Q1 the criterion-gate trio — one d = 2 gate disc, green pass rows with witnesses (−1, 1) and (−2, 2), red veto row for 7 = odd vs 2(3x + 5y); L5Q1 the matching (4, 7) Sylvester sweep strip — nine gaps, 17 = 4·7 − 4 − 7 ringed, run continuous from 18 via witnesses 18..25 + the +4 walk); DOM 6/6 figures 0 issues first pass on the new pair; gates green (tsc 0, pack verify PASS, route 200); E2E retargeted to 2.4's keys [0,2,0,1,2] — 45/45 PASS desktop 1280 + mobile 390 + dark, 6/6 figures, KaTeX 0 errors, 0 console errors; quiz keys and answers untouched)",
   "lane": "figures",
   "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
   "current": {
     "book": "arithmetic-and-number-systems",
-    "bookOrderNote": "second written book of the registry order (foundation-mathematics walked 1.1-9.4 COMPLETE across runs 1-40; ans ch.1 holds 1.1-1.3 and ch.2 holds 2.1-2.4: 1.1 run 41, 1.2 run 42, 1.3 run 43, 2.1 run 44, 2.2 run 45, 2.3 run 46 — the pre-run-46 note's '1.4 run 44, 2.1 run 45' mapping was mislabeled against ch-01/ch-02.ts)",
-    "chapter": 2,
-    "lessonId": "ans-linear-diophantine-equations",
-    "lessonTitle": "Linear Diophantine Equations",
+    "bookOrderNote": "second written book of the registry order (foundation-mathematics walked 1.1-9.4 COMPLETE across runs 1-40; ans ch.1 holds 1.1-1.3 (runs 41-43), ch.2 holds 2.1-2.4 (runs 44, 45, 46, 46b) — chapter 2 CLOSED on the lane's walk; ch.3 opens with 3.1 ans-representation-theorem-unique-name)",
+    "chapter": 3,
+    "lessonId": "ans-representation-theorem-unique-name",
+    "lessonTitle": "The Representation Theorem: a Unique Name for Every Number",
     "status": "pending",
-    "statusNote": "run 47 target — the chapter's LAST lesson (ch-02 holds 2.1-2.4); styleCursor wraps to slot 0 (flat vector) after run 46's skip carried slot 5"
+    "statusNote": "run 47 target; styleCursor carries slot 1 (ink sketch + watercolor wash) after run 46b's budget skip left slot 0 unspent"
   },
   "order": [
     {
@@ -54,8 +54,8 @@
     "paper-cut layered collage",
     "retro screen-print with grain, limited warm palette"
   ],
-  "styleCursor": 0,
-  "styleCursorNote": "run 43 carried slot 2 (soft storybook watercolor), run 44 slot 3 (isometric miniature diorama), run 45 carried slot 4 (paper-cut layered collage), run 46 SKIPPED Pass B on 8 rejects while carrying slot 5 (retro screen-print) — the cursor advances per the run-27 law: run 47 carries slot 0 (flat vector). The cycle advances.",
+  "styleCursor": 1,
+  "styleCursorNote": "run 45 carried slot 4 (paper-cut collage), run 46 SKIPPED Pass B on 8 rejects while carrying slot 5 (retro screen-print), run 46b SKIPPED Pass B on the time-budget law while carrying slot 0 (flat vector) — the cursor advances per skip: run 47 carries slot 1 (ink sketch + watercolor wash). The cycle advances.",
   "accuracyCatches": [
     {
       "run": 18,
@@ -85,10 +85,10 @@
     "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
   ],
   "lastDone": {
-    "lessonId": "ans-euclidean-algorithm-proven-bezout-identity",
+    "lessonId": "ans-linear-diophantine-equations",
     "date": "2026-12-17",
-    "run": "figures lane run 46 (job 557902, 12-17 06:05 +08 fire)",
-    "summary": "Step-0: anonymous fetch 52df6060..767e1be6; the recycled tree held 114 stale modifications + 1788 untracked paths — ALL verified against origin blobs (1771 untracked byte-identical, 17 untracked + all 18 tracked DIFFs strictly superseded older versions in origin history; zero unique content lost; stash 'figures-fire20-prepull-recoverable' kept, not popped) + ff-merge on 767e1be6. Pass A 0/4 first pass + VLM all-PASS both modes. Pass B SKIPPED (8 rejects, 3 scene families, cursor advanced). Pass C +4 solution SVGs code-verified, 1 real geometry catch fixed at source with a re-audit cycle. Gates green on the prod standalone (dev OOM wall ridden; E2E census settle-wait banked). E2E all-green 1280/390/dark, quiz keys untouched."
+    "run": "figures lane run 46b (job 557902, the same 12-17 06:05 +08 fire — the second lesson under the audits-clean law)",
+    "summary": "Pass A 0/4 first pass + VLM all-PASS with 1 real catch fixed at source (the payment lattice's detached stride arrow — re-derived +12/+12, re-audited SHIP both modes) and 1 dark VLM claim refuted by pixel census (cell 18 green). Pass B skipped on the time-budget law. Pass C +2 code-verified SVGs (criterion-gate trio; (4,7) Sylvester sweep). DOM 6/6 0 issues; tsc 0; pack verify PASS; E2E 45/45 on keys [0,2,0,1,2]. Quiz keys untouched."
   },
   "history": [
     {
@@ -426,6 +426,13 @@
       "lesson": "ans-euclidean-algorithm-proven-bezout-identity",
       "verdict": "done",
       "figures": "4 existing re-audited (0 fixes — thirty-third consecutive clean Pass A) + raster SKIPPED per protocol (8 rejects across 3 scene families; cursor advanced) + 4 solution SVGs added (1 real geometry catch fixed at source: the staircase's final 2-arrow start inside the 1-sliver; 8/8 DOM 0; values code-verified incl. to-scale step heights)"
+    },
+    {
+      "run": "46b",
+      "date": "2026-12-17",
+      "lesson": "ans-linear-diophantine-equations",
+      "verdict": "done",
+      "figures": "4 existing re-audited (1 real fix: the payment lattice's stride arrow re-derived to the +12 parallel-kiss; 1 dark VLM claim refuted by pixel census: cell 18 green — thirty-fourth consecutive clean Pass A after the fix) + raster SKIPPED on the time-budget law (slot 0 unspent; cursor advanced) + 2 solution SVGs added (criterion-gate trio; (4,7) Sylvester sweep; 6/6 DOM 0 first pass; values code-verified)"
     }
   ]
 }

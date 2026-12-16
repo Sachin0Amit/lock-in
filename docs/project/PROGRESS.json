@@ -6053,5 +6053,22 @@
     "e2e": "e2e-ans-23.sh ALL PASS desktop 1280 + mobile 390 + dark: quiz 5/5 on intended keys [0,1,1,0,2], KaTeX 355 nodes 0 errors, 8/8 figures after expansion, 13 show-solution pills, no overflow, 0 console errors",
     "step0": "anonymous fetch 52df6060..767e1be6; recycled tree 114 mods + 1788 untracked ALL verified superseded/identical (zero unique content; stash kept not popped); dev OOM wall ridden via prod standalone (bun run build + start)",
     "gates": "tsc 0 errors repo-wide (cs-lane lint error at HEAD 01b47d3b lane-isolated, untouched); scoped eslint 0 errors; pack v3 verify PASS; route 200; ledgers synced"
+  },
+  "figuresRun46b": {
+    "lane": "figures run 46b",
+    "lesson": "ans-linear-diophantine-equations (arithmetic-and-number-systems 2.4, ch-02.ts) — the chapter's LAST lesson; ans ch.2 now COMPLETE on the lane's walk (2.1 run 44, 2.2 run 45, 2.3 run 46, 2.4 run 46b)",
+    "shape": "ENRICH — three passes complete (A 0/4 first pass with 1 real arrow fix at source + 1 dark VLM claim refuted by pixel census; B SKIPPED on the time-budget law, slot 0 unspent, cursor -> 1; C +2 code-verified teaching SVGs)",
+    "bodyAudited": 4,
+    "bodyFixed": 1,
+    "bodyFixedNote": "the payment lattice's stride arrow ended 25 viewBox-px below (13,5) — 17 rendered px past the dot edge; re-derived to the +12/+12 parallel-kiss pattern (the fig-1 passing pattern), re-captured, re-audited SHIP light + PASS dark; 2 of the VLM's 3 light-sheet claims REFUTED by pixel adjudication (no stray '7'; (20,0) on the axis)",
+    "rasterShipped": 0,
+    "rasterRejects": 0,
+    "rasterRejectNote": "SKIPPED on the time-budget law (the fire's remaining envelope fell below the generation ladder after run 46's 8 rejects and this lesson's fix cycle); no generation attempted; provenance note in SOURCE_LOG.md",
+    "solutionSvgsAdded": 2,
+    "vlmCatchesFixed": 1,
+    "vlmCatchesNote": "the detached stride arrow (confirmed by pixel measurement: dots verified stride-exact (181,86) twice; arrowhead tip measured 17px short); the refuted cell-18 claim logged as the run-24/26/28 refuted-claim class",
+    "domAudit": "6/6 figures 0 issues (4 re-audited after the fix cycle + 2 new first-pass)",
+    "e2e": "harness retargeted to 2.4 keys [0,2,0,1,2] — 45/45 PASS desktop 1280 + mobile 390 + dark, 6/6 figures, KaTeX 0 errors, 0 console errors",
+    "gates": "tsc 0 errors; pack verify PASS (re-packed twice: after the 2.3 fig-6 fix and after the 2.4 additions); route 200; ledgers synced"
   }
 }

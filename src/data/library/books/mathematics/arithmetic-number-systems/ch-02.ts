@@ -3136,7 +3136,7 @@ export const chapter02: Chapter = {
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 20 * PX}" y="${OY - 20}" font-size="12.5" fill="currentColor" text-anchor="middle">(20, 0)</text>`;
     // one stride, parallel below the line — offset purely downward so the
     // arrow reads dot-to-dot: (6, 10) → (13, 5)
-    out += `<line x1="${OX + 6 * PX}" y1="${OY - 10 * PY + 25}" x2="${OX + 13 * PX}" y2="${OY - 5 * PY + 25}" stroke="currentColor" stroke-width="1.3" marker-end="url(#pay-arrow)"/>`;
+    out += `<line x1="${OX + 6 * PX}" y1="${OY - 10 * PY + 12}" x2="${OX + 13 * PX}" y2="${OY - 5 * PY + 12}" stroke="currentColor" stroke-width="1.3" marker-end="url(#pay-arrow)"/>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 7 * PX}" y="${OY - 10 * PY + 68}" font-size="12.5" fill="currentColor" text-anchor="middle">+7, −5</text>`;
     // the window bracket
     out += `<path d="M${OX + 6 * PX},${OY + 32} v8 h${14 * PX} v-8" fill="none" stroke="#16a34a" stroke-width="1.3"/>`;
@@ -3257,6 +3257,61 @@ export const chapter02: Chapter = {
                     'Hence the criterion sorts the trio exactly: yes, no, yes.',
                   ],
                   answer: '6x + 10y = 4 ✓ (−1, 1); = 7 ✗; = 8 ✓ (−2, 2)',
+                  figures: [
+                    {
+                      caption:
+                        'The criterion as a gate, run on the trio 6x + 10y = 4, 7, 8: the gatekeeper is d = gcd(6, 10) = 2 (never a coefficient). Targets 4 and 8 pass the gate — witnesses (−1, 1) (10 − 6 = 4) and (−2, 2) (20 − 12 = 8); target 7 fails it (2 ∤ 7) — the left side is 2(3x + 5y), always even, and 7 is odd.',
+                      svg: `<svg viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The criterion as a gate on three targets: the gatekeeper disc d = 2 sits at the center; targets 4 and 8 pass through to witnesses (−1, 1) and (−2, 2) in green rows; target 7 is vetoed at the gate in a red row because 2 does not divide 7">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="28" font-size="12.5" fill="currentColor" text-anchor="middle">one gatekeeper, three targets: the criterion on 6x + 10y = c</text>
+  <g stroke="currentColor" stroke-width="1.1" fill="none">
+    <circle cx="430" cy="138" r="34"/>
+    <circle cx="430" cy="138" r="26"/>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="132" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">d = 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="150" font-size="10.5" fill="currentColor" opacity="0.8" text-anchor="middle">the gate</text>
+  <g stroke="#16a34a" stroke-width="1.4">
+    <rect x="52" y="52" width="250" height="52" rx="8" fill="#dcfce7"/>
+    <rect x="52" y="170" width="250" height="52" rx="8" fill="#dcfce7"/>
+  </g>
+  <g stroke="#dc2626" stroke-width="1.4">
+    <rect x="52" y="111" width="250" height="52" rx="8" fill="#fee2e2"/>
+  </g>
+  <g font-size="16" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="177" y="84" font-weight="600">6x + 10y = 4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="177" y="143" font-weight="600">6x + 10y = 7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="177" y="202" font-weight="600">6x + 10y = 8</text>
+  </g>
+  <g font-size="12.5" fill="#166534" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="177" y="99">2 | 4 ✓ — witness (−1, 1): 10 − 6 = 4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="177" y="217">2 | 8 ✓ — witness (−2, 2): 20 − 12 = 8</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="177" y="158" font-size="12.5" fill="#dc2626" text-anchor="middle">2 ∤ 7 ✗ — 2(3x + 5y) is even, 7 is odd</text>
+  <g stroke="currentColor" stroke-width="1.3" fill="none">
+    <line x1="306" y1="78" x2="388" y2="122" marker-end="url(#fg20-arrow)"/>
+    <line x1="306" y1="137" x2="388" y2="140" marker-end="url(#fg20-arrow)"/>
+    <line x1="306" y1="196" x2="388" y2="154" marker-end="url(#fg20-arrow)"/>
+  </g>
+  <defs>
+    <marker id="fg20-arrow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <g stroke="#16a34a" stroke-width="1.4">
+    <rect x="480" y="52" width="328" height="52" rx="8" fill="#dcfce7"/>
+    <rect x="480" y="170" width="328" height="52" rx="8" fill="#dcfce7"/>
+  </g>
+  <g stroke="#dc2626" stroke-width="1.4">
+    <rect x="480" y="111" width="328" height="52" rx="8" fill="#fee2e2"/>
+  </g>
+  <g font-size="12.5" fill="#166534" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="644" y="84" font-weight="600">solvable — (−1, 1) ✓ (read 10 − 6)</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="644" y="217" font-weight="600">solvable — (−2, 2) ✓ (read 20 − 12)</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="644" y="143" font-size="12.5" font-weight="600" fill="#dc2626" text-anchor="middle">no solution — the gate vetoes 7</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="246" font-size="12" fill="currentColor" opacity="0.85" text-anchor="middle">the gatekeeper is the gcd — testing a coefficient (6 | c or 10 | c) is neither necessary nor the right instrument</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Verify that $(x, y) = (-3, 1)$ solves $12x + 42y = 6$ — as a difference of natural multiples.',
@@ -3454,6 +3509,40 @@ export const chapter02: Chapter = {
                     'Hence the honest ledger: statement verified on swept instances, general proof deferred — the same standing this book gave Frobenius’ name.',
                   ],
                   answer: '(4, 9): 12 gaps, max 23 ✓; (4, 7): 9 gaps, max 17 ✓; the general proof is deferred to chapter 4’s toolkit',
+                  figures: [
+                    {
+                      caption:
+                        'The matching (4, 7) sweep, the second Sylvester instance: green cells makeable, amber cells the nine gaps — (4 − 1)(7 − 1)/2 = 9 — with the last gap 17 = 4·7 − 4 − 7 ringed, and the run continuous from 18 (witnesses 18 = 4 + 2·7, 19 = 3·4 + 7, 20 = 5·4, 21 = 3·7, 22, 23, 24, 25, then the +4 walk covers every amount above).',
+                      svg: `<svg viewBox="0 0 780 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stamp sweep from 0 to 30 for 4-rupee and 7-rupee stamps: makeable amounts in green cells, the nine gaps in amber cells, the last gap 17 ringed in red, and the continuous run from 18 onwards marked by a green bracket">
+  ${(() => {
+    const X0 = 34, PITCH = 23, CELL = 20, CY = 50;
+    const GAPS = new Set([1, 2, 3, 5, 6, 9, 10, 13, 17]);
+    const GAP_COUNT = ((4 - 1) * (7 - 1)) / 2; // 9 — Sylvester's count for (4, 7)
+    let out = '';
+    out += `<rect x="300" y="14" width="14" height="14" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="25" font-size="12" fill="#166534">makeable</text>`;
+    out += `<rect x="412" y="14" width="14" height="14" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="432" y="25" font-size="12" fill="#b45309">gap</text>`;
+    for (let i = 0; i <= 30; i++) {
+      const gap = GAPS.has(i);
+      const x = X0 + i * PITCH;
+      out += `<rect x="${x}" y="${CY}" width="${CELL}" height="${CELL}" rx="3" fill="${gap ? '#fef3c7' : '#dcfce7'}" stroke="${gap ? '#f59e0b' : '#16a34a'}" stroke-width="1.1"/>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + CELL / 2}" y="${CY + 14}" font-size="10.5" fill="${gap ? '#b45309' : '#166534'}" text-anchor="middle">${i}</text>`;
+    }
+    const lastX = X0 + 17 * PITCH;
+    out += `<rect x="${lastX - 3}" y="${CY - 3}" width="${CELL + 6}" height="${CELL + 6}" fill="none" stroke="#dc2626" stroke-width="2"/>`;
+    out += `<line x1="${lastX + 10}" y1="${CY + 24}" x2="${lastX - 7}" y2="102" stroke="#dc2626" stroke-width="1.2"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${lastX - 7}" y="118" font-size="11.5" fill="#dc2626" text-anchor="end">17 = 4·7 − 4 − 7 — the last gap</text>`;
+    const bL = X0 + 18 * PITCH, bR = X0 + 30 * PITCH + CELL;
+    out += `<path d="M${bL},92 v10 h${bR - bL} v-10" fill="none" stroke="#16a34a" stroke-width="1.3"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bL + (bR - bL) / 2}" y="120" font-size="11.5" fill="#166534" text-anchor="middle">the run is continuous from 18</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bL + (bR - bL) / 2}" y="138" font-size="11.5" fill="#166534" text-anchor="middle">witnesses 18..25, then the +4 walk</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="389" y="178" font-size="12.5" fill="currentColor" text-anchor="middle">nine gaps — (4 − 1)(7 − 1)/2 = ${GAP_COUNT} — the largest is 17 = 4 · 7 − 4 − 7 (Sylvester’s formula)</text>`;
+    return out;
+  })()}
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Prove the counting method: if $\\gcd(a, b) = 1$ and $x^*$ is the smallest nonnegative $x$ solving $ax + by = c$ (one existing), then the nonnegative solutions have $x = x^*, x^* + b, x^* + 2b, \\dots$ — one residue class — and their number is $\\lfloor (c/a - x^*)/b \\rfloor + 1$ when $x^* \\le c/a$. Apply to $(5, 7, 100)$ and, with the roles swapped, to $(7, 5, 100)$.',

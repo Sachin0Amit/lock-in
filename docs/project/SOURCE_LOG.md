@@ -233,3 +233,8 @@
 - Scene family 3 — "shrinking staircase" (termination by descent + Lamé): attempt 1 REJECT (steps uniform/widening, shrinking-descent metaphor absent); attempt 2 REJECT (steps uniform again — image models normalize staircases).
 - Total: 8 generation attempts across 3 scene families, 0 SHIP. All rejected PNGs deleted from public/figures/ (none shipped). Per the protocol's retry ladder (regenerate ≤2 per scene family, then another scene or skip) and the runs-11/15/17/27/32/35/37 precedent: **Pass B SKIPPED for this lesson; style cursor advances anyway (run-27 law)**. The lesson's theory carries 1 body SVG + 1 example SVG + 6 solution SVGs after Pass C — the figure load is heavy; the skip costs nothing pedagogically.
 - No internet images were sourced this run (no downloads, no watermark-gate candidates).
+
+## 2026-12-17 — figures lane run 46b (ans 2.4 Pass B: SKIPPED on the time-budget law)
+
+- No raster generation attempted for lesson 2.4 in run 46b: the fire's remaining budget (~40 min at the Pass B decision point, after run 46's 8-attempt Pass B and the 2.4 Pass A fix cycle) fell below the safe envelope for another generation+audit ladder. Per the runs-11/15/17/27/32/35/37/46 precedent and the never-half-enrich law, Pass B was skipped and the budget spent on Pass C's two code-verified teaching SVGs. Style slot 0 (flat vector) carried unspent — the cursor advances to slot 1 for run 47.
+- No internet images sourced. No new provenance entries beyond this note.
