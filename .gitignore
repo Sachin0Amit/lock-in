@@ -2121,3 +2121,4 @@ docs/research/pf-ch10-wip/*.pdf
 # exception: the cs RUN 67 algorithms ch.2 ground (the bank-before-prose law)
 !/docs/research/algo-ch02-wip/
 !/scripts/pins_alg2.py
+!/scripts/scan_cs67.py
