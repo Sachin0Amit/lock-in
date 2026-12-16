@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-16 06:05:03 (Asia/Kolkata)",
+  "generated": "2026-12-16 07:29:11 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -98213,14 +98213,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 683,
-      "totalLines": 764855,
+      "srcFilesTracked": 684,
+      "totalLines": 767441,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 719960,
+        "src/data/library (content model + books)": 722546,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -184704,6 +184704,188 @@
           "path": "docs/project/WORKLOG.md",
           "add": 1,
           "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "07db10fd5a50f647520d2f55a98beb2646febea5",
+      "short": "07db10fd",
+      "date": "2026-12-16 00:35",
+      "message": "exam-gap RUN 26: DBMS ch.4 'Database Design and E-R Modeling' CLOSED COMPLETE 3 of 3 — the ALL-SUBJECTS rotation slot 8 (the book 3->4 of 10): 4.1 db-er-model-cardinality 6,339w engine 45/45 key [0,0,4,1,3]; 4.2 db-reducing-er-to-relations 6,412w 45/45 key [0,1,0,4,2]; 4.3 db-design-issues-census 6,318w 44/44 key [0,1,1,2,4] — 19,069 chapter words on the film-club world; the 3-seat swarm died EMPTY (the eighth consecutive gateway-wall fire) -> orchestrator-writes per the amendment-5 ladder; pin_check_db4 99/99 pre-prose (it caught the spec draft's own fold-delta arithmetic: 1 table + 1 column, not 2/3; the two route censuses 10/31 vs 9/30 computed from per-table primitives; the SITS phantom census 8/4/4 computed from the witness; the three keys probed FREE vs the LIVE 926-tuple census); verify-dbms-ch04 38/38 with the 23-key whole-book census; lint 0, scoped tsc 0 (tsconfig.dbms-ch04.json), pack 932 written (+3 exactly) check PASS, routes 200 x3 prod-standalone (the dev-OOM/compile-wedge wall ridden), SVG audit 0 findings after the 26-finding at-source cycle (the SELF-HALO table-title class -> the no-halo db4BTitleTxt helper; clipped footers split; mini-cells widened; FK arrows re-routed), e2e-dbms4 144 PASS / 0 FAIL (3 viewports x3 lessons, quiz 5/5 LIVE on the pinned keys via the letter-clicker after the post-click group mutation race), coverage 857/857, toc 4023/4023; RESEARCH DUTY: the gate row extended with the written ch.4 mapping + Chen 1976 verified at dl.acm.org (SOURCE_LOG dbms-ch04-ground); pointer -> slot 9 physics/modern-physics (the PHYSICS pointer collision check rides the next fire); no token in any file",
+      "filesChanged": 30,
+      "insertions": 17959,
+      "deletions": 8204,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 221,
+          "del": 216
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 2213,
+          "del": 2213
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5751,
+          "del": 5705
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1947,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 1037,
+          "del": 48
+        },
+        {
+          "path": "docs/research/dbms-ch04-wip/COMMON_SPEC.md",
+          "add": 111,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch04-wip/part-db4A.ts",
+          "add": 847,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch04-wip/part-db4B.ts",
+          "add": 900,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch04-wip/part-db4C.ts",
+          "add": 783,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch04-wip/pin_check_db4.py",
+          "add": 289,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch04-wip/spec-db4A.md",
+          "add": 73,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch04-wip/spec-db4B.md",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch04-wip/spec-db4C.md",
+          "add": 74,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch04-wip/tsconfig.dbms-ch04.json",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch04-wip/v-db4A.ts",
+          "add": 131,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch04-wip/v-db4B.ts",
+          "add": 122,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch04-wip/v-db4C.ts",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_db4.py",
+          "add": 166,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-svg-overlaps.sh",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-db-41.page.js",
+          "add": 47,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-db-42.page.js",
+          "add": 47,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-db-43.page.js",
+          "add": 47,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-dbms4.sh",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-dbms-ch04.ts",
+          "add": 180,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/book.ts",
+          "add": 9,
+          "del": 22
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/ch-04.ts",
+          "add": 2585,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "9306e397e529d29ce59ab6ab20ff7d05cdac733f",
+      "short": "9306e397",
+      "date": "2026-12-16 00:35",
+      "message": "exam-gap RUN 26 push record: c545af3c..07db10fd synced first-try; ls-remote == HEAD == 07db10fd; no token anywhere",
+      "filesChanged": 2,
+      "insertions": 2,
+      "deletions": 2,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 1
         }
       ]
     }

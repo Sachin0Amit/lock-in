@@ -2025,6 +2025,13 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-fphys4.sh
 !/scripts/audit-fphys4-svg.sh
 !/scripts/ship_fphys4_r17_ledgers.py
+!/scripts/fphys5_key_census.ts
+!/scripts/fix_fphys5_tex.py
+!/scripts/gen_fphys5_harnesses.py
+!/scripts/gen_fphys5_rasters.py
+!/scripts/assemble_fphys5.py
+!/scripts/gen_fphys5_e2e.py
+!/scripts/verify-book-fphys5.ts
 !/scripts/check_part4.py
 !/scripts/e2e-fphys-41.page.js
 !/scripts/e2e-fphys-42.page.js
