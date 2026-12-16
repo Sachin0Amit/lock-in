@@ -2122,3 +2122,5 @@ docs/research/pf-ch10-wip/*.pdf
 !/docs/research/algo-ch02-wip/
 !/scripts/pins_alg2.py
 !/scripts/scan_cs67.py
+!/scripts/assemble_cs67.py
+!/scripts/verify-cs-alg-ch02.ts

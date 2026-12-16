@@ -95,6 +95,11 @@ export const blocks21a: Block[] = [
     text: 'There is a second, quieter honesty decision inside the phrase "input size". The notion of size depends on the problem being priced: two arrays being multiplied are measured by their dimensions, a polynomial by its degree, a graph by its vertices and edges. The analysis discipline names the size measure before it counts anything, because a running-time claim without a size measure is not a claim at all.',
   },
   {
+    kind: 'figure',
+    caption: 'The three-case ladder on the six-key witness: the reversed worst case at 15 · 15, our banked witness between at 12 · 10, the already-sorted best case at 5 · 0 — each cell one comparison, the inner-loop sum derived beneath.',
+    svg: alg21ThreeCaseLadderSvg(),
+  },
+  {
     kind: 'callout',
     tone: 'insight',
     title: 'Worst, average, best — and why the usual contract is the worst case',

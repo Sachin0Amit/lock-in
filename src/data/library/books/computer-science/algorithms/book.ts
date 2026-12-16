@@ -1,16 +1,20 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 
 /**
  * Algorithms — the sixth book of the Computer Science shelf.
  *
- * STATUS: IN PROGRESS — 1 of 10 chapters complete (CS RUN 65,
+ * STATUS: IN PROGRESS — 2 of 10 chapters complete (CS RUN 67,
  *   2026-12-15: ch.1 'The Algorithm Idea' 6 lessons — the
  *   definition census, the correctness reasoning, the
  *   computational thinking, the modeling, the expression
- *   layer, the unit review). ch.2 'Analysis' is next per
+ *   layer, the unit review. CS RUN 67, 2026-12-17: ch.2
+ *   'Analysis' 4 lessons — the RAM model, the asymptotic
+ *   notation priced, the growth census table, the
+ *   logarithms. ch.3 'Divide and Conquer' is next per
  *   the owner's finish-the-book directive (2026-12-12).
- * 43 planned lessons, zero written. Lesson ids will use the `alg-` prefix
+ * 39 planned lessons remain. Lesson ids use the `alg-` prefix
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Data Structures owns the
@@ -44,21 +48,7 @@ import { chapter1 } from './ch-01'
  */
 const chapters: Chapter[] = [
   chapter1,
-  {
-    number: 2,
-    slug: 'analysis',
-    title: 'Analysis',
-    summary:
-      'The RAM model of computation (what we count and why it is honest), Big-Oh/Theta/Omega defined and priced as the asymptotic notation, growth rates and the census table (log through factorial), the time-and-space trade-off priced honestly, logarithms as the slow miracle, and estimation as an engineer\u2019s craft.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The RAM Model and What We Count',
-      'Asymptotic Notation: Big-Oh Honestly, Definitions Priced',
-      'Growth Rates: the Census Table',
-      'Logarithms: the Slow Miracle',
-    ],
-  },
+  chapter2,
   {
     number: 3,
     slug: 'divide-and-conquer',
