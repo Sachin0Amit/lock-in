@@ -1,0 +1,22 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": [
+      "node",
+      "bun"
+    ]
+  },
+  "include": [
+    "./part-db4A.ts",
+    "./part-db4B.ts",
+    "./part-db4C.ts",
+    "./v-db4A.ts",
+    "./v-db4B.ts",
+    "./v-db4C.ts",
+    "../../src/data/library/books/computer-science/database-management-systems/ch-04.ts",
+    "../../src/data/library/books/computer-science/database-management-systems/book.ts",
+    "../../scripts/verify-dbms-ch04.ts"
+  ]
+}

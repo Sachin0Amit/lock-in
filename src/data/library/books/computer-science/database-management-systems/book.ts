@@ -2,20 +2,20 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
 
 /**
  * Database Management Systems — the tenth book of the Computer Science
  * shelf.
  *
  * STATUS: IN PROGRESS — ch.1 'The Database Idea', ch.2 'The Relational
- *   Model' and ch.3 'SQL: the Standard Voice' COMPLETE (CS RUN 44, 2026-12-10, whole-chapter 6-of-6: the
- *   film club, the algebra proved, the calculus mirror, the identification
- *   craft, the Codd audit, the unit review). Chapters 3-10 planned
- *   (SQL, E-R design, normalization, storage and indexing, query
- *   processing, transactions, concurrency control, recovery, the
- *   synthesis).
- * 40 planned lessons, zero written. Lesson ids will use the `db-` prefix
- * (verified unused across all existing lesson ids).
+ *   Model', ch.3 'SQL: the Standard Voice' and ch.4 'Database Design and
+ *   E-R Modeling' COMPLETE (ch.1-3: CS RUNs 43-55; ch.4: EXAM-GAP LANE
+ *   RUN 26, 2026-12-16, whole-chapter 3-of-3 orchestrator-written on the
+ *   film-club world with the pin engine 99/99 pre-prose and the three
+ *   engines 45/45 + 45/45 + 44/44). Chapters 5-10 planned (normalization,
+ *   storage and indexing, query processing, transactions and concurrency,
+ *   recovery, the synthesis).
  *
  * POSITIONING (no-duplication contract): the Mathematics shelf's
  * Relational Algebra and First-Order Logic (Set Theory / Mathematical
@@ -46,20 +46,7 @@ const chapters: Chapter[] = [
   chapter1,
   chapter2,
   chapter3,
-  {
-    number: 4,
-    slug: 'database-design-and-er-modeling',
-    title: 'Database Design and E-R Modeling',
-    summary:
-      'Design before typing: the entity-relationship model (entities, attributes, relationships with cardinality), the design process\u2019 honest workflow, mapping cardinalities and participation, reducing E-R diagrams to relations (the conversion craft), and the design-issues census where the honest tradeoffs live.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The E-R Model and Cardinality',
-      'Reducing Diagrams to Relations',
-      'The Design-Issues Census',
-    ],
-  },
+  chapter4,
   {
     number: 5,
     slug: 'normalization',

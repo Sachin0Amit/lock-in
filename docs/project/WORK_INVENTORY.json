@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-16 04:16:51 (Asia/Kolkata)",
+  "generated": "2026-12-16 06:05:03 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -37779,7 +37779,7 @@
         "description": "The Silberschatz-Korth arc on the shelf. The database idea and its engine census; the relational model with the algebra PROVED; SQL from the basic structure through aggregation, subqueries, views and authorization with a query-writing craft census; E-R modeling and the reduction craft; normalization — the anomaly census, FD closure with Armstrong’s axioms, the normal-form ladder and the when-to-stop honesty; storage and indexing with B+ trees traced and the height arithmetic; query processing — join algorithms compared and the optimizer’s transformations; transactions — ACID priced, serializability, two-phase locking PROVED, isolation levels; recovery — the write-ahead log traced through a worked crash, two-phase commit named. Cross-references Set Theory and Mathematical Logic (the algebra’s mathematics); hands off to Big Data Engineering and Backend Engineering.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -39019,16 +39019,210 @@
             "number": 4,
             "slug": "database-design-and-er-modeling",
             "title": "Database Design and E-R Modeling",
-            "summary": "Design before typing: the entity-relationship model (entities, attributes, relationships with cardinality), the design process’ honest workflow, mapping cardinalities and participation, reducing E-R diagrams to relations (the conversion craft), and the design-issues census where the honest tradeoffs live.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The E-R Model and Cardinality",
-              "Reducing Diagrams to Relations",
-              "The Design-Issues Census"
+            "summary": "Design before typing: the entity-relationship model on the film-club world — the vocabulary priced (entity sets and the five attribute kinds, relationship sets with their descriptive lives, the four mapping cardinalities read by the far-end rule, participation claimed only where a business witness can keep it, the weak COMPANION machinery with its borrowed (mid, name) identity), the reduction recipe run mechanically (nine rule cards; the two route censuses computed from per-table primitives — 10 tables / 31 columns unfolded, 9 / 30 folded, the fold saving exactly one table and one column; the union keys loan 3, screening 3, fee 4; the genre relocation loan 4→3 and film 3→4; the shipped-DDL reckoning reproducing fee and loan’s pair while upgrading screening), and the design issues judged with instruments (the own-facts test, the SITS phantom census 8 admitted − 4 witnessed = 4 phantoms, the aggregation box reducing to screening_eval’s 4 columns, the identity test separating COMPANION from CARD, the null’s ledger keeping Farid’s city nullable, and the seven-question design gate) — every number recomputed by the engines, never transcribed.",
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "db-er-model-cardinality",
+                "number": "4.1",
+                "title": "The E-R Model and Cardinality",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6339,
+                "readMins": 32,
+                "concepts": [
+                  "entity-relationship model",
+                  "entity set and attribute",
+                  "multivalued and derived attributes",
+                  "mapping cardinality",
+                  "total and partial participation",
+                  "weak entity set and discriminator"
+                ],
+                "objectives": [
+                  "Read an E-R diagram the way the club reads its noticeboard: rectangles, diamonds, ovals, letters.",
+                  "Classify every attribute the club carries as simple, composite, multivalued, derived or key.",
+                  "Choose the honest mapping cardinality for a relationship and defend it in prose.",
+                  "Mark participation total or partial only where the club’s own business says so.",
+                  "Explain what a weak entity set borrows from its owner and what a discriminator is."
+                ],
+                "prerequisites": [
+                  "db-relations-tuples-keys",
+                  "db-identification-craft"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch7",
+                  "cs-db-chen1976",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "para": 20,
+                  "heading": 8,
+                  "callout": 5,
+                  "figure": 5,
+                  "table": 3,
+                  "example": 2,
+                  "derivation": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "equation": 1,
+                  "formula": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "db-reducing-er-to-relations",
+                "number": "4.2",
+                "title": "Reducing Diagrams to Relations",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6412,
+                "readMins": 32,
+                "concepts": [
+                  "E-R to relational reduction",
+                  "union key",
+                  "foreign key placement",
+                  "multivalued attribute split",
+                  "weak entity reduction",
+                  "fold arithmetic"
+                ],
+                "objectives": [
+                  "Reduce any strong entity set to a table with its key attribute as primary key.",
+                  "Reduce an M:N relationship to its own table keyed by the participant pair.",
+                  "Apply the fold rules: 1:1 folds either side, 1:N folds into the many side, M:N never folds.",
+                  "Split a multivalued attribute into its own table and refuse the illegal fold.",
+                  "Recompute the club’s two route censuses (10/31 unfolded, 9/30 folded) from per-table column counts."
+                ],
+                "prerequisites": [
+                  "db-er-model-cardinality",
+                  "db-relational-algebra-proved"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch7",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "para": 21,
+                  "figure": 7,
+                  "heading": 8,
+                  "derivation": 1,
+                  "callout": 4,
+                  "algorithm": 1,
+                  "table": 2,
+                  "example": 2,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "exam": 1,
+                  "definition": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "db-design-issues-census",
+                "number": "4.3",
+                "title": "The Design-Issues Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6318,
+                "readMins": 32,
+                "concepts": [
+                  "entity vs attribute decision",
+                  "binary vs ternary relationships",
+                  "aggregation",
+                  "weak vs strong choice",
+                  "the null price",
+                  "design gate"
+                ],
+                "objectives": [
+                  "Apply the own-facts test to decide entity versus attribute and defend the verdict with evidence.",
+                  "Compute the phantom census that decides binary pairs versus a ternary relationship.",
+                  "Recognise when a relationship is ABOUT a relationship and price the aggregation.",
+                  "Argue the weak-versus-strong choice for a candidate entity set.",
+                  "Price the null’s cost against the decomposition’s join tax on the club’s own witness.",
+                  "Run the seven-question design gate before any DDL."
+                ],
+                "prerequisites": [
+                  "db-er-model-cardinality",
+                  "db-reducing-er-to-relations"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch7",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "para": 19,
+                  "heading": 8,
+                  "figure": 5,
+                  "callout": 5,
+                  "derivation": 1,
+                  "algorithm": 1,
+                  "example": 2,
+                  "table": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 2,
+                  "insight": 1,
+                  "definition": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 19069
           },
           {
             "number": 5,
@@ -67658,7 +67852,7 @@
         "description": "The heart of the shelf: motion described with calculus, forces resolved with the full free-body craft, energy and momentum as the solvers’ twin engines, rotation and gravitation at orbit depth, the folded fluid register, and the Lagrangian-Hamiltonian doorstep.",
         "status": "planned",
         "chaptersPlanned": 12,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -68392,19 +68586,404 @@
             "slug": "newtons-laws-deep",
             "title": "Newton’s Laws in Full",
             "summary": "The full free-body discipline: constraint relations, pulleys and wedges, friction’s angle of repose and banking of roads; pseudo-forces previewed for the circular chapter; the assertion-reason registers of the competitive papers priced.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Constraint Relations",
-              "Pulleys and Wedges",
-              "Friction’s Full Dress",
-              "Banking and Turning",
-              "Two Blocks in Contact Moving on an Inclined Plane",
-              "Friction Acting on Multiple Surfaces",
-              "The Force Registers"
+            "status": "complete",
+            "lessonsWritten": 7,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pmech-constraint-relations",
+                "number": "3.1",
+                "title": "Constraint Relations",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7151,
+                "readMins": 36,
+                "concepts": [
+                  "constraint relations read before free-body diagrams",
+                  "the string-length law x + y = L",
+                  "one shared coordinate for a taut string pair",
+                  "tension uniform in a massless string",
+                  "the smooth-pulley direction changer",
+                  "incline resolution and the tipping point",
+                  "equilibrium of three concurrent forces",
+                  "Lami's theorem as the closed triangle's sine rule"
+                ],
+                "objectives": [
+                  "Read the CONSTRAINT of a rig into its independent coordinates before any forces are drawn: a taut inextensible string of fixed length pins its two motion components along the string into ONE shared coordinate, so x + y = L forces |a₁| = |a₂| — witnessed by World A1’s paired displacements (3 m ↔ 3 m) at a = 6 m/s²",
+                  "Solve the table-edge world two ways: World A1 (4 kg on a smooth table, 6 kg hanging) gives a = 60/10 = 6 m/s² and T = 24 N, and the tension must agree on BOTH routes — T = m₁a = 24 N from the table block and T = m₂(g − a) = 24 N from the hanging block",
+                  "Run the incline-pulley world: World A2 (2 kg on a smooth 30° incline, 1.2 kg hanging) gives a = (12 − 10)/3.2 = 0.625 m/s² and T = 11.25 N by both routes, and its boundary — hanging exactly 1.0 kg — balances the rig at a = 0 because m g sin30° = 10 N meets the 10 N weight",
+                  "Handle the three-force equilibrium craft: three CONCURRENT forces keeping a particle at rest must close head-to-tail into a triangle, and the sine rule of that triangle IS Lami’s theorem — the lamp world (W = 20√3 ≈ 34.64 N on wires at 60°/30°) reads T_left = 30 N, T_right = 10√3 ≈ 17.32 N, with every Lami quotient equal to 34.64",
+                  "Census the standard constraints honestly: strings carry uniform tension (massless string), pulleys change direction without magnitude (smooth), inclines trade a normal for motion along the plane, floors cap what they can push — and every g-quotient in this chapter runs on the teaching value g = 10 m/s² with the real 9.8 named"
+                ],
+                "prerequisites": [
+                  "pmech-the-projectile-register"
+                ],
+                "sources": [
+                  "ncert-class11-laws-of-motion",
+                  "openstax-up1-newtons-laws-applications",
+                  "jeemain-2026-laws-of-motion-unit",
+                  "mechanics-ch02-vector-spine"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 26,
+                  "list": 1,
+                  "figure": 4,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-pulleys-wedges",
+                "number": "3.2",
+                "title": "Pulleys and Wedges",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7925,
+                "readMins": 40,
+                "concepts": [
+                  "the Atwood machine and its shared acceleration",
+                  "tension verified on both routes",
+                  "movable pulleys and the doubling law",
+                  "mechanical advantage and the ideal effort",
+                  "the accelerating wedge and the held block",
+                  "pseudo-forces in the wedge frame",
+                  "the composite incline-pulley with friction"
+                ],
+                "objectives": [
+                  "Derive the Atwood pair a = (m₂ − m₁)g/(m₁ + m₂) and T = 2m₁m₂g/(m₁ + m₂) from the two free-body equations — never quoted — and run World B1 (3 kg / 5 kg) to a = 20/8 = 2.5 m/s² and T = 37.5 N with both routes agreeing",
+                  "Read a movable pulley honestly: two rope segments carry load plus pulley (World B2: 60 N + 20 N = 80 N), the ideal effort is 40 N, the rope-length law doubles the free end’s motion, and at F = 44 N the load lifts at a_load = 1 m/s² while the free end runs at 2 m/s²",
+                  "Hold a block still on an accelerating wedge: World B3 (2 kg on a smooth 30° wedge of total mass 6 kg) asks F = 60·tan30° = 20√3 ≈ 34.64 N, gives a = g·tan30° ≈ 5.7735 m/s², and balances in the block frame at m·a·cos30° = 10 N against m·g·sin30° = 10 N with N = 23.09 N",
+                  "Assemble the full ladder on the composite: World B4 (2 kg on a 30° incline with μ = 0.2, string over the top pulley to a hanging 3 kg) yields f = 3.464 N, a = 3.307 m/s² and T = 20.078 N, cross-checked on both routes",
+                  "Name every idealisation out loud — massless string, smooth pulley, frictionless wedge — and know each one’s failure mode, from massive ropes to sticky bearings to the taxed compound machine of the exercises"
+                ],
+                "prerequisites": [
+                  "pmech-constraint-relations"
+                ],
+                "sources": [
+                  "ncert-class11-laws-of-motion",
+                  "openstax-up1-newtons-laws-applications",
+                  "jeemain-2026-laws-of-motion-unit",
+                  "mechanics-ch02-vector-spine"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 33,
+                  "list": 1,
+                  "figure": 4,
+                  "table": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-friction-full-dress",
+                "number": "3.3",
+                "title": "Friction’s Full Dress",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6120,
+                "readMins": 31,
+                "concepts": [
+                  "static friction",
+                  "kinetic friction",
+                  "angle of repose",
+                  "coefficient",
+                  "minimum force",
+                  "braking distance",
+                  "impending motion"
+                ],
+                "objectives": [
+                  "State the two empirical friction laws — f_s ≤ μs·N self-adjusting below its maximum and f_k = μk·N once sliding — and name honestly that they are approximations, not fundamental laws.",
+                  "Drive World C1’s full ladder: the 8 kg block under pushes of 30 N and 45 N, the 40 N static peak, the 32 N kinetic shelf, and the 1.625 m s⁻² slide and 4 m s⁻² deceleration that follow.",
+                  "Read the two angle registers: the angle of repose tanθ = μs = 26.565° and the constant-speed slide tanθ = μk = 21.801°, with the 30° incline’s own a = 1.536 m s⁻² and f_k = 6.928 N.",
+                  "Derive the minimum-force craft: pulling at θ = arctan(μs) delivers F_min = μs·m·g/√(1+μs²) = 35.777 N for the 8 kg block, 10.6% less than the 40 N flat push.",
+                  "Close on the braking budget d = v²/(2μg): 25/50/100/200 m as μ halves down the register from 0.8 to 0.1."
+                ],
+                "prerequisites": [
+                  "pmech-pulleys-wedges"
+                ],
+                "sources": [
+                  "ncert-class11-laws-of-motion",
+                  "openstax-up1-friction",
+                  "jeemain-2026-laws-of-motion-unit",
+                  "mechanics-ch02-vector-spine"
+                ],
+                "blockCounts": {
+                  "heading": 15,
+                  "para": 39,
+                  "figure": 4,
+                  "image": 1,
+                  "table": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-banking-turning",
+                "number": "3.4",
+                "title": "Banking and Turning",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6393,
+                "readMins": 32,
+                "concepts": [
+                  "the flat turn’s friction budget",
+                  "skid speed and the √(μrg) ceiling",
+                  "the cyclist’s lean craft",
+                  "the frictionless bank and the design speed v₀",
+                  "the speed band with friction both ways",
+                  "the friction angle λ and the tan(θ±λ) identity",
+                  "the parked-car condition and the θ ≤ λ zero edge"
+                ],
+                "objectives": [
+                  "Derive and run the flat-skid register: on a flat circle only friction bends the car, N = mg and f ≤ μN cap the speed at v_skid = √(μrg) — World D2’s r = 50 m with μ = 0.6 gives √300 = 10√3 ≈ 17.32 m/s, and halving μ cuts the budget by 1/√2",
+                  "Read the cyclist’s lean as torque book-keeping: the road’s resultant (N vertical + f horizontal toward the centre) must pass through the centre of mass, giving tanθ = v²/(rg) — v = 6 m/s on r = 18 m leans 11.31°, with the friction ceiling still standing as tanθ ≤ μ",
+                  "Derive the frictionless bank from its free-body diagram — N sinθ = mv²/r, N cosθ = mg, hence v₀ = √(rg·tanθ) — and run World D1: r = 40 m banked at 45° gives v₀ = 20 m/s with N = mg/cosθ = 1.414 mg leaning under the car",
+                  "Derive the banked-with-friction band both ways — v_max² = rg(μ+tanθ)/(1−μ·tanθ) = rg·tan(θ+λ) and v_min² = rg(tanθ−μ)/(1+μ·tanθ) = rg·tan(θ−λ) with tanλ = μ — and pin World D1’s edges: tan(45°+26.565°) = 3 gives v_max = √1200 = 20√3 ≈ 34.641 m/s, tan(45°−26.565°) = 1/3 gives v_min = 20/√3 ≈ 11.547 m/s",
+                  "Apply the honesty register: friction’s direction flips at v₀, the parked-car condition tanθ ≤ μs fails on the 45°/μ = 0.5 bank (1 > 0.5 — a parked car creeps down), and θ ≤ λ is the case where the band’s floor reaches v_min = 0"
+                ],
+                "prerequisites": [
+                  "pmech-friction-full-dress"
+                ],
+                "sources": [
+                  "ncert-class11-laws-of-motion",
+                  "openstax-up1-circular-motion",
+                  "jeemain-2026-laws-of-motion-unit",
+                  "mechanics-ch02-vector-spine"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 21,
+                  "figure": 4,
+                  "image": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-two-blocks-incline",
+                "number": "3.5",
+                "title": "Two Blocks in Contact Moving on an Inclined Plane",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6044,
+                "readMins": 30,
+                "concepts": [
+                  "the contact force as the unknown worth pricing",
+                  "one free-body diagram per block, one shared acceleration",
+                  "the two-route cross-check",
+                  "the mass-fraction law N = m₂F/M",
+                  "friction’s exact cancellation from the contact",
+                  "the released pair and the zero-contact limit",
+                  "the differential that keeps or breaks contact"
+                ],
+                "objectives": [
+                  "Solve a two-block contact system by the chapter’s protocol — one free-body diagram per block, one shared acceleration, Newton’s second law on each — and run World E1: 2 kg rear block pushed by F = 60 N up a frictionless 30° incline against a 3 kg front block gives a = (60 − 25)/5 = 7 m/s² with the contact force N = 36 N confirmed by BOTH routes (front: N − 15 = 21; rear: 60 − N − 10 = 14)",
+                  "Derive the mass-fraction law N = m₂F/M from the two routes and witness its incline-independence: the flat-ground copy of World E1 accelerates differently (a = 12 m/s²) yet delivers the same N = 36 N — the contact force never knew about the incline",
+                  "Prove the law survives friction EXACTLY (World E2, μ = 0.25 on both blocks): f₁ = 4.330 N and f₂ = 6.495 N bend the acceleration to 4.835 m/s² while N holds at 36 N for the third time, because the friction terms fold into a in a way that cancels from the front block’s book",
+                  "Read the released limit honestly (World E3): with no push both blocks slide at g·sin30° = 5 m/s² and the contact force is zero — riding contact needs a push or a differential, never a free ride",
+                  "Apply the stay-together rule to the differential descent (World E4): free accelerations 4.134 against 0.670 m/s² mean the upper block catches the lower, the pair travels at 2.0555 m/s² and the contact pair carries 4.157 N both routes; reverse the coefficients and the gap opens at 3.464 m/s²"
+                ],
+                "prerequisites": [
+                  "pmech-friction-full-dress"
+                ],
+                "sources": [
+                  "ncert-class11-laws-of-motion",
+                  "openstax-up1-newtons-laws-applications",
+                  "jeemain-2026-laws-of-motion-unit",
+                  "mechanics-ch02-vector-spine"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 21,
+                  "figure": 3,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-multi-surface-friction",
+                "number": "3.6",
+                "title": "Friction Acting on Multiple Surfaces",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6031,
+                "readMins": 30,
+                "concepts": [
+                  "the interface census — name every face, name its normal",
+                  "two friction ceilings on one stack",
+                  "the together-first protocol: assume, check, split",
+                  "the slip threshold and the honest kinetic floor",
+                  "friction as a driver — the yank register",
+                  "the wall presses and the 2μF = mg doubling law"
+                ],
+                "objectives": [
+                  "Run the interface census on a two-block stack — A = 2 kg on B = 3 kg on the floor — naming each face’s own normal (N_AB = m_A·g = 20 N, never N_floor = 50 N) and each face’s own ceilings: f_AB at 8 N static / 6 N kinetic, the floor at 12.5 N static / 10 N kinetic",
+                  "Execute the together-first protocol on World F1: at F = 15 N the stack rides at a = (15 − 10)/5 = 1.0 m/s² with A’s interface asked for only 2 N of its 8 N ceiling; the slip threshold sits at F = M·g·(μs_AB + μk_floor) = 30 N where a reaches μs·g = 4 m/s²; and at F = 45 N the split gives a_A = 3 against a_B = 9.667 m/s² with 6.667 m/s² of relative slip",
+                  "Derive the honest threshold law from the split instant — the stack is already sliding on the floor, so the floor pays KINETIC friction: F_thresh = M·μs_AB·g + μk_floor·M·g — and kill the misread that adds the floor’s static ceiling while the stack moves",
+                  "Read the yank register (World F3): A = 1 kg on B = 4 kg on a frictionless floor with μ_AB = 0.4 — friction’s ceiling caps A at a = μg = 4 m/s², the together ride survives to the knife-edge F = 20 N (a = 4.0, margin zero), and a harder yank (F = 24 N) splits the pair: B runs at 5 m/s² against A’s ceiling 4 with friction the only forward force on A throughout",
+                  "Apply the doubling law (World F2): one wall holds a 2 kg block with μ = 0.5 at F = μ⁻¹mg = 40 N, two parallel walls share the bill at 2μF = mg → 20 N each — and friction at the slipping edge points UP both walls, the direction honesty that makes the hold work"
+                ],
+                "prerequisites": [
+                  "pmech-two-blocks-incline"
+                ],
+                "sources": [
+                  "ncert-class11-laws-of-motion",
+                  "openstax-up1-friction",
+                  "jeemain-2026-laws-of-motion-unit",
+                  "mechanics-ch02-vector-spine"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 19,
+                  "figure": 3,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-the-force-register",
+                "number": "3.R",
+                "title": "The Force Registers",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10839,
+                "readMins": 54,
+                "concepts": [
+                  "the register habit: every law re-derived in one line against its pinned world",
+                  "the constraint ladder: string law, route-paired tensions, Lami’s concurrent three",
+                  "the machine ladder: Atwood, movable pulley, wedge balance, the composite rig",
+                  "the friction ladder: 40-peak/32-shelf, 26.57° repose, the 1/μ braking law",
+                  "the banking ladder: v₀, the tan(θ±λ) speed band, skid, lean, the parked-car condition",
+                  "the contact ladder: N = m₂F/M, ceiling thresholds, wall doubling, the yank",
+                  "six killed misreads, each executed by a numeric witness",
+                  "the carry-forward: rotating frames in ch.4, work-energy in ch.5"
+                ],
+                "objectives": [
+                  "Re-walk the constraint ladder: the string law x + y = L forcing the |a₁| = |a₂| pair, World A1’s a = 6 m s⁻² with T = 24 N landing identically on both routes, World A2’s 0.625 m s⁻² and 11.25 N with the 1.0 kg hanging balance at m·g·sin30° = 10 N, and Lami’s lamp W = 20√3 ≈ 34.64 N whose quotient 34.64 agrees at sin120°, sin150° and sin90° alike",
+                  "Re-run the machine ladder: Atwood’s a = (m₂ − m₁)g/(m₁ + m₂) giving 2.5 m s⁻² and 37.5 N on World B1, the movable pulley’s ideal 40 N against the live 44 N with the rope law a_free = 2·a_load on World B2, the wedge balance F = 6·10·tan30° = 20√3 ≈ 34.64 N with the 10 = 10 witness on World B3, and the composite World B4 at a = 3.307 m s⁻² and T = 20.078 N",
+                  "Re-climb the friction ladder: f_s ≤ μsN and f_k = μkN through World C1’s push ladder — peak 40 N, shelf 32 N, a = 1.625 m s⁻², stop decel 4 m s⁻² — the repose angle 26.57° against the constant-speed slide 21.80°, the minimum-force register F_min = 40/√1.25 = 35.777 N at 26.57°, and the braking law d = v²/(2μg) delivering 25, 50, 100 and 200 m as μ halves",
+                  "Re-read the banking ladder: the design speed v₀ = √(rg·tanθ) = 20 m/s on World D1’s 45° bank, the band 11.547 to 34.641 m/s read off tan(θ−λ) = 1/3 and tan(θ+λ) = 3, the flat skid √300 = 10√3 ≈ 17.321 m/s, the cyclist’s lean tanθ = v²/(rg) = 0.2 giving 11.31°, and the parked-car failure tan45° = 1 > μ = 0.5",
+                  "Re-witness the contact and multi-surface ladder: the mass-fraction law N = m₂F/M = 36 N surviving friction and incline alike across three E-worlds, World E4’s differential pair at a = 2.0555 m s⁻² and N = 4.157 N, World F1’s ceilings 8 N and 12.5 N with the slip threshold F = 30 N — the honest kinetic-floor law M·g·(μs_AB + μk_floor) — and the split a_A = 3 against a_B = 9.667 m s⁻², the wall-doubling law 40 → 20 N, and the yank ceiling 4 m s⁻²",
+                  "Kill the six expensive misreads with numeric witnesses — friction opposes relative motion, N ≠ mg, tension’s uniformity is conditional, contact distributes by mass fraction, Lami needs three concurrent forces, the parked-car inequality is tanθ ≤ μs — and carry the registers forward into chapter 4’s rotating frames and chapter 5’s work-energy shortcut"
+                ],
+                "prerequisites": [
+                  "pmech-multi-surface-friction"
+                ],
+                "sources": [
+                  "ncert-class11-laws-of-motion",
+                  "openstax-up1-newtons-laws-applications",
+                  "libretexts-friction",
+                  "mechanics-ch02-vector-spine"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 23,
+                  "list": 1,
+                  "figure": 3,
+                  "table": 7,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 50503
           },
           {
             "number": 4,
@@ -97634,14 +98213,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 682,
-      "totalLines": 762440,
+      "srcFilesTracked": 683,
+      "totalLines": 764855,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 717545,
+        "src/data/library (content model + books)": 719960,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -183717,35 +184296,445 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "20aca9deb7ba3f3605630d33d823d9ad2f210da0",
+      "short": "20aca9de",
+      "date": "2026-12-15 22:45",
+      "message": "figures lane: run 44 — ans-division-with-rest-the-division-algorithm 1.4 enriched (Pass A 0/5 first pass; Pass B isometric-diorama 'Uniqueness as a yard' raster attempt-4 5/5 after 3 count-fidelity rejections — two mirror packing tables + measuring rope, no count claims; Pass C +3 code-verified solution SVGs: Q7 leftover staircase of S with the forbidden -2 witness, Q10 slot-4 sweep line with 1 real DOM catch fixed at source (340 label rode the 342 leader), Q12 relaxed-band two-panel; +2 stale ch-01 type-annotation fixes at source (marks tuple, centers number[]); quiz keys untouched, LIVE 5/5 on [0,0,2,0,1]; gates: scoped tsc 0 (ans-ch01+ans-ch02, full-repo tsc OOM-dies at 4 GB), lint 0 (96 standing), pack verify PASS 918, route 200 prod-standalone, DOM 0/8 expanded, KaTeX 0, E2E 27/0 (scripts/e2e-ans-14.sh), no overflow 390/1280, dark legible; ledgers WORKLOG + FIGURE_AUDIT_LOG + SOURCE_LOG ans14-raster + queue entry refreshed + pointer -> ans-the-algebra-of-divisibility slot 4 + WORK_INVENTORY + PROGRESS figuresRun44; CS RUN 66 remainder (figure pass on 33 SVGs + close chain) logged as the next session's duty per the 35-minute law; no token in any file",
+      "filesChanged": 13,
+      "insertions": 652,
+      "deletions": 36,
+      "files": [
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 18,
+          "del": 11
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 177,
+          "del": 12
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 20,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 183,
+          "del": 10
+        },
+        {
+          "path": "public/figures/arithmetic-and-number-systems/ans-1-4-division-packing-yard.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/arithmetic-and-number-systems/ans-1-4-division-packing-yard.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-ans-14.sh",
+          "add": 100,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-01.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-02.ts",
+          "add": 116,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.ans-ch02.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "eb92be15e83c9f50a8f460e405f00381acd72250",
+      "short": "eb92be15",
+      "date": "2026-12-15 22:47",
+      "message": "figures lane: run 44 push record — 08040d61..20aca9de synced (push rejected once on the exam-gap RUN 25 collision, integrated per protocol with keep-both ledger merges, retried clean; ls-remote == HEAD == 20aca9de; no token)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "e29585171a1db1956b1e6afe41e365df3af4afef",
+      "short": "e2958517",
+      "date": "2026-12-15 21:51",
+      "message": "dm-svg-audit: the discrete-mathematics book's first-ever RENDERED zero-overlap sweep (owner chat directive, push deferred) — 574 real findings found across 156 of 424 figures (RECT 376 / TINY 125 / T2T 53 / CLIP 20), the catastrophic classes driven to ZERO by the 5-agent fixer swarm: CLIP 20->0, T2T 53->0, RECT>=30 108->0, total 574->377 — fix-at-source in the generator functions (wrap / re-seat / viewBox extension), no number, math, wording, aria, palette or census change — remaining 377 (RECT 3-30: 253, TINY: 124) committed as the findings.json v2 debt bill for the next paid-first rider; gates: pins_dm1-10 566 GREEN, harnesses v-dm101-1001 1,200 GREEN, scoped tsc 0 (tsconfig.dm-svg-audit.json), lint 0 errors (96 standing), lib:pack v52 + lib:check PASS (918 lessons / 7,180,680 words); static gates re-verified 424/424 clean (4 false positives: graph 'source', vending 'credit', the null-graph term); no-watermark gate held (0 rasters / 0 image embeds / 0 external refs bookwide); fchem-ch04-wip worktree deletions (one agent's over-scope) restored from origin; the divergent chemistry WIP quarantine noted for the chemistry lane",
+      "filesChanged": 23,
+      "insertions": 7205,
+      "deletions": 160,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-svg-audit/brief-ch-01.json",
+          "add": 439,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-svg-audit/brief-ch-02.json",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-svg-audit/brief-ch-03.json",
+          "add": 192,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-svg-audit/brief-ch-04.json",
+          "add": 235,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-svg-audit/brief-ch-05.json",
+          "add": 309,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-svg-audit/brief-ch-06.json",
+          "add": 763,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-svg-audit/brief-ch-07.json",
+          "add": 365,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-svg-audit/brief-ch-08.json",
+          "add": 794,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-svg-audit/brief-ch-09.json",
+          "add": 444,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-svg-audit/brief-ch-10.json",
+          "add": 586,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-svg-audit/findings.json",
+          "add": 2764,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-01.ts",
+          "add": 38,
+          "del": 27
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-02.ts",
+          "add": 16,
+          "del": 16
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-03.ts",
+          "add": 9,
+          "del": 9
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-04.ts",
+          "add": 18,
+          "del": 14
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-05.ts",
+          "add": 15,
+          "del": 9
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-06.ts",
+          "add": 29,
+          "del": 25
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-07.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-08.ts",
+          "add": 18,
+          "del": 16
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-09.ts",
+          "add": 24,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-10.ts",
+          "add": 24,
+          "del": 22
+        },
+        {
+          "path": "tsconfig.dm-svg-audit.json",
+          "add": 10,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "b3c0e10a5594c5c730d65fa83255216e09c4301c",
+      "short": "b3c0e10a",
+      "date": "2026-12-15 22:51",
+      "message": "physics: MECHANICS ch.3 'Newton's Laws in Full' CLOSED COMPLETE 7 of 7 (RUN 19 close chain) — ch-03.ts assembled from the seven banked parts (438,619 chars, byte-pass-through, zero duplicate consts across mech3A/B/C/D/E/F/R) + book.ts swapped (pool retired, STATUS -> RUN 19) + verify-mech-ch03.ts 113/113 ALL GREEN (the honest kinetic-floor model re-derived from the coefficients M1-M16: breakaway 12.5 / toll 10 / threshold 30 N both routes / a(15)=1.0 / F=45 split 3 vs 9.667 / yank 20->24) — TWO banked-defect classes caught and fixed at source: (1) six mech3CSvg calls shipped without their aria-label argument (body rendered 'undefined'; honest labels inserted + the mech306 y-map re-typed) — the seat harnesses' aria-presence census forgave what tsc arity caught; (2) the amendment-16 live audit's 59 raw findings driven to ZERO by the 7-fixer swarm (S301 orchestrator-completed after two empty deaths) — wrap/re-seat/floor-bumps only, no number, math, wording, aria, palette or census change — LIVE audit 0 raw on all 7 lessons after the repack-first-restart-the-server lesson; two z-ai rasters gated twice (corner-zoom composites + vision strict sweep, both PASS) spliced at the photograph anchors; gates: 7 harnesses ALL GREEN (10 ENGINE + 28 PINS each), scoped tsc 0, lint 0 (96 standing), lib:pack v53 + lib:check PASS (925 written, +7 exactly), routes 200 x11, e2e-mech3.sh 357/357 (3 modes x 7 lessons, quiz 5/5 on the pinned keys, rasters loaded, KaTeX 0, console 0); pointer -> RUN 20 ch.4 'Circular Motion and Non-Inertial Frames'; the DM-svg-audit debt (377) + the mech1 VLM rider recorded as paid-first riders",
+      "filesChanged": 33,
+      "insertions": 3977,
+      "deletions": 97,
+      "files": [
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/audit-raw/raw-301.txt",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/audit-raw/raw-302.txt",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/audit-raw/raw-303.txt",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/audit-raw/raw-304.txt",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/audit-raw/raw-305.txt",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/audit-raw/raw-306.txt",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/audit-raw/raw-30R.txt",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/part-mech301.ts",
+          "add": 9,
+          "del": 8
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/part-mech302.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/part-mech303.ts",
+          "add": 12,
+          "del": 10
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/part-mech304.ts",
+          "add": 10,
+          "del": 7
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/part-mech305.ts",
+          "add": 19,
+          "del": 15
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/part-mech306.ts",
+          "add": 11,
+          "del": 9
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/part-mech30R.ts",
+          "add": 6,
+          "del": 5
+        },
+        {
+          "path": "public/figures/mechanics/mech3-3-friction.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/mechanics/mech3-4-banked.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_mech3.py",
+          "add": 511,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-mech3-svg.sh",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech3-31.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech3-32.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech3-33.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech3-34.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech3-35.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech3-36.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech3-3R.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech3.sh",
+          "add": 84,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_mech3_rasters.py",
+          "add": 58,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-mech-ch03.ts",
+          "add": 295,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/mechanics/book.ts",
+          "add": 13,
+          "del": 31
+        },
+        {
+          "path": "src/data/library/books/physics/mechanics/ch-03.ts",
+          "add": 2412,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.mech-ch03.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c545af3c14c10ac020a4370abe254c6a0ab1b99d",
+      "short": "c545af3c",
+      "date": "2026-12-15 22:53",
+      "message": "physics: RUN 19 push record — eb92be15..b3c0e10a synced after the clean rebase over the three sibling mid-fire runs (ENG 17 close / exam-gap 25 thermo ch.4 / figures 44); ls-remote == HEAD == b3c0e10a; no token anywhere",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 203,
+    "chaptersWritten": 205,
     "chaptersInProgress": 0,
-    "lessonsWritten": 922,
-    "wordsAuthored": 7206758,
-    "termsDefined": 8793,
-    "quizItems": 4610,
-    "exerciseQuestions": 10334,
+    "lessonsWritten": 932,
+    "wordsAuthored": 7276330,
+    "termsDefined": 8811,
+    "quizItems": 4660,
+    "exerciseQuestions": 10463,
     "blockTotals": {
-      "para": 21758,
-      "callout": 6147,
-      "heading": 6095,
-      "list": 879,
-      "terms": 1269,
-      "image": 105,
-      "equation": 1116,
-      "figure": 3237,
-      "derivation": 1502,
-      "table": 2040,
-      "example": 3436,
-      "quiz": 922,
-      "exercises": 926,
-      "formula": 2824,
-      "algorithm": 571,
+      "para": 22000,
+      "callout": 6161,
+      "heading": 6175,
+      "list": 885,
+      "terms": 1272,
+      "image": 107,
+      "equation": 1117,
+      "figure": 3279,
+      "derivation": 1505,
+      "table": 2061,
+      "example": 3442,
+      "quiz": 932,
+      "exercises": 936,
+      "formula": 2835,
+      "algorithm": 573,
       "glossary": 2,
       "definition": 2
     }

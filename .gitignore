@@ -2089,3 +2089,12 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-therm-42.page.js
 !/scripts/e2e-therm-43.page.js
 !/scripts/e2e-therm-44.page.js
+
+# exception: the exam-gap lane RUN 26 dbms-ch04 harnesses (the per-run pattern)
+!/docs/research/dbms-ch04-wip/
+!/scripts/assemble_db4.py
+!/scripts/verify-dbms-ch04.ts
+!/scripts/e2e-dbms4.sh
+!/scripts/e2e-db-41.page.js
+!/scripts/e2e-db-42.page.js
+!/scripts/e2e-db-43.page.js
