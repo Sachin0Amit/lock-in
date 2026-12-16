@@ -971,6 +971,17 @@ export const chapter02: Chapter = {
         },
         {
           kind: 'para',
+          text: 'The paper-cut picture below restages Euclid\u2019s own metaphor. The rod is the divisor, the wall is the dividend, and the craftsman\u2019s work is the certificate: lay the rod along the wall, again and again, and if the wall is spanned with nothing left over, the rod *measures* the wall — $a \\mid b$, with $k$ the count of fittings. When a stub of wall remains that no whole fitting can cover, the rod does not measure it — $a \\nmid b$, and that stubborn stub is Lesson 2.1\u2019s remainder. Every verdict this lesson certifies is, at bottom, this one laying action.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/arithmetic-and-number-systems/ans-2-2-measuring-rod.webp',
+          alt: 'A paper-cut layered collage in warm amber and teal: a small paper-cut craftsman laying one long notched teal measuring rod along the base of a long layered paper brick wall that continues beyond both edges, paper clouds and an amber sun in the cream sky.',
+          caption:
+            'Measuring as Euclid saw it. The rod (the divisor $a$) laid along the wall (the dividend $b$): each fitting is one copy of $a$, and a wall spanned with no stub left over is the statement $b = ak$ — divides, with the count of fittings as the certificate $k$. A leftover stub the rod cannot cover is the remainder, and its presence is the verdict $a \\nmid b$.',
+        },
+        {
+          kind: 'para',
           text: 'One convention, flagged honestly: the multiplier $k$ is allowed to be $0$ (a whole number, though $0$ is not a natural in this book — Chapter 6 builds it). That single concession makes $a \\mid 0$ true for every $a$ — zero is $a$ times nothing — and it is the standard convention, adopted because it makes the laws below come out clean. Note also what the definition does *not* say: nothing about $b$ being bigger. Indeed $b = ak$ with $k = 0$ gives $b = 0$, and with $k = 1$ gives $b = a$ — a number divides itself, and every number is measured by $1$. The small cases are part of the relation, not exceptions to it. For example:',
         },
         {
@@ -1485,6 +1496,49 @@ export const chapter02: Chapter = {
                     'Hence both certify — no new division was run; the law manufactured the facts.',
                   ],
                   answer: '14 | 140 (k = 10); 14 | 56 (k = 4)',
+                  figures: [
+                    {
+                      caption:
+                        'The combination law of L2-Q2 drawn in blocks, one block = one group of 14. Sum: the 7-block bar (98) and the 3-block bar (42) concatenate into a 10-block bar — 140 = 14 · 10, certificate 10. Difference: removing the 3-block bar from the 7-block bar leaves 4 blocks — 56 = 14 · 4, certificate 4. Both certificates came from 7 + 3 and 7 − 3 alone; no new division was run.',
+                      svg: `<svg viewBox="0 0 780 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels of blocks, one block one group of 14: left panel the sum, a 7-block bar labelled 98 equals 14 times 7 above a 3-block bar labelled 42 equals 14 times 3, concatenating into a 10-block bar labelled 140 equals 14 times 10 certificate 10; right panel the difference, the 7-block bar with its last 3 blocks dashed out as the removed 42, leaving a 4-block bar labelled 56 equals 14 times 4 certificate 4">
+  <defs>
+    <marker id="cb-arrow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/></marker>
+  </defs>
+  ${(() => {
+    const B = 24, H = 26;
+    const bar = (x: number, y: number, n: number, fill: string, stroke: string, dash = '') =>
+      Array.from({ length: n }, (_, i) =>
+        `<rect x="${x + i * (B + 1)}" y="${y}" width="${B}" height="${H}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="1.3"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
+      ).join('');
+    let out = '';
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="26" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">the combination law at 14: certificates 7 + 3 and 7 − 3 — one block is one group of 14</text>`;
+    // LEFT panel — the sum
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="56" font-size="12.5" font-weight="700" fill="#166534" text-anchor="middle">the sum: 98 + 42</text>`;
+    out += bar(46, 70, 7, '#fef3c7', '#f59e0b');
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="222" y="88" font-size="11.5" fill="currentColor" text-anchor="start">98 = 14 · 7</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="36" y="118" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">+</text>`;
+    out += bar(46, 104, 3, '#fef3c7', '#f59e0b');
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="126" y="122" font-size="11.5" fill="currentColor" text-anchor="start">42 = 14 · 3</text>`;
+    out += bar(46, 150, 10, '#dcfce7', '#16a34a');
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="305" y="168" font-size="11.5" font-weight="700" fill="#166534" text-anchor="start">140 = 14 · (7 + 3) = 14 · 10</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="200" font-size="12" fill="currentColor" text-anchor="middle">certificate 7 + 3 = 10 — so 14 | 140</text>`;
+    // RIGHT panel — the difference
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="56" font-size="12.5" font-weight="700" fill="currentColor" text-anchor="middle">the difference: 98 − 42</text>`;
+    out += bar(436, 70, 7, '#fef3c7', '#f59e0b');
+    out += `<line x1="${436 + 4 * (B + 1) - 2}" y1="70" x2="${436 + 7 * (B + 1) - 3}" y2="${70 + H}" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>`;
+    out += bar(436 + 4 * (B + 1), 70, 3, '#ffedd5', '#f59e0b', '3 2');
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="612" y="88" font-size="11.5" fill="currentColor" text-anchor="start">98 = 14 · 7</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="436" y="122" font-size="11" fill="currentColor" opacity="0.9" text-anchor="start" transform="translate(0,6)">the dashed 3 blocks are 42 = 14 · 3, taken away</text>`;
+    out += bar(436, 150, 4, '#dcfce7', '#16a34a');
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="542" y="168" font-size="11.5" font-weight="700" fill="#166534" text-anchor="start">56 = 14 · (7 − 3) = 14 · 4</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="200" font-size="12" fill="currentColor" text-anchor="middle">certificate 7 − 3 = 4 (98 ≥ 42, legal) — so 14 | 56</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="248" font-size="12.5" fill="currentColor" opacity="0.85" text-anchor="middle">no new division was run — the combination law manufactured both certificates from 7 + 3 and 7 − 3</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="278" font-size="12.5" fill="currentColor" opacity="0.85" text-anchor="middle">and the law does not run backwards: 14 | 140 says nothing about the summands 98 and 42 taken alone</text>`;
+    return out;
+  })()}
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Show that $2 \\mid 6$ and $6 \\mid 120$, then conclude $2 \\mid 120$ two ways — by transitivity, and by the certificate product.',
@@ -1520,6 +1574,37 @@ export const chapter02: Chapter = {
                     'Hence $7 \\nmid 3{,}431$ — one division, one glance at the band, verdict settled.',
                   ],
                   answer: '7 ∤ 3,431 (remainder 1 ≠ 0)',
+                  figures: [
+                    {
+                      caption:
+                        'The bridge of L3-Q2 drawn as the remainder band. The division ran once — 3,431 = 7 · 490 + 1, band-checked 0 ≤ 1 < 7 — and uniqueness certifies the remainder is the only one 3,431 can have. The band holds the seven legal values r = 0 … 6; only slot r = 0 is the divides door, and this division landed the token on slot r = 1, one door away from it. The door stays shut: 7 ∤ 3,431.',
+                      svg: `<svg viewBox="0 0 780 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The remainder band for 3,431 divided by 7: seven slots labelled r equals 0 through r equals 6, the slot r equals 0 outlined green as the divides door, a token resting in slot r equals 1, an arrow from the equation 3,431 equals 7 times 490 plus 1 down to the token, and the verdict 7 does not divide 3,431">
+  <defs>
+    <marker id="rb-arrow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/></marker>
+  </defs>
+  ${(() => {
+    const SW = 96, SH = 54, X0 = 42, Y = 108;
+    let out = '';
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="30" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">the bridge at work: 3,431 = 7 · 490 + 1 — band-checked, 0 ≤ 1 &lt; 7</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="56" font-size="12" fill="currentColor" opacity="0.85" text-anchor="middle">by uniqueness (Lesson 2.1) that remainder is the only one 3,431 can have on division by 7</text>`;
+    for (let r = 0; r <= 6; r++) {
+      const x = X0 + r * (SW + 4);
+      const door = r === 0;
+      const here = r === 1;
+      out += `<rect x="${x}" y="${Y}" width="${SW}" height="${SH}" rx="6" fill="${door ? '#dcfce7' : here ? '#fef3c7' : 'none'}" stroke="${door ? '#16a34a' : here ? '#f59e0b' : 'currentColor'}" stroke-width="${door || here ? 2 : 1.3}"/>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + SW / 2}" y="${Y + 22}" font-size="12.5" font-weight="700" fill="${door ? '#166534' : 'currentColor'}" text-anchor="middle">r = ${r}</text>`;
+      if (door) out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + SW / 2}" y="${Y + 42}" font-size="10.5" fill="#166534" text-anchor="middle">the divides door</text>`;
+      if (here) out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + SW / 2}" y="${Y + 42}" font-size="10.5" fill="#92400e" text-anchor="middle">this division</text>`;
+    }
+    out += `<line x1="${X0 + (SW + 4) + SW / 2}" y1="88" x2="${X0 + (SW + 4) + SW / 2}" y2="${Y - 4}" stroke="currentColor" stroke-width="1.6" marker-end="url(#rb-arrow)"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X0 + (SW + 4) + SW / 2}" y="82" font-size="11" fill="currentColor" text-anchor="middle">the token lands</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="192" font-size="12.5" font-weight="700" fill="currentColor" text-anchor="middle">only r = 0 certifies 7 | 3,431 — the token sits one door away, and no second division can move it</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="216" font-size="12.5" font-weight="700" fill="#166534" text-anchor="middle">the door stays shut: 7 ∤ 3,431</text>`;
+    return out;
+  })()}
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'A number\u2019s divisors never exceed it (the order link). Prove it, and exhibit where the proof uses $b \\ge 1$.',
@@ -1668,6 +1753,51 @@ export const chapter02: Chapter = {
                     'Hence $6 \\mid 420$ holds with certificate 70; the reverse needs the common-factor dress, not the product dress.',
                   ],
                   answer: '6 | 420 (k = 70); the reverse is licensed only as ac | bc ⟺ a | b',
+                  figures: [
+                    {
+                      caption:
+                        'The two directions of L5-Q2 drawn side by side. Left — the legal climb: 42 = 6 · 7 scales by 10 to 420 = 6 · 70; the certificate climbs with it, 7 × 10 = 70. Right — the failed climb-down: 12 divides the product 3 · 4 (the product is 12 = 12 · 1), yet it divides neither factor — remainders 3 and 4 witness the failure. The only licensed descent is cancelling a common factor: ac | bc ⟺ a | b.',
+                      svg: `<svg viewBox="0 0 780 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels: left, the legal climb from box 42 with certificate 7 up by times 10 to box 420 with certificate 70; right, the failed climb-down, box 3 times 4 with badge 12 divides the product, two arrows down to boxes 3 and 4 each crossed out with remainders 3 and 4; bottom note that only cancelling a common factor ac divides bc equivalent a divides b descends legally">
+  <defs>
+    <marker id="pc-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="currentColor"/></marker>
+  </defs>
+  ${(() => {
+    let out = '';
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="24" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">products climb — and the climb-down is licensed only for common factors</text>`;
+    // LEFT — the legal climb
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="52" font-size="12.5" font-weight="700" fill="#166534" text-anchor="middle">the legal climb: product compatibility</text>`;
+    out += `<rect x="60" y="70" width="110" height="52" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="115" y="92" font-size="14.5" font-weight="700" fill="currentColor" text-anchor="middle">42</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="115" y="112" font-size="11" fill="currentColor" opacity="0.85" text-anchor="middle">certificate 7</text>`;
+    out += `<line x1="174" y1="96" x2="240" y2="96" stroke="currentColor" stroke-width="1.6" marker-end="url(#pc-arrow)"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="207" y="86" font-size="12" fill="currentColor" text-anchor="middle">×10</text>`;
+    out += `<rect x="246" y="70" width="120" height="52" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="306" y="92" font-size="14.5" font-weight="700" fill="#166534" text-anchor="middle">420</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="306" y="112" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">certificate 70</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="152" font-size="11.5" fill="currentColor" text-anchor="middle">42 = 6 · 7 ⟶ 420 = 6 · 70 — certificate 7 × 10 = 70</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="174" font-size="11.5" fill="currentColor" text-anchor="middle">so 6 | 420 ✓ — the climb costs one multiplication</text>`;
+    // RIGHT — the failed climb-down
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="52" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="middle">the failed climb-down: the caution</text>`;
+    out += `<rect x="500" y="66" width="180" height="46" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="86" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">3 · 4 = 12</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="104" font-size="11" fill="currentColor" opacity="0.85" text-anchor="middle">12 | (3 · 4) ✓ — certificate 1</text>`;
+    out += `<line x1="545" y1="116" x2="472" y2="158" stroke="currentColor" stroke-width="1.4" marker-end="url(#pc-arrow)"/>`;
+    out += `<line x1="635" y1="116" x2="707" y2="158" stroke="currentColor" stroke-width="1.4" marker-end="url(#pc-arrow)"/>`;
+    out += `<rect x="415" y="162" width="115" height="46" rx="7" fill="none" stroke="#dc2626" stroke-width="1.6"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="472" y="181" font-size="13.5" font-weight="700" fill="#dc2626" text-anchor="middle">3 ✗</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="472" y="199" font-size="10" fill="currentColor" text-anchor="middle">3 = 12 · 0 + 3</text>`;
+    out += `<rect x="650" y="162" width="115" height="46" rx="7" fill="none" stroke="#dc2626" stroke-width="1.6"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="707" y="181" font-size="13.5" font-weight="700" fill="#dc2626" text-anchor="middle">4 ✗</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="707" y="199" font-size="10" fill="currentColor" text-anchor="middle">4 = 12 · 0 + 4</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="228" font-size="11.5" fill="currentColor" text-anchor="middle">12 ∤ 3 and 12 ∤ 4 — on division by 12 the factors leave remainders 3 and 4, never 0</text>`;
+    // shared bottom
+    out += `<line x1="390" y1="40" x2="390" y2="232" stroke="currentColor" stroke-width="1" stroke-dasharray="4 5" opacity="0.35"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="246" font-size="12" font-weight="700" fill="currentColor" text-anchor="middle">the licensed descent: cancel a common factor — ac | bc ⟺ a | b</text>`;
+    return out;
+  })()}
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Prove: if $3 \\mid a$ and $3 \\mid b$, then $3 \\mid (a + b)$ — then use it twice, with transitivity, to certify $3 \\mid 999$ from $3 \\mid 111$ and $3 \\mid 222$.',

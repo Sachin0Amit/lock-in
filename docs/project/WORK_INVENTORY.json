@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-16 07:29:11 (Asia/Kolkata)",
+  "generated": "2026-12-16 10:22:10 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -3710,8 +3710,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5964,
-                "readMins": 30,
+                "words": 6379,
+                "readMins": 32,
                 "concepts": [
                   "Divides: a | b",
                   "The multiplier certificate k",
@@ -3739,8 +3739,9 @@
                   "khattar-qa-4e"
                 ],
                 "blockCounts": {
-                  "para": 12,
+                  "para": 13,
                   "callout": 4,
+                  "image": 1,
                   "list": 2,
                   "derivation": 4,
                   "example": 5,
@@ -3911,7 +3912,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 24048
+            "words": 24463
           },
           {
             "number": 3,
@@ -98214,13 +98215,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 684,
-      "totalLines": 767441,
+      "totalLines": 767571,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 722546,
+        "src/data/library (content model + books)": 722676,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -184888,6 +184889,282 @@
           "del": 1
         }
       ]
+    },
+    {
+      "sha": "2f8de655469e46deaf0b9458cf8b78ab1fc50823",
+      "short": "2f8de655",
+      "date": "2026-12-16 01:59",
+      "message": "chemistry: RUN 18 open bank — physical-chemistry ch.5 'Electrochemistry (the fold)' ground + 3 of 5 seats swarm-green (5.3 Nernst 6,439w 50/50 / 5.4 Kohlrausch-Faraday 6,729w 83/83 / 5.5 Batteries-Fuel-Corrosion 7,090w 51/51) — the mid-run sandbox recycle ridden (recovery drill: reset to 9306e397, lech102 byte-identical re-download, pins re-banked 87/87, keys re-probed free vs the 932 bank); SOURCE_LOG fphys-ch05-ground (lech102 + OpenStax 17.3/17.4 live); 5.1/5.2 defer to RUN 19 orchestrator-writes after 11 empty agent deaths (the 35-minute law); the z-ai raster pipeline 401-walled — the five slots ride RUN 19 through the double no-watermark gate; tools banked (gen_fphys5_harnesses/gen_fphys5_rasters/fix_fphys5_tex/fphys5_key_census); pointer -> RUN 19; ledgers + PROGRESS chemistryRun18 + WORK_INVENTORY regenerated; no token in any file",
+      "filesChanged": 22,
+      "insertions": 11124,
+      "deletions": 5749,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5782,
+          "del": 5742
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 186,
+          "del": 4
+        },
+        {
+          "path": "docs/research/fphys-ch05-wip/SPEC_CORE.md",
+          "add": 109,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch05-wip/lech102.pdf",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch05-wip/lech102.txt",
+          "add": 2703,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch05-wip/part-fphys503.ts",
+          "add": 306,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch05-wip/part-fphys504.ts",
+          "add": 429,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch05-wip/part-fphys505.ts",
+          "add": 317,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch05-wip/pin_check_fphys5.py",
+          "add": 157,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch05-wip/v-fphys501.ts",
+          "add": 135,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch05-wip/v-fphys502.ts",
+          "add": 140,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch05-wip/v-fphys503.ts",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch05-wip/v-fphys504.ts",
+          "add": 172,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch05-wip/v-fphys505.ts",
+          "add": 139,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_fphys5_tex.py",
+          "add": 33,
+          "del": 0
+        },
+        {
+          "path": "scripts/fphys5_key_census.ts",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys5_harnesses.py",
+          "add": 277,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys5_rasters.py",
+          "add": 57,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "37a7cb87ff8853f8ab93356b2fffcac45df09c01",
+      "short": "37a7cb87",
+      "date": "2026-12-16 01:59",
+      "message": "chemistry: RUN 18 push record — 9306e397..2f8de655 synced first-try; ls-remote == HEAD == 2f8de655; no token anywhere",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "e671d4373bc5f141f2dba9dcc04d269e60e7e9b2",
+      "short": "e671d437",
+      "date": "2026-12-16 02:42",
+      "message": "eng RUN 18: seat 10.2 banked (mech1002, orchestrator-writes after the 16th+17th consecutive empty swarm deaths) — Lagrange's Equations Derived and Worked: 11 section consts, 6 body figures + 2 solution figures on the mech10B family / c10B slate, quiz key [0,1,4,0,1] seated, 13 exercises L1 3/L2 3/L3 2/L4 2/L5 2/L6 1, every number on the 78 GREEN pins (T2 = 28.1380 / T1 = 20.4814 the engine's true roundings); bun syntax gate + strict tsc clean + audit_part_mech10 green; staged s1-s4 files per the staged-seats law; no token in any file",
+      "filesChanged": 6,
+      "insertions": 1177,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/mech-ch10-wip/part-mech1002-s1.ts",
+          "add": 309,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch10-wip/part-mech1002-s2.ts",
+          "add": 44,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch10-wip/part-mech1002-s3.ts",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch10-wip/part-mech1002-s4.ts",
+          "add": 144,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch10-wip/part-mech1002.ts",
+          "add": 558,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit_part_mech10.py",
+          "add": 61,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "067ce27d33588900ccff7e1d6c316845279ba9bd",
+      "short": "067ce27d",
+      "date": "2026-12-16 02:57",
+      "message": "eng RUN 18: seat 10.3 banked (mech1003, orchestrator-writes) — The Synthesis: Four Formulations One Mechanics 6,008 counted words, 6 body figures + 2 solution figures (mech10C family / c10C slate), quiz key [0,2,2,0,4] seated, 13 exercises, census + kept promises + doorstep priced on the pins; seat 10.2 extended to 6,003 counted words over the floor; both parts bun-syntax + strict tsc clean, staged s1-s4 per the staged-seats law; no token in any file",
+      "filesChanged": 9,
+      "insertions": 1122,
+      "deletions": 10,
+      "files": [
+        {
+          "path": "docs/research/mech-ch10-wip/part-mech1002-s2.ts",
+          "add": 3,
+          "del": 1
+        },
+        {
+          "path": "docs/research/mech-ch10-wip/part-mech1002-s3.ts",
+          "add": 10,
+          "del": 1
+        },
+        {
+          "path": "docs/research/mech-ch10-wip/part-mech1002-s4.ts",
+          "add": 5,
+          "del": 3
+        },
+        {
+          "path": "docs/research/mech-ch10-wip/part-mech1002.ts",
+          "add": 18,
+          "del": 5
+        },
+        {
+          "path": "docs/research/mech-ch10-wip/part-mech1003-s1.ts",
+          "add": 282,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch10-wip/part-mech1003-s2.ts",
+          "add": 45,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch10-wip/part-mech1003-s3.ts",
+          "add": 72,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch10-wip/part-mech1003-s4.ts",
+          "add": 144,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch10-wip/part-mech1003.ts",
+          "add": 543,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c18f5b28de96ac4265d3b7032208485edff58f16",
+      "short": "c18f5b28",
+      "date": "2026-12-16 02:58",
+      "message": "eng RUN 18: ledger close — PROGRESS engRun18 + DETAILED_LOG run-18 block appended to the WORKLOG/pointer close (both seats banked; assembly deferred to RUN 19; no token in any file)",
+      "filesChanged": 2,
+      "insertions": 10,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "fa69d0e786f40959277a25493ae7767781a8c18f",
+      "short": "fa69d0e7",
+      "date": "2026-12-16 02:58",
+      "message": "eng RUN 18: pointer -> RUN 19 (the ch.10 close-chain recipe banked) + WORKLOG run-18 block — carried from the ledger close (the PROGRESS path error had split the commit)",
+      "filesChanged": 2,
+      "insertions": 13,
+      "deletions": 3,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        }
+      ]
     }
   ],
   "totals": {
@@ -184897,17 +185174,17 @@
     "chaptersWritten": 205,
     "chaptersInProgress": 0,
     "lessonsWritten": 932,
-    "wordsAuthored": 7276330,
+    "wordsAuthored": 7276745,
     "termsDefined": 8811,
     "quizItems": 4660,
     "exerciseQuestions": 10463,
     "blockTotals": {
-      "para": 22000,
+      "para": 22001,
       "callout": 6161,
       "heading": 6175,
       "list": 885,
       "terms": 1272,
-      "image": 107,
+      "image": 108,
       "equation": 1117,
       "figure": 3279,
       "derivation": 1505,
