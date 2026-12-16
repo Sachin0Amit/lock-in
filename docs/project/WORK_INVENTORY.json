@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-17 00:09:13 (Asia/Kolkata)",
+  "generated": "2026-12-17 00:16:50 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -84637,7 +84637,7 @@
         "description": "The branch’s full register: chemical thermodynamics with the laws’ chemistry dress, chemical and ionic equilibrium with the pH machinery, the folded electrochemistry and chemical-kinetics arcs at full depth, the solid state and solutions registers, gaseous and surface chemistry, and the spectroscopy-and-advanced-thermodynamics doorway to the research register.",
         "status": "in-progress",
         "chaptersPlanned": 12,
-        "chaptersWritten": 4,
+        "chaptersWritten": 5,
         "chapters": [
           {
             "number": 1,
@@ -85957,18 +85957,318 @@
             "number": 5,
             "slug": "electrochemistry",
             "title": "Electrochemistry (the fold)",
-            "summary": "The folded line in full: the galvanic cell’s architecture with the electrode registers; the standard-potential ledger and the EMF arithmetic; the Nernst equation applied across the registers; conductance — Kohlrausch’s law with molar conductivity; electrolysis with Faraday’s laws; and the corrosion register priced.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Cell Architecture",
-              "The EMF Ledger",
-              "Nernst Applied",
-              "Kohlrausch and Faraday",
-              "Batteries, Fuel Cells and Corrosion"
+            "summary": "Electrochemistry in full — the galvanic cell’s architecture with the SHE ladder; the EMF ledger priced three ways (volts, Gibbs energy, equilibrium decades); the Nernst equation applied across the registers; conductance with Kohlrausch’s law and Faraday’s electrolysis ledgers; and the batteries, fuel cells and corrosion that close the fold.",
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pchem-cell-architecture",
+                "number": "5.1",
+                "title": "The Cell Architecture",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6212,
+                "readMins": 31,
+                "concepts": [
+                  "galvanic cell anatomy",
+                  "the anode-cathode contract",
+                  "the salt bridge and neutrality",
+                  "the SHE zero and the potential ladder",
+                  "E°cell = cathode − anode",
+                  "cell notation left to right",
+                  "the oxidant-reductant strength ladder",
+                  "standard conditions (1 M, 1 bar, 298 K)"
+                ],
+                "objectives": [
+                  "Assemble a working galvanic cell from its parts — two half-cells, the anode where oxidation lives, the cathode where reduction lives, the salt bridge that keeps both stocks neutral — and trace the electrons and the counter-ions around the full circuit.",
+                  "Zero the potential scale on the standard hydrogen electrode and read the table of standard reduction potentials as a strength ladder: positive rows accept electrons eagerly, negative rows surrender them eagerly.",
+                  "Price any cell from the table with one subtraction — E°cell = E°cathode − E°anode, both reduction potentials — and land the Daniell register 0.34 − (−0.76) = 1.10 V without a sign slip.",
+                  "Write and read cell notation left to right (Zn(s)|Zn²⁺(1 M)||Cu²⁺(1 M)|Cu(s)), name every bar and boundary, and carry inert platinum riders for gas-and-ion couples such as Pt(s)|H₂(g)|H⁺(aq).",
+                  "Use the ladder as a verdict engine: predict which couple oxidizes which, explain the zinc-pot register (a zinc vessel holding copper sulfate corrodes because E° = 1.10 V > 0), and state the standard conditions every table row assumes — 1 M, 1 bar, 298 K."
+                ],
+                "prerequisites": [
+                  "pchem-the-gibbs-engine",
+                  "pchem-constant-arithmetic"
+                ],
+                "sources": [
+                  "ncert-class12-chem-electrochemistry",
+                  "openstax-chemistry-2e"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "image": 1,
+                  "figure": 4,
+                  "callout": 4,
+                  "derivation": 1,
+                  "example": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "exam": 1,
+                  "historical": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-emf-ledger",
+                "number": "5.2",
+                "title": "The EMF Ledger",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6011,
+                "readMins": 30,
+                "concepts": [
+                  "ΔrG° = −nFE°cell",
+                  "the Faraday as an exchange rate",
+                  "the spontaneity teller in three lenses",
+                  "log Kc = nE°cell/0.059 at 298 K",
+                  "the same-n law",
+                  "the twin constants 96487/0.059 and 96485/0.0592",
+                  "the ledger run three ways"
+                ],
+                "objectives": [
+                  "Convert a standard potential into a Gibbs energy with ΔrG° = −nFE°cell — the Daniell register −2 × 96487 × 1.10 = −212.27 kJ mol⁻¹ — and explain every factor: the electron count, the Faraday constant, the sign that spontaneity stamps.",
+                  "Read spontaneity through three interchangeable lenses — E°cell > 0, ΔG° < 0, K > 1 — and convert between any two of them without hesitation.",
+                  "Derive and use the equilibrium converter log Kc = nE°cell/0.059 at 298 K: the Daniell cell lands at log Kc = 37.288 (Kc = 2 × 10³⁷) and the copper-silver cell at log Kc = 15.6 (Kc = 3.92 × 10¹⁵).",
+                  "Enforce the same-n law — both half-reactions scaled to one shared electron count before any subtraction or conversion — and carry the twin constants honestly (NCERT’s F = 96487 C mol⁻¹ with 0.059; OpenStax’s F = 96485 C mol⁻¹ with 0.0592).",
+                  "Run one cell through the whole ledger three ways — the Zn + 2Ag⁺ register at 1.56 V, −301.04 kJ mol⁻¹ and log K = 52.88 — and price the OpenStax registers (Fe + 2Ag⁺: −240.6 kJ mol⁻¹, K = 1.3 × 10⁴²; Sn + 2Cu²⁺: −56.2 kJ mol⁻¹, K = 6.8 × 10⁹) with the same three moves."
+                ],
+                "prerequisites": [
+                  "pchem-cell-architecture",
+                  "pchem-the-gibbs-engine"
+                ],
+                "sources": [
+                  "ncert-class12-chem-electrochemistry",
+                  "openstax-chemistry-2e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 17,
+                  "image": 1,
+                  "derivation": 2,
+                  "figure": 4,
+                  "callout": 3,
+                  "example": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "exam": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-nernst-applied",
+                "number": "5.3",
+                "title": "Nernst Applied",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6439,
+                "readMins": 32,
+                "concepts": [
+                  "the Nernst equation at 298 K",
+                  "E° as the Q = 1 moment",
+                  "the quotient census under load",
+                  "the decay to E = 0 at Q = Kc",
+                  "concentration cells",
+                  "the electrode Nernst and the pH register",
+                  "the two-constants honesty (0.059 and 0.0592)"
+                ],
+                "objectives": [
+                  "Write the Nernst equation at 298 K in both cell and electrode forms, name every piece (E°, n, the 0.059 V slope, log Q), and explain why the standard state is exactly the Q = 1 case of the same equation.",
+                  "Run the Example 2.1 walk end-to-end — Mg|Ag⁺ with E°cell 3.17 V, log Q = 7.1139, the 0.21 V correction, E = 2.96 V — and carry the 0.059 / 0.0592 twin constants honestly.",
+                  "Read the decay line: slope −0.0295 V per decade for n = 2, the endpoint E = 0 ⟺ Q = Kc, and the bridge back to the previous lesson’s equilibrium ledger (Daniell log Kc 37.288, Kc = 2 × 10³⁷).",
+                  "Price a concentration cell from dilution alone — Zn|Zn²⁺(0.10 M)||Zn²⁺(0.50 M)|Zn → +0.021 V — identify anode and cathode, and trace both stocks to their common 0.30 M endpoint.",
+                  "Derive and use the pH register E = −0.059 × pH: pH 1 → −0.059 V, pH 7 → −0.414 V, pH 13 → −0.767 V — the cell as an acid gauge, one slope, three stations."
+                ],
+                "prerequisites": [
+                  "pchem-emf-ledger",
+                  "pchem-quotient-teller"
+                ],
+                "sources": [
+                  "openstax-chemistry-2e",
+                  "ncert-class12-chem-electrochemistry"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 21,
+                  "image": 1,
+                  "figure": 4,
+                  "callout": 4,
+                  "example": 1,
+                  "table": 1,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "exam": 1,
+                  "historical": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-kohlrausch-faraday",
+                "number": "5.4",
+                "title": "Kohlrausch and Faraday",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6730,
+                "readMins": 34,
+                "concepts": [
+                  "conductance G = 1/R",
+                  "cell constant G* = l/A",
+                  "conductivity κ",
+                  "molar conductivity Λm = 1000κ/c",
+                  "Λm–√c behaviour of strong and weak electrolytes",
+                  "Kohlrausch's law of independent migration",
+                  "degree of dissociation α = Λm/Λ°m",
+                  "Ka from conductance measurements",
+                  "Faraday's laws of electrolysis",
+                  "products of electrolysis and overpotential"
+                ],
+                "objectives": [
+                  "Run the conductance pipeline — R → G → κ → Λm — across both unit lanes, converting Example 2.4’s 520 Ω and 129 m⁻¹ into κ = 0.248 S m⁻¹ and Λm = 124 S cm² mol⁻¹.",
+                  "Handle cell geometry honestly: price a 50 cm × 1 cm column at A = 0.785 cm² and G* = 63.66 cm⁻¹, and carry Example 2.5 to κ = 0.01147 S cm⁻¹ and Λm(NaOH) = 229.4 S cm² mol⁻¹.",
+                  "Read Λm–√c plots as species evidence: the strong line Λm = 150.0 − 87.46√c extrapolates cleanly to its intercept, the weak curve rises too steeply for any straight-line extrapolation.",
+                  "Build Λ°m from ionic shares by Kohlrausch’s law — directly (CaCl₂ 271.6, MgSO₄ 266.0) and indirectly (CH₃COOH 390.5 = 425.9 + 91.0 − 126.4) — and test independence with the 23.4 and 1.8 steps.",
+                  "Convert conductance into equilibrium: α = Λm/Λ°m and Ka = cΛm²/(Λ°m(Λ°m − Λm)), landing Example 2.9 on Ka = 1.78×10⁻⁵ and the methanoic register on 3.67×10⁻⁴.",
+                  "Run Faraday’s charge ledger — Q = It, moles = Q/(nF) with F = 96487 C mol⁻¹ — from 900 C → 0.2938 g of copper through 6F = 578922 C for dichromate, and predict electrolysis products against overpotential."
+                ],
+                "prerequisites": [
+                  "pchem-nernst-applied",
+                  "pchem-ostwald-dilution"
+                ],
+                "sources": [
+                  "ncert-class12-chem-electrochemistry",
+                  "openstax-chemistry-2e"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 29,
+                  "image": 1,
+                  "callout": 5,
+                  "figure": 4,
+                  "example": 1,
+                  "table": 1,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "exam": 1,
+                  "historical": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-batteries-fuel-corrosion",
+                "number": "5.5",
+                "title": "Batteries, Fuel Cells and Corrosion",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7090,
+                "readMins": 35,
+                "concepts": [
+                  "primary battery",
+                  "dry cell (Leclanché)",
+                  "mercury cell constancy",
+                  "lead storage battery",
+                  "Ni-Cd secondary cell",
+                  "hydrogen–oxygen fuel cell",
+                  "efficiency ledger ΔrG° = −nFE°",
+                  "electrochemical corrosion and sacrificial protection"
+                ],
+                "objectives": [
+                  "Classify batteries into primary (throwaway: dry cell, mercury cell) and secondary (rechargeable: lead storage, Ni-Cd) and justify the classification from the chemistry of each.",
+                  "Write the electrode reactions of the dry cell (Zn → Zn²⁺ + 2e⁻; MnO₂ + NH₄⁺ + e⁻ → MnO(OH) + NH₃), the mercury cell (Zn(Hg) + HgO → ZnO + Hg), and the lead storage battery (Pb + PbO₂ + 2H₂SO₄ ⇌ 2PbSO₄ + 2H₂O).",
+                  "Explain why the mercury cell holds ~1.35 V constant (no solution-phase ion changes, so Q stays 1) while the dry cell sags from ~1.5 V as it works.",
+                  "Combine the fuel-cell half-reactions in alkaline medium into 2H₂ + O₂ → 2H₂O and price its ledger through $\\Delta_r G^{\\circ} = -nFE^{\\circ} \\approx -474.3\\ \\mathrm{kJ}$ per 2 mol H₂ at E° = 1.23 V.",
+                  "Reconstruct corrosion as an electrochemical short circuit: anodic Fe → Fe²⁺ + 2e⁻ (E° = −0.44 V), cathodic O₂ + 4H⁺ + 4e⁻ → 2H₂O (E° = +1.23 V), E°cell = 1.67 V, and judge the prevention ladder from paint to sacrificial Mg/Zn."
+                ],
+                "prerequisites": [
+                  "pchem-kohlrausch-faraday",
+                  "pchem-emf-ledger"
+                ],
+                "sources": [
+                  "ncert-class12-chem-electrochemistry",
+                  "openstax-chemistry-2e"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 21,
+                  "image": 1,
+                  "callout": 5,
+                  "figure": 4,
+                  "derivation": 1,
+                  "example": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "exam": 1,
+                  "warn": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 32482
           },
           {
             "number": 6,
@@ -98448,14 +98748,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 685,
-      "totalLines": 770654,
+      "srcFilesTracked": 686,
+      "totalLines": 772334,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 725759,
+        "src/data/library (content model + books)": 727439,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -185874,33 +186174,306 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "344852e8f686858cfffe7c4c190ada45642f4138",
+      "short": "344852e8",
+      "date": "2026-12-16 18:39",
+      "message": "cs: RUN 67 CLOSE — algorithms ch.2 'Analysis' CLOSED COMPLETE 4-of-4 (29,521 counted words; 2.1 the RAM model 7,456w / 2.2 the asymptotic notation priced 7,333w / 2.3 the growth census table 7,326w / 2.4 the logarithms 7,306w; keys pairwise distinct, probed free vs the live 244-tuple seven-book bank) — the close chain whole: verifier 2407/2407 ALL GREEN, gates green (esbuild, scoped tsc 0, eslint 0, pack 936 +4, exam-coverage 770/770, toc 4,023/4,023, routes 200 x5), the figure pass 81 raw findings -> 0 over two at-source rounds incl. the getBBox local-frame law (nested transform groups rewritten to absolute coordinates), the VLM layer 48/48 light + true-dark via the Playwright collector (the CDP wall ridden; two claims adjudicated PASS by the focused re-read), e2e-cs67 ALL PASS (quiz 5/5 x4 on the pinned keys, dark clean); ledgers (PROGRESS csRun67, WORKLOG, DETAILED_LOG, FIGURE_AUDIT_LOG +4, WORK_INVENTORY regenerated, SOURCE_LOG cs-alg-ch02-close, pointer -> RUN 68 ch.3 'Divide and Conquer'); the book stands 2 of 10, ~77,100 words; no token in any file",
+      "filesChanged": 23,
+      "insertions": 7164,
+      "deletions": 5953,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5838,
+          "del": 5824
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 665,
+          "del": 33
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/part-alg21-a.ts",
+          "add": 13,
+          "del": 17
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/part-alg21-b.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/part-alg21-c.ts",
+          "add": 8,
+          "del": 6
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/part-alg22-a.ts",
+          "add": 3,
+          "del": 5
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/part-alg22-b.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/part-alg22-c.ts",
+          "add": 6,
+          "del": 4
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/part-alg23-b.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/part-alg24-a.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/algo-ch02-wip/part-alg24-c.ts",
+          "add": 5,
+          "del": 6
+        },
+        {
+          "path": "scripts/alg2-crops.mjs",
+          "add": 82,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs67.sh",
+          "add": 153,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_alg67_figures.py",
+          "add": 160,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_alg2.sh",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_alg2b.sh",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/ch-02.ts",
+          "add": 43,
+          "del": 46
+        }
+      ]
+    },
+    {
+      "sha": "4e50ecb67c00ad2f01c3125578415a0fe80a1761",
+      "short": "4e50ecb6",
+      "date": "2026-12-16 18:44",
+      "message": "cs: RUN 68 ground banked BEFORE any prose (the verify-first law) — algorithms ch.3 'Divide and Conquer': CLRS 3e ch.4 (the paradigm, max-subarray, Strassen, substitution/tree/master) + the §33.4 closest-pair extract re-downloaded and banked (the PDF deleted per the storage law); COMMON_SPEC + the four seat specs (the getBBox local-frame law written into the spec: absolute coordinates only); pins_alg3.py ALL GREEN — the mergesort quartet 4/12/32/80 with the exact level audit 64+16 = n·lg n + n, the 4T(n/2)+n tree at 496 = 240+256 with the leaves dominating, the substitution proof at c = 2, the four master verdicts incl. lg 7 = 2.807355, the binary-search walks pinned 3/3/3/2 + absent 3 on OUR register, the maximum subarray (sum 10, days 5-13) with brute/Kadane agreement, Strassen's seven products 77/30/−12/−16/24/−7/−21 reproducing C = [[16,12],[14,28]], the 3.801 exponent margin at 2¹⁰, the closest pair √2 = 1.4142 (second 3.6056) on OUR 8 points, and the four quiz keys [0,2,0,3,1]/[1,0,4,3,1]/[2,4,1,0,2]/[3,2,4,1,3] probed FREE vs the live 248-tuple bank (three first-guess candidates caught colliding — the engine corrected them, the hand-pin's Strassen values and the 12-hunt walk corrected to the engine's truth); SOURCE_LOG cs-alg-ch03-ground; no token in any file",
+      "filesChanged": 8,
+      "insertions": 3102,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/COMMON_SPEC.md",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/clrs3e-ch34-ref.txt",
+          "add": 353,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/clrs3e-ch4-ref.txt",
+          "add": 2378,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/pins-alg3.txt",
+          "add": 36,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/specs-alg3-seats.md",
+          "add": 93,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_alg3.py",
+          "add": 174,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c9109d1d78c2be625d1407d12a5bcc7b13429c98",
+      "short": "c9109d1d",
+      "date": "2026-12-16 18:42",
+      "message": "chemistry: RUN 19 close — physical-chemistry ch.5 'Electrochemistry (the fold)' CLOSED COMPLETE 5 of 5 — the RUN 18 deferral ladder ridden: seats 5.1 'The Cell Architecture' (6,193w, 47/47) + 5.2 'The EMF Ledger' (6,013w, 52/52) ORCHESTRATOR-WRITES from the banked SPEC_CORE after the RUN 18 empty waves; the z-ai RASTER WALL HEALED — all five slots (fphys-5-1-cell/5-2-emf/5-3-nernst/5-4-kohlrausch/5-5-battery, 1344x768 webp) generated and shipped through the DOUBLE NO-WATERMARK GATE (orchestrator corner-zoom composites + the z-ai vision strict sweep, both PASS, zero text/logo/overlay anywhere); assemble_fphys5.py built ch-05.ts (295,480 chars, 50 preamble consts disjoint V/W/X/Y/Z) + book.ts ch.5 swap + STATUS refresh; verify-book-fphys5.ts 86/86 ALL GREEN (ENGINES x5 283 checks + PASS-THROUGH x5 deep-JSON + the Z census: word floors 6,193/6,013/6,439/6,730/7,090, keys [[0,3,3,2,0],[0,3,1,2,2],[3,0,1,1,3],[1,0,2,0,1],[2,2,3,0,1]] pairwise distinct + disjoint from the LIVE 936-key bank — the live-bank census caught 5.1's original [0,2,1,3,1] banked by the cs lane's alg seat 2.4 after the RUN 18 probe, re-pinned to the SPEC spare [0,3,3,2,0] with the quiz options re-seated and the harness re-pinned — + rasters on disk + prereqs resolve + sources exact + palette laws (the retired #b45309 caught and replaced at source before ship)); the scoped tsc CATCH: ch-04.ts carried seven un-stripped part imports from the RUN 17 assembly (TS2307/T S2300) — stripped byte-honest at source, verify-book-fphys4 re-run 110/110 after its Z10g refresh (ch.5 complete now history); gates: scoped tsc 0 (tsconfig.fphys-ch05.json), scoped eslint 0, lib:pack v56 + lib:check PASS 941 written (+5 exactly) / 7,338,648 words, pin_check_fphys5 87/87, tex sweep 0 residual on all five parts; the routes/svg-audit/e2e battery rides the close chain riders; no token in any file",
+      "filesChanged": 17,
+      "insertions": 2800,
+      "deletions": 34,
+      "files": [
+        {
+          "path": "docs/research/fphys-ch05-wip/SPEC_CORE.md",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/fphys-ch05-wip/part-fphys501.ts",
+          "add": 308,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch05-wip/part-fphys502.ts",
+          "add": 280,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch05-wip/v-fphys501.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-5-1-cell.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-5-2-emf.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-5-3-nernst.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-5-4-kohlrausch.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-5-5-battery.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_fphys5.py",
+          "add": 200,
+          "del": 0
+        },
+        {
+          "path": "scripts/fphys5_key_census.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book-fphys4.ts",
+          "add": 2,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book-fphys5.ts",
+          "add": 279,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/book.ts",
+          "add": 10,
+          "del": 22
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/ch-04.ts",
+          "add": 0,
+          "del": 7
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/ch-05.ts",
+          "add": 1698,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.fphys-ch05.json",
+          "add": 19,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 206,
+    "chaptersWritten": 207,
     "chaptersInProgress": 0,
-    "lessonsWritten": 936,
-    "wordsAuthored": 7306166,
+    "lessonsWritten": 941,
+    "wordsAuthored": 7338648,
     "termsDefined": 8851,
-    "quizItems": 4680,
-    "exerciseQuestions": 10515,
+    "quizItems": 4705,
+    "exerciseQuestions": 10545,
     "blockTotals": {
-      "para": 22081,
-      "callout": 6175,
-      "heading": 6205,
+      "para": 22187,
+      "callout": 6196,
+      "heading": 6237,
       "list": 886,
       "terms": 1276,
-      "image": 108,
+      "image": 113,
       "equation": 1117,
-      "figure": 3292,
-      "derivation": 1509,
-      "table": 2067,
-      "example": 3452,
-      "quiz": 936,
-      "exercises": 940,
+      "figure": 3312,
+      "derivation": 1515,
+      "table": 2072,
+      "example": 3457,
+      "quiz": 941,
+      "exercises": 945,
       "formula": 2835,
       "algorithm": 574,
       "glossary": 2,
