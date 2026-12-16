@@ -2129,3 +2129,5 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/sweep_vlm_alg2.sh
 !/scripts/sweep_vlm_alg2b.sh
 !/scripts/alg2-crops.mjs
+!/scripts/pins_alg3.py
+!/docs/research/algo-ch03-wip/

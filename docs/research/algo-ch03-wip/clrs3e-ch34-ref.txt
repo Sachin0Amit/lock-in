@@ -1,0 +1,353 @@
+33.3 Finding the convex hull
+
+left chain
+
+1037
+
+right chain
+p3
+
+p4
+
+p2
+
+p1
+p0
+left chain
+
+right chain
+
+Figure 33.9 The operation of Jarvis’s march. We choose the ﬁrst vertex as the lowest point p0 .
+The next vertex, p1 , has the smallest polar angle of any point with respect to p0 . Then, p2 has the
+smallest polar angle with respect to p1 . The right chain goes as high as the highest point p3 . Then,
+we construct the left chain by ﬁnding smallest polar angles with respect to the negative x-axis.
+
+Jarvis’s march
+Jarvis’s march computes the convex hull of a set Q of points by a technique known
+as package wrapping (or gift wrapping). The algorithm runs in time O.nh/,
+where h is the number of vertices of CH.Q/. When h is o.lg n/, Jarvis’s march is
+asymptotically faster than Graham’s scan.
+Intuitively, Jarvis’s march simulates wrapping a taut piece of paper around the
+set Q. We start by taping the end of the paper to the lowest point in the set, that is,
+to the same point p0 with which we start Graham’s scan. We know that this point
+must be a vertex of the convex hull. We pull the paper to the right to make it taut,
+and then we pull it higher until it touches a point. This point must also be a vertex
+of the convex hull. Keeping the paper taut, we continue in this way around the set
+of vertices until we come back to our original point p0 .
+More formally, Jarvis’s march builds a sequence H D hp0 ; p1 ; : : : ; ph1 i of the
+vertices of CH.Q/. We start with p0 . As Figure 33.9 shows, the next vertex p1
+in the convex hull has the smallest polar angle with respect to p0 . (In case of ties,
+we choose the point farthest from p0 .) Similarly, p2 has the smallest polar angle
+
+1038
+
+Chapter 33 Computational Geometry
+
+with respect to p1 , and so on. When we reach the highest vertex, say pk (breaking
+ties by choosing the farthest such vertex), we have constructed, as Figure 33.9
+shows, the right chain of CH.Q/. To construct the left chain, we start at pk and
+choose pkC1 as the point with the smallest polar angle with respect to pk , but from
+the negative x-axis. We continue on, forming the left chain by taking polar angles
+from the negative x-axis, until we come back to our original vertex p0 .
+We could implement Jarvis’s march in one conceptual sweep around the convex
+hull, that is, without separately constructing the right and left chains. Such implementations typically keep track of the angle of the last convex-hull side chosen and
+require the sequence of angles of hull sides to be strictly increasing (in the range
+of 0 to 2 radians). The advantage of constructing separate chains is that we need
+not explicitly compute angles; the techniques of Section 33.1 sufﬁce to compare
+angles.
+If implemented properly, Jarvis’s march has a running time of O.nh/. For each
+of the h vertices of CH.Q/, we ﬁnd the vertex with the minimum polar angle. Each
+comparison between polar angles takes O.1/ time, using the techniques of Section 33.1. As Section 9.1 shows, we can compute the minimum of n values in O.n/
+time if each comparison takes O.1/ time. Thus, Jarvis’s march takes O.nh/ time.
+Exercises
+33.3-1
+Prove that in the procedure G RAHAM -S CAN, points p1 and pm must be vertices
+of CH.Q/.
+33.3-2
+Consider a model of computation that supports addition, comparison, and multiplication and for which there is a lower bound of .n lg n/ to sort n numbers. Prove
+that .n lg n/ is a lower bound for computing, in order, the vertices of the convex
+hull of a set of n points in such a model.
+33.3-3
+Given a set of points Q, prove that the pair of points farthest from each other must
+be vertices of CH.Q/.
+33.3-4
+For a given polygon P and a point q on its boundary, the shadow of q is the set
+of points r such that the segment qr is entirely on the boundary or in the interior
+of P . As Figure 33.10 illustrates, a polygon P is star-shaped if there exists a
+point p in the interior of P that is in the shadow of every point on the boundary
+of P . The set of all such points p is called the kernel of P . Given an n-vertex,
+
+33.4 Finding the closest pair of points
+
+1039
+
+q′
+
+p
+q
+(a)
+
+(b)
+
+Figure 33.10 The deﬁnition of a star-shaped polygon, for use in Exercise 33.3-4. (a) A star-shaped
+polygon. The segment from point p to any point q on the boundary intersects the boundary only at q.
+(b) A non-star-shaped polygon. The shaded region on the left is the shadow of q, and the shaded
+region on the right is the shadow of q 0 . Since these regions are disjoint, the kernel is empty.
+
+star-shaped polygon P speciﬁed by its vertices in counterclockwise order, show
+how to compute CH.P / in O.n/ time.
+33.3-5
+In the on-line convex-hull problem, we are given the set Q of n points one point at
+a time. After receiving each point, we compute the convex hull of the points seen
+so far. Obviously, we could run Graham’s scan once for each point, with a total
+running time of O.n2 lg n/. Show how to solve the on-line convex-hull problem in
+a total of O.n2 / time.
+33.3-6 ?
+Show how to implement the incremental method for computing the convex hull
+of n points so that it runs in O.n lg n/ time.
+
+33.4 Finding the closest pair of points
+We now consider the problem of ﬁnding the closest pair of points in a set Q of
+n  2 points. “Closest” refers to the usual euclidean
+distance: the distance between
+p
+points p1 D .x1 ; y1 / and p2 D .x2 ; y2 / is .x1  x2 /2 C .y1  y2 /2 . Two points
+in set Q may be coincident, in which case the distance between them is zero. This
+problem has applications in, for example, trafﬁc-control systems. A system for
+controlling air or sea trafﬁc might need to identify the two closest vehicles in order
+to detect potential collisions.
+A brute-force closest-pair algorithm simply looks at all the n2 D ‚.n2 / pairs
+of points. In this section, we shall describe a divide-and-conquer algorithm for
+
+1040
+
+Chapter 33 Computational Geometry
+
+this problem, whose running time is described by the familiar recurrence T .n/ D
+2T .n=2/ C O.n/. Thus, this algorithm uses only O.n lg n/ time.
+The divide-and-conquer algorithm
+Each recursive invocation of the algorithm takes as input a subset P  Q and
+arrays X and Y , each of which contains all the points of the input subset P .
+The points in array X are sorted so that their x-coordinates are monotonically
+increasing. Similarly, array Y is sorted by monotonically increasing y-coordinate.
+Note that in order to attain the O.n lg n/ time bound, we cannot afford to sort
+in each recursive call; if we did, the recurrence for the running time would be
+T .n/ D 2T .n=2/ C O.n lg n/, whose solution is T .n/ D O.n lg2 n/. (Use the
+version of the master method given in Exercise 4.6-2.) We shall see a little later
+how to use “presorting” to maintain this sorted property without actually sorting in
+each recursive call.
+A given recursive invocation with inputs P , X , and Y ﬁrst checks whether
+jP j  3. If so, the invocation simply performs the brute-force method described
+above: try all jP2 j pairs of points and return the closest pair. If jP j > 3, the
+recursive invocation carries out the divide-and-conquer paradigm as follows.
+Divide: Find a vertical line l that bisects the point set P into two sets PL and PR
+such that jPL j D djP j =2e, jPR j D bjP j =2c, all points in PL are on or to the
+left of line l, and all points in PR are on or to the right of l. Divide the array X
+into arrays XL and XR , which contain the points of PL and PR respectively,
+sorted by monotonically increasing x-coordinate. Similarly, divide the array Y
+into arrays YL and YR , which contain the points of PL and PR respectively,
+sorted by monotonically increasing y-coordinate.
+Conquer: Having divided P into PL and PR , make two recursive calls, one to ﬁnd
+the closest pair of points in PL and the other to ﬁnd the closest pair of points
+in PR . The inputs to the ﬁrst call are the subset PL and arrays XL and YL ; the
+second call receives the inputs PR , XR , and YR . Let the closest-pair distances
+returned for PL and PR be ıL and ıR , respectively, and let ı D min.ıL ; ıR /.
+Combine: The closest pair is either the pair with distance ı found by one of the
+recursive calls, or it is a pair of points with one point in PL and the other in PR .
+The algorithm determines whether there is a pair with one point in PL and the
+other point in PR and whose distance is less than ı. Observe that if a pair of
+points has distance less than ı, both points of the pair must be within ı units
+of line l. Thus, as Figure 33.11(a) shows, they both must reside in the 2ı-wide
+vertical strip centered at line l. To ﬁnd such a pair, if one exists, we do the
+following:
+
+33.4 Finding the closest pair of points
+
+1041
+
+1. Create an array Y 0 , which is the array Y with all points not in the 2ı-wide
+vertical strip removed. The array Y 0 is sorted by y-coordinate, just as Y is.
+2. For each point p in the array Y 0 , try to ﬁnd points in Y 0 that are within ı
+units of p. As we shall see shortly, only the 7 points in Y 0 that follow p need
+be considered. Compute the distance from p to each of these 7 points, and
+keep track of the closest-pair distance ı 0 found over all pairs of points in Y 0 .
+3. If ı 0 < ı, then the vertical strip does indeed contain a closer pair than the
+recursive calls found. Return this pair and its distance ı 0 . Otherwise, return
+the closest pair and its distance ı found by the recursive calls.
+The above description omits some implementation details that are necessary to
+achieve the O.n lg n/ running time. After proving the correctness of the algorithm,
+we shall show how to implement the algorithm to achieve the desired time bound.
+Correctness
+The correctness of this closest-pair algorithm is obvious, except for two aspects.
+First, by bottoming out the recursion when jP j  3, we ensure that we never try to
+solve a subproblem consisting of only one point. The second aspect is that we need
+only check the 7 points following each point p in array Y 0 ; we shall now prove this
+property.
+Suppose that at some level of the recursion, the closest pair of points is pL 2 PL
+and pR 2 PR . Thus, the distance ı 0 between pL and pR is strictly less than ı.
+Point pL must be on or to the left of line l and less than ı units away. Similarly, pR
+is on or to the right of l and less than ı units away. Moreover, pL and pR are
+within ı units of each other vertically. Thus, as Figure 33.11(a) shows, pL and pR
+are within a ı 2ı rectangle centered at line l. (There may be other points within
+this rectangle as well.)
+We next show that at most 8 points of P can reside within this ı 2ı rectangle.
+Consider the ı ı square forming the left half of this rectangle. Since all points
+within PL are at least ı units apart, at most 4 points can reside within this square;
+Figure 33.11(b) shows how. Similarly, at most 4 points in PR can reside within
+the ı ı square forming the right half of the rectangle. Thus, at most 8 points of P
+can reside within the ı 2ı rectangle. (Note that since points on line l may be in
+either PL or PR , there may be up to 4 points on l. This limit is achieved if there are
+two pairs of coincident points such that each pair consists of one point from PL and
+one point from PR , one pair is at the intersection of l and the top of the rectangle,
+and the other pair is where l intersects the bottom of the rectangle.)
+Having shown that at most 8 points of P can reside within the rectangle, we
+can easily see why we need to check only the 7 points following each point in the
+array Y 0 . Still assuming that the closest pair is pL and pR , let us assume without
+
+1042
+
+Chapter 33 Computational Geometry
+
+PR
+PL
+
+PR
+
+2δ
+
+δ
+
+PL
+
+δ
+
+pR
+
+pL
+
+δ
+
+δ
+
+l
+
+l
+
+(a)
+
+(b)
+
+coincident points,
+one in PL,
+one in PR
+coincident points,
+one in PL,
+one in PR
+
+Figure 33.11 Key concepts in the proof that the closest-pair algorithm needs to check only 7 points
+following each point in the array Y 0 . (a) If pL 2 PL and pR 2 PR are less than ı units apart, they
+must reside within a ı 2ı rectangle centered at line l. (b) How 4 points that are pairwise at least ı
+units apart can all reside within a ı ı square. On the left are 4 points in PL , and on the right are 4
+points in PR . The ı 2ı rectangle can contain 8 points if the points shown on line l are actually
+pairs of coincident points with one point in PL and one in PR .
+
+loss of generality that pL precedes pR in array Y 0 . Then, even if pL occurs as early
+as possible in Y 0 and pR occurs as late as possible, pR is in one of the 7 positions
+following pL . Thus, we have shown the correctness of the closest-pair algorithm.
+Implementation and running time
+As we have noted, our goal is to have the recurrence for the running time be T .n/ D
+2T .n=2/ C O.n/, where T .n/ is the running time for a set of n points. The main
+difﬁculty comes from ensuring that the arrays XL , XR , YL , and YR , which are
+passed to recursive calls, are sorted by the proper coordinate and also that the
+array Y 0 is sorted by y-coordinate. (Note that if the array X that is received by a
+recursive call is already sorted, then we can easily divide set P into PL and PR in
+linear time.)
+The key observation is that in each call, we wish to form a sorted subset of a
+sorted array. For example, a particular invocation receives the subset P and the
+array Y , sorted by y-coordinate. Having partitioned P into PL and PR , it needs to
+form the arrays YL and YR , which are sorted by y-coordinate, in linear time. We
+can view the method as the opposite of the M ERGE procedure from merge sort in
+
+33.4 Finding the closest pair of points
+
+1043
+
+Section 2.3.1: we are splitting a sorted array into two sorted arrays. The following
+pseudocode gives the idea.
+1 let YL Œ1 : : Y:length and YR Œ1 : : Y:length be new arrays
+2 YL :length D YR :length D 0
+3 for i D 1 to Y:length
+4
+if Y Œi 2 PL
+5
+YL :length D YL :length C 1
+6
+YL ŒYL :length D Y Œi
+7
+else YR :length D YR :length C 1
+8
+YR ŒYR :length D Y Œi
+We simply examine the points in array Y in order. If a point Y Œi is in PL , we
+append it to the end of array YL ; otherwise, we append it to the end of array YR .
+Similar pseudocode works for forming arrays XL , XR , and Y 0 .
+The only remaining question is how to get the points sorted in the ﬁrst place. We
+presort them; that is, we sort them once and for all before the ﬁrst recursive call.
+We pass these sorted arrays into the ﬁrst recursive call, and from there we whittle
+them down through the recursive calls as necessary. Presorting adds an additional
+O.n lg n/ term to the running time, but now each step of the recursion takes linear
+time exclusive of the recursive calls. Thus, if we let T .n/ be the running time of
+each recursive step and T 0 .n/ be the running time of the entire algorithm, we get
+T 0 .n/ D T .n/ C O.n lg n/ and
+(
+2T .n=2/ C O.n/ if n > 3 ;
+T .n/ D
+O.1/
+if n  3 :
+Thus, T .n/ D O.n lg n/ and T 0 .n/ D O.n lg n/.
+Exercises
+33.4-1
+Professor Williams comes up with a scheme that allows the closest-pair algorithm
+to check only 5 points following each point in array Y 0 . The idea is always to place
+points on line l into set PL . Then, there cannot be pairs of coincident points on
+line l with one point in PL and one in PR . Thus, at most 6 points can reside in
+the ı 2ı rectangle. What is the ﬂaw in the professor’s scheme?
+33.4-2
+Show that it actually sufﬁces to check only the points in the 5 array positions following each point in the array Y 0 .
+
+1044
+
+Chapter 33 Computational Geometry
+
+33.4-3
+We can deﬁne the distance between two points in ways other than euclidean. In
+the plane, the Lm -distance between points p1 and p2 is given by the expres1=m
+sion .jx1  x2 jm C jy1  y2 jm / . Euclidean distance, therefore, is L2 -distance.
+Modify the closest-pair algorithm to use the L1 -distance, which is also known as
+the Manhattan distance.
+33.4-4
+Given two points p1 and p2 in the plane, the L1 -distance between them is
+given by max.jx1  x2 j ; jy1  y2 j/. Modify the closest-pair algorithm to use the
+L1 -distance.
+33.4-5
+Suppose that .n/ of the points given to the closest-pair algorithm are covertical.
+Show how to determine the sets PL and PR and how to determine whether each
+point of Y is in PL or PR so that the running time for the closest-pair algorithm
+remains O.n lg n/.
+33.4-6
+Suggest a change to the closest-pair algorithm that avoids presorting the Y array
+but leaves the running time as O.n lg n/. (Hint: Merge sorted arrays YL and YR to
+form the sorted array Y .)
+
+Problems
+33-1 Convex layers
+Given a set Q of points in the plane, we deﬁne the convex layers of Q inductively.
+The ﬁrst convex layer of Q consists of those points in Q that are vertices of CH.Q/.
+For i > 1, deﬁne Qi to consist of the points of Q with all points in convex layers
+1; 2; : : : ; i  1 removed. Then, the ith convex layer of Q is CH.Qi / if Qi ¤ ; and
+is undeﬁned otherwise.
+a. Give an O.n2 /-time algorithm to ﬁnd the convex layers of a set of n points.
+b. Prove that .n lg n/ time is required to compute the convex layers of a set of n
+points with any model of computation that requires .n lg n/ time to sort n real
+numbers.
+
+
