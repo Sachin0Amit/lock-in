@@ -20,7 +20,7 @@
 
 **LEDGERS + POINTER:** PROGRESS.json += examGapRun26 (the honest per-lesson word counts 6,339/6,412/6,318); WORK_INVENTORY regenerated on the tree; the pointer's updated field + history += run 26 and the current -> **slot 9 physics/modern-physics** (modern-physics ch.1 written by this lane run 8; the PHYSICS_AUTHORING_POINTER collision check rides the next fire). No token in any file.
 
-**RUN 26 push record:** the single push at run end — sha recorded below after the anonymous ls-remote verify. No token anywhere.
+**RUN 26 push record:** the single push at run end landed FIRST TRY — **`c545af3c..07db10fd` synced (HEAD -> main)**; anonymous ls-remote confirms refs/heads/main == `07db10fd5a50f647520d2f55a98beb2646febea5` == local HEAD. The PAT lived only inside the single-use push command URL (never written to any file, config, log, message or commit, never echoed or printed; the push output credential-masked in the session); origin stays token-free. Tree ends clean, no lesson in flight. The next fire: rotation slot 9 — physics/modern-physics re-derived at STATE time (modern-physics ch.1 written by this lane run 8; each physics visit advances it), with the PHYSICS_AUTHORING_POINTER collision check and one official-source registry row as the rider.
 
 ## 2026-12-13 — OWNER SESSION (interactive): STICKY NOTES FOLD ENGINE REBUILT FROM SCRATCH — click-away, scroll, pointer-far and done-editing all minimise to the pin, then and there
 
