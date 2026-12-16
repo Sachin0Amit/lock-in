@@ -2137,3 +2137,7 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/verify-mod-ch02.ts
 !/tsconfig.mod-ch02.json
 !/docs/research/mod-ch02-wip/
+# exception: the figures-lane run-46 capture + E2E tools (committed per the lane-script law)
+!/scripts/fire20_capture.sh
+!/scripts/e2e-ans-23.sh
+!/scripts/e2e-ans-23.page.js

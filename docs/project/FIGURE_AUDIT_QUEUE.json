@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-16 (run 45: ans-the-algebra-of-divisibility figures 1 -> 9, done)",
+  "updated": "2026-12-17 — figures lane run 46 refreshed ans-euclidean-algorithm-proven-bezout-identity (1 body + 1 example + 6 solution figures after Pass C; statuses preserved)",
   "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
   "stats": {
-    "lessonsWithFigures": 918,
-    "figureTotal": 3229,
+    "lessonsWithFigures": 949,
+    "figureTotal": 3354,
     "done": 79,
-    "pending": 839
+    "pending": 870
   },
   "items": [
     {
@@ -467,7 +467,7 @@
       "lessonId": "ans-division-with-rest-the-division-algorithm",
       "bookId": "arithmetic-and-number-systems",
       "chapter": 2,
-      "figures": 9,
+      "figures": 1,
       "status": "done",
       "lastAudited": "2026-12-16",
       "note": "run 44 (2026-12-16) re-enriched: Pass A 0/5 first pass (1 body + 4 existing sol figs); Pass B isometric-diorama raster SHIPPED attempt-4 5/5 after 3 count-fidelity rejections (two mirror packing yards + measuring rope, no count claims; SOURCE_LOG ans14-raster); Pass C +3 code-verified solution SVGs (Q7 leftover staircase, Q10 slot-4 sweep line — one real DOM catch: the 340 tick label rode the 342 leader, fixed at source; Q12 relaxed-band two-panel); final DOM 0/8 expanded, E2E 27/0, quiz LIVE 5/5 on [0,0,2,0,1]"
@@ -476,7 +476,7 @@
       "lessonId": "ans-the-algebra-of-divisibility",
       "bookId": "arithmetic-and-number-systems",
       "chapter": 2,
-      "figures": 9,
+      "figures": 1,
       "status": "done",
       "lastAudited": "2026-12-16"
     },
@@ -484,9 +484,9 @@
       "lessonId": "ans-euclidean-algorithm-proven-bezout-identity",
       "bookId": "arithmetic-and-number-systems",
       "chapter": 2,
-      "figures": 1,
+      "figures": 8,
       "status": "done",
-      "lastAudited": "2026-11-11"
+      "lastAudited": "2026-12-17"
     },
     {
       "lessonId": "ans-linear-diophantine-equations",
@@ -3229,6 +3229,34 @@
       "status": "pending"
     },
     {
+      "lessonId": "alg-ram-model-counting",
+      "bookId": "algorithms",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "alg-asymptotic-notation-priced",
+      "bookId": "algorithms",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "alg-growth-rates-census",
+      "bookId": "algorithms",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "alg-logarithms-slow-miracle",
+      "bookId": "algorithms",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
       "lessonId": "os-the-manager-layer-and-its-illusions",
       "bookId": "operating-systems",
       "chapter": 1,
@@ -3698,6 +3726,27 @@
       "status": "pending"
     },
     {
+      "lessonId": "db-er-model-cardinality",
+      "bookId": "database-management-systems",
+      "chapter": 4,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-reducing-er-to-relations",
+      "bookId": "database-management-systems",
+      "chapter": 4,
+      "figures": 7,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-design-issues-census",
+      "bookId": "database-management-systems",
+      "chapter": 4,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
       "lessonId": "jav-the-jvm-contract",
       "bookId": "java-programming",
       "chapter": 1,
@@ -4139,6 +4188,34 @@
       "status": "pending"
     },
     {
+      "lessonId": "mech-generalised-coordinates-constraints",
+      "bookId": "engineering-mechanics",
+      "chapter": 10,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mech-lagrange-equations-derived-worked",
+      "bookId": "engineering-mechanics",
+      "chapter": 10,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mech-four-formulations-one-mechanics",
+      "bookId": "engineering-mechanics",
+      "chapter": 10,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mech-doorstep-rigid-to-deformable",
+      "bookId": "engineering-mechanics",
+      "chapter": 10,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
       "lessonId": "therm-systems-boundaries-properties",
       "bookId": "thermodynamics",
       "chapter": 1,
@@ -4185,6 +4262,34 @@
       "bookId": "thermodynamics",
       "chapter": 3,
       "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "therm-steady-flow-device-census",
+      "bookId": "thermodynamics",
+      "chapter": 4,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "therm-throttles-mixing-chambers",
+      "bookId": "thermodynamics",
+      "chapter": 4,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "therm-unsteady-filling-emptying",
+      "bookId": "thermodynamics",
+      "chapter": 4,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "therm-compressors-intercooling",
+      "bookId": "thermodynamics",
+      "chapter": 4,
+      "figures": 4,
       "status": "pending"
     },
     {
@@ -5189,6 +5294,55 @@
       "status": "pending"
     },
     {
+      "lessonId": "pmech-constraint-relations",
+      "bookId": "mechanics",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pmech-pulleys-wedges",
+      "bookId": "mechanics",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pmech-friction-full-dress",
+      "bookId": "mechanics",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pmech-banking-turning",
+      "bookId": "mechanics",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pmech-two-blocks-incline",
+      "bookId": "mechanics",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pmech-multi-surface-friction",
+      "bookId": "mechanics",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pmech-the-force-register",
+      "bookId": "mechanics",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
       "lessonId": "mod-the-classical-failure",
       "bookId": "modern-physics",
       "chapter": 1,
@@ -5214,6 +5368,34 @@
       "bookId": "modern-physics",
       "chapter": 1,
       "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mod-einsteins-equation",
+      "bookId": "modern-physics",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mod-stopping-potential",
+      "bookId": "modern-physics",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mod-work-functions",
+      "bookId": "modern-physics",
+      "chapter": 2,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mod-photons-have-momentum",
+      "bookId": "modern-physics",
+      "chapter": 2,
+      "figures": 5,
       "status": "pending"
     },
     {
@@ -6369,6 +6551,41 @@
       "bookId": "physical-chemistry",
       "chapter": 4,
       "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pchem-cell-architecture",
+      "bookId": "physical-chemistry",
+      "chapter": 5,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pchem-emf-ledger",
+      "bookId": "physical-chemistry",
+      "chapter": 5,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pchem-nernst-applied",
+      "bookId": "physical-chemistry",
+      "chapter": 5,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pchem-kohlrausch-faraday",
+      "bookId": "physical-chemistry",
+      "chapter": 5,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pchem-batteries-fuel-corrosion",
+      "bookId": "physical-chemistry",
+      "chapter": 5,
+      "figures": 4,
       "status": "pending"
     },
     {

@@ -2373,6 +2373,54 @@ export const chapter02: Chapter = {
                     'Hence $\\gcd(68, 51) = 17$ — and indeed $68 = 4 \\cdot 17$, $51 = 3 \\cdot 17$.',
                   ],
                   answer: 'gcd(68, 51) = 17',
+                  figures: [
+                    {
+                      caption:
+                        'The two-machine cascade for (68, 51): the first sentence 68 = 1·51 + 17 hands the remainder 17 to the next divisor seat, and 51 = 3·17 + 0 stops the loop — the survivor 17 is gcd(68, 51), and it measures both inputs: 68 = 4·17 and 51 = 3·17. Two divisions, no factorisation anywhere.',
+                      svg: `<svg viewBox="0 0 780 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Euclidean cascade for the pair 68 and 51 in two machines: 68 = 1·51 + 17, then 51 = 3·17 + 0; an arrow carries the remainder 17 down into the divisor seat of the second machine; the survivor 17 is highlighted green; the banner reads the survivor 17 is gcd 68 51, with 68 = 4·17 and 51 = 3·17">
+  <defs>
+    <marker id="fa20-arrow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="26" font-size="12.5" fill="currentColor" text-anchor="middle">the division loop on (68, 51) — two divisions</text>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <rect x="218" y="40" width="44" height="44"/>
+    <rect x="306" y="40" width="28" height="44"/>
+    <rect x="370" y="40" width="44" height="44"/>
+    <rect x="458" y="40" width="44" height="44"/>
+  </g>
+  <g font-size="19" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="69">68</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="288" y="69">=</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="69">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="356" y="69">·</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="392" y="69">51</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="69">+</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="69">17</text>
+  </g>
+  <polyline points="480,88 480,132 392,132 392,172" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#fa20-arrow)"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="492" y="130" font-size="11.5" fill="currentColor" opacity="0.9">the remainder 17 becomes the next divisor</text>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <rect x="218" y="176" width="44" height="44"/>
+    <rect x="306" y="176" width="28" height="44"/>
+    <rect x="458" y="176" width="44" height="44"/>
+  </g>
+  <rect x="370" y="176" width="44" height="44" stroke="#16a34a" stroke-width="2" fill="none"/>
+  <g font-size="19" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="205">51</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="288" y="205">=</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="205">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="356" y="205">·</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="205">+</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="205">0</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="392" y="205" font-size="19" font-weight="700" fill="#166534" text-anchor="middle">17</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="424" y="238" font-size="11.5" fill="#166534" text-anchor="middle">the survivor</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="272" font-size="13.5" font-weight="600" fill="currentColor" text-anchor="middle">the survivor 17 is gcd(68, 51) — 68 = 4 · 17, 51 = 3 · 17</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Run the subtraction form on $(48, 18)$: list every state of the pair and count the subtractions. Then check the answer with the division loop.',
@@ -2460,6 +2508,104 @@ export const chapter02: Chapter = {
                     'Hence the comparison: FM 3.3’s listing method would test every candidate up to $3{,}570$, and the prime-factor method would factor both numbers first — the loop settles it in five divisions.',
                   ],
                   answer: 'gcd(4,595, 3,570) = 5, in five divisions',
+                  figures: [
+                    {
+                      caption:
+                        'The full five-division cascade for (4,595, 3,570): each remainder drops into the next divisor seat — 1,025, then 495, then 35, then the survivor 5 — and 35 = 7·5 + 0 stops the loop. Five divisions replace FM 3.3’s listing method (which would test every candidate up to 3,570) and its factor-first alternative; the loop never needed to know that 5 is prime.',
+                      svg: `<svg viewBox="0 0 860 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five-division Euclidean cascade for 4,595 and 3,570: 4,595 = 1·3,570 + 1,025; 3,570 = 3·1,025 + 495; 1,025 = 2·495 + 35; 495 = 14·35 + 5; 35 = 7·5 + 0; each remainder arrows down to the next divisor seat; the survivor 5 highlighted green in the last row; banner reads five divisions, the survivor 5 is gcd">
+  <defs>
+    <marker id="fb20-arrow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <rect x="194" y="40" width="72" height="44"/>
+    <rect x="316" y="40" width="28" height="44"/>
+    <rect x="374" y="40" width="68" height="44"/>
+    <rect x="480" y="40" width="68" height="44"/>
+  </g>
+  <g font-size="19" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="69">4,595</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="292" y="69">=</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="69">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="362" y="69">·</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="408" y="69">3,570</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="462" y="69">+</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="514" y="69">1,025</text>
+  </g>
+  <polyline points="514,84 514,110 408,110 408,124" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#fb20-arrow)"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="558" y="114" font-size="11" fill="#b45309">the remainder 1,025 drops to the divisor seat</text>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <rect x="194" y="128" width="72" height="44"/>
+    <rect x="316" y="128" width="28" height="44"/>
+    <rect x="374" y="128" width="68" height="44"/>
+    <rect x="480" y="128" width="68" height="44"/>
+  </g>
+  <g font-size="19" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="157">3,570</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="292" y="157">=</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="157">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="362" y="157">·</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="408" y="157">1,025</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="462" y="157">+</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="514" y="157">495</text>
+  </g>
+  <polyline points="514,172 514,198 408,198 408,212" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#fb20-arrow)"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="558" y="202" font-size="11" fill="#b45309">495 drops to the divisor seat</text>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <rect x="196" y="216" width="68" height="44"/>
+    <rect x="316" y="216" width="28" height="44"/>
+    <rect x="374" y="216" width="68" height="44"/>
+    <rect x="480" y="216" width="68" height="44"/>
+  </g>
+  <g font-size="19" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="245">1,025</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="292" y="245">=</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="245">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="362" y="245">·</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="408" y="245">495</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="462" y="245">+</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="514" y="245">35</text>
+  </g>
+  <polyline points="514,260 514,286 408,286 408,300" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#fb20-arrow)"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="558" y="290" font-size="11" fill="#b45309">35 drops to the divisor seat</text>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <rect x="200" y="304" width="60" height="44"/>
+    <rect x="316" y="304" width="28" height="44"/>
+    <rect x="374" y="304" width="68" height="44"/>
+    <rect x="480" y="304" width="68" height="44"/>
+  </g>
+  <g font-size="19" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="333">495</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="292" y="333">=</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="333">14</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="362" y="333">·</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="408" y="333">35</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="462" y="333">+</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="514" y="333">5</text>
+  </g>
+  <polyline points="514,348 514,374 408,374 408,388" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#fb20-arrow)"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="558" y="378" font-size="11" fill="#b45309">the survivor 5 drops to the divisor seat</text>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <rect x="208" y="392" width="44" height="44"/>
+    <rect x="316" y="392" width="28" height="44"/>
+    <rect x="492" y="392" width="44" height="44"/>
+  </g>
+  <rect x="374" y="392" width="68" height="44" stroke="#16a34a" stroke-width="2" fill="none"/>
+  <g font-size="19" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="421">35</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="292" y="421">=</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="421">7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="362" y="421">·</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="462" y="421">+</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="514" y="421">0</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="408" y="421" font-size="19" font-weight="700" fill="#166534" text-anchor="middle">5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="408" y="452" font-size="11.5" fill="#166534" text-anchor="middle">the survivor</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="478" font-size="13" font-weight="600" fill="currentColor" text-anchor="middle">five divisions, no factor tree — the survivor 5 is gcd(4,595, 3,570)</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Reduce the fraction $\\frac{210}{45}$ to lowest terms using the Euclidean algorithm, and name the Foundation Mathematics lesson whose ladder you are running.',
@@ -2568,6 +2714,64 @@ export const chapter02: Chapter = {
                     'Hence the instance sits just under Lamé’s ceiling — the Fibonacci pairs are the loop’s worst customers, shrinking by barely a factor of $\\varphi$ per step.',
                   ],
                   answer: '18 divisions; quotients 1 (×17) then 2; gcd = 1; Lamé 18 ≤ 20',
+                  figures: [
+                    {
+                      caption:
+                        'The Fibonacci descent of (6,765, 4,181) — the loop’s worst customer: every quotient is 1, so each division removes only one copy of the divisor and the remainders walk down the staircase 4,181 > 2,584 > 1,597 > 987 > 610 > ⋯ > 3 > 2 > 1 > 0 one slow step at a time — eighteen divisions, seventeen 1’s then a 2, survivor 1. Step heights are drawn to scale from the values (the final steps 3, 2, 1 are slivers at this scale). Lamé’s bound on the instance: 4 digits → 18 ≤ 5·4 = 20 ✓.',
+                      svg: `<svg viewBox="0 0 920 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Fibonacci descent staircase for 6,765 and 4,181: steps drawn to scale at 6,765, 4,181, 2,584, 1,597 and 987, then dots, then sliver steps at 3, 2 and 1, ground 0; every dashed descent arrow labelled quotient 1 except the last labelled 2; the survivor 1 highlighted green; banner reads eighteen divisions, seventeen 1s then a 2; Lame line reads 18 is at most 5 times 4 equals 20">
+  <defs>
+    <marker id="fc20-arrow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="28" font-size="12.5" fill="currentColor" text-anchor="middle">every quotient 1 — each division removes only one copy of the divisor</text>
+  <g stroke="#f59e0b" stroke-width="1.2">
+    <rect x="60" y="56" width="76" height="196" fill="#fef3c7"/>
+    <rect x="136" y="131" width="76" height="121" fill="#ffedd5"/>
+    <rect x="212" y="177" width="76" height="75" fill="#fef3c7"/>
+    <rect x="288" y="206" width="76" height="46" fill="#ffedd5"/>
+    <rect x="364" y="223" width="76" height="29" fill="#fef3c7"/>
+  </g>
+  <g font-size="12.5" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="98" y="72">6,765</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="174" y="147">4,181</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="193">2,584</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="326" y="222">1,597</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="402" y="240">987</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3" fill="none">
+    <line x1="130" y1="62" x2="130" y2="127" marker-end="url(#fc20-arrow)"/>
+    <line x1="206" y1="137" x2="206" y2="173" marker-end="url(#fc20-arrow)"/>
+    <line x1="282" y1="183" x2="282" y2="202" marker-end="url(#fc20-arrow)"/>
+    <line x1="358" y1="209" x2="358" y2="219" marker-end="url(#fc20-arrow)"/>
+    <line x1="728" y1="246" x2="768" y2="250" marker-end="url(#fc20-arrow)"/>
+  </g>
+  <g font-size="12" fill="currentColor" text-anchor="end">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="124" y="99">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="160">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="276" y="197">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="352" y="219">1</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="242" font-size="18" fill="currentColor" text-anchor="middle">⋯</text>
+  <g stroke="#f59e0b" stroke-width="1.2">
+    <rect x="506" y="240" width="66" height="12" fill="#fef3c7"/>
+    <rect x="582" y="240" width="66" height="12" fill="#ffedd5"/>
+    <rect x="658" y="240" width="66" height="12" fill="#fef3c7"/>
+  </g>
+  <rect x="658" y="240" width="66" height="12" fill="none" stroke="#16a34a" stroke-width="2"/>
+  <g font-size="12" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="539" y="234">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="615" y="234">2</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="691" y="234" font-size="12.5" font-weight="700" fill="#166534" text-anchor="middle">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="748" y="234" font-size="13" font-weight="700" fill="#166534" text-anchor="middle">2</text>
+  <line x1="52" y1="252" x2="800" y2="252" stroke="currentColor" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="812" y="256" font-size="12" fill="currentColor" text-anchor="start">0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="292" font-size="13" font-weight="600" fill="currentColor" text-anchor="middle">the slowest descent: eighteen divisions, seventeen 1’s then a 2 — the survivor gcd(6,765, 4,181) = 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="310" font-size="11.5" fill="#b45309" text-anchor="middle">Lamé’s bound: 4 digits → 18 ≤ 5 · 4 = 20 ✓</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -2584,6 +2788,32 @@ export const chapter02: Chapter = {
                     'Hence the instance: $(210, 45)$ scales to $(14, 3)$, and dividing $15 = 5 \\cdot 45 - 1 \\cdot 210$ by 15 gives the scaled certificate $1 = 5 \\cdot 3 - 1 \\cdot 14$ ✓ ($15 - 14 = 1$).',
                   ],
                   answer: 'gcd(a/d, b/d) = 1; instance: 1 = 5·3 − 1·14',
+                  figures: [
+                    {
+                      caption:
+                        'The scaled reduction of (210, 45) as a two-panel exchange: dividing the identity 15 = 5·45 − 1·210 — and the pair itself — through by d = 15 lands the scaled certificate 1 = 5·3 − 1·14 on the scaled pair (14, 3). Any common divisor of the scaled pair would divide that combination, hence divide 1 — so gcd(14, 3) = 1 and 210/45 = 14/3 is fully reduced.',
+                      svg: `<svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The scaled reduction of 210 and 45 in two panels: left, the identity at full size, 15 = 5·45 − 1·210 checked as 225 − 210 = 15; a teal arrow labelled divide by 15; right, the identity divided through by 15, 1 = 5·3 − 1·14 with the scaled pair 14 and 3 and the check 15 − 14 = 1; banner reads the scaled pair is coprime, so 210 over 45 equals 14 over 3 is fully reduced">
+  <defs>
+    <marker id="fd20-arrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="32" font-size="12.5" fill="currentColor" text-anchor="middle">d = gcd(210, 45) = 15 divides a, b — and the identity itself</text>
+  <rect x="30" y="56" width="360" height="118" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="82" font-size="12" fill="#b45309" text-anchor="middle">the identity at full size</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="122" font-size="19" fill="currentColor" text-anchor="middle">15 = 5 · 45 − 1 · 210</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="152" font-size="12.5" fill="currentColor" text-anchor="middle">5 · 45 = 225 and 225 − 210 = 15 ✓</text>
+  <line x1="398" y1="115" x2="458" y2="115" stroke="#0f766e" stroke-width="1.6" marker-end="url(#fd20-arrow)"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="428" y="100" font-size="15" font-weight="700" fill="#0f766e" text-anchor="middle">÷ 15</text>
+  <rect x="470" y="56" width="360" height="118" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="82" font-size="12" fill="#166534" text-anchor="middle">divided through by 15</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="122" font-size="19" font-weight="700" fill="#166534" text-anchor="middle">1 = 5 · 3 − 1 · 14</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="152" font-size="12.5" fill="currentColor" text-anchor="middle">(210/15, 45/15) = (14, 3) and 15 − 14 = 1 ✓</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="210" font-size="13" font-weight="600" fill="currentColor" text-anchor="middle">the scaled pair (14, 3) is coprime — any common divisor of it would divide 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="232" font-size="11.5" fill="currentColor" opacity="0.85" text-anchor="middle">gcd(14, 3) = 1, so 210/45 = 14/3 is fully reduced — the certificate shrank with the pair</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Explain why the consecutive Fibonacci pairs are the Euclidean loop’s worst case: why does every quotient come out 1, and what does that do to the descent? Verify the pattern on $(5, 8)$ and $(8, 13)$.',

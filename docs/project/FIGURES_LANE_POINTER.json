@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-16 (run 45 done — ans-the-algebra-of-divisibility enriched, the fifth lesson of the SECOND book: Pass A 0/5 first pass (no fixes needed on 1 body + 4 existing solution figures, VLM light+dark all PASS — thirty-second consecutive clean Pass A); Pass B paper-cut-collage raster SHIPPED attempt-2 5/5 — 'Measuring as Euclid saw it', the definition callout's own rod-along-the-wall metaphor, no numerals anywhere (the run-44 count-fidelity law ridden pre-emptively), after attempt-1's rejection on a split/duplicated rod; Pass C +3 code-verified solution SVGs (L2Q2 the combination-law block panels sum 7+3→10 / difference 7−3→4, L3Q2 the remainder band 3,431 = 7·490 + 1 with the divides door at r=0 and the token on r=1, L5Q2 the product-climb 42→×10→420 vs the failed climb-down 12|(3·4) with rebuild-form factor witnesses); two REAL VLM catches fixed at source (the ambiguous `12 | 3 · 4 ✓ (k = 1)` read as '∤ k' → `12 | (3 · 4) ✓ — certificate 1`; the factor-box 'remainder 3/4' misread as 12÷3 → the lesson's own 3 = 12·0 + 3 rebuild form) with rebuilds + re-audits to PASS both modes; DOM 0/8 incl. all three new figures first-pass; gates green on the prod-standalone (the dev OOM wall + the full-page screenshot wedge both ridden — a new per-figure scroll-capture path served the VLM layer); quiz keys and answers untouched",
+  "updated": "2026-12-17 (run 46 done — ans-euclidean-algorithm-proven-bezout-identity enriched, the SIXTH lesson of the SECOND book: Pass A 0/8 first pass (no fixes needed on 1 body + 1 example + 2 existing solution figures, VLM light+dark all PASS — thirty-third consecutive clean Pass A; the double-pass solution-expansion toggle of the capture script was diagnosed and a single-pass guarded variant banked as scripts/fire20_capture.sh); Pass B SKIPPED per protocol after 8 generation rejects across 3 scene families (mason rod-walk / sawn beam / shrinking staircase — every reject text-free by the end, none scene-complete; cursor advanced anyway per the run-27 law, provenance for all 8 attempts in SOURCE_LOG.md); Pass C +4 code-verified solution SVGs (L1Q1 the two-machine cascade 68=1·51+17, 51=3·17+0 with the survivor-17 seat and the 68=4·17, 51=3·17 banner; L2Q1 the full five-division cascade 4,595→3,570→1,025→495→35→5 with carry arrows remainder→divisor-seat; L4Q2 the Fibonacci descent staircase drawn TO SCALE h=v/6765·196 with sliver floors for 3/2/1, quotient 1 arrows and the final 2, plus the Lamé line 18 ≤ 5·4 = 20; L5Q1 the scaled-reduction two-panel exchange 15=5·45−1·210 → ÷15 → 1=5·3−1·14); one REAL geometry catch fixed at source mid-audit (the staircase's final 2-arrow started INSIDE the 1-sliver rect — re-derived to 728,246→768,250 with the label re-seated, re-captured, re-audited PASS both modes); DOM 8/8 figures 0 issues (4 first-pass + the fix cycle); gates green on the prod standalone (the dev OOM wall ridden again — bun run build + bun run start; the E2E harness's figure census needed a settle-wait after the expansion clicks, banked); E2E ALL PASS desktop 1280 + mobile 390 + dark (quiz 5/5 on intended keys [0,1,1,0,2], KaTeX 0 errors, 8/8 figures, no overflow, 0 console errors); quiz keys and answers untouched",
   "lane": "figures",
   "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
   "current": {
     "book": "arithmetic-and-number-systems",
-    "bookOrderNote": "second written book of the registry order (foundation-mathematics walked 1.1-9.4 COMPLETE across runs 1-40; ans 1.1 run 41, 1.2 run 42, 1.3 run 43, 1.4 run 44, 2.1 run 45)",
+    "bookOrderNote": "second written book of the registry order (foundation-mathematics walked 1.1-9.4 COMPLETE across runs 1-40; ans ch.1 holds 1.1-1.3 and ch.2 holds 2.1-2.4: 1.1 run 41, 1.2 run 42, 1.3 run 43, 2.1 run 44, 2.2 run 45, 2.3 run 46 — the pre-run-46 note's '1.4 run 44, 2.1 run 45' mapping was mislabeled against ch-01/ch-02.ts)",
     "chapter": 2,
-    "lessonId": "ans-euclidean-algorithm-proven-bezout-identity",
-    "lessonTitle": "The Euclidean Algorithm, Proven — and Bézout's Identity",
+    "lessonId": "ans-linear-diophantine-equations",
+    "lessonTitle": "Linear Diophantine Equations",
     "status": "pending",
-    "statusNote": "run 46 target; styleCursor carries slot 5 (retro screen-print) after run 45 used slot 4"
+    "statusNote": "run 47 target — the chapter's LAST lesson (ch-02 holds 2.1-2.4); styleCursor wraps to slot 0 (flat vector) after run 46's skip carried slot 5"
   },
   "order": [
     {
@@ -54,8 +54,8 @@
     "paper-cut layered collage",
     "retro screen-print with grain, limited warm palette"
   ],
-  "styleCursor": 5,
-  "styleCursorNote": "run 43 carried slot 2 (soft storybook watercolor), run 44 slot 3 (isometric miniature diorama) — run 45 carried slot 4 (paper-cut layered collage). The cycle advances.",
+  "styleCursor": 0,
+  "styleCursorNote": "run 43 carried slot 2 (soft storybook watercolor), run 44 slot 3 (isometric miniature diorama), run 45 carried slot 4 (paper-cut layered collage), run 46 SKIPPED Pass B on 8 rejects while carrying slot 5 (retro screen-print) — the cursor advances per the run-27 law: run 47 carries slot 0 (flat vector). The cycle advances.",
   "accuracyCatches": [
     {
       "run": 18,
@@ -85,10 +85,10 @@
     "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
   ],
   "lastDone": {
-    "lessonId": "ans-the-algebra-of-divisibility",
-    "date": "2026-12-16",
-    "run": "figures lane run 45 (job 557902, 12-16 12:05 +08 fire)",
-    "summary": "Step-0: anonymous fetch 52df6060..fa69d0e7; the recycled tree held 114 stale modifications + 721 untracked paths, every one verified against origin blobs (99 byte-identical, the 15 differing strictly superseded — local ENG/CHEMISTRY/PHYSICS pointers and the audit script all OLDER than origin) — stash-dance generalized: git stash push -u (recoverable) + ff-merge on fa69d0e7, zero unique content lost. Pass A 0/5 first pass + VLM all-PASS. Pass B slot-4 paper-cut collage raster shipped attempt-2 5/5 (Euclid's measuring metaphor, no numerals). Pass C +3 solution SVGs code-verified (combination block panels / remainder band / product-climb twins), 2 real VLM catches fixed at source with rebuild cycles. Gates green on the prod-standalone (dev OOM wall ×4 + full-page screenshot wedge ridden via a new per-figure scroll-capture path). E2E compact all-green, quiz keys untouched."
+    "lessonId": "ans-euclidean-algorithm-proven-bezout-identity",
+    "date": "2026-12-17",
+    "run": "figures lane run 46 (job 557902, 12-17 06:05 +08 fire)",
+    "summary": "Step-0: anonymous fetch 52df6060..767e1be6; the recycled tree held 114 stale modifications + 1788 untracked paths — ALL verified against origin blobs (1771 untracked byte-identical, 17 untracked + all 18 tracked DIFFs strictly superseded older versions in origin history; zero unique content lost; stash 'figures-fire20-prepull-recoverable' kept, not popped) + ff-merge on 767e1be6. Pass A 0/4 first pass + VLM all-PASS both modes. Pass B SKIPPED (8 rejects, 3 scene families, cursor advanced). Pass C +4 solution SVGs code-verified, 1 real geometry catch fixed at source with a re-audit cycle. Gates green on the prod standalone (dev OOM wall ridden; E2E census settle-wait banked). E2E all-green 1280/390/dark, quiz keys untouched."
   },
   "history": [
     {
@@ -419,6 +419,13 @@
       "lesson": "ans-the-algebra-of-divisibility",
       "verdict": "done",
       "figures": "5 existing re-audited (0 fixes — thirty-second consecutive clean Pass A) + 1 raster shipped attempt-2 5/5 (slot 4 paper-cut collage; 1 honest rejection on the split/duplicated rod) + 3 solution SVGs added (combination blocks / remainder band / product-climb twins) with 2 real VLM catches fixed at source"
+    },
+    {
+      "run": 46,
+      "date": "2026-12-17",
+      "lesson": "ans-euclidean-algorithm-proven-bezout-identity",
+      "verdict": "done",
+      "figures": "4 existing re-audited (0 fixes — thirty-third consecutive clean Pass A) + raster SKIPPED per protocol (8 rejects across 3 scene families; cursor advanced) + 4 solution SVGs added (1 real geometry catch fixed at source: the staircase's final 2-arrow start inside the 1-sliver; 8/8 DOM 0; values code-verified incl. to-scale step heights)"
     }
   ]
 }

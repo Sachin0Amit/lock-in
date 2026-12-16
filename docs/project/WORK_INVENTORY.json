@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-17 01:56:42 (Asia/Kolkata)",
+  "generated": "2026-12-17 04:18:19 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -3777,8 +3777,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6328,
-                "readMins": 32,
+                "words": 6620,
+                "readMins": 33,
                 "concepts": [
                   "Greatest common divisor gcd(a, b)",
                   "The Euclidean algorithm (division loop)",
@@ -3912,7 +3912,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 24463
+            "words": 24755
           },
           {
             "number": 3,
@@ -99263,13 +99263,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 688,
-      "totalLines": 777561,
+      "totalLines": 777791,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 732666,
+        "src/data/library (content model + books)": 732896,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -187203,6 +187203,163 @@
           "del": 1
         }
       ]
+    },
+    {
+      "sha": "334a98b1923d694219599d15cbe4687150bee6ba",
+      "short": "334a98b1",
+      "date": "2026-12-16 20:25",
+      "message": "exam-gap RUN 27 run-end: physics/modern-physics ch.2 'Photons and the Photoelectric Effect' CLOSED COMPLETE 4 of 4 — the ALL-SUBJECTS rotation slot 9's physics visit (the book advanced 1->2 of 8): 2.1 'Einstein's Equation' 7,283w key [0,4,2,3,0]; 2.2 'Stopping Potential' 6,005w key [1,2,4,0,4]; 2.3 'Work Functions' 7,220w key [2,3,4,2,1]; 2.4 'Photons Have Momentum' 7,745w key [3,4,2,2,0] — 28,253 chapter words; the FIRST MIXED-OUTCOME SWARM (A/C/D whole on first reports, seat B died empty twice -> orchestrator-writes per the amendment-5 ladder); the seven-lesson planned pool reconciled to 4 lessons + 3 ledger-guided folds (photon counts -> 2.1; dual behaviour + Compton named -> 2.4); pin_check_mod2 101/101 pre-prose (the register web-verified, keys probed FREE vs the LIVE 617-tuple bank); verify-mod-ch02 35/35; scoped tsc 0; scoped eslint 0; pack 945 written (+4 exactly) check PASS; coverage 857/857; toc 4023/4023; STEP 0 strays backed up (strays-backup-run11) + reset --hard to 7f1b90d4; RESEARCH: jee-main row extended from the OFFICIAL NTA Unit-17 line; the live-gate battery (routes/svg-audit/e2e-mod2) rides RUN 28 riders-first per the 35-minute law (the sandbox server down); pointer -> slot 10 chemistry/quantum-chemistry; no token in any file",
+      "filesChanged": 26,
+      "insertions": 15447,
+      "deletions": 8808,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 226,
+          "del": 221
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 2214,
+          "del": 2213
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 6014,
+          "del": 5955
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 13,
+          "del": 2
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 362,
+          "del": 402
+        },
+        {
+          "path": "docs/research/mod-ch02-wip/COMMON_SPEC.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch02-wip/check_mod2A.ts",
+          "add": 64,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch02-wip/check_mod2A_laws.ts",
+          "add": 39,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch02-wip/check_mod2_all.ts",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch02-wip/part-mod2A.ts",
+          "add": 712,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch02-wip/part-mod2B.ts",
+          "add": 648,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch02-wip/part-mod2C.ts",
+          "add": 687,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch02-wip/part-mod2D.ts",
+          "add": 817,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch02-wip/pin_check_mod2.py",
+          "add": 292,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch02-wip/spec-mod2A.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch02-wip/spec-mod2B.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch02-wip/spec-mod2C.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch02-wip/spec-mod2D.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_mod2.py",
+          "add": 158,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-mod-ch02.ts",
+          "add": 183,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/modern-physics/book.ts",
+          "add": 9,
+          "del": 15
+        },
+        {
+          "path": "src/data/library/books/physics/modern-physics/ch-02.ts",
+          "add": 2895,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.mod-ch02.json",
+          "add": 15,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "767e1be64493bb37443f602facada31e31864b5a",
+      "short": "767e1be6",
+      "date": "2026-12-16 20:27",
+      "message": "exam-gap RUN 27 push record — 3bec14f0..334a98b1 synced (the ENG RUN 19 mid-fire collision ridden by the FIRST-SHIPPED-STANDS rebase; three shared-ledger conflicts union-resolved; re-gated on the merged line: verify-mod-ch02 35/35, pack v2 PASS 945 written; ls-remote == HEAD == 334a98b1; no token)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 1
+        }
+      ]
     }
   ],
   "totals": {
@@ -187212,7 +187369,7 @@
     "chaptersWritten": 209,
     "chaptersInProgress": 0,
     "lessonsWritten": 949,
-    "wordsAuthored": 7392398,
+    "wordsAuthored": 7392690,
     "termsDefined": 8910,
     "quizItems": 4745,
     "exerciseQuestions": 10657,
