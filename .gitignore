@@ -2132,3 +2132,8 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/pins_alg3.py
 !/scripts/scan_cs68.py
 !/docs/research/algo-ch03-wip/
+# --- exam-gap lane RUN 27 (modern-physics ch.2) ---
+!/scripts/assemble_mod2.py
+!/scripts/verify-mod-ch02.ts
+!/tsconfig.mod-ch02.json
+!/docs/research/mod-ch02-wip/

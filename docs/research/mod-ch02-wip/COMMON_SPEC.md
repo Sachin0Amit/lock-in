@@ -1,0 +1,9 @@
+# mod-ch02 COMMON_SPEC (RUN 27, the swarm contract)
+
+BOOK_FORMAT.md governs (read it). Types: src/data/library/types.ts. Exemplar: src/data/library/books/physics/modern-physics/ch-01.ts.
+- Every lesson = ONE part file `part-mod2<X>.ts` in THIS dir: `import type { Lesson } from '../../../src/data/library/types'`, a per-seat palette const (vivid warm ONLY: ink #1e293b, mid #64748b, teal #059669, tealInk #334155, amber #d97706, orange #ea580c, red #dc2626, panels #fef3c7/#ffedd5, sep #fcd34d, grid #5eead4, white — NEVER blue/indigo, no retired hexes), font const, svg/text helper consts, figure builders, `export const lessonMod2<X>: Lesson`.
+- Census bars (the verifier re-asserts): word floor >= 6000 counted; quiz kind-quiz block 5 items x 5 options with explain >= 40 chars each, the SEAT KEY pinned; exercises 15 questions L1..L6 = 2/3/3/3/2/2, every question `solution` a steps-array (Cengage chain: Sol. first line, connective-led moves, `answer:` terminal), >= 3 questions with `figures: [<svg string>]` solution figures; >= 4 body `kind:'figure'` blocks referenced by prose.
+- Notation laws: NO caret in plain-rendered fields (SVG text, table cells, quiz q/options/explain, captions, objectives, terms, concepts) — use Unicode superscripts (10⁻³⁴, ν², m s⁻¹); carets ONLY inside $...$ KaTeX; SVG text plain text with minus U+2212 (−); every TeX command double-backslashed in TS strings; no lone backslash-letter; no Figure-N prefixes in captions.
+- Every number from pin_check_mod2.py (101/101 GREEN pre-prose) — the engine wins over prose. Exercise answers recomputed by the TS engines.
+- sources keys: codata-2018, einstein-1905, millikan-1916, jee-main-2026-syllabus, ap-physics-2-ced, ipho-syllabus (banked/added in SOURCE_LOG this run).
+- Study-never-reproduce: every exposition, figure, illustration, quiz item and exercise is OUR OWN.

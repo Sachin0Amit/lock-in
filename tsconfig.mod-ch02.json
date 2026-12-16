@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "bundler",
+    "strict": true, "noEmit": true, "skipLibCheck": true,
+    "jsx": "preserve", "esModuleInterop": true, "isolatedModules": true
+  },
+  "include": [
+    "src/data/library/books/physics/modern-physics/*.ts",
+    "docs/research/mod-ch02-wip/part-mod2A.ts",
+    "docs/research/mod-ch02-wip/part-mod2B.ts",
+    "docs/research/mod-ch02-wip/part-mod2C.ts",
+    "docs/research/mod-ch02-wip/part-mod2D.ts",
+    "scripts/verify-mod-ch02.ts"
+  ]
+}

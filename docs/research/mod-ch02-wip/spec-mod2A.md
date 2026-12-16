@@ -1,0 +1,8 @@
+# SEAT A — lesson 2.1 'Einstein's Equation'
+id mod-einsteins-equation, number '2.1', key [0,4,2,3,0], output part-mod2A.ts (export lessonMod2A).
+prerequisites: ['mod-plancks-postulate', 'mod-the-classical-failure']. sources: ['codata-2018','einstein-1905','jee-main-2026-syllabus'].
+OUTLINE: the 1905 heuristic (light as quanta E = h*nu, the energy-ladder E = nh*nu of Planck continued into free space); Lenard's 1902 trigger data; the one-in-one-out law (one photon -> at most one electron, K_max = h*nu - phi, phi as the single escape toll); the photoelectric equation BOTH forms ($K_\max = h\nu - \varphi$ and $K_\max = hc/\lambda - \varphi$); the eV working register: hc = 1239.842 eV*nm so E(eV) = 1239.842/lambda(nm); the ladder table 200/300/400/500/600/700 nm -> 6.199/4.133/3.100/2.480/2.066/1.771 eV; photon energy in joules (one 500-nm photon = 3.973e-19 J).
+FOLD HOSTED (mode 'section' + example-family): 'Photon Counts Emitted by a Source per Second' — N/s = P/(h*nu) = P*lambda/(hc): 1.00 mW at 500 nm = 2.517e15 photons/s; 2.00 mW doubles to 5.034e15; 1.00 mW at 700 nm = 3.524e15 (longer lambda, MORE photons per watt — the count RISES with lambda); the 60 W bulb modelled all-600 nm = 1.812e20/s.
+PINNED: K_max(Na, 200 nm) = 6.199 - 2.28 = 3.919 eV; E(350 nm) = 3.542 eV; the wave-theory tail named (full failure census rides 2.3).
+FIGURE PLAN (>= 4 body + >= 3 solution): the photon beam -> metal -> electron figure; the energy-ladder/toll-booth diagram (h*nu in, phi toll, K_max out); the E-vs-lambda hyperbola with the ladder table; the photon-count census strip; sol figs: the K_max ladder arithmetic, the count-conversion flow, one more.
+QUIZ 5x5 key [0,4,2,3,0]: definitional/numeric mix on E = h*nu, the eV register, one-in-one-out, counts.
