@@ -2186,3 +2186,11 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-ans-31.sh
 # figures lane sandbox tool: dev-server keepalive preamble (reaper-proof gate opener)
 !/scripts/devup.sh
+
+!/scripts/pin_check_sm2.py
+!/scripts/verify-sm-ch02.ts
+!/scripts/assemble_sm2.py
+!/scripts/e2e-sm2.sh
+!/scripts/count_sm2.ts
+!/scripts/e2e-sm1.page.js
+!/scripts/e2e-sm2.page.js
