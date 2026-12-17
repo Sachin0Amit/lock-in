@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-18 02:15:30 (Asia/Kolkata)",
+  "generated": "2026-12-18 03:44:52 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -68786,7 +68786,7 @@
         "description": "The heart of the shelf: motion described with calculus, forces resolved with the full free-body craft, energy and momentum as the solvers’ twin engines, rotation and gravitation at orbit depth, the folded fluid register, and the Lagrangian-Hamiltonian doorstep.",
         "status": "planned",
         "chaptersPlanned": 12,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -69923,24 +69923,359 @@
             "number": 4,
             "slug": "circular-and-noninertial",
             "title": "Circular Motion and Non-Inertial Frames",
-            "summary": "Uniform and non-uniform circular motion with the centripetal ledger resolved; vertical circles and the conical pendulum; rotating frames with centrifugal and Coriolis pseudo-forces — the GATE register that geophysics later borrows.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Centripetal Ledger",
-              "Vertical Circles",
-              "Rotating Frames",
-              "Coriolis in the Large",
-              "Condition for Oscillation: The Speed Becomes Zero Before Tension",
-              "Condition for Leaving the Circle: Tension Becomes Zero Before Speed",
-              "Important Terminology Related to Circular Motion",
-              "The Coriolis Effect",
-              "Tangential and Radial Acceleration",
-              "Total Acceleration",
-              "Condition for Looping the Loop in Some Other Cases"
+            "summary": "The circular register resolved: the centripetal ledger and its three routes; tangential-radial acceleration triangles; the vertical circle’s three regimes with the rod’s honest threshold; rotating frames with centrifugal and Coriolis pseudo-forces priced both ways — Foucault planes, cyclone spirals and the train-wear census closing the chapter’s largest frames.",
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pmech-centripetal-ledger",
+                "number": "4.1",
+                "title": "The Centripetal Ledger",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7179,
+                "readMins": 36,
+                "concepts": [
+                  "uniform-speed circular motion is accelerated motion, aimed inward",
+                  "the terminology fold: radian, s = rθ, ω = v/r, T_p = 2π/ω, f = 1/T_p",
+                  "three routes, one ledger: a_c = v²/r = ω²r = 4π²r/T_p²",
+                  "centripetal force is the radial resultant’s name, not a fifth force",
+                  "the level-road ceiling v_max = √(μ_s g r), independent of mass",
+                  "the conical pendulum: T cosθ = mg and T sinθ = mv²/r",
+                  "the Moon rides a real 2.72042 × 10⁻³ m/s² ledger (1/3602 of real g)"
+                ],
+                "objectives": [
+                  "Name the fold and the clock: angular position θ in radians with the arc law s = rθ, angular velocity ω = v/r, period T_p = 2π/ω, frequency f = 1/T_p — World A1’s puck (r = 0.8 m, v = 4 m/s) reads ω = 5 rad/s, T_p = 1.256637 s, f = 0.795775 Hz, and the three acceleration routes v²/r, ω²r and 4π²r/T_p² all give a_c = 20 m/s²",
+                  "Close World A1’s ledger: the string’s tension is the only inward provider, so T = m a_c = 0.5 × 20 = 10 N — and centripetal force is the LEDGER NAME for that radial resultant, never a fifth force added to the free-body diagram",
+                  "Re-derive the level-road friction ceiling honestly: mv²/r ≤ μ_s mg gives v_max = √(μ_s g r) = √(0.5 × 10 × 80) = 20 m/s (72 km/h) for World A2’s 1000 kg car, the mass cancelling — and at v = 12 m/s the demand is F_c = 1800 N with μ_min = 0.18",
+                  "Read the conical pendulum’s tilted ledger: at θ = 30°, L = 2.5 m the bob sweeps r = 1.25 m at depth h = 2.165064 m with ω = 2.149137 rad/s and period 2.923581 s = 2π√(L cosθ/g); the tension 11.547005 N splits into T sinθ = 5.773503 N = mv²/r and T cosθ = 10 N = mg",
+                  "Census the Moon in REAL constants — the honesty capstone: r = 3.84 × 10⁸ m, ω = 2.66167 × 10⁻⁶ rad/s, a_c = 2.72042 × 10⁻³ m/s² = 2.776 × 10⁻⁴ of the real g = 9.8 m/s² (about 1/3602) — the Moon RIDES a centripetal ledger, killing the weightless-because-no-gravity misread",
+                  "Convert fluently among the four currencies v, ω, T_p and f on the wheel of Figure 4, and run the ledger discipline on any new world: name the provider, write m a_c = radial resultant, then read the texture — the craft seat 4.2 extends to changing-speed circles"
+                ],
+                "prerequisites": [
+                  "pmech-the-force-register"
+                ],
+                "sources": [
+                  "ncert-class11-laws-of-motion",
+                  "openstax-up1-circular-motion",
+                  "jeemain-2026-laws-of-motion-unit",
+                  "mechanics-ch03-force-registers"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 20,
+                  "list": 1,
+                  "table": 2,
+                  "figure": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-tangential-radial-acceleration",
+                "number": "4.2",
+                "title": "Tangential and Radial Acceleration",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8310,
+                "readMins": 42,
+                "concepts": [
+                  "two orthogonal books for one circle: tangent and radius",
+                  "tangential acceleration changes the speed, never the direction",
+                  "radial acceleration a_r = v²/r turns the velocity inward",
+                  "the total-acceleration triangle: |a| = √(a_t² + a_r²)",
+                  "the direction law tanφ = a_t/a_r, φ measured from the radius",
+                  "World B4: T = 2mg at the pendulum’s bottom, derived not quoted",
+                  "the v² dominance: threefold speed buys ninefold radial"
+                ],
+                "objectives": [
+                  "Split any changing-speed circle into its two orthogonal books — tangential a_t along the motion (changing the speed’s magnitude) and radial a_r = v²/r toward the center (turning the velocity) — and name the fold: the pool’s Total Acceleration lives here as one triangle, one lesson",
+                  "Close World B1’s speeding bend: r = 60 m, v = 12 m/s, a_t = 3 m/s² gives a_r = 2.4 m/s², |a| = √14.76 = 3.841873 m/s², tanφ = 1.25 → φ = 51.340197° from the radius and 38.659803° from the velocity",
+                  "Run the sign bookkeeping on World B2’s braked mirror: a_t = −2.5 m/s² against the motion, a_r = 5 m/s², |a| = √31.25 = 5.590170 m/s² — the magnitude blind to the sign, the lean flipped behind the radius",
+                  "Witness the v² dominance on World B3: the 0.6 m puck spun 2 → 6 m/s in 2 s holds a_t = 2 m/s² while a_r climbs 6.666667 → 26.666667 → 60 m/s² — threefold speed, ninefold radial, a 30× dominance ratio at the end",
+                  "Derive the famous doubling at World B4’s exact bottom: L = 0.9 m, v = 3 m/s gives a_r = 10 = g exactly and a_t = 0, so T = m(g + v²/L) = 20 N = 2mg — then whip the same instant (World B5) to |a| = 11.180340 m/s² tilted 26.565051° forward of the radius",
+                  "Resolve honestly: both components are the second law along the circle’s two natural axes — the radial resultant of real forces over m is a_r, the tangential resultant over m is a_t — no fifth force, no new physics, one triangle"
+                ],
+                "prerequisites": [
+                  "pmech-centripetal-ledger"
+                ],
+                "sources": [
+                  "ncert-class11-laws-of-motion",
+                  "openstax-up1-circular-motion",
+                  "jeemain-2026-laws-of-motion-unit",
+                  "mechanics-ch03-force-registers"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 26,
+                  "list": 1,
+                  "figure": 4,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-vertical-circles",
+                "number": "4.3",
+                "title": "Vertical Circles",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8841,
+                "readMins": 44,
+                "concepts": [
+                  "vertical circle",
+                  "loop threshold √(5gr)",
+                  "slack string",
+                  "three-regime census",
+                  "wall of death",
+                  "rod compression",
+                  "verge",
+                  "apparent weight"
+                ],
+                "objectives": [
+                  "Turn the centripetal ledger vertical: read the radial equation T = mv²/r + mg·cosφ at every station of a loop, with φ measured from the downward vertical, and explain why the bottom is the heavy station (World C1: T = 60 N = 6mg at the verge) and the top the light one where the weight HELPS.",
+                  "Price World C1’s bucket completely: the top minimum √(gr) = 2.236068 m/s where the weight alone turns the velocity with T_top = 0, the 8 N top tension at v_top = 3 m/s, the verge bottom speed √(5gr) = 5 m/s exactly, and the famous 6× tension read honestly as mg + mv_b²/r.",
+                  "Run the three-regime census on World C3’s r = 0.9 m bob against the v_b² ledger boundaries 2gr = 18 and 5gr = 45: the 4 m/s launch oscillates and stalls at φ = 83.620630° with cosφ = 1/9 and T = 1.111111 N; the 6 m/s launch leaves at φ = 131.810315° with cosφ = −2/3 and v² = 6 on both the radial and energy routes; the 7 m/s launch loops with v_top² = 13 and T_top = 4.444444 N per kg.",
+                  "Price World C2’s wall of death: the normal IS the inward ledger (N = mv²/r), friction holds the weight, and the threshold v_min = √(gr/μ) = √(40/0.4) = 10 m/s exactly, with the 14.4m ≥ 10m friction margin at 12 m/s and the rotor’s cousin named for seat 4.4.",
+                  "Switch the string for the rod (World C4): push becomes possible, slack impossible, and the loop threshold drops to v_b = √(4gr) = 6 m/s — the same launch that left the string at 131.810315° loops the rod, whose top carries −mg = −10 N per kg of compression.",
+                  "Kill the register’s most persistent misread on sight: √(gr) is the top minimum, while 2gr is the oscillation boundary in the LAUNCH speed v_b² — two different stations, two different questions, one pair of equations."
+                ],
+                "prerequisites": [
+                  "pmech-tangential-radial-acceleration"
+                ],
+                "sources": [
+                  "ncert-class11-laws-of-motion",
+                  "openstax-up1-circular-motion",
+                  "jeemain-2026-laws-of-motion-unit",
+                  "mechanics-ch03-force-registers"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 33,
+                  "list": 2,
+                  "figure": 4,
+                  "image": 1,
+                  "table": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-rotating-frames",
+                "number": "4.4",
+                "title": "Rotating Frames",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7429,
+                "readMins": 37,
+                "concepts": [
+                  "inertial and non-inertial frames",
+                  "the centrifugal pseudo-force m·ω²r",
+                  "apparent gravity and the leaning plumb",
+                  "the Rotor’s friction floor at ω = 10/3",
+                  "the crate’s straight-line truth",
+                  "the Earth’s ω²R cos²λ reduction",
+                  "effective gravity g_eff",
+                  "RCF and the 987g centrifuge"
+                ],
+                "objectives": [
+                  "Define inertial and non-inertial frames operationally, state the pseudo-force rule −m·a_frame, and run World D1 both ways: a car on r = 40 m at v = 8 m/s carries a_c = 1.6 m/s², leans its pendulum at tanθ = 0.16 → 9.090277°, and reads apparent gravity √(100 + 2.56) = 10.127191 m/s² — one physics, two frame readings.",
+                  "Price World D2’s Rotor from both ledgers: the hold condition μmω²r ≥ mg gives ω_min = √(g/(μr)) = √(10/0.9) = 10/3 = 3.333333 rad/s (f = 0.530516 rev/s), and at ω = 6 the wall supplies a_c = 108 m/s² = 10.8g with friction ceiling 32.4m ≥ 10m — 4.3’s wall of death re-read from inside the drum.",
+                  "Run World D3 in both frames: the crate slips above v = √(μgr) = √125 = 11.180340 m/s; at v = 8 the needed bend 2.56 ≤ μg = 5 holds; and the ground frame shows the crate going STRAIGHT along the tangent while the truck curves away — the opening gap is the truck frame’s “outward slide”.",
+                  "Census the Earth’s spin with real constants honesty-named: ω_E = 2π/86164 s = 7.292124 × 10⁻⁵ rad/s and ω²R = 0.034031 m/s² give g_eff = 9.765969 m/s² at the equator, 9.791492 at 60° latitude, 9.8 at the poles — the cos²λ ladder that also built the equatorial bulge.",
+                  "Register World D5’s centrifuge: r = 0.1 m at 3000 rpm is ω = 314.159265 rad/s and a_c = 9869.604 m/s² ≈ 987g of RCF, doubling the spin to 6000 rpm quadruples the field to 39478.418 ≈ 3948g — the ∝ ω² lever that separates blood in minutes.",
+                  "Apply the honesty contract everywhere: pseudo-forces are frame-dependent bookkeeping with no third-law partner, they vanish with the frame, they are exactly proportional to mass, and every rotating-frame verdict must survive re-reading in the ground frame."
+                ],
+                "prerequisites": [
+                  "pmech-vertical-circles"
+                ],
+                "sources": [
+                  "ncert-class11-laws-of-motion",
+                  "openstax-up1-fictitious-forces",
+                  "jeemain-2026-laws-of-motion-unit",
+                  "mechanics-ch03-force-registers"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 27,
+                  "list": 1,
+                  "figure": 4,
+                  "image": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-coriolis-in-the-large",
+                "number": "4.5",
+                "title": "Coriolis in the Large",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7512,
+                "readMins": 38,
+                "concepts": [
+                  "the Coriolis term 2ωv",
+                  "rightward north, leftward south",
+                  "the exact rotating-frame transform",
+                  "the small-ωt window honesty",
+                  "Foucault precession 15·sinλ",
+                  "the cyclone register",
+                  "tiny accelerations granted time"
+                ],
+                "objectives": [
+                  "Define the Coriolis bookkeeping term a_Cor = 2ωv per unit mass — always perpendicular to the velocity, rightward of motion in the northern hemisphere, leftward in the southern — and price World E1 exactly: ω_E = 7.292124 × 10⁻⁵ rad/s against a v = 10 m/s wind gives 1.458425 × 10⁻³ m/s², just 1.488 × 10⁻⁴ of the real g = 9.8, yet ½at² over one hour writes 9450.6 m ≈ 9.45 km of sideways drift.",
+                  "Run World E2 both ways and honestly: a ball thrown radially outward at u = 3 m/s on a disc spinning at ω = 2 rad/s travels dead straight in the ground frame, while the rotating frame reads the exact transform x′ = ut·cos(ωt), y′ = −ut·sin(ωt) — at t = 1 s the point (−1.248441, −2.727892), where the small-ωt law y′ ≈ −ωut² wrongly reads −6; the same law at t = 0.1 s reads −0.06 against the exact −0.059601 and is honest there.",
+                  "Derive World E3’s Foucault register Ω = 15·sinλ °/h from the geometry of a latitude circle: the pole carries the full 15 °/h, Delhi at λ = 28.6° precesses at 7.180380 °/h (a full turn in 50.136637 h ≈ 2.09 days), the equator stands at exactly 0 — the pendulum’s plane stays fixed in the inertial frame while the floor turns beneath it.",
+                  "Assemble World E4’s cyclone register from E1’s number: inflow deflected right of motion in the northern hemisphere spirals counterclockwise into a low, leftward in the southern spirals clockwise, the bend is 1.488 × 10⁻⁴ of g so the spiral forms over days of accumulated turning, and on the equator’s line the term vanishes — no cyclones there.",
+                  "Audit World E5 honestly: a v = 30 m/s train carries a_Cor = 4.375274 × 10⁻³ m/s² (4.464 × 10⁻⁴ of g, a 437.527 N sideways lean on 10⁵ kg) that shows up in years of rail-wear censuses and never in a single trip — the register where construction asymmetries dominate and the sink-drain myth dies.",
+                  "Carry the chapter’s largest frames back to its smallest ledger: the same 2ωv term returns in the trade winds and the Ekman spiral, the Foucault pendulum is the ground’s own rotation made visible, and every verdict of this seat must survive the re-read in the ground frame that seats 4.1 through 4.4 taught."
+                ],
+                "prerequisites": [
+                  "pmech-rotating-frames"
+                ],
+                "sources": [
+                  "ncert-class11-laws-of-motion",
+                  "openstax-up1-fictitious-forces",
+                  "jeemain-2026-laws-of-motion-unit",
+                  "mechanics-ch03-force-registers"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 22,
+                  "list": 1,
+                  "figure": 3,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-the-rotation-register",
+                "number": "4.R",
+                "title": "The Rotation Registers",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6837,
+                "readMins": 34,
+                "concepts": [
+                  "the chapter ledger re-witnessed",
+                  "the conversion census v-ω-T-f",
+                  "the vertical-circle regime map",
+                  "inertial versus rotating readings",
+                  "five misreads honestly killed",
+                  "the honesty register",
+                  "carry-forward to energy and torque"
+                ],
+                "objectives": [
+                  "Re-witness every World of the chapter in one ledger — A1’s 20 m/s² puck and 10 N string, A3’s 2.923581 s conical period and 11.547005 N tension, C3’s three regimes on r = 0.9 m, D2’s 10/3 rad/s Rotor, D4’s 0.034031 m/s² equatorial reduction, D5’s 987g centrifuge, E1’s 9.45 km wind and E3’s 7.180380 °/h Foucault plane — so the chapter reads as one indexed whole.",
+                  "Master the four-way conversion census v = ωr, ω = 2π/T_p, T_p = 2π/ω, f = 1/T_p on A1’s own numbers: 4 m/s, 5 rad/s, 1.256637 s and 0.795775 Hz are one state dressed four ways, and a_c = v²/r = ω²r = 4π²r/T_p² = 20 m/s² whichever route carries the books.",
+                  "Read the regime map of the vertical circle on r = 0.9 m — the oscillation ceiling 2gr = 18, the rod’s threshold 4gr = 36, the loop floor 5gr = 45 — and seat every witness honestly: v_b = 4 oscillates to a stop at cosφ = 1/9, v_b = 6 leaves at cosφ = −2/3, v_b = 7 loops with v_top² = 13, and the same 6 that leaves the string loops on the rod.",
+                  "Hold the frame law that guards every rotating-frame verdict: one event, two ledgers, pseudo-forces entered only inside the accelerating frame, no third-law partner, vanishing with the frame, exactly proportional to mass — D1’s 9.090277° lean, D3’s straight-line crate, D4’s 0.034031 m/s² and E1’s 2ωv all re-readable in the ground frame.",
+                  "Kill the five standing misreads with arithmetic: the centripetal force is a ledger name for the radial resultant of real forces, √(gr) is the top minimum while 2gr is the oscillation boundary, the centrifugal term is frame-dependent bookkeeping, the Coriolis term decides cyclones and never sink drains, and the Moon rides a real 2.72042 × 10⁻³ m/s² ledger — no weightlessness from missing gravity.",
+                  "Carry the chapter forward honestly: chapter 5’s work-energy method re-derives the vertical-circle thresholds as energy shortcuts, chapter 7’s rotational dynamics grows the ω-ledger into torque arms and angular momentum, and the geophysics of chapter 4.5’s close — trade winds, Ekman layers, the Foucault register — borrows 2ωv exactly as priced."
+                ],
+                "prerequisites": [
+                  "pmech-coriolis-in-the-large"
+                ],
+                "sources": [
+                  "ncert-class11-laws-of-motion",
+                  "openstax-up1-circular-motion",
+                  "libretexts-uniform-circular-motion",
+                  "mechanics-ch03-force-registers"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 12,
+                  "table": 4,
+                  "figure": 3,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 46108
           },
           {
             "number": 5,
@@ -100253,13 +100588,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 692,
-      "totalLines": 788766,
+      "totalLines": 788748,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 743871,
+        "src/data/library (content model + books)": 743853,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -189734,33 +190069,273 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "17166c006e546c8cb40cd2a00bbc305d28ce4279",
+      "short": "17166c00",
+      "date": "2026-12-17 20:44",
+      "message": "exam-gap RUN 30: cell-biology ch.3 'Membranes and Transport' CLOSED COMPLETE 4/4 (33,163 words; the stale-current repair — run 11 had closed ch.2, the pointer re-derived ch.3 from book.ts; THE FIRST-TRY FOUR-SEAT SWARM after nine empty-death fires: cell301 95/95 9,026w, cell302 120/120 8,569w with the 100-mM dC catch, cell303 87/87 7,826w, cell304 112/112 7,742w; pin_check_cell301 80/80 pre-prose; verify-cellbio-ch03 73/73 with the 12 whole-book + whole-library key census; keys [0,1,3,1,4]/[0,2,1,1,4]/[0,1,4,3,0]/[0,1,2,4,1] library-fresh vs the live 960 bank, the reserved statistics key untouched; SVG audit 12->0 across two at-source rounds incl. the SMUDGE no-halo fix; e2e-cellbio3 192/192 on the prod-standalone after the dev-OOM wall; the recycled-sandbox DB rebuilt, pack v2 964 written +4 exactly 7,495,956 words check PASS; lint/tsc 0 new on the lane's files (290 inherited sibling errors stand); coverage 861/861, toc 4023/4023; RESEARCH: ibio re-verified (the 37th IBO 2026 Vilnius) + neet-ug extended with the ch.3 written mapping + six primary citation keys; STEP-0: 372+ commits behind, 856 strays stashed (incl. the redundant cellbio2 duplicate of run-11's shipped ch.2, discarded FIRST-SHIPPED-STANDS), reset to origin/main 02bb689c; ledgers + PROGRESS examGapRun30 + pointer -> RUN 31 slot 3 medical-sciences/anatomy; no token in any file",
+      "filesChanged": 33,
+      "insertions": 12495,
+      "deletions": 65,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 15,
+          "del": 10
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 13,
+          "del": 2
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 432,
+          "del": 33
+        },
+        {
+          "path": "docs/research/cellbio-ch03-wip/part-cell301.ts",
+          "add": 1125,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch03-wip/part-cell302.ts",
+          "add": 1164,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch03-wip/part-cell303.ts",
+          "add": 946,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch03-wip/part-cell304.ts",
+          "add": 1156,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch03-wip/pin_check_cell301.py",
+          "add": 277,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch03-wip/spec-cell301.md",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch03-wip/spec-cell302.md",
+          "add": 45,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch03-wip/spec-cell303.md",
+          "add": 46,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch03-wip/spec-cell304.md",
+          "add": 46,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch03-wip/v-cell301.ts",
+          "add": 352,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch03-wip/v-cell302.ts",
+          "add": 713,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch03-wip/v-cell303.ts",
+          "add": 244,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch03-wip/v-cell304.ts",
+          "add": 543,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cellbio3.py",
+          "add": 219,
+          "del": 0
+        },
+        {
+          "path": "scripts/dump_quiz_bank.ts",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cell-31.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cell-32.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cell-33.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cell-34.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cellbio3.sh",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "scripts/quiz_key_bank.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cellbio-ch03.ts",
+          "add": 268,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/biology/cell-biology/book.ts",
+          "add": 7,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/biology/cell-biology/ch-03.ts",
+          "add": 4462,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.cellbio3.json",
+          "add": 14,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "2cf1bc85c2953f3d06aec521215ecd82c37ebf4a",
+      "short": "2cf1bc85",
+      "date": "2026-12-17 20:46",
+      "message": "exam-gap RUN 30 push record — 096e6d7d..17166c00 synced (the chemistry RUN 21 + eng RUN 22 mid-fire collision ridden by the FIRST-SHIPPED-STANDS rebase; three shared-ledger conflicts union-resolved on the remote base; re-gated on the merged tree: verify-cellbio-ch03 73/73, pack v3 964 written check PASS, coverage 861/861, toc 4023/4023; ls-remote == HEAD == 17166c00; no token anywhere)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "6deb80b4994e89df5acb6c158b9fc14975f32d85",
+      "short": "6deb80b4",
+      "date": "2026-12-17 20:50",
+      "message": "ENG RUN 22 seat 2.2 BANKED: part-som202.ts landed whole (som202 'Hooke, Poisson and the Shear Relation', 6 body + 2 solution figures, quiz key [1,0,4,4,1], census 3/3/2/2/2/1, ~6,050 words) — orchestrator-writes after the wave + fast-tier solo relaunch both died empty (the 21st-25th consecutive record)",
+      "filesChanged": 1,
+      "insertions": 556,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/sm-ch02-wip/part-som202.ts",
+          "add": 556,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "0fb22b21dbbbfb69d14d273384a9505319784252",
+      "short": "0fb22b21",
+      "date": "2026-12-17 20:57",
+      "message": "ENG RUN 22 seat 2.1 BANKED: part-som201.ts landed whole (som201 'The Stress-Strain Diagram, Read Honestly', 6 body + 2 solution figures, quiz key [3,3,3,2,1], census 3/3/2/2/2/1, ~6,1xx words) — orchestrator-writes",
+      "filesChanged": 1,
+      "insertions": 556,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/sm-ch02-wip/part-som201.ts",
+          "add": 556,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5d5714d40d9bf46023b2f3cfbc1dcc15fa28b1fd",
+      "short": "5d5714d4",
+      "date": "2026-12-17 20:57",
+      "message": "ENG RUN 22 seat 2.1 word-floor top-up: sign-convention derivation + closing paras — som201 6,0xx counted words, all structural checks green",
+      "filesChanged": 1,
+      "insertions": 8,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/sm-ch02-wip/part-som201.ts",
+          "add": 8,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 213,
+    "chaptersWritten": 214,
     "chaptersInProgress": 0,
-    "lessonsWritten": 964,
-    "wordsAuthored": 7495956,
+    "lessonsWritten": 970,
+    "wordsAuthored": 7542064,
     "termsDefined": 9039,
-    "quizItems": 4820,
-    "exerciseQuestions": 10876,
+    "quizItems": 4850,
+    "exerciseQuestions": 10948,
     "blockTotals": {
-      "para": 22700,
+      "para": 22840,
       "callout": 6349,
-      "heading": 6410,
-      "list": 899,
+      "heading": 6458,
+      "list": 906,
       "terms": 1303,
-      "image": 114,
+      "image": 116,
       "equation": 1129,
-      "figure": 3423,
+      "figure": 3445,
       "derivation": 1566,
-      "table": 2099,
+      "table": 2110,
       "example": 3540,
-      "quiz": 964,
-      "exercises": 968,
+      "quiz": 970,
+      "exercises": 974,
       "formula": 2886,
       "algorithm": 574,
       "glossary": 2,
