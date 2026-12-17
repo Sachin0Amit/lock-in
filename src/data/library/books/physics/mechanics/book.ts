@@ -2,20 +2,22 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
 
 /**
  * Mechanics — the second book of the Physics shelf.
  *
- * STATUS: IN-PROGRESS (PHYSICS RUN 19, 2026-12-16 — ch.3 'Newton's Laws in Full'
- * CLOSED COMPLETE 7 of 7 (~47k chapter words, seven gated seats, two gated
- * rasters, the honest kinetic-floor model shipped everywhere — breakaway
- * 12.5 N static / 10 N kinetic toll / slip threshold F = M·g·(μs_AB +
- * μk_floor) = 30 N, the old 32.5 static-mid-band misread kept ONLY as a
- * teaching distractor) by the RUN 17/18 seat swarm + the RUN 19 close
- * chain. ch.2 'Kinematics in Two Dimensions' CLOSED COMPLETE 6 of 6
- * (~44k chapter words, two gated rasters) by PHYSICS RUN 16 (2026-12-13);
- * ch.1 'Kinematics in One Dimension' CLOSED COMPLETE 6 of 6 by PHYSICS
- * RUN 15 (2026-12-12). Seven chapters planned remain.
+ * STATUS: IN-PROGRESS (PHYSICS RUN 21, 2026-12-18 — ch.4 'Circular Motion
+ * and Non-Inertial Frames' CLOSED COMPLETE 6 of 6 (~46k chapter words, six
+ * gated seats, two gated rasters, the honest-model law shipped everywhere —
+ * g = 10 in the classroom worlds with the real 9.8 named; REAL constants in
+ * the planetary worlds A4/D4/E1-E5; every approximation carried with its
+ * window) by the RUN 20 seat swarm + the RUN 21 close chain. ch.3 'Newton's
+ * Laws in Full' CLOSED COMPLETE 7 of 7 (~47k chapter words) by PHYSICS RUN
+ * 19 (2026-12-16); ch.2 'Kinematics in Two Dimensions' CLOSED COMPLETE 6 of
+ * 6 (~44k chapter words, two gated rasters) by PHYSICS RUN 16 (2026-12-13);
+ * ch.1 'Kinematics in One Dimension' CLOSED COMPLETE 6 of 6 by PHYSICS RUN
+ * 15 (2026-12-12). Eight chapters planned remain.
  * POSITIONING (no-duplication contract): Mechanics owns the calculus-based classical register (the JEE units Kinematics, Laws of Motion, Work Power Energy, Rotational Motion, Gravitation; the GATE PH Classical Mechanics section incl. the Lagrangian/Hamiltonian formulations read this pass). The fluid-mechanics backlog line is FOLDED here (fluid statics + dynamics chapters) with the engineering shelf’s fluid-mechanics book cross-referenced for the thermo-fluids applied side; properties-of-matter owns the matter-side (viscosity and surface tension deep).
  *
  * RESEARCH PHASE (2026-11-16):
@@ -30,28 +32,8 @@ const chapters: Chapter[] = [
 
   chapter3,
 
-  {
-    number: 4,
-    slug: 'circular-and-noninertial',
-    title: 'Circular Motion and Non-Inertial Frames',
-    summary:
-      'Uniform and non-uniform circular motion with the centripetal ledger resolved; vertical circles and the conical pendulum; rotating frames with centrifugal and Coriolis pseudo-forces — the GATE register that geophysics later borrows.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Centripetal Ledger',
-      'Vertical Circles',
-      'Rotating Frames',
-      'Coriolis in the Large',
-      'Condition for Oscillation: The Speed Becomes Zero Before Tension',
-      'Condition for Leaving the Circle: Tension Becomes Zero Before Speed',
-      'Important Terminology Related to Circular Motion',
-      'The Coriolis Effect',
-      'Tangential and Radial Acceleration',
-      'Total Acceleration',
-      'Condition for Looping the Loop in Some Other Cases',
-    ],
-  },
+  chapter4,
+
   {
     number: 5,
     slug: 'work-energy-deep',
