@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-18 04:25:29 (Asia/Kolkata)",
+  "generated": "2026-12-18 05:27:22 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -93857,7 +93857,7 @@
         "description": "The medical anatomical discipline: the language and planes first (the anatomical position, the directional terms, the planes and the imaging cross-sections); the regional register — the upper limb from the shoulder’s brachial plexus to the hand’s thenar eminence; the thorax with its walls, the pleural cavities, the mediastinum and the heart’s surface anatomy; the abdomen’s nine-region map with the peritoneal reflections and the retroperitoneal organs; the pelvis and lower limb with the pelvic diaphragm and the femoral triangle; the head and neck with the triangles, the cranial nerves’ exits and the cervical fascia; the neuroanatomy core (the spinal cord’s tracts, the brainstem’s levels, the basal ganglia, the ventricles and the cortical lobes with the internal capsule’s honesty); the embryological view cross-referenced for the congenital register; the sectional-and-imaging correlate (the CT and MRI planes read with the landmarks); and the living-and-clinical craft — the surface projections, the percussion-and-auscultation landmarks and the common nerve-injury registers priced for the ward.",
         "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 4,
+        "chaptersWritten": 5,
         "chapters": [
           {
             "number": 1,
@@ -94930,16 +94930,252 @@
             "slug": "head-neck",
             "title": "The Head and Neck",
             "summary": "The cephalic register: the skull’s cranial-and-facial map with the foramina’s nerve-and-vessel honesty; the scalp’s five-layer craft (the danger space priced); the face’s parotid region (the facial nerve’s branches inside the parotid honesty — the surgical consequence); the neck’s triangles (the anterior’s posterior’s contents with the thyroid-and-parathyroid register); the cervical fascia’s spaces (the infection-spread routes); the cranial nerves’ exits-and-distributions (the twelve walked once with the clinical sign each leaves when injured); the pharynx-and-larynx (the swallowing-and-voice registers, the recurrent laryngeal nerve’s thyroid-surgery honesty); and the eye’s ear clinical anatomy (the orbit’s contents, the middle ear’s ossicular chain with the facial nerve’s intimate honesty).",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Foramina’s Honesty by Drill",
-              "The Parotid’s Facial-Nerve Craft",
-              "The Twelve Nerves Walked with Their Signs",
-              "The Recurrent-Laryngeal Honesty Priced"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "anat-the-foraminas-honesty-by-drill",
+                "number": "5.1",
+                "title": "The Foramina’s Honesty by Drill",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6971,
+                "readMins": 35,
+                "concepts": [
+                  "skull base foramina",
+                  "anterior cranial fossa",
+                  "middle cranial fossa",
+                  "posterior cranial fossa",
+                  "superior orbital fissure",
+                  "scalp layers"
+                ],
+                "objectives": [
+                  "Read the skull base as 3 terraces and place all 12 named openings on them.",
+                  "Price the anterior terrace: the cribriform plate’s about 20 olfactory filaments and the CSF rhinorrhoea its fragility buys.",
+                  "Recount the middle terrace’s 7 doors — the optic pair, the fissure’s 4 nerves and 1 vein, rotundum, ovale, spinosum, lacerum and the carotid canal.",
+                  "Recount the posterior terrace’s 4 doors — the meatus, the jugular trio and its 2 sinuses, the hypoglossal canal and the magnum’s 4 families.",
+                  "Stack the scalp’s 5 layers and derive the danger space’s emissary route to the vault."
+                ],
+                "prerequisites": [
+                  "anat-the-femoral-triangle-and-the-lower-limb-core"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 19,
+                  "callout": 7,
+                  "heading": 6,
+                  "figure": 4,
+                  "derivation": 2,
+                  "formula": 1,
+                  "table": 2,
+                  "list": 1,
+                  "example": 1,
+                  "terms": 2,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 2,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 11
+              },
+              {
+                "id": "anat-the-parotids-facial-nerve-craft",
+                "number": "5.2",
+                "title": "The Parotid’s Facial-Nerve Craft",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6047,
+                "readMins": 30,
+                "concepts": [
+                  "parotid gland",
+                  "pes anserinus",
+                  "parotid duct",
+                  "otic ganglion relay",
+                  "Frey syndrome",
+                  "danger area of the face"
+                ],
+                "objectives": [
+                  "Place the parotid gland in its box and name the capsule’s sensory nerves.",
+                  "Recite the in·gland sandwich in depth order and explain why the surgeon finds the nerve first.",
+                  "Fan the pes anserinus’s 5 branches and price the marginal mandibular’s stake.",
+                  "Trace the duct’s 3 acts and the parasympathetic relay’s 5 links through the otic ganglion.",
+                  "Name the two parotid syndromes and walk the danger area’s single venous route."
+                ],
+                "prerequisites": [
+                  "anat-the-foraminas-honesty-by-drill"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 20,
+                  "heading": 8,
+                  "callout": 8,
+                  "figure": 4,
+                  "derivation": 3,
+                  "example": 1,
+                  "list": 2,
+                  "table": 3,
+                  "formula": 1,
+                  "terms": 2,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 3,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "anat-the-twelve-nerves-walked-with-their-signs",
+                "number": "5.3",
+                "title": "The Twelve Nerves Walked with Their Signs",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6029,
+                "readMins": 30,
+                "concepts": [
+                  "cranial nerves",
+                  "corneal reflex",
+                  "parasympathetic ganglia",
+                  "extraocular muscles",
+                  "Bell palsy",
+                  "chorda tympani"
+                ],
+                "objectives": [
+                  "Walk all 12 cranial nerves with exit, distribution and the injury sign each leaves.",
+                  "Derive the SO4·LR6 census and read the three eye·mover palsies at a glance.",
+                  "Split the trigeminal’s 3 divisions and price the corneal reflex’s afferent·efferent pair.",
+                  "Trace VII’s canal journey and the chorda tympani’s middle·ear honesty.",
+                  "Hang the 4 parasympathetic ganglia on their carrier nerves and close the autonomic loop."
+                ],
+                "prerequisites": [
+                  "anat-the-parotids-facial-nerve-craft"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 22,
+                  "heading": 6,
+                  "callout": 5,
+                  "figure": 4,
+                  "example": 2,
+                  "table": 3,
+                  "derivation": 2,
+                  "formula": 1,
+                  "list": 2,
+                  "terms": 2,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "anat-the-recurrent-laryngeal-honesty-priced",
+                "number": "5.4",
+                "title": "The Recurrent·Laryngeal Honesty Priced",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6030,
+                "readMins": 30,
+                "concepts": [
+                  "neck triangles",
+                  "cervical fascia",
+                  "thyroid gland",
+                  "recurrent laryngeal nerve",
+                  "larynx cartilages",
+                  "Killian dehiscence"
+                ],
+                "objectives": [
+                  "Map the neck’s 6 rooms and the fascia’s 4 layers with the 1 danger space.",
+                  "Stage the thyroid’s 2 lobes, 1 isthmus and 4 parathyroids with their embryology honesty.",
+                  "Walk the recurrent laryngeal’s two hooks and its groove climb to the larynx.",
+                  "Price the 2 dangerous artery·nerve pairs and the 9·muscle·1·exception census.",
+                  "Close the chapter with the swallow’s stage: 9 cartilages, 3 parts, 1 dehiscence."
+                ],
+                "prerequisites": [
+                  "anat-the-twelve-nerves-walked-with-their-signs"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 24,
+                  "heading": 8,
+                  "callout": 5,
+                  "figure": 4,
+                  "derivation": 2,
+                  "example": 1,
+                  "table": 2,
+                  "formula": 1,
+                  "list": 1,
+                  "terms": 2,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 25077
           },
           {
             "number": 6,
@@ -100589,13 +100825,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 693,
-      "totalLines": 790917,
+      "totalLines": 790905,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 746022,
+        "src/data/library (content model + books)": 746010,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -190605,34 +190841,193 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "3563ca0fb8aeb4d428f61a49d37a037eb8a1c422",
+      "short": "3563ca0f",
+      "date": "2026-12-17 22:54",
+      "message": "figures lane: run 48 — ans-converting-between-bases 3.2 enriched (ch.3 continues): Pass A 4/4 pre-existing figures DOM 0 on the expanded 14-solution page + VLM light/dark with 3 hallucinated FAIL claims refuted at source + pixel zoom (two 12-digit bit-string misreads of the correctly-rendered 11-bit 11111101001 verified against 22 source occurrences; one 32_5 misread of the rendered 35_b); Pass B raster SHIPPED after a 2-reject exact-count ladder — the tailor-atelier one-number-many-dresses scene (slot 2 storybook watercolor) embedded count-free with the six base-names carried by caption text, 5-point gate vs shipped claims PASS, in-context light+dark PASS, webp q88; Pass C +2 code-verified solution SVGs (Q7 the doubling-machine walk acc 1,3,6,13,27 = prefix values with seats 16+8+0+2+1=27; Q10 the two-lane agreement nibble-table vs division both landing 101101_2=45); DOM 6/6 0 issues; gates: scoped tsc 0, lint 0 on lane files (7 inherited elsewhere), pack v2 verify PASS 964 written, route 200, KaTeX 0, E2E 3/3 desktop/mobile/dark on keys [0,1,0,0,0] incl. raster naturalWidth + no overflow 390/1280 + 0 console errors; quiz keys and answers untouched; ledgers + queue entry (1->6 figures) + pointer -> 3.3 ans-arithmetic-in-other-bases cursor 3; STEP-0 ff onto 5d5714d4 with 944 strays quarantined into 2 recoverable stashes; prod-standalone served every gate after the dev-OOM wall (run 9/30 precedent); no token in any file",
+      "filesChanged": 15,
+      "insertions": 1417,
+      "deletions": 1097,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 67,
+          "del": 59
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 93,
+          "del": 43
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 982,
+          "del": 980
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 32,
+          "del": 15
+        },
+        {
+          "path": "public/figures/arithmetic-and-number-systems/ans-3-2-one-number-many-dresses.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/arithmetic-and-number-systems/ans-3-2-one-number-many-dresses.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-ans32.page.js",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-ans32.sh",
+          "add": 46,
+          "del": 0
+        },
+        {
+          "path": "scripts/fig-run48-capture.sh",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-03.ts",
+          "add": 79,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "00a1eda674f68f7058d60be383e5c531b1546db7",
+      "short": "00a1eda6",
+      "date": "2026-12-17 22:56",
+      "message": "figures lane: run 48 push record — c1299828..3563ca0f synced (the exam-gap RUN 31 + physics RUN 21 mid-fire collision ridden by the FIRST-SHIPPED-STANDS rebase; three shared-ledger conflicts union-resolved on the remote base; re-gates on the merged tree: scoped tsc 0, pack v3 verify PASS 970 written; PROGRESS library aggregates re-synced to the merged inventory 970 / 7,542,267 words; ls-remote == HEAD == 3563ca0f; no token anywhere)",
+      "filesChanged": 2,
+      "insertions": 10,
+      "deletions": 9,
+      "files": [
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 9,
+          "del": 9
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "0b53b815222a7061255c292e27a3db9d82f34a8c",
+      "short": "0b53b815",
+      "date": "2026-12-17 23:04",
+      "message": "cs: RUN 68 bank extended — algorithms ch.3 seat 3.3 'Binary Search: the Minimal Case' authored whole (part-alg33-a/b/c.ts, strict tsc 0, caret/entity laws clean): the minimal recurrence T(n)=T(n/2)+1 priced by master case-2 to Theta(lg n) with the closed form floor(lg n)+1 (exact bill 1/2/3/4/5/11); Illustration 1 the quartet 5/10/20/30 priced; the five-hunt walk ledger on [12,28,33,47,55,91] re-verified by this fire's engine (the absent-50 pin-bracket prose disagreement resolved to the engine walk, look count 3 pinned); Illustration 2 the census read; the three-leg live-range invariant derivation + the off-by-one cliff; the decision-tree lower bound lg(n+1) with the floor-ceiling touch at n=6/15/16; the algorithm block; quiz keyed [2,4,1,0,2] per V-ALG33; the 4/5/4 exercise ladder with every solution worked from the pins (the 4/5/5 cliff, the ceiling-mid re-walk, the unsorted-discard counterexample, the quarter-probe pricing, the 2^(d-1) distribution, the 10^9-key index design, the optimality pair); 4 figures (2 body + 2 solution, DLD slate palette, absolute coordinates); seat 3.4 + assembly + verifier + gates + e2e + push ride RUN 69 per the 35-minute law — nothing half-gated ships; no token in any file",
+      "filesChanged": 4,
+      "insertions": 608,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg33-a.ts",
+          "add": 157,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg33-b.ts",
+          "add": 94,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg33-c.ts",
+          "add": 352,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a6490dd758f807e310536cd08828ca6077ecad5c",
+      "short": "a6490dd7",
+      "date": "2026-12-17 23:07",
+      "message": "cs: RUN 68 bank extended again — algorithms ch.3 seat 3.4 part-A unit banked (part-alg34-a.ts, strict tsc 0): the delta-register and Strassen-panel body-figure builders with every value re-verified by this fire's python engine (best window 10 over days 5-13 on [4,-2,3,-7,6,-1,2,-3,5,-4,3,-6,8,-2,1,-5]; M1..M7 = 77,30,-12,-16,24,-7,-21 reproducing the classical C = [[16,12],[14,28]] exactly; 7^10 = 282,475,249 vs 8^10 = 1,073,741,824, factor 3.801) + the opening + the maximum-subarray census with Illustration 1's wholly-left 4 / wholly-right 6 / crossing 10 walk and the Theta(n lg n) verdict; parts b/c + quiz [3,2,4,1,3] + assembly + verifier + gates + e2e + the chapter push ride RUN 69; no token in any file",
+      "filesChanged": 2,
+      "insertions": 128,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg34-a.ts",
+          "add": 127,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 214,
+    "chaptersWritten": 215,
     "chaptersInProgress": 0,
-    "lessonsWritten": 970,
-    "wordsAuthored": 7542267,
-    "termsDefined": 9039,
-    "quizItems": 4850,
-    "exerciseQuestions": 10948,
+    "lessonsWritten": 974,
+    "wordsAuthored": 7567344,
+    "termsDefined": 9086,
+    "quizItems": 4870,
+    "exerciseQuestions": 11008,
     "blockTotals": {
-      "para": 22840,
-      "callout": 6349,
-      "heading": 6458,
-      "list": 906,
-      "terms": 1303,
+      "para": 22925,
+      "callout": 6374,
+      "heading": 6486,
+      "list": 912,
+      "terms": 1311,
       "image": 117,
       "equation": 1129,
-      "figure": 3445,
-      "derivation": 1566,
-      "table": 2110,
-      "example": 3540,
-      "quiz": 970,
-      "exercises": 974,
-      "formula": 2886,
+      "figure": 3461,
+      "derivation": 1575,
+      "table": 2120,
+      "example": 3545,
+      "quiz": 974,
+      "exercises": 978,
+      "formula": 2890,
       "algorithm": 574,
       "glossary": 2,
       "definition": 2

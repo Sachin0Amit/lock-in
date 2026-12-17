@@ -111,7 +111,7 @@ function anat5BFig1(o: { aria: string }): string {
   p.push(anat5BTxt(630, 230, 'back wall', 10.5, anat5BPAL.tealInk, 'middle'))
   p.push(anat5BRrect(300, 40, 220, 26, 6, anat5BPAL.paper, anat5BPAL.accent, 2))
   p.push(anat5BTxt(410, 57, 'external acoustic meatus above', 10.5, anat5BPAL.accent, 'middle', '700'))
-  p.push(anat5BTxt(300, 350, 'the capsule: 2 sensory nerves ride its surface', 11.5, anat5BPAL.conn, 'start', '700'))
+  p.push(anat5BTxt(300, 356, 'the capsule: 2 sensory nerves ride its surface', 11.5, anat5BPAL.conn, 'start', '700'))
   p.push(anat5BLine(320, 366, 320, 396, anat5BPAL.conn, 1.6))
   p.push(anat5BDot(320, 406, 10.8, anat5BPAL.white, anat5BPAL.teal))
   p.push(anat5BTxt(320, 410, '1', 11, anat5BPAL.inkOnPaper, 'middle', '700'))
@@ -159,17 +159,17 @@ function anat5BFig3(o: { aria: string }): string {
   p.push(anat5BTxt(410, 26, 'the pes anserinus: the goose’s foot fans 5 branches', 13.5, anat5BPAL.ink, 'middle', '700'))
   p.push(anat5BDot(320, 220, 16, anat5BPAL.structure))
   p.push(anat5BTxt(320, 225, 'VII', 12, anat5BPAL.white, 'middle', '700'))
-  p.push(anat5BTxt(300, 260, 'emerges at the', 10.5, anat5BPAL.tealInk, 'middle'))
-  p.push(anat5BTxt(300, 276, 'stylomastoid foramen', 10.5, anat5BPAL.tealInk, 'middle'))
+  p.push(anat5BTxt(110, 296, 'emerges at the', 10.5, anat5BPAL.tealInk, 'middle'))
+  p.push(anat5BTxt(110, 312, 'stylomastoid foramen', 10.5, anat5BPAL.tealInk, 'middle'))
   const branches: Array<[string, string, number, number, string]> = [
     ['temporal', 'forehead muscles', 120, 80, anat5BPAL.mid],
     ['zygomatic', 'the eye closers', 150, 140, anat5BPAL.teal],
-    ['buccal ×2', 'straddle the duct', 190, 230, anat5BPAL.conn],
+    ['buccal ×2', 'straddle the duct', 120, 230, anat5BPAL.conn],
     ['marginal mandibular', 'the lower lip', 210, 340, anat5BPAL.accent],
     ['cervical', 'the platysma', 480, 400, anat5BPAL.warn],
   ]
   for (const [name, target, tx, ty, c] of branches) {
-    p.push(anat5BArrow(336, 224, tx + 60, ty + 20, c, 2.2))
+    p.push(anat5BArrow(336, 224, tx + 150, ty + 46, c, 2.2))
     p.push(anat5BRrect(tx, ty, 190, 40, 10, anat5BPAL.paper, c, 1.8))
     p.push(anat5BTxt(tx + 12, ty + 17, name, 12, c, 'start', '700'))
     p.push(anat5BTxt(tx + 12, ty + 33, target, 10, anat5BPAL.tealInk))

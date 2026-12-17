@@ -2214,6 +2214,11 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/assemble_anat5.py
 !/scripts/verify-anat-ch05.ts
 !/docs/research/anatomy-ch05-wip/
+# exception: the exam-gap lane RUN 32 close-chain battery + the fmge registry extension script
+!/scripts/e2e-anat5.sh
+!/scripts/e2e-anat5.page.js
+!/scripts/update_registry_run32.py
+!/scripts/update_ledgers_run32.py
 # exception: figures-lane run 48 tools — the expanded-DOM per-figure capture + the ans 3.2 E2E battery (reusable patterns)
 !/scripts/fig-run48-capture.sh
 !/scripts/e2e-ans32.sh

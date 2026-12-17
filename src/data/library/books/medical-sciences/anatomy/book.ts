@@ -3,11 +3,12 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Anatomy — the first book of the Medical Sciences shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane run 22, 2026-12-15) — ch.1 'The
+ * STATUS: IN-PROGRESS (exam-gap lane run 32, 2026-12-18) — ch.1 'The
  * Language and the Planes' + ch.2 'The Upper Limb' + ch.3 'The Thorax'
- * + ch.4 'The Abdomen and the Pelvis' COMPLETE (17 written lessons in
- * 4 written chapters); chapters 5-8 planned. Lesson ids use the `anat-`
- * prefix (verified unused across all existing lesson ids).
+ * + ch.4 'The Abdomen and the Pelvis' + ch.5 'The Head and Neck'
+ * COMPLETE (21 written lessons in 5 written chapters); chapters 6-8
+ * planned. Lesson ids use the `anat-` prefix (verified unused across
+ * all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Anatomy owns the human regional-and-clinical register. The general-and-comparative architecture belongs to the biology shelf’s animal-anatomy (the sibling views — the general there, the human clinic here); the embryology’s full arc to developmental-biology with the congenital-abnormality register priced here for the clinic; the physiology belongs to medical-physiology; the histology to histology; the NEET-and-FMGE lines are priced here.
  *
@@ -20,27 +21,14 @@ import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
 
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
   chapter3,
   chapter4,
-  {
-    number: 5,
-    slug: 'head-neck',
-    title: 'The Head and Neck',
-    summary:
-      'The cephalic register: the skull\u2019s cranial-and-facial map with the foramina\u2019s nerve-and-vessel honesty; the scalp\u2019s five-layer craft (the danger space priced); the face\u2019s parotid region (the facial nerve\u2019s branches inside the parotid honesty — the surgical consequence); the neck\u2019s triangles (the anterior\u2019s posterior\u2019s contents with the thyroid-and-parathyroid register); the cervical fascia\u2019s spaces (the infection-spread routes); the cranial nerves\u2019 exits-and-distributions (the twelve walked once with the clinical sign each leaves when injured); the pharynx-and-larynx (the swallowing-and-voice registers, the recurrent laryngeal nerve\u2019s thyroid-surgery honesty); and the eye\u2019s ear clinical anatomy (the orbit\u2019s contents, the middle ear\u2019s ossicular chain with the facial nerve\u2019s intimate honesty).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Foramina\u2019s Honesty by Drill',
-      'The Parotid\u2019s Facial-Nerve Craft',
-      'The Twelve Nerves Walked with Their Signs',
-      'The Recurrent-Laryngeal Honesty Priced',
-    ],
-  },
+  chapter5,
   {
     number: 6,
     slug: 'neuroanatomy',

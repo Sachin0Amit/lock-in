@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""assemble_anat5.py — the EXAM-GAP LANE assembler (the 555249 fire, run 31)
+"""assemble_anat5.py — the EXAM-GAP LANE assembler (run 31 bank, run 32 close)
 for the LockIn Library.
 
-CLOSES ANATOMY chapter 4 'The Abdomen and the Pelvis' COMPLETE: builds ch-04.ts
-from the four wip parts (all engines green: anat501 76/76, anat502 85/85,
-anat503 82/82, anat504 77/77 — orchestrator-written after the 6-empty-death
-gateway wall, the runs 5/6/7/14 precedent), swaps book.ts's planned ch.4
-object for the shipped chapter5, and refreshes the STATUS header.
+CLOSES ANATOMY chapter 5 'The Head and Neck' COMPLETE: builds ch-05.ts
+from the four wip parts (all engines green: anat501 87/87, anat502/503/504
+40/40 each — seat A landed whole on the first wave; seats B/C/D
+ORCHESTRATOR-WRITTEN after the 6-empty-death gateway wall, the runs
+22/5/6/7/14 precedent), swaps book.ts's planned ch.5 object for the shipped
+chapter5, and refreshes the STATUS header.
 
   JOB 1  build src/.../medical-sciences/anatomy/ch-05.ts (4 lessons + chapter export)
   JOB 2  swap book.ts chapter5 + refresh STATUS comment
@@ -20,7 +21,7 @@ import re
 ROOT = "/home/z/my-project"
 BOOK_DIR = os.path.join(ROOT, "src/data/library/books/medical-sciences/anatomy")
 WIP = os.path.join(ROOT, "docs/research/anatomy-ch05-wip")
-CH05 = os.path.join(BOOK_DIR, "ch-04.ts")
+CH05 = os.path.join(BOOK_DIR, "ch-05.ts")
 BOOK = os.path.join(BOOK_DIR, "book.ts")
 
 READ = lambda p: open(p, encoding="utf-8").read()
@@ -43,17 +44,17 @@ def strip_import(text: str) -> str:
 
 def chapter_summary() -> str:
     """Reuse the planned ch.4 summary verbatim from book.ts (\\uXXXX unescaped);
-    fall back to the shipped ch-04.ts summary on an already-swapped tree."""
+    fall back to the shipped ch-05.ts summary on an already-swapped tree."""
     book = READ(BOOK)
     m = re.search(
-        r"number: 4,\n    slug: 'head-neck',\n    title: 'The Head and Neck',\n    summary:\s*\n?\s*'((?:[^'\\]|\\.)*)'",
+        r"number: 5,\n    slug: 'head-neck',\n    title: 'The Head and Neck',\n    summary:\s*\n?\s*'((?:[^'\\]|\\.)*)'",
         book,
         flags=re.S,
     )
     if not m:
         shipped = READ(CH05)
-        m = re.search(r"export const chapter5: Chapter = \{\n  number: 4,\n  slug: 'head-neck',\n  title: 'The Head and Neck',\n  summary:\s*\n?\s*'((?:[^'\\]|\\.)*)'", shipped, flags=re.S)
-        assert m, "planned ch.4 summary not found in book.ts or ch-04.ts"
+        m = re.search(r"export const chapter5: Chapter = \{\n  number: 5,\n  slug: 'head-neck',\n  title: 'The Head and Neck',\n  summary:\s*\n?\s*'((?:[^'\\]|\\.)*)'", shipped, flags=re.S)
+        assert m, "planned ch.5 summary not found in book.ts or ch-05.ts"
     raw = m.group(1)
     out = raw.encode("utf-8").decode("unicode_escape").encode("latin-1", "backslashreplace").decode("utf-8")
     return out
@@ -63,11 +64,12 @@ CHAPTER_HEAD = """import type { Block, Chapter, Lesson } from '../../../types'
 
 /**
  * Anatomy — chapter 5 "The Head and Neck" (CLOSED COMPLETE by the
- * EXAM-GAP LANE run 31, the 555249 fire, 2026-12-18 — the ALL-SUBJECTS
- * rotation slot 3, the anatomy book's fifth exam-gap chapter; the whole
- * chapter as a four-seat swarm — seat A landed whole on the first wave;
- * seats B/C/D were ORCHESTRATOR-WRITTEN after six empty seat deaths rode
- * the gateway wall, the runs 22/5/6/7/14 precedent).
+ * EXAM-GAP LANE — banked run 31, closed run 32, the 555249 fires,
+ * 2026-12-18 — the ALL-SUBJECTS rotation slot 3, the anatomy book's
+ * fifth exam-gap chapter; the whole chapter as a four-seat swarm —
+ * seat A landed whole on the first wave; seats B/C/D were
+ * ORCHESTRATOR-WRITTEN after six empty seat deaths rode the gateway
+ * wall, the runs 22/5/6/7/14 precedent).
  *
  * THE PIN REGISTER: docs/research/anatomy-ch05-wip/pin_check_anat501.py
  * (84/84 GREEN) pins every number the chapter prints and the four quiz
@@ -80,7 +82,7 @@ CHAPTER_HEAD = """import type { Block, Chapter, Lesson } from '../../../types'
 
 CHAPTER_TAIL = """
 export const chapter5: Chapter = {
-  number: 4,
+  number: 5,
   slug: 'head-neck',
   title: 'The Head and Neck',
   summary:
@@ -119,22 +121,22 @@ def swap_book() -> None:
     # 1) the import
     if "import { chapter5 } from './ch-05'" not in book:
         book = book.replace(
-            "import { chapter3 } from './ch-03'",
-            "import { chapter3 } from './ch-03'\nimport { chapter5 } from './ch-05'",
+            "import { chapter4 } from './ch-04'",
+            "import { chapter4 } from './ch-04'\nimport { chapter5 } from './ch-05'",
             1,
         )
-    # 2) replace the inline planned ch.4 object with the shipped chapter
+    # 2) replace the inline planned ch.5 object with the shipped chapter
     m = re.search(
-        r"  \{\n    number: 4,\n    slug: 'head-neck',.*?\n  \},\n",
+        r"  \{\n    number: 5,\n    slug: 'head-neck',.*?\n  \},\n",
         book,
         flags=re.S,
     )
     if m:
         book = book[: m.start()] + "  chapter5,\n" + book[m.end():]
     # else: already swapped (re-assembly)
-    # 3) refresh the STATUS header comment (the run-17 block -> the run-22 block)
+    # 3) refresh the STATUS header comment (the run-22 block -> the run-32 block)
     new_status = (
-        " * STATUS: IN-PROGRESS (exam-gap lane run 31, 2026-12-18) — ch.1 'The\n"
+        " * STATUS: IN-PROGRESS (exam-gap lane run 32, 2026-12-18) — ch.1 'The\n"
         " * Language and the Planes' + ch.2 'The Upper Limb' + ch.3 'The Thorax'\n"
         " * + ch.4 'The Abdomen and the Pelvis' + ch.5 'The Head and Neck'\n"
         " * COMPLETE (21 written lessons in 5 written chapters); chapters 6-8\n"
@@ -151,7 +153,7 @@ def swap_book() -> None:
     if n == 1:
         pass  # fresh swap
     else:
-        assert "STATUS: IN-PROGRESS (exam-gap lane run 31" in book, f"STATUS refresh matched {n} times (expected 1) and no run-31 block present"
+        assert "STATUS: IN-PROGRESS (exam-gap lane run 32" in book, f"STATUS refresh matched {n} times (expected 1) and no run-32 block present"
     WRITE(BOOK, book)
 
 

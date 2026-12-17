@@ -1638,7 +1638,7 @@
    "category": "medical-licensure",
    "conductor": "NBEMS (National Board of Examinations in Medical Sciences)",
    "status": "researched",
-   "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: the NBEMS screening test for foreign medical graduates runs twice yearly; the syllabus spans 19 MBBS subjects in two papers — Part A pre-clinical + para-clinical (ANATOMY FIRST AMONG THE PRE-CLINICAL), Part B clinical; anatomy-1 'The Language and the Planes' closes the language/planes/regions entry ground); 2026-12-11 (exam-gap lane run 12: the coverage census extended to the WRITTEN anatomy ch.2 'The Upper Limb' — the written-lesson set now carries the plexus/compartments/injuries/vessels ground); 2026-12-13 (exam-gap lane run 17: the coverage census extended to the WRITTEN anatomy ch.3 'The Thorax' — the written-lesson set now carries the thoracic wall + VAN intercostal plane, the pleural recesses + the consequence register, the 4-compartment mediastinal map, the surface-auscultation ground (anat301-304) and the veterinary-anatomy comparative register (anat305, the BVSc pricing))",
+   "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: the NBEMS screening test for foreign medical graduates runs twice yearly; the syllabus spans 19 MBBS subjects in two papers — Part A pre-clinical + para-clinical (ANATOMY FIRST AMONG THE PRE-CLINICAL), Part B clinical; anatomy-1 'The Language and the Planes' closes the language/planes/regions entry ground); 2026-12-11 (exam-gap lane run 12: the coverage census extended to the WRITTEN anatomy ch.2 'The Upper Limb' — the written-lesson set now carries the plexus/compartments/injuries/vessels ground); 2026-12-13 (exam-gap lane run 17: the coverage census extended to the WRITTEN anatomy ch.3 'The Thorax' — the written-lesson set now carries the thoracic wall + VAN intercostal plane, the pleural recesses + the consequence register, the 4-compartment mediastinal map, the surface-auscultation ground (anat301-304) and the veterinary-anatomy comparative register (anat305, the BVSc pricing)); 2026-12-18 (exam-gap lane RUN 32, the anatomy ch.5 close: the coverage census extended to the WRITTEN anatomy ch.5 'The Head and Neck' — the written-lesson set now carries the skull's foramina register, the parotid's facial-nerve craft, the twelve cranial nerves walked with their clinical signs, and the recurrent-laryngeal thyroid-surgery honesty (anat501-504); the honest repair: the run-17 note claimed a ch.3 coverageDetail extension that was never written — the ch.3 'The Thorax' mapping is added this fire alongside ch.5; OFFICIAL-SOURCE NOTE: natboard.edu.in returned Error 408 and an Html Convert Error and nmc.org.in returned 404 at fetch time this fire (the runs-4/31 honest-fetch-failure precedent) — the anatomy weightage (~17 marks of the 300-mark screening total, the NBEMS syllabus defined by reference to the NMC competency-based MBBS curriculum, head/neck/brain/spinal-cord named in the Anatomy line) stands CORROBORATED (the NBEMS-referenced 2026 blueprint corroboration in the run-4 note stands), the primary bulletin fetch re-rider logged",
    "coverageMap": [
     "anatomy"
    ],
@@ -1675,6 +1675,29 @@
       "anat-the-femoral-triangle-and-the-lower-limb-core"
      ],
      "examUnit": "Pre-clinical: Anatomy — the abdomen and the pelvis (the wall stack, the inguinal canal and the hernia geography, the peritoneal reflections and the organ censuses, the retroperitoneal register and the great-vessel ladder, the pelvic floor and perineal pouches, the femoral triangle's NAVEL, the saphenous and sciatic cores)"
+    },
+    {
+     "book": "anatomy",
+     "chapter": 3,
+     "lessons": [
+      "anat-the-wall-and-the-intercostal-plane",
+      "anat-the-pleural-recess-and-its-consequences",
+      "anat-the-mediastinal-map-held",
+      "anat-the-surface-anatomy-with-the-auscultation-points",
+      "anat-veterinary-anatomy-four-divisions"
+     ],
+     "examUnit": "Pre-clinical: Anatomy — the thorax (the wall and the VAN intercostal plane, the pleural recesses and their consequences, the 4-compartment mediastinal map, the surface-auscultation ground; the veterinary comparative register)"
+    },
+    {
+     "book": "anatomy",
+     "chapter": 5,
+     "lessons": [
+      "anat-the-foraminas-honesty-by-drill",
+      "anat-the-parotids-facial-nerve-craft",
+      "anat-the-twelve-nerves-walked-with-their-signs",
+      "anat-the-recurrent-laryngeal-honesty-priced"
+     ],
+     "examUnit": "Pre-clinical: Anatomy — the head and neck (the skull's foramina register, the parotid's facial-nerve craft, the twelve cranial nerves with their injury signs, the recurrent-laryngeal and thyroid-surgery honesty, the neck's triangles and fascial spaces)"
     }
    ],
    "note": "added at run 4 from NBEMS + corroboration (Collegedunia/Shiksha/PW 2026 syllabus pages name Anatomy first in the pre-clinical register)"
