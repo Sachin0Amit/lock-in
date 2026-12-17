@@ -87,11 +87,11 @@ function somCF1(): string {
   b.push(somCRect(90, y0, 380, 26, c103.panel, c103.ink, 2.5))
   b.push(somCHatch(58, y0 - 4, 30, c103.mid)); b.push(somCArrow(90, y0 + 13, 40, y0 + 13, c103.amber, 2.4))
   b.push(somCArrow(470, y0 + 13, 520, y0 + 13, c103.amber, 2.4))
-  b.push(somCTxt(34, y0 + 4, 'P = 40 kN', 10.5, c103.amber, 'end', '700'))
+  b.push(somCTxt(56, y0 - 14, 'P = 40 kN', 10.5, c103.amber, 'end', '700'))
   b.push(somCTxt(530, y0 + 4, 'P = 40 kN', 10.5, c103.amber, 'start', '700'))
   // the inclined cut: rises 30° above vertical (from the transverse plane), through the rod
   b.push(somCLine(280, y0 - 8, 195, y0 + 36, c103.red, 2.4, '7 5'))
-  b.push(somCTxt(238, y0 - 14, 'the 30° cut', 11, c103.red))
+  b.push(somCTxt(210, 88, 'the 30° cut', 11, c103.red, 'end'))
   // the wedge below-right of the cut: normal component (perpendicular to the plane) + shear (along the plane)
   const nx = 238, ny = y0 + 74
   b.push(somCArrow(nx, ny, nx + 34.641 * 2.4, ny, c103.teal, 2.4))
@@ -172,12 +172,12 @@ function somCF3(): string {
   // shear arrows along the 45-degree bond
   b.push(somCArrow(478, 118, 496, 108, c103.orange, 2))
   b.push(somCArrow(502, 156, 484, 166, c103.orange, 2))
-  b.push(somCTxt(494, 210, 'σ = 100 MPa · τ = 100 MPa — PEAK SHEAR', 11, c103.orange, 'middle', '700'))
+  b.push(somCTxt(470, 210, 'σ = 100 MPa · τ = 100 MPa — PEAK SHEAR', 11, c103.orange, 'middle', '700'))
   // the teaching badges
-  b.push(somCBadge(180, 250, 'a tension-critical joint: bond transversely (τ = 0)', c103.teal))
-  b.push(somCBadge(480, 250, 'a shear-critical bond: avoid 45° (τ = σ0/2 there)', c103.red))
-  b.push(somCTxt(300, 292, 'the SAME rod, two bond angles, two completely different demands on the glue', 11.5, c103.tealInk, 'middle', '700'))
-  return somCSvg(600, 320, 'Two butt-jointed plates under the same axial pull: the first bonded on the transverse plane carries two hundred megapascals of pure tension with zero shear, the second bonded on a forty five degree plane carries one hundred megapascals of tension plus the peak shear of one hundred megapascals sliding along the bond, teaching that the bond angle decides whether the glue is pulled or sheared', b.join(''))
+  b.push(somCBadge(300, 244, 'a tension-critical joint: bond transversely (τ = 0)', c103.teal))
+  b.push(somCBadge(300, 272, 'a shear-critical bond: avoid 45° (τ = σ0/2 there)', c103.red))
+  b.push(somCTxt(300, 308, 'the SAME rod, two bond angles, two different demands on the glue', 11.5, c103.tealInk, 'middle', '700'))
+  return somCSvg(600, 330, 'Two butt-jointed plates under the same axial pull: the first bonded on the transverse plane carries two hundred megapascals of pure tension with zero shear, the second bonded on a forty five degree plane carries one hundred megapascals of tension plus the peak shear of one hundred megapascals sliding along the bond, teaching that the bond angle decides whether the glue is pulled or sheared', b.join(''))
 }
 
 /* F4 — the perpendicular-plane invariant two-panel: at 30° and 120°, sigma + sigma' = sigma0 always; tau' = -tau. */
@@ -215,7 +215,7 @@ function somCF5(): string {
   const poly = (pts: [number, number][], fill: string, stroke = c103.ink, sw = 2): string =>
     `<polygon points="${pts.map(p => `${p[0]},${p[1]}`).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`
   b.push(poly([px(1, 0, 0), px(1, 1, 0), px(1, 1, 1), px(1, 0, 1)], c103.panel, c103.ink, 2))
-  b.push(poly([px(0, 0, 1), px(1, 0, 1), px(1, 1, 1), px(0, 1, 1)], '#f1f5f9', c103.ink, 2))
+  b.push(poly([px(0, 0, 1), px(1, 0, 1), px(1, 1, 1), px(0, 1, 1)], c103.panel, c103.ink, 2))
   b.push(poly([px(0, 0, 0), px(1, 0, 0), px(1, 1, 0), px(0, 1, 0)], c103.white, c103.ink, 2.4))
   // sigma_x on the x-faces (normal, 120 MPa -> 3000 N per face)
   b.push(somCArrow(px(1, 0.5, 0.5)[0], px(1, 0.5, 0.5)[1], px(1.55, 0.5, 0.5)[0], px(1.55, 0.5, 0.5)[1], c103.teal, 2.4))
@@ -231,7 +231,7 @@ function somCF5(): string {
   b.push(somCTxt(u2[0] + 6, u2[1] + 14, 'τ_yx = 40 MPa', 11, c103.orange, 'start', '700'))
   // the side readout: face 25 mm², forces 3000 N and 1000 N, couples 5000 N·mm
   b.push(somCBadge(300, 296, 'face 5×5 = 25 mm² · normal 3000 N · shear 1000 N · couple 5000 N·mm', c103.green))
-  b.push(somCTxt(300, 326, 'τ_xy = τ_yx — the moment balance FORCES the complement; nine letters, three normals + six shears, one symmetry', 11, c103.tealInk, 'middle', '700'))
+  b.push(somCTxt(300, 326, 'τ_xy = τ_yx — the moment balance forces the complement', 11, c103.tealInk, 'middle', '700'))
   return somCSvg(600, 350, 'A stress cube drawn with its front, top and right faces: normal arrows of one hundred twenty megapascals pull on the x faces, shear arrows of forty megapascals slide along the top and right faces, and the readout prices each five by five millimetre face at twenty five square millimetres with three thousand newtons normal, one thousand newtons shear and complementary couples of five thousand newton millimetres', b.join(''))
 }
 
@@ -253,10 +253,10 @@ function somCF6(): string {
   b.push(somCArrow(x + 14, y + 26, x + 14, y + 84, c103.orange, 2.2))
   b.push(somCTxt(x - 8, y + 66, 'τ', 11.5, c103.orange, 'end', '700'))
   // face labels
-  b.push(somCNum(x - 40, y - 24, 'x− face', c103.teal))
-  b.push(somCNum(x + s + 40, y + s + 24, 'x+ face', c103.teal))
+  b.push(somCTxt(x - 46, y - 18, 'x− face', 11.5, c103.ink, 'end', '700'))
+  b.push(somCTxt(x + s + 46, y + s + 18, 'x+ face', 11.5, c103.ink, 'start', '700'))
   // the reading rule badges
-  b.push(somCBadge(300, 268, 'first subscript = the PLANE the stress acts on · second = the DIRECTION it points', c103.green))
+  b.push(somCBadge(300, 268, 'first subscript = the PLANE · second = the DIRECTION', c103.green))
   b.push(somCTxt(300, 300, 'σ_xx: on the x-plane, along x (normal) · σ_xy: on the x-plane, along y (shear)', 11.5, c103.tealInk, 'middle', '700'))
   b.push(somCTxt(300, 326, 'positive face (outward normal along +axis) + positive direction (+axis) = positive stress', 11.5, c103.mid))
   return somCSvg(600, 350, 'A square two-dimensional element with arrows on its left and right faces showing the normal stress sigma x pulling outward and the shear stress tau x y sliding along the faces, with the subscript rule spelled out: the first subscript names the plane the stress acts on and the second names the direction it points', b.join(''))

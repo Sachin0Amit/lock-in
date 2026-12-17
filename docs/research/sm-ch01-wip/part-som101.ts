@@ -116,19 +116,16 @@ function somAF2(): string {
   b.push(somATxt(dx + 14, y - 12, 'wall', 10.5, c101.mid, 'start'))
   // load arrows: A 25 kN leftward, B 40 kN rightward, C 10 kN leftward
   b.push(somAArrow(ax, y - 26, ax - 34, y - 26, c101.amber, 2.4)); b.push(somATxt(ax - 44, y - 22, '25 kN', 11, c101.amber, 'end', '700'))
-  b.push(somAArrow(bx, y - 26, bx + 34, y - 26, c101.amber, 2.4)); b.push(somATxt(bx + 44, y - 22, '40 kN', 11, c101.amber, 'start', '700'))
+  b.push(somAArrow(bx, y - 26, bx + 34, y - 26, c101.amber, 2.4)); b.push(somATxt(bx, y - 40, '40 kN', 11, c101.amber, 'middle', '700'))
   b.push(somAArrow(cx, y - 26, cx - 34, y - 26, c101.amber, 2.4)); b.push(somATxt(cx - 44, y - 22, '10 kN', 11, c101.amber, 'end', '700'))
   // section dots A B C D
   for (const [px, nm] of [[ax, 'A'], [bx, 'B'], [cx, 'C'], [dx, 'D']] as [number, string][]) {
     b.push(somADot(px, y + 13, c101.ink, 3.4))
     b.push(somATxt(px, y + 44, nm, 12, c101.ink, 'middle', '700'))
   }
-  b.push(somADim(ax, y + 58, bx, y + 58, 'AB', c101.mid))
-  b.push(somADim(bx, y + 58, cx, y + 58, 'BC', c101.mid))
-  b.push(somADim(cx, y + 58, dx, y + 58, 'CD', c101.mid))
-  b.push(somATxt(146, y - 44, 'R_D = 5 kN leftward on the bar', 10.5, c101.teal, 'middle'))
+  b.push(somATxt(dx + 8, y + 46, 'R_D = 5 kN (leftward)', 10.5, c101.teal, 'start'))
   // the N-diagram: baseline zero, +25 / -15 / -5 steps
-  const gy = 210, x0 = ax, x1 = bx, x2 = cx, x3 = dx, s = 3.4
+  const gy = 210, x0 = ax, x1 = bx, x2 = cx, x3 = dx, s = 2.8
   b.push(somALine(x0 - 14, gy, x3 + 34, gy, c101.mid, 1.4))
   b.push(somATxt(x3 + 52, gy + 4, 'N (kN)', 10.5, c101.mid, 'start'))
   // positive lobe above the axis (+25 on AB)
@@ -144,7 +141,6 @@ function somAF2(): string {
   b.push(somATxt((x2 + x3) / 2, gy + 5 * s + 16, '-5', 11.5, c101.red, 'middle', '700'))
   // the zero mark and the jump annotation
   b.push(somATxt(x0 - 18, gy + 4, '0', 10.5, c101.mid, 'end'))
-  b.push(somATxt(300, gy - 25 * s - 24, 'jumps exactly at the loads — flat between them', 10.5, c101.mid))
   // sigma readouts row
   b.push(somABadge(140, 300, 'AB: σ = +50 MPa', c101.teal))
   b.push(somABadge(260, 300, 'BC: σ = -30 MPa', c101.red))
@@ -167,7 +163,7 @@ function somAF3(): string {
   b.push(somALine(bx, by, cx, cy, c101.ink, 6))
   // pin circles at the three joints
   b.push(somAPin(ax, ay)); b.push(somAPin(bx, by)); b.push(somAPin(cx, cy))
-  for (const [px, py, nm] of [[ax, ay + 22, 'A'], [bx, by + 24, 'B'], [cx, cy - 14, 'C']] as [number, number, string][]) {
+  for (const [px, py, nm] of [[ax, ay + 22, 'A'], [bx, by + 24, 'B'], [cx - 14, cy - 30, 'C']] as [number, number, string][]) {
     b.push(somATxt(px, py, nm, 12, c101.ink, 'middle', '700'))
   }
   // the load at B: 12 kN straight down
@@ -191,7 +187,7 @@ function somAF3(): string {
   b.push(somATxt(ox - 20.7846 * s - 26, oy - 6 * s, '24', 10.5, c101.orange, 'middle', '700'))
   // right-angle mark
   b.push(somARect(ox - 9, oy - 12 * s - 9, 9, 9, 'none', c101.mid, 1.2))
-  b.push(somATxt(ox - 24, oy + 16, '12² + 20.7846² = 576 = 24² — the triangle is right-angled', 10.5, c101.tealInk, 'middle', '700'))
+  b.push(somATxt(310, oy + 16, '12² + 20.7846² = 576 = 24² — the triangle is right-angled', 10.5, c101.tealInk, 'middle', '700'))
   return somASvg(600, 330, 'A wall bracket with a horizontal tie from wall point A to joint B and an inclined tie from B rising at thirty degrees to wall point C, the twelve kilonewton load hanging from B, the two revealed tie forces of twenty point seven eight four six and twenty four kilonewtons, and a to-scale right-angled force triangle proving twelve squared plus twenty point seven eight four six squared equals five hundred seventy six equals twenty four squared', b.join(''))
 }
 
@@ -252,21 +248,21 @@ function somAF6(): string {
   const b: string[] = []
   b.push(somATxt(300, 24, 'analysis runs down this row — design runs the loop back up', 13, c101.ink, 'middle', '700'))
   const chips: [number, number, string, string][] = [
-    [70, 60, 'load', c101.amber], [192, 60, 'free body', c101.ink],
-    [330, 60, 'internal force N', c101.ink], [498, 60, 'stress σ = N/A', c101.teal],
+    [42, 60, 'load', c101.amber], [127, 60, 'free body', c101.ink],
+    [253, 60, 'internal force N', c101.ink], [429, 60, 'stress σ = N/A', c101.teal],
   ]
   for (const [x, y, label, col] of chips) {
     const wpx = Math.max(58, label.length * 8.2 + 22)
     b.push(somARect(x, y, wpx, 34, c101.white, col, 2.2, 17))
     b.push(somATxt(x + wpx / 2, y + 21.5, label, 11.5, col, 'middle', '700'))
   }
-  b.push(somAArrow(132, 77, 190, 77, c101.mid, 1.8))
-  b.push(somAArrow(290, 77, 328, 77, c101.mid, 1.8))
-  b.push(somAArrow(462, 77, 496, 77, c101.mid, 1.8))
+  b.push(somAArrow(97, 77, 125, 77, c101.mid, 1.8))
+  b.push(somAArrow(223, 77, 251, 77, c101.mid, 1.8))
+  b.push(somAArrow(399, 77, 427, 77, c101.mid, 1.8))
   // the allowance terminal
   b.push(somARect(430, 150, 160, 34, c101.white, c101.green, 2.2, 17))
   b.push(somATxt(510, 171.5, 'allowance σ_allow', 11.5, c101.green, 'middle', '700'))
-  b.push(somAArrow(520, 94, 516, 148, c101.mid, 1.8))
+  b.push(somAArrow(500, 94, 516, 148, c101.mid, 1.8))
   b.push(somATxt(300, 110, 'ANALYSIS: price what exists', 11, c101.mid, 'middle', '700'))
   // the design loop back: area -> catalogue -> audit
   b.push(somARect(60, 150, 100, 34, c101.white, c101.orange, 2.2, 17))

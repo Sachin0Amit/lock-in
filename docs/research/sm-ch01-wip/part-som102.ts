@@ -136,7 +136,7 @@ function somBF2(): string {
   b.push(somBTxt(284, 92, 'P/2', 11, c102.amber, 'middle', '700'))
   b.push(somBArrow(484, 106, 514, 106, c102.amber, 2.4))
   b.push(somBTxt(500, 92, 'P/2', 11, c102.amber, 'middle', '700'))
-  b.push(somBTxt(316, 78, 'plane 1', 10.5, c102.amber, 'end'))
+  b.push(somBTxt(316, 62, 'plane 1', 10.5, c102.amber, 'end'))
   b.push(somBTxt(316, 146, 'plane 2', 10.5, c102.amber, 'end'))
   b.push(somBTxt(390, 164, 'the center plate carries P', 11, c102.ink, 'middle', '700'))
   b.push(somBBadge(390, 200, 'τ = P/(2A) = 110.5243 MPa', c102.teal))

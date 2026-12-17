@@ -1,10 +1,13 @@
 import type { Book, Chapter } from '../../../types'
 
+import { chapter1 } from './ch-01'
+
 /**
  * Strength of Materials — the second book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: PLANNED (Engineering full-shelf planning pass, 2026-11-16) — 9 chapters /
- * 64 planned lessons, zero written. Lesson ids will use the `som-` prefix
+ * STATUS: IN PROGRESS (ENG RUN 21, 2026-12-17) — ch.1 'Stress: the Concept'
+ * COMPLETE (3 of 3 lessons, 21,419 counted words, all gates green);
+ * chs 2-9 planned (61 lessons remaining). Registry order honored: Lesson ids will use the `som-` prefix
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Strength of Materials owns the deformable body of simple members. Machine Design consumes it for element design; Structural Engineering (civil) consumes it for determinate beams and grows its own indeterminate machinery; Materials Science owns the microstructure story; thin-vessel and thick-cylinder extremes route here; testing cross-references Materials Science’s testing chapters.
@@ -26,20 +29,7 @@ import type { Book, Chapter } from '../../../types'
  * - Gere & Goodno web-checked as the second pole; Timoshenko's classic arc named.
  */
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'stress-the-concept',
-    title: 'Stress: the Concept',
-    summary:
-      'Internal forces revealed by sectioning; normal, shear and bearing stress with their units and sign conventions; stress on an oblique plane under axial loading; the components of stress under general loading; analysis versus design as two honest postures; and the design considerations that turn a stress into a dimension.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Sectioning a Body: the Method of Internal Forces',
-      'Normal, Shear and Bearing Stress',
-      'Stress on the Oblique Plane',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'strain-and-the-elastic-constants',
@@ -167,7 +157,7 @@ export const strengthOfMaterials: Book = {
   discipline: 'engineering',
   level: 'First mechanics of materials course → machine and structural design readiness',
   description: 'The deformable body earned from Engineering Mechanics\u2019 statics: stress and strain with the elastic constants and Poisson\u2019s ratio; the stress-strain diagram read honestly on real materials with universal-testing-machine and hardness/impact testing; axial members with statically indeterminate assemblies, thermal effects and stress concentrations; torsion of circular shafts with power transmission; shear-force and bending-moment diagrams as a fluent craft; the flexure formula and bending of beams; shearing stresses in beams and the shear centre; transformation of stress and strain with Mohr\u2019s circle for both planes and strain-gauge rosettes; deflection of beams by double integration, Macaulay\u2019s method and moment-area; thin cylinders; Euler\u2019s theory of columns; and the energy methods (Castigliano) that close the mechanics. Cross-references Engineering Mechanics (the equilibrium engine), Materials Science (the microstructure beneath), Machine Design (the factors of safety this book prices) and hands off to Structural Engineering on the civil shelf for indeterminate analysis and design codes.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#a16207', '#78350f'],
   chapters,
 }

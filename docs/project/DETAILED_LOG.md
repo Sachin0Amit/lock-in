@@ -5191,3 +5191,7 @@ SWARM: 7-wide wave -> 6 empty deaths (only 6.1 landed: harness 49/49, 6,342 word
 BANK (recycle-proof): part-fphys601.ts + SPEC_CORE + 7 harnesses + pin_check + refs + rasters fphys-6-{1..7}-*.webp (z-ai generated, double no-watermark gate: vision strict 7/7 PASS + orchestrator corner-zoom composites, 3 physically inspected B/D/G); gen_fphys6_rasters.py banked; .gitignore += RUN 20 exceptions.
 
 DEFERRED to RUN 21: seats 6.2-6.7, assemble_fphys6.py, book.ts swap, verify-book-fphys6.ts, gate battery, live gates. Ch.6 stays planned; nothing half-gated shipped.
+
+### ENG RUN 21 — 2026-12-17, 13:35 IST fire (job 551676; trace 1a21c6078fc2d5c9-cron-agent-loop-202612171605)
+
+Chapter closed: strength-of-materials ch.1 'Stress: the Concept' COMPLETE 3 of 3 (som101 7,080 + som102 7,900 + som103 6,439 = 21,419 counted chapter words; pin engine 134/134; verifier 67/67; pack v111 960 written; build green; routes 200 x4; SVG audit 0 after two at-source rounds). Seats: som101 + som103 orchestrator-writes (the wave + the solo fast-tier relaunch died empty — the 18th-20th consecutive empty-death record), som102 carried from RUN 20. THE ELEVENTH RECYCLE ridden zero-loss (state rebuilt from origin/main per the bank-first law). The e2e battery deferred to RUN 22 debt-first per the 35-minute law. Commits: d51f1239 (seat 1.1), bc28f4fb (seat 1.3), + the close-chain commit; all pushed with ls-remote verification.
