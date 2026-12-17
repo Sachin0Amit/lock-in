@@ -1,4 +1,23 @@
 {
+ "chemistryRun21": {
+  "run": 21,
+  "date": "2026-12-18",
+  "fire": "23:35 IST 2026-12-17 (job 557871, trace cron-agent-loop-202612180205)",
+  "lane": "physical-chemistry ch.6 'Chemical Kinetics (the fold)' — ALL SEVEN SEATS HARNESS-GREEN banked (6.1 RUN 20 + 6.2-6.7 this run); assembly + close chain deferred to RUN 22 under the 35-minute law",
+  "step0": "anonymous fetch ff 4ad99f0a -> 02bb689c (~2,074 files, the sibling lanes' week); fchem-ch04-wip strays compared vs origin (origin newer) and quarantined per FIRST-SHIPPED-STANDS",
+  "wall": "wave 1: 5 of 6 EMPTY deaths (6.6 landed 46/46, 6,861w); wave 2 smaller-specs: 6.2 + 6.5 landed (56/56 6,183w; 52/52 6,147w), 6.3/6.4/6.7 died empty again — 7 empty deaths; ORCHESTRATOR-WRITES for the three dead seats per the amendment-5 ladder",
+  "seats": {
+   "6.1": "pchem-rate-law-census banked RUN 20 (49/49, 6,342w, key [0,2,1,1,3])",
+   "6.2": "pchem-integrated-equations agent 56/56 6,183w key [0,3,2,1,2]",
+   "6.3": "pchem-order-detective orchestrator 50/50 6,617w key [1,1,0,3,2]",
+   "6.4": "pchem-inversion-cane-sugar orchestrator 45/45 key [2,0,1,1,3]",
+   "6.5": "pchem-arrhenius-activation agent 52/52 6,147w key [3,1,0,0,2]",
+   "6.6": "pchem-steady-state-chains agent 46/46 6,861w key [0,1,3,1,2]",
+   "6.7": "pchem-catalysis-registers orchestrator 48/48 key [1,3,2,0,1]"
+  },
+  "deferral": "assemble_fphys6.py + book.ts swap + verify-book-fphys6 + full gate battery + e2e ride RUN 22 FIRST; ch.6 stays planned; nothing half-gated ships; bank pushed this run",
+  "push": "banked parts committed + pushed this run (recycle-proof); pointer -> RUN 22"
+ },
  "physicsRun20": {
   "run": 20,
   "date": "2026-12-17",
@@ -84,7 +103,7 @@
  },
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-17 (exam-gap RUN 29 closed statistics ch.4 4/4 + figures run 47: ans 3.1 enriched with a shipped raster + 2 solution SVGs)",
+ "updated": "2026-12-18",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {

@@ -5195,3 +5195,21 @@ DEFERRED to RUN 21: seats 6.2-6.7, assemble_fphys6.py, book.ts swap, verify-book
 ### ENG RUN 21 — 2026-12-17, 13:35 IST fire (job 551676; trace 1a21c6078fc2d5c9-cron-agent-loop-202612171605)
 
 Chapter closed: strength-of-materials ch.1 'Stress: the Concept' COMPLETE 3 of 3 (som101 7,080 + som102 7,900 + som103 6,439 = 21,419 counted chapter words; pin engine 134/134; verifier 67/67; pack v111 960 written; build green; routes 200 x4; SVG audit 0 after two at-source rounds). Seats: som101 + som103 orchestrator-writes (the wave + the solo fast-tier relaunch died empty — the 18th-20th consecutive empty-death record), som102 carried from RUN 20. THE ELEVENTH RECYCLE ridden zero-loss (state rebuilt from origin/main per the bank-first law). The e2e battery deferred to RUN 22 debt-first per the 35-minute law. Commits: d51f1239 (seat 1.1), bc28f4fb (seat 1.3), + the close-chain commit; all pushed with ls-remote verification.
+
+## CHEMISTRY RUN 21 (2026-12-18, job 557871) — ch.6 ALL SEATS BANKED, assembly deferred
+
+STEP-0: ff 4ad99f0a -> 02bb689c; strays quarantined (origin-newer fchem-ch04-wip parts + raster json).
+
+SWARM: wave1 6 seats -> 5 empty deaths, 6.6 GREEN; wave2 smaller -> 6.2+6.5 GREEN, 3 empty; orchestrator-writes 6.3/6.4/6.7 (the RUN 19/21 endpoint).
+
+SEATS (harness-green at source):
+- 6.2 integrated-equations: agent, 56/56, 6,183w, key [0,3,2,1,2]; F1-F4 (N₂O₅ 0.0304 walk, three linear-test panels, half-life ladder 1.26e13 s station, 99.9% = 9.97 ≈ 10 t½ staircase) + S1/S2; the pinned walks 175 s / 0.179 M / 444 s / 1.925e-4 / 3.21e-5 / 86.8 min / 77.7 min all seated.
+- 6.3 order-detective: orchestrator, 50/50, 6,617w, key [1,1,0,3,2]; zero-order line (0.0028->0.0015 over 1000 s, k 1.3e-6, t½ 17.95 min, 34.6 min station), mirror panels (slope 0.0614), decision tree, ¹⁴C walk (5730 y ruler, 1844 y bracket); derivation (zero-order integration, 5 steps) + example (Ex 3.24 -> 0.1353 M) added mid-write to the house census; S1/S2 solution figures.
+- 6.4 inversion-cane-sugar: orchestrator, 45/45, key [2,0,1,1,3]; polarimetry register (+66.5 -> −19.85, t½ station +23.3°, zero crossing ≈ 6.1-6.4 h, 8 h station −6.25°), water-shadow fold diagram, decay ladder (3/6/9 h rungs + 8 h 0.1575), ester ledger (0.55/0.31/0.17, window 4.667e-3); derivation (the pseudo fold, 5 steps) + example (8-hour census); S1 inversion walk + S2 unfold k′/55.5 = 4.16e-3.
+- 6.5 arrhenius-activation: agent, 52/52, 6,147w, key [3,1,0,0,2]; all engine pins seated verbatim (18230.8 J + A 1.61, −2.197 -> 6.36e-3, 52.897 kJ, 1.471e-19, 180/182.9 HI, 232.792, 52.79, 3.932e12, 6.2e-10).
+- 6.6 steady-state-chains: agent, 46/46, 6,861w, key [0,1,3,1,2]; mechanism swap 225 °C (NO₂+CO), SSA ledger, pre-equilibrium (k₂k₁/k₋₁)[NO]²[Cl₂], H₂O₂/I⁻ walk, H₂+Br₂ chain cycle, Christiansen law, 1/1000 termolecular census.
+- 6.7 catalysis-registers: orchestrator, 48/48, key [1,3,2,0,1]; Ea-lowering ledger (plateau 6, peaks 32/20 -> 26/14 kJ), Boltzmann lift derivation (×17.9 at 500 K, ×123 at 300 K), NO-ozone cycle (net O₃+O -> 2O₂, NO₂ the SSA intermediate, Montreal 1987 + Nobel 1995), four-step surface dance (adsorption/activation/reaction/desorption) + Pt gauze raster, enzyme lock-and-key; MnO₂/Haber-Fe/V₂O₅/Pt census table; example (300 K comparison ×123) + 2 solution figures (lift walk, converter lanes).
+
+STRUCTURAL AUDIT FIXES AT SOURCE (orchestrator seats): 6.3 — derivation + example blocks added when P10 exposed the missing census; 6.4 — quiz key item 4 re-keyed to index 1 (options reorder), caret in the probe step reworded, elisions collapsed; 6.7 — F3 surface figure + example block added, 'The Energetic Ledger' heading + 2 paras restored, elisions collapsed. All fix scripts banked in /home/z/my-project/scripts/ (outside the repo; not committed).
+
+DEFERRAL: assembly + gates ride RUN 22 first. No token in any file.
