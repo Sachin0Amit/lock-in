@@ -922,6 +922,13 @@ export const chapter03: Chapter = {
           text: 'Lesson 3.1 proved that names exist and are unique in every base; this lesson teaches the craft of moving between them. The movement has exactly two directions, and both are old machinery operated with new intent. Going **down** — from base ten into base $b$ — is the naming engine itself: the division algorithm run on the number, one digit falling out per turn. Going **up** — from base $b$ back to base ten — is evaluating the polynomial that the definition of a name always promised it was. Around those two directions floats one gorgeous shortcut: because eight is $2^3$ and sixteen is $2^4$, the machine bases interconvert by *looking* — regrouping bits, no arithmetic anywhere. By the end of the lesson one number will wear six dresses at once, and you will be able to change any of them into any other.',
         },
         {
+          kind: 'image',
+          src: '/figures/arithmetic-and-number-systems/ans-3-2-one-number-many-dresses.webp',
+          alt: 'A soft storybook watercolor in warm amber, orange and teal on cream paper: an old-world tailor atelier in gentle afternoon window light, a single wooden dress form wearing one terracotta dress at the center, a long rack of several other finished dresses hanging behind it, folded cloth, thread spools and a basket of notions arranged on the work table.',
+          caption:
+            'One number, many dresses. The atelier above keeps the lesson\u2019s own metaphor on display: the dress form wears one dress at a time, and the rack behind holds the rest in reserve — just as the number $2025$ wears $11111101001_2$ on this page while $31100_5$, $3751_8$, $1209_{12}$, $2025$ and $7E9_{16}$ hang waiting. Nothing of the number changes with the dress; this lesson teaches the craft of changing it — and every change is certified by rebuilding.',
+        },
+        {
           kind: 'para',
           text: 'One commitment from Lesson 3.1 governs everything: every conversion below is **certified by rebuilding**. A conversion that cannot survive the round trip — down into $b$, back up, and land on the starting number — is a slip, not an answer. The verify script behind this chapter ran every instance both directions before a word was written; the exercises will ask you for nothing less.',
         },
@@ -1364,6 +1371,40 @@ export const chapter03: Chapter = {
                     'So, both engines agree: $11011_2 = 27$.',
                     'Hence the answer — and the intermediate walk $1, 3, 6, 13$ certifies each prefix along the way.',
                   ],
+                  figures: [
+                    {
+                      caption:
+                        'The doubling machine run on THIS solution\u2019s name $11011_2$: each bit cell feeds the accumulator (multiply by 2, then add the bit — the arrow labels show which bit was consumed), and the plate above each accumulator shows the prefix read so far — the acc walk $1, 3, 6, 13, 27$ is exactly the value of $1_2, 11_2, 110_2, 1101_2, 11011_2$. The seats line $16 + 8 + 0 + 2 + 1 = 27$ closes the two-engine agreement.',
+                      svg: `<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The doubling machine on 11011 base two: five bit cells one, one, zero, one, one feed the accumulator walk one, three, six, thirteen, twenty-seven, with a plate above each accumulator naming the prefix it equals, ending at seats sixteen plus eight plus zero plus two plus one equals twenty-seven.">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="22" font-size="13" fill="currentColor" text-anchor="middle">the doubling machine on 11011<tspan dy="4" font-size="10">2</tspan><tspan dy="-4" font-size="13"> — acc names the prefix, every step</tspan></text>
+  ${(() => {
+    const bits = [1, 1, 0, 1, 1];
+    const accs = [1, 3, 6, 13, 27];
+    let out = '';
+    bits.forEach((b, i) => {
+      const cx = 72 + i * 118;
+      out += `<rect x="${cx - 54}" y="34" width="108" height="34" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="55" font-size="11.5" fill="currentColor" text-anchor="middle">prefix ${bits.slice(0, i + 1).join('')}<tspan dy="4" font-size="9">2</tspan></text>`;
+      out += `<rect x="${cx - 20}" y="84" width="40" height="30" rx="8" fill="#ffedd5" stroke="#b45309" stroke-width="1.2"/>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="105" font-size="14" font-weight="600" fill="currentColor" text-anchor="middle">${b}</text>`;
+      out += `<line x1="${cx}" y1="118" x2="${cx}" y2="134" stroke="currentColor" stroke-width="1.2"/>`;
+      out += `<polygon points="${cx - 3.2},134 ${cx + 3.2},134 ${cx},140" fill="currentColor"/>`;
+      out += `<rect x="${cx - 32}" y="142" width="64" height="40" rx="9" fill="currentColor" fill-opacity="0.06" stroke="#16a34a" stroke-width="1.6"/>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="167" font-size="15" font-weight="600" fill="#166534" text-anchor="middle">${accs[i]}</text>`;
+      if (i < 4) {
+        const x1 = cx + 32, x2 = cx + 118 - 32;
+        out += `<line x1="${x1}" y1="162" x2="${x2 - 4}" y2="162" stroke="currentColor" stroke-width="1.2"/>`;
+        out += `<polygon points="${x2 - 4},158.8 ${x2 - 4},165.2 ${x2},162" fill="currentColor"/>`;
+        out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x1 + x2) / 2}" y="152" font-size="10.5" fill="currentColor" text-anchor="middle">×2 + ${bits[i + 1]}</text>`;
+      }
+    });
+    return out;
+  })()}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="210" font-size="12.5" fill="currentColor" text-anchor="middle">seats: 16 + 8 + 0 + 2 + 1 = 27 ✓ — both engines agree</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="230" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.75">every acc names the prefix read so far — the invariant in motion</text>
+</svg>`,
+                    },
+                  ],
                   answer: '11011₂ = 27 (16 + 8 + 2 + 1)',
                 },
                 {
@@ -1399,6 +1440,44 @@ export const chapter03: Chapter = {
                     'Now, division: $2D_{16} = 45$ (seats $32 + 13$), and the engine names $45 = 101101_2$ (Illustration 1 of Lesson 3.1\u2019s sibling: $22 r 1$, $11 r 0$, $5 r 1$, $2 r 1$, $1 r 0$, $0 r 1$).',
                     'So, both routes give $101101_2$ — the padded and canonical dresses of the same six bits.',
                     'Hence $2D_{16} = 101101_2 = 45$ — the regrouping theorem run in miniature.',
+                  ],
+                  figures: [
+                    {
+                      caption:
+                        'The two routes of THIS solution drawn side by side: lane A reads the nibble table ($2 = 0010$, $D = 1101$ — the bits $00101101$, leading pad stripped → $101101_2$); lane B runs the division engine on $45$ (the cascade $45 \\to 22 \\to 11 \\to 5 \\to 2 \\to 1$, remainders $1, 0, 1, 1, 0, 1$ read upward → $101101_2$). Both lanes land on the same six bits: $101101_2 = 45$ ✓.',
+                      svg: `<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two lanes from 2D base sixteen to binary agree: lane A the nibble table, two equals 0010 and D equals 1101, the bits 00101101, pad stripped to 101101; lane B the division engine, the cascade 45 down to 1 with remainders 1, 0, 1, 1, 0, 1 read upward to 101101; both lanes land on 101101 base two equals 45.">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="13" fill="currentColor" text-anchor="middle">two lanes to the same six bits: 2D<tspan dy="4" font-size="10">16</tspan></text>
+  ${(() => {
+    let out = '';
+    // lane A — the nibble table
+    out += `<rect x="24" y="44" width="320" height="126" rx="10" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-width="1.2"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="64" font-size="12.5" font-weight="600" fill="currentColor" text-anchor="middle">lane A — the nibble table</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="88" font-size="12.5" fill="currentColor" text-anchor="middle">2 = 0010&#160;&#160;&#160;D = 1101</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="110" font-size="12.5" fill="currentColor" text-anchor="middle">the bits: 00101101 <tspan font-size="11" opacity="0.75">(eight bits, two nibbles)</tspan></text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="132" font-size="12.5" fill="currentColor" text-anchor="middle">strip the leading pad:</text>`;
+    out += `<rect x="134" y="140" width="100" height="24" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="157" font-size="12.5" font-weight="600" fill="currentColor" text-anchor="middle">101101<tspan dy="4" font-size="9.5">2</tspan></text>`;
+    // lane B — the division engine
+    out += `<rect x="376" y="44" width="320" height="126" rx="10" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-width="1.2"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="536" y="64" font-size="12.5" font-weight="600" fill="currentColor" text-anchor="middle">lane B — the division engine</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="536" y="88" font-size="12.5" fill="currentColor" text-anchor="middle">the cascade: 45 &#8594; 22 &#8594; 11 &#8594; 5 &#8594; 2 &#8594; 1</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="536" y="110" font-size="12.5" fill="currentColor" text-anchor="middle">the remainders, in order: 1, 0, 1, 1, 0, 1</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="536" y="132" font-size="12.5" fill="currentColor" text-anchor="middle">read upward — last first:</text>`;
+    out += `<rect x="486" y="140" width="100" height="24" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="536" y="157" font-size="12.5" font-weight="600" fill="currentColor" text-anchor="middle">101101<tspan dy="4" font-size="9.5">2</tspan></text>`;
+    // arrows from both lanes to the shared verdict
+    out += `<line x1="184" y1="170" x2="184" y2="192" stroke="currentColor" stroke-width="1.2"/>`;
+    out += `<polygon points="180.8,192 187.2,192 184,198" fill="currentColor"/>`;
+    out += `<line x1="536" y1="170" x2="536" y2="192" stroke="currentColor" stroke-width="1.2"/>`;
+    out += `<polygon points="532.8,192 539.2,192 536,198" fill="currentColor"/>`;
+    out += `<line x1="187" y1="206" x2="252" y2="206" stroke="currentColor" stroke-width="1.2"/>`;
+    out += `<line x1="533" y1="206" x2="468" y2="206" stroke="currentColor" stroke-width="1.2"/>`;
+    out += `<rect x="252" y="188" width="216" height="36" rx="9" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="211" font-size="13" font-weight="600" fill="#166534" text-anchor="middle">both lanes: 101101<tspan dy="4" font-size="10">2</tspan><tspan dy="-4" font-size="13"> = 45 &#10003;</tspan></text>`;
+    return out;
+  })()}
+</svg>`,
+                    },
                   ],
                   answer: '2D₁₆ = 101101₂ (= 45), by table and by engine',
                 },
