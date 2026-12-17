@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-17 05:03:10 (Asia/Kolkata)",
+  "generated": "2026-12-17 06:29:43 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -22764,7 +22764,7 @@
         "description": "The book that makes the sample speak. Data and its shapes; central tendency with every measure’s failure mode shown; dispersion with the computational formula derived; bivariate data — Pearson’s r bounded by derivation, Spearman’s ranks, and the two regression lines with least squares derived twice (Differential Calculus’s minimization and Linear Algebra’s projection — the cross-references both books asked for); sampling distributions with the central-limit engine applied and Student’s t introduced with its verified story; estimation with confidence intervals and the honest reading discipline; and the hypothesis-testing family — z, t, chi-square, ANOVA — with p-values read correctly and the multiple-comparisons hazard named. Cross-references Foundation Mathematics, Probability Theory, Differential Calculus and Linear Algebra; hands off to the data-science doorstep and the economics shelf.",
         "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -23480,17 +23480,281 @@
             "number": 4,
             "slug": "correlation-and-regression",
             "title": "Bivariate Data: Correlation and Regression",
-            "summary": "Two variables at last: scatter diagrams read honestly (the Anscombe discipline — same numbers, different stories, the four plots priced), Karl Pearson’s correlation coefficient derived and bounded (−1 ≤ r ≤ 1 proved), Spearman’s rank correlation, and the two regression lines — least squares DERIVED from the calculus of Differential Calculus and re-derived as Linear Algebra’s projection (the cross-reference both books asked for), with the regression-to-the-mean phenomenon named honestly.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Scatter Diagrams and the Anscombe Discipline",
-              "Pearson’s r, Derived and Bounded",
-              "Spearman’s Rank Correlation",
-              "Least Squares: the Two Regression Lines"
+            "summary": "Two variables at last: scatter diagrams read honestly (the Anscombe discipline), Karl Pearson’s correlation coefficient derived and bounded, Spearman’s rank correlation, and the two regression lines — least squares derived from the calculus and re-read as the projection, with regression to the mean named honestly.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "stat-scatter-diagrams-and-the-anscombe-discipline",
+                "number": "4.1",
+                "title": "Scatter Diagrams and the Anscombe Discipline",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6069,
+                "readMins": 30,
+                "concepts": [
+                  "bivariate data",
+                  "paired observation",
+                  "scatter diagram",
+                  "covariance",
+                  "deviation product",
+                  "outlier",
+                  "leverage point",
+                  "Anscombe discipline"
+                ],
+                "objectives": [
+                  "Recognise bivariate data as paired observations and set up a scatter diagram from a two-column census.",
+                  "Compute the sample covariance from deviation products and read its sign correctly against the scatter.",
+                  "Explain why covariance’s units make it incomparable across variable pairs, and price the scaling law cov(2x, 3y) = 6 cov(x, y).",
+                  "Reproduce the Anscombe quartet’s identical summaries (mean x 9.00, mean y 7.50, var x 11.00, r 0.816–0.817) and recite the plot-first discipline they force.",
+                  "Distinguish an outlier from a leverage point on a scatter, and price the reads r 1.000 → 0.832 and r → −0.252."
+                ],
+                "prerequisites": [
+                  "stat-populations-samples-data-types",
+                  "stat-frequency-distributions-and-their-graphs",
+                  "stat-reading-shape-before-numbers"
+                ],
+                "sources": [
+                  "anscombe-1973",
+                  "sat-data-analysis"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "callout": 7,
+                  "table": 2,
+                  "figure": 4,
+                  "list": 1,
+                  "derivation": 3,
+                  "example": 2,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 1,
+                  "theorem": 1,
+                  "warn": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "stat-pearsons-r-derived-and-bounded",
+                "number": "4.2",
+                "title": "Pearson’s r, Derived and Bounded",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6029,
+                "readMins": 30,
+                "concepts": [
+                  "correlation coefficient",
+                  "standardised variable",
+                  "z-score",
+                  "unit-free measure",
+                  "Cauchy–Schwarz bound",
+                  "computational formula",
+                  "change of origin and scale",
+                  "correlation–causation gap"
+                ],
+                "objectives": [
+                  "Derive Pearson’s correlation coefficient as the covariance of standardised scores and price it on the hours-and-marks census (0.940).",
+                  "Prove the bound −1 ≤ r ≤ +1 from two non-negative variances, and characterise equality (collinearity) both ways.",
+                  "Run the computational formula end-to-end and reconcile it with the definition route on one census.",
+                  "Apply the change-of-origin-and-scale law: r invariant under positive rescaling, sign-flipped by negative scaling — and price the JEE-style transforms.",
+                  "State what r does not say — linear-only blindness, outlier sensitivity, no universal benchmarks, no causation — with the quartet as standing evidence."
+                ],
+                "prerequisites": [
+                  "stat-scatter-diagrams-and-the-anscombe-discipline",
+                  "stat-mean-deviation",
+                  "stat-variance-and-standard-deviation-derived"
+                ],
+                "sources": [
+                  "pearson-1896",
+                  "sat-data-analysis"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 21,
+                  "callout": 5,
+                  "derivation": 4,
+                  "figure": 5,
+                  "equation": 1,
+                  "example": 3,
+                  "table": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "stat-spearmans-rank-correlation",
+                "number": "4.3",
+                "title": "Spearman’s Rank Correlation",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6049,
+                "readMins": 30,
+                "concepts": [
+                  "rank",
+                  "ordinal data",
+                  "rank difference",
+                  "average rank",
+                  "tie correction",
+                  "monotone transform",
+                  "rank variance",
+                  "concordance"
+                ],
+                "objectives": [
+                  "Rank a census (with average ranks for ties) and run the rank-difference formula end-to-end on untied data.",
+                  "Prove that Spearman’s rs is Pearson’s r computed on the ranks, and use the rank-variance identity n(n²−1)/12 in the argument.",
+                  "Price the robustness census: a monotone bend drops Pearson (0.932) while Spearman holds at 1.",
+                  "Handle ties three ways — exact (0.970), textbook correction (0.969), naive (0.970) — and say which is the gold standard.",
+                  "Choose between r and rs from the data’s type: measurement pairs versus ordinal or outlier-laden pairs."
+                ],
+                "prerequisites": [
+                  "stat-pearsons-r-derived-and-bounded"
+                ],
+                "sources": [
+                  "spearman-1904",
+                  "pearson-1896"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 23,
+                  "callout": 6,
+                  "figure": 4,
+                  "example": 4,
+                  "formula": 2,
+                  "derivation": 2,
+                  "table": 1,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "stat-least-squares-the-two-regression-lines",
+                "number": "4.4",
+                "title": "Least Squares: the Two Regression Lines",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6017,
+                "readMins": 30,
+                "concepts": [
+                  "least squares",
+                  "normal equations",
+                  "fitted line",
+                  "regression coefficient",
+                  "explained variance",
+                  "sum-of-squares decomposition",
+                  "regression to the mean",
+                  "extrapolation"
+                ],
+                "objectives": [
+                  "Derive the least-squares line from the two normal equations and fit it on the REG census (b = 2.667, a = 9.500).",
+                  "Re-read the fit as a projection: SS_tot = SS_reg + SS_res with SS_reg/SS_tot = r², priced at 298.667 + 9.333 = 308.",
+                  "Fit the second line (x-on-y: 0.3636, −3.3182) and prove both pass through (x̄, ȳ), coinciding only at |r| = 1.",
+                  "Price the angle between the lines (tan θ = 0.0100 on REG) and the product law b_yx · b_xy = r².",
+                  "Predict honestly: interpolate inside the x-range, refuse to extrapolate blindly, and name regression toward the mean on the family census."
+                ],
+                "prerequisites": [
+                  "stat-pearsons-r-derived-and-bounded",
+                  "stat-spearmans-rank-correlation",
+                  "stat-the-coefficient-of-variation"
+                ],
+                "sources": [
+                  "galton-1886",
+                  "anscombe-1973"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 25,
+                  "table": 2,
+                  "derivation": 3,
+                  "example": 4,
+                  "callout": 7,
+                  "figure": 6,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 1,
+                  "theorem": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 24164
           },
           {
             "number": 5,
@@ -99531,14 +99795,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 689,
-      "totalLines": 780146,
+      "srcFilesTracked": 690,
+      "totalLines": 782274,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 735251,
+        "src/data/library (content model + books)": 737379,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -187935,34 +188199,211 @@
           "del": 1
         }
       ]
+    },
+    {
+      "sha": "fb50d1e1dd37255813483717278015da10c2f051",
+      "short": "fb50d1e1",
+      "date": "2026-12-16 23:32",
+      "message": "physics: RUN 20 ground + 4-of-6 seats banked — mechanics ch.4 'Circular Motion and Non-Inertial Frames' (the 02:35 IST fire, job 557872): the trim banked (11-title pool -> 6 seats with fold evidence in SPEC_CORE.md), pin_check_mech4.py 120/120 ALL GREEN pre-prose (six 6-dp orchestrator slips + the real-g fraction class caught and fixed to engine truth), keys probed FREE vs the live 625-key bank (949 written lessons: 4.1 [0,0,0,2,3] / 4.2 [0,0,2,3,0] / 4.3 [0,1,0,1,2] / 4.4 [0,1,3,3,1] banked, spares 02122/02320/03100), reference-scan-first honored (keph104 sec 4.10 on disk + OpenStax UP1 sec 6.3/6.4 fetched live CC BY + the JEE register + sibling chapters, SOURCE_LOG logged); the swarm rode a hot gateway wall — 9 empty subagent deaths across 4 waves, solo relaunches recovered 4.2 + 4.4; FOUR seats harness-green 10 ENGINE + 28 PINS each (4.1 7,179w / 4.2 8,310w / 4.3 8,785w / 4.4 7,364w = 31,638 counted words; the seat agents' honest brief corrections all engine-verified and shipped); the two rasters (mech4-3-loop + mech4-4-rotor webp 1344x768) shipped through the DOUBLE NO-WATERMARK GATE (orchestrator corner-zoom composites + the z-ai vision strict sweep; the rotor slot REJECTED twice for generated text before the empty-sky composition passed) and spliced into 4.3/4.4 at the photograph anchors as kind:image blocks with teaching alt + caption (the splice caption's own caret caught by P12a and fixed at source; both harnesses re-run ALL GREEN); seats 4.5 + 4.R + assembly + book.ts swap + the full gate battery deferred to RUN 21's close chain per the time-budget law (nothing half-gated ships) — pointer -> RUN 21, ledgers appended, WORK_INVENTORY regenerated; no token in any file",
+      "filesChanged": 30,
+      "insertions": 3552,
+      "deletions": 8,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 19,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 148,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/SPEC_CORE.md",
+          "add": 239,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/gen_harnesses_pmech4.py",
+          "add": 229,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/part-mech401.ts",
+          "add": 359,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/part-mech402.ts",
+          "add": 316,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/part-mech403.ts",
+          "add": 326,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/part-mech404.ts",
+          "add": 320,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/pin_check_mech4.py",
+          "add": 246,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/spec-mech401.md",
+          "add": 79,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/spec-mech402.md",
+          "add": 76,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/spec-mech403.md",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/spec-mech404.md",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/spec-mech405.md",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/spec-mech40R.md",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/v-mech401.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/v-mech402.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/v-mech403.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/v-mech404.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/v-mech405.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/v-mech40R.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "public/figures/mechanics/mech4-3-loop.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/mechanics/mech4-4-rotor.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_mech4_rasters.py",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "scripts/pmech4_key_census.ts",
+          "add": 43,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "6b94db82fb7020a35cac2039ff925b510e95631f",
+      "short": "6b94db82",
+      "date": "2026-12-16 23:33",
+      "message": "physics: RUN 20 push record — fb3a228d..fb50d1e1 rebased over exam-gap RUN 28 (union-resolved, re-gated), 9e0ec04a..fb50d1e1 synced; ls-remote == HEAD == fb50d1e1; no token anywhere",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 210,
+    "chaptersWritten": 211,
     "chaptersInProgress": 0,
-    "lessonsWritten": 953,
-    "wordsAuthored": 7416898,
-    "termsDefined": 8947,
-    "quizItems": 4765,
-    "exerciseQuestions": 10717,
+    "lessonsWritten": 957,
+    "wordsAuthored": 7441062,
+    "termsDefined": 8979,
+    "quizItems": 4785,
+    "exerciseQuestions": 10777,
     "blockTotals": {
-      "para": 22482,
-      "callout": 6270,
-      "heading": 6324,
-      "list": 892,
-      "terms": 1289,
+      "para": 22569,
+      "callout": 6295,
+      "heading": 6353,
+      "list": 894,
+      "terms": 1293,
       "image": 113,
-      "equation": 1126,
-      "figure": 3370,
-      "derivation": 1532,
-      "table": 2082,
-      "example": 3501,
-      "quiz": 953,
-      "exercises": 957,
-      "formula": 2864,
+      "equation": 1127,
+      "figure": 3389,
+      "derivation": 1544,
+      "table": 2088,
+      "example": 3514,
+      "quiz": 957,
+      "exercises": 961,
+      "formula": 2866,
       "algorithm": 574,
       "glossary": 2,
       "definition": 2

@@ -5140,3 +5140,13 @@ The close chain the pointer named, executed twice across the sandbox's ninth rec
 - Swarm: six agents; 4.1 + 4.3 wave-1 ALL GREEN (7,179 + 8,785 words); 4.2/4.4/4.5/4.R empty deaths; solo relaunches landed 4.2 (8,310) + 4.4 (7,364); 4.5 died empty x5 total (never written). Seat-agent honest corrections to the briefs: 4.3's L3 cosφ_leave = −17/48 (v² = 17/3) and C2-μ0.5 margin 12.5m; 4.2's √9.76 = 3.124100 and √109 = 10.440307; all engine-verified and shipped.
 - Rasters: both slots generated + double-gated; rotor rejected twice by the gate (generated text) before PASS; spliced into 403/404; P12a caught the splice caption's mv^2/r caret — fixed; harnesses re-run ALL GREEN.
 - Deferral: 4.5 + 4.R + assembly + gates + close push ride RUN 21 (the time-budget law; nothing half-gated ships). Banked commit ships this run's ground + 4 green seats + 2 gated rasters.
+
+### 2026-12-17 — EXAM-GAP RUN 29 (detailed): statistics ch.4 'Bivariate Data: Correlation and Regression' close
+- STEP-0: local behind origin/main 9e0ec04a (878 strays stashed) -> reset --hard. STATE: the payload's stale RUN-3 shape superseded by the live pointer; unit = statistics ch.4 (slot 1); maths-lane collision NEGATIVE (they hold arithmetic-and-number-systems ch.4).
+- The swarm: 4-of-4 seats died empty (the ninth consecutive gateway wall) -> ORCHESTRATOR-WRITES; parts stat401-404 with disjoint statA..statD helpers.
+- VERIFY-FIRST: pin_check_stat4.py 185/185 pre-prose; the engine caught 76 drafted defects (quartet set-4 vectors misaligned; HH/REG/Spearman/toward-mean pins; the tie treatments exact 0.970 / textbook 0.969 / naive 0.970; one live-bank key collision re-pinned).
+- The chapter: 4.1 6,046w / 4.2 6,022w / 4.3 6,032w / 4.4 6,002w = 24,102; 15 exercises each (2/3/3/3/2/2, steps arrays); 4-6 body + 3 solution figures each; keys book-distinct + LIVE-free (629 bank).
+- ASSEMBLY: assemble_stat4.py -> ch-04.ts 240,078 chars + book.ts swap + STATUS + TOUCH.
+- GATES: verify-stat-ch04 35/35; lint 0 new (cs lane's pre-existing require() stands); tsc 0; pack v3 957 (+4) check PASS; routes 200 x4 (prod-standalone; the dev-OOM wall); SVG audit 55 -> 0 (two at-source rounds + the statBSol3 rewrite); e2e-stat4.sh 180/180 (the questions-finder fix; the \\sum/\\hat KaTeX escape law caught live); coverage 861/861; toc 4023/4023.
+- Research: sat row extended (official College Board PSDA page); citation keys anscombe-1973 / pearson-1896 / spearman-1904 / galton-1886 banked; SOURCE_LOG rows.
+- Pointer -> RUN 30 = slot 2 biology/cell-biology (stale-current repair re-derives ch.2 at STATE time; no biology lane exists).

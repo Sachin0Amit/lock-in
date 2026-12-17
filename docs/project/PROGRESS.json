@@ -6146,5 +6146,25 @@
   "gates": "verify-qchem-ch02 35/35; routes 200 x4; SVG audit 25 -> 0 on the new lessons; e2e-qchem2.sh 180/180; lint 0 new; tsc 0; pack 953 written (+4 exactly) check PASS; coverage 861/861; toc 4023/4023",
   "research": "cuet-pg upgraded not-applicable -> researched from the official NTA portal (SCQP01-30 census); SOURCE_LOG rows",
   "next": "RUN 29 = rotation slot 1 mathematics/statistics (chapter re-derive at STATE time; consecutive-subject law held: physics -> chemistry -> mathematics)"
+ },
+ "examGapRun29": {
+  "run": 29,
+  "date": "2026-12-17",
+  "fire": "the 555249 job's 07:20 +08 fire (trace cron-agent-loop-202612170720)",
+  "lane": "statistics ch.4 'Bivariate Data: Correlation and Regression' — CLOSED COMPLETE 4 of 4 (the ALL-SUBJECTS rotation slot 1's mathematics visit)",
+  "step0": "local strictly behind origin/main 9e0ec04a (878 strays stashed as stray-backup-before-reconcile-20261217-0720) -> reset --hard; the payload's stale RUN-3 shape superseded by the live pointer (run-5/26/28 precedent); maths-lane collision NEGATIVE",
+  "method": "the 4-seat swarm died EMPTY 4-of-4 (the ninth consecutive fire) -> ORCHESTRATOR-WRITES per the standing wall precedent",
+  "verifyFirst": "pin_check_stat4.py 185/185 GREEN pre-prose (caught 76 drafting defects: the misaligned quartet set-4 vectors, seven dataset pins, one live-bank key collision re-pinned)",
+  "lessons": {
+   "4.1": "stat-scatter-diagrams-and-the-anscombe-discipline — 6,046w, key [1,1,4,0,3], 4 body + 3 solution figures",
+   "4.2": "stat-pearsons-r-derived-and-bounded — 6,022w, key [2,2,0,4,3], 5 body + 3 solution figures",
+   "4.3": "stat-spearmans-rank-correlation — 6,032w, key [3,3,1,0,4], 4 body + 3 solution figures",
+   "4.4": "stat-least-squares-the-two-regression-lines — 6,002w, key [4,4,0,1,2], 6 body + 3 solution figures"
+  },
+  "chapterWords": 24102,
+  "exerciseCensus": "15 per lesson, L1..L6 = 2/3/3/3/2/2, steps-array solutions",
+  "gates": "verify-stat-ch04 35/35; lint 0 new (the cs lane's pre-existing require() stands); tsc 0; pack v3 957 written (+4 exactly) check PASS; routes 200 x4 on the prod-standalone (the dev-OOM wall ridden); SVG audit 55 -> 0 across two at-source rounds; e2e-stat4.sh 180/180 (quiz 5/5 LIVE on all four pinned keys x desktop-1280/mobile-390/dark; KaTeX 0 after the \\sum/\\hat escape law; console 0; no overflow at 390 AND 1280); coverage 861/861; toc 4023/4023",
+  "research": "sat row extended from the OFFICIAL College Board PSDA page (two-variable data: models and scatterplots verbatim) + the four primary citation keys banked (anscombe-1973, pearson-1896, spearman-1904, galton-1886); SOURCE_LOG rows logged",
+  "pushed": "sha recorded post-push"
  }
 }

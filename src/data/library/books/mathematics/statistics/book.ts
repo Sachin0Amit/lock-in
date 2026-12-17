@@ -2,14 +2,18 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
 
 /**
  * Statistics — the nineteenth book of the Mathematics shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane runs 1-2 + 10, 2026-11-29/30 +
- * 2026-12-11) — ch.1 'Data and Its Shapes' + ch.2 'Central Tendency' +
- * ch.3 'Dispersion' COMPLETE (10 written lessons); chapters 4-8 planned
- * (21 planned lessons). Lesson ids use the `stat-` prefix.
+ * STATUS: IN-PROGRESS (exam-gap lane RUN 29, 2026-12-17) — ch.1 'Data and
+ * Its Shapes' + ch.2 'Central Tendency' + ch.3 'Dispersion' COMPLETE (10
+ * written lessons) and ch.4 'Bivariate Data: Correlation and Regression'
+ * COMPLETE (4/4 lessons, the ALL-SUBJECTS rotation slot 1's mathematics
+ * visit; the maths-lane collision check NEGATIVE at STATE time — the maths
+ * lane is on arithmetic-and-number-systems ch.4). Chapters 5-8 planned
+ * (13 planned lessons). Lesson ids use the `stat-` prefix.
  *
  * POSITIONING (no-duplication contract): Foundation Mathematics ch. 10
  * 'Data and Graphs' banked the first census; Probability Theory hands
@@ -57,15 +61,9 @@ const chapters: Chapter[] = [
     slug: 'correlation-and-regression',
     title: 'Bivariate Data: Correlation and Regression',
     summary:
-      'Two variables at last: scatter diagrams read honestly (the Anscombe discipline — same numbers, different stories, the four plots priced), Karl Pearson\u2019s correlation coefficient derived and bounded (\u22121 \u2264 r \u2264 1 proved), Spearman\u2019s rank correlation, and the two regression lines — least squares DERIVED from the calculus of Differential Calculus and re-derived as Linear Algebra\u2019s projection (the cross-reference both books asked for), with the regression-to-the-mean phenomenon named honestly.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Scatter Diagrams and the Anscombe Discipline',
-      'Pearson\u2019s r, Derived and Bounded',
-      'Spearman\u2019s Rank Correlation',
-      'Least Squares: the Two Regression Lines',
-    ],
+      'Two variables at last: scatter diagrams read honestly (the Anscombe discipline), Karl Pearson’s correlation coefficient derived and bounded, Spearman’s rank correlation, and the two regression lines — least squares derived from the calculus and re-read as the projection, with regression to the mean named honestly.',
+    status: 'complete',
+    lessons: chapter4.lessons,
   },
   {
     number: 5,

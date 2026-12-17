@@ -2151,7 +2151,14 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-ans-23.sh
 !/scripts/e2e-ans-23.page.js
 
+
 # --- physics lane RUN 20 (mechanics ch.4 ground + rasters) ---
 !/scripts/pmech4_key_census.ts
 !/scripts/gen_mech4_rasters.py
 !/docs/research/pmech-ch04-wip/
+# exam-gap lane run 29 (statistics ch.4) — whitelisted 2026-12-17
+!/scripts/assemble_stat4.py
+!/scripts/verify-stat-ch04.ts
+!/scripts/e2e-stat4.sh
+!/scripts/e2e-stat4-lesson.page.js
+!/docs/research/stat-ch04-wip/

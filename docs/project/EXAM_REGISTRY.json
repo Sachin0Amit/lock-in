@@ -671,7 +671,7 @@
    "category": "university-entrance",
    "conductor": "College Board",
    "status": "researched",
-   "researched": "satsuite.collegeboard.org math section (algebra; advanced math; problem-solving and data analysis; geometry and trigonometry) (web-checked 2026-11-10)",
+   "researched": "satsuite.collegeboard.org math section (web-checked 2026-11-10) + the 2026-12-17 exam-gap RUN 29 re-verify from the official PSDA page (satsuite.collegeboard.org/sat/whats-on-the-test/math/types/problem-solving): the Problem-Solving and Data Analysis domain names its skills verbatim — ratios/rates/proportional relationships and units; percentages; one-variable data; distributions; TWO-VARIABLE DATA: MODELS AND SCATTERPLOTS (fit models to data, compare linear with exponential growth, read scatterplots and lines/curves of best fit); probability and conditional probability; inference from sample statistics and margin of error; evaluating statistical claims — with the math section carrying two adaptive modules",
    "mathSection": "Math section (two adaptive modules)",
    "mathUnits": [
     "algebra (linear equations and systems, linear functions)",
@@ -687,7 +687,8 @@
     "statistics",
     "probability-theory",
     "quantitative-aptitude"
-   ]
+   ],
+   "note": "RUN 29 written-coverage mapping: statistics ch.4 'Bivariate Data: Correlation and Regression' (4 lessons, 24,102 words) serves the Two-variable data standard directly — scatterplot reading and the Anscombe discipline (4.1), Pearson's r derived and bounded (4.2), the rank correlation (4.3) and the least-squares line pair with prediction honesty (4.4); the ch.1-3 descriptive ground serves One-variable data and Distributions"
   },
   {
    "id": "act",
