@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-18 00:54:10 (Asia/Kolkata)",
+  "generated": "2026-12-18 02:15:30 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -89582,7 +89582,7 @@
         "description": "The cell as biology’s atom: the theory and the tools that established it (light and electron microscopy, cell fractionation); the prokaryotic architecture against the eukaryotic; the plasma membrane’s fluid-mosaic structure and its transport census — diffusion, osmosis, facilitated diffusion and the active pumps; the endomembrane system (nuclear envelope, ER, Golgi, lysosomes) as the eukaryote’s manufacturing and shipping network; mitochondria and chloroplasts as the energy organelles with their own DNA and the endosymbiotic explanation; the cytoskeleton’s three fibres and the extracellular matrix; the cell cycle with mitosis as division of the nucleus, meiosis as division for sex; and cell signalling — how cells receive, transduce and respond to messages.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -90159,16 +90159,287 @@
             "slug": "membranes-and-transport",
             "title": "Membranes and Transport",
             "summary": "The boundary’s craft: the fluid-mosaic model — phospholipid bilayer as the sea, proteins as the icebergs with their two orientations, cholesterol as the temperature’s moderator; the selective permeability logic; passive transport’s census (simple diffusion, osmosis with its tonicity arithmetic — hypotonic, isotonic, hypertonic in plant and animal cells; facilitated diffusion through channels and carriers); active transport’s engine (the sodium-potassium pump as the nerve’s battery charger, electrochemical gradients); and bulk transport — endocytosis and exocytosis as the cell’s swallowing and shipping.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Fluid Mosaic’s Sea",
-              "The Tonicity Arithmetic",
-              "The Pumps and the Gradient",
-              "Endocytosis and Exocytosis"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "cell-the-fluid-mosaics-sea",
+                "number": "3.1",
+                "title": "The Fluid Mosaic’s Sea",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9026,
+                "readMins": 45,
+                "concepts": [
+                  "the fluid mosaic model",
+                  "phospholipid bilayer",
+                  "amphipathic",
+                  "integral protein",
+                  "peripheral protein",
+                  "membrane fluidity",
+                  "cholesterol",
+                  "freeze fracture"
+                ],
+                "objectives": [
+                  "Replay the evidence chain that won the modern membrane: Overton’s dye window, the Gorter–Grendel doubling, the unit membrane, Frye–Edidin’s fusion, and the 1972 synthesis",
+                  "Recompute the bilayer’s own arithmetic: 72 cm² of monolayer over 36 cm² of surface = 2.0, and why only a bilayer explains the doubling",
+                  "Weigh the mosaic’s two protein families and recompute the helix ruler: 3 nm ÷ 22 residues = 0.136 nm per residue, the 20–25 residue window",
+                  "Run the fluidity census: D = 1e-8 cm²/s = 1e-12 m²/s, the 2·√(Dt) wander of ≈ 2 µm per second, FRAP as its readout",
+                  "Explain cholesterol’s double action — constraining warm wobble, blocking cold crystal packing — and its ~1:1 molar budget",
+                  "Recite the selective-permeability ladder (O2 > H2O > glucose > Cl⁻) and say why the transport machinery of the rest of the chapter must exist"
+                ],
+                "prerequisites": [
+                  "cell-the-plasmid-and-the-endospore"
+                ],
+                "sources": [
+                  "gorter-1925-bilayer",
+                  "singer-nicolson-1972",
+                  "frye-edidin-1970",
+                  "ncert-11-cell-unit-of-life",
+                  "campbell-membrane-register"
+                ],
+                "blockCounts": {
+                  "para": 22,
+                  "heading": 10,
+                  "table": 2,
+                  "derivation": 2,
+                  "callout": 6,
+                  "terms": 2,
+                  "figure": 4,
+                  "equation": 1,
+                  "formula": 3,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "definition": 1,
+                  "insight": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "cell-the-tonicity-arithmetic",
+                "number": "3.2",
+                "title": "The Tonicity Arithmetic",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8569,
+                "readMins": 43,
+                "concepts": [
+                  "diffusion",
+                  "osmosis",
+                  "tonicity",
+                  "water potential",
+                  "plasmolysis",
+                  "facilitated diffusion",
+                  "aquaporin",
+                  "carrier saturation"
+                ],
+                "objectives": [
+                  "State Fick’s law in words and symbols and compute a membrane flux end to end, from diffusivity and patch geometry to moles per second",
+                  "Price the squared time law and explain from it why cells are small and why circulatory systems exist",
+                  "Run the tonicity matrix: three outside worlds against two cell kinds, all six verdicts named",
+                  "Audit the 0.9% saline standard from grams to millimolar to milliosmolar, and say why the ion count doubles",
+                  "Compute osmotic pressure with van’t Hoff’s law and water potential with the NCERT register, and read the direction of flow from the sign",
+                  "Contrast channels with carriers numerically and explain why both are still passive transport"
+                ],
+                "prerequisites": [
+                  "cell-the-fluid-mosaics-sea"
+                ],
+                "sources": [
+                  "ncert-11-cell-unit-of-life",
+                  "campbell-membrane-register",
+                  "agre-2003-aquaporin",
+                  "vant-hoff-osmotic-law"
+                ],
+                "blockCounts": {
+                  "para": 20,
+                  "heading": 13,
+                  "callout": 10,
+                  "terms": 4,
+                  "derivation": 3,
+                  "figure": 4,
+                  "table": 2,
+                  "example": 3,
+                  "list": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "insight": 3,
+                  "warn": 3,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 19
+              },
+              {
+                "id": "cell-the-pumps-and-the-gradient",
+                "number": "3.3",
+                "title": "The Pumps and the Gradient",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7826,
+                "readMins": 39,
+                "concepts": [
+                  "active transport",
+                  "sodium-potassium pump",
+                  "electrogenic",
+                  "electrochemical gradient",
+                  "Nernst equation",
+                  "secondary transport",
+                  "symport",
+                  "proton pump"
+                ],
+                "objectives": [
+                  "Recompute the ion census and the two gradients (Na⁺ 12.08-fold, K⁺ 35-fold) from the in/out table",
+                  "Walk the pump’s E1→E2 cycle and audit its electrogenic stoichiometry (3 out, 2 in, 1 net + per ATP)",
+                  "Convert any census ratio into a voltage with the Nernst ladder (61.5 mV × log₁₀ of out/in) and place E_K ≈ −95 mV and E_Na ≈ +66.5 mV around the resting −70 mV",
+                  "Sort the transporters into passive, primary active and secondary active, and price SGLT1’s 2 Na⁺ : 1 glucose trade",
+                  "State the cardiac-glycoside record honestly: what ouabain binds, what slows, what strengthens, and why the dose is the poison"
+                ],
+                "prerequisites": [
+                  "cell-the-tonicity-arithmetic"
+                ],
+                "sources": [
+                  "ncert-11-cell-unit-of-life",
+                  "campbell-membrane-register",
+                  "skou-1997-pump",
+                  "guyton-ion-census"
+                ],
+                "blockCounts": {
+                  "para": 22,
+                  "callout": 9,
+                  "heading": 7,
+                  "table": 2,
+                  "figure": 4,
+                  "derivation": 2,
+                  "formula": 2,
+                  "terms": 1,
+                  "example": 3,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 3,
+                  "historical": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "cell-endocytosis-and-exocytosis",
+                "number": "3.4",
+                "title": "Endocytosis and Exocytosis",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7742,
+                "readMins": 39,
+                "concepts": [
+                  "endocytosis",
+                  "phagocytosis",
+                  "pinocytosis",
+                  "receptor-mediated endocytosis",
+                  "clathrin",
+                  "exocytosis",
+                  "secretory vesicle",
+                  "membrane recycling"
+                ],
+                "objectives": [
+                  "Define bulk transport and price the vesicle geometry: a 50 nm-radius vesicle carries 4πr² = 31,416 nm² of membrane; the 10 μm cell carries 1.257 × 10⁹ nm²; ~40,000 such vesicles DOUBLE the surface and ~20,000 ADD one full surface",
+                  "Distinguish the three endocytoses — phagocytosis eating, pinocytosis drinking, receptor-mediated endocytosis the parcel service — and give each its craft, its cargo and its vesicle",
+                  "Retell the LDL receptor cycle stage by stage: the 22 nm parcel, the clathrin-coated pit, the six-chain triskelion (3 heavy + 3 light) caging a 50–100 nm coated vesicle, uncoating, the lysosome rendezvous, receptor recycling — and Brown & Goldstein’s 1985 Nobel",
+                  "Audit the medical consequence: untreated familial hypercholesterolemia runs 700 against 120 mg/dL — the ratio 5.83, framed honestly as about 6x",
+                  "Compute the volume honesty (5.24 × 10⁵ against 5.58 × 10³ nm³ — the ~94 swallow ratio) and state the membrane-area balance law that keeps the surface constant"
+                ],
+                "prerequisites": [
+                  "cell-the-pumps-and-the-gradient"
+                ],
+                "sources": [
+                  "brown-goldstein-1985",
+                  "ncert-11-cell-unit-of-life",
+                  "campbell-membrane-register",
+                  "alberts-transport-register"
+                ],
+                "blockCounts": {
+                  "para": 16,
+                  "callout": 13,
+                  "heading": 8,
+                  "figure": 4,
+                  "table": 2,
+                  "terms": 2,
+                  "derivation": 3,
+                  "example": 3,
+                  "list": 1,
+                  "equation": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 4,
+                  "definition": 4,
+                  "warn": 3,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 33163
           },
           {
             "number": 4,
@@ -99981,14 +100252,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 691,
-      "totalLines": 784316,
+      "srcFilesTracked": 692,
+      "totalLines": 788766,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 739421,
+        "src/data/library (content model + books)": 743871,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -189335,34 +189606,162 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "1edb5075438f061656a49208c06eef2ed4f92d88",
+      "short": "1edb5075",
+      "date": "2026-12-17 19:24",
+      "message": "chemistry: RUN 21 bank — physical-chemistry ch.6 'Chemical Kinetics (the fold)' ALL SEVEN SEATS HARNESS-GREEN (6.1 banked RUN 20 49/49 + 6.2 56/56 6,183w + 6.3 50/50 6,617w + 6.4 45/45 + 6.5 52/52 6,147w + 6.6 46/46 6,861w + 6.7 48/48; keys [0,2,1,1,3]/[0,3,2,1,2]/[1,1,0,3,2]/[2,0,1,1,3]/[3,1,0,0,2]/[0,1,3,1,2]/[1,3,2,0,1], helper families A-G disjoint, the 7 rasters at pinned slots) — wave 1 landed 6.6 amid 5 empty deaths, wave 2 smaller-specs landed 6.2+6.5 amid 2 more, ORCHESTRATOR-WRITES landed 6.3/6.4/6.7 per the amendment-5 ladder (the RUN 19/21 precedent) with structural census fixes at source (6.3 derivation+example, 6.4 key re-seat+caret reword+elisions, 6.7 F3 figure+example+heading+paras+elisions); step-0 ff 4ad99f0a -> 02bb689c with the origin-newer fchem-ch04 strays quarantined per FIRST-SHIPPED-STANDS; the 35-minute law stopped the run before assembly — assemble_fphys6.py + book.ts swap + verify-book-fphys6 + the full gate battery ride RUN 22 FIRST, ch.6 stays planned, nothing half-gated shipped; ledgers WORKLOG + PROGRESS chemistryRun21 + DETAILED_LOG + SOURCE_LOG consumption note + WORK_INVENTORY regenerated + pointer -> RUN 22; no token in any file",
+      "filesChanged": 12,
+      "insertions": 1979,
+      "deletions": 376,
+      "files": [
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 21,
+          "del": 2
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 115,
+          "del": 370
+        },
+        {
+          "path": "docs/research/fphys-ch06-wip/part-fphys602.ts",
+          "add": 340,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch06-wip/part-fphys603.ts",
+          "add": 274,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch06-wip/part-fphys604.ts",
+          "add": 284,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch06-wip/part-fphys605.ts",
+          "add": 320,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch06-wip/part-fphys606.ts",
+          "add": 322,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch06-wip/part-fphys607.ts",
+          "add": 269,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4e0f8c789b5ce23b88f4bc8c21fcc046f76d8e3c",
+      "short": "4e0f8c78",
+      "date": "2026-12-17 19:24",
+      "message": "chemistry: RUN 21 push record — 02bb689c..1edb5075 synced (push first-try, no collision; ls-remote == HEAD == 1edb5075438f061656a49208c06eef2ed4f92d88; no token anywhere)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "096e6d7d666924054fcac71253f45b13bfa54eab",
+      "short": "096e6d7d",
+      "date": "2026-12-17 20:18",
+      "message": "ENG RUN 22 ground banked pre-prose: pin_check_sm2.py 100/100 GREEN, SM_CH02_MASTER_PLAN.md, quiz keys probed FREE vs the live 636-key census, e2e-sm1.sh debt-first rider staged (the bank-first law)",
+      "filesChanged": 6,
+      "insertions": 635,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch02-wip/SM_CH02_MASTER_PLAN.md",
+          "add": 213,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch02-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-sm1.page.js",
+          "add": 47,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-sm1.sh",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_sm2.py",
+          "add": 277,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 212,
+    "chaptersWritten": 213,
     "chaptersInProgress": 0,
-    "lessonsWritten": 960,
-    "wordsAuthored": 7462793,
-    "termsDefined": 8990,
-    "quizItems": 4800,
-    "exerciseQuestions": 10816,
+    "lessonsWritten": 964,
+    "wordsAuthored": 7495956,
+    "termsDefined": 9039,
+    "quizItems": 4820,
+    "exerciseQuestions": 10876,
     "blockTotals": {
-      "para": 22620,
-      "callout": 6311,
-      "heading": 6372,
-      "list": 896,
-      "terms": 1294,
+      "para": 22700,
+      "callout": 6349,
+      "heading": 6410,
+      "list": 899,
+      "terms": 1303,
       "image": 114,
-      "equation": 1127,
-      "figure": 3407,
-      "derivation": 1556,
-      "table": 2091,
-      "example": 3528,
-      "quiz": 960,
-      "exercises": 964,
-      "formula": 2872,
+      "equation": 1129,
+      "figure": 3423,
+      "derivation": 1566,
+      "table": 2099,
+      "example": 3540,
+      "quiz": 964,
+      "exercises": 968,
+      "formula": 2886,
       "algorithm": 574,
       "glossary": 2,
       "definition": 2

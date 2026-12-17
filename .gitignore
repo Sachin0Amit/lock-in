@@ -2194,3 +2194,15 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/count_sm2.ts
 !/scripts/e2e-sm1.page.js
 !/scripts/e2e-sm2.page.js
+# --- exam-gap lane RUN 30 (cell-biology ch.3 'Membranes and Transport' close) ---
+!/scripts/assemble_cellbio3.py
+!/scripts/verify-cellbio-ch03.ts
+!/scripts/e2e-cellbio3.sh
+!/scripts/e2e-cell-31.page.js
+!/scripts/e2e-cell-32.page.js
+!/scripts/e2e-cell-33.page.js
+!/scripts/e2e-cell-34.page.js
+!/scripts/dump_quiz_bank.ts
+!/scripts/quiz_key_bank.json
+!/tsconfig.cellbio3.json
+!/docs/research/cellbio-ch03-wip/

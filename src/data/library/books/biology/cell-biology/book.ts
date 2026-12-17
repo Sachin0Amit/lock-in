@@ -3,11 +3,11 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Cell Biology — the second book of the Biology shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane run 11, 2026-12-11) — ch.1 'The
- * Theory and the Tools' COMPLETE (4 written lessons, run 3) and ch.2
- * 'The Prokaryotic Architecture' COMPLETE (4 written lessons: 2.1-2.4,
- * with the wall-and-Gram expansion recorded in the ch-02 header);
- * chapters 3-9 planned. Lesson ids use the `cell-` prefix.
+ * STATUS: IN-PROGRESS (exam-gap lane run 30, 2026-12-18) — ch.1 'The
+ * Theory and the Tools' COMPLETE (4 written lessons, run 3), ch.2
+ * 'The Prokaryotic Architecture' COMPLETE (4, run 11) and ch.3
+ * 'Membranes and Transport' COMPLETE (4 written lessons: 3.1-3.4,
+ * run 30); chapters 4-9 planned. Lesson ids use the `cell-` prefix.
  *
  * POSITIONING (no-duplication contract): Cell Biology owns the general register of cell structure and division. The metabolism itself (glycolysis through oxidative phosphorylation) belongs to the chemistry shelf’s biochemistry book; the central dogma machinery (replication, transcription, translation) belongs to molecular-biology; the bacterial cell’s deep physiology belongs to microbiology; cytokinesis specifics of plants are cross-referenced from plant-anatomy; NEET’s cell-division unit is priced here.
  *
@@ -18,25 +18,12 @@ import type { Book, Chapter } from '../../../types'
  */
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
-  {
-    number: 3,
-    slug: 'membranes-and-transport',
-    title: 'Membranes and Transport',
-    summary:
-      'The boundary\u2019s craft: the fluid-mosaic model — phospholipid bilayer as the sea, proteins as the icebergs with their two orientations, cholesterol as the temperature\u2019s moderator; the selective permeability logic; passive transport\u2019s census (simple diffusion, osmosis with its tonicity arithmetic — hypotonic, isotonic, hypertonic in plant and animal cells; facilitated diffusion through channels and carriers); active transport\u2019s engine (the sodium-potassium pump as the nerve\u2019s battery charger, electrochemical gradients); and bulk transport — endocytosis and exocytosis as the cell\u2019s swallowing and shipping.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Fluid Mosaic\u2019s Sea',
-      'The Tonicity Arithmetic',
-      'The Pumps and the Gradient',
-      'Endocytosis and Exocytosis',
-    ],
-  },
+  chapter3,
   {
     number: 4,
     slug: 'endomembrane-system',

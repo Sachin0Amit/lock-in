@@ -85,7 +85,7 @@
    "category": "medical-entrance",
    "conductor": "NTA",
    "status": "researched",
-   "researched": "2026-11-10 (mathematics scope: no maths section) + 2026-11-30 (BIOLOGY scope verified for the exam-gap lane ALL-SUBJECTS rotation slot 2: biology - the NTA NEET (UG) syllabus prices biology at HALF the paper: Botany + Zoology, 90 questions / 360 of 720 marks; Unit III \"Cell Structure and Function\" opens with \"cell theory and cell as the basic unit of life\", then the structure and function of the organelles; the techniques register (light and electron microscopy, cell fractionation) rides the same unit; cell-biology ch.1 \"The Theory and the Tools\" (cell101-104) closes this ground)",
+   "researched": "2026-11-10 (mathematics scope: no maths section) + 2026-11-30 (BIOLOGY scope verified for the exam-gap lane ALL-SUBJECTS rotation slot 2: biology - the NTA NEET (UG) syllabus prices biology at HALF the paper: Botany + Zoology, 90 questions / 360 of 720 marks; Unit III \"Cell Structure and Function\" opens with \"cell theory and cell as the basic unit of life\", then the structure and function of the organelles; the techniques register (light and electron microscopy, cell fractionation) rides the same unit; cell-biology ch.1 \"The Theory and the Tools\" (cell101-104) closes this ground); 2026-12-18 (exam-gap lane RUN 30: the written-coverage census extended to the WRITTEN cell-biology ch.3 'Membranes and Transport' — the written lesson set now carries the fluid-mosaic evidence chain, the tonicity arithmetic with the water-potential register, the Na/K pump + electrochemical gradient + Nernst ground, and the endocytosis/exocytosis bulk register (cell-the-fluid-mosaics-sea, cell-the-tonicity-arithmetic, cell-the-pumps-and-the-gradient, cell-endocytosis-and-exocytosis)",
    "mathSection": "-",
    "mathUnits": [],
    "coverageMap": [
@@ -103,6 +103,17 @@
       "cell-the-centrifuges-layers"
      ],
      "examUnit": "Unit III Cell Structure and Function (cell theory; cell as the basic unit of life)"
+    },
+    {
+     "book": "cell-biology",
+     "chapter": 3,
+     "lessons": [
+      "cell-the-fluid-mosaics-sea",
+      "cell-the-tonicity-arithmetic",
+      "cell-the-pumps-and-the-gradient",
+      "cell-endocytosis-and-exocytosis"
+     ],
+     "examUnit": "Unit III Cell Structure and Function (structure of the cell membrane; transport across the membrane — diffusion, osmosis, tonicity, facilitated + active transport)"
     }
    ]
   },
@@ -1447,7 +1458,7 @@
    "category": "olympiad",
    "conductor": "IBO",
    "status": "researched",
-   "researched": "2026-11-30 (exam-gap lane run 2) — en.wikipedia.org/wiki/International_Biology_Olympiad: first held 1990 in Czechoslovakia, annual, hosted by a different country each year; every member country sends the four winners of its National Biology Olympiad (plus two jury members), selected through typically 3-5 national rounds that engage more than 1 million students in life sciences each year; IBO 2026 = Vilnius, Lithuania, July 12-19. The run-1 note stands: the theoretical exam spans cell biology, plant and animal anatomy and physiology, ecology and evolution, with statistics as a tool",
+   "researched": "2026-11-30 (exam-gap lane run 2) — en.wikipedia.org/wiki/International_Biology_Olympiad: first held 1990 in Czechoslovakia, annual, hosted by a different country each year; every member country sends the four winners of its National Biology Olympiad (plus two jury members), selected through typically 3-5 national rounds that engage more than 1 million students in life sciences each year; IBO 2026 = Vilnius, Lithuania, July 12-19. The run-1 note stands: the theoretical exam spans cell biology, plant and animal anatomy and physiology, ecology and evolution, with statistics as a tool; 2026-12-18 (exam-gap lane RUN 30 re-verification: the 37th IBO 2026 = Vilnius, Lithuania, July 12-19, 2026 re-confirmed across the IBO community announcements and the national-olympiad calendars (ibo-info.org's about pages were mid-restructure at fetch time, the office contact + navigation confirmed live); the theory + practical two-component structure per international IBO standards re-confirmed; the cell-biology register the theoretical exam prices is carried by the WRITTEN cell-biology ch.1-3)",
    "mathSection": "-",
    "mathUnits": [],
    "coverageMap": [

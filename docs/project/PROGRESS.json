@@ -6242,5 +6242,24 @@
   "figures": "Pass A 7/7 DOM 0 issues + VLM light/dark all-PASS (1 palette claim refuted at source, no fix) + raster SHIPPED (2 scene rejects then first-try 5/5: caravan at the Baghdad gate, ink sketch + watercolor wash slot 1, webp q88, kind:'image' with referencing para) + 2 solution SVGs added (5555_6 seat cells -> 6^4-1; base-fourteen machine relay -> 8C1_14; values code-verified pre-draw; 2 cosmetic nits fixed at source)",
   "gates": "scoped tsc 0; lint 1 pre-documented standing exception (cs lane); pack v3 verify PASS; route 200; KaTeX 0; DOM 9/9 positions 0 issues; E2E 16/16 x desktop/mobile/dark on keys [1,0,0,1,0]",
   "sandbox": "dev servers reaped ~2-3 min post-spawn — devup.sh preamble + inline per-phase respawn + cold-compile hydration wait adopted as the lane default here"
+ },
+ "examGapRun30": {
+  "run": 30,
+  "date": "2026-12-18",
+  "fire": "job 555249, 2026-12-18 03:20 +08",
+  "unit": "biology/cell-biology ch.3 'Membranes and Transport' — CLOSED COMPLETE 4 of 4 (33,163 counted chapter words)",
+  "method": "STEP-0 pull-first (local 372+ commits behind, 856 strays stashed 'stray-backup-before-reconcile-20261218-0320', reset --hard to origin/main 02bb689c; the stale local HEAD c21510be was run-10-era); the payload's stale RUN-3 shape superseded by the live pointer (the run-5/26/28/29 precedent); the STALE-CURRENT repair re-derived the chapter from book.ts at STATE time: cell-biology ch.2 was already COMPLETE (run 11), so RUN 30 = ch.3 'Membranes and Transport' (4 planned lessons, zero sibling risk: no dedicated biology lane)",
+  "swarm": "THE FIRST-TRY FOUR-SEAT SWARM — all four seats landed whole on first reports, breaking the nine-fire empty-death wall (runs 5-29's record)",
+  "seats": {
+   "cell301": "3.1 'The Fluid Mosaic's Sea' — 9,026 words, engine 95/95, 4 body + 3 solution figures",
+   "cell302": "3.2 'The Tonicity Arithmetic' — 8,569 words, engine 120/120, 4 + 3; the engine caught the spec's dC gloss (1e-4 mol/cm3 = 100 mM, not 1 mM) — honoured in prose and in the re-run pin engine",
+   "cell303": "3.3 'The Pumps and the Gradient' — 7,826 words, engine 87/87, 4 + 4 solution figures",
+   "cell304": "3.4 'Endocytosis and Exocytosis' — 7,742 words, engine 112/112, 4 + 4"
+  },
+  "verify": "pin_check_cell301.py 80/80 pre-prose (re-run green post-fix); verify-cellbio-ch03.ts 73/73 (engines re-run + pass-through + the Z census: 12 whole-book keys pairwise distinct, library-fresh vs the live 960-key census, 15-exercise census 2/3/3/3/2/2 x4 steps-array, word floors 6,000+, prerequisites resolve, id uniqueness, palette + KaTeX hygiene)",
+  "gates": "lint: scoped eslint 0 on the lane's files (the 7 repo errors are sibling debt: 6 ENG sm-ch01-wip parse fragments + the cs lane's pre-existing require()); scoped tsc 0 on the lane's files (290 inherited sibling errors on the current baseline, none in cell-biology); lib:pack v2 964 written (+4 exactly) 7,495,956 words + lib:check PASS (the DB rebuilt on the recycled sandbox: prisma generate + db push re-run); routes 200; audit-svg-overlaps 12 findings -> 0 across two at-source rounds (3.1's EXTRACELLULAR SIDE/cholesterol/pointer labels, 3.2's column label, 3.3's two SMUDGE self-halo census values via the no-halo helper + the CYTOPLASM label); e2e-cellbio3.sh 192 PASS / 0 FAIL on the PROD-STANDALONE (the dev-OOM wall ridden again: dev died repeatedly under the SVG-heavy pages, build+standalone stable); coverage 861/861; toc 4023/4023",
+  "research": "ibio re-verified (the 37th IBO 2026 Vilnius July 12-19 re-confirmed; ibo-info.org about pages mid-restructure, logged honestly); neet-ug extended with the ch.3 written-coverage mapping; SOURCE_LOG 'cellbio-ch03-ground' + six primary citation keys banked",
+  "pointer": "-> rotation slot 3 medical-sciences/anatomy (re-derive the chapter from book.ts at STATE time; anatomy ch.1-4 are COMPLETE — runs 4/12/17/22 — so the next anatomy chapter re-derives at STATE time)",
+  "push": "recorded in WORKLOG at push time"
  }
 }
