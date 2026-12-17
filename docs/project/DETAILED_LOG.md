@@ -1,3 +1,12 @@
+## ENG RUN 20 (2026-12-17, the 07:35 IST fire, trace 1a21c6078fc2d5c9-cron-agent-loop-202612171005)
+
+- Step-0 pull: abecc725 -> a122744a anonymous fast-forward (chemistry/physics/exam-gap/HSS sibling lines absorbed); tree clean.
+- Reference-scan-first: Beer MoM ch.1 LC-catdir TOC live (1.2-1.13 arc), MIT OCW 2.001 lec12 'Multiaxial Stress and Strain' + lec13 PDFs downloaded+extracted, NPTEL IITKGP 105105108 Lectures 1-6 live, mech 10.4 doorstep handoff re-read; SOURCE_LOG `eng-sm-ch01-ground`.
+- pin_check_sm1.py 134/134 GREEN pre-prose; keys probed vs the live 633-key census: 1.1 [0,4,0,1,4] / 1.2 [0,4,2,4,2] / 1.3 [0,4,4,3,3]; SM_CH01_MASTER_PLAN.md banked pre-prose.
+- TENTH RECYCLE: ground commit 11329458 + wave-1's landed som102 (8,013 w) + som103 (7,229 w) wiped locally; re-derived (pins re-run GREEN, same keys), ground re-banked cfb45c10 AND pushed (the bank-first law upgraded to commit+push per milestone).
+- Wave 2: som102 re-landed (7,900 counted words, 6+2 figures, key [0,4,2,4,2], census 13, tsc clean, palette 11-hex DLD zero strays) banked a0ba6aba + pushed. som101 + som103 empty 2x each (the 18th+ deaths); solo fast-tier relaunch also empty.
+- 35-minute law: seats 1.1/1.3 DEFERRED to ENG RUN 21 (specs + pins + census all on GitHub); no seat started under the wall.
+
 ## ENG RUN 18 (2026-12-16, the 07:35 IST fire, trace 1a21c6078fc2d5c9-cron-agent-loop-202612161005)
 
 - Step-0 pull: abecc725 -> 37a7cb87 anonymous fast-forward, tree clean.

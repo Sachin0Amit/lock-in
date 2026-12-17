@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-17 06:44:58 (Asia/Kolkata)",
+  "generated": "2026-12-17 09:15:42 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -100038,12 +100038,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -188530,6 +188892,305 @@
         {
           "path": "docs/project/WORKLOG.md",
           "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "326c6c69b381af07f8ec4da35e2cc644345e3a3b",
+      "short": "326c6c69",
+      "date": "2026-12-17 01:13",
+      "message": "chemistry: RUN 20 riders + ch.6 open bank — the ch.5 live-gate debt PAID (routes 200 x5 on the live /book/ family + rasters 200; audit-fphys5-svg.sh 0 issues x5 with the 5.3 pH-label y-axis graze fixed at part source + shipped ch-05.ts mirror, repacked v58, rebuilt after an OOM-killed build; gen_fphys5_e2e.py + e2e-fphys5.sh 255 PASS / 0 FAIL, quiz 5/5 LIVE on the five pinned keys, the fphys4 generator's malformed 'aref*=' chips selector corrected to a[href*=]) — reference-scan-first honored (NCERT lech103 Rationalised 2022-23 real book + OpenStax Chemistry 2e ch.12 CC BY fetched live, extracts + REF_LOG + honest coverage notes banked in fphys-ch06-wip/refs/) — physical-chemistry ch.6 'Chemical Kinetics (the fold)' OPENED AS A BANK: pin_check_fphys6.py 64/64 ALL GREEN pre-prose (two pin slips caught before any prose: A(Ex 3.23) 3.932e12 not 4.6e12, the catalysis Boltzmann lift x17.93 not x335); 7 quiz keys probed FREE vs the live 953-key bank (all 15 hand candidates COLLIDED — the key-census-trap law; 690 free tuples enumerated + spread-scored: 02113/03212/10213/11032/12033/03021/10132); the 10-line pool mapped to 7 seats ('Catalysis Register'+'Catalysis H/H/E' merged, 'Use Of Simple First-order...'+'Reverse Problems' merged, 'Analysis of Zero Group (NH4+)' DROPPED as off-subject salt-analysis) with SPEC_CORE contract + 7 ENGINE+PINS harnesses; seat 6.1 harness-green 49/49 (6,342 words, helpers A-family disjoint); the 7 ch.6 rasters generated + shipped through the DOUBLE NO-WATERMARK GATE (vision strict sweep 7/7 + orchestrator corner-zoom composites, three physically inspected) — the 7-wide swarm + 3 solo relaunches died on 9 EMPTY subagent deaths (the RUN 18/19 wall), seats 6.2-6.7 DEFERRED to RUN 21 under the 35-minute law, ch.6 stays planned, nothing half-gated shipped — pointer -> RUN 21, ledgers appended, WORK_INVENTORY regenerated; no token in any file",
+      "filesChanged": 43,
+      "insertions": 4620,
+      "deletions": 25,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 15,
+          "del": 1
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 20,
+          "del": 14
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 23,
+          "del": 3
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 158,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fphys-ch05-wip/part-fphys503.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fphys-ch06-wip/SPEC_CORE.md",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch06-wip/part-fphys601.ts",
+          "add": 333,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch06-wip/refs/REF_LOG.md",
+          "add": 44,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch06-wip/refs/extract-ncert-lech103.md",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch06-wip/refs/extract-openstax-ch12.md",
+          "add": 78,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch06-wip/refs/ncert-lech103.pdf",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch06-wip/refs/ncert-lech103.txt",
+          "add": 1576,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch06-wip/v-fphys601.ts",
+          "add": 141,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch06-wip/v-fphys602.ts",
+          "add": 155,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch06-wip/v-fphys603.ts",
+          "add": 142,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch06-wip/v-fphys604.ts",
+          "add": 136,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch06-wip/v-fphys605.ts",
+          "add": 150,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch06-wip/v-fphys606.ts",
+          "add": 133,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch06-wip/v-fphys607.ts",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-6-1-race.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-6-2-clock.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-6-3-tungsten.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-6-4-sugar.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-6-5-matches.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-6-6-chain.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-6-7-catalyst.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-fphys5-svg.sh",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-51.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-52.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-53.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-54.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-55.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys5.sh",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "scripts/fphys6_key_census.ts",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "scripts/fphys6_key_free.ts",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys5_e2e.py",
+          "add": 185,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys6_harnesses.py",
+          "add": 312,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys6_rasters.py",
+          "add": 63,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_fphys6.py",
+          "add": 160,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/ch-05.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "a122744ab4092f2ca57e4a4c124533005bcf527b",
+      "short": "a122744a",
+      "date": "2026-12-17 01:18",
+      "message": "chemistry: RUN 20 push record — c2d419d9..326c6c69 synced after the exam-gap RUN 29 mid-fire collision (FIRST-SHIPPED-STANDS rebase, shared-ledger conflicts union-resolved, re-gated v-fphys601 49/49 + pin_check_fphys6 ALL GREEN + pack v59 957 written lib:check PASS after riding the next-server OOM wall); ls-remote == HEAD == 326c6c69; no token anywhere",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "cfb45c107f21a7da1d9ea91f38be9836caf9d5ed",
+      "short": "cfb45c10",
+      "date": "2026-12-17 03:18",
+      "message": "ENG RUN 20 ground re-banked after the sandbox's TENTH recycle (the first ground commit 11329458 was local-only and wiped with the two landed swarm seats — the bank-first law upgraded to commit+push per milestone): pin_check_sm1.py 134/134 ALL GREEN on the restored tree (same deterministic keys 1.1 [0,4,0,1,4] / 1.2 [0,4,2,4,2] / 1.3 [0,4,4,3,3] vs the live 957-lesson 633-key census, quiz_census.json regenerated); SM_CH01_MASTER_PLAN.md re-banked (the three seat specs, witnesses W1-W7, figure plans 6+2, exercise censuses 3/3/2/2/2/1); SOURCE_LOG eng-sm-ch01-ground re-appended (Beer ch.1 LC-catdir TOC live + MIT 2.001 lecs 12-13 + NPTEL IITKGP arc + the mech 10.4 doorstep handoff); dump_quiz_census.ts + .gitignore exceptions restored; no token in any file",
+      "filesChanged": 6,
+      "insertions": 562,
+      "deletions": 1,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 1
+        },
+        {
+          "path": "docs/research/sm-ch01-wip/SM_CH01_MASTER_PLAN.md",
+          "add": 171,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch01-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/dump_quiz_census.ts",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_sm1.py",
+          "add": 354,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a0ba6aba11c78aa9a3f2c2caa77ff3d2f333a7aa",
+      "short": "a0ba6aba",
+      "date": "2026-12-17 03:43",
+      "message": "ENG RUN 20 seat 1.2 banked: part-som102.ts 'Normal, Shear and Bearing Stress' (som102) delivered by the swarm on the relaunch wave — 7,900 counted words (floor 6000), 6 body figures + 2 solution figures (somBS1 lap-joint readout on L2-Q1, somBS2 the tie-rod design ladder on L4-Q2), quiz key [0,4,2,4,2] exact with explains >60 chars, exercise census 13 = L1:3/L2:3/L3:2/L4:2/L5:2/L6:1, every number riding the 134 GREEN pins of pin_check_sm1.py at the pinned rounding (W4 honest ranking tau 221.0485 > bearing 208.3333 > net 89.2857 > gross 62.5; W5 ladder 500 -> 25.2313 -> 26 -> 530.9292 -> 150.6792 with FOS 2.1237); helper family somB/c102/f102 disjoint, palette census 11 DLD hexes zero strays, strict tsc exit 0, caret law clean; no token in any file",
+      "filesChanged": 1,
+      "insertions": 671,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/sm-ch01-wip/part-som102.ts",
+          "add": 671,
           "del": 0
         }
       ]
