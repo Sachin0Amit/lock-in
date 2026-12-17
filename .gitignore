@@ -2206,3 +2206,10 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/quiz_key_bank.json
 !/tsconfig.cellbio3.json
 !/docs/research/cellbio-ch03-wip/
+
+# exception: the exam-gap lane RUN 31 anatomy-ch05 bank (the per-run pattern — the close chain rides RUN 32)
+!/scripts/gen_anat5_prelude.py
+!/scripts/gen_anat5_engines.py
+!/scripts/assemble_anat5.py
+!/scripts/verify-anat-ch05.ts
+!/docs/research/anatomy-ch05-wip/
