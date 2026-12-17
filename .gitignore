@@ -2176,3 +2176,8 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/fphys6_key_census.ts
 !/scripts/fphys6_key_free.ts
 !/docs/research/fphys-ch06-wip/
+!/scripts/pin_check_sm1.py
+!/scripts/dump_quiz_census.ts
+!/scripts/verify-sm-ch01.ts
+!/scripts/assemble_sm1.py
+!/scripts/e2e-sm1.sh
