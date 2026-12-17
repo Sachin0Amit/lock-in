@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-17 06:29:43 (Asia/Kolkata)",
+  "generated": "2026-12-17 06:44:58 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -188373,6 +188373,163 @@
         {
           "path": "docs/project/WORKLOG.md",
           "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5d830aa1c228f4b434288ae580d1685d52063811",
+      "short": "5d830aa1",
+      "date": "2026-12-17 00:58",
+      "message": "exam-gap RUN 29: statistics ch.4 'Bivariate Data: Correlation and Regression' CLOSED COMPLETE 4/4 (24,102 words; orchestrator-writes after the swarm died empty 4-of-4; pin_check_stat4 185/185 pre-prose with 76 drafted defects caught; verify-stat-ch04 35/35; SVG audit 55->0; e2e-stat4 180/180 on the prod-standalone; pack 957 (+4) check PASS; lint 0 new; tsc 0; coverage 861/861; toc 4023/4023; sat row extended from the official College Board PSDA page + four primary citation keys banked; pointer -> RUN 30 slot 2 biology/cell-biology; no token)",
+      "filesChanged": 25,
+      "insertions": 6009,
+      "deletions": 57,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 13,
+          "del": 8
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 3,
+          "del": 2
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 475,
+          "del": 34
+        },
+        {
+          "path": "docs/research/stat-ch04-wip/check_stat4_all.ts",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch04-wip/part-stat401.ts",
+          "add": 526,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch04-wip/part-stat402.ts",
+          "add": 530,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch04-wip/part-stat403.ts",
+          "add": 497,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch04-wip/part-stat404.ts",
+          "add": 523,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch04-wip/pin_check_stat4.py",
+          "add": 472,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch04-wip/spec-stat401.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch04-wip/spec-stat402.md",
+          "add": 65,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch04-wip/spec-stat403.md",
+          "add": 64,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch04-wip/spec-stat404.md",
+          "add": 67,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_stat4.py",
+          "add": 168,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-stat4-lesson.page.js",
+          "add": 46,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-stat4.sh",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-stat-ch04.ts",
+          "add": 187,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/statistics/book.ts",
+          "add": 11,
+          "del": 13
+        },
+        {
+          "path": "src/data/library/books/mathematics/statistics/ch-04.ts",
+          "add": 2129,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c2d419d9e7f57e87afeae7c095bf4f620a51fca3",
+      "short": "c2d419d9",
+      "date": "2026-12-17 01:00",
+      "message": "exam-gap RUN 29 push record — 6b94db82..5d830aa1 synced (the physics-lane RUN 20 mid-fire collision ridden by the FIRST-SHIPPED-STANDS rebase; shared-ledger conflicts union-resolved on the remote base; re-gated on the merged tree: verify-stat-ch04 35/35, pack PASS 957 written, coverage 861/861, toc 4023/4023; ls-remote == HEAD == 5d830aa1; no token)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
           "del": 0
         }
       ]

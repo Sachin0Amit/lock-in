@@ -2161,4 +2161,18 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/verify-stat-ch04.ts
 !/scripts/e2e-stat4.sh
 !/scripts/e2e-stat4-lesson.page.js
-!/docs/research/stat-ch04-wip/
+!/docs/research/stat-ch04-wip/# --- chemistry lane RUN 20 (ch.5 live-gate riders + ch.6 kinetics open bank) ---
+!/scripts/audit-fphys5-svg.sh
+!/scripts/gen_fphys5_e2e.py
+!/scripts/e2e-fphys5.sh
+!/scripts/e2e-fphys-51.page.js
+!/scripts/e2e-fphys-52.page.js
+!/scripts/e2e-fphys-53.page.js
+!/scripts/e2e-fphys-54.page.js
+!/scripts/e2e-fphys-55.page.js
+!/scripts/pin_check_fphys6.py
+!/scripts/gen_fphys6_harnesses.py
+!/scripts/gen_fphys6_rasters.py
+!/scripts/fphys6_key_census.ts
+!/scripts/fphys6_key_free.ts
+!/docs/research/fphys-ch06-wip/

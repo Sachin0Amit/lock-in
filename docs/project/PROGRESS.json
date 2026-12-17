@@ -1,4 +1,5 @@
-{ "physicsRun20": {
+{
+ "physicsRun20": {
   "run": 20,
   "date": "2026-12-17",
   "fire": "02:35 IST (job 557872)",
@@ -14,9 +15,10 @@
   "pins": "pin_check_mech4.py 120/120 GREEN pre-prose (caught 6 orchestrator 6dp slips + the real-g fraction class); keys probed FREE vs the live 625-key bank",
   "rasters": "mech4-3-loop + mech4-4-rotor webp 1344x768, the NO-WATERMARK GATE twice over (composites + z-ai vision strict sweep; the rotor slot REJECTED twice for generated text before PASS) and spliced into 403/404 at the photograph anchors",
   "deferred": "seats 4.5 + 4.R, assembly, book.ts swap, the full gate battery, the close push — RUN 21's close chain",
-  "pushed": ["this run's banked-ground commit"]
+  "pushed": [
+   "this run's banked-ground commit"
+  ]
  },
-
  "engRun19": {
   "run": 19,
   "date": "2026-12-16/17",
@@ -6166,5 +6168,23 @@
   "gates": "verify-stat-ch04 35/35; lint 0 new (the cs lane's pre-existing require() stands); tsc 0; pack v3 957 written (+4 exactly) check PASS; routes 200 x4 on the prod-standalone (the dev-OOM wall ridden); SVG audit 55 -> 0 across two at-source rounds; e2e-stat4.sh 180/180 (quiz 5/5 LIVE on all four pinned keys x desktop-1280/mobile-390/dark; KaTeX 0 after the \\sum/\\hat escape law; console 0; no overflow at 390 AND 1280); coverage 861/861; toc 4023/4023",
   "research": "sat row extended from the OFFICIAL College Board PSDA page (two-variable data: models and scatterplots verbatim) + the four primary citation keys banked (anscombe-1973, pearson-1896, spearman-1904, galton-1886); SOURCE_LOG rows logged",
   "pushed": "sha recorded post-push"
+ },
+ "chemistryRun20": {
+  "date": "2026-12-17",
+  "fire": "job 557871, the 05:35 IST fire, trace cron-agent-loop-202612170805",
+  "riders": "ch.5 live-gate debt PAID: routes 200 x5 (live /book/ family) + rasters 200; audit-fphys5-svg.sh 0 issues x5 (one pH-label defect fixed at source + mirror, repacked v58, rebuilt); e2e-fphys5.sh 255 PASS / 0 FAIL, quiz 5/5 live on the five pinned keys",
+  "research": "NCERT lech103 (real book, Rationalised 2022-23) + OpenStax ch.12 (CC BY) fetched live; extracts + REF_LOG banked in fphys-ch06-wip/refs/",
+  "unit": "physical-chemistry ch.6 'Chemical Kinetics (the fold)' OPENED AS A BANK — pin_check_fphys6.py 64/64 pre-prose (2 pin slips caught: A = 3.93e12 not 4.6e12; the catalysis lift x17.93 not x335); 7 keys probed FREE vs the live 953-key bank (all 15 hand candidates collided; 690 free tuples enumerated, spread-scored); seat 6.1 harness-green 49/49 (6,342 words); seats 6.2-6.7 DEFERRED to RUN 21 under the 35-minute law on a 9-empty-death swarm wall; the 7 ch.6 rasters generated + double no-watermark gate PASS (vision 7/7 + orchestrator composites)",
+  "poolMapping": "6.1 Rate-Law Census; 6.2 Integrated Equations; 6.3 = 'Use Of Simple First-order And Zeroth-order Kinetic Rate Laws, Exponential' + 'Reverse Problems' merged; 6.4 'Inversion of Cane Sugar'; 6.5 Arrhenius's Activation; 6.6 Steady-State + Chain Reactions; 6.7 'Catalysis Register' + 'Catalysis: Homogeneous, Heterogeneous and Enzymatic' merged; 'Analysis of Zero Group (NH4+)' DROPPED as off-subject (qualitative salt-analysis, not kinetics)",
+  "keys": [
+   "02113",
+   "03212",
+   "10213",
+   "11032",
+   "12033",
+   "03021",
+   "10132"
+  ],
+  "deferred": "assemble_fphys6.py + book.ts swap + verify-book-fphys6.ts + gates + live gates ride RUN 21 after seats 6.2-6.7 land"
  }
 }

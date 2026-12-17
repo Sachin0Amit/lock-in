@@ -191,7 +191,7 @@ export const lessonFphysX: Lesson = {
       pxLine(70, 100, 610, 208, fpX.teal, 2.4),
       pxDot(70, 100, fpX.teal),
       pxDot(109, 108, fpX.amber),
-      pxTxt(109, 88, 'pH 1 → −0.059 V', 12.5, fpX.amber, 'middle', '700'),
+      pxTxt(126, 88, 'pH 1 → −0.059 V', 12.5, fpX.amber, 'middle', '700'),
       pxDot(340, 154, fpX.amber),
       pxTxt(340, 134, 'pH 7 → −0.414 V', 13, fpX.amber, 'middle', '700'),
       pxDot(571, 200, fpX.amber),

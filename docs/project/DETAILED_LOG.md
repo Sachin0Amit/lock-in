@@ -5150,3 +5150,24 @@ The close chain the pointer named, executed twice across the sandbox's ninth rec
 - GATES: verify-stat-ch04 35/35; lint 0 new (cs lane's pre-existing require() stands); tsc 0; pack v3 957 (+4) check PASS; routes 200 x4 (prod-standalone; the dev-OOM wall); SVG audit 55 -> 0 (two at-source rounds + the statBSol3 rewrite); e2e-stat4.sh 180/180 (the questions-finder fix; the \\sum/\\hat KaTeX escape law caught live); coverage 861/861; toc 4023/4023.
 - Research: sat row extended (official College Board PSDA page); citation keys anscombe-1973 / pearson-1896 / spearman-1904 / galton-1886 banked; SOURCE_LOG rows.
 - Pointer -> RUN 30 = slot 2 biology/cell-biology (stale-current repair re-derives ch.2 at STATE time; no biology lane exists).
+## CHEMISTRY RUN 20 — 2026-12-17 (job 557871, 05:35 IST, trace cron-agent-loop-202612170805)
+
+PULL: 4ad99f0a -> 6b94db82 (ff-only over 386 commits; fchem-ch04-wip strays quarantined to /tmp/step0-backup; 11 tracked deletes restored). Owner-directive check: the 2026-12-16 discrete-math SVG audit verified already-honored + pushed (29894149).
+
+RIDERS (ch.5 live-gate debt from RUN 19, all paid):
+- build/install: bun install 840 pkgs (recycle-wiped node_modules); build #2 OOM-killed (exit 137), rebuilt clean; nested-standalone copies fixed (.next/standalone/lock-in/{public,.next/static}).
+- routes: /book/physical-chemistry/lesson/{pchem-cell-architecture,pchem-emf-ledger,pchem-nernst-applied,pchem-kohlrausch-faraday,pchem-batteries-fuel-corrosion} 200 x5 (pointer's /library/ wording corrected to the live /book/ family) + 5 rasters 200.
+- SVG audit: audit-fphys5-svg.sh (new, fphys4 pattern); 35 SVGs across 5 lessons; 1 defect (5.3 'pH 1 → −0.059 V' label vs the y-axis line#2 at x=70, TEXT/LINE graze) fixed at part-fphys503.ts + ch-05.ts (x 109→126); re-pack v58 (953 written / 7,416,898 words PASS), rebuild, re-audit: 0 issues x5.
+- e2e: gen_fphys5_e2e.py (new; chips selector 'aref*=' malformed in the fphys4 generator — corrected to a[href*='/lesson/'], live-verified 4 hits) + e2e-fphys5.sh + 5 page.js; floors KaTeX 0/0/6/15/1 (body-pair census 0/0/13/34/1 — 5.1/5.2 Unicode-superscript seats), figures 4, svgAll 6, tables 1, rasters 1 x5; RESULT 255 PASS / 0 FAIL (5 lessons x 3 viewports x 17 checks; quiz 5/5 LIVE on [[0,3,3,2,0],[0,3,1,2,2],[3,0,1,1,3],[1,0,2,0,1],[2,2,3,0,1]]).
+
+RESEARCH (reference-scan-first): subagent fetched NCERT lech103.pdf (Rationalised 2022-23, real book) + OpenStax Chemistry 2e ch.12 (CC BY, 12.intro-12.7); extracts (section lists, Ex numbers + values, tables, equations, archetypes) + REF_LOG honest notes (chain/SSA absent from both; NCERT catalysis rationalised out; OpenStax 12.7 anchors catalysis) banked in docs/research/fphys-ch06-wip/refs/.
+
+CH.6 SEAT SET (10-line pool -> 7 seats + 1 drop): 6.1 Rate-Law Census / 6.2 Integrated Equations / 6.3 Zeroth-First Applied + Reverse Problems (2 pool lines merged) / 6.4 Inversion of Cane Sugar (pseudo-first-order) / 6.5 Arrhenius's Activation / 6.6 Steady-State + Chain Reactions / 6.7 Catalysis H/H/E (2 pool lines merged); 'Analysis of Zero Group (NH4+)' DROPPED (salt-analysis stray). Keys probed FREE vs 953-bank: 15 hand candidates ALL collided; fphys6_key_free.ts enumerated 690 free tuples, spread-scored -> [0,2,1,1,3]/[0,3,2,1,2]/[1,1,0,3,2]/[2,0,1,1,3]/[3,1,0,0,2]/[0,1,3,1,2]/[1,3,2,0,1].
+
+VERIFY-FIRST: pin_check_fphys6.py 64/64 ALL GREEN pre-prose; caught: A(Ex 3.23) = 3.932e12 (not 4.6e12), catalysis Boltzmann lift x17.934 at 500 K (not x335). Harnesses v-fphys601..607 generated (gen_fphys6_harnesses.py). SPEC_CORE.md banked (contract: block census 6h/18p/4f/1img/1t/1der/1ex/4c/1quiz/1exr, laws, helper families A-G, witnesses, figure plans, raster slots).
+
+SWARM: 7-wide wave -> 6 empty deaths (only 6.1 landed: harness 49/49, 6,342 words); 3 solo relaunches (6.2/6.3/6.5) ALL empty — 9 empty deaths total (the physics RUN 20 wall pattern). 35-minute law invoked; orchestrator-writes not started (T-35 with six 6k-word seats outstanding).
+
+BANK (recycle-proof): part-fphys601.ts + SPEC_CORE + 7 harnesses + pin_check + refs + rasters fphys-6-{1..7}-*.webp (z-ai generated, double no-watermark gate: vision strict 7/7 PASS + orchestrator corner-zoom composites, 3 physically inspected B/D/G); gen_fphys6_rasters.py banked; .gitignore += RUN 20 exceptions.
+
+DEFERRED to RUN 21: seats 6.2-6.7, assemble_fphys6.py, book.ts swap, verify-book-fphys6.ts, gate battery, live gates. Ch.6 stays planned; nothing half-gated shipped.
