@@ -1,3 +1,14 @@
+## FIGURES LANE RUN 47 (2026-12-17, the 12-17 12:05 +08 fire, job 557902)
+
+- Step-0 pull: stale local HEAD e9e08356 (run-32 era) + a rolled-back mixed tree; 1387 untracked strays + 16 stale tracked files verified OLDER than origin by content diff; strays backed up to /tmp and removed; ff-only merge e9e08356 -> 99a1e240 (origin 405 commits ahead — runs 33-46b + the sibling lanes' lines absorbed). No unpushed work lost.
+- Target: ans 3.1 ans-representation-theorem-unique-name (ch-03.ts); styleCursor slot 1.
+- Pass A: DOM expanded 7/7 0 issues first pass; VLM light+dark 7/7 PASS; 1 VLM 'BLUE' claim refuted at source (#0f766e teal). No figure fixes needed.
+- Pass B: SHIPPED — scene 1 (scribe desk) 2x REJECT on generated pseudo-writing; scene 2 (caravan at the gate) 5/5 gate PASS first-try; webp q88 1344x768; kind:'image' + referencing para + teaching alt/caption after the historical callout.
+- Pass C: +2 code-verified SVGs (L4Q1 the 5555_6 seat cells -> 6^4-1 ceiling; L5Q1 the base-fourteen machine relay 1737 -> 8C1_14); 2 cosmetic nits fixed at source (d-tags 13px, diagonal 1.4px); quiz keys/answers untouched.
+- Gates: scoped tsc 0 (tsconfig.ans-ch03.json); lint 1 standing exception (cs lane's summarize-alg66-audit.js, pre-documented); lib:pack v3 verify PASS (957 lessons); route 200; KaTeX 0; DOM 7/7; E2E e2e-ans-31.sh 16/16 x desktop/mobile/dark on keys [1,0,0,1,0]; raster loads all three.
+- Sandbox note: background dev servers reaped ~2-3 min after spawn (even daemonized) — devup.sh + inline per-phase respawn + cold-compile hydration wait are the new lane default on this box.
+- Pointer: current -> ans-converting-between-bases (3.2), styleCursor 2; ledgers WORKLOG + FIGURE_AUDIT_LOG (+8) + SOURCE_LOG + QUEUE (3.1 refreshed) + PROGRESS figuresRun47 + WORK_INVENTORY regenerated.
+
 ## ENG RUN 20 (2026-12-17, the 07:35 IST fire, trace 1a21c6078fc2d5c9-cron-agent-loop-202612171005)
 
 - Step-0 pull: abecc725 -> a122744a anonymous fast-forward (chemistry/physics/exam-gap/HSS sibling lines absorbed); tree clean.

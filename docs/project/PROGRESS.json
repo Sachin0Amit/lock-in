@@ -69,7 +69,7 @@
  },
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-17 (exam-gap RUN 28: qchem ch.2 closed 4/4 + the mod ch.2 rider battery cleared; figures 46/46b carried)",
+ "updated": "2026-12-17 (exam-gap RUN 29 closed statistics ch.4 4/4 + figures run 47: ans 3.1 enriched with a shipped raster + 2 solution SVGs)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -6201,5 +6201,12 @@
    "10132"
   ],
   "deferred": "assemble_fphys6.py + book.ts swap + verify-book-fphys6.ts + gates + live gates ride RUN 21 after seats 6.2-6.7 land"
+ },
+ "figuresRun47": {
+  "lane": "figures run 47",
+  "lesson": "ans-representation-theorem-unique-name (arithmetic-and-number-systems 3.1, ch-03.ts) — chapter 3 opens on the lane's walk (ans 1.1-1.3 runs 41-43, 2.1-2.4 runs 44-46b)",
+  "figures": "Pass A 7/7 DOM 0 issues + VLM light/dark all-PASS (1 palette claim refuted at source, no fix) + raster SHIPPED (2 scene rejects then first-try 5/5: caravan at the Baghdad gate, ink sketch + watercolor wash slot 1, webp q88, kind:'image' with referencing para) + 2 solution SVGs added (5555_6 seat cells -> 6^4-1; base-fourteen machine relay -> 8C1_14; values code-verified pre-draw; 2 cosmetic nits fixed at source)",
+  "gates": "scoped tsc 0; lint 1 pre-documented standing exception (cs lane); pack v3 verify PASS; route 200; KaTeX 0; DOM 9/9 positions 0 issues; E2E 16/16 x desktop/mobile/dark on keys [1,0,0,1,0]",
+  "sandbox": "dev servers reaped ~2-3 min post-spawn — devup.sh preamble + inline per-phase respawn + cold-compile hydration wait adopted as the lane default here"
  }
 }

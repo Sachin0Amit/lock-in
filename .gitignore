@@ -2181,3 +2181,8 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/verify-sm-ch01.ts
 !/scripts/assemble_sm1.py
 !/scripts/e2e-sm1.sh
+
+# figures lane run 47: the ans-3.1 E2E battery (committed every ship)
+!/scripts/e2e-ans-31.sh
+# figures lane sandbox tool: dev-server keepalive preamble (reaper-proof gate opener)
+!/scripts/devup.sh

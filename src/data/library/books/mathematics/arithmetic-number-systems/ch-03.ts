@@ -107,6 +107,17 @@ export const chapter03: Chapter = {
           text: 'The base-ten names you read every day are the tail of a specific history. The positional scheme — a handful of symbols whose *seats* carry the magnitude, with a dedicated zero to hold empty seats — matured in Indian mathematics, and it moved west through Baghdad: al-Khwārizmī wrote a short book on reckoning with Hindu numerals around 825, which survives only in a twelfth-century Latin translation. That printed title, *Algoritmi de numero Indorum* (“al-Khwārizmī on the Hindu numbers”), Latinizes the author\u2019s name — and *Algoritmi* is where our word **algorithm** comes from: the naming engine of this lesson is, literally, the procedure the name remembers. Pierre-Simon Laplace put the invention\u2019s weight in one sentence: “It is India that gave us the ingenious method of expressing all numbers by means of ten symbols, each symbol receiving a value of position as well as an absolute value” — an idea he admired the more when remembering “that it escaped the genius of Archimedes and Apollonius.” This chapter\u2019s work is to show the idea is not even tied to ten.',
         },
         {
+          kind: 'para',
+          text: 'The picture below restages the journey itself: the positional scheme was not born where it now lives. It matured in India, and it reached the Mediterranean world the way every valuable idea then traveled — on the trade roads, with merchants and manuscripts moving caravan by caravan through cities like Baghdad, where scholars such as al-Khwārizmī wrote it down and translators carried it further west. The ink-and-wash scene below shows one moment of that passage: a laden caravan arriving at a great city gate, the kind of gate every base-ten name passed on its way to you.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/arithmetic-and-number-systems/ans-3-1-caravan-at-the-gate.webp',
+          alt: 'A hand-drawn ink sketch with warm watercolor wash in sepia, amber and terracotta: a laden camel caravan with a robed merchant walking beside the animals, arriving at a great arched brick city gate, date palms flanking the road, domed rooftops and a minaret beyond the gate, golden-hour light over the whole scene.',
+          caption:
+            'The road the names traveled. The positional idea matured in India and moved west through cities like Baghdad — the scene above shows a caravan and a merchant passing one of the gates it would have passed. al-Khwārizmī\u2019s c. 825 book on reckoning with Hindu numerals carried the scheme onward, and its Latin title *Algoritmi de numero Indorum* left us the word **algorithm**. Every base-$b$ name this lesson teaches is a passenger on that journey.',
+        },
+        {
           kind: 'callout',
           tone: 'definition',
           title: 'Base, digits, and the base-b name',
@@ -680,6 +691,41 @@ export const chapter03: Chapter = {
                     'Hence $5555_6 = 1295 = 6^4 - 1$ — the ceiling itself, written out.',
                   ],
                   answer: '5555₆ = 1295 = 6⁴ − 1',
+                  figures: [
+                    {
+                      caption:
+                        'The four seats of 5555₆ drawn at their own values — 5·216 = 1080, 5·36 = 180, 5·6 = 30, 5·1 = 5 — summing to 1295, which is exactly 6⁴ − 1 = 1296 − 1: five of the largest digit in every seat fills the four-digit window to its right wall, the ceiling itself.',
+                      svg: `<svg viewBox="0 0 760 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four seat cells for the base-six name 5555: five times 216 is 1080, five times 36 is 180, five times 6 is 30 and five times 1 is 5, and the four values sum to 1295, which equals six to the fourth power minus one — the largest four-digit base-six name">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="18" font-size="13" fill="currentColor" text-anchor="middle" opacity="0.85">5555₆ seat by seat: 5·216 + 5·36 + 5·6 + 5 = 1295 — and the wall 6⁴ − 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="34" font-size="11" fill="currentColor" text-anchor="middle" opacity="0.8">each seat holds five copies of its place value · the total lands one less than 6⁴ = 1296</text>
+  ${(() => {
+    const cells = [
+      { x: 70, w: 150, top: '5 · 216', val: '1080' },
+      { x: 240, w: 120, top: '5 · 36', val: '180' },
+      { x: 380, w: 110, top: '5 · 6', val: '30' },
+      { x: 510, w: 90, top: '5 · 1', val: '5' },
+    ];
+    let out = '';
+    cells.forEach((c) => {
+      out += `<rect x="${c.x}" y="56" width="${c.w}" height="46" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${c.x + c.w / 2}" y="74" font-size="12.5" fill="currentColor" text-anchor="middle" font-weight="700">${c.top}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${c.x + c.w / 2}" y="92" font-size="13" fill="currentColor" text-anchor="middle">${c.val}</text>`;
+    });
+    [220, 360, 490].forEach((px) => {
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px + 10}" y="84" font-size="15" fill="currentColor" text-anchor="middle">+</text>`;
+    });
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="84" font-size="15" fill="currentColor" text-anchor="middle">=</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="668" y="84" font-size="15" font-weight="700" fill="#166534" text-anchor="middle">1295</text>`;
+    return out;
+  })()}
+  <rect x="70" y="128" width="620" height="42" fill="none" stroke="#16a34a" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="147" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">1295 = 6⁴ − 1 = 1296 − 1 — the largest four-digit base-six name</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="163" font-size="11.5" fill="#166534" text-anchor="middle">five of the biggest digit in every seat is the ceiling itself</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="204" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">the same fact in every base: 999 = 10³ − 1 · 11111111₂ = 255 = 2⁸ − 1 · FFF₁₆ = 4095 = 16³ − 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="230" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.8">a string of k copies of b − 1 always evaluates to bᵏ − 1 — the geometric sum (b − 1)(bᵏ⁻¹ + ⋯ + 1)</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'How many digits has one million in base two, and how many in base sixteen? Justify both from the window.',
@@ -707,6 +753,47 @@ export const chapter03: Chapter = {
                     'Hence $5031_7 = 1737 = 8C1_{14}$ — a three-base relay, every leg certified.',
                   ],
                   answer: '5031₇ = 1737 = 8C1₁₄',
+                  figures: [
+                    {
+                      caption:
+                        'The base-fourteen ladder exactly as the solution runs it, machine by machine: 1737 = 8 · 196 + 169 peels the 196 = 14² seat, 169 = 12 · 14 + 1 peels the 14 seat and leaves the units 1, and 12 = 0 · 14 + 12 halts the walk with twelve printed C — read 8, 12, 1 to land the name 8C1₁₄, certified by the rebuild 8·196 + 12·14 + 1 = 1568 + 168 + 1 = 1737.',
+                      svg: `<svg viewBox="0 0 760 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three division machines naming 1737 in base fourteen: 1737 equals 8 groups of 196 with 169 left over, 169 equals 12 groups of 14 with 1 left over, and 12 equals 0 groups of 14 with 12 left over, so twelve is a legal digit printed C; reading the seats in order 8, 12, 1 gives the name 8C1 base fourteen, and the rebuild 8 times 196 plus 12 times 14 plus 1 equals 1737 checks it">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="18" font-size="13" fill="currentColor" text-anchor="middle" opacity="0.85">the relay\u2019s last leg: naming 1737 in base fourteen — the digits are the remainders</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="34" font-size="11" fill="currentColor" text-anchor="middle" opacity="0.8">the solution\u2019s own ladder, machine by machine · 1737 arrives from the base-seven rebuild</text>
+  ${(() => {
+    const rows = [
+      { y: 52, dividend: '1737', eq: '= 8 · 196 + 169', note: '8 rides the 196 = 14² seat — d₂ · the 169 passes down' },
+      { y: 120, dividend: '169', eq: '= 12 · 14 + 1', note: '12 rides the 14 seat — d₁ · the leftover 1 is d₀, the units' },
+      { y: 188, dividend: '12', eq: '= 0 · 14 + 12', note: 'the walk halts — twelve fits one band, printed C' },
+    ];
+    let out = '';
+    rows.forEach((r) => {
+      out += `<rect x="70" y="${r.y}" width="440" height="50" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="88" y="${r.y + 22}" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="start">${r.dividend}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="${r.y + 22}" font-size="13.5" fill="currentColor" text-anchor="start">${r.eq}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="88" y="${r.y + 40}" font-size="11" fill="currentColor" text-anchor="start" opacity="0.8">${r.note}</text>`;
+    });
+    const slots = [
+      { y: 62, d: '8', tag: 'd₂' },
+      { y: 130, d: '12', tag: 'd₁' },
+      { y: 198, d: '1', tag: 'd₀' },
+    ];
+    slots.forEach((s) => {
+      out += `<circle cx="606" cy="${s.y + 25}" r="17" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="606" y="${s.y + 30}" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">${s.d}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="646" y="${s.y + 30}" font-size="13" fill="#166534" text-anchor="start" font-weight="700">${s.tag}</text>`;
+    });
+    out += `<line x1="510" y1="87" x2="576" y2="87" stroke="currentColor" stroke-width="1" opacity="0.55"/>`;
+    out += `<line x1="510" y1="155" x2="576" y2="155" stroke="currentColor" stroke-width="1" opacity="0.55"/>`;
+    out += `<line x1="510" y1="165" x2="576" y2="219" stroke="currentColor" stroke-width="1.4" opacity="0.65"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="274" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">read the seats in order: 8 · 12 · 1 — the name 8C1₁₄ (the charter prints twelve as C)</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="298" font-size="12.5" fill="#166534" text-anchor="middle">rebuild check: 8 · 196 + 12 · 14 + 1 = 1568 + 168 + 1 = 1737 ✓</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="326" font-size="12.5" fill="currentColor" text-anchor="middle" opacity="0.85">5031₇ = 1737 = 8C1₁₄ — a three-base relay, every leg certified</text>`;
+    return out;
+  })()}
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Prove: for every base $b \\ge 2$ and every $k \\ge 1$, exactly $b^k$ natural numbers wear names of at most $k$ digits. Check the instances $(b, k) = (2, 8)$ and $(10, 3)$.',
