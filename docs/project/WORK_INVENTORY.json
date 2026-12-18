@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-19 03:58:19 (Asia/Kolkata)",
+  "generated": "2026-12-19 04:14:26 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -4138,8 +4138,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4938,
-                "readMins": 25,
+                "words": 5173,
+                "readMins": 26,
                 "concepts": [
                   "The bit and the machine’s constraint",
                   "The byte = 2 nibbles = 8 bits",
@@ -4173,6 +4173,7 @@
                 "blockCounts": {
                   "para": 10,
                   "callout": 4,
+                  "image": 1,
                   "table": 2,
                   "example": 5,
                   "figure": 1,
@@ -4202,7 +4203,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 23145
+            "words": 23380
           },
           {
             "number": 4,
@@ -101713,13 +101714,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 697,
-      "totalLines": 799926,
+      "totalLines": 800026,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 755031,
+        "src/data/library (content model + books)": 755131,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -193385,6 +193386,114 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "e635c3fb1415318836908897367db34955b9fae4",
+      "short": "e635c3fb",
+      "date": "2026-12-18 22:28",
+      "message": "physics run 22: run-end ledgers — WORKLOG run-22 block, PROGRESS physicsRun22, pointer re-pointed to the RUN 23 close-chain contract (all 7 ch.5 seats harness-green banked), DETAILED_LOG, WORK_INVENTORY regenerated",
+      "filesChanged": 5,
+      "insertions": 6790,
+      "deletions": 6819,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 6474,
+          "del": 6449
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 290,
+          "del": 367
+        }
+      ]
+    },
+    {
+      "sha": "b880cd0bfd654aab38471fb7652634282174722f",
+      "short": "b880cd0b",
+      "date": "2026-12-18 22:28",
+      "message": "physics run 22: push record — synced HEAD e635c3fb",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "f55ce300d9a0250dfd8f404955fa68755e300139",
+      "short": "f55ce300",
+      "date": "2026-12-18 22:42",
+      "message": "figures lane: run 50 — ans-binary-hex-machine enriched, chapter 3 and the book close on the lane's walk (Pass A 6/6 DOM 0 + VLM light/dark with 2 hallucinated claims refuted at source + pixels and 1 contrast advisory fixed at source #b45309->#92400e; Pass B SHIPPED the Wisconsin Bell switchboard archival photograph CC BY-SA 4.0 FortepanIowa after 5 AI paper-cut style-collapse rejections + 4 watermarked stock rejections, NO-WATERMARK GATE clean, count-free embed after the Shannon callout with referencing sentence; Pass C +2 code-verified solution SVGs (the 3F16 two-lookup figure 48+15=63; the three dresses of Z 90=01011010=5A); THE ACCURACY CATCH: the shipped L5Q1 step '90 XOR 32 = 90 - 32 = 58' fixed to the engine truth 90 XOR 32 = 122 = 01111010 = z (answer + quiz keys untouched, the AZ case-law pin confirms); 8/8 figures DOM 0; gates scoped tsc 0 / lint 0 / pack v3 verify PASS 988 / route 200 / KaTeX 0 (231 nodes) / E2E e2e-ans-34.sh 3/3 PASS desktop+mobile+dark keys [2,0,1,3,0] incl. raster naturalWidth 895/390/895 + no overflow 390/1280 + 0 console errors on the rebuilt prod standalone; ledgers WORKLOG x2 + FIGURE_AUDIT_LOG +9 + SOURCE_LOG provenance + queue 1->8 + pointer -> elementary-algebra 1.1 al-from-arithmetic-to-algebra cursor carries 4 + PROGRESS figuresRun50 + WORK_INVENTORY regenerated; e2e-ans-34.sh force-added per the scripts whitelist pattern; no token in any file)",
+      "filesChanged": 9,
+      "insertions": 346,
+      "deletions": 60,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 26,
+          "del": 13
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 65,
+          "del": 44
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "public/figures/arithmetic-and-number-systems/ans-3-4-switchboard.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-ans-34.sh",
+          "add": 132,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-03.ts",
+          "add": 103,
+          "del": 3
+        }
+      ]
     }
   ],
   "totals": {
@@ -193394,7 +193503,7 @@
     "chaptersWritten": 218,
     "chaptersInProgress": 0,
     "lessonsWritten": 988,
-    "wordsAuthored": 7653932,
+    "wordsAuthored": 7654167,
     "termsDefined": 9169,
     "quizItems": 4940,
     "exerciseQuestions": 11141,
@@ -193404,7 +193513,7 @@
       "heading": 6566,
       "list": 916,
       "terms": 1318,
-      "image": 125,
+      "image": 126,
       "equation": 1129,
       "figure": 3532,
       "derivation": 1603,
