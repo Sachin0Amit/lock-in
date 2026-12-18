@@ -211,3 +211,10 @@ Witnesses:
   regenerated, pointer -> ENG RUN 23 (ch.3 'Axial Members' whole-chapter
   swarm — 3 planned lessons per the registry), commit + one-time-URL push +
   ls-remote verify.
+
+## ENGINE-TRUTH CORRECTION (2026-12-18, pre-prose, the RUN 21 law)
+The W3/E1 Brinell pin targets 228.7618 / 550.6341 were spec drift against the
+pin engine's own double-precision computation (2.4e-5 / 1.8e-4 relative) —
+admitted only by the generous banked tolerances. Fixed to engine truth
+228.7671 / 550.7336 BEFORE any prose rode them (scripts/pin_check_sm2.py,
+re-run ALL GREEN). The prose quotes 228.7671 and 550.7336.

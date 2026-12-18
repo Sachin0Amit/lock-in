@@ -183,7 +183,7 @@ pin("2.3 W2 plateau delta mm", 0.75, 0.015 * L0)
 # W3 Brinell: HBW = 2P / (pi D (D - sqrt(D^2 - d^2)))
 P_B, D_B, d_B = 3000.0, 10.0, 4.0
 HBW = 2 * P_B / (math.pi * D_B * (D_B - math.sqrt(D_B * D_B - d_B * d_B)))
-pin("2.3 W3 HBW", 228.7618, HBW, 5e-5)
+pin("2.3 W3 HBW", 228.7671, HBW)  # engine truth 2026-12-18 (the 228.7618 target was a 2.4e-5-rel spec drift)
 # W4 the hardness->strength heuristic (ours: sigma_u_MPa = 3.45 * HBW)
 pin("2.3 W4 sigma_u from HB200", 690.0, 3.45 * 200.0)
 pin("2.3 W4 register steel HB", 115.9420, 400.0 / 3.45, 5e-6)
@@ -197,7 +197,7 @@ pin("2.3 W6 absorbed J", 215.8200, E0 - E1)
 # exercises — E1 Brinell variant
 P_v, D_v, d_v = 500.0, 2.5, 1.05
 HBW_v = 2 * P_v / (math.pi * D_v * (D_v - math.sqrt(D_v * D_v - d_v * d_v)))
-pin("2.3 E1 HBW variant", 550.6341, HBW_v, 5e-4)
+pin("2.3 E1 HBW variant", 550.7336, HBW_v)  # engine truth 2026-12-18 (was 550.6341, 1.8e-4-rel drift)
 # exercises — E2 Charpy variant
 m_v = 25.0
 E0v = m_v * g * 1.2
