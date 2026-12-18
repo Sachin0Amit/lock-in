@@ -2766,7 +2766,14 @@ export const chapter03: Chapter = {
         },
         {
           kind: 'para',
-          text: 'A **bit** is a base-two digit: the smallest name in existence, carrying one of two values. Written alone it names $0$ or $1$. Wired side by side it does what every positional row in this chapter does — the seats climb by powers of two, and the representation theorem names every natural number exactly once.',
+          text: 'A **bit** is a base-two digit: the smallest name in existence, carrying one of two values. Written alone it names $0$ or $1$. Wired side by side it does what every positional row in this chapter does — the seats climb by powers of two, and the representation theorem names every natural number exactly once. The photograph below shows the board this alphabet grew up on: the switchboard rows where Shannon\u2019s two-valued algebra first became wiring.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/arithmetic-and-number-systems/ans-3-4-switchboard.webp',
+          alt: 'An archival photograph of a vintage telephone exchange switchboard: a seated operator wearing a headset works a sloped desk board carrying rows of jacks, patch cords draped between them, and testing meters mounted above the panels.',
+          caption:
+            'The board Shannon\u2019s algebra came from. A vintage telephone exchange switchboard: every cord either sits in a jack or it does not, every relay either closes or it opens — two states, nothing simpler, exactly the switch alphabet this lesson\u2019s bits speak. Shannon\u2019s 1937 master\u2019s thesis showed that such switching circuits compute Boolean algebra; the lesson\u2019s tables are that discovery written as arithmetic. (Archival photograph: Gary Langebartels / FortepanIowa, CC BY-SA 4.0.)',
         },
         {
           kind: 'callout',
@@ -3141,6 +3148,52 @@ export const chapter03: Chapter = {
                     'Hence certified: $48 + 15 = 63$ ✓ (the seats $3 \\cdot 16$ and $15$).',
                   ],
                   answer: '3F₁₆ = 0011 1111₂ = 63 (48 + 15)',
+                  figures: [
+                    {
+                      caption:
+                        'The two lookups that build 3F₁₆: the symbol 3 opens the nibble 0011 (worth 3 · 16 = 48) and the symbol F opens the nibble 1111 (worth 15); the six on-bits (amber) sum 32 + 16 + 8 + 4 + 2 + 1 = 63 — two table reads and one sum, no division engine.',
+                      svg: `<svg viewBox="0 0 780 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hex symbol 3 over nibble 0011 and symbol F over nibble 1111 forming the byte 00111111 worth 63, the six on-bits tinted amber, weights 128 down to 1 below, high nibble worth 48 and low nibble worth 15, and 48 plus 15 equals 63">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="30" font-size="14" fill="currentColor" text-anchor="middle">3F₁₆ by nibbles: two lookups, one sum</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="66" font-size="20" fill="currentColor" text-anchor="middle">3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="66" font-size="20" fill="currentColor" text-anchor="middle">F</text>
+  <path d="M 72 104 L 72 96 L 338 96 L 338 104" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  <path d="M 347 104 L 347 96 L 613 96 L 613 104" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  <g stroke-width="1.4">
+    <rect x="72" y="120" width="56" height="56" fill="none" stroke="currentColor"/>
+    <rect x="142" y="120" width="56" height="56" fill="none" stroke="currentColor"/>
+    <rect x="212" y="120" width="56" height="56" fill="#fef3c7" stroke="#f59e0b"/>
+    <rect x="282" y="120" width="56" height="56" fill="#fef3c7" stroke="#f59e0b"/>
+    <rect x="352" y="120" width="56" height="56" fill="#fef3c7" stroke="#f59e0b"/>
+    <rect x="422" y="120" width="56" height="56" fill="#fef3c7" stroke="#f59e0b"/>
+    <rect x="492" y="120" width="56" height="56" fill="#fef3c7" stroke="#f59e0b"/>
+    <rect x="562" y="120" width="56" height="56" fill="#fef3c7" stroke="#f59e0b"/>
+  </g>
+  <g font-size="20" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="155">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="155">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="155">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="155">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="155">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="155">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="155">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="155">1</text>
+  </g>
+  <g font-size="12.5" fill="currentColor" text-anchor="middle" opacity="0.85">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="230">128</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="230">64</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="230">32</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="230">16</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="230">8</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="230">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="230">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="230">1</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="262" font-size="12.5" fill="currentColor" text-anchor="middle">high nibble 0011 = 3 · 16 = 48</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="262" font-size="12.5" fill="#166534" text-anchor="middle">low nibble 1111 = 15</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="292" font-size="14" fill="currentColor" text-anchor="middle">the six on-bits: 32 + 16 + 8 + 4 + 2 + 1 = 63 — and 48 + 15 = 63 ✓</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Mask it: $11010110$ AND $00001111$ — and say what the mask kept.',
@@ -3290,10 +3343,57 @@ export const chapter03: Chapter = {
                     'Split, the code: “Z” is the last uppercase letter, at $65 + 25 = 90$ (the block runs $65$–$90$, checked against the published table).',
                     'Now, the byte: $90 = 64 + 16 + 8 + 2$ — the seats $2^6, 2^4, 2^3, 2^1$ — so $01011010_2$.',
                     'So, hex by nibbles: $0101 = 5$, $1010 = A$: $5A_{16}$ ($5 \\cdot 16 + 10 = 90$ ✓).',
-                    'Take the case law: $90$ XOR $32 = 90 - 32 = 58 = 00111010_2$ — “z” sits at $122 = 97 + 25$ ✓, the lowercase block\u2019s last.',
+                    'Take the case law: $90$ carries no $32$s seat ($90 = 64 + 16 + 8 + 2$), so XOR with $00100000$ *installs* that seat: $90$ XOR $32 = 122 = 01111010_2$ — “z” sits at $122 = 97 + 25$ ✓, the lowercase block\u2019s last.',
                     'Hence “Z” = $90 = 01011010_2 = 5A_{16}$ — one character, three certified dresses, every seat honest.',
                   ],
                   answer: '“Z” = 90 = 01011010₂ = 5A₁₆',
+                  figures: [
+                    {
+                      caption:
+                        'One character, three certified dresses: “Z” sits at 90, the byte 01011010 with its four on-bits (amber) summing 64 + 16 + 8 + 2, and the nibble split 0101 | 1010 printing as hex 5A (5 · 16 + 10 = 90). The case law closes the loop: 90 carries no 32s seat, so XOR with 00100000 installs that seat — 122 = 01111010₂, the code of “z”.',
+                      svg: `<svg viewBox="0 0 780 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The byte 01011010 for the character Z worth 90, hex symbols 5 and A over nibbles 0101 and 1010, the four on-bits tinted amber with weights 128 down to 1 below, high nibble worth 80 and low nibble worth 10, and the case-flip note 90 XOR 32 equals 122, the code of lowercase z">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="30" font-size="14" fill="currentColor" text-anchor="middle">“Z” = 90 = 01011010₂ = 5A₁₆ — one character, three dresses</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="66" font-size="20" fill="currentColor" text-anchor="middle">5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="66" font-size="20" fill="currentColor" text-anchor="middle">A</text>
+  <path d="M 72 104 L 72 96 L 338 96 L 338 104" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  <path d="M 347 104 L 347 96 L 613 96 L 613 104" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  <g stroke-width="1.4">
+    <rect x="72" y="120" width="56" height="56" fill="none" stroke="currentColor"/>
+    <rect x="142" y="120" width="56" height="56" fill="#fef3c7" stroke="#f59e0b"/>
+    <rect x="212" y="120" width="56" height="56" fill="none" stroke="currentColor"/>
+    <rect x="282" y="120" width="56" height="56" fill="#fef3c7" stroke="#f59e0b"/>
+    <rect x="352" y="120" width="56" height="56" fill="#fef3c7" stroke="#f59e0b"/>
+    <rect x="422" y="120" width="56" height="56" fill="none" stroke="currentColor"/>
+    <rect x="492" y="120" width="56" height="56" fill="#fef3c7" stroke="#f59e0b"/>
+    <rect x="562" y="120" width="56" height="56" fill="none" stroke="currentColor"/>
+  </g>
+  <g font-size="20" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="155">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="155">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="155">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="155">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="155">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="155">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="155">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="155">0</text>
+  </g>
+  <g font-size="12.5" fill="currentColor" text-anchor="middle" opacity="0.85">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="230">128</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="230">64</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="230">32</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="230">16</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="230">8</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="230">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="230">2</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="230">1</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="262" font-size="12.5" fill="currentColor" text-anchor="middle">high nibble 0101 = 5 · 16 = 80</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="262" font-size="12.5" fill="#166534" text-anchor="middle">low nibble 1010 = 10</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="292" font-size="13.5" fill="currentColor" text-anchor="middle">64 + 16 + 8 + 2 = 90 ✓ — and 5 · 16 + 10 = 90 ✓ — three dresses, one honest register</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="318" font-size="12.5" fill="currentColor" text-anchor="middle">XOR the empty 32s seat: 90 → 122 = 01111010₂ — “z”</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'The peel at width three: shift $2025$\u2019s binary right by three seats, and read the quotient and remainder off the register.',
@@ -3316,7 +3416,7 @@ export const chapter03: Chapter = {
     const bits = [1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 1]
     let out = ''
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="307" y="40" font-size="12" fill="#166534" text-anchor="middle">kept: 11111101₂ = 253 = ⌊2025/8⌋</text>`
-    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="582" y="40" font-size="12" fill="#b45309" text-anchor="middle">dropped: 001 = 1</text>`
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="582" y="40" font-size="12" fill="#92400e" text-anchor="middle">dropped: 001 = 1</text>`
     out += `<path d="M 110 46 L 110 54 L 504 54 L 504 46" fill="none" stroke="#16a34a" stroke-width="1.3"/>`
     out += `<path d="M 510 46 L 510 54 L 654 54 L 654 46" fill="none" stroke="#f59e0b" stroke-width="1.3"/>`
     bits.forEach((bit, s) => {

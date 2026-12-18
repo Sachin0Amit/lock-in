@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-18 (run 49 done — ans-arithmetic-in-other-bases enriched, chapter 3 continues on the lane's walk: Pass A 4/4 pre-existing figures DOM 0 on the expanded 13-solution page + VLM light/dark with 2 hallucinated FAIL claims refuted at source + code (the 'missing carry arrow' on the deliberately arrow-less new-seat 125s chip; the '1209_12 = 177' misread of a four-digit base-twelve numeral — 1*1728+2*144+0*12+9 = 2025 exactly); Pass B raster SHIPPED first-try on attempt 2 — the carry-counting-house isometric diorama (slot 3) embedded count-free with a referencing sentence after the carry-theorem opening para, attempt 1 rejected on coin pseudo-glyphs; Pass C +2 code-verified solution SVGs (L1Q2 the binary carry toll — four amber carry chips, four carries in five columns, 16+2=18; L2Q1 the forced zero of 47_8+36_8=105_8 — the middle 0 spotlighted, the dropped-zero slip named); 7/7 figures DOM 0; gates: scoped tsc 0, lint 0 lane file, pack verify PASS 985 written, route 200, KaTeX 0 errors (473 nodes), E2E 3/3 PASS desktop/mobile/dark on keys [1,0,2,0,3] incl. raster naturalWidth (prod standalone served every gate after the dev-OOM wall rotated optimizer-variant flakes) + no overflow 390/1280 + 0 console errors; quiz keys and answers untouched; ledgers + queue entry (1->7 figures) + pointer -> 3.4 ans-binary-hex-machine cursor 4)",
+  "updated": "2026-12-19 (run 50 done — ans-binary-hex-machine enriched, chapter 3 CLOSES on the lane's walk: Pass A 6/6 pre-existing figures DOM 0 on the expanded page + VLM light/dark with 2 hallucinated FAIL claims refuted at source + pixel zoom (the '11 + 5' header misread — the render reads (11 + 6); the '0111101O letter-O' misread — the render reads 01111010 with eight clean digit glyphs) + 1 contrast advisory acted on at source (the peel figure's amber dropped-label #b45309 → #92400e); Pass B raster SHIPPED on the PHOTOGRAPH instrument after 5 AI rejections — the generator cannot hold the paper-cut style on hardware subjects (relay-board x2 edge-clipped, specimen-card style collapse to glossy 3D, punched-cards subject drift, switch-row glossy 3D) and 4 watermarked stock hits auto-rejected — the Wikimedia Commons Wisconsin Bell switchboard archival photograph (CC BY-SA 4.0, FortepanIowa) shipped count-free after the Shannon callout, NO-WATERMARK GATE clean; Pass C +2 code-verified solution SVGs (L2Q1 the 3F₁₆ two-lookup figure 48+15=63; L5Q1 the three-dresses-of-Z 90=01011010₂=5A₁₆); THE ACCURACY CATCH: the shipped L5Q1 step '90 XOR 32 = 90 − 32 = 58' was a REAL arithmetic error — 90's 32s seat is OFF so XOR installs it: 90 XOR 32 = 122 = 01111010₂ = 'z' — fixed at source, answer + keys untouched, the AZ case-law pin confirms; 8/8 figures DOM 0; gates: scoped tsc 0, lint 0 lane file, pack v3 verify PASS 988 written, route 200 on the rebuilt prod standalone, KaTeX 0 errors (231 nodes), E2E 3/3 PASS desktop/mobile/dark on keys [2,0,1,3,0] incl. raster naturalWidth 895/390/895 + no overflow 390/1280 + 0 console errors; ledgers + queue entry (1->8 figures) + pointer -> elementary-algebra 1.1 al-from-arithmetic-to-algebra cursor carries 4)",
   "lane": "figures",
   "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
   "current": {
-    "book": "arithmetic-and-number-systems",
-    "bookOrderNote": "second written book of the registry order (foundation-mathematics walked 1.1-9.4 COMPLETE across runs 1-40; ans ch.1 holds 1.1-1.3 (runs 41-43), ch.2 holds 2.1-2.4 (runs 44, 45, 46, 46b) — chapter 2 CLOSED on the lane's walk; ch.3 opened with 3.1 ans-representation-theorem-unique-name (run 47), 3.2 ans-converting-between-bases enriched (run 48), 3.3 ans-arithmetic-in-other-bases enriched (run 49); 3.4 ans-binary-hex-machine is next — the chapter's last written lesson, after which the walk moves to the next book in registry order)",
-    "chapter": 3,
-    "lessonId": "ans-binary-hex-machine",
-    "lessonTitle": "Binary, Hexadecimal and the Machine",
+    "book": "elementary-algebra",
+    "bookOrderNote": "third book of the registry order (foundation-mathematics walked 1.1-9.4 COMPLETE across runs 1-40; arithmetic-and-number-systems walked COMPLETE across runs 41-50: ch.1 1.1-1.3, ch.2 2.1-2.4, ch.3 3.1-3.4 with 3.4 ans-binary-hex-machine closed by run 50 — the book is DONE on the lane's walk; the walk moves to elementary-algebra, whose 12 chapters / 41 lessons are all written (book COMPLETE run 99); 1.1 al-from-arithmetic-to-algebra is the next target",
+    "chapter": 1,
+    "lessonId": "al-from-arithmetic-to-algebra",
+    "lessonTitle": "From Arithmetic to Algebra",
     "status": "pending",
-    "statusNote": "run 50 target; styleCursor carries slot 4 (paper-cut collage) after run 49's shipped isometric-diorama raster"
+    "statusNote": "run 51 target; styleCursor CARRIES slot 4 (paper-cut collage) — run 50 shipped its raster on the photograph instrument, the AI-style cycle did not advance (runs 46/46b skip precedent)"
   },
   "order": [
     {
@@ -55,7 +55,7 @@
     "retro screen-print with grain, limited warm palette"
   ],
   "styleCursor": 3,
-  "styleCursorNote": "run 46 SKIPPED Pass B carrying slot 5, run 46b skipped carrying slot 0, run 47 carried slot 1, run 48 shipped slot 2 (storybook watercolor), run 49 shipped slot 3 (isometric diorama — the carry-counting-house). The cursor advances per lesson: run 50 carries slot 4 (paper-cut collage). The cycle advances.",
+  "styleCursorNote": "run 48 shipped slot 2 (storybook watercolor), run 49 shipped slot 3 (isometric diorama), run 50's five AI attempts on slot 4 (paper-cut collage) all failed the 5-point gate on hardware subjects — the run shipped the photograph instrument instead and the cursor CARRIES slot 4. The cursor advances per lesson only when an AI raster actually ships; on skip-or-photograph runs it carries (runs 46/46b precedent). The cycle advances modulo 6.",
   "accuracyCatches": [
     {
       "run": 18,
@@ -70,6 +70,12 @@
       "lessonId": "fm-units-as-agreements",
       "what": "exercise L2Q1 solution step 2 read 'the son 44 x 0.7 = 30.8 m' — with both walkers at the same 0.7 m pace that implies two different corridors, contradicting the question's one-corridor premise and the solution's own step 3. FIXED at source: corridor = 40 x 0.7 = 28 m; the son's 44 paces of the same corridor give a pace of 28/44 = 0.636 m (exact 0.636363...). The answer line and the quiz keys untouched.",
       "proof": "fractions.Fraction: 40 x (7/10) = 28 m; 28/44 = 0.636363...; 44 x (28/44) = 28 — one corridor, two tallies; the old line's 44 x 0.7 = 30.8 != 28 (a second corridor) — pinned by verify-fm-91-values.py ('old 30.8 slip gone', 'fixed step present')"
+    },
+    {
+      "run": 50,
+      "date": "2026-12-19",
+      "lessonId": "ans-binary-hex-machine",
+      "what": "the shipped L5Q1 solution step claimed '90 XOR 32 = 90 − 32 = 58 = 00111010₂' — false twice over: 90's 32s seat is OFF (90 = 64+16+8+2) so XOR installs it → 122 = 01111010₂ = the code of 'z' (and 58 = ':' is not 'z'); fixed at source to the engine truth; the answer field ('Z' = 90 = 01011010₂ = 5A₁₆) and quiz keys untouched; the verifier's AZ case-law sweep (65+i)^32 = 97+i independently confirms the corrected step; no pin existed on the erroneous string"
     }
   ],
   "rules": [
@@ -85,10 +91,10 @@
     "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
   ],
   "lastDone": {
-    "lessonId": "ans-arithmetic-in-other-bases",
-    "date": "2026-12-18",
-    "run": "figures lane run 49 (job 557902, the 12-18 12:05 +08 fire)",
-    "summary": "Pass A 4/4 DOM 0 expanded + VLM light/dark all-PASS (2 claims refuted at source + code). Pass B raster SHIPPED — the carry-counting-house isometric diorama (slot 3), attempt-1 reject on coin pseudo-glyphs, attempt-2 first-try 5/5, count-free embed with referencing prose. Pass C +2 code-verified SVGs (the binary carry toll; the forced zero), 6/6 SVGs DOM 0. Gates green, E2E 3/3 on the prod standalone.",
+    "lessonId": "ans-binary-hex-machine",
+    "date": "2026-12-19",
+    "run": "figures lane run 50 (job 557902, the 06:05 +08 fire)",
+    "summary": "Pass A 6/6 DOM 0 expanded + VLM light/dark all-PASS (2 claims refuted at source + pixels; 1 contrast advisory fixed at source). Pass B raster SHIPPED — the Wisconsin Bell switchboard archival photograph (CC BY-SA 4.0, FortepanIowa), count-free embed after the Shannon callout, after 5 AI paper-cut rejections (style collapses on hardware subjects). Pass C +2 code-verified SVGs (the 3F₁₆ lookups; the three dresses of Z) + the 90-XOR-32 accuracy catch fixed at source. 8/8 figures DOM 0. Gates green, E2E 3/3 on the rebuilt prod standalone.",
     "verdict": "done"
   },
   "history": [
@@ -455,6 +461,13 @@
       "lesson": "ans-arithmetic-in-other-bases",
       "verdict": "done",
       "figures": "4 pre-existing re-audited on the expanded page (0 fixes — thirty-sixth consecutive clean Pass A; 2 VLM claims refuted at source + code) + raster SHIPPED (slot 3 isometric diorama, 1 reject on pseudo-glyphs) + 2 solution SVGs added (the binary carry toll; the forced zero) — 7 figures total, DOM 0 all"
+    },
+    {
+      "run": 50,
+      "date": "2026-12-19",
+      "lesson": "ans-binary-hex-machine",
+      "verdict": "done",
+      "figures": "6 pre-existing re-audited (1 color-bumped) + 1 raster added (internet photograph, CC BY-SA 4.0) + 2 solution SVGs added; 1 real arithmetic error fixed (90 XOR 32 = 122)"
     }
   ]
 }
