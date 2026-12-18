@@ -20,7 +20,7 @@ function alg34DeltaRegisterSvg(): string {
     const v = reg[i]
     const h = Math.abs(v) * 9 + 6
     const y = v >= 0 ? 120 - h : 126
-    const fill = inWin ? (v >= 0 ? '#059669' : '#dc2626') : (v >= 0 ? '#94a3b8' : '#cbd5e1')
+    const fill = inWin ? (v >= 0 ? '#059669' : '#dc2626') : (v >= 0 ? '#94a3b8' : '#e2e8f0')
     art += `<rect x="${x + 8}" y="${y}" width="34" height="${h}" rx="3" fill="${fill}" fill-opacity="${inWin ? 0.85 : 0.45}" stroke="${fill}" stroke-width="1"/>`
     art += `<text x="${x + 25}" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">${v}</text>`
     art += `<text x="${x + 25}" y="186" text-anchor="middle" font-size="9.5" fill="#64748b">${i + 1}</text>`
