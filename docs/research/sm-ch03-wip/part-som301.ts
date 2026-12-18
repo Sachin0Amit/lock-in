@@ -61,7 +61,7 @@ const somHF1 = (): string => {
   parts.push(somHTxt(156, 96, 'steel AB', 12, c301.white, 'middle', '700'))
   parts.push(somHTxt(156, 122, 'A₁ 300 mm², L₁ 400 mm', 10.5, c301.tealInk))
   parts.push(somHRect(256, 74, 34, 34, c301.amber, c301.ink, 2, 3))
-  parts.push(somHTxt(273, 66, 'flange B', 11, c301.amber))
+  parts.push(somHTxt(320, 66, 'flange B', 11, c301.amber))
   parts.push(somHArrow(273, 40, 273, 70, c301.red, 3))
   parts.push(somHTxt(273, 30, 'P = 30 kN', 12, c301.red, 'middle', '700'))
   parts.push(somHRect(290, 78, 230, 26, c301.orange, '', 0, 2))
@@ -95,7 +95,7 @@ const somHF2 = (): string => {
   parts.push(somHArrow(360, 70, 390, 70, c301.ink, 2.2))
   parts.push(somHArrow(475, 100, 360, 165, c301.ink, 2.2))
   parts.push(somHArrow(210, 178, 105, 100, c301.ink, 2.2))
-  parts.push(somHTxt(120, 250, 'the count: unknowns minus equilibrium equations = the degree of redundancy,', 11.5, c301.tealInk, 'middle', '700'))
+  parts.push(somHTxt(300, 250, 'the count: unknowns minus equilibrium equations = the degree of redundancy,', 11.5, c301.tealInk, 'middle', '700'))
   parts.push(somHTxt(300, 268, 'and ONE compatibility equation closes each redundant degree', 11.5, c301.tealInk, 'middle'))
   return somHSvg(600, 286, 'The method state machine: equilibrium, then force-deformation relations, then compatibility, then solve, with the loop arrows back into equilibrium', parts)
 }
@@ -112,7 +112,7 @@ const somHF3 = (): string => {
   parts.push(somHTxt(238, 100, 'E 200000', 10.5, c301.tealInk, 'start'))
   parts.push(somHRect(120, 58, 44, 110, c301.orange, '', 0, 2))
   parts.push(somHTxt(142, 116, 'tube', 11.5, c301.white, 'middle', '700'))
-  parts.push(somHTxt(176, 132, 'aluminum A 400 mm²', 10.5, c301.tealInk, 'start'))
+  parts.push(somHTxt(112, 132, 'aluminum A 400 mm²', 10.5, c301.tealInk, 'end'))
   parts.push(somHRect(60, 168, 440, 18, c301.panel, c301.ink, 2, 3))
   parts.push(somHArrow(505, 80, 545, 80, c301.red, 3))
   parts.push(somHArrow(505, 150, 545, 150, c301.red, 3))
@@ -133,9 +133,9 @@ const somHF4 = (): string => {
   const bars: [string, number, string][] = [['steel A 250', 5.0, c301.teal], ['aluminum A 400', 2.8, c301.orange], ['brass A 300', 3.0, c301.amber]]
   let x = 100
   for (const [name, kv, col] of bars) {
-    const h = kv * 34
+    const h = kv * 20
     parts.push(somHRect(x, 200 - h, 90, h, col, '', 0, 3))
-    parts.push(somHTxt(x + 45, 200 - h - 10, `k = ${kv.toFixed(1)}e7`, 11, c301.ink, 'middle', '700'))
+    parts.push(somHTxt(x + 45, 200 - h + 18, `k = ${kv.toFixed(1)}e7`, 11, c301.white, 'middle', '700'))
     parts.push(somHTxt(x + 45, 222, name, 10.5, c301.tealInk, 'middle'))
     x += 150
   }
@@ -152,11 +152,12 @@ const somHF4 = (): string => {
 const somHF5 = (): string => {
   const parts: string[] = []
   parts.push(somHRect(140, 70, 260, 60, c301.orange, '', 0, 3))
-  parts.push(somHTxt(270, 106, 'aluminum sleeve A 600 mm²', 11.5, c301.white, 'middle', '700'))
+  parts.push(somHTxt(198, 100, 'aluminum sleeve', 11.5, c301.white, 'middle', '700'))
+  parts.push(somHTxt(198, 116, 'A 600 mm²', 11.5, c301.white, 'middle', '700'))
   parts.push(somHRect(255, 58, 30, 84, c301.teal, '', 0, 2))
-  parts.push(somHTxt(296, 66, 'steel bolt A 100 mm²', 11, c301.tealInk, 'start', '700'))
+  parts.push(somHTxt(316, 64, 'steel bolt A 100 mm²', 11, c301.tealInk, 'start', '700'))
   parts.push(somHRect(230, 46, 80, 14, c301.amber, c301.ink, 2, 2))
-  parts.push(somHTxt(270, 40, 'nut', 11, c301.amber))
+  parts.push(somHTxt(262, 40, 'nut', 11, c301.amber, 'end'))
   parts.push(somHArrow(270, 18, 270, 44, c301.red, 2.5))
   parts.push(somHTxt(288, 30, 'tighten', 11, c301.red, 'start'))
   parts.push(somHRect(120, 160, 300, 12, c301.panel, '', 0, 2))
@@ -187,7 +188,7 @@ const somHF6 = (): string => {
   parts.push(somHArrow(620, 81, 576, 81, c301.green, 2.5))
   parts.push(somHTxt(618, 60, 'X', 12, c301.green, 'end', '700'))
   parts.push(somHArrow(500, 110, 380, 110, c301.green, 2.5))
-  parts.push(somHTxt(440, 130, 'X closes −0.2 mm', 11, c301.green, 'middle'))
+  parts.push(somHTxt(445, 150, 'X closes −0.2 mm', 11, c301.green, 'middle'))
   parts.push(somHTxt(320, 170, 'compatibility: the real wall does not move — δ₀ + X·f_total = 0', 11.5, c301.tealInk, 'middle', '700'))
   parts.push(somHTxt(320, 190, 'X = δ₀ / f_total = 0.2 / 2.3809524e-5 = 8400 N = R_C', 12, c301.red, 'middle', '700'))
   parts.push(somHTxt(320, 212, 'the release-and-superpose recipe: cut, measure the gap, push it shut', 11, c301.mid, 'middle'))

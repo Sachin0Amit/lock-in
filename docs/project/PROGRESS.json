@@ -1,4 +1,50 @@
 {
+ "engRun24": {
+  "run": 24,
+  "date": "2026-12-19",
+  "fire": "01:35 IST (job 551676; trace 1a21c6078fc2d5c9-cron-agent-loop-202612190405)",
+  "lane": "strength-of-materials ch.3 'Axial Members' CLOSED COMPLETE 3 of 3 — the RUN 23 deferral cleared (assembly + full gate battery + ledger close)",
+  "chapter": {
+   "book": "strength-of-materials",
+   "number": 3,
+   "title": "Axial Members",
+   "lessonIds": [
+    "som-indeterminate-assemblies-compatibility",
+    "som-thermal-stresses-bookkeeping",
+    "som-saint-venant-concentrations-multiaxial"
+   ],
+   "countedWords": 18195,
+   "quizKeys": {
+    "3.1": [
+     0,
+     0,
+     1,
+     2,
+     0
+    ],
+    "3.2": [
+     2,
+     1,
+     0,
+     0,
+     2
+    ],
+    "3.3": [
+     4,
+     2,
+     2,
+     1,
+     1
+    ]
+   },
+   "figures": "18 body + 6 solution SVGs (families somH/somI/somJ, palettes c301/c302/c303, fonts f301/f302/f303, DLD slate)"
+  },
+  "assembly": "assemble_sm3.py -> ch-03.ts byte-pass-through (188,909 bytes) + book.ts chapter3 swap (complete, plannedLessons [], STATUS 3/9, chs 4-9 planned); word census at assembly exactly the bank numbers",
+  "gates": "verify-sm-ch03 69/69; scoped tsc 0 eng-lane (290 pre-existing sibling errors recorded, untouched per FIRST-SHIPPED-STANDS); eslint clean; pack v118 verify PASS (988 = 985+3); build exit 0; routes 200 x4; e2e-sm3 108/0 on the prod standalone; amendment-16 SVG audit 29 -> 0 over two at-source rounds",
+  "svgPackLaw": "served pages read the pack database — re-audit order is fix -> reassemble -> re-pack -> rebuild -> re-audit",
+  "environment": "sandbox node_modules lacked devDependencies; verifier rewritten onto Bun APIs behind a narrow ambient shim; bun install --frozen-lockfile restored lint deps; RUN 22 verifier drift recorded, untouched",
+  "next": "ENG RUN 25 = ch.4 'Torsion of Circular Shafts' (4 planned lessons) whole-chapter cadence, REFERENCE-SCAN-FIRST"
+ },
  "chemistryRun23": {
   "date": "2026-12-18",
   "fire": "job 557871, the 23:35 IST fire of 2026-12-18, trace cron-agent-loop-202612190205",

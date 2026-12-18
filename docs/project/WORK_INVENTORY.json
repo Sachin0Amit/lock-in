@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-19 01:26:42 (Asia/Kolkata)",
+  "generated": "2026-12-19 02:08:26 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -48620,7 +48620,7 @@
         "description": "The deformable body earned from Engineering Mechanics’ statics: stress and strain with the elastic constants and Poisson’s ratio; the stress-strain diagram read honestly on real materials with universal-testing-machine and hardness/impact testing; axial members with statically indeterminate assemblies, thermal effects and stress concentrations; torsion of circular shafts with power transmission; shear-force and bending-moment diagrams as a fluent craft; the flexure formula and bending of beams; shearing stresses in beams and the shear centre; transformation of stress and strain with Mohr’s circle for both planes and strain-gauge rosettes; deflection of beams by double integration, Macaulay’s method and moment-area; thin cylinders; Euler’s theory of columns; and the energy methods (Castigliano) that close the mechanics. Cross-references Engineering Mechanics (the equilibrium engine), Materials Science (the microstructure beneath), Machine Design (the factors of safety this book prices) and hands off to Structural Engineering on the civil shelf for indeterminate analysis and design codes.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -49111,15 +49111,215 @@
             "slug": "axial-members",
             "title": "Axial Members",
             "summary": "Deformations under axial loading; statically indeterminate assemblies solved by compatibility; problems with temperature changes; Saint-Venant’s principle, stress concentrations at discontinuities, and multiaxial loading with the generalised Hooke’s law and bulk modulus; pressure-vessel and composite-member problems priced.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Indeterminate Assemblies by Compatibility",
-              "Thermal Stresses and Their Bookkeeping",
-              "Saint-Venant, Stress Concentrations, Multiaxial Loading"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "som-indeterminate-assemblies-compatibility",
+                "number": "3.1",
+                "title": "Indeterminate Assemblies by Compatibility",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6093,
+                "readMins": 30,
+                "concepts": [
+                  "statically indeterminate",
+                  "compatibility equation",
+                  "degree of redundancy",
+                  "axial stiffness EA/L",
+                  "parallel load share",
+                  "rigid-wall reactions",
+                  "misfit and prestrain",
+                  "release-and-superpose",
+                  "internal-force diagram",
+                  "force-deformation relation"
+                ],
+                "objectives": [
+                  "Say precisely what makes an axial assembly statically indeterminate — more unknowns than equilibrium equations — and count the degree of redundancy.",
+                  "Run the three-step method (equilibrium, force-deformation, compatibility) on the two-wall stepped bar at the pinned geometry and read R_A 21600 N, N_AB +21.6 kN, N_BC −8.4 kN.",
+                  "Split a load between parallel members by the stiffness fraction law and compute both forces and the common displacement at the pinned census.",
+                  "Price a misfit assembly — loads that exist with no external force at all — from the gap the fastener closes.",
+                  "Use the release-and-superpose recipe as the general form of the method and verify it reproduces the direct algebra on the pinned witness."
+                ],
+                "prerequisites": [
+                  "som-deformation-elastic-plastic"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "nptel-iitkgp-som",
+                  "mit-2001-multiaxial-stress"
+                ],
+                "blockCounts": {
+                  "para": 11,
+                  "figure": 6,
+                  "heading": 6,
+                  "callout": 6,
+                  "derivation": 3,
+                  "table": 1,
+                  "terms": 1,
+                  "example": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "theorem": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 12
+              },
+              {
+                "id": "som-thermal-stresses-bookkeeping",
+                "number": "3.2",
+                "title": "Thermal Stresses and Their Bookkeeping",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6084,
+                "readMins": 30,
+                "concepts": [
+                  "coefficient of thermal expansion",
+                  "free thermal expansion",
+                  "constrained thermal stress",
+                  "E alpha delta T",
+                  "the two-term ledger",
+                  "expansion gap",
+                  "composite members between walls",
+                  "cooled-bar tension",
+                  "yield-temperature race",
+                  "bimetallic bending"
+                ],
+                "objectives": [
+                  "Compute free thermal expansion δ_T = α·L·ΔT on the alpha census and state why a FREE bar carries zero stress.",
+                  "Price the fully constrained bar: σ = E·α·ΔT, the 2.4 MPa/°C steel slope, and the 96.0 MPa read at ΔT 40 °C — with the wall force both ways.",
+                  "Run the two-term ledger (δ_T + δ_P = 0, or = the gap) on gapped rails, composite pairs and single-heated-segment bars.",
+                  "Explain why COOLING a restrained member produces tension and why that pole cracks weldments and rails in winter.",
+                  "Design an expansion gap from a stress budget — the 8.46 mm minimum gap at the pinned ΔT 60 census — and check the cold side."
+                ],
+                "prerequisites": [
+                  "som-indeterminate-assemblies-compatibility"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "nptel-iitkgp-som",
+                  "mit-2001-multiaxial-stress"
+                ],
+                "blockCounts": {
+                  "para": 11,
+                  "figure": 6,
+                  "heading": 5,
+                  "derivation": 2,
+                  "callout": 5,
+                  "list": 1,
+                  "table": 1,
+                  "terms": 1,
+                  "example": 10,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "definition": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 13
+              },
+              {
+                "id": "som-saint-venant-concentrations-multiaxial",
+                "number": "3.3",
+                "title": "Saint-Venant, Stress Concentrations, Multiaxial Loading",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6018,
+                "readMins": 30,
+                "concepts": [
+                  "Saint-Venant's principle",
+                  "stress concentration factor",
+                  "net section",
+                  "fillet radius",
+                  "generalized Hooke’s law",
+                  "dilatation",
+                  "bulk modulus",
+                  "hydrostatic state",
+                  "thin-walled tube",
+                  "hoop and longitudinal stress",
+                  "Poisson coupling"
+                ],
+                "objectives": [
+                  "State Saint-Venant’s principle as the working rule that σ = P/A is honest only beyond ~ the largest cross-section dimension, and place the witness bar’s gauge inside the honest zone.",
+                  "Read the concentration charts honestly: K as a charted value at d/w and r/d, the maximum stress as K times the net-section nominal — 209.6 MPa at the pinned hole, 155.0 at the pinned fillet.",
+                  "Apply the generalized Hooke’s law to a triaxial state and carry all three strains — including the Poisson cross-terms the one-dimensional bookkeeping never saw.",
+                  "Compute dilatation and the bulk modulus, and explain the ν → 0.5 incompressible wall that sends k to infinity.",
+                  "Price a thin-walled tube as the first multiaxial structure: hoop 2× longitudinal, the Poisson-corrected diametral growth 0.017 mm, and the open-ended contrast."
+                ],
+                "prerequisites": [
+                  "som-thermal-stresses-bookkeeping"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "mit-2001-multiaxial-stress",
+                  "nptel-iitkgp-som"
+                ],
+                "blockCounts": {
+                  "para": 13,
+                  "figure": 6,
+                  "heading": 5,
+                  "callout": 4,
+                  "derivation": 2,
+                  "list": 1,
+                  "table": 1,
+                  "terms": 1,
+                  "example": 7,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "theorem": 1,
+                  "warn": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 12
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 18195
           },
           {
             "number": 4,
@@ -101513,13 +101713,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 696,
-      "totalLines": 798356,
+      "totalLines": 798345,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 753461,
+        "src/data/library (content model + books)": 753450,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -101755,12 +101955,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -192410,33 +192972,330 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "30bb23e0fb974e0ff1788aeb91b38649c8387642",
+      "short": "30bb23e0",
+      "date": "2026-12-18 19:57",
+      "message": "CHEMISTRY RUN 23 bank: physical-chemistry ch.7 'The Solid State' — ALL ELEVEN SEATS HARNESS-GREEN banked recycle-proof (part-fphys701..711.ts, 78,446 counted words: 7423/7142/6781/6607/6280/7939/8061/6331/6624/7805/7453, exports lessonFphys7A..K + ch.6-style aliases, fresh helper families f7A..f7K disjoint from ch.6's fp*/pa-pg); 11/11 AI rasters generated + vision-gated at native resolution (NO-WATERMARK GATE clean, no text/math inside rasters); pin_check_fphys7.py 106/106 ALL GREEN pre-prose (the engine caught its own draft's z-factor slip in the bcc/fcc packing fractions before any prose); 11 quiz keys seated free vs the LIVE 985-key bank (324 dupes, 673 distinct used; all non-degenerate, min intra-chapter L1 spread 4); the RUN 22 VLM debt swept debt-first (7/7 ch.6 rasters watermark-clean, 2 raster + 5 confirmed/2 partial/2 refuted SVG flags logged honestly in RUN23_VLM_DEBT_REPORT.md, ch.6 untouched); research ground OpenStax Chemistry 2e ch.10 (real book, CC BY 4.0, §10.5+§10.6 extract banked, 203 MB working copy deleted) + the engine-grounded school register (NCERT rationalised lech101 verified = 'Solutions', Solid State dropped from the rationalised edition); the empty-death ladder ridden honestly across three waves (5 green + staged-write salvage of 703 + 3 wave-2 + 3 solo relaunches); bank-first close under the 35-minute law — assembly+verifier+gates+e2e deferred to RUN 24 with the full recipe banked in the pointer; ledgers PROGRESS chemistryRun23 + WORKLOG + DETAILED_LOG + SOURCE_LOG + WORK_INVENTORY regenerated; no token in any file",
+      "filesChanged": 54,
+      "insertions": 21265,
+      "deletions": 6748,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 6387,
+          "del": 6379
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 67,
+          "del": 367
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/RUN23_VLM_DEBT_REPORT.md",
+          "add": 44,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/SPEC_CORE.md",
+          "add": 217,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/part-fphys701.ts",
+          "add": 344,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/part-fphys702.ts",
+          "add": 351,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/part-fphys703.ts",
+          "add": 332,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/part-fphys704.ts",
+          "add": 321,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/part-fphys705.ts",
+          "add": 346,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/part-fphys706.ts",
+          "add": 392,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/part-fphys707.ts",
+          "add": 351,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/part-fphys708.ts",
+          "add": 356,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/part-fphys709.ts",
+          "add": 264,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/part-fphys710.ts",
+          "add": 318,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/part-fphys711.ts",
+          "add": 291,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/refs/byjus-ss.pdf",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/refs/extract-openstax-ch10-solids.md",
+          "add": 2123,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/refs/flexiprep-ch1.html",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/refs/lech101-alt.pdf",
+          "add": 3306,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/refs/ncert-lech101-old.pdf",
+          "add": 606,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/refs/ncert-lech101.pdf",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/refs/ncert-lech101.txt",
+          "add": 2499,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/v-fphys701.ts",
+          "add": 136,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/v-fphys702.ts",
+          "add": 153,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/v-fphys703.ts",
+          "add": 139,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/v-fphys704.ts",
+          "add": 133,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/v-fphys705.ts",
+          "add": 139,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/v-fphys706.ts",
+          "add": 132,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/v-fphys707.ts",
+          "add": 126,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/v-fphys708.ts",
+          "add": 135,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/v-fphys709.ts",
+          "add": 133,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/v-fphys710.ts",
+          "add": 136,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/v-fphys711.ts",
+          "add": 133,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-7-1-lattice.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-7-10-stairs.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-7-11-carbon.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-7-2-oranges.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-7-3-bricks.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-7-4-wafer.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-7-5-marbles.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-7-6-amethyst.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-7-7-fluorite.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-7-8-balance.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-7-9-gold.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/fphys7_key_census.ts",
+          "add": 32,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys7_harnesses.py",
+          "add": 352,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys7_rasters.py",
+          "add": 77,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_fphys7.py",
+          "add": 255,
+          "del": 0
+        },
+        {
+          "path": "scripts/ship_fphys7_r23_ledgers.py",
+          "add": 103,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a0657c8ce063dca384893abbf9a13445fdd50340",
+      "short": "a0657c8c",
+      "date": "2026-12-18 19:57",
+      "message": "CHEMISTRY RUN 23 push record — fc1a28ba..30bb23e0 synced; ls-remote == HEAD == 30bb23e0; no token in any file",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 217,
+    "chaptersWritten": 218,
     "chaptersInProgress": 0,
-    "lessonsWritten": 985,
-    "wordsAuthored": 7635737,
-    "termsDefined": 9132,
-    "quizItems": 4925,
-    "exerciseQuestions": 11102,
+    "lessonsWritten": 988,
+    "wordsAuthored": 7653932,
+    "termsDefined": 9169,
+    "quizItems": 4940,
+    "exerciseQuestions": 11141,
     "blockTotals": {
-      "para": 23120,
-      "callout": 6427,
-      "heading": 6550,
-      "list": 914,
-      "terms": 1315,
+      "para": 23155,
+      "callout": 6442,
+      "heading": 6566,
+      "list": 916,
+      "terms": 1318,
       "image": 125,
       "equation": 1129,
-      "figure": 3514,
-      "derivation": 1596,
-      "table": 2132,
-      "example": 3567,
-      "quiz": 985,
-      "exercises": 989,
+      "figure": 3532,
+      "derivation": 1603,
+      "table": 2135,
+      "example": 3589,
+      "quiz": 988,
+      "exercises": 992,
       "formula": 2906,
       "algorithm": 574,
       "glossary": 2,

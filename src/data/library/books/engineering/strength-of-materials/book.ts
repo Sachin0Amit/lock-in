@@ -2,13 +2,15 @@ import type { Book, Chapter } from '../../../types'
 
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 /**
  * Strength of Materials — the second book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN PROGRESS (ENG RUN 22, 2026-12-18) — ch.1 'Stress: the Concept'
- * COMPLETE (3 of 3) AND ch.2 'Strain and the Elastic Constants'
- * COMPLETE (4 of 4, all gates green); chs 3-9 planned (57 lessons remaining). Registry order honored: Lesson ids will use the `som-` prefix
+ * STATUS: IN PROGRESS (ENG RUN 24, 2026-12-19) — ch.1 'Stress: the Concept'
+ * COMPLETE (3 of 3), ch.2 'Strain and the Elastic Constants' COMPLETE (4 of 4)
+ * AND ch.3 'Axial Members' COMPLETE (3 of 3, all gates green); chs 4-9 planned
+ * (54 lessons remaining). Registry order honored: Lesson ids will use the `som-` prefix
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Strength of Materials owns the deformable body of simple members. Machine Design consumes it for element design; Structural Engineering (civil) consumes it for determinate beams and grows its own indeterminate machinery; Materials Science owns the microstructure story; thin-vessel and thick-cylinder extremes route here; testing cross-references Materials Science’s testing chapters.
@@ -32,20 +34,7 @@ import { chapter2 } from './ch-02'
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
-  {
-    number: 3,
-    slug: 'axial-members',
-    title: 'Axial Members',
-    summary:
-      'Deformations under axial loading; statically indeterminate assemblies solved by compatibility; problems with temperature changes; Saint-Venant\u2019s principle, stress concentrations at discontinuities, and multiaxial loading with the generalised Hooke\u2019s law and bulk modulus; pressure-vessel and composite-member problems priced.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Indeterminate Assemblies by Compatibility',
-      'Thermal Stresses and Their Bookkeeping',
-      'Saint-Venant, Stress Concentrations, Multiaxial Loading',
-    ],
-  },
+  chapter3,
   {
     number: 4,
     slug: 'torsion-of-circular-shafts',

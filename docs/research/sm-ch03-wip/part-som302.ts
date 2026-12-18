@@ -81,22 +81,23 @@ const somIF1 = (): string => {
 }
 
 /* F2 — the stress-temperature line: σ = E·α·ΔT through the origin,
- * slope 2.4 MPa/°C for the register steel; +40 sits at 96. */
+ * slope 2.4 MPa/°C for the register steel; +40 sits at 96. The chart
+ * spans BOTH quadrants (t −50..+50, σ −130..+130) so the cold-side
+ * tension witness sits inside the canvas, not clipped off it. */
 const somIF2 = (): string => {
   const parts: string[] = []
-  const ox = 80, oy = 190, w = 440, h = 130
-  const X = (t: number) => ox + (t / 50) * w
-  const Y = (s: number) => oy - (s / 130) * h
-  parts.push(somILine(ox, oy, ox + w + 14, oy, c302.ink, 2))
-  parts.push(somILine(ox, oy, ox, oy - h - 16, c302.ink, 2))
-  parts.push(somITxt(ox + w / 2, oy + 22, 'ΔT (°C)', 11.5, c302.ink))
-  parts.push(somITxt(ox - 44, oy - h / 2 - 8, 'σ (MPa)', 11.5, c302.ink, 'middle'))
-  parts.push(somILine(X(-50), Y(-120), X(50), Y(120), c302.red, 2.6))
+  const X = (t: number) => 320 + (t / 50) * 250
+  const Y = (s: number) => 120 - (s / 130) * 90
+  parts.push(somILine(60, 120, 580, 120, c302.ink, 2))
+  parts.push(somILine(320, 20, 320, 208, c302.ink, 2))
+  parts.push(somITxt(480, 140, 'ΔT (°C)', 11.5, c302.ink))
+  parts.push(somITxt(268, 40, 'σ (MPa)', 11.5, c302.ink, 'end'))
+  parts.push(somILine(X(-50), Y(-130), X(50), Y(130), c302.red, 2.6))
   parts.push(somIDot(X(40), Y(96), c302.red, 5))
   parts.push(somITxt(X(40) - 8, Y(96) - 10, '96.0 at +40', 10.5, c302.red, 'end', '700'))
   parts.push(somIDot(X(-40), Y(-96), c302.green, 5))
-  parts.push(somITxt(X(-40) + 8, Y(-96) + 16, '−96.0 at −40 (tension)', 10.5, c302.green, 'start'))
-  parts.push(somITxt(X(20) + 30, Y(48) - 14, 'slope 2.4 MPa/°C', 11, c302.amber, 'start', '700'))
+  parts.push(somITxt(X(-40) - 8, Y(-96) + 2, '−96.0 at −40 (tension)', 10.5, c302.green, 'end'))
+  parts.push(somITxt(300, 60, 'slope 2.4 MPa/°C', 11, c302.amber, 'start', '700'))
   parts.push(somITxt(300, 226, 'σ = E·α·ΔT — a straight line through the origin, one slope per material', 11.5, c302.tealInk, 'middle', '700'))
   parts.push(somITxt(300, 246, 'hot = compression, cold = tension, both at 2.4 MPa per degree', 11, c302.mid, 'middle'))
   return somISvg(600, 264, 'The stress temperature line for fully constrained steel: a straight line through the origin with slope 2.4 megapascals per degree Celsius, reaching 96 at plus 40 and minus 96 at minus 40', parts)
@@ -128,13 +129,13 @@ const somIF3 = (): string => {
 const somIF4 = (): string => {
   const parts: string[] = []
   parts.push(somIRect(70, 44, 14, 60, c302.panel, c302.ink, 2, 2))
-  parts.push(somITxt(77, 122, 'wall', 10.5, c302.mid))
+  parts.push(somITxt(77, 134, 'wall', 10.5, c302.mid))
   parts.push(somIRect(84, 58, 180, 30, c302.teal, '', 0, 2))
   parts.push(somITxt(174, 78, 'steel rod A 300', 11.5, c302.white, 'middle', '700'))
   parts.push(somIRect(84, 92, 180, 26, c302.orange, '', 0, 2))
   parts.push(somITxt(174, 110, 'aluminum tube A 450', 11, c302.white, 'middle', '700'))
   parts.push(somIRect(264, 44, 14, 60, c302.panel, c302.ink, 2, 2))
-  parts.push(somITxt(271, 122, 'wall', 10.5, c302.mid))
+  parts.push(somITxt(271, 134, 'wall', 10.5, c302.mid))
   parts.push(somITxt(174, 148, 'both L = 350 mm, ΔT = +30 °C', 11, c302.tealInk, 'middle'))
   parts.push(somIArrow(400, 70, 440, 70, c302.red, 2.5))
   parts.push(somIArrow(400, 100, 440, 100, c302.red, 2.5))
@@ -155,9 +156,9 @@ const somIF5 = (): string => {
   const bars: [string, number, string][] = [['steel', 12.0, c302.teal], ['copper', 17.0, c302.green], ['brass', 19.0, c302.amber], ['aluminum', 23.0, c302.orange]]
   let x = 110
   for (const [name, a, col] of bars) {
-    const h = a * 6.4
+    const h = a * 4.56
     parts.push(somIRect(x, 200 - h, 92, h, col, '', 0, 3))
-    parts.push(somITxt(x + 46, 200 - h - 10, `${a}e-6`, 11.5, c302.ink, 'middle', '700'))
+    parts.push(somITxt(x + 46, 200 - h + 18, `${a}e-6`, 11.5, c302.white, 'middle', '700'))
     parts.push(somITxt(x + 46, 222, name, 11, c302.tealInk, 'middle'))
     x += 118
   }
