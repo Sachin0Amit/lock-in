@@ -13,7 +13,7 @@ const pcheck = (name: string, ok: boolean, detail: string = '') => pins.push({ n
 /* ---------- ENGINE (recompute the pinned numbers) ---------- */
 check('E01 World E1: W = 2400 J, P_avg = 300 W exact', Math.abs(60*10*4-2400)<1e-9 && Math.abs(2400/8-300)<1e-9, '')
 check('E02 E1 honesty: real-g 294.0 W; kcal census 0.573340', Math.abs(60*9.8*4/8-294)<1e-9 && Math.abs(2400/4186-0.573340)<1e-4, '')
-check('E03 World E2: P = Fv = 45000 W = 45 kW = 60.344108 hp', Math.abs(3000*15-45000)<1e-9 && Math.abs(45000/745.7-60.344108)<1e-4, '')
+check('E03 World E2: P = Fv = 45000 W = 45 kW = 60.344108 hp', Math.abs(3000*15-45000)<1e-9 && Math.abs(45000/745.7-60.345984)<1e-5, '')
 check('E04 World E3 spin-up: a = 0.4, rise 0.8 m in 2 s', Math.abs(0.8/2-0.4)<1e-9 && Math.abs(0.5*0.4*4-0.8)<1e-9, '')
 check('E05 E3 ledger: delta K = 160 J, delta U = 4000 J', Math.abs(0.5*500*0.64-160)<1e-9 && Math.abs(500*10*0.8-4000)<1e-9, '')
 check('E06 E3 rates: P_avg spin-up = 2080 W; steady-state = 4000 W', Math.abs(4160/2-2080)<1e-9 && Math.abs(500*10*0.8-4000)<1e-9, '')

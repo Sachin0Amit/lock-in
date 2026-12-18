@@ -239,7 +239,7 @@ chk("E1 W in kcal = 0.573340 (2400/4186)", m_p * g * h_p2 / 4186.0, 0.573340, 1e
 # World E2: the truck at constant v
 F_r, v_t = 3000.0, 15.0
 chk("E2 P = Fv = 45000 W = 45 kW", F_r * v_t, 45000.0)
-chk("E2 hp = 60.344108 (745.7 W per hp)", 45000.0 / 745.7, 60.344108, 1e-4)
+chk("E2 hp = 60.345984 (745.7 W per hp)", 45000.0 / 745.7, 60.345984, 1e-5)
 # World E3: the crane spin-up
 m_cn, v_cn, t_cn = 500.0, 0.8, 2.0
 a_cn = v_cn / t_cn
