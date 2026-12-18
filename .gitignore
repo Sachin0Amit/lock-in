@@ -2237,3 +2237,9 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/update_ledgers_run33.py
 !/scripts/assemble_macro3.py
 !/scripts/verify-macro-ch03.ts
+!/scripts/e2e-macro3.sh
+!/scripts/e2e-macro-31.page.js
+!/scripts/e2e-macro-32.page.js
+!/scripts/e2e-macro-33.page.js
+!/scripts/e2e-macro-34.page.js
+!/scripts/e2e-macro-35.page.js
