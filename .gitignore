@@ -2231,3 +2231,7 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-ans32.page.js
 !/scripts/audit-sm-ch02-svg.sh
 !/scripts/tmp-sm2/
+
+# exception: the exam-gap lane RUN 33 macroeconomics-ch03 bank (the per-run pattern — the close chain rides RUN 34)
+!/docs/research/macro-ch03-wip/
+!/scripts/update_ledgers_run33.py

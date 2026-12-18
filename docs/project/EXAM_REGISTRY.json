@@ -1763,11 +1763,14 @@
     "statistics-for-economics",
     "statistics"
    ],
-   "researched": "exam-gap lane RUN 5 (2026-12-09, the economics-commerce rotation's NEW-DISCIPLINE flagship verification): the UPSC-conducted IES/ISS examination carries general economics papers I-V (IES) with the national-income accounting register at its core — the official ies.gov.in 'arthapedia' concept pages verified live this fire: the GVA identity chain (GVA at factor cost + production taxes - production subsidies = GVA at basic prices; GDP at market prices = GVA at basic prices + product taxes - product subsidies) with the official production/product tax-and-subsidy examples, the CSO-as-estimator lineage, and the 2011-12 revised-series register. Macro ch.1 'National Income Accounting' (the three lenses, the deflator, the limits register, the Indian register) closes the IES ground for the national-income unit; the syllabus rows also name growth, public finance and international economics - the macro book's chapters 2-10 and the sibling econ books queue them.",
+   "researched": "2026-12-19 (RUN 33 adjacent upgrade: the paper-1 macro register mapped to the written chapters)",
    "sources": [
     "ies-arthapedia-gva",
     "ugc-net-econ-syllabus"
-   ]
+   ],
+   "coverageDetail": {
+    "macroeconomics": "written mapping (exam-gap RUN 33, 2026-12-19): macroeconomics ch.3 \"The Keynesian Cross\" covers the IES general economics paper 1 register — the consumption function and the propensity ledger (MPC/MPS/APC/APS, break-even), the multiplier 1/(1-MPC) and its round-by-round geometry, the paradox of thrift under autonomous investment, the planned S = I equilibrium with ex-post/ex-ante distinction, and the determination of income and employment with the deflationary/inflationary gap pair. Ch.1 (national income accounting) and ch.2 (money and banking) are written since runs 5/13. Official-syllabus re-verify rides the next economics fire."
+   }
   },
   {
    "id": "ap-physics-2",
