@@ -1,14 +1,15 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 /**
  * Macroeconomics — the third book of the Economics, Commerce & Finance shelf.
  *
-  * STATUS: IN-PROGRESS (exam-gap lane RUN 13, 2026-12-12) — ch.1 'National Income
- * Accounting' + ch.2 'Money and the Economy: The Macro View' COMPLETE (9 written
- * lessons in 2 written chapters); chapters 3-10 planned. Lesson ids use the
- * `macro-` prefix (verified unused across all existing lesson ids).
+  * STATUS: IN-PROGRESS (exam-gap lane RUN 34, 2026-12-19) — ch.1 'National Income
+ * Accounting' + ch.2 'Money and the Economy: The Macro View' + ch.3 'The Keynesian
+ * Cross' COMPLETE (14 written lessons in 3 written chapters); chapters 4-10 planned.
+ * Lesson ids use the `macro-` prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Macroeconomics owns the aggregate register (UGC NET Economics unit 2 read this pass). Monetary-economics owns the money-and-banking deep side; public-economics owns the government-budget deep side; international-economics owns the open-economy deep side; each is previewed here, never duplicated.
  *
@@ -20,22 +21,7 @@ import { chapter2 } from './ch-02'
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
-  {
-    number: 3,
-    slug: 'keynesian-cross',
-    title: 'The Keynesian Cross',
-    summary:
-      'The consumption function\u2019s arithmetic — the MPC ledger and the multiplier; the aggregate-expenditure geometry solved for equilibrium; the paradox-of-thrift register told; savings-investment balance; and the Indian multiplier debates named honestly.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The MPC Ledger',
-      'The Multiplier Geometry',
-      'The Thrift Paradox',
-      'S and I Balance',
-      'The Determination of Income and Employment',
-    ],
-  },
+  chapter3,
   {
     number: 4,
     slug: 'is-lm-model',
