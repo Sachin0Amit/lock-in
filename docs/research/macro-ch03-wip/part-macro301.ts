@@ -118,7 +118,7 @@ const macro3AFig1 = (): string => {
   p.push(macro3ATxt(158, 250, 'C = 120 + 0.75Y', 11.5, macro3A.accent, 'middle', '700'))
   p.push(macro3ALine(160, 256, 180, 278, macro3A.accent, 1.2))
   // dissaving + saving region labels
-  p.push(macro3ATxt(168, 302, 'dissaving', 11, macro3A.warn, 'middle', '700'))
+  p.push(macro3ATxt(120, 376, 'dissaving', 11, macro3A.warn, 'middle', '700'))
   p.push(macro3ATxt(522, 182, 'saving opens up', 11, macro3A.mid, 'middle', '700'))
   // break-even
   p.push(macro3ADot(338.8, Yv(480), macro3A.ink, 4))
@@ -150,7 +150,7 @@ const macro3AFig2 = (): string => {
   p.push(macro3ATxt(463, 134, 'ΔY = 200', 11, macro3A.conn, 'middle', '700'))
   p.push(macro3ATxt(243, 244, 'ΔC = 150', 11, macro3A.accent, 'middle', '700'))
   p.push(macro3ATxt(463, 154, 'ΔC = 150', 11, macro3A.accent, 'middle', '700'))
-  p.push(macro3APill(196, 288, 'MPC = ΔC / ΔY = 150 / 200 = 0.75 at every rung', macro3A.mid, 11, macro3A.tintA))
+  p.push(macro3APill(240, 288, 'MPC = ΔC / ΔY = 150 / 200 = 0.75 at every rung', macro3A.mid, 11, macro3A.tintA))
   return macro3ASvg(680, 320, 'MPC staircase: income steps of 200 from 200 to 600 raise consumption from 270 to 570, each rung adding exactly 150, so MPC is 0.75 throughout', p.join(''))
 }
 
@@ -165,13 +165,13 @@ const macro3AFig3 = (): string => {
   p.push(macro3ALine(70, 310, 630, 310, macro3A.ink, 2))
   // break-even dashed at APC = 1
   p.push(macro3ALine(70, Yv(1), 630, Yv(1), macro3A.tealInk, 1.6, '7 5'))
-  p.push(macro3ATxt(96, Yv(1) - 8, 'APC = 1.00 — the break-even level (Y = 480)', 11, macro3A.tealInk, 'start', '700'))
+  p.push(macro3ATxt(96, 258, 'APC = 1.00 — the break-even level (Y = 480)', 11, macro3A.tealInk, 'start', '700'))
   const pts: Array<[number, number, string, number, number]> = [
     [200, 1.35, '1.35', 0, -14],
-    [400, 1.05, '1.05', 26, 4],
+    [400, 1.05, '1.05', 0, -30],
     [480, 1.0, '1.00', 0, 22],
-    [600, 0.95, '0.95', 30, 12],
-    [800, 0.9, '0.90', 34, 8],
+    [600, 0.95, '0.95', 34, -14],
+    [800, 0.9, '0.90', 34, -14],
     [1000, 0.87, '0.87', -30, 14],
   ]
   const path = pts.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${r3A(X(pt[0]))} ${r3A(Yv(pt[1]))}`).join(' ')
@@ -182,7 +182,7 @@ const macro3AFig3 = (): string => {
   }
   for (const y of [200, 400, 600, 800, 1000]) p.push(macro3ATxt(X(y), 326, String(y), 10.5, macro3A.tealInk))
   p.push(macro3ATxt(58, 326, '0', 10.5, macro3A.tealInk))
-  p.push(macro3ATxt(628, 342, 'income Y (₹ crore)', 11.5, macro3A.ink, 'end', '700'))
+  p.push(macro3ATxt(628, 344, 'income Y (₹ crore)', 11.5, macro3A.ink, 'end', '700'))
   p.push(macro3ATxt(88, 54, 'APC', 11.5, macro3A.ink, 'start', '700'))
   return macro3ASvg(680, 360, 'APC glide: average propensity to consume falls from 1.35 at income 200 through 1.00 at the break-even 480 to 0.87 at income 1000', p.join(''))
 }
@@ -211,7 +211,7 @@ const macro3AFig4 = (): string => {
     p.push(macro3ATxt(X(y), 342, String(y), 10.5, macro3A.tealInk))
   }
   p.push(macro3ATxt(58, 342, '0', 10.5, macro3A.tealInk))
-  p.push(macro3ATxt(628, 358, 'income Y (₹ crore)', 11.5, macro3A.ink, 'end', '700'))
+  p.push(macro3ATxt(628, 300, 'income Y (₹ crore)', 11.5, macro3A.ink, 'end', '700'))
   p.push(macro3ATxt(88, 54, 'saving S', 11.5, macro3A.ink, 'start', '700'))
   return macro3ASvg(680, 360, 'Savings schedule: S equals minus 120 plus 0.25 times Y, negative until income 480 and rising to 130 at income 1000', p.join(''))
 }

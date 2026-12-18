@@ -152,7 +152,7 @@ const macro3AFig1 = (): string => {
   p.push(macro3ATxt(158, 250, 'C = 120 + 0.75Y', 11.5, macro3A.accent, 'middle', '700'))
   p.push(macro3ALine(160, 256, 180, 278, macro3A.accent, 1.2))
   // dissaving + saving region labels
-  p.push(macro3ATxt(168, 302, 'dissaving', 11, macro3A.warn, 'middle', '700'))
+  p.push(macro3ATxt(120, 376, 'dissaving', 11, macro3A.warn, 'middle', '700'))
   p.push(macro3ATxt(522, 182, 'saving opens up', 11, macro3A.mid, 'middle', '700'))
   // break-even
   p.push(macro3ADot(338.8, Yv(480), macro3A.ink, 4))
@@ -184,7 +184,7 @@ const macro3AFig2 = (): string => {
   p.push(macro3ATxt(463, 134, 'ΔY = 200', 11, macro3A.conn, 'middle', '700'))
   p.push(macro3ATxt(243, 244, 'ΔC = 150', 11, macro3A.accent, 'middle', '700'))
   p.push(macro3ATxt(463, 154, 'ΔC = 150', 11, macro3A.accent, 'middle', '700'))
-  p.push(macro3APill(196, 288, 'MPC = ΔC / ΔY = 150 / 200 = 0.75 at every rung', macro3A.mid, 11, macro3A.tintA))
+  p.push(macro3APill(240, 288, 'MPC = ΔC / ΔY = 150 / 200 = 0.75 at every rung', macro3A.mid, 11, macro3A.tintA))
   return macro3ASvg(680, 320, 'MPC staircase: income steps of 200 from 200 to 600 raise consumption from 270 to 570, each rung adding exactly 150, so MPC is 0.75 throughout', p.join(''))
 }
 
@@ -199,13 +199,13 @@ const macro3AFig3 = (): string => {
   p.push(macro3ALine(70, 310, 630, 310, macro3A.ink, 2))
   // break-even dashed at APC = 1
   p.push(macro3ALine(70, Yv(1), 630, Yv(1), macro3A.tealInk, 1.6, '7 5'))
-  p.push(macro3ATxt(96, Yv(1) - 8, 'APC = 1.00 — the break-even level (Y = 480)', 11, macro3A.tealInk, 'start', '700'))
+  p.push(macro3ATxt(96, 258, 'APC = 1.00 — the break-even level (Y = 480)', 11, macro3A.tealInk, 'start', '700'))
   const pts: Array<[number, number, string, number, number]> = [
     [200, 1.35, '1.35', 0, -14],
-    [400, 1.05, '1.05', 26, 4],
+    [400, 1.05, '1.05', 0, -30],
     [480, 1.0, '1.00', 0, 22],
-    [600, 0.95, '0.95', 30, 12],
-    [800, 0.9, '0.90', 34, 8],
+    [600, 0.95, '0.95', 34, -14],
+    [800, 0.9, '0.90', 34, -14],
     [1000, 0.87, '0.87', -30, 14],
   ]
   const path = pts.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${r3A(X(pt[0]))} ${r3A(Yv(pt[1]))}`).join(' ')
@@ -216,7 +216,7 @@ const macro3AFig3 = (): string => {
   }
   for (const y of [200, 400, 600, 800, 1000]) p.push(macro3ATxt(X(y), 326, String(y), 10.5, macro3A.tealInk))
   p.push(macro3ATxt(58, 326, '0', 10.5, macro3A.tealInk))
-  p.push(macro3ATxt(628, 342, 'income Y (₹ crore)', 11.5, macro3A.ink, 'end', '700'))
+  p.push(macro3ATxt(628, 344, 'income Y (₹ crore)', 11.5, macro3A.ink, 'end', '700'))
   p.push(macro3ATxt(88, 54, 'APC', 11.5, macro3A.ink, 'start', '700'))
   return macro3ASvg(680, 360, 'APC glide: average propensity to consume falls from 1.35 at income 200 through 1.00 at the break-even 480 to 0.87 at income 1000', p.join(''))
 }
@@ -245,7 +245,7 @@ const macro3AFig4 = (): string => {
     p.push(macro3ATxt(X(y), 342, String(y), 10.5, macro3A.tealInk))
   }
   p.push(macro3ATxt(58, 342, '0', 10.5, macro3A.tealInk))
-  p.push(macro3ATxt(628, 358, 'income Y (₹ crore)', 11.5, macro3A.ink, 'end', '700'))
+  p.push(macro3ATxt(628, 300, 'income Y (₹ crore)', 11.5, macro3A.ink, 'end', '700'))
   p.push(macro3ATxt(88, 54, 'saving S', 11.5, macro3A.ink, 'start', '700'))
   return macro3ASvg(680, 360, 'Savings schedule: S equals minus 120 plus 0.25 times Y, negative until income 480 and rising to 130 at income 1000', p.join(''))
 }
@@ -493,8 +493,8 @@ const macro3BFig2 = (): string => {
   })
   p.push(macro3BLine(70, base, 630, base, macro3B.ink, 2))
   p.push(macro3BTxt(600, 310, 'round', 10.5, macro3B.tealInk, 'end', '700'))
-  p.push(macro3BPill(232, 52, 'each round shrinks by MPC = 0.75, so the chain converges', macro3B.conn, 11, macro3B.tintA))
-  p.push(macro3BTxt(90, 82, 'spending of round R1 = the injection ΔI = 60', 11, macro3B.ink, 'start', '700'))
+  p.push(macro3BPill(232, 52, 'each round shrinks by 0.75 — it converges', macro3B.conn, 11, macro3B.tintA))
+  p.push(macro3BTxt(90, 96, 'spending of round R1 = the injection ΔI = 60', 11, macro3B.ink, 'start', '700'))
   return macro3BSvg(680, 352, 'Rounds bars: the injection 60 is followed by 45, 33.75, 25.31, 18.98 and 14.24, every round 0.75 times the previous one, a decaying chain that converges', p.join(''))
 }
 
@@ -550,7 +550,7 @@ const macro3BFig4 = (): string => {
   ]
   ladder.forEach(([m, k, lbl], i) => {
     p.push(macro3BDot(X(m), Yv(k), macro3B.accent, 4))
-    const leftSide = i === 2 || i === 3
+    const leftSide = i === 1 || i === 2 || i === 3
     p.push(macro3BTxt(X(m) + (leftSide ? -10 : 8), Yv(k) - (leftSide ? 8 : 10), lbl, 10.5, macro3B.ink, leftSide ? 'end' : 'start', '700'))
     p.push(macro3BTxt(X(m), 316, String(m), 10.5, macro3B.tealInk, 'middle', '700'))
   })
@@ -825,7 +825,7 @@ const macro3CFig1 = (): string => {
   p.push(macro3CTxt(110, 300, 'C₁ (a = 90)', 11, macro3C.accent, 'start', '700'))
   p.push(macro3CDot(X(1080), Yv(1080), macro3C.ink, 4))
   p.push(macro3CBadge(X(1080) - 4, Yv(1080) + 24, '1', macro3C.accent))
-  p.push(macro3CTxt(X(1080) - 40, Yv(1080) + 42, 'E at (1080, 1080)', 11, macro3C.ink, 'start', '700'))
+  p.push(macro3CTxt(X(1080) - 40, Yv(1080) + 50, 'E at (1080, 1080)', 11, macro3C.ink, 'start', '700'))
   p.push(macro3CBadge(X(960) - 22, Yv(960) + 16, '2', macro3C.accent))
   p.push(macro3CDot(X(960), Yv(960), macro3C.accent, 4))
   p.push(macro3CTxt(X(960) - 132, Yv(960) - 12, 'E″ at (960, 960)', 11, macro3C.accent, 'start', '700'))
@@ -846,8 +846,8 @@ const macro3CFig2 = (): string => {
   p.push(macro3CTxt(340, 30, 'the saving schedules — S shifts up 30, but S = I at both crossings', 13, macro3C.ink, 'middle', '700'))
   p.push(macro3CLine(70, 40, 70, 320, macro3C.ink, 2))
   p.push(macro3CLine(70, 320, 630, 320, macro3C.ink, 2))
-  p.push(macro3CLine(70, Yv(-120), X(1200), Yv(-120 + 0.25 * 1200), macro3C.mid, 2.4))
-  p.push(macro3CLine(70, Yv(-90), X(1200), Yv(-90 + 0.25 * 1200), macro3C.accent, 2.4))
+  p.push(macro3CLine(70, Yv(-120), X(1100), Yv(-120 + 0.25 * 1100), macro3C.mid, 2.4))
+  p.push(macro3CLine(70, Yv(-90), X(1100), Yv(-90 + 0.25 * 1100), macro3C.accent, 2.4))
   p.push(macro3CLine(70, Yv(150), 600, Yv(150), macro3C.conn, 2.2))
   p.push(macro3CTxt(84, 276, 'S₀ (old: −120 + 0.25Y)', 11, macro3C.ink, 'start', '700'))
   p.push(macro3CTxt(84, 254, 'S₁ (new: −90 + 0.25Y)', 11, macro3C.accent, 'start', '700'))
@@ -879,12 +879,11 @@ const macro3CFig3 = (): string => {
     p.push(macro3CRect(x, base, 56, h, i === 0 ? macro3C.warn : macro3C.accent, macro3C.ink, 1.2, 4))
     p.push(macro3CTxt(x + 28, base + h + 14, `−${rounds[i]}`, 10.5, macro3C.ink, 'middle', '700'))
     p.push(macro3CTxt(x + 28, base - 10, `R${i + 1}`, 10.5, macro3C.tealInk, 'middle', '700'))
-    if (i < rounds.length - 1) p.push(macro3CTxt(x + 72, base + 30, '×0.75', 10.5, macro3C.conn, 'middle', '700'))
+    if (i < rounds.length - 1) p.push(macro3CTxt(x + 72, base - 12, '×0.75', 10.5, macro3C.conn, 'middle', '700'))
   })
   p.push(macro3CLine(70, base, 630, base, macro3C.ink, 2))
-  p.push(macro3CTxt(600, 106, 'income lost each round', 10.5, macro3C.tealInk, 'end', '700'))
   p.push(macro3CPill(210, 268, 'the rounds sum to −120 = 4 × (−30)', macro3C.warn, 11, macro3C.tintA))
-  p.push(macro3CTxt(90, 236, 'the missing demand: round 1 removes 30 of spending, and every round after removes 0.75 of the last', 11, macro3C.ink, 'start', '700'))
+  p.push(macro3CTxt(90, 236, 'round 1 removes 30; each round after removes 0.75 of the last', 11, macro3C.ink, 'start', '700'))
   return macro3CSvg(680, 352, 'Contraction bars: income falls 30, then 22.5, 16.88, 12.66 and 9.49, each round 0.75 of the previous, the chain summing to a total fall of 120', p.join(''))
 }
 
@@ -948,8 +947,8 @@ const macro3CSF2 = (): string => {
   p.push(macro3CTxt(340, 30, 'the pinning read: S = I at BOTH equilibria', 13, macro3C.ink, 'middle', '700'))
   p.push(macro3CLine(70, 40, 70, 300, macro3C.ink, 2))
   p.push(macro3CLine(70, 300, 630, 300, macro3C.ink, 2))
-  p.push(macro3CLine(70, Yv(-120), X(1200), Yv(180), macro3C.mid, 2.4))
-  p.push(macro3CLine(70, Yv(-90), X(1200), Yv(210), macro3C.accent, 2.4))
+  p.push(macro3CLine(70, Yv(-120), X(1100), Yv(155), macro3C.mid, 2.4))
+  p.push(macro3CLine(70, Yv(-90), X(1100), Yv(185), macro3C.accent, 2.4))
   p.push(macro3CLine(70, Yv(150), 620, Yv(150), macro3C.conn, 2.2))
   p.push(macro3CTxt(150, 250, 'S₁ (new)', 11, macro3C.accent, 'start', '700'))
   p.push(macro3CTxt(80, 292, 'S₀ (old)', 11, macro3C.ink, 'start', '700'))
@@ -1187,7 +1186,7 @@ const macro3DFig1 = (): string => {
   p.push(macro3DLine(70, Yv(-120), X(1200), Yv(180), macro3D.mid, 2.4))
   p.push(macro3DLine(70, Yv(150), 620, Yv(150), macro3D.conn, 2.2))
   p.push(macro3DTxt(84, 262, 'S = −120 + 0.25Y', 11, macro3D.ink, 'start', '700'))
-  p.push(macro3DTxt(150, 60, 'I = 150 (planned)', 11, macro3D.conn, 'middle', '700'))
+  p.push(macro3DTxt(320, 60, 'I = 150 (planned)', 11, macro3D.conn, 'middle', '700'))
   p.push(macro3DDot(X(1080), Yv(150), macro3D.ink, 4))
   p.push(macro3DBadge(X(1080) - 2, Yv(150) - 22, 'E', macro3D.accent))
   p.push(macro3DTxt(X(1080) + 8, Yv(150) + 22, 'E: S = I = 150 at Y = 1080', 11, macro3D.ink, 'start', '700'))
@@ -1226,7 +1225,8 @@ const macro3DFig2 = (): string => {
   })
   p.push(macro3DArrow(240, 170, 250, 170, macro3D.mid, 2))
   p.push(macro3DArrow(430, 170, 440, 170, macro3D.mid, 2))
-  p.push(macro3DPill(170, 296, 'unplanned inventory investment closes every gap — the arrow always points back to 1080', macro3D.conn, 11, macro3D.tintA))
+  p.push(macro3DRect(150, 296, 300, 20, macro3D.paper, macro3D.conn, 1.6, 10))
+  p.push(macro3DTxt(300, 309, 'unplanned investment closes every gap', 11, macro3D.conn, 'middle', '600'))
   return macro3DSvg(680, 352, 'Two-gap census: at income 1000 saving runs 20 short so inventories fall and output expands; at 1080 the gap is zero and output holds; at 1200 saving runs 30 over so inventories rise and output contracts', p.join(''))
 }
 
@@ -1243,12 +1243,12 @@ const macro3DFig3 = (): string => {
   p.push(macro3DLine(70, Yv(150), 620, Yv(150), macro3D.conn, 2.2))
   p.push(macro3DLine(70, Yv(190), 620, Yv(190), macro3D.accent, 2.2))
   p.push(macro3DTxt(84, Yv(-50) + 16, 'S = −120 + 0.25Y', 11, macro3D.ink, 'start', '700'))
-  p.push(macro3DTxt(420, Yv(150) - 8, 'I = 150', 11, macro3D.conn, 'middle', '700'))
-  p.push(macro3DTxt(430, Yv(190) + 16, 'I = 190', 11, macro3D.accent, 'middle', '700'))
+  p.push(macro3DTxt(390, Yv(150) - 8, 'I = 150', 11, macro3D.conn, 'middle', '700'))
+  p.push(macro3DTxt(500, Yv(190) + 16, 'I = 190', 11, macro3D.accent, 'middle', '700'))
   p.push(macro3DDot(X(1080), Yv(150), macro3D.ink, 4))
   p.push(macro3DDot(X(1240), Yv(190), macro3D.accent, 4))
   p.push(macro3DTxt(X(1080) + 6, Yv(150) + 20, 'old: 1080', 10.5, macro3D.ink, 'start', '700'))
-  p.push(macro3DTxt(X(1240) - 6, Yv(190) + 20, 'new: 1240', 10.5, macro3D.accent, 'end', '700'))
+  p.push(macro3DTxt(X(1240) - 72, Yv(190) + 30, 'new: 1240', 10.5, macro3D.accent, 'end', '700'))
   p.push(macro3DLine(X(1080), Yv(150), X(1080), 296, macro3D.ink, 1.3, '5 4'))
   p.push(macro3DLine(X(1240), Yv(190), X(1240), 296, macro3D.accent, 1.3, '5 4'))
   p.push(macro3DArrow(X(1080), 296, X(1240), 296, macro3D.conn, 2))
@@ -1271,9 +1271,9 @@ const macro3DFig4 = (): string => {
   p.push(macro3DTxt(470, 148, 'FIRMS', 12.5, macro3D.ink, 'middle', '700'))
   p.push(macro3DTxt(470, 172, 'produce, invest I', 10.5, macro3D.ink, 'middle', '600'))
   p.push(macro3DArrow(300, 128, 380, 128, macro3D.mid, 2.6))
-  p.push(macro3DTxt(340, 120, 'spending on output', 10.5, macro3D.ink, 'middle', '700'))
+  p.push(macro3DTxt(340, 104, 'spending on output', 10.5, macro3D.ink, 'middle', '700'))
   p.push(macro3DArrow(380, 182, 300, 182, macro3D.conn, 2.6))
-  p.push(macro3DTxt(340, 200, 'factor incomes', 10.5, macro3D.ink, 'middle', '700'))
+  p.push(macro3DTxt(340, 214, 'factor incomes', 10.5, macro3D.ink, 'middle', '700'))
   p.push(macro3DArrow(160, 200, 160, 268, macro3D.warn, 2.6))
   p.push(macro3DTxt(150, 240, 'S leaks out', 10.5, macro3D.warn, 'end', '700'))
   p.push(macro3DArrow(520, 268, 520, 200, macro3D.accent, 2.6))
@@ -1324,7 +1324,7 @@ const macro3DSF2 = (): string => {
   p.push(macro3DLine(70, Yv(-120), X(1300), Yv(205), macro3D.mid, 2.4))
   p.push(macro3DLine(70, Yv(190), 620, Yv(190), macro3D.accent, 2.2))
   p.push(macro3DTxt(84, Yv(-40) + 18, 'S = −120 + 0.25Y', 11, macro3D.ink, 'start', '700'))
-  p.push(macro3DTxt(430, Yv(190) + 16, 'I = 190', 11, macro3D.accent, 'middle', '700'))
+  p.push(macro3DTxt(500, Yv(190) + 16, 'I = 190', 11, macro3D.accent, 'middle', '700'))
   p.push(macro3DDot(X(1240), Yv(190), macro3D.accent, 4))
   p.push(macro3DTxt(X(1240) - 8, Yv(190) - 14, 'S = I = 190', 11, macro3D.accent, 'end', '700'))
   p.push(macro3DLine(X(1240), Yv(190), X(1240), 296, macro3D.accent, 1.3, '5 4'))
@@ -1547,12 +1547,12 @@ const macro3EFig1 = (): string => {
   // E at (1080, 1080)
   p.push(macro3EDot(X(1080), Yv(1080), macro3E.ink, 4))
   p.push(macro3EBadge(X(1080) - 4, Yv(1080) + 24, '1', macro3E.accent))
-  p.push(macro3ETxt(X(1080) - 44, Yv(1080) + 42, 'E at (1080, 1080)', 11, macro3E.ink, 'start', '700'))
+  p.push(macro3ETxt(X(1080) - 44, Yv(1080) + 52, 'E at (1080, 1080)', 11, macro3E.ink, 'start', '700'))
   // the wedge at Yf: AD(1200) = 1170 vs output 1200
   p.push(macro3EDot(X(1200), Yv(1170), macro3E.accent, 4))
-  p.push(macro3ETxt(X(1200) - 8, Yv(1170) - 10, 'AD(1200) = 1170', 11, macro3E.accent, 'end', '700'))
+  p.push(macro3ETxt(X(1200) - 8, 74, 'AD(1200) = 1170', 11, macro3E.accent, 'end', '700'))
   p.push(macro3ELine(X(1200), Yv(1200), X(1200), Yv(1170), macro3E.warn, 3))
-  p.push(macro3ETxt(X(1200) - 8, Yv(1185) - 6, 'gap 30', 11, macro3E.warn, 'end', '700'))
+  p.push(macro3ETxt(X(1200) - 8, 102, 'gap 30', 11, macro3E.warn, 'end', '700'))
   for (const y of [1080, 1200]) p.push(macro3ETxt(X(y), 366, String(y), 10.5, macro3E.tealInk))
   p.push(macro3ETxt(64, 366, '0', 10.5, macro3E.tealInk))
   p.push(macro3ETxt(628, 384, 'income Y (₹ crore)', 11.5, macro3E.ink, 'end', '700'))
@@ -1581,7 +1581,7 @@ const macro3EFig2 = (): string => {
   p.push(macro3ETxt(500, Yv(1080) + 24, 'E (1080, 1080)', 11, macro3E.ink, 'start', '700'))
   p.push(macro3EDot(X(1200), Yv(1200), macro3E.accent, 4))
   p.push(macro3ETxt(X(1200) - 10, 72, 'E* at (1200, 1200)', 11, macro3E.accent, 'end', '700'))
-  p.push(macro3EPill(360, 66, 'the 30-unit lift closes a 120-unit shortfall — k = 4', macro3E.conn, 11, macro3E.tintA))
+  p.push(macro3EPill(80, 40, 'the 30 lift closes a 120 shortfall — k = 4', macro3E.conn, 11, macro3E.tintA))
   for (const y of [1080, 1200]) p.push(macro3ETxt(X(y), 366, String(y), 10.5, macro3E.tealInk))
   p.push(macro3ETxt(64, 366, '0', 10.5, macro3E.tealInk))
   p.push(macro3ETxt(628, 384, 'income Y (₹ crore)', 11.5, macro3E.ink, 'end', '700'))
@@ -1611,7 +1611,7 @@ const macro3EFig3 = (): string => {
   for (const y of [1200, 1560]) p.push(macro3ETxt(X(y), 366, String(y), 10.5, macro3E.tealInk))
   p.push(macro3ETxt(64, 366, '0', 10.5, macro3E.tealInk))
   p.push(macro3ETxt(628, 384, 'income Y (₹ crore)', 11.5, macro3E.ink, 'end', '700'))
-  p.push(macro3EPill(120, 62, 'the 90-unit excess at Yf mirrors the 30-unit shortfall', macro3E.warn, 11, macro3E.tintB))
+  p.push(macro3EPill(120, 62, 'the 90 excess mirrors the 30 shortfall', macro3E.warn, 11, macro3E.tintB))
   return macro3ESvg(680, 400, 'The inflationary mirror: with investment 270, demand crosses the 45 degree line at 1560, past full employment 1200 where demand 1290 exceeds capacity by 90', p.join(''))
 }
 
@@ -1621,7 +1621,7 @@ const macro3EFig4 = (): string => {
   p.push(macro3ERect(8, 8, 664, 336, macro3E.paper, macro3E.structure, 1.4, 10))
   p.push(macro3ETxt(340, 30, 'the adjustment mechanism — inventories do the talking', 13, macro3E.ink, 'middle', '700'))
   const boxes = [
-    { x: 60, t: 'AT Y = 1000', l1: 'AD(1000) = 1020', l2: 'demand exceeds output by 20', l3: 'inventories FALL 20', l4: 'output EXPANDS', col: macroE_warning() },
+    { x: 60, t: 'AT Y = 1000', l1: 'AD(1000) = 1020', l2: 'demand runs 20 over', l3: 'inventories FALL 20', l4: 'output EXPANDS', col: macroE_warning() },
     { x: 250, t: 'AT Y = 1080', l1: 'AD(1080) = 1080', l2: 'demand equals output', l3: 'stocks steady', l4: 'output HOLDS', col: macro3E.mid },
     { x: 440, t: 'AT Y = 1200 (Yf)', l1: 'AD(1200) = 1170', l2: 'demand falls short by 30', l3: 'inventories RISE 30', l4: 'output CONTRACTS', col: macro3E.accent },
   ]
@@ -1637,7 +1637,7 @@ const macro3EFig4 = (): string => {
   })
   p.push(macro3EArrow(240, 158, 250, 158, macro3E.mid, 2))
   p.push(macro3EArrow(430, 158, 440, 158, macro3E.mid, 2))
-  p.push(macro3EPill(140, 286, 'the stock signal always points back toward equilibrium — but equilibrium need not be full employment', macro3E.conn, 11, macro3E.tintA))
+  p.push(macro3EPill(140, 286, 'the stock signal always points back to equilibrium', macro3E.conn, 11, macro3E.tintA))
   return macro3ESvg(680, 352, 'Inventory arrows: at 1000 demand exceeds output by 20 and stocks fall; at 1080 the plans agree; at full employment 1200 demand falls short by 30 and stocks rise', p.join(''))
 }
 
@@ -1654,10 +1654,10 @@ const macro3EFig5 = (): string => {
   const base = 270
   const scale = 0.55
   const bars = [
-    { x: 90, v: 30, lbl: '30', name: 'deflationary AD gap', col: macro3E.mid, txt: macroE_white() },
-    { x: 210, v: 120, lbl: '120', name: 'deflationary income gap', col: macro3E.warn, txt: macroE_white() },
-    { x: 390, v: 90, lbl: '90', name: 'inflationary AD gap', col: macro3E.sep, txt: macro3E.inkOnPaper },
-    { x: 510, v: 360, lbl: '360', name: 'inflationary overshoot', col: macro3E.accent, txt: macroE_white() },
+    { x: 90, v: 30, lbl: '30', name: 'AD gap', col: macro3E.mid, txt: macroE_white() },
+    { x: 210, v: 120, lbl: '120', name: 'income gap', col: macro3E.warn, txt: macroE_white() },
+    { x: 390, v: 90, lbl: '90', name: 'AD gap', col: macro3E.sep, txt: macro3E.inkOnPaper },
+    { x: 510, v: 360, lbl: '360', name: 'overshoot', col: macro3E.accent, txt: macroE_white() },
   ]
   bars.forEach((b) => {
     p.push(macro3ERect(b.x, base - b.v * scale, 80, b.v * scale, b.col, macro3E.ink, 1.2, 4))
@@ -1665,8 +1665,10 @@ const macro3EFig5 = (): string => {
     p.push(macro3ETxt(b.x + 40, base + 16, b.name, 10.5, macro3E.tealInk, 'middle', '700'))
   })
   p.push(macro3ELine(70, base, 630, base, macro3E.ink, 2))
-  p.push(macro3EPill(180, 66, 'both income measures are k = 4 times their AD gaps', macro3E.conn, 11, macro3E.tintA))
-  p.push(macro3ETxt(88, 92, 'the same multiplier prices both directions — 4 × 30 and 4 × 90', 11, macro3E.ink, 'start', '700'))
+  p.push(macro3ETxt(190, 48, 'deflationary (I = 150)', 11, macro3E.ink, 'middle', '700'))
+  p.push(macro3ETxt(490, 48, 'inflationary (I = 270)', 11, macro3E.ink, 'middle', '700'))
+  p.push(macro3EPill(70, 66, 'both measures tie by k', macro3E.conn, 11, macro3E.tintA))
+  p.push(macro3ETxt(88, 104, 'the same multiplier prices both directions — 4 × 30 and 4 × 90', 11, macro3E.ink, 'start', '700'))
   return macro3ESvg(680, 352, 'Gap-pair bars: the deflationary case pairs an AD gap of 30 with an income shortfall of 120, the inflationary case pairs 90 with 360', p.join(''))
 }
 
@@ -1697,7 +1699,7 @@ const macro3ESF1 = (): string => {
   p.push(macro3EDot(X(1200), Yv(1200), macro3E.ink, 4))
   p.push(macro3EDot(X(1200), Yv(1170), macro3E.accent, 4))
   p.push(macro3ELine(X(1200), Yv(1200), X(1200), Yv(1170), macro3E.warn, 3))
-  p.push(macro3ETxt(X(1200) - 8, Yv(1185) - 6, 'gap 30', 11, macro3E.warn, 'end', '700'))
+  p.push(macro3ETxt(X(1200) - 8, 102, 'gap 30', 11, macro3E.warn, 'end', '700'))
   p.push(macro3ETxt(X(1200) - 8, Yv(1200) - 14, 'capacity 1200', 11, macro3E.ink, 'end', '700'))
   p.push(macro3ETxt(X(1200) - 8, Yv(1170) + 18, 'demand 1170', 11, macro3E.accent, 'end', '700'))
   p.push(macro3ETxt(628, 296, 'income', 11.5, macro3E.ink, 'end', '700'))

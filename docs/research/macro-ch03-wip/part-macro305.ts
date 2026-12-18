@@ -118,12 +118,12 @@ const macro3EFig1 = (): string => {
   // E at (1080, 1080)
   p.push(macro3EDot(X(1080), Yv(1080), macro3E.ink, 4))
   p.push(macro3EBadge(X(1080) - 4, Yv(1080) + 24, '1', macro3E.accent))
-  p.push(macro3ETxt(X(1080) - 44, Yv(1080) + 42, 'E at (1080, 1080)', 11, macro3E.ink, 'start', '700'))
+  p.push(macro3ETxt(X(1080) - 44, Yv(1080) + 52, 'E at (1080, 1080)', 11, macro3E.ink, 'start', '700'))
   // the wedge at Yf: AD(1200) = 1170 vs output 1200
   p.push(macro3EDot(X(1200), Yv(1170), macro3E.accent, 4))
-  p.push(macro3ETxt(X(1200) - 8, Yv(1170) - 10, 'AD(1200) = 1170', 11, macro3E.accent, 'end', '700'))
+  p.push(macro3ETxt(X(1200) - 8, 74, 'AD(1200) = 1170', 11, macro3E.accent, 'end', '700'))
   p.push(macro3ELine(X(1200), Yv(1200), X(1200), Yv(1170), macro3E.warn, 3))
-  p.push(macro3ETxt(X(1200) - 8, Yv(1185) - 6, 'gap 30', 11, macro3E.warn, 'end', '700'))
+  p.push(macro3ETxt(X(1200) - 8, 102, 'gap 30', 11, macro3E.warn, 'end', '700'))
   for (const y of [1080, 1200]) p.push(macro3ETxt(X(y), 366, String(y), 10.5, macro3E.tealInk))
   p.push(macro3ETxt(64, 366, '0', 10.5, macro3E.tealInk))
   p.push(macro3ETxt(628, 384, 'income Y (₹ crore)', 11.5, macro3E.ink, 'end', '700'))
@@ -152,7 +152,7 @@ const macro3EFig2 = (): string => {
   p.push(macro3ETxt(500, Yv(1080) + 24, 'E (1080, 1080)', 11, macro3E.ink, 'start', '700'))
   p.push(macro3EDot(X(1200), Yv(1200), macro3E.accent, 4))
   p.push(macro3ETxt(X(1200) - 10, 72, 'E* at (1200, 1200)', 11, macro3E.accent, 'end', '700'))
-  p.push(macro3EPill(360, 66, 'the 30-unit lift closes a 120-unit shortfall — k = 4', macro3E.conn, 11, macro3E.tintA))
+  p.push(macro3EPill(80, 40, 'the 30 lift closes a 120 shortfall — k = 4', macro3E.conn, 11, macro3E.tintA))
   for (const y of [1080, 1200]) p.push(macro3ETxt(X(y), 366, String(y), 10.5, macro3E.tealInk))
   p.push(macro3ETxt(64, 366, '0', 10.5, macro3E.tealInk))
   p.push(macro3ETxt(628, 384, 'income Y (₹ crore)', 11.5, macro3E.ink, 'end', '700'))
@@ -182,7 +182,7 @@ const macro3EFig3 = (): string => {
   for (const y of [1200, 1560]) p.push(macro3ETxt(X(y), 366, String(y), 10.5, macro3E.tealInk))
   p.push(macro3ETxt(64, 366, '0', 10.5, macro3E.tealInk))
   p.push(macro3ETxt(628, 384, 'income Y (₹ crore)', 11.5, macro3E.ink, 'end', '700'))
-  p.push(macro3EPill(120, 62, 'the 90-unit excess at Yf mirrors the 30-unit shortfall', macro3E.warn, 11, macro3E.tintB))
+  p.push(macro3EPill(120, 62, 'the 90 excess mirrors the 30 shortfall', macro3E.warn, 11, macro3E.tintB))
   return macro3ESvg(680, 400, 'The inflationary mirror: with investment 270, demand crosses the 45 degree line at 1560, past full employment 1200 where demand 1290 exceeds capacity by 90', p.join(''))
 }
 
@@ -192,7 +192,7 @@ const macro3EFig4 = (): string => {
   p.push(macro3ERect(8, 8, 664, 336, macro3E.paper, macro3E.structure, 1.4, 10))
   p.push(macro3ETxt(340, 30, 'the adjustment mechanism — inventories do the talking', 13, macro3E.ink, 'middle', '700'))
   const boxes = [
-    { x: 60, t: 'AT Y = 1000', l1: 'AD(1000) = 1020', l2: 'demand exceeds output by 20', l3: 'inventories FALL 20', l4: 'output EXPANDS', col: macroE_warning() },
+    { x: 60, t: 'AT Y = 1000', l1: 'AD(1000) = 1020', l2: 'demand runs 20 over', l3: 'inventories FALL 20', l4: 'output EXPANDS', col: macroE_warning() },
     { x: 250, t: 'AT Y = 1080', l1: 'AD(1080) = 1080', l2: 'demand equals output', l3: 'stocks steady', l4: 'output HOLDS', col: macro3E.mid },
     { x: 440, t: 'AT Y = 1200 (Yf)', l1: 'AD(1200) = 1170', l2: 'demand falls short by 30', l3: 'inventories RISE 30', l4: 'output CONTRACTS', col: macro3E.accent },
   ]
@@ -208,7 +208,7 @@ const macro3EFig4 = (): string => {
   })
   p.push(macro3EArrow(240, 158, 250, 158, macro3E.mid, 2))
   p.push(macro3EArrow(430, 158, 440, 158, macro3E.mid, 2))
-  p.push(macro3EPill(140, 286, 'the stock signal always points back toward equilibrium — but equilibrium need not be full employment', macro3E.conn, 11, macro3E.tintA))
+  p.push(macro3EPill(140, 286, 'the stock signal always points back to equilibrium', macro3E.conn, 11, macro3E.tintA))
   return macro3ESvg(680, 352, 'Inventory arrows: at 1000 demand exceeds output by 20 and stocks fall; at 1080 the plans agree; at full employment 1200 demand falls short by 30 and stocks rise', p.join(''))
 }
 
@@ -225,10 +225,10 @@ const macro3EFig5 = (): string => {
   const base = 270
   const scale = 0.55
   const bars = [
-    { x: 90, v: 30, lbl: '30', name: 'deflationary AD gap', col: macro3E.mid, txt: macroE_white() },
-    { x: 210, v: 120, lbl: '120', name: 'deflationary income gap', col: macro3E.warn, txt: macroE_white() },
-    { x: 390, v: 90, lbl: '90', name: 'inflationary AD gap', col: macro3E.sep, txt: macro3E.inkOnPaper },
-    { x: 510, v: 360, lbl: '360', name: 'inflationary overshoot', col: macro3E.accent, txt: macroE_white() },
+    { x: 90, v: 30, lbl: '30', name: 'AD gap', col: macro3E.mid, txt: macroE_white() },
+    { x: 210, v: 120, lbl: '120', name: 'income gap', col: macro3E.warn, txt: macroE_white() },
+    { x: 390, v: 90, lbl: '90', name: 'AD gap', col: macro3E.sep, txt: macro3E.inkOnPaper },
+    { x: 510, v: 360, lbl: '360', name: 'overshoot', col: macro3E.accent, txt: macroE_white() },
   ]
   bars.forEach((b) => {
     p.push(macro3ERect(b.x, base - b.v * scale, 80, b.v * scale, b.col, macro3E.ink, 1.2, 4))
@@ -236,8 +236,10 @@ const macro3EFig5 = (): string => {
     p.push(macro3ETxt(b.x + 40, base + 16, b.name, 10.5, macro3E.tealInk, 'middle', '700'))
   })
   p.push(macro3ELine(70, base, 630, base, macro3E.ink, 2))
-  p.push(macro3EPill(180, 66, 'both income measures are k = 4 times their AD gaps', macro3E.conn, 11, macro3E.tintA))
-  p.push(macro3ETxt(88, 92, 'the same multiplier prices both directions — 4 × 30 and 4 × 90', 11, macro3E.ink, 'start', '700'))
+  p.push(macro3ETxt(190, 48, 'deflationary (I = 150)', 11, macro3E.ink, 'middle', '700'))
+  p.push(macro3ETxt(490, 48, 'inflationary (I = 270)', 11, macro3E.ink, 'middle', '700'))
+  p.push(macro3EPill(70, 66, 'both measures tie by k', macro3E.conn, 11, macro3E.tintA))
+  p.push(macro3ETxt(88, 104, 'the same multiplier prices both directions — 4 × 30 and 4 × 90', 11, macro3E.ink, 'start', '700'))
   return macro3ESvg(680, 352, 'Gap-pair bars: the deflationary case pairs an AD gap of 30 with an income shortfall of 120, the inflationary case pairs 90 with 360', p.join(''))
 }
 
@@ -268,7 +270,7 @@ const macro3ESF1 = (): string => {
   p.push(macro3EDot(X(1200), Yv(1200), macro3E.ink, 4))
   p.push(macro3EDot(X(1200), Yv(1170), macro3E.accent, 4))
   p.push(macro3ELine(X(1200), Yv(1200), X(1200), Yv(1170), macro3E.warn, 3))
-  p.push(macro3ETxt(X(1200) - 8, Yv(1185) - 6, 'gap 30', 11, macro3E.warn, 'end', '700'))
+  p.push(macro3ETxt(X(1200) - 8, 102, 'gap 30', 11, macro3E.warn, 'end', '700'))
   p.push(macro3ETxt(X(1200) - 8, Yv(1200) - 14, 'capacity 1200', 11, macro3E.ink, 'end', '700'))
   p.push(macro3ETxt(X(1200) - 8, Yv(1170) + 18, 'demand 1170', 11, macro3E.accent, 'end', '700'))
   p.push(macro3ETxt(628, 296, 'income', 11.5, macro3E.ink, 'end', '700'))
