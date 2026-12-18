@@ -1746,7 +1746,14 @@ export const chapter03: Chapter = {
         { kind: 'heading', text: 'Addition with carries — the division algorithm in motion' },
         {
           kind: 'para',
-          text: 'Column addition in base $b$ runs exactly as in base ten: add the units column, write the units digit of the sum, carry the rest; repeat in the next seat, adding the incoming carry. The only thing that changes is $b$ — and the remarkable fact, the one this lesson proves first, is that **the carry is not a convention but a theorem**: it is the quotient of the division algorithm applied to the column\u2019s total.',
+          text: 'Column addition in base $b$ runs exactly as in base ten: add the units column, write the units digit of the sum, carry the rest; repeat in the next seat, adding the incoming carry. The only thing that changes is $b$ — and the remarkable fact, the one this lesson proves first, is that **the carry is not a convention but a theorem**: it is the quotient of the division algorithm applied to the column\u2019s total. The diorama below pictures the carry the way a counting house would: seats of rising worth, counters stacked on each seat, and one counter caught mid-pass between two neighbouring seats — the unit that leaves the overflowing seat and arrives worth $b$ times more.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/arithmetic-and-number-systems/ans-3-3-the-carry-counting-house.webp',
+          alt: 'A warm isometric diorama of a miniature wooden counting workshop on a cream backdrop: a corner shelf of broad step platforms ascending like a small staircase, short stacks of plain blank wooden disks resting on the steps, one blank disk hovering in mid-air between two neighbouring steps as if being passed upward, and a small brass lantern glowing warmly at the lower right.',
+          caption:
+            'The carry, staged in a counting house. Each step platform is one seat of the place-value row, each stack of blank counters the digits standing there; the higher the seat, the more every counter placed on it is worth — one counter on the next seat up is worth $b$ counters here. The disk caught mid-pass between two neighbouring seats is the carry itself: the overflowing seat\u2019s quotient, handed one seat leftward, where it arrives with exactly $b$ times its old worth (the derivation below proves the hand-over loses nothing). In base five the lantern-lit seats are worth $1$, $5$, $25$, $125$ — five of any seat\u2019s counters trade for one of the next seat\u2019s.',
         },
         {
           kind: 'derivation',
@@ -2186,6 +2193,90 @@ export const chapter03: Chapter = {
                     'Hence $1011_2 + 111_2 = 10010_2$ — four carries in five columns; base two carries constantly, and the machine pays for that in Lesson 3.4.',
                   ],
                   answer: '1011₂ + 111₂ = 10010₂ (11 + 7 = 18)',
+                  figures: [
+                    {
+                      caption:
+                        'The base-two carry toll, 1011₂ + 111₂ = 10010₂: four carries in five columns — every column that reaches 2 overflows, because the band is only {0, 1}. Each amber carry chip is one division-algorithm instance at b = 2 (s = q·2 + r with r always 0 or 1); the chips feed the 2s, 4s and 8s columns below them, and the 16s chip opens a brand-new seat, so nothing receives an arrow there. The result 1|0|0|1|0 rebuilds as 16 + 2 = 18 = 11 + 7 ✓ — the constant carrying is exactly the toll Lesson 3.4\u2019s machine pays in wire.',
+                      svg: `<svg viewBox="0 0 920 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Binary column addition of 1011 and 111: amber carry chips sit over the 16s, 8s, 4s and 2s seats, green arrows feed the three middle columns, and the result 10010 rebuilds as 16 plus 2">
+  <g font-size="13" fill="currentColor" opacity="0.85">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="48" text-anchor="middle">base two overflows at two: every column</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="66" text-anchor="middle">that reaches 2 carries — four carries in five columns</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="340" font-size="15" fill="currentColor" text-anchor="middle">1011₂ + 111₂ = 10010₂</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="366" font-size="13.5" fill="currentColor" text-anchor="middle">rebuild: 11 + 7 = 18 = 16 + 2 ✓</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="392" font-size="13" fill="currentColor" text-anchor="middle" opacity="0.85">every chip: s = q · 2 + r, r in {0, 1}</text>
+  <!-- seat grid, most significant seat leftmost: 16s | 8s | 4s | 2s | 1s at x = 520 | 600 | 680 | 760 | 840 -->
+  <!-- carry row: amber chips centered on the seats they feed (16s, 8s, 4s, 2s) -->
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="640" y="72" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">carries</text>
+  <g fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4">
+    <rect x="492" y="78" width="56" height="40"/>
+    <rect x="572" y="78" width="56" height="40"/>
+    <rect x="652" y="78" width="56" height="40"/>
+    <rect x="732" y="78" width="56" height="40"/>
+  </g>
+  <g font-size="16" fill="#92400e" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="104">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="104">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="680" y="104">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="760" y="104">1</text>
+  </g>
+  <!-- carry arrows: the 8s, 4s and 2s chips feed the addend columns directly below;
+       the 16s chip opens a brand-new seat, so nothing receives an arrow there -->
+  <g stroke="#16a34a" stroke-width="1.6" fill="#16a34a">
+    <line x1="600" y1="122" x2="600" y2="148"/>
+    <line x1="680" y1="122" x2="680" y2="148"/>
+    <line x1="760" y1="122" x2="760" y2="148"/>
+    <polygon points="600,154 596,146 604,146" stroke="none"/>
+    <polygon points="680,154 676,146 684,146" stroke="none"/>
+    <polygon points="760,154 756,146 764,146" stroke="none"/>
+  </g>
+  <!-- addend rows: 1011 then 111, most significant seat leftmost; the 16s and 8s seats of the second row are empty -->
+  <g fill="none" stroke="currentColor" stroke-width="1.4">
+    <rect x="572" y="158" width="56" height="48"/>
+    <rect x="652" y="158" width="56" height="48"/>
+    <rect x="732" y="158" width="56" height="48"/>
+    <rect x="812" y="158" width="56" height="48"/>
+    <rect x="652" y="226" width="56" height="48"/>
+    <rect x="732" y="226" width="56" height="48"/>
+    <rect x="812" y="226" width="56" height="48"/>
+  </g>
+  <g font-size="17" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="188">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="680" y="188">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="760" y="188">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="840" y="188">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="680" y="256">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="760" y="256">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="840" y="256">1</text>
+  </g>
+  <!-- the rule -->
+  <line x1="492" y1="292" x2="868" y2="292" stroke="currentColor" stroke-width="1.6"/>
+  <!-- result row -->
+  <g fill="none" stroke="currentColor" stroke-width="1.4">
+    <rect x="492" y="308" width="56" height="48"/>
+    <rect x="572" y="308" width="56" height="48"/>
+    <rect x="652" y="308" width="56" height="48"/>
+    <rect x="732" y="308" width="56" height="48"/>
+    <rect x="812" y="308" width="56" height="48"/>
+  </g>
+  <g font-size="17" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="338">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="338">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="680" y="338">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="760" y="338">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="840" y="338">0</text>
+  </g>
+  <!-- seat brackets -->
+  <g font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="390">16s</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="390">8s</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="680" y="390">4s</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="760" y="390">2s</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="840" y="390">1s</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Read it off the table: $3_5 \\times 4_5$.',
@@ -2212,6 +2303,74 @@ export const chapter03: Chapter = {
                     'Hence $47_8 + 36_8 = 105_8$ — note the middle column wrote $0$: carries can force a zero, and dropping it is the classic slip.',
                   ],
                   answer: '47₈ + 36₈ = 105₈ (39 + 30 = 69)',
+                  figures: [
+                    {
+                      caption:
+                        'The forced zero of 47₈ + 36₈ = 105₈: the units seat overflows (7 + 6 = 13 = 1·8 + 5, write 5, carry 1), and the eights seat — carrying that 1 — totals 4 + 3 + 1 = 8 = 1·8 + 0: the write is 0 and the amber spotlight sits exactly there. The zero is not an empty seat; it is a full column\u2019s remainder, and the carry it emits opens the sixty-fours seat. Dropping the middle digit turns the name into 15₈ = 13 — the classic slip this solution warns about. Rebuild: 64 + 0 + 5 = 69 = 39 + 30 ✓.',
+                      svg: `<svg viewBox="0 0 920 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Column addition of 47 and 36 in base eight: the carry chip over the eights seat feeds the middle column, whose total 4 plus 3 plus 1 equals 8 writes a zero highlighted in amber, and the leading carry opens the sixty-fours seat for the result 105">
+  <g font-size="13" fill="currentColor" opacity="0.85">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="48" text-anchor="middle">carries can force a zero —</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="66" text-anchor="middle">and a forced zero is still a digit</text>
+  </g>
+  <g font-size="13.5" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="215">the middle seat: 4 + 3 + 1 = 8 = 1 · 8 + 0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="240">write 0, carry 1 — dropping the zero</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="262">would misname the sum 15₈ = 13</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="340" font-size="15" fill="currentColor" text-anchor="middle">47₈ + 36₈ = 105₈</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="366" font-size="13.5" fill="currentColor" text-anchor="middle">rebuild: 64 + 0 + 5 = 69 = 39 + 30 ✓</text>
+  <!-- seat grid, most significant seat leftmost: 64s | 8s | 1s at x = 600 | 680 | 760 -->
+  <!-- carry row: chips centered on the seats they feed (64s, 8s); the 1s overflow is the carry\u2019s origin -->
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="640" y="72" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">carries</text>
+  <g fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4">
+    <rect x="572" y="78" width="56" height="40"/>
+    <rect x="652" y="78" width="56" height="40"/>
+  </g>
+  <g font-size="16" fill="#92400e" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="104">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="680" y="104">1</text>
+  </g>
+  <!-- carry arrows: the 8s chip feeds the addend column directly below;
+       the 64s chip opens a brand-new seat, so nothing receives an arrow there -->
+  <g stroke="#16a34a" stroke-width="1.6" fill="#16a34a">
+    <line x1="680" y1="122" x2="680" y2="148"/>
+    <polygon points="680,154 676,146 684,146" stroke="none"/>
+  </g>
+  <!-- addend rows: 47 then 36, most significant seat leftmost; the 64s seat is empty -->
+  <g fill="none" stroke="currentColor" stroke-width="1.4">
+    <rect x="652" y="158" width="56" height="48"/>
+    <rect x="732" y="158" width="56" height="48"/>
+    <rect x="652" y="226" width="56" height="48"/>
+    <rect x="732" y="226" width="56" height="48"/>
+  </g>
+  <g font-size="17" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="680" y="188">4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="760" y="188">7</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="680" y="256">3</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="760" y="256">6</text>
+  </g>
+  <!-- the rule -->
+  <line x1="572" y1="292" x2="788" y2="292" stroke="currentColor" stroke-width="1.6"/>
+  <!-- result row: the forced zero carries the amber spotlight -->
+  <g fill="none" stroke="currentColor" stroke-width="1.4">
+    <rect x="572" y="308" width="56" height="48"/>
+    <rect x="732" y="308" width="56" height="48"/>
+  </g>
+  <rect x="652" y="308" width="56" height="48" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+  <g font-size="17" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="338">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="680" y="338">0</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="760" y="338">5</text>
+  </g>
+  <!-- seat brackets -->
+  <g font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="390">64s</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="680" y="390">8s</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="760" y="390">1s</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Subtract in base five: $312_5 - 144_5$.',
