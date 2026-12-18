@@ -1,0 +1,332 @@
+import type { Lesson } from '../../../src/data/library/types'
+
+// Seat 7.3 · 'The Defect Census' · helper family C (f7C / g7C / fphys7C / *7c)
+// — names disjoint from every sibling seat's helpers (A owns fphys7A/t7a…,
+//   B owns fphys7B/t7b…, D–K own the rest), per the chapter contract.
+
+const f7C = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const g7C = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+
+const fphys7C = (w: number, h: number, aria: string, inner: string | string[]): string =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${Array.isArray(inner) ? inner.join('') : inner}</svg>`
+const t7c = (x: number, y: number, s: string, size = 13, color = f7C.ink, anchor = 'middle', weight = '600'): string =>
+  `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${g7C}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+const l7c = (x1: number, y1: number, x2: number, y2: number, color = f7C.ink, w = 1.8, dash = ''): string =>
+  `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
+const b7c = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
+const c7c = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
+  `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
+const a7c = (x1: number, y1: number, x2: number, y2: number, color = f7C.ink, w = 1.8, dash = ''): string =>
+  l7c(x1, y1, x2, y2, color, w, dash) + c7c(x2, y2, 3.5, color)
+const d7c = (cx: number, cy: number, fill = f7C.orange): string => c7c(cx, cy, 4.5, fill)
+
+/* Figure 1 geometry — the Schottky pair anatomy: a 4 x 6 ionic patch (teal
+ * anions r14, amber cations r9) with ONE cation vacancy and ONE anion vacancy
+ * ringed red and labelled clear of every disc; the ledger panel on the right
+ * carries the four rows (mass / volume / neutrality / stoichiometry) and the
+ * density verdict sits in the bottom bar. */
+
+/* Figure 2 geometry — the Frenkel anatomy: the same patch with one cation
+ * vacancy and the small cation redrawn at the interstitial gap (190, 240),
+ * an orange move-arrow between them, a three-item legend under the patch,
+ * the ledger panel (density unchanged verdict), and the bottom bar. */
+
+/* Figure 3 geometry — the SrCl2 charge-balance ledger: four numbered badge
+ * rows (disc r12, number 12.5 dark on paper, amber ring), a five-chip site
+ * strip (Na+ / Na+ / Sr2+ / vacant / Na+, pill widths from label lengths),
+ * then the dose-to-census result box and the count-equals-dopant footnote. */
+
+/* Figure 4 geometry — the defect decision tree: root question box, two
+ * branch boxes (stoichiometric / non-stoichiometric), two leaf boxes each
+ * with a labelled chip (Schottky / Frenkel / metal excess / metal
+ * deficiency) and three census lines, closing on the AgBr both-defect bar. */
+
+/* Solution figure S1 geometry — the vacancy census walk: two step boxes
+ * (fraction, then count-per-mol) chained down to the molar-volume and
+ * per-cm3 division, verdict bar at 2.23×10¹⁷ per cm³, footnote on the
+ * one-ion-one-vacancy law. */
+
+/* Solution figure S2 geometry — the density-drop walk: pair-census box,
+ * Schottky-count box (2.2×10⁷), the law box (relative drop = fraction),
+ * and the conductance verdict bar. */
+
+export const lessonFphysC: Lesson = {
+  id: 'pchem-defect-census',
+  number: '7.3',
+  title: 'The Defect Census',
+  concepts: ['point defects and their four families', 'the Schottky paired vacancy', 'the Frenkel dislocation defect', 'density signatures of defects', 'impurity defects and the charge-balance ledger', 'the doping-vacancy arithmetic', 'metal excess and metal deficiency', 'the vacancy-fraction density law'],
+  objectives: [
+    'Classify point defects into the four families — stoichiometric (Schottky, Frenkel), impurity and non-stoichiometric — using the one-question test: does the defect disturb the cation-to-anion ratio written in the formula?',
+    'Define the Schottky defect as a paired cation-plus-anion vacancy, explain why the pair is forced by electroneutrality, and read its density signature: mass leaves, volume does not, so the density drops by the vacancy fraction.',
+    'Define the Frenkel defect as a cation vacancy plus a cation interstitial, justify it from the small-cation and big-coordination-gap conditions, and use its density signature — unchanged — to separate it from Schottky on sight, including the AgBr both-defect case.',
+    'Run the doping ledger end to end: convert a mol % dose to a mole fraction, charge-balance the substitution (one Sr²⁺ or Cd²⁺ writes one cation vacancy), and land the census — 6.02×10¹⁸ vacancies per mol and 2.23×10¹⁷ per cm³ at the 10⁻³ mol % register dose.',
+    'Quote and apply the density law — relative density drop = vacancy fraction — to price thermal Schottky populations (about 2.2×10⁷ pairs per cm³ in room-temperature NaCl) and to explain why doping, not heating, is the practical vacancy knob.',
+  ],
+  prerequisites: ['pchem-cubic-arithmetic', 'pchem-unit-cell-grammar'],
+  sources: ['openstax-chemistry-2e', 'school-solid-state-register'],
+  blocks: [
+    { kind: 'heading', text: 'The Census of Imperfection' },
+    { kind: 'para', text: 'The prerequisite lessons assembled a crystal the way a grammarian assembles a sentence: the unit-cell grammar gave the share arithmetic of corner, face and body, and the cubic arithmetic priced the packing efficiencies and turned an edge length into a density. Every one of those computations assumed an IDEAL crystal — a perfectly periodic three-dimensional array in which every site is occupied, every ion sits exactly where the lattice predicts, and the atom census matches the formula to the last decimal. Real crystals have never kept that promise. At any temperature above absolute zero, thermal motion dislodges ions from their sites; crystallisation from a melt traps the odd wrong-sized guest; charge balance forces a compensating gap wherever a substitute ion arrives. The imperfections are not impurities smeared over a surface: they are POINT defects — irregularities in the arrangement of ions around a single lattice point, a few angstroms wide, invisible to every balance and yet decisive for everything the crystal does. This lesson takes the census of those point defects, and the census has four families: the stoichiometric defects (Schottky and Frenkel) that leave the formula untouched, the impurity defects that write foreign ions into the lattice, and the non-stoichiometric defects that let the cation-to-anion ratio itself drift.' },
+    { kind: 'para', text: 'The cleanest way to hold the whole census in one head is a brick wall. A wall built of identical bricks is the ideal lattice: every slot filled, every course level, the pattern repeating to the horizon. Now pull one brick out and set it aside. The wall carries a vacancy — a hole where mass used to be — and the wall is measurably lighter while remaining exactly the same size, so its density has fallen, by precisely the fraction of bricks removed. Squeeze an extra brick into the mortar gap between two courses instead, and the wall gains mass at constant volume: density rises, the interstitial story. Now for the ionic twist that gives this lesson its shape. A brick wall can lose bricks one at a time, but an ionic lattice cannot stay neutral that way — remove a lone Na⁺ and the crystal carries net charge, which no macroscopic crystal tolerates for an instant. The ionic wall loses its bricks in PAIRS, one cation and one anion together, and that paired vacancy is the Schottky defect. And when a small brick is lifted out of its slot and packed into the hollow between four neighbours — mass merely moved, weight unchanged — the lattice has performed a Frenkel defect. The raster below is that wall: one brick missing, one brick out of line.' },
+    { kind: 'image', src: '/figures/physical-chemistry/fphys-7-3-bricks.webp', alt: 'A close-up of a neat red brick wall with exactly one brick missing leaving a dark gap and one brick tilted slightly out of line, sharp mortar lines under overcast daylight', caption: 'the defect metaphor made solid: one missing brick is a vacancy — the wall loses mass at constant size — and one brick packed out of line is an interstitial; ionic crystals play both games under strict neutrality.' },
+    { kind: 'para', text: 'Point defects sort into families by one question: does the defect disturb the stoichiometry — the ratio of cations to anions written in the formula? The FIRST family answers no. The stoichiometric defects come in two species, and both leave the composition exactly 1:1: the Schottky defect, where equal numbers of cations and anions vacate their sites together, and the Frenkel defect, where a small cation dislocates from its site into an interstitial gap, leaving a vacancy behind. The SECOND family answers no for a different reason: impurity defects, where foreign ions substitute into the lattice during crystallisation from a melt — Sr²⁺ for Na⁺ in a sodium chloride melt, say — and charge balance forces a vacancy for every substitution, the ledger this lesson prices in full. The THIRD family answers yes: the non-stoichiometric defects, in which the crystal genuinely departs from its formula — metal-excess crystals such as zinc oxide heated yellow, and metal-deficiency crystals such as iron(II) oxide, where the iron runs short. The lesson walks them in that order: the two stoichiometric species compared side by side, then the doping ledger with its arithmetic, then the drift family and the density law that binds the whole census together.' },
+    { kind: 'callout', tone: 'insight', title: 'A defect is not dirt — the census is the crystal’s working parts', text: 'It is tempting to file every defect under “flaws”, but the census is the most functional chapter of solid-state chemistry. Vacancies are the hopping lanes that let ions migrate — without them an ionic crystal could hardly conduct, diffuse or sinter. Doping manufactures vacancies to order: a pinch of SrCl₂ writes 6.02×10¹⁸ cation vacancies into every mole of NaCl, turning a near-insulator into a measurable conductor. The metal-excess defects paint crystals — yellow heated ZnO, and the F-centred alkali halides a later lesson walks — and the photographic industry was built on the double defect citizenship of AgBr. A perfect crystal would be a dead crystal; the defects are its moving parts.' },
+    { kind: 'heading', text: 'Schottky Defects: The Paired Vacancy' },
+    { kind: 'para', text: 'The Schottky defect is the ionic lattice’s paired vacancy, and its definition is a neutrality theorem in miniature. In a Schottky event, one cation leaves its lattice site and one anion leaves its lattice site — in EQUAL numbers, always. The equality is not a coincidence; it is bookkeeping. Each missing cation removes one unit of positive charge and each missing anion one unit of negative charge, so only a paired departure leaves the macroscopic crystal neutral — and neutrality is non-negotiable, because a crystal carrying net charge would repel itself apart. The stoichiometry survives the event untouched, since equal numbers of the two ions leave a 1:1 lattice still 1:1; that is why Schottky sits in the stoichiometric family despite changing what the balance reads. The density consequence follows in the same breath: the departed ions took their mass with them — mass GONE — while the lattice sites they vacated do not shrink the crystal by one whit, so the volume stays and the density DROPS, by exactly the fraction of ion pairs that stand vacant. The figure below draws the anatomy: one empty cation site, one empty anion site, mass out, volume unchanged, density falling — the four facts every Schottky answer must carry.' },
+    { kind: 'figure', caption: 'the Schottky pair anatomy: one vacant Na⁺ site and one vacant Cl⁻ site ringed in a 2-D ionic patch — equal departures keep neutrality and stoichiometry while the ledger empties and the density drops.', svg: fphys7C(680, 380, 'Schottky defect anatomy: an ionic lattice patch with one cation vacancy and one anion vacancy ringed red, a ledger panel, and a verdict bar reading density drops', [
+      t7c(340, 24, 'the Schottky pair — equal vacancies, density drops', 15, f7C.ink, 'middle', '700'),
+      t7c(340, 44, 'one Na⁺ site and one Cl⁻ site empty together — neutrality kept, mass gone', 12, f7C.tealInk, 'middle', '700'),
+      b7c(52, 62, 396, 240, f7C.white, f7C.sep),
+      Array.from({ length: 24 }, (_, k): string => { const i = k % 6; const j = Math.floor(k / 6); const x = 96 + 61.6 * i; const y = 104 + 54 * j; return (i + j) % 2 === 0 ? c7c(x, y, 14, f7C.teal, f7C.tealInk, 1) : c7c(x, y, 9, f7C.amber, f7C.orange, 1) }).join(''),
+      c7c(219, 158, 9, f7C.paper, f7C.red, 2.2),
+      c7c(281, 212, 14, f7C.paper, f7C.red, 2.2),
+      t7c(219, 136, 'Na⁺ vacant', 10.5, f7C.red, 'middle', '700'),
+      t7c(281, 244, 'Cl⁻ vacant', 10.5, f7C.red, 'middle', '700'),
+      b7c(472, 62, 172, 240, f7C.panel, f7C.teal),
+      t7c(558, 86, 'the ledger', 12.5, f7C.tealInk, 'middle', '700'),
+      t7c(480, 110, 'mass ledger:', 11.5, f7C.ink, 'start', '700'),
+      t7c(480, 128, '1 Na⁺ + 1 Cl⁻ out', 11.5, f7C.ink, 'start'),
+      t7c(480, 150, 'volume ledger:', 11.5, f7C.ink, 'start', '700'),
+      t7c(480, 168, 'sites empty,', 11.5, f7C.ink, 'start'),
+      t7c(480, 186, 'crystal size same', 11.5, f7C.ink, 'start'),
+      t7c(480, 208, 'neutrality:', 11.5, f7C.tealInk, 'start', '700'),
+      t7c(480, 226, 'equal ± departures', 11.5, f7C.tealInk, 'start'),
+      t7c(480, 248, 'stoichiometry:', 11.5, f7C.ink, 'start', '700'),
+      t7c(480, 266, 'still 1 : 1', 11.5, f7C.ink, 'start'),
+      t7c(480, 288, 'verdict: density drops', 11.5, f7C.red, 'start', '700'),
+      b7c(52, 318, 592, 34, f7C.panel, f7C.teal),
+      t7c(348, 340, 'Schottky event: mass leaves, volume does not — the density drops by the vacancy fraction', 12.5, f7C.ink, 'middle', '700'),
+      t7c(348, 372, 'the pair leaves together or not at all — neutrality forbids a lone vacancy', 11.5, f7C.tealInk, 'middle'),
+    ]) },
+    { kind: 'para', text: 'Which crystals pay this paired-vacancy price most readily? The register names two conditions and four canonical compounds. Condition one: the cation and anion sizes must be SIMILAR — when neither ion is dramatically smaller than its partner, the paired vacancy costs the lattice less strain than any alternative arrangement. Condition two: the coordination number must be HIGH — six, as in the NaCl lattice, or eight, as in the CsCl lattice — because densely coordinated lattices have neighbours enough to redistribute the strain a vacancy pair creates, the way a dense fabric tolerates one unpicked stitch. The compounds that satisfy both are the school register’s Schottky list: NaCl, KCl, CsCl and AgBr. Note the quiet surprise in that list. AgBr, whose cation is small enough for the Frenkel move AND whose size gap is moderate enough for the Schottky pair, belongs to both columns — the one crystal in the standard census that carries both stoichiometric defects at once, and the standing exception every comparison question sets as its trap. KCl and CsCl, by contrast, are clean Schottky crystals: ion pairs nearly matched in size, lattices at coordination six and eight, vacancies paired and nothing else.' },
+    { kind: 'para', text: 'How many vacancies does a real Schottky crystal actually carry? The register’s number for room-temperature NaCl is a fraction of one pair in about 10¹⁵ ion pairs — the worked example below converts that fraction into a count. The fraction is tiny, but its consequences are not, because vacancies are the only highways an ion has. An ion sitting in a filled lattice cannot move; an ion beside a vacancy can hop into it, passing the vacancy back to its old site. Every Schottky pair is therefore a two-way hopping lane — one lane for the cations, one for the anions — and ionic conduction, diffusion and sintering all ride on it. This is why the electrical conductance of NaCl, KCl and their neighbours rises with temperature: heat manufactures more vacancy pairs, the lanes multiply, the ions move faster. And it is why the doping ledger later in this lesson matters so much: if vacancies are hopping lanes, then a dopant that writes vacancies on demand is a dopant that tunes conductance to order. The Schottky defect, far from being damage, is the crystal’s transport infrastructure.' },
+    { kind: 'callout', tone: 'warn', title: 'Four slips the census punishes', text: 'Slip one: “a Schottky defect lowers density, so vacancies must shrink the crystal.” No — the volume is unchanged; only the mass leaves, which is exactly why the density falls by the vacancy fraction. Slip two: “the crystal stays neutral because the vacancies are charged.” Vacancies carry no charge; neutrality survives because the departures are EQUAL and paired, one cation out for one anion out. Slip three: calling every vacancy a Schottky defect — in a molecular crystal a mere vacancy defect appears, and in ZnS the vacancy arrives with an interstitial, making the pair Frenkel. Slip four: listing AgBr as Schottky-only or Frenkel-only. AgBr carries BOTH; any answer that quotes the conditions correctly but then forces AgBr into a single column has misread the census.' },
+    { kind: 'heading', text: 'Frenkel Defects: The Dislocated Cation' },
+    { kind: 'para', text: 'The Frenkel defect is the second stoichiometric species, and its anatomy is a move rather than a departure. A small cation lifts out of its lattice site and packs itself into an interstitial site — the hollow between the surrounding ions — leaving its old site vacant behind it. The defect is therefore a pair with a different face: one cation vacancy plus one cation interstitial, created together, always in equal numbers. The school register’s older name for it is the dislocation defect, and the name says it honestly: nothing has left the crystal, something has only been dislocated within it. The bookkeeping follows in three lines. Neutrality: the vacancy and the interstitial both belong to the same ion, so charge is balanced trivially — no pairing across the two sublattices is needed. Stoichiometry: the composition is untouched, one cation still present for every anion — Frenkel is stoichiometric like its partner. Density: the ion still sits inside the crystal, mass intact and volume intact — the density is UNCHANGED, and that signature is the single fastest way to tell a Frenkel crystal from a Schottky one on an examination paper. The figure below draws the move: the small cation seated in the gap, its empty site behind it.' },
+    { kind: 'figure', caption: 'the Frenkel anatomy: the small cation lifts out of its site and parks in the interstitial gap between four anions — vacancy and interstitial in one internal event, mass and volume unmoved.', svg: fphys7C(680, 400, 'Frenkel defect anatomy: an ionic patch with a cation vacancy, an orange arrow to the same cation parked in an interstitial gap, a legend, a ledger panel and a density-unchanged verdict', [
+      t7c(340, 24, 'the Frenkel defect — the cation dislocates, the density is unchanged', 15, f7C.ink, 'middle', '700'),
+      t7c(340, 44, 'a small cation lifts out of its site and packs into the gap between four anions', 12, f7C.tealInk, 'middle', '700'),
+      b7c(52, 62, 396, 240, f7C.white, f7C.sep),
+      Array.from({ length: 24 }, (_, k): string => { const i = k % 6; const j = Math.floor(k / 6); const x = 96 + 61.6 * i; const y = 104 + 54 * j; return (i + j) % 2 === 0 ? c7c(x, y, 14, f7C.teal, f7C.tealInk, 1) : c7c(x, y, 9, f7C.amber, f7C.orange, 1) }).join(''),
+      c7c(158, 212, 9, f7C.paper, f7C.red, 2.2),
+      c7c(190, 240, 9, f7C.amber, f7C.orange, 1.4),
+      a7c(162, 217, 187, 237, f7C.orange, 2.2),
+      t7c(158, 190, 'vacancy', 10, f7C.red, 'middle', '700'),
+      t7c(190, 262, 'the gap', 10, f7C.orange, 'middle', '700'),
+      d7c(76, 312, f7C.amber),
+      t7c(86, 316, 'small cation', 10.5, f7C.ink, 'start'),
+      c7c(196, 312, 5, f7C.paper, f7C.red, 2),
+      t7c(206, 316, 'vacancy (its site)', 10.5, f7C.ink, 'start'),
+      d7c(336, 312, f7C.orange),
+      t7c(346, 316, 'cation in the gap = the interstitial', 10.5, f7C.ink, 'start'),
+      b7c(472, 62, 172, 240, f7C.panel, f7C.teal),
+      t7c(558, 86, 'the ledger', 12.5, f7C.tealInk, 'middle', '700'),
+      t7c(480, 110, 'mass ledger:', 11.5, f7C.ink, 'start', '700'),
+      t7c(480, 128, 'ion only moves', 11.5, f7C.ink, 'start'),
+      t7c(480, 150, 'volume ledger:', 11.5, f7C.ink, 'start', '700'),
+      t7c(480, 168, 'unchanged', 11.5, f7C.ink, 'start'),
+      t7c(480, 190, 'anion lattice:', 11.5, f7C.tealInk, 'start', '700'),
+      t7c(480, 208, 'never dislocates', 11.5, f7C.tealInk, 'start'),
+      t7c(480, 230, 'condition:', 11.5, f7C.ink, 'start', '700'),
+      t7c(480, 248, 'small cation,', 11.5, f7C.ink, 'start'),
+      t7c(480, 266, 'big size gap', 11.5, f7C.ink, 'start'),
+      t7c(480, 288, 'verdict: density unchanged', 11.5, f7C.tealInk, 'start', '700'),
+      b7c(52, 334, 592, 40, f7C.panel, f7C.teal),
+      t7c(348, 352, 'Frenkel event: the ion only MOVES — no mass leaves, no volume changes', 12.5, f7C.ink, 'middle', '700'),
+      t7c(348, 368, 'the anion lattice never stirs — the big ion cannot fit through any gap', 11.5, f7C.tealInk, 'middle'),
+    ]) },
+    { kind: 'para', text: 'Which crystals dislocate instead of emptying? The register again names two conditions and four compounds. Condition one: a LARGE size difference between the ions — the cation must be small enough to slip through the gaps that the big anions leave between them. Condition two: a LOW coordination number — the cation’s own site and the nearest interstitial hollow must be close enough in comfort that the move costs little. The compounds: ZnS, where the tiny Zn²⁺ sits in the four-coordinate tetrahedral holes of a big S²⁻ lattice; AgCl, AgBr and AgI, where the small Ag⁺ dislocates readily through the halide sublattice. The coordination read is the deeper reason: a cation in a 6-coordinate site that can find a 4-coordinate gap nearby pays a small price to move — the bigger the coordination gap between its site and the nearest hollow, the more affordable the dislocation. And the AgBr entry deserves a second look: the Ag⁺ is small enough for Frenkel while the Ag⁺-to-Br⁻ size difference stays moderate enough for Schottky — so AgBr runs BOTH defects simultaneously, the only crystal on either list that does. The table below sets the two species side by side; its property rows are the examination scaffolding.' },
+    { kind: 'table', caption: 'the Schottky–Frenkel comparison — the two stoichiometric defects side by side; AgBr appears in both columns and is the census’s standing exception', head: ['property', 'Schottky defect', 'Frenkel defect'], rows: [
+      ['what happens', 'equal numbers of cations and anions leave their lattice sites', 'a small cation leaves its site and lodges in an interstitial gap'],
+      ['the defect pair', 'cation vacancy + anion vacancy', 'cation vacancy + cation interstitial'],
+      ['effect on density', 'drops — mass leaves the crystal, volume unchanged', 'unchanged — no ion leaves the crystal'],
+      ['when it is favoured', 'cation and anion sizes similar · high coordination number', 'large size difference between ions · low coordination number'],
+      ['shown by', 'NaCl, KCl, CsCl, AgBr', 'ZnS, AgCl, AgBr, AgI'],
+      ['the shared entry', 'AgBr shows Schottky as well', 'AgBr shows Frenkel as well — both in one crystal'],
+    ] },
+    { kind: 'para', text: 'Reading the table is a two-question protocol, and the protocol is the fastest marks in the chapter. Question one: what do the SIZES say? A small cation facing a big anion — Zn²⁺ against S²⁻, Ag⁺ against I⁻ — points to Frenkel; ions of comparable size — the pairs of NaCl, KCl, CsCl — point to Schottky. Question two: what does the DENSITY witness? A crystal whose measured density falls below its perfect-lattice value is losing mass — Schottky vacancies; a crystal whose density matches the perfect value while vacancies are known to exist is only rearranging — Frenkel. The two questions usually agree, and when they agree the answer is safe. The examination adds a third move: the counting question, which leaves classification entirely and runs the doping ledger — mol % to mole fraction, fraction to vacancies per mole, vacancies per mole to vacancies per cm³. That arithmetic is the derivation below, and it is engine-pinned: 10⁻³ mol % of SrCl₂ in NaCl writes 6.02×10¹⁸ cation vacancies into every mole and 2.23×10¹⁷ into every cubic centimetre. Learn the table for the names, the protocol for the reasoning, and the ledger for the numbers.' },
+    { kind: 'callout', tone: 'exam', title: 'How the comparison is examined', text: 'The Schottky–Frenkel table is a marks machine, and the questions cycle through it in a fixed loop. Name-the-defect: given a compound and its ionic sizes, pick the defect — ZnS hands you a small cation and a big gap, so Frenkel; KCl hands you similar sizes, so Schottky. Density-verdict: a density that drops names Schottky; a density that holds names Frenkel. Count-the-vacancies: the SrCl₂ ledger of the derivation, mol % to per-cm³, is the standard computational question — quote 6.02×10¹⁸ per mol and 2.23×10¹⁷ per cm³ and the marks follow. And the standing trap: AgBr, whose answer is “both” — quote the two conditions and refuse the false either/or.' },
+    { kind: 'heading', text: 'Impurity Defects: The Doping Ledger' },
+    { kind: 'para', text: 'Impurity defects enter by crystallisation, not by chance: when a doped melt solidifies, the lattice incorporates foreign ions as ordinary citizens — and the charge ledger immediately writes vacancies. The canonical register is NaCl grown from a melt carrying a little SrCl₂. The Sr²⁺ ion is roughly the right size for a Na⁺ site, so it takes one; but it arrives with charge +2, the worth of two Na⁺ ions. Neutrality now forces the second move: one more Na⁺ site must stand empty, so that the +2 of the seated Sr²⁺ balances against the missing +1 of the vacated site on that patch of lattice. One dopant ion, one cation vacancy — the vacancy count EQUALS the dopant count, exactly, at every dose. The two Cl⁻ ions that arrived with each Sr²⁺ cause no such disturbance: they simply join the anion sublattice, where anion sites are plentiful and identical. The anion sublattice stays perfect throughout; the entire disturbance lives on the cation side, as cation vacancies. The same ledger runs for CdCl₂ — one cation vacancy per Cd²⁺ — and the figure below draws the site strip: one Sr²⁺ seated, one seat vacated, neutrality preserved.' },
+    { kind: 'para', text: 'The doping ledger becomes arithmetic the moment a dose is quoted, and the register’s favourite dose is 10⁻³ mol % of SrCl₂ in NaCl — one thousandth of one percent, a pinch of strontium salt within a sodium salt. The first conversion is pure bookkeeping: mol % counts moles per hundred moles, so 10⁻³ mol % is the mole fraction 10⁻⁵ — one SrCl₂ formula unit for every hundred thousand units of crystal. Each of those Sr²⁺ ions writes one cation vacancy into the lattice, so the vacancy census per mole of crystal is the mole fraction multiplied by Avogadro’s constant: 10⁻⁵ × 6.02×10²³ = 6.02×10¹⁸ cation vacancies in every mole of the doped crystal. To spread that count over a volume — the register asks for vacancies per cubic centimetre — the mole needs its volume: the molar volume is M ÷ d = 58.44 ÷ 2.165 = 26.99 cm³ per mol, the same density 2.165 the cubic arithmetic priced from the 564 pm unit cell. Divide the count by the volume and the per-cm³ census lands: 6.02×10¹⁸ ÷ 26.99 = 2.23×10¹⁷ cation vacancies per cm³. The derivation below runs the four moves formally; the exercise set drills the same ledger at other doses.' },
+    { kind: 'figure', caption: 'the SrCl₂ charge-balance ledger: one dopant ion buys one cation vacancy, drawn row by row — dissociation, the +2 charge, the second vacated site, and the dose-to-census result at 6.02×10¹⁸ per mol.', svg: fphys7C(680, 420, 'SrCl2 doping ledger with four numbered badge rows, a site strip of Na plus, Sr two plus and a vacant chip, and the result box landing on 6.02 times ten to the eighteenth vacancies per mol', [
+      t7c(340, 24, 'the SrCl₂ charge-balance ledger — why one dopant ion buys one vacancy', 15, f7C.ink, 'middle', '700'),
+      t7c(340, 44, 'doping NaCl with a divalent cation writes cation vacancies to order', 12, f7C.tealInk, 'middle', '700'),
+      c7c(66, 88, 12, f7C.paper, f7C.amber, 2),
+      t7c(66, 92, '1', 12.5, f7C.ink, 'middle', '700'),
+      t7c(92, 92, 'SrCl₂ dissociates on entering the NaCl lattice: one Sr²⁺ and two Cl⁻ arrive.', 12.5, f7C.ink, 'start'),
+      c7c(66, 136, 12, f7C.paper, f7C.amber, 2),
+      t7c(66, 140, '2', 12.5, f7C.ink, 'middle', '700'),
+      t7c(92, 140, 'the charge ledger: Sr²⁺ carries charge +2 — exactly the worth of two Na⁺ ions.', 12.5, f7C.ink, 'start'),
+      c7c(66, 184, 12, f7C.paper, f7C.amber, 2),
+      t7c(66, 188, '3', 12.5, f7C.ink, 'middle', '700'),
+      t7c(92, 188, 'one Sr²⁺ seats itself on one Na⁺ site; the second Na⁺ site must stand vacant.', 12.5, f7C.ink, 'start'),
+      c7c(66, 232, 12, f7C.paper, f7C.amber, 2),
+      t7c(66, 236, '4', 12.5, f7C.ink, 'middle', '700'),
+      t7c(92, 236, 'the two Cl⁻ join ordinary anion sites; net: ONE cation vacancy per Sr²⁺ — neutral.', 12.5, f7C.ink, 'start'),
+      b7c(92, 268, 38, 24, f7C.panel2, f7C.amber, 4),
+      t7c(111, 284, 'Na⁺', 10.5, f7C.ink, 'middle', '700'),
+      b7c(140, 268, 38, 24, f7C.panel2, f7C.amber, 4),
+      t7c(159, 284, 'Na⁺', 10.5, f7C.ink, 'middle', '700'),
+      b7c(188, 268, 44, 24, f7C.sep, f7C.orange, 4),
+      t7c(210, 284, 'Sr²⁺', 10.5, f7C.ink, 'middle', '700'),
+      b7c(242, 268, 58, 24, f7C.white, f7C.red, 4),
+      t7c(271, 284, 'vacant', 10.5, f7C.red, 'middle', '700'),
+      b7c(310, 268, 38, 24, f7C.panel2, f7C.amber, 4),
+      t7c(329, 284, 'Na⁺', 10.5, f7C.ink, 'middle', '700'),
+      t7c(358, 284, 'one seat taken, one seat empty — neutrality kept', 11.5, f7C.ink, 'start'),
+      b7c(52, 312, 592, 52, f7C.panel, f7C.teal),
+      t7c(348, 334, 'dose 10⁻³ mol % → mole fraction 10⁻⁵ → vacancies = 10⁻⁵ × 6.02×10²³ = 6.02×10¹⁸ per mol', 12, f7C.ink, 'middle', '700'),
+      t7c(348, 354, 'per cm³: 6.02×10¹⁸ ÷ 26.99 = 2.23×10¹⁷ — and CdCl₂ reads the same ledger', 12, f7C.tealInk, 'middle'),
+      t7c(348, 390, 'the vacancy count equals the dopant count — charge balance sets the exchange rate', 12, f7C.ink, 'middle'),
+    ]) },
+    { kind: 'derivation', title: 'The doping-vacancy arithmetic: from one pinch of SrCl₂ to 2.23×10¹⁷ vacancies per cm³', statement: 'The register question runs: NaCl is doped with 10⁻³ mol % of SrCl₂ — how many cation vacancies does one cubic centimetre of the crystal carry? The walk has four moves: convert the dose to a mole fraction, run the charge ledger to count vacancies per mole, price the volume of one mole from the density, and divide. Every constant is engine truth: Avogadro’s number 6.02×10²³, M(NaCl) = 58.44 g per mol, d(NaCl) = 2.165 g per cm³.', steps: [
+      { label: 'Convert the dose to a mole fraction', explanation: 'A dose quoted in mol % is a fraction over one hundred: 10⁻³ mol % means 10⁻³ moles of SrCl₂ per 100 moles of crystal, so the honest mole fraction asks for one division by 100.', formula: 'x_{\\text{SrCl}_2} = \\frac{10^{-3}}{100} = 10^{-5}' },
+      { label: 'Run the charge ledger', explanation: 'Each Sr²⁺ carries charge +2 — the worth of two Na⁺. One Sr²⁺ occupies one Na⁺ site and the second Na⁺ site must vacate to keep the lattice neutral: one dopant ion, one cation vacancy. Multiply the fraction by Avogadro’s number.', formula: 'N_{\\text{vac}} = x_{\\text{SrCl}_2}\\,N_A = 10^{-5} \\times 6.02 \\times 10^{23} = 6.02 \\times 10^{18}\\ \\text{per mol}' },
+      { label: 'Price the volume of one mole', explanation: 'Vacancies per cm³ need a volume to divide by; the molar volume comes from the mass and density of NaCl, both register numbers.', formula: 'V_m = \\frac{M}{d} = \\frac{58.44}{2.165} = 26.99\\ \\text{cm}^{3}\\ \\text{per mol}' },
+      { label: 'Divide the count by the volume', explanation: 'Spread the 6.02×10¹⁸ vacancies of one mole across its 26.99 cm³ and the per-cm³ census lands.', formula: '\\frac{N_{\\text{vac}}}{V_m} = \\frac{6.02 \\times 10^{18}}{26.99} = 2.23 \\times 10^{17}\\ \\text{per cm}^{3}' },
+      { label: 'Name the law inside the walk', explanation: 'Nothing in the walk used the strontium identity beyond the ledger: the vacancy count always equals the dopant count for a divalent guest in a univalent host. CdCl₂ at the same dose writes the same 6.02×10¹⁸; a dose ten times larger writes ten times the vacancies.', formula: 'N_{\\text{vac}} = x_{\\text{dopant}} \\cdot N_A \\quad (\\text{one vacancy per } \\mathrm{M}^{2+}\\ \\text{guest})' },
+    ], result: '10⁻³ mol % SrCl₂ in NaCl = mole fraction 10⁻⁵ → 6.02×10¹⁸ cation vacancies per mol → 6.02×10¹⁸ ÷ 26.99 = 2.23×10¹⁷ cation vacancies per cm³ — a vacancy census manufactured to order by the dopant.' },
+    { kind: 'para', text: 'Why engineer vacancies at all? Because the vacancy is the ionic crystal’s only transport lane, and transport runs from battery electrodes to the sintering of ceramics. A pristine NaCl crystal is close to an electrical insulator: with roughly one vacancy pair per 10¹⁵ ion pairs, the hopping lanes are vanishingly few. Dope it with 10⁻³ mol % of SrCl₂ and the cation-vacancy population jumps ten billionfold — 2.23×10¹⁷ lanes per cm³ — and the crystal conducts measurably better, the conduction rising with the dose. The effect generalises into one of solid-state chemistry’s working principles: the dopant writes the defect, and the defect writes the property. The ledger also runs in reverse as a diagnostic: measured conductance or diffusion rates print back the vacancy census, and the vacancy census prints back the dose. Solid electrolytes — the conducting solids inside gas sensors and batteries — are crystals engineered exactly this way, their vacancy populations raised deliberately by aliovalent doping: the substitution of an ion of DIFFERENT charge, which is what every vacancy-writing dopant is. The Sr²⁺-for-Na⁺ swap and its Cd²⁺ twin are the smallest examples; the principle scales all the way to materials engineering.' },
+    { kind: 'callout', tone: 'historical', title: 'Frenkel 1926, Schottky 1930 — the census gets its names', text: 'The defect census was born in the physics institutes of the 1920s. Yakov Frenkel, working in Leningrad, proposed in 1926 that a perfect lattice is self-dislocating: a small ion can always hop into an interstitial hollow, leaving a vacancy–interstitial pair behind — the Frenkel defect. Walter Schottky, in the German school that went on to found solid-state electronics, worked out the paired-vacancy defect that carries his name and, with Wagner, connected vacancies to ion conduction and mass transport. The colour centres of the alkali halides — the F centres, from the German Farbenzentre — joined the census in the 1930s and carry the electron story to a later lesson. Every doped crystal, every solid-state battery and every photographic emulsion since has run on their bookkeeping.' },
+    { kind: 'heading', text: 'Non-Stoichiometric Defects and the Density Law' },
+    { kind: 'para', text: 'The non-stoichiometric family breaks the formula on purpose, and its favourite exhibit is zinc oxide heated. Cold ZnO is white and stoichiometric — one Zn²⁺ for one O²⁻. Heat it to around 1100 K and it loses a little oxygen reversibly, turning yellow; cool it and the yellow fades as the oxygen returns. The census of what happened is precise: the lost oxygen leaves anions missing, so the remaining crystal carries a slight excess of zinc — Zn₁₊ₓO, the subscript recording the drift. The excess Zn²⁺ ions cannot occupy anion sites; they slip into INTERSTITIAL sites in the gaps of the lattice, and the electrons stripped from the departing oxygen lodge as trapped electrons in neighbouring interstitial positions. The trapped electron is the colour agent: it absorbs in the visible and paints the crystal yellow — the same job the F centre does in the alkali halides, whose vacancy-route cousin a later lesson walks in full. Note what the defect does to the family question: the composition has genuinely drifted above 1:1, so this is non-stoichiometric, metal excess — not Schottky, not Frenkel, though it borrows the interstitial vocabulary of the Frenkel anatomy.' },
+    { kind: 'para', text: 'The mirror-image family is metal deficiency, and its canonical exhibit is iron(II) oxide. Ideal FeO wants one Fe²⁺ for one O²⁻, but the laboratory formula reads more like Fe₀.₉₅O: the crystal runs a little short of iron. The charge ledger explains it: some of the iron sites are occupied by Fe³⁺ ions instead of Fe²⁺, each carrying one extra unit of positive charge, and the lattice balances every such upgrade by giving up cation sites — three Fe²⁺ sites are surrendered for every two Fe³⁺ that take their places, because two Fe³⁺ carry exactly the charge of three Fe²⁺, and the third site stands vacant. The anion sublattice stays perfect throughout; the deficiency lives entirely on the cation side, as cation vacancies patched by higher-valence cations. The composition drifts below 1:1 — the honest formula writes itself as Fe₀.₉₅O at the measured limit — and the crystal remains neutral, stoichiometric in charge if not in count. This metal-deficiency census and the metal-excess census of the previous paragraph are the two poles of non-stoichiometry; the F-centre lesson prices their colour consequences in full. Here they stand as the family’s two members: surplus metal, deficient metal, and a formula with a variable where an integer used to be.' },
+    { kind: 'para', text: 'The law that binds the census to the balance is almost embarrassingly simple, and it is worth stating in one line: the RELATIVE density drop equals the vacancy fraction. If a fraction of the ion pairs of a crystal stands vacant — Schottky pairs, each one a missing cation and a missing anion — then exactly that fraction of the mass is gone while the volume is untouched, and the density falls by that fraction of itself. One vacancy pair in a million pairs drops the density by one part per million; one pair in 10¹⁵ drops it by one part in 10¹⁵. The law runs equally well as a measuring instrument: weigh the crystal, compare with the perfect-lattice density computed from the unit-cell arithmetic of the previous lessons, and the shortfall prints the vacancy fraction directly. The register’s room-temperature numbers make the law bite: NaCl at density 2.165 g per cm³ and molar mass 58.44 carries 2.23×10²² ion pairs per cm³, and a Schottky fraction of one pair in 10¹⁵ stocks every cubic centimetre with 2.23×10²² × 10⁻¹⁵ ≈ 2.2×10⁷ vacancy pairs — billions of defects in a grain of salt, yet a relative density deficit of only 10⁻¹⁵, far below anything a balance has ever resolved. The worked example runs the walk end to end.' },
+    { kind: 'example', title: 'Pricing the thermal Schottky census of room-temperature NaCl', steps: [
+      'Verify the ion-pair census from the register: ion pairs per cm³ = d × 6.02×10²³ ÷ M = 2.165 × 6.02×10²³ ÷ 58.44 = 2.23×10²² ion pairs in every cubic centimetre of NaCl — the count the density and the formula deliver.',
+      'Apply the Schottky fraction: room-temperature NaCl holds about one Schottky pair per 10¹⁵ ion pairs, so pairs per cm³ = 2.23×10²² × 10⁻¹⁵ = 2.23×10⁷ ≈ 2.2×10⁷ Schottky pairs per cm³.',
+      'Read the density consequence with the law — relative density drop = vacancy fraction: the density falls by 10⁻¹⁵ of itself, an absolute drop of 2.165 × 10⁻¹⁵ ≈ 2.2×10⁻¹⁵ g per cm³, invisible to any balance ever built.',
+      'Set the example against the doping ledger: thermal vacancies number 2.2×10⁷ per cm³, while the 10⁻³ mol % SrCl₂ dose of the derivation wrote 2.23×10¹⁷ cation vacancies into the same cm³ — doping manufactures ten billion times more vacancies than room-temperature heat does.',
+      'Draw the engineering moral: if vacancies are wanted — for conduction, diffusion or solid-electrolyte work — chemistry, not temperature, is the knob; a pinch of dopant outweighs a furnace of thermal motion.',
+    ], answer: 'about 2.2×10⁷ Schottky pairs per cm³; relative density drop 10⁻¹⁵ (about 2.2×10⁻¹⁵ g per cm³) — unseen by the balance, felt by every ion that hops' },
+    { kind: 'para', text: 'The example also sets the scale of the whole census, and the scale is the surprise. Room-temperature thermal motion — the Schottky fraction of one in 10¹⁵ — scatters a mere 2.2×10⁷ vacancy pairs through every cubic centimetre. The doping ledger of the derivation, at a dose of 10⁻³ mol % SrCl₂, writes 2.23×10¹⁷ cation vacancies into the same cubic centimetre: ten billion times more, manufactured deliberately, at the price of a pinch of dopant in the melt. That ratio is why every practical vacancy census — conductance tuning, solid electrolytes, the migration chemistry of electrodes — is done by doping, not by heating. With both factories priced, the whole lesson folds into one decision map, drawn in the figure below: ask whether the stoichiometry is disturbed; if not, ask which stoichiometric defect the sizes and coordination numbers license — Schottky when the ions are similar and the lattice dense, Frenkel when the cation is small and the gap is big; if yes, ask whether the drift is metal excess or metal deficiency. Run any examination question through the tree and it lands in the right box — including the AgBr case, which exits through both stoichiometric doors at once.' },
+    { kind: 'figure', caption: 'the defect decision tree: one root question about stoichiometry, two stoichiometric leaves (Schottky, Frenkel) with their conditions and compounds, two non-stoichiometric leaves (metal excess, metal deficiency), and the AgBr both-doors bar.', svg: fphys7C(680, 430, 'Defect decision tree: a root question box, stoichiometric and non-stoichiometric branches, four labelled leaf boxes with conditions and compounds, and a bottom bar on AgBr carrying both defects', [
+      t7c(340, 24, 'the defect decision tree — read the crystal, name the defect', 15, f7C.ink, 'middle', '700'),
+      b7c(210, 52, 260, 44, f7C.panel, f7C.ink),
+      t7c(340, 70, 'a point defect appears —', 12.5, f7C.ink, 'middle', '700'),
+      t7c(340, 88, 'is the stoichiometry disturbed?', 11.5, f7C.ink, 'middle'),
+      a7c(300, 96, 180, 126, f7C.mid, 2),
+      a7c(380, 96, 500, 126, f7C.mid, 2),
+      b7c(40, 130, 280, 38, f7C.white, f7C.teal),
+      t7c(180, 148, 'No — STOICHIOMETRIC defect', 12.5, f7C.tealInk, 'middle', '700'),
+      t7c(180, 162, 'composition stays 1 : 1', 10.5, f7C.ink, 'middle'),
+      b7c(360, 130, 280, 38, f7C.white, f7C.orange),
+      t7c(500, 148, 'Yes — NON-STOICHIOMETRIC drift', 12.5, f7C.orange, 'middle', '700'),
+      t7c(500, 162, 'cation : anion ratio moves', 10.5, f7C.ink, 'middle'),
+      a7c(180, 168, 180, 198, f7C.mid, 2),
+      a7c(180, 280, 180, 292, f7C.mid, 2),
+      a7c(500, 168, 500, 198, f7C.mid, 2),
+      a7c(500, 280, 500, 292, f7C.mid, 2),
+      b7c(40, 202, 280, 78, f7C.white, f7C.sep),
+      b7c(52, 210, 71, 18, f7C.panel2, f7C.amber, 9),
+      t7c(87, 223, 'Schottky', 10, f7C.ink, 'middle', '700'),
+      t7c(52, 244, 'equal cation + anion vacancies', 11, f7C.ink, 'start'),
+      t7c(52, 260, 'sizes similar · CN high', 11, f7C.ink, 'start'),
+      t7c(52, 276, 'NaCl · KCl · CsCl · AgBr — density drops', 11, f7C.red, 'start'),
+      b7c(40, 296, 280, 78, f7C.white, f7C.sep),
+      b7c(52, 304, 64, 18, f7C.panel2, f7C.amber, 9),
+      t7c(84, 317, 'Frenkel', 10, f7C.ink, 'middle', '700'),
+      t7c(52, 338, 'small cation → interstitial site', 11, f7C.ink, 'start'),
+      t7c(52, 354, 'big size gap · CN low', 11, f7C.ink, 'start'),
+      t7c(52, 370, 'ZnS · AgCl · AgBr · AgI — density unchanged', 11, f7C.tealInk, 'start'),
+      b7c(360, 202, 280, 78, f7C.white, f7C.sep),
+      b7c(372, 210, 97, 18, f7C.panel2, f7C.orange, 9),
+      t7c(420, 223, 'metal excess', 10, f7C.ink, 'middle', '700'),
+      t7c(372, 244, 'ZnO heated yellow: O₂ out,', 11, f7C.ink, 'start'),
+      t7c(372, 260, 'excess Zn²⁺ into interstitials', 11, f7C.ink, 'start'),
+      t7c(372, 276, '+ electrons trapped nearby', 11, f7C.orange, 'start'),
+      b7c(360, 296, 280, 78, f7C.white, f7C.sep),
+      b7c(372, 304, 124, 18, f7C.panel2, f7C.orange, 9),
+      t7c(434, 317, 'metal deficiency', 10, f7C.ink, 'middle', '700'),
+      t7c(372, 338, 'FeO: some Fe²⁺ sites vacant,', 11, f7C.ink, 'start'),
+      t7c(372, 354, 'charge patched by Fe³⁺ pairs', 11, f7C.ink, 'start'),
+      t7c(372, 370, 'the F-centre census follows in 7.7', 11, f7C.tealInk, 'start'),
+      b7c(40, 384, 600, 36, f7C.panel, f7C.teal),
+      t7c(340, 400, 'AgBr carries BOTH — Schottky and Frenkel in one crystal;', 12, f7C.ink, 'middle', '700'),
+      t7c(340, 415, 'the density signature separates them: drops → Schottky share · unchanged → Frenkel share', 11.5, f7C.ink, 'middle'),
+    ]) },
+    { kind: 'heading', text: 'The Census Sealed' },
+    { kind: 'para', text: 'Seal the census with three habits that turn it into an instrument. Habit one: name defects by their density signature before anything else — a density that drops announces Schottky or an ordinary vacancy defect; a density that holds announces Frenkel; a composition that has drifted announces the non-stoichiometric family. Habit two: run the charge ledger on every dopant — a divalent guest in a univalent host writes one cation vacancy per dopant ion, the two Cl⁻ of SrCl₂ or CdCl₂ simply join anion sites, and the vacancy count equals the dopant count at every dose. Habit three: keep the two forms of every count visible — the FRACTION (10⁻⁵ mole fraction, one vacancy pair in 10¹⁵) and the COUNT (6.02×10¹⁸ per mol, 2.23×10¹⁷ per cm³, 2.2×10⁷ thermal pairs per cm³) are the same fact in two costumes, and examination questions deliberately switch costumes between the setup and the ask. A student who converts between the two in one line owns the computational half of this lesson; a student who can also read the sizes and the coordination numbers owns the conceptual half.' },
+    { kind: 'para', text: 'The census also hangs its hooks backward and forward through the chapter. Backward: the density computations of the cubic arithmetic assumed every site filled — and this lesson says what that assumption costs: a real measured density sits BELOW the perfect-lattice value by exactly the vacancy fraction, so the 2.165 g per cm³ of NaCl already carries its 2.2×10⁷ thermal Schottky pairs inside the number. Forward: the doping preview next lesson moves the ledger from vacancies to electrons — substituting atoms that donate or accept charge carriers instead of vacancies — and the F-centre lesson after that puts an electron into the anion vacancy this lesson left open, painting NaCl yellow and KCl violet. The radius-ratio lesson supplies the deeper grammar beneath the size conditions quoted here: why a small cation hides in a tetrahedral hole, and why the coordination-number gap makes Frenkel dislocation affordable while a cramped octahedral site forbids it. One census, three continuations — and every one of them starts from the paired vacancy, the dislocated cation, and the dopant’s ledger drawn in this lesson.' },
+    { kind: 'quiz', title: 'Check yourself', items: [
+      { q: 'A Schottky defect in an ionic crystal consists of —',
+        options: ['one cation vacancy and one anion vacancy, created together in equal numbers', 'a cation vacancy with the same cation lodged in an interstitial site', 'an extra cation squeezed into an interstitial site, raising the density', 'an electron trapped in an anion vacancy of the lattice'],
+        answer: 0,
+        explain: 'Schottky is the paired vacancy: equal numbers of cations and anions leave their lattice sites together, keeping the crystal neutral and stoichiometric while the density drops (option A). Option B is the Frenkel anatomy — a vacancy plus an interstitial of the SAME ion; option C is the density-raising interstitial defect; option D is the F centre, the anion-vacancy-plus-electron census that a later lesson walks separately.' },
+      { q: 'Which defect leaves the density of the crystal strictly unchanged?',
+        options: ['Frenkel — the ion only moves from its lattice site into an interstitial site', 'Schottky — equal numbers of cation and anion vacancies', 'the vacancy defect of a molecular crystal', 'the metal-excess defect that removes anions from their sites'],
+        answer: 0,
+        explain: 'In a Frenkel event no ion leaves the crystal — one small cation relocates from its site to a nearby interstitial gap — so mass and volume are both exactly unchanged, and so is the density (option A). Schottky and the molecular vacancy defect both remove mass while the volume stays, so the density drops; the anion-removal metal-excess route changes the mass too, and hands the freed electron to the F-centre story of a later lesson.' },
+      { q: 'NaCl is doped with SrCl₂ at 1.0×10⁻³ mol %. The number of cation vacancies manufactured per mole of the doped crystal is —',
+        options: ['6.02×10²³ — the full mole of sites', '6.02×10²⁰ — the dose taken at face value', '6.02×10¹⁸ — the dose as a fraction, times Avogadro', '2.23×10¹⁷ — the per-cm³ figure instead'],
+        answer: 2,
+        explain: 'The chain: 1.0×10⁻³ mol % is the mole fraction 1.0×10⁻⁵, and each Sr²⁺ manufactures one cation vacancy, so vacancies per mol = 1.0×10⁻⁵ × 6.02×10²³ = 6.02×10¹⁸ (option C). Option A forgets the dose entirely; option B skips the per-hundred conversion, a hundredfold slip; option D quotes the per-cm³ census (6.02×10¹⁸ ÷ 26.99) — the right number with the wrong denominator.' },
+      { q: 'In the defect census, AgBr is the famous curiosity because —',
+        options: ['it shows Schottky defects only', 'it shows Frenkel defects only', 'it shows neither — AgBr is the textbook perfect lattice', 'it shows BOTH Schottky and Frenkel defects in the same crystal'],
+        answer: 3,
+        explain: 'AgBr holds dual citizenship: the Ag⁺ ion is small enough to dislocate into interstitial gaps (Frenkel), yet the Ag⁺-to-Br⁻ size difference stays moderate enough for the paired-vacancy route (Schottky), so both populations share the one crystal (option D). Options A and B each tell half the story; option C is wrong in principle, since every real crystal carries defects. The two shares are separated by their density signatures: the Schottky share drops the density, the Frenkel share leaves it unchanged.' },
+      { q: 'Room-temperature NaCl carries 2.23×10²² ion pairs per cm³ with a Schottky fraction near one pair in 10¹⁵. The number of Schottky pairs per cm³ is about —',
+        options: ['2.23×10³⁷ — the exponents added', '2.23×10²² — the fraction ignored', '2.23×10¹⁵ — the fraction read as a count', '2.2×10⁷ — the census multiplied by the fraction'],
+        answer: 3,
+        explain: 'Multiply the pair census by the vacancy fraction: 2.23×10²² × 10⁻¹⁵ = 2.23×10⁷ ≈ 2.2×10⁷ Schottky pairs per cm³ (option D). Option A adds the exponents as if multiplying; option B ignores the fraction altogether; option C confuses the fraction with the count it produces. Tiny as 10⁻¹⁵ sounds, 2.2×10⁷ vacancy pairs per cm³ is a working population — which is why the balance sees nothing while the vacancy-hopping conductance meter sees plenty.' },
+    ] },
+    { kind: 'exercises', title: 'Exercises', sets: [
+      { level: 'L1', questions: [
+        { q: 'A crystal of KCl displays Schottky defects: in one small region, 500 K⁺ sites and 500 Cl⁻ sites stand empty. (a) Why must the two counts be equal? (b) What happens to the density of the crystal? (c) Does the composition stay stoichiometric?',
+          solution: ['Reason the neutrality first: each missing K⁺ removes one unit of positive charge and each missing Cl⁻ one unit of negative — only equal numbers keep the lattice electrically neutral, which is why the Schottky defect is a PAIRED vacancy by definition.', 'Read the density: 500 K⁺ and 500 Cl⁻ have genuinely left the crystal, so mass is gone; the sites they vacated do not shrink the lattice, so the volume is unchanged — the density drops by the fraction of pairs removed.', 'Check the composition: equal numbers of K⁺ and Cl⁻ removed leaves the K : Cl ratio at 1 : 1 — the crystal remains stoichiometric, which is exactly why Schottky sits in the stoichiometric family.', 'Cross-check with the register: KCl is a classic Schottky crystal — similar ion sizes and a high coordination number — the two conditions the comparison table lists for the paired vacancy.'],
+          answer: 'equal vacancies preserve neutrality; the density drops (mass leaves, volume does not); the composition stays stoichiometric at 1 : 1' },
+        { q: 'ZnS shows Frenkel defects. Explain (a) why it is the Zn²⁺ that dislocates and not the S²⁻, (b) what the defect consists of, and (c) why the density is unchanged.',
+          solution: ['Read the sizes: Zn²⁺ is the small ion and S²⁻ the large one — a small ion can slip through the gap between the big anions, while the big S²⁻ cannot fit through any gap at all.', 'Read the coordination: ZnS is a 4 : 4 lattice, so the cation’s site and the nearby interstitial hollow are close in comfort — the second Frenkel condition from the comparison table.', 'Name the anatomy: the Zn²⁺ leaves its lattice site (a cation vacancy) and lodges in an interstitial site (a cation interstitial) — vacancy plus interstitial, one event, both carrying the same ion.', 'Settle the density: the ion has only MOVED — it is still inside the crystal, so mass and volume are both unchanged and the density is unchanged.'],
+          answer: 'small Zn²⁺ slips into the interstitial gap of the big S²⁻ lattice; the defect is a cation vacancy plus a cation interstitial; the density is unchanged' },
+      ] },
+      { level: 'L3', questions: [
+        { q: 'Molten NaCl doped with 1.0×10⁻³ mol % of SrCl₂ is crystallised. Compute (a) the mole fraction of SrCl₂, (b) the number of cation vacancies per mole of NaCl, and (c) the number of cation vacancies per cm³ of the crystal (molar volume of NaCl = 26.99 cm³ per mol).',
+          solution: ['Convert the census: 1.0×10⁻³ mol % means 1.0×10⁻³ per hundred, so the mole fraction of SrCl₂ is 1.0×10⁻³ ÷ 100 = 1.0×10⁻⁵.', 'Run the charge ledger: each Sr²⁺ replaces two Na⁺ worth of charge — occupying one site and leaving one vacant — so one dopant ion manufactures exactly one cation vacancy.', 'Count per mole: vacancies per mol of NaCl = 1.0×10⁻⁵ × 6.02×10²³ = 6.02×10¹⁸ cation vacancies per mol.', 'Recall the volume: molar volume = 26.99 cm³ per mol (given; it is M ÷ d = 58.44 ÷ 2.165).', 'Divide: vacancies per cm³ = 6.02×10¹⁸ ÷ 26.99 = 2.23×10¹⁷ cation vacancies per cm³.'],
+          answer: 'mole fraction 1.0×10⁻⁵; 6.02×10¹⁸ vacancies per mol; 2.23×10¹⁷ vacancies per cm³',
+          figures: [{ caption: 'the vacancy census walk: 10⁻³ mol % to the fraction 10⁻⁵, the ledger to 6.02×10¹⁸ per mol, the molar volume 26.99, and the landing at 2.23×10¹⁷ per cm³.', svg: fphys7C(640, 330, 'Vacancy census walk: dose to mole fraction, ledger to 6.02 times ten to the eighteenth per mol, molar volume 26.99, landing at 2.23 times ten to the seventeenth per cm3', [
+            t7c(320, 24, 'the vacancy census walk — from mol % to vacancies per cm³', 15, f7C.ink, 'middle', '700'),
+            b7c(50, 52, 540, 64, f7C.white, f7C.sep),
+            t7c(320, 76, 'step 1 · mole fraction = 10⁻³ mol % ÷ 100 = 10⁻⁵', 12.5, f7C.ink, 'middle', '700'),
+            t7c(320, 100, 'step 2 · vacancies per mol = 10⁻⁵ × 6.02×10²³ = 6.02×10¹⁸', 12.5, f7C.tealInk, 'middle', '700'),
+            a7c(320, 118, 320, 134, f7C.mid, 2),
+            b7c(50, 138, 540, 64, f7C.white, f7C.sep),
+            t7c(320, 160, 'step 3 · molar volume = M ÷ d = 58.44 ÷ 2.165 = 26.99 cm³ per mol', 12.5, f7C.ink, 'middle', '700'),
+            t7c(320, 184, 'step 4 · vacancies per cm³ = 6.02×10¹⁸ ÷ 26.99 = 2.23×10¹⁷', 12.5, f7C.tealInk, 'middle', '700'),
+            b7c(50, 224, 540, 44, f7C.panel, f7C.teal),
+            t7c(320, 244, 'every cm³ of the doped crystal carries 2.23×10¹⁷ empty cation sites', 12.5, f7C.ink, 'middle', '700'),
+            t7c(320, 262, '— vacancies manufactured to order, not left to thermal chance', 11.5, f7C.tealInk, 'middle'),
+            t7c(320, 300, 'one Sr²⁺ in, one vacancy written: the count of vacancies is the count of dopant ions', 12, f7C.ink, 'middle'),
+          ]) }] },
+        { q: 'The same ledger runs for CdCl₂. NaCl is doped with 2.0×10⁻³ mol % of CdCl₂. How many cation vacancies does one mole of the doped crystal carry, and how many per cm³ (molar volume 26.99 cm³ per mol)? Also state why the anion sublattice is untouched.',
+          solution: ['Convert the census: 2.0×10⁻³ mol % = 2.0×10⁻³ ÷ 100 = 2.0×10⁻⁵ mole fraction of CdCl₂.', 'Run the ledger: one Cd²⁺ occupies one Na⁺ site and the second Na⁺ site vacates to balance the +2 charge — one dopant ion, one cation vacancy.', 'Count per mole: 2.0×10⁻⁵ × 6.02×10²³ = 1.20×10¹⁹ cation vacancies per mol of NaCl.', 'Divide by the volume: 1.20×10¹⁹ ÷ 26.99 = 4.46×10¹⁷ cation vacancies per cm³.', 'Explain the anion side: the two Cl⁻ that arrive with each Cd²⁺ simply join ordinary anion sites — the anion sublattice needs no repair, so no anion vacancy ever appears.'],
+          answer: '1.20×10¹⁹ cation vacancies per mol = 4.46×10¹⁷ per cm³; the arriving Cl⁻ fill anion sites, so no anion vacancies are created' },
+      ] },
+      { level: 'L5', questions: [
+        { q: 'Room-temperature NaCl carries a Schottky defect fraction of about one pair in 10¹⁵ ion pairs. Taking the ion-pair census as 2.23×10²² pairs per cm³ (from d = 2.165 g per cm³ and M = 58.44), compute (a) the number of Schottky pairs per cm³, (b) the relative density drop, and (c) the absolute density drop in g per cm³.',
+          solution: ['Verify the census: pairs per cm³ = d × 6.02×10²³ ÷ M = 2.165 × 6.02×10²³ ÷ 58.44 = 2.23×10²² ion pairs per cm³ — the given number, recomputed from the register.', 'Count the Schottky pairs: one pair vacant in 10¹⁵ gives 2.23×10²² × 10⁻¹⁵ = 2.23×10⁷ ≈ 2.2×10⁷ Schottky pairs per cm³.', 'Apply the density law: relative density drop = vacancy fraction = 10⁻¹⁵ of the density itself.', 'Price the absolute drop: 2.165 × 10⁻¹⁵ ≈ 2.2×10⁻¹⁵ g per cm³ — far below any balance, which is why the defect went unseen for so long.', 'Read the punchline: at 2.2×10⁷ pairs per cm³ the vacancies are still countless in absolute terms — conduction and diffusion feel them even though the balance cannot.'],
+          answer: 'about 2.2×10⁷ Schottky pairs per cm³; relative drop 10⁻¹⁵; absolute drop about 2.2×10⁻¹⁵ g per cm³',
+          figures: [{ caption: 'the density-drop walk: the pair census 2.23×10²² per cm³, the 10⁻¹⁵ fraction to 2.2×10⁷ pairs, and the relative drop equal to the fraction.', svg: fphys7C(640, 330, 'Density drop walk: pair census 2.23 times ten to the twenty-second per cm3, Schottky count 2.2 times ten to the seventh, law box with relative drop equal to the fraction', [
+            t7c(320, 24, 'the density-drop walk — the vacancy fraction is the whole answer', 15, f7C.ink, 'middle', '700'),
+            b7c(50, 52, 540, 58, f7C.white, f7C.sep),
+            t7c(320, 76, 'step 1 · pairs per cm³ = 2.165 × 6.02×10²³ ÷ 58.44 = 2.23×10²²', 12.5, f7C.ink, 'middle', '700'),
+            t7c(320, 98, 'the ion-pair census of room-temperature NaCl', 11.5, f7C.ink, 'middle'),
+            a7c(320, 112, 320, 126, f7C.mid, 2),
+            b7c(50, 130, 540, 58, f7C.white, f7C.sep),
+            t7c(320, 154, 'step 2 · Schottky pairs = 2.23×10²² × 10⁻¹⁵ = 2.2×10⁷ per cm³', 12.5, f7C.ink, 'middle', '700'),
+            t7c(320, 176, 'one vacant pair for every 10¹⁵ pairs — the fraction IS the count', 11.5, f7C.tealInk, 'middle'),
+            a7c(320, 190, 320, 204, f7C.mid, 2),
+            b7c(50, 208, 540, 58, f7C.white, f7C.sep),
+            t7c(320, 232, 'step 3 · law: relative density drop = vacancy fraction = 10⁻¹⁵', 12.5, f7C.ink, 'middle', '700'),
+            t7c(320, 254, 'absolute drop = 2.165 × 10⁻¹⁵ ≈ 2.2×10⁻¹⁵ g per cm³', 12.5, f7C.tealInk, 'middle', '700'),
+            b7c(50, 282, 540, 36, f7C.panel, f7C.teal),
+            t7c(320, 304, 'the balance sees nothing at 10⁻¹⁵ — the census is read by conductance', 12.5, f7C.ink, 'middle', '700'),
+          ]) }] },
+        { q: 'AgBr is the census curiosity: it shows BOTH Schottky and Frenkel defects. Explain why both are possible in the same crystal, predict the density effect of each, and state which defect the photographic process leans on and why.',
+          solution: ['Run the size read: the Ag⁺ ion is small enough to slip into interstitial gaps — the Frenkel condition — while the Ag⁺-to-Br⁻ size difference stays moderate, not extreme, so the equal-vacancy pairing is also affordable — the Schottky condition.', 'Let both run: some Ag⁺ leave their sites for interstitials (Frenkel events), while equal numbers of Ag⁺ and Br⁻ vacate together (Schottky events) — the two populations coexist in one crystal.', 'Predict the densities: the Schottky share drops the density, because that mass genuinely leaves the crystal; the Frenkel share leaves the density unchanged, because those ions only change address — so the measured density fall is the Schottky fraction alone, which is how the two shares are separated experimentally.', 'Name the photographic mechanism: the Frenkel share is the working machinery — the interstitial Ag⁺ population gives silver ions mobility inside the crystal, and light-driven aggregation of mobile silver at exposed sites records the latent image.', 'Close the census: without defect mobility AgBr would photograph nothing — the defect population is not damage but the operating parts of the crystal.'],
+          answer: 'Ag⁺ is small enough for interstitials while the size gap stays moderate for pairing; Schottky drops the density, Frenkel leaves it unchanged; photography leans on the Frenkel mobility of Ag⁺' },
+      ] },
+    ] },
+  ],
+}
