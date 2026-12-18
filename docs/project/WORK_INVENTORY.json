@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-19 04:36:30 (Asia/Kolkata)",
+  "generated": "2026-12-19 04:38:15 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -4138,8 +4138,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4938,
-                "readMins": 25,
+                "words": 5173,
+                "readMins": 26,
                 "concepts": [
                   "The bit and the machine’s constraint",
                   "The byte = 2 nibbles = 8 bits",
@@ -4173,6 +4173,7 @@
                 "blockCounts": {
                   "para": 10,
                   "callout": 4,
+                  "image": 1,
                   "table": 2,
                   "example": 5,
                   "figure": 1,
@@ -4202,7 +4203,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 23145
+            "words": 23380
           },
           {
             "number": 4,
@@ -102032,13 +102033,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 698,
-      "totalLines": 802880,
+      "totalLines": 802980,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 757985,
+        "src/data/library (content model + books)": 758085,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -193458,8 +193459,452 @@
       ]
     },
     {
-      "sha": "9461f4ad716f9f5237a4280a2f49f7d1116c632b",
-      "short": "9461f4ad",
+      "sha": "09489658b7df12cf7901495db300995ef3b1317c",
+      "short": "09489658",
+      "date": "2026-12-18 21:25",
+      "message": "physics run 22: mechanics ch.5 work-energy-in-full prep bank (pin engine 171/171, 7 harnesses, 7 specs, SPEC_CORE, key census, keph105+keph106 refs, SOURCE_LOG run-22 block)",
+      "filesChanged": 23,
+      "insertions": 8286,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/SPEC_CORE.md",
+          "add": 350,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/gen_harnesses_pmech5.py",
+          "add": 245,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/keph105.pdf",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/keph105.txt",
+          "add": 2281,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/keph106-rotations-ref.pdf",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/keph106-rotations-ref.txt",
+          "add": 3792,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/pin_check_mech5.py",
+          "add": 332,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/spec-mech501.md",
+          "add": 58,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/spec-mech502.md",
+          "add": 65,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/spec-mech503.md",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/spec-mech504.md",
+          "add": 62,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/spec-mech505.md",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/spec-mech506.md",
+          "add": 66,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/spec-mech507.md",
+          "add": 57,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/v-mech501.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/v-mech502.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/v-mech503.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/v-mech504.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/v-mech505.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/v-mech506.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/v-mech507.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "scripts/pmech5_key_census.ts",
+          "add": 40,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "abda3a9b91e96f7af7cdd6dd5156af5e1e439592",
+      "short": "abda3a9b",
+      "date": "2026-12-18 21:47",
+      "message": "physics run 22: mechanics ch.5 seat 5.1 'The Work-Energy Theorem' banked harness-green (10 ENGINE + 28 PINS, orchestrator-writes per the v9.1 ladder after the wave deaths)",
+      "filesChanged": 1,
+      "insertions": 216,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/pmech-ch05-wip/part-mech501.ts",
+          "add": 216,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "52eb3908e94124b5b2371e4cece4beb9c69c6e25",
+      "short": "52eb3908",
+      "date": "2026-12-18 21:51",
+      "message": "physics run 22: mechanics ch.5 seat 5.2 'Potential Landscapes' banked harness-green (10 ENGINE + 28 PINS)",
+      "filesChanged": 1,
+      "insertions": 276,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/pmech-ch05-wip/part-mech502.ts",
+          "add": 276,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "0b54098487f5d186ae78648a4d4ba69e05b0cbf9",
+      "short": "0b540984",
+      "date": "2026-12-18 21:59",
+      "message": "physics run 22: mechanics ch.5 seat 5.3 'Conservative Forces' banked harness-green (10 ENGINE + 28 PINS)",
+      "filesChanged": 1,
+      "insertions": 217,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/pmech-ch05-wip/part-mech503.ts",
+          "add": 217,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "45d64076078fbf4ef17deef8c6789f9e8d07a79b",
+      "short": "45d64076",
+      "date": "2026-12-18 22:05",
+      "message": "physics run 22: mechanics ch.5 seat 5.4 'The Energy Shortcut' banked harness-green (10 ENGINE + 28 PINS)",
+      "filesChanged": 1,
+      "insertions": 198,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/pmech-ch05-wip/part-mech504.ts",
+          "add": 198,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "de9d880af0ca5ff6b9c093878351bdb7930a4d04",
+      "short": "de9d880a",
+      "date": "2026-12-18 22:12",
+      "message": "physics run 22: mechanics ch.5 seat 5.5 'Power: The Rate of Doing Work' banked harness-green (10 ENGINE + 28 PINS; hp engine truth 60.345984 corrected pre-prose)",
+      "filesChanged": 3,
+      "insertions": 171,
+      "deletions": 2,
+      "files": [
+        {
+          "path": "docs/research/pmech-ch05-wip/part-mech505.ts",
+          "add": 169,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/pin_check_mech5.py",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/v-mech505.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "56ab965cb6f8bbf2e456c80f8eb5efdd265759cd",
+      "short": "56ab965c",
+      "date": "2026-12-18 22:20",
+      "message": "physics run 22: mechanics ch.5 seat 5.6 'The Helmholtz Theorem' banked harness-green (10 ENGINE + 28 PINS)",
+      "filesChanged": 1,
+      "insertions": 193,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/pmech-ch05-wip/part-mech506.ts",
+          "add": 193,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "14e7f4fb3beb2461c997ed6ba3beebe84ecc6c63",
+      "short": "14e7f4fb",
+      "date": "2026-12-18 22:26",
+      "message": "physics run 22: mechanics ch.5 seat 5.7 'Graphical Interpretation of Work Done' banked harness-green (10 ENGINE + 28 PINS) — ALL SEVEN CH.5 SEATS NOW HARNESS-GREEN; the assemble+gates+swap+e2e close chain rides RUN 23 per the 35-minute law",
+      "filesChanged": 1,
+      "insertions": 176,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/pmech-ch05-wip/part-mech507.ts",
+          "add": 176,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "e635c3fb1415318836908897367db34955b9fae4",
+      "short": "e635c3fb",
+      "date": "2026-12-18 22:28",
+      "message": "physics run 22: run-end ledgers — WORKLOG run-22 block, PROGRESS physicsRun22, pointer re-pointed to the RUN 23 close-chain contract (all 7 ch.5 seats harness-green banked), DETAILED_LOG, WORK_INVENTORY regenerated",
+      "filesChanged": 5,
+      "insertions": 6790,
+      "deletions": 6819,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 6474,
+          "del": 6449
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 290,
+          "del": 367
+        }
+      ]
+    },
+    {
+      "sha": "b880cd0bfd654aab38471fb7652634282174722f",
+      "short": "b880cd0b",
+      "date": "2026-12-18 22:28",
+      "message": "physics run 22: push record — synced HEAD e635c3fb",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "f55ce300d9a0250dfd8f404955fa68755e300139",
+      "short": "f55ce300",
+      "date": "2026-12-18 22:42",
+      "message": "figures lane: run 50 — ans-binary-hex-machine enriched, chapter 3 and the book close on the lane's walk (Pass A 6/6 DOM 0 + VLM light/dark with 2 hallucinated claims refuted at source + pixels and 1 contrast advisory fixed at source #b45309->#92400e; Pass B SHIPPED the Wisconsin Bell switchboard archival photograph CC BY-SA 4.0 FortepanIowa after 5 AI paper-cut style-collapse rejections + 4 watermarked stock rejections, NO-WATERMARK GATE clean, count-free embed after the Shannon callout with referencing sentence; Pass C +2 code-verified solution SVGs (the 3F16 two-lookup figure 48+15=63; the three dresses of Z 90=01011010=5A); THE ACCURACY CATCH: the shipped L5Q1 step '90 XOR 32 = 90 - 32 = 58' fixed to the engine truth 90 XOR 32 = 122 = 01111010 = z (answer + quiz keys untouched, the AZ case-law pin confirms); 8/8 figures DOM 0; gates scoped tsc 0 / lint 0 / pack v3 verify PASS 988 / route 200 / KaTeX 0 (231 nodes) / E2E e2e-ans-34.sh 3/3 PASS desktop+mobile+dark keys [2,0,1,3,0] incl. raster naturalWidth 895/390/895 + no overflow 390/1280 + 0 console errors on the rebuilt prod standalone; ledgers WORKLOG x2 + FIGURE_AUDIT_LOG +9 + SOURCE_LOG provenance + queue 1->8 + pointer -> elementary-algebra 1.1 al-from-arithmetic-to-algebra cursor carries 4 + PROGRESS figuresRun50 + WORK_INVENTORY regenerated; e2e-ans-34.sh force-added per the scripts whitelist pattern; no token in any file)",
+      "filesChanged": 9,
+      "insertions": 346,
+      "deletions": 60,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 26,
+          "del": 13
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 65,
+          "del": 44
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "public/figures/arithmetic-and-number-systems/ans-3-4-switchboard.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-ans-34.sh",
+          "add": 132,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-03.ts",
+          "add": 103,
+          "del": 3
+        }
+      ]
+    },
+    {
+      "sha": "0b7c80798181184c4dc1891f64a0bbe8d428c13c",
+      "short": "0b7c8079",
+      "date": "2026-12-18 22:44",
+      "message": "figures lane: run 50 push record — b880cd0b base, the physics run-22 ledger collision ridden by the FIRST-SHIPPED-STANDS rebase (WORKLOG union both blocks; PROGRESS figuresRun50 re-added on the merged tree; WORK_INVENTORY regenerated on the merged tree); no token in any file",
+      "filesChanged": 3,
+      "insertions": 6601,
+      "deletions": 6482,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 6482,
+          "del": 6474
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 117,
+          "del": 8
+        }
+      ]
+    },
+    {
+      "sha": "b2902a24925e9c5dbfa2cd52d39eda4b4f7c7584",
+      "short": "b2902a24",
+      "date": "2026-12-18 22:58",
+      "message": "cs: RUN 68 bank COMPLETE — algorithms ch.3 seat 3.4 parts b/c authored (scan_cs68 --seat 34 ALL CLEAN + strict tsc 0): part-b the Strassen section on OUR matrices (M1..M7 = 77/30/-12/-16/24/-7/-21 recombining C = [[16,12],[14,28]] exactly; the recombination ledger walked entry by entry vs the classical 8+4 bill; the exponent margin 7^10 = 282,475,249 vs 8^10 = 1,073,741,824 factor 3.801, lg 7 = 2.807355; the exam census with the case-1-vs-case-2 watershed traps) + part-c the closest-pair census on OUR 8 points engine-verified this fire (28 brute pairs; closest (2,3)-(3,4) at sqrt(2) = 1.414214; second (11,10)-(13,13) at sqrt(13) = 3.6056 matching the pin; split x = 7; delta = sqrt(2); strip = {(6,11),(8,0)} with the y-window emptying the candidates; best crossing sqrt(26) = 5.099 safely above delta) + the delta-strip solution figure (absolute coordinates, DLD palette) + the chapter close + the quiz keyed [3,2,4,1,3] PER THE PIN (options arranged to the pinned indices, scan-verified) + the 12-exercise ladder incl. the second Strassen witness pair (45/16/-8/-6/10/-5/-21 -> [[8,2],[10,16]]) engine-verified; part-a's banked #cbd5e1 fixed to #e2e8f0 for DLD compliance; THE MODULE-SCOPE LAW banked (builders are module-private per part file — part-a and part-b both declare alg34StrassenPanelSvg; assemble_cs68.py must strip the later copy, amendment vs cs67's raise-on-duplicate); CS pointer -> RUN 69 close-chain contract; quiz keys and pins untouched; no token in any file",
+      "filesChanged": 6,
+      "insertions": 392,
+      "deletions": 8,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg34-a.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg34-b.ts",
+          "add": 95,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg34-c.ts",
+          "add": 285,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "30e673a312546daf4d78e469fe2f7ae1b037fa02",
+      "short": "30e673a3",
+      "date": "2026-12-18 22:58",
+      "message": "cs: RUN 68 bank push record — 0b7c8079..b2902a24 synced (ls-remote == HEAD == b2902a24; no token in any file)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c712c735a749cdf0dc562a84a2e94d15e4008490",
+      "short": "c712c735",
       "date": "2026-12-18 21:50",
       "message": "exam-gap RUN 34 seat 3.2 BANKED: part-macro302.ts 'The Multiplier Geometry' (macro-kc-multiplier-geometry) landed whole — quiz key [3,3,3,4,2], 4 body + 6 solution SVGs (family macro3B), 15-exercise census 2/3/3/3/2/2 steps-array, v-macro302 engine GREEN; orchestrator-solo per the amendment-5 ladder (the swarm returned empty); no token in any file",
       "filesChanged": 2,
@@ -193479,8 +193924,8 @@
       ]
     },
     {
-      "sha": "cef19535a0515ecfaad75b9ec437aaefb2103c71",
-      "short": "cef19535",
+      "sha": "a4c94e45a6616ce136fbd37a15780be91279bf0f",
+      "short": "a4c94e45",
       "date": "2026-12-18 22:04",
       "message": "exam-gap RUN 34 seat 3.3 BANKED: part-macro303.ts 'The Thrift Paradox' (macro-kc-thrift-paradox) landed whole — quiz key [4,4,4,0,1], 4 body + 6 solution SVGs (family macro3C), 15-exercise census 2/3/3/3/2/2 steps-array, the S=I pinning theorem + APS 0.1389->0.15625 honest read + the classical boundary named, v-macro303 engine 58/0 GREEN (6,1xx words); orchestrator-solo per the amendment-5 ladder; no token in any file",
       "filesChanged": 2,
@@ -193500,8 +193945,8 @@
       ]
     },
     {
-      "sha": "b0c9042b53b5dac45826270fdac66b5b188a264f",
-      "short": "b0c9042b",
+      "sha": "5b22242c76804e202f39b9a94d1a63aace5d9327",
+      "short": "5b22242c",
       "date": "2026-12-18 22:13",
       "message": "exam-gap RUN 34 seat 3.4 BANKED: part-macro304.ts 'S and I Balance' (macro-kc-s-i-balance) landed whole — quiz key [1,2,1,2,4], 4 body + 6 solution SVGs (family macro3D), 15-exercise census 2/3/3/3/2/2 steps-array, the two-gap census + ex-post identity vs ex-ante condition + the saving-side multiplier re-derivation, v-macro304 engine 52/0 GREEN; orchestrator-solo per the amendment-5 ladder; no token in any file",
       "filesChanged": 2,
@@ -193521,8 +193966,8 @@
       ]
     },
     {
-      "sha": "7e1aaec6b43bbc7454df41ed59c3e7b8b1cda08f",
-      "short": "7e1aaec6",
+      "sha": "9fe6592d158ca45f510e4c2183b73ce80613d15d",
+      "short": "9fe6592d",
       "date": "2026-12-18 22:21",
       "message": "exam-gap RUN 34 seat 3.5 BANKED: part-macro305.ts 'The Determination of Income and Employment' (macro-kc-income-employment) landed whole — quiz key [2,3,2,0,2], 5 body + 6 solution SVGs (family macro3E), 15-exercise census 2/3/3/3/2/2 steps-array, the gap identity proved (120=4x30, 360=4x90) + the two closures verified + V5/V6 worlds + the fixed-price boundary honest, v-macro305 engine 52/0 GREEN (6,149 words); orchestrator-solo per the amendment-5 ladder; no token in any file",
       "filesChanged": 2,
@@ -193542,8 +193987,8 @@
       ]
     },
     {
-      "sha": "3bc7b4b9f12836d1f9bee7fb606a9168b2f636b3",
-      "short": "3bc7b4b9",
+      "sha": "81e4a0c2c781adabe2e7920708f740463d67ede2",
+      "short": "81e4a0c2",
       "date": "2026-12-18 22:22",
       "message": "exam-gap RUN 34 assembly: assemble_macro3.py -> ch-03.ts 334,994 bytes + book.ts chapter3 swap (5 lessons, STATUS refreshed, 7 planned chapters left); verify-macro-ch03.ts 95/95 ALL GREEN (engines re-run, shipped==parts x5, Z census: words 6,020/6,076/6,043/6,112/6,149, keys pinned pairwise-distinct vs ch.1+ch.2, 15-exercise census, figures, prereqs resolve, ids unique, palette+KaTeX hygiene); new scripts whitelisted in .gitignore; no token in any file",
       "filesChanged": 5,
@@ -193578,8 +194023,8 @@
       ]
     },
     {
-      "sha": "cbedee167aca71d5ee02455f37e53e0bb3330496",
-      "short": "cbedee16",
+      "sha": "028b1b8c8c342d6215d8c5bb20f4c444e0f021a2",
+      "short": "028b1b8c",
       "date": "2026-12-18 22:52",
       "message": "exam-gap RUN 34 svg-audit round: 25 findings fixed at source over three audit rounds (301 pill/glide-labels/axis-labels/dissaving-outside-wedge; 302 pill+R1-caption+k-curve-labels; 303 Fig1 E-label/Fig2 line-caps/Fig3 ×0.75+captions; 304 Fig1 I-labels/Fig2 census-pill/Fig3 1240-read; 305 Fig1 label-split/Fig2+Fig3 pills/Fig4 texts/Fig5 tick-labels+headers) — engines 60/62/58/52/52, verify-macro-ch03 95/95, re-assembled, re-packed (v3), rebuilt, standalone restarted; audit 24 SVGs / 0 issues; no token in any file",
       "filesChanged": 6,
@@ -193617,6 +194062,113 @@
           "del": 41
         }
       ]
+    },
+    {
+      "sha": "746238beea3a2eca5fe7c37e264cfd75b11bdfba",
+      "short": "746238be",
+      "date": "2026-12-18 23:06",
+      "message": "exam-gap RUN 34 run-end: macroeconomics ch.3 'The Keynesian Cross' CLOSED COMPLETE 5 of 5 — 30,400 chapter words (6,020/6,076/6,043/6,112/6,149), engines 60/62/58/52/52, verify-macro-ch03 95/95, pack v3 993 written, e2e-macro3 225/0, SVG audit 24/0 over four at-source rounds, coverage 861/861, toc 4023/4023; keys [0,0,0,1,4]/[3,3,3,4,2]/[4,4,4,0,1]/[1,2,1,2,4]/[2,3,2,0,2] pinned pairwise-distinct across the whole book; the fmge bulletin rider UNBLOCKED (nbe.edu.in) and the row extended; ledgers WORKLOG (root+project) + DETAILED_LOG + SOURCE_LOG + PROGRESS examGapRun34 + WORK_INVENTORY regenerated; pointer -> slot 5 languages/hindi ch.4 'The Sentence's Craft' (re-derived: ch.2/3 already written by runs 18/23) with the slot-5 ielts/toefl flagship duty contracted to RUN 35; no token in any file",
+      "filesChanged": 16,
+      "insertions": 9880,
+      "deletions": 21340,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 252,
+          "del": 252
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 2258,
+          "del": 2257
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 6497,
+          "del": 6483
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 0,
+          "del": 12001
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 441,
+          "del": 318
+        },
+        {
+          "path": "docs/research/macro-ch03-wip/part-macro305.ts",
+          "add": 29,
+          "del": 29
+        },
+        {
+          "path": "scripts/e2e-macro-31.page.js",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-macro-32.page.js",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-macro-33.page.js",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-macro-34.page.js",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-macro-35.page.js",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-macro3.sh",
+          "add": 107,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7ab96a2592f22453ab0b058c5b09250647d73a14",
+      "short": "7ab96a25",
+      "date": "2026-12-18 23:07",
+      "message": "exam-gap RUN 34: the final 304 'new: 1240' re-seat re-assembled into ch-03.ts (missed from the run-end commit; verify-macro-ch03 95/95 re-run on this tree; audit 0 issues verified on the prod standalone build of this content)",
+      "filesChanged": 1,
+      "insertions": 29,
+      "deletions": 29,
+      "files": [
+        {
+          "path": "src/data/library/books/economics-commerce/macroeconomics/ch-03.ts",
+          "add": 29,
+          "del": 29
+        }
+      ]
     }
   ],
   "totals": {
@@ -193626,7 +194178,7 @@
     "chaptersWritten": 219,
     "chaptersInProgress": 0,
     "lessonsWritten": 993,
-    "wordsAuthored": 7684316,
+    "wordsAuthored": 7684551,
     "termsDefined": 9211,
     "quizItems": 4965,
     "exerciseQuestions": 11216,
@@ -193636,7 +194188,7 @@
       "heading": 6594,
       "list": 921,
       "terms": 1323,
-      "image": 125,
+      "image": 126,
       "equation": 1129,
       "figure": 3553,
       "derivation": 1610,
