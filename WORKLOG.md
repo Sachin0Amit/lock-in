@@ -2124,3 +2124,5 @@ A parallel physics fire closed the SAME chapter concurrently and shipped first: 
 - **Ledgers:** PROGRESS += chemistryRun23 (newest-first); DETAILED_LOG += the run-23 block; SOURCE_LOG += the run-23 ground + consumption + raster-provenance entries; pointer -> RUN 24 (the full close-chain recipe with the ch.6 VLM-patch debt-first step and the live-bank re-probe law); WORK_INVENTORY regenerated. No token in any file.
 
 **RUN 23 PUSH RECORD:** (appended after the push — see the next block)
+
+- **RUN 23 PUSH RECORD:** pushed clean first-try, no collision — **fc1a28ba..30bb23e0 synced (HEAD -> main); anonymous ls-remote confirms refs/heads/main == 30bb23e0fb974e0ff1788aeb91b38649c8387642 == local HEAD.** The PAT lived only inside the single-use push command URL (never written to any file, config, log, message or commit, never echoed or printed; push output credential-masked). Zero unpushed commits remain on main; tree clean; the bank is recycle-proof on GitHub.
