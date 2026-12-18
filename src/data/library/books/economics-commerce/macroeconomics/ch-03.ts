@@ -2760,13 +2760,13 @@ export const lessonMacro305: Lesson = {
     { kind: 'callout', tone: 'definition', title: 'Full-employment output', text: '$Y_f$ is the output the economy produces when its labour and capital are fully employed at prevailing wages and prices — on world W, 1200 crore. It is a CAPACITY number set by the supply side; the Keynesian cross is a DEMAND model. Nothing forces $Y^* = Y_f$; the gap between them is this lesson’s subject.' },
     { kind: 'para', text: 'Before measuring the gap, one more question deserves its answer because a classical student would ask it first: if the economy saves 150 at equilibrium and firms invest 150, is the system not SELF-CORRECTING toward full employment through the loan market? The cross answers with its own silent comparison. The saving the economy does at 1080 (150) exactly finances the investment firms choose (150) — the leak-injection balance of lesson 3.4 holds at the WRONG income as comfortably as it would at the right one. Nothing in the two ledgers knows Yf exists. That is the analytical point of the whole construction: consistency of plans is a DIFFERENT condition from full employment of resources, and the classical mechanism (interest-rate adjustment making investment absorb any saving) is precisely the bridge this two-sector model does not build. The gap is what remains when the bridge is absent.' },
     { kind: 'heading', text: 'Equilibrium Below Full Employment' },
-    { kind: 'para', text: 'Measure the shortfall twice, because there are two rulers and the exam wants both. Ruler one — the VERTICAL (demand) gap at full employment: hold income at $Y_f = 1200$ and ask how much demand the economy generates there: $AD(1200) = 270 + 0.75 \\\times 1200 = 270 + 900 = 1170$. Capacity is 1200; demand is 1170; the deflationary (recessionary) gap is $1200 - 1170 = 30$ crore — the vertical distance Figure 1 shades at the dashed vertical. Ruler two — the HORIZONTAL (income) shortfall: $Y_f - Y^* = 1200 - 1080 = 120$ crore — how far the equilibrium sits left of capacity. The two measures describe the same misfortune at different heights, and the multiplier TIES them: $120 = 4 \\\times 30 = k \\\times \\\text{gap}$. Figure 2 draws the pair on one scale.' },
+    { kind: 'para', text: 'Measure the shortfall twice, because there are two rulers and the exam wants both. Ruler one — the VERTICAL (demand) gap at full employment: hold income at $Y_f = 1200$ and ask how much demand the economy generates there: $AD(1200) = 270 + 0.75 \\times 1200 = 270 + 900 = 1170$. Capacity is 1200; demand is 1170; the deflationary (recessionary) gap is $1200 - 1170 = 30$ crore — the vertical distance Figure 1 shades at the dashed vertical. Ruler two — the HORIZONTAL (income) shortfall: $Y_f - Y^* = 1200 - 1080 = 120$ crore — how far the equilibrium sits left of capacity. The two measures describe the same misfortune at different heights, and the multiplier TIES them: $120 = 4 \\times 30 = k \\times \\text{gap}$. Figure 2 draws the pair on one scale.' },
     { kind: 'derivation', title: 'The gap identity: ΔY = k × gap, proved', statement: 'The income shortfall between equilibrium and full employment equals the multiplier times the vertical demand gap measured at Yf.', steps: [
-      { label: 'Write the two levels', formula: 'Y^{*} = \\\frac{a + I}{1-b} \\\quad\\\text{and}\\\quad AD(Y_f) = a + b\\,Y_f + I', explanation: 'the equilibrium from the cross; the demand the economy would generate AT Yf.' },
+      { label: 'Write the two levels', formula: 'Y^{*} = \\frac{a + I}{1-b} \\quad\\text{and}\\quad AD(Y_f) = a + b\\,Y_f + I', explanation: 'the equilibrium from the cross; the demand the economy would generate AT Yf.' },
       { label: 'Form the vertical gap', formula: 'Y_f - AD(Y_f) = Y_f - (a + b\\,Y_f + I) = (1-b)\\,Y_f - (a + I)', explanation: 'collect terms — the gap is the capacity minus the demand it would attract.' },
-      { label: 'Form the horizontal shortfall', formula: 'Y_f - Y^{*} = Y_f - \\\frac{a+I}{1-b} = \\\frac{(1-b)\\,Y_f - (a+I)}{1-b}', explanation: 'put the shortfall over the common denominator.' },
-      { label: 'Compare', formula: 'Y_f - Y^{*} = \\\frac{1}{1-b}\\\left[Y_f - AD(Y_f)\\\right] = k \\\times \\\text{gap}', explanation: 'the shortfall is the gap AMPLIFIED — on world W: 120 = 4 × 30 exactly.' },
-    ], result: '$Y_f - Y^{*} = k \\\times \\\left[Y_f - AD(Y_f)\\\right]$: one gap, two measures, tied forever by the multiplier.' },
+      { label: 'Form the horizontal shortfall', formula: 'Y_f - Y^{*} = Y_f - \\frac{a+I}{1-b} = \\frac{(1-b)\\,Y_f - (a+I)}{1-b}', explanation: 'put the shortfall over the common denominator.' },
+      { label: 'Compare', formula: 'Y_f - Y^{*} = \\frac{1}{1-b}\\left[Y_f - AD(Y_f)\\right] = k \\times \\text{gap}', explanation: 'the shortfall is the gap AMPLIFIED — on world W: 120 = 4 × 30 exactly.' },
+    ], result: '$Y_f - Y^{*} = k \\times \\left[Y_f - AD(Y_f)\\right]$: one gap, two measures, tied forever by the multiplier.' },
     { kind: 'table', caption: 'The gap-pair census: world W and the mirror, both measures and both closures', head: ['Case', 'AD(Yf)', 'Vertical gap', 'Income measure', 'Closure'], rows: [
       ['Deflationary (I = 150)', '1170', '30 short', 'shortfall 120 = 4 × 30', 'ΔI = +30'],
       ['Inflationary (I = 270)', '1290', '90 over', 'overshoot 360 = 4 × 90', 'ΔI = −90'],
@@ -2779,16 +2779,16 @@ export const lessonMacro305: Lesson = {
     { kind: 'para', text: 'The involuntary-unemployment register deserves its own careful paragraph because the phrase carries a precise meaning exams test. A worker is involuntarily unemployed when they are willing to work at prevailing wages — same hours, same pay, same conditions — and cannot find a buyer for their labour. On world W at 1080, producing the extra 120 would require workers at the going wage; firms do not hire them because the OUTPUT would find no demand — the inventory arithmetic of Figure 5 again. The unemployment is not voluntary leisure, not skill mismatch, not wage stubbornness in this model: it is demand-shortfall unemployment, a category the classical framework barely had room for and the gap pair measures precisely. Note the model’s honesty about its own scope: whether real-world wages would eventually flex enough to matter is the classical reply, named and set aside in the boundary section — inside the model’s short run, the unemployed stay unemployed while every market except labour is in perfect balance.' },
     { kind: 'callout', tone: 'theorem', title: 'Involuntary unemployment at equilibrium', text: 'On world W the economy can be in full macroeconomic equilibrium — every plan consistent, no inventory signal, no tendency to change — while 120 crore of capacity goes unproduced and the workers who would have produced it are involuntarily unemployed. Willingness to work at prevailing wages is not enough; DEMAND must be there to buy what the workers would make. This is the analytical core of Keynes’s disagreement with the classical position, and the gap is its measuring stick.' },
     { kind: 'heading', text: 'Closing the Gap' },
-    { kind: 'para', text: 'The identity names the cure: to land income on 1200, add exactly the vertical gap to autonomous demand. $\\\Delta I = +30$ shifts the AD line up in parallel (intercept 270 → 300) and the crossing moves to $Y = 300/0.25 = 1200$ — the economy lands ON the dashed vertical, at full employment, with demand exactly absorbing capacity. Figure 3 draws the landing; the arithmetic verifies it in one line: $(120 + 180)/0.25 = 300/0.25 = 1200$. Notice what the closure did and did not do: it moved the EQUILIBRIUM to Yf — it did not merely push income temporarily — because the new plans are consistent AT 1200: consumption there is $120 + 900 = 1020$, investment 180, total 1200 exactly. The inventory signals at 1200, which used to say “cut production” (stocks rising 30), now say nothing: the pile-up is gone.' },
+    { kind: 'para', text: 'The identity names the cure: to land income on 1200, add exactly the vertical gap to autonomous demand. $\\Delta I = +30$ shifts the AD line up in parallel (intercept 270 → 300) and the crossing moves to $Y = 300/0.25 = 1200$ — the economy lands ON the dashed vertical, at full employment, with demand exactly absorbing capacity. Figure 3 draws the landing; the arithmetic verifies it in one line: $(120 + 180)/0.25 = 300/0.25 = 1200$. Notice what the closure did and did not do: it moved the EQUILIBRIUM to Yf — it did not merely push income temporarily — because the new plans are consistent AT 1200: consumption there is $120 + 900 = 1020$, investment 180, total 1200 exactly. The inventory signals at 1200, which used to say “cut production” (stocks rising 30), now say nothing: the pile-up is gone.' },
     { kind: 'para', text: 'The policy register reads the closure as a lever with the multiplier as its gearing. A government that wants to lift income by 120 does not spend 120 — it spends the GAP, 30, and lets the rounds carry it fourfold; a 30-crore public-works programme on world W is a full-employment programme. Equally, the identity prices the danger of UNDERSHOOTING: an injection of 15 moves the crossing only $15/0.25 = 60$ rupees, landing at 1140 with a 15-gap remaining — half-cures leave half-gaps, and the inventory mechanism then stabilizes the economy at the NEW, still-deficient equilibrium. The exam corner returns to this register; the honest caveat is the fixed-price assumption — the multiplier arithmetic presumes firms accommodate demand rather than raise prices, an assumption lesson 3.3 named and this lesson’s inflationary mirror will stress.' },
     { kind: 'figure', caption: 'Figure 3 · The closure: ΔI = +30 lifts AD in parallel and the crossing lands exactly on (1200, 1200) — full employment, with the inventory pile-up at Yf gone.', svg: macro3EFig2() },
     { kind: 'callout', tone: 'insight', title: 'The gap measures WHO must move', text: 'The vertical gap (30) is measured in SPENDING units — it is what buyers must add. The horizontal shortfall (120) is measured in INCOME units — it is what earnings must grow. The multiplier converts one into the other, 4 × 30 = 120, because spending added at the margin circulates. Exam questions hide the conversion by asking for either measure alone; the safe answer carries both.' },
     { kind: 'heading', text: 'The Inflationary Mirror' },
-    { kind: 'para', text: 'Run the same machinery with the sign flipped and the pressure reverses. Let autonomous investment rise to 270: aggregate demand becomes $390 + 0.75Y$ and the crossing moves to $Y = 390/0.25 = 1560$ — far PAST the capacity vertical. At full employment the economy would generate $AD(1200) = 390 + 900 = 1290$ of demand against 1200 of producible output: the inflationary gap is $1290 - 1200 = 90$ crore — demand that CANNOT be satisfied in real goods because the factories are already full. The income overshoot the demand pressure implies is $1560 - 1200 = 360 = 4 \\\times 90$ — but here the fixed-price assumption breaks first: with no excess capacity, the attempt to spend 1290 into a 1200 economy does not multiply into real income; it bids up PRICES. The gap is measured at Yf precisely because beyond it the model’s own boundary intervenes. Figure 4 draws the mirror; Figure 2 shows the pair together — 30/120 deflationary against 90/360 inflationary, the same multiplier gearing both directions.' },
+    { kind: 'para', text: 'Run the same machinery with the sign flipped and the pressure reverses. Let autonomous investment rise to 270: aggregate demand becomes $390 + 0.75Y$ and the crossing moves to $Y = 390/0.25 = 1560$ — far PAST the capacity vertical. At full employment the economy would generate $AD(1200) = 390 + 900 = 1290$ of demand against 1200 of producible output: the inflationary gap is $1290 - 1200 = 90$ crore — demand that CANNOT be satisfied in real goods because the factories are already full. The income overshoot the demand pressure implies is $1560 - 1200 = 360 = 4 \\times 90$ — but here the fixed-price assumption breaks first: with no excess capacity, the attempt to spend 1290 into a 1200 economy does not multiply into real income; it bids up PRICES. The gap is measured at Yf precisely because beyond it the model’s own boundary intervenes. Figure 4 draws the mirror; Figure 2 shows the pair together — 30/120 deflationary against 90/360 inflationary, the same multiplier gearing both directions.' },
     { kind: 'example', title: 'The inflationary closure, computed twice', steps: [
       'Split: the cure for an inflationary gap is to REMOVE demand: ΔI = −90 takes the line back to $300 + 0.75Y$.',
       'Now, the landing: $(120 + 180)/0.25 = 300/0.25 = 1200$ — exactly Yf.',
-      'So, the identity check: the overshoot was $360 = 4 \\\times 90$, and removing 90 of spending removes $4 \\\times 90 = 360$ of income pressure.',
+      'So, the identity check: the overshoot was $360 = 4 \\times 90$, and removing 90 of spending removes $4 \\times 90 = 360$ of income pressure.',
       'Hence the same lever works in both directions — add the deflationary gap, subtract the inflationary gap — because the multiplier is sign-blind (lesson 3.3’s symmetry, now in policy dress).',
     ], answer: 'ΔI = −90 removes the 90-gap and the 360-overshoot; income lands on 1200' },
     { kind: 'figure', caption: 'Figure 4 · The inflationary mirror: AD = 390 + 0.75Y crosses at 1560, past Yf = 1200 where demand 1290 exceeds capacity by 90 — the gap that cannot become real income and becomes price pressure instead.', svg: macro3EFig3() },
@@ -2806,18 +2806,18 @@ export const lessonMacro305: Lesson = {
       'Assemble AD and find the crossing: $Y^* = (a + I)/(1-b)$ — on world W, 1080.',
       'Lay the ruler: compare $Y^*$ with $Y_f$ — the direction names the gap.',
       'Measure at Yf: $AD(Y_f)$ against $Y_f$ — the vertical gap (30 deflationary, 90 inflationary).',
-      'Tie the measures: the income shortfall or overshoot is $k \\\times$ the vertical gap (120, 360).',
-      'State the closure: $\\\Delta I = \\\mp \\\text{gap}$ lands income on $Y_f$ — and name the fixed-price boundary in the same breath.',
+      'Tie the measures: the income shortfall or overshoot is $k \\times$ the vertical gap (120, 360).',
+      'State the closure: $\\Delta I = \\mp \\text{gap}$ lands income on $Y_f$ — and name the fixed-price boundary in the same breath.',
     ] },
-    { kind: 'formula', name: 'The gap identity', latex: 'Y_f - Y^{*} = k \\\times \\\left[Y_f - AD(Y_f)\\\right]', note: 'world W deflationary: 120 = 4 × 30; the two measures are one gap amplified' },
-    { kind: 'formula', name: 'The deflationary closure', latex: '\\\Delta I = Y_f - AD(Y_f) \\;\\\Rightarrow\\; Y = Y_f', note: 'ΔI = +30 → (120 + 180)/0.25 = 1200 exactly' },
-    { kind: 'formula', name: 'The inflationary mirror', latex: 'AD(Y_f) - Y_f \\\text{ is the excess} \\\quad (1290 - 1200 = 90); \\\quad \\\text{overshoot} = k \\\times 90 = 360', note: 'beyond Yf the pressure is inflationary, not real income — the model boundary' },
+    { kind: 'formula', name: 'The gap identity', latex: 'Y_f - Y^{*} = k \\times \\left[Y_f - AD(Y_f)\\right]', note: 'world W deflationary: 120 = 4 × 30; the two measures are one gap amplified' },
+    { kind: 'formula', name: 'The deflationary closure', latex: '\\Delta I = Y_f - AD(Y_f) \\;\\Rightarrow\\; Y = Y_f', note: 'ΔI = +30 → (120 + 180)/0.25 = 1200 exactly' },
+    { kind: 'formula', name: 'The inflationary mirror', latex: 'AD(Y_f) - Y_f \\text{ is the excess} \\quad (1290 - 1200 = 90); \\quad \\text{overshoot} = k \\times 90 = 360', note: 'beyond Yf the pressure is inflationary, not real income — the model boundary' },
     { kind: 'para', text: 'The variants earn their keep in the exercises, and one comparative paragraph here sets them up. V5 is world W rebuilt with a bigger leak-reverse: $C = 100 + 0.8Y$, $I = 140$ — equilibrium 1200 against a ruler of 1500, so the deflationary case repeats with a 60 gap and a 300 shortfall (its k = 5 carries the gap fivefold). V6 is V5 tilted the other way: investment 260 puts the crossing at 1800, past the 1500 ruler — a 60 inflationary gap and a 300 overshoot, the same fivefold gearing. The symmetry across the two variants is exact (the same 60 gap priced the same way in both directions, mirroring W’s own pair) and it is pedagogical: once the identity is proven, EVERY world’s gap arithmetic is the same three substitutions — find the crossing, read AD at the ruler, multiply. The exercises run all four cases; the exam versions run thousands, always with this skeleton.' },
     { kind: 'example', title: 'One gap pair end-to-end: world W’s deflationary case in five lines', steps: [
       'Split: write AD: $270 + 0.75Y$; find the crossing: $Y^* = 270/0.25 = 1080$.',
       'Now, lay the ruler: $Y^* = 1080 < Y_f = 1200$ — the deflationary case.',
       'So, measure at the ruler: $AD(1200) = 270 + 900 = 1170$; the gap is $1200 - 1170 = 30$.',
-      'Check the tie: the shortfall $1200 - 1080 = 120 = 4 \\\times 30$ — the identity closes.',
+      'Check the tie: the shortfall $1200 - 1080 = 120 = 4 \\times 30$ — the identity closes.',
       'State the lever: $\\Delta I = +30$ lands the crossing on 1200 exactly — full employment becomes an equilibrium.',
     ], answer: 'Gap 30, shortfall 120 = 4 × 30, closure ΔI = +30' },
     { kind: 'para', text: 'The mirror case teaches one more discipline before the boundary: separating the MEASURE from the FORECAST. The inflationary gap of 90 is measured at Yf — a comparison of planned demand with capacity at one income — and it is a valid, useful number even though the crossing at 1560 is not a valid income forecast. The exam version of the confusion: “calculate the equilibrium income when I = 270” — the honest answer reports the crossing 1560 as the demand-implied number AND immediately states that real income cannot exceed 1200, so the excess 90 (and its 360 implied overshoot) is price pressure, not product. Candidates who print 1560 bare lose the boundary mark; candidates who refuse the arithmetic lose the measure mark; the full-credit sentence carries both numbers with the boundary named between them. This pattern — measure honestly, forecast within the model’s warrant — is the single most transferable habit this chapter teaches.' },
@@ -2828,8 +2828,8 @@ export const lessonMacro305: Lesson = {
       { term: 'Deflationary (recessionary) gap', def: 'The vertical shortfall of demand AT Yf: AD(1200) = 1170 against capacity 1200 — gap 30. Its income mirror is the 120 shortfall, four times the gap.' },
       { term: 'Inflationary gap', def: 'The vertical EXCESS of demand at Yf: AD(1200) = 1290 against 1200 — gap 90. Beyond Yf it becomes price pressure, not real output.' },
       { term: 'Involuntary unemployment', def: 'Workers willing to work at prevailing wages whom demand cannot absorb — the 120-crore shortfall’s face. It exists AT equilibrium, which is the Keynesian case against the classical self-cure.' },
-      { term: 'Gap identity', def: 'The multiplier tie between the measures: $Y_f - Y^{*} = k \\\times [Y_f - AD(Y_f)]$ — one misfortune, two rulers, k in between.' },
-      { term: 'Gap closure', def: 'The policy lever: $\\\Delta I = \\\mp$ the vertical gap lands income on Yf (plus 30 up from the deflationary side, minus 90 down from the inflationary side) — the multiplier supplies the amplification.' },
+      { term: 'Gap identity', def: 'The multiplier tie between the measures: $Y_f - Y^{*} = k \\times [Y_f - AD(Y_f)]$ — one misfortune, two rulers, k in between.' },
+      { term: 'Gap closure', def: 'The policy lever: $\\Delta I = \\mp$ the vertical gap lands income on Yf (plus 30 up from the deflationary side, minus 90 down from the inflationary side) — the multiplier supplies the amplification.' },
       { term: 'Fixed-price assumption', def: 'Firms accommodate demand by changing output, not prices — the model’s boundary, invisible below Yf and breached by the inflationary case, where demand pressure becomes price rises.' },
       { term: 'Excess-capacity assumption', def: 'Idle labour and machines stand ready below Yf, making the multiplier’s rounds genuinely productive — the second boundary assumption, and the reason the deflationary case is the model’s home turf.' },
     ] },
@@ -2845,8 +2845,8 @@ export const lessonMacro305: Lesson = {
     { kind: 'exercises', title: 'Exercises — the gap pair', sets: [
       { level: 'L1', questions: [
         { q: 'Compute AD at full employment on world W (C = 120 + 0.75Y, I = 150, Yf = 1200).', answer: 'AD(Yf) = 1170', solution: [
-          'Split: $AD(Y_f) = 120 + 0.75 \\\times 1200 + 150$.',
-          'Now, $0.75 \\\times 1200 = 900$, so $AD = 120 + 900 + 150$.',
+          'Split: $AD(Y_f) = 120 + 0.75 \\times 1200 + 150$.',
+          'Now, $0.75 \\times 1200 = 900$, so $AD = 120 + 900 + 150$.',
           'So, AD(Yf) = 1170.',
           'Hence demand falls 30 short of the 1200 capacity — the gap measured at the ruler.',
         ] },
@@ -2867,7 +2867,7 @@ export const lessonMacro305: Lesson = {
         { q: 'Compute the deflationary gap on world W and tie it to the income shortfall by the multiplier.', answer: 'Gap 30; shortfall 120 = 4 × 30', solution: [
           'Split: $AD(1200) = 1170$, so the vertical gap is $1200 - 1170 = 30$.',
           'Now, the multiplier is $k = 4$.',
-          'So, the identity gives $Y_f - Y^* = 4 \\\times 30 = 120$ — matching the direct read.',
+          'So, the identity gives $Y_f - Y^* = 4 \\times 30 = 120$ — matching the direct read.',
           'Hence one misfortune, two measures, tied by k.',
         ], figures: [{ caption: 'The gap read at Yf: demand 1170 against capacity 1200 — the vertical 30 that the multiplier carries to a 120 shortfall.', svg: macro3ESF1() }] },
         { q: 'Find V5’s equilibrium income (C = 100 + 0.8Y, I = 140) and state its relation to Yf = 1500.', answer: 'Y* = 1200; 300 below Yf', solution: [
@@ -2879,7 +2879,7 @@ export const lessonMacro305: Lesson = {
       ] },
       { level: 'L3', questions: [
         { q: 'Close world W’s deflationary gap: find the ΔI that lands income exactly on 1200 and verify.', answer: 'ΔI = +30; Y lands on 1200', solution: [
-          'Split: the closure adds the vertical gap: $\\\Delta I = 1200 - 1170 = 30$.',
+          'Split: the closure adds the vertical gap: $\\Delta I = 1200 - 1170 = 30$.',
           'Now, the new line is $300 + 0.75Y$, and $300/0.25 = 1200$.',
           'So, income lands exactly on Yf.',
           'Check the identity: the shortfall 120 = 4 × 30 — the multiplier carried the 30 the whole distance.',
@@ -2891,9 +2891,9 @@ export const lessonMacro305: Lesson = {
           'Hence the arrows converge on 1080 — the mechanism stabilizes the PLANS’ agreement, and Yf has no veto.',
         ], figures: [{ caption: 'The inventory arrows: stocks fall 20 at 1000 and rise 30 at Yf = 1200 — both point to 1080.', svg: macro3ESF4() }] },
         { q: 'In V5, compute the deflationary gap and the income shortfall.', answer: 'Gap 60; shortfall 300 = 5 × 60', solution: [
-          'Split: $AD(1500) = 100 + 0.8 \\\times 1500 + 140 = 100 + 1200 + 140 = 1440$.',
+          'Split: $AD(1500) = 100 + 0.8 \\times 1500 + 140 = 100 + 1200 + 140 = 1440$.',
           'Now, the gap is $1500 - 1440 = 60$.',
-          'So, the identity gives the shortfall $5 \\\times 60 = 300$ — matching $1500 - 1200$.',
+          'So, the identity gives the shortfall $5 \\times 60 = 300$ — matching $1500 - 1200$.',
           'Hence V5 repeats W’s structure with its own k: bigger gap, bigger multiplier, same tie.',
         ], figures: [{ caption: 'The V5 cross: AD₀ crosses at 1200, the closure line at 1500 — a 60 gap carried fivefold.', svg: macro3ESF5() }] },
       ] },
@@ -2901,11 +2901,11 @@ export const lessonMacro305: Lesson = {
         { q: 'On world W, investment rises to 270. Compute the new crossing, the inflationary gap at Yf, and the implied overshoot.', answer: 'Y = 1560; gap 90; overshoot 360', solution: [
           'Split: $AD = 390 + 0.75Y$, so the crossing is $390/0.25 = 1560$.',
           'Now, $AD(1200) = 390 + 900 = 1290$ — the gap at Yf is $1290 - 1200 = 90$.',
-          'So, the implied overshoot is $1560 - 1200 = 360 = 4 \\\times 90$.',
+          'So, the implied overshoot is $1560 - 1200 = 360 = 4 \\times 90$.',
           'Hence the mirror is exact — but past Yf the 360 is demand pressure, not product: prices adjust.',
         ], figures: [{ caption: 'The inflationary wedge zoom: AD(1200) = 1290 against capacity 1200 — the 90 that cannot become goods.', svg: macro3ESF3() }] },
         { q: 'Find the ΔI that removes world W’s inflationary gap exactly.', answer: 'ΔI = −90; income lands on 1200', solution: [
-          'Split: remove the vertical excess: $\\\Delta I = -(1290 - 1200) = -90$.',
+          'Split: remove the vertical excess: $\\Delta I = -(1290 - 1200) = -90$.',
           'Now, the line returns to $300 + 0.75Y$ and the crossing is $300/0.25 = 1200$.',
           'So, the landing is exact — full employment with the pressure gone.',
           'Check: the overshoot 360 = 4 × 90 confirms the multiplier pricing on the way down.',
@@ -2913,7 +2913,7 @@ export const lessonMacro305: Lesson = {
         { q: 'In V6 (V5’s economy with I = 260), compute the crossing, the gap at Yf, and the overshoot.', answer: 'Y = 1800; gap 60; overshoot 300', solution: [
           'Split: $AD = 360 + 0.8Y$, so the crossing is $360/0.2 = 1800$.',
           'Now, $AD(1500) = 360 + 1200 = 1560$ — the gap is $1560 - 1500 = 60$.',
-          'So, the implied overshoot is $1800 - 1500 = 300 = 5 \\\times 60$.',
+          'So, the implied overshoot is $1800 - 1500 = 300 = 5 \\times 60$.',
           'Hence V6 mirrors V5 exactly as 3.5’s world-W pair does — the same economy tilted the other way by the same 120 of investment.',
         ] },
       ] },
@@ -2922,7 +2922,7 @@ export const lessonMacro305: Lesson = {
           'Split: the vertical gap is demand NOT materialized at capacity — spending that would have launched rounds.',
           'Now, each unit of that missing demand would have multiplied through the ledger at $1/(1-b)$.',
           'So, the income that fails to materialize is the gap TIMES the multiplier — the rounds never fired.',
-          'Algebra: $Y_f - Y^* = [(1-b)Y_f - (a+I)]/(1-b) = k \\\times [Y_f - AD(Y_f)]$.',
+          'Algebra: $Y_f - Y^* = [(1-b)Y_f - (a+I)]/(1-b) = k \\times [Y_f - AD(Y_f)]$.',
           'Hence 30 of missing spending on world W is 120 of missing income — one misfortune at two heights.',
         ] },
         { q: 'State the two boundary assumptions the gap arithmetic stands on, and name where each is visible in this lesson’s numbers.', answer: 'Fixed prices; excess capacity — visible in the closure and breached past Yf', solution: [
@@ -2934,12 +2934,12 @@ export const lessonMacro305: Lesson = {
         ] },
       ] },
       { level: 'L6', questions: [
-        { q: 'Prove the gap identity from primitives: $Y_f - Y^{*} = k \\\times [Y_f - AD(Y_f)]$, and verify it on world W and V5.', answer: 'Proved; 120 = 4 × 30 on W and 300 = 5 × 60 on V5', solution: [
+        { q: 'Prove the gap identity from primitives: $Y_f - Y^{*} = k \\times [Y_f - AD(Y_f)]$, and verify it on world W and V5.', answer: 'Proved; 120 = 4 × 30 on W and 300 = 5 × 60 on V5', solution: [
           'Split: write $Y^* = (a + I)/(1-b)$ and $AD(Y_f) = a + bY_f + I$.',
           'Now, $Y_f - AD(Y_f) = (1-b)Y_f - (a + I)$ — collect the terms.',
           'So, dividing by (1 − b): $[Y_f - AD(Y_f)]/(1-b) = Y_f - (a+I)/(1-b) = Y_f - Y^*$.',
-          'Hence $Y_f - Y^{*} = k \\\times [Y_f - AD(Y_f)]$ — the identity, world-independent.',
-          'Verify: W gives $120 = 4 \\\times 30$; V5 gives $300 = 5 \\\times 60$ — both tie exactly.',
+          'Hence $Y_f - Y^{*} = k \\times [Y_f - AD(Y_f)]$ — the identity, world-independent.',
+          'Verify: W gives $120 = 4 \\times 30$; V5 gives $300 = 5 \\times 60$ — both tie exactly.',
         ], figures: [{ caption: 'The gap-pair bars: 30/120 deflationary against 90/360 inflationary — both income measures are k times their AD gaps.', svg: macro3ESF6() }] },
         { q: 'Write the one-paragraph policy-mix verdict this chapter’s machinery licenses: what the cross says a government can do about each gap, and what it cannot.', answer: 'Add the deflationary gap or remove the inflationary gap via demand; the cross cannot fix supply-side capacity', solution: [
           'Split: the deflationary gap is a DEMAND shortfall with idle capacity — the cross licenses adding it: ΔI = +30, k carries it to 1200.',
