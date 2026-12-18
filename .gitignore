@@ -2223,4 +2223,5 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/fig-run48-capture.sh
 !/scripts/e2e-ans32.sh
 !/scripts/e2e-ans32.page.js
-
+!/scripts/audit-sm-ch02-svg.sh
+!/scripts/tmp-sm2/

@@ -69,12 +69,10 @@ const somGF1 = (): string => {
   const ux0 = X(0.02), uy0 = Y(330), ux1 = X(0.01835), uy1 = Y(0)
   parts.push(somGLine(ux0, uy0, ux1, uy1, c204.red, 2.4))
   parts.push(somGDot(ux0, uy0, c204.red, 5))
-  parts.push(somGTxt(ux0 + 6, uy0 - 6, '(0.0200, 330)', 10, c204.red, 'start', '700'))
+  parts.push(somGTxt(x0 + 4, 46, 'cycle (0.0200, 330)', 10, c204.red, 'start', '700'))
   parts.push(somGDot(ux1, uy1, c204.amber, 5))
-  parts.push(somGTxt(ux1 - 4, uy1 + 16, 'set 0.0183', 9.5, c204.amber, 'end', '700'))
   parts.push(somGTxt((x0 + x1) / 2, 292, 'ε (the full register)', 11, c204.ink))
-  parts.push(somGTxt(x0 + 34, 52, 'unload', 10.5, c204.red, 'start', '700'))
-  const zx0 = 296, zx1 = 528, zy0 = 252, zyT = 60
+    const zx0 = 296, zx1 = 528, zy0 = 252, zyT = 60
   const ZX = (e: number) => zx0 + ((e - 0.0175) / 0.0032) * (zx1 - zx0)
   const ZY = (s: number) => zy0 - (s / 345) * (zy0 - zyT)
   parts.push(somGRect(274, 30, 262, 246, c204.panel, c204.sep, 1.2, 8))
@@ -84,11 +82,11 @@ const somGF1 = (): string => {
   parts.push(somGLine(ZX(0.01835), zy0, ZX(0.02), ZY(330), c204.red, 3))
   parts.push(somGDot(ZX(0.02), ZY(330), c204.red, 5))
   parts.push(somGTxt(ZX(0.02) - 8, ZY(330) - 10, 'load (0.0200, 330.0000)', 10.5, c204.red, 'end', '700'))
-  parts.push(somGTxt(ZX(0.01835), zy0 + 16, '0.0183500', 10.5, c204.amber, 'middle', '700'))
+  parts.push(somGTxt(ZX(0.01835) - 6, zy0 - 12, '0.0183500', 10.5, c204.amber, 'end', '700'))
   parts.push(somGLine(zx0, ZY(0.0016500 * 43 / 1), zx1, ZY(0.0016500 * 43 / 1) - 4, c204.sep, 1.2, '3 4'))
-  parts.push(somGTxt(zx0 + 8, zyT + 8, 'unload ∥ elastic slope', 10.5, c204.tealInk, 'start', '700'))
-  parts.push(somGTxt(zx0 + 8, zyT + 24, 'recovery 0.0016500', 10.5, c204.tealInk, 'start'))
-  parts.push(somGTxt(zx0 + 8, zyT + 40, 'set 0.0183500', 10.5, c204.amber, 'start'))
+  parts.push(somGTxt(zx0 + 8, zyT + 34, 'unload ∥ elastic slope', 10.5, c204.tealInk, 'start', '700'))
+  parts.push(somGTxt(zx0 + 8, zyT + 50, 'recovery 0.0016500', 10.5, c204.tealInk, 'start'))
+  parts.push(somGTxt(zx0 + 8, zyT + 66, 'set 0.0183500', 10.5, c204.amber, 'start'))
   return somGSvg(560, 316, 'The load-unload cycle: the full register with the cycle marked, and the zoomed corner where the parallel unload line lands at permanent set 0.0183500', parts)
 }
 
@@ -101,17 +99,17 @@ const somGF2 = (): string => {
   const recW = bw * 0.00165 / 0.02
   parts.push(somGRect(bx, by, recW, bh, c204.teal, '', 0, 5))
   parts.push(somGRect(bx + recW, by, bw - recW, bh, c204.amber, '', 0, 5))
-  parts.push(somGTxt(bx + recW / 2, by + 28, 'recovery', 10.5, c204.white, 'middle', '700'))
+  parts.push(somGTxt(bx + recW / 2, 62, 'recovery', 10.5, c204.tealInk, 'middle', '700'))
   parts.push(somGTxt(bx + recW + (bw - recW) / 2, by + 28, 'permanent set', 11.5, c204.white, 'middle', '700'))
-  parts.push(somGTxt(bx + recW / 2, by - 10, '0.0016500', 11.5, c204.tealInk, 'middle', '700'))
-  parts.push(somGTxt(bx + recW / 2, by - 26, '8.25%', 10.5, c204.mid, 'middle'))
+  parts.push(somGTxt(bx + recW / 2, 78, '0.0016500', 11.5, c204.tealInk, 'middle', '700'))
+  parts.push(somGTxt(bx + recW / 2, 92, '8.25%', 10.5, c204.mid, 'middle'))
   parts.push(somGTxt(bx + recW + (bw - recW) / 2, by - 10, '0.0183500', 11.5, c204.amber, 'middle', '700'))
   parts.push(somGTxt(bx + recW + (bw - recW) / 2, by - 26, '91.75%', 10.5, c204.mid, 'middle'))
   parts.push(somGLine(bx, by + bh + 8, bx + bw, by + bh + 8, c204.ink, 2))
   parts.push(somGTxt(bx + bw / 2, by + bh + 30, 'load strain 0.0200 — the shares ALWAYS sum to it', 11.5, c204.ink, 'middle', '700'))
   parts.push(somGTxt(bx + bw / 2, by + bh + 50, 'on the 50 mm gauge: elastic Δ 0.0825 mm + plastic Δ 0.9175 mm', 11, c204.tealInk, 'middle'))
   parts.push(somGTxt(bx + bw / 2, by + bh + 70, '(the same split, now in machine-visible millimeters)', 10.5, c204.mid, 'middle'))
-  return somGSvg(560, 220, 'The elastic and plastic shares of the 0.0200 load strain: recovery 0.0016500 plus permanent set 0.0183500, gauge deltas 0.0825 and 0.9175 mm', parts)
+  return somGSvg(560, 244, 'The elastic and plastic shares of the 0.0200 load strain: recovery 0.0016500 plus permanent set 0.0183500, gauge deltas 0.0825 and 0.9175 mm', parts)
 }
 
 /* F3 — the reloading path: the reload climbs the unload line; the new
@@ -129,21 +127,21 @@ const somGF3 = (): string => {
   parts.push(somGLine(zx0, ZY(250), zx1, ZY(250), c204.mid, 1.6, '6 5'))
   parts.push(somGTxt(zx0 + 6, ZY(250) - 6, 'old yield 250.0000', 10.5, c204.mid, 'start'))
   parts.push(somGLine(zx0, ZY(330), zx1, ZY(330), c204.teal, 1.8, '6 5'))
-  parts.push(somGTxt(zx0 + 6, ZY(330) - 6, 'new proportional limit 330.0000', 11, c204.teal, 'start', '700'))
+  parts.push(somGTxt(ZX(0.02) - 12, ZY(330) - 6, 'new proportional limit 330.0000', 11, c204.teal, 'end', '700'))
   parts.push(somGLine(ZX(0.01835), ZY(0), ZX(0.02), ZY(330), c204.red, 2.6, '5 4'))
   parts.push(somGTxt(ZX(0.0194), ZY(120), 'the unload line', 10.5, c204.red, 'start'))
   parts.push(somGArrow(ZX(0.01875), ZY(60), ZX(0.0195), ZY(240), c204.orange, 2.6))
   parts.push(somGTxt(ZX(0.0198), ZY(290), 'reload climbs the SAME line', 11, c204.orange, 'start', '700'))
-  parts.push(somGPoly([[ZX(0.02), ZY(330)], [ZX(0.03), ZY(355)], [ZX(0.05), ZY(380)]], c204.green, 2.8))
+  parts.push(somGPoly([[ZX(0.02), ZY(330)], [ZX(0.0215), ZY(344)], [ZX(0.0227), ZY(352)]], c204.green, 2.8))
   parts.push(somGDot(ZX(0.02), ZY(330), c204.red, 5))
   parts.push(somGArrowRaise(parts, ZX, ZY))
   parts.push(somGTxt(zx1 + 40, 160, 'raise = 80.0000 MPa', 11.5, c204.teal, 'start', '700'))
   parts.push(somGTxt(zx1 + 40, 178, '(the hardening dividend)', 10.5, c204.mid, 'start'))
-  parts.push(somGTxt(zx0 + 6, zyT - 12, 'beyond (0.02, 330) the curve resumes: 380 at ε 0.05', 10.5, c204.mid, 'start'))
+  parts.push(somGTxt(zx0 + 6, zyT - 12, 'beyond the wall the register curve resumes (380 at ε 0.05, off-frame)', 10.5, c204.mid, 'start'))
   return somGSvg(560, 292, 'The reloading path climbs the unload line: the new proportional limit 330.0000 raises the wall 80.0000 over the old yield', parts)
 }
 const somGArrowRaise = (parts: string[], ZX: (e: number) => number, ZY: (s: number) => number): string => {
-  parts.push(somGLine(ZX(0.05) + 10, ZY(250), ZX(0.05) + 10, ZY(330), c204.teal, 2.2))
+  parts.push(somGLine(ZX(0.0225) + 14, ZY(250), ZX(0.0225) + 14, ZY(330), c204.teal, 2.2))
   return ''
 }
 
@@ -161,7 +159,7 @@ const somGF4 = (): string => {
     parts.push(somGTxt(X(p), y0 + 20, lab, 10.5, c204.mid))
   }
   parts.push(somGTxt((x0 + x1) / 2, y0 + 40, 'cycles to failure N (log)', 11.5, c204.ink))
-  parts.push(somGTxt(x0 - 40, (y0 + yT) / 2, 'amplitude (MPa)', 11.5, c204.ink, 'middle'))
+  parts.push(somGTxt(x0 - 34, (y0 + yT) / 2, 'amp (MPa)', 11.5, c204.ink, 'middle'))
   parts.push(somGLine(x0, Y(200), x1, Y(200), c204.teal, 2.2, '7 5'))
   parts.push(somGTxt(x1 - 8, Y(200) - 8, 'Se = 200.0000 MPa', 11.5, c204.teal, 'end', '700'))
   const steel: [number, number][] = [[0, 320], [0.2, 260], [0.35, 235], [0.5, 220], [0.62, 208], [0.75, 202], [0.9, 200.5], [1, 200]]
@@ -169,12 +167,12 @@ const somGF4 = (): string => {
   parts.push(somGTxt(X(0.42), Y(262), 'steel — the knee', 11.5, c204.green, 'middle', '700'))
   const alu: [number, number][] = [[0.3, 260], [0.5, 180], [0.7, 130], [0.9, 95], [1, 85]]
   parts.push(somGPoly(alu.map(([p, s]) => [X(p), Y(s)] as [number, number]), c204.orange, 3))
-  parts.push(somGTxt(X(0.78), Y(120), 'aluminum — NO knee', 11.5, c204.orange, 'middle', '700'))
+  parts.push(somGTxt(X(0.78), Y(120) - 24, 'aluminum — NO knee', 11.5, c204.orange, 'middle', '700'))
   parts.push(somGDot(X(0.5), Y(150), c204.teal, 5))
-  parts.push(somGTxt(X(0.5) + 8, Y(150) + 4, '±150 survives (under the knee)', 10.5, c204.tealInk, 'start'))
+  parts.push(somGTxt(X(0.5) + 8, Y(150) + 56, '±150 survives (under the knee)', 10.5, c204.tealInk, 'start'))
   parts.push(somGDot(X(0.5), Y(220), c204.red, 5))
-  parts.push(somGTxt(X(0.5) + 8, Y(220) + 4, '±220 fails at finite life', 10.5, c204.red, 'start'))
-  return somGSvg(560, 300, 'The S-N census: steel curves down to the endurance-limit knee at 200.0000 MPa; aluminum declines with no knee; 150 survives, 220 fails', parts)
+  parts.push(somGTxt(X(0.5) + 8, Y(220) - 16, '±220 fails at finite life', 10.5, c204.red, 'start'))
+  return somGSvg(560, 312, 'The S-N census: steel curves down to the endurance-limit knee at 200.0000 MPa; aluminum declines with no knee; 150 survives, 220 fails', parts)
 }
 
 /* F5 — the FOS census: working 150 against yield 250 -> 1.6667 and

@@ -5,9 +5,8 @@
     "skipLibCheck": true
   },
   "include": [
-    "docs/research/sm-ch02-wip/part-som201.ts",
-    "docs/research/sm-ch02-wip/part-som202.ts",
-    "docs/research/sm-ch02-wip/part-som203.ts",
-    "src/data/library/books/engineering/strength-of-materials/book.ts"
+    "src/data/library/books/engineering/strength-of-materials/ch-02.ts",
+    "src/data/library/books/engineering/strength-of-materials/book.ts",
+    "scripts/verify-sm-ch02.ts"
   ]
 }

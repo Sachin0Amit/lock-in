@@ -70,7 +70,7 @@ const somFF1 = (): string => {
   parts.push(somFTxt(280, 118, '', 10, c203.mid))
   parts.push(somFTxt(340, 112, 'upper grip', 11, c203.tealInk, 'start'))
   parts.push(somFRect(266, 138, 28, 52, c203.amber, '', 0, 2))
-  parts.push(somFTxt(280, 132, 'gauge L₀ = 50 mm, d₀ = 10 mm', 11, c203.tealInk, 'middle', '700'))
+  parts.push(somFTxt(336, 132, 'gauge L₀ = 50 mm, d₀ = 10 mm', 11, c203.tealInk, 'start', '700'))
   parts.push(somFLine(258, 150, 262, 150, c203.red, 2))
   parts.push(somFLine(298, 150, 302, 150, c203.red, 2))
   parts.push(somFLine(258, 176, 262, 176, c203.red, 2))
@@ -100,7 +100,7 @@ const somFF2 = (): string => {
   parts.push(somFLine(lx, ly, lx + lw + 12, ly, c203.ink, 2))
   parts.push(somFLine(lx, ly, lx, ly - lh - 14, c203.ink, 2))
   parts.push(somFTxt(lx + lw / 2, ly + 22, 'Δ (mm)', 11.5, c203.ink))
-  parts.push(somFTxt(lx - 34, ly - lh / 2, 'F (kN)', 11.5, c203.ink, 'middle'))
+  parts.push(somFTxt(lx - 34, ly - lh / 2 - 24, 'F (kN)', 11.5, c203.ink, 'middle'))
   const mcurve: [number, number][] = [[0, 0], [0.0625, 19.635], [0.75, 19.635], [2, 24.2], [5, 28.9], [9, 31.4159], [12.5, 25.1327]]
   parts.push(somFPoly(mcurve.map(([d, f]) => [FX(d), FY(f)] as [number, number]), c203.green, 3))
   parts.push(somFDot(FX(0.0625), FY(19.635), c203.amber, 5))
@@ -114,7 +114,7 @@ const somFF2 = (): string => {
   parts.push(somFLine(rx, ry, rx + rw + 12, ry, c203.ink, 2))
   parts.push(somFLine(rx, ry, rx, ry - rh - 14, c203.ink, 2))
   parts.push(somFTxt(rx + rw / 2, ry + 22, 'ε (dimensionless)', 11.5, c203.ink))
-  parts.push(somFTxt(rx - 40, ry - rh / 2, 'σ (MPa)', 11.5, c203.ink, 'middle'))
+  parts.push(somFTxt(rx - 40, ry - rh / 2 - 44, 'σ (MPa)', 11.5, c203.ink, 'middle'))
   const scurve: [number, number][] = [[0, 0], [0.00125, 250], [0.015, 250], [0.02, 330], [0.05, 380], [0.1, 395], [0.18, 400], [0.25, 320]]
   parts.push(somFPoly(scurve.map(([e, s]) => [SX(e), SY(s)] as [number, number]), c203.green, 3))
   parts.push(somFDot(SX(0.00125), SY(250), c203.amber, 5))
@@ -138,7 +138,7 @@ const somFF3 = (): string => {
   const cx = 210, cy = 96, r = 72
   parts.push(somFLine(40, 168, 470, 168, c203.ink, 3))
   parts.push(somFRect(40, 168, 430, 26, c203.panel, '', 0, 0))
-  parts.push(somFTxt(52, 186, 'the specimen surface', 11, c203.mid, 'start'))
+  parts.push(somFTxt(60, 162, 'the specimen surface', 10, c203.mid, 'start'))
   parts.push(somFCirc(cx, cy, r, c203.teal, c203.tealInk, 2.5))
   parts.push(somFTxt(cx, cy - 6, 'ball D = 10 mm', 12, c203.white, 'middle', '700'))
   parts.push(somFTxt(cx, cy + 12, 'P = 3000 kgf', 11, c203.white))
@@ -146,11 +146,11 @@ const somFF3 = (): string => {
   const t = 5 - Math.sqrt(21)
   const ix = cx - c * 14.4, iy = 168
   parts.push(`<path d="M ${ix} ${iy} Q ${cx} ${iy + t * 14.4 + 26} ${cx + c * 14.4} ${iy}" fill="${c203.amber}" stroke="${c203.amber}" stroke-width="2"/>`)
-  parts.push(somFLine(ix, iy - 14, ix, iy + 8, c203.red, 2))
-  parts.push(somFLine(cx + c * 14.4, iy - 14, cx + c * 14.4, iy + 8, c203.red, 2))
-  parts.push(somFTxt(cx, iy - 20, 'indent chord d = 4.00 mm', 12, c203.red, 'middle', '700'))
+  parts.push(somFLine(ix, iy - 14, ix, iy + 4, c203.red, 2))
+  parts.push(somFLine(cx + c * 14.4, iy - 14, cx + c * 14.4, iy + 4, c203.red, 2))
+  parts.push(somFTxt(cx, 214, 'indent chord d = 4.00 mm', 12, c203.red, 'middle', '700'))
   parts.push(somFArrow(cx + 66, iy + 30, cx + 26, iy + 12, c203.amber, 2))
-  parts.push(somFTxt(cx + 70, iy + 34, 'the curved cap = contact area', 11, c203.amber, 'start'))
+  parts.push(somFTxt(290, 228, 'the curved cap = contact area', 11, c203.amber, 'start'))
   parts.push(somFRect(330, 60, 196, 74, c203.panel, c203.sep, 1.2, 6))
   parts.push(somFTxt(428, 82, 'HBW = 2P / (πD(D − √(D² − d²)))', 11.5, c203.tealInk, 'middle', '700'))
   parts.push(somFTxt(428, 102, 'P 3000, D 10, d 4.00', 11, c203.ink, 'middle'))
@@ -166,7 +166,7 @@ const somFF3 = (): string => {
 const somFF4 = (): string => {
   const parts: string[] = []
   const panel = (x: number, title: string) => {
-    parts.push(somFRect(x, 46, 168, 196, c203.panel, c203.sep, 1.4, 8))
+    parts.push(somFRect(x, 46, 168, 208, c203.panel, c203.sep, 1.4, 8))
     parts.push(somFTxt(x + 84, 68, title, 12.5, c203.tealInk, 'middle', '700'))
   }
   panel(18, 'Brinell (HBW)')
@@ -192,7 +192,7 @@ const somFF4 = (): string => {
   parts.push(somFTxt(458, 190, 'square indent, read diagonals', 10.5, c203.ink))
   parts.push(somFTxt(458, 210, '136° pyramid', 10.5, c203.mid))
   parts.push(somFTxt(458, 226, 'one scale, all materials', 10.5, c203.mid))
-  parts.push(somFRect(96, 262, 368, 30, c203.white, c203.sep, 1.4, 6))
+  parts.push(somFRect(88, 262, 384, 30, c203.white, c203.sep, 1.4, 6))
   parts.push(somFTxt(280, 282, 'the pair anchor: HRC ~ 20 sits near HBW ~ 225 (our register pairing)', 11.5, c203.ink, 'middle', '700'))
   return somFSvg(560, 310, 'Three hardness scales: Brinell optical chord read, Rockwell depth dial read, Vickers square-pyramid diagonal read, with the HRC-HBW pair anchor', parts)
 }
@@ -207,21 +207,20 @@ const somFF5 = (): string => {
   parts.push(somFTxt(px, 36, 'pivot', 11, c203.mid))
   parts.push(somFLine(px, py, 104, 96, c203.ink, 4))
   parts.push(somFCirc(104, 96, 20, c203.amber, c203.amber, 0))
-  parts.push(somFTxt(104, 100, 'm', 11, c203.white, 'middle', '700'))
-  parts.push(somFTxt(84, 74, 'h₀ = 1.5 m', 11.5, c203.tealInk, 'middle', '700'))
-  parts.push(somFTxt(84, 90, 'E₀ = 294.3000 J', 11, c203.tealInk))
+  parts.push(somFTxt(104, 136, 'm = 20 kg', 11, c203.tealInk, 'middle', '700'))
+  parts.push(somFTxt(84, 56, 'h₀ = 1.5 m', 11.5, c203.tealInk, 'middle', '700'))
+  parts.push(somFTxt(84, 72, 'E₀ = 294.3000 J', 11, c203.tealInk))
   parts.push(somFLine(px, py, 394, 208, c203.sep, 3, '6 5'))
   parts.push(somFCirc(394, 208, 20, c203.panel, c203.sep, 2))
-  parts.push(somFTxt(394, 212, 'm', 11, c203.mid, 'middle', '700'))
-  parts.push(somFTxt(448, 196, 'h₁ = 0.4 m', 11.5, c203.mid, 'middle', '700'))
-  parts.push(somFTxt(448, 212, 'E₁ = 78.4800 J', 11, c203.mid))
+  parts.push(somFTxt(470, 196, 'h₁ = 0.4 m', 11.5, c203.mid, 'middle', '700'))
+  parts.push(somFTxt(470, 212, 'E₁ = 78.4800 J', 11, c203.mid))
   parts.push(somFPoly([[px, bdc], [px - 26, bdc + 30], [px + 26, bdc + 30], [px, bdc]], c203.orange, 2.5))
   parts.push(somFRect(px - 20, bdc - 26, 40, 12, c203.red, c203.red, 0, 2))
-  parts.push(somFTxt(px + 30, bdc - 20, 'the specimen (notched, 55 mm)', 11, c203.red, 'start'))
-  parts.push(somFTxt(px, bdc + 52, 'the anvil', 10.5, c203.mid))
-  parts.push(somFRect(150, 268, 260, 34, c203.panel, c203.sep, 1.4, 6))
-  parts.push(somFTxt(280, 290, 'absorbed = E₀ − E₁ = 215.8200 J', 13, c203.red, 'middle', '700'))
-  return somFSvg(560, 318, 'The Charpy pendulum: hammer released at 1.5 m with 294.3000 J, rises to 0.4 m with 78.4800 J, absorbed 215.8200 J', parts)
+  parts.push(somFTxt(px, bdc + 52, 'the specimen (notched, 55 mm)', 11, c203.red, 'middle'))
+  parts.push(somFTxt(px, bdc + 68, 'the anvil', 10.5, c203.mid))
+  parts.push(somFRect(150, 306, 260, 34, c203.panel, c203.sep, 1.4, 6))
+  parts.push(somFTxt(280, 328, 'absorbed = E₀ − E₁ = 215.8200 J', 13, c203.red, 'middle', '700'))
+  return somFSvg(560, 356, 'The Charpy pendulum: hammer released at 1.5 m with 294.3000 J, rises to 0.4 m with 78.4800 J, absorbed 215.8200 J', parts)
 }
 
 /* F6 — the DBTT census: absorbed energy vs temperature; the BCC steel
@@ -234,8 +233,8 @@ const somFF6 = (): string => {
   const Y = (e: number) => y0 - (e / 220) * (y0 - yTop)
   parts.push(somFLine(x0, y0, x1, y0, c203.ink, 2))
   parts.push(somFLine(x0, y0, x0, yTop - 8, c203.ink, 2))
-  parts.push(somFTxt((x0 + x1) / 2, y0 + 24, 'temperature (°C)', 11.5, c203.ink))
-  parts.push(somFTxt(x0 - 40, (y0 + yTop) / 2, 'absorbed E (J)', 11.5, c203.ink, 'middle'))
+  parts.push(somFTxt((x0 + x1) / 2, y0 + 38, 'temperature (°C)', 11.5, c203.ink))
+  parts.push(somFTxt(x0 - 34, (y0 + yTop) / 2, 'E (J)', 11.5, c203.ink, 'middle'))
   for (const t of [-60, -30, 0, 30, 60]) {
     parts.push(somFLine(X(t), y0, X(t), y0 + 5, c203.ink, 1.5))
     parts.push(somFTxt(X(t), y0 + 19, String(t), 10.5, c203.mid))
@@ -245,15 +244,15 @@ const somFF6 = (): string => {
     parts.push(somFTxt(x0 - 12, Y(e) + 4, String(e), 10.5, c203.mid, 'end'))
   }
   parts.push(somFRect(X(-12), Y(200), X(22) - X(-12), Y(10) - Y(200), c203.panel, '', 0, 0))
-  parts.push(somFTxt((X(-12) + X(22)) / 2, yTop + 6, 'the transition band', 11, c203.mid, 'middle', '700'))
+  parts.push(somFTxt((X(-12) + X(0)) / 2 + 2, yTop + 16, 'the transition band', 11, c203.mid, 'middle', '700'))
   const steel: [number, number][] = [[-60, 10], [-30, 12], [-12, 30], [0, 90], [12, 170], [22, 196], [40, 200], [60, 200]]
   parts.push(somFPoly(steel.map(([t, e]) => [X(t), Y(e)] as [number, number]), c203.green, 3.2))
-  parts.push(somFTxt(X(30), Y(200) - 12, 'BCC steel — upper shelf 200 J', 11.5, c203.green, 'middle', '700'))
-  parts.push(somFTxt(X(-34), Y(10) + 16, 'lower shelf 10 J', 11.5, c203.red, 'middle', '700'))
+  parts.push(somFTxt(X(38), Y(200) - 8, 'BCC steel — upper shelf 200 J', 11.5, c203.green, 'middle', '700'))
+  parts.push(somFTxt(X(-34), Y(10) - 16, 'lower shelf 10 J', 11.5, c203.red, 'middle', '700'))
   const alu: [number, number][] = [[-60, 152], [-30, 155], [0, 154], [30, 156], [60, 155]]
   parts.push(somFPoly(alu.map(([t, e]) => [X(t), Y(e)] as [number, number]), c203.orange, 3, 'none', '8 5'))
-  parts.push(somFTxt(X(38), Y(155) - 12, 'FCC aluminum — no transition', 11.5, c203.orange, 'middle', '700'))
-  return somFSvg(560, 300, 'The ductile-to-brittle transition census: BCC steel S-curve from lower shelf 10 J to upper shelf 200 J, FCC aluminum flat with no transition', parts)
+  parts.push(somFTxt(X(50), Y(155) + 22, 'FCC aluminum — no transition', 11.5, c203.orange, 'middle', '700'))
+  return somFSvg(560, 316, 'The ductile-to-brittle transition census: BCC steel S-curve from lower shelf 10 J to upper shelf 200 J, FCC aluminum flat with no transition', parts)
 }
 
 /* S1 — solution figure for E1: the Brinell variant readout (P 500 kgf,
@@ -324,7 +323,7 @@ const somFF4aux = (): string => {
   parts.push(somFTxt(413, 184, '(ε 0.0150 on the 50 mm gauge)', 11, c203.ink, 'middle'))
   parts.push(somFTxt(413, 208, 'valid once the material moves', 11, c203.red, 'middle', '700'))
   parts.push(somFTxt(413, 228, 'twenty times the frame\u2019s give', 10.5, c203.mid, 'middle'))
-  parts.push(somFTxt(280, 292, 'two instruments, one honest diagram: the extensometer owns the elastic zone, the crosshead owns the rest', 11.5, c203.tealInk, 'middle', '700'))
+  parts.push(somFTxt(280, 292, 'two instruments, one honest diagram', 11.5, c203.tealInk, 'middle', '700'))
   return somFSvg(560, 312, 'The extensometer leg reads 0.055 mm at the proportional limit on the 50 mm gauge; the crosshead leg reads 0.75 mm at the plateau', parts)
 }
 
