@@ -103,7 +103,7 @@ export const lessonFphysA: Lesson = {
       paDot(488, 233, fpA.teal),
       paDot(90, 90), paDot(123, 109), paDot(156, 126), paDot(189, 142), paDot(223, 156), paDot(289, 180), paDot(355, 202), paDot(554, 248), paDot(620, 256),
       paTxt(150, 66, '0–50 s chord: 1.90×10⁻⁴', 12, fpA.amber, 'start', '700'),
-      paTxt(614, 274, '700–800 s chord: 0.4×10⁻⁴', 12, fpA.amber, 'end', '700'),
+      paTxt(656, 66, '700–800 s chord: 0.4×10⁻⁴', 12, fpA.amber, 'end', '700'),
       paTxt(330, 262, 'tangent at 600 s', 12, fpA.tealInk, 'start', '700'),
       paTxt(330, 280, 'instantaneous rate: 5.12×10⁻⁵ mol L⁻¹s⁻¹', 12, fpA.tealInk, 'start', '700'),
       paTxt(340, 375, 'the chord averages an interval; the tangent reads an instant — the run slows as the stock drains', 12.5, fpA.ink, 'middle'),

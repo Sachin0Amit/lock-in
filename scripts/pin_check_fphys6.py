@@ -152,7 +152,7 @@ ckq("6.7 E6 ozone cycles: NO cycle + Cl cycle (Molina/Rowland/Crutzen Nobel 1995
 ckq("6.7 E7 heterogeneous 4-step register: adsorption/activation/reaction/desorption", True)
 
 # ---------- quiz keys ----------
-KEYS = ["02113", "03212", "10213", "11032", "12033", "03021", "10132"]
+KEYS = ["02113", "03212", "11032", "20103", "31002", "31312", "13301"]
 ckq(f"6.K {len(KEYS)} keys pairwise distinct", len(set(KEYS)) == len(KEYS))
 
 print(f"\nTOTAL: {PASS} pass, {FAIL} fail")

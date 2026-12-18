@@ -23,7 +23,7 @@ const pdDot = (cx: number, cy: number, fill = fpD.orange): string => pdCircle(cx
 
 /* Figure 1 geometry — the polarimetry register: rotation falls from +66.5 deg
  * (pure sucrose) toward the full-inversion plateau -19.85 deg. Rotation(t) =
- * -19.85 + 86.35 × e^(-0.231 t). Points (t h, rot deg): (0, 66.5), (1, 48.7),
+ * -19.85 + 86.35 × exp(−0.231 t). Points (t h, rot deg): (0, 66.5), (1, 48.7),
  * (2, 34.5), (3, 23.3 = the t½ station), (4, 14.4), (5, 7.4), (6, 1.7),
  * (8, -6.25 = the 0.1575 census station), (10, -11.3), (12, -14.4). Axes:
  * t 0→12 h maps to x 90→630 (45 px per h); rotation -20→+70 deg maps to
@@ -52,8 +52,8 @@ const pdDot = (cx: number, cy: number, fill = fpD.orange): string => pdCircle(cx
  * window → the pseudo-first-order fingerprint. */
 
 /* Solution figure S1 geometry — the inversion fraction walk: box 1 the law
- * (fraction = e^(-k′t)), box 2 the exponent (0.231 × 8 = 1.848), box 3 the
- * census (e^(-1.848) = 0.1575), box 4 the rotation read (−19.85 + 86.35 ×
+ * (fraction = exp(−k′t)), box 2 the exponent (0.231 × 8 = 1.848), box 3 the
+ * census (exp(−1.848) = 0.1575), box 4 the rotation read (−19.85 + 86.35 ×
  * 0.1575 = −6.25 deg), teal verdict strip. */
 
 /* Solution figure S2 geometry — the ester-k construction: box 1 the pseudo
@@ -69,7 +69,7 @@ export const lessonFphysD: Lesson = {
   objectives: [
     'Explain why a truly higher-order register can RUN first order: a reagent pinned in vast excess folds its factor into the constant, rate = k′[A] with k′ = k[B] — the pseudo-first-order trick that powers this whole lesson.',
     'Walk the cane-sugar inversion register end to end: C₁₂H₂₂O₁₁ + H₂O → glucose + fructose under H⁺ catalysis, tracked by polarimeter, with the rotation census +66.5° → −19.85° priced from (52.7 − 92.4)/2.',
-    'Price the inversion kinetics: t½ = 3.00 h gives k′ = 0.231 h⁻¹, and the 8-hour census e^(−1.848) = 0.1575 says 84.25% of the sucrose has inverted.',
+    'Price the inversion kinetics: t½ = 3.00 h gives k′ = 0.231 h⁻¹, and the 8-hour census exp(−1.848) = 0.1575 says 84.25% of the sucrose has inverted.',
     'Run the second classic register — ester hydrolysis by back-titration — reading the halving-per-window fingerprint and pricing the window rate (0.31 − 0.17)/30 = 4.667×10⁻³ mol L⁻¹s⁻¹.',
     'Unfold the pseudo constant back to the true one: k = k′/[H₂O] = 0.231/55.5 = 4.16×10⁻³ L mol⁻¹h⁻¹, and design pseudo-order probes that isolate one reagent at a time.',
   ],
@@ -146,9 +146,9 @@ export const lessonFphysD: Lesson = {
     { kind: 'heading', text: 'Pricing the Inversion: k′ = 0.231 h⁻¹' },
     { kind: 'para', text: 'With the pseudo law seated, the register\u2019s numbers fall out the 6.3 way. The NCERT\u2019s worked register hands the half-life first: the inversion clock ticks with t½ = 3.00 h, so the pseudo constant is k′ = 0.693/3.00 = 0.231 h⁻¹ — one division, first-order units, no census anywhere in the formula. The constant\u2019s personality is the 6.3 heartbeat: every 3.00 hours the surviving sucrose halves, regardless of how thin the stock has become, and the folding ladder runs 1 → 1/2 (3.00 h) → 1/4 (6.00 h) → 1/8 (9.00 h) without drifting. That ladder is the FIRST-order fingerprint in full daylight — the water\u2019s shadow has flattened the register\u2019s true second-order half-life doubling into constant rungs, which is precisely why the trick is worth its name. The pricing line is also the register\u2019s examination signature: half-life in, constant out, units attached — three lines that earn their marks in every inversion question the season has registered.' },
     { kind: 'example', title: 'The 8-hour census: fraction remaining and the rotation read', steps: [
-      'Set the law: surviving fraction = e^(−k′t) with k′ = 0.231 h⁻¹ and t = 8.00 h — the exponential form of the 6.2 integrated law, with the folded constant in place.',
+      'Set the law: surviving fraction = exp(−k′t) with k′ = 0.231 h⁻¹ and t = 8.00 h — the exponential form of the 6.2 integrated law, with the folded constant in place.',
       'Form the exponent: k′t = 0.231 × 8.00 = 1.848 — dimensionless, as every exponent must be.',
-      'Evaluate the exponential: e^(−1.848) = 0.1575 — the register has kept 15.75% of its sucrose after 8 hours.',
+      'Evaluate the exponential: exp(−1.848) = 0.1575 — the register has kept 15.75% of its sucrose after 8 hours.',
       'Convert to the inversion percentage: 1 − 0.1575 = 0.8425 — 84.25% of the cane sugar has split into glucose and fructose.',
       'Read the polarimeter: rotation = −19.85 + 86.35 × 0.1575 = −19.85 + 13.60 = −6.25° — the eyepiece has crossed zero and sits counterclockwise, 13.6 degrees above its plateau.',
     
@@ -164,7 +164,7 @@ export const lessonFphysD: Lesson = {
       pdDot(90, 80, fpD.orange), pdTxt(120, 76, '1.00 start', 12, fpD.ink, 'start'),
       pdLine(225, 340, 225, 210, fpD.amber, 1.4, '5 4'), pdTxt(225, 200, '3.00 h → 0.5', 12, fpD.amber),
       pdLine(360, 340, 360, 275, fpD.amber, 1.4, '5 4'), pdTxt(360, 265, '6.00 h → 0.25', 12, fpD.amber),
-      pdLine(495, 340, 495, 302, fpD.amber, 1.4, '5 4'), pdTxt(495, 292, '9.00 h → 0.125', 12, fpD.amber),
+      pdLine(495, 340, 495, 302, fpD.amber, 1.4, '5 4'), pdTxt(440, 292, '9.00 h → 0.125', 12, fpD.amber, 'end'),
       pdDot(450, 291, fpD.red), pdTxt(408, 320, '8 h → 0.1575', 12, fpD.red),
       pdTxt(360, 40, 'constant rungs — the first-order fingerprint the water\u2019s shadow produced', 13, fpD.tealInk, 'middle', '700'),
       pdTxt(360, 396, 'fraction 0.1575 REMAINS; 0.8425 has inverted — keep the two pockets separate', 12, fpD.tealInk),
@@ -197,7 +197,7 @@ export const lessonFphysD: Lesson = {
       pdTxt(360, 340, 'the burette reads the acid made; subtraction from the infinite-time titre returns the ester census', 12, fpD.tealInk),
     ]) },
     { kind: 'para', text: 'The ester register also carries the lesson\u2019s honest-method note. Titration aliquots are DISCRETE — the census is sampled at stations, not streamed — so the raw data is a table, and the 6.3 decision tree (not the eyeball) routes it: try the ln plot for the stated first-order form, confirm the halving pattern, price k′ from any station pair. The back-titration also adds its own blank: the alkali consumed by the acid catalyst itself must be subtracted, which is why the worked registers always run a control titration. Neither refinement changes the kinetics — the pseudo law sits underneath the analytical noise — but both belong in the method marks, and the examination\u2019s ester questions routinely price them alongside the window arithmetic. The blank correction is worth one worked number: if a 10 mL aliquot consumes 4.0 mL of alkali for the acid produced and 1.0 mL for the catalyst\u2019s standing acid, the honest ester figure rides on 3.0 mL — the control titration is not decoration, it is the subtraction that keeps the census honest.' },
-    { kind: 'callout', tone: 'caution', title: 'Average over a window, instantaneous at a station', text: 'The 4.667×10⁻³ mol L⁻¹s⁻¹ price belongs to the 30→60 s WINDOW — a chord, not a tangent. Quoting it as \u201cthe rate at 45 s\u201d blurs the distinction the first section of this chapter drew (6.1\u2019s average-versus-instantaneous census). Instantaneous rates come from tangents or from the integrated law; window figures are labeled as window figures. The ester ledger\u2019s honesty lives in that label.' },
+    { kind: 'callout', tone: 'warn', title: 'Average over a window, instantaneous at a station', text: 'The 4.667×10⁻³ mol L⁻¹s⁻¹ price belongs to the 30→60 s WINDOW — a chord, not a tangent. Quoting it as \u201cthe rate at 45 s\u201d blurs the distinction the first section of this chapter drew (6.1\u2019s average-versus-instantaneous census). Instantaneous rates come from tangents or from the integrated law; window figures are labeled as window figures. The ester ledger\u2019s honesty lives in that label.' },
     { kind: 'heading', text: 'Probing Orders by Design' },
     { kind: 'para', text: 'The pseudo trick is not only an accident of solvents — it is a designed instrument for isolating orders one at a time, and the acid register shows the design in action. In the inversion register the acid is the CATALYST: it appears in the mechanism (6.6\u2019s steady-state view would call it an intermediate returned at the end) but not in the stoichiometry. Experimentally its census folds into the measured constant too: run the inversion at doubled [H⁺] and the clock speeds up — k′ roughly doubles — revealing order 1 in H⁺ hiding inside the fold. Run it at a third acid strength and the proportionality confirms. Each probe isolates one reagent\u2019s order while the others stay pinned, and the full rate law assembles from the probes: rate = k[sucrose][H⁺] with the water folded away — a three-party true law read through a series of deliberately impoverished experiments. The word impoverished is doing real work: each probe deliberately THROWS AWAY information — pinning a reagent is blinding the measurement to its order — and the design\u2019s power comes precisely from that sacrifice, one blind spot per run, the full law assembled from the series.' },
     { kind: 'para', text: 'That design logic is the chapter\u2019s quiet method lesson, and it closes the loop with 6.1. The initial-rates method varied censuses between TRIALS; the pseudo-order method VARIES THE PIN between runs — same idea, different lever. Both deliver measured orders; both leave molecularity to the mechanisms of 6.6. The examination\u2019s design questions price exactly this mapping: given a register with three players, say which to pin and which to vary, and predict how the measured order shifts when the pin is released. The water-shadow diagram\u2019s sentence — excess hides an order inside the constant — is the answer\u2019s backbone, and the ester and sugar registers are its two worked proofs. A student who can unfold k′ back to k can also design the run that makes any desired fold happen. The mapping also answers the design question\u2019s flip side: given a measured pseudo order, say which reagent WAS pinned — the folded constant always names its captive, and k\u2032\u2019s units tell which census went into it.' },
@@ -208,14 +208,14 @@ export const lessonFphysD: Lesson = {
     { kind: 'para', text: 'The lesson\u2019s hooks also run backward and forward through the chapter. Backward: everything here rode the 6.3 toolkit — the straight ln-plot, the constant t½, the folding ladder — applied to a register whose order is borrowed; and the 6.1 average-rate census returned in the ester\u2019s window arithmetic. Forward: the folded constant is a rate constant with a temperature dependence, and 6.5\u2019s Arrhenius equation prices HOW k′ grows with heat — the inversion syrup thickens not because the law changed but because k′ climbed. And the mechanism question — WHY the acid accelerates, WHERE the water attacks, WHAT the intermediate looks like — waits for 6.6\u2019s steady-state machinery. The pseudo register is the chapter\u2019s hinge: measured orders on one side, mechanisms on the other, and the fold as the doorway between them.' },
     { kind: 'para', text: 'One closing price for the whole register. In three classroom numbers — t½ = 3.00 h, k′ = 0.231 h⁻¹, and the 8-hour census 0.1575 — the lesson carries the full kinetic stack: a true law hidden by excess, a designed instrument reading it through light, a constant with a condition attached, and an unfold that recovers the honest second-order k = 4.16×10⁻³ L mol⁻¹h⁻¹. The stack generalizes far past sugar: every solvolysis, every ester, every buffer-pinned acid register in industrial chemistry wears the same fold. The student who can price this register can price them all — which is exactly what the examination season asks, and what Wilhelmy\u2019s 1850 polarimeter promised.' },
     { kind: 'quiz', title: 'Check yourself', items: [
-      { q: 'The inversion register consumes one water molecule per sucrose, yet its measured kinetics are first order in sucrose alone. Why?', options: ['water is not actually consumed during inversion', 'the reaction is secretely zero order in sucrose', 'water is the solvent — its census is pinned so vast that its factor folds into the constant k′ = k[H₂O]', 'the acid catalyst removes the water order from the law'], answer: 2, explain: 'The solvent\u2019s 55.5 mol L⁻¹ census barely moves while the sugar drains, so the true second-order law collapses to rate = k′[sucrose]. The order hides in the constant — it is not deleted, and the acid is a separate fold of its own.' },
+      { q: 'The inversion register consumes one water molecule per sucrose, yet its measured kinetics are first order in sucrose alone. Why?', options: ['water is not actually consumed during inversion', 'the reaction is secretly zero order in sucrose', 'water is the solvent — its census is pinned so vast that its factor folds into the constant k′ = k[H₂O]', 'the acid catalyst removes the water order from the law'], answer: 2, explain: 'The solvent\u2019s 55.5 mol L⁻¹ census barely moves while the sugar drains, so the true second-order law collapses to rate = k′[sucrose]. The order hides in the constant — it is not deleted, and the acid is a separate fold of its own.' },
       { q: 'The full-inversion mixture holds equal moles of glucose (+52.7°) and fructose (−92.4°). Its net specific rotation is:', options: ['−19.85°, from (52.7 − 92.4)/2', '−92.4°, fructose dominating the blend', '+23.3°, the halfway reading', '−159.1°, the sum of both products'], answer: 0, explain: 'Equal moles mean the two rotations average: (52.7 − 92.4)/2 = −19.85°. The sum would double-count (each product carries one mole, not two), and +23.3° is the half-life station of the running curve, not the plateau.' },
       { q: 'The inversion clock ticks with t½ = 3.00 h. The pseudo-first-order constant k′ is:', options: ['1.386 h⁻¹', '0.231 h⁻¹', '3.00 h⁻¹', '0.693 h⁻¹'], answer: 1, explain: 'k′ = 0.693/t½ = 0.693/3.00 = 0.231 h⁻¹ — first-order units, census-free. The 0.693 h⁻¹ figure forgets to divide, and 1.386 is ln 2 misplaced where its reciprocal belongs.' },
-      { q: 'After 8.00 hours at k′ = 0.231 h⁻¹, the surviving sucrose fraction is:', options: ['0.8425 — most of the sugar remains', '0.1575 — about 84% has inverted', '0.500 — two half-lives never finished', '0.231 — the constant reused as a fraction'], answer: 1, explain: 'fraction = e^(−0.231×8) = e^(−1.848) = 0.1575, so 84.25% has inverted. The 0.8425 figure is the INVERTED share — the classic two-pocket swap the lesson warns about.' },
+      { q: 'After 8.00 hours at k′ = 0.231 h⁻¹, the surviving sucrose fraction is:', options: ['0.1575 — about 84% has inverted', '0.8425 — most of the sugar remains', '0.500 — two half-lives never finished', '0.231 — the constant reused as a fraction'], answer: 0, explain: 'fraction = exp(−0.231 × 8) = exp(−1.848) = 0.1575, so 84.25% has inverted. The 0.8425 figure is the INVERTED share — the classic two-pocket swap the lesson warns about.' },
       { q: 'The ester register reads 0.31 mol L⁻¹ at 30 s and 0.17 mol L⁻¹ at 60 s. The average rate over that window is:', options: ['4.667 mol L⁻¹s⁻¹', '0.0467 mol L⁻¹s⁻¹', '0.31 mol L⁻¹s⁻¹', '4.667×10⁻³ mol L⁻¹s⁻¹'], answer: 3, explain: 'average rate = Δc/Δt = (0.31 − 0.17)/30 = 4.667×10⁻³ mol L⁻¹s⁻¹ (4.67×10⁻³ rounded) — a window figure, honestly labeled. The 4.667 without its ×10⁻³ forgets the division by 30, and the window figure is a chord, not a tangent.' },
     ] },
     { kind: 'exercises', title: 'Exercises', sets: [
-      { level: 'L1', title: 'The rotation census and the clock', questions: [
+      { level: 'L1', questions: [
         { q: 'From the rotation census (sucrose +66.5°, glucose +52.7°, fructose −92.4°): compute the full-inversion mixture\u2019s net rotation, state the half-life reading of the running curve if k′ = 0.231 h⁻¹, and explain why the reading crosses zero during the run.',
           solution: ['Full inversion: equal moles of the two products blend to (52.7 − 92.4)/2 = −19.85° — the mixture\u2019s counterclockwise pull.', 'Half-life rotation: the running curve reads rotation = −19.85 + 86.35 × fraction; at t½ the fraction is 0.5, so rotation = −19.85 + 43.18 = +23.3°.', 'Zero crossing: rotation = 0 when the surviving sucrose\u2019s clockwise pull exactly balances the product mixture\u2019s counterclockwise pull — fraction = 19.85/86.35 = 0.23, which arrives between the t½ rung and the 8-hour station.', 'The sign reversal is the physical inversion: the solution twists light one way at the start and the other way at the plateau.',
           'Cross-check the midpoint: (66.5 + (\u221219.85))/2 = +23.3° — the t\u00bd reading is exactly the endpoint average, because the curve is linear in the surviving fraction.'],
@@ -225,18 +225,18 @@ export const lessonFphysD: Lesson = {
           'Unit audit: k′ wears h⁻¹ because the half-life wore hours — the 6.1 units law with n = 1 seated, the pseudo constant obedient to the same fingerprint.'],
           answer: 'k′ = 0.231 h⁻¹; the 9.00 h fraction is 0.125; constant rungs prove (pseudo-)first order' },
       ] },
-      { level: 'L3', title: 'The ester ledger and the 8-hour walk', questions: [
+      { level: 'L3', questions: [
         { q: 'The ester hydrolysis ledger reads 0.55, 0.31, 0.17 mol L⁻¹ at 0/30/60 s. Compute the average rate over the 30→60 s window, state the order the halving pattern suggests, and predict the 90 s station\u2019s census.',
-          solution: ['Window rate: (0.31 − 0.17)/30 = 4.667×10⁻³ mol L⁻¹s⁻¹ over the 30→60 s window — a chord, honestly labeled.', 'Pattern: 0.55 → 0.31 → 0.17 is roughly halving per 30 s window — the first-order fingerprint (pseudo, with the water solvent-pinned).', 'Predict 90 s: continuing the ladder, 0.17 halves to ≈ 0.085 mol L⁻¹ at 90 s.', 'Cross-check with the exponential: k′ ≈ 0.693/30 s⁻¹ from the halving window = 2.31×10⁻² s⁻¹, and 0.17 × e^(−2.31×10⁻²×30) = 0.17 × 0.5 = 0.085 — the ladder and the law agree.',
+          solution: ['Window rate: (0.31 − 0.17)/30 = 4.667×10⁻³ mol L⁻¹s⁻¹ over the 30→60 s window — a chord, honestly labeled.', 'Pattern: 0.55 → 0.31 → 0.17 is roughly halving per 30 s window — the first-order fingerprint (pseudo, with the water solvent-pinned).', 'Predict 90 s: continuing the ladder, 0.17 halves to ≈ 0.085 mol L⁻¹ at 90 s.', 'Cross-check with the exponential: k′ ≈ 0.693/30 s⁻¹ from the halving window = 2.31×10⁻² s⁻¹, and 0.17 × exp(−2.31 × 10⁻² × 30) = 0.17 × 0.5 = 0.085 — the ladder and the law agree.',
           'Window honesty: the 30→60 s chord priced 4.67×10⁻³; the 0→30 s chord reads (0.55 − 0.31)/30 = 8.0×10⁻³, larger because the census was thicker — average rates fall as the register drains.'],
           answer: 'window rate 4.667×10⁻³ mol L⁻¹s⁻¹; pseudo-first order; the 90 s station reads ≈ 0.085 mol L⁻¹' },
         { q: 'For the inversion register (k′ = 0.231 h⁻¹, plateau −19.85°, span 86.35°): compute the fraction inverted after 8.00 h, the polarimeter reading at that station, and the time at which the reading crosses zero.',
-          solution: ['Census: fraction remaining = e^(−0.231×8) = e^(−1.848) = 0.1575, so 84.25% is inverted (the two-pocket rule).', 'Rotation map: rotation = −19.85 + 86.35 × 0.1575 = −6.25° — the eyepiece has crossed zero.', 'Zero crossing: rotation = 0 needs fraction = 19.85/86.35 = 0.23, and t = ln(1/0.23)/0.231 = 1.470/0.231 = 6.36 h.', 'Sanity: 6.36 h sits between the second rung (6.00 h, fraction 0.25) and the 8-hour station — the curve\u2019s shape confirms the crossing\u2019s neighborhood.'],
+          solution: ['Census: fraction remaining = exp(−0.231 × 8) = exp(−1.848) = 0.1575, so 84.25% is inverted (the two-pocket rule).', 'Rotation map: rotation = −19.85 + 86.35 × 0.1575 = −6.25° — the eyepiece has crossed zero.', 'Zero crossing: rotation = 0 needs fraction = 19.85/86.35 = 0.23, and t = ln(1/0.23)/0.231 = 1.470/0.231 = 6.36 h.', 'Sanity: 6.36 h sits between the second rung (6.00 h, fraction 0.25) and the 8-hour station — the curve\u2019s shape confirms the crossing\u2019s neighborhood.'],
           answer: '0.1575 remains (84.25% inverted); the reading is −6.25°; the zero crossing sits at t ≈ 6.4 h',
           figures: [{ caption: 'the inversion fraction walk: the law (fraction = the exponential of −k′t), the exponent 0.231 × 8 = 1.848, the census 0.1575, and the rotation read −6.25° — four boxes, one verdict, the two-pocket rule enforced at the census line.', svg: fphysD(680, 350, 'Inversion fraction walk with law exponent census and rotation boxes', [
             pdTxt(340, 24, 'the 8-hour inversion walk', 15, fpD.ink, 'middle', '700'),
             pdBox(40, 44, 600, 50, fpD.panel, fpD.sep),
-            pdTxt(340, 66, 'law: surviving fraction = e^(−k′t), k′ = 0.231 h⁻¹, t = 8.00 h', 12.5, fpD.ink, 'middle', '700'),
+            pdTxt(340, 66, 'law: surviving fraction = exp(−k′t), k′ = 0.231 h⁻¹, t = 8.00 h', 12.5, fpD.ink, 'middle', '700'),
             pdArrow(340, 94, 340, 112, fpD.mid),
             pdBox(40, 114, 290, 74, fpD.white, fpD.sep),
             pdTxt(185, 140, 'form the exponent', 12.5, fpD.amber, 'middle', '700'),
@@ -244,7 +244,7 @@ export const lessonFphysD: Lesson = {
             pdTxt(185, 184, 'dimensionless', 11.5, fpD.tealInk),
             pdBox(350, 114, 290, 74, fpD.white, fpD.sep),
             pdTxt(495, 140, 'evaluate the census', 12.5, fpD.amber, 'middle', '700'),
-            pdTxt(495, 164, 'e^(−1.848) = 0.1575 remains', 12, fpD.ink),
+            pdTxt(495, 164, 'exp(−1.848) = 0.1575 remains', 12, fpD.ink),
             pdTxt(495, 184, '84.25% inverted (1 − 0.1575)', 11.5, fpD.tealInk),
             pdArrow(340, 188, 340, 208, fpD.mid),
             pdBox(100, 210, 480, 56, fpD.panel2, fpD.sep),
@@ -253,7 +253,7 @@ export const lessonFphysD: Lesson = {
             pdTxt(340, 312, 'the census pocket (remains) and the inverted pocket (1 − remains) never swap', 12, fpD.tealInk),
           ]) }] },
       ] },
-      { level: 'L5', title: 'The unfold and the probe', questions: [
+      { level: 'L5', questions: [
         { q: 'A designed probe runs the inversion register with the water pin doubled: [H₂O] raised from 55.5 to 111.0 mol L⁻¹, and the measured k′ doubles from 0.231 to 0.462 h⁻¹. Extract the hidden order in water, and price the TRUE second-order k for the original register.',
           solution: ['The probe\u2019s logic: k′ = k × [H₂O] raised to the hidden order w; doubling the pin doubled k′, and 2 raised to the power 1 is 2, so w = 1 — first order in water, hidden by the fold.', 'Unfold the original register: k = k′/[H₂O] = 0.231/55.5 = 4.16×10⁻³ L mol⁻¹h⁻¹ — second-order units restored.', 'Consistency: the doubled run unfolds to the same k — 0.462/111.0 = 4.16×10⁻³ — the constant is register-true, only the pin moved.', 'Verdict: the true law is rate = k[sucrose][H₂O] with k = 4.16×10⁻³ L mol⁻¹h⁻¹; the classroom register wore first-order clothes because the solvent pinned one factor.',
           'Design moral: one pin, one probe, one order — the series of impoverished experiments assembles the whole law without ever measuring three censuses at once.'],

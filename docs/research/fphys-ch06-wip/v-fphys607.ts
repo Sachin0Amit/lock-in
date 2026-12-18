@@ -68,7 +68,7 @@ async function runPins(): Promise<void> {
   const items = quizzes[0]?.items ?? []
   pcheck('P16 quiz 5 items x 4 options', items.length === 5 && items.every((it: any) => it.options.length === 4), items.map((it: any) => String(it.options.length)).join(','))
   const keys = items.map((it: any) => it.answer)
-  pcheck('P17 quiz key exact', JSON.stringify(keys) === JSON.stringify([1, 3, 2, 0, 1]), JSON.stringify(keys))
+  pcheck('P17 quiz key exact', JSON.stringify(keys) === JSON.stringify([1, 3, 3, 0, 1]), JSON.stringify(keys))
   pcheck('P18 every explain >= 1 sentence', items.every((it: any) => (it.explain ?? '').length >= 40), '')
   pcheck('P19 exercises 3 sets x 2', exercises.length === 1 && exercises[0].sets.length === 3 && exercises[0].sets.every((s: any) => s.questions.length === 2), '')
   const allQs = (exercises[0]?.sets ?? []).flatMap((s: any) => s.questions)

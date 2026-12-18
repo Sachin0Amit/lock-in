@@ -4,20 +4,24 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
 
 /**
  * Physical Chemistry — the second book of the Chemistry shelf (the folds: Electrochemistry, Chemical Kinetics and Advanced Chemical Thermodynamics folded in).
  *
  * STATUS: IN-PROGRESS (the chemistry lane RUN 13 opened the book, 2026-12-13; RUN 14 closed
  * ch.2, 2026-12-13; RUN 16 closed ch.3, 2026-12-14; RUN 17 closed ch.4, 2026-12-15; RUN 19
- * closed ch.5, 2026-12-16) — ch.1 'Chemical Thermodynamics' COMPLETE (6 lessons, the RUN 13
- * six-seat close), ch.2 'Thermodynamics Advanced (the fold)' COMPLETE (4 lessons, the RUN 14
- * four-seat close), ch.3 'Chemical Equilibrium' COMPLETE (4 lessons, the RUN 15 seats +
- * RUN 16 rider-ladder close), ch.4 'Ionic Equilibria' COMPLETE (7 lessons, the RUN 17
- * seven-seat orchestrator-writes close under the second-empty-death law) and ch.5
- * 'Electrochemistry (the fold)' COMPLETE (5 lessons, the RUN 18 open bank + the RUN 19
- * orchestrator-writes finish — the raster wall healed). Lesson ids use the `pchem-`
- * prefix (verified unused across all existing lesson ids).
+ * closed ch.5, 2026-12-16; RUN 22 closed ch.6, 2026-12-18) — ch.1 'Chemical Thermodynamics'
+ * COMPLETE (6 lessons, the RUN 13 six-seat close), ch.2 'Thermodynamics Advanced (the fold)'
+ * COMPLETE (4 lessons, the RUN 14 four-seat close), ch.3 'Chemical Equilibrium' COMPLETE
+ * (4 lessons, the RUN 15 seats + RUN 16 rider-ladder close), ch.4 'Ionic Equilibria' COMPLETE
+ * (7 lessons, the RUN 17 seven-seat orchestrator-writes close under the second-empty-death
+ * law), ch.5 'Electrochemistry (the fold)' COMPLETE (5 lessons, the RUN 18 open bank + the
+ * RUN 19 orchestrator-writes finish) and ch.6 'Chemical Kinetics (the fold)' COMPLETE
+ * (7 lessons, the RUN 20 ground+seat bank + the RUN 21 five-seat finish on the
+ * orchestrator-writes ladder + the RUN 22 assembly close — the planned pool folded out per
+ * the no-leak law). Lesson ids use the `pchem-` prefix (verified unused across all existing
+ * lesson ids).
  *
  * POSITIONING (no-duplication contract): Physical Chemistry owns the physical register — the THREE folds live here as full chapter sets: Electrochemistry (the Nernst-and-conductance arc), Chemical Kinetics (the rate-law arc) and Advanced Chemical Thermodynamics (the activity-and-partial-molar graduate register). The physics shelf’s heat-and-thermodynamics owns the pure-physics side; quantum-chemistry owns the quantum register; the mathematics shelf’s OR book owns the pure kinetics mathematics — cross-referenced honestly.
  *
@@ -32,27 +36,7 @@ const chapters: Chapter[] = [
   chapter3,
   chapter4,
   chapter5,
-  {
-    number: 6,
-    slug: 'chemical-kinetics',
-    title: 'Chemical Kinetics (the fold)',
-    summary:
-      'The folded line in full: rate laws with the order census — zero, first, pseudo-first; the integrated equations with the half-life arithmetic; collision theory against the Arrhenius activation picture; the temperature dependence worked; and the catalysis register with the enzyme preview (the biochemistry book\u2019s cross-reference).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Rate-Law Census',
-      'Integrated Equations',
-      'Arrhenius\u2019s Activation',
-      'Catalysis Register',
-      'Catalysis: Homogeneous, Heterogeneous and Enzymatic',
-      'The Steady-State Approximation and Chain Reactions',
-      'Analysis of Zero Group (NH4+)',
-      'Reverse Problems',
-      'Inversion of Cane Sugar (C\u2081\u2082H\u2082\u2082O\u2081\u2081)',
-      'Use Of Simple First-order And Zeroth-order Kinetic Rate Laws, Exponential',
-    ],
-  },
+  chapter6,
   {
     number: 7,
     slug: 'solid-state-chemistry',

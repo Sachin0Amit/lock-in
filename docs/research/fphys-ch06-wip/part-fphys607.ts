@@ -47,8 +47,8 @@ const pgDot = (cx: number, cy: number, fill = fpG.orange): string => pgCircle(cx
  * underneath. */
 
 /* Solution figure S1 geometry — the Boltzmann-lift walk: box 1 the two barriers
- * (26 kJ and 14 kJ), box 2 the fraction ratio (e^(−14000/RT) ÷ e^(−26000/RT)),
- * box 3 the exponent merge (e^(12000/RT) at 500 K → e^(2.89)), box 4 the lift
+ * (26 kJ and 14 kJ), box 2 the fraction ratio (exp(−14000/RT) ÷ exp(−26000/RT)),
+ * box 3 the exponent merge (exp(12000/RT) at 500 K → exp(2.89)), box 4 the lift
  * ×17.9, teal verdict strip. */
 
 /* Solution figure S2 geometry — the catalytic-converter walk: a converter box
@@ -64,7 +64,7 @@ export const lessonFphysG: Lesson = {
   objectives: [
     'State the catalyst definition with all four clauses: a catalyst changes the RATE, is consumed and then REGENERATED, works in small quantities, and leaves the thermodynamics — ΔG, ΔH and the equilibrium constant K — untouched.',
     'Price the OpenStax Ex 12.15 energy ledger: from a reactant plateau at 6 kJ, the uncatalyzed peak at 32 kJ gives Ea = 26 kJ and the catalyzed peak at 20 kJ gives Ea = 14 kJ, with ΔH identical on both pathways.',
-    'Compute the Boltzmann rate lift from the two barriers: e^(−14000/RT) ÷ e^(−26000/RT) = e^(12000/RT), which lands at ×17.9 at 500 K — the quantitative meaning of a lowered barrier.',
+    'Compute the Boltzmann rate lift from the two barriers: exp(−14000/RT) ÷ exp(−26000/RT) = exp(12000/RT), which lands at ×17.9 at 500 K — the quantitative meaning of a lowered barrier.',
     'Walk the homogeneous register (the NO-ozone destruction cycle with NO regenerated, the Montreal Protocol of 1987 and the 1995 Nobel) and the heterogeneous register (adsorption → activation → reaction → desorption on Pt, with MnO₂, Haber Fe and contact-process V₂O₅ as the classroom census).',
     'Connect catalysis to the chapter’s machinery: intermediates riding the 6.6 steady-state approximation, Ea riding 6.5’s Arrhenius equation, and enzymes as the substrate-specific lock-and-key limit of the same physics.',
   ],
@@ -94,20 +94,20 @@ export const lessonFphysG: Lesson = {
     ]) },
     { kind: 'heading', text: 'The Energetic Ledger: Ea 26 → 14 kJ' },
     { kind: 'derivation', title: 'Deriving the Boltzmann lift from the two barriers', statement: 'The energy ledger becomes a rate ratio through the Arrhenius equation of lesson 6.5: each pathway’s population of successful crossings rides its own exponential barrier factor, and the lift is one division. Five steps take Ea 26 → 14 kJ to ×17.9 at 500 K.', steps: [
-      { label: 'Write each pathway’s crossing fraction', explanation: 'The Arrhenius barrier factor prices how large a fraction of collisions carries the barrier’s energy — the uncatalyzed pathway pays 26 kJ, the catalyzed one 14 kJ.', formula: 'fraction ∝ e^(−Ea/RT)' },
-      { label: 'Form the lift as a ratio', explanation: 'The catalyzed pathway’s crossings divided by the uncatalyzed crossings — same temperature, same R, so the two exponentials divide directly.', formula: 'lift = e^(−14000/RT) ÷ e^(−26000/RT)' },
-      { label: 'Merge the exponents', explanation: 'Dividing exponentials subtracts their exponents: minus fourteen thousand plus twenty-six thousand leaves plus twelve thousand over RT — the twelve kilojoules the catalyst returned.', formula: 'lift = e^(12000/RT)' },
-      { label: 'Price the exponent at 500 K', explanation: 'RT at 500 K is 8.314 × 500 = 4157 J mol⁻¹, and 12000/4157 = 2.89 — the barrier gap expressed in thermal units.', formula: 'lift = e^(2.89)' },
-      { label: 'Read the lift', explanation: 'e^(2.89) ≈ 17.9 — at 500 K the lowered barrier multiplies the successful-crossing census by nearly eighteen, with every concentration and every collision frequency unchanged.', formula: 'lift ≈ 17.9 at 500 K' },
-    ], result: 'a 26 → 14 kJ barrier cut is a ×17.9 rate lift at 500 K: e^(12000/RT) with RT = 4157 J mol⁻¹ — the catalyst’s entire gift, priced in one exponential division.' },
+      { label: 'Write each pathway’s crossing fraction', explanation: 'The Arrhenius barrier factor prices how large a fraction of collisions carries the barrier’s energy — the uncatalyzed pathway pays 26 kJ, the catalyzed one 14 kJ.', formula: 'fraction \\propto e^{-E_a/RT}' },
+      { label: 'Form the lift as a ratio', explanation: 'The catalyzed pathway’s crossings divided by the uncatalyzed crossings — same temperature, same R, so the two exponentials divide directly.', formula: 'lift = e^{-14000/RT} \\div e^{-26000/RT}' },
+      { label: 'Merge the exponents', explanation: 'Dividing exponentials subtracts their exponents: minus fourteen thousand plus twenty-six thousand leaves plus twelve thousand over RT — the twelve kilojoules the catalyst returned.', formula: 'lift = e^{12000/RT}' },
+      { label: 'Price the exponent at 500 K', explanation: 'RT at 500 K is 8.314 × 500 = 4157 J mol⁻¹, and 12000/4157 = 2.89 — the barrier gap expressed in thermal units.', formula: 'lift = e^{2.89}' },
+      { label: 'Read the lift', explanation: 'exp(2.89) ≈ 17.9 — at 500 K the lowered barrier multiplies the successful-crossing census by nearly eighteen, with every concentration and every collision frequency unchanged.', formula: 'lift ≈ 17.9 at 500 K' },
+    ], result: 'a 26 → 14 kJ barrier cut is a ×17.9 rate lift at 500 K: exp(12000/RT) with RT = 4157 J mol⁻¹ — the catalyst’s entire gift, priced in one exponential division.' },
     { kind: 'example', title: 'The same ledger, colder denominator: the 300 K comparison', steps: [
       'Re-read the ledger: the barrier gap the catalyst returned is 12000 J mol⁻¹ — the only number the lift needs.',
       'Price RT at 300 K: 8.314 × 300 = 2494 J mol⁻¹ — the thermal budget has shrunk from the 500 K figure of 4157.',
       'Form the exponent: 12000 ÷ 2494 = 4.81 — the same twelve kilojoules now expressed in a colder currency.',
-      'Evaluate: e^(4.81) ≈ 123 — the identical catalyst buys a ×123 lift at 300 K versus ×17.9 at 500 K, nearly seven times the gift for the same twelve kilojoules.',
+      'Evaluate: exp(4.81) ≈ 123 — the identical catalyst buys a ×123 lift at 300 K versus ×17.9 at 500 K, nearly seven times the gift for the same twelve kilojoules.',
       'Read the design lesson: cold runs reward catalysts exponentially harder, which is why converter warm-up matters and why enzymes hold their working temperature with a cell’s stubbornness.',
     ], answer: 'the same 12 kJ cut is ×17.9 at 500 K but ×123 at 300 K — the lift grows as the denominator cools' },
-    { kind: 'para', text: 'The lift’s temperature sensitivity is worth one extra sentence because it connects backward to 6.5: the SAME twelve kilojoules buy MORE lift at LOW temperature — at 300 K the exponent doubles to 4.81 and the lift passes ×120 — which is why catalytic converters are cold-start precious metal and why enzymes evolved to work at body temperature. The exponential is merciless in both directions: a catalyst’s gift is priced in e^(ΔEa/RT), and every kelvin changes the bill. When an examination asks “why does the catalyst matter more in winter?”, the answer is that exponential — the same ledger, colder denominator, larger lift. The same exponential also prices the enzyme’s marvel honestly: cutting a biological barrier by fifty kilojoules at body temperature is a lift of e^(50000/2577) — past e^(19), into the millions — which is why enzymes outpace their laboratory cousins and why the lock-and-key pocket is worth its own section below.' },
+    { kind: 'para', text: 'The lift’s temperature sensitivity is worth one extra sentence because it connects backward to 6.5: the SAME twelve kilojoules buy MORE lift at LOW temperature — at 300 K the exponent doubles to 4.81 and the lift passes ×120 — which is why catalytic converters are cold-start precious metal and why enzymes evolved to work at body temperature. The exponential is merciless in both directions: a catalyst’s gift is priced in exp(ΔEa/RT), and every kelvin changes the bill. When an examination asks “why does the catalyst matter more in winter?”, the answer is that exponential — the same ledger, colder denominator, larger lift. The same exponential also prices the enzyme’s marvel honestly: cutting a biological barrier by fifty kilojoules at body temperature is a lift of exp(50000/2577) — past exp(19), into the millions — which is why enzymes outpace their laboratory cousins and why the lock-and-key pocket is worth its own section below.' },
     { kind: 'callout', tone: 'insight', title: 'The catalyst changes A too, not only Ea', text: 'The full Arrhenius equation k = A × the exponential factor means a catalyst can lift the rate two ways: a lower barrier (smaller Ea) AND a better route (a different pre-exponential factor A). The Ex 12.15 ledger isolates the Ea term, but real catalysts usually help both — the honest write-up says “the catalyst lowers Ea and often reshapes A”, not “catalysts only lower barriers”. The distinction earns marks: questions that hand you a rate constant at two temperatures want the Ea read; questions that hand you a mechanism want the route read — and honest answers keep the two terms separate.' },
     { kind: 'heading', text: 'The Homogeneous Register: NO and the Ozone Cycle' },
     { kind: 'para', text: 'Homogeneous catalysis means catalyst and reactants share a phase — all gas, or all solution — and the chapter has already met its mechanism twice without naming it: the 6.1 register NO + O₃ → NO₂ + O₂, whose rate law was swept to rate = k[NO][O₃], and the 6.6 steady-state machinery that explained why intermediates bend rate laws. Here the story closes: that same nitrogen monoxide is the atmosphere’s most consequential homogeneous catalyst, riding a two-step cycle that destroys ozone. Step one: NO + O₃ → NO₂ + O₂ — the NO hands an oxygen atom’s bond partner to itself, converting ozone to ordinary oxygen. Step two: NO₂ + O → NO + O₂ — the nitrogen dioxide meets a free oxygen atom and hands back the NO. Add the two steps and the nitrogen oxides cancel completely: net O₃ + O → 2 O₂. The ozone is gone; the NO is untouched — consumed in step one, regenerated in step two, the textbook definition of clause two. The cycle also demonstrates clause three at atmosphere scale: the NO census in the stratosphere is vanishingly small, yet the loop it runs turns over thousands of ozone molecules per molecule per cycle — small quantities suffice because every pass returns the worker.' },
@@ -142,7 +142,7 @@ export const lessonFphysG: Lesson = {
       pgArrow(150, 146, 170, 240, fpG.mid, 2.2),
       pgArrow(250, 126, 300, 240, fpG.mid, 2.2),
       pgBox(60, 244, 560, 52, fpG.white, fpG.sep),
-      pgTxt(340, 276, 'catalyst surface ·· Pt ·· Pt ·· Pt ·· Pt ·· Pt ·· Pt ·· Pt', 11.5, fpG.amber, 'middle', '700'),
+      pgTxt(340, 288, 'catalyst surface ·· Pt ·· Pt ·· Pt ·· Pt ·· Pt ·· Pt ·· Pt', 11.5, fpG.amber, 'middle', '700'),
       pgTxt(120, 232, '1 adsorption', 11.5, fpG.ink, 'middle', '700'),
       pgTxt(220, 232, '2 activation', 11.5, fpG.ink, 'middle', '700'),
       pgTxt(340, 232, '3 reaction', 11.5, fpG.ink, 'middle', '700'),
@@ -196,12 +196,12 @@ export const lessonFphysG: Lesson = {
     { kind: 'quiz', title: 'Check yourself', items: [
       { q: 'A catalyst is added to a reaction that has already reached equilibrium. What changes?', options: ['the equilibrium constant K shifts toward products', 'nothing reaches past K — forward and reverse rates rise together, equilibrium arrives sooner at the same composition', 'the reaction reverses direction', 'ΔG becomes more negative'], answer: 1, explain: 'The catalyst lowers both barriers equally, so both rates rise and the same K is reached faster. K and ΔG are thermodynamic properties of the reaction — clause four — and no catalyst moves them. Sooner, same destination — the sentence this lesson lives by.' },
       { q: 'In the Ex 12.15 ledger, the reactant plateau sits at 6 kJ and the catalyzed pathway peaks at 20 kJ. The catalyzed activation energy is:', options: ['20 kJ — the peak height alone', '26 kJ — the uncatalyzed figure reused', '6 kJ — the plateau itself', '14 kJ, from 20 − 6'], answer: 3, explain: 'Activation energy is the climb ABOVE the reactant plateau: 20 − 6 = 14 kJ. The uncatalyzed barrier is 32 − 6 = 26 kJ, and the plateau is the starting altitude, not the barrier. Quoting the peak height as the barrier is the ledger’s classic slip — the plateau subtraction is the whole exercise.' },
-      { q: 'The barrier cut from 26 kJ to 14 kJ multiplies the successful-crossing fraction at 500 K by roughly:', options: ['×2, from the halved barrier', '×7.4, the kelvin ratio', '×17.9, from e^(12000/RT) with RT = 4157 J mol⁻¹', '×e, from the natural exponential'], answer: 2, explain: 'lift = e^(12000/4157) = e^(2.89) ≈ 17.9 at 500 K. The halved barrier would be a linear guess — the Arrhenius factor is exponential, which is exactly why twelve kilojoules buy so much rate. The exponential, not arithmetic, is the lift’s bookkeeper.' },
+      { q: 'The barrier cut from 26 kJ to 14 kJ multiplies the successful-crossing fraction at 500 K by roughly:', options: ['×2, from the halved barrier', '×7.4, the kelvin ratio', '×e, from the natural exponential', '×17.9, from exp(12000/RT) with RT = 4157 J mol⁻¹'], answer: 3, explain: 'lift = exp(12000/4157) = exp(2.89) ≈ 17.9 at 500 K. The halved barrier would be a linear guess — the Arrhenius factor is exponential, which is exactly why twelve kilojoules buy so much rate. The exponential, not arithmetic, is the lift’s bookkeeper.' },
       { q: 'In the NO-ozone destruction cycle, what happens to the NO at the end of the cycle?', options: ['it is regenerated — consumed in step one, returned in step two, a true catalyst', 'it is consumed permanently as NO₂', 'it becomes O₂', 'it becomes N₂'], answer: 0, explain: 'Step one consumes NO into NO₂; step two returns NO from NO₂. The pair cancels in the net equation, leaving NO untouched — clause two of the definition, at planetary scale. The cancellation is shown, not asserted — the exam callout’s discipline.' },
       { q: 'The heterogeneous surface register runs its four steps in the order:', options: ['reaction → adsorption → activation → desorption', 'adsorption → activation → reaction → desorption', 'adsorption → reaction → desorption → activation', 'activation → adsorption → reaction → desorption'], answer: 1, explain: 'The surface dance is fixed: stick (adsorption), strain (activation), combine (reaction), release (desorption). Desorption must come last to free the site, and activation must precede reaction to pay the barrier down. The other orders all break the release-last rule — a site that never frees is a poison, which is exactly the L5 exercise’s story.' },
     ] },
     { kind: 'exercises', title: 'Exercises', sets: [
-      { level: 'L1', title: 'The energy ledger and the classroom census', questions: [
+      { level: 'L1', questions: [
         { q: 'From the Ex 12.15 energy ledger (reactant plateau 6 kJ, uncatalyzed peak 32 kJ, catalyzed peak 20 kJ): price both activation energies, state ΔH’s behavior with and without catalyst, and compute how many kilojoules the catalyst returned.',
           solution: ['Uncatalyzed barrier: the climb above the plateau is 32 − 6 = 26 kJ.', 'Catalyzed barrier: 20 − 6 = 14 kJ — the catalyst’s route pays twelve kilojoules less.', 'Returned gift: 26 − 14 = 12 kJ of barrier cut — the number the Boltzmann lift converts into rate.', 'ΔH: both pathways start on the same reactant plateau and end on the same product plateau, so ΔH is IDENTICAL with and without the catalyst — the humps changed, the altitude difference did not.', 'Thermodynamic check: because ΔH and ΔG are route-independent, K is untouched — clause four of the definition, verified on the ledger itself.',
           'Diagram discipline: on the drawn figure the two peaks sit at 32 and 20 kJ with the shared plateau at 6 — quoting “Ea = 32” without subtracting the plateau is the transcription slip the figure’s caption warns against.'],
@@ -211,27 +211,27 @@ export const lessonFphysG: Lesson = {
           'Memory aid: three solids and a gauze — every classroom catalyst here hands its clients a SURFACE, while the atmosphere’s catalyst is itself a gas riding the loop.'],
           answer: 'MnO₂/KClO₃, Fe/Haber, V₂O₅/contact, Pt/converter — all heterogeneous; the NO-ozone cycle is the homogeneous contrast' },
       ] },
-      { level: 'L3', title: 'The lift and the converter', questions: [
+      { level: 'L3', questions: [
         { q: 'Compute the Boltzmann rate lift for the Ex 12.15 barriers at 500 K step by step (RT, exponent, exponential), then state the lift at 300 K and explain the direction of the temperature effect.',
-          solution: ['Barriers: uncatalyzed 26000 J mol⁻¹, catalyzed 14000 J mol⁻¹ — the gap ΔEa = 12000 J mol⁻¹.', 'RT at 500 K: 8.314 × 500 = 4157 J mol⁻¹.', 'Exponent: 12000/4157 = 2.89, so the lift is e^(2.89) ≈ 17.9 — the catalyzed pathway’s crossing census is nearly eighteen times larger.', 'At 300 K: RT = 8.314 × 300 = 2494 J mol⁻¹, the exponent 12000/2494 = 4.81, and the lift is e^(4.81) ≈ 123.', 'Direction: the SAME barrier cut buys MORE lift at LOWER temperature — the exponential’s denominator shrinks — which is why cold catalysts are precious and enzymes evolved for a fixed body temperature.'],
-          answer: 'lift = e^(12000/RT): ×17.9 at 500 K, ×123 at 300 K — colder denominator, larger gift',
-          figures: [{ caption: 'the Boltzmann-lift walk: the two barriers (26 and 14 kJ), the ratio of the two Arrhenius factors, the exponent merge to e^(12000/RT), and the priced lifts ×17.9 at 500 K and ×123 at 300 K — one division, two temperatures, the exponential’s verdict.', svg: fphysG(680, 360, 'Boltzmann lift walk with barrier boxes and two temperature verdicts', [
+          solution: ['Barriers: uncatalyzed 26000 J mol⁻¹, catalyzed 14000 J mol⁻¹ — the gap ΔEa = 12000 J mol⁻¹.', 'RT at 500 K: 8.314 × 500 = 4157 J mol⁻¹.', 'Exponent: 12000/4157 = 2.89, so the lift is exp(2.89) ≈ 17.9 — the catalyzed pathway’s crossing census is nearly eighteen times larger.', 'At 300 K: RT = 8.314 × 300 = 2494 J mol⁻¹, the exponent 12000/2494 = 4.81, and the lift is exp(4.81) ≈ 123.', 'Direction: the SAME barrier cut buys MORE lift at LOWER temperature — the exponential’s denominator shrinks — which is why cold catalysts are precious and enzymes evolved for a fixed body temperature.'],
+          answer: 'lift = exp(12000/RT): ×17.9 at 500 K, ×123 at 300 K — colder denominator, larger gift',
+          figures: [{ caption: 'the Boltzmann-lift walk: the two barriers (26 and 14 kJ), the ratio of the two Arrhenius factors, the exponent merge to exp(12000/RT), and the priced lifts ×17.9 at 500 K and ×123 at 300 K — one division, two temperatures, the exponential’s verdict.', svg: fphysG(680, 360, 'Boltzmann lift walk with barrier boxes and two temperature verdicts', [
             pgTxt(340, 24, 'the Boltzmann lift walk', 15, fpG.ink, 'middle', '700'),
             pgBox(40, 44, 600, 50, fpG.panel, fpG.sep),
             pgTxt(340, 66, 'barriers: uncatalyzed 26000 J mol⁻¹ · catalyzed 14000 J mol⁻¹ · gap 12000 J mol⁻¹', 12.5, fpG.ink, 'middle', '700'),
             pgArrow(340, 94, 340, 112, fpG.mid),
             pgBox(40, 114, 290, 74, fpG.white, fpG.sep),
             pgTxt(185, 140, 'form the ratio', 12.5, fpG.amber, 'middle', '700'),
-            pgTxt(185, 164, 'e^(−14000/RT) ÷ e^(−26000/RT)', 12, fpG.ink),
-            pgTxt(185, 184, 'exponents subtract → e^(12000/RT)', 11.5, fpG.tealInk),
+            pgTxt(185, 164, 'exp(−14000/RT) ÷ exp(−26000/RT)', 12, fpG.ink),
+            pgTxt(185, 184, 'exponents subtract → exp(12000/RT)', 11.5, fpG.tealInk),
             pgBox(350, 114, 290, 74, fpG.white, fpG.sep),
             pgTxt(495, 140, 'price the exponent', 12.5, fpG.amber, 'middle', '700'),
             pgTxt(495, 164, 'RT(500 K) = 4157 J mol⁻¹', 12, fpG.ink),
             pgTxt(495, 184, '12000 ÷ 4157 = 2.89', 12, fpG.ink),
             pgArrow(185, 192, 185, 214, fpG.mid), pgArrow(495, 192, 495, 214, fpG.mid),
             pgBox(100, 216, 480, 60, fpG.panel2, fpG.sep),
-            pgTxt(340, 240, 'lift at 500 K = e^(2.89) ≈ ×17.9', 12.5, fpG.tealInk, 'middle', '700'),
-            pgTxt(340, 262, 'lift at 300 K = e^(4.81) ≈ ×123 — colder denominator, larger gift', 12, fpG.ink),
+            pgTxt(340, 240, 'lift at 500 K = exp(2.89) ≈ ×17.9', 12.5, fpG.tealInk, 'middle', '700'),
+            pgTxt(340, 262, 'lift at 300 K = exp(4.81) ≈ ×123 — colder denominator, larger gift', 12, fpG.ink),
             pgTxt(340, 318, 'the catalyst’s twelve kilojoules are priced by the exponential, not by arithmetic', 12, fpG.tealInk),
           ]) }] },
         { q: 'Walk the two reaction lanes of a catalytic converter: name the catalyst metals, write each lane’s reaction, and state which lane handles nitrogen monoxide and which handles carbon monoxide.',
@@ -254,7 +254,7 @@ export const lessonFphysG: Lesson = {
             pgTxt(340, 310, 'same exhaust in, cleaner census out — the surface dance at exhaust heat', 12.5, fpG.tealInk, 'middle', '700'),
           ]) }] },
       ] },
-      { level: 'L5', title: 'The cycle ledger and the poison analysis', questions: [
+      { level: 'L5', questions: [
         { q: 'Add the ozone cycle’s two steps line by line, show the catalyst cancelling, and connect the cycle to the 6.6 steady-state machinery by naming the intermediate and the regenerated catalyst.',
           solution: ['Step one: NO + O₃ → NO₂ + O₂ — the NO converts ozone to oxygen and becomes NO₂.', 'Step two: NO₂ + O → NO + O₂ — the NO₂ hands an oxygen to a free O atom and the NO returns.', 'Add: NO + O₃ + NO₂ + O → NO₂ + O₂ + NO + O₂ — NO appears on both sides and cancels; NO₂ appears on both sides and cancels.', 'Net: O₃ + O → 2 O₂ — the ozone destruction with the catalyst nowhere in the net equation, which is the definition’s clause two made algebra.', 'The 6.6 connection: NO₂ is the INTERMEDIATE (made in step one, consumed in step two — the SSA’s d[NO₂]/dt ≈ 0 census), and NO is the regenerated CATALYST; the cycle is the steady-state ledger with a civic address.',
           'Vocabulary check: the intermediate is made and consumed INSIDE the mechanism; the catalyst enters and exits the whole cycle unchanged — the two words are adjacent but never interchangeable.'],

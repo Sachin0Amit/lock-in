@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-18 05:27:22 (Asia/Kolkata)",
+  "generated": "2026-12-18 06:13:27 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -85937,7 +85937,7 @@
         "description": "The branch’s full register: chemical thermodynamics with the laws’ chemistry dress, chemical and ionic equilibrium with the pH machinery, the folded electrochemistry and chemical-kinetics arcs at full depth, the solid state and solutions registers, gaseous and surface chemistry, and the spectroscopy-and-advanced-thermodynamics doorway to the research register.",
         "status": "in-progress",
         "chaptersPlanned": 12,
-        "chaptersWritten": 5,
+        "chaptersWritten": 6,
         "chapters": [
           {
             "number": 1,
@@ -87574,23 +87574,442 @@
             "number": 6,
             "slug": "chemical-kinetics",
             "title": "Chemical Kinetics (the fold)",
-            "summary": "The folded line in full: rate laws with the order census — zero, first, pseudo-first; the integrated equations with the half-life arithmetic; collision theory against the Arrhenius activation picture; the temperature dependence worked; and the catalysis register with the enzyme preview (the biochemistry book’s cross-reference).",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Rate-Law Census",
-              "Integrated Equations",
-              "Arrhenius’s Activation",
-              "Catalysis Register",
-              "Catalysis: Homogeneous, Heterogeneous and Enzymatic",
-              "The Steady-State Approximation and Chain Reactions",
-              "Analysis of Zero Group (NH4+)",
-              "Reverse Problems",
-              "Inversion of Cane Sugar (C₁₂H₂₂O₁₁)",
-              "Use Of Simple First-order And Zeroth-order Kinetic Rate Laws, Exponential"
+            "summary": "Kinetics in full — the rate-law census read from initial rates; the integrated equations with the half-life arithmetic; the order detective’s zero-order registers and the reverse problems; the cane-sugar inversion as the pseudo-first-order seat; Arrhenius’s activation picture worked against collision theory; the steady-state approximation carrying the chain reactions; and the catalysis register — homogeneous, heterogeneous and enzymatic — that closes the fold.",
+            "status": "complete",
+            "lessonsWritten": 7,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pchem-rate-law-census",
+                "number": "6.1",
+                "title": "The Rate-Law Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6342,
+                "readMins": 32,
+                "concepts": [
+                  "average and instantaneous rate",
+                  "stoichiometric averaging of rates",
+                  "the rate law and its orders",
+                  "the method of initial rates",
+                  "the ratio and log method",
+                  "units of the rate constant",
+                  "order versus molecularity",
+                  "the rate-determining step"
+                ],
+                "objectives": [
+                  "Define the rate of a reaction three ways — average over an interval, instantaneous at an instant, and stoichiometrically averaged over the species — and convert the N₂O₅ register between minute, hour and second units without a slip.",
+                  "Write the rate law rate = k[A]x[B]y, explain why the exponents are measured and never inferred from stoichiometry, and assemble overall orders including zero and fractional ones such as the 2.5-order census.",
+                  "Work the method of initial rates end to end: sweep one census at a time, form rate ratios, land the orders by inspection or by the ratio/log method, and price k from any trial — the Ex 12.4 walk to k = 2.20×10⁷ L mol⁻¹s⁻¹ is the model.",
+                  "Read the units of k backwards as an order detector — s⁻¹ means first order, L mol⁻¹s⁻¹ means second — by deriving the general units law Lⁿ⁻¹ mol¹⁻ⁿ s⁻¹ from k = rate ÷ concentrationⁿ.",
+                  "Keep order and molecularity in two separate columns: order experimental, zero and fractional allowed; molecularity theoretical, never zero, never fractional — and connect them only through the rate-determining step."
+                ],
+                "prerequisites": [
+                  "pchem-le-chatelier-priced",
+                  "pchem-constant-arithmetic"
+                ],
+                "sources": [
+                  "ncert-class12-chem-kinetics",
+                  "openstax-chemistry-2e"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "figure": 4,
+                  "image": 1,
+                  "callout": 4,
+                  "derivation": 1,
+                  "table": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-integrated-equations",
+                "number": "6.2",
+                "title": "Integrated Equations",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6183,
+                "readMins": 31,
+                "concepts": [
+                  "the integrated rate laws",
+                  "the three linear tests",
+                  "first-order exponential decay",
+                  "the half-life of a reaction",
+                  "the half-life ladder",
+                  "the 10-half-life completion rule",
+                  "the second-order reciprocal form",
+                  "scale-invariance of the first order"
+                ],
+                "objectives": [
+                  "Integrate the zero-, first- and second-order differential laws into their census-vs-time forms — [R] = [R]₀ − kt, [R] = [R]₀ exp(−kt), 1/[A] = kt + 1/[A]₀ — and move fluently between the ln costume, the common-log computing costume with its 2.303 bridge, and the exponential costume.",
+                  "Run the flagship NCERT Example 3.5 walk end to end: form the census ratio 1.24/0.20, take the common logarithm, multiply by 2.303/60, and land k = 0.0304 min⁻¹ with a units audit that confirms the first-order fingerprint.",
+                  "Apply the three linear tests as an order detector — [A] vs t, ln[A] vs t, 1/[A] vs t — and price k from whichever plot straightens, as in the H₂O₂ register (k = 0.116 h⁻¹) and the butadiene dimerization register (k = 5.76×10⁻² L mol⁻¹min⁻¹).",
+                  "Climb and descend the half-life ladder: t½ = 0.693/k for first order (census-independent), [R]₀/2k for zero order, 1/k[A]₀ for second order (self-slowing, 86.8 min for the butadiene register), and convert completion targets — 80% via ln 5/k, 99.9% via 9.97 ≈ 10 half-lives — into times.",
+                  "Read every register in both directions: from constants to predicted censuses and from measured drops, half-lives or masses back to constants, honoring scale-invariance (5 g → 3 g costs the same arithmetic as molar censuses)."
+                ],
+                "prerequisites": [
+                  "pchem-rate-law-census",
+                  "pchem-the-gibbs-engine"
+                ],
+                "sources": [
+                  "ncert-class12-chem-kinetics",
+                  "openstax-chemistry-2e"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "figure": 4,
+                  "image": 1,
+                  "callout": 4,
+                  "derivation": 1,
+                  "table": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-order-detective",
+                "number": "6.3",
+                "title": "Zeroth, First and the Reverse Problems",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6022,
+                "readMins": 30,
+                "concepts": [
+                  "zero-order kinetics",
+                  "catalytic surface saturation",
+                  "first-order half-life constancy",
+                  "second-order doubling half-life",
+                  "the three linear tests",
+                  "reverse problems",
+                  "radiocarbon dating",
+                  "the decision tree"
+                ],
+                "objectives": [
+                  "Read zero-order kinetics honestly: rate = k with the census irrelevant, the straight falling line of [A] against t, the half-life [A]₀/2k that shrinks as the register drains, and the NH₃-on-tungsten register priced at k = 1.3×10⁻⁶ mol L⁻¹s⁻¹.",
+                  "Run the first-order census backwards and forwards: constant t½ = 0.693/k regardless of census, the NCERT Ex 3.13 trio (3.465×10⁻³ s, 0.3465 min, 0.17325 y), and the 1/16-remaining = four half-lives folding law.",
+                  "Date a sample by radiocarbon: from 80% of living ¹⁴C with t½ = 5730 y to age = (5730/0.693) × ln(1/0.80) = 1844 y, the archetype first-order clock.",
+                  "Detect order from integrated data — which plot straightens, what its slope means — and price k from that slope (0.0614 L mol⁻¹s⁻¹ for the second-order register), then predict forward: [A] = 0.1353 M after 100 s at k = 2.0×10⁻² s⁻¹.",
+                  "Walk the reverse problems end to end: NCERT Ex 3.19 (30% in 40 min → k = 0.008922 min⁻¹ → t½ = 77.7 min) as the model write-up."
+                ],
+                "prerequisites": [
+                  "pchem-integrated-equations",
+                  "pchem-ostwald-dilution"
+                ],
+                "sources": [
+                  "openstax-chemistry-2e",
+                  "ncert-class12-chem-kinetics"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "figure": 4,
+                  "image": 1,
+                  "derivation": 1,
+                  "callout": 5,
+                  "example": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 2,
+                  "historical": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-inversion-cane-sugar",
+                "number": "6.4",
+                "title": "Pseudo-First Order: Inverting Cane Sugar",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6053,
+                "readMins": 30,
+                "concepts": [
+                  "pseudo-first-order kinetics",
+                  "excess-reagent freezing",
+                  "cane-sugar inversion",
+                  "polarimetry",
+                  "the rotation census",
+                  "ester hydrolysis",
+                  "the folded constant",
+                  "order-probing by design"
+                ],
+                "objectives": [
+                  "Explain why a truly higher-order register can RUN first order: a reagent pinned in vast excess folds its factor into the constant, rate = k′[A] with k′ = k[B] — the pseudo-first-order trick that powers this whole lesson.",
+                  "Walk the cane-sugar inversion register end to end: C₁₂H₂₂O₁₁ + H₂O → glucose + fructose under H⁺ catalysis, tracked by polarimeter, with the rotation census +66.5° → −19.85° priced from (52.7 − 92.4)/2.",
+                  "Price the inversion kinetics: t½ = 3.00 h gives k′ = 0.231 h⁻¹, and the 8-hour census exp(−1.848) = 0.1575 says 84.25% of the sucrose has inverted.",
+                  "Run the second classic register — ester hydrolysis by back-titration — reading the halving-per-window fingerprint and pricing the window rate (0.31 − 0.17)/30 = 4.667×10⁻³ mol L⁻¹s⁻¹.",
+                  "Unfold the pseudo constant back to the true one: k = k′/[H₂O] = 0.231/55.5 = 4.16×10⁻³ L mol⁻¹h⁻¹, and design pseudo-order probes that isolate one reagent at a time."
+                ],
+                "prerequisites": [
+                  "pchem-order-detective",
+                  "pchem-ph-families"
+                ],
+                "sources": [
+                  "ncert-class12-chem-kinetics",
+                  "openstax-chemistry-2e"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 20,
+                  "derivation": 1,
+                  "table": 1,
+                  "figure": 4,
+                  "image": 1,
+                  "callout": 5,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "historical": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-arrhenius-activation",
+                "number": "6.5",
+                "title": "Arrhenius's Activation",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6147,
+                "readMins": 31,
+                "concepts": [
+                  "the Arrhenius equation",
+                  "activation energy: the barrier to reaction",
+                  "the frequency factor A",
+                  "the ln k versus 1/T straight line",
+                  "the two-point log form",
+                  "the Boltzmann energetic fraction",
+                  "the temperature coefficient",
+                  "collision theory: the frame"
+                ],
+                "objectives": [
+                  "State the Arrhenius equation and name every symbol: the frequency factor A with the units of k, the activation energy in J mol⁻¹, R = 8.314 J K⁻¹ mol⁻¹, T in kelvin — and read the exponential as the fraction of collisions energetic enough to react.",
+                  "Convert the equation to the straight-line form, plot ln k against 1/T, and extract both constants from slope and intercept — pricing the barrier at 18,230.8 J mol⁻¹ with A = 1.61 from the two-point Ex 3.9 register, and ≈ 182.9 kJ mol⁻¹ from the five-station HI table.",
+                  "Run the two-point log form in both directions: price a barrier from a doubling or quadrupling register (52.897 kJ mol⁻¹ and 52.79 kJ mol⁻¹), predict k₂ at a new temperature (the Ex 3.10 walk to 6.36×10⁻³ s⁻¹), and hunt the temperature that delivers a demanded k (≈ 297 K).",
+                  "Compute and interpret the Boltzmann energetic fraction — 0.012, 6.2×10⁻¹⁰, 1.471×10⁻¹⁹ across the registers — and connect it to the ×2-3 per +10 K temperature coefficient through the exponential lever.",
+                  "Read A and the barrier physically through collision theory — frequency, orientation, the steric factor P — and say precisely where the equation ends and the mechanism lessons begin."
+                ],
+                "prerequisites": [
+                  "pchem-inversion-cane-sugar",
+                  "pchem-vant-hoff-named"
+                ],
+                "sources": [
+                  "ncert-class12-chem-kinetics",
+                  "openstax-chemistry-2e"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "callout": 5,
+                  "image": 1,
+                  "figure": 4,
+                  "table": 1,
+                  "derivation": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-steady-state-chains",
+                "number": "6.6",
+                "title": "The Steady-State Approximation and Chain Reactions",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6861,
+                "readMins": 34,
+                "concepts": [
+                  "elementary steps and molecularity",
+                  "reaction intermediates",
+                  "the steady-state approximation",
+                  "the pre-equilibrium treatment",
+                  "chain reactions and chain carriers",
+                  "initiation, propagation, inhibition and termination",
+                  "the Christiansen rate law for HBr",
+                  "the limits of the steady-state approximation"
+                ],
+                "objectives": [
+                  "Classify elementary steps by molecularity on sight, quote the rarity census for termolecular events (less than 1/1000 of bimolecular encounters), and explain why a proposed mechanism may not borrow termolecular steps casually.",
+                  "Apply the steady-state approximation as a ledger: write d[I]/dt = formation − consumption ≈ 0 for an intermediate, solve the balance for its census in weighed species, substitute into the rate-determining step, and eliminate the intermediate legally.",
+                  "Run the pre-equilibrium treatment on the NO + Cl₂ ⇌ NOCl₂ mechanism to land rate = (k₂k₁/k₋₁)[NO]²[Cl₂], and confirm the result against the measured law rate = k[NO]²[Cl₂] with k = 3.0 mol⁻²L²s⁻¹ from seat 6.1’s initial-rate census.",
+                  "Walk the iodide-catalysed H₂O₂ decomposition through its IO⁻ intermediate to rate = k[H₂O₂][I⁻], identifying the intermediate, the catalyst that returns unchanged, and why neither iodine species reaches the overall equation.",
+                  "Classify the four station classes of the H₂ + Br₂ chain — initiation, propagation, inhibition, termination — derive the square-root-of-[Br₂] dependence from the second-order termination census, and read the denominator 1 + k′[HBr]/[Br₂] as product poisoning the chain.",
+                  "State the honest limits of the steady-state approximation — the induction period, branching explosions, visibly accumulating intermediates — and choose per mechanism between the plain balance and the stronger pre-equilibrium claim."
+                ],
+                "prerequisites": [
+                  "pchem-arrhenius-activation",
+                  "pchem-rate-law-census"
+                ],
+                "sources": [
+                  "openstax-chemistry-2e",
+                  "ncert-class12-chem-kinetics"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 19,
+                  "figure": 4,
+                  "callout": 4,
+                  "derivation": 1,
+                  "image": 1,
+                  "table": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-catalysis-registers",
+                "number": "6.7",
+                "title": "Catalysis: Homogeneous, Heterogeneous and Enzymatic",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6162,
+                "readMins": 31,
+                "concepts": [
+                  "the catalyst definition",
+                  "Ea-lowering and the untouched K",
+                  "the Boltzmann rate lift",
+                  "homogeneous catalysis",
+                  "the ozone destruction cycle",
+                  "heterogeneous catalysis",
+                  "the four-step surface register",
+                  "enzymes and the lock-and-key model"
+                ],
+                "objectives": [
+                  "State the catalyst definition with all four clauses: a catalyst changes the RATE, is consumed and then REGENERATED, works in small quantities, and leaves the thermodynamics — ΔG, ΔH and the equilibrium constant K — untouched.",
+                  "Price the OpenStax Ex 12.15 energy ledger: from a reactant plateau at 6 kJ, the uncatalyzed peak at 32 kJ gives Ea = 26 kJ and the catalyzed peak at 20 kJ gives Ea = 14 kJ, with ΔH identical on both pathways.",
+                  "Compute the Boltzmann rate lift from the two barriers: exp(−14000/RT) ÷ exp(−26000/RT) = exp(12000/RT), which lands at ×17.9 at 500 K — the quantitative meaning of a lowered barrier.",
+                  "Walk the homogeneous register (the NO-ozone destruction cycle with NO regenerated, the Montreal Protocol of 1987 and the 1995 Nobel) and the heterogeneous register (adsorption → activation → reaction → desorption on Pt, with MnO₂, Haber Fe and contact-process V₂O₅ as the classroom census).",
+                  "Connect catalysis to the chapter’s machinery: intermediates riding the 6.6 steady-state approximation, Ea riding 6.5’s Arrhenius equation, and enzymes as the substrate-specific lock-and-key limit of the same physics."
+                ],
+                "prerequisites": [
+                  "pchem-steady-state-chains",
+                  "pchem-batteries-fuel-corrosion"
+                ],
+                "sources": [
+                  "openstax-chemistry-2e",
+                  "ncert-class12-chem-kinetics"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 17,
+                  "figure": 4,
+                  "derivation": 1,
+                  "example": 1,
+                  "callout": 4,
+                  "image": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "historical": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 43770
           },
           {
             "number": 7,
@@ -100824,14 +101243,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 693,
-      "totalLines": 790905,
+      "srcFilesTracked": 694,
+      "totalLines": 793681,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 746010,
+        "src/data/library (content model + books)": 748786,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -191000,33 +191419,145 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "3037af83fc8f23385e51fa3775f3d7396e763d77",
+      "short": "3037af83",
+      "date": "2026-12-17 23:57",
+      "message": "exam-gap RUN 32 close: anatomy ch.5 'The Head and Neck' CLOSED COMPLETE (the run-31 bank's close chain) — STEP-0 reset onto origin/main a6490dd7 with 937 run-10-era strays quarantined; THE STALE ASSEMBLER REPAIRED AT SOURCE BEFORE ANY WRITE (run-31's 'adapted' assemble_anat5.py was a stale run-22 abdomen copy: ch-04.ts path + number-4 regexes would have destroyed the shipped chapter; fixed to ch-05.ts/number 5/chapter4-import anchor/run-32 STATUS) — ch-05.ts 258,119 bytes assembled + book.ts swapped (chapter5 wired, 21 written lessons in 5 chapters, 3 plannedLessons remain) + verify-anat-ch05 ALL GREEN (engines 87+40+40+40, shipped==parts, ids 21); THE SVG AUDIT 23->0 at source (5.2: the pes-anserinus fan re-aimed tx+150/ty+46 + trunk labels to the empty band + buccal box 190->120 + capsule label dropped; 5.4: sup/inf labels +5px, clavicle line y=404, two start-anchored canvas-clipped captions re-anchored middle) with engines re-run 40/40 and re-assembly + re-verify + re-audit clean; gates: pin_check 80/4 post-assembly (the 4 id-freshness flips EXPECTED), lint 0 lane / 7 inherited sibling, tsc 0 new / 127 inherited sm-ch01-wip baseline (heap 3072), build 137@3072 then landed@2560, pack v3 974 written +4 exactly check PASS, routes 200 x6 on the prod standalone, e2e-anat5.sh BANKED (floors calibrated katex 2/4/3/3 figs 4 svgAll 21 tables 2/3/3/2) and ridden 192 PASS / 0 FAIL (12 passes x pinned keys quiz 5/5), coverage 861/861, toc 4023/4023; RESEARCH: fmge extended (ch.5 head-and-neck mapping + the honest ch.3 coverageDetail repair run-17 never landed; NBEMS/NMC 408/404 fetch failures logged, corroborated ~17-mark anatomy weightage stands); ledgers WORKLOG/DETAILED_LOG/SOURCE_LOG/PROGRESS examGapRun32/EXAM_REGISTRY/WORK_INVENTORY regenerated + pointer -> RUN 33 slot-4 economics-commerce (microeconomics COMPLETE 11/11 — the book re-derives at STATE time; the candidate shelf survey recorded); the slot-4 unit deferred per one-unit-per-fire + never-half-gate; no token in any file",
+      "filesChanged": 17,
+      "insertions": 4696,
+      "deletions": 1073,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 17,
+          "del": 12
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 24,
+          "del": 1
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 999,
+          "del": 974
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 426,
+          "del": 31
+        },
+        {
+          "path": "docs/research/anatomy-ch05-wip/part-anat502.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/anatomy-ch05-wip/part-anat504.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "scripts/assemble_anat5.py",
+          "add": 26,
+          "del": 24
+        },
+        {
+          "path": "scripts/e2e-anat5.page.js",
+          "add": 32,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat5.sh",
+          "add": 99,
+          "del": 0
+        },
+        {
+          "path": "scripts/update_ledgers_run32.py",
+          "add": 165,
+          "del": 0
+        },
+        {
+          "path": "scripts/update_registry_run32.py",
+          "add": 70,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/medical-sciences/anatomy/book.ts",
+          "add": 7,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/medical-sciences/anatomy/ch-05.ts",
+          "add": 2791,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a373a810e1bda167fc47ae915e8c8b7b9cf182e9",
+      "short": "a373a810",
+      "date": "2026-12-17 23:58",
+      "message": "exam-gap RUN 32 push record — a6490dd7..3037af83 synced (pushed clean first-try, no collision; ls-remote == HEAD == 3037af83; no token anywhere)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 215,
+    "chaptersWritten": 216,
     "chaptersInProgress": 0,
-    "lessonsWritten": 974,
-    "wordsAuthored": 7567344,
+    "lessonsWritten": 981,
+    "wordsAuthored": 7611114,
     "termsDefined": 9086,
-    "quizItems": 4870,
-    "exerciseQuestions": 11008,
+    "quizItems": 4905,
+    "exerciseQuestions": 11050,
     "blockTotals": {
-      "para": 22925,
-      "callout": 6374,
-      "heading": 6486,
+      "para": 23053,
+      "callout": 6405,
+      "heading": 6529,
       "list": 912,
       "terms": 1311,
-      "image": 117,
+      "image": 124,
       "equation": 1129,
-      "figure": 3461,
-      "derivation": 1575,
-      "table": 2120,
-      "example": 3545,
-      "quiz": 974,
-      "exercises": 978,
+      "figure": 3489,
+      "derivation": 1582,
+      "table": 2127,
+      "example": 3552,
+      "quiz": 981,
+      "exercises": 985,
       "formula": 2890,
       "algorithm": 574,
       "glossary": 2,
