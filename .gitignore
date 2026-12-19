@@ -2276,6 +2276,7 @@ docs/research/pf-ch10-wip/*.pdf
 # --- eng lane RUN 25 (strength-of-materials ch.4 torsion close chain) ---
 !/scripts/pin_check_sm4.py
 !/scripts/probe_sm4_keys.py
+!/scripts/reseat_sm4_keys.py
 !/scripts/assemble_sm4.py
 !/scripts/verify-sm-ch04.ts
 !/scripts/e2e-sm4.sh
