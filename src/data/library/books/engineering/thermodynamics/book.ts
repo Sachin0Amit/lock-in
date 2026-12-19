@@ -3,16 +3,17 @@ import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
 
 /**
  * Thermodynamics — the fifth book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN-PROGRESS (exam-gap lane RUN 25, 2026-12-16) — ch.1 'The Energy
+ * STATUS: IN-PROGRESS (exam-gap lane RUN 37, 2026-12-20) — ch.1 'The Energy
  * Worldview' COMPLETE 3/3 (run 7) + ch.2 'The First Law for Closed Systems'
  * COMPLETE 2/2 (RUN 16) + ch.3 'Properties of Pure Substances' COMPLETE 2/2
- * (RUN 21) + ch.4 'Control Volumes' COMPLETE 4/4 (RUN 25, the ALL-SUBJECTS
- * rotation slot 7's fourth visit; the eng-lane collision check NEGATIVE at
- * STATE time). Chapters 5-11 planned. Lesson ids use the `therm-` prefix
+ * (RUN 21) + ch.4 'Control Volumes' COMPLETE 4/4 (RUN 25) + ch.5
+ * 'The Second Law' COMPLETE 3/3 (RUN 37, the ALL-SUBJECTS rotation slot 7's
+ * fifth visit). Chapters 6-11 planned. Lesson ids use the `therm-` prefix
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Thermodynamics owns the state-and-cycle science. Heat Transfer owns the rate science (its conduction/convection/radiation engines presuppose this book’s property census); Fluid Mechanics owns the flow science (compressible-flow basics live here for the nozzle arcs, cross-referenced both ways); Renewable Energy prices its cycles here; the Mathematics shelf’s Mathematical Methods for Engineering owns the partial-derivative machinery of property relations.
@@ -39,20 +40,7 @@ const chapters: Chapter[] = [
   chapter2,
   chapter3,
   chapter4,
-  {
-    number: 5,
-    slug: 'the-second-law',
-    title: 'The Second Law',
-    summary:
-      'Direction as a physical law: Kelvin-Planck and Clausius statements shown equivalent; thermal reservoirs; reversible and irreversible processes with the honest census of irreversibilities; the Carnot cycle and the Carnot principles; the thermodynamic temperature scale earned; and the quality of energy named.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Kelvin-Planck and Clausius, Equivalent',
-      'Reversibility and Its Honest Census',
-      'The Carnot Ceiling',
-    ],
-  },
+  chapter5,
   {
     number: 6,
     slug: 'entropy',

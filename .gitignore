@@ -2311,3 +2311,10 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-pol5.sh
 !/scripts/e2e-pol5.page.js
 !/tsconfig.pol-ch05.json
+
+# exam-gap RUN 37 close: the thermodynamics ch.5 chain (whitelisted run 37)
+!/scripts/assemble_thermo5.py
+!/scripts/verify-thermo-ch05.ts
+!/scripts/e2e-thermo5.sh
+!/scripts/e2e-thermo5.page.js
+!/tsconfig.thermo-ch05.json
