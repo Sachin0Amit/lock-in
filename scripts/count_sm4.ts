@@ -1,6 +1,7 @@
 import { countLessonWords } from '../src/data/library/types'
 import { lessonSom401 } from '../docs/research/sm-ch04-wip/part-som401'
-const seats: [string, unknown][] = [['4.1', lessonSom401]]
+import { lessonSom402 } from '../docs/research/sm-ch04-wip/part-som402'
+const seats: [string, unknown][] = [['4.1', lessonSom401], ['4.2', lessonSom402]]
 let total = 0
 for (const [n, l] of seats) {
   const w = countLessonWords(l as never)
