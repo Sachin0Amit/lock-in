@@ -2282,3 +2282,12 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-sm4.sh
 !/scripts/e2e-sm4.page.js
 !/scripts/count_sm4.ts
+
+# --- eng lane RUN 27 (strength-of-materials ch.5 SFD/BMD chain) ---
+!/scripts/pin_check_sm5.py
+!/scripts/probe_sm5_keys.py
+!/scripts/assemble_sm5.py
+!/scripts/verify-sm-ch05.ts
+!/scripts/e2e-sm5.sh
+!/scripts/count_sm5.ts
+!/scripts/tmp-sm5/
