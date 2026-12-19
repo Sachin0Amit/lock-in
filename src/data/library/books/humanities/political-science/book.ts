@@ -3,18 +3,18 @@ import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
 
 /**
  * Political Science — the first book of the Polity & Governance branch.
  *
-  * STATUS: IN-PROGRESS (exam-gap lane RUN 24, 2026-12-16) — ch.1 'What Is Politics?'
+  * STATUS: IN-PROGRESS (exam-gap lane RUN 36, 2026-12-20) — ch.1 'What Is Politics?'
  * COMPLETE 5/5 (run 6-resume) + ch.2 'The Concepts of Political Theory' COMPLETE
  * 4/4 (RUN 15) + ch.3 'Ideologies and the Political Economy' COMPLETE 4/4 (RUN 20)
- * + ch.4 'Democracy and Representation' COMPLETE 4/4 (RUN 24, the ALL-SUBJECTS
- * rotation slot 6's fourth visit; the two registry-debris titles in the old ch.4
- * plan left with the shipped chapter as named leak lines, the HSS run-13 and
- * pol run-20 precedents). Chapters 5-10 planned. Lesson ids use the `pol-`
- * prefix (verified unused across all existing lesson ids).
+ * + ch.4 'Democracy and Representation' COMPLETE 4/4 (RUN 24) + ch.5
+ * 'Constitutions and Institutions' COMPLETE 3/3 (RUN 36, the ALL-SUBJECTS
+ * rotation slot 6's fifth visit). Chapters 6-10 planned. Lesson ids use the
+ * `pol-` prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Political Science owns the theory-and-polity register. International Relations owns the inter-state order (Heywood’s world-order chapters are named here, priced there); Public Administration owns the administrative machinery (the Wilson-to-New-Public-Management arc); Law and Legal Studies owns the constitutional-law depth (this book’s constitutional chapters are the political reading of the same text — cross-referenced both ways); Ethics owns the public-values register; the Mathematics shelf’s statistics book owns the psephology’s statistical craft (cross-referenced).
  *
@@ -31,20 +31,7 @@ const chapters: Chapter[] = [
   chapter2,
   chapter3,
   chapter4,
-  {
-    number: 5,
-    slug: 'constitutions-and-institutions',
-    title: 'Constitutions and Institutions',
-    summary:
-      'The institutional core: constitutions as higher law (codified against uncodified — the Westminster against the US model), the rule of law and judicial review, judges\u2019 role and the appointment debates; executives — presidential against parliamentary, the leadership question; legislatures\u2019 structure, functioning, powers and privileges; the separation of powers and its checks; the comparison of the Indian constitutional scheme with other countries (the GS2 line) — the Westminster inheritance, the US bill of rights, the French laicite as three reference points.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Constitutions and the Rule of Law',
-      'Executives and Leadership',
-      'Foundations of American Democracy and the Branches of Government',
-    ],
-  },
+  chapter5,
   {
     number: 6,
     slug: 'the-indian-constitution',
