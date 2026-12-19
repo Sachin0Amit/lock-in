@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-19 10:29:17 (Asia/Kolkata)",
+  "generated": "2026-12-19 14:20:23 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -48622,7 +48622,7 @@
         "description": "The deformable body earned from Engineering Mechanics’ statics: stress and strain with the elastic constants and Poisson’s ratio; the stress-strain diagram read honestly on real materials with universal-testing-machine and hardness/impact testing; axial members with statically indeterminate assemblies, thermal effects and stress concentrations; torsion of circular shafts with power transmission; shear-force and bending-moment diagrams as a fluent craft; the flexure formula and bending of beams; shearing stresses in beams and the shear centre; transformation of stress and strain with Mohr’s circle for both planes and strain-gauge rosettes; deflection of beams by double integration, Macaulay’s method and moment-area; thin cylinders; Euler’s theory of columns; and the energy methods (Castigliano) that close the mechanics. Cross-references Engineering Mechanics (the equilibrium engine), Materials Science (the microstructure beneath), Machine Design (the factors of safety this book prices) and hands off to Structural Engineering on the civil shelf for indeterminate analysis and design codes.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -49328,16 +49328,259 @@
             "slug": "torsion-of-circular-shafts",
             "title": "Torsion of Circular Shafts",
             "summary": "The torsion formula earned from the geometry of a twisted circular shaft; angle of twist and power transmission; statically indeterminate shafts; design of transmission shafts; stress concentrations; and the honest limits — noncircular members and thin-walled hollow shafts named, not hidden.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Torsion Formula Earned",
-              "Angle of Twist and Power Transmission",
-              "Indeterminate Shafts and Design",
-              "The Honest Limits: Noncircular and Thin-Walled"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "som-torsion-formula-earned",
+                "number": "4.1",
+                "title": "The Torsion Formula Earned",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6013,
+                "readMins": 30,
+                "concepts": [
+                  "torsion formula",
+                  "polar moment of inertia",
+                  "shear-stress ladder",
+                  "angle of twist",
+                  "hollow versus solid",
+                  "plane sections stay plane",
+                  "yield margin"
+                ],
+                "objectives": [
+                  "Earn the elastic torsion formula from geometry, material and equilibrium — not memorize it",
+                  "Read the linear shear-stress ladder on a circular shaft at any radius",
+                  "Price hollow shafts honestly against solid ones with the weight-stiffness-stress trade",
+                  "Stack the angle of twist across stepped shafts segment by segment",
+                  "Size the yield margin using the shear-yield bridge from chapter 3"
+                ],
+                "prerequisites": [
+                  "som-saint-venant-concentrations-multiaxial"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "nptel-iitkgp-som",
+                  "mit-2001-multiaxial-stress"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 22,
+                  "terms": 1,
+                  "derivation": 1,
+                  "equation": 2,
+                  "figure": 6,
+                  "example": 1,
+                  "callout": 4,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "theorem": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 7
+              },
+              {
+                "id": "som-angle-of-twist-power-transmission",
+                "number": "4.2",
+                "title": "Angle of Twist and Power Transmission",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6008,
+                "readMins": 30,
+                "concepts": [
+                  "power transmission",
+                  "P = T·ω",
+                  "angle of twist design",
+                  "stress versus twist limits",
+                  "both-limits rule",
+                  "torque diagram jumps",
+                  "fourth-power wall"
+                ],
+                "objectives": [
+                  "Convert power and speed into the torque a shaft must carry — P = T·ω with ω in rad/s",
+                  "Design a shaft on the stress limit and on the twist limit, and know that BOTH must be checked",
+                  "Identify the governing limit honestly and round UP to the standard size",
+                  "Stack the angle of twist across multi-segment lines with the T-diagram read first",
+                  "Feel the fourth-power wall that makes diameter the expensive currency of stiffness"
+                ],
+                "prerequisites": [
+                  "som-torsion-formula-earned"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "nptel-iitkgp-som",
+                  "mit-2001-multiaxial-stress"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 24,
+                  "equation": 1,
+                  "terms": 1,
+                  "figure": 6,
+                  "callout": 4,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "theorem": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 7
+              },
+              {
+                "id": "som-indeterminate-shafts-design",
+                "number": "4.3",
+                "title": "Indeterminate Shafts and Design",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6039,
+                "readMins": 30,
+                "concepts": [
+                  "statically indeterminate shafts",
+                  "compatibility equation",
+                  "flexibility split",
+                  "torsional stiffness k = GJ/L",
+                  "parallel gear shares",
+                  "release and superpose",
+                  "the design checklist"
+                ],
+                "objectives": [
+                  "Recognize when a torsion problem outgrows equilibrium — one equation, two unknown wall torques",
+                  "Write the compatibility equation φ_AB = φ_BC and solve the two-wall split both directly and by flexibilities",
+                  "Share torque between parallel shafts through the stiffness law k = GJ/L",
+                  "Use release-and-superpose as the second road to the same split",
+                  "Consolidate the chapter into the four-line design checklist with margins on both limits"
+                ],
+                "prerequisites": [
+                  "som-angle-of-twist-power-transmission"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "nptel-iitkgp-som",
+                  "mit-2001-multiaxial-stress"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 24,
+                  "terms": 1,
+                  "figure": 6,
+                  "callout": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "theorem": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 6
+              },
+              {
+                "id": "som-honest-limits-noncircular-thin-walled",
+                "number": "4.4",
+                "title": "The Honest Limits: Noncircular and Thin-Walled",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6055,
+                "readMins": 30,
+                "concepts": [
+                  "warping",
+                  "noncircular torsion",
+                  "chart constants c1 and c2",
+                  "Bredt-Batho shear flow",
+                  "thin-walled tubes",
+                  "stress concentrations in shafts",
+                  "the honest design comparison"
+                ],
+                "objectives": [
+                  "Name the four assumptions behind the torsion formula and where each one cracks",
+                  "Price square and rectangular shafts with the c1/c2 chart reads, quoted honestly with approximation signs",
+                  "Apply the Bredt-Batho shear-flow law to thin-walled closed sections and verify it against the exact thin-circular limit",
+                  "Carry the chapter 3 concentration honesty into shafts — fillet and keyway reads with their margins",
+                  "Close the chapter by pricing three shafts at one torque and letting the wall-area column decide"
+                ],
+                "prerequisites": [
+                  "som-indeterminate-shafts-design"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "mit-2001-multiaxial-stress",
+                  "nptel-iitkgp-som"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 24,
+                  "terms": 1,
+                  "figure": 6,
+                  "callout": 4,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "theorem": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 6
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 24115
           },
           {
             "number": 5,
@@ -102938,14 +103181,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 700,
-      "totalLines": 809752,
+      "srcFilesTracked": 701,
+      "totalLines": 811424,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 764857,
+        "src/data/library (content model + books)": 766529,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -103181,12 +103424,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -195755,33 +196360,222 @@
           "del": 11
         }
       ]
+    },
+    {
+      "sha": "37c540889dec5ffbe5a399a556141630eee6305d",
+      "short": "37c54088",
+      "date": "2026-12-19 04:59",
+      "message": "figures lane: run 51 — al-from-arithmetic-to-algebra enriched (palette-normalized 2 body figs to house amber, +7 computed solution SVGs with 4 first-pass collisions fixed by recomputation, +1 paper-cut three-desks raster attempt-2 5/5; 10/10 DOM 0 + VLM light/dark PASS; quiz 5/5 live; pointer -> 1.2 cursor 5)",
+      "filesChanged": 12,
+      "insertions": 7276,
+      "deletions": 6972,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 18,
+          "del": 12
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 187,
+          "del": 45
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 6534,
+          "del": 6529
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 59,
+          "del": 374
+        },
+        {
+          "path": "public/figures/elementary-algebra/al-from-arithmetic-to-algebra.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-01.ts",
+          "add": 435,
+          "del": 12
+        },
+        {
+          "path": "tsconfig.al-ch01.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c697a6cdc7963a479676957d95ba70759f419ea0",
+      "short": "c697a6cd",
+      "date": "2026-12-19 04:59",
+      "message": "figures lane: run 51 push record (37c54088 ls-remote-verified; no token in any file)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "ab9bdd149e482b658323dc4924da15cfcbd73fba",
+      "short": "ab9bdd14",
+      "date": "2026-12-19 08:12",
+      "message": "ENG RUN 26 re-seat: the four ch.4 WIP parts' quiz options re-seated to the probed-FREE keys [4,3,4,0,4]/[3,2,0,4,3]/[4,1,3,4,3]/[2,2,3,4,4] — the RUN 25 prose drift caught at close (the RUN 22 engine-truth class, quiz variant): as-written keys collided twice vs the LIVE census (4.1 operating-systems os-unit-2-completion-review, 4.3 foundation-economics fecon-the-frontier-geometry) and broke the spread laws (3 < 4 vs the som bank); per-question option swaps preserve every option's content verbatim, positions moved only (the hin re-seat law); explains ride the concept, untouched; pin_check_sm4.py re-run GREEN, word census unchanged 6013/6006/6014/6055 = 24,088; reseat_sm4_keys.py banked + whitelisted; no token in any file",
+      "filesChanged": 6,
+      "insertions": 182,
+      "deletions": 28,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch04-wip/part-som401.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/research/sm-ch04-wip/part-som402.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/research/sm-ch04-wip/part-som403.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "docs/research/sm-ch04-wip/part-som404.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "scripts/reseat_sm4_keys.py",
+          "add": 153,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "6c9a36fcf1f4e182bed44ca1c12efe37828d26a3",
+      "short": "6c9a36fc",
+      "date": "2026-12-19 08:19",
+      "message": "ENG RUN 26 ch.4 assembled + verified 82/82 GREEN: ch-04.ts byte-pass-through from the four re-seated WIP parts (224,184 bytes; census 6013/6008/6039/6055 = 24,115 counted words, floors OK), book.ts chapter4 swap (import + slot 4 complete, plannedLessons folded to [], STATUS refreshed to the 4/9 census — chs 5-9 planned, 50 lessons remaining); the amendment-15 caret-law sweep at source (4.2's T^(1/3)/2^(1/3) figure labels reworded + paras and steps to $2^{1/3}$/$T^{1/3}$/$27017.5^{1/3}$/$67905.0^{1/3}$ KaTeX per the fractional-exponent law; 4.3's quiz q/steps mm^4->mm⁴, d^3->d³, 40^3->40³, 60^3->60³, (60/40)^3->(60/40)³; 4.4's table cell r_m^3->rₘ³ + banner comments) and the S2 solution figure landed on E4 (the parallel d40/d80 variant share bars 117.6471/1882.3529, J ratio (40/80)⁴ = 1/16, phi 0.0024341344 rad = 0.1395 deg — somM family, c403, code-computed from the pinned bank); verify-sm-ch04.ts 82/82 (pin engine subprocess, per-seat censuses, key seating vs the LIVE 674-key census + the 14-key som bank, figure floors 6+2, word floors 6,000, prereq resolution, id uniqueness, caret law, DLD palette census); tsconfig.sm-ch04.json; no token in any file",
+      "filesChanged": 9,
+      "insertions": 2116,
+      "deletions": 39,
+      "files": [
+        {
+          "path": "docs/research/sm-ch04-wip/part-som401.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/sm-ch04-wip/part-som402.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/sm-ch04-wip/part-som403.ts",
+          "add": 12,
+          "del": 11
+        },
+        {
+          "path": "docs/research/sm-ch04-wip/part-som404.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "scripts/assemble_sm4.py",
+          "add": 191,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-sm-ch04.ts",
+          "add": 206,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/strength-of-materials/book.ts",
+          "add": 6,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/engineering/strength-of-materials/ch-04.ts",
+          "add": 1680,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.sm-ch04.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 221,
+    "chaptersWritten": 222,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1008,
-    "wordsAuthored": 7792190,
-    "termsDefined": 9252,
-    "quizItems": 5040,
-    "exerciseQuestions": 11342,
+    "lessonsWritten": 1012,
+    "wordsAuthored": 7816305,
+    "termsDefined": 9278,
+    "quizItems": 5060,
+    "exerciseQuestions": 11394,
     "blockTotals": {
-      "para": 23521,
-      "callout": 6530,
-      "heading": 6687,
+      "para": 23615,
+      "callout": 6546,
+      "heading": 6713,
       "list": 921,
-      "terms": 1327,
+      "terms": 1331,
       "image": 138,
-      "equation": 1129,
-      "figure": 3613,
-      "derivation": 1625,
-      "table": 2159,
-      "example": 3617,
-      "quiz": 1008,
-      "exercises": 1012,
+      "equation": 1132,
+      "figure": 3637,
+      "derivation": 1626,
+      "table": 2160,
+      "example": 3620,
+      "quiz": 1012,
+      "exercises": 1016,
       "formula": 2925,
       "algorithm": 574,
       "glossary": 2,

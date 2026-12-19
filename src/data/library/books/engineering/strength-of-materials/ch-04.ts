@@ -114,7 +114,7 @@ const somKArrow = (x1: number, y1: number, x2: number, y2: number, color = c401.
 const somKF1 = (): string => {
   const p: string[] = []
   p.push(somKArrow(40, 90, 96, 90, c401.amber, 3))
-  p.push(somKTxt(66, 76, 'T = 800 N·m', 12.5, c401.amber))
+  p.push(somKTxt(58, 76, 'T = 800 N·m', 12.5, c401.amber))
   p.push(somKRect(96, 74, 380, 32, c401.teal, '', 0, 3))
   p.push(somKTxt(286, 66, 'solid steel shaft d 40 mm, L 1.5 m', 12.5, c401.tealInk))
   p.push(somKArrow(476, 90, 532, 90, c401.amber, 3))
@@ -175,11 +175,11 @@ const somKF3 = (): string => {
     p.push(somKRect(490, y, 120, 20, c401.panel, '', 0, 3))
     p.push(somKRect(490, y, Math.round(100 * frac), 20, frac > 1 ? c401.amber : c401.green, '', 0, 3))
     p.push(somKTxt(484, y + 14, name, 11.5, c401.ink, 'end'))
-    p.push(somKTxt(616, y + 14, lab, 12, frac > 1 ? c401.amber : c401.green, 'start', '700'))
+    p.push(somKTxt(622, y + 14, lab, 12, frac > 1 ? c401.amber : c401.green, 'start', '700'))
   })
   p.push(somKLine(490, 60, 610, 60, c401.sep, 1.4))
   p.push(somKTxt(320, 224, 'the hollow keeps 80.25% of the stiffness at 55.6% of the weight — and pays +24.6% stress', 12, c401.ink))
-  return somKSvg(640, 244, 'Hollow versus same-outer-diameter solid cross-sections with the honest trade bars', p.join(''))
+  return somKSvg(680, 244, 'Hollow versus same-outer-diameter solid cross-sections with the honest trade bars', p.join(''))
 }
 
 /* F4 — the stepped shaft WS3 + the phi stacking: AB d 40 L 600 + BC d 60
@@ -214,7 +214,7 @@ const somKF5 = (): string => {
   const p: string[] = []
   p.push(somKCirc(90, 80, 26, c401.panel, c401.ink, 2))
   p.push(somKTxt(90, 85, 'A', 12, c401.ink, 'middle', '700'))
-  p.push(somKLine(116, 80, 320, 80, c401.teal, 3))
+  p.push(somKLine(116, 80, 296, 80, c401.teal, 3))
   p.push(somKCirc(320, 80, 26, c401.amber, c401.ink, 2))
   p.push(somKTxt(320, 85, 'B', 12, c401.white, 'middle', '700'))
   p.push(somKLine(346, 80, 550, 80, c401.teal, 3))
@@ -228,7 +228,7 @@ const somKF5 = (): string => {
   p.push(somKTxt(200, 186, 'AB reads 0', 11.5, c401.mid))
   p.push(somKTxt(452, 146, 'BC reads 800 N·m', 11.5, c401.green, 'middle', '700'))
   p.push(somKLine(320, 170, 320, 130, c401.red, 2.4))
-  p.push(somKTxt(330, 162, 'jump = 800 (the gear\u2019s own torque)', 11.5, c401.red, 'start'))
+  p.push(somKTxt(352, 162, 'jump = 800 (the gear\u2019s own torque)', 11.5, c401.red, 'start'))
   p.push(somKTxt(330, 232, 'internal torque is piecewise: it can only change where an external torque sits', 12.5, c401.ink))
   return somKSvg(640, 252, 'The internal torque diagram with the 800 newton-metre jump at the gear station', p.join(''))
 }
@@ -237,15 +237,15 @@ const somKF5 = (): string => {
  * FOS 2.2672 annotated. */
 const somKF6 = (): string => {
   const p: string[] = []
-  const bars: [string, number, string][] = [['ρ5', 15.9155], ['ρ10', 31.8310], ['ρ15', 47.7465], ['ρ20', 63.6620]]
+  const bars: [string, number][] = [['ρ5', 15.9155], ['ρ10', 31.8310], ['ρ15', 47.7465], ['ρ20', 63.6620]]
   bars.forEach(([name, v], i) => {
     const x = 110 + i * 90
-    const hgt = Math.round(v / 63.662 * 100)
+    const hgt = Math.round(v * 1.15)
     p.push(somKRect(x, 200 - hgt, 54, hgt, c401.green, '', 0, 3))
     p.push(somKTxt(x + 27, 216, name, 11.5, c401.mid))
     p.push(somKTxt(x + 27, 200 - hgt - 8, String(v), 11, c401.ink, 'middle', '700'))
   })
-  const yty = 200 - Math.round(144.3376 / 63.662 * 100)
+  const yty = 200 - Math.round(144.3376 * 1.15)
   p.push(somKLine(80, yty, 460, yty, c401.red, 2.4, '7 5'))
   p.push(somKTxt(462, yty + 4, 'τ_y = 144.3376', 11.5, c401.red, 'start', '700'))
   p.push(somKTxt(300, 250, 'FOS = τ_y / τ_max = 144.3376 / 63.6620 = 2.2672', 12.5, c401.ink, 'middle', '700'))
@@ -550,8 +550,8 @@ const somLF2 = (): string => {
   const p: string[] = []
   p.push(somLArrow(70, 200, 70, 40, c402.mid, 1.8))
   p.push(somLArrow(70, 200, 500, 200, c402.mid, 1.8))
-  p.push(somLTxt(58, 46, 'P (kW)', 11.5, c402.mid))
-  p.push(somLTxt(505, 214, 'ω (rad/s)', 11.5, c402.mid))
+  p.push(somLTxt(40, 46, 'P (kW)', 11.5, c402.mid))
+  p.push(somLTxt(522, 236, 'ω (rad/s)', 11.5, c402.mid, 'end'))
   p.push(somLLine(70, 200, 470, 56, c402.green, 2.6))
   const twins: [number, number, string, string][] = [[62.8318531, 10, '600 rpm', '10 kW'], [94.2477796, 15, '900 rpm', '15 kW'], [125.6637061, 20, '1200 rpm', '20 kW']]
   twins.forEach(([om, kw, rpm, lab], i) => {
@@ -561,8 +561,8 @@ const somLF2 = (): string => {
     p.push(somLTxt(x, y - 12, lab, 11.5, c402.ink, 'middle', '700'))
     p.push(somLTxt(x, 216, rpm, 10.5, c402.mid))
   })
-  p.push(somLTxt(330, 120, 'one straight line: slope = T = 159.1549 N·m', 12.5, c402.ink, 'middle', '700'))
-  p.push(somLTxt(330, 240, 'P = T·ω — torque prices the RATIO P/ω, not either alone', 12, c402.mid))
+  p.push(somLTxt(330, 256, 'one straight line: slope = T = 159.1549 N·m', 12.5, c402.ink, 'middle', '700'))
+  p.push(somLTxt(330, 240, 'P = T·ω — the ratio P/ω prices the shaft', 12, c402.mid))
   return somLSvg(530, 260, 'The power versus angular speed line carrying the three same-torque twins', p.join(''))
 }
 
@@ -598,9 +598,9 @@ const somLF4 = (): string => {
     p.push(somLTxt(x + 45, 232, sub, 10.5, c402.mid))
   })
   p.push(somLLine(110, 200, 400, 200, c402.sep, 1.6))
-  p.push(somLTxt(420, 148, 'both limits, ALWAYS', 12, c402.red, 'start', '700'))
-  p.push(somLTxt(420, 168, 'the larger diameter wins', 12, c402.ink, 'start', '700'))
-  p.push(somLTxt(420, 188, 'here: twist governs', 12, c402.amber, 'start', '700'))
+  p.push(somLTxt(390, 96, 'both limits, ALWAYS', 12, c402.red, 'start', '700'))
+  p.push(somLTxt(390, 116, 'the larger diameter wins', 12, c402.ink, 'start', '700'))
+  p.push(somLTxt(390, 136, 'here: twist governs', 12, c402.amber, 'start', '700'))
   p.push(somLTxt(265, 258, '27.8749 > 27.2632 — the serviceability limit is the stricter master this time', 12.5, c402.ink))
   return somLSvg(530, 278, 'The two design limit bars with the twist branch governing', p.join(''))
 }
@@ -611,7 +611,7 @@ const somLF5 = (): string => {
   const p: string[] = []
   p.push(somLCirc(70, 84, 22, c402.amber, c402.ink, 2))
   p.push(somLTxt(70, 88, 'A', 11.5, c402.white, 'middle', '700'))
-  p.push(somLLine(92, 84, 280, 84, c402.teal, 4))
+  p.push(somLLine(92, 84, 258, 84, c402.teal, 4))
   p.push(somLCirc(280, 84, 22, c402.amber, c402.ink, 2))
   p.push(somLTxt(280, 88, 'B', 11.5, c402.white, 'middle', '700'))
   p.push(somLLine(302, 84, 460, 84, c402.teal, 4))
@@ -639,19 +639,23 @@ const somLF6 = (): string => {
   const p: string[] = []
   p.push(somLArrow(60, 210, 60, 40, c402.mid, 1.8))
   p.push(somLArrow(60, 210, 500, 210, c402.mid, 1.8))
-  p.push(somLTxt(48, 44, 'φ (rad)', 11.5, c402.mid))
-  p.push(somLTxt(505, 224, 'd (mm)', 11.5, c402.mid))
+  p.push(somLTxt(34, 44, 'φ (rad)', 11.5, c402.mid))
+  p.push(somLTxt(505, 240, 'd (mm)', 11.5, c402.mid, 'end'))
+  const dots: string[] = ['<defs><clipPath id="somLF6c"><rect x="0" y="0" width="530" height="210"/></clipPath></defs>']
   for (let i = 1; i <= 12; i++) {
     const d = 20 + i * 3.4
     const phi = 0.0620681 * Math.pow(40 / d, 4)
     const x = 60 + d * 7.6
     const y = 210 - phi * 2200
-    p.push(somLDot(x, y, c402.green, 3))
+    dots.push(somLDot(x, y, c402.green, 3))
   }
-  p.push(somLDot(60 + 40 * 7.6, 210 - 0.0620681 * 2200, c402.red, 5))
-  p.push(somLTxt(364, 76, 'd 40: 0.0620681', 11, c402.red, 'middle', '700'))
-  p.push(somLDot(60 + 50 * 7.6, 210 - 0.0254239 * 2200, c402.amber, 5))
-  p.push(somLTxt(440, 140, 'd 50: 0.0254239', 11, c402.amber, 'middle', '700'))
+  dots.push(somLDot(60 + 40 * 7.6, 210 - 0.0620681 * 2200, c402.red, 5))
+  dots.push(somLDot(60 + 50 * 7.6, 210 - 0.0254239 * 2200, c402.amber, 5))
+  p.push('<g clip-path="url(#somLF6c)">' + dots.join('') + '</g>')
+  p.push(somLLine(415, 75, 372, 74, c402.red, 1.2, '3 3'))
+  p.push(somLTxt(460, 76, 'd 40: 0.0620681', 11, c402.red, 'middle', '700'))
+  p.push(somLLine(450, 138, 445, 150, c402.amber, 1.2, '3 3'))
+  p.push(somLTxt(488, 132, 'd 50: 0.0254239', 11, c402.amber, 'middle', '700'))
   p.push(somLTxt(280, 244, 'φ ∝ 1/d⁴ — 25% more diameter cuts the twist by ~59%', 12.5, c402.ink, 'middle', '700'))
   p.push(somLTxt(280, 264, 'the fourth-power wall: stiffness is bought with diameter, expensively', 12, c402.mid))
   return somLSvg(530, 284, 'The twist versus diameter curve showing the fourth-power wall', p.join(''))
@@ -929,7 +933,7 @@ const somMF1 = (): string => {
   const p: string[] = []
   p.push(somMRect(70, 74, 14, 34, c403.ink, '', 0, 2))
   p.push(somMTxt(77, 124, 'wall A', 11, c403.mid))
-  p.push(somMRect(84, 82, 180, 20, c403.teal, '', 0, 3))
+  p.push(somMRect(84, 82, 172, 20, c403.teal, '', 0, 3))
   p.push(somMCirc(264, 92, 20, c403.amber, c403.ink, 2))
   p.push(somMTxt(264, 96, 'B', 11, c403.white, 'middle', '700'))
   p.push(somMRect(284, 82, 200, 20, c403.teal, '', 0, 3))
@@ -954,7 +958,7 @@ const somMF1 = (): string => {
 const somMF2 = (): string => {
   const p: string[] = []
   p.push(somMRect(70, 70, 14, 34, c403.ink, '', 0, 2))
-  p.push(somMRect(84, 78, 170, 18, c403.teal, '', 0, 3))
+  p.push(somMRect(84, 78, 164, 18, c403.teal, '', 0, 3))
   p.push(somMTxt(169, 60, 'AB: d 40, L 400', 10.5, c403.tealInk))
   p.push(somMCirc(254, 87, 18, c403.amber, c403.ink, 2))
   p.push(somMTxt(254, 91, 'B', 10.5, c403.white, 'middle', '700'))
@@ -989,7 +993,7 @@ const somMF3 = (): string => {
   p.push(somMCirc(324, 90, 24, c403.amber, c403.ink, 2))
   p.push(somMCirc(324, 170, 24, c403.amber, c403.ink, 2))
   p.push(somMLine(324, 114, 324, 146, c403.ink, 3))
-  p.push(somMTxt(348, 134, 'rigid coupling', 10.5, c403.mid, 'start'))
+  p.push(somMTxt(352, 108, 'rigid coupling', 10.5, c403.mid, 'start'))
   p.push(somMTxt(80, 210, 'T 1000 N·m in', 11, c403.ink, 'middle', '700'))
   const bars: [string, number, string][] = [['shaft 1', 0.1649485, '164.9485'], ['shaft 2', 0.8350515, '835.0515']]
   bars.forEach(([nm, fr, lab], i) => {
@@ -1000,7 +1004,7 @@ const somMF3 = (): string => {
     p.push(somMTxt(556, y + 15, `${lab} N·m`, 11.5, c403.ink, 'start', '700'))
   })
   p.push(somMTxt(475, 212, 'shares by J (same L, same G): 16.5% / 83.5%', 12, c403.ink))
-  return somMSvg(570, 240, 'The parallel gear pair with its torque share bars', p.join(''))
+  return somMSvg(640, 240, 'The parallel gear pair with its torque share bars', p.join(''))
 }
 
 /* F4 — the stiffness-fraction map: k = GJ/L; k1 38665755.7 vs k2
@@ -1027,7 +1031,7 @@ const somMF5 = (): string => {
   const p: string[] = []
   p.push(somMRect(60, 66, 14, 32, c403.ink, '', 0, 2))
   p.push(somMTxt(67, 114, 'wall A', 11, c403.mid))
-  p.push(somMRect(74, 74, 170, 16, c403.teal, '', 0, 3))
+  p.push(somMRect(74, 74, 162, 16, c403.teal, '', 0, 3))
   p.push(somMCirc(244, 82, 18, c403.amber, c403.ink, 2))
   p.push(somMTxt(244, 86, 'B', 10.5, c403.white, 'middle', '700'))
   p.push(somMRect(262, 74, 180, 16, c403.teal, '', 0, 3, ))
@@ -1035,7 +1039,7 @@ const somMF5 = (): string => {
   p.push(somMTxt(449, 114, 'wall C (released)', 11, c403.red))
   p.push(somMArrow(244, 40, 244, 62, c403.amber, 2.4))
   p.push(somMTxt(244, 32, 'T0 = 800 N·m', 11, c403.amber))
-  p.push(somMPoly([[244, 82], [290, 60], [322, 88]], c403.orange, 2.2))
+  p.push(somMPoly([[256, 80], [296, 58], [326, 86]], c403.orange, 2.2))
   p.push(somMTxt(340, 56, 'free twist at B: φ_free = 0.0165472 rad', 11.5, c403.orange, 'start', '700'))
   p.push(somMArrow(449, 140, 449, 170, c403.green, 2.4))
   p.push(somMTxt(449, 186, 'apply X at C', 11, c403.green, 'middle', '700'))
@@ -1329,11 +1333,11 @@ const somNF1 = (): string => {
     p.push(somNDot(x, y, c404.red, 5))
     p.push(somNTxt(x + (x < 200 ? -14 : 14), y + (y === 120 ? 4 : y < 100 ? -8 : 14), `τ ≈ ${lab}`, 10.5, c404.red, x < 200 ? 'end' : 'start', '700'))
   }
-  for (const [x, y] of [[140, 60], [260, 60], [140, 180], [260, 180]] as [number, number][]) {
-    p.push(somNCirc(x, y, 7, c404.panel, c404.mid, 1.6))
-    p.push(somNTxt(x, y + 4, '0', 10, c404.mid, 'middle', '700'))
+  for (const [x, y, lx, ly] of [[140, 60, 124, 48], [260, 60, 276, 48], [140, 180, 124, 194], [260, 180, 276, 194]] as [number, number, number, number][]) {
+    p.push(somNCirc(x, y, 9, c404.panel, c404.mid, 1.6))
+    p.push(somNTxt(lx, ly, '0', 10.5, c404.mid, 'middle', '700'))
   }
-  p.push(somNTxt(200, 36, 'a = 40 mm square, T 600 N·m', 12, c404.ink, 'middle', '700'))
+  p.push(somNTxt(200, 24, 'a = 40 mm square, T 600 N·m', 12, c404.ink, 'middle', '700'))
   p.push(somNTxt(200, 222, 'τ_max at the MIDDLE of each side; corners carry ZERO', 12.5, c404.ink))
   p.push(somNTxt(200, 242, 'the section warps out-of-plane — plane sections is a CIRCLE-only law', 12, c404.mid))
   return somNSvg(400, 262, 'The square shaft section with stress maxima mid side and zero at corners', p.join(''))
@@ -1345,7 +1349,7 @@ const somNF2 = (): string => {
   const p: string[] = []
   p.push(somNArrow(60, 190, 60, 40, c404.mid, 1.8))
   p.push(somNArrow(60, 190, 400, 190, c404.mid, 1.8))
-  p.push(somNTxt(48, 44, 'c1, c2', 11, c404.mid))
+  p.push(somNTxt(36, 44, 'c1, c2', 11, c404.mid))
   p.push(somNTxt(408, 204, 'a/b', 11, c404.mid))
   p.push(somNLine(60, 190 - 0.208 * 550, 60 + 2 * 160, 190 - 0.246 * 550, c404.green, 2.4))
   p.push(somNLine(60, 190 - 0.141 * 550, 60 + 2 * 160, 190 - 0.229 * 550, c404.amber, 2.4))
@@ -1359,7 +1363,7 @@ const somNF2 = (): string => {
   p.push(somNTxt(60 + 2 * 160 + 8, 190 - 0.246 * 550, 'c1 0.246', 10.5, c404.green, 'start', '700'))
   p.push(somNTxt(60 + 2 * 160 + 8, 190 - 0.229 * 550 + 14, 'c2 0.229', 10.5, c404.amber, 'start', '700'))
   p.push(somNTxt(60, 190 - 0.141 * 550 + 16, 'c2 0.141', 10.5, c404.amber, 'middle', '700'))
-  p.push(somNTxt(230, 236, 'OUR chart reads, quoted ≈ — constants climb with a/b, both toward 1/3', 12, c404.ink))
+  p.push(somNTxt(230, 236, 'OUR chart reads, quoted ≈ — both constants climb toward 1/3', 12, c404.ink))
   return somNSvg(430, 256, 'The rectangle chart constants c1 and c2 against the aspect ratio', p.join(''))
 }
 
@@ -1399,7 +1403,7 @@ const somNF4 = (): string => {
   p.push(somNTxt(150, 214, 'mean circle: A_m = pi·r_m² = 7853.9816 mm²', 11.5, c404.tealInk))
   const rows: [string, string, string][] = [
     ['road 1 — Bredt', 'q = T/(2·A_m) = 127.3240; tau = q/t', '42.4413 MPa'],
-    ['road 2 — exact thin', 'J_thin = 2pi·rₘ³·t = 2356194.4902; tau = T·rₘ/J', '42.4413 MPa'],
+    ['road 2 — exact thin', 'J_thin = 2pi·rₘ³·t = 2356194.4902', '42.4413 MPa'],
   ]
   rows.forEach(([a, b, c], i) => {
     const y = 70 + i * 46
@@ -1424,9 +1428,9 @@ const somNF5 = (): string => {
   p.push(somNPoly([[252, 80], [262, 104], [268, 118], [276, 126]], c404.red, 2.2))
   p.push(somNTxt(288, 146, 'fillet r 5: K ≈ 1.35 → tau ≈ 85.9437', 11.5, c404.red, 'start', '700'))
   p.push(somNRect(470, 84, 10, 38, c404.amber, '', 0, 2))
-  p.push(somNTxt(476, 66, 'keyway: K ≈ 1.70 → tau ≈ 108.2254', 11.5, c404.amber, 'start', '700'))
+  p.push(somNTxt(614, 66, 'keyway: K ≈ 1.70 → tau ≈ 108.2254', 11.5, c404.amber, 'end', '700'))
   p.push(somNLine(60, 170, 560, 170, c404.red, 2.2, '7 5'))
-  p.push(somNTxt(562, 174, 'tau_y 144.3376', 11, c404.red, 'start', '700'))
+  p.push(somNTxt(612, 186, 'tau_y 144.3376', 11, c404.red, 'end', '700'))
   p.push(somNTxt(310, 196, 'the working skin is where concentrations bite — margins shrink there first', 12, c404.ink))
   p.push(somNTxt(310, 216, 'FOS at the fillet ≈ 1.6794 — chart reads ride with ≈ and cost margin', 12, c404.mid))
   return somNSvg(620, 236, 'The stepped shaft with its fillet and keyway concentration reads', p.join(''))

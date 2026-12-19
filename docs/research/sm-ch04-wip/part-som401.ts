@@ -51,7 +51,7 @@ const somKArrow = (x1: number, y1: number, x2: number, y2: number, color = c401.
 const somKF1 = (): string => {
   const p: string[] = []
   p.push(somKArrow(40, 90, 96, 90, c401.amber, 3))
-  p.push(somKTxt(66, 76, 'T = 800 N·m', 12.5, c401.amber))
+  p.push(somKTxt(58, 76, 'T = 800 N·m', 12.5, c401.amber))
   p.push(somKRect(96, 74, 380, 32, c401.teal, '', 0, 3))
   p.push(somKTxt(286, 66, 'solid steel shaft d 40 mm, L 1.5 m', 12.5, c401.tealInk))
   p.push(somKArrow(476, 90, 532, 90, c401.amber, 3))
@@ -112,11 +112,11 @@ const somKF3 = (): string => {
     p.push(somKRect(490, y, 120, 20, c401.panel, '', 0, 3))
     p.push(somKRect(490, y, Math.round(100 * frac), 20, frac > 1 ? c401.amber : c401.green, '', 0, 3))
     p.push(somKTxt(484, y + 14, name, 11.5, c401.ink, 'end'))
-    p.push(somKTxt(616, y + 14, lab, 12, frac > 1 ? c401.amber : c401.green, 'start', '700'))
+    p.push(somKTxt(622, y + 14, lab, 12, frac > 1 ? c401.amber : c401.green, 'start', '700'))
   })
   p.push(somKLine(490, 60, 610, 60, c401.sep, 1.4))
   p.push(somKTxt(320, 224, 'the hollow keeps 80.25% of the stiffness at 55.6% of the weight — and pays +24.6% stress', 12, c401.ink))
-  return somKSvg(640, 244, 'Hollow versus same-outer-diameter solid cross-sections with the honest trade bars', p.join(''))
+  return somKSvg(680, 244, 'Hollow versus same-outer-diameter solid cross-sections with the honest trade bars', p.join(''))
 }
 
 /* F4 — the stepped shaft WS3 + the phi stacking: AB d 40 L 600 + BC d 60
@@ -151,7 +151,7 @@ const somKF5 = (): string => {
   const p: string[] = []
   p.push(somKCirc(90, 80, 26, c401.panel, c401.ink, 2))
   p.push(somKTxt(90, 85, 'A', 12, c401.ink, 'middle', '700'))
-  p.push(somKLine(116, 80, 320, 80, c401.teal, 3))
+  p.push(somKLine(116, 80, 296, 80, c401.teal, 3))
   p.push(somKCirc(320, 80, 26, c401.amber, c401.ink, 2))
   p.push(somKTxt(320, 85, 'B', 12, c401.white, 'middle', '700'))
   p.push(somKLine(346, 80, 550, 80, c401.teal, 3))
@@ -165,7 +165,7 @@ const somKF5 = (): string => {
   p.push(somKTxt(200, 186, 'AB reads 0', 11.5, c401.mid))
   p.push(somKTxt(452, 146, 'BC reads 800 N·m', 11.5, c401.green, 'middle', '700'))
   p.push(somKLine(320, 170, 320, 130, c401.red, 2.4))
-  p.push(somKTxt(330, 162, 'jump = 800 (the gear\u2019s own torque)', 11.5, c401.red, 'start'))
+  p.push(somKTxt(352, 162, 'jump = 800 (the gear\u2019s own torque)', 11.5, c401.red, 'start'))
   p.push(somKTxt(330, 232, 'internal torque is piecewise: it can only change where an external torque sits', 12.5, c401.ink))
   return somKSvg(640, 252, 'The internal torque diagram with the 800 newton-metre jump at the gear station', p.join(''))
 }
@@ -174,15 +174,15 @@ const somKF5 = (): string => {
  * FOS 2.2672 annotated. */
 const somKF6 = (): string => {
   const p: string[] = []
-  const bars: [string, number, string][] = [['ρ5', 15.9155], ['ρ10', 31.8310], ['ρ15', 47.7465], ['ρ20', 63.6620]]
+  const bars: [string, number][] = [['ρ5', 15.9155], ['ρ10', 31.8310], ['ρ15', 47.7465], ['ρ20', 63.6620]]
   bars.forEach(([name, v], i) => {
     const x = 110 + i * 90
-    const hgt = Math.round(v / 63.662 * 100)
+    const hgt = Math.round(v * 1.15)
     p.push(somKRect(x, 200 - hgt, 54, hgt, c401.green, '', 0, 3))
     p.push(somKTxt(x + 27, 216, name, 11.5, c401.mid))
     p.push(somKTxt(x + 27, 200 - hgt - 8, String(v), 11, c401.ink, 'middle', '700'))
   })
-  const yty = 200 - Math.round(144.3376 / 63.662 * 100)
+  const yty = 200 - Math.round(144.3376 * 1.15)
   p.push(somKLine(80, yty, 460, yty, c401.red, 2.4, '7 5'))
   p.push(somKTxt(462, yty + 4, 'τ_y = 144.3376', 11.5, c401.red, 'start', '700'))
   p.push(somKTxt(300, 250, 'FOS = τ_y / τ_max = 144.3376 / 63.6620 = 2.2672', 12.5, c401.ink, 'middle', '700'))

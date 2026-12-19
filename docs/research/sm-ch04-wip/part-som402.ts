@@ -68,8 +68,8 @@ const somLF2 = (): string => {
   const p: string[] = []
   p.push(somLArrow(70, 200, 70, 40, c402.mid, 1.8))
   p.push(somLArrow(70, 200, 500, 200, c402.mid, 1.8))
-  p.push(somLTxt(58, 46, 'P (kW)', 11.5, c402.mid))
-  p.push(somLTxt(505, 214, 'ω (rad/s)', 11.5, c402.mid))
+  p.push(somLTxt(40, 46, 'P (kW)', 11.5, c402.mid))
+  p.push(somLTxt(522, 236, 'ω (rad/s)', 11.5, c402.mid, 'end'))
   p.push(somLLine(70, 200, 470, 56, c402.green, 2.6))
   const twins: [number, number, string, string][] = [[62.8318531, 10, '600 rpm', '10 kW'], [94.2477796, 15, '900 rpm', '15 kW'], [125.6637061, 20, '1200 rpm', '20 kW']]
   twins.forEach(([om, kw, rpm, lab], i) => {
@@ -79,8 +79,8 @@ const somLF2 = (): string => {
     p.push(somLTxt(x, y - 12, lab, 11.5, c402.ink, 'middle', '700'))
     p.push(somLTxt(x, 216, rpm, 10.5, c402.mid))
   })
-  p.push(somLTxt(330, 120, 'one straight line: slope = T = 159.1549 N·m', 12.5, c402.ink, 'middle', '700'))
-  p.push(somLTxt(330, 240, 'P = T·ω — torque prices the RATIO P/ω, not either alone', 12, c402.mid))
+  p.push(somLTxt(330, 256, 'one straight line: slope = T = 159.1549 N·m', 12.5, c402.ink, 'middle', '700'))
+  p.push(somLTxt(330, 240, 'P = T·ω — the ratio P/ω prices the shaft', 12, c402.mid))
   return somLSvg(530, 260, 'The power versus angular speed line carrying the three same-torque twins', p.join(''))
 }
 
@@ -116,9 +116,9 @@ const somLF4 = (): string => {
     p.push(somLTxt(x + 45, 232, sub, 10.5, c402.mid))
   })
   p.push(somLLine(110, 200, 400, 200, c402.sep, 1.6))
-  p.push(somLTxt(420, 148, 'both limits, ALWAYS', 12, c402.red, 'start', '700'))
-  p.push(somLTxt(420, 168, 'the larger diameter wins', 12, c402.ink, 'start', '700'))
-  p.push(somLTxt(420, 188, 'here: twist governs', 12, c402.amber, 'start', '700'))
+  p.push(somLTxt(390, 96, 'both limits, ALWAYS', 12, c402.red, 'start', '700'))
+  p.push(somLTxt(390, 116, 'the larger diameter wins', 12, c402.ink, 'start', '700'))
+  p.push(somLTxt(390, 136, 'here: twist governs', 12, c402.amber, 'start', '700'))
   p.push(somLTxt(265, 258, '27.8749 > 27.2632 — the serviceability limit is the stricter master this time', 12.5, c402.ink))
   return somLSvg(530, 278, 'The two design limit bars with the twist branch governing', p.join(''))
 }
@@ -129,7 +129,7 @@ const somLF5 = (): string => {
   const p: string[] = []
   p.push(somLCirc(70, 84, 22, c402.amber, c402.ink, 2))
   p.push(somLTxt(70, 88, 'A', 11.5, c402.white, 'middle', '700'))
-  p.push(somLLine(92, 84, 280, 84, c402.teal, 4))
+  p.push(somLLine(92, 84, 258, 84, c402.teal, 4))
   p.push(somLCirc(280, 84, 22, c402.amber, c402.ink, 2))
   p.push(somLTxt(280, 88, 'B', 11.5, c402.white, 'middle', '700'))
   p.push(somLLine(302, 84, 460, 84, c402.teal, 4))
@@ -157,19 +157,23 @@ const somLF6 = (): string => {
   const p: string[] = []
   p.push(somLArrow(60, 210, 60, 40, c402.mid, 1.8))
   p.push(somLArrow(60, 210, 500, 210, c402.mid, 1.8))
-  p.push(somLTxt(48, 44, 'φ (rad)', 11.5, c402.mid))
-  p.push(somLTxt(505, 224, 'd (mm)', 11.5, c402.mid))
+  p.push(somLTxt(34, 44, 'φ (rad)', 11.5, c402.mid))
+  p.push(somLTxt(505, 240, 'd (mm)', 11.5, c402.mid, 'end'))
+  const dots: string[] = ['<defs><clipPath id="somLF6c"><rect x="0" y="0" width="530" height="210"/></clipPath></defs>']
   for (let i = 1; i <= 12; i++) {
     const d = 20 + i * 3.4
     const phi = 0.0620681 * Math.pow(40 / d, 4)
     const x = 60 + d * 7.6
     const y = 210 - phi * 2200
-    p.push(somLDot(x, y, c402.green, 3))
+    dots.push(somLDot(x, y, c402.green, 3))
   }
-  p.push(somLDot(60 + 40 * 7.6, 210 - 0.0620681 * 2200, c402.red, 5))
-  p.push(somLTxt(364, 76, 'd 40: 0.0620681', 11, c402.red, 'middle', '700'))
-  p.push(somLDot(60 + 50 * 7.6, 210 - 0.0254239 * 2200, c402.amber, 5))
-  p.push(somLTxt(440, 140, 'd 50: 0.0254239', 11, c402.amber, 'middle', '700'))
+  dots.push(somLDot(60 + 40 * 7.6, 210 - 0.0620681 * 2200, c402.red, 5))
+  dots.push(somLDot(60 + 50 * 7.6, 210 - 0.0254239 * 2200, c402.amber, 5))
+  p.push('<g clip-path="url(#somLF6c)">' + dots.join('') + '</g>')
+  p.push(somLLine(415, 75, 372, 74, c402.red, 1.2, '3 3'))
+  p.push(somLTxt(460, 76, 'd 40: 0.0620681', 11, c402.red, 'middle', '700'))
+  p.push(somLLine(450, 138, 445, 150, c402.amber, 1.2, '3 3'))
+  p.push(somLTxt(488, 132, 'd 50: 0.0254239', 11, c402.amber, 'middle', '700'))
   p.push(somLTxt(280, 244, 'φ ∝ 1/d⁴ — 25% more diameter cuts the twist by ~59%', 12.5, c402.ink, 'middle', '700'))
   p.push(somLTxt(280, 264, 'the fourth-power wall: stiffness is bought with diameter, expensively', 12, c402.mid))
   return somLSvg(530, 284, 'The twist versus diameter curve showing the fourth-power wall', p.join(''))

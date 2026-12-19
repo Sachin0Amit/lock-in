@@ -51,7 +51,7 @@ const somMF1 = (): string => {
   const p: string[] = []
   p.push(somMRect(70, 74, 14, 34, c403.ink, '', 0, 2))
   p.push(somMTxt(77, 124, 'wall A', 11, c403.mid))
-  p.push(somMRect(84, 82, 180, 20, c403.teal, '', 0, 3))
+  p.push(somMRect(84, 82, 172, 20, c403.teal, '', 0, 3))
   p.push(somMCirc(264, 92, 20, c403.amber, c403.ink, 2))
   p.push(somMTxt(264, 96, 'B', 11, c403.white, 'middle', '700'))
   p.push(somMRect(284, 82, 200, 20, c403.teal, '', 0, 3))
@@ -76,7 +76,7 @@ const somMF1 = (): string => {
 const somMF2 = (): string => {
   const p: string[] = []
   p.push(somMRect(70, 70, 14, 34, c403.ink, '', 0, 2))
-  p.push(somMRect(84, 78, 170, 18, c403.teal, '', 0, 3))
+  p.push(somMRect(84, 78, 164, 18, c403.teal, '', 0, 3))
   p.push(somMTxt(169, 60, 'AB: d 40, L 400', 10.5, c403.tealInk))
   p.push(somMCirc(254, 87, 18, c403.amber, c403.ink, 2))
   p.push(somMTxt(254, 91, 'B', 10.5, c403.white, 'middle', '700'))
@@ -111,7 +111,7 @@ const somMF3 = (): string => {
   p.push(somMCirc(324, 90, 24, c403.amber, c403.ink, 2))
   p.push(somMCirc(324, 170, 24, c403.amber, c403.ink, 2))
   p.push(somMLine(324, 114, 324, 146, c403.ink, 3))
-  p.push(somMTxt(348, 134, 'rigid coupling', 10.5, c403.mid, 'start'))
+  p.push(somMTxt(352, 108, 'rigid coupling', 10.5, c403.mid, 'start'))
   p.push(somMTxt(80, 210, 'T 1000 N·m in', 11, c403.ink, 'middle', '700'))
   const bars: [string, number, string][] = [['shaft 1', 0.1649485, '164.9485'], ['shaft 2', 0.8350515, '835.0515']]
   bars.forEach(([nm, fr, lab], i) => {
@@ -122,7 +122,7 @@ const somMF3 = (): string => {
     p.push(somMTxt(556, y + 15, `${lab} N·m`, 11.5, c403.ink, 'start', '700'))
   })
   p.push(somMTxt(475, 212, 'shares by J (same L, same G): 16.5% / 83.5%', 12, c403.ink))
-  return somMSvg(570, 240, 'The parallel gear pair with its torque share bars', p.join(''))
+  return somMSvg(640, 240, 'The parallel gear pair with its torque share bars', p.join(''))
 }
 
 /* F4 — the stiffness-fraction map: k = GJ/L; k1 38665755.7 vs k2
@@ -149,7 +149,7 @@ const somMF5 = (): string => {
   const p: string[] = []
   p.push(somMRect(60, 66, 14, 32, c403.ink, '', 0, 2))
   p.push(somMTxt(67, 114, 'wall A', 11, c403.mid))
-  p.push(somMRect(74, 74, 170, 16, c403.teal, '', 0, 3))
+  p.push(somMRect(74, 74, 162, 16, c403.teal, '', 0, 3))
   p.push(somMCirc(244, 82, 18, c403.amber, c403.ink, 2))
   p.push(somMTxt(244, 86, 'B', 10.5, c403.white, 'middle', '700'))
   p.push(somMRect(262, 74, 180, 16, c403.teal, '', 0, 3, ))
@@ -157,7 +157,7 @@ const somMF5 = (): string => {
   p.push(somMTxt(449, 114, 'wall C (released)', 11, c403.red))
   p.push(somMArrow(244, 40, 244, 62, c403.amber, 2.4))
   p.push(somMTxt(244, 32, 'T0 = 800 N·m', 11, c403.amber))
-  p.push(somMPoly([[244, 82], [290, 60], [322, 88]], c403.orange, 2.2))
+  p.push(somMPoly([[256, 80], [296, 58], [326, 86]], c403.orange, 2.2))
   p.push(somMTxt(340, 56, 'free twist at B: φ_free = 0.0165472 rad', 11.5, c403.orange, 'start', '700'))
   p.push(somMArrow(449, 140, 449, 170, c403.green, 2.4))
   p.push(somMTxt(449, 186, 'apply X at C', 11, c403.green, 'middle', '700'))

@@ -38,6 +38,7 @@ for L in "${LESSONS[@]}"; do
     geo-*) BOOK_BASE="http://localhost:3000/book/geometry/lesson" ;;
     cf-*) BOOK_BASE="http://localhost:3000/book/computer-fundamentals/lesson" ;;
     mech-*) BOOK_BASE="http://localhost:3000/book/engineering-mechanics/lesson" ;;
+    som-*) BOOK_BASE="http://localhost:3000/book/strength-of-materials/lesson" ;;
     wh-*) BOOK_BASE="http://localhost:3000/book/world-history/lesson" ;;
     stat-*) BOOK_BASE="http://localhost:3000/book/statistics/lesson" ;;
     mod-*) BOOK_BASE="http://localhost:3000/book/modern-physics/lesson" ;;

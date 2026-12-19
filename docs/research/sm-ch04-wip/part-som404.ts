@@ -61,11 +61,11 @@ const somNF1 = (): string => {
     p.push(somNDot(x, y, c404.red, 5))
     p.push(somNTxt(x + (x < 200 ? -14 : 14), y + (y === 120 ? 4 : y < 100 ? -8 : 14), `τ ≈ ${lab}`, 10.5, c404.red, x < 200 ? 'end' : 'start', '700'))
   }
-  for (const [x, y] of [[140, 60], [260, 60], [140, 180], [260, 180]] as [number, number][]) {
-    p.push(somNCirc(x, y, 7, c404.panel, c404.mid, 1.6))
-    p.push(somNTxt(x, y + 4, '0', 10, c404.mid, 'middle', '700'))
+  for (const [x, y, lx, ly] of [[140, 60, 124, 48], [260, 60, 276, 48], [140, 180, 124, 194], [260, 180, 276, 194]] as [number, number, number, number][]) {
+    p.push(somNCirc(x, y, 9, c404.panel, c404.mid, 1.6))
+    p.push(somNTxt(lx, ly, '0', 10.5, c404.mid, 'middle', '700'))
   }
-  p.push(somNTxt(200, 36, 'a = 40 mm square, T 600 N·m', 12, c404.ink, 'middle', '700'))
+  p.push(somNTxt(200, 24, 'a = 40 mm square, T 600 N·m', 12, c404.ink, 'middle', '700'))
   p.push(somNTxt(200, 222, 'τ_max at the MIDDLE of each side; corners carry ZERO', 12.5, c404.ink))
   p.push(somNTxt(200, 242, 'the section warps out-of-plane — plane sections is a CIRCLE-only law', 12, c404.mid))
   return somNSvg(400, 262, 'The square shaft section with stress maxima mid side and zero at corners', p.join(''))
@@ -77,7 +77,7 @@ const somNF2 = (): string => {
   const p: string[] = []
   p.push(somNArrow(60, 190, 60, 40, c404.mid, 1.8))
   p.push(somNArrow(60, 190, 400, 190, c404.mid, 1.8))
-  p.push(somNTxt(48, 44, 'c1, c2', 11, c404.mid))
+  p.push(somNTxt(36, 44, 'c1, c2', 11, c404.mid))
   p.push(somNTxt(408, 204, 'a/b', 11, c404.mid))
   p.push(somNLine(60, 190 - 0.208 * 550, 60 + 2 * 160, 190 - 0.246 * 550, c404.green, 2.4))
   p.push(somNLine(60, 190 - 0.141 * 550, 60 + 2 * 160, 190 - 0.229 * 550, c404.amber, 2.4))
@@ -91,7 +91,7 @@ const somNF2 = (): string => {
   p.push(somNTxt(60 + 2 * 160 + 8, 190 - 0.246 * 550, 'c1 0.246', 10.5, c404.green, 'start', '700'))
   p.push(somNTxt(60 + 2 * 160 + 8, 190 - 0.229 * 550 + 14, 'c2 0.229', 10.5, c404.amber, 'start', '700'))
   p.push(somNTxt(60, 190 - 0.141 * 550 + 16, 'c2 0.141', 10.5, c404.amber, 'middle', '700'))
-  p.push(somNTxt(230, 236, 'OUR chart reads, quoted ≈ — constants climb with a/b, both toward 1/3', 12, c404.ink))
+  p.push(somNTxt(230, 236, 'OUR chart reads, quoted ≈ — both constants climb toward 1/3', 12, c404.ink))
   return somNSvg(430, 256, 'The rectangle chart constants c1 and c2 against the aspect ratio', p.join(''))
 }
 
@@ -131,7 +131,7 @@ const somNF4 = (): string => {
   p.push(somNTxt(150, 214, 'mean circle: A_m = pi·r_m² = 7853.9816 mm²', 11.5, c404.tealInk))
   const rows: [string, string, string][] = [
     ['road 1 — Bredt', 'q = T/(2·A_m) = 127.3240; tau = q/t', '42.4413 MPa'],
-    ['road 2 — exact thin', 'J_thin = 2pi·rₘ³·t = 2356194.4902; tau = T·rₘ/J', '42.4413 MPa'],
+    ['road 2 — exact thin', 'J_thin = 2pi·rₘ³·t = 2356194.4902', '42.4413 MPa'],
   ]
   rows.forEach(([a, b, c], i) => {
     const y = 70 + i * 46
@@ -156,9 +156,9 @@ const somNF5 = (): string => {
   p.push(somNPoly([[252, 80], [262, 104], [268, 118], [276, 126]], c404.red, 2.2))
   p.push(somNTxt(288, 146, 'fillet r 5: K ≈ 1.35 → tau ≈ 85.9437', 11.5, c404.red, 'start', '700'))
   p.push(somNRect(470, 84, 10, 38, c404.amber, '', 0, 2))
-  p.push(somNTxt(476, 66, 'keyway: K ≈ 1.70 → tau ≈ 108.2254', 11.5, c404.amber, 'start', '700'))
+  p.push(somNTxt(614, 66, 'keyway: K ≈ 1.70 → tau ≈ 108.2254', 11.5, c404.amber, 'end', '700'))
   p.push(somNLine(60, 170, 560, 170, c404.red, 2.2, '7 5'))
-  p.push(somNTxt(562, 174, 'tau_y 144.3376', 11, c404.red, 'start', '700'))
+  p.push(somNTxt(612, 186, 'tau_y 144.3376', 11, c404.red, 'end', '700'))
   p.push(somNTxt(310, 196, 'the working skin is where concentrations bite — margins shrink there first', 12, c404.ink))
   p.push(somNTxt(310, 216, 'FOS at the fillet ≈ 1.6794 — chart reads ride with ≈ and cost margin', 12, c404.mid))
   return somNSvg(620, 236, 'The stepped shaft with its fillet and keyway concentration reads', p.join(''))

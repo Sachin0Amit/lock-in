@@ -140,7 +140,7 @@ const somKeys: number[][] = []
 for (const c of strengthOfMaterials.chapters) for (const l of c.lessons)
   for (const blk of l.blocks) if (blk.kind === 'quiz') somKeys.push(blk.items.map((it) => it.answer))
 ok('V32 14 live banked keys in the som book (10 from ch.1-3 + 4 new)', somKeys.length === 14, String(somKeys.length))
-const newKeys = Object.values(KEYS).map((k) => [...k])
+const newKeys: number[][] = Object.values(KEYS).map((k) => [...k])
 ok('V33 the four new keys pairwise distinct',
   new Set(newKeys.map((k) => JSON.stringify(k))).size === 4)
 const oldSomKeys = somKeys.filter((k) => !newKeys.some((n) => JSON.stringify(n) === JSON.stringify(k)))
