@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-19 14:20:23 (Asia/Kolkata)",
+  "generated": "2026-12-20 02:25:10 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -196547,6 +196547,196 @@
           "path": "tsconfig.sm-ch04.json",
           "add": 12,
           "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4bca6f1161325c90379cec402fb48e6ba38e5b67",
+      "short": "4bca6f11",
+      "date": "2026-12-19 08:51",
+      "message": "ENG RUN 26 run-end: som ch.4 'Torsion of Circular Shafts' CLOSED COMPLETE 4/4 — ledgers closed and pointer -> RUN 27 (ch.5 'Shear Force and Bending Moment Diagrams' whole-chapter swarm, 3 planned lessons per the registry, verified). WORKLOG run-26 block root+project (the pre-close key re-seat ab9bdd14, the assembly, the amendment-15 caret sweep, the S2 figure, verify 82/82, gates tsc 290/0-eng + eslint 0 + pack v123 + build + routes 200 x6 + e2e 144/0 + the amendment-16 audit 53->0 across two at-source rounds, the mid-write-pack-trap + OOM lessons); PROGRESS engRun26 newest-first; DETAILED_LOG run-26 block; SOURCE_LOG consumption note (eng-sm-ch04-ground consumed, no new downloads); WORK_INVENTORY regenerated; the e2e-sm4.sh battery + the audit som-* case banked; the final WIP-part fixes (som401-404 audit rounds + caret sweep) and the assembled ch-04.ts + book.ts STATUS 4/9 carried; no token in any file",
+      "filesChanged": 15,
+      "insertions": 7601,
+      "deletions": 6650,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 6540,
+          "del": 6533
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 829,
+          "del": 35
+        },
+        {
+          "path": "docs/research/sm-ch04-wip/part-som401.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "docs/research/sm-ch04-wip/part-som402.ts",
+          "add": 19,
+          "del": 15
+        },
+        {
+          "path": "docs/research/sm-ch04-wip/part-som403.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/research/sm-ch04-wip/part-som404.ts",
+          "add": 9,
+          "del": 9
+        },
+        {
+          "path": "scripts/audit-svg-overlaps.sh",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-sm4.sh",
+          "add": 93,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-sm-ch04.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/engineering/strength-of-materials/ch-04.ts",
+          "add": 42,
+          "del": 38
+        }
+      ]
+    },
+    {
+      "sha": "894f094121b5ca9bf315fb9c84465c8b7fc0dd0a",
+      "short": "894f0941",
+      "date": "2026-12-19 08:51",
+      "message": "ENG RUN 26 push record: c697a6cd..4bca6f11 synced (HEAD -> main); ls-remote == HEAD == 4bca6f11; no token in any file",
+      "filesChanged": 2,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "1d3d69aef442e2da6a734775c97fc90f58573942",
+      "short": "1d3d69ae",
+      "date": "2026-12-19 20:16",
+      "message": "ENG RUN 27 bank: strength-of-materials ch.5 'Shear Force and Bending Moment Diagrams' ground — pin_check_sm5.py 116/116 ALL GREEN pre-prose (engine-truth corrections applied: the WS4 V right-limit read 4.0 at x 6 exactly vs 3.0 at 6.5, the jump-at-B read via limits, the WS6 bracket-vs-piecewise lattice shifted off the load stations, WS4 bracket V(7) 2.0 ramping 4->0 over the overhang), SM_CH05_MASTER_PLAN.md banked BEFORE any prose (the bank-first law), quiz keys probed FREE vs the live 688-key census (1012 lessons): [2,3,2,3,0]/[3,1,4,1,0]/[1,4,3,0,0], pairwise spreads 4/4/4, >=4 vs the som 14-key bank, zero collisions; REFERENCE-SCAN-FIRST ground logged (Beer 7e ch.5 + Gere & Goodno 9e ch.4 + MIT 2.001 LEC 5-6 + MIT 1.050 + NPTEL IITM 112106319 / 112107147 lec25 BMD-SFD + GATE 2026 ME — six legs, two real books); sm5 chain scripts whitelisted (the RUN 24 untracked-script recovery law); no token in any file",
+      "filesChanged": 6,
+      "insertions": 628,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch05-wip/SM_CH05_MASTER_PLAN.md",
+          "add": 261,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch05-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_sm5.py",
+          "add": 301,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_sm5_keys.py",
+          "add": 46,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "e4bf6cf29875f35fe21d1ef933fb012c5a836e8e",
+      "short": "e4bf6cf2",
+      "date": "2026-12-19 20:46",
+      "message": "ENG RUN 27 seat 5.1 BANKED (orchestrator-writes): part-som501.ts 'The Diagrams as a Fluent Craft' landed whole — 6,029 counted words (floor 6000) riding the 116 GREEN pins, 6 body figures + 2 solution figures (family somO, c501, f501), quiz key [2,3,2,3,0] with explains >= 60 chars, 13 exercises 3/3/2/2/2/1, WS1 walked end to end (R 6/6, V +6/-6 jump 12, M ladder 6/12/18/12/6, Mmax 18 = P·L/4 = area read), WS4 walked end to end (R_B 8.6666667, R_A 3.3333333, V ramp to the free-end closure 0, M 10/-4/-1/0, contraflexure 5.1428571), the cantilever comparator 72 vs 18 ratio 4; the wave + fast-tier solo relaunch died empty (the 32nd-34th record) — orchestrator-writes per the amendment-5 ladder; no token in any file",
+      "filesChanged": 2,
+      "insertions": 433,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/sm-ch05-wip/part-som501.ts",
+          "add": 423,
+          "del": 0
+        },
+        {
+          "path": "scripts/count_sm5.ts",
+          "add": 10,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "dde47b881fd84f3668dde51b3ad023ddf760d0e8",
+      "short": "dde47b88",
+      "date": "2026-12-19 20:53",
+      "message": "ENG RUN 27 seat 5.2 BANKED (orchestrator-writes): part-som502.ts 'Load, Shear and Moment: the Differential Relations' landed whole — 6,148 counted words (floor 6000) riding the 116 GREEN pins, 6 body figures + 2 solution figures (family somP, c502, f502), quiz options re-seated to the probed-FREE key [3,1,4,1,0] per the hin re-seat law (content verbatim, positions moved only), 13 exercises 3/3/2/2/2/1, WS2 priced end to end (R 12/12, V ladder 12/8/4/0/-4/-8/-12, M ladder 10/16/18/16/10, Mmax 18 = wL²/8 at the vertex x 3), WS3 the mixed-load star (R_B 11.5, R_A 10.5, V 10.5/0.5 plateau/ramp through zero at 4.1666667 to -11.5 = -R_B, M 21/22/22.0416667/0 with the sliver 0.0416667), WS5 the couple witness (V -3 constant, M -6 jump +15 to +9 closure 0), the relation card + downhill checks; no token in any file",
+      "filesChanged": 2,
+      "insertions": 423,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "docs/research/sm-ch05-wip/part-som502.ts",
+          "add": 421,
+          "del": 0
+        },
+        {
+          "path": "scripts/count_sm5.ts",
+          "add": 2,
+          "del": 1
         }
       ]
     }
