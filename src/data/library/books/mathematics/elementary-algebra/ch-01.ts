@@ -542,7 +542,7 @@ function treeSvg(): string {
     [370, 336, 'x', true],
   ]
   for (const [x, y, label, isLeaf] of nodes) {
-    parts.push(`<rect x="${x}" y="${y}" width="96" height="44" rx="8" fill="none" stroke="${isLeaf ? '#d97706' : '#2563eb'}" stroke-width="${isLeaf ? 1.4 : 1.8}"/>`)
+    parts.push(`<rect x="${x}" y="${y}" width="96" height="44" rx="8" fill="none" stroke="${isLeaf ? '#d97706' : '#f59e0b'}" stroke-width="${isLeaf ? 1.4 : 1.8}"/>`)
     parts.push(
       `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 48}" y="${y + 30}" font-size="${isLeaf ? 17 : 19}" fill="${isLeaf ? '#d97706' : '#1e293b'}" text-anchor="middle" font-weight="700"${label === 'x' ? ' font-style="italic"' : ''}>${label}</text>`
     )
@@ -570,7 +570,7 @@ function sieveSvg(): string {
   )
   parts.push('<rect x="0" y="0" width="720" height="400" fill="transparent"/>')
   // hopper
-  parts.push('<rect x="250" y="16" width="220" height="48" rx="8" fill="none" stroke="#2563eb" stroke-width="1.8"/>')
+  parts.push('<rect x="250" y="16" width="220" height="48" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.8"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="45" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">the terms of 5a + 3b − 2a + b</text>')
   // chip-to-bucket rails (under the chips)
   parts.push('<line x1="150" y1="156" x2="180" y2="224" stroke="#d97706" stroke-width="1.2"/>')
@@ -585,7 +585,7 @@ function sieveSvg(): string {
     [540, 'b'],
   ]
   for (const [x, label] of chips) {
-    parts.push(`<rect x="${x}" y="120" width="80" height="36" rx="6" fill="none" stroke="#2563eb" stroke-width="1.4"/>`)
+    parts.push(`<rect x="${x}" y="120" width="80" height="36" rx="6" fill="none" stroke="#f59e0b" stroke-width="1.4"/>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 40}" y="${120 + 24}" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">${label}</text>`)
   }
   // the two family buckets
@@ -594,15 +594,251 @@ function sieveSvg(): string {
     [420, 'the b-family', '3b + b = 4b'],
   ]
   for (const [x, title, line] of buckets) {
-    parts.push(`<rect x="${x}" y="224" width="240" height="120" rx="8" fill="none" stroke="#2563eb" stroke-width="1.8"/>`)
+    parts.push(`<rect x="${x}" y="224" width="240" height="120" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.8"/>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 120}" y="${224 + 38}" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">${title}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 120}" y="${224 + 72}" font-size="14" fill="#64748b" text-anchor="middle" font-weight="600">${line}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 120}" y="${224 + 96}" font-size="11.5" fill="#059669" text-anchor="middle">the common letter part collects</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 120}" y="${224 + 72}" font-size="14" fill="#92400e" text-anchor="middle" font-weight="600">${line}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 120}" y="${224 + 96}" font-size="11.5" fill="#166534" text-anchor="middle">the common letter part collects</text>`)
   }
   // footer
   parts.push(
     '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="380" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">sort by the letter part, collect each family, keep unlike families separate — the simplify contract</text>'
   )
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Run 52 solution figures for Exercise 1.B (lesson 1.2). Seven added  */
+/* teaching SVGs, every drawn value computed from the solution's OWN   */
+/* numbers (verified by code before drawing). House palette only;      */
+/* dark-safe; real glyphs (−, ×, ²), never '^'; honest aria-labels.    */
+/* ------------------------------------------------------------------ */
+
+/* L2Q1: 9y − 4y + y — the coefficient rail 9 − 4 + 1 = 6 and the     */
+/* y = 4 check 24 = 24. Chips y=64; discs y=196; result y=250..292;   */
+/* check strip y=312; footer y=366.                                    */
+function alYCoeffFlowSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The three terms 9y, minus 4y and y drop their coefficients 9, minus 4 and 1 onto one rail, the rail merges them to 6y, and the check at y equals 4 gives 24 on both sides">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="380" fill="transparent"/>')
+  const chips: [number, string][] = [[110, '9y'], [320, '−4y'], [530, '+y']]
+  for (const [x, label] of chips) {
+    parts.push(`<rect x="${x}" y="64" width="100" height="42" rx="7" fill="none" stroke="#f59e0b" stroke-width="1.6"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 50}" y="91" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="700">${label}</text>`)
+  }
+  const railXs = [160, 370, 580]
+  for (const cx of railXs) parts.push(`<line x1="${cx}" y1="106" x2="${cx}" y2="176" stroke="#d97706" stroke-width="1.2"/>`)
+  const coeffs: [number, string][] = [[160, '9'], [370, '−4'], [580, '+1']]
+  for (const [cx, d] of coeffs) {
+    parts.push(`<circle cx="${cx}" cy="196" r="24" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>`)
+    parts.push(`<text x="${cx}" y="203" font-size="16" fill="#92400e" text-anchor="middle" font-weight="700">${d}</text>`)
+  }
+  parts.push('<line x1="370" y1="220" x2="370" y2="248" stroke="#d97706" stroke-width="1.2"/>')
+  parts.push('<rect x="205" y="250" width="330" height="44" rx="7" fill="none" stroke="#f59e0b" stroke-width="1.8"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="278" font-size="17" fill="#1e293b" text-anchor="middle" font-weight="700">(9 − 4 + 1) y = 6y</text>')
+  const checks: [number, string][] = [
+    [95, 'at y = 4:  36 − 16 + 4 = 24'],
+    [400, '6y:  6 × 4 = 24'],
+  ]
+  for (const [x, t] of checks) {
+    parts.push(`<rect x="${x}" y="312" width="225" height="34" rx="6" fill="#ffedd5" stroke="#16a34a" stroke-width="1.3"/>`)
+    parts.push(`<text x="${x + 112}" y="334" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">${t}</text>`)
+  }
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="366" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">one family of y — the coefficients pool to 6 and the check preserves the value</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* L3Q1: the two trees of 2a + 3 × 4 at a = 5 — 22 versus 52.         */
+/* Left panel x = 20..350, right x = 370..700; roots y=64; folds y=300. */
+function alTwoTreesSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two trees of the same letters: without brackets the times builds first and the fold lands on 22; with the bracket the plus builds first and the fold lands on 52 — different trees, different numbers">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
+  // left tree: + over 2a and 3×4
+  parts.push('<line x1="185" y1="106" x2="115" y2="156" stroke="#d97706" stroke-width="1.3"/>')
+  parts.push('<line x1="185" y1="106" x2="255" y2="156" stroke="#d97706" stroke-width="1.3"/>')
+  parts.push('<rect x="135" y="62" width="100" height="44" rx="7" fill="none" stroke="#f59e0b" stroke-width="1.8"/>')
+  parts.push('<text x="185" y="90" font-size="18" fill="#92400e" text-anchor="middle" font-weight="700">+</text>')
+  parts.push('<rect x="75" y="156" width="80" height="40" rx="7" fill="none" stroke="#d97706" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="115" y="182" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">2a</text>')
+  parts.push('<rect x="215" y="156" width="80" height="40" rx="7" fill="none" stroke="#d97706" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="255" y="182" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">3 × 4</text>')
+  parts.push('<rect x="35" y="216" width="290" height="34" rx="6" fill="none" stroke="#d97706" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="238" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="600">× builds first: 10 + 12 = 22</text>')
+  parts.push('<rect x="60" y="272" width="240" height="38" rx="6" fill="#16a34a" stroke="none" opacity="0.92"/>')
+  parts.push('<text x="180" y="297" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">folds to 22</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="185" y="334" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">no brackets — the treaty builds × first</text>')
+  // right tree: × over (2a+3) and 4
+  parts.push('<line x1="535" y1="106" x2="455" y2="156" stroke="#d97706" stroke-width="1.3"/>')
+  parts.push('<line x1="535" y1="106" x2="615" y2="156" stroke="#d97706" stroke-width="1.3"/>')
+  parts.push('<rect x="485" y="62" width="100" height="44" rx="7" fill="none" stroke="#f59e0b" stroke-width="1.8"/>')
+  parts.push('<text x="535" y="90" font-size="18" fill="#92400e" text-anchor="middle" font-weight="700">×</text>')
+  parts.push('<rect x="405" y="156" width="100" height="40" rx="7" fill="none" stroke="#d97706" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="455" y="182" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">2a + 3</text>')
+  parts.push('<rect x="575" y="156" width="80" height="40" rx="7" fill="none" stroke="#d97706" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="615" y="182" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">4</text>')
+  parts.push('<rect x="395" y="216" width="290" height="34" rx="6" fill="none" stroke="#d97706" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="238" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="600">bracket first: (2 × 5 + 3) × 4 = 52</text>')
+  parts.push('<rect x="420" y="272" width="240" height="38" rx="6" fill="#16a34a" stroke="none" opacity="0.92"/>')
+  parts.push('<text x="540" y="297" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">folds to 52</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="334" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">the bracket forces the sum first</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* L3Q2: the left-to-right fold chains — 9 and 5, with the refused    */
+/* right-to-left readings in red. Chains at y=64 and y=176; refs y=288. */
+function alLeftFoldsSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two equal-strength chains folded left to right: 6 divided by 2 times 3 gives 9, not 1; 12 minus 4 minus 3 gives 5, not 11 — the refused right-to-left readings shown in red">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="330" fill="transparent"/>')
+  const row = (y: number, cells: string[], verdict: string, ref: string) => {
+    const xs = [30, 210, 390, 570]
+    for (let i = 0; i < cells.length; i++) {
+      parts.push(`<rect x="${xs[i]}" y="${y}" width="150" height="44" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>`)
+      parts.push(`<text x="${xs[i] + 75}" y="${y + 28}" font-size="15.5" fill="#92400e" text-anchor="middle" font-weight="700">${cells[i]}</text>`)
+      if (i < cells.length - 1) parts.push(`<line x1="${xs[i] + 150}" y1="${y + 22}" x2="${xs[i + 1]}" y2="${y + 22}" stroke="#d97706" stroke-width="1.4"/>`)
+    }
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xs[0] + 150}" y="${y + 66}" font-size="13" fill="#166534" text-anchor="start" font-weight="700">${verdict}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xs[2]}" y="${y + 66}" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700">${ref}</text>`)
+  }
+  row(50, ['6 ÷ 2 × 3', '(6 ÷ 2) × 3', '3 × 3', '9'], 'left fold = 9', 'refused right fold: 6 ÷ (2 × 3) = 1')
+  row(170, ['12 − 4 − 3', '(12 − 4) − 3', '8 − 3', '5'], 'left fold = 5', 'refused right fold: 12 − (4 − 3) = 11')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="308" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">equal-strength ties fold left — the right-hand re-bracketing is a different tree, not an answer</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* L4Q1: the triangle perimeter — sides labelled, P = 6x + 6 and the  */
+/* x = 3 witness 24. Triangle points (150,80) (300,260) (60,260);      */
+/* collection panel x = 380..690.                                      */
+function alTriPerimeterSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A triangle with sides 3x plus 2, 2x minus 1 and x plus 5; the perimeter collects to 6x plus 6, and at x equals 3 the perimeter is 24">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
+  parts.push('<path d="M 170 72 L 310 252 L 86 252 Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>')
+  parts.push('<rect x="122" y="270" width="124" height="30" rx="5" fill="#ffffff" stroke="#d97706" stroke-width="1.1"/>')
+  parts.push('<text x="184" y="291" font-size="13" fill="#92400e" text-anchor="middle" font-weight="700">3x + 2</text>')
+  parts.push('<rect x="8" y="170" width="100" height="30" rx="5" fill="#ffffff" stroke="#d97706" stroke-width="1.1"/>')
+  parts.push('<text x="58" y="191" font-size="13" fill="#92400e" text-anchor="middle" font-weight="700">2x − 1</text>')
+  parts.push('<rect x="250" y="126" width="104" height="30" rx="5" fill="#ffffff" stroke="#d97706" stroke-width="1.1"/>')
+  parts.push('<text x="302" y="147" font-size="13" fill="#92400e" text-anchor="middle" font-weight="700">x + 5</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="198" y="52" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">one name for every triangle in the family</text>')
+  // collection panel
+  const rows: [number, string][] = [
+    [78, 'x-family:  3x + 2x + x = 6x'],
+    [126, 'constants:  2 − 1 + 5 = 6'],
+  ]
+  for (const [y, t] of rows) {
+    parts.push(`<rect x="380" y="${y}" width="310" height="34" rx="6" fill="none" stroke="#f59e0b" stroke-width="1.4"/>`)
+    parts.push(`<text x="535" y="${y + 23}" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="600">${t}</text>`)
+  }
+  parts.push('<rect x="380" y="178" width="310" height="42" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>')
+  parts.push('<text x="535" y="206" font-size="17" fill="#92400e" text-anchor="middle" font-weight="700">P = 6x + 6</text>')
+  parts.push('<rect x="380" y="238" width="310" height="36" rx="6" fill="#ffedd5" stroke="#16a34a" stroke-width="1.3"/>')
+  parts.push('<text x="535" y="261" font-size="13.5" fill="#166534" text-anchor="middle" font-weight="700">witness x = 3:  18 + 6 = 24</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="336" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">collect the two families, then fold the witness — the perimeter answers for every x</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* L4Q2: dual names, one value — 7a − 4b − 3a + b = 4a − 3b and both  */
+/* fold to 15 at (a, b) = (6, 3). Bars y=64; folds y=210; footer y=300. */
+function alDualNameSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The long name 7a minus 4b minus 3a plus b renames to 4a minus 3b, and at a equals 6, b equals 3 both names fold to 15 — the name changes, the number never">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="330" fill="transparent"/>')
+  parts.push('<rect x="40" y="64" width="300" height="46" rx="7" fill="none" stroke="#f59e0b" stroke-width="1.8"/>')
+  parts.push('<text x="190" y="94" font-size="17" fill="#1e293b" text-anchor="middle" font-weight="700">7a − 4b − 3a + b</text>')
+  parts.push('<line x1="340" y1="87" x2="400" y2="87" stroke="#d97706" stroke-width="1.6"/>')
+  parts.push('<rect x="404" y="64" width="160" height="46" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>')
+  parts.push('<text x="484" y="94" font-size="17" fill="#92400e" text-anchor="middle" font-weight="700">4a − 3b</text>')
+  const collects: [number, string][] = [
+    [95, 'a-family:  (7 − 3)a = 4a'],
+    [405, 'b-family:  (−4 + 1)b = −3b'],
+  ]
+  for (const [x, t] of collects) {
+    parts.push(`<rect x="${x}" y="140" width="250" height="32" rx="6" fill="none" stroke="#d97706" stroke-width="1.2"/>`)
+    parts.push(`<text x="${x + 125}" y="162" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="600">${t}</text>`)
+  }
+  const folds: [number, string, string][] = [
+    [40, 'original at (6, 3):', '42 − 12 − 18 + 3 = 15'],
+    [400, 'rename at (6, 3):', '24 − 9 = 15'],
+  ]
+  for (const [x, head, t] of folds) {
+    parts.push(`<rect x="${x}" y="210" width="280" height="60" rx="7" fill="#ffedd5" stroke="#16a34a" stroke-width="1.4"/>`)
+    parts.push(`<text x="${x + 140}" y="234" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">${head}</text>`)
+    parts.push(`<text x="${x + 140}" y="256" font-size="15" fill="#166534" text-anchor="middle" font-weight="700">${t}</text>`)
+  }
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="306" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">both names give 15 — renaming verified at the witness</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* L5Q1: the merge priced at the witness (2, 3) — true 19 against the */
+/* failed merges 48 and 40 (red failure witnesses). Bars base y=290,   */
+/* scale 5 px per unit: heights 95, 240, 200.                          */
+function alWitnessBarsSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three bars at the witness x equals 2, y equals 3: the true value of 5x plus 3y is 19 in green, while the merges 8xy at 48 and 8 times x plus y at 40 both miss it in red">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
+  const bars: [number, number, string, string, string][] = [
+    [150, 19, '#16a34a', '5x + 3y', 'true: 10 + 9 = 19'],
+    [350, 48, '#dc2626', '8xy', 'the merge claims 48'],
+    [550, 40, '#dc2626', '8(x + y)', 'the merge claims 40'],
+  ]
+  for (const [cx, v, fill, name, note] of bars) {
+    const h = Math.round(v * 4.2)
+    parts.push(`<rect x="${cx - 55}" y="${290 - h}" width="110" height="${h}" rx="4" fill="${fill}" opacity="0.9"/>`)
+    parts.push(`<rect x="${cx - 62}" y="${290 - h - 38}" width="124" height="30" rx="5" fill="#ffffff" stroke="#d97706" stroke-width="1.1"/>`)
+    parts.push(`<text x="${cx}" y="${290 - h - 17}" font-size="15" fill="#92400e" text-anchor="middle" font-weight="700">${v}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="316" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">${name}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="338" font-size="11.5" fill="#92400e" text-anchor="middle">${note}</text>`)
+  }
+  parts.push('<line x1="60" y1="290" x2="660" y2="290" stroke="#92400e" stroke-width="1.6"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="36" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the witness (x, y) = (2, 3): nothing agrees with 19</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* L6Q1: the b = 0 verdict as a two-case branch. Question plate y=56;  */
+/* branch arrows to the two cases y=140; verdict bar y=250.            */
+function alBZeroBranchSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The comparison ax plus by against a plus b times x splits into two cases: b equals 0 always agrees, b not zero fails at the witness 12 versus 10, so the verdict is b equals 0 exactly">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="320" fill="transparent"/>')
+  parts.push('<rect x="185" y="42" width="350" height="44" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>')
+  parts.push('<text x="360" y="70" font-size="16" fill="#92400e" text-anchor="middle" font-weight="700">ax + by = (a + b) x  for EVERY x, y?</text>')
+  parts.push('<line x1="300" y1="86" x2="185" y2="132" stroke="#d97706" stroke-width="1.4"/>')
+  parts.push('<line x1="420" y1="86" x2="535" y2="132" stroke="#d97706" stroke-width="1.4"/>')
+  // case b = 0
+  parts.push('<rect x="30" y="134" width="310" height="96" rx="7" fill="none" stroke="#16a34a" stroke-width="1.6"/>')
+  parts.push('<text x="185" y="160" font-size="15" fill="#166534" text-anchor="middle" font-weight="700">case b = 0</text>')
+  parts.push('<text x="185" y="184" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="600">ax + 0y = ax and (a + 0)x = ax</text>')
+  parts.push('<text x="185" y="210" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">equal for every x, y — always</text>')
+  // case b != 0
+  parts.push('<rect x="380" y="134" width="310" height="96" rx="7" fill="none" stroke="#dc2626" stroke-width="1.6"/>')
+  parts.push('<text x="535" y="160" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700">case b ≠ 0</text>')
+  parts.push('<text x="535" y="184" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="600">witness (a, b, x, y) = (3, 2, 2, 3):</text>')
+  parts.push('<text x="535" y="210" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700">12 ≠ 10 — the names disagree</text>')
+  parts.push('<rect x="60" y="252" width="600" height="42" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>')
+  parts.push('<text x="360" y="279" font-size="16" fill="#92400e" text-anchor="middle" font-weight="700">verdict: b = 0, exactly — no collection hides a second letter</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -1594,6 +1830,13 @@ export const chapter01: Chapter = {
             'Collecting like terms = the distributive law working backwards, licensed exactly when the letter parts agree. $ax + bx = (a + b)x$ always; unlike terms never.',
         },
         {
+          kind: 'image',
+          caption:
+            'The collection law at the counting house, printed in the lane’s retro screen-print style: a crate of like fruit tipped onto the counter pools into ONE heap — copies of the same letter part collect, $ax + bx$ into $(a + b)x$ — while the unlike crate stays apart on its shelf, because no law pools different letter parts.',
+          src: '/figures/elementary-algebra/al-expressions-terms-like-terms.webp',
+          alt: 'A retro screen-print with halftone grain in warm amber, burnt orange and teal: a rustic wooden market counter where a wooden crate of identical golden apples has been tipped over so the apples pool into one large heap at the centre, while a separate crate of red oranges sits apart untouched on a side shelf.',
+        },
+        {
           kind: 'callout',
           tone: 'warn',
           title: 'The merge-everything trap',
@@ -1798,6 +2041,13 @@ export const chapter01: Chapter = {
                     'Check at $y = 4$: $36 - 16 + 4 = 24$ and $6 \\times 4 = 24$ — value preserved.',
                   ],
                   answer: '6y',
+                  figures: [
+                    {
+                      caption:
+                        'This collection, drawn: the three terms 9y, −4y and +y drop their coefficients onto one rail — 9 − 4 + 1 = 6 — and the check at y = 4 lands on 24 from both the long name and 6y.',
+                      svg: alYCoeffFlowSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Simplify $8m + 3n - 5m + n$.',
@@ -1833,6 +2083,13 @@ export const chapter01: Chapter = {
                     'The answers differ because the TREES differ — brackets are the explicit override, and a different assembly names a different number.',
                   ],
                   answer: '22 and 52 — different trees',
+                  figures: [
+                    {
+                      caption:
+                        'The two assemblies of this solution, drawn side by side: without the bracket × builds first and the fold lands on 22; with the bracket the sum builds first and the fold lands on 52 — different trees, different numbers.',
+                      svg: alTwoTreesSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Evaluate $6 \\div 2 \\times 3$ and $12 - 4 - 3$, and name the rule that decides both.',
@@ -1844,6 +2101,13 @@ export const chapter01: Chapter = {
                     'The deciding rule: left-to-right settles ties among equal-strength operations.',
                   ],
                   answer: '9 and 5 — the left-to-right tie rule',
+                  figures: [
+                    {
+                      caption:
+                        'Both folds of this solution, drawn as left-to-right chains: 6 ÷ 2 × 3 lands on 9 and 12 − 4 − 3 lands on 5, with the refused right-to-left readings (1 and 11) marked in red.',
+                      svg: alLeftFoldsSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Classify each pair: ($3xy$, $5yx$), ($3x^2$, $5x$), ($-2ab$, $7ba$), ($4p$, $4q$).',
@@ -1872,6 +2136,13 @@ export const chapter01: Chapter = {
                     'Hence $P = 6x + 6$ and $P(3) = 24$.',
                   ],
                   answer: 'P = 6x + 6; P(3) = 24',
+                  figures: [
+                    {
+                      caption:
+                        'This perimeter, drawn: the three sides labelled on the triangle, the two families collected to 6x and 6, and the witness x = 3 folding the collected name to 24.',
+                      svg: alTriPerimeterSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Simplify $7a - 4b - 3a + b$, then evaluate both the original and the simplified form at $a = 6$, $b = 3$.',
@@ -1884,6 +2155,13 @@ export const chapter01: Chapter = {
                     'Hence both names give 15 — renaming verified at the witness.',
                   ],
                   answer: '4a − 3b; both give 15 at (6, 3)',
+                  figures: [
+                    {
+                      caption:
+                        'The rename of this solution, drawn: the long name splits into the a-family (4a) and the b-family (−3b), and at (a, b) = (6, 3) both the original and the rename fold to 15.',
+                      svg: alDualNameSvg(),
+                    },
+                  ],
                 },
               ],
             },
@@ -1900,6 +2178,13 @@ export const chapter01: Chapter = {
                     'Hence the collection is not merely ugly, it is numerically false: the law refuses, and the numbers confirm.',
                   ],
                   answer: 'no common factor → no collection; witness: 19 vs 48 (vs 40)',
+                  figures: [
+                    {
+                      caption:
+                        'The pricing of this solution, drawn: at the witness (2, 3) the true value 19 stands in green while both failed merges — 8xy at 48 and 8(x + y) at 40 — miss it in red.',
+                      svg: alWitnessBarsSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Write the collection-law derivation for $5x + 3x = 8x$ in the two readings (copies, then distributive), and verify over $x \\in [-12..12]$.',
@@ -1926,6 +2211,13 @@ export const chapter01: Chapter = {
                     'Hence the verdict: $b = 0$, exactly — the $y$-part must be ABSENT, not absorbed; no collection can hide a second letter.',
                   ],
                   answer: 'b = 0, exactly (the y-part must vanish)',
+                  figures: [
+                    {
+                      caption:
+                        'The proof of this solution, drawn as a branch: b = 0 makes the two names agree for every x and y, while b ≠ 0 fails at the witness (3, 2, 2, 3) — 12 against 10 — so the y-part must be absent.',
+                      svg: alBZeroBranchSvg(),
+                    },
+                  ],
                 },
               ],
             },

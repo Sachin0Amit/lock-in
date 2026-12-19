@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-20 03:21:42 (Asia/Kolkata)",
+  "generated": "2026-12-20 04:06:44 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -6124,8 +6124,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4075,
-                "readMins": 20,
+                "words": 4395,
+                "readMins": 22,
                 "concepts": [
                   "Terms, factors, coefficients",
                   "The sign belongs to the term",
@@ -6163,6 +6163,7 @@
                   "list": 2,
                   "figure": 2,
                   "derivation": 1,
+                  "image": 1,
                   "terms": 1,
                   "quiz": 1,
                   "exercises": 1,
@@ -6322,7 +6323,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 16497
+            "words": 16817
           },
           {
             "number": 2,
@@ -103760,14 +103761,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 702,
-      "totalLines": 813069,
+      "srcFilesTracked": 703,
+      "totalLines": 814891,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 768174,
+        "src/data/library (content model + books)": 769996,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -197155,6 +197156,353 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "892fffabff671dcdaa939564b688040d022e73cd",
+      "short": "892fffab",
+      "date": "2026-12-19 21:52",
+      "message": "physics: RUN 23 — mechanics ch.5 'Work and Energy in Full' CLOSED COMPLETE 7 of 7 — the RUN 22 bank closed: two gated rasters (mech5-1-crate + mech5-6-paddle, z-ai generated, no-watermark gate passed twice: corner-zoom composites + vision strict sweep, both CLEAN, spliced at the photograph anchors pre-assembly), assemble_mech5.py byte-pass-through build of ch-05.ts (zero duplicate consts across mech5A-G) + verify-mech-ch05.ts (ENGINES + PASS-THROUGH + Z + honest-model re-derivation M1-M28) + book.ts swap (slug work-energy-deep, pool retired, STATUS refreshed); seven closing-reading word top-ups at source (42,422 -> 44,650 chapter words: 6547/6351/6386/6305/6383/6367/6311, all seats >= 6000); KEY RE-PICK 5.1: 00031 taken by the chemistry lane's pchem-unit-cell-grammar — FIRST-SHIPPED-STANDS — re-picked 00032 free vs the live 691-key bank (quiz item 5 option rotation, harness P09d re-pinned); gates: verifier 127/127 ALL GREEN, scoped tsc 0, scoped eslint 0, pack v72 + lib:check PASS (+7, 1022 written), routes 200 x7 on the prod standalone, e2e-pmech-ch5.sh ALL GREEN (5.1 + 5.6 light/390/dark, quiz 5/5 on shipped keys), amendment-16 SVG audit 0 x7, VLM light/dark OVERALL PASS x2; PLUS the figure-caption double-prefix repair across the physics shelf (the site auto-numbers figure captions; the lane's authored prefixes doubled them — caught by the VLM sweep): 240 at-source strips (150 shipped mech ch.1-4 + fphys ch.7-10, 90 wip parts) with re-gates (fphys7 162/162, mech ch.1 1.3 re-topped to floor after the strip, ch.2-4 only stale per-close Z10 snapshots red — superseded, not regressions; the maths lane's 48 same-class prefixes logged untouched); the audit-harness lazy-load lesson banked (force-load before capture); the OOM law re-learned (kill every server/browser before pack); ledgers WORKLOG/PROGRESS/SOURCE_LOG/DETAILED_LOG + WORK_INVENTORY regenerated + pointer -> RUN 24 (ch.6 'Momentum and Collisions' whole-chapter swarm); no token in any file",
+      "filesChanged": 63,
+      "insertions": 4135,
+      "deletions": 771,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 886,
+          "del": 470
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech101.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech102.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech103.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech104.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech105.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech106.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech201.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech202.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech203.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech204.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech205.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech20R.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/part-mech301.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/part-mech302.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/part-mech303.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/part-mech304.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/part-mech305.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/part-mech306.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/part-mech30R.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/part-mech401.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/part-mech402.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/part-mech403.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/part-mech404.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/part-mech405.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/pmech-ch04-wip/part-mech40R.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/part-mech501.ts",
+          "add": 7,
+          "del": 5
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/part-mech502.ts",
+          "add": 5,
+          "del": 4
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/part-mech503.ts",
+          "add": 5,
+          "del": 4
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/part-mech504.ts",
+          "add": 5,
+          "del": 4
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/part-mech505.ts",
+          "add": 4,
+          "del": 3
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/part-mech506.ts",
+          "add": 5,
+          "del": 3
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/part-mech507.ts",
+          "add": 4,
+          "del": 3
+        },
+        {
+          "path": "docs/research/pmech-ch05-wip/v-mech501.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "public/figures/mechanics/mech5-1-crate.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/mechanics/mech5-6-paddle.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_mech5.py",
+          "add": 565,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pmech-ch5.page.js",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pmech-ch5.page2.js",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pmech-ch5.sh",
+          "add": 80,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_mech5_rasters.py",
+          "add": 64,
+          "del": 0
+        },
+        {
+          "path": "scripts/splice_mech5_rasters.py",
+          "add": 55,
+          "del": 0
+        },
+        {
+          "path": "scripts/topup_mech5_words.py",
+          "add": 73,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-mech-ch05.ts",
+          "add": 329,
+          "del": 0
+        },
+        {
+          "path": "scripts/vlm_sweep_pmech5.sh",
+          "add": 44,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-07.ts",
+          "add": 14,
+          "del": 14
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-08.ts",
+          "add": 10,
+          "del": 10
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-09.ts",
+          "add": 20,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-10.ts",
+          "add": 16,
+          "del": 16
+        },
+        {
+          "path": "src/data/library/books/physics/mechanics/book.ts",
+          "add": 16,
+          "del": 29
+        },
+        {
+          "path": "src/data/library/books/physics/mechanics/ch-01.ts",
+          "add": 22,
+          "del": 22
+        },
+        {
+          "path": "src/data/library/books/physics/mechanics/ch-02.ts",
+          "add": 22,
+          "del": 22
+        },
+        {
+          "path": "src/data/library/books/physics/mechanics/ch-03.ts",
+          "add": 25,
+          "del": 25
+        },
+        {
+          "path": "src/data/library/books/physics/mechanics/ch-04.ts",
+          "add": 22,
+          "del": 22
+        },
+        {
+          "path": "src/data/library/books/physics/mechanics/ch-05.ts",
+          "add": 1529,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.pmech-ch05.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "e2bd51484cfa35b9b63bf01c87aa9049aa88e463",
+      "short": "e2bd5148",
+      "date": "2026-12-19 21:53",
+      "message": "physics: RUN 23 push record — 892fffab synced (ls-remote == HEAD == remote main after the ch.5 close; run ends tree clean, no lesson in flight; no token)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -197164,7 +197512,7 @@
     "chaptersWritten": 224,
     "chaptersInProgress": 0,
     "lessonsWritten": 1022,
-    "wordsAuthored": 7880258,
+    "wordsAuthored": 7880578,
     "termsDefined": 9307,
     "quizItems": 5110,
     "exerciseQuestions": 11523,
@@ -197174,7 +197522,7 @@
       "heading": 6785,
       "list": 925,
       "terms": 1334,
-      "image": 140,
+      "image": 141,
       "equation": 1132,
       "figure": 3674,
       "derivation": 1629,
