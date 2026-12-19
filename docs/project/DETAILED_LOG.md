@@ -5278,3 +5278,13 @@ Step-0 pull abecc725 -> a0657c8c (pure ff, 425 commits, zero local-only, tree cl
 - FIGURES: 4/4/4/4/3/3/3 body figures + >= 2 solution figures per seat, all code-computed SVG on the DLD slate; rasters: 2 AI rasters planned (5.1 crate scene, 5.6 paddle apparatus) — generation + splice ride RUN 23.
 - DEFERRAL: assemble_mech5.py + verify-mech-ch05.ts + book.ts swap + tsconfig.pmech-ch05.json + lint + pack/check + routes + e2e + VLM + the raster splices ride RUN 23 per the 35-minute law (the chemistry RUN 23 bank precedent); NO src/ delta this fire.
 - LEDGERS: WORKLOG run-22 block + PROGRESS physicsRun22 + pointer re-pointed to the RUN 23 close-chain contract + SOURCE_LOG + this log + WORK_INVENTORY regenerated.
+
+
+## 2026-12-19 — EXAM-GAP LANE RUN 35 (job 555249, the 07:20 +08 manual-law fire) — hindi ch.4 'The Sentence's Craft' CLOSED COMPLETE 4 of 4
+- STEP-0: c21510be -> 70f456cc (443 commits); strays 2088 files/419M backed up to .strays-backup-20261219-0720/ then reset --hard; the payload's stale shape superseded by the live pointer (the run-32 precedent); collision check NEGATIVE.
+- Riders: the slot-5 flagship duty EXECUTED (ielts/toefl rows re-checked from ielts.org/ets.org official sources, extended add-only; the TOEFL January 21, 2026 1-6-scale scoring change recorded); the EAPCET rider deferred to the clock.
+- VERIFY-FIRST: pin_check_hin401.py 70/70 pre-prose; the census-comparison compact-JSON repair (the run-23-era silent false-pass closed).
+- Swarm: 4/4 seats green first-try (59/76/71/72 engines; 7,315/8,100/6,193/7,273 words; 28,881 chapter words); the keys re-seated after Z05c's honest collision catch (near-permutation class 329/600 deep in the 671-key bank) — options-reorder + ordinal remap; engines re-run green.
+- Assembly + verifier: assemble_hin4.py -> ch-04.ts 277,297 bytes; book.ts swap (17 written lessons in 4 written chapters); verify-hindi-ch04.ts 90/90.
+- Gates: lint 0 new; tsc 0 new (127 baseline); pack v2 997 written / 7,713,432 words; routes 200 x5; SVG audit 16/0 after one at-source round; e2e 180/180 (desktop/mobile/dark); coverage 861/861; toc 4023/4023.
+- Pointer -> slot 6 humanities/political-science ch.5 'Constitutions and Institutions' (3 planned lessons). No token anywhere.

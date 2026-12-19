@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-19 04:38:15 (Asia/Kolkata)",
+  "generated": "2026-12-19 06:11:27 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -62438,7 +62438,7 @@
         "description": "Hindi as a complete course for the learner who wants the real thing. The Devanagari script first (the vowels and consonants’ full census, the matras, the conjuncts — the script’s celebrated one-sound-one-letter honesty priced as the learner’s luck); the phonetics (the nasalisation, the aspirated’s pairs, the stress); the nominal system (the gender’s logic with its honest exceptions, the case’s postpositional engine — the vibhakti census, the pronouns’ forms, the adjectives’s agreement); the verbal system (the root and stem, the tense-aspect-mood census — the habitual, continuous, perfect family, the participles, the compound verbs’ craft); the sentence’s order (the SOV core, the negation and interrogation, the complex sentence’s conjunctive participle craft); the vocabulary’s registers (the tadbhava-tatsama-deshaja triad as Hindi’s own three-storey house, the synonyms’ craft, the idioms and proverbs’ census); the reading and writing (the story and essay’s craft, the letter and nibandh’s frames); the listening and speaking (the media’s Hindi, the conversation’s registers — the honorifics’ tum-tum-aap ladder); the literature’s survey (the Adi kal to the present — Kabir, Tulsidas, Premchand, the Nayi Kavita named); and the exam door (the boards, the competitive Hindi register). Cross-references Sanskrit (the parent’s script and the tatsama treasury) and hands off to the reader’s own Hindustani ear.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -63301,16 +63301,264 @@
             "slug": "sentence-craft",
             "title": "The Sentence’s Craft",
             "summary": "The clause’s architecture: the SOV core’s discipline (the verb’s final position with the honest exceptions — the question word and the emphasis’s frontings); the negation’s craft (the nahin, na, mat’s register and the double negative’s idiom); the interrogation’s census (the kyaa-fronting, the tag’s hai-na, the wh-family’s positions); the relative-correlative’s Hindi engine (the jo-vo, jahaa-vahaa, jaise-vaise pairs — the Sanskrit inheritance priced); the complex sentence’s craft (the kii clause, the participle’s subordination, the infinitive’s purpose); and the word order’s pragmatics (the topic’s fronting, the focus’s movement — the living word’s flexibility priced).",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The SOV Core’s Discipline",
-              "The Negation and the Interrogation",
-              "The Relative-Correlative Engine",
-              "The Complex Sentence’s Craft"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "hin-sov-core-discipline",
+                "number": "4.1",
+                "title": "The SOV Core’s Discipline",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7315,
+                "readMins": 37,
+                "concepts": [
+                  "the 3-slot SOV frame (राम आम खाता है)",
+                  "the verb-final anchor",
+                  "the 2-piece verb cluster: echo खाता first, aux है after",
+                  "the 6-permutation order ladder (1 canonical + 5 marked)",
+                  "the 2 honest exceptions: wh fronting + focus fronting (ही)",
+                  "the topic-comment split",
+                  "the English SVO to Hindi SOV translation craft"
+                ],
+                "objectives": [
+                  "Parse any Hindi clause into its S, O and V slots and land the verb cluster last.",
+                  "Split the verb cluster into echo and aux, and keep the echo-aux order intact under negation and movement.",
+                  "Produce all 6 ladder rungs on any frame and read the pragmatic payload of each marked order.",
+                  "Apply the 2 honest exceptions — the fronted question word and focus fronting (with ही in place).",
+                  "Translate English SVO sentences into the SOV frame with the one honest rule: carry the verb to the end."
+                ],
+                "prerequisites": [
+                  "hin-conjunctive-participle"
+                ],
+                "sources": [
+                  "hin-ch04-ground"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 15,
+                  "callout": 5,
+                  "figure": 4,
+                  "table": 1,
+                  "formula": 1,
+                  "derivation": 1,
+                  "example": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "exam": 1,
+                  "insight": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              },
+              {
+                "id": "hin-negation-interrogation",
+                "number": "4.2",
+                "title": "The Negation and the Interrogation",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8100,
+                "readMins": 41,
+                "concepts": [
+                  "the 3-negator census: नहीं / न / मत (nahiiN / na / mat)",
+                  "the नहीं slot: before the echoed verb, agreement intact",
+                  "the न...न pair: the literary neither...nor",
+                  "मत on the tu-tum-aap politeness ladder",
+                  "the double-negative honesty: one negator per clause",
+                  "the two yes-no routes: क्या fronting + intonation only",
+                  "the 8-member wh family in situ + the है ना clamp"
+                ],
+                "objectives": [
+                  "Negate any sentence with नहीं (nahiiN) by slotting it before the echoed verb — no new ending.",
+                  "Choose between नहीं, the literary न...न pair and the prohibitive मत by job and register.",
+                  "Refuse politely with नहीं नहीं and explain why standard Hindi never doubles a negation.",
+                  "Build both yes-no routes (क्या fronting and intonation-only) and clamp them with है ना.",
+                  "Ask with all 8 wh words in situ and map each question word onto its answer slot."
+                ],
+                "prerequisites": [
+                  "hin-sov-core-discipline"
+                ],
+                "sources": [
+                  "hin-ch04-ground"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 16,
+                  "callout": 5,
+                  "figure": 4,
+                  "table": 2,
+                  "formula": 1,
+                  "derivation": 1,
+                  "example": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "exam": 1,
+                  "insight": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "hin-relative-correlative-engine",
+                "number": "4.3",
+                "title": "The Relative-Correlative Engine",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6193,
+                "readMins": 31,
+                "concepts": [
+                  "the correlative engine: जो (jo) opens the clause, the twin answers",
+                  "the 6 pairs: जो...वो, जब...तब, जहाँ...वहाँ, जितना...उतना, जैसा...वैसा, जैसे...वैसे",
+                  "the order law: relative-first and correlative-first both live",
+                  "the जो pivot agrees with its head noun",
+                  "the Sanskrit parent: यत्र...तत्र (yatra...tatra)",
+                  "the English contrast: English parks one word, Hindi twins the pair",
+                  "वाक्य-जोड़ना (vākya-joṛnā): the exam’s sentence-joining drill"
+                ],
+                "objectives": [
+                  "Assemble any relative-correlative frame: जो-word in, twin out, comma at the seam.",
+                  "Recite the 6 pairs with their 2 drilled frames each and their English mappings.",
+                  "Run both live orders — relative-first for storytelling, correlative-first for emphasis.",
+                  "Make the verb inside each clause agree with the head noun the जो pivot carries.",
+                  "Join two simple sentences into one correlative frame in the exam’s वाक्य-जोड़ना drill."
+                ],
+                "prerequisites": [
+                  "hin-negation-interrogation"
+                ],
+                "sources": [
+                  "hin-ch04-ground"
+                ],
+                "blockCounts": {
+                  "heading": 4,
+                  "para": 11,
+                  "callout": 5,
+                  "figure": 4,
+                  "table": 1,
+                  "formula": 1,
+                  "derivation": 1,
+                  "example": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "warn": 1,
+                  "exam": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "hin-complex-sentence-craft",
+                "number": "4.4",
+                "title": "The Complex Sentence’s Craft",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7273,
+                "readMins": 36,
+                "concepts": [
+                  "the कि hinge: the complement clause rides intact",
+                  "the embedded question: the wh word stays in situ",
+                  "the infinitive’s three routes (के लिए / जाना / subject)",
+                  "the oblique craft: खाना → खाने",
+                  "the 4 coordinators और / लेकिन / या / इसलिए",
+                  "the 3-rung ladder: सरल → संयुक्त → मिश्र",
+                  "the owned participle engines (3.3 + 3.4)"
+                ],
+                "objectives": [
+                  "Attach a full complement clause to the matrix verbs of thinking, knowing and saying with कि.",
+                  "Embed any wh question inside a कि clause without moving the wh word.",
+                  "Build the three infinitive routes and apply the oblique law before के लिए.",
+                  "Join clauses with the 4 coordinators and name the sentence type each construction yields.",
+                  "Diagnose any sentence on the 3-rung ladder and combine two simple sentences into one complex one."
+                ],
+                "prerequisites": [
+                  "hin-relative-correlative-engine"
+                ],
+                "sources": [
+                  "hin-ch04-ground"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 15,
+                  "callout": 5,
+                  "figure": 4,
+                  "table": 2,
+                  "formula": 1,
+                  "derivation": 1,
+                  "example": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "exam": 1,
+                  "insight": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 28881
           },
           {
             "number": 5,
@@ -102033,13 +102281,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 698,
-      "totalLines": 802980,
+      "totalLines": 802968,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 758085,
+        "src/data/library (content model + books)": 758073,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -194169,34 +194417,87 @@
           "del": 29
         }
       ]
+    },
+    {
+      "sha": "1dcbe39972c9dbd8144bbbb817da73b90548752f",
+      "short": "1dcbe399",
+      "date": "2026-12-18 23:09",
+      "message": "exam-gap RUN 34 post-rebase: the project-WORKLOG run-34 block restored after the union resolution (the block was lost when the non-conflicted path was overwritten); WORK_INVENTORY regenerated on the merged tree; re-gated on the merged line: verify-macro-ch03 95/95, pack re-synced, coverage 861/861, toc 4023/4023; no token in any file",
+      "filesChanged": 2,
+      "insertions": 574,
+      "deletions": 20,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 572,
+          "del": 20
+        }
+      ]
+    },
+    {
+      "sha": "a5111a935ea1b2978f4f18ed02b192e4beb5aa4a",
+      "short": "a5111a93",
+      "date": "2026-12-18 23:09",
+      "message": "exam-gap RUN 34 push record — 30e673a3..1dcbe399 synced (the cs/figures/physics collision ridden by the FIRST-SHIPPED-STANDS rebase; ledgers union-resolved never-fork; re-gated on the merged line; ls-remote == HEAD == 1dcbe399; no token)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "70f456cc510bdd78d2fc903bb45ab10bf1909279",
+      "short": "70f456cc",
+      "date": "2026-12-18 23:09",
+      "message": "exam-gap RUN 34 push record amended — the push-record commit a5111a93 landed on top of 1dcbe399; final ls-remote == HEAD == a5111a93; no token",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 1
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 219,
+    "chaptersWritten": 220,
     "chaptersInProgress": 0,
-    "lessonsWritten": 993,
-    "wordsAuthored": 7684551,
-    "termsDefined": 9211,
-    "quizItems": 4965,
-    "exerciseQuestions": 11216,
+    "lessonsWritten": 997,
+    "wordsAuthored": 7713432,
+    "termsDefined": 9252,
+    "quizItems": 4985,
+    "exerciseQuestions": 11276,
     "blockTotals": {
-      "para": 23266,
-      "callout": 6466,
-      "heading": 6594,
+      "para": 23323,
+      "callout": 6486,
+      "heading": 6621,
       "list": 921,
-      "terms": 1323,
+      "terms": 1327,
       "image": 126,
       "equation": 1129,
-      "figure": 3553,
-      "derivation": 1610,
-      "table": 2142,
-      "example": 3598,
-      "quiz": 993,
-      "exercises": 997,
-      "formula": 2921,
+      "figure": 3569,
+      "derivation": 1614,
+      "table": 2148,
+      "example": 3606,
+      "quiz": 997,
+      "exercises": 1001,
+      "formula": 2925,
       "algorithm": 574,
       "glossary": 2,
       "definition": 2

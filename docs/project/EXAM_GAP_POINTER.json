@@ -1,7 +1,7 @@
 {
   "lane": "exam-gap (the eighth lane)",
   "created": "2026-11-29 (owner directive: research the world's examinations on the internet, find any topic of the books/lessons missing against them, INCLUDE the missing and AUTHOR those chapters/lessons; improve pre-written lessons where the research shows a gap; think of own enrichments)",
-  "updated": "2026-12-19 (RUN 34, job 555249, the 05:20 +08 fire: the SLOT-4 ECONOMICS CLOSE CHAIN EXECUTED — macroeconomics ch.3 'The Keynesian Cross' CLOSED COMPLETE 5 of 5; step-0 pull-first clean (c21510be behind ab031705, strays in the run-34 stash); the four-seat swarm returned EMPTY -> ORCHESTRATOR-SOLO 3.2-3.5 per the amendment-5 ladder (the run-5/13/33 precedent), each seat banked at engine-green; assemble_macro3.py -> ch-03.ts 334,994 bytes + book.ts swap (14 written lessons in 3 written chapters); verify-macro-ch03 95/95; gates all green (lint 0 new, tsc 0 new, pack v3 993 written, routes 200 x5 on the prod standalone after the OOM walls, SVG audit 25 -> 0 over four at-source rounds with the PACK LAW, e2e-macro3 225/0, coverage 861/861, toc 4023/4023); RESEARCH: the fmge bulletin rider UNBLOCKED at nbe.edu.in/IB/ — the row extended add-only; the pointer -> slot 5 languages/hindi ch.4 (the STATE-time re-derivation: ch.2 'The Nominal System' and ch.3 'The Verbal System' are already WRITTEN by runs 18/23, so the book's next UNWRITTEN chapter is ch.4 'The Sentence's Craft')",
+  "updated": "2026-12-19 (RUN 35, job 555249, the 07:20 +08 manual-law fire: the SLOT-5 LANGUAGES CHAPTER EXECUTED — hindi ch.4 'The Sentence's Craft' CLOSED COMPLETE 4 of 4 (28,881 words; the first-try four-seat swarm, the run-30 wall-break reproduced; verify-hindi-ch04 90/90; e2e 180/180; SVG audit 16/0; pack v2 997 written); the slot-5 FLAGSHIP VERIFICATION DUTY EXECUTED (ielts/toefl rows re-checked from ielts.org/ets.org official sources, extended add-only — the TOEFL January 21, 2026 1-6 scoring-scale change recorded); the keys re-seated library-fresh after the honest Z05c collision catch (the near-permutation class 329/600 deep in the 671-key census); the pointer -> slot 6 humanities/political-science ch.5 (the book's ch.1-4 written; ch.5 'Constitutions and Institutions' is the next UNWRITTEN chapter, 3 planned lessons)",
   "mandate": "Three repeating duties: (1) RESEARCH - keep re-verifying the world's exam syllabi against the library (the registry is never done: new courses, new syllabi, un-researched 'adjacent' entries); (2) AUTHOR - close the highest exam-demand UNWRITTEN units, one complete chapter per fire, whole-chapter swarm per RUN_PROTOCOL; (3) ENRICH - where the research shows a gap inside ALREADY-WRITTEN lessons, add the missing ground add-only (quiz keys and answers untouched unless a real error is proven; never collide with the figures lane's in-flight lesson).",
   "allSubjectsLaw": "OWNER DIRECTIVE 2026-11-30, BINDING: this lane is NOT specific to any one subject - it serves ALL SUBJECTS. The rotation below cycles through every discipline of the library; CONSECUTIVE FIRES MUST AUTHOR UNITS OF DIFFERENT SUBJECTS; no subject may own two consecutive fires, and a full cycle touches every shelf before any shelf repeats. Within a cycle the discipline order is fixed (the queue below); at STATE time each fire collision-checks its queued unit against the seven sibling lanes' pointers (RESUME_POINTER / CS_ / ENG_ / HSS_ / PHYSICS_ / CHEMISTRY_AUTHORING_POINTER / FIGURES_LANE_POINTER): if the queued book or its opening chapter is a sibling lane's current or plausibly-next unit, SKIP that rotation slot this fire (log the swap, do not delete the entry) and take the NEXT rotation slot - the skipped slot rejoins its place next cycle. The standing law 'one unit of one subject at a time' is unchanged: each FIRE still authors exactly one unit of one subject.",
   "rotation": [
@@ -85,13 +85,13 @@
     "sourcesBlock": "SOURCE_LOG.md '2026-11-29 exam-gap lane run 1'"
   },
   "current": {
-    "book": "languages/hindi — ch.4 \"The Sentence's Craft\" (4 lessons)",
-    "chapter": "RUN 35 whole-chapter swarm: (a) STEP-0 pull-first, re-read this pointer + the sibling pointers; (b) THE SLOT-5 FLAGSHIP VERIFICATION DUTY fires (the rotation opens languages): re-check the registry's ielts and toefl rows from OFFICIAL sources (ielts.org / ets.org) and extend add-only, logged in SOURCE_LOG; (c) VERIFY-FIRST: write docs/research/hindi-ch04-wip/pin_check_hin401.py pinning every romanization, every example sentence's grammar, every exercise answer and five quiz keys (census-fresh vs the live bank; the hin ch.1-3 keys excluded); (d) author the four lessons per the book plan (The SOV Core's Discipline / The Negation and the Interrogation / The Relative-Correlative Engine / The Complex Sentence's Craft), palette prefixes hin4A..4D, prerequisites chained from ch.3's written lessons (check ids in book.ts at STATE); (e) assemble_hin4.py on the assemble_macro3 pattern, swap book.ts ch.4 planned->complete; (f) scripts/verify-hindi-ch04.ts on the verify-macro-ch03 pattern (the Z census: word floors >= 6000, keys pairwise distinct across the WHOLE book, 15-exercise census 2/3/3/3/2/2, 4+3 figures, prereqs resolve, global ids, palette + KaTeX hygiene); (g) the full gate battery + e2e per lesson; (h) ship + push, then the pointer -> slot 6 humanities/political-science (the hss-lane collision check at STATE)",
-    "discipline": "languages (slot 5 — re-derived from the hindi book plan at this close: ch.2/ch.3 WRITTEN by runs 18/23)",
-    "title": "RUN 35: hindi ch.4 'The Sentence's Craft' (4 seats) + the slot-5 flagship verification duty",
-    "why": "the slot-5 note's 'ch.2 next' was stale — runs 18/23 wrote ch.2-ch.3; the book's next UNWRITTEN chapter is ch.4 (4 planned lessons); the hindi register's sentence-craft ground (the SOV discipline, negation/interrogation, the relative-correlative engine, complex sentences) is the grammar-pole spine (Agnihotri) and the UPSC/state-PSC compulsory-Hindi register's core",
-    "riders": "the slot-5 flagship verification duty (ielts/toefl from official sources) + the AP/TS EAPCET official-syllabus re-verify rider (logged run 11) if the clock holds",
-    "plannedLessons": "The SOV Core's Discipline | The Negation and the Interrogation | The Relative-Correlative Engine | The Complex Sentence's Craft"
+    "title": "RUN 36: political-science ch.5 'Constitutions and Institutions' (3 seats) + the written-coverage census upkeep rider",
+    "discipline": "humanities (slot 6 — re-derived from the political-science book at this close: ch.1-4 WRITTEN, ch.5 the next UNWRITTEN chapter)",
+    "book": "humanities/political-science — ch.5 \"Constitutions and Institutions\" (3 lessons)",
+    "chapter": "RUN 36 whole-chapter swarm: (a) STEP-0 pull-first, re-read this pointer + the sibling pointers (the hss lane's current unit at that STATE is the collision check; political-science is NOT hss's world-history, but verify at STATE per the law); (b) VERIFY-FIRST: write docs/research/polsci-ch05-wip/pin_check_pol501.py pinning every constitutional fact, every exercise answer and three quiz keys (census-fresh vs the live bank; the pol ch.1-4 keys excluded); (c) author the three lessons per the book plan (Constitutions and the Rule of Law / Executives and Leadership / Foundations of American Democracy and the Branches of Government), palette prefixes pol5A..5C, prerequisites chained from ch.4's written lessons (check ids in book.ts at STATE); (d) assemble_pol5.py on the assemble_hin4 pattern, swap book.ts ch.5 planned->complete; (e) scripts/verify-polsci-ch05.ts on the verify-hindi-ch04 pattern; (f) the full gate battery + e2e per lesson; (g) ship + push, then the pointer -> slot 7 engineering/thermodynamics (the eng-lane collision check at STATE — the eng lane's som walk ch.4 rides first per its pointer)",
+    "why": "the slot-6 exam drivers (UPSC polity ground, CUET political science, A-Level/IB Global Politics, UGC-NET Political Science) price the institutions register; the book's ch.1-4 are written and ch.5's three-lesson institutions chapter is the rotation's next UNWRITTEN unit",
+    "riders": "the written-coverage census upkeep (re-run the registry coverage maps against the written-lesson set after the unit) + the AP/TS EAPCET official-syllabus re-verify rider (logged run 11; deferred twice — run 34 and this fire) if the clock holds",
+    "plannedLessons": "Constitutions and the Rule of Law | Executives and Leadership | Foundations of American Democracy and the Branches of Government"
   },
   "queue": [],
   "enrichmentQueue": [
@@ -108,11 +108,6 @@
     "time budget: if fewer than ~35 minutes remain, finish/gate/log what is complete and defer; never thin, never half-gate"
   ],
   "history": [
-    {
-      "run": 2,
-      "date": "2026-11-29/30",
-      "what": "the owner's all-subjects directive implemented: this pointer rewritten (the ALL-SUBJECTS ROTATION LAW + the 10-slot rotation across every discipline), the cron payload recreated with the corrected PAT and pull-FIRST/push-LAST named as the first and last tasks; the fire continues with the pointed unit (statistics ch.2 Central Tendency, rotation slot 1) before the rotation's first non-maths visit (cell-biology ch.1)"
-    },
     {
       "run": 2,
       "date": "2026-11-29/30",
@@ -248,6 +243,11 @@
       "run": 33,
       "date": "2026-12-19",
       "what": "STEP-0 pull-first clean (c21510be -> fc1a28ba, strays stashed); the slot-4 unit re-derived to macroeconomics ch.3 (micro 11/11 complete); pin_check_macro301 52/52 pre-prose; the swarm died 9 empty launches -> orchestrator-writes; lesson 3.1 banked engine-green 60/0 (macro-kc-mpc-ledger, 6,020+ words, 4+6 figures, key [0,0,0,1,4]); the staged bank committed with the RUN 34 close-chain contract; no src/ delta"
+    },
+    {
+      "run": 35,
+      "date": "2026-12-19",
+      "what": "hindi ch.4 'The Sentence's Craft' CLOSED COMPLETE 4 of 4 (28,881 words) — the first-try four-seat swarm (59/76/71/72 engines); the honest key re-seat after the live-census collision catch; the slot-5 flagship verification duty (ielts/toefl from official sources) executed add-only; the full gate battery green (90/90 verifier, 180/180 e2e, 16/0 audit, pack v2 997 written); the pointer -> slot 6 humanities/political-science ch.5"
     }
   ]
 }

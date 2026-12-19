@@ -193,7 +193,7 @@
   },
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-19 (exam-gap RUN 34: macro ch.3 'The Keynesian Cross' CLOSED COMPLETE — the RUN 33 bank's close chain; 3.2-3.5 orchestrator-solo; 95/95 verifier, 225/0 e2e, 24 SVGs / 0 issues, pack v3 993 written)",
+  "updated": "2026-12-19 (exam-gap RUN 35: hindi ch.4 'The Sentence's Craft' CLOSED COMPLETE — the first-try four-seat swarm, 28,881 words; 90/90 verifier, 180/180 e2e, 16/0 audit, pack v2 997 written)",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -2325,7 +2325,7 @@
     "completionReview": "BOOK_FORMAT checklist 7/7; exam corners 3/3; ids unique book-wide 48/48; ch-11 flipped complete + plannedLessons emptied; book.ts status → complete; totals recomputed by scripts/build_work_inventory.ts",
     "citationKeys": "NEW ncert-math7-gp-ch4 (gegp104) + ncert-math6-ch11 (matchstick charter) + ncert-math7-ch4 (Simple Equations, the balance-method charter); zero downloads"
   },
-  "lastCompleted": "EXAM-GAP RUN 33: macroeconomics ch.3 BANK-FIRST STAGED — swarm died empty 9 launches, orchestrator-writes law; 3.1 engine-green 60/0 (6,020+ words), pin_check_macro301 52/52, 5 census-fresh quiz keys; RUN 34 closes the chapter (3.2-3.5 + assemble + gates)",
+  "lastCompleted": "EXAM-GAP RUN 35: hindi ch.4 whole-chapter swarm closed 4/4 (hin-sov-core-discipline / hin-negation-interrogation / hin-relative-correlative-engine / hin-complex-sentence-craft); keys re-seated [0,1,1,3,4]/[0,1,2,2,4]/[0,1,2,4,4]/[3,0,1,3,4]; the slot-5 flagship verification duty (ielts/toefl) executed add-only; slot 6 humanities rides RUN 36",
   "run55Extras": {
     "fired": "2026-11-05 23:11 IST from job 504365 (the correct two-lesson job; job 498279 idle this window — no ninth fire logged)",
     "delivered": "ANS ch. 4 opens 2/4: 4.1 The Primes Never End: Euclid's Proof and the Sieve (5,233 words) + 4.2 The Fundamental Theorem of Arithmetic (5,117 words), verify-first with 167 checks (sections A–V)",
@@ -6528,5 +6528,13 @@
     "accuracyCatch": "REAL arithmetic error fixed at source: L5Q1 step claimed 90 XOR 32 = 90 − 32 = 58; engine truth 90 XOR 32 = 122 = 01111010₂ = 'z' (answer + quiz keys untouched; AZ pin confirms)",
     "gates": "scoped tsc 0; lint 0; pack v3 verify PASS 988 written; route 200; KaTeX 0 errors (231 nodes); 8/8 SVGs DOM 0; E2E 3/3 PASS desktop/mobile/dark keys [2,0,1,3,0], raster naturalWidth 895/390/895, no overflow 390/1280, 0 console errors",
     "next": "elementary-algebra 1.1 al-from-arithmetic-to-algebra (styleCursor carries slot 4)"
+  },
+  "examGapRun35": {
+    "run": "examGapRun35",
+    "date": "2026-12-19",
+    "job": "555249 (the 07:20 +08 delivery — the MANUAL-RUN LAW extra fire)",
+    "fire": "step-0 pull-first clean (c21510be behind 70f456cc, 975 strays backed up, reset --hard); the four-seat swarm launched in ONE message and ALL FOUR SEATS GREEN FIRST-TRY (the run-30 wall-break reproduced)",
+    "unit": "languages/hindi ch.4 'The Sentence's Craft' CLOSED COMPLETE 4 of 4 — assemble_hin4.py -> ch-04.ts 277,297 bytes + book.ts swap (17 written lessons in 4 written chapters); verify-hindi-ch04 90/90; gates all green (lint 0 new, tsc 0 new vs the 127 baseline, pack v2 997 written, routes 200 x5, SVG audit 16/0, e2e 180/180 desktop+mobile+dark, coverage 861/861, toc 4023/4023); the keys re-seated library-fresh after the honest Z05c collision catch; RESEARCH: the slot-5 flagship duty EXECUTED — ielts/toefl rows re-checked from official sources (the TOEFL Jan 21 2026 1-6-scale change recorded add-only)",
+    "next": "slot 6 humanities/political-science ch.5 'Constitutions and Institutions' (3 planned lessons; the hss-lane collision check at RUN 36 STATE)"
   }
 }

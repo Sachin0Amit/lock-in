@@ -2243,3 +2243,11 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-macro-33.page.js
 !/scripts/e2e-macro-34.page.js
 !/scripts/e2e-macro-35.page.js
+# exam-gap RUN 35: hindi ch.4 whole-chapter swarm (the assembler + verifier + e2e battery)
+!/scripts/assemble_hin4.py
+!/scripts/verify-hindi-ch04.ts
+!/scripts/e2e-hin4.sh
+!/scripts/e2e-hin-41.page.js
+!/scripts/e2e-hin-42.page.js
+!/scripts/e2e-hin-43.page.js
+!/scripts/e2e-hin-44.page.js
