@@ -42,3 +42,13 @@ defects claimed: **2** (race anatomy, sugar tea-object).
 Follow-up ownership (fixes belong to a future run; this sweep is audit-only):
 1. SVG layout (ch-06.ts, body figures): l64 fig3, l64 fig1 caption, l65 fig1 labels, l65 fig3 caption spacing, l67 fig1 right-edge labels + bottom caption, l67 fig3 "gas B".
 2. Raster regeneration candidates: fphys-6-1-race.webp (limb garbling), fphys-6-4-sugar.webp (tea object).
+
+## RUN 24 (2026-12-19) — DEBT SETTLEMENT RECORD
+
+The ch.6 VLM debt was ridden DEBT-FIRST this fire, per the pointer's close-chain recipe:
+
+1. **SVG layout (all 6 confirmed/partial flags PATCHED at source in ch-06.ts):** l64 fig1 + l67 fig1 bottom captions lifted 404 → 414 (fully below their y=400 frame bottoms, inside the 420 canvases); l64 fig3's 6.00 h guide shortened (360,275 → 360,296) clearing the 9.00 h label band; l65 fig1's two point labels lifted clear of the trend line (700 K 216 → 186, 500 K 302 → 278, both now on the line's upper side); l65 fig3's middle caption shortened ('doubling register' → 'doubling') + the intext-3.9 pair shifted 510 → 518 — the caption collision is gone; l67 fig1's right-edge labels moved 600 → 592 (inside the 660 frame border, clear of the dashed guides); l67 fig3's 'gas B' label dropped to gas A's baseline (156 → 176), out of the arrow's path. **RE-AUDIT: scripts/reaudit_fphys6_debt.ts + scripts/fphys6_debt_probe.py — real-browser geometry probe over all six patched figures, light + dark: 10 PASS / 0 FAIL** (caption straddles, line-through-label crossings, label-label collisions, frame-edge overruns, amendment-16 tiny-text sweep all clean).
+
+2. **Rasters (1 of 2 FIXED, 1 DEFERRED honestly):**
+   - fphys-6-4-sugar.webp REGENERATED (attempt 1): still-life scene (glass mug of amber tea + sugar-cube bowl + spoon, no hands), z-ai image 1344x768 → PIL webp q88 → swapped in at the same path; z-ai vision strict pass **3/3 PASS** (no watermark/logo/credit, no text, no garbled objects); alt rewritten at source to describe the new composition honestly; caption adjusted ('a spoon beside its sugar and tea…').
+   - fphys-6-1-race.webp: TWO AI regenerations attempted per the ≤2-retry law — v2 (two sprinters from the blocks) FAILED item 3 (garbled duplicate shoes/feet at the blocks, ambiguous background limbs); v3 (single sprinter, full-body side view) FAILED item 3 (trailing foot unresolved at frame edge). The human-anatomy render plane is fighting — **DEFERRED to the figures lane under the pointer's sanctioned escape hatch** (the figures lane owns Pass-B raster work and has the broader time budget); both rejected candidates deleted, the shipped raster is untouched, no watermark ever shipped.

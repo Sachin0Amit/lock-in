@@ -222,7 +222,7 @@ export const lessonFphys7A: Lesson = {
       t7a(240, 170, 'corner to body centre,', 11.5, f7A.ink, 'start'),
       t7a(240, 188, 'half the body diagonal', 11.5, f7A.ink, 'start'),
       t7a(184, 262, 'body diagonal = a√3 ≈ 1.732 a', 11.5, f7A.orange, 'middle'),
-      t7a(184, 288, 'corner atoms touch the centre — never their edge neighbours', 11.5, f7A.ink, 'middle'),
+      t7a(184, 288, 'corners touch the centre; edges never touch', 11.5, f7A.ink, 'middle'),
       b7a(340, 44, 312, 264, f7A.white, f7A.sep, 6),
       t7a(496, 68, 'fcc — touch along the face diagonal', 13, f7A.orange, 'middle', '700'),
       l7a(382, 104, 502, 104, f7A.ink, 2), l7a(502, 104, 502, 222, f7A.ink, 2), l7a(502, 222, 382, 222, f7A.ink, 2), l7a(382, 222, 382, 104, f7A.ink, 2),

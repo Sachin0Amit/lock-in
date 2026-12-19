@@ -12,6 +12,8 @@ const fphys7J = (w: number, h: number, aria: string, inner: string | string[]): 
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${Array.isArray(inner) ? inner.join('') : inner}</svg>`
 const t7j = (x: number, y: number, s: string, size = 13, color = f7J.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${g7J}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+const t7jw = (x: number, y: number, s: string, size = 13, color = f7J.ink, anchor = 'middle', weight = '600'): string =>
+  `<text x="${x}" y="${y}" font-family="${g7J}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const l7j = (x1: number, y1: number, x2: number, y2: number, color = f7J.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const b7j = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -216,8 +218,8 @@ export const lessonFphys7J: Lesson = {
       b7j(125, 248, 150, 52, f7J.mid, f7J.ink, 4),
       t7j(200, 240, '787.2 kJ mol⁻¹', 12.5, f7J.ink, 'middle', '700'),
       b7j(385, 50, 150, 250, f7J.orange, f7J.orange, 4),
-      t7j(460, 76, '≈ 3795', 14, f7J.white, 'middle', '700'),
-      t7j(460, 96, 'kJ mol⁻¹', 12, f7J.white, 'middle'),
+      t7jw(460, 76, '≈ 3795', 14, f7J.white, 'middle', '700'),
+      t7jw(460, 96, 'kJ mol⁻¹', 12, f7J.white, 'middle'),
       a7j(285, 240, 375, 112, f7J.amber, 2.4),
       t7j(336, 178, '≈ ×4.8', 12.5, f7J.amber, 'start', '700'),
       l7j(50, 300, 630, 300, f7J.ink, 1.5),

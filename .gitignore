@@ -2251,3 +2251,24 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-hin-42.page.js
 !/scripts/e2e-hin-43.page.js
 !/scripts/e2e-hin-44.page.js
+
+# exception: the chemistry lane RUN 24 close-chain battery (ch.7 'The Solid State' assembled, gated, e2e'd — committed every ship)
+!/scripts/assemble_fphys7.py
+!/scripts/verify-book-fphys7.ts
+!/scripts/gen_fphys7_e2e.py
+!/scripts/e2e-fphys7.sh
+!/scripts/audit-fphys7-svg.sh
+!/scripts/ship_fphys7_r24_ledgers.py
+!/scripts/reaudit_fphys6_debt.ts
+!/scripts/fphys6_debt_probe.py
+!/scripts/e2e-fphys-71.page.js
+!/scripts/e2e-fphys-72.page.js
+!/scripts/e2e-fphys-73.page.js
+!/scripts/e2e-fphys-74.page.js
+!/scripts/e2e-fphys-75.page.js
+!/scripts/e2e-fphys-76.page.js
+!/scripts/e2e-fphys-77.page.js
+!/scripts/e2e-fphys-78.page.js
+!/scripts/e2e-fphys-79.page.js
+!/scripts/e2e-fphys-710.page.js
+!/scripts/e2e-fphys-711.page.js

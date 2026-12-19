@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "src/data/library/books/chemistry/physical-chemistry/ch-01.ts",
+    "src/data/library/books/chemistry/physical-chemistry/ch-02.ts",
+    "src/data/library/books/chemistry/physical-chemistry/ch-03.ts",
+    "src/data/library/books/chemistry/physical-chemistry/ch-04.ts",
+    "src/data/library/books/chemistry/physical-chemistry/ch-05.ts",
+    "src/data/library/books/chemistry/physical-chemistry/ch-06.ts",
+    "src/data/library/books/chemistry/physical-chemistry/ch-07.ts",
+    "src/data/library/books/chemistry/physical-chemistry/book.ts",
+    "src/data/library/types.ts"
+  ]
+}

@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-19 06:11:27 (Asia/Kolkata)",
+  "generated": "2026-12-19 06:18:53 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -86974,7 +86974,7 @@
         "description": "The branch’s full register: chemical thermodynamics with the laws’ chemistry dress, chemical and ionic equilibrium with the pH machinery, the folded electrochemistry and chemical-kinetics arcs at full depth, the solid state and solutions registers, gaseous and surface chemistry, and the spectroscopy-and-advanced-thermodynamics doorway to the research register.",
         "status": "in-progress",
         "chaptersPlanned": 12,
-        "chaptersWritten": 6,
+        "chaptersWritten": 7,
         "chapters": [
           {
             "number": 1,
@@ -88806,7 +88806,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6053,
+                "words": 6054,
                 "readMins": 30,
                 "concepts": [
                   "pseudo-first-order kinetics",
@@ -89046,30 +89046,687 @@
                 "termsDefined": 0
               }
             ],
-            "words": 43770
+            "words": 43771
           },
           {
             "number": 7,
             "slug": "solid-state-chemistry",
             "title": "The Solid State",
             "summary": "The crystalline register: unit cells with the seven systems; the cubic families computed — packing efficiency and density arithmetic; point defects with Schottky-and-Frenkel named; the ionic solids census; and the semiconductor doping preview cross-referenced to the physics shelf’s solid-state book.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Unit Cell Grammar",
-              "The Cubic Arithmetic",
-              "The Defect Census",
-              "The Doping Preview",
-              "Ionic Radii, Radius Ratio and Nearest Neighbours",
-              "The Crystal Systems and Close Packing: fcc, bcc and hcp",
-              "F centres",
-              "Calculation of the Density of a Metal by Using Unit Cell Dimensions",
-              "Nanoscience and the Nanostructured Solids",
-              "Ionic Solids, Ionic Radii and the Born-Haber Cycle",
-              "Polymorphism and Allotropy"
+            "status": "complete",
+            "lessonsWritten": 11,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pchem-unit-cell-grammar",
+                "number": "7.1",
+                "title": "The Unit Cell Grammar",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7423,
+                "readMins": 37,
+                "concepts": [
+                  "crystal lattice and basis (motif)",
+                  "the unit cell: primitive versus centred",
+                  "the contribution census: corner 1/8, edge 1/4, face 1/2, body 1",
+                  "atoms per unit cell: sc 1, bcc 2, fcc 4",
+                  "nearest-neighbour distance factors: a, 0.866a, 0.7071a",
+                  "coordination numbers: six, eight, twelve",
+                  "lattice translation and long-range order",
+                  "the census as the gateway to density and packing arithmetic"
+                ],
+                "objectives": [
+                  "Define the crystal grammar — lattice, basis and crystal structure — and separate the geometry of the repeating points from the chemistry of what sits on them, using translation as the test of true periodicity.",
+                  "Run the contribution census: price every position class (corner 1/8, edge 1/4, face 1/2, body 1) by counting the cells that meet there, and count the sc, bcc and fcc cells as 1, 2 and 4 atoms per cell.",
+                  "Derive the nearest-neighbour distance factors from Pythagoras — a for simple cubic, 0.866a for bcc along the body diagonal, 0.7071a for fcc along the face diagonal — and use them to price touch lines from cell edges.",
+                  "Count coordination numbers layer by layer — six for sc, eight for bcc, twelve for fcc and close packing — and connect the counts to packing efficiency and to property trends across the metals.",
+                  "Distinguish primitive from centred cells in two and three dimensions, and defend why the census must land on whole atoms — the integer check that audits every count before it is quoted."
+                ],
+                "prerequisites": [
+                  "pchem-catalysis-registers",
+                  "pchem-enthalpy-ledger"
+                ],
+                "sources": [
+                  "openstax-chemistry-2e",
+                  "school-solid-state-register"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "image": 1,
+                  "callout": 4,
+                  "figure": 4,
+                  "table": 1,
+                  "derivation": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-cubic-arithmetic",
+                "number": "7.2",
+                "title": "The Cubic Arithmetic",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7142,
+                "readMins": 36,
+                "concepts": [
+                  "packing efficiency: the filled fraction of the cell",
+                  "PE(simple cubic) = π/6 = 52.36% ≈ 52.4 with 47.6% void",
+                  "PE(bcc) = π√3/8 = 68.02% ≈ 68.0 with 32.0% void",
+                  "PE(fcc / ccp) = π/(3√2) = 74.05% ≈ 74.0 with 26.0% void",
+                  "radius relations: r = a/2 = 0.500a, r = √3a/4 = 0.4330a, r = a/(2√2) = 0.3536a",
+                  "densities from the arithmetic: α-Po 9.16 g cm⁻³, Ca 1.53 g cm⁻³, Ag 10.5 g cm⁻³",
+                  "the simple-cubic hypothesis falsified: nickel 2.23 against measured 8.90"
+                ],
+                "objectives": [
+                  "Compute the packing efficiency of each cubic cell from its census and its touch line — π/6 = 52.36% ≈ 52.4 for simple cubic, π√3/8 = 68.02% ≈ 68.0 for bcc, and π/(3√2) = 74.05% ≈ 74.0 for fcc — and quote the matching void fractions 47.6, 32.0 and 26.0 percent.",
+                  "Derive and use the three radius relations r = a/2 = 0.500a, r = √3a/4 = 0.4330a and r = a/(2√2) = 0.3536a, converting a measured edge into an atomic radius and back.",
+                  "Run the density walk end to end — census z, pm-to-cm conversion, cell volume a³, cell mass zM ÷ N_A, the quotient — reproducing the register values for α-polonium (9.16 g cm⁻³), calcium (1.53 g cm⁻³) and silver (10.5 g cm⁻³).",
+                  "Falsify a structure hypothesis with the same arithmetic: nickel proposed as simple cubic predicts 2.23 g cm⁻³ against a measured 8.90 g cm⁻³, and the factor of four is the fcc census speaking.",
+                  "Read the efficiency ladder 52.4 → 68.0 → 74.0 as physics, not trivia: coordination, void space and the close-packed ceiling that the ionic lessons of this chapter will price sphere by sphere."
+                ],
+                "prerequisites": [
+                  "pchem-unit-cell-grammar",
+                  "pchem-catalysis-registers"
+                ],
+                "sources": [
+                  "openstax-chemistry-2e",
+                  "school-solid-state-register"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "image": 1,
+                  "callout": 4,
+                  "figure": 4,
+                  "derivation": 1,
+                  "table": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-defect-census",
+                "number": "7.3",
+                "title": "The Defect Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6781,
+                "readMins": 34,
+                "concepts": [
+                  "point defects and their four families",
+                  "the Schottky paired vacancy",
+                  "the Frenkel dislocation defect",
+                  "density signatures of defects",
+                  "impurity defects and the charge-balance ledger",
+                  "the doping-vacancy arithmetic",
+                  "metal excess and metal deficiency",
+                  "the vacancy-fraction density law"
+                ],
+                "objectives": [
+                  "Classify point defects into the four families — stoichiometric (Schottky, Frenkel), impurity and non-stoichiometric — using the one-question test: does the defect disturb the cation-to-anion ratio written in the formula?",
+                  "Define the Schottky defect as a paired cation-plus-anion vacancy, explain why the pair is forced by electroneutrality, and read its density signature: mass leaves, volume does not, so the density drops by the vacancy fraction.",
+                  "Define the Frenkel defect as a cation vacancy plus a cation interstitial, justify it from the small-cation and big-coordination-gap conditions, and use its density signature — unchanged — to separate it from Schottky on sight, including the AgBr both-defect case.",
+                  "Run the doping ledger end to end: convert a mol % dose to a mole fraction, charge-balance the substitution (one Sr²⁺ or Cd²⁺ writes one cation vacancy), and land the census — 6.02×10¹⁸ vacancies per mol and 2.23×10¹⁷ per cm³ at the 10⁻³ mol % register dose.",
+                  "Quote and apply the density law — relative density drop = vacancy fraction — to price thermal Schottky populations (about 2.2×10⁷ pairs per cm³ in room-temperature NaCl) and to explain why doping, not heating, is the practical vacancy knob."
+                ],
+                "prerequisites": [
+                  "pchem-cubic-arithmetic",
+                  "pchem-unit-cell-grammar"
+                ],
+                "sources": [
+                  "openstax-chemistry-2e",
+                  "school-solid-state-register"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "image": 1,
+                  "callout": 4,
+                  "figure": 4,
+                  "table": 1,
+                  "derivation": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-doping-preview",
+                "number": "7.4",
+                "title": "The Doping Preview",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6607,
+                "readMins": 33,
+                "concepts": [
+                  "the silicon atom census: 5.0×10²² atoms per cm³ from d = 2.33 g/cm³ and M = 28.09 g/mol",
+                  "doping as the designed substitutional defect: the 10⁻⁶ recipe yields 5.0×10¹⁶ dopant atoms per cm³",
+                  "donor dopants (group 15: P, As) — one spare electron, n-type, electron majority",
+                  "acceptor dopants (group 13: B, Al, Ga) — one bond short, p-type, hole majority",
+                  "the hole as a mobile bond vacancy that behaves as a positive carrier",
+                  "band gaps: Eg(Si) ≈ 1.1 eV and Eg(Ge) ≈ 0.67 eV, banked cross-shelf",
+                  "compound semiconductors: 13-15 pairs (GaAs, InP) and 12-16 pairs (ZnS, CdS)",
+                  "intrinsic equality of carriers and the p-n junction named as the doorway"
+                ],
+                "objectives": [
+                  "Run the silicon atom census: convert the density register (2.33 g per cm³) and the molar mass (28.09 g per mol) into 5.0×10²² atoms per cubic centimetre, and scale that census by a doping recipe to a dopant count.",
+                  "Classify dopants by their valence ledger: group-15 phosphorus and arsenic as donors that build n-type crystals with electron majorities, group-13 boron, aluminium and gallium as acceptors that build p-type crystals with hole majorities.",
+                  "Explain the hole as a mobile bond vacancy — how it forms at an acceptor seat, how a neighbouring bond electron hops into it, and why it behaves as a positive carrier without being a proton.",
+                  "Quote the canonical band gaps — silicon ≈ 1.1 eV and germanium ≈ 0.67 eV, honestly cross-referenced to the physics shelf — and read their consequences for thermal carrier populations and leakage.",
+                  "Place doping in the wider materials census: 13-15 compound semiconductors (GaAs, InP), 12-16 compound semiconductors (ZnS, CdS), intrinsic versus extrinsic behaviour, and the p-n junction named and deferred."
+                ],
+                "prerequisites": [
+                  "pchem-defect-census",
+                  "pchem-cubic-arithmetic"
+                ],
+                "sources": [
+                  "openstax-chemistry-2e",
+                  "school-solid-state-register"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "image": 1,
+                  "callout": 4,
+                  "derivation": 1,
+                  "figure": 4,
+                  "table": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-radius-ratio-census",
+                "number": "7.5",
+                "title": "Ionic Radii, Radius Ratio and Nearest Neighbours",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6280,
+                "readMins": 31,
+                "concepts": [
+                  "octahedral and tetrahedral holes",
+                  "the radius ratio and its windows",
+                  "coordination numbers 4, 6 and 8",
+                  "the NaCl, CsCl and ZnS registers",
+                  "the void census N octahedral + 2N tetrahedral",
+                  "the isoelectronic radius series",
+                  "unit-cell stoichiometry of ionic crystals"
+                ],
+                "objectives": [
+                  "Count the holes a close-packed anion array owes — N octahedral and 2N tetrahedral per N anions — and convert hole occupancy into formulas (ZnS, Al₂O₃, Li₂Se, TiO₂, CaF₂) the way the OpenStax worked examples walk.",
+                  "Reproduce the four limiting ratios from touching-sphere geometry — triangular 0.1547, tetrahedral 0.2247, octahedral 0.4142, cubic 0.7320 — and seat the CN 4, CN 6 and CN 8 windows between them.",
+                  "Run the census on the three canonical registers: Na⁺/Cl⁻ = 0.525 → NaCl 6:6, Cs⁺/Cl⁻ = 0.934 → CsCl 8:8, Zn²⁺/S²⁻ = 0.402 → ZnS 4:4, every ratio quoted to three decimals from the school radii.",
+                  "Explain where ionic radii come from, how the isoelectronic series N³⁻ 171 pm → Al³⁺ 50 pm demonstrates the charge-driven shrink, and why a radius table depends on the coordination number it was measured at.",
+                  "Apply the school read — cation radius ÷ window floor — including the classic register where a 100 pm cation in a rock-salt solid demands an anion of at least 241.4 pm, and state honestly where the rule bends."
+                ],
+                "prerequisites": [
+                  "pchem-doping-preview",
+                  "pchem-defect-census"
+                ],
+                "sources": [
+                  "openstax-chemistry-2e",
+                  "school-solid-state-register"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "image": 1,
+                  "figure": 4,
+                  "callout": 4,
+                  "derivation": 1,
+                  "table": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-crystal-systems-close-packing",
+                "number": "7.6",
+                "title": "The Crystal Systems and Close Packing: fcc, bcc and hcp",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7939,
+                "readMins": 40,
+                "concepts": [
+                  "the seven crystal systems: axis and angle constraints from cubic to triclinic",
+                  "the fourteen Bravais lattices: 3+2+4+2+1+1+1 with centring letters P, I, C, F, R",
+                  "close-packed layers and the A, B, C seat vocabulary",
+                  "hcp ABAB versus ccp ABC stacking — both coordination number twelve",
+                  "the hcp hexagonal-prism census: 12 × 1/6 + 2 × 1/2 + 3 = 6 atoms per cell",
+                  "ideal c/a = 1.633 and packing efficiency 74.05% for hcp and ccp alike",
+                  "the void census: 2N tetrahedral + N octahedral holes per N close-packed atoms",
+                  "the metal families: CCP Ag/Al/Ca/Cu/Ni/Pb/Pt, HCP Cd/Co/Li/Mg/Na/Zn, about two-thirds close-packed"
+                ],
+                "objectives": [
+                  "Classify any crystalline solid into one of the seven crystal systems by reading off its axis-length relations and interaxial angles, and recite the Bravais census 3+2+4+2+1+1+1 = 14 together with the centring letters each system allows.",
+                  "Describe the close-packed plane and its A, B and C stacking positions, and distinguish hcp (ABAB) from ccp (ABC) while showing that both reach coordination number twelve and 74.05% packing efficiency.",
+                  "Run the hcp hexagonal-prism census — 12 corner atoms × 1/6, 2 face centres × 1/2, 3 body atoms — to the integer total of six atoms per cell, and defend the whole-number check.",
+                  "Derive the ideal c/a ratio of 1.633 from the tetrahedral nesting geometry and use it to convert between the hexagonal cell edge a and the repeat height c.",
+                  "Quote the OpenStax metal families — CCP: silver, aluminium, calcium, copper, nickel, lead, platinum; HCP: cadmium, cobalt, lithium, magnesium, sodium, zinc — and the void census of 2N tetrahedral plus N octahedral holes per N atoms that hands the ionic lessons their seating chart."
+                ],
+                "prerequisites": [
+                  "pchem-radius-ratio-census",
+                  "pchem-cubic-arithmetic"
+                ],
+                "sources": [
+                  "openstax-chemistry-2e",
+                  "school-solid-state-register"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "image": 1,
+                  "figure": 4,
+                  "table": 1,
+                  "callout": 4,
+                  "derivation": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-f-centres",
+                "number": "7.7",
+                "title": "F centres",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8061,
+                "readMins": 40,
+                "concepts": [
+                  "the F centre (Farbenzentre)",
+                  "metal-excess non-stoichiometry",
+                  "anion vacancies holding trapped electrons",
+                  "the colour census of the alkali halides",
+                  "trapped-electron energy levels and visible absorption",
+                  "paramagnetism of the unpaired trapped spin",
+                  "photoconductivity of F-centred crystals",
+                  "the ZnO interstitial route",
+                  "metal deficiency and the FeO mixed-valence census"
+                ],
+                "objectives": [
+                  "Define an F centre as an anion vacancy holding one trapped electron, tell the story of the name — the German Farbenzentre, colour centre — and keep it firmly separate from fluorite the mineral, from Schottky pairs and from Frenkel pairs.",
+                  "Walk the sodium-vapour experiment station by station — deposit, ionise, pair, vacate, trap — and audit the charge-balance books at every station, closing on the result that one extra metal atom buys exactly one anion vacancy and one trapped electron.",
+                  "Read the colour census with the engine truth: NaCl heated in sodium vapour turns yellow and KCl heated in potassium vapour turns violet, and explain qualitatively why — the trapped electron occupies discrete levels inside the band gap and absorbs a visible slice of white light, the lattice tuning where that slice sits.",
+                  "Name the three probes that interrogate one trapped electron — the colour, the paramagnetism of the unpaired spin, and the photoconductivity when light frees the electron — and connect each to what it measures.",
+                  "Sort the non-stoichiometric branches cleanly: metal excess by anion vacancies (the F-centre route), metal excess by interstitials (the heated ZnO route), and metal deficiency by cation vacancies with mixed valence (the FeO census) — and run the FeO charge-balance bookkeeping end to end."
+                ],
+                "prerequisites": [
+                  "pchem-crystal-systems-close-packing",
+                  "pchem-defect-census"
+                ],
+                "sources": [
+                  "openstax-chemistry-2e",
+                  "school-solid-state-register"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "figure": 4,
+                  "image": 1,
+                  "example": 1,
+                  "callout": 4,
+                  "table": 1,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 2,
+                  "insight": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-metal-density-calculation",
+                "number": "7.8",
+                "title": "Calculation of the Density of a Metal by Using Unit Cell Dimensions",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6331,
+                "readMins": 32,
+                "concepts": [
+                  "the master density formula d = zM/(a³NA)",
+                  "the pm→cm unit ladder",
+                  "forward walk: density from the cell",
+                  "reverse walk: molar mass from the cell",
+                  "the edge back-computation",
+                  "the census of unit cells in a weighed sample",
+                  "occupancy z counted from the structure",
+                  "honest rounding and the measured bracket"
+                ],
+                "objectives": [
+                  "Build the master formula d = zM/(a³NA) from cell mass and cell volume, and run the pm→cm unit ladder so every verdict emerges honestly in g cm⁻³.",
+                  "Walk the formula forward: compute the density of rock salt (2.165 g cm⁻³) from a = 564 pm, z = 4 and M = 58.44 g mol⁻¹, and name the measured band that brackets the verdict.",
+                  "Run the reverse walk M = d·a³·NA/z on niobium, aluminium and gold, and apply the honest-rounding read to the gaps against the periodic table (92.5 vs 92.91; 27.2 vs 26.98; 195.9 vs 197.0).",
+                  "Count the census of a weighed sample — 1.03×10²² formula units and 2.58×10²¹ unit cells in 1.00 g of NaCl — and scale it per cubic centimetre to the defect and doping registers.",
+                  "Back-compute the edge as the cube root of zM/(d·NA) for calcium (≈ 558.6 pm) and silver (≈ 409.5 pm), and cross-check both against their X-ray registers and the 7.2 radius reads."
+                ],
+                "prerequisites": [
+                  "pchem-f-centres",
+                  "pchem-cubic-arithmetic"
+                ],
+                "sources": [
+                  "openstax-chemistry-2e",
+                  "school-solid-state-register"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "image": 1,
+                  "figure": 4,
+                  "derivation": 1,
+                  "callout": 4,
+                  "example": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 2,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-nanoscience-structured-solids",
+                "number": "7.9",
+                "title": "Nanoscience and the Nanostructured Solids",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6624,
+                "readMins": 33,
+                "concepts": [
+                  "the nanoscale ruler: 1 nm = 10⁻⁹ m = 10 Å, with atom diameters of 0.1–0.2 nm",
+                  "the scale ladder: atom 0.1 nm, protein ~5 nm, virus ~100 nm, cell ~10 μm",
+                  "the surface-to-volume ratio of a cube 6/L: 6 per cm (1 cm cube) against 6×10⁷ per cm (1 nm cube)",
+                  "the surface-atom census: fraction = 1 − ((n−2)/n)³ — 48.8% at n = 10, 5.88% at n = 100, 0.598% at n = 1000",
+                  "the nano regime below 100 nm: surface atoms dominate the behaviour of the solid",
+                  "gold nanoparticle sols ruby-red against bulk yellow — the qualitative surface-plasmon read",
+                  "applications named honestly: catalysis, TiO₂/ZnO sunscreens, antibacterial silver, imaging tags",
+                  "fullerene and graphene: carbon at the nanoscale, crossed to the polymorphism lesson"
+                ],
+                "objectives": [
+                  "Place the nanoscale on the chapter ruler: convert between nanometres, metres and angstroms (1 nm = 10⁻⁹ m = 10 Å), set an atom diameter at 0.1–0.2 nm, and walk the scale ladder from atom to cell without losing a decimal.",
+                  "Compute the surface-to-volume ratio of a cube as 6/L, run the collapse from 6 per cm (1 cm cube) to 6×10⁷ per cm (1 nm cube), and prove the working law that dividing the edge by ten multiplies the ratio by ten.",
+                  "Derive the surface-atom fraction 1 − ((n−2)/n)³, evaluate it at n = 10, 100 and 1000 (48.8%, 5.88%, 0.598%), and use it as the quantitative test of when surface atoms dominate a solid’s behaviour.",
+                  "Frame the colour of gold nanoparticle sols honestly and qualitatively: ruby-red sols against bulk yellow as a surface-plasmon effect of the conduction electrons, with no fabricated numbers and no overclaimed mechanism.",
+                  "Name the working applications of the nano regime — catalysis, TiO₂/ZnO sunscreens, antibacterial silver, imaging tags — at exactly the level the evidence supports, and cross-ref carbon’s fullerene and graphene to the polymorphism lesson."
+                ],
+                "prerequisites": [
+                  "pchem-metal-density-calculation",
+                  "pchem-unit-cell-grammar"
+                ],
+                "sources": [
+                  "openstax-chemistry-2e",
+                  "school-solid-state-register"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "image": 1,
+                  "figure": 4,
+                  "callout": 4,
+                  "example": 1,
+                  "derivation": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-ionic-solids-born-haber",
+                "number": "7.10",
+                "title": "Ionic Solids, Ionic Radii and the Born-Haber Cycle",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7805,
+                "readMins": 39,
+                "concepts": [
+                  "lattice energy and lattice enthalpy: the one term no calorimeter reaches",
+                  "the Born-Haber cycle: Hess’s law around five thermochemical stairs",
+                  "the NaCl census: ΔH°f −411.2, sublimation +107.3, ionisation +495.8, half-dissociation +121.35, electron gain −348.6",
+                  "U(form) = −787.2 kJ mol⁻¹ and lattice enthalpy +787.2 kJ mol⁻¹",
+                  "cations shrink and anions swell: Na 186 → Na⁺ 95 pm, Cl ~99 → Cl⁻ 181 pm",
+                  "the isoelectronic 10-electron series: 50 < 65 < 95 < 136 < 140 < 171 pm",
+                  "lattice-energy scaling: MgO ~3795 against NaCl 787.2, with the Madelung factor 1.7476",
+                  "structure census recap: NaCl 6:6, CsCl 8:8, ZnS 4:4, CaF₂ with 8 and 4 coordination"
+                ],
+                "objectives": [
+                  "Assemble the Born-Haber cycle for NaCl from its five thermochemical stairs, keeping every sign and per-mole unit honest, and quote the measured census: ΔH°f −411.2, sublimation +107.3, ionisation +495.8, half-dissociation +121.35, electron gain −348.6 kJ mol⁻¹.",
+                  "Close the loop by Hess’s law: derive U(form) = −787.2 kJ mol⁻¹ and the lattice enthalpy +787.2 kJ mol⁻¹, and explain why the school register’s ~788 differs only by the input census.",
+                  "Read the ionic-radius swap — Na 186 → Na⁺ 95 pm and Cl ~99 → Cl⁻ 181 pm — and explain both directions from shell loss and added repulsion.",
+                  "Order the 10-electron isoelectronic series Al³⁺ 50 < Mg²⁺ 65 < Na⁺ 95 < F⁻ 136 < O²⁻ 140 < N³⁻ 171 pm and defend the monotone law from nuclear charge alone.",
+                  "Scale lattice energies: argue why MgO (~3795 kJ mol⁻¹) outruns NaCl (787.2 kJ mol⁻¹) through charge product and ion separation, with the Madelung factor A = 1.7476 as the geometry constant of the Born-Landé preview."
+                ],
+                "prerequisites": [
+                  "pchem-nanoscience-structured-solids",
+                  "pchem-radius-ratio-census"
+                ],
+                "sources": [
+                  "openstax-chemistry-2e",
+                  "school-solid-state-register"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "image": 1,
+                  "callout": 4,
+                  "figure": 4,
+                  "derivation": 1,
+                  "table": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-polymorphism-allotropy",
+                "number": "7.11",
+                "title": "Polymorphism and Allotropy",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7453,
+                "readMins": 37,
+                "concepts": [
+                  "polymorphism: same composition, different crystal structures",
+                  "allotropy = elemental polymorphism (the compositional test)",
+                  "carbon allotropes: graphite (sp² sheets), diamond (sp³ tetrahedra), fullerene, graphene",
+                  "the stability ledger: ΔH°f(diamond) = +1.897 kJ mol⁻¹ against graphite 0 — metastability, kinetically frozen",
+                  "the iron ladder: bcc α below 912 °C, fcc γ 912–1394 °C, bcc δ above 1394 °C",
+                  "sulfur rhombic ↔ monoclinic at 95.6 °C — S₈ rings on both sides",
+                  "tin α ↔ β at 13.2 °C — tin pest",
+                  "compound polymorphism: CaCO₃ (calcite, aragonite, vaterite) and ZnS (sphalerite, wurtzite)"
+                ],
+                "objectives": [
+                  "Define polymorphism and allotropy and run the compositional decision walk that separates elemental allotropy (carbon, iron, sulfur, tin) from compound polymorphism (CaCO₃, ZnS) without a single mislabel.",
+                  "Read carbon’s two grammars off the structures — sp² sheets versus sp³ tetrahedra — and price the stability ledger honestly: ΔH°f(diamond) = +1.897 kJ mol⁻¹ against graphite’s 0, with the kinetic reason diamonds persist.",
+                  "Walk the iron ladder and the sulfur and tin transitions at their measured temperatures — 912 °C, 1394 °C, 95.6 °C and 13.2 °C — reading each boundary as a change of unit cell, never of composition.",
+                  "Bank the polymorph census — calcite, aragonite and vaterite for calcium carbonate; sphalerite and wurtzite for zinc sulfide — and connect every pair to the unit-cell differences the earlier seats of this chapter priced.",
+                  "Separate thermodynamic stability from kinetic persistence, and defend metastability as the reason a less-stable polymorph can outlive its equilibrium rival for geological ages."
+                ],
+                "prerequisites": [
+                  "pchem-ionic-solids-born-haber",
+                  "pchem-crystal-systems-close-packing"
+                ],
+                "sources": [
+                  "openstax-chemistry-2e",
+                  "school-solid-state-register"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "image": 1,
+                  "callout": 4,
+                  "figure": 4,
+                  "example": 1,
+                  "derivation": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 78446
           },
           {
             "number": 8,
@@ -102280,14 +102937,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 698,
-      "totalLines": 802968,
+      "srcFilesTracked": 700,
+      "totalLines": 809329,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 758073,
+        "src/data/library (content model + books)": 764434,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -194470,33 +195127,436 @@
           "del": 1
         }
       ]
+    },
+    {
+      "sha": "967ea80684fc1059b153990b161af1b3826d5117",
+      "short": "967ea806",
+      "date": "2026-12-19 00:41",
+      "message": "exam-gap RUN 35: hindi ch.4 'The Sentence's Craft' CLOSED COMPLETE 4 of 4 — the first-try four-seat swarm (hin-sov-core-discipline / hin-negation-interrogation / hin-relative-correlative-engine / hin-complex-sentence-craft, 28,881 words), keys re-seated library-fresh after the honest census-collision catch, pin check 70/70 + verifier 90/90 + e2e 180/180 + SVG audit 16/0 + pack v2 997 written; the slot-5 flagship verification duty executed (ielts/toefl rows re-checked from ielts.org/ets.org add-only, the TOEFL Jan 21 2026 1-6-scale change recorded); pointer -> slot 6 humanities/political-science ch.5",
+      "filesChanged": 28,
+      "insertions": 7837,
+      "deletions": 67,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 13,
+          "del": 13
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 76,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 10,
+          "del": 2
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 331,
+          "del": 30
+        },
+        {
+          "path": "docs/research/hindi-ch04-wip/SPEC_CORE.md",
+          "add": 102,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch04-wip/part-hin401.ts",
+          "add": 636,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch04-wip/part-hin402.ts",
+          "add": 671,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch04-wip/part-hin403.ts",
+          "add": 653,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch04-wip/part-hin404.ts",
+          "add": 648,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch04-wip/pin_check_hin401.py",
+          "add": 301,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch04-wip/v-hin401.ts",
+          "add": 206,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch04-wip/v-hin402.ts",
+          "add": 236,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch04-wip/v-hin403.ts",
+          "add": 246,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch04-wip/v-hin404.ts",
+          "add": 237,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_hin4.py",
+          "add": 186,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-41.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-42.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-43.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-44.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin4.sh",
+          "add": 105,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-hindi-ch04.ts",
+          "add": 274,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/languages/hindi/book.ts",
+          "add": 5,
+          "del": 17
+        },
+        {
+          "path": "src/data/library/books/languages/hindi/ch-04.ts",
+          "add": 2651,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5bd07d3093c6204787deebf9e071d0024d44d706",
+      "short": "5bd07d30",
+      "date": "2026-12-19 00:42",
+      "message": "exam-gap RUN 35 push record — 70f456cc..967ea806 synced, ls-remote verified, no token",
+      "filesChanged": 2,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "32732de9346ce65079199c0ec3cd452fcbf1ad09",
+      "short": "32732de9",
+      "date": "2026-12-19 00:46",
+      "message": "chemistry RUN 24: physical-chemistry ch.7 'The Solid State' CLOSED COMPLETE 11 of 11 — the RUN 23 bank re-proven (pin 106/106 + 11/11 harnesses), assembled byte-pass-through (106 consts disjoint), book.ts slot swap + pool folded out; the RUN 23 VLM debt settled debt-first (6 ch.6 SVG patches re-audited 10/10 + live 0 x3, sugar raster regenerated vision 3/3, race raster honestly deferred to the figures lane after 2/2 anatomy failures); verify-book-fphys7 162/162, keys 0 collisions vs the LIVE bank, scoped tsc/eslint 0, pack v66 = 1004 written (+11 exactly) check PASS, tex sweep 0, amendment-16 SVG audit 29 -> 0 in two at-source rounds, build 0 @ 2560, prod-standalone routes 200 x12 + rasters 200 x11, e2e-fphys7 561 PASS / 0 FAIL across 33 passes; the book at 7/12 chapters; ledgers WORKLOG (root+project) + DETAILED_LOG + SOURCE_LOG + PROGRESS chemistryRun24 + WORK_INVENTORY regenerated; pointer -> RUN 25 (ch.8 'Solutions and Colligative Properties' whole-chapter swarm per the registry); no token in any file",
+      "filesChanged": 44,
+      "insertions": 6244,
+      "deletions": 372,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 706,
+          "del": 297
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/RUN23_VLM_DEBT_REPORT.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/part-fphys701.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/part-fphys702.ts",
+          "add": 6,
+          "del": 4
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/part-fphys705.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/part-fphys706.ts",
+          "add": 3,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/part-fphys707.ts",
+          "add": 18,
+          "del": 16
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/part-fphys708.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/part-fphys709.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/part-fphys710.ts",
+          "add": 4,
+          "del": 2
+        },
+        {
+          "path": "docs/research/fphys-ch07-wip/part-fphys711.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-6-4-sugar.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_fphys7.py",
+          "add": 216,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-fphys7-svg.sh",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-71.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-710.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-711.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-72.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-73.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-74.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-75.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-76.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-77.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-78.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-79.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys7.sh",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "scripts/fphys6_debt_probe.py",
+          "add": 107,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys7_e2e.py",
+          "add": 196,
+          "del": 0
+        },
+        {
+          "path": "scripts/reaudit_fphys6_debt.ts",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "scripts/ship_fphys7_r24_ledgers.py",
+          "add": 82,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book-fphys7.ts",
+          "add": 296,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/book.ts",
+          "add": 7,
+          "del": 26
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/ch-06.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/ch-07.ts",
+          "add": 3727,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.fphys-ch07.json",
+          "add": 21,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 220,
+    "chaptersWritten": 221,
     "chaptersInProgress": 0,
-    "lessonsWritten": 997,
-    "wordsAuthored": 7713432,
+    "lessonsWritten": 1008,
+    "wordsAuthored": 7791879,
     "termsDefined": 9252,
-    "quizItems": 4985,
-    "exerciseQuestions": 11276,
+    "quizItems": 5040,
+    "exerciseQuestions": 11342,
     "blockTotals": {
-      "para": 23323,
-      "callout": 6486,
-      "heading": 6621,
+      "para": 23521,
+      "callout": 6530,
+      "heading": 6687,
       "list": 921,
       "terms": 1327,
-      "image": 126,
+      "image": 137,
       "equation": 1129,
-      "figure": 3569,
-      "derivation": 1614,
-      "table": 2148,
-      "example": 3606,
-      "quiz": 997,
-      "exercises": 1001,
+      "figure": 3613,
+      "derivation": 1625,
+      "table": 2159,
+      "example": 3617,
+      "quiz": 1008,
+      "exercises": 1012,
       "formula": 2925,
       "algorithm": 574,
       "glossary": 2,

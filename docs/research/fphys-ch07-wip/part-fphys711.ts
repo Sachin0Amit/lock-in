@@ -127,7 +127,7 @@ export const lessonFphys7K: Lesson = {
       l7k(120, 50, 120, 350, f7K.ink, 2), l7k(112, 120, 128, 120, f7K.orange, 2.5), l7k(112, 230, 128, 230, f7K.orange, 2.5),
       l7k(128, 120, 150, 120, f7K.orange, 1.2, '4 4'), l7k(128, 230, 150, 230, f7K.orange, 1.2, '4 4'),
       t7k(104, 124, '1394 °C', 11.5, f7K.orange, 'end', '700'), t7k(104, 234, '912 °C', 11.5, f7K.orange, 'end', '700'),
-      t7k(112, 364, 'temperature climbs', 10.5, f7K.tealInk, 'middle'),
+      t7k(112, 44, 'temperature climbs', 10.5, f7K.tealInk, 'middle'),
       b7k(150, 56, 280, 58, f7K.panel2, f7K.orange, 6), t7k(290, 80, 'δ iron — bcc', 13, f7K.ink, 'middle', '700'), t7k(290, 100, 'above 1394 °C — the last bcc stand', 11, f7K.tealInk, 'middle'),
       b7k(150, 126, 280, 96, f7K.panel, f7K.sep, 6), t7k(290, 150, 'γ austenite — fcc', 13, f7K.ink, 'middle', '700'), t7k(290, 170, '912–1394 °C — twelve neighbours', 11, f7K.tealInk, 'middle'), t7k(290, 192, 'carbon dissolves here — steel begins', 11, f7K.tealInk, 'middle'),
       b7k(150, 234, 280, 106, f7K.white, f7K.sep, 6), t7k(290, 258, 'α ferrite — bcc', 13, f7K.ink, 'middle', '700'), t7k(290, 278, 'below 912 °C — eight neighbours', 11, f7K.tealInk, 'middle'), t7k(290, 298, 'the room-temperature form of iron', 11, f7K.tealInk, 'middle'), t7k(290, 318, 'rails, bridges, rebar — α everywhere', 10.5, f7K.tealInk, 'middle'),
@@ -267,7 +267,7 @@ export const lessonFphys7K: Lesson = {
           answer: 'carbon — allotropy (4 forms) · CaCO₃ — polymorphism (calcite, aragonite, vaterite) · ZnS — polymorphism (sphalerite, wurtzite) · iron — allotropy (α, γ, δ at 912/1394 °C)',
           figures: [{ caption: 'the classification walk: the compositional question at the top, the element branch sending carbon and iron to allotropy, the compound branch sending CaCO₃ and ZnS to polymorphism proper, and the verdict box reciting the full census — carbon 4, Fe 3, S 2, Sn 2, CaCO₃ 3, ZnS 2.', svg: fphys7K(640, 340, 'The classification decision walk: one compositional question, branch boxes for element allotropy and compound polymorphism, and a verdict box with the full polymorph census', [
             t7k(320, 24, 'the polymorphism-versus-allotropy decision walk', 15, f7K.ink, 'middle', '700'),
-            b7k(140, 42, 360, 40, f7K.panel2, f7K.orange, 6), t7k(320, 66, 'question one: how many compositions? — one: continue', 12, f7K.ink, 'middle', '700'),
+            b7k(140, 42, 360, 40, f7K.panel2, f7K.orange, 6), t7k(320, 66, 'how many compositions? — one: continue', 12, f7K.ink, 'middle', '700'),
             c7k(158, 62, 12, f7K.panel, f7K.amber, 2), t7k(158, 66, '1', 12, f7K.ink, 'middle', '700'),
             a7k(320, 86, 320, 104, f7K.ink, 2),
             b7k(40, 110, 270, 92, f7K.white, f7K.sep, 6), c7k(58, 131, 12, f7K.panel, f7K.amber, 2), t7k(58, 135, '2', 12, f7K.ink, 'middle', '700'),

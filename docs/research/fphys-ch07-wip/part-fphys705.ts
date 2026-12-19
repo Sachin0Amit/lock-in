@@ -121,7 +121,7 @@ export const lessonFphys7E: Lesson = {
     { kind: 'figure', caption: 'the hole-ratio ladder: the four limiting ratios seated by coordination number — triangular 0.1547 (CN 3), tetrahedral √(3/2) − 1 = 0.2247 (CN 4), octahedral √2 − 1 = 0.4142 (CN 6), cubic √3 − 1 = 0.7320 (CN 8) — with the CN 4, CN 6 and CN 8 windows seated as chips between the rungs.', svg: fphys7E(680, 430, 'Hole ratio ladder with four limiting ratios seated by coordination number and the CN four six and eight windows between rungs', [
       t7e(340, 24, 'the hole-ratio ladder — the limiting r⁺/r⁻ census', 15, f7E.ink, 'middle', '700'),
       t7e(340, 44, 'each hole is a floor — smaller cations rattle, larger ones push the anions apart', 12, f7E.tealInk, 'middle', '700'),
-      t7e(30, 62, 'limiting ratio r⁺/r⁻', 11.5, f7E.ink, 'start', '700'),
+      t7e(30, 62, 'limiting r⁺/r⁻', 11.5, f7E.ink, 'start', '700'),
       a7e(110, 372, 110, 66, f7E.ink, 1.8),
       l7e(110, 336, 140, 336, f7E.ink, 2),
       e7eBadge(154, 336, '3', f7E.mid),

@@ -11,6 +11,8 @@ const fphys7F = (w: number, h: number, aria: string, inner: string | string[]): 
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${Array.isArray(inner) ? inner.join('') : inner}</svg>`
 const t7f = (x: number, y: number, s: string, size = 13, color = f7F.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${g7F}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+const t7fw = (x: number, y: number, s: string, size = 13, color = f7F.ink, anchor = 'middle', weight = '600'): string =>
+  `<text x="${x}" y="${y}" font-family="${g7F}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const l7f = (x1: number, y1: number, x2: number, y2: number, color = f7F.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const b7f = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -378,7 +380,7 @@ export const lessonFphys7F: Lesson = {
             t7f(320, 208, 'PE = 25.13 ÷ 33.94 = 74.05%', 12.5, f7F.ink, 'middle', '700'),
             `<rect x="30" y="220" width="432" height="30" rx="4" fill="${f7F.teal}"/>`,
             `<rect x="30" y="220" width="580" height="30" rx="4" fill="none" stroke="${f7F.ink}" stroke-width="2"/>`,
-            t7f(246, 241, '74.05%', 12.5, f7F.white, 'middle', '700'),
+            t7fw(246, 241, '74.05%', 12.5, f7F.white, 'middle', '700'),
             t7f(612, 241, '100%', 11.5, f7F.ink, 'end'),
             b7f(28, 272, 584, 44, f7F.panel, f7F.teal, 6),
             t7f(320, 300, 'PE(hcp) = 74.05% — identical to ccp: same tightest plane, same ceiling', 12.5, f7F.ink, 'middle', '700'),

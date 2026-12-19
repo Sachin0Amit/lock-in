@@ -5,6 +5,7 @@ import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
+import { chapter7 } from './ch-07'
 
 /**
  * Physical Chemistry — the second book of the Chemistry shelf (the folds: Electrochemistry, Chemical Kinetics and Advanced Chemical Thermodynamics folded in).
@@ -17,11 +18,12 @@ import { chapter6 } from './ch-06'
  * (4 lessons, the RUN 15 seats + RUN 16 rider-ladder close), ch.4 'Ionic Equilibria' COMPLETE
  * (7 lessons, the RUN 17 seven-seat orchestrator-writes close under the second-empty-death
  * law), ch.5 'Electrochemistry (the fold)' COMPLETE (5 lessons, the RUN 18 open bank + the
- * RUN 19 orchestrator-writes finish) and ch.6 'Chemical Kinetics (the fold)' COMPLETE
+ * RUN 19 orchestrator-writes finish), ch.6 'Chemical Kinetics (the fold)' COMPLETE
  * (7 lessons, the RUN 20 ground+seat bank + the RUN 21 five-seat finish on the
- * orchestrator-writes ladder + the RUN 22 assembly close — the planned pool folded out per
- * the no-leak law). Lesson ids use the `pchem-` prefix (verified unused across all existing
- * lesson ids).
+ * orchestrator-writes ladder + the RUN 22 assembly close) and ch.7 'The Solid State'
+ * COMPLETE (11 lessons, the RUN 23 eleven-seat bank + the RUN 24 assembly close — the
+ * planned pool folded out per the no-leak law). Lesson ids use the `pchem-` prefix
+ * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Physical Chemistry owns the physical register — the THREE folds live here as full chapter sets: Electrochemistry (the Nernst-and-conductance arc), Chemical Kinetics (the rate-law arc) and Advanced Chemical Thermodynamics (the activity-and-partial-molar graduate register). The physics shelf’s heat-and-thermodynamics owns the pure-physics side; quantum-chemistry owns the quantum register; the mathematics shelf’s OR book owns the pure kinetics mathematics — cross-referenced honestly.
  *
@@ -37,28 +39,7 @@ const chapters: Chapter[] = [
   chapter4,
   chapter5,
   chapter6,
-  {
-    number: 7,
-    slug: 'solid-state-chemistry',
-    title: 'The Solid State',
-    summary:
-      'The crystalline register: unit cells with the seven systems; the cubic families computed — packing efficiency and density arithmetic; point defects with Schottky-and-Frenkel named; the ionic solids census; and the semiconductor doping preview cross-referenced to the physics shelf\u2019s solid-state book.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Unit Cell Grammar',
-      'The Cubic Arithmetic',
-      'The Defect Census',
-      'The Doping Preview',
-      'Ionic Radii, Radius Ratio and Nearest Neighbours',
-      'The Crystal Systems and Close Packing: fcc, bcc and hcp',
-      'F centres',
-      'Calculation of the Density of a Metal by Using Unit Cell Dimensions',
-      'Nanoscience and the Nanostructured Solids',
-      'Ionic Solids, Ionic Radii and the Born-Haber Cycle',
-      'Polymorphism and Allotropy',
-    ],
-  },
+  chapter7,
   {
     number: 8,
     slug: 'solutions-and-colligatives',

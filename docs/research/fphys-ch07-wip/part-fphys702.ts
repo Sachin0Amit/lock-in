@@ -11,6 +11,8 @@ const fphys7B = (w: number, h: number, aria: string, inner: string | string[]): 
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${Array.isArray(inner) ? inner.join('') : inner}</svg>`
 const t7b = (x: number, y: number, s: string, size = 13, color = f7B.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${g7B}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+const t7bw = (x: number, y: number, s: string, size = 13, color = f7B.ink, anchor = 'middle', weight = '600'): string =>
+  `<text x="${x}" y="${y}" font-family="${g7B}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const l7b = (x1: number, y1: number, x2: number, y2: number, color = f7B.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const b7b = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
@@ -151,17 +153,17 @@ export const lessonFphys7B: Lesson = {
       t7b(96, 78, 'simple cubic', 12.5, f7B.ink, 'end', '700'),
       b7b(110, 62, 220, 30, f7B.mid, f7B.ink, 3),
       b7b(330, 62, 200, 30, f7B.panel2, f7B.sep, 3),
-      t7b(220, 81, 'filled 52.4%', 11.5, f7B.white, 'middle', '700'),
+      t7bw(220, 81, 'filled 52.4%', 11.5, f7B.white, 'middle', '700'),
       t7b(430, 81, 'void 47.6%', 11.5, f7B.ink, 'middle', '700'),
       t7b(96, 138, 'body-centred', 12.5, f7B.ink, 'end', '700'),
       b7b(110, 122, 285, 30, f7B.teal, f7B.tealInk, 3),
       b7b(395, 122, 135, 30, f7B.panel2, f7B.sep, 3),
-      t7b(252, 141, 'filled 68.0%', 11.5, f7B.white, 'middle', '700'),
+      t7bw(252, 141, 'filled 68.0%', 11.5, f7B.white, 'middle', '700'),
       t7b(462, 141, 'void 32.0%', 11.5, f7B.ink, 'middle', '700'),
       t7b(96, 198, 'face-centred', 12.5, f7B.ink, 'end', '700'),
       b7b(110, 182, 311, 30, f7B.amber, f7B.orange, 3),
       b7b(421, 182, 109, 30, f7B.panel2, f7B.sep, 3),
-      t7b(265, 201, 'filled 74.0%', 11.5, f7B.white, 'middle', '700'),
+      t7bw(265, 201, 'filled 74.0%', 11.5, f7B.white, 'middle', '700'),
       t7b(475, 201, 'void 26.0%', 11.5, f7B.ink, 'middle', '700'),
       l7b(110, 228, 530, 228, f7B.ink, 1.6),
       t7b(110, 246, '0%', 10.5, f7B.tealInk, 'middle'), t7b(320, 246, '50%', 10.5, f7B.tealInk, 'middle'), t7b(530, 246, '100%', 10.5, f7B.tealInk, 'middle'),
@@ -320,7 +322,7 @@ export const lessonFphys7B: Lesson = {
             t7b(312, 79, '2.23 g cm⁻³ predicted', 12, f7B.red, 'middle', '700'),
             t7b(180, 148, 'measured', 12.5, f7B.ink, 'end', '700'),
             b7b(196, 130, 420, 30, f7B.teal, f7B.tealInk, 3),
-            t7b(406, 149, '8.90 g cm⁻³ measured', 12, f7B.white, 'middle', '700'),
+            t7bw(406, 149, '8.90 g cm⁻³ measured', 12, f7B.white, 'middle', '700'),
             c7b(500, 105, 17, f7B.panel, f7B.amber, 2.5),
             t7b(500, 110.5, '×4', 11.5, f7B.ink, 'middle', '700'),
             t7b(320, 186, '8.90 ÷ 2.23 = 4.0 — the gap is exactly one census wide', 12.5, f7B.ink, 'middle', '700'),
