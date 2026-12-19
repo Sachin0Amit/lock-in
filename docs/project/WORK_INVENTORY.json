@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-20 02:25:10 (Asia/Kolkata)",
+  "generated": "2026-12-20 03:21:42 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -58286,7 +58286,7 @@
         "description": "The discipline in one arc. What politics is (power, authority, legitimacy, the state’s definitions) and the approaches; the political theory core — freedom, equality, social justice, rights, citizenship, secularism, nationalism as CONTESTED concepts each with their thinkers; the ideologies — liberalism, conservatism, socialism, nationalism, feminism, ecologism, with political economy and globalisation; democracy’s models and legitimacy, elections, representation, voting behaviour; constitutions, the rule of law, executives, legislatures, judiciaries and the separation of powers; then the Indian spine: the Constitution’s making, salient features, fundamental rights and duties, the federal structure, parliament, the executive and the judiciary, elections and the RPA, constitutional bodies; parties, pressure groups, political culture and identity politics; Indian political thought (Kautilya, Gandhi, Ambedkar, Aurobindo); the comparative glance; and the world-order pointer. Cross-references International Relations (the world-order depth), Public Administration (the governance machinery) and Law and Legal Studies (the constitutional-law depth) and hands off to the Humanities shelf’s Ethics for public-values register.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 4,
+        "chaptersWritten": 5,
         "chapters": [
           {
             "number": 1,
@@ -59440,16 +59440,213 @@
             "number": 5,
             "slug": "constitutions-and-institutions",
             "title": "Constitutions and Institutions",
-            "summary": "The institutional core: constitutions as higher law (codified against uncodified — the Westminster against the US model), the rule of law and judicial review, judges’ role and the appointment debates; executives — presidential against parliamentary, the leadership question; legislatures’ structure, functioning, powers and privileges; the separation of powers and its checks; the comparison of the Indian constitutional scheme with other countries (the GS2 line) — the Westminster inheritance, the US bill of rights, the French laicite as three reference points.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Constitutions and the Rule of Law",
-              "Executives and Leadership",
-              "Foundations of American Democracy and the Branches of Government"
+            "summary": "The institutional core taught as three live registers: constitutions as higher law (the codified against the uncodified — the Westminster chain 1215-1689 against the US 1787 text and the Grundgesetz’s eternity clause; Dicey’s 1885 rule of law and its three principles; the making census of 9 December 1946 to 26 November 1949 to 26 January 1950); executives — Bagehot’s 1867 fused cabinet against the separated presidency, the Articles 52/74/75 register with the 91st Amendment’s 15 per cent cap, the impeachment census (four impeachments, zero removals) and France’s three cohabitations; and the American foundations glance — Montesquieu’s 1748 thesis, the Articles-of-Confederation failure, the 115-day convention’s 55 delegates and 39 signatures, the 9-of-13 ratification, the Federalist essays’ architecture and the five checks with Marbury’s judicial review.",
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pol-constitutions-rule-of-law",
+                "number": "5.1",
+                "title": "Constitutions and the Rule of Law",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6450,
+                "readMins": 32,
+                "concepts": [
+                  "higher law",
+                  "codified and uncodified texts",
+                  "rigid and flexible amendment",
+                  "rule of law",
+                  "parliamentary sovereignty",
+                  "judicial review",
+                  "basic structure doctrine",
+                  "the collegium debate"
+                ],
+                "objectives": [
+                  "State what a constitution does for a polity and sort texts on the codified-uncodified and rigid-flexible axes.",
+                  "Recount the British uncodified chain and place the American, German and French codified models in time.",
+                  "Set out Dicey’s three principles of the rule of law and his doctrine of parliamentary sovereignty.",
+                  "Explain judicial review from Marbury v. Madison through Articles 13, 32 and 226 to the basic structure doctrine.",
+                  "Compare the Article V, Article 368 and ordinary British amendment routes and compute their arithmetic.",
+                  "Reconstruct the Indian making census from the first sitting of 1946 to the schedules of today."
+                ],
+                "prerequisites": [
+                  "pol-authority-and-legitimacy",
+                  "pol-democracy-models-legitimacy"
+                ],
+                "sources": [
+                  "pol-ch05-ground"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 26,
+                  "callout": 6,
+                  "figure": 4,
+                  "table": 1,
+                  "example": 1,
+                  "derivation": 1,
+                  "terms": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "theorem": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "pol-executives-and-leadership",
+                "number": "5.2",
+                "title": "Executives and Leadership",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6848,
+                "readMins": 34,
+                "concepts": [
+                  "head of state and head of government",
+                  "dignified and efficient parts",
+                  "parliamentary fusion",
+                  "presidential separation",
+                  "dual executive",
+                  "collective responsibility",
+                  "impeachment and succession",
+                  "cohabitation"
+                ],
+                "objectives": [
+                  "Separate the head of state from the head of government and place Bagehot's dignified and efficient parts on that line.",
+                  "Contrast parliamentary, presidential and semi-presidential executives across fusion, responsibility, terms and heads.",
+                  "Trace the Indian chain from Articles 52 and 53 through 74, 75(3) and 76, and compute the 15% ministerial cap of the 91st Amendment.",
+                  "Explain the American 22nd and 25th Amendments and run the impeachment arithmetic of the House and the Senate.",
+                  "Judge what the three French cohabitations and the British repeal of the Fixed-term Parliaments Act reveal about hybrid and conventional executives.",
+                  "Apply Burns's transforming and transactional distinction to leadership in both executive models."
+                ],
+                "prerequisites": [
+                  "pol-power-and-its-faces",
+                  "pol-democracy-models-legitimacy"
+                ],
+                "sources": [
+                  "pol-ch05-ground"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 31,
+                  "callout": 6,
+                  "figure": 4,
+                  "table": 1,
+                  "derivation": 1,
+                  "example": 1,
+                  "terms": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "insight": 2,
+                  "exam": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              },
+              {
+                "id": "pol-american-democracy-branches",
+                "number": "5.3",
+                "title": "Foundations of American Democracy and the Branches of Government",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6321,
+                "readMins": 32,
+                "concepts": [
+                  "separation of powers",
+                  "Articles of Confederation",
+                  "ratification and Publius",
+                  "the Bill of Rights",
+                  "checks and balances",
+                  "electoral college",
+                  "judicial review",
+                  "federalism"
+                ],
+                "objectives": [
+                  "State the separation thesis and follow its five-stop lineage from Montesquieu to Marbury.",
+                  "Reconstruct the Articles of Confederation, their four weaknesses and the 1202-day charter gap.",
+                  "Recount the convention and ratification census, including the 9-of-13 threshold and the anti-federalist case.",
+                  "Run the amendment census from the Bill of Rights to the 27th Amendment and the Article V arithmetic.",
+                  "Map the three branches onto their articles and compute the five checks between them.",
+                  "Explain judicial review and federalism through Marbury, McCulloch, Gibbons, Lopez and the foundational documents."
+                ],
+                "prerequisites": [
+                  "pol-state-and-sovereignty",
+                  "pol-regimes-census"
+                ],
+                "sources": [
+                  "pol-ch05-ground"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 24,
+                  "callout": 6,
+                  "figure": 4,
+                  "derivation": 1,
+                  "example": 1,
+                  "table": 1,
+                  "terms": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "warn": 1,
+                  "theorem": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 19619
           },
           {
             "number": 6,
@@ -68127,7 +68324,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8355,
+                "words": 8349,
                 "readMins": 42,
                 "concepts": [
                   "temperature versus heat",
@@ -68191,7 +68388,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8162,
+                "words": 8156,
                 "readMins": 41,
                 "concepts": [
                   "thermometer principle",
@@ -68254,7 +68451,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9019,
+                "words": 9010,
                 "readMins": 45,
                 "concepts": [
                   "thermal expansion of solids",
@@ -68318,7 +68515,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7910,
+                "words": 7904,
                 "readMins": 40,
                 "concepts": [
                   "specific heat capacity",
@@ -68383,7 +68580,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8194,
+                "words": 8185,
                 "readMins": 41,
                 "concepts": [
                   "conduction",
@@ -68446,7 +68643,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9213,
+                "words": 9207,
                 "readMins": 46,
                 "concepts": [
                   "heat register",
@@ -68510,7 +68707,7 @@
                 "termsDefined": 9
               }
             ],
-            "words": 50853
+            "words": 50811
           },
           {
             "number": 8,
@@ -68528,7 +68725,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8062,
+                "words": 8056,
                 "readMins": 40,
                 "concepts": [
                   "wave as a travelling disturbance",
@@ -68596,7 +68793,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9613,
+                "words": 9607,
                 "readMins": 48,
                 "concepts": [
                   "sound needs a material medium",
@@ -68662,7 +68859,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8095,
+                "words": 8089,
                 "readMins": 40,
                 "concepts": [
                   "reflection of sound",
@@ -68728,7 +68925,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7712,
+                "words": 7706,
                 "readMins": 39,
                 "concepts": [
                   "the audible range 20 Hz to 20 kHz",
@@ -68865,7 +69062,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9695,
+                "words": 9689,
                 "readMins": 48,
                 "concepts": [
                   "the wave and sound formula wall",
@@ -68925,7 +69122,7 @@
                 "termsDefined": 9
               }
             ],
-            "words": 50827
+            "words": 50797
           },
           {
             "number": 9,
@@ -68943,7 +69140,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10318,
+                "words": 10306,
                 "readMins": 52,
                 "concepts": [
                   "rectilinear propagation of light and shadows",
@@ -69010,7 +69207,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9434,
+                "words": 9425,
                 "readMins": 47,
                 "concepts": [
                   "concave and convex mirrors",
@@ -69076,7 +69273,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10006,
+                "words": 9997,
                 "readMins": 50,
                 "concepts": [
                   "refraction as a change of speed and direction",
@@ -69142,7 +69339,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8677,
+                "words": 8668,
                 "readMins": 43,
                 "concepts": [
                   "converging and diverging lenses",
@@ -69208,7 +69405,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11249,
+                "words": 11237,
                 "readMins": 56,
                 "concepts": [
                   "refraction through a triangular prism",
@@ -69274,7 +69471,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10709,
+                "words": 10700,
                 "readMins": 54,
                 "concepts": [
                   "the chapter ladder from reflection to the eye",
@@ -69333,7 +69530,7 @@
                 "termsDefined": 9
               }
             ],
-            "words": 60393
+            "words": 60333
           },
           {
             "number": 10,
@@ -69351,7 +69548,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7671,
+                "words": 7662,
                 "readMins": 38,
                 "concepts": [
                   "the electric circuit as a closed loop",
@@ -69418,7 +69615,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7261,
+                "words": 7249,
                 "readMins": 36,
                 "concepts": [
                   "Ohm’s law V = IR",
@@ -69486,7 +69683,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7366,
+                "words": 7357,
                 "readMins": 37,
                 "concepts": [
                   "resistors in series: one path, one current",
@@ -69551,7 +69748,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7337,
+                "words": 7328,
                 "readMins": 37,
                 "concepts": [
                   "Joule’s law of heating H = I²Rt",
@@ -69675,7 +69872,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8418,
+                "words": 8409,
                 "readMins": 42,
                 "concepts": [
                   "the formula register of the chapter",
@@ -69736,7 +69933,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 44058
+            "words": 44010
           }
         ]
       },
@@ -69749,7 +69946,7 @@
         "description": "The heart of the shelf: motion described with calculus, forces resolved with the full free-body craft, energy and momentum as the solvers’ twin engines, rotation and gravitation at orbit depth, the folded fluid register, and the Lagrangian-Hamiltonian doorstep.",
         "status": "planned",
         "chaptersPlanned": 12,
-        "chaptersWritten": 4,
+        "chaptersWritten": 5,
         "chapters": [
           {
             "number": 1,
@@ -69767,7 +69964,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6009,
+                "words": 6000,
                 "readMins": 30,
                 "concepts": [
                   "position as a function of time",
@@ -69822,7 +70019,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7814,
+                "words": 7802,
                 "readMins": 39,
                 "concepts": [
                   "the x-t graph and its slope",
@@ -69884,8 +70081,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6000,
-                "readMins": 30,
+                "words": 6125,
+                "readMins": 31,
                 "concepts": [
                   "integration as reverse differentiation",
                   "v = u + at derived",
@@ -69940,7 +70137,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10027,
+                "words": 10015,
                 "readMins": 50,
                 "concepts": [
                   "when the constant-acceleration kit stops applying",
@@ -70007,7 +70204,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6055,
+                "words": 6043,
                 "readMins": 30,
                 "concepts": [
                   "free fall as constant acceleration",
@@ -70061,7 +70258,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8438,
+                "words": 8429,
                 "readMins": 42,
                 "concepts": [
                   "the derivative pair v = dx/dt and a = dv/dt as the chapter’s engine",
@@ -70118,7 +70315,7 @@
                 "termsDefined": 7
               }
             ],
-            "words": 44343
+            "words": 44414
           },
           {
             "number": 2,
@@ -70136,7 +70333,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6091,
+                "words": 6079,
                 "readMins": 30,
                 "concepts": [
                   "motion in two independent directions",
@@ -70192,8 +70389,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6110,
-                "readMins": 31,
+                "words": 6098,
+                "readMins": 30,
                 "concepts": [
                   "eliminating time between the reels",
                   "the trajectory equation of a projectile",
@@ -70247,7 +70444,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8743,
+                "words": 8734,
                 "readMins": 44,
                 "concepts": [
                   "frame of reference",
@@ -70313,7 +70510,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6216,
+                "words": 6204,
                 "readMins": 31,
                 "concepts": [
                   "the river-crossing problem",
@@ -70369,7 +70566,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6118,
+                "words": 6106,
                 "readMins": 31,
                 "concepts": [
                   "the reverse problem",
@@ -70424,7 +70621,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10679,
+                "words": 10670,
                 "readMins": 53,
                 "concepts": [
                   "the composite principle: two independent books, one landing",
@@ -70476,7 +70673,7 @@
                 "termsDefined": 7
               }
             ],
-            "words": 43957
+            "words": 43891
           },
           {
             "number": 3,
@@ -70494,7 +70691,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7151,
+                "words": 7139,
                 "readMins": 36,
                 "concepts": [
                   "constraint relations read before free-body diagrams",
@@ -70551,7 +70748,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7925,
+                "words": 7913,
                 "readMins": 40,
                 "concepts": [
                   "the Atwood machine and its shared acceleration",
@@ -70607,7 +70804,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6120,
+                "words": 6108,
                 "readMins": 31,
                 "concepts": [
                   "static friction",
@@ -70663,7 +70860,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6393,
+                "words": 6381,
                 "readMins": 32,
                 "concepts": [
                   "the flat turn’s friction budget",
@@ -70719,7 +70916,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6044,
+                "words": 6035,
                 "readMins": 30,
                 "concepts": [
                   "the contact force as the unknown worth pricing",
@@ -70774,7 +70971,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6031,
+                "words": 6022,
                 "readMins": 30,
                 "concepts": [
                   "the interface census — name every face, name its normal",
@@ -70828,7 +71025,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10839,
+                "words": 10830,
                 "readMins": 54,
                 "concepts": [
                   "the register habit: every law re-derived in one line against its pinned world",
@@ -70880,7 +71077,7 @@
                 "termsDefined": 0
               }
             ],
-            "words": 50503
+            "words": 50428
           },
           {
             "number": 4,
@@ -70898,7 +71095,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7179,
+                "words": 7167,
                 "readMins": 36,
                 "concepts": [
                   "uniform-speed circular motion is accelerated motion, aimed inward",
@@ -70955,8 +71152,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8310,
-                "readMins": 42,
+                "words": 8298,
+                "readMins": 41,
                 "concepts": [
                   "two orthogonal books for one circle: tangent and radius",
                   "tangential acceleration changes the speed, never the direction",
@@ -71012,7 +71209,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8841,
+                "words": 8829,
                 "readMins": 44,
                 "concepts": [
                   "vertical circle",
@@ -71071,7 +71268,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7429,
+                "words": 7417,
                 "readMins": 37,
                 "concepts": [
                   "inertial and non-inertial frames",
@@ -71130,7 +71327,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7512,
+                "words": 7503,
                 "readMins": 38,
                 "concepts": [
                   "the Coriolis term 2ωv",
@@ -71187,7 +71384,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6837,
+                "words": 6828,
                 "readMins": 34,
                 "concepts": [
                   "the chapter ledger re-witnessed",
@@ -71238,26 +71435,408 @@
                 "termsDefined": 0
               }
             ],
-            "words": 46108
+            "words": 46042
           },
           {
             "number": 5,
             "slug": "work-energy-deep",
             "title": "Work and Energy in Full",
-            "summary": "The work-energy theorem for variable forces; potential-energy curves read as landscapes; conservative against non-conservative forces; and the energy method as the shortcut the competitive register rewards.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Work-Energy Theorem",
-              "Potential Landscapes",
-              "Conservative Forces",
-              "The Energy Shortcut",
-              "Power: The Rate of Doing Work",
-              "The Helmholtz Theorem",
-              "Graphical Interpretation of Work Done"
+            "summary": "The energy engine assembled: the work-energy theorem for constant and variable forces; potential-energy curves read as landscapes with turning points and barriers; conservative against non-conservative forces priced path by path; the energy shortcut with the friction tax told honestly; power as the rate; the Helmholtz conservation register from Joule’s paddle to the Sun; and the F-x area reading that prices work by geometry.",
+            "status": "complete",
+            "lessonsWritten": 7,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pmech-work-energy-theorem",
+                "number": "5.1",
+                "title": "The Work-Energy Theorem",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6547,
+                "readMins": 33,
+                "concepts": [
+                  "work is a force’s bill for a displacement: W = F d cos(theta)",
+                  "the sign census: positive along, zero perpendicular, negative opposed",
+                  "kinetic energy K = ½mv² — the motion’s account",
+                  "the theorem: W_net = K_f − K_i, the interval’s ledger",
+                  "variable forces: W = ∫F dx, the area the F-x curve keeps",
+                  "two routes, one speed: kinematics and energy agree at 5.885661 m/s",
+                  "negative work is real work: the braking car’s −200,000 J debit"
+                ],
+                "objectives": [
+                  "Define work honestly as the displacement-weighted bill a force runs: W = F d cos θ, with the angle taken between the force and the displacement, and sort every force into the sign census — positive when it pushes along the motion, zero when it acts perpendicular (the normal, gravity on level ground), negative when it opposes (braking friction) — and name the joule as 1 N·m, the foot-pound as the imperial sibling",
+                  "Close World A1’s angled pull both ways: the 20 kg crate dragged 8 m by a 50 N rope at 30° takes W = 400 × 0.866025 = 346.410162 J of billable work, the normal and gravity bill zero (no vertical displacement), and the theorem’s speed v = √(2W/m) = 5.885661 m/s agrees with the kinematic route (a = 2.165064 m/s², v² = 2ad = 34.641016) — the agreement IS the theorem demonstrated, not asserted",
+                  "Price the negative-work register: World A2’s 1000 kg car braking from 20 m/s to rest in 25 m carries K_i = 200,000 J, so the road’s friction runs W_net = −200,000 J, an 8000 N opposing force at a = −8 m/s² — negative work is not failure of the theorem, it is the theorem’s debit side",
+                  "Extend the theorem to variable forces through the integral W = ∫F dx and watch it close exactly: World A3’s spring (k = 200 N/m compressed 0.15 m) stores W = 2.25 J and hands the 0.5 kg block exactly 3 m/s",
+                  "Re-witness ch.1’s fall in energy currency: World A4’s 2 kg stone dropping 45 m takes W_grav = mgh = 900 J and lands at exactly 30 m/s — the same 30 the kinematic route v² = u² + 2gh gave — with the real-g route √(2 × 9.8 × 45) = 29.698485 m/s named as the honesty capstone",
+                  "Run the theorem as a working tool on fresh worlds: read W from F, d and the angle; read ΔK from W; read the speed from K — the craft the chapter’s remaining six seats build on, from landscapes to power to the universal ledger"
+                ],
+                "prerequisites": [
+                  "pmech-the-force-register"
+                ],
+                "sources": [
+                  "ncert-class11-work-energy-power",
+                  "openstax-up1-work-kinetic-energy",
+                  "jeemain-2026-work-energy-unit",
+                  "mechanics-ch03-force-registers"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 20,
+                  "list": 1,
+                  "table": 1,
+                  "figure": 4,
+                  "image": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-potential-landscapes",
+                "number": "5.2",
+                "title": "Potential Landscapes",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6351,
+                "readMins": 32,
+                "concepts": [
+                  "potential energy U(x): the account a POSITION keeps",
+                  "the E-line: motion lives only where U(x) ≤ E",
+                  "the downhill rule F = −dU/dx — force is the negative slope",
+                  "minima restore, maxima flee: stable against unstable equilibrium",
+                  "turning points: where the E-line touches the curve, K = 0",
+                  "the barrier: E below it traps, E above it frees",
+                  "the double well U = 0.5x⁴ − 2x²: twin wells at −2 J, barrier 0"
+                ],
+                "objectives": [
+                  "Define potential energy on first use as the account a position keeps — the stored energy that seat 5.3 will prove belongs to gravity and springs — and read the E-line discipline: total mechanical energy E = K + U stays constant, so K = E − U and the body can only occupy terrain where U(x) ≤ E, everything above the line forbidden",
+                  "Master the downhill rule F = −dU/dx: force is the negative slope of the landscape, pointing from high ground to low; a minimum restores both ways (stable equilibrium), a maximum flees both ways (unstable), a flat lets go (neutral) — the three stability portraits named by the second derivative’s sign",
+                  "Census World B1’s double well U(x) = 0.5x⁴ − 2x² completely: F(x) = 4x − 2x³ vanishes at x = 0 and x = ±√2; U(0) = 0 is the unstable barrier (U′′(0) = −4), U(±√2) = −2 J the twin stable wells (U′′(±√2) = 8); slope readings F(0.5) = +1.75 N into the right well and F(1.5) = −0.75 N restoring back",
+                  "Read the energy lines on B1’s terrain: E = −0.5 J traps the body in ONE well between turnings 0.517638 and 1.931852 m (K_max = 1.5 J at the bottom, v_max = 1.224745 m/s for m = 2 kg); E = +0.5 J frees crossing to ±2.058171 m; E = 0 is the separatrix with turnings ±2 m and the knife-edge top; E = −2 J parks at ±√2 exactly",
+                  "Contrast the trapped and the open: World B2’s parabolic bowl (k = 300 N/m, E = 6 J, m = 1.5 kg) turns at ±0.2 m exactly with v_max = 2.828427 m/s at the centre, while World B3’s gravity ramp (m = 0.8 kg, E = 40 J) turns at height 5 m exactly with ground speed 10 m/s and NO minimum — the escape register",
+                  "Carry the honesty note: only CHANGES of U are physical — the additive constant is a free choice of zero, but the SHAPES (wells, barriers, slopes) are fixed by physics and every reading in this seat comes from the pinned engine register, never from memory"
+                ],
+                "prerequisites": [
+                  "pmech-work-energy-theorem"
+                ],
+                "sources": [
+                  "ncert-class11-work-energy-power",
+                  "openstax-up1-potential-diagrams",
+                  "jeemain-2026-work-energy-unit",
+                  "mechanics-ch01-kinematics-graphs"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 20,
+                  "figure": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-conservative-forces",
+                "number": "5.3",
+                "title": "Conservative Forces",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6386,
+                "readMins": 32,
+                "concepts": [
+                  "conservative: the work between two points is path-independent",
+                  "equivalently: zero work around any closed loop",
+                  "U = −W: the potential account is minus the force’s bill",
+                  "gravity passes the test, the spring passes, friction fails",
+                  "the 2-D integral test: dF_x/dy = dF_y/dx",
+                  "only CHANGES of U are physical — the zero is a free choice",
+                  "World C3’s verdict: 2 J both paths vs 6 J and 2 J — a 4 J loop loss"
+                ],
+                "objectives": [
+                  "Define a conservative force two equivalent ways — path independence and the closed-loop zero — prove their equivalence, and state the potential definition U = −W that conservative forces earn, with ΔU = −W_AB",
+                  "Run World C1’s two-path lift: the 1.2 kg book raised 1.5 m bills W_grav = −18 J by the vertical lift AND −18 J along the 3-4-5 ramp, while friction bills 0 and −8.4 J — path independence and path dependence in one table",
+                  "Demonstrate the closed-loop zero on both canonical forces: the up-and-back lift reads −18 + 18 = 0 exactly and the spring loop (k = 250 N/m, x = 0.1 m) reads −1.25 J out, +1.25 J home, 0 around",
+                  "Execute World C3’s 2-D integral test with numbers: F = (2xy, x²) bills 2 J along BOTH paths with U = −x²y closing at −2 J = −W; the twin (2xy, 3x²) bills 6 J and 2 J — a 4 J loop loss — and dF_x/dy = 2x = dF_y/dx passes while 6x fails it",
+                  "Price World C4’s spring ladder: k = 500 N/m stores U(0.12) = 3.6 J exact with F = −60 N, U(0.24) = 14.4 J = 4× (the square law), the incremental 0.12 → 0.24 costing 10.8 J",
+                  "Carry the honesty notes: only CHANGES of U are physical (the additive constant is a free zero), friction’s tax is real but not position-bookkeepable, and the far-field U = −GMm/r is the gravitation chapter’s named door"
+                ],
+                "prerequisites": [
+                  "pmech-potential-landscapes"
+                ],
+                "sources": [
+                  "ncert-class11-work-energy-power",
+                  "openstax-up1-conservative-forces",
+                  "jeemain-2026-work-energy-unit",
+                  "mechanics-ch03-force-registers"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 19,
+                  "figure": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-energy-shortcut",
+                "number": "5.4",
+                "title": "The Energy Shortcut",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6305,
+                "readMins": 32,
+                "concepts": [
+                  "when only conservative forces work: E = K + U is constant",
+                  "the shortcut: K + U at A = K + U at B, one line, no integration",
+                  "the friction amendment: W_nc = ΔE, the only way the total moves",
+                  "the slide: 1500 J of gravity credit minus the 240 J friction tax",
+                  "the spring shooter: spring U → kinetic K → gravity U, one ledger",
+                  "the dropped spring: mg(h + x) = ½kx² closes at exactly 0.2 m",
+                  "the zero-ΔK ledger: 240 J pushed in, 240 J of heat out"
+                ],
+                "objectives": [
+                  "State the shortcut and its licence: when ONLY conservative forces bill (seat 5.3’s audit), E = K + U stays constant along the whole motion, so any two instants satisfy K_A + U_A = K_B + U_B — the one-line answer that replaces Newton’s-law integration wherever the audit passed",
+                  "Run World D1’s slide both ways: frictionless, m = 25 kg down h = 6 m gives v = √(2gh) = √120 = 10.954451 m/s; with μ = 0.12 on the 3-4-5 slope the friction tax reads W_f = −μ mg cosθ L = −240 J (16% of the 1500 J credit) and the taxed speed lands at √100.8 = 10.039920 m/s — the SAME world answered twice, the shortcut honest about the tax",
+                  "Re-witness the pendulum the energy way: World D2’s L = 1.6 m string released at 40° drops h = L(1 − cos40°) = 0.374329 m and crosses the bottom at v = √(2gh) = 2.736161 m/s — tension never bills (always perpendicular), so the shortcut is exact where ch.4’s force ledger ground through the vectors",
+                  "Follow World D3’s full conversion chain: the k = 400 N/m spring compressed 0.12 m banks U = 2.88 J, launches the 0.03 kg ball at v = √(2 × 2.88/0.03) = 13.856406 m/s, and the ball rises exactly h = U/(mg) = 9.6 m — spring account to kinetic account to gravity account, one ledger, three readings",
+                  "Close World D5’s dropped-spring quadratic exactly: a 2 kg mass falling 4.8 m onto a k = 5000 N/m spring satisfies mg(h + x) = ½kx² → 2500x² − 20x − 96 = 0 with discriminant 960,400 and √ = 980, so the maximum compression is x = 0.2 m EXACTLY (the discarded root −0.192 m named unphysical), with the contact speed √96 = 9.797959 m/s and the stored 100 J = mg(h + x) verified both ways",
+                  "Price the zero-ΔK ledger honestly: World D4’s 15 kg crate pushed 4 m at constant v against μ = 0.4 takes W_push = +240 J, W_f = −240 J, W_net = 0 = ΔK — the shortcut closes even when the kinetic account never moves, and the 240 J lands as thermal, the door to seat 5.6’s universal register"
+                ],
+                "prerequisites": [
+                  "pmech-conservative-forces"
+                ],
+                "sources": [
+                  "ncert-class11-work-energy-power",
+                  "openstax-up1-conservation-energy",
+                  "jeemain-2026-work-energy-unit",
+                  "mechanics-ch02-projectile-registers"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 19,
+                  "figure": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-power-rate-of-work",
+                "number": "5.5",
+                "title": "Power: The Rate of Doing Work",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6383,
+                "readMins": 32,
+                "concepts": [
+                  "power: the time rate of work — P_avg = W/t, P = dW/dt",
+                  "the star law P = F·v: force times velocity",
+                  "the watt (1 W = 1 J/s); hp = 745.7 W; 1 kWh = 3.6 × 10⁶ J",
+                  "World E1’s staircase: 2400 J in 8 s = 300 W exact",
+                  "World E2’s truck: 45 kW at highway speed = 60.345984 hp",
+                  "World E3’s spin-up: 2080 W average then 4000 W steady",
+                  "efficiency: muscle 20-25% — the honest metabolic band"
+                ],
+                "objectives": [
+                  "Define power on first use as the TIME rate of work — average P_avg = W/t and instantaneous P = dW/dt — and derive the star law P = F·v from dW = F·dx in one line, naming the watt (1 W = 1 J/s), the kilowatt, the horsepower (1 hp = 745.7 W, quoted to engine truth) and the kilowatt-hour as the ENERGY unit the electricity bill prices (1 kWh = 1000 W × 3600 s = 3.6 × 10⁶ J, derived not quoted)",
+                  "Close World E1’s staircase: the 60 kg student climbing 4 m in 8 s does W = 2400 J at P_avg = 300 W exactly, with the REAL-g twin 294.0 W named as the honesty route and the calorie census 2400/4186 = 0.573340 kcal priced — then the metabolic honesty: muscle converts 20-25% of its chemical spend to mechanical work, so the 300 W mechanical costs roughly 1250-1500 W of metabolism",
+                  "Run World E2’s highway register: the truck holding 15 m/s against 3000 N of total resistance bills P = Fv = 45,000 W = 45 kW = 60.345984 hp — and the design law F = P/v explains why the same engine buys less force as speed climbs, why trucks slow on climbs, and why power is the budget a vehicle engine really sells",
+                  "Price World E3’s spin-up against steady state: the 500 kg load taken from rest to 0.8 m/s in 2 s at constant a = 0.4 m/s² rises 0.8 m and costs ΔK = 160 J + ΔU = 4000 J = 4160 J, so P_avg = 2080 W over the spin-up; the steady climb that follows bills P = mgv = 4000 W — the average is honest and SMALLER, the difference being the one-time kinetic investment",
+                  "Draw the efficiency ladder honestly with named ranges, no fake precision: human muscle 20-25% of metabolic energy to mechanical work, petrol engines 25-35% across their load range, electric motors 80-90% and better — every one bounded by the first law, none allowed the fantasy of 100%, the perpetual-motion refusal the patent offices already enforce",
+                  "Carry the honesty registers: g = 10 in the classroom worlds with the real-g routes named (E1’s 294.0 W twin), REAL constants wherever the register is planetary — and the forward reference to seat 5.6, which takes the power ledger to its universal scale: the Sun’s 3.846 × 10²⁶ W and the food chain that ends in this seat’s staircase"
+                ],
+                "prerequisites": [
+                  "pmech-energy-shortcut"
+                ],
+                "sources": [
+                  "ncert-class11-work-energy-power",
+                  "openstax-up1-work-kinetic-energy",
+                  "jeemain-2026-work-energy-unit",
+                  "mechanics-ch04-rotation-registers"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 19,
+                  "figure": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-helmholtz-theorem",
+                "number": "5.6",
+                "title": "The Helmholtz Theorem",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6367,
+                "readMins": 32,
+                "concepts": [
+                  "Helmholtz 1847: energy is neither created nor destroyed, only transformed",
+                  "the name-note: this is the conservation theorem, not the vector-calculus decomposition",
+                  "Joule’s paddle: 1 cal = 4.186 J — the mechanical equivalent",
+                  "the stopped pendulum: 2.572312 J of mechanical account, all thermal",
+                  "the bounce census: 5 J of 25 J taxed per bounce, e = 0.894427",
+                  "the efficiency ladder: muscle 20-25%, petrol 25-35%, motors 80-90%+",
+                  "the global ledger: the Sun’s 3.846 × 10²⁶ W feeding the 300 W staircase"
+                ],
+                "objectives": [
+                  "State the general theorem and its 1847 proof-promise: Hermann von Helmholtz showed that if every natural interaction ran through forces derivable from a potential (seat 5.3’s audit, generalized), then the TOTAL energy of any closed system — mechanical, thermal, chemical, every form — stays constant; energy changes FORM, never AMOUNT, and no machine can output more than it takes",
+                  "Carry the name-note honestly: the same surname labels the vector-calculus DECOMPOSITION theorem (any field splits into a gradient part plus a curl part) — that one lives in the electromagnetic-theory book; THIS seat is the 1847 conservation of Kraft, the physics that made energy the universal currency — and the audit habit this seat drills is the widening that finds every joule a home — drilled in every world below",
+                  "Price World H1’s mechanical equivalent: Joule’s paddle-wheel stirred water by falling weights, and the book’s register reads 1 cal = 4.186 J (the IT calorie; the thermochemical sibling 4.184 J named) — so 1 kg of water warmed 1 °C costs 4186 J, deliverable by a 50 kg weight falling exactly 8.372 m; Joule’s own 4.15 against the modern 4.186 is a ~0.9% historical spread, named honestly",
+                  "Follow World H2’s stopped pendulum to its ledger’s end: the 1.2 kg bob on L = 1.6 m released at 30° carries E_mech = 2.572312 J (h_drop = 0.214359 m), the swings decay, and the FULL account lands as thermal in the air and the pivot — changed books, not vanished energy",
+                  "Run World H3’s bounce census: the 0.5 kg ball dropped from 5 m carries 25 J in, rebounds to 4 m (20 J out), taxes 5 J per bounce (20%); restitution e = √(4/5) = 0.894427; the height ladder runs 4.0 → 3.2 → 2.56 → 2.048 m (×0.8) and the total travel to rest closes at 45 m exactly by the geometric series",
+                  "Open the real global register (REAL constants, named): the Sun’s luminosity 3.846 × 10²⁶ W; Earth intercepts πR²S = 1.751330 × 10¹⁷ W with S = 1361 W/m² and R = 6.4 × 10⁶ m — the 4.5537 × 10⁻¹⁰ ratio; photosynthesis banks 1-2% of that (named range) and the food chain carries it to seat 5.5’s 300 W staircase — one ledger across 1.5 × 10¹¹ m"
+                ],
+                "prerequisites": [
+                  "pmech-power-rate-of-work"
+                ],
+                "sources": [
+                  "ncert-class11-work-energy-power",
+                  "openstax-up1-conservation-energy",
+                  "jeemain-2026-work-energy-unit",
+                  "mechanics-ch04-rotation-registers"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 20,
+                  "figure": 3,
+                  "image": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-graphical-work",
+                "number": "5.7",
+                "title": "Graphical Interpretation of Work Done",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6311,
+                "readMins": 32,
+                "concepts": [
+                  "the work integral read as AREA under the F-x curve",
+                  "area above the axis bills positive, below bills negative",
+                  "the rectangle, the triangle, the trapezium: the census shapes",
+                  "World G3’s piecewise close: 20 + 21 − 12 = 29 J",
+                  "the spring triangle: area = half the bounding rectangle = ½kx²",
+                  "the average-force rectangle: ½(F_a + F_b) × Δx",
+                  "the graph IS the theorem: G5’s 29 J becomes 10.770329 m/s"
+                ],
+                "objectives": [
+                  "Read the work integral graphically: the work a force does between two positions is the SIGNED AREA under the F-x curve — area above the axis bills positive, area below bills negative — the graphical twin of ch.1’s v-t area-reading (pmech-graphs-slope-area) and the dialect NCERT’s §5.5 and Fig. 5.4 teach",
+                  "Close the shape census with pinned numbers: World G1’s rectangle (12 N over 5 m = 60 J), World G2’s triangle (0 → 20 N over 6 m = 60 J) and trapezium (4 → 20 N over 6 m = 72 J, integration cross-check 24 + 48 = 72 exact), and the average-force rectangle ½(F_a + F_b) × Δx that makes every linear ramp one multiplication",
+                  "Run World G3’s piecewise census with the NEGATIVE area: 20 J above (10 N flat over [0, 2]), 21 J above (the 10 → 4 N trapezium over [2, 5]), −12 J below (−6 N over [5, 7]) — the signed total 29 J, the exam’s favorite shape, each area shaded and billed in Figure 1 with the hatching carrying the debit",
+                  "Re-derive the spring formula as an area: World G4’s k = 250 N/m ramp to F_max = 50 N at x = 0.2 m gives W = ½ × 50 × 0.2 = 5 J = ½kx² — the triangle is half its bounding rectangle (10 J), the ½ of seats 5.1 and 5.3 finally SEEN",
+                  "Feed the graph to the theorem: World G5’s 0.5 kg block through G3’s profile from rest takes ΔK = W = 29 J and lands at v = √(2 × 29/0.5) = 10.770329 m/s — the area IS seat 5.1’s theorem, one reading two seats apart",
+                  "Carry the U-x twin and the honesty notes: the area under F-x from a to b equals −ΔU for conservative forces (seat 5.2’s terrain was the integral’s landscape), and the negative-area register is friction’s honest debit — the graph prices what the ledger bills"
+                ],
+                "prerequisites": [
+                  "pmech-work-energy-theorem"
+                ],
+                "sources": [
+                  "ncert-class11-work-energy-power",
+                  "openstax-up1-work-kinetic-energy",
+                  "jeemain-2026-work-energy-unit",
+                  "mechanics-ch01-kinematics-graphs"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 21,
+                  "figure": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 44650
           },
           {
             "number": 6,
@@ -103181,14 +103760,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 701,
-      "totalLines": 811424,
+      "srcFilesTracked": 702,
+      "totalLines": 813069,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 766529,
+        "src/data/library (content model + books)": 768174,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -103424,374 +104003,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -196739,33 +196956,232 @@
           "del": 1
         }
       ]
+    },
+    {
+      "sha": "b578541120997c55864fe4cec7427de03446577c",
+      "short": "b5785411",
+      "date": "2026-12-19 20:55",
+      "message": "ENG RUN 27 run-end (part A): ledgers closed and pointer -> RUN 27 CONTINUATION (seat 5.3 som503 via the banked recipe + the full close chain). WORKLOG run-27 block root (STEP-0 fast-forward, the six-leg reference ground, pin_check_sm5 116 GREEN with the four engine-truth corrections, the full-enumeration key probe, the bank-first push 1d3d69ae, the WAVE + solo-relaunch empty deaths — the 32nd-34th record — and the two orchestrator-writes seats e4bf6cf2/dde47b88 with the 502 re-seat + three build catches, the 35-minute-law deferral); PROGRESS engRun27 newest-first; DETAILED_LOG run-27 part A; SOURCE_LOG consumption note; WORK_INVENTORY regenerated; pointer carries the complete som503 + close-chain recipe; no token in any file",
+      "filesChanged": 6,
+      "insertions": 233,
+      "deletions": 5,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 191,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "7c59d9c733d7d86c8da8b00187ef277786537e0c",
+      "short": "7c59d9c7",
+      "date": "2026-12-19 20:55",
+      "message": "ENG RUN 27 push record: 894f0941..b5785411 synced (HEAD -> main); ls-remote == HEAD == b578541120997c55864fe4cec7427de03446577c; the part-som503.ts placeholder stub deleted before close (the next fire authors the real seat per the master plan spec); no token in any file",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "2ce1375b3cc379d01f016b180dcac35ad4abeecc",
+      "short": "2ce1375b",
+      "date": "2026-12-19 20:59",
+      "message": "exam-gap RUN 36 run-end: political-science ch.5 'Constitutions and Institutions' CLOSED COMPLETE 3 of 3 — the ALL-SUBJECTS rotation slot 6's fifth visit (STEP-0 pull-first rode the 20-commit behind state; the stale RUN-3 payload shape superseded by the live pointer per the run-32 precedent) — 5.1 'Constitutions and the Rule of Law' 6,450 words 66/66 (key [4,2,1,0,0]; the UK uncodified chain 1215-1689-1707-1911/1949, Dicey's 1885 three principles, Marbury 1803, the Golaknath-Kesavananda-Minerva ladder, the collegium/NJAC chain, the India making census); 5.2 'Executives and Leadership' 6,848 words 82/82 (key [1,3,2,1,0]; Bagehot's 1867 fusion, the Articles 52/74/75 register with the 91st Amendment's 15 percent / 81-minister cap, four impeachments zero removed, France's three cohabitations, Burns 1978); 5.3 'Foundations of American Democracy and the Branches of Government' 6,321 words 102/102 (key [2,4,3,3,0]; Montesquieu 1748, the Articles' 1202 days, the 115-day convention's 55 delegates and 39 signatures, the Federalist 51+29+5 = 85, the 9-of-13 ratification, 538 = 435 + 100 + 3, the five checks, McCulloch 1819 to Lopez 1995); 19,619 chapter words; pin_check_pol501 100/100 GREEN pre-prose (the strict-permutation pool exhausted — the full 5^5 key sweep with the >= 4-distinct-digit balance law, all three keys FREE vs the live 688-key census, pairwise spread 4); THE SEAT-RELAUNCH LAW EXTENDED (seats A/C died empty twice on fresh agents; the proven seat-B agent, resumed, authored both whole — engine-green at source); assemble_pol5.py -> ch-05.ts 196,778 chars (the SUMMARY apostrophe splice caught by the compile check) + book.ts swap + STATUS refresh; verify-polsci-ch05 46/46 ALL GREEN (20 pol keys pairwise distinct + library-fresh vs the LIVE census, the 2/3/3/3/2/2 exercise census, shipped == parts, the DLD slate census); gates: scoped lint 0, scoped tsc 0 in lane files (36 pre-existing ch-01 + 254 sibling chemistry; the repo-wide tsc OOMs at 3.5GB on the 4GB box — the scoped precedent), pack v3 1015 written +3 exactly + lib:check PASS (the db/ dir was lost to the sandbox recycle — mkdir + prisma db push then pack), routes 200 x4 on the PROD STANDALONE (the dev server OOM-killed three times mid-audit — the run-24 ride), SVG audit 12 SVGs / 0 issues after 11 at-source fixes (5.2's cohabitation label collisions + two clipped track labels re-anchored, 5.3's Article-III box moved below the checks panel, 5.1's three grid badges nudged), e2e-pol5 153 PASS / 0 FAIL (quiz 5/5 LIVE x9 on the pinned keys, floors calibrated KaTeX 1 / tables 1 from the observed pol census), coverage 861/861 + toc 4023/4023; RESEARCH DUTY: the pol-ch05-ground block banked (AP CED Fall-2026 register, Constitution Center founding FAQs, the consoc.org.uk UK chain, the Dicey source text, Indian Kanoon NJAC 16 Oct 2015, the India making census); the upsc-cse + cuet-ug written-coverage notes extended add-only; the AP/TS EAPCET rider deferred a THIRD time (runs 34/35/36 — flagged FIRST at RUN 37); ledgers WORKLOG root+project + PROGRESS polRun36 + DETAILED_LOG + SOURCE_LOG + WORK_INVENTORY regenerated; pointer -> RUN 37 slot 7 engineering/thermodynamics (the eng-lane collision check at STATE, skip-and-log to slot 8 if colliding); no token in any file",
+      "filesChanged": 22,
+      "insertions": 10838,
+      "deletions": 6595,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 17,
+          "del": 13
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 6571,
+          "del": 6558
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 11,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch05-wip/part-pol5A.ts",
+          "add": 527,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch05-wip/part-pol5B.ts",
+          "add": 565,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch05-wip/part-pol5C.ts",
+          "add": 541,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch05-wip/pin_check_pol501.py",
+          "add": 178,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch05-wip/v-pol5A.ts",
+          "add": 70,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch05-wip/v-pol5B.ts",
+          "add": 70,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch05-wip/v-pol5C.ts",
+          "add": 70,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_pol5.py",
+          "add": 171,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pol5.page.js",
+          "add": 58,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pol5.sh",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-polsci-ch05.ts",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/humanities/political-science/book.ts",
+          "add": 7,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/humanities/political-science/ch-05.ts",
+          "add": 1670,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.pol-ch05.json",
+          "add": 21,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "880a505040c0119c6eac5a10f721adf06e0cf306",
+      "short": "880a5050",
+      "date": "2026-12-19 21:01",
+      "message": "exam-gap RUN 36 push record — 7c59d9c7..2ce1375b synced (the ENG RUN 27 mid-fire collision ridden by the FIRST-SHIPPED-STANDS rebase; the four shared-ledger conflicts union-resolved on the remote bases; one origin-side SOURCE_LOG marker debris fixed forward; re-gated on the merged line: verify-polsci-ch05 46/46, coverage 861/861; ls-remote == HEAD == 2ce1375b; no token)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 222,
+    "chaptersWritten": 224,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1012,
-    "wordsAuthored": 7816305,
-    "termsDefined": 9278,
-    "quizItems": 5060,
-    "exerciseQuestions": 11394,
+    "lessonsWritten": 1022,
+    "wordsAuthored": 7880258,
+    "termsDefined": 9307,
+    "quizItems": 5110,
+    "exerciseQuestions": 11523,
     "blockTotals": {
-      "para": 23615,
-      "callout": 6546,
-      "heading": 6713,
-      "list": 921,
-      "terms": 1331,
-      "image": 138,
+      "para": 23834,
+      "callout": 6564,
+      "heading": 6785,
+      "list": 925,
+      "terms": 1334,
+      "image": 140,
       "equation": 1132,
-      "figure": 3637,
-      "derivation": 1626,
-      "table": 2160,
-      "example": 3620,
-      "quiz": 1012,
-      "exercises": 1016,
+      "figure": 3674,
+      "derivation": 1629,
+      "table": 2164,
+      "example": 3623,
+      "quiz": 1022,
+      "exercises": 1026,
       "formula": 2925,
       "algorithm": 574,
       "glossary": 2,

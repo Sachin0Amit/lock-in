@@ -215,3 +215,17 @@ Step-0 pull 4ad99f0a -> 70f456cc (ff, 2285 files; the fchem-ch04-wip strays + te
 - Gates: eslint 0; pack v123 PASS 1012 written; build 0; routes 200 x6; e2e-sm4.sh 144 PASS / 0 FAIL (prod standalone, desktop/mobile/dark x4, quiz 5/5 x12, KaTeX 0, overflow 0 at 390/1280, console 0); amendment-16 SVG audit 53 -> 0 in two at-source rounds (24 body SVGs, PACK LAW order held).
 - New traps for the record: pack SIGKILL under memory pressure (kill servers first); a mid-write pack kill leaves book-TOC stubs without full lesson rows — book page 200s, every lesson route 404s (__next_error__, no server log) — repair = clean full repack with servers killed, routes restored, e2e re-run 144/0.
 - Ledgers: PROGRESS engRun26, SOURCE_LOG consumption note, WORK_INVENTORY regenerated, pointer -> RUN 27 (som ch.5 'Shear Force and Bending Moment Diagrams' whole-chapter, 3 planned lessons). No token in any file.
+
+## PHYSICS RUN 23 — 2026-12-20, 02:35 IST (job 557872, trace cron-agent-loop-202612200505)
+
+**Chapter:** mechanics ch.5 'Work and Energy in Full' — CLOSED COMPLETE 7 of 7 (slug work-energy-deep; the RUN 22 bank + the RUN 23 close chain).
+
+**Seats and words (countLessonWords, verifier-gated):** 5.1 The Work-Energy Theorem 6,547 / 5.2 Potential Landscapes 6,351 / 5.3 Conservative Forces 6,386 / 5.4 The Energy Shortcut 6,305 / 5.5 Power: The Rate of Doing Work 6,383 / 5.6 The Helmholtz Theorem 6,367 / 5.7 Graphical Interpretation of Work Done 6,311 — 44,650 chapter words.
+
+**Quiz keys (banked-disjoint, live-census-verified):** 5.1 [0,0,0,3,2] (re-picked 00031 -> 00032, pchem-unit-cell-grammar shipped 00031 first) / 5.2 [0,0,3,0,1] / 5.3 [0,1,1,0,3] / 5.4 [0,2,0,2,3] / 5.5 [0,2,2,3,2] / 5.6 [0,3,0,2,0] / 5.7 [0,3,1,3,3] — pairwise distinct, 3 distinct digits each, free vs the 691-key live bank.
+
+**Rasters (three-instrument law, no-watermark gate x2):** mech5-1-crate.webp in 5.1 (the angled-pull scene, spliced after the work-sign census), mech5-6-paddle.webp in 5.6 (the Joule paddle apparatus, spliced after the paddle census). 5.2-5.5 + 5.7 all-SVG (graphs/landscapes/ledgers/areas — the SVG instrument).
+
+**Gates:** harnesses 7 x 38 = 266 green; pin_check_mech5.py 171/171; verifier 127/127 (E/PT/M/Z incl. raster gate); scoped tsc 0; scoped eslint 0; pack v72 + lib:check PASS (+7, 1022 written); routes 200 x7; e2e-pmech-ch5.sh ALL GREEN (light/390/dark, quiz 5/5 on shipped keys); SVG audit 0 x7; VLM OVERALL PASS x2 raster seats.
+
+**Repair bank:** figure-caption double-prefix stripped from the physics shelf (240 at-source edits: 150 shipped mech ch.1-4 + fphys ch.7-10, 90 wip parts) with re-gates (fphys7 162/162; mech ch.1 1.3 re-topped to floor with a bracket-craft paragraph; ch.2-4 only stale per-close Z10 snapshots remain red — superseded snapshots, not regressions). Maths lane's 48 same-class prefixes logged for the maths job.

@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "src/data/library/books/physics/mechanics/ch-05.ts",
+    "src/data/library/books/physics/mechanics/book.ts",
+    "src/data/library/types.ts"
+  ]
+}

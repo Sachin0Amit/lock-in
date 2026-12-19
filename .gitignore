@@ -2152,6 +2152,19 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-ans-23.page.js
 
 
+
+# --- physics lane RUN 23 (mechanics ch.5 close: assembler + verifier + raster/e2e/vlm tooling) ---
+!/scripts/assemble_mech5.py
+!/scripts/verify-mech-ch05.ts
+!/scripts/gen_mech5_rasters.py
+!/scripts/splice_mech5_rasters.py
+!/scripts/topup_mech5_words.py
+!/scripts/pmech5_key_census.ts
+!/scripts/e2e-pmech-ch5.sh
+!/scripts/e2e-pmech-ch5.page.js
+!/scripts/e2e-pmech-ch5.page2.js
+!/scripts/vlm_sweep_pmech5.sh
+
 # --- physics lane RUN 20 (mechanics ch.4 ground + rasters) ---
 !/scripts/pmech4_key_census.ts
 !/scripts/gen_mech4_rasters.py

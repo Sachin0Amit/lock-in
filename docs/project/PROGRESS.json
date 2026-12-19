@@ -1,4 +1,85 @@
 {
+  "physicsRun23": {
+    "run": "physicsRun23",
+    "lane": "physics",
+    "date": "2026-12-20",
+    "fire": "02:35 IST (job 557872, trace cron-agent-loop-202612200505)",
+    "summary": "MECHANICS ch.5 'Work and Energy in Full' CLOSED COMPLETE 7 of 7 — the RUN 22 bank (seven seats, 266 harness checks green) closed by the RUN 23 chain: two gated rasters generated+spliced (5.1 crate scene, 5.6 Joule paddle), byte-pass-through assembly, book.ts swap (slug work-energy-deep), 127/127 verifier ALL GREEN, 44,650 chapter words; PLUS the caption-prefix repair across the physics shelf (240 double-prefix strips + the mech 1.3 word re-top-up)",
+    "notes": [
+      "STEP-0 anonymous fetch fast-forward 4ad99f0a -> 880a5050 (pure ff); the two untracked fchem strays quarantined per FIRST-SHIPPED-STANDS, 12 tracked fchem aux files restored after the quarantine rm caught them.",
+      "RASTERS (instrument b, z-ai image CLI, 1344x768, no text/math inside any raster): mech5-1-crate.webp (the angled-pull World A1 scene) + mech5-6-paddle.webp (the Joule paddle apparatus). NO-WATERMARK GATE passed twice: orchestrator corner-zoom composites inspected at native res + z-ai vision strict sweep — both CLEAN. Spliced into parts 501/506 at the photograph anchors (post-Figure-1 blocks) before assembly.",
+      "WORD TOP-UPS (the RUN 27 eng precedent): the banked seats carried 42,422 < the 44,000 chapter floor; seven closing-reading paragraphs (pinned numbers only) inserted before each seat's quiz — 44,650 final (6547/6351/6386/6305/6383/6367/6311).",
+      "KEY RE-PICK at the close: 5.1's key 00031 was taken by physical-chemistry ch.7 pchem-unit-cell-grammar (shipped after RUN 22's pick) — FIRST-SHIPPED-STANDS; re-picked to 00032 (free vs the live 691-key bank, 3 distinct digits), quiz item 5 option rotation only, harness P09d re-pinned, verifier expected-keys updated.",
+      "FIGURE-CAPTION DEFECT FOUND + REPAIRED (the VLM sweep caught it): the site auto-prefixes 'Figure N — ' on body-figure captions while the physics lane's authored captions ALSO carried 'Figure N — ' — every physics lesson rendered 'Figure 1 — Figure 2 — ...' doubles. Stripped 240 prefixes at source (150 shipped: mech ch.1-4 + fphys ch.7-10; 90 wip parts) + re-gated (fphys7 162/162 ALL GREEN, mech ch.2-4 verifiers only their stale-by-design per-close Z10 snapshots fail, mech ch.1 re-topped after the strip dropped 1.3 to 5991 — +1 bracket-craft para, harness 38/38 again). The maths lane carries 48 of the same (advanced-algebra ch.10 + geometry ch.1/3/7) — LOGGED, untouched (sibling lane).",
+      "GATES: scoped tsc 0 (tsconfig.pmech-ch05.json), scoped eslint 0 (full-repo lint's 7 errors are pre-existing sm-ch01-wip parse debt — untouched), verifier 127/127 ALL GREEN (engines E1-E7 + pass-through PT1-PT7 + 28 model checks M1-M28 + census Z01-Z17 incl. the raster gate), key census free, pack v72 + lib:check PASS (1022 written, +7), routes 200 x7, e2e-pmech-ch5.sh ALL GREEN (5.1 + 5.6 light/mobile-390/dark, quiz 5/5 on the re-picked keys), amendment-16 SVG audit 0 issues x7, VLM light/dark OVERALL PASS x2 (the audit's blank-raster verdict was a headless lazy-load capture quirk — force-load added to the sweep harness, the real pages paint clean).",
+      "THE OOM LAW re-learned: the pack died SIGKILL twice with the stray next-server holding 1.6 GB — kill EVERY server/browser before packing; pack v72 landed clean on the retry."
+    ],
+    "lessonWords": {
+      "pmech-work-energy-theorem": 6547,
+      "pmech-potential-landscapes": 6351,
+      "pmech-conservative-forces": 6386,
+      "pmech-energy-shortcut": 6305,
+      "pmech-power-rate-of-work": 6383,
+      "pmech-helmholtz-theorem": 6367,
+      "pmech-graphical-work": 6311
+    },
+    "chapterWords": 44650,
+    "quizKeys": [
+      [
+        0,
+        0,
+        0,
+        3,
+        2
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        3
+      ],
+      [
+        0,
+        2,
+        0,
+        2,
+        3
+      ],
+      [
+        0,
+        2,
+        2,
+        3,
+        2
+      ],
+      [
+        0,
+        3,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        3,
+        1,
+        3,
+        3
+      ]
+    ],
+    "rasters": [
+      "public/figures/mechanics/mech5-1-crate.webp",
+      "public/figures/mechanics/mech5-6-paddle.webp"
+    ]
+  },
   "polRun36": {
     "run": "polRun36",
     "lane": "exam-gap (political-science, the ALL-SUBJECTS rotation slot 6)",

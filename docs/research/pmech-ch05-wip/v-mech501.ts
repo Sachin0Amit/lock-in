@@ -68,7 +68,7 @@ async function runPins(): Promise<void> {
   if (!quiz) return
   pcheck('P09b quiz has 5 items', quiz.items.length === 5, String(quiz.items.length))
   pcheck('P09c every item 4 options', quiz.items.every((it) => it.options.length === 4), '')
-  pcheck('P09d quiz keys are [0,0,0,3,1]', JSON.stringify(quiz.items.map((i) => i.answer)) === JSON.stringify([0,0,0,3,1]), JSON.stringify(quiz.items.map((i) => i.answer)))
+  pcheck('P09d quiz keys are [0,0,0,3,2] (re-picked 00031->00032 at RUN 23, pchem shipped 00031 first)', JSON.stringify(quiz.items.map((i) => i.answer)) === JSON.stringify([0,0,0,3,2]), JSON.stringify(quiz.items.map((i) => i.answer)))
   pcheck('P09e every explain >= 60 chars', quiz.items.every((it) => it.explain.length >= 60), quiz.items.map((it) => it.explain.length).join(','))
 
   const ex = (lesson.blocks as Array<Record<string, unknown>>).find((b) => b.kind === 'exercises') as { sets: Array<{ level: string; questions: Array<{ q: string; solution: string[]; answer: string; figures?: Array<{ caption: string; svg: string }> }> }> } | undefined
