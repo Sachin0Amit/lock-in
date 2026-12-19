@@ -60,10 +60,10 @@ function fourHatsSvg(): string {
   parts.push('<line x1="450" y1="170" x2="510" y2="100" stroke="#d97706" stroke-width="1.3" stroke-dasharray="4 3"/>')
   parts.push('<line x1="270" y1="262" x2="210" y2="330" stroke="#d97706" stroke-width="1.3" stroke-dasharray="4 3"/>')
   parts.push('<line x1="450" y1="262" x2="510" y2="330" stroke="#d97706" stroke-width="1.3" stroke-dasharray="4 3"/>')
-  // the centre letter box
-  parts.push('<rect x="250" y="165" width="220" height="100" rx="8" fill="none" stroke="#2563eb" stroke-width="2"/>')
+  // the centre letter box (house palette: amber ring on the light amber plate)
+  parts.push('<rect x="250" y="165" width="220" height="100" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="222" font-size="40" fill="#1e293b" text-anchor="middle" font-weight="700" font-style="italic">x</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="250" font-size="12" fill="#059669" text-anchor="middle">one letter — four jobs</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="250" font-size="12" fill="#166534" text-anchor="middle">one letter — four jobs</text>')
   // the four stations
   const stations: [number, number, string, string, string][] = [
     [24, 12, 'The placeholder', 'let x = 7 — a chosen value', 'then 3x folds to 21'],
@@ -72,10 +72,10 @@ function fourHatsSvg(): string {
     [490, 326, 'The unknown', '3x + 1 = 31 (FM 11.3)', 'the secret — solved in ch. 5'],
   ]
   for (const [x, y, title, l1, l2] of stations) {
-    parts.push(`<rect x="${x}" y="${y}" width="205" height="88" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>`)
+    parts.push(`<rect x="${x}" y="${y}" width="205" height="88" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 12}" y="${y + 26}" font-size="13.5" fill="#1e293b" font-weight="700">${title}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 12}" y="${y + 50}" font-size="11.5" fill="#64748b">${l1}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 12}" y="${y + 70}" font-size="11.5" fill="#059669">${l2}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 12}" y="${y + 50}" font-size="11.5" fill="#92400e">${l1}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 12}" y="${y + 70}" font-size="11.5" fill="#166534">${l2}</text>`)
   }
   // footer (y = 436 clears the station boxes, which end at y = 414)
   parts.push(
@@ -100,7 +100,7 @@ function lawFanSvg(): string {
   )
   parts.push('<rect x="0" y="0" width="720" height="380" fill="transparent"/>')
   // the law band
-  parts.push('<rect x="110" y="16" width="500" height="42" rx="8" fill="none" stroke="#2563eb" stroke-width="1.8"/>')
+  parts.push('<rect x="110" y="16" width="500" height="42" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>')
   parts.push(
     '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="43" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">a(b + c) = ab + ac — the distributive law, in letters</text>'
   )
@@ -120,21 +120,388 @@ function lawFanSvg(): string {
   for (let i = 0; i < cardX.length; i++) {
     const x = cardX[i]
     const [l1, l2, l3] = cards[i]
-    parts.push(`<rect x="${x}" y="128" width="124" height="74" rx="6" fill="none" stroke="#2563eb" stroke-width="1.2"/>`)
+    parts.push(`<rect x="${x}" y="128" width="124" height="74" rx="6" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2"/>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 62}" y="${128 + 24}" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="600">${l1}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 62}" y="${128 + 46}" font-size="11.5" fill="#64748b" text-anchor="middle">${l2}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 62}" y="${128 + 64}" font-size="11" fill="#059669" text-anchor="middle">${l3}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 62}" y="${128 + 46}" font-size="11.5" fill="#92400e" text-anchor="middle">${l2}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 62}" y="${128 + 64}" font-size="11" fill="#166534" text-anchor="middle">${l3}</text>`)
   }
   // footers
   parts.push(
-    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="292" font-size="11.5" fill="#059669" text-anchor="middle">five cases, five agreements — and the script sweep ran all 6,859 triples of [−9..9]³ without one dissent</text>'
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="292" font-size="11.5" fill="#166534" text-anchor="middle">five cases, five agreements — and the script sweep ran all 6,859 triples of [−9..9]³ without one dissent</text>'
   )
   parts.push(
     '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="320" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">the letter sentence covers every case at once — the instances only make it visible</text>'
   )
   parts.push(
-    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="352" font-size="11" fill="#059669" text-anchor="middle">swept by script (verify-book3-ch01.ts, section C): a ∈ [−9..9], b, c ∈ [−9..9]</text>'
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="352" font-size="11" fill="#166534" text-anchor="middle">swept by script (verify-book3-ch01.ts, section C): a ∈ [−9..9], b, c ∈ [−9..9]</text>'
   )
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* ------------------------------------------------------------------ */
+/* Figure 3 (1.1, L3Q1): a² vs 3a bar pairs for a = 0..4 (6 px/unit),  */
+/* crossings ringed at a = 0 and a = 3 — the sweep's verdict drawn.    */
+/* Baseline y = 196; pair centres x = 90/235/380/525/670; legend y=22. */
+/* ------------------------------------------------------------------ */
+
+function alCrossingsSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar pairs comparing a squared against 3 a for a from 0 to 4: at a equals 0 both bars are 0 and at a equals 3 both bars are 9 — the bars meet only at a equals 0 and a equals 3, exactly the two crossings">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="250" fill="transparent"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="30" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the two structures bar against bar — a² and 3a for a = 0 to 4</text>'
+  )
+  // legend chips
+  parts.push('<rect x="248" y="44" width="16" height="16" rx="3" fill="#f59e0b"/>')
+  parts.push('<text x="270" y="57" font-size="12" fill="#92400e" font-weight="700">a²</text>')
+  parts.push('<rect x="320" y="44" width="16" height="16" rx="3" fill="#0f766e"/>')
+  parts.push('<text x="342" y="57" font-size="12" fill="#0f766e" font-weight="700">3a</text>')
+  // geometry
+  const base = 196
+  const scale = 6
+  const centres = [90, 235, 380, 525, 670]
+  const a2 = [0, 1, 4, 9, 16]
+  const t3a = [0, 3, 6, 9, 12]
+  for (let i = 0; i < centres.length; i++) {
+    const cx = centres[i]
+    const hA = Math.max(a2[i] * scale, 3) // zero bars stay visible as 3px stubs
+    const hB = Math.max(t3a[i] * scale, 3)
+    parts.push(`<rect x="${cx - 26}" y="${base - hA}" width="22" height="${hA}" rx="2" fill="#f59e0b"/>`)
+    parts.push(`<rect x="${cx + 4}" y="${base - hB}" width="22" height="${hB}" rx="2" fill="#0f766e"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="${cx - 15}" y="${base - hA - 5}" font-size="11" fill="#92400e" text-anchor="middle" font-weight="700">${a2[i]}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="${cx + 15}" y="${base - hB - 5}" font-size="11" fill="#0f766e" text-anchor="middle" font-weight="700">${t3a[i]}</text>`)
+    if (i === 0 || i === 3) {
+      // crossings carry the meet chip instead of a plain label (chip clears the bars and labels)
+      parts.push(`<rect x="${cx - 42}" y="204" width="84" height="20" rx="10" fill="#16a34a"/>`)
+      parts.push(`<text x="${cx}" y="218" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">a = ${i} — meet</text>`)
+    } else {
+      parts.push(`<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${base + 18}" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="600">a = ${i}</text>`)
+    }
+  }
+  parts.push(`<line x1="40" y1="${base}" x2="700" y2="${base}" stroke="#d97706" stroke-width="1.4"/>`)
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* ------------------------------------------------------------------ */
+/* Figure 4 (1.1, L3Q2): the two groupings of (13 + 27) + 60 as two    */
+/* routes converging on the shared 100. Rows y = 52 / 132, chips       */
+/* 190 × 40; junction circle r = 30 at (566, 92); footer y = 208.      */
+/* ------------------------------------------------------------------ */
+
+function alAssocRoutesSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two routes to one answer: grouping 13 plus 27 first gives 40, then 40 plus 60; grouping 27 plus 60 first gives 87, then 13 plus 87 — both routes land on the same circle 100">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="230" fill="transparent"/>')
+  // route plates
+  parts.push('<rect x="24" y="32" width="218" height="40" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="133" y="57" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">(13 + 27) + 60</text>')
+  parts.push('<rect x="24" y="112" width="218" height="40" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="133" y="137" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">13 + (27 + 60)</text>')
+  // arrows to intermediates
+  parts.push('<line x1="242" y1="52" x2="296" y2="52" stroke="#d97706" stroke-width="1.4"/>')
+  parts.push('<polygon points="296,47 306,52 296,57" fill="#d97706"/>')
+  parts.push('<line x1="242" y1="132" x2="296" y2="132" stroke="#d97706" stroke-width="1.4"/>')
+  parts.push('<polygon points="296,127 306,132 296,137" fill="#d97706"/>')
+  // intermediate chips
+  parts.push('<rect x="308" y="32" width="120" height="40" rx="8" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="368" y="57" font-size="14" fill="#92400e" text-anchor="middle" font-weight="700">40 + 60</text>')
+  parts.push('<rect x="308" y="112" width="120" height="40" rx="8" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="368" y="137" font-size="14" fill="#92400e" text-anchor="middle" font-weight="700">13 + 87</text>')
+  // converge arrows
+  parts.push('<line x1="428" y1="52" x2="536" y2="84" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<polygon points="534,78 544,87 531,90" fill="#16a34a"/>')
+  parts.push('<line x1="428" y1="132" x2="536" y2="100" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<polygon points="531,94 544,97 534,106" fill="#16a34a"/>')
+  // the shared circle
+  parts.push('<circle cx="590" cy="92" r="34" fill="#16a34a"/>')
+  parts.push('<text x="590" y="98" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="800">100</text>')
+  // footer
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="208" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="600">two groupings, one answer — the shared 100 is one exhibit of associativity, not the claim itself</text>'
+  )
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* ------------------------------------------------------------------ */
+/* Figure 5 (1.1, L3Q3): the dress Tn = 5n − 1 as a strip of seats     */
+/* with the two query arrows — fold forward to T₅₀ = 249, read 99      */
+/* backwards to seat n = 20. Chips 90 × 44 at y = 100, xs = 15..603;   */
+/* forward arrow y = 78, backward arrow y = 168; footer y = 216.       */
+/* ------------------------------------------------------------------ */
+
+function alDressSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The pattern dress T n equals 5 n minus 1 drawn as a strip of seats: T1 holds 4, T2 holds 9, T3 holds 14, then dots, T20 holds 99, dots, T50 holds 249 — a forward arrow folds 5 times 50 minus 1 and a backward arrow reads 99 back to seat 20">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="240" fill="transparent"/>')
+  // forward arrow + label
+  parts.push('<line x1="60" y1="72" x2="636" y2="72" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<polygon points="636,67 646,72 636,77" fill="#16a34a"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="348" y="60" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">fold forward: T₅₀ = 5 × 50 − 1 = 249</text>'
+  )
+  // the seat strip
+  const seats: [number, string, string][] = [
+    [15, 'T₁ = 4', 'plain'],
+    [113, 'T₂ = 9', 'plain'],
+    [211, 'T₃ = 14', 'plain'],
+    [309, '⋯', 'ghost'],
+    [407, 'T₂₀ = 99', 'amber'],
+    [505, '⋯', 'ghost'],
+    [603, 'T₅₀ = 249', 'green'],
+  ]
+  for (const [x, label, kind] of seats) {
+    if (kind === 'ghost') {
+      parts.push(`<rect x="${x}" y="100" width="90" height="44" rx="8" fill="none" stroke="#d97706" stroke-width="1.1" stroke-dasharray="4 3"/>`)
+      parts.push(`<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="${x + 45}" y="128" font-size="15" fill="#92400e" text-anchor="middle">${label}</text>`)
+    } else {
+      const stroke = kind === 'amber' ? '#f59e0b' : kind === 'green' ? '#16a34a' : '#f59e0b'
+      const fill = kind === 'amber' ? '#fef3c7' : kind === 'green' ? '#fef3c7' : '#ffedd5'
+      const w = kind === 'plain' ? 1.3 : 2
+      parts.push(`<rect x="${x}" y="100" width="90" height="44" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`)
+      parts.push(`<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="${x + 45}" y="127" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="${kind === 'plain' ? 600 : 700}">${label}</text>`)
+    }
+  }
+  // backward arrow + label
+  parts.push('<line x1="636" y1="168" x2="452" y2="168" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<polygon points="452,163 442,168 452,173" fill="#f59e0b"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="544" y="190" font-size="12" fill="#92400e" text-anchor="middle" font-weight="700">read 99 backwards: 5n − 1 = 99 → n = 20</text>'
+  )
+  // footer
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="222" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">one dress answers both queries — no fifty steps, no guessing</text>'
+  )
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* ------------------------------------------------------------------ */
+/* Figure 6 (1.1, L4Q1): the taxi machine C = 50 + 12k — stacked bars  */
+/* (₹50 base in orange, metered ₹12/km in amber) at k = 0/8/12,        */
+/* 0.5 px/₹; base line dashed at y = 185; green bracket 12k = 144 on   */
+/* the k = 12 bar; footer y = 248.                                     */
+/* ------------------------------------------------------------------ */
+
+function alTaxiSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The taxi fare machine C equals 50 plus 12 k as stacked bars: at k equals 0 the fare is 50, at k equals 8 it is 146, at k equals 12 it is 194 — the orange base pole is 50 rupees and the amber metered part grows 12 rupees per kilometre, reaching 194 at k equals 12">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="260" fill="transparent"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">C = 50 + 12k — the ₹50 pole plus ₹12 per kilometre</text>'
+  )
+  // legend
+  parts.push('<rect x="240" y="40" width="16" height="16" rx="3" fill="#ffedd5" stroke="#f59e0b" stroke-width="1"/>')
+  parts.push('<text x="262" y="53" font-size="11.5" fill="#92400e" font-weight="700">base ₹50</text>')
+  parts.push('<rect x="348" y="40" width="16" height="16" rx="3" fill="#f59e0b"/>')
+  parts.push('<text x="370" y="53" font-size="11.5" fill="#92400e" font-weight="700">metered ₹12/km</text>')
+  // bars: [x, k, total] — base segment 50*0.5 = 25 px, metered (total-50)*0.5
+  const base = 210
+  const bars: [number, string, number][] = [
+    [120, 'k = 0', 50],
+    [300, 'k = 8', 146],
+    [480, 'k = 12', 194],
+  ]
+  for (const [x, klabel, total] of bars) {
+    const hBase = 25
+    const hMetered = Math.max((total - 50) * 0.5, 0)
+    parts.push(`<rect x="${x}" y="${base - hBase}" width="110" height="${hBase}" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2"/>`)
+    if (hMetered > 0) {
+      parts.push(`<rect x="${x}" y="${base - hBase - hMetered}" width="110" height="${hMetered}" fill="#f59e0b"/>`)
+    }
+    parts.push(`<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="${x + 55}" y="${base - hBase - hMetered - 6}" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">₹${total}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="${x + 55}" y="${base + 20}" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">${klabel}</text>`)
+  }
+  // base line
+  parts.push(`<line x1="90" y1="${base - 25}" x2="600" y2="${base - 25}" stroke="#d97706" stroke-width="1.2" stroke-dasharray="5 3"/>`)
+  // green bracket on the k = 12 metered segment
+  parts.push(`<line x1="608" y1="${base - 97}" x2="608" y2="${base - 25}" stroke="#16a34a" stroke-width="1.6"/>`)
+  parts.push(`<line x1="602" y1="${base - 97}" x2="614" y2="${base - 97}" stroke="#16a34a" stroke-width="1.6"/>`)
+  parts.push(`<line x1="602" y1="${base - 25}" x2="614" y2="${base - 25}" stroke="#16a34a" stroke-width="1.6"/>`)
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="618" y="140" font-size="10.5" fill="#166534" font-weight="700">194 − 50 = 144</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="618" y="156" font-size="10.5" fill="#166534" font-weight="700">= 12 × 12</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="618" y="172" font-size="10.5" fill="#166534" font-weight="700">→ k = 12 km</text>'
+  )
+  // baseline axis
+  parts.push(`<line x1="90" y1="${base}" x2="600" y2="${base}" stroke="#d97706" stroke-width="1.4"/>`)
+  // footer
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="248" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="600">the fare reaches ₹194 at k = 12 km — the letter sentence folds forward and reads backward</text>'
+  )
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* ------------------------------------------------------------------ */
+/* Figure 7 (1.1, L4Q2): the (2x + 3) × (x + 1) rectangle drawn to     */
+/* scale at x = 4 (330 × 150 px at (150, 62)), side labels with the    */
+/* x = 4 values, perimeter arrows, and the P = 6x + 8 result panel.    */
+/* Footer y = 244.                                                     */
+/* ------------------------------------------------------------------ */
+
+function alRectPerimSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A rectangle with sides 2 x plus 3 and x plus 1, drawn to scale at x equals 4 as 330 by 150 pixels — the sides measure 11 and 5, the four sides walk to 32, and the collected dress P equals 6 x plus 8 gives P at 4 equals 32">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="250" fill="transparent"/>')
+  // the rectangle (to scale at x = 4: 11 × 5 → 330 × 150)
+  parts.push('<rect x="150" y="62" width="330" height="150" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>')
+  // side labels
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="315" y="50" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">(2x + 3) = 11</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="230" y="228" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">(2x + 3) = 11</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="100" y="141" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">(x + 1) = 5</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="510" y="141" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">(x + 1) = 5</text>'
+  )
+  // perimeter walk arrows (clockwise from top-left)
+  parts.push('<line x1="200" y1="62" x2="280" y2="62" stroke="#0f766e" stroke-width="1.6"/>')
+  parts.push('<polygon points="280,57 290,62 280,67" fill="#0f766e"/>')
+  parts.push('<line x1="480" y1="100" x2="480" y2="160" stroke="#0f766e" stroke-width="1.6"/>')
+  parts.push('<polygon points="475,160 480,170 485,160" fill="#0f766e"/>')
+  parts.push('<line x1="430" y1="212" x2="350" y2="212" stroke="#0f766e" stroke-width="1.6"/>')
+  parts.push('<polygon points="350,207 340,212 350,217" fill="#0f766e"/>')
+  parts.push('<line x1="150" y1="174" x2="150" y2="114" stroke="#0f766e" stroke-width="1.6"/>')
+  parts.push('<polygon points="145,114 150,104 155,114" fill="#0f766e"/>')
+  // the result panel
+  parts.push('<rect x="560" y="80" width="140" height="52" rx="8" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.4"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="630" y="102" font-size="13" fill="#92400e" text-anchor="middle" font-weight="700">P = 6x + 8</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="630" y="122" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">P(4) = 24 + 8 = 32</text>'
+  )
+  // footer
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="244" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="600">all four sides count: the x-terms gather to 6x, the constants to 8 — the perimeter dress folds at x = 4 to 32</text>'
+  )
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* ------------------------------------------------------------------ */
+/* Figure 8 (1.1, L5Q1): the three-consecutive-integers proof as a     */
+/* flow — boxes n / n + 1 / n + 2 (110 × 52 at y = 60, xs 40/190/340), */
+/* sum chip 3n + 3, the distributive-law-backwards arrow to 3(n + 1),  */
+/* instance row n = 7; footer y = 214.                                 */
+/* ------------------------------------------------------------------ */
+
+function alConsecutiveSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The proof that three consecutive integers sum to a multiple of 3: boxes n, n plus 1 and n plus 2 fold to 3 n plus 3, and the distributive law read backwards dresses it as 3 times n plus 1 — with the instance 7 plus 8 plus 9 equals 24 equals 3 times 8">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="230" fill="transparent"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="34" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">name the first integer n — the three consecutive boxes</text>'
+  )
+  // the three boxes
+  const boxes: [number, string][] = [
+    [40, 'n'],
+    [190, 'n + 1'],
+    [340, 'n + 2'],
+  ]
+  for (const [x, label] of boxes) {
+    parts.push(`<rect x="${x}" y="60" width="110" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="${x + 55}" y="93" font-size="17" fill="#1e293b" text-anchor="middle" font-weight="700" font-style="italic">${label}</text>`)
+  }
+  parts.push('<text x="158" y="93" font-size="16" fill="#92400e" text-anchor="middle" font-weight="700">+</text>')
+  parts.push('<text x="308" y="93" font-size="16" fill="#92400e" text-anchor="middle" font-weight="700">+</text>')
+  // brace arrow to the sum chip
+  parts.push('<line x1="450" y1="86" x2="500" y2="86" stroke="#d97706" stroke-width="1.4"/>')
+  parts.push('<polygon points="500,81 510,86 500,91" fill="#d97706"/>')
+  parts.push('<rect x="512" y="60" width="86" height="52" rx="8" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="555" y="93" font-size="15" fill="#92400e" text-anchor="middle" font-weight="700">3n + 3</text>')
+  // the factor arrow (distributive law read backwards)
+  parts.push('<line x1="598" y1="86" x2="628" y2="86" stroke="#16a34a" stroke-width="1.4"/>')
+  parts.push('<polygon points="628,81 638,86 628,91" fill="#16a34a"/>')
+  parts.push('<rect x="640" y="60" width="66" height="52" rx="8" fill="#16a34a"/>')
+  parts.push('<text x="673" y="93" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="800">3(n+1)</text>')
+  // the law note
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="706" y="132" font-size="10.5" fill="#166534" text-anchor="end" font-weight="700">the distributive law, read backwards</text>'
+  )
+  // instance row
+  parts.push('<rect x="150" y="148" width="420" height="34" rx="8" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="360" y="170" font-size="13" fill="#92400e" text-anchor="middle" font-weight="700">instance, n = 7: 7 + 8 + 9 = 24 = 3 × 8</text>'
+  )
+  // footer
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="214" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="600">one letter sentence — every triple of consecutive integers at once</text>'
+  )
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* ------------------------------------------------------------------ */
+/* Figure 9 (1.1, L5Q2): the two cases of n(n + 1) even as a branch —  */
+/* root chip (210, 20, 300 × 44); case plates 300 × 88 at (40, 106)    */
+/* and (380, 106); verdict chip 240 × 26 at (240, 212); footer none.   */
+/* ------------------------------------------------------------------ */
+
+function alEvenCasesSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The two-case proof that n times n plus 1 is even for every natural number: if n is even write n equals 2 m and the factor 2 stands outside; if n is odd then n plus 1 is even and the factor 2 rides inside — a visible factor 2 in every case">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="250" fill="transparent"/>')
+  // root chip
+  parts.push('<rect x="210" y="20" width="300" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="360" y="48" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">n(n + 1) — even for every natural n?</text>'
+  )
+  // branch lines
+  parts.push('<line x1="300" y1="64" x2="190" y2="106" stroke="#d97706" stroke-width="1.4"/>')
+  parts.push('<line x1="420" y1="64" x2="530" y2="106" stroke="#d97706" stroke-width="1.4"/>')
+  // case (i)
+  parts.push('<rect x="40" y="106" width="300" height="88" rx="8" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.4"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="190" y="130" font-size="12.5" fill="#92400e" text-anchor="middle" font-weight="700">case (i): n even</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="190" y="152" font-size="12.5" fill="#1e293b" text-anchor="middle">write n = 2m — the 2 stands OUTSIDE</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="190" y="176" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">n(n + 1) = 2m(n + 1)</text>'
+  )
+  // case (ii)
+  parts.push('<rect x="380" y="106" width="300" height="88" rx="8" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.4"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="530" y="130" font-size="12.5" fill="#92400e" text-anchor="middle" font-weight="700">case (ii): n odd</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="530" y="152" font-size="12.5" fill="#1e293b" text-anchor="middle">then n + 1 is even — the 2 rides INSIDE</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="530" y="176" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">n = 2m′ + 1 → n + 1 = 2(m′ + 1)</text>'
+  )
+  // converge to the verdict
+  parts.push('<line x1="190" y1="194" x2="330" y2="214" stroke="#16a34a" stroke-width="1.4"/>')
+  parts.push('<line x1="530" y1="194" x2="390" y2="214" stroke="#16a34a" stroke-width="1.4"/>')
+  parts.push('<rect x="240" y="218" width="240" height="24" rx="12" fill="#16a34a"/>')
+  parts.push('<text x="360" y="234" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="700">a visible factor 2 in every case</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -701,6 +1068,13 @@ export const chapter01: Chapter = {
             'For most of its life algebra spoke in words. Al-Khwārizmī, working in Baghdad around 820–830 CE, wrote the book that NAMED the subject (*al-jabr*, the completion-and-balancing treatise) — and solved every equation in full prose, not one symbol anywhere. François Viète, in his *In artem analyticem isagoge* of 1591, first made letters a **system**: consonants for known quantities, vowels for unknowns — algebra could finally state general laws, though Viète was not the first to letter an unknown. René Descartes\' *La Géométrie* (1637) fixed our habit: late-alphabet letters $x, y, z$ for unknowns, early ones for knowns. Three steps — say it in words, letter the system, standardize the letters — took roughly eight centuries, and this lesson\'s role census is the everyday harvest of that revolution.',
         },
         {
+          kind: 'image',
+          caption:
+            'The letter revolution\u2019s three desks, cut in paper: the ninth-century desk where algebra spoke in words (al-Khw\u0101rizm\u012b\u2019s scroll-and-quill prose), the candle-lit Renaissance desk where Fran\u00e7ois Vi\u00e8te first made letters a system (1591), and the bright seventeenth-century desk where Ren\u00e9 Descartes\u2019 *La G\u00e9om\u00e9trie* (1637) fixed our habit of $x, y, z$ for unknowns. Three steps, roughly eight centuries — and this lesson\u2019s role census is the everyday harvest.',
+          src: '/figures/elementary-algebra/al-from-arithmetic-to-algebra.webp',
+          alt: 'A paper-cut layered collage in warm amber, orange and deep teal on cream: three scholar writing desks side by side across three eras — a dusk desk with a blank parchment scroll, brass inkwell and feather quill under an arched window with paper crescent and stars; a candle-lit study with a blank-folio open book and a brass compass under a tall window; a bright study with a blank paper sheet, a paper globe and cut-paper geometric shapes under a paper sun and clouds — layered paper hills along the bottom.',
+        },
+        {
           kind: 'callout',
           tone: 'exam',
           title: 'Exam corner',
@@ -849,6 +1223,13 @@ export const chapter01: Chapter = {
                     'Hence $a = 0$ and $a = 3$ — exactly two crossings (a sweep over $[-20..20]$ finds no third).',
                   ],
                   answer: 'a = 0 or a = 3',
+                  figures: [
+                    {
+                      caption:
+                        'This sweep, drawn: a² and 3a bar against bar for a = 0 to 4 — the bars meet only at a = 0 and a = 3, exactly the two crossings the sweep finds.',
+                      svg: alCrossingsSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Compute $(13 + 27) + 60$ and $13 + (27 + 60)$. What exactly does the shared answer show?',
@@ -859,6 +1240,13 @@ export const chapter01: Chapter = {
                     'Hence the regrouping is licensed by a law, not by luck: the shared answer is one exhibit of associativity, not the claim itself.',
                   ],
                   answer: 'Both groupings give 100 — one exhibit of associativity',
+                  figures: [
+                    {
+                      caption:
+                        'The two groupings of this solution as two routes: 40 + 60 and 13 + 87 — both land on 100, one exhibit of the associativity the letters state.',
+                      svg: alAssocRoutesSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'The pattern 4, 9, 14, … wears the dress $T_n = 5n - 1$ (FM 11.2). Find $T_{50}$, and the position holding 99.',
@@ -870,6 +1258,13 @@ export const chapter01: Chapter = {
                     'Hence $T_{50} = 249$, and 99 sits at position 20.',
                   ],
                   answer: 'T₅₀ = 249; 99 sits at n = 20',
+                  figures: [
+                    {
+                      caption:
+                        'The dress of this solution as a strip of seats: folding forward reaches T₅₀ = 249; reading 99 backwards lands on seat 20 — both queries answered by one letter sentence.',
+                      svg: alDressSvg(),
+                    },
+                  ],
                 },
               ],
             },
@@ -887,6 +1282,13 @@ export const chapter01: Chapter = {
                     'Hence $C = 50 + 12k$, $C(8) = 146$, and the fare reaches 194 at $k = 12$ km.',
                   ],
                   answer: 'C = 50 + 12k; C(8) = 146; 194 at k = 12',
+                  figures: [
+                    {
+                      caption:
+                        'The fare machine of this solution: the ₹50 base pole (orange) plus ₹12 per kilometre (amber) — ₹194 is reached where the metered part is 194 − 50 = 144 = 12 × 12, that is k = 12.',
+                      svg: alTaxiSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'A rectangle has sides $(2x + 3)$ and $(x + 1)$. Write its perimeter as an expression in $x$ and evaluate it at $x = 4$.',
@@ -898,6 +1300,13 @@ export const chapter01: Chapter = {
                     'Hence $P = 6x + 8$ and $P(4) = 32$.',
                   ],
                   answer: 'P = 6x + 8; P(4) = 32',
+                  figures: [
+                    {
+                      caption:
+                        'This solution\'s rectangle drawn to scale at x = 4 (sides 11 and 5): the four sides walk 11 + 5 + 11 + 5, and the collected dress P = 6x + 8 folds to 32 at x = 4.',
+                      svg: alRectPerimSvg(),
+                    },
+                  ],
                 },
               ],
             },
@@ -913,6 +1322,13 @@ export const chapter01: Chapter = {
                     'Hence the sum is $3(n + 1)$, a multiple of 3 for every $n$ — one letter sentence where a million examples could only suggest.',
                   ],
                   answer: 'n + (n+1) + (n+2) = 3(n + 1), always a multiple of 3',
+                  figures: [
+                    {
+                      caption:
+                        'This solution\'s proof as a flow: the three boxes fold to 3n + 3, and the distributive law read backwards dresses it as 3(n + 1) — a multiple of 3 for every n.',
+                      svg: alConsecutiveSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Prove that $n(n + 1)$ is even for every natural number $n$.',
@@ -923,6 +1339,13 @@ export const chapter01: Chapter = {
                     'Hence $n(n + 1)$ is even for every natural $n$ — the letter proof that turns a census into a theorem.',
                   ],
                   answer: 'n(n+1) is even for every natural n (two cases, each carrying a factor 2)',
+                  figures: [
+                    {
+                      caption:
+                        'The two cases of this solution as a branch: even n plants the 2 outside as 2m; odd n finds it inside, n + 1 = 2(m′ + 1) — a visible factor 2 in every case.',
+                      svg: alEvenCasesSvg(),
+                    },
+                  ],
                 },
               ],
             },

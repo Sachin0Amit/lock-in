@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-19 (run 50 done — ans-binary-hex-machine enriched, chapter 3 CLOSES on the lane's walk: Pass A 6/6 pre-existing figures DOM 0 on the expanded page + VLM light/dark with 2 hallucinated FAIL claims refuted at source + pixel zoom (the '11 + 5' header misread — the render reads (11 + 6); the '0111101O letter-O' misread — the render reads 01111010 with eight clean digit glyphs) + 1 contrast advisory acted on at source (the peel figure's amber dropped-label #b45309 → #92400e); Pass B raster SHIPPED on the PHOTOGRAPH instrument after 5 AI rejections — the generator cannot hold the paper-cut style on hardware subjects (relay-board x2 edge-clipped, specimen-card style collapse to glossy 3D, punched-cards subject drift, switch-row glossy 3D) and 4 watermarked stock hits auto-rejected — the Wikimedia Commons Wisconsin Bell switchboard archival photograph (CC BY-SA 4.0, FortepanIowa) shipped count-free after the Shannon callout, NO-WATERMARK GATE clean; Pass C +2 code-verified solution SVGs (L2Q1 the 3F₁₆ two-lookup figure 48+15=63; L5Q1 the three-dresses-of-Z 90=01011010₂=5A₁₆); THE ACCURACY CATCH: the shipped L5Q1 step '90 XOR 32 = 90 − 32 = 58' was a REAL arithmetic error — 90's 32s seat is OFF so XOR installs it: 90 XOR 32 = 122 = 01111010₂ = 'z' — fixed at source, answer + keys untouched, the AZ case-law pin confirms; 8/8 figures DOM 0; gates: scoped tsc 0, lint 0 lane file, pack v3 verify PASS 988 written, route 200 on the rebuilt prod standalone, KaTeX 0 errors (231 nodes), E2E 3/3 PASS desktop/mobile/dark on keys [2,0,1,3,0] incl. raster naturalWidth 895/390/895 + no overflow 390/1280 + 0 console errors; ledgers + queue entry (1->8 figures) + pointer -> elementary-algebra 1.1 al-from-arithmetic-to-algebra cursor carries 4)",
+  "updated": "2026-12-19 (run 51 done — al-from-arithmetic-to-algebra enriched, the walk OPENS elementary-algebra: Pass A 2/2 body clean after the §2.7 palette normalization at source (blue #2563eb -> house amber #f59e0b rings + #fef3c7 plates, slate/emerald -> #92400e/#166534, colors only) + DOM 0 + VLM light/dark PASS; Pass B raster SHIPPED attempt-2 5/5 in slot 4 paper-cut collage (the three desks of the letter revolution — attempt 1 rejected for pseudo-writing on the folio; NO-WATERMARK GATE clean; the one in-context compass FAIL claim refuted by pixel zoom); Pass C +7 code-verified solution SVGs (crossing bars with meet chips, two-routes-100, seat strip, taxi bars, scale rectangle, consecutive flow, two-case branch) — first DOM pass caught 4 collisions, all fixed by recomputation, 9/9 DOM 0 after; gates: scoped tsc 0, eslint 0, pack v3 verify PASS 988, route 200 prod standalone, KaTeX 0 (199 nodes), E2E 390/1280 no overflow, 0 console errors, dark legible, quiz re-driven live 5/5 on [2,1,3,0,2]; ledgers + queue 2->10 done + §10.3 sync; pointer -> elementary-algebra 1.2 al-expressions-terms-like-terms, styleCursor advances to 5 (retro screen-print) — the AI raster shipped in slot 4)",
   "lane": "figures",
   "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
   "current": {
     "book": "elementary-algebra",
-    "bookOrderNote": "third book of the registry order (foundation-mathematics walked 1.1-9.4 COMPLETE across runs 1-40; arithmetic-and-number-systems walked COMPLETE across runs 41-50: ch.1 1.1-1.3, ch.2 2.1-2.4, ch.3 3.1-3.4 with 3.4 ans-binary-hex-machine closed by run 50 — the book is DONE on the lane's walk; the walk moves to elementary-algebra, whose 12 chapters / 41 lessons are all written (book COMPLETE run 99); 1.1 al-from-arithmetic-to-algebra is the next target",
+    "bookOrderNote": "third book of the registry order (foundation-mathematics walked COMPLETE runs 1-40; arithmetic-and-number-systems walked COMPLETE runs 41-50; elementary-algebra opened at run 51 with 1.1 — its 12 chapters / 41 lessons are all written (book COMPLETE run 99); 1.2 al-expressions-terms-like-terms is the next target",
     "chapter": 1,
-    "lessonId": "al-from-arithmetic-to-algebra",
-    "lessonTitle": "From Arithmetic to Algebra",
+    "lessonId": "al-expressions-terms-like-terms",
+    "lessonTitle": "Expressions, Terms and Like Terms",
     "status": "pending",
-    "statusNote": "run 51 target; styleCursor CARRIES slot 4 (paper-cut collage) — run 50 shipped its raster on the photograph instrument, the AI-style cycle did not advance (runs 46/46b skip precedent)"
+    "statusNote": "run 52 target; styleCursor ADVANCES to slot 5 (retro screen-print) — run 51 shipped its AI raster in slot 4 paper-cut so the cycle moves; NOTE for run 52: re-pack after every src edit (the prod standalone serves the packed DB), scroll-prime the Show-solution buttons before clicking (selective hydration; read aria-expanded not textContent)"
   },
   "order": [
     {
@@ -54,8 +54,8 @@
     "paper-cut layered collage",
     "retro screen-print with grain, limited warm palette"
   ],
-  "styleCursor": 3,
-  "styleCursorNote": "run 48 shipped slot 2 (storybook watercolor), run 49 shipped slot 3 (isometric diorama), run 50's five AI attempts on slot 4 (paper-cut collage) all failed the 5-point gate on hardware subjects — the run shipped the photograph instrument instead and the cursor CARRIES slot 4. The cursor advances per lesson only when an AI raster actually ships; on skip-or-photograph runs it carries (runs 46/46b precedent). The cycle advances modulo 6.",
+  "styleCursor": 5,
+  "styleCursorNote": "run 51 shipped slot 4 (paper-cut layered collage) for al-from-arithmetic-to-algebra — the AI raster shipped, so the cycle ADVANCES (the skip-or-photograph carry rule did not apply). Run 52 attempts slot 5 (retro screen-print with grain, limited warm palette). The cursor advances per lesson only when an AI raster actually ships; the cycle advances modulo 6.",
   "accuracyCatches": [
     {
       "run": 18,
@@ -91,11 +91,10 @@
     "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
   ],
   "lastDone": {
-    "lessonId": "ans-binary-hex-machine",
+    "lessonId": "al-from-arithmetic-to-algebra",
     "date": "2026-12-19",
-    "run": "figures lane run 50 (job 557902, the 06:05 +08 fire)",
-    "summary": "Pass A 6/6 DOM 0 expanded + VLM light/dark all-PASS (2 claims refuted at source + pixels; 1 contrast advisory fixed at source). Pass B raster SHIPPED — the Wisconsin Bell switchboard archival photograph (CC BY-SA 4.0, FortepanIowa), count-free embed after the Shannon callout, after 5 AI paper-cut rejections (style collapses on hardware subjects). Pass C +2 code-verified SVGs (the 3F₁₆ lookups; the three dresses of Z) + the 90-XOR-32 accuracy catch fixed at source. 8/8 figures DOM 0. Gates green, E2E 3/3 on the rebuilt prod standalone.",
-    "verdict": "done"
+    "run": "figures lane run 51 (job 557902, the 12:05 +08 fire)",
+    "summary": "Pass A 2/2 body DOM 0 + VLM light/dark PASS after the §2.7 palette normalization at source (blue -> house amber). Pass B raster SHIPPED attempt-2 5/5 — paper-cut three-desks scene of the letter revolution (al-Khwārizmī / Viète / Descartes), NO-WATERMARK GATE clean, compass FAIL claim refuted at pixel zoom. Pass C +7 code-verified solution SVGs (L3Q1 crossings, L3Q2 two routes, L3Q3 dress seats, L4Q1 taxi bars, L4Q2 scale rectangle, L5Q1 consecutive flow, L5Q2 two cases) — 4 first-pass collisions fixed by recomputation, 9/9 DOM 0. Quiz 5/5 live on [2,1,3,0,2]; answers and ids untouched."
   },
   "history": [
     {
@@ -468,6 +467,13 @@
       "lesson": "ans-binary-hex-machine",
       "verdict": "done",
       "figures": "6 pre-existing re-audited (1 color-bumped) + 1 raster added (internet photograph, CC BY-SA 4.0) + 2 solution SVGs added; 1 real arithmetic error fixed (90 XOR 32 = 122)"
+    },
+    {
+      "run": 51,
+      "date": "2026-12-19",
+      "lesson": "al-from-arithmetic-to-algebra",
+      "verdict": "done",
+      "figures": "2 pre-existing palette-normalized + 1 raster added (AI paper-cut, attempt 2) + 7 solution SVGs added; 10/10 audited DOM 0 + VLM light/dark PASS"
     }
   ]
 }
