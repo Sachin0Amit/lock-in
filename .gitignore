@@ -2280,4 +2280,4 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/verify-sm-ch04.ts
 !/scripts/e2e-sm4.sh
 !/scripts/e2e-sm4.page.js
-!/scripts/tmp-sm4/count_sm4.ts
+!/scripts/count_sm4.ts
