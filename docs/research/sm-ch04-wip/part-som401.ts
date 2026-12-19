@@ -377,7 +377,7 @@ export const lessonSom401: Lesson = {
         { q: 'Design probe: choose the minimum solid diameter to carry T 800 N·m at an allowable shear stress of 60 MPa.',
           solution: ['Split: invert the stress formula for d.',
             'Take: τ_max = 16T/(πd³) ≤ 60 → d³ ≥ 16·800000/(π·60) = 67905.0.',
-            'Take: d ≥ 67905.0^(1/3) = 40.7978 mm — say 41 mm standard.',
+            'Take: d ≥ $67905.0^{1/3}$ = 40.7978 mm — say 41 mm standard.',
             'Check: at d 41, τ = 16·800000/(π·41³) = 58.4 MPa — inside the 60 allowance; at d 40 it would be 63.6620, outside.',
             'Hence: d_min 40.7978 → 41 mm — the cube-root ladder, and the standard-size round-up that seat 4.3 will formalize.'],
           answer: 'd_min = 40.7978 mm, round UP to the standard 41 mm (τ 58.4 MPa inside the 60 allowance).' },

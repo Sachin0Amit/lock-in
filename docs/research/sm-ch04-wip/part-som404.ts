@@ -5,12 +5,12 @@ import type { Block, Lesson } from '../../../src/data/library/types'
  * died empty, the 28th-31st record). Every number rides pin_check_sm4.py
  * 189 GREEN at engine truth exactly (W1 the square shaft a 40, L 1000,
  * T 600 N·m: tau_max approx 45.0721154 MPa via c1 0.208, phi approx
- * 0.0216090426 rad = 1.2381 deg via c2 0.141, J-equivalent c2·a^4 =
+ * 0.0216090426 rad = 1.2381 deg via c2 0.141, J-equivalent c2·a⁴ =
  * 360960 vs the solid circular same-a 251327.4123, corners ZERO; W2 the
  * rectangle 60x30 a/b 2: tau approx 45.1671183 via c1 0.246, phi approx
  * 0.0210243 rad via c2 0.229; W3 the thin-walled box 60x60 t 4, T 2 kN·m,
  * L 800: A_m 2704, q 369.8225 N/mm, tau 92.4556, phi 0.0369822485 rad =
- * 2.1189 deg, J-equivalent 4A_m^2·t/s = 562432; W4 the thin circular tube
+ * 2.1189 deg, J-equivalent 4Aₘ²·t/s = 562432; W4 the thin circular tube
  * r_m 50 t 3: A_m 7853.9816, q 127.3240, tau 42.4413 BOTH ROADS (Bredt =
  * exact thin limit), J_thin 2356194.4902, phi roads agree 0.0088276; W5
  * the concentration reads: fillet K 1.35 -> 85.9437 approx (FOS 1.6794),
@@ -131,7 +131,7 @@ const somNF4 = (): string => {
   p.push(somNTxt(150, 214, 'mean circle: A_m = pi·r_m² = 7853.9816 mm²', 11.5, c404.tealInk))
   const rows: [string, string, string][] = [
     ['road 1 — Bredt', 'q = T/(2·A_m) = 127.3240; tau = q/t', '42.4413 MPa'],
-    ['road 2 — exact thin', 'J_thin = 2pi·r_m^3·t = 2356194.4902; tau = T·r_m/J', '42.4413 MPa'],
+    ['road 2 — exact thin', 'J_thin = 2pi·rₘ³·t = 2356194.4902; tau = T·rₘ/J', '42.4413 MPa'],
   ]
   rows.forEach(([a, b, c], i) => {
     const y = 70 + i * 46
