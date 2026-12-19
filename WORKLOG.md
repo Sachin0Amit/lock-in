@@ -2294,3 +2294,5 @@ A parallel physics fire closed the SAME chapter concurrently and shipped first: 
 
 
 ## 2026-12-20 — FIGURES LANE RUN 52 PUSH RECORD — dc11496f synced (the run's single commit: the 1.2 enrichment + the ledgers + the raster assets; push first-try e2bd5148..dc11496f, anonymous-equivalent ls-remote confirms refs/heads/main == dc11496ffb0405996131610713470c4f7799c8d3 == local HEAD; tree clean after commit; no token in any file, log or command output — the PAT lived only inside the single-use HTTPS push/ls-remote URLs and was never written to any file, config, log, message or commit, never echoed; output credential-masked)
+
+- **SECOND-LESSON DEFERRAL (the budget law):** the first lesson audited clean and the gates went green with ~43 minutes left, but the three passes + gates + push of a whole lesson cost ~100 minutes this fire (the capture/VLM cycles alone ~50) — starting 1.3 now would half-enrich it. Per the standing rule, 1.3 al-evaluating-expressions-substitution-and-formulas is DEFERRED to run 53 (the pointer already carries it, styleCursor 0 flat vector). Run ends clean: two commits pushed, remote main == local HEAD, 0 porcelain.
