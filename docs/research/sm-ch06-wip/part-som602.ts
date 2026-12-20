@@ -65,12 +65,12 @@ const somSF1 = (): string => somSSvg(680, 330, 'The four-step allowable-stress d
   somSTxt(315, 62, 'divide by the allowable', 11.5, c602.tealInk, 'middle', '700'), somSTxt(315, 86, 'S_req = M/σ_allow', 13, c602.ink, 'middle', '700'),
   somSArrow(405, 72, 445, 72, c602.amber, 2.4),
   somSRect(450, 40, 200, 64, c602.panel, c602.sep, 1.6, 8),
-  somSTxt(550, 60, 'seat a real section', 11.5, c602.tealInk, 'middle', '700'), somSTxt(550, 84, 'S >= S_req', 13, c602.ink, 'middle', '700'),
+  somSTxt(550, 60, 'seat a real section', 11.5, c602.tealInk, 'middle', '700'), somSTxt(550, 84, 'S &gt;= S_req', 13, c602.ink, 'middle', '700'),
   somSPoly([[550, 108], [550, 150]], c602.sep, 1.6, 'none', '4 4'), somSArrow(550, 152, 550, 178, c602.amber, 2.4),
   somSRect(230, 182, 170, 64, c602.panel, c602.sep, 1.6, 8),
-  somSTxt(315, 204, 'honest check', 11.5, c602.tealInk, 'middle', '700'), somSTxt(315, 228, 'σ = M/S <= σ_allow', 13, c602.ink, 'middle', '700'),
+  somSTxt(315, 204, 'honest check', 11.5, c602.tealInk, 'middle', '700'), somSTxt(315, 228, 'σ = M/S &lt;= σ_allow', 13, c602.ink, 'middle', '700'),
   somSArrow(310, 246, 310, 274, c602.amber, 2.4),
-  somSRect(150, 278, 330, 40, '#fef3c7', c602.amber, 1.8, 8),
+  somSRect(150, 278, 330, 40, '#e2e8f0', c602.amber, 1.8, 8),
   somSTxt(315, 303, 'this seat runs all four steps on pinned witnesses', 11.5, c602.ink, 'middle', '600'),
 ])
 
@@ -97,7 +97,7 @@ const somSF3 = (): string => somSSvg(680, 340, 'The hollow-versus-solid ledger: 
   somSLine(60, 280, 620, 280, c602.sep, 1.5),
   somSRect(120, 160, 90, 120, c602.panel, c602.sep, 1.6), somSTxt(165, 148, 'solid d 100', 11.5, c602.ink, 'middle', '700'), somSTxt(165, 172, 'S/A 12.5', 11, c602.teal, 'middle', '700'), somSTxt(165, 192, 'A 7853.9816', 10.5, c602.mid, 'middle'),
   somSRect(340, 160, 90, 120, c602.panel, c602.sep, 1.6), somSCirc(385, 220, 40, c602.white, c602.sep, 1.8), somSCirc(385, 220, 32, c602.panel, c602.sep, 1.4), somSTxt(385, 148, 'hollow D 100 t 10', 11.5, c602.ink, 'middle', '700'), somSTxt(385, 296, 'S/A 20.5', 11, c602.teal, 'middle', '700'), somSTxt(385, 316, 'A 2827.4334 (36%)', 10.5, c602.mid, 'middle'),
-  somSRect(520, 120, 110, 160, '#fef3c7', c602.amber, 1.8, 8),
+  somSRect(520, 120, 110, 160, '#e2e8f0', c602.amber, 1.8, 8),
   somSTxt(575, 144, 'same M 5 kN·m', 11, c602.ink, 'middle', '700'),
   somSTxt(575, 166, 'solid σ 50.9295818', 11, c602.ink, 'middle', '600'),
   somSTxt(575, 188, 'hollow σ 86.2628418', 11, c602.ink, 'middle', '600'),
@@ -118,7 +118,7 @@ const somSF4 = (): string => somSSvg(680, 360, 'The transformed-section witness:
   somSLine(240, 318.4, 380, 318.4, c602.red, 2.2, '6 3'), somSTxt(452, 322, 'NA ybar 42.7777778', 11, c602.red, 'start', '700'),
   somSRect(460, 60, 200, 150, c602.panel, c602.sep, 1.6, 8),
   somSTxt(560, 84, 'transform to STEEL', 11.5, c602.tealInk, 'middle', '700'),
-  somSTxt(560, 106, 'n = 20, timber 100 -> 5', 11, c602.ink, 'middle', '600'),
+  somSTxt(560, 106, 'n = 20, timber 100 -&gt; 5', 11, c602.ink, 'middle', '600'),
   somSTxt(560, 128, 'I_tr 4926111.1111 mm⁴', 11, c602.ink, 'middle', '600'),
   somSTxt(560, 150, 'M 6: steel-unit 154.9565806', 10.5, c602.ink, 'middle', '600'),
   somSTxt(560, 170, 'timber actual = /20', 10.5, c602.teal, 'middle', '600'),
@@ -133,7 +133,7 @@ const somSF5 = (): string => somSSvg(680, 340, 'The eccentric-axial superpositio
   somSPoly([[110, 170], [550, 140]], c602.amber, 2.4), somSPoly([[110, 170], [550, 200]], c602.amber, 2.4),
   somSTxt(330, 216, 'bending: ±15.0 at the fibres (M 12 kN·m)', 11, c602.amber, 'middle', '700'),
   somSTxt(590, 140, '+23.3333333', 11.5, c602.teal, 'middle', '700'), somSTxt(590, 208, '−6.6666667', 11.5, c602.red, 'middle', '700'),
-  somSRect(80, 244, 520, 60, '#fef3c7', c602.amber, 1.8, 8),
+  somSRect(80, 244, 520, 60, '#e2e8f0', c602.amber, 1.8, 8),
   somSTxt(340, 268, 'superposition is legal while the material stays linear-elastic', 11.5, c602.ink, 'middle', '600'),
   somSTxt(340, 290, 'the negative corner is the tension warning — the kern (F6) prices it', 11, c602.ink, 'middle'),
 ])
@@ -141,8 +141,8 @@ const somSF5 = (): string => somSSvg(680, 340, 'The eccentric-axial superpositio
 /* F6 — the kern card. */
 const somSF6 = (): string => somSSvg(680, 300, 'The kern of the 120 by 200 rectangle: a centric load may drift 33.3333333 mm, one sixth of the depth, before any tension fibre appears', [
   somSRect(150, 60, 120, 200, c602.panel, c602.sep, 1.6),
-  somSCirc(210, 160, 56, '#fef3c7', c602.amber, 2, '5 3'),
-  somSDot(210, 160, c602.ink, 4.5), somSTxt(210, 186, 'kern', 11, c602.amber, 'middle', '700'),
+  somSCirc(210, 160, 56, '#e2e8f0', c602.amber, 2, '5 3'),
+  somSDot(210, 160, c602.ink, 4.5), somSTxt(210, 186, 'kern', 11, c602.ink, 'middle', '700'),
   somSDot(286, 160, c602.red, 4.5), somSTxt(320, 148, 'e = 33.3333333', 11, c602.red, 'start', '700'),
   somSTxt(320, 166, '= h/6 (the edge)', 10.5, c602.mid, 'start'),
   somSRect(420, 70, 230, 180, c602.panel, c602.sep, 1.6, 8),

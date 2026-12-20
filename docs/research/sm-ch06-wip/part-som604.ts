@@ -94,7 +94,7 @@ const somUF1 = (): string => somUSvg(680, 360, 'The shear-centre experiment on t
   somUTxt(434, 130, 'bend + TWIST', 12, c604.white, 'middle', '700'),
   somUTxt(368, 160, 'the slice\u2019s flow system = V at the web', 11, c604.mid, 'start'),
   somUTxt(368, 178, 'plus a couple — the seat leaves it', 11, c604.mid, 'start'),
-  somUTxt(368, 196, 'unbalanced: torque V·(x̄ + e) = 276.0146768 N·m', 11, c604.red, 'start'),
+  somUTxt(368, 196, 'unbalanced torque: 276.0146768 N·m', 11, c604.red, 'start'),
   /* deck B — load at the shear centre: bend only */
   somUChannel(290, 218, 100, 50),
   somUDot(272, 268, c604.teal, 5),
@@ -105,7 +105,7 @@ const somUF1 = (): string => somUSvg(680, 360, 'The shear-centre experiment on t
   somURect(368, 270, 128, 26, '#059669', '', 0, 13),
   somUTxt(432, 288, 'bend only — pure', 12, c604.white, 'middle', '700'),
   somUTxt(368, 316, 'the seat matches the flow system exactly', 11, c604.mid, 'start'),
-  somUTxt(368, 334, 'zero net torque — the member bends without spinning', 11, c604.mid, 'start'),
+  somUTxt(368, 334, 'the member bends pure, zero torque', 11, c604.mid, 'start'),
   /* the e dimension on deck B */
   somULine(272, 306, 290, 306, c604.tealInk, 1.6),
   somULine(272, 300, 272, 312, c604.tealInk, 1.4),
@@ -114,7 +114,7 @@ const somUF1 = (): string => somUSvg(680, 360, 'The shear-centre experiment on t
 
 /* F2 — the channel shear-flow anatomy: flange wedges, the couple, the web. */
 const somUF2 = (): string => somUSvg(680, 340, 'Anatomy of the shear flow on the WS11 channel under a 6 kilonewton downward load: each flange flow grows linearly from zero at the free tip to its junction maximum, feeding the web flow, so each one-leg flange gathers a resultant force of 846.7400508 newton and the two anti-parallel forces form the 169.3480102 newton-metre couple', [
-  somUTxt(340, 24, 'The channel shear-flow ledger: wedges on the flanges, a couple between them', 15, c604.ink, 'middle', '700'),
+  somUTxt(340, 24, 'The channel shear-flow ledger: wedges and a couple', 15, c604.ink, 'middle', '700'),
   /* the V arrow on the far left, clear of everything */
   somUArrow(150, 44, 150, 96, c604.ink, 2.8),
   somUTxt(150, 34, 'V = 6 kN', 12, c604.ink, 'middle', '700'),
@@ -132,16 +132,16 @@ const somUF2 = (): string => somUSvg(680, 340, 'Anatomy of the shear flow on the
   somUArrow(266, 120, 266, 236, c604.teal, 2.2),
   somUTxt(248, 182, 'web flow', 10.5, c604.teal, 'end'),
   /* the couple marks: F_f arrows along the flanges */
-  somUTxt(412, 90, 'each flange gathers F_f = 846.7400508 N', 11.5, c604.ink, 'start', '700'),
-  somUTxt(412, 112, 'the two one-leg forces are ANTI-PARALLEL', 11.5, c604.mid, 'start'),
+  somUTxt(412, 90, 'F_f = 846.7400508 N per flange', 11.5, c604.ink, 'start', '700'),
+  somUTxt(412, 112, 'the two forces are ANTI-PARALLEL', 11.5, c604.mid, 'start'),
   somUTxt(412, 134, 'couple C = F_f·h = 169.3480102 N·m', 11.5, c604.amber, 'start', '700'),
   somUTxt(412, 166, 'the web carries V along the web line', 11.5, c604.mid, 'start'),
-  somUTxt(412, 188, 'internal system = V at the web + the couple', 11.5, c604.mid, 'start'),
+  somUTxt(412, 188, 'internal system: V + the couple', 11.5, c604.mid, 'start'),
   somUTxt(412, 220, 'statically the same as ONE force V', 11.5, c604.ink, 'start', '700'),
   somUTxt(412, 242, 'acting at e = C/V = 28.2246684 mm', 11.5, c604.teal, 'start', '700'),
   somUTxt(412, 264, 'on the side OPPOSITE the flanges', 11.5, c604.teal, 'start'),
   somUTxt(412, 296, 'tau web at the root 2.6460627 MPa,', 11, c604.mid, 'start'),
-  somUTxt(412, 314, 'at midheight 3.0595099 MPa — the web does the carrying', 11, c604.mid, 'start'),
+  somUTxt(412, 314, 'midheight 3.0595099 MPa — web peak', 11, c604.mid, 'start'),
 ])
 
 /* F3 — the WS11 e-both-roads card. */
@@ -170,7 +170,7 @@ const somUF3 = (): string => somUSvg(680, 330, 'The WS11 identity card: the forc
   somUTxt(490, 220, '= 28.2246684 mm', 12, c604.teal, 'middle', '700'),
   somURect(330, 252, 320, 30, c604.white, c604.teal, 2, 15),
   somUTxt(490, 272, 'the identity — two roads, one millimetre', 12, c604.tealInk, 'middle', '700'),
-  somUTxt(490, 306, 'the agreement is exact ALGEBRA: F_f·h/V = (V·t·b²·h/(4I))·h/V', 11, c604.mid, 'middle'),
+  somUTxt(490, 306, 'the identity: F_f·h/V IS b²h²t/(4I)', 11, c604.mid, 'middle'),
 ])
 
 /* F4 — the WS12 twist geometry: gap, torque, Bredt. */
@@ -204,7 +204,7 @@ const somUF4 = (): string => somUSvg(680, 360, 'The WS12 twist geometry: the cen
   somURect(340, 246, 316, 44, c604.panel, c604.sep, 1.4, 10),
   somUTxt(498, 264, '= 238.0952381 × J_open', 12, c604.teal, 'middle', '700'),
   somUTxt(498, 282, 'θ_closed = 0.0281078 deg — the wrong seat, closed out', 10.5, c604.mid, 'middle'),
-  somUTxt(498, 320, 'open-vs-closed: the flow can circulate once the loop closes', 11, c604.mid, 'middle'),
+  somUTxt(498, 320, 'the loop closes and the flow circulates', 11, c604.mid, 'middle'),
 ])
 
 /* F5 — the WS13 rotated neutral axis. */
@@ -225,13 +225,13 @@ const somUF5 = (): string => somUSvg(680, 340, 'The WS13 unsymmetric-bending wit
   somUTxt(340, 108, 'corner σ = 15.0 + 6.6987298', 11, c604.red, 'start', '700'),
   somUTxt(340, 126, '= 21.6987298 MPa', 11, c604.red, 'start', '700'),
   /* right zone: the ledger */
-  somUTxt(470, 170, 'σ = M_z·y/I_z + M_y·x/I_y', 12, c604.ink, 'start', '700'),
-  somUTxt(470, 192, 'M_y = M_z·tan15° = 3.2153903 kN·m', 11.5, c604.mid, 'start'),
-  somUTxt(470, 214, 'I_y = h·b³/12 = 2.88e-5 m⁴', 11.5, c604.mid, 'start'),
-  somUTxt(470, 236, 'α = atan((I_z/I_y)·tan15°)', 11.5, c604.ink, 'start', '700'),
-  somUTxt(470, 258, 'I_z/I_y = 2.7777778 — the NA swings', 11.5, c604.mid, 'start'),
-  somUTxt(470, 276, 'toward the WEAK axis, 2.78 × the tilt', 11.5, c604.mid, 'start'),
-  somUTxt(470, 306, 'the member deflects off the load plane too', 11, c604.mid, 'start'),
+  somUTxt(420, 170, 'σ = M_z·y/I_z + M_y·x/I_y', 12, c604.ink, 'start', '700'),
+  somUTxt(420, 192, 'M_y = 3.2153903 kN·m', 11.5, c604.mid, 'start'),
+  somUTxt(420, 214, 'I_y = h·b³/12 = 2.88e-5 m⁴', 11.5, c604.mid, 'start'),
+  somUTxt(420, 236, 'α = atan((I_z/I_y)·tan15°)', 11.5, c604.ink, 'start', '700'),
+  somUTxt(420, 258, 'I_z/I_y = 2.7777778 — the NA swings', 11.5, c604.mid, 'start'),
+  somUTxt(420, 276, 'toward the WEAK axis, 2.78 ×', 11.5, c604.mid, 'start'),
+  somUTxt(420, 306, 'deflection leaves the load plane too', 11, c604.mid, 'start'),
 ])
 
 /* F6 — the design-rule card. */
@@ -241,7 +241,7 @@ const somUF6 = (): string => somUSvg(680, 300, 'The design-rule card for open se
   somUTxt(66, 66, 'compute e = b²h²t/(4I) — or e = F_f·h/V — from the centreline geometry', 12, c604.ink, 'start'),
   somUTxt(66, 84, 'for the WS11 channel: e = 28.2246684 mm, e &lt; b = 80 mm always', 11, c604.mid, 'start'),
   somUBadge(40, 130, '2'),
-  somUTxt(66, 126, 'run the load line through the SC — on the web\u2019s FREE side, e from the web centerline', 12, c604.ink, 'start'),
+  somUTxt(66, 126, 'run the load line through the SC — FREE side of the web', 12, c604.ink, 'start'),
   somUTxt(66, 144, 'a bracket arm places the point; the section then bends pure, zero torque', 11, c604.mid, 'start'),
   somUBadge(40, 190, '3'),
   somUTxt(66, 186, 'cannot seat it? restrain the twist: bridging, antisag rods, diaphragms, end fixes', 12, c604.ink, 'start'),
@@ -386,7 +386,7 @@ export const lessonSom604: Lesson = {
             'Hence: a 28.2246684 mm free-side arm seats the load twist-free — bend only.'],
           answer: 'Arm reach e = 28.2246684 mm on the free side; the load line through the SC bends pure.',
           figures: [{ caption: 'The twist-free hang: the bracket arm reaches 28.2246684 mm to the web\u2019s free side, placing the load line on the shear centre (e < b bound marked).',
-            svg: somUSvg(340, 230, 'The twist-free hang: a bracket arm extends from the channel web on its free side by 28.2246684 millimetres, placing the load line on the shear centre so the section bends without twisting', [
+            svg: somUSvg(420, 230, 'The twist-free hang: a bracket arm extends from the channel web on its free side by 28.2246684 millimetres, placing the load line on the shear centre so the section bends without twisting', [
               somUChannel(120, 46, 150, 66),
               somUDot(100, 121, c604.teal, 5),
               somUTxt(100, 108, 'SC', 10.5, c604.teal, 'middle', '700'),

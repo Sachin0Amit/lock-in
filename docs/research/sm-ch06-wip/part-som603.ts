@@ -35,7 +35,7 @@ const somTArrow = (x1: number, y1: number, x2: number, y2: number, color = c603.
 }
 // amendment-16 companions: badges dark-on-light r >= 11, pills width-computed
 const somTBadge = (cx: number, cy: number, label: string): string =>
-  somTCirc(cx, cy, 11, c603.ink) + somTTxt(cx, cy + 3.5, label, 10, c603.white, 'middle', '700')
+  somTCirc(cx, cy, 11, c603.white, c603.amber, 2.2) + somTTxt(cx, cy + 3.5, label, 10, c603.ink, 'middle', '700')
 const somTPill = (cx: number, cy: number, s: string, size = 12): string => {
   const wpx = Math.ceil(s.length * size * 0.62 + 24)
   return somTRect(cx - wpx / 2, cy - size - 5, wpx, size * 2 + 6, c603.panel, c603.ink, 1.5, 6) + somTTxt(cx, cy + 4, s, size, c603.ink, 'middle', '700')
