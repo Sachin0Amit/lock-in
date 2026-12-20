@@ -241,3 +241,13 @@ Step-0 pull 4ad99f0a -> 70f456cc (ff, 2285 files; the fchem-ch04-wip strays + te
 - GATES: lint 0 new (7 pre-existing sibling errors recorded at RUN 37); scoped tsc 0 lane-file errors (3 strict findings in staged v-db5D fixed at source); pack 1029 written (+4 exactly) + lib:check PASS; routes 200 x4 + root on the prod standalone :3100 (dev OOM-died twice — the run-24/37 ride); SVG audit 16 SVGs / 0 issues after 1 at-source fix (5.1 fig3 'Ranbhoomi' 70px value vs 60px cells -> cells 72px + canvas 1000, re-audited live clean); coverage 861/861; toc 4023/4023.
 - RESEARCH DUTY: the TS EAPCET half TAKEN (mirrors: 160 MCQ / 160 marks / 180 min CBT / no negative, Math 80 + Physics 40 + Chemistry 40 — the AP half's shape cross-confirmed; official site eapcet.tsche.ac.in identified; PDF fetch honestly not achieved); dbms-ch05-ground banked; 65 exams / 55 researched.
 - POINTER: -> RUN 39 slot 9 physics/foundation-physics (the physics-lane collision check at STATE; skip-and-log to slot 10 chemistry if colliding).
+## ENG RUN 28 CONTINUATION — 2026-12-21 01:35 IST (job 551676, trace cron-agent-loop-202612210405) — som ch.6 CLOSED COMPLETE 4/4
+- STEP-0: b1fe9e0f synced (anonymous fetch wall-hit, one PAT fetch, ff clean, tree 0 porcelain).
+- WS12 engine correction (591859ab): the side (SC opposite the flanges; gap 46.0024461; T 276.0146768; theta 6.6923239 deg) + Bredt enclosed area (J_closed 14628571.4285714 = 238.0952381x; theta_closed 0.0281078 deg); engine 141 -> 143 GREEN; master plan + CORRECTION note.
+- som604 orchestrator-writes (the 38th-39th empty deaths; 71b59c08): 7,279 words / 37 blocks / 6+2 figures / census 3/3/2/2/2/1 / key [4,2,3,3,0] / fresh numbers python-verified.
+- SVG audit: 28 -> 0 across 32 figures (cd99ff3e): som602 raw angles + strays + kern label; som603 inverted badges -> house pattern; som604 17 clip labels re-seated.
+- Assembly: the unterminated-banner instrument catch fixed at source; ch-06.ts 263,145 bytes; census 27,942; book.ts 6/9 swap (43 remaining).
+- Gates: verify 87/87; tsc 0 (two at-source type fixes); pack v125 +4 EXACTLY; build 0; routes 200 x6; e2e 144/0 (the e2e-sm6.page.js walker fix — the 25-button quiz rule).
+- Collision: maths RUN 154 mid-run push -> clean rebase 40aad32d, merged line re-gated (verifier + pack) -> pushed 31f0a68e..40aad32d.
+- Ledgers closed; WORK_INVENTORY patched; pointer -> ENG RUN 29 som ch.7 'Transformation of Stress and Strain' (4 planned lessons). No token in any file.
+

@@ -434,3 +434,9 @@ The chapter's seats consumed the banked reference ground eng-sm-ch01-ground (Bee
 
 
 ## 2026-12-21 — MATHS RUN 154 (consumption note): the ch.1 135-flag SVG pass was a geometry-only rider — NO new external sources consumed; the fix inputs were the run's own _audit151 DOM audit records (the RUN 152/153 audit artifacts already banked). The ch.3 'Pair of Straight Lines' ground (S.L. Loney + internet syllabus references) is RUN 155's first duty and will be logged there per reference-scan-first.
+
+
+## 2026-12-21 — ENG RUN 28 CONTINUATION consumption note (job 551676, the 01:35 IST fire)
+- The eng-sm-ch06-ground bank (2026-12-20: Beer 7e FULL BOOK ch.4/ch.6 TOCs + the shear-center section register, NPTEL K. Ramesh IITM 112106319 lec26+lec28, Hibbeler 9e/10e TOC web-confirmed, GATE 2026 ME 'concept of shear centre', the library's own ch.1-5 registers) was CONSUMED whole: seat 6.4 som604 + the close chain rode it with NO new downloads (the working copies were already deleted per the delete-at-unit-completion law; nothing was re-fetched).
+- The WS12 engine correction rode FIRST-PRINCIPLES re-derivation against the already-banked ground (flow continuity + couple equivalence + the classic T = P(e + x̄) form + the wide-flange limit + Bredt's enclosed-area definition) — a re-derivation of the same sources, not a new source; logged here as the honest provenance of the 2026-12-21 corrected numbers.
+- Next ground scan rides RUN 29 (som ch.7 'Transformation of Stress and Strain' — Beer ch.7 'Transformations of Stress and Strain' 7.1-7.7 incl. Mohr's circle; Gere & Goodno ch.7; NPTEL stress-transformation lectures; the exam-topic ledgers; the Drive library if restored).

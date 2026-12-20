@@ -48883,7 +48883,7 @@
         "description": "The deformable body earned from Engineering Mechanics’ statics: stress and strain with the elastic constants and Poisson’s ratio; the stress-strain diagram read honestly on real materials with universal-testing-machine and hardness/impact testing; axial members with statically indeterminate assemblies, thermal effects and stress concentrations; torsion of circular shafts with power transmission; shear-force and bending-moment diagrams as a fluent craft; the flexure formula and bending of beams; shearing stresses in beams and the shear centre; transformation of stress and strain with Mohr’s circle for both planes and strain-gauge rosettes; deflection of beams by double integration, Macaulay’s method and moment-area; thin cylinders; Euler’s theory of columns; and the energy methods (Castigliano) that close the mechanics. Cross-references Engineering Mechanics (the equilibrium engine), Materials Science (the microstructure beneath), Machine Design (the factors of safety this book prices) and hands off to Structural Engineering on the civil shelf for indeterminate analysis and design codes.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 5,
+        "chaptersWritten": 6,
         "chapters": [
           {
             "number": 1,
@@ -50045,16 +50045,255 @@
             "slug": "bending-stresses",
             "title": "Bending Stresses in Beams",
             "summary": "Pure bending of a symmetric member; the flexure formula derived from the strain geometry; section modulus and design; bending of members of several materials; eccentric axial loading and unsymmetric bending; and the flexural-shear formula with shear flow, shear in common cross-sections and the shear centre concept priced.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Flexure Formula Earned",
-              "Section Modulus and Beam Design",
-              "Shearing Stresses and Shear Flow",
-              "The Shear Centre"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "som-flexure-formula-earned",
+                "number": "6.1",
+                "title": "The Flexure Formula Earned",
+                "authoredOn": "2026-12-20",
+                "authoredInCommit": "c58eabee (ENG RUN 28)",
+                "unit": "chapter 6 (run 28 authored; the 2026-12-21 continuation fire closed it)",
+                "words": 7169,
+                "readMins": 36,
+                "concepts": [
+                  "pure bending",
+                  "flexure formula",
+                  "neutral axis",
+                  "neutral surface",
+                  "second moment of area",
+                  "plane sections remain plane",
+                  "curvature",
+                  "section modulus preview"
+                ],
+                "objectives": [
+                  "Earn sigma = My/I from the strain geometry of pure bending",
+                  "Locate the neutral axis at the centroid and know WHY it sits there",
+                  "Read linear stress ladders on real sections at engine-pinned values",
+                  "Connect bending moment to curvature: kappa = M/EI and rho = 1/kappa"
+                ],
+                "prerequisites": [
+                  "som-singularity-functions-beam-bookkeeping"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "nptel-iitkgp-som",
+                  "mit-2001-multiaxial-stress"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "figure": 6,
+                  "example": 2,
+                  "table": 2,
+                  "terms": 1,
+                  "derivation": 1,
+                  "formula": 2,
+                  "callout": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 8
+              },
+              {
+                "id": "som-section-modulus-beam-design",
+                "number": "6.2",
+                "title": "Section Modulus and Beam Design",
+                "authoredOn": "2026-12-20",
+                "authoredInCommit": "c12325bb (ENG RUN 28, orchestrator-writes)",
+                "unit": "chapter 6 (run 28 authored; the 2026-12-21 continuation fire closed it)",
+                "words": 6011,
+                "readMins": 30,
+                "concepts": [
+                  "section modulus",
+                  "allowable stress design",
+                  "transformed section",
+                  "modular ratio",
+                  "eccentric axial loading",
+                  "kern of a section",
+                  "hollow vs solid sections",
+                  "weight economy"
+                ],
+                "objectives": [
+                  "Use S = I/c as the one-number design instrument of the flexure formula",
+                  "Size a beam from an allowable stress and check the seat honestly",
+                  "Transform multi-material sections with the modular ratio n = E2/E1",
+                  "Superpose axial + bending stress and price the kern (no-tension zone)"
+                ],
+                "prerequisites": [
+                  "som-flexure-formula-earned"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "nptel-iitkgp-som",
+                  "mit-2001-multiaxial-stress"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 20,
+                  "figure": 6,
+                  "callout": 1,
+                  "terms": 1,
+                  "example": 2,
+                  "table": 2,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 8
+              },
+              {
+                "id": "som-shearing-stresses-shear-flow",
+                "number": "6.3",
+                "title": "Shearing Stresses and Shear Flow",
+                "authoredOn": "2026-12-20",
+                "authoredInCommit": "5b9c7f2b (ENG RUN 28, the wave survivor)",
+                "unit": "chapter 6 (run 28 authored; the 2026-12-21 continuation fire closed it)",
+                "words": 7483,
+                "readMins": 37,
+                "concepts": [
+                  "complementary shear",
+                  "shear formula",
+                  "first moment of area",
+                  "shear flow",
+                  "parabolic shear profile",
+                  "web carries the shear",
+                  "built-up beams",
+                  "fastener spacing"
+                ],
+                "objectives": [
+                  "Derive τ = VQ/(It) from the sliding-layer argument and equilibrium of a slice",
+                  "Read the parabolic shear profile on a rectangle and the 1.5V/A identity",
+                  "See why the web carries the shear in an I-beam, and how the junction flow splits",
+                  "Convert shear flow q = VQ/I into fastener spacing with a round-down-for-safety pitch"
+                ],
+                "prerequisites": [
+                  "som-section-modulus-beam-design"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "nptel-iitkgp-som",
+                  "mit-2001-multiaxial-stress"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 18,
+                  "figure": 6,
+                  "callout": 3,
+                  "derivation": 1,
+                  "formula": 3,
+                  "terms": 1,
+                  "list": 1,
+                  "example": 3,
+                  "table": 2,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 8
+              },
+              {
+                "id": "som-shear-centre",
+                "number": "6.4",
+                "title": "The Shear Centre",
+                "authoredOn": "2026-12-21",
+                "authoredInCommit": "71b59c08 (ENG RUN 28 CONTINUATION, orchestrator-writes)",
+                "unit": "chapter 6 (run 28 authored; the 2026-12-21 continuation fire closed it)",
+                "words": 7279,
+                "readMins": 36,
+                "concepts": [
+                  "shear centre",
+                  "channel section shear flow",
+                  "flange force couple",
+                  "torsion of open thin-walled sections",
+                  "Bredt formula",
+                  "unsymmetric bending",
+                  "neutral axis rotation",
+                  "load placement design rule"
+                ],
+                "objectives": [
+                  "Locate the shear centre of an open section from the shear-flow ledger (the force road and the formula road)",
+                  "Price the twist a centroid-loaded open section suffers via J and the uniform-torsion relation",
+                  "Read unsymmetric bending: superpose the two moment components and track the neutral-axis rotation",
+                  "Apply the design rule — seat the load on the shear centre, restrain, or close the section"
+                ],
+                "prerequisites": [
+                  "som-shearing-stresses-shear-flow"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "nptel-iitkgp-som",
+                  "mit-2001-multiaxial-stress"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 17,
+                  "figure": 6,
+                  "callout": 1,
+                  "terms": 1,
+                  "example": 3,
+                  "table": 2,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 7
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 27942
           },
           {
             "number": 7,

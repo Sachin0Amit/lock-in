@@ -5356,3 +5356,13 @@ Step-0 pull 4ad99f0a -> 70f456cc (ff, 2285 files; the fchem-ch04-wip strays + te
 - Bank-first: pin_check_sm6.py 141/141 GREEN; probe_sm6_keys.py (the 17-key cover law recorded: >=4-vs-bank unsatisfiable at 17 keys; zero-LIVE-collision + pairwise>=3 + >=4-distinct-digits absolute); keys som601-604 [2,4,3,1,3]/[2,0,4,3,4]/[4,4,1,2,3]/[4,2,3,3,0] pairwise 4/3/4/5/4/4; SM_CH06_MASTER_PLAN.md; push 8a766513.
 - Seats: som603 7,483 w (wave, first try, 5b9c7f2b); som601 7,169 w (solo relaunch first try, c58eabee + the 80.0e7->80.0e6 fix); som602 6,011 w (orchestrator-writes after 3 empty deaths — 35th-37th — c12325bb + floor patches 38902fab/1022e8cd + the item-5 re-seat bee3fe61 bun-verified [2,0,4,3,4]).
 - Fresh exercise numbers python-verified pre-seating; caret law clean (legal latex:/formula: fields only); som604 + assemble_sm6.py + verify-sm-ch06.ts + SVG audit + tsc + pack + build + routes + e2e ride the RUN 28 CONTINUATION (the 35-minute law).
+## ENG RUN 28 CONTINUATION — 2026-12-21 01:35 IST (job 551676, trace cron-agent-loop-202612210405) — som ch.6 CLOSED COMPLETE 4/4
+- STEP-0: b1fe9e0f synced (anonymous fetch wall-hit, one PAT fetch, ff clean, tree 0 porcelain).
+- WS12 engine correction (591859ab): the side (SC opposite the flanges; gap 46.0024461; T 276.0146768; theta 6.6923239 deg) + Bredt enclosed area (J_closed 14628571.4285714 = 238.0952381x; theta_closed 0.0281078 deg); engine 141 -> 143 GREEN; master plan + CORRECTION note.
+- som604 orchestrator-writes (the 38th-39th empty deaths; 71b59c08): 7,279 words / 37 blocks / 6+2 figures / census 3/3/2/2/2/1 / key [4,2,3,3,0] / fresh numbers python-verified.
+- SVG audit: 28 -> 0 across 32 figures (cd99ff3e): som602 raw angles + strays + kern label; som603 inverted badges -> house pattern; som604 17 clip labels re-seated.
+- Assembly: the unterminated-banner instrument catch fixed at source; ch-06.ts 263,145 bytes; census 27,942; book.ts 6/9 swap (43 remaining).
+- Gates: verify 87/87; tsc 0 (two at-source type fixes); pack v125 +4 EXACTLY; build 0; routes 200 x6; e2e 144/0 (the e2e-sm6.page.js walker fix — the 25-button quiz rule).
+- Collision: maths RUN 154 mid-run push -> clean rebase 40aad32d, merged line re-gated (verifier + pack) -> pushed 31f0a68e..40aad32d.
+- Ledgers closed; WORK_INVENTORY patched; pointer -> ENG RUN 29 som ch.7 'Transformation of Stress and Strain' (4 planned lessons). No token in any file.
+
