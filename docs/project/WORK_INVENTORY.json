@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-21 04:15:46 (Asia/Kolkata)",
+  "generated": "2026-12-21 04:18:21 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -74041,7 +74041,7 @@
         "description": "The survey book of the modern register: the classical crisis from blackbody radiation, the photon and photoelectric craft, atomic models and hydrogen’s spectra, X-rays, matter waves and the uncertainty discipline, the nucleus at first pass, and the semiconductor device register. Cross-references quantum-mechanics (the duality register), atomic-physics and nuclear-physics — this book hands off to each honestly.",
         "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -74610,16 +74610,287 @@
             "slug": "atomic-models-and-spectra",
             "title": "Atomic Models and Hydrogen’s Spectra",
             "summary": "The Rutherford failure and Bohr’s quantised rescue; the energy-level arithmetic with the series — Lyman to Brackett; the correspondence principle named gently; the Franck-Hertz register; and the spectra’s honesty about the model’s limits.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Bohr’s Rescue",
-              "Energy-Level Arithmetic",
-              "The Series Census",
-              "The Model’s Limits"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "mod-bohrs-rescue",
+                "number": "3.1",
+                "title": "Bohr's Rescue",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7398,
+                "readMins": 37,
+                "concepts": [
+                  "distance of closest approach",
+                  "impact parameter",
+                  "Rutherford scattering",
+                  "the classical spiral collapse",
+                  "Bohr's three postulates",
+                  "the angular-momentum ladder L = n·ħ",
+                  "the frequency condition h·ν = E_i − E_f"
+                ],
+                "objectives": [
+                  "reproduce the head-on distance of closest approach d = Z₁Z₂·(1.439965 MeV·fm)/K and evaluate it for any alpha energy on gold",
+                  "read the Rutherford deflection law b(θ) = (D/2)·cot(θ/2) and find the impact parameter that buys a demanded deflection angle",
+                  "quantify the large-angle rarity: show why most alphas sail through undeviated while a few in 100 million rebound",
+                  "run the classical collapse ledger t = 1.56×10⁻¹¹ s ≈ 1.02×10⁵ orbits and state the continuous-versus-discrete mismatch",
+                  "state Bohr's three postulates, verify the angular-momentum identity on rung n = 3, and say what each postulate buys",
+                  "name what the rescue defers — the why of the ladder — and where the story goes next"
+                ],
+                "prerequisites": [
+                  "mod-the-classical-failure",
+                  "mod-einsteins-equation",
+                  "mod-photons-have-momentum"
+                ],
+                "sources": [
+                  "ncert-class12-atoms",
+                  "rutherford-1911",
+                  "jee-main-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 23,
+                  "heading": 4,
+                  "figure": 4,
+                  "callout": 4,
+                  "terms": 2,
+                  "derivation": 1,
+                  "example": 2,
+                  "equation": 2,
+                  "table": 1,
+                  "list": 2,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mod-energy-level-arithmetic",
+                "number": "3.2",
+                "title": "Energy-Level Arithmetic",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6016,
+                "readMins": 30,
+                "concepts": [
+                  "the Bohr radius a0 = 0.529 angstrom",
+                  "the energy ladder En = -13.6/n squared eV",
+                  "orbital speeds vn = c/137/n",
+                  "the orbital period ladder Tn = T1 n cubed",
+                  "ionization energy 13.6 eV",
+                  "hydrogenic ions and Z-squared scaling",
+                  "the virial split KE = -E",
+                  "the continuum convergence"
+                ],
+                "objectives": [
+                  "derive the Bohr radius a0 = 5.2918e-11 m and the orbital ladder r_n = n^2 a0 from the two postulates, and evaluate r_n for any n",
+                  "compute the orbital speeds v_n = v1/n with v1 = 2.1877e6 m/s = c/137 and the period ladder T_n = T1 n^3",
+                  "derive and read the energy ladder E_n = -13.6/n^2 eV, quote every level from memory at n = 1..6, and explain the shrinking gaps and the continuum convergence",
+                  "apply the virial split KE = -E and U = 2E to any level as an instant check-sum",
+                  "scale the whole ladder to hydrogenic ions through E_n(Z) = -13.6 Z^2/n^2 eV and evaluate He+ and Li2+ ionization potentials"
+                ],
+                "prerequisites": [
+                  "mod-bohrs-rescue",
+                  "mod-einsteins-equation",
+                  "mod-plancks-postulate"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "bohr-1913",
+                  "neet-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 24,
+                  "heading": 7,
+                  "derivation": 1,
+                  "callout": 3,
+                  "example": 3,
+                  "list": 2,
+                  "figure": 5,
+                  "definition": 1,
+                  "table": 2,
+                  "formula": 4,
+                  "theorem": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              },
+              {
+                "id": "mod-the-series-census",
+                "number": "3.3",
+                "title": "The Series Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6017,
+                "readMins": 30,
+                "concepts": [
+                  "the Rydberg formula",
+                  "the Lyman series",
+                  "the Balmer series",
+                  "the Paschen series",
+                  "series limits and the 91.18 nm law",
+                  "H-alpha at 656.47 nm",
+                  "the visible-window census",
+                  "emission and absorption spectra"
+                ],
+                "objectives": [
+                  "derive the Rydberg formula 1/lambda = R(1/n_f squared - 1/n_i squared) from the frequency condition and the energy ladder",
+                  "quote every hydrogen series with its landing level, region, alpha line and limit from the pinned register",
+                  "compute any hydrogen line wavelength in under a minute and name its spectral region",
+                  "read the visible-window census: why Balmer alone owns the lines the eye sees, and where its members crowd",
+                  "apply the limit law lambda_limit = n_f squared x 91.176 nm and the air-versus-vacuum correction honestly"
+                ],
+                "prerequisites": [
+                  "mod-energy-level-arithmetic",
+                  "mod-bohrs-rescue",
+                  "mod-einsteins-equation"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "openstax-up3-bohr",
+                  "jee-main-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 26,
+                  "heading": 10,
+                  "derivation": 1,
+                  "table": 1,
+                  "callout": 3,
+                  "list": 2,
+                  "figure": 4,
+                  "example": 2,
+                  "formula": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "mod-the-models-limits",
+                "number": "3.4",
+                "title": "The Model's Limits",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6904,
+                "readMins": 35,
+                "concepts": [
+                  "the correspondence principle",
+                  "the rational frequency ladder",
+                  "the de Broglie wavelength",
+                  "the standing-wave census: 2πrₙ = n·λₙ",
+                  "the first excitation potential 4.9 eV",
+                  "the 254 nm ultraviolet replay",
+                  "the limits of the Bohr model",
+                  "what survives: the R_H register and the level ladder"
+                ],
+                "objectives": [
+                  "State the correspondence principle and compute the exact ratio ν(n→n−1)/f_rev,n = n(2n−1)/(2(n−1)²) at any n, reading the fall 1.17284 → 1.01520 → 1.00150 → 1 as the classical limit arriving.",
+                  "Derive the de Broglie standing-wave identity λₙ = 2πa₀·n from the quantum condition m_e·v·r = n·ħ and the matter-wave definition λ = h/(m_e·v), and verify λ₁ = 3.3249 Å = 0.33249 nm.",
+                  "Read the n-wavelength census on any orbit (the n = 4 case: 2πr₄ = 4·λ₄ exactly) and explain why a misfit wave annihilates itself.",
+                  "Reproduce the Franck-Hertz register: mercury's first excitation potential 4.9 eV = 7.85067 × 10⁻¹⁹ J, the 254 nm ultraviolet replay (1239.842/4.9 = 253.03 nm, within 1% of observed), and the current dips at 4.9, 9.8 and 14.7 V.",
+                  "Name each Bohr-model limit with its reason — two-electron atoms, fine structure, the Zeeman effect, intensities, the ad hoc postulates — and state what survives: the R_H register to about 10⁻⁵ and the Eₙ = −13.6/n² eV ladder."
+                ],
+                "prerequisites": [
+                  "mod-the-series-census",
+                  "mod-energy-level-arithmetic",
+                  "mod-work-functions",
+                  "mod-photons-have-momentum"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "franck-hertz-1914",
+                  "de-broglie-1924",
+                  "neet-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 26,
+                  "callout": 9,
+                  "heading": 5,
+                  "list": 2,
+                  "example": 2,
+                  "figure": 4,
+                  "table": 2,
+                  "derivation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 2,
+                  "definition": 3,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 26335
           },
           {
             "number": 4,
@@ -104881,14 +105152,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 708,
-      "totalLines": 826136,
+      "srcFilesTracked": 709,
+      "totalLines": 828645,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 781241,
+        "src/data/library (content model + books)": 783750,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -200055,37 +200326,150 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "2adbed555bd698a561de1bfa95c5e8b8d316cde9",
+      "short": "2adbed55",
+      "date": "2026-12-20 22:46",
+      "message": "figures lane: run 54 — al-translating-words-into-symbols enriched (ch.1 closes the walk) — STEP-0 month-stale stash-dance residue reconciled per the run-53 precedent (every divergent file ancestor-verified stale, /tmp/pull-backup-20261221 net, clean ff e9e08356->68cb10a3); Pass A 2/2 body figures palette-normalized at source (blue/slate/emerald -> house amber/dark-amber/green, colors only) + pipeline station-4 clarified to 'k = 12: C(12) = 194' after the VLM notation flag + expanded DOM 0 (10 svgs); Pass B SHIPPED slot-0 flat-vector taxi raster (attempt 2 passed the strict 5-point + NO-WATERMARK gates after attempt 1's meter/post rejects; webp q88 79,938 B after the taxi example; in-context light+dark PASS, naturalWidth 895; styleCursor 0 -> 1); Pass C +8 code-verified solution SVGs (18/18 values computed first) wired on L1Q1/L1Q3/L2Q2/L2Q3/L3Q1/L4Q1/L5Q1/L6Q1 with TWO REAL CATCHES fixed at source — the number-line start disc anchored at tick 8 vs the n=7 label (re-anchored x=188) and alSquarePair4929Svg's panel-B grid lines using the x-origin as y (the DOM detector's 4 CLIP/line flags, re-derived 60+22i) + the bare '+' re-plated in dark ink per the section-12 law; gates: scoped tsc 0 (full tsc 127 errors ALL eng-lane sm-ch01-wip, 0 in the touched file), eslint 0, pack verify PASS, route 200 prod standalone (2 dev-OOM kills + 1 build OOM ridden, zombies killed per the pack law), KaTeX 0 (307), DOM 0, VLM 10/10 light+dark + raster both modes, E2E 45/45 (390+1280+dark, quiz 5/5 live on [2,1,3,1,0] x3, raster responsive 895/390, console 0); ledgers FIGURE_AUDIT_LOG +11 + SOURCE_LOG provenance + queue 2->11 figures done + pointer -> ch.2 al-powers-and-the-laws-of-exponents (styleCursor 1) + PROGRESS figuresRun54 + WORKLOG root+project + DETAILED_LOG + WORK_INVENTORY regenerated; second lesson deferred per the measured ~100-min cost (run 52 precedent) — no token in any file",
+      "filesChanged": 16,
+      "insertions": 15274,
+      "deletions": 14342,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 20,
+          "del": 13
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 7447,
+          "del": 7418
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 6862,
+          "del": 6844
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 367,
+          "del": 38
+        },
+        {
+          "path": "public/figures/elementary-algebra/al-translating-words-into-symbols.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-al14.sh",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-al-14.page.js",
+          "add": 8,
+          "del": 4
+        },
+        {
+          "path": "scripts/e2e-al-14.sh",
+          "add": 19,
+          "del": 14
+        },
+        {
+          "path": "scripts/vlm-audit-al14.sh",
+          "add": 32,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-01.ts",
+          "add": 429,
+          "del": 11
+        }
+      ]
+    },
+    {
+      "sha": "363329e35e4e63663d67940e08207854d04c63e3",
+      "short": "363329e3",
+      "date": "2026-12-20 22:47",
+      "message": "figures lane: run 54 push record — 68cb10a3..2adbed55 synced (push first-try, no collision; ls-remote == HEAD == 2adbed55; tracking ref re-synced by clean anonymous fetch; tree clean 0 porcelain; no token in any file)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 229,
+    "chaptersWritten": 230,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1040,
-    "wordsAuthored": 8011647,
-    "termsDefined": 9422,
-    "quizItems": 5200,
-    "exerciseQuestions": 11743,
+    "lessonsWritten": 1044,
+    "wordsAuthored": 8037982,
+    "termsDefined": 9461,
+    "quizItems": 5220,
+    "exerciseQuestions": 11803,
     "blockTotals": {
-      "para": 24202,
-      "callout": 6639,
-      "heading": 6899,
-      "list": 929,
-      "terms": 1348,
+      "para": 24301,
+      "callout": 6658,
+      "heading": 6925,
+      "list": 937,
+      "terms": 1353,
       "image": 146,
-      "equation": 1141,
-      "figure": 3761,
-      "derivation": 1647,
-      "table": 2193,
-      "example": 3662,
-      "quiz": 1040,
-      "exercises": 1044,
-      "formula": 2955,
+      "equation": 1143,
+      "figure": 3778,
+      "derivation": 1651,
+      "table": 2199,
+      "example": 3671,
+      "quiz": 1044,
+      "exercises": 1048,
+      "formula": 2965,
       "algorithm": 575,
-      "glossary": 2,
-      "definition": 2
+      "definition": 3,
+      "theorem": 1,
+      "glossary": 2
     }
   }
 }

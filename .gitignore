@@ -2146,6 +2146,12 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-mod2-lesson.page.js
 !/scripts/e2e-qchem2.sh
 !/scripts/e2e-qchem2-lesson.page.js
+# --- exam-gap lane RUN 39 (modern-physics ch.3) ---
+!/scripts/assemble_mod3.py
+!/scripts/verify-mod-ch03.ts
+!/scripts/e2e-mod3.sh
+!/scripts/e2e-mod3-lesson.page.js
+!/docs/research/mod-ch03-wip/
 # exception: the figures-lane run-46 capture + E2E tools (committed per the lane-script law)
 !/scripts/fire20_capture.sh
 !/scripts/e2e-ans-23.sh

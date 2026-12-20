@@ -2,15 +2,19 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { lessonMod2A, lessonMod2B, lessonMod2C, lessonMod2D } from './ch-02'
+import { lessonMod3A, lessonMod3B, lessonMod3C, lessonMod3D } from './ch-03'
 
 /**
  * Modern Physics — the ninth book of the Physics shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane RUN 27, 2026-12-17) — ch.1 'The Quantum
- * Crisis' COMPLETE (4/4, RUN 8) and ch.2 'Photons and the Photoelectric
- * Effect' COMPLETE (4/4 lessons, the ALL-SUBJECTS rotation slot 9's physics
- * visit). Chapters 3-8 planned. Lesson ids use the `mod-` prefix (verified
- * unused across all existing lesson ids).
+ * STATUS: IN-PROGRESS (exam-gap lane RUN 39, 2026-12-21) — ch.1 'The Quantum
+ * Crisis' COMPLETE (4/4, RUN 8), ch.2 'Photons and the Photoelectric Effect'
+ * COMPLETE (4/4, RUN 27, the slot-9 physics visit) and ch.3 'Atomic Models
+ * and Hydrogen's Spectra' COMPLETE (4/4, RUN 39 — the slot-9 continuation:
+ * Bohr's rescue, the energy-level arithmetic, the series census and the
+ * model's limits, 26,335 chapter words on the pinned register). Chapters
+ * 4-8 planned. Lesson ids use the `mod-` prefix (verified unused across
+ * all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Modern Physics owns the modern survey register (JEE/NEET Dual Nature, Atoms and Nuclei, Electronic Devices units). The quantum-mechanics book owns the formalism; atomic-physics owns the spectra craft deep; nuclear-physics owns the nucleus deep; solid-state-physics owns the band theory — each cross-referenced as the next rung the survey names.
  *
@@ -35,15 +39,9 @@ const chapters: Chapter[] = [
     slug: 'atomic-models-and-spectra',
     title: 'Atomic Models and Hydrogen\u2019s Spectra',
     summary:
-      'The Rutherford failure and Bohr\u2019s quantised rescue; the energy-level arithmetic with the series — Lyman to Brackett; the correspondence principle named gently; the Franck-Hertz register; and the spectra\u2019s honesty about the model\u2019s limits.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Bohr\u2019s Rescue',
-      'Energy-Level Arithmetic',
-      'The Series Census',
-      'The Model\u2019s Limits',
-    ],
+      'The Rutherford failure and Bohr\u2019s quantised rescue; the energy-level arithmetic with the series \u2014 Lyman to Brackett; the correspondence principle named gently; the Franck-Hertz register; and the spectra\u2019s honesty about the model\u2019s limits.',
+    status: 'complete',
+    lessons: [lessonMod3A, lessonMod3B, lessonMod3C, lessonMod3D],
   },
   {
     number: 4,

@@ -251,3 +251,12 @@ Step-0 pull 4ad99f0a -> 70f456cc (ff, 2285 files; the fchem-ch04-wip strays + te
 - Collision: maths RUN 154 mid-run push -> clean rebase 40aad32d, merged line re-gated (verifier + pack) -> pushed 31f0a68e..40aad32d.
 - Ledgers closed; WORK_INVENTORY patched; pointer -> ENG RUN 29 som ch.7 'Transformation of Stress and Strain' (4 planned lessons). No token in any file.
 
+
+
+## 2026-12-21 — EXAM-GAP RUN 39 (03:20 fire) — modern-physics ch.3 'Atomic Models and Hydrogen's Spectra' closed 4/4 (26,335 words)
+- STEP-0: local behind by 494 -> strays stashed + reset --hard onto b1fe9e0f; payload's RUN-3 shape stale; the pointer's foundation-physics target stale (COMPLETE 10/10) -> the slot-9 walk fell to the standingBook modern-physics ch.3 per the pointer's own fallback rule; physics-lane collision NEGATIVE (sibling rides mechanics ch.6).
+- VERIFY-FIRST: pin_check_mod3.py 148/148 GREEN pre-prose (CODATA register; Rutherford d 41.37/29.55 fm; collapse 1.56e-11 s; ladder + Z²; the series census from R_H with the air/vacuum note; the correspondence rationals; the de Broglie identity; Franck-Hertz; 4 keys FREE vs the LIVE 712-key bank).
+- SWARM: wave died empty x4; seat A staged whole (7,398w); seat B orchestrator-written after 3 deaths (6,016w); seat C orchestrator-written after 2 deaths (6,017w); seat D orchestrator-completed on its staged prose (6,904w) — the amendment-5 ladder ridden to its end twice.
+- ASSEMBLY + GATES: assemble_mod3.py -> ch-03.ts 277,221 chars; book.ts ch.3 swap + STATUS 3-of-8; verify-mod-ch03 36/36; tsc 0 repo-wide; pack v3 1040 (+4 exact) + lib:check PASS; routes 200 x4 + root (prod standalone, rebuilt once after an OOM kill); SVG audit 16/0 after the 61->0 at-source ladder (two figure redesigns, the polyline-loop bug, the stale-payload pack re-run law); e2e-mod3 180 PASS / 0 FAIL (5/5 live x4, desktop + mobile + dark); coverage 866/866; toc 4023/4023.
+- RESEARCH: modern-physics coverage map added; jee-main/neet-ug notes extended add-only; SOURCE_LOG banked (NCERT leph204 extracted, OpenStax UP3 §6.4 live, Franck-Hertz web-verified).
+- POINTER -> RUN 40 slot 10 chemistry/quantum-chemistry ch.3 (the chemistry-lane collision check at STATE). No token in any file.
