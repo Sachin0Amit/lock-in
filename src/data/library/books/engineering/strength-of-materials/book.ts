@@ -5,15 +5,17 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
 
 /**
  * Strength of Materials — the second book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN PROGRESS (ENG RUN 27, 2026-12-20) — ch.1 'Stress: the Concept'
+ * STATUS: IN PROGRESS (ENG RUN 28, 2026-12-20) — ch.1 'Stress: the Concept'
  * COMPLETE (3 of 3), ch.2 'Strain and the Elastic Constants' COMPLETE (4 of 4),
  * ch.3 'Axial Members' COMPLETE (3 of 3), ch.4 'Torsion of Circular Shafts'
- * COMPLETE (4 of 4) AND ch.5 'Shear Force and Bending Moment Diagrams'
- * COMPLETE (3 of 3, all gates green); chs 6-9 planned (47 lessons remaining). Registry order honored: Lesson ids will use the `som-` prefix
+ * COMPLETE (4 of 4), ch.5 'Shear Force and Bending Moment Diagrams'
+ * COMPLETE (3 of 3) AND ch.6 'Bending Stresses in Beams'
+ * COMPLETE (4 of 4, all gates green); chs 7-9 planned (43 lessons remaining). Registry order honored: Lesson ids will use the `som-` prefix
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Strength of Materials owns the deformable body of simple members. Machine Design consumes it for element design; Structural Engineering (civil) consumes it for determinate beams and grows its own indeterminate machinery; Materials Science owns the microstructure story; thin-vessel and thick-cylinder extremes route here; testing cross-references Materials Science’s testing chapters.
@@ -40,21 +42,7 @@ const chapters: Chapter[] = [
   chapter3,
   chapter4,
   chapter5,
-  {
-    number: 6,
-    slug: 'bending-stresses',
-    title: 'Bending Stresses in Beams',
-    summary:
-      'Pure bending of a symmetric member; the flexure formula derived from the strain geometry; section modulus and design; bending of members of several materials; eccentric axial loading and unsymmetric bending; and the flexural-shear formula with shear flow, shear in common cross-sections and the shear centre concept priced.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Flexure Formula Earned',
-      'Section Modulus and Beam Design',
-      'Shearing Stresses and Shear Flow',
-      'The Shear Centre',
-    ],
-  },
+  chapter6,
   {
     number: 7,
     slug: 'transformations-mohr',

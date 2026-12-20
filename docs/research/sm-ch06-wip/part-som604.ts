@@ -77,8 +77,8 @@ const somUArrow = (x1: number, y1: number, x2: number, y2: number, color = c604.
 const somUBadge = (x: number, y: number, n: string, ring = c604.amber): string =>
   somUCirc(x, y, 11, c604.white, ring, 2.2) + somUTxt(x, y + 4.5, n, 11.5, c604.ink, 'middle', '700')
 /* the channel: web centerline vertical at xw, flanges extending +x by bw, depth hp */
-const somUChannel = (xw: number, yTop: number, hp: number, bw: number, stroke = c604.ink, w = 2.8): string[] =>
-  [somULine(xw, yTop, xw, yTop + hp, stroke, w), somULine(xw, yTop, xw + bw, yTop, stroke, w), somULine(xw, yTop + hp, xw + bw, yTop + hp, stroke, w)]
+const somUChannel = (xw: number, yTop: number, hp: number, bw: number, stroke = c604.ink, w = 2.8): string =>
+  [somULine(xw, yTop, xw, yTop + hp, stroke, w), somULine(xw, yTop, xw + bw, yTop, stroke, w), somULine(xw, yTop + hp, xw + bw, yTop + hp, stroke, w)].join('')
 
 /* F1 — the twisting-channel story: two decks, one load, two seats. */
 const somUF1 = (): string => somUSvg(680, 360, 'The shear-centre experiment on the WS11 channel: the same 6 kilonewton load applied at the centroid bends the member AND twists it, while the same load applied at the shear centre 28.2246684 millimetres on the free side of the web bends it pure', [
