@@ -1,5 +1,6 @@
-// e2e-al-11.page.js — targeted interactivity for Elementary Algebra lesson 1.1
-// (quiz + solutions; intended indices 2,1,3,1,0; prereqs = 1.3 + FM 11.3)
+// e2e-al-14.page.js — targeted interactivity for Elementary Algebra lesson 1.4
+// (Translating: Words into Symbols; intended quiz indices 2,1,3,1,0;
+// prereqs = al-evaluating-expressions-substitution-and-formulas + fm-letter-for-the-unknown)
 var r = {};
 var body = document.querySelector('.lesson-body');
 r.hasBody = !!body;
@@ -30,7 +31,6 @@ r.quizClicked = clicked;
 var showBtns = Array.prototype.slice.call(document.querySelectorAll('button'))
   .filter(function (b) { return /show solution/i.test(b.textContent || ''); });
 r.showButtons = showBtns.length;
-Array.prototype.forEach.call(showBtns, function (b) { b.click(); });
 
 r.katexNodes = document.querySelectorAll('.lesson-body .katex').length;
 r.dollarInText = (document.querySelector('.lesson-body').textContent.match(/\$/g) || []).length;
@@ -39,9 +39,13 @@ r.svgCount = Array.prototype.slice.call(document.querySelectorAll('figure svg'))
 r.rawDollarInSvg = Array.prototype.slice.call(document.querySelectorAll('figure svg text')).filter(function (t) { return !t.closest('.katex'); })
   .filter(function (t) { return /\$|\\tfrac|\\times|\\sqrt/.test(t.textContent || ''); }).length;
 r.tables = document.querySelectorAll('.lesson-body table').length;
-r.termHits = (document.body.textContent.match(/role census|placeholder|generalizer|position letter|unknown|evaluation contract|generalized arithmetic|substitution|sweep discipline|name and sentence/gi) || []).length;
+r.termHits = (document.body.textContent.match(/translation dictionary|order trap|two-readings trap|translation pipeline|consecutive famil|plausibility check|lawful flip/gi) || []).length;
 r.prereqChips = Array.prototype.slice.call(document.querySelectorAll('a'))
   .filter(function (a) { return /al-evaluating-expressions-substitution-and-formulas|fm-letter-for-the-unknown/.test(a.href || ''); }).length;
+r.imgLoaded = (function () {
+  var im = document.querySelector('img[src*="al-translating-words-into-symbols"]');
+  return im ? { nw: im.naturalWidth, complete: im.complete } : null;
+})();
 r.docScrollW = document.documentElement.scrollWidth;
 r.innerWidth = window.innerWidth;
 JSON.stringify(r);

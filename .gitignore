@@ -2328,6 +2328,8 @@ docs/research/pf-ch10-wip/*.pdf
 
 # figures lane run 53: the lesson-1.3 audit runner + the stale-pull instrument (whitelisted run 53)
 !/scripts/audit-al13.sh
+!/scripts/audit-al14.sh
+!/scripts/vlm-audit-al14.sh
 !/scripts/pull_sync_stale_untracked.sh
 
 # --- eng lane RUN 28 (strength-of-materials ch.6 bending chain) ---

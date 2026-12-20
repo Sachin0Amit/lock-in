@@ -1161,13 +1161,368 @@ function alRoundTrip37Svg(): string {
 /* stations; footer y = 380. Geometry audited in section M.            */
 /* ------------------------------------------------------------------ */
 
+/* ------------------------------------------------------------------ */
+/* Solution figures (run 54, lesson 1.4): eight computed SVGs for the  */
+/* exercise 1.D solutions. Every drawn value is the solution's own     */
+/* number, code-verified before drawing: 7+5=12; 20-6=14 / 6-20=-14;   */
+/* 2(5+1)=12 / 2x5+1=11; 12/3+1=5 / 12/4=3; 300+4x150=900; L=12 P=34;  */
+/* (5+2)^2=49 / 5^2+2^2=25+4=29; sweep x=1..10 holds only at x=2.      */
+/* House palette; red only as the failure witness; dark-safe halo ink. */
+/* ------------------------------------------------------------------ */
+
+/* 1.D L1Q1: the +5 hop on the number line, 7 -> 12. */
+function alNumLineNplus5Svg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line from 5 to 14 with an amber disc at 7 and a green disc at 12; a curved hop labelled plus 5 carries 7 to 12, so n plus 5 reads 12 at n equals 7">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="200" fill="transparent"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">"5 more than n" — the hop lands 7 on 12</text>'
+  )
+  // axis with arrowhead
+  parts.push('<line x1="40" y1="108" x2="648" y2="108" stroke="#1e293b" stroke-width="1.4"/>')
+  parts.push('<path d="M 660 108 L 648 103 L 648 113 Z" fill="#1e293b"/>')
+  // ticks 5..14 at x = 60 + 64*(v-5)
+  for (let v = 5; v <= 14; v++) {
+    const x = 60 + 64 * (v - 5)
+    parts.push(`<line x1="${x}" y1="101" x2="${x}" y2="115" stroke="#1e293b" stroke-width="1.2"/>`)
+    parts.push(
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="132" font-size="11" fill="#92400e" text-anchor="middle">${v}</text>`
+    )
+  }
+  // the hop arc from 7 (x=188) to 12 (x=508), apex ~y=56; +5 plate rides the apex
+  parts.push(
+    '<path d="M 188 94 Q 380 34 508 94" fill="none" stroke="#d97706" stroke-width="1.8"/>'
+  )
+  parts.push('<path d="M 508 94 L 496 90 L 501 102 Z" fill="#d97706"/>')
+  parts.push('<rect x="348" y="50" width="64" height="26" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.2"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="68" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">+5</text>'
+  )
+  // discs on the line (7 = 60 + 64*2 = 188; 12 = 60 + 64*7 = 508)
+  parts.push('<circle cx="188" cy="108" r="9" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>')
+  parts.push('<circle cx="508" cy="108" r="9" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="188" y="160" font-size="12" fill="#92400e" text-anchor="middle" font-weight="700">n = 7</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="508" y="160" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">n + 5 = 12</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="188" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="600">addition commutes — "5 more than n" folds as n + 5</text>'
+  )
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* 1.D L1Q3: "x less than 20" at x = 6 — the lawful road 20 - 6 = 14 and
+   the flipped road 6 - 20 = -14 (red failure witness). */
+function alLessThanRoadsSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two roads for one phrase: the lawful reading of x less than 20 folds 20 minus 6 equals 14, while the flipped reading folds 6 minus 20 equals minus 14 — the dictionary keeps English order">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="216" fill="transparent"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="26" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">one phrase, two roads — the dictionary picks one</text>'
+  )
+  // lawful road
+  parts.push('<rect x="24" y="40" width="672" height="58" rx="9" fill="#f0fdf4" stroke="#166534" stroke-width="1.4"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="48" y="75" font-size="12.5" fill="#1e293b" text-anchor="start">"x less than 20" keeps English order: 20 − x</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="672" y="75" font-size="12.5" fill="#166534" text-anchor="end" font-weight="700">at x = 6:  20 − 6 = 14</text>'
+  )
+  // flipped road (failure witness)
+  parts.push('<rect x="24" y="108" width="672" height="58" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="48" y="143" font-size="12.5" fill="#1e293b" text-anchor="start">the flipped reading, x − 20 — the order trap</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="672" y="143" font-size="12.5" fill="#dc2626" text-anchor="end" font-weight="700">at x = 6:  6 − 20 = −14</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="196" font-size="12" fill="#92400e" text-anchor="middle" font-weight="600">the anchor comes first: "x less than 20" folds 20 − x, never x − 20</text>'
+  )
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* 1.D L2Q2: the bracket twins priced at a = 5 — 2(a+1) = 12 against
+   2a + 1 = 11. */
+function alTwinsAt5Svg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 224" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels at a equals 5: twice the sum of a and 1 folds 2 times 6 equals 12, while the sum of twice a and 1 folds 10 plus 1 equals 11 — brackets decide">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="224" fill="transparent"/>')
+  // left panel
+  parts.push('<rect x="24" y="28" width="330" height="150" rx="10" fill="none" stroke="#f59e0b" stroke-width="1.6"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="189" y="58" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">"twice the sum of a and 1"</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="189" y="98" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">2(5 + 1) = 2 × 6 = 12</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="189" y="136" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">the whole sum doubles: 12</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="189" y="162" font-size="11" fill="#92400e" text-anchor="middle">honest expansion: 2a + 2 = 12</text>'
+  )
+  // right panel
+  parts.push('<rect x="366" y="28" width="330" height="150" rx="10" fill="none" stroke="#f59e0b" stroke-width="1.6"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="531" y="58" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">"the sum of twice a and 1"</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="531" y="98" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">2 × 5 + 1 = 10 + 1 = 11</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="531" y="136" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="700">only the a doubles: 11</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="531" y="162" font-size="11" fill="#92400e" text-anchor="middle">refuses to expand to 2a + 2</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="208" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">same words, reshuffled — 12 vs 11: brackets decide</text>'
+  )
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* 1.D L2Q3: "the quotient of n and 3, increased by 1" at n = 12 —
+   n/3 + 1 = 5 against the re-bracketed 12/(3 + 1) = 3. */
+function alDivRoadsSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 224" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two roads for the quotient phrase at n equals 12: the lawful reading folds 12 divided by 3 plus 1 equals 5, while the re-bracketed reading folds 12 divided by 4 equals 3 — division keeps English order">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="224" fill="transparent"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="26" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">where does the +1 hang? two roads at n = 12</text>'
+  )
+  // lawful road
+  parts.push('<rect x="24" y="40" width="672" height="60" rx="9" fill="#f0fdf4" stroke="#166534" stroke-width="1.4"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="48" y="76" font-size="12.5" fill="#1e293b" text-anchor="start">"quotient of n and 3, increased by 1":  n/3 + 1</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="672" y="76" font-size="12.5" fill="#166534" text-anchor="end" font-weight="700">12/3 + 1 = 4 + 1 = 5</text>'
+  )
+  // re-bracketed road (failure witness)
+  parts.push('<rect x="24" y="110" width="672" height="60" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="48" y="146" font-size="12.5" fill="#1e293b" text-anchor="start">re-bracketed into one quotient:  n/(3 + 1)</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="672" y="146" font-size="12.5" fill="#dc2626" text-anchor="end" font-weight="700">12/4 = 3 — a different sentence</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="204" font-size="12" fill="#92400e" text-anchor="middle" font-weight="600">division keeps English order — the +1 hangs on the finished quotient</text>'
+  )
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* 1.D L3Q1: the plumber sentence as a fare build-up — the call-out ₹300
+   plus four hour-segments of ₹150 stack to ₹900. */
+function alPlumberBarSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 224" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A stacked fare bar for the plumber sentence: a call-out block of 300 rupees followed by four hour blocks of 150 rupees each, totalling 900 — the sentence 300 plus 150h equals 900 with h equal to 4 satisfies the fold">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="224" fill="transparent"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="26" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">the plumber sentence builds to ₹900</text>'
+  )
+  // base segment + four hour segments
+  parts.push('<rect x="60" y="64" width="120" height="60" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="100" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">₹300</text>'
+  )
+  const hours = [180, 276, 372, 468]
+  for (const x of hours) {
+    parts.push(`<rect x="${x}" y="64" width="96" height="60" fill="#ffedd5" stroke="#d97706" stroke-width="1.4"/>`)
+    parts.push(
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 48}" y="100" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">₹150</text>`
+    )
+  }
+  // total bracket
+  parts.push('<line x1="574" y1="64" x2="574" y2="124" stroke="#166534" stroke-width="1.6"/>')
+  parts.push('<line x1="569" y1="64" x2="579" y2="64" stroke="#166534" stroke-width="1.6"/>')
+  parts.push('<line x1="569" y1="124" x2="579" y2="124" stroke="#166534" stroke-width="1.6"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="99" font-size="13" fill="#166534" text-anchor="start" font-weight="700">₹900</text>'
+  )
+  // under-labels
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="146" font-size="10.5" fill="#92400e" text-anchor="middle">call-out</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="228" y="146" font-size="10.5" fill="#92400e" text-anchor="middle">hour 1</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="324" y="146" font-size="10.5" fill="#92400e" text-anchor="middle">hour 2</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="146" font-size="10.5" fill="#92400e" text-anchor="middle">hour 3</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="516" y="146" font-size="10.5" fill="#92400e" text-anchor="middle">hour 4</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="188" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">300 + 150 × 4 = 300 + 600 = 900 — h = 4 satisfies the sentence</text>'
+  )
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* 1.D L4Q1: the rectangle at w = 5 drawn to scale (12 x 5 units at
+   30 px/unit), perimeter folding to 34. */
+function alRectW5Svg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A rectangle drawn to scale at width 5 and length 12: the top measure labels L equals 2w plus 2 equals 12, the side measure labels w equals 5, and the perimeter reads 2 times 12 plus 5 equals 34, which also folds as 12 plus 5 plus 12 plus 5">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="256" fill="transparent"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">the rectangle at w = 5 — drawn to scale</text>'
+  )
+  // the rectangle: 360 x 150 px = 12 x 5 units at 30 px/unit
+  parts.push('<rect x="180" y="64" width="360" height="150" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>')
+  // top measure line with plate
+  parts.push('<line x1="180" y1="52" x2="540" y2="52" stroke="#166534" stroke-width="1.3"/>')
+  parts.push('<path d="M 180 52 L 189 48 L 189 56 Z" fill="#166534"/>')
+  parts.push('<path d="M 540 52 L 531 48 L 531 56 Z" fill="#166534"/>')
+  parts.push('<rect x="288" y="36" width="144" height="26" rx="7" fill="#ffffff" stroke="#166534" stroke-width="1.2"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">L = 2w + 2 = 12</text>'
+  )
+  // side measure with plate
+  parts.push('<line x1="556" y1="64" x2="556" y2="214" stroke="#166534" stroke-width="1.3"/>')
+  parts.push('<path d="M 556 64 L 552 73 L 560 73 Z" fill="#166534"/>')
+  parts.push('<path d="M 556 214 L 552 205 L 560 205 Z" fill="#166534"/>')
+  parts.push('<rect x="572" y="124" width="86" height="26" rx="7" fill="#ffffff" stroke="#166534" stroke-width="1.2"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="615" y="142" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">w = 5</text>'
+  )
+  // perimeter fold inside
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="146" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">P = 2(12 + 5) = 34</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="244" font-size="12" fill="#92400e" text-anchor="middle" font-weight="600">the walk around: 12 + 5 + 12 + 5 = 34 — the perimeter folds from the translated sides</text>'
+  )
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* 1.D L5Q1: the square pair at n = 5 — the 7 x 7 square (49) against the
+   5 x 5 square plus four unit cells (29), both drawn to scale. */
+function alSquarePair4929Svg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 292" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two area panels at n equals 5 drawn to scale: a 7 by 7 square of 49 unit cells for the square of the sum, and a 5 by 5 square of 25 cells plus 4 extra cells for 29 — same words reshuffled, 49 versus 29">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="292" fill="transparent"/>')
+  // panel A: 7x7 grid, 22 px cells at (60,60)
+  parts.push('<rect x="60" y="60" width="154" height="154" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>')
+  for (let i = 1; i <= 6; i++) {
+    const t = 60 + 22 * i
+    parts.push(`<line x1="${t}" y1="60" x2="${t}" y2="214" stroke="#f59e0b" stroke-width="0.8"/>`)
+    parts.push(`<line x1="60" y1="${t}" x2="214" y2="${t}" stroke="#f59e0b" stroke-width="0.8"/>`)
+  }
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="137" y="46" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">"the square of the sum"</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="137" y="242" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">(5 + 2)² = 7 × 7 = 49</text>'
+  )
+  // panel B: 5x5 grid, 22 px cells at (420,60)
+  parts.push('<rect x="420" y="60" width="110" height="110" fill="#ffedd5" stroke="#d97706" stroke-width="1.6"/>')
+  for (let i = 1; i <= 4; i++) {
+    const t = 420 + 22 * i
+    parts.push(`<line x1="${t}" y1="60" x2="${t}" y2="170" stroke="#f59e0b" stroke-width="0.8"/>`)
+    const ty = 60 + 22 * i
+    parts.push(`<line x1="420" y1="${ty}" x2="530" y2="${ty}" stroke="#f59e0b" stroke-width="0.8"/>`)
+  }
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="475" y="46" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">"the sum of the squares"</text>'
+  )
+  // the +4 extra unit cells, joined by a plated + (dark ink on a light plate
+  // — deterministic contrast on both paper modes)
+  parts.push('<rect x="534" y="124" width="30" height="30" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.2"/>')
+  parts.push(
+    '<text x="549" y="146" font-size="15" fill="#92400e" text-anchor="middle" font-weight="700">+</text>'
+  )
+  const extras: [number, number][] = [
+    [574, 116],
+    [598, 116],
+    [574, 140],
+    [598, 140],
+  ]
+  for (const [x, y] of extras) {
+    parts.push(`<rect x="${x}" y="${y}" width="22" height="22" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>`)
+  }
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="516" y="242" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">5² + 2² = 25 + 4 = 29</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="276" font-size="12.5" fill="#92400e" text-anchor="middle" font-weight="600">same words, reshuffled — 49 vs 29: "of" binds inside its phrase</text>'
+  )
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* 1.D L6Q1: the plausibility sweep strip — 2x + 3 = x + 5 tested at
+   x = 1..10; only x = 2 survives. */
+function alSweepTenSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A ten-cell sweep strip testing 2x plus 3 against x plus 5 for x from 1 to 10: nine cells fail in red and one cell, x equals 2 where both sides read 7, holds in green — the plausibility check certifies the sentence">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="232" fill="transparent"/>')
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">the plausibility sweep: 2x + 3 = x + 5, x = 1 … 10</text>'
+  )
+  for (let x = 1; x <= 10; x++) {
+    const cx = 27 + (x - 1) * 67
+    const holds = x === 2
+    const lhs = 2 * x + 3
+    const rhs = x + 5
+    const stroke = holds ? '#16a34a' : '#dc2626'
+    const fill = holds ? '#fef3c7' : 'none'
+    parts.push(`<rect x="${cx}" y="48" width="62" height="104" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${holds ? 2 : 1.2}"/>`)
+    parts.push(
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 31}" y="72" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">x = ${x}</text>`
+    )
+    parts.push(
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 31}" y="98" font-size="11" fill="#92400e" text-anchor="middle">${lhs} | ${rhs}</text>`
+    )
+    parts.push(
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 31}" y="128" font-size="11" fill="${holds ? '#166534' : '#dc2626'}" text-anchor="middle" font-weight="700">${holds ? 'holds' : 'fails'}</text>`
+    )
+  }
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="188" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">one survivor in the whole sweep: x = 2 — both sides read 7</text>'
+  )
+  parts.push(
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="216" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="600">the plausibility check certifies the sentence — and finds its one candidate</text>'
+  )
+  parts.push('</svg>')
+  return parts.join('')
+}
+
 function pipelineSvg(): string {
   const parts: string[] = []
   parts.push(
     '<svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The translation pipeline: the taxi sentence flows through four stations — name the unknown, find the is, translate the phrases, plausibility check — landing on the machine C equals 50 plus 12k">'
   )
   parts.push('<rect x="0" y="0" width="720" height="400" fill="transparent"/>')
-  parts.push('<rect x="110" y="16" width="500" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.8"/>')
+  parts.push('<rect x="110" y="16" width="500" height="44" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.8"/>')
   parts.push(
     '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="43" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="600">"A taxi starts at ₹50 and adds ₹12 per km; a ride cost ₹194."</text>'
   )
@@ -1175,14 +1530,14 @@ function pipelineSvg(): string {
     [8, '1 — name the unknown', 'the kilometres k', 'placeholder (1.1)'],
     [190, '2 — find the "is"', '"cost ₹194" is the verb', 'it draws the = sign'],
     [372, '3 — translate the phrases', '50 + 12k', 'phrase by phrase'],
-    [554, '4 — plausibility check', 'C(12) = 194 (1.3)', 'units + anchors'],
+    [554, '4 — plausibility check', 'k = 12: C(12) = 194', 'units + anchors'],
   ]
   for (let i = 0; i < stations.length; i++) {
     const [x, title, line1, line2] = stations[i]
-    parts.push(`<rect x="${x}" y="120" width="156" height="92" rx="8" fill="none" stroke="#2563eb" stroke-width="1.6"/>`)
+    parts.push(`<rect x="${x}" y="120" width="156" height="92" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.6"/>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 78}" y="146" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">${title}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 78}" y="172" font-size="11.5" fill="#64748b" text-anchor="middle">${line1}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 78}" y="192" font-size="11" fill="#059669" text-anchor="middle">${line2}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 78}" y="172" font-size="11.5" fill="#92400e" text-anchor="middle">${line1}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 78}" y="192" font-size="11" fill="#166534" text-anchor="middle">${line2}</text>`)
     if (i < stations.length - 1) {
       const x1 = x + 156
       const x2 = x + 182
@@ -1214,7 +1569,7 @@ function twinsSvg(): string {
   )
   parts.push('<rect x="0" y="0" width="720" height="380" fill="transparent"/>')
   // left panel
-  parts.push('<rect x="24" y="16" width="330" height="300" rx="10" fill="none" stroke="#2563eb" stroke-width="1.6"/>')
+  parts.push('<rect x="24" y="16" width="330" height="300" rx="10" fill="none" stroke="#f59e0b" stroke-width="1.6"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="189" y="46" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">"twice the sum of x and 3"</text>')
   parts.push('<line x1="189" y1="96" x2="129" y2="140" stroke="#d97706" stroke-width="1.2"/>')
   parts.push('<line x1="189" y1="96" x2="249" y2="140" stroke="#d97706" stroke-width="1.2"/>')
@@ -1228,12 +1583,12 @@ function twinsSvg(): string {
     [137, 216, '3'],
   ]
   for (const [x, y, label] of leftNodes) {
-    parts.push(`<rect x="${x}" y="${y}" width="80" height="36" rx="7" fill="none" stroke="${label === '×' || label === '+' ? '#2563eb' : '#d97706'}" stroke-width="1.4"/>`)
+    parts.push(`<rect x="${x}" y="${y}" width="80" height="36" rx="7" fill="none" stroke="${label === '×' || label === '+' ? '#f59e0b' : '#d97706'}" stroke-width="1.4"/>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 40}" y="${y + 25}" font-size="14" fill="${label === '×' || label === '+' ? '#1e293b' : '#d97706'}" text-anchor="middle" font-weight="700">${label}</text>`)
   }
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="189" y="292" font-size="12.5" fill="#64748b" text-anchor="middle" font-weight="700">2(x + 3) = 14 at x = 4</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="189" y="292" font-size="12.5" fill="#92400e" text-anchor="middle" font-weight="700">2(x + 3) = 14 at x = 4</text>')
   // right panel
-  parts.push('<rect x="366" y="16" width="330" height="300" rx="10" fill="none" stroke="#2563eb" stroke-width="1.6"/>')
+  parts.push('<rect x="366" y="16" width="330" height="300" rx="10" fill="none" stroke="#f59e0b" stroke-width="1.6"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="531" y="46" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">"the sum of twice x and 3"</text>')
   parts.push('<line x1="531" y1="96" x2="471" y2="140" stroke="#d97706" stroke-width="1.2"/>')
   parts.push('<line x1="531" y1="96" x2="591" y2="140" stroke="#d97706" stroke-width="1.2"/>')
@@ -1247,10 +1602,10 @@ function twinsSvg(): string {
     [487, 216, 'x'],
   ]
   for (const [x, y, label] of rightNodes) {
-    parts.push(`<rect x="${x}" y="${y}" width="80" height="36" rx="7" fill="none" stroke="${label === '×' || label === '+' ? '#2563eb' : '#d97706'}" stroke-width="1.4"/>`)
+    parts.push(`<rect x="${x}" y="${y}" width="80" height="36" rx="7" fill="none" stroke="${label === '×' || label === '+' ? '#f59e0b' : '#d97706'}" stroke-width="1.4"/>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 40}" y="${y + 25}" font-size="14" fill="${label === '×' || label === '+' ? '#1e293b' : '#d97706'}" text-anchor="middle" font-weight="700">${label}</text>`)
   }
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="531" y="292" font-size="12.5" fill="#64748b" text-anchor="middle" font-weight="700">2x + 3 = 11 at x = 4</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="531" y="292" font-size="12.5" fill="#92400e" text-anchor="middle" font-weight="700">2x + 3 = 11 at x = 4</text>')
   parts.push(
     '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="348" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">same words, reshuffled — different trees, different numbers: brackets are the translation\'s grammar</text>'
   )
@@ -3213,6 +3568,13 @@ export const chapter01: Chapter = {
           ],
         },
         {
+          kind: 'image',
+          caption:
+            'The taxi story, drawn: a blank-panelled cab runs a metered ride past roadside milestones — ₹50 to start, ₹12 per kilometre, coins riding the meter — the scene the pipeline just translated into $50 + 12k = 194$.',
+          src: '/figures/elementary-algebra/al-translating-words-into-symbols.webp',
+          alt: 'A flat vector textbook illustration in warm amber, orange and teal on cream: a bright amber taxi seen from the side on a gently curving road, plain blank doors and no roof sign, a small fare meter with a soft green glowing screen visible through the side window, two gold coins and one banknote floating above the car, two short teal milestone pillars with round tops at the roadside edges, one rounded cloud in a cream sky.',
+        },
+        {
           kind: 'example',
           title: 'Translate: Aarav is 4 years older than twice Meera\'s age',
           steps: [
@@ -3372,6 +3734,13 @@ export const chapter01: Chapter = {
                     'Hence $n + 5$, which reads 12 at $n = 7$.',
                   ],
                   answer: 'n + 5 = 12 at n = 7',
+                  figures: [
+                    {
+                      caption:
+                        'This walk, drawn: the +5 hop carries 7 to 12 on the number line — the fold the dictionary ordered.',
+                      svg: alNumLineNplus5Svg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Translate "the product of 4 and $m$" and evaluate at $m = 6$.',
@@ -3390,6 +3759,13 @@ export const chapter01: Chapter = {
                     'Hence $20 - x = 14$ at $x = 6$ — the flipped reading $x - 20$ would have read $-14$.',
                   ],
                   answer: '20 − x = 14 at x = 6',
+                  figures: [
+                    {
+                      caption:
+                        'This pricing, drawn: the lawful road reads 14 at x = 6 while the flipped road reads −14 — the order trap priced.',
+                      svg: alLessThanRoadsSvg(),
+                    },
+                  ],
                 },
               ],
             },
@@ -3415,6 +3791,13 @@ export const chapter01: Chapter = {
                     'The honest expansion of the first: $2a + 2$, which at $a = 5$ is 12 — the distributive law confirms the reading.',
                   ],
                   answer: '12 vs 11 — brackets decide',
+                  figures: [
+                    {
+                      caption:
+                        'The twins, priced: at a = 5 the whole-sum reading folds to 12 and the twice-a reading to 11 — the brackets decide.',
+                      svg: alTwinsAt5Svg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Translate "the quotient of $n$ and 3, increased by 1" and evaluate at $n = 12$.',
@@ -3425,6 +3808,13 @@ export const chapter01: Chapter = {
                     'The re-bracketed $n/(3 + 1) = 3$ is a different sentence — hence $5$.',
                   ],
                   answer: 'n/3 + 1 = 5 at n = 12',
+                  figures: [
+                    {
+                      caption:
+                        'The two roads, drawn: the +1 hangs on the finished quotient (5), not inside a re-bracketed denominator (3).',
+                      svg: alDivRoadsSvg(),
+                    },
+                  ],
                 },
               ],
             },
@@ -3441,6 +3831,13 @@ export const chapter01: Chapter = {
                     'Station 4: plausibility — the machine folds $300 + 150 \\times 4 = 900$: a 4-hour job fits the sentence exactly.',
                   ],
                   answer: '300 + 150h = 900 (h = 4 satisfies it)',
+                  figures: [
+                    {
+                      caption:
+                        'The fare build-up: the ₹300 call-out plus four ₹150 hour-blocks stack to ₹900 — h = 4 satisfies the sentence.',
+                      svg: alPlumberBarSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Translate: "Priya is 3 years younger than twice her brother\'s age." Evaluate at her brother being 12.',
@@ -3478,6 +3875,13 @@ export const chapter01: Chapter = {
                     'Hence $L = 2w + 2$, $P = 6w + 4$, $P(5) = 34$.',
                   ],
                   answer: 'L = 2w + 2; P = 6w + 4; P(5) = 34',
+                  figures: [
+                    {
+                      caption:
+                        'The rectangle at w = 5, drawn to scale: L = 12, w = 5, and the walk around sums to 34.',
+                      svg: alRectW5Svg(),
+                    },
+                  ],
                 },
                 {
                   q: 'The matchstick dress $T_n = 3n + 1$ (FM 11.2): read it back into words, then find $T_{20}$.',
@@ -3502,6 +3906,13 @@ export const chapter01: Chapter = {
                     'The lesson: "of" binds tightly (it multiplies INSIDE the phrase it ends), and the brackets record the binding — the tree of 1.2 is the referee.',
                   ],
                   answer: '49 vs 29 — "of" binds inside its phrase',
+                  figures: [
+                    {
+                      caption:
+                        'The square pair, drawn to scale: 7 × 7 = 49 cells against 25 cells + 4 — 49 vs 29, twenty marks of daylight.',
+                      svg: alSquarePair4929Svg(),
+                    },
+                  ],
                 },
                 {
                   q: 'The commute census: verify that "5 more than $x$" and "$x$ plus 5" translate identically for every $x$ in a grid, while "5 less than $x$" and "5 minus $x$" agree only at $x = 5$. State the law.',
@@ -3528,6 +3939,13 @@ export const chapter01: Chapter = {
                     'Hence the sentence is certified, and its unique candidate is found by the plausibility discipline itself.',
                   ],
                   answer: '2x + 3 = x + 5; x = 2 survives the check',
+                  figures: [
+                    {
+                      caption:
+                        'The sweep, drawn: ten candidates tested, nine fail, only x = 2 (7 = 7) holds.',
+                      svg: alSweepTenSvg(),
+                    },
+                  ],
                 },
               ],
             },

@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-20 (run 53 done — al-evaluating-expressions-substitution-and-formulas enriched, the walk's third lesson in elementary-algebra: Pass A 2/2 body figures palette-normalized at source (blue #2563eb -> house amber x3 sites incl. the anchor circles the sheet pass under-read, slate -> #92400e, emerald -> #166534; colors only) + expanded DOM 0 (14 solutions ref-click expanded) + VLM light/dark PASS after the fix; Pass B SKIPPED per §11.2 — 4 slot-0 flat-vector attempts failed the strict 5-point gate (no meter rendered, taxi clipped at frame edges, 'TAXI' text burned into the roof sign on the fourth) and the internet re-source class was watermarked/text-burned throughout (NO-WATERMARK + NO-TEXT gates absolute; nothing shipped unvetted; failed PNGs deleted); the cursor does NOT advance when no raster ships — styleCursor stays 0 (flat vector) and the slot-0 attempt rides lesson 1.4; Pass C +8 code-verified solution SVGs (30/30 values computed from the solutions' own numbers first: square perims 24/36 to scale, fold ladder 41, bracket two-road panel -10 vs -2, triangle-in-box 35=70/2, undo ladder 74->15 with forward check, two roads to 63, witness bars 49 vs 25, round trip 37<->98.6) — 4 tuple-type TS errors fixed at write time, all 8 DOM 0 first pass, VLM light+dark PASS (the dark sheet's three clip flags and one arithmetic flag all disproven at page scale: the stitcher runs 57px short of docH so deep crops shift, and the model misread -6-(-4) as -9-(-4) at sheet scale); instrument fixes banked: audit-svg expansion via snapshot-ref clicks (radix ignores programmatic .click(); per-trigger tagging gets wiped by progressive hydration), figure-audit-capture.sh now hides fixed headers before the full-page stitch (the 'toolbar overlay' artifact) and the 57px stitch deficit is documented; gates: scoped tsc 0 + full-repo tsc 0, eslint 0 on touched files, pack verify PASS, route 200 prod standalone, KaTeX 0 (353), DOM 0 across 10 SVGs, E2E 42/42 (390+1280+dark, quiz 5/5 live on [2,1,2,3,1], 0 console); ledgers + queue done + §10.3 sync; pointer -> elementary-algebra 1.4 al-translating-words-into-symbols, styleCursor stays 0",
+ "updated": "2026-12-21 (run 54 done — al-translating-words-into-symbols enriched, elementary-algebra chapter 1 COMPLETE in the walk (1.1-1.4, runs 51-54); Pass A palette + pipeline clarity fix, Pass B slot-0 flat-vector taxi raster SHIPPED (cursor -> 1), Pass C +8 solution SVGs with two real catches fixed at source; next: ch.2 opener al-powers-and-the-laws-of-exponents at slot 1 ink sketch wash)",
  "lane": "figures",
  "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
  "current": {
   "book": "elementary-algebra",
-  "bookOrderNote": "third book of the registry order (foundation-mathematics walked COMPLETE runs 1-40; arithmetic-and-number-systems walked COMPLETE runs 41-50; elementary-algebra opened at run 51 with 1.1, run 52 enriched 1.2, run 53 enriched 1.3 — its 12 chapters / 41 lessons are all written (book COMPLETE run 99); 1.4 al-translating-words-into-symbols is the next written lesson in chapter 1",
-  "chapter": 1,
-  "lessonId": "al-translating-words-into-symbols",
-  "lessonTitle": "Translating: Words into Symbols",
+  "bookOrderNote": "third book of the registry order (foundation-mathematics walked COMPLETE runs 1-40; arithmetic-and-number-systems walked COMPLETE runs 41-50; elementary-algebra chapter 1 walked COMPLETE runs 51-54 with 1.1-1.4; its 12 chapters / 41 lessons are all written (book COMPLETE run 99); chapter 2 opens the walk with 2.1 al-powers-and-the-laws-of-exponents 'Exponents and Powers' — the next written lesson in registry order",
+  "chapter": 2,
+  "lessonId": "al-powers-and-the-laws-of-exponents",
+  "lessonTitle": "Exponents and Powers",
+  "lessonNumber": "2.1",
   "status": "pending",
-  "statusNote": "run 53 target; styleCursor ADVANCES to slot 0 (flat vector) — run 52 shipped its AI raster in slot 5 retro screen-print so the cycle moves; standing notes: re-pack after every src edit (the prod standalone serves the packed DB), scroll-prime the Show-solution buttons before clicking and read aria-expanded (selective hydration), kill every next-server/browser before pack (the 4GB OOM law), foreground build is the reliable instrument (nohup backgrounding died silently twice)",
-  "lessonNumber": "1.4"
+  "statusNote": "run 54 target; PASS A audits ch.2's figures, PASS B attempts slot 1 (ink sketch wash — the cursor advanced to 1 when run 54 SHIPPED its slot-0 flat-vector taxi raster), PASS C adds computed solution SVGs per the standing discipline"
  },
  "order": [
   {
@@ -55,8 +55,8 @@
   "paper-cut layered collage",
   "retro screen-print with grain, limited warm palette"
  ],
- "styleCursor": 0,
- "styleCursorNote": "run 51 shipped slot 4 (paper-cut layered collage) for al-from-arithmetic-to-algebra — the AI raster shipped, so the cycle ADVANCES (the skip-or-photograph carry rule did not apply). Run 52 attempts slot 5 (retro screen-print with grain, limited warm palette). The cursor advances per lesson only when an AI raster actually ships; the cycle advances modulo 6.",
+ "styleCursor": 1,
+ "styleCursorNote": "the cursor advances ONLY when a raster ships: run 54 shipped its slot-0 flat-vector taxi raster (attempt 2 passed the strict 5-point gate after attempt 1's meter/post rejects), so the cycle moves to slot 1 (hand-drawn ink sketch with warm watercolor wash) for the next lesson with a raster attempt",
  "accuracyCatches": [
   {
    "run": 18,
@@ -92,10 +92,10 @@
   "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
  ],
  "lastDone": {
-  "lessonId": "al-evaluating-expressions-substitution-and-formulas",
-  "date": "2026-12-20",
-  "run": "figures lane run 53 (job 557902, the 12:05 +08 fire)",
-  "summary": "Pass A 2/2 body DOM 0 + VLM light/dark PASS after the palette normalization at source (blue/slate/emerald -> house amber/green/dark-amber, colors only). Pass B SKIPPED per §11.2 — 4 strict-gate rejects (no meter, clipped taxi, burned 'TAXI' text) + watermarked internet class; cursor stays slot 0. Pass C +8 code-verified solution SVGs (30/30 values) — all DOM 0 first pass, VLM light+dark PASS. Gates green: tsc 0 (scoped + repo), lint 0 touched, pack verify, route 200, KaTeX 0, E2E 42/42, quiz 5/5 live on [2,1,2,3,1]."
+  "lessonId": "al-translating-words-into-symbols",
+  "date": "2026-12-21",
+  "run": "figures lane run 54 (job 557902, the 06:05 +08 / 03:35 IST fire)",
+  "summary": "Pass A 2/2 body figures palette-normalized at source (blue/slate/emerald -> house amber/dark-amber/green, colors only) + pipeline station-4 line clarified to 'k = 12: C(12) = 194' after the VLM notation flag; expanded DOM 0 (10 svgs). Pass B SHIPPED: slot-0 flat-vector taxi raster (attempt 2 passed the strict 5-point gate; attempt 1 rejected for missing meter/posts), webp q88, embedded after the taxi example, in-context light+dark PASS, naturalWidth 895; cursor ADVANCED to 1. Pass C +8 code-verified solution SVGs (18/18 values computed first: 7+5=12, 20-6=14, 6-20=-14, 2(5+1)=12, 2x5+1=11, 12/3+1=5, 12/4=3, 300+600=900, L=12 P=34, (5+2)^2=49, 5^2+2^2=29, sweep survivors [2]) — the VLM pass caught a REAL off-by-one (number-line start disc anchored at tick 8 vs the n=7 label, re-anchored 252->188) and the DOM detector caught 4 real CLIP/line bugs (panel B grid lines used the x-origin as y), both fixed at source; all 10 figures VLM PASS light+dark. Gates green: scoped tsc 0 (full tsc = 127 pre-existing eng-lane sm-ch01-wip errors, 0 in the touched file), eslint 0, pack verify PASS, route 200 prod standalone (2 dev-OOM kills en route — the known 4GB wall), KaTeX 0 (307), E2E 45/45 (390+1280+dark, quiz 5/5 live on [2,1,3,1,0] x3, raster naturalWidth 895/390, console 0); SECOND LESSON DEFERRED per the measured ~100-min lesson cost (run 52 precedent) with ~65 min left — ch.2 opener al-powers-and-the-laws-of-exponents rides run 55."
  },
  "history": [
   {
@@ -489,6 +489,13 @@
    "lesson": "al-evaluating-expressions-substitution-and-formulas",
    "verdict": "done",
    "figures": "2 body re-audited + palette-normalized + 8 solution SVGs added; raster skipped (4 rejects + watermarked internet class)"
+  },
+  {
+   "run": 54,
+   "date": "2026-12-21",
+   "lesson": "al-translating-words-into-symbols",
+   "verdict": "done",
+   "figures": "2 body palette-normalized + station-4 clarification + 8 solution SVGs added (2 real catches fixed at source: tick-8 disc, panel-B grid y-bug) + slot-0 taxi raster SHIPPED (styleCursor 0 -> 1)"
   }
  ],
  "statusNote": "run 54 target: elementary-algebra 1.4 al-translating-words-into-symbols; styleCursor STAYS slot 0 (flat vector) — run 53 shipped NO raster (4 strict-gate rejects + watermarked internet class), the cursor advances only when an AI raster actually ships, so lesson 1.4 attempts slot 0 again; standing notes: expand solutions via snapshot-ref clicks (radix law), hide fixed headers before full-page captures, remember the stitcher's 57px deficit on deep-page crops, re-pack after every src edit, kill every server/browser before pack+build (the 4GB OOM law), foreground build then detached server start, prod standalone is the reliable instrument"
