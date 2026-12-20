@@ -448,7 +448,7 @@
  },
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-20 (figures lane run 53: elementary-algebra 1.3 al-evaluating-expressions-substitution-and-formulas enriched — Pass A palette normalization + Pass C +8 solution SVGs, Pass B honest skip, gates green)",
+ "updated": "2026-12-21 (maths RUN 154: the ch.1 135-flag SVG geometry pass closed 135 → 0 across all six lessons, all gates green; ch.3 opening deferred to RUN 155)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -6862,5 +6862,15 @@
    "SEATS: som603 wave survivor 7,483 (5b9c7f2b); som601 solo-relaunch survivor 7,169 (c58eabee, carrying the som603 80.0e7->80.0e6 fix); som602 orchestrator-writes 6,011 after 3 empty deaths (c12325bb + floor patches 38902fab/1022e8cd) with the PRE-CLOSE CATCH — quiz item 5 re-seated to the probed key (bee3fe61, bun-verified).",
    "DEFERRAL (the 35-minute law): som604 'The Shear Centre' + assemble_sm6.py + book.ts swap + verify-sm-ch06.ts + the amendment-16 SVG audit + scoped tsc + pack + build + routes + e2e-sm6.sh ride the RUN 28 CONTINUATION fire; the chapter is 3/4 and never ships half-gated."
   ]
+ },
+ "mathsRun154": {
+  "date": "2026-12-21",
+  "fire": "the scheduled 00:35 IST fire (job 555200)",
+  "book": "coordinate-geometry (book 6 of the Mathematics shelf, in flight 2 of 12 chapters)",
+  "rider": "the RUN 153 deferred rider PAID IN FULL: the ch.1 135-flag fix-at-source pass (docs/research/cg-ch01-wip/_audit151/) — 135 → 0 across all six lessons (cg101 21, cg102 32, cg103 22, cg104 23, cg105 27, cg106 10)",
+  "wave": "6 one-file agents; cg101/cg103/cg106 landed whole; cg102/cg104/cg105 died empty 3x each -> ORCHESTRATOR-WRITES (the run-36/37 + RUN-152 precedent), every flag hand-fixed from the raw audit records",
+  "taxonomy": "CLIP rows re-wrapped (words kept, svg heights grown), TEXT/TEXT re-seats, text-off-shape re-seats, tick special-cases, two honest scale reshrinks (cg105 F6 u 55->46, F7 u 22->20, S3 u 42->36), seven audit rounds total",
+  "gates": "esbuild 6/6; assemble_run148 (ch-01.ts 831,833 chars); lib:pack 1036 written + lib:check PASS; prod build OK (the 4GB OOM wall ridden); routes 200 standalone; expanded SVG audit 0/0/0/0/0/0 across the chapter; keys/ladders/prose/counts untouched",
+  "deferred": "ch.1 e2e + VLM re-sweep, ch.3 'Pair of Straight Lines' whole (3 seats) -> RUN 155 debt-first"
  }
 }

@@ -128,12 +128,13 @@ const cg106F1 = (title: string, desc: string): string => {
   // old frame (solid red)
   parts.push(cg106Line(52, OY, 656, OY, c106.red, 2.8))
   parts.push(cg106Head(660, OY, 1, 0, c106.red))
-  parts.push(cg106Line(OX, 496, OX, 30, c106.red, 2.8))
+  parts.push(cg106Line(OX, 460, OX, 30, c106.red, 2.8))
   parts.push(cg106Head(OX, 26, 0, -1, c106.red))
   parts.push(cg106Txt(672, OY + 5, 'X', 12.5, c106.ink, 'start', '700'))
   parts.push(cg106Txt(106, 42, 'Y', 12.5, c106.ink, 'start', '700'))
   parts.push(cg106Dot(OX, OY, c106.ink, 4.5))
-  parts.push(cg106Txt(112, 452, 'O (0, 0) old · (−2, −3) new', 11.5, c106.ink, 'end', '700'))
+  parts.push(cg106Txt(112, 445, 'O (0, 0) old ·', 11.5, c106.ink, 'end', '700'))
+  parts.push(cg106Txt(112, 460, '(−2, −3) new', 11.5, c106.ink, 'end', '700'))
   for (const k of [2, 4, 6, 8, 10, 12]) {
     parts.push(cg106Line(px(k), OY - 5, px(k), OY + 5, c106.faint, 1.6))
     parts.push(cg106Txt(px(k), OY + 20, `${k}`, 10.5, c106.ink, 'middle'))
@@ -145,7 +146,7 @@ const cg106F1 = (title: string, desc: string): string => {
   // new frame (dashed teal) through O′(2,3)
   parts.push(cg106Line(60, py(3), 704, py(3), c106.teal, 2.2, '7 5'))
   parts.push(cg106Head(708, py(3), 1, 0, c106.teal))
-  parts.push(cg106Line(px(2), 470, px(2), 66, c106.teal, 2.2, '7 5'))
+  parts.push(cg106Line(px(2), 459, px(2), 66, c106.teal, 2.2, '7 5'))
   parts.push(cg106Head(px(2), 62, 0, -1, c106.teal))
   parts.push(cg106Txt(716, py(3) + 5, 'X', 12, c106.tealInk, 'start', '700'))
   parts.push(cg106Txt(px(2) + 8, 74, 'Y', 12, c106.tealInk, 'start', '700'))
@@ -214,7 +215,8 @@ const cg106F2 = (title: string, desc: string): string => {
   parts.push(cg106Line(CX, CY, CX + R, CY, c106.amber, 2.6))
   parts.push(cg106Txt(CX + R / 2, CY - 10, 'r = 4', 12, c106.amber, 'middle', '700'))
   parts.push(cg106Dot(CX, CY, c106.ink, 5.5))
-  parts.push(cg106Txt(CX + 10, CY + 22, 'centre (2, 3) — the new origin', 12, c106.tealInk, 'start', '700'))
+  parts.push(cg106Txt(CX + 10, CY + 22, 'centre (2, 3) —', 12, c106.tealInk, 'start', '700'))
+  parts.push(cg106Txt(CX + 10, CY + 37, 'the new origin', 12, c106.tealInk, 'start', '700'))
   // compass points of the circle on the new axes
   for (const q of [[CX + R, CY], [CX - R, CY], [CX, CY - R], [CX, CY + R]] as Array<[number, number]>) {
     parts.push(cg106Dot(q[0], q[1], c106.rose, 4))
@@ -314,7 +316,7 @@ const cg106F4 = (title: string, desc: string): string => {
   parts.push(cg106Head(px(-2), 76, 0, -1, c106.teal))
   // vertex + y-intercept
   parts.push(cg106Dot(px(-2), py(1), c106.rose, 5.5))
-  parts.push(cg106Txt(px(-2) + 12, py(1) + 18, 'vertex (−2, 1) — the new origin', 12, c106.tealInk, 'start', '700'))
+  parts.push(cg106Txt(px(-2) + 60, py(1) - 17, 'vertex (−2, 1) — the new origin', 12, c106.tealInk, 'start', '700'))
   parts.push(cg106Dot(px(0), py(5), c106.orange, 4.5))
   parts.push(cg106Txt(px(0) + 10, py(5) - 6, '(0, 5)', 11, c106.ink, 'start', '700'))
   // the two descriptions
@@ -400,9 +402,9 @@ const cg106F6 = (title: string, desc: string): string => {
   parts.push(cg106Arrow(OX, OY, OX - L, OY + L, c106.amber, 2.6, '7 5')) // the (−3, −3) walk
   parts.push(cg106Arrow(OX, OY, OX + L, OY + L, c106.rose, 2.6, '7 5'))  // the (3, −3) walk
   // inclination arcs
-  parts.push(cg106Arc(OX, OY, 64, 0, -45, c106.amber, 2))
-  parts.push(cg106Txt(458, 216, '45°', 12, c106.amber, 'start', '700'))
-  parts.push(cg106Arc(OX, OY, 88, 0, -135, c106.orange, 2))
+  parts.push(cg106Arc(OX, OY, 64, 0, -45, c106.amber, 2, true))
+  parts.push(cg106Txt(474, 231, '45°', 12, c106.amber, 'start', '700'))
+  parts.push(cg106Arc(OX, OY, 88, 0, -135, c106.orange, 2, true))
   parts.push(cg106Txt(420, 164, '135°', 12, c106.orange, 'start', '700'))
   // direction labels
   parts.push(cg106Txt(506, 110, '(0, 0) → (3, 3): slope 1, θ = 45°', 11.5, c106.ink, 'start', '700'))
@@ -523,7 +525,7 @@ const cg106S1 = (): string => {
   // new frame (dashed teal)
   parts.push(cg106Line(60, py(3), 650, py(3), c106.teal, 2, '7 5'))
   parts.push(cg106Head(654, py(3), 1, 0, c106.teal))
-  parts.push(cg106Line(px(2), 382, px(2), 54, c106.teal, 2, '7 5'))
+  parts.push(cg106Line(px(2), 372, px(2), 54, c106.teal, 2, '7 5'))
   parts.push(cg106Head(px(2), 50, 0, -1, c106.teal))
   parts.push(cg106Dot(px(2), py(3), c106.teal, 4.5))
   parts.push(cg106Txt(px(2) + 8, py(3) + 18, 'O′ (2, 3) — new origin', 11, c106.tealInk, 'start', '700'))
@@ -611,7 +613,7 @@ const cg106S3 = (): string => {
   parts.push(cg106RA(OX, OY, 0.6, -0.8, 0.8, 0.6, 14, c106.red))
   // labels
   parts.push(cg106Txt(398, 152, 'm1 = 4/3', 12, c106.red, 'start', '700'))
-  parts.push(cg106Txt(462, 408, 'm2 = −3/4', 12, c106.orange, 'start', '700'))
+  parts.push(cg106Txt(462, 390, 'm2 = −3/4', 12, c106.orange, 'start', '700'))
   parts.push(cg106Txt(346, 272, '90°', 12, c106.red, 'start', '700'))
   parts.push(cg106Txt(480, 120, '1 + m1·m2 = 1 + (4/3)·(−3/4) = 0', 11.5, c106.ink, 'start', '700'))
   parts.push(cg106Txt(480, 140, 'm1·m2 = −1 — negative reciprocals', 11.5, c106.amber, 'start', '700'))

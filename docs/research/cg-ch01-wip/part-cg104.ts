@@ -138,7 +138,7 @@ const cg104F1 = (title: string, desc: string): string => {
     cg104Line(ox, oy, P[0] + 14 * Math.cos((-53.1301024 * Math.PI) / 180), P[1] + 14 * Math.sin((-53.1301024 * Math.PI) / 180), c104.teal, 2.6),
     cg104Dot(P[0], P[1], c104.orange, 5.5),
     cg104Halo(P[0] + 66, P[1] - 10, 'P(5, 53.1301024°)', 12.5, c104.orange, 'start'),
-    cg104Halo(ox + 130, oy - 16, 'r = 5 — the radius vector', 12, c104.tealInk),
+    cg104Halo(ox + 220, oy - 34, 'r = 5 — the radius vector', 12, c104.tealInk, 'start'),
     cg104Arc(ox, oy, 62, 0, -53.1301024, c104.amber, 2),
     cg104Halo(ox + 86, oy - 34, 'θ = 53.1301024°', 12, c104.amber, 'start'),
     cg104Arc(ox, oy, 88, 0, -26, c104.faint, 1.4),
@@ -146,8 +146,9 @@ const cg104F1 = (title: string, desc: string): string => {
     cg104Badge(452, 96, '1'),
     cg104Halo(452, 130, 'the address is a walk:', 11.5, c104.tealInk),
     cg104Halo(452, 148, 'face 53.1301024°, walk 5', 11.5, c104.tealInk),
-    cg104Halo(280, 500, 'the pole replaces the origin, the polar axis replaces the x-axis, and the address (5, 53.1301024°)', 12, c104.ink),
-    cg104Halo(280, 520, 'means: stand at the pole, face 53.1301024° anticlockwise from the axis, walk 5 units — distance and direction', 12, c104.tealInk),
+    cg104Halo(280, 482, 'the pole replaces the origin, the polar axis replaces the x-axis,', 12, c104.ink),
+    cg104Halo(280, 501, 'and the address (5, 53.1301024°) means: stand at the pole, face 53.1301024°', 12, c104.ink),
+    cg104Halo(280, 520, 'anticlockwise from the axis, walk 5 units — distance and direction', 12, c104.tealInk),
   ].join(''))
 }
 
@@ -175,8 +176,9 @@ const cg104F2 = (title: string, desc: string): string => {
     cg104Badge(452, 96, '2'),
     cg104Halo(452, 130, 'the drop turns polar', 11.5, c104.tealInk),
     cg104Halo(452, 148, 'into the old right triangle', 11.5, c104.tealInk),
-    cg104Halo(280, 500, 'x = r·cos(53.1301024°) = 5 × 0.6 = 3 and y = r·sin(53.1301024°) = 5 × 0.8 = 4 — the conversion pair', 12, c104.ink),
-    cg104Halo(280, 520, 'is Pythagoras wearing a compass: the hypotenuse is r, the legs are the drops, the angle sits at the pole', 12, c104.tealInk),
+    cg104Halo(280, 484, 'x = r·cos(53.1301024°) = 5 × 0.6 = 3 and y = r·sin(53.1301024°) = 5 × 0.8 = 4 — the conversion pair', 12, c104.ink),
+    cg104Halo(280, 503, 'is Pythagoras wearing a compass: the hypotenuse is r, the legs are the drops,', 12, c104.tealInk),
+    cg104Halo(280, 522, 'the angle sits at the pole', 12, c104.tealInk),
   ].join(''))
 }
 
@@ -225,17 +227,18 @@ const cg104F4 = (title: string, desc: string): string => {
     cg104Halo(ox - 4, oy + 22, 'O', 12.5, c104.ink),
     cg104Line(ox, oy, P[0], P[1], c104.orange, 2.8),
     cg104Dot(P[0], P[1], c104.orange, 6),
-    cg104Halo(P[0] + 8, P[1] - 14, 'one point', 12.5, c104.orange, 'start'),
+    cg104Halo(P[0] + 8, P[1] + 28, 'one point', 12.5, c104.orange, 'start'),
     cg104Arc(ox, oy, 54, 0, -53.1301024, c104.amber, 2),
     cg104Circ(P[0] + 26, P[1] - 26, 13, c104.teal, 1.6, '3 3'),
     cg104Head(P[0] + 26 + 13 * Math.cos((300 * Math.PI) / 180), P[1] - 26 + 13 * Math.sin((300 * Math.PI) / 180), Math.sin((300 * Math.PI) / 180), -Math.cos((300 * Math.PI) / 180), c104.teal),
-    cg104Halo(P[0] + 30, P[1] - 52, '+360°k — one full turn', 11, c104.teal, 'start'),
+    cg104Halo(P[0] + 8, P[1] - 64, '+360°k — one full turn', 11, c104.teal, 'start'),
     cg104Badge(478, 108, '4'),
     cg104Halo(478, 140, '(5, 53.1301024°)', 11.5, c104.ink),
     cg104Halo(478, 158, '= (5, 413.1301024°)', 11.5, c104.tealInk),
     cg104Halo(478, 176, '= (−5, 233.1301024°)', 11.5, c104.tealInk),
-    cg104Halo(300, 500, 'one full turn returns to the same ray, and a negative radius walks the OPPOSITE ray — so the polar name of a', 12, c104.ink),
-    cg104Halo(300, 520, 'point is a FAMILY, (r, θ + 360k) = (−r, θ + 180), while the Cartesian pair (3, 4) stays unique — both systems, honestly kept', 12, c104.tealInk),
+    cg104Halo(300, 482, 'one full turn returns to the same ray, and a negative radius walks the OPPOSITE ray —', 12, c104.ink),
+    cg104Halo(300, 501, 'so the polar name of a point is a FAMILY, (r, θ + 360k) = (−r, θ + 180), while the Cartesian', 12, c104.ink),
+    cg104Halo(300, 520, 'pair (3, 4) stays unique — both systems, honestly kept', 12, c104.tealInk),
   ].join(''))
 }
 
@@ -266,12 +269,13 @@ const cg104F5 = (title: string, desc: string): string => {
     cg104Halo(P[0] + 12, P[1] - 6, '= (3, 233.1301024°)', 12, c104.tealInk, 'start'),
     cg104Halo(P[0] + 12, P[1] + 12, 'the honest same point', 11, c104.tealInk, 'start'),
     cg104Badge(486, 460, '5'),
-    cg104Halo(486, 492, 'a negative r is not a', 11.5, c104.tealInk),
-    cg104Halo(486, 510, 'forbidden address — it is', 11.5, c104.tealInk),
-    cg104Halo(486, 528, 'a walk down the OPPOSITE', 11.5, c104.tealInk),
-    cg104Halo(486, 546, 'ray: (−r, θ) = (r, θ + 180°)', 11.5, c104.tealInk),
-    cg104Halo(280, 572, 'the polar frame survives its own negative sign: (−3, 53.1301024°) and (3, 233.1301024°) are two names for one', 12, c104.ink),
-    cg104Halo(280, 592, 'point — Cartesian (−1.8, −2.4) — because walking 3 backwards along a ray is walking 3 forwards down its opposite', 12, c104.tealInk),
+    cg104Halo(486, 482, 'a negative r is not a', 11.5, c104.tealInk),
+    cg104Halo(486, 500, 'forbidden address — it is', 11.5, c104.tealInk),
+    cg104Halo(486, 518, 'a walk down the OPPOSITE', 11.5, c104.tealInk),
+    cg104Halo(486, 536, 'ray: (−r, θ) = (r, θ + 180°)', 11.5, c104.tealInk),
+    cg104Halo(280, 554, 'the polar frame survives its own negative sign: (−3, 53.1301024°) and (3, 233.1301024°)', 12, c104.ink),
+    cg104Halo(280, 573, 'are two names for one point — Cartesian (−1.8, −2.4) — because walking 3 backwards', 12, c104.ink),
+    cg104Halo(280, 592, 'along a ray is walking 3 forwards down its opposite', 12, c104.tealInk),
   ].join(''))
 }
 
@@ -303,8 +307,9 @@ const cg104F6 = (title: string, desc: string): string => {
     cg104Badge(452, 96, '6'),
     cg104Halo(452, 130, 'd² = r₁² + r₂² − 2r₁r₂·cos(θ₂ − θ₁)', 11.5, c104.tealInk),
     cg104Halo(452, 148, 'the cosine rule in polar dress', 11.5, c104.tealInk),
-    cg104Halo(280, 500, 'the two radius vectors and the wanted chord close a triangle whose included angle is θ₂ − θ₁ = 90° — the cosine rule', 12, c104.ink),
-    cg104Halo(280, 520, 'hands over d² = 9 + 16 − 0 = 25, d = 5; and (2, 30°) against (3, 150°) gives √19 = 4.3588989 with angle 120°', 12, c104.tealInk),
+    cg104Halo(280, 482, 'the two radius vectors and the wanted chord close a triangle whose included angle is', 12, c104.ink),
+    cg104Halo(280, 501, 'θ₂ − θ₁ = 90° — the cosine rule hands over d² = 9 + 16 − 0 = 25, d = 5; and', 12, c104.ink),
+    cg104Halo(280, 520, '(2, 30°) against (3, 150°) gives √19 = 4.3588989 with angle 120°', 12, c104.tealInk),
   ].join(''))
 }
 
@@ -318,7 +323,7 @@ const cg104F7 = (title: string, desc: string): string => {
   const r3 = 3 * u
   const W = [ox + 1.5 * u, oy - 2.5980762 * u]
   const Far = [ox + 6 * u, oy]
-  return cg104Svg(560, 540, title, desc, [
+  return cg104Svg(560, 576, title, desc, [
     cg104Line(ox - 40, oy, ox + 420, oy, c104.faint, 1.4, '5 5'),
     cg104Line(ox, oy + 20, ox, 130, c104.faint, 1.4, '5 5'),
     cg104Circ(Cx, oy, r3, c104.teal, 2.8),
@@ -334,16 +339,18 @@ const cg104F7 = (title: string, desc: string): string => {
     cg104Dot(W[0], W[1], c104.orange, 5.5),
     cg104Dot(Far[0], Far[1], c104.teal, 5),
     cg104Halo(ox - 6, oy + 22, 'O — the pole', 12, c104.ink),
-    cg104Halo(Far[0] + 6, oy + 20, '(6, 0) — the far end of the diameter', 11.5, c104.tealInk, 'start'),
+    cg104Halo(Far[0] - 10, oy + 22, '(6, 0) — the far end', 11.5, c104.tealInk, 'end'),
+    cg104Halo(Far[0] - 10, oy + 40, 'of the diameter', 11.5, c104.tealInk, 'end'),
     cg104Halo(W[0] - 12, W[1] - 10, 'witness: polar (3, 60°)', 12, c104.orange, 'end'),
     cg104Halo(W[0] - 12, W[1] + 8, '= Cartesian (1.5, 2.5980762)', 11.5, c104.mid, 'end'),
     cg104Halo((ox + W[0]) / 2 + 6, (oy + W[1]) / 2 + 16, 'r = 6·cos60° = 3', 12, c104.amber),
     cg104Badge(452, 96, '7'),
     cg104Halo(452, 130, 'r = 2a·cosθ: centre (a, 0),', 11.5, c104.tealInk),
     cg104Halo(452, 148, 'radius a, THROUGH the pole', 11.5, c104.tealInk),
-    cg104Halo(280, 490, 'every ray from the pole meets the circle again exactly at r = 2a·cosθ — at θ = 60° the radius is 3 and the point', 12, c104.ink),
-    cg104Halo(280, 510, '(1.5, 2.5980762) sits exactly 3 from the centre (3, 0); Thales closes the proof: the diameter at the pole', 12, c104.tealInk),
-    cg104Halo(280, 530, 'subtends a right angle at every circle point, and the right triangle hands over r = 6·cosθ on the hypotenuse', 12, c104.tealInk),
+    cg104Halo(280, 484, 'every ray from the pole meets the circle again exactly at r = 2a·cosθ — at θ = 60°', 12, c104.ink),
+    cg104Halo(280, 503, 'the radius is 3 and the point (1.5, 2.5980762) sits exactly 3 from the centre (3, 0);', 12, c104.ink),
+    cg104Halo(280, 522, 'Thales closes the proof: the diameter at the pole subtends a right angle at every', 12, c104.tealInk),
+    cg104Halo(280, 541, 'circle point, and the right triangle hands over r = 6·cosθ on the hypotenuse', 12, c104.tealInk),
   ].join(''))
 }
 
@@ -402,8 +409,9 @@ const cg104S1 = (title: string, desc: string): string => {
     cg104Badge(452, 96, '1'),
     cg104Halo(452, 130, 'the 3-4-5 at scale 2:', 11.5, c104.tealInk),
     cg104Halo(452, 148, 'r = 10, θ = 53.1301024°', 11.5, c104.tealInk),
-    cg104Halo(280, 500, 'r = the square root of 6² + 8² = 10 and atan2(8, 6) = 53.1301024° — the same angle as (3, 4), the same triangle doubled', 12, c104.ink),
-    cg104Halo(280, 520, 'the polar address is (10, 53.1301024°): doubling a Cartesian point doubles r and leaves θ untouched', 12, c104.tealInk),
+    cg104Halo(280, 482, 'r = the square root of 6² + 8² = 10 and atan2(8, 6) = 53.1301024° —', 12, c104.ink),
+    cg104Halo(280, 501, 'the same angle as (3, 4), the same triangle doubled: the polar address is (10, 53.1301024°):', 12, c104.ink),
+    cg104Halo(280, 520, 'doubling a Cartesian point doubles r and leaves θ untouched', 12, c104.tealInk),
   ].join(''))
 }
 
@@ -428,8 +436,9 @@ const cg104S2 = (title: string, desc: string): string => {
     cg104Halo(470, 146, 'θ = 225° (QIII)', 11.5, c104.tealInk),
     cg104Halo(470, 164, 'arctan(1) alone: 45°', 11.5, c104.mid),
     cg104Halo(470, 182, '— it cannot see QIII', 11.5, c104.mid),
-    cg104Halo(280, 500, 'both coordinates negative puts the point in quadrant III: the reference angle is arctan(1) = 45° and the honest polar', 12, c104.ink),
-    cg104Halo(280, 520, 'angle is 180° + 45° = 225° — atan2(−1, −1) reads the signs with the ratio; arctan(−1/−1) alone would print 45° and lie', 12, c104.tealInk),
+    cg104Halo(280, 482, 'both coordinates negative puts the point in quadrant III: the reference angle is', 12, c104.ink),
+    cg104Halo(280, 501, 'arctan(1) = 45° and the honest polar angle is 180° + 45° = 225° — atan2(−1, −1) reads the', 12, c104.ink),
+    cg104Halo(280, 520, 'signs with the ratio; arctan(−1/−1) alone would print 45° and lie', 12, c104.tealInk),
   ].join(''))
 }
 
@@ -448,7 +457,7 @@ const cg104S3 = (title: string, desc: string): string => {
     cg104Dot(P2[0], P2[1], c104.orange, 5.5),
     cg104Halo(P1[0] + 40, P1[1] + 14, 'P₁(5, 20°)', 12, c104.orange, 'start'),
     cg104Halo(P2[0] - 10, P2[1] - 12, 'P₂(3, 80°)', 12, c104.orange, 'end'),
-    cg104Halo(P1[0] / 2 + 18, oy - 12, 'r₁ = 5', 12, c104.tealInk),
+    cg104Halo(P1[0] - 30, P1[1] + 34, 'r₁ = 5', 12, c104.tealInk),
     cg104Halo(P2[0] - 28, P2[1] + 40, 'r₂ = 3', 12, c104.tealInk, 'end'),
     cg104Halo((P1[0] + P2[0]) / 2 + 30, (P1[1] + P2[1]) / 2, 'd = √19 = 4.3588989', 12.5, c104.amber, 'start'),
     cg104Arc(ox, oy, 54, -80, -20, c104.amber, 2),
@@ -456,8 +465,9 @@ const cg104S3 = (title: string, desc: string): string => {
     cg104Badge(462, 96, '3'),
     cg104Halo(462, 128, 'd² = 25 + 9 − 30·cos60°', 11.5, c104.tealInk),
     cg104Halo(462, 146, '= 34 − 15 = 19', 11.5, c104.tealInk),
-    cg104Halo(280, 500, 'the included angle at the pole is θ₂ − θ₁ = 60°, so the cosine rule gives d² = 25 + 9 − 2·5·3·0.5 = 19', 12, c104.ink),
-    cg104Halo(280, 520, 'the same √19 = 4.3588989 as the pinned (2, 30°)-(3, 150°) pair — different rays, same cosine, same distance', 12, c104.tealInk),
+    cg104Halo(280, 508, 'the included angle at the pole is θ₂ − θ₁ = 60°, so the cosine rule gives d² = 25 + 9 −', 12, c104.ink),
+    cg104Halo(280, 527, '2·5·3·0.5 = 19 — the same √19 = 4.3588989 as the pinned (2, 30°)-(3, 150°) pair —', 12, c104.ink),
+    cg104Halo(280, 546, 'different rays, same cosine, same distance', 12, c104.tealInk),
   ].join(''))
 }
 

@@ -150,7 +150,7 @@ const cg101F1 = (title: string, desc: string): string => {
   parts.push(cg101Dot(OX, Py, c101.teal, 4))
   parts.push(cg101Txt(158, Py + 4, 'N', 12, c101.tealInk, 'end', '700'))
   parts.push(cg101Dot(Px, OY, c101.teal, 4))
-  parts.push(cg101Txt(386, OY - 8, 'M', 12, c101.tealInk, 'end', '700'))
+  parts.push(cg101Txt(378, OY - 8, 'M', 12, c101.tealInk, 'end', '700'))
   parts.push(cg101Dot(Px, Py, c101.orange, 5.5))
   parts.push(cg101Txt(Px + 12, Py - 8, 'P (4, 3)', 12.5, c101.ink, 'start', '700'))
   // the readings
@@ -185,8 +185,8 @@ const cg101F2 = (title: string, desc: string): string => {
   parts.push(cg101Line(OX, 430, OX, 50, c101.green, 2.8))
   parts.push(cg101Head(OX, 46, 0, -1, c101.green))
   parts.push(cg101Txt(702, OY + 5, 'X', 12.5, c101.ink, 'start', '700'))
-  parts.push(cg101Txt(78, OY + 20, 'X′', 12.5, c101.ink, 'start', '700'))
-  parts.push(cg101Txt(388, 60, 'Y', 12.5, c101.ink, 'start', '700'))
+  parts.push(cg101Txt(70, OY + 20, 'X′', 12.5, c101.ink, 'start', '700'))
+  parts.push(cg101Txt(388, 42, 'Y', 12.5, c101.ink, 'start', '700'))
   parts.push(cg101Txt(388, 428, 'Y′', 12.5, c101.ink, 'start', '700'))
   parts.push(cg101Dot(OX, OY, c101.ink, 4.5))
   parts.push(cg101Txt(368, OY + 20, 'O', 12.5, c101.ink, 'end', '700'))
@@ -208,8 +208,8 @@ const cg101F2 = (title: string, desc: string): string => {
   const W: Array<{ p: [number, number]; lab: string; lx: number; ly: number; la: 'start' | 'end'; bx: number; by: number; tag: string }> = [
     { p: pt(3, 2), lab: '(3, 2)', lx: 548, ly: 158, la: 'start', bx: 532, by: 108, tag: 'I' },
     { p: pt(-3, 2), lab: '(−3, 2)', lx: 212, ly: 158, la: 'end', bx: 228, by: 108, tag: 'II' },
-    { p: pt(-3, -2), lab: '(−3, −2)', lx: 212, ly: 328, la: 'end', bx: 228, by: 340, tag: 'III' },
-    { p: pt(3, -2), lab: '(3, −2)', lx: 548, ly: 328, la: 'start', bx: 532, by: 340, tag: 'IV' },
+    { p: pt(-3, -2), lab: '(−3, −2)', lx: 212, ly: 328, la: 'end', bx: 228, by: 372, tag: 'III' },
+    { p: pt(3, -2), lab: '(3, −2)', lx: 548, ly: 328, la: 'start', bx: 532, by: 372, tag: 'IV' },
   ]
   for (const w of W) {
     parts.push(cg101Dot(w.p[0], w.p[1], c101.orange, 5))
@@ -234,21 +234,21 @@ const cg101F3 = (title: string, desc: string): string => {
   // very faint quarter-plane tints so the boundary character is visible
   parts.push(cg101Rect(OX, 55, 310, OY - 55, c101.panel2, 0.25, 'none', 0))
   parts.push(cg101Rect(95, 55, OX - 95, OY - 55, c101.panel, 0.25, 'none', 0))
-  parts.push(cg101Rect(95, OY, OX - 95, 185, c101.panel3, 0.22, 'none', 0))
-  parts.push(cg101Rect(OX, OY, 310, 185, c101.sep, 0.3, 'none', 0))
+  parts.push(cg101Rect(95, OY, OX - 95, 122, c101.panel3, 0.22, 'none', 0))
+  parts.push(cg101Rect(OX, OY, 310, 122, c101.sep, 0.3, 'none', 0))
   // the axes
   parts.push(cg101Line(95, OY, 690, OY, c101.green, 2.8))
   parts.push(cg101Head(694, OY, 1, 0, c101.green))
-  parts.push(cg101Line(OX, 415, OX, 55, c101.green, 2.8))
+  parts.push(cg101Line(OX, 352, OX, 55, c101.green, 2.8))
   parts.push(cg101Head(OX, 51, 0, -1, c101.green))
   parts.push(cg101Txt(702, OY + 5, 'X', 12.5, c101.ink, 'start', '700'))
-  parts.push(cg101Txt(83, OY + 20, 'X′', 12.5, c101.ink, 'start', '700'))
-  parts.push(cg101Txt(388, 65, 'Y', 12.5, c101.ink, 'start', '700'))
-  parts.push(cg101Txt(388, 413, 'Y′', 12.5, c101.ink, 'start', '700'))
+  parts.push(cg101Txt(76, OY + 20, 'X′', 12.5, c101.ink, 'start', '700'))
+  parts.push(cg101Txt(388, 48, 'Y', 12.5, c101.ink, 'start', '700'))
+  parts.push(cg101Txt(388, 344, 'Y′', 12.5, c101.ink, 'start', '700'))
   // the pinned census trio + two of our own
   const row: Array<{ a: number; b: number; lab: string; lx: number; ly: number; la: 'start' | 'end' | 'middle'; stamp: string; sx: number; sy: number; sa: 'start' | 'end' | 'middle' }> = [
     { a: 0, b: 4, lab: '(0, 4)', lx: 402, ly: 104, la: 'start', stamp: 'no quadrant — on Y′OY', sx: 412, sy: 120, sa: 'start' },
-    { a: -7, b: 0, lab: '(−7, 0)', lx: 170, ly: 252, la: 'middle', stamp: 'no quadrant — on X′OX', sx: 150, sy: 268, sa: 'end' },
+    { a: -7, b: 0, lab: '(−7, 0)', lx: 170, ly: 252, la: 'middle', stamp: 'no quadrant — on X′OX', sx: 170, sy: 270, sa: 'middle' },
     { a: 5, b: 0, lab: '(5, 0)', lx: 546, ly: 252, la: 'start', stamp: 'no quadrant — on X′OX', sx: 554, sy: 268, sa: 'start' },
     { a: 0, b: -3, lab: '(0, −3)', lx: 402, ly: 322, la: 'start', stamp: 'no quadrant — on Y′OY', sx: 412, sy: 338, sa: 'start' },
   ]
@@ -289,7 +289,7 @@ const cg101F4 = (title: string, desc: string): string => {
   parts.push(cg101Head(OX, 36, 0, -1, c101.green))
   parts.push(cg101Head(OX, 456, 0, 1, c101.green))
   parts.push(cg101Line(196, 44, 604, 452, c101.orange, 2.4))
-  parts.push(cg101Txt(612, 462, 'the mirror y = x', 11.5, c101.orange, 'start', '700'))
+  parts.push(cg101Txt(612, 450, 'the mirror y = x', 11.5, c101.orange, 'start', '700'))
   // axis labels
   parts.push(cg101Txt(718, OY + 18, 'X′OX', 11.5, c101.ink, 'middle', '700'))
   parts.push(cg101Txt(722, OY + 5, '', 10.5, c101.ink, 'start'))
@@ -385,14 +385,14 @@ const cg101F6 = (title: string, desc: string): string => {
   parts.push(cg101RA(Mx, OY, 1, 0, 0, 1, 10, c101.red))
   // the axes (light — the triangle is the story)
   parts.push(cg101Line(330, OY, 660, OY, c101.teal, 2, '7 5'))
-  parts.push(cg101Line(OX, 40, OX, 340, c101.teal, 2, '7 5'))
+  parts.push(cg101Line(OX, 40, OX, 310, c101.teal, 2, '7 5'))
   parts.push(cg101Txt(668, OY + 5, 'X', 12, c101.ink, 'start', '700'))
   parts.push(cg101Txt(478, 52, 'Y', 12, c101.ink, 'start', '700'))
   // points
   parts.push(cg101Dot(OX, OY, c101.ink, 5))
   parts.push(cg101Txt(OX + 12, OY - 10, 'O (0, 0)', 12, c101.ink, 'start', '700'))
   parts.push(cg101Dot(Mx, OY, c101.teal, 4.5))
-  parts.push(cg101Txt(Mx - 6, OY + 22, 'M (−5, 0)', 11.5, c101.tealInk, 'middle', '700'))
+  parts.push(cg101Txt(Mx - 6, OY + 26, 'M (−5, 0)', 11.5, c101.tealInk, 'end', '700'))
   parts.push(cg101Dot(Mx, Py, c101.orange, 5.5))
   parts.push(cg101Txt(Mx + 12, Py + 4, 'P (−5, −12)', 12.5, c101.ink, 'start', '700'))
   // leg and hypotenuse readings
@@ -626,7 +626,7 @@ const cg101S3 = (): string => {
   parts.push(cg101RA(OX, P[1], 0, 1, 1, 0, 8, c101.red))
   parts.push(cg101RA(330, 310, -0.707, -0.707, 0.707, -0.707, 8, c101.red))
   parts.push(cg101Dot(P[0], P[1], c101.ink, 5.5))
-  parts.push(cg101Txt(P[0] + 10, P[1] + 18, 'P (−2, −3)', 12, c101.ink, 'start', '700'))
+  parts.push(cg101Txt(P[0], P[1] + 20, 'P (−2, −3)', 12, c101.ink, 'middle', '700'))
   parts.push(cg101Dot(I1[0], I1[1], c101.teal, 5))
   parts.push(cg101Txt(I1[0] - 12, I1[1] - 6, '(−2, 3)', 11.5, c101.tealInk, 'end', '700'))
   parts.push(cg101Txt(I1[0] - 12, I1[1] + 10, 'x-axis: y flips → II', 10.5, c101.tealInk, 'end', '600'))
@@ -660,7 +660,7 @@ const cg101S4 = (): string => {
   parts.push(cg101Txt(198, OY + 18, 'O', 12.5, c101.ink, 'end', '700'))
   parts.push(cg101Line(OX, OY, OX + 0.8660254 * 300, OY - 0.5 * 300, c101.orange, 2.4, '7 5'))
   parts.push(cg101Head(OX + 0.8660254 * 304, OY - 0.5 * 304, 0.8660254, -0.5, c101.orange))
-  parts.push(cg101Txt(OX + 0.8660254 * 304 + 10, OY - 0.5 * 304, 'Y″ (leaning 60°)', 11.5, c101.orange, 'start', '700'))
+  parts.push(cg101Txt(OX + 0.8660254 * 304 + 17, OY - 0.5 * 304, 'Y″ (leaning 60°)', 11.5, c101.orange, 'start', '700'))
   parts.push(cg101Arc(OX, OY, 40, -90, -30, c101.amber, 2))
   parts.push(cg101Txt(258, 304, '60°', 11, c101.amber, 'start', '700'))
   parts.push(cg101Line(Px, Py, Px, OY, c101.teal, 2, '5 4'))
@@ -672,7 +672,7 @@ const cg101S4 = (): string => {
   parts.push(cg101Txt(338, 280, 'b = 6', 11, c101.orange, 'start', '700'))
   parts.push(cg101Txt(449, 164, 'a = −1.1961524 (NEGATIVE!)', 11, c101.orange, 'middle', '700'))
   parts.push(cg101Dot(Px, Py, c101.orange, 5.5))
-  parts.push(cg101Txt(Px + 12, Py + 20, 'P (4, 3) — the SAME point', 12.5, c101.ink, 'start', '700'))
+  parts.push(cg101Txt(Px + 12, Py + 28, 'P (4, 3) — the SAME point', 12.5, c101.ink, 'start', '700'))
   parts.push(cg101Txt(380, 396, 'same point P(4, 3): lean 60° gives b·cos60° = 3 ⇒ b = 6, and a = 4 − 6·sin60° = −1.1961524 — the abscissa went NEGATIVE', 10.5, c101.ink, 'middle'))
   parts.push(cg101Txt(380, 412, 'a point visibly right of Y′OY carrying a negative abscissa: in oblique frames the signs stop meaning direction at a glance', 10.5, c101.ink, 'middle'))
   parts.push(cg101Txt(380, 428, 'rectangular axes are not a convention we merely tolerate — they are the choice that keeps the address a signed-distance certificate', 10.5, c101.tealInk, 'middle'))

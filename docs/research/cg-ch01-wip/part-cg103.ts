@@ -192,7 +192,7 @@ const cg103F1 = (title: string, desc: string): string => {
   parts.push(cg103Dot(C[0], C[1], c103.ink, 5))
   parts.push(cg103Txt(C[0] + 12, C[1] - 8, 'C (0, 9)', 12, c103.ink, 'start', '700'))
   parts.push(cg103Dot(Mab[0], Mab[1], c103.teal, 4))
-  parts.push(cg103Txt(Mab[0] + 4, Mab[1] + 34, 'M (3, 0)', 11, c103.tealInk, 'middle', '700'))
+  parts.push(cg103Txt(Mab[0] + 12, Mab[1] - 14, 'M (3, 0)', 11, c103.tealInk, 'start', '700'))
   parts.push(cg103Dot(Mca[0], Mca[1], c103.teal, 4))
   parts.push(cg103Txt(Mca[0] - 12, Mca[1] + 4, 'M (0, 4.5)', 11, c103.tealInk, 'end', '700'))
   parts.push(cg103Dot(Mbc[0], Mbc[1], c103.teal, 4))
@@ -205,10 +205,10 @@ const cg103F1 = (title: string, desc: string): string => {
   parts.push(cg103Halo(282, 322, 'GM = √13/2 = 1.8027756', 11, c103.tealInk, 'start', '700'))
   parts.push(cg103Badge(196, 378, '2:1', c103.amber))
   // footnotes
-  parts.push(cg103Txt(380, 500, 'G(2, 3) = the plain average of (0, 0), (6, 0), (0, 9) — and the medians concur there because the average divides EVERY median 2 : 1', 10.5, c103.ink, 'middle'))
-  parts.push(cg103Txt(380, 516, 'the median from A: AG = √13 = 3.6055513 against GM = √13/2 = 1.8027756 — double tick against single, the ratio exactly 2', 10.5, c103.ink, 'middle'))
-  parts.push(cg103Txt(380, 532, 'six regions, six equal areas 4.5 each (27/6): the centroid is the balance point — and the medial triangle (3, 4.5), (0, 4.5), (3, 0) has centroid (2, 3) too', 10.5, c103.tealInk, 'middle'))
-  return cg103Svg(760, 548, title, desc, parts)
+  parts.push(cg103Txt(380, 520, 'G(2, 3) = the plain average of (0, 0), (6, 0), (0, 9) — and the medians concur there because the average divides EVERY median 2 : 1', 10.5, c103.ink, 'middle'))
+  parts.push(cg103Txt(380, 536, 'the median from A: AG = √13 = 3.6055513 against GM = √13/2 = 1.8027756 — double tick against single, the ratio exactly 2', 10.5, c103.ink, 'middle'))
+  parts.push(cg103Txt(380, 552, 'six regions, six equal areas 4.5 each (27/6): the centroid is the balance point — and the medial triangle (3, 4.5), (0, 4.5), (3, 0) has centroid (2, 3) too', 10.5, c103.tealInk, 'middle'))
+  return cg103Svg(760, 560, title, desc, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -291,7 +291,7 @@ const cg103F3 = (title: string, desc: string): string => {
   // labels
   parts.push(cg103Txt(A[0] - 12, A[1] + 20, 'A (0, 0) — the right angle', 11.5, c103.red, 'end', '700'))
   parts.push(cg103Txt(B[0] + 12, B[1] + 18, 'B (5, 0)', 12, c103.ink, 'start', '700'))
-  parts.push(cg103Txt(C[0] + 14, C[1] - 4, 'C (0, 12)', 12, c103.ink, 'start', '700'))
+  parts.push(cg103Txt(C[0] - 14, C[1] - 4, 'C (0, 12)', 12, c103.ink, 'end', '700'))
   parts.push(cg103Halo(Oc[0] + 14, Oc[1] - 8, 'O (2.5, 6) = midpoint of BC', 11.5, c103.ink, 'start', '700'))
   parts.push(cg103Halo(360, 382, 'R = 6.5', 11, c103.amber, 'start', '700'))
   parts.push(cg103Txt(296, 292, '5-12-13', 10.5, c103.tealInk, 'end', '700'))
@@ -332,7 +332,7 @@ const cg103F4 = (title: string, desc: string): string => {
   parts.push(cg103Txt(B[0] + 12, B[1] + 20, 'B (8, 0)', 12, c103.ink, 'start', '700'))
   parts.push(cg103Txt(C[0] + 12, C[1] - 8, 'C (2, 6)', 12, c103.ink, 'start', '700'))
   parts.push(cg103Halo(H[0] - 16, H[1] + 6, 'H (2, 2)', 12.5, c103.ink, 'end', '700'))
-  parts.push(cg103Txt(FootA[0] + 16, FootA[1] - 8, 'foot (4, 4)', 10.5, c103.tealInk, 'start', '700'))
+  parts.push(cg103Txt(FootA[0] + 28, FootA[1] - 8, 'foot (4, 4)', 10.5, c103.tealInk, 'start', '700'))
   parts.push(cg103Txt(148, 362, 'slope AH = 1', 11, c103.deepTeal, 'end', '700'))
   parts.push(cg103Txt(398, 240, 'slope BC = −1', 11, c103.deepTeal, 'start', '700'))
   parts.push(cg103Halo(238, 150, 'altitude: x = 2', 10.5, c103.deepTeal, 'start', '700'))
@@ -415,7 +415,7 @@ const cg103F6 = (title: string, desc: string): string => {
   parts.push(cg103Txt(380, 16, 'THE EXCENTRE OPPOSITE A — ONE EXCIRCLE, ONE SIDE TOUCHED, TWO EXTENSIONS (u = 36 px)', 13, c103.ink, 'middle', '700'))
   // light axes
   parts.push(cg103Line(120, OY, 700, OY, c103.faint, 2, '7 5'))
-  parts.push(cg103Line(OX, OY + 30, OX, 230, c103.faint, 2, '7 5'))
+  parts.push(cg103Line(OX, OY + 22, OX, 230, c103.faint, 2, '7 5'))
   // the dashed extensions beyond B and beyond C
   parts.push(cg103Line(B[0], OY, 488, OY, c103.orange, 2, '6 5'))
   parts.push(cg103Line(OX, C[1], OX, 236, c103.orange, 2, '6 5'))
@@ -489,8 +489,8 @@ const cg103F7 = (title: string, desc: string): string => {
   parts.push(cg103Txt(B[0] + 12, B[1] + 20, 'B (8, 0)', 12, c103.ink, 'start', '700'))
   parts.push(cg103Txt(C[0] + 12, C[1] - 8, 'C (2, 6)', 12, c103.ink, 'start', '700'))
   parts.push(cg103Txt(196, 340, 'H (2, 2)', 11.5, c103.ink, 'end', '700'))
-  parts.push(cg103Halo(266, 356, 'G (3.3333333, 2)', 11, c103.ink, 'start', '700'))
-  parts.push(cg103Txt(296, 340, 'O (4, 2)', 11.5, c103.tealInk, 'start', '700'))
+  parts.push(cg103Halo(266, 362, 'G (3.3333333, 2)', 11, c103.ink, 'start', '700'))
+  parts.push(cg103Txt(290, 344, 'O (4, 2)', 11.5, c103.tealInk, 'middle', '700'))
   parts.push(cg103Badge(330, 320, '2:1', c103.orange))
   // footnotes
   parts.push(cg103Txt(380, 446, 'the pinned trio on (0, 0), (8, 0), (2, 6): H(2, 2), G(3.3333333, 2), O(4, 2) — all three on the horizontal y = 2, nobody planned it', 10.5, c103.ink, 'middle'))
@@ -514,7 +514,7 @@ const cg103F8 = (title: string, desc: string): string => {
   parts.push(cg103Txt(380, 16, 'THE ORIGIN IDENTITY — CIRCUMCENTRE AT O, SO H = A + B + C (u = 30 px)', 13, c103.ink, 'middle', '700'))
   // faint axes
   parts.push(cg103Line(170, OY, 560, OY, c103.faint, 2, '7 5'))
-  parts.push(cg103Line(OX, 545, OX, 120, c103.faint, 2, '7 5'))
+  parts.push(cg103Line(OX, 533, OX, 120, c103.faint, 2, '7 5'))
   // the circumcircle
   parts.push(cg103Circ(OX, OY, 5 * u, c103.teal, 2.6))
   // the triangle
@@ -531,17 +531,18 @@ const cg103F8 = (title: string, desc: string): string => {
   parts.push(cg103Line(435, 305, 495, 125, c103.deepTeal, 2.2))
   // points and labels
   parts.push(cg103Dot(OX, OY, c103.ink, 5))
-  parts.push(cg103Txt(OX - 12, OY + 18, 'O (0, 0) — the circumcentre', 11.5, c103.ink, 'end', '700'))
+  parts.push(cg103Txt(OX - 12, OY + 17, 'O (0, 0)', 11.5, c103.ink, 'end', '700'))
+  parts.push(cg103Txt(OX - 12, OY + 35, '— the circumcentre', 11.5, c103.ink, 'end', '700'))
   parts.push(cg103Dot(A[0], A[1], c103.ink, 5))
   parts.push(cg103Txt(A[0] + 12, A[1] - 6, 'A (3, 4)', 12, c103.ink, 'start', '700'))
   parts.push(cg103Dot(B[0], B[1], c103.ink, 5))
   parts.push(cg103Txt(B[0] - 12, B[1] - 6, 'B (−4, 3)', 12, c103.ink, 'end', '700'))
   parts.push(cg103Dot(C[0], C[1], c103.ink, 5))
-  parts.push(cg103Txt(C[0] + 12, C[1] + 4, 'C (5, 0)', 12, c103.ink, 'start', '700'))
+  parts.push(cg103Txt(C[0] + 12, C[1] + 16, 'C (5, 0)', 12, c103.ink, 'start', '700'))
   parts.push(cg103Circ(H[0], H[1], 10, c103.amber, 2.2))
   parts.push(cg103Dot(H[0], H[1], c103.orange, 5.5))
   parts.push(cg103Halo(H[0] + 16, H[1] - 6, 'H = A + B + C = (4, 7)', 12, c103.ink, 'start', '700'))
-  parts.push(cg103Txt(500, 250, 'altitude slope −7', 10.5, c103.deepTeal, 'start', '600'))
+  parts.push(cg103Txt(508, 250, 'altitude slope −7', 10.5, c103.deepTeal, 'start', '600'))
   parts.push(cg103Txt(458, 200, 'altitude slope 3', 10.5, c103.deepTeal, 'end', '600'))
   parts.push(cg103Txt(435, 396, 'all radii = 5', 10.5, c103.amber, 'middle', '700'))
   // footnotes
@@ -643,7 +644,7 @@ const cg103S3 = (title: string, desc: string): string => {
     cg103Halo(A[0] - 22, A[1] + 16, 'A = H(0, 0)', 12, c103.red),
     cg103Halo(B[0] + 32, B[1] + 16, 'B(9, 0)', 12.5),
     cg103Halo(C[0] - 26, C[1] - 10, 'C(0, 12)', 12.5),
-    cg103Halo(G[0] - 8, G[1] + 20, 'G(3, 4)', 12.5, c103.orange),
+    cg103Halo(G[0] - 8, G[1] + 4, 'G(3, 4)', 12.5, c103.orange, 'end'),
     cg103Halo(O[0] + 52, O[1] - 6, 'O(4.5, 6)', 12.5, c103.orange, 'start'),
     cg103Halo(I[0] + 6, I[1] - 12, 'I(3, 3), r = 3', 12, c103.tealInk, 'start'),
     cg103Badge(476, 74, '3'),
@@ -651,8 +652,10 @@ const cg103S3 = (title: string, desc: string): string => {
     cg103Halo(476, 124, 'ratio 2 : 1, G = (H + 2O)/3', 11.5, c103.tealInk),
     cg103Halo(476, 142, 'excentre opposite A:', 11.5, c103.tealInk),
     cg103Halo(476, 160, '(18, 18) with r_a = 18', 11.5, c103.tealInk),
-    cg103Halo(300, 522, 'the 9-12-15 capstone: every centre lands on clean addresses — R = 7.5, r = Δ/s = 54/18 = 3, r_a = 54/3 = 18', 12, c103.ink),
-    cg103Halo(300, 542, 'the dashed Euler line runs from the orthocentre A through G to O — the centroid one third of the way along', 12, c103.tealInk),
+    cg103Halo(280, 498, 'the 9-12-15 capstone: every centre lands on clean addresses —', 12, c103.ink),
+    cg103Halo(280, 516, 'R = 7.5, r = Δ/s = 54/18 = 3, r_a = 54/3 = 18', 12, c103.ink),
+    cg103Halo(280, 534, 'the dashed Euler line runs from the orthocentre A through G to O —', 12, c103.tealInk),
+    cg103Halo(280, 552, 'the centroid one third of the way along', 12, c103.tealInk),
   ].join(''))
 }
 
@@ -681,8 +684,10 @@ const cg103S4 = (title: string, desc: string): string => {
     cg103Halo(476, 124, 'the third audits it:', 11.5, c103.tealInk),
     cg103Halo(476, 142, 'slope AH = 2.25/3 = 3/4', 11.5, c103.tealInk),
     cg103Halo(476, 160, 'against slope BC = −4/3', 11.5, c103.tealInk),
-    cg103Halo(300, 522, 'altitude from C is vertical against AB; altitude from B carries slope −3/4 against AC\u2019s 4/3 — they cross at H(3, 2.25)', 12, c103.ink),
-    cg103Halo(300, 542, 'the audit: the altitude from A rises at 3/4 and also passes H — slope products (3/4)(−4/3) = −1 close the case', 12, c103.tealInk),
+    cg103Halo(280, 498, 'altitude from C is vertical against AB; altitude from B carries slope −3/4', 12, c103.ink),
+    cg103Halo(280, 516, 'against AC\u2019s 4/3 — they cross at H(3, 2.25)', 12, c103.ink),
+    cg103Halo(280, 534, 'the audit: the altitude from A rises at 3/4 and also passes H —', 12, c103.tealInk),
+    cg103Halo(280, 552, 'slope products (3/4)(−4/3) = −1 close the case', 12, c103.tealInk),
   ].join(''))
 }
 

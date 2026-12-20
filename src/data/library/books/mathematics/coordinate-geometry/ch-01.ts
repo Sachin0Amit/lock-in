@@ -57,21 +57,21 @@ import type { Chapter, Lesson } from '../../../types'
 /* family, the cg101 address-ground hue family per the master plan)    */
 /* ------------------------------------------------------------------ */
 const c101 = {
-  ink: '#1e293b', // primary text — slate ink
-  mid: '#64748b', // slate — second-level labels, computed values
-  green: '#2563eb', // blue — structure strokes, the axes themselves
-  teal: '#059669', // emerald — drops, feet, secondary structure
-  tealInk: '#334155', // slate ink — teal primary text, captions
+  ink: '#166534', // primary text — rich green ink
+  mid: '#65a30d', // bright lime — second-level labels, computed values
+  green: '#16a34a', // vivid green — structure strokes, the axes themselves
+  teal: '#0d9488', // vivid teal — drops, feet, secondary structure
+  tealInk: '#0f766e', // teal ink — teal primary text, captions
   amber: '#d97706', // bright amber — connectors, key pinned values
-  orange: '#7c3aed', // violet — accent, mirrors, moving points
+  orange: '#ea580c', // vivid orange — accent, mirrors, moving points
   red: '#dc2626', // vivid red — right angles, warnings, verdicts
-  panel: '#e2e8f0', // light slate fill
-  panel2: '#e2e8f0', // light slate fill
-  panel3: '#e2e8f0', // light slate fill
-  sep: '#e2e8f0', // teal-100 separators, quarter-plane fills
-  faint: '#94a3b8', // teal-300 faint grids, dashed guides
+  panel: '#d1fae5', // emerald tinted fill
+  panel2: '#fef3c7', // amber tinted fill
+  panel3: '#ffedd5', // orange tinted fill
+  sep: '#ccfbf1', // teal-100 separators, quarter-plane fills
+  faint: '#5eead4', // teal-300 faint grids, dashed guides
   white: '#ffffff',
-  paper: '#ffffff',
+  paper: '#fffdf5',
 }
 const f101 = 'Segoe UI, Helvetica Neue, Arial, sans-serif'
 
@@ -135,7 +135,7 @@ const cg101Arc = (
 /** colour carried by the RING, never by the digit                       */
 const cg101Badge = (x: number, y: number, s: string, ring = c101.amber): string =>
   `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${c101.white}" stroke="${ring}" stroke-width="3"/>` +
-  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f101}" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">${s}</text>`
+  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f101}" font-size="11.5" fill="#1c1917" text-anchor="middle" font-weight="700">${s}</text>`
 
 const cg101RA = (
   cx: number, cy: number, ux: number, uy: number, vx: number, vy: number, s = 13, color = c101.red,
@@ -202,7 +202,7 @@ const cg101F1 = (title: string, desc: string): string => {
   parts.push(cg101Dot(OX, Py, c101.teal, 4))
   parts.push(cg101Txt(158, Py + 4, 'N', 12, c101.tealInk, 'end', '700'))
   parts.push(cg101Dot(Px, OY, c101.teal, 4))
-  parts.push(cg101Txt(386, OY - 8, 'M', 12, c101.tealInk, 'end', '700'))
+  parts.push(cg101Txt(378, OY - 8, 'M', 12, c101.tealInk, 'end', '700'))
   parts.push(cg101Dot(Px, Py, c101.orange, 5.5))
   parts.push(cg101Txt(Px + 12, Py - 8, 'P (4, 3)', 12.5, c101.ink, 'start', '700'))
   // the readings
@@ -237,8 +237,8 @@ const cg101F2 = (title: string, desc: string): string => {
   parts.push(cg101Line(OX, 430, OX, 50, c101.green, 2.8))
   parts.push(cg101Head(OX, 46, 0, -1, c101.green))
   parts.push(cg101Txt(702, OY + 5, 'X', 12.5, c101.ink, 'start', '700'))
-  parts.push(cg101Txt(78, OY + 20, 'X′', 12.5, c101.ink, 'start', '700'))
-  parts.push(cg101Txt(388, 60, 'Y', 12.5, c101.ink, 'start', '700'))
+  parts.push(cg101Txt(70, OY + 20, 'X′', 12.5, c101.ink, 'start', '700'))
+  parts.push(cg101Txt(388, 42, 'Y', 12.5, c101.ink, 'start', '700'))
   parts.push(cg101Txt(388, 428, 'Y′', 12.5, c101.ink, 'start', '700'))
   parts.push(cg101Dot(OX, OY, c101.ink, 4.5))
   parts.push(cg101Txt(368, OY + 20, 'O', 12.5, c101.ink, 'end', '700'))
@@ -260,8 +260,8 @@ const cg101F2 = (title: string, desc: string): string => {
   const W: Array<{ p: [number, number]; lab: string; lx: number; ly: number; la: 'start' | 'end'; bx: number; by: number; tag: string }> = [
     { p: pt(3, 2), lab: '(3, 2)', lx: 548, ly: 158, la: 'start', bx: 532, by: 108, tag: 'I' },
     { p: pt(-3, 2), lab: '(−3, 2)', lx: 212, ly: 158, la: 'end', bx: 228, by: 108, tag: 'II' },
-    { p: pt(-3, -2), lab: '(−3, −2)', lx: 212, ly: 328, la: 'end', bx: 228, by: 340, tag: 'III' },
-    { p: pt(3, -2), lab: '(3, −2)', lx: 548, ly: 328, la: 'start', bx: 532, by: 340, tag: 'IV' },
+    { p: pt(-3, -2), lab: '(−3, −2)', lx: 212, ly: 328, la: 'end', bx: 228, by: 372, tag: 'III' },
+    { p: pt(3, -2), lab: '(3, −2)', lx: 548, ly: 328, la: 'start', bx: 532, by: 372, tag: 'IV' },
   ]
   for (const w of W) {
     parts.push(cg101Dot(w.p[0], w.p[1], c101.orange, 5))
@@ -286,21 +286,21 @@ const cg101F3 = (title: string, desc: string): string => {
   // very faint quarter-plane tints so the boundary character is visible
   parts.push(cg101Rect(OX, 55, 310, OY - 55, c101.panel2, 0.25, 'none', 0))
   parts.push(cg101Rect(95, 55, OX - 95, OY - 55, c101.panel, 0.25, 'none', 0))
-  parts.push(cg101Rect(95, OY, OX - 95, 185, c101.panel3, 0.22, 'none', 0))
-  parts.push(cg101Rect(OX, OY, 310, 185, c101.sep, 0.3, 'none', 0))
+  parts.push(cg101Rect(95, OY, OX - 95, 122, c101.panel3, 0.22, 'none', 0))
+  parts.push(cg101Rect(OX, OY, 310, 122, c101.sep, 0.3, 'none', 0))
   // the axes
   parts.push(cg101Line(95, OY, 690, OY, c101.green, 2.8))
   parts.push(cg101Head(694, OY, 1, 0, c101.green))
-  parts.push(cg101Line(OX, 415, OX, 55, c101.green, 2.8))
+  parts.push(cg101Line(OX, 352, OX, 55, c101.green, 2.8))
   parts.push(cg101Head(OX, 51, 0, -1, c101.green))
   parts.push(cg101Txt(702, OY + 5, 'X', 12.5, c101.ink, 'start', '700'))
-  parts.push(cg101Txt(83, OY + 20, 'X′', 12.5, c101.ink, 'start', '700'))
-  parts.push(cg101Txt(388, 65, 'Y', 12.5, c101.ink, 'start', '700'))
-  parts.push(cg101Txt(388, 413, 'Y′', 12.5, c101.ink, 'start', '700'))
+  parts.push(cg101Txt(76, OY + 20, 'X′', 12.5, c101.ink, 'start', '700'))
+  parts.push(cg101Txt(388, 48, 'Y', 12.5, c101.ink, 'start', '700'))
+  parts.push(cg101Txt(388, 344, 'Y′', 12.5, c101.ink, 'start', '700'))
   // the pinned census trio + two of our own
   const row: Array<{ a: number; b: number; lab: string; lx: number; ly: number; la: 'start' | 'end' | 'middle'; stamp: string; sx: number; sy: number; sa: 'start' | 'end' | 'middle' }> = [
     { a: 0, b: 4, lab: '(0, 4)', lx: 402, ly: 104, la: 'start', stamp: 'no quadrant — on Y′OY', sx: 412, sy: 120, sa: 'start' },
-    { a: -7, b: 0, lab: '(−7, 0)', lx: 170, ly: 252, la: 'middle', stamp: 'no quadrant — on X′OX', sx: 150, sy: 268, sa: 'end' },
+    { a: -7, b: 0, lab: '(−7, 0)', lx: 170, ly: 252, la: 'middle', stamp: 'no quadrant — on X′OX', sx: 170, sy: 270, sa: 'middle' },
     { a: 5, b: 0, lab: '(5, 0)', lx: 546, ly: 252, la: 'start', stamp: 'no quadrant — on X′OX', sx: 554, sy: 268, sa: 'start' },
     { a: 0, b: -3, lab: '(0, −3)', lx: 402, ly: 322, la: 'start', stamp: 'no quadrant — on Y′OY', sx: 412, sy: 338, sa: 'start' },
   ]
@@ -341,7 +341,7 @@ const cg101F4 = (title: string, desc: string): string => {
   parts.push(cg101Head(OX, 36, 0, -1, c101.green))
   parts.push(cg101Head(OX, 456, 0, 1, c101.green))
   parts.push(cg101Line(196, 44, 604, 452, c101.orange, 2.4))
-  parts.push(cg101Txt(612, 462, 'the mirror y = x', 11.5, c101.orange, 'start', '700'))
+  parts.push(cg101Txt(612, 450, 'the mirror y = x', 11.5, c101.orange, 'start', '700'))
   // axis labels
   parts.push(cg101Txt(718, OY + 18, 'X′OX', 11.5, c101.ink, 'middle', '700'))
   parts.push(cg101Txt(722, OY + 5, '', 10.5, c101.ink, 'start'))
@@ -437,14 +437,14 @@ const cg101F6 = (title: string, desc: string): string => {
   parts.push(cg101RA(Mx, OY, 1, 0, 0, 1, 10, c101.red))
   // the axes (light — the triangle is the story)
   parts.push(cg101Line(330, OY, 660, OY, c101.teal, 2, '7 5'))
-  parts.push(cg101Line(OX, 40, OX, 340, c101.teal, 2, '7 5'))
+  parts.push(cg101Line(OX, 40, OX, 310, c101.teal, 2, '7 5'))
   parts.push(cg101Txt(668, OY + 5, 'X', 12, c101.ink, 'start', '700'))
   parts.push(cg101Txt(478, 52, 'Y', 12, c101.ink, 'start', '700'))
   // points
   parts.push(cg101Dot(OX, OY, c101.ink, 5))
   parts.push(cg101Txt(OX + 12, OY - 10, 'O (0, 0)', 12, c101.ink, 'start', '700'))
   parts.push(cg101Dot(Mx, OY, c101.teal, 4.5))
-  parts.push(cg101Txt(Mx - 6, OY + 22, 'M (−5, 0)', 11.5, c101.tealInk, 'middle', '700'))
+  parts.push(cg101Txt(Mx - 6, OY + 26, 'M (−5, 0)', 11.5, c101.tealInk, 'end', '700'))
   parts.push(cg101Dot(Mx, Py, c101.orange, 5.5))
   parts.push(cg101Txt(Mx + 12, Py + 4, 'P (−5, −12)', 12.5, c101.ink, 'start', '700'))
   // leg and hypotenuse readings
@@ -678,7 +678,7 @@ const cg101S3 = (): string => {
   parts.push(cg101RA(OX, P[1], 0, 1, 1, 0, 8, c101.red))
   parts.push(cg101RA(330, 310, -0.707, -0.707, 0.707, -0.707, 8, c101.red))
   parts.push(cg101Dot(P[0], P[1], c101.ink, 5.5))
-  parts.push(cg101Txt(P[0] + 10, P[1] + 18, 'P (−2, −3)', 12, c101.ink, 'start', '700'))
+  parts.push(cg101Txt(P[0], P[1] + 20, 'P (−2, −3)', 12, c101.ink, 'middle', '700'))
   parts.push(cg101Dot(I1[0], I1[1], c101.teal, 5))
   parts.push(cg101Txt(I1[0] - 12, I1[1] - 6, '(−2, 3)', 11.5, c101.tealInk, 'end', '700'))
   parts.push(cg101Txt(I1[0] - 12, I1[1] + 10, 'x-axis: y flips → II', 10.5, c101.tealInk, 'end', '600'))
@@ -712,7 +712,7 @@ const cg101S4 = (): string => {
   parts.push(cg101Txt(198, OY + 18, 'O', 12.5, c101.ink, 'end', '700'))
   parts.push(cg101Line(OX, OY, OX + 0.8660254 * 300, OY - 0.5 * 300, c101.orange, 2.4, '7 5'))
   parts.push(cg101Head(OX + 0.8660254 * 304, OY - 0.5 * 304, 0.8660254, -0.5, c101.orange))
-  parts.push(cg101Txt(OX + 0.8660254 * 304 + 10, OY - 0.5 * 304, 'Y″ (leaning 60°)', 11.5, c101.orange, 'start', '700'))
+  parts.push(cg101Txt(OX + 0.8660254 * 304 + 17, OY - 0.5 * 304, 'Y″ (leaning 60°)', 11.5, c101.orange, 'start', '700'))
   parts.push(cg101Arc(OX, OY, 40, -90, -30, c101.amber, 2))
   parts.push(cg101Txt(258, 304, '60°', 11, c101.amber, 'start', '700'))
   parts.push(cg101Line(Px, Py, Px, OY, c101.teal, 2, '5 4'))
@@ -724,7 +724,7 @@ const cg101S4 = (): string => {
   parts.push(cg101Txt(338, 280, 'b = 6', 11, c101.orange, 'start', '700'))
   parts.push(cg101Txt(449, 164, 'a = −1.1961524 (NEGATIVE!)', 11, c101.orange, 'middle', '700'))
   parts.push(cg101Dot(Px, Py, c101.orange, 5.5))
-  parts.push(cg101Txt(Px + 12, Py + 20, 'P (4, 3) — the SAME point', 12.5, c101.ink, 'start', '700'))
+  parts.push(cg101Txt(Px + 12, Py + 28, 'P (4, 3) — the SAME point', 12.5, c101.ink, 'start', '700'))
   parts.push(cg101Txt(380, 396, 'same point P(4, 3): lean 60° gives b·cos60° = 3 ⇒ b = 6, and a = 4 − 6·sin60° = −1.1961524 — the abscissa went NEGATIVE', 10.5, c101.ink, 'middle'))
   parts.push(cg101Txt(380, 412, 'a point visibly right of Y′OY carrying a negative abscissa: in oblique frames the signs stop meaning direction at a glance', 10.5, c101.ink, 'middle'))
   parts.push(cg101Txt(380, 428, 'rectangular axes are not a convention we merely tolerate — they are the choice that keeps the address a signed-distance certificate', 10.5, c101.tealInk, 'middle'))
@@ -741,19 +741,19 @@ const cg101S4 = (): string => {
 /* metric family, the cg102 hue family per the master plan)            */
 /* ------------------------------------------------------------------ */
 const c102 = {
-  ink: '#7c3aed', // primary text — deep umber ink
-  mid: '#7c3aed', // burnt orange — second-level labels, computed values
+  ink: '#7c2d12', // primary text — deep umber ink
+  mid: '#c2410c', // burnt orange — second-level labels, computed values
   amber: '#d97706', // bright amber — key pinned values, connectors
-  gold: '#d97706', // dark amber — structure strokes, the axes themselves
-  orange: '#7c3aed', // violet — points, moving elements, accents
+  gold: '#b45309', // dark amber — structure strokes, the axes themselves
+  orange: '#ea580c', // vivid orange — points, moving elements, accents
   red: '#dc2626', // vivid red — right angles, warnings, verdicts
-  panel: '#e2e8f0', // light slate fill
-  panel2: '#e2e8f0', // light slate fill
-  panel3: '#e2e8f0', // palest orange fill — negative/subtracted strips
-  sep: '#e2e8f0', // amber-200 separators
-  faint: '#94a3b8', // amber-300 faint grids, dashed guides
+  panel: '#fef3c7', // amber tinted fill
+  panel2: '#ffedd5', // orange tinted fill
+  panel3: '#fff7ed', // palest orange fill — negative/subtracted strips
+  sep: '#fde68a', // amber-200 separators
+  faint: '#fcd34d', // amber-300 faint grids, dashed guides
   white: '#ffffff',
-  paper: '#ffffff',
+  paper: '#fffdf5',
 }
 const f102 = 'Segoe UI, Helvetica Neue, Arial, sans-serif'
 
@@ -820,7 +820,7 @@ const cg102Arc = (
 /** colour carried by the RING, never by the glyph                      */
 const cg102Badge = (x: number, y: number, s: string, ring = c102.amber): string =>
   `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${c102.white}" stroke="${ring}" stroke-width="3"/>` +
-  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f102}" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">${s}</text>`
+  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f102}" font-size="11.5" fill="#1c1917" text-anchor="middle" font-weight="700">${s}</text>`
 
 const cg102RA = (
   cx: number, cy: number, ux: number, uy: number, vx: number, vy: number, s = 13, color = c102.red,
@@ -879,12 +879,12 @@ const cg102F1 = (title: string, desc: string): string => {
   for (const k of [-2, -1, 1, 2, 3, 4, 5, 6]) {
     const tx = OX + k * u
     parts.push(cg102Line(tx, OY - 5, tx, OY + 5, c102.faint, 1.6))
-    parts.push(cg102Txt(tx, OY + 22, k < 0 ? `−${-k}` : `${k}`, 10.5, c102.mid, 'middle'))
+    parts.push(cg102Txt(k === 6 ? tx + 12 : tx, OY + 22, k < 0 ? `−${-k}` : `${k}`, 10.5, c102.mid, 'middle'))
   }
   for (const k of [-1, 1, 2, 3]) {
     const ty = OY - k * u
     parts.push(cg102Line(OX - 5, ty, OX + 5, ty, c102.faint, 1.6))
-    parts.push(cg102Txt(OX - 12, ty + 4, k < 0 ? `−${-k}` : `${k}`, 10.5, c102.mid, 'end'))
+    parts.push(cg102Txt(OX - 12, k === 3 ? ty - 6 : ty + 4, k < 0 ? `−${-k}` : `${k}`, 10.5, c102.mid, 'end'))
   }
   // the corner legs + hypotenuse
   parts.push(cg102Poly([A, C, B], c102.panel, 0.55, c102.amber, 2.4))
@@ -895,9 +895,9 @@ const cg102F1 = (title: string, desc: string): string => {
   parts.push(cg102Txt(A[0] - 12, A[1] - 8, 'A(−2, 3)', 12, c102.ink, 'end', '700'))
   parts.push(cg102Txt(B[0] + 12, B[1] + 16, 'B(6, −1)', 12, c102.ink, 'start', '700'))
   parts.push(cg102Txt(C[0] + 12, C[1] - 6, 'C(6, 3) — the axis-corner', 12, c102.ink, 'start', '700'))
-  parts.push(cg102Txt((A[0] + C[0]) / 2, C[1] - 8, 'horizontal leg |Δx| = |6−(−2)| = 8', 11.5, c102.amber, 'middle', '700'))
+  parts.push(cg102Txt(A[0] + 86, C[1] + 16, 'horizontal leg |Δx| = |6−(−2)| = 8', 11.5, c102.amber, 'start', '700'))
   parts.push(cg102Txt(C[0] + 12, (C[1] + B[1]) / 2, 'vertical leg |Δy| = 4', 11.5, c102.amber, 'start', '700'))
-  parts.push(cg102Halo(300, 168, 'AB = √80 = 4√5 ≈ 8.9442719', 12.5, c102.orange, 'middle', '700'))
+  parts.push(cg102Halo(330, 186, 'AB = √80 = 4√5 ≈ 8.9442719', 12.5, c102.orange, 'middle', '700'))
   // footnotes
   parts.push(cg102Txt(380, 404, 'the corner C(6, 3) is manufactured from the two addresses: run Δx = 8 along the axis, drop Δy = −4 — the legs are 8 and 4, the signs dead in the squares', 10.5, c102.ink, 'middle'))
   parts.push(cg102Txt(380, 420, 'Pythagoras (Geometry 4.4) closes the corner: AB² = 8² + 4² = 64 + 16 = 80, so AB = √80 = 4√5 ≈ 8.9442719 — irrational, and honest about it', 10.5, c102.ink, 'middle'))
@@ -940,7 +940,7 @@ const cg102F2 = (title: string, desc: string): string => {
   parts.push(cg102Txt(B[0] + 6, B[1] - 8, 'B(6, 9)', 12, c102.ink, 'start', '700'))
   parts.push(cg102Txt(M[0] + 4, OY + 18, 'M(2, 0)', 10.5, c102.gold, 'start', '700'))
   parts.push(cg102Txt(N[0] + 4, OY + 18, 'N(6, 0)', 10.5, c102.gold, 'start', '700'))
-  parts.push(cg102Txt(M[0] - 8, (M[1] + P[1]) / 2, 'MP = 3', 11, c102.mid, 'end', '700'))
+  parts.push(cg102Txt(M[0] - 8, (M[1] + P[1]) / 2 - 40, 'MP = 3', 11, c102.mid, 'end', '700'))
   parts.push(cg102Txt(N[0] - 8, (N[1] + B[1]) / 2 + 40, 'NB = 9', 11, c102.mid, 'end', '700'))
   // the right-hand derivation panel
   parts.push(cg102Rect(392, 60, 344, 250, c102.panel3, 0.9, c102.faint, 1.4))
@@ -993,7 +993,7 @@ const cg102F3 = (title: string, desc: string): string => {
   parts.push(cg102Txt(P[0] - 12, P[1] + 6, 'P(2, 3)', 12, c102.ink, 'end', '700'))
   parts.push(cg102Txt(B[0] + 8, B[1] - 10, 'B(6, 9)', 12, c102.ink, 'start', '700'))
   parts.push(cg102Txt(E[0] - 6, E[1] - 14, 'E(−6, −9)', 12, c102.ink, 'middle', '700'))
-  parts.push(cg102Txt(P[0] + 44, P[1] - 26, 'internal — P between A and B', 11, c102.amber, 'start', '700'))
+  parts.push(cg102Txt(P[0] + 100, P[1] - 38, 'internal — P between A and B', 11, c102.amber, 'end', '700'))
   parts.push(cg102Txt(E[0] + 6, E[1] - 34, 'external — E outside, beyond A', 11, c102.mid, 'start', '700'))
   // right-hand distance panel
   parts.push(cg102Rect(524, 96, 218, 216, c102.panel3, 0.9, c102.faint, 1.4))
@@ -1007,9 +1007,9 @@ const cg102F3 = (title: string, desc: string): string => {
   parts.push(cg102Txt(536, 284, 'one √13 ruler measures all three', 11, c102.ink, 'start'))
   parts.push(cg102Txt(536, 304, 'E = mirror of B in A', 11.5, c102.orange, 'start', '700'))
   // footnotes
-  parts.push(cg102Txt(380, 446, 'internal division solves for the point between (denominator m + n); external division solves outside it (denominator m − n)', 10.5, c102.ink, 'middle'))
-  parts.push(cg102Txt(380, 462, 'the external 1:2 witness is a reflection in disguise: E(−6, −9) = 2A − B, with A the midpoint of EB — every value engine-pinned', 10.5, c102.ink, 'middle'))
-  return cg102Svg(760, 478, title, desc, parts)
+  parts.push(cg102Txt(380, 452, 'internal division solves for the point between (denominator m + n); external division solves outside it (denominator m − n)', 10.5, c102.ink, 'middle'))
+  parts.push(cg102Txt(380, 470, 'the external 1:2 witness is a reflection in disguise: E(−6, −9) = 2A − B, with A the midpoint of EB — every value engine-pinned', 10.5, c102.ink, 'middle'))
+  return cg102Svg(760, 490, title, desc, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -1084,7 +1084,7 @@ const cg102F5 = (title: string, desc: string): string => {
   parts.push(cg102Line(OX, 318, OX, 58, c102.gold, 2.4))
   parts.push(cg102Head(OX, 54, 0, -1, c102.gold))
   parts.push(cg102Txt(512, OY + 5, 'X', 12, c102.ink, 'start', '700'))
-  parts.push(cg102Txt(OX + 8, 64, 'Y', 12, c102.ink, 'start', '700'))
+  parts.push(cg102Txt(OX + 8, 48, 'Y', 12, c102.ink, 'start', '700'))
   for (const k of [1, 2, 3, 4, 5, 6]) parts.push(cg102Txt(OX + k * u, OY + 18, `${k}`, 10.5, c102.mid, 'middle'))
   // the polygon with walk arrows
   parts.push(cg102Poly([V1, V2, V3, V4, V5], c102.panel2, 0.6, c102.gold, 2.8))
@@ -1098,7 +1098,7 @@ const cg102F5 = (title: string, desc: string): string => {
   for (const v of V) parts.push(cg102Ring(v[0], v[1], c102.orange))
   parts.push(cg102Badge(196, 272, '1', c102.amber))
   parts.push(cg102Badge(402, 272, '2', c102.amber))
-  parts.push(cg102Badge(512, 136, '3', c102.amber))
+  parts.push(cg102Badge(500, 136, '3', c102.amber))
   parts.push(cg102Badge(404, 48, '4', c102.amber))
   parts.push(cg102Badge(196, 72, '5', c102.amber))
   // the shoelace panel
@@ -1113,9 +1113,10 @@ const cg102F5 = (title: string, desc: string): string => {
   parts.push(cg102Txt(632, 248, 'area = |60 − 31| ÷ 2 = 29 ÷ 2', 11.5, c102.ink, 'middle', '700'))
   parts.push(cg102Txt(632, 270, '= 14.5 — the pinned pentagon', 12, c102.orange, 'middle', '700'))
   // footnotes
-  parts.push(cg102Txt(380, 340, 'no base, no height, no decomposition into triangles: the shoelace multiplies each abscissa by the NEXT ordinate on the walk, then each ordinate by the next abscissa', 10.5, c102.ink, 'middle'))
-  parts.push(cg102Txt(380, 356, 'the pinned walk lands 14.5 exactly — a half unit, because the boundary cuts grid squares; the walking order decides the sign of the 29', 10.5, c102.ink, 'middle'))
-  return cg102Svg(760, 372, title, desc, parts)
+  parts.push(cg102Txt(380, 338, 'no base, no height, no decomposition into triangles: the shoelace multiplies each abscissa by the NEXT ordinate', 10.5, c102.ink, 'middle'))
+  parts.push(cg102Txt(380, 356, 'on the walk, then each ordinate by the next abscissa', 10.5, c102.ink, 'middle'))
+  parts.push(cg102Txt(380, 374, 'the pinned walk lands 14.5 exactly — a half unit, because the boundary cuts grid squares; the walking order decides the sign of the 29', 10.5, c102.ink, 'middle'))
+  return cg102Svg(760, 390, title, desc, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -1135,8 +1136,8 @@ const cg102F6 = (title: string, desc: string): string => {
   parts.push(cg102Line(P2[0], P2[1], P4[0], P4[1], c102.amber, 2.6))
   parts.push(cg102Dot(230, 140, c102.ink, 4.5))
   parts.push(cg102Halo(230, 124, '(5, 4) — BOTH midpoints', 11.5, c102.ink, 'middle', '700'))
-  parts.push(cg102Txt(105, 222, '√80 = 8.9442719', 11, c102.orange, 'middle', '700'))
-  parts.push(cg102Txt(320, 222, '√32 = 5.6568542', 11, c102.amber, 'middle', '700'))
+  parts.push(cg102Txt(85, 240, '√80 = 8.9442719', 11, c102.orange, 'middle', '700'))
+  parts.push(cg102Txt(330, 240, '√32 = 5.6568542', 11, c102.amber, 'middle', '700'))
   parts.push(cg102Txt(P1[0] - 8, P1[1] + 16, '(1, 2)', 10.5, c102.ink, 'end'))
   parts.push(cg102Txt(P2[0] + 8, P2[1] + 16, '(7, 2)', 10.5, c102.ink, 'start'))
   parts.push(cg102Txt(P3[0] + 8, P3[1] - 6, '(9, 6)', 10.5, c102.ink, 'start'))
@@ -1152,8 +1153,8 @@ const cg102F6 = (title: string, desc: string): string => {
   parts.push(cg102Line(R2[0], R2[1], R4[0], R4[1], c102.amber, 2.6))
   parts.push(cg102Dot(560, 200, c102.ink, 4.5))
   parts.push(cg102Halo(560, 184, '(3, 2) — BOTH midpoints', 11.5, c102.ink, 'middle', '700'))
-  parts.push(cg102Txt(500, 284, '√52 = 7.2111026', 11, c102.orange, 'middle', '700'))
-  parts.push(cg102Txt(620, 284, '√52 = 7.2111026', 11, c102.amber, 'middle', '700'))
+  parts.push(cg102Txt(500, 296, '√52 = 7.2111026', 11, c102.orange, 'middle', '700'))
+  parts.push(cg102Txt(620, 296, '√52 = 7.2111026', 11, c102.amber, 'middle', '700'))
   parts.push(cg102Txt(R1[0] - 8, R1[1] + 16, '(0, 0)', 10.5, c102.ink, 'end'))
   parts.push(cg102Txt(R2[0] + 8, R2[1] + 16, '(6, 0)', 10.5, c102.ink, 'start'))
   parts.push(cg102Txt(R3[0] + 8, R3[1] - 6, '(6, 4)', 10.5, c102.ink, 'start'))
@@ -1183,7 +1184,7 @@ const cg102F7 = (title: string, desc: string): string => {
   parts.push(cg102Head(544, OY, 1, 0, c102.gold))
   parts.push(cg102Line(OX, 300, OX, 90, c102.gold, 2.6))
   parts.push(cg102Head(OX, 86, 0, -1, c102.gold))
-  parts.push(cg102Txt(548, OY + 5, 'X', 12, c102.ink, 'start', '700'))
+  parts.push(cg102Txt(544, OY + 38, 'X', 12, c102.ink, 'end', '700'))
   parts.push(cg102Txt(OX + 8, 96, 'Y', 12, c102.ink, 'start', '700'))
   for (const k of [-2, -1, 1, 2]) parts.push(cg102Txt(OX + k * u, OY + 20, k < 0 ? `−${-k}` : `${k}`, 10.5, c102.mid, 'middle'))
   for (const k of [1, 2, 3]) parts.push(cg102Txt(OX - 12, OY - k * u + 4, `${k}`, 10.5, c102.mid, 'end'))
@@ -1216,9 +1217,9 @@ const cg102F7 = (title: string, desc: string): string => {
   parts.push(cg102Txt(652, 242, '= 2(AD² + BD²)', 12, c102.amber, 'middle', '700'))
   parts.push(cg102Txt(652, 268, 'u, k, v all cancel —', 10.5, c102.mid, 'middle'))
   // footnotes
-  parts.push(cg102Txt(380, 308, 'the pinned verdict: AB² + AC² = 18 + 10 = 28 = 2(AD² + BD²) = 2(10 + 4) — Apollonius certified at the symmetric placement', 10.5, c102.ink, 'middle'))
-  parts.push(cg102Txt(380, 324, 'D is the midpoint of BC: the theorem prices the two sides against the median and the half-base — no special triangle, only squared distances', 10.5, c102.ink, 'middle'))
-  return cg102Svg(760, 340, title, desc, parts)
+  parts.push(cg102Txt(380, 352, 'the pinned verdict: AB² + AC² = 18 + 10 = 28 = 2(AD² + BD²) = 2(10 + 4) — Apollonius certified at the symmetric placement', 10.5, c102.ink, 'middle'))
+  parts.push(cg102Txt(380, 370, 'D is the midpoint of BC: the theorem prices the two sides against the median and the half-base — no special triangle, only squared distances', 10.5, c102.ink, 'middle'))
+  return cg102Svg(760, 380, title, desc, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -1241,7 +1242,7 @@ const cg102F8 = (title: string, desc: string): string => {
   }
   // the fold Q → Q′
   parts.push(cg102Line(Q[0], Q[1], Q2[0], Q2[1], c102.mid, 2, '5 4'))
-  parts.push(cg102Txt(Q2[0] + 8, OY + 2, 'the fold: Q → Q′', 11, c102.mid, 'start', '700'))
+  parts.push(cg102Txt(Q2[0] - 8, OY - 16, 'the fold: Q → Q′', 11, c102.mid, 'end', '700'))
   // the losing bent path through R₀
   parts.push(cg102Line(P[0], P[1], R0[0], R0[1], c102.faint, 2, '6 4'))
   parts.push(cg102Line(R0[0], R0[1], Q[0], Q[1], c102.faint, 2, '6 4'))
@@ -1257,9 +1258,9 @@ const cg102F8 = (title: string, desc: string): string => {
   parts.push(cg102Txt(P[0] - 10, P[1] - 6, 'P(1, 3)', 12, c102.ink, 'end', '700'))
   parts.push(cg102Txt(Q[0] + 10, Q[1] - 8, 'Q(7, 1)', 12, c102.ink, 'start', '700'))
   parts.push(cg102Txt(Q2[0] + 10, Q2[1] + 6, 'Q′(7, −1) — the reflection', 12, c102.ink, 'start', '700'))
-  parts.push(cg102Txt(Rs[0] - 4, Rs[1] + 24, 'R(5.5, 0)', 12, c102.amber, 'middle', '700'))
-  parts.push(cg102Txt(R0[0] - 2, R0[1] + 24, 'R₀(3, 0)', 11, c102.ink, 'middle', '700'))
-  parts.push(cg102Txt(Rx[0] - 4, Rx[1] + 24, 'R(10, 0)', 11, c102.mid, 'middle', '700'))
+  parts.push(cg102Txt(Rs[0] - 4, Rs[1] + 38, 'R(5.5, 0)', 12, c102.amber, 'middle', '700'))
+  parts.push(cg102Txt(R0[0] - 2, R0[1] + 38, 'R₀(3, 0)', 11, c102.ink, 'middle', '700'))
+  parts.push(cg102Txt(Rx[0] - 4, Rx[1] + 38, 'R(10, 0)', 11, c102.mid, 'middle', '700'))
   parts.push(cg102Halo(306, 140, 'the straight line P → Q′ — the shortest of all bent paths', 11, c102.orange, 'middle', '700'))
   // the ledger box
   parts.push(cg102Rect(500, 318, 248, 118, c102.panel3, 0.9, c102.faint, 1.4))
@@ -1269,9 +1270,11 @@ const cg102F8 = (title: string, desc: string): string => {
   parts.push(cg102Txt(512, 398, 'R(5.5, 0), min = √52 = 7.2111026', 11, c102.amber, 'start', '700'))
   parts.push(cg102Txt(512, 418, 'max |PR − RQ| = √40 = 6.3245553', 11, c102.mid, 'start', '700'))
   // footnotes
-  parts.push(cg102Txt(380, 444, 'the mirror buys a straight line: PR + RQ = PR + RQ′ always, and among all bent paths the straight one P → Q′ is shortest — the pinned min √52 = 7.2111026', 10.5, c102.ink, 'middle'))
-  parts.push(cg102Txt(380, 460, 'the difference machine needs no mirror: |PR − RQ| ≤ PQ with equality exactly when P, R, Q are collinear — R(10, 0) pays the full √40 = 6.3245553', 10.5, c102.ink, 'middle'))
-  return cg102Svg(760, 476, title, desc, parts)
+  parts.push(cg102Txt(380, 452, 'the mirror buys a straight line: PR + RQ = PR + RQ′ always, and among all bent paths the straight', 10.5, c102.ink, 'middle'))
+  parts.push(cg102Txt(380, 470, 'one P → Q′ is shortest — the pinned min √52 = 7.2111026', 10.5, c102.ink, 'middle'))
+  parts.push(cg102Txt(380, 488, 'the difference machine needs no mirror: |PR − RQ| ≤ PQ with equality exactly when P, R, Q are', 10.5, c102.ink, 'middle'))
+  parts.push(cg102Txt(380, 506, 'collinear — R(10, 0) pays the full √40 = 6.3245553', 10.5, c102.ink, 'middle'))
+  return cg102Svg(760, 516, title, desc, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -1512,22 +1515,22 @@ const cg102S5 = (): string => {
 /* ------------------------------------------------------------------ */
 
 const c103 = {
-  ink: '#1e293b', // primary text — slate ink
-  mid: '#64748b', // slate — tick numerals, computed values
-  green: '#2563eb', // blue — triangle sides, structure strokes
-  teal: '#059669', // emerald — circles, centres, secondary structure
-  tealInk: '#334155', // slate ink — teal primary text, captions
-  deepTeal: '#059669', // deep teal — altitudes, heavy secondary strokes
+  ink: '#166534', // primary text — rich green ink
+  mid: '#84cc16', // bright lime — tick numerals, computed values
+  green: '#16a34a', // vivid green — triangle sides, structure strokes
+  teal: '#0d9488', // vivid teal — circles, centres, secondary structure
+  tealInk: '#0f766e', // teal ink — teal primary text, captions
+  deepTeal: '#115e59', // deep teal — altitudes, heavy secondary strokes
   amber: '#d97706', // bright amber — radii, pinned values, key labels
-  orange: '#7c3aed', // violet — points of interest, the Euler line
+  orange: '#ea580c', // vivid orange — points of interest, the Euler line
   red: '#dc2626', // vivid red — right angles, outside verdicts
-  panel: '#e2e8f0', // light slate fill
-  panel2: '#e2e8f0', // light slate fill
-  panel3: '#e2e8f0', // lemon tinted fill
-  sep: '#e2e8f0', // separators, faint fills
-  faint: '#e2e8f0', // faint guides, dashed bisectors
+  panel: '#d1fae5', // emerald tinted fill
+  panel2: '#ccfbf1', // teal tinted fill
+  panel3: '#fef9c3', // lemon tinted fill
+  sep: '#a7f3d0', // separators, faint fills
+  faint: '#6ee7b7', // faint guides, dashed bisectors
   white: '#ffffff',
-  paper: '#ffffff',
+  paper: '#fffdf5',
 }
 const f103 = 'Segoe UI, Helvetica Neue, Arial, sans-serif'
 
@@ -1584,7 +1587,7 @@ const cg103Arc = (
 /** colour carried by the RING, never by the digit                       */
 const cg103Badge = (x: number, y: number, s: string, ring = c103.amber): string =>
   `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${c103.white}" stroke="${ring}" stroke-width="3"/>` +
-  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f103}" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">${s}</text>`
+  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f103}" font-size="11.5" fill="#1c1917" text-anchor="middle" font-weight="700">${s}</text>`
 
 const cg103RA = (
   cx: number, cy: number, ux: number, uy: number, vx: number, vy: number, s = 13, color = c103.red,
@@ -1693,7 +1696,7 @@ const cg103F1 = (title: string, desc: string): string => {
   parts.push(cg103Dot(C[0], C[1], c103.ink, 5))
   parts.push(cg103Txt(C[0] + 12, C[1] - 8, 'C (0, 9)', 12, c103.ink, 'start', '700'))
   parts.push(cg103Dot(Mab[0], Mab[1], c103.teal, 4))
-  parts.push(cg103Txt(Mab[0] + 4, Mab[1] + 34, 'M (3, 0)', 11, c103.tealInk, 'middle', '700'))
+  parts.push(cg103Txt(Mab[0] + 12, Mab[1] - 14, 'M (3, 0)', 11, c103.tealInk, 'start', '700'))
   parts.push(cg103Dot(Mca[0], Mca[1], c103.teal, 4))
   parts.push(cg103Txt(Mca[0] - 12, Mca[1] + 4, 'M (0, 4.5)', 11, c103.tealInk, 'end', '700'))
   parts.push(cg103Dot(Mbc[0], Mbc[1], c103.teal, 4))
@@ -1706,10 +1709,10 @@ const cg103F1 = (title: string, desc: string): string => {
   parts.push(cg103Halo(282, 322, 'GM = √13/2 = 1.8027756', 11, c103.tealInk, 'start', '700'))
   parts.push(cg103Badge(196, 378, '2:1', c103.amber))
   // footnotes
-  parts.push(cg103Txt(380, 500, 'G(2, 3) = the plain average of (0, 0), (6, 0), (0, 9) — and the medians concur there because the average divides EVERY median 2 : 1', 10.5, c103.ink, 'middle'))
-  parts.push(cg103Txt(380, 516, 'the median from A: AG = √13 = 3.6055513 against GM = √13/2 = 1.8027756 — double tick against single, the ratio exactly 2', 10.5, c103.ink, 'middle'))
-  parts.push(cg103Txt(380, 532, 'six regions, six equal areas 4.5 each (27/6): the centroid is the balance point — and the medial triangle (3, 4.5), (0, 4.5), (3, 0) has centroid (2, 3) too', 10.5, c103.tealInk, 'middle'))
-  return cg103Svg(760, 548, title, desc, parts)
+  parts.push(cg103Txt(380, 520, 'G(2, 3) = the plain average of (0, 0), (6, 0), (0, 9) — and the medians concur there because the average divides EVERY median 2 : 1', 10.5, c103.ink, 'middle'))
+  parts.push(cg103Txt(380, 536, 'the median from A: AG = √13 = 3.6055513 against GM = √13/2 = 1.8027756 — double tick against single, the ratio exactly 2', 10.5, c103.ink, 'middle'))
+  parts.push(cg103Txt(380, 552, 'six regions, six equal areas 4.5 each (27/6): the centroid is the balance point — and the medial triangle (3, 4.5), (0, 4.5), (3, 0) has centroid (2, 3) too', 10.5, c103.tealInk, 'middle'))
+  return cg103Svg(760, 560, title, desc, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -1792,7 +1795,7 @@ const cg103F3 = (title: string, desc: string): string => {
   // labels
   parts.push(cg103Txt(A[0] - 12, A[1] + 20, 'A (0, 0) — the right angle', 11.5, c103.red, 'end', '700'))
   parts.push(cg103Txt(B[0] + 12, B[1] + 18, 'B (5, 0)', 12, c103.ink, 'start', '700'))
-  parts.push(cg103Txt(C[0] + 14, C[1] - 4, 'C (0, 12)', 12, c103.ink, 'start', '700'))
+  parts.push(cg103Txt(C[0] - 14, C[1] - 4, 'C (0, 12)', 12, c103.ink, 'end', '700'))
   parts.push(cg103Halo(Oc[0] + 14, Oc[1] - 8, 'O (2.5, 6) = midpoint of BC', 11.5, c103.ink, 'start', '700'))
   parts.push(cg103Halo(360, 382, 'R = 6.5', 11, c103.amber, 'start', '700'))
   parts.push(cg103Txt(296, 292, '5-12-13', 10.5, c103.tealInk, 'end', '700'))
@@ -1833,7 +1836,7 @@ const cg103F4 = (title: string, desc: string): string => {
   parts.push(cg103Txt(B[0] + 12, B[1] + 20, 'B (8, 0)', 12, c103.ink, 'start', '700'))
   parts.push(cg103Txt(C[0] + 12, C[1] - 8, 'C (2, 6)', 12, c103.ink, 'start', '700'))
   parts.push(cg103Halo(H[0] - 16, H[1] + 6, 'H (2, 2)', 12.5, c103.ink, 'end', '700'))
-  parts.push(cg103Txt(FootA[0] + 16, FootA[1] - 8, 'foot (4, 4)', 10.5, c103.tealInk, 'start', '700'))
+  parts.push(cg103Txt(FootA[0] + 28, FootA[1] - 8, 'foot (4, 4)', 10.5, c103.tealInk, 'start', '700'))
   parts.push(cg103Txt(148, 362, 'slope AH = 1', 11, c103.deepTeal, 'end', '700'))
   parts.push(cg103Txt(398, 240, 'slope BC = −1', 11, c103.deepTeal, 'start', '700'))
   parts.push(cg103Halo(238, 150, 'altitude: x = 2', 10.5, c103.deepTeal, 'start', '700'))
@@ -1916,7 +1919,7 @@ const cg103F6 = (title: string, desc: string): string => {
   parts.push(cg103Txt(380, 16, 'THE EXCENTRE OPPOSITE A — ONE EXCIRCLE, ONE SIDE TOUCHED, TWO EXTENSIONS (u = 36 px)', 13, c103.ink, 'middle', '700'))
   // light axes
   parts.push(cg103Line(120, OY, 700, OY, c103.faint, 2, '7 5'))
-  parts.push(cg103Line(OX, OY + 30, OX, 230, c103.faint, 2, '7 5'))
+  parts.push(cg103Line(OX, OY + 22, OX, 230, c103.faint, 2, '7 5'))
   // the dashed extensions beyond B and beyond C
   parts.push(cg103Line(B[0], OY, 488, OY, c103.orange, 2, '6 5'))
   parts.push(cg103Line(OX, C[1], OX, 236, c103.orange, 2, '6 5'))
@@ -1990,8 +1993,8 @@ const cg103F7 = (title: string, desc: string): string => {
   parts.push(cg103Txt(B[0] + 12, B[1] + 20, 'B (8, 0)', 12, c103.ink, 'start', '700'))
   parts.push(cg103Txt(C[0] + 12, C[1] - 8, 'C (2, 6)', 12, c103.ink, 'start', '700'))
   parts.push(cg103Txt(196, 340, 'H (2, 2)', 11.5, c103.ink, 'end', '700'))
-  parts.push(cg103Halo(266, 356, 'G (3.3333333, 2)', 11, c103.ink, 'start', '700'))
-  parts.push(cg103Txt(296, 340, 'O (4, 2)', 11.5, c103.tealInk, 'start', '700'))
+  parts.push(cg103Halo(266, 362, 'G (3.3333333, 2)', 11, c103.ink, 'start', '700'))
+  parts.push(cg103Txt(290, 344, 'O (4, 2)', 11.5, c103.tealInk, 'middle', '700'))
   parts.push(cg103Badge(330, 320, '2:1', c103.orange))
   // footnotes
   parts.push(cg103Txt(380, 446, 'the pinned trio on (0, 0), (8, 0), (2, 6): H(2, 2), G(3.3333333, 2), O(4, 2) — all three on the horizontal y = 2, nobody planned it', 10.5, c103.ink, 'middle'))
@@ -2015,7 +2018,7 @@ const cg103F8 = (title: string, desc: string): string => {
   parts.push(cg103Txt(380, 16, 'THE ORIGIN IDENTITY — CIRCUMCENTRE AT O, SO H = A + B + C (u = 30 px)', 13, c103.ink, 'middle', '700'))
   // faint axes
   parts.push(cg103Line(170, OY, 560, OY, c103.faint, 2, '7 5'))
-  parts.push(cg103Line(OX, 545, OX, 120, c103.faint, 2, '7 5'))
+  parts.push(cg103Line(OX, 533, OX, 120, c103.faint, 2, '7 5'))
   // the circumcircle
   parts.push(cg103Circ(OX, OY, 5 * u, c103.teal, 2.6))
   // the triangle
@@ -2032,17 +2035,18 @@ const cg103F8 = (title: string, desc: string): string => {
   parts.push(cg103Line(435, 305, 495, 125, c103.deepTeal, 2.2))
   // points and labels
   parts.push(cg103Dot(OX, OY, c103.ink, 5))
-  parts.push(cg103Txt(OX - 12, OY + 18, 'O (0, 0) — the circumcentre', 11.5, c103.ink, 'end', '700'))
+  parts.push(cg103Txt(OX - 12, OY + 17, 'O (0, 0)', 11.5, c103.ink, 'end', '700'))
+  parts.push(cg103Txt(OX - 12, OY + 35, '— the circumcentre', 11.5, c103.ink, 'end', '700'))
   parts.push(cg103Dot(A[0], A[1], c103.ink, 5))
   parts.push(cg103Txt(A[0] + 12, A[1] - 6, 'A (3, 4)', 12, c103.ink, 'start', '700'))
   parts.push(cg103Dot(B[0], B[1], c103.ink, 5))
   parts.push(cg103Txt(B[0] - 12, B[1] - 6, 'B (−4, 3)', 12, c103.ink, 'end', '700'))
   parts.push(cg103Dot(C[0], C[1], c103.ink, 5))
-  parts.push(cg103Txt(C[0] + 12, C[1] + 4, 'C (5, 0)', 12, c103.ink, 'start', '700'))
+  parts.push(cg103Txt(C[0] + 12, C[1] + 16, 'C (5, 0)', 12, c103.ink, 'start', '700'))
   parts.push(cg103Circ(H[0], H[1], 10, c103.amber, 2.2))
   parts.push(cg103Dot(H[0], H[1], c103.orange, 5.5))
   parts.push(cg103Halo(H[0] + 16, H[1] - 6, 'H = A + B + C = (4, 7)', 12, c103.ink, 'start', '700'))
-  parts.push(cg103Txt(500, 250, 'altitude slope −7', 10.5, c103.deepTeal, 'start', '600'))
+  parts.push(cg103Txt(508, 250, 'altitude slope −7', 10.5, c103.deepTeal, 'start', '600'))
   parts.push(cg103Txt(458, 200, 'altitude slope 3', 10.5, c103.deepTeal, 'end', '600'))
   parts.push(cg103Txt(435, 396, 'all radii = 5', 10.5, c103.amber, 'middle', '700'))
   // footnotes
@@ -2144,7 +2148,7 @@ const cg103S3 = (title: string, desc: string): string => {
     cg103Halo(A[0] - 22, A[1] + 16, 'A = H(0, 0)', 12, c103.red),
     cg103Halo(B[0] + 32, B[1] + 16, 'B(9, 0)', 12.5),
     cg103Halo(C[0] - 26, C[1] - 10, 'C(0, 12)', 12.5),
-    cg103Halo(G[0] - 8, G[1] + 20, 'G(3, 4)', 12.5, c103.orange),
+    cg103Halo(G[0] - 8, G[1] + 4, 'G(3, 4)', 12.5, c103.orange, 'end'),
     cg103Halo(O[0] + 52, O[1] - 6, 'O(4.5, 6)', 12.5, c103.orange, 'start'),
     cg103Halo(I[0] + 6, I[1] - 12, 'I(3, 3), r = 3', 12, c103.tealInk, 'start'),
     cg103Badge(476, 74, '3'),
@@ -2152,8 +2156,10 @@ const cg103S3 = (title: string, desc: string): string => {
     cg103Halo(476, 124, 'ratio 2 : 1, G = (H + 2O)/3', 11.5, c103.tealInk),
     cg103Halo(476, 142, 'excentre opposite A:', 11.5, c103.tealInk),
     cg103Halo(476, 160, '(18, 18) with r_a = 18', 11.5, c103.tealInk),
-    cg103Halo(300, 522, 'the 9-12-15 capstone: every centre lands on clean addresses — R = 7.5, r = Δ/s = 54/18 = 3, r_a = 54/3 = 18', 12, c103.ink),
-    cg103Halo(300, 542, 'the dashed Euler line runs from the orthocentre A through G to O — the centroid one third of the way along', 12, c103.tealInk),
+    cg103Halo(280, 498, 'the 9-12-15 capstone: every centre lands on clean addresses —', 12, c103.ink),
+    cg103Halo(280, 516, 'R = 7.5, r = Δ/s = 54/18 = 3, r_a = 54/3 = 18', 12, c103.ink),
+    cg103Halo(280, 534, 'the dashed Euler line runs from the orthocentre A through G to O —', 12, c103.tealInk),
+    cg103Halo(280, 552, 'the centroid one third of the way along', 12, c103.tealInk),
   ].join(''))
 }
 
@@ -2182,8 +2188,10 @@ const cg103S4 = (title: string, desc: string): string => {
     cg103Halo(476, 124, 'the third audits it:', 11.5, c103.tealInk),
     cg103Halo(476, 142, 'slope AH = 2.25/3 = 3/4', 11.5, c103.tealInk),
     cg103Halo(476, 160, 'against slope BC = −4/3', 11.5, c103.tealInk),
-    cg103Halo(300, 522, 'altitude from C is vertical against AB; altitude from B carries slope −3/4 against AC\u2019s 4/3 — they cross at H(3, 2.25)', 12, c103.ink),
-    cg103Halo(300, 542, 'the audit: the altitude from A rises at 3/4 and also passes H — slope products (3/4)(−4/3) = −1 close the case', 12, c103.tealInk),
+    cg103Halo(280, 498, 'altitude from C is vertical against AB; altitude from B carries slope −3/4', 12, c103.ink),
+    cg103Halo(280, 516, 'against AC\u2019s 4/3 — they cross at H(3, 2.25)', 12, c103.ink),
+    cg103Halo(280, 534, 'the audit: the altitude from A rises at 3/4 and also passes H —', 12, c103.tealInk),
+    cg103Halo(280, 552, 'slope products (3/4)(−4/3) = −1 close the case', 12, c103.tealInk),
   ].join(''))
 }
 
@@ -2202,22 +2210,22 @@ const cg103S4 = (title: string, desc: string): string => {
 /* ------------------------------------------------------------------ */
 
 const c104 = {
-  ink: '#7c3aed', // primary text — deep burnt-orange ink
-  mid: '#7c3aed', // violet — computed values, second-level labels
-  orange: '#7c3aed', // bright orange — structure strokes, rays
-  teal: '#059669', // emerald — circles, secondary structure
-  tealInk: '#334155', // slate ink — teal primary text, captions
-  deepTeal: '#059669', // deep teal — heavy secondary strokes, distance chords
+  ink: '#9a3412', // primary text — deep burnt-orange ink
+  mid: '#ea580c', // vivid orange — computed values, second-level labels
+  orange: '#f97316', // bright orange — structure strokes, rays
+  teal: '#0d9488', // vivid teal — circles, secondary structure
+  tealInk: '#0f766e', // teal ink — teal primary text, captions
+  deepTeal: '#115e59', // deep teal — heavy secondary strokes, distance chords
   amber: '#d97706', // bright amber — angle arcs, pinned values
-  lime: '#64748b', // slate — tick numerals, footprint labels
+  lime: '#65a30d', // bright lime — tick numerals, footprint labels
   red: '#dc2626', // vivid red — right angles, warnings
-  panel: '#e2e8f0', // light slate fill
-  panel2: '#e2e8f0', // light slate fill
-  panel3: '#e2e8f0', // light slate fill
-  sep: '#e2e8f0', // separators, faint fills
-  faint: '#94a3b8', // faint grids, dashed guides
+  panel: '#ffedd5', // orange tinted fill
+  panel2: '#fef3c7', // amber tinted fill
+  panel3: '#ccfbf1', // teal tinted fill
+  sep: '#fed7aa', // separators, faint fills
+  faint: '#5eead4', // faint grids, dashed guides
   white: '#ffffff',
-  paper: '#ffffff',
+  paper: '#fffdf5',
 }
 const f104 = 'Segoe UI, Helvetica Neue, Arial, sans-serif'
 
@@ -2274,7 +2282,7 @@ const cg104Arc = (
 /** colour carried by the RING, never by the digit                       */
 const cg104Badge = (x: number, y: number, s: string, ring = c104.amber): string =>
   `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${c104.white}" stroke="${ring}" stroke-width="3"/>` +
-  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f104}" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">${s}</text>`
+  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f104}" font-size="11.5" fill="#1c1917" text-anchor="middle" font-weight="700">${s}</text>`
 
 const cg104RA = (
   cx: number, cy: number, ux: number, uy: number, vx: number, vy: number, s = 13, color = c104.red,
@@ -2326,7 +2334,7 @@ const cg104F1 = (title: string, desc: string): string => {
     cg104Line(ox, oy, P[0] + 14 * Math.cos((-53.1301024 * Math.PI) / 180), P[1] + 14 * Math.sin((-53.1301024 * Math.PI) / 180), c104.teal, 2.6),
     cg104Dot(P[0], P[1], c104.orange, 5.5),
     cg104Halo(P[0] + 66, P[1] - 10, 'P(5, 53.1301024°)', 12.5, c104.orange, 'start'),
-    cg104Halo(ox + 130, oy - 16, 'r = 5 — the radius vector', 12, c104.tealInk),
+    cg104Halo(ox + 220, oy - 34, 'r = 5 — the radius vector', 12, c104.tealInk, 'start'),
     cg104Arc(ox, oy, 62, 0, -53.1301024, c104.amber, 2),
     cg104Halo(ox + 86, oy - 34, 'θ = 53.1301024°', 12, c104.amber, 'start'),
     cg104Arc(ox, oy, 88, 0, -26, c104.faint, 1.4),
@@ -2334,8 +2342,9 @@ const cg104F1 = (title: string, desc: string): string => {
     cg104Badge(452, 96, '1'),
     cg104Halo(452, 130, 'the address is a walk:', 11.5, c104.tealInk),
     cg104Halo(452, 148, 'face 53.1301024°, walk 5', 11.5, c104.tealInk),
-    cg104Halo(280, 500, 'the pole replaces the origin, the polar axis replaces the x-axis, and the address (5, 53.1301024°)', 12, c104.ink),
-    cg104Halo(280, 520, 'means: stand at the pole, face 53.1301024° anticlockwise from the axis, walk 5 units — distance and direction', 12, c104.tealInk),
+    cg104Halo(280, 482, 'the pole replaces the origin, the polar axis replaces the x-axis,', 12, c104.ink),
+    cg104Halo(280, 501, 'and the address (5, 53.1301024°) means: stand at the pole, face 53.1301024°', 12, c104.ink),
+    cg104Halo(280, 520, 'anticlockwise from the axis, walk 5 units — distance and direction', 12, c104.tealInk),
   ].join(''))
 }
 
@@ -2363,8 +2372,9 @@ const cg104F2 = (title: string, desc: string): string => {
     cg104Badge(452, 96, '2'),
     cg104Halo(452, 130, 'the drop turns polar', 11.5, c104.tealInk),
     cg104Halo(452, 148, 'into the old right triangle', 11.5, c104.tealInk),
-    cg104Halo(280, 500, 'x = r·cos(53.1301024°) = 5 × 0.6 = 3 and y = r·sin(53.1301024°) = 5 × 0.8 = 4 — the conversion pair', 12, c104.ink),
-    cg104Halo(280, 520, 'is Pythagoras wearing a compass: the hypotenuse is r, the legs are the drops, the angle sits at the pole', 12, c104.tealInk),
+    cg104Halo(280, 484, 'x = r·cos(53.1301024°) = 5 × 0.6 = 3 and y = r·sin(53.1301024°) = 5 × 0.8 = 4 — the conversion pair', 12, c104.ink),
+    cg104Halo(280, 503, 'is Pythagoras wearing a compass: the hypotenuse is r, the legs are the drops,', 12, c104.tealInk),
+    cg104Halo(280, 522, 'the angle sits at the pole', 12, c104.tealInk),
   ].join(''))
 }
 
@@ -2413,17 +2423,18 @@ const cg104F4 = (title: string, desc: string): string => {
     cg104Halo(ox - 4, oy + 22, 'O', 12.5, c104.ink),
     cg104Line(ox, oy, P[0], P[1], c104.orange, 2.8),
     cg104Dot(P[0], P[1], c104.orange, 6),
-    cg104Halo(P[0] + 8, P[1] - 14, 'one point', 12.5, c104.orange, 'start'),
+    cg104Halo(P[0] + 8, P[1] + 28, 'one point', 12.5, c104.orange, 'start'),
     cg104Arc(ox, oy, 54, 0, -53.1301024, c104.amber, 2),
     cg104Circ(P[0] + 26, P[1] - 26, 13, c104.teal, 1.6, '3 3'),
     cg104Head(P[0] + 26 + 13 * Math.cos((300 * Math.PI) / 180), P[1] - 26 + 13 * Math.sin((300 * Math.PI) / 180), Math.sin((300 * Math.PI) / 180), -Math.cos((300 * Math.PI) / 180), c104.teal),
-    cg104Halo(P[0] + 30, P[1] - 52, '+360°k — one full turn', 11, c104.teal, 'start'),
+    cg104Halo(P[0] + 8, P[1] - 64, '+360°k — one full turn', 11, c104.teal, 'start'),
     cg104Badge(478, 108, '4'),
     cg104Halo(478, 140, '(5, 53.1301024°)', 11.5, c104.ink),
     cg104Halo(478, 158, '= (5, 413.1301024°)', 11.5, c104.tealInk),
     cg104Halo(478, 176, '= (−5, 233.1301024°)', 11.5, c104.tealInk),
-    cg104Halo(300, 500, 'one full turn returns to the same ray, and a negative radius walks the OPPOSITE ray — so the polar name of a', 12, c104.ink),
-    cg104Halo(300, 520, 'point is a FAMILY, (r, θ + 360k) = (−r, θ + 180), while the Cartesian pair (3, 4) stays unique — both systems, honestly kept', 12, c104.tealInk),
+    cg104Halo(300, 482, 'one full turn returns to the same ray, and a negative radius walks the OPPOSITE ray —', 12, c104.ink),
+    cg104Halo(300, 501, 'so the polar name of a point is a FAMILY, (r, θ + 360k) = (−r, θ + 180), while the Cartesian', 12, c104.ink),
+    cg104Halo(300, 520, 'pair (3, 4) stays unique — both systems, honestly kept', 12, c104.tealInk),
   ].join(''))
 }
 
@@ -2454,12 +2465,13 @@ const cg104F5 = (title: string, desc: string): string => {
     cg104Halo(P[0] + 12, P[1] - 6, '= (3, 233.1301024°)', 12, c104.tealInk, 'start'),
     cg104Halo(P[0] + 12, P[1] + 12, 'the honest same point', 11, c104.tealInk, 'start'),
     cg104Badge(486, 460, '5'),
-    cg104Halo(486, 492, 'a negative r is not a', 11.5, c104.tealInk),
-    cg104Halo(486, 510, 'forbidden address — it is', 11.5, c104.tealInk),
-    cg104Halo(486, 528, 'a walk down the OPPOSITE', 11.5, c104.tealInk),
-    cg104Halo(486, 546, 'ray: (−r, θ) = (r, θ + 180°)', 11.5, c104.tealInk),
-    cg104Halo(280, 572, 'the polar frame survives its own negative sign: (−3, 53.1301024°) and (3, 233.1301024°) are two names for one', 12, c104.ink),
-    cg104Halo(280, 592, 'point — Cartesian (−1.8, −2.4) — because walking 3 backwards along a ray is walking 3 forwards down its opposite', 12, c104.tealInk),
+    cg104Halo(486, 482, 'a negative r is not a', 11.5, c104.tealInk),
+    cg104Halo(486, 500, 'forbidden address — it is', 11.5, c104.tealInk),
+    cg104Halo(486, 518, 'a walk down the OPPOSITE', 11.5, c104.tealInk),
+    cg104Halo(486, 536, 'ray: (−r, θ) = (r, θ + 180°)', 11.5, c104.tealInk),
+    cg104Halo(280, 554, 'the polar frame survives its own negative sign: (−3, 53.1301024°) and (3, 233.1301024°)', 12, c104.ink),
+    cg104Halo(280, 573, 'are two names for one point — Cartesian (−1.8, −2.4) — because walking 3 backwards', 12, c104.ink),
+    cg104Halo(280, 592, 'along a ray is walking 3 forwards down its opposite', 12, c104.tealInk),
   ].join(''))
 }
 
@@ -2491,8 +2503,9 @@ const cg104F6 = (title: string, desc: string): string => {
     cg104Badge(452, 96, '6'),
     cg104Halo(452, 130, 'd² = r₁² + r₂² − 2r₁r₂·cos(θ₂ − θ₁)', 11.5, c104.tealInk),
     cg104Halo(452, 148, 'the cosine rule in polar dress', 11.5, c104.tealInk),
-    cg104Halo(280, 500, 'the two radius vectors and the wanted chord close a triangle whose included angle is θ₂ − θ₁ = 90° — the cosine rule', 12, c104.ink),
-    cg104Halo(280, 520, 'hands over d² = 9 + 16 − 0 = 25, d = 5; and (2, 30°) against (3, 150°) gives √19 = 4.3588989 with angle 120°', 12, c104.tealInk),
+    cg104Halo(280, 482, 'the two radius vectors and the wanted chord close a triangle whose included angle is', 12, c104.ink),
+    cg104Halo(280, 501, 'θ₂ − θ₁ = 90° — the cosine rule hands over d² = 9 + 16 − 0 = 25, d = 5; and', 12, c104.ink),
+    cg104Halo(280, 520, '(2, 30°) against (3, 150°) gives √19 = 4.3588989 with angle 120°', 12, c104.tealInk),
   ].join(''))
 }
 
@@ -2506,7 +2519,7 @@ const cg104F7 = (title: string, desc: string): string => {
   const r3 = 3 * u
   const W = [ox + 1.5 * u, oy - 2.5980762 * u]
   const Far = [ox + 6 * u, oy]
-  return cg104Svg(560, 540, title, desc, [
+  return cg104Svg(560, 576, title, desc, [
     cg104Line(ox - 40, oy, ox + 420, oy, c104.faint, 1.4, '5 5'),
     cg104Line(ox, oy + 20, ox, 130, c104.faint, 1.4, '5 5'),
     cg104Circ(Cx, oy, r3, c104.teal, 2.8),
@@ -2522,16 +2535,18 @@ const cg104F7 = (title: string, desc: string): string => {
     cg104Dot(W[0], W[1], c104.orange, 5.5),
     cg104Dot(Far[0], Far[1], c104.teal, 5),
     cg104Halo(ox - 6, oy + 22, 'O — the pole', 12, c104.ink),
-    cg104Halo(Far[0] + 6, oy + 20, '(6, 0) — the far end of the diameter', 11.5, c104.tealInk, 'start'),
+    cg104Halo(Far[0] - 10, oy + 22, '(6, 0) — the far end', 11.5, c104.tealInk, 'end'),
+    cg104Halo(Far[0] - 10, oy + 40, 'of the diameter', 11.5, c104.tealInk, 'end'),
     cg104Halo(W[0] - 12, W[1] - 10, 'witness: polar (3, 60°)', 12, c104.orange, 'end'),
     cg104Halo(W[0] - 12, W[1] + 8, '= Cartesian (1.5, 2.5980762)', 11.5, c104.mid, 'end'),
     cg104Halo((ox + W[0]) / 2 + 6, (oy + W[1]) / 2 + 16, 'r = 6·cos60° = 3', 12, c104.amber),
     cg104Badge(452, 96, '7'),
     cg104Halo(452, 130, 'r = 2a·cosθ: centre (a, 0),', 11.5, c104.tealInk),
     cg104Halo(452, 148, 'radius a, THROUGH the pole', 11.5, c104.tealInk),
-    cg104Halo(280, 490, 'every ray from the pole meets the circle again exactly at r = 2a·cosθ — at θ = 60° the radius is 3 and the point', 12, c104.ink),
-    cg104Halo(280, 510, '(1.5, 2.5980762) sits exactly 3 from the centre (3, 0); Thales closes the proof: the diameter at the pole', 12, c104.tealInk),
-    cg104Halo(280, 530, 'subtends a right angle at every circle point, and the right triangle hands over r = 6·cosθ on the hypotenuse', 12, c104.tealInk),
+    cg104Halo(280, 484, 'every ray from the pole meets the circle again exactly at r = 2a·cosθ — at θ = 60°', 12, c104.ink),
+    cg104Halo(280, 503, 'the radius is 3 and the point (1.5, 2.5980762) sits exactly 3 from the centre (3, 0);', 12, c104.ink),
+    cg104Halo(280, 522, 'Thales closes the proof: the diameter at the pole subtends a right angle at every', 12, c104.tealInk),
+    cg104Halo(280, 541, 'circle point, and the right triangle hands over r = 6·cosθ on the hypotenuse', 12, c104.tealInk),
   ].join(''))
 }
 
@@ -2590,8 +2605,9 @@ const cg104S1 = (title: string, desc: string): string => {
     cg104Badge(452, 96, '1'),
     cg104Halo(452, 130, 'the 3-4-5 at scale 2:', 11.5, c104.tealInk),
     cg104Halo(452, 148, 'r = 10, θ = 53.1301024°', 11.5, c104.tealInk),
-    cg104Halo(280, 500, 'r = the square root of 6² + 8² = 10 and atan2(8, 6) = 53.1301024° — the same angle as (3, 4), the same triangle doubled', 12, c104.ink),
-    cg104Halo(280, 520, 'the polar address is (10, 53.1301024°): doubling a Cartesian point doubles r and leaves θ untouched', 12, c104.tealInk),
+    cg104Halo(280, 482, 'r = the square root of 6² + 8² = 10 and atan2(8, 6) = 53.1301024° —', 12, c104.ink),
+    cg104Halo(280, 501, 'the same angle as (3, 4), the same triangle doubled: the polar address is (10, 53.1301024°):', 12, c104.ink),
+    cg104Halo(280, 520, 'doubling a Cartesian point doubles r and leaves θ untouched', 12, c104.tealInk),
   ].join(''))
 }
 
@@ -2616,8 +2632,9 @@ const cg104S2 = (title: string, desc: string): string => {
     cg104Halo(470, 146, 'θ = 225° (QIII)', 11.5, c104.tealInk),
     cg104Halo(470, 164, 'arctan(1) alone: 45°', 11.5, c104.mid),
     cg104Halo(470, 182, '— it cannot see QIII', 11.5, c104.mid),
-    cg104Halo(280, 500, 'both coordinates negative puts the point in quadrant III: the reference angle is arctan(1) = 45° and the honest polar', 12, c104.ink),
-    cg104Halo(280, 520, 'angle is 180° + 45° = 225° — atan2(−1, −1) reads the signs with the ratio; arctan(−1/−1) alone would print 45° and lie', 12, c104.tealInk),
+    cg104Halo(280, 482, 'both coordinates negative puts the point in quadrant III: the reference angle is', 12, c104.ink),
+    cg104Halo(280, 501, 'arctan(1) = 45° and the honest polar angle is 180° + 45° = 225° — atan2(−1, −1) reads the', 12, c104.ink),
+    cg104Halo(280, 520, 'signs with the ratio; arctan(−1/−1) alone would print 45° and lie', 12, c104.tealInk),
   ].join(''))
 }
 
@@ -2636,7 +2653,7 @@ const cg104S3 = (title: string, desc: string): string => {
     cg104Dot(P2[0], P2[1], c104.orange, 5.5),
     cg104Halo(P1[0] + 40, P1[1] + 14, 'P₁(5, 20°)', 12, c104.orange, 'start'),
     cg104Halo(P2[0] - 10, P2[1] - 12, 'P₂(3, 80°)', 12, c104.orange, 'end'),
-    cg104Halo(P1[0] / 2 + 18, oy - 12, 'r₁ = 5', 12, c104.tealInk),
+    cg104Halo(P1[0] - 30, P1[1] + 34, 'r₁ = 5', 12, c104.tealInk),
     cg104Halo(P2[0] - 28, P2[1] + 40, 'r₂ = 3', 12, c104.tealInk, 'end'),
     cg104Halo((P1[0] + P2[0]) / 2 + 30, (P1[1] + P2[1]) / 2, 'd = √19 = 4.3588989', 12.5, c104.amber, 'start'),
     cg104Arc(ox, oy, 54, -80, -20, c104.amber, 2),
@@ -2644,8 +2661,9 @@ const cg104S3 = (title: string, desc: string): string => {
     cg104Badge(462, 96, '3'),
     cg104Halo(462, 128, 'd² = 25 + 9 − 30·cos60°', 11.5, c104.tealInk),
     cg104Halo(462, 146, '= 34 − 15 = 19', 11.5, c104.tealInk),
-    cg104Halo(280, 500, 'the included angle at the pole is θ₂ − θ₁ = 60°, so the cosine rule gives d² = 25 + 9 − 2·5·3·0.5 = 19', 12, c104.ink),
-    cg104Halo(280, 520, 'the same √19 = 4.3588989 as the pinned (2, 30°)-(3, 150°) pair — different rays, same cosine, same distance', 12, c104.tealInk),
+    cg104Halo(280, 508, 'the included angle at the pole is θ₂ − θ₁ = 60°, so the cosine rule gives d² = 25 + 9 −', 12, c104.ink),
+    cg104Halo(280, 527, '2·5·3·0.5 = 19 — the same √19 = 4.3588989 as the pinned (2, 30°)-(3, 150°) pair —', 12, c104.ink),
+    cg104Halo(280, 546, 'different rays, same cosine, same distance', 12, c104.tealInk),
   ].join(''))
 }
 
@@ -2661,22 +2679,22 @@ const cg104S3 = (title: string, desc: string): string => {
 /* family, the cg105 locus-curve hue family per the master plan)       */
 /* ------------------------------------------------------------------ */
 const c105 = {
-  ink: '#7c3aed', // primary text — slate ink
+  ink: '#4c1d95', // primary text — deep violet ink
   violet: '#7c3aed', // vivid violet — locus curves, structure strokes
-  mid: '#7c3aed', // mid purple — moving points, secondary structure
-  teal: '#059669', // teal — witnesses, computed values, machines
-  tealInk: '#059669', // deep slate ink — teal text, captions
-  amber: '#d97706', // amber — key pinned values, equal marks, highlights
-  orange: '#7c3aed', // orange — refused points, accents, would-be members
-  red: '#dc2626', // red — warnings, forbidden, right angles
-  green: '#2563eb', // green — verdicts, stamps, the ONE verdict line
-  panel: '#e2e8f0', // light slate fill
-  panel2: '#e2e8f0', // light slate fill
-  panel3: '#e2e8f0', // cyan tinted fill
-  sep: '#e2e8f0', // violet-100 separators, box fills
-  faint: '#e2e8f0', // violet-300 faint grids, dashed guides
+  mid: '#9333ea', // mid purple — moving points, secondary structure
+  teal: '#0e7490', // teal — witnesses, computed values, machines
+  tealInk: '#155e75', // deep teal ink — teal text, captions
+  amber: '#b45309', // amber — key pinned values, equal marks, highlights
+  orange: '#c2410c', // orange — refused points, accents, would-be members
+  red: '#b91c1c', // red — warnings, forbidden, right angles
+  green: '#15803d', // green — verdicts, stamps, the ONE verdict line
+  panel: '#ede9fe', // violet tinted fill
+  panel2: '#fef9c3', // amber tinted fill
+  panel3: '#cffafe', // cyan tinted fill
+  sep: '#ddd6fe', // violet-100 separators, box fills
+  faint: '#c4b5fd', // violet-300 faint grids, dashed guides
   white: '#ffffff',
-  paper: '#e2e8f0',
+  paper: '#faf5ff',
 }
 const f105 = 'Segoe UI, Helvetica Neue, Arial, sans-serif'
 
@@ -2773,7 +2791,7 @@ const cg105Arrow = (
 /** colour carried by the RING, never by the digit                       */
 const cg105Badge = (x: number, y: number, s: string, ring = c105.amber): string =>
   `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${c105.white}" stroke="${ring}" stroke-width="3"/>` +
-  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f105}" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">${s}</text>`
+  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f105}" font-size="11.5" fill="#1c1917" text-anchor="middle" font-weight="700">${s}</text>`
 
 /** single equal-length tick across a segment at fraction t of the way  */
 const cg105Tick = (
@@ -2842,12 +2860,13 @@ const cg105F1 = (title: string, desc: string): string => {
   parts.push(cg105Halo(px + 14, py + 8, 'PA = 3 at every instant', 11, c105.tealInk, 'start'))
   // refused points: one inside, one outside
   parts.push(cg105Dot(OX + u, OY, c105.orange, 4.5))
-  parts.push(cg105Txt(OX + u + 12, OY + 22, 'PA = 1 < 3 — refused', 11, c105.orange, 'start', '700'))
+  parts.push(cg105Txt(OX + u + 130, OY + 22, 'PA = 1 < 3 — refused', 11, c105.orange, 'start', '700'))
   const [rx, ry] = pt(10.3, Math.sqrt(20) * u)
   parts.push(cg105Dot(rx, ry, c105.orange, 4.5))
   parts.push(cg105Txt(rx + 12, ry + 4, 'PA = √20 = 4.4721360 — refused', 11, c105.orange, 'start', '700'))
-  parts.push(cg105Txt(560, 92, 'the condition PA = 3 prices the WHOLE circle —', 11.5, c105.violet, 'middle', '700'))
-  parts.push(cg105Txt(560, 108, 'every point of the rim qualifies, nothing else does', 11.5, c105.violet, 'middle', '700'))
+  parts.push(cg105Txt(590, 134, 'the condition PA = 3 prices the WHOLE circle —', 11.5, c105.violet, 'middle', '700'))
+  parts.push(cg105Txt(590, 150, 'every point of the rim qualifies,', 11.5, c105.violet, 'middle', '700'))
+  parts.push(cg105Txt(590, 166, 'nothing else does', 11.5, c105.violet, 'middle', '700'))
   parts.push(cg105Txt(380, 420, 'the point moves; the condition does not: PA = 3 holds at every instant, so the traced path is exactly the set of points at distance 3 from A', 10.5, c105.tealInk, 'middle'))
   parts.push(cg105Txt(380, 434, 'that set — all of it, and nothing more — is the LOCUS of the condition; the current point carries the trail of every past position', 10.5, c105.tealInk, 'middle'))
   return cg105Svg(760, 446, title, desc, parts)
@@ -2865,7 +2884,7 @@ const cg105F2 = (title: string, desc: string): string => {
   const OX = 200, OY = 335, u = 55
   const sx = (x: number): number => OX + x * u
   const sy = (y: number): number => OY - y * u
-  parts.push(cg105Txt(380, 18, 'THE PERPENDICULAR-BISECTOR MACHINE — PA = PB FOR A(1, 2), B(5, 4), TRUE TO SCALE', 13, c105.ink, 'middle', '700'))
+  parts.push(cg105Txt(380, 14, 'THE PERPENDICULAR-BISECTOR MACHINE — PA = PB FOR A(1, 2), B(5, 4), TRUE TO SCALE', 13, c105.ink, 'middle', '700'))
   for (let k = -1; k <= 9; k++) parts.push(cg105Line(sx(k), 40, sx(k), 430, c105.faint, 0.8, ''))
   for (let k = -1; k <= 6; k++) parts.push(cg105Line(70, sy(k), 700, sy(k), c105.faint, 0.8, ''))
   parts.push(cg105Line(60, OY, 706, OY, c105.tealInk, 2.2))
@@ -2877,10 +2896,10 @@ const cg105F2 = (title: string, desc: string): string => {
   parts.push(cg105Txt(OX - 12, OY + 18, 'O', 11.5, c105.tealInk, 'end', '700'))
   // the bisector line 2x + y = 9
   parts.push(cg105Line(sx(2), sy(5), sx(5.5), sy(-2), c105.green, 3))
-  parts.push(cg105Txt(sx(2.18), sy(5) - 12, 'PA = PB ⟺ 2x + y = 9', 12.5, c105.green, 'middle', '700'))
+  parts.push(cg105Txt(sx(2.18), sy(5) - 26, 'PA = PB ⟺ 2x + y = 9', 12.5, c105.green, 'middle', '700'))
   // the segment AB
   parts.push(cg105Line(sx(1), sy(2), sx(5), sy(4), c105.mid, 2, '6 5'))
-  parts.push(cg105Txt(sx(3), sy(3) + 22, 'AB — the dashed segment', 10.5, c105.mid, 'middle'))
+  parts.push(cg105Txt(sx(4), sy(4) - 8, 'AB — the dashed segment', 10.5, c105.mid, 'middle'))
   // witness P(3,3): the midpoint
   parts.push(cg105Line(sx(1), sy(2), sx(3), sy(3), c105.amber, 2.4))
   parts.push(cg105Line(sx(5), sy(4), sx(3), sy(3), c105.amber, 2.4))
@@ -2896,8 +2915,8 @@ const cg105F2 = (title: string, desc: string): string => {
   parts.push(cg105Dot(sx(4), sy(1), c105.teal, 4.5))
   parts.push(cg105Halo(sx(4.12), sy(1) + 20, 'Q(4, 1): 2·4 + 1 = 9 — on the line, NOT the midpoint', 11, c105.tealInk, 'start', '700'))
   parts.push(cg105Halo(sx(4.6), sy(2.55), 'QA = QB = √10 = 3.1622777', 11, c105.teal, 'start', '700'))
-  parts.push(cg105Txt(380, 452, 'one tick on PA and one on PB: the equal-length mark. The line was GUARANTEED linear — the squared terms x² + y² die on both sides', 10.5, c105.ink, 'middle'))
-  return cg105Svg(760, 464, title, desc, parts)
+  parts.push(cg105Txt(380, 470, 'one tick on PA and one on PB: the equal-length mark. The line was GUARANTEED linear — the squared terms x² + y² die on both sides', 10.5, c105.ink, 'middle'))
+  return cg105Svg(760, 482, title, desc, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -2945,9 +2964,9 @@ const cg105F3 = (title: string, desc: string): string => {
   parts.push(cg105Txt(96, sy(2) + 18, 'i.e. y = x²/8 + 2', 11, c105.violet, 'middle', '600'))
   parts.push(cg105Txt(sx(-4), OY + 20, '−4', 10.5, c105.tealInk, 'middle'))
   parts.push(cg105Txt(sx(4), OY + 20, '4', 10.5, c105.tealInk, 'middle'))
-  parts.push(cg105Txt(380, 392, 'the vertex (0, 2) sits exactly halfway between focus and directrix; every curve point repeats the same priced equality', 10.5, c105.tealInk, 'middle'))
-  parts.push(cg105Txt(380, 406, 'the PARABOLA enters here as a locus — its full conic treatment rides a later chapter', 10.5, c105.ink, 'middle'))
-  return cg105Svg(760, 418, title, desc, parts)
+  parts.push(cg105Txt(380, 408, 'the vertex (0, 2) sits exactly halfway between focus and directrix; every curve point repeats the same priced equality', 10.5, c105.tealInk, 'middle'))
+  parts.push(cg105Txt(380, 426, 'the PARABOLA enters here as a locus — its full conic treatment rides a later chapter', 10.5, c105.ink, 'middle'))
+  return cg105Svg(760, 436, title, desc, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -3061,7 +3080,7 @@ const cg105F5 = (title: string, desc: string): string => {
 /* ------------------------------------------------------------------ */
 const cg105F6 = (title: string, desc: string): string => {
   const parts: string[] = []
-  const CX = 380, CY = 235, u = 55, RA = 4 * u, RB = 3 * u
+  const CX = 380, CY = 235, u = 46, RA = 4 * u, RB = 3 * u
   const wx = CX + 4 * Math.cos(0.7) * u
   const wy = CY - 3 * Math.sin(0.7) * u
   const hx = CX + 4 * Math.cos(0.7) * u
@@ -3077,11 +3096,11 @@ const cg105F6 = (title: string, desc: string): string => {
   parts.push(cg105Line(CX, CY, CX + RA, CY, c105.teal, 2.6))
   parts.push(cg105Line(CX, CY, CX, CY - RB, c105.teal, 2.6))
   parts.push(cg105Halo(CX + RA / 2, CY - 10, 'a = 4', 11.5, c105.teal, 'middle', '700'))
-  parts.push(cg105Halo(CX - 24, CY - RB / 2, 'b = 3', 11.5, c105.teal, 'middle', '700'))
+  parts.push(cg105Halo(CX - 24, CY - RB / 2 - 16, 'b = 3', 11.5, c105.teal, 'middle', '700'))
   // swing point on the a-circle and the squeeze
   parts.push(cg105Line(CX, CY, hx, hy, c105.faint, 1.6, '4 4'))
   parts.push(cg105Dot(hx, hy, c105.mid, 4))
-  parts.push(cg105Halo(hx - 10, hy - 8, '(4cos 0.7, 4sin 0.7) on the a-circle', 10.8, c105.mid, 'end', '600'))
+  parts.push(cg105Halo(hx - 30, hy - 34, '(4cos 0.7, 4sin 0.7) on the a-circle', 10.8, c105.mid, 'end', '600'))
   parts.push(cg105Line(hx, hy, wx, wy, c105.orange, 1.8, '3 3'))
   parts.push(cg105Arrow(hx, hy + (wy - hy) / 2 + 8, hx, wy - 4, c105.orange, 1.8, '3 3'))
   parts.push(cg105Halo(hx - 10, (hy + wy) / 2 + 4, 'the ordinate is squeezed by b/a = 3/4', 10.8, c105.orange, 'end', '600'))
@@ -3092,15 +3111,15 @@ const cg105F6 = (title: string, desc: string): string => {
   parts.push(cg105Txt(140, 102, 'eliminate t: divide by 16', 10.8, c105.tealInk, 'middle', '600'))
   parts.push(cg105Txt(140, 118, 'and by 9, then add', 10.8, c105.tealInk, 'middle', '600'))
   parts.push(cg105Txt(614, 356, 'check at t = 0.7:', 11, c105.green, 'middle', '700'))
-  parts.push(cg105Txt(614, 372, 'cos²0.7 + sin²0.7 = 0.5849836 + 0.4150164', 10.8, c105.green, 'middle', '600'))
+  parts.push(cg105Txt(622, 372, 'cos²0.7 + sin²0.7 = 0.5849836 + 0.4150164', 10.8, c105.green, 'middle', '600'))
   parts.push(cg105Txt(614, 388, '= 1.0000000', 11, c105.green, 'middle', '700'))
   // vertices
   for (const v of [[RA, 0], [-RA, 0], [0, RB], [0, -RB]]) {
     parts.push(cg105Dot(CX + v[0], CY - v[1], c105.teal, 3.5))
   }
-  parts.push(cg105Txt(CX + RA, CY + 18, '(4, 0)', 10.5, c105.tealInk, 'middle'))
-  parts.push(cg105Txt(CX - RA, CY + 18, '(−4, 0)', 10.5, c105.tealInk, 'middle'))
-  parts.push(cg105Txt(CX + 44, CY - RB + 4, '(0, 3)', 10.5, c105.tealInk, 'middle'))
+  parts.push(cg105Txt(CX + RA + 20, CY + 18, '(4, 0)', 10.5, c105.tealInk, 'middle'))
+  parts.push(cg105Txt(CX - RA - 26, CY + 18, '(−4, 0)', 10.5, c105.tealInk, 'middle'))
+  parts.push(cg105Txt(CX + 44, CY - RB - 55, '(0, 3)', 10.5, c105.tealInk, 'middle'))
   parts.push(cg105Txt(CX + 44, CY + RB + 12, '(0, −3)', 10.5, c105.tealInk, 'middle'))
   parts.push(cg105Txt(380, 442, 'the cos drives the horizontal swing on the a-circle, the sin the vertical; the ellipse is the a-circle with its heights scaled by 3/4', 10.5, c105.tealInk, 'middle'))
   return cg105Svg(760, 454, title, desc, parts)
@@ -3115,7 +3134,7 @@ const cg105F6 = (title: string, desc: string): string => {
 /* ------------------------------------------------------------------ */
 const cg105F7 = (title: string, desc: string): string => {
   const parts: string[] = []
-  const OX = 250, OY = 245, u = 22
+  const OX = 250, OY = 245, u = 20
   const bx = OX + 10 * Math.cos(1) * u
   const by = OY - 10 * Math.sin(1) * u
   const px = OX + 4 * Math.cos(1) * u
@@ -3136,7 +3155,8 @@ const cg105F7 = (title: string, desc: string): string => {
   parts.push(cg105Dot(bx, by, c105.tealInk, 5))
   parts.push(cg105Dot(px, py, c105.amber, 5.5))
   parts.push(cg105Halo(OX - 14, OY + 20, 'O(0, 0)', 11, c105.ink, 'end', '700'))
-  parts.push(cg105Halo(bx + 6, by - 8, 'B = (10cos t, 10sin t) — the moving endpoint', 11, c105.tealInk, 'start', '700'))
+  parts.push(cg105Halo(bx - 30, by - 8, 'B = (10cos t, 10sin t)', 11, c105.tealInk, 'end', '700'))
+  parts.push(cg105Halo(bx - 30, by + 10, '— the moving endpoint', 11, c105.tealInk, 'end', '700'))
   parts.push(cg105Halo(px + 12, py + 6, 'P — the 2 : 3 cut', 11, c105.amber, 'start', '700'))
   // ratio ticks and labels along OB
   parts.push(cg105Tick(OX, OY, px, py, 0.5, c105.amber, 1))
@@ -3163,8 +3183,8 @@ const cg105F7 = (title: string, desc: string): string => {
   parts.push(cg105Txt(617, 309, 'the section formula of Lesson 1.2', 10.8, c105.ink, 'middle', '600'))
   parts.push(cg105Txt(617, 326, 'now runs on a MOVING endpoint —', 10.8, c105.ink, 'middle', '600'))
   parts.push(cg105Txt(617, 343, 'the ratio imports t into P', 10.8, c105.ink, 'middle', '600'))
-  parts.push(cg105Txt(380, 424, 'one fixed point, one moving endpoint, one fixed ratio: the section formula feeds the parameter into P and the radius-4 circle comes out for free', 10.5, c105.tealInk, 'middle'))
-  return cg105Svg(760, 436, title, desc, parts)
+  parts.push(cg105Txt(380, 460, 'one fixed point, one moving endpoint, one fixed ratio: the section formula feeds the parameter into P and the radius-4 circle comes out for free', 10.5, c105.tealInk, 'middle'))
+  return cg105Svg(760, 472, title, desc, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -3180,15 +3200,15 @@ const cg105F8 = (title: string, desc: string): string => {
   // PANEL A — a curve
   parts.push(cg105Rect(8, 26, 366, 208, c105.panel, 0.5, c105.sep, 1.8))
   parts.push(cg105Txt(191, 48, 'PANEL A — A CURVE: the whole rim', 12.5, c105.ink, 'middle', '700'))
-  parts.push(cg105Circ(191, 140, 64, c105.violet, 2.6))
+  parts.push(cg105Circ(191, 140, 38, c105.violet, 2.6))
   parts.push(cg105Dot(191, 140, c105.ink, 4.5))
-  const ax = 191 + 64 * Math.cos(0.7), ay = 140 - 64 * Math.sin(0.7)
+  const ax = 191 + 38 * Math.cos(0.7), ay = 140 - 38 * Math.sin(0.7)
   parts.push(cg105Line(191, 140, ax, ay, c105.amber, 2.2))
   parts.push(cg105Dot(ax, ay, c105.amber, 5))
   parts.push(cg105Halo(ax + 10, ay - 6, 'PA = 5 ✓', 11, c105.amber, 'start', '700'))
   parts.push(cg105Txt(191, 196, 'the condition PA = 5 (A the centre)', 10.8, c105.tealInk, 'middle', '600'))
-  parts.push(cg105Txt(191, 213, 'prices every rim point — and nothing else', 10.8, c105.tealInk, 'middle', '600'))
-  parts.push(cg105Txt(191, 230, 'x² + y² = 25', 11, c105.violet, 'middle', '700'))
+  parts.push(cg105Txt(191, 212, 'prices every rim point — and nothing else', 10.8, c105.tealInk, 'middle', '600'))
+  parts.push(cg105Txt(191, 228, 'x² + y² = 25', 11, c105.violet, 'middle', '700'))
   // PANEL B — a segment
   parts.push(cg105Rect(386, 26, 366, 208, c105.panel, 0.5, c105.sep, 1.8))
   parts.push(cg105Txt(569, 48, 'PANEL B — A SEGMENT: the in-between only', 12.5, c105.ink, 'middle', '700'))
@@ -3290,8 +3310,8 @@ const cg105S2 = (): string => {
   parts.push(cg105Line(A[0], A[1], B[0], B[1], c105.teal, 3))
   parts.push(cg105Dot(A[0], A[1], c105.tealInk, 5))
   parts.push(cg105Dot(B[0], B[1], c105.tealInk, 5))
-  parts.push(cg105Txt(A[0] - 4, A[1] + 22, 'A(−4, 0)', 11, c105.tealInk, 'middle', '700'))
-  parts.push(cg105Txt(B[0] + 4, B[1] + 22, 'B(4, 0)', 11, c105.tealInk, 'middle', '700'))
+  parts.push(cg105Txt(A[0] - 44, A[1] + 22, 'A(−4, 0)', 11, c105.tealInk, 'middle', '700'))
+  parts.push(cg105Txt(B[0] + 56, B[1] + 22, 'B(4, 0)', 11, c105.tealInk, 'middle', '700'))
   parts.push(cg105Line(P[0], P[1], A[0], A[1], c105.amber, 2.2))
   parts.push(cg105Line(P[0], P[1], B[0], B[1], c105.amber, 2.2))
   const [ua1, ua2] = unit(P[0], P[1], A[0], A[1])
@@ -3305,8 +3325,8 @@ const cg105S2 = (): string => {
   parts.push(cg105Txt(560, 148, 'the vertices A and B are NOT', 10.8, c105.orange, 'middle', '600'))
   parts.push(cg105Txt(560, 164, 'on the locus — the angle', 10.8, c105.orange, 'middle', '600'))
   parts.push(cg105Txt(560, 180, 'degenerates there', 10.8, c105.orange, 'middle', '600'))
-  parts.push(cg105Txt(380, 292, 'the drawn witness is priced: 16 + 16 = 32 exactly, and the equation agrees with the drawing to the pixel', 10.5, c105.tealInk, 'middle'))
-  return cg105Svg(760, 304, 'Solved on the figure: the right-angle locus on the diameter from (−4, 0) to (4, 0) is the circle x² + y² = 16, witnessed at (0, 4) with PA² + PB² = 32 = AB²', 'A violet circle of radius 128 pixels centred at (250, 160) carries the teal diameter from A(−4, 0) to B(4, 0) and the amber right-angle witness P(0, 4) with a red right-angle mark; notes state PA² + PB² = 32 = AB², the locus x² + y² = 16, and that the vertices are excluded.', parts)
+  parts.push(cg105Txt(380, 310, 'the drawn witness is priced: 16 + 16 = 32 exactly, and the equation agrees with the drawing to the pixel', 10.5, c105.tealInk, 'middle'))
+  return cg105Svg(760, 320, 'Solved on the figure: the right-angle locus on the diameter from (−4, 0) to (4, 0) is the circle x² + y² = 16, witnessed at (0, 4) with PA² + PB² = 32 = AB²', 'A violet circle of radius 128 pixels centred at (250, 160) carries the teal diameter from A(−4, 0) to B(4, 0) and the amber right-angle witness P(0, 4) with a red right-angle mark; notes state PA² + PB² = 32 = AB², the locus x² + y² = 16, and that the vertices are excluded.', parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -3317,7 +3337,7 @@ const cg105S2 = (): string => {
 /* ------------------------------------------------------------------ */
 const cg105S3 = (): string => {
   const parts: string[] = []
-  const OX = 250, OY = 190, u = 42
+  const OX = 250, OY = 190, u = 36
   const sx = (x: number): number => OX + x * u
   const sy = (y: number): number => OY - y * u
   parts.push(cg105Txt(380, 18, 'S3 — THE BISECTOR OF A(−2, 3), B(4, −1) IS THE LINE 3x − 2y = 1, TRUE TO SCALE', 13, c105.ink, 'middle', '700'))
@@ -3391,19 +3411,19 @@ const cg105S4 = (): string => {
 /* the cg106 shift+slope hue family per the master plan)               */
 /* ------------------------------------------------------------------ */
 const c106 = {
-  ink: '#dc2626', // primary text — deep red ink
+  ink: '#991b1b', // primary text — deep red ink
   red: '#dc2626', // vivid red — structure strokes, key curves, verdicts
   amber: '#d97706', // bright amber — connectors, key pinned values
-  orange: '#7c3aed', // violet — accent, second lines, moving parts
-  rose: '#dc2626', // vivid rose — highlights, witnesses
-  teal: '#059669', // teal accent — the NEW frame, dashed guides (sparing)
-  tealInk: '#334155', // slate ink — teal-primary labels
-  panel: '#e2e8f0', // red tinted fill
-  panel2: '#e2e8f0', // light slate fill
-  panel3: '#e2e8f0', // light slate fill
-  faint: '#e2e8f0', // red-200 faint grids, dashed guides
+  orange: '#ea580c', // vivid orange — accent, second lines, moving parts
+  rose: '#e11d48', // vivid rose — highlights, witnesses
+  teal: '#0d9488', // teal accent — the NEW frame, dashed guides (sparing)
+  tealInk: '#0f766e', // teal ink — teal-primary labels
+  panel: '#fee2e2', // red tinted fill
+  panel2: '#fef3c7', // amber tinted fill
+  panel3: '#ffedd5', // orange tinted fill
+  faint: '#fecaca', // red-200 faint grids, dashed guides
   white: '#ffffff',
-  paper: '#ffffff',
+  paper: '#fffdf5',
 }
 const f106 = 'Segoe UI, Helvetica Neue, Arial, sans-serif'
 
@@ -3467,7 +3487,7 @@ const cg106Arc = (
 /** colour carried by the RING, never by the digit                       */
 const cg106Badge = (x: number, y: number, s: string, ring = c106.amber): string =>
   `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${c106.white}" stroke="${ring}" stroke-width="3"/>` +
-  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f106}" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">${s}</text>`
+  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f106}" font-size="11.5" fill="#1c1917" text-anchor="middle" font-weight="700">${s}</text>`
 
 const cg106RA = (
   cx: number, cy: number, ux: number, uy: number, vx: number, vy: number, s = 13, color = c106.red,
@@ -3514,12 +3534,13 @@ const cg106F1 = (title: string, desc: string): string => {
   // old frame (solid red)
   parts.push(cg106Line(52, OY, 656, OY, c106.red, 2.8))
   parts.push(cg106Head(660, OY, 1, 0, c106.red))
-  parts.push(cg106Line(OX, 496, OX, 30, c106.red, 2.8))
+  parts.push(cg106Line(OX, 460, OX, 30, c106.red, 2.8))
   parts.push(cg106Head(OX, 26, 0, -1, c106.red))
   parts.push(cg106Txt(672, OY + 5, 'X', 12.5, c106.ink, 'start', '700'))
   parts.push(cg106Txt(106, 42, 'Y', 12.5, c106.ink, 'start', '700'))
   parts.push(cg106Dot(OX, OY, c106.ink, 4.5))
-  parts.push(cg106Txt(112, 452, 'O (0, 0) old · (−2, −3) new', 11.5, c106.ink, 'end', '700'))
+  parts.push(cg106Txt(112, 445, 'O (0, 0) old ·', 11.5, c106.ink, 'end', '700'))
+  parts.push(cg106Txt(112, 460, '(−2, −3) new', 11.5, c106.ink, 'end', '700'))
   for (const k of [2, 4, 6, 8, 10, 12]) {
     parts.push(cg106Line(px(k), OY - 5, px(k), OY + 5, c106.faint, 1.6))
     parts.push(cg106Txt(px(k), OY + 20, `${k}`, 10.5, c106.ink, 'middle'))
@@ -3531,7 +3552,7 @@ const cg106F1 = (title: string, desc: string): string => {
   // new frame (dashed teal) through O′(2,3)
   parts.push(cg106Line(60, py(3), 704, py(3), c106.teal, 2.2, '7 5'))
   parts.push(cg106Head(708, py(3), 1, 0, c106.teal))
-  parts.push(cg106Line(px(2), 470, px(2), 66, c106.teal, 2.2, '7 5'))
+  parts.push(cg106Line(px(2), 459, px(2), 66, c106.teal, 2.2, '7 5'))
   parts.push(cg106Head(px(2), 62, 0, -1, c106.teal))
   parts.push(cg106Txt(716, py(3) + 5, 'X', 12, c106.tealInk, 'start', '700'))
   parts.push(cg106Txt(px(2) + 8, 74, 'Y', 12, c106.tealInk, 'start', '700'))
@@ -3600,7 +3621,8 @@ const cg106F2 = (title: string, desc: string): string => {
   parts.push(cg106Line(CX, CY, CX + R, CY, c106.amber, 2.6))
   parts.push(cg106Txt(CX + R / 2, CY - 10, 'r = 4', 12, c106.amber, 'middle', '700'))
   parts.push(cg106Dot(CX, CY, c106.ink, 5.5))
-  parts.push(cg106Txt(CX + 10, CY + 22, 'centre (2, 3) — the new origin', 12, c106.tealInk, 'start', '700'))
+  parts.push(cg106Txt(CX + 10, CY + 22, 'centre (2, 3) —', 12, c106.tealInk, 'start', '700'))
+  parts.push(cg106Txt(CX + 10, CY + 37, 'the new origin', 12, c106.tealInk, 'start', '700'))
   // compass points of the circle on the new axes
   for (const q of [[CX + R, CY], [CX - R, CY], [CX, CY - R], [CX, CY + R]] as Array<[number, number]>) {
     parts.push(cg106Dot(q[0], q[1], c106.rose, 4))
@@ -3700,7 +3722,7 @@ const cg106F4 = (title: string, desc: string): string => {
   parts.push(cg106Head(px(-2), 76, 0, -1, c106.teal))
   // vertex + y-intercept
   parts.push(cg106Dot(px(-2), py(1), c106.rose, 5.5))
-  parts.push(cg106Txt(px(-2) + 12, py(1) + 18, 'vertex (−2, 1) — the new origin', 12, c106.tealInk, 'start', '700'))
+  parts.push(cg106Txt(px(-2) + 60, py(1) - 17, 'vertex (−2, 1) — the new origin', 12, c106.tealInk, 'start', '700'))
   parts.push(cg106Dot(px(0), py(5), c106.orange, 4.5))
   parts.push(cg106Txt(px(0) + 10, py(5) - 6, '(0, 5)', 11, c106.ink, 'start', '700'))
   // the two descriptions
@@ -3786,9 +3808,9 @@ const cg106F6 = (title: string, desc: string): string => {
   parts.push(cg106Arrow(OX, OY, OX - L, OY + L, c106.amber, 2.6, '7 5')) // the (−3, −3) walk
   parts.push(cg106Arrow(OX, OY, OX + L, OY + L, c106.rose, 2.6, '7 5'))  // the (3, −3) walk
   // inclination arcs
-  parts.push(cg106Arc(OX, OY, 64, 0, -45, c106.amber, 2))
-  parts.push(cg106Txt(458, 216, '45°', 12, c106.amber, 'start', '700'))
-  parts.push(cg106Arc(OX, OY, 88, 0, -135, c106.orange, 2))
+  parts.push(cg106Arc(OX, OY, 64, 0, -45, c106.amber, 2, true))
+  parts.push(cg106Txt(474, 231, '45°', 12, c106.amber, 'start', '700'))
+  parts.push(cg106Arc(OX, OY, 88, 0, -135, c106.orange, 2, true))
   parts.push(cg106Txt(420, 164, '135°', 12, c106.orange, 'start', '700'))
   // direction labels
   parts.push(cg106Txt(506, 110, '(0, 0) → (3, 3): slope 1, θ = 45°', 11.5, c106.ink, 'start', '700'))
@@ -3909,7 +3931,7 @@ const cg106S1 = (): string => {
   // new frame (dashed teal)
   parts.push(cg106Line(60, py(3), 650, py(3), c106.teal, 2, '7 5'))
   parts.push(cg106Head(654, py(3), 1, 0, c106.teal))
-  parts.push(cg106Line(px(2), 382, px(2), 54, c106.teal, 2, '7 5'))
+  parts.push(cg106Line(px(2), 372, px(2), 54, c106.teal, 2, '7 5'))
   parts.push(cg106Head(px(2), 50, 0, -1, c106.teal))
   parts.push(cg106Dot(px(2), py(3), c106.teal, 4.5))
   parts.push(cg106Txt(px(2) + 8, py(3) + 18, 'O′ (2, 3) — new origin', 11, c106.tealInk, 'start', '700'))
@@ -3997,7 +4019,7 @@ const cg106S3 = (): string => {
   parts.push(cg106RA(OX, OY, 0.6, -0.8, 0.8, 0.6, 14, c106.red))
   // labels
   parts.push(cg106Txt(398, 152, 'm1 = 4/3', 12, c106.red, 'start', '700'))
-  parts.push(cg106Txt(462, 408, 'm2 = −3/4', 12, c106.orange, 'start', '700'))
+  parts.push(cg106Txt(462, 390, 'm2 = −3/4', 12, c106.orange, 'start', '700'))
   parts.push(cg106Txt(346, 272, '90°', 12, c106.red, 'start', '700'))
   parts.push(cg106Txt(480, 120, '1 + m1·m2 = 1 + (4/3)·(−3/4) = 0', 11.5, c106.ink, 'start', '700'))
   parts.push(cg106Txt(480, 140, 'm1·m2 = −1 — negative reciprocals', 11.5, c106.amber, 'start', '700'))
@@ -5611,7 +5633,7 @@ export const lessonCg102: Lesson = {
                       cg102Dot(120, 20, c102.orange, 5.5),
                       cg102Dot(120, 200, c102.orange, 5.5),
                       cg102Dot(360, 200, c102.orange, 5.5),
-                      cg102Txt(120, 12, 'A (3, 7)', 11.5, c102.ink, 'middle', '700'),
+                      cg102Txt(100, 12, 'A (3, 7)', 11.5, c102.ink, 'end', '700'),
                       cg102Txt(120, 222, 'B (3, 1) — the right angle', 11.5, c102.ink, 'middle', '700'),
                       cg102Txt(372, 204, 'C (11, 1)', 11.5, c102.ink, 'start', '700'),
                       cg102Txt(102, 110, 'AB = 6', 12, c102.mid, 'end', '700'),
@@ -5700,7 +5722,7 @@ export const lessonCg102: Lesson = {
                       cg102Txt(80, 218, '(2, 1)', 11.5, c102.ink, 'middle', '700'),
                       cg102Txt(196, 218, '(6, 1)', 11.5, c102.ink, 'middle', '700'),
                       cg102Txt(258, 126, '(8, 4)', 11.5, c102.ink, 'start', '700'),
-                      cg102Txt(156, 10, '(5, 8)', 11.5, c102.ink, 'middle', '700'),
+                      cg102Txt(140, 10, '(5, 8)', 11.5, c102.ink, 'end', '700'),
                       cg102Txt(46, 126, '(1, 5)', 11.5, c102.ink, 'end', '700'),
                       cg102Badge(560, 70, '32', c102.orange),
                       cg102Txt(560, 110, '½ |116 − 52| = 32', 12, c102.ink, 'middle', '600'),

@@ -192,12 +192,13 @@ const cg105F1 = (title: string, desc: string): string => {
   parts.push(cg105Halo(px + 14, py + 8, 'PA = 3 at every instant', 11, c105.tealInk, 'start'))
   // refused points: one inside, one outside
   parts.push(cg105Dot(OX + u, OY, c105.orange, 4.5))
-  parts.push(cg105Txt(OX + u + 12, OY + 22, 'PA = 1 < 3 — refused', 11, c105.orange, 'start', '700'))
+  parts.push(cg105Txt(OX + u + 130, OY + 22, 'PA = 1 < 3 — refused', 11, c105.orange, 'start', '700'))
   const [rx, ry] = pt(10.3, Math.sqrt(20) * u)
   parts.push(cg105Dot(rx, ry, c105.orange, 4.5))
   parts.push(cg105Txt(rx + 12, ry + 4, 'PA = √20 = 4.4721360 — refused', 11, c105.orange, 'start', '700'))
-  parts.push(cg105Txt(560, 92, 'the condition PA = 3 prices the WHOLE circle —', 11.5, c105.violet, 'middle', '700'))
-  parts.push(cg105Txt(560, 108, 'every point of the rim qualifies, nothing else does', 11.5, c105.violet, 'middle', '700'))
+  parts.push(cg105Txt(590, 134, 'the condition PA = 3 prices the WHOLE circle —', 11.5, c105.violet, 'middle', '700'))
+  parts.push(cg105Txt(590, 150, 'every point of the rim qualifies,', 11.5, c105.violet, 'middle', '700'))
+  parts.push(cg105Txt(590, 166, 'nothing else does', 11.5, c105.violet, 'middle', '700'))
   parts.push(cg105Txt(380, 420, 'the point moves; the condition does not: PA = 3 holds at every instant, so the traced path is exactly the set of points at distance 3 from A', 10.5, c105.tealInk, 'middle'))
   parts.push(cg105Txt(380, 434, 'that set — all of it, and nothing more — is the LOCUS of the condition; the current point carries the trail of every past position', 10.5, c105.tealInk, 'middle'))
   return cg105Svg(760, 446, title, desc, parts)
@@ -215,7 +216,7 @@ const cg105F2 = (title: string, desc: string): string => {
   const OX = 200, OY = 335, u = 55
   const sx = (x: number): number => OX + x * u
   const sy = (y: number): number => OY - y * u
-  parts.push(cg105Txt(380, 18, 'THE PERPENDICULAR-BISECTOR MACHINE — PA = PB FOR A(1, 2), B(5, 4), TRUE TO SCALE', 13, c105.ink, 'middle', '700'))
+  parts.push(cg105Txt(380, 14, 'THE PERPENDICULAR-BISECTOR MACHINE — PA = PB FOR A(1, 2), B(5, 4), TRUE TO SCALE', 13, c105.ink, 'middle', '700'))
   for (let k = -1; k <= 9; k++) parts.push(cg105Line(sx(k), 40, sx(k), 430, c105.faint, 0.8, ''))
   for (let k = -1; k <= 6; k++) parts.push(cg105Line(70, sy(k), 700, sy(k), c105.faint, 0.8, ''))
   parts.push(cg105Line(60, OY, 706, OY, c105.tealInk, 2.2))
@@ -227,10 +228,10 @@ const cg105F2 = (title: string, desc: string): string => {
   parts.push(cg105Txt(OX - 12, OY + 18, 'O', 11.5, c105.tealInk, 'end', '700'))
   // the bisector line 2x + y = 9
   parts.push(cg105Line(sx(2), sy(5), sx(5.5), sy(-2), c105.green, 3))
-  parts.push(cg105Txt(sx(2.18), sy(5) - 12, 'PA = PB ⟺ 2x + y = 9', 12.5, c105.green, 'middle', '700'))
+  parts.push(cg105Txt(sx(2.18), sy(5) - 26, 'PA = PB ⟺ 2x + y = 9', 12.5, c105.green, 'middle', '700'))
   // the segment AB
   parts.push(cg105Line(sx(1), sy(2), sx(5), sy(4), c105.mid, 2, '6 5'))
-  parts.push(cg105Txt(sx(3), sy(3) + 22, 'AB — the dashed segment', 10.5, c105.mid, 'middle'))
+  parts.push(cg105Txt(sx(4), sy(4) - 8, 'AB — the dashed segment', 10.5, c105.mid, 'middle'))
   // witness P(3,3): the midpoint
   parts.push(cg105Line(sx(1), sy(2), sx(3), sy(3), c105.amber, 2.4))
   parts.push(cg105Line(sx(5), sy(4), sx(3), sy(3), c105.amber, 2.4))
@@ -246,8 +247,8 @@ const cg105F2 = (title: string, desc: string): string => {
   parts.push(cg105Dot(sx(4), sy(1), c105.teal, 4.5))
   parts.push(cg105Halo(sx(4.12), sy(1) + 20, 'Q(4, 1): 2·4 + 1 = 9 — on the line, NOT the midpoint', 11, c105.tealInk, 'start', '700'))
   parts.push(cg105Halo(sx(4.6), sy(2.55), 'QA = QB = √10 = 3.1622777', 11, c105.teal, 'start', '700'))
-  parts.push(cg105Txt(380, 452, 'one tick on PA and one on PB: the equal-length mark. The line was GUARANTEED linear — the squared terms x² + y² die on both sides', 10.5, c105.ink, 'middle'))
-  return cg105Svg(760, 464, title, desc, parts)
+  parts.push(cg105Txt(380, 470, 'one tick on PA and one on PB: the equal-length mark. The line was GUARANTEED linear — the squared terms x² + y² die on both sides', 10.5, c105.ink, 'middle'))
+  return cg105Svg(760, 482, title, desc, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -295,9 +296,9 @@ const cg105F3 = (title: string, desc: string): string => {
   parts.push(cg105Txt(96, sy(2) + 18, 'i.e. y = x²/8 + 2', 11, c105.violet, 'middle', '600'))
   parts.push(cg105Txt(sx(-4), OY + 20, '−4', 10.5, c105.tealInk, 'middle'))
   parts.push(cg105Txt(sx(4), OY + 20, '4', 10.5, c105.tealInk, 'middle'))
-  parts.push(cg105Txt(380, 392, 'the vertex (0, 2) sits exactly halfway between focus and directrix; every curve point repeats the same priced equality', 10.5, c105.tealInk, 'middle'))
-  parts.push(cg105Txt(380, 406, 'the PARABOLA enters here as a locus — its full conic treatment rides a later chapter', 10.5, c105.ink, 'middle'))
-  return cg105Svg(760, 418, title, desc, parts)
+  parts.push(cg105Txt(380, 408, 'the vertex (0, 2) sits exactly halfway between focus and directrix; every curve point repeats the same priced equality', 10.5, c105.tealInk, 'middle'))
+  parts.push(cg105Txt(380, 426, 'the PARABOLA enters here as a locus — its full conic treatment rides a later chapter', 10.5, c105.ink, 'middle'))
+  return cg105Svg(760, 436, title, desc, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -411,7 +412,7 @@ const cg105F5 = (title: string, desc: string): string => {
 /* ------------------------------------------------------------------ */
 const cg105F6 = (title: string, desc: string): string => {
   const parts: string[] = []
-  const CX = 380, CY = 235, u = 55, RA = 4 * u, RB = 3 * u
+  const CX = 380, CY = 235, u = 46, RA = 4 * u, RB = 3 * u
   const wx = CX + 4 * Math.cos(0.7) * u
   const wy = CY - 3 * Math.sin(0.7) * u
   const hx = CX + 4 * Math.cos(0.7) * u
@@ -427,11 +428,11 @@ const cg105F6 = (title: string, desc: string): string => {
   parts.push(cg105Line(CX, CY, CX + RA, CY, c105.teal, 2.6))
   parts.push(cg105Line(CX, CY, CX, CY - RB, c105.teal, 2.6))
   parts.push(cg105Halo(CX + RA / 2, CY - 10, 'a = 4', 11.5, c105.teal, 'middle', '700'))
-  parts.push(cg105Halo(CX - 24, CY - RB / 2, 'b = 3', 11.5, c105.teal, 'middle', '700'))
+  parts.push(cg105Halo(CX - 24, CY - RB / 2 - 16, 'b = 3', 11.5, c105.teal, 'middle', '700'))
   // swing point on the a-circle and the squeeze
   parts.push(cg105Line(CX, CY, hx, hy, c105.faint, 1.6, '4 4'))
   parts.push(cg105Dot(hx, hy, c105.mid, 4))
-  parts.push(cg105Halo(hx - 10, hy - 8, '(4cos 0.7, 4sin 0.7) on the a-circle', 10.8, c105.mid, 'end', '600'))
+  parts.push(cg105Halo(hx - 30, hy - 34, '(4cos 0.7, 4sin 0.7) on the a-circle', 10.8, c105.mid, 'end', '600'))
   parts.push(cg105Line(hx, hy, wx, wy, c105.orange, 1.8, '3 3'))
   parts.push(cg105Arrow(hx, hy + (wy - hy) / 2 + 8, hx, wy - 4, c105.orange, 1.8, '3 3'))
   parts.push(cg105Halo(hx - 10, (hy + wy) / 2 + 4, 'the ordinate is squeezed by b/a = 3/4', 10.8, c105.orange, 'end', '600'))
@@ -442,15 +443,15 @@ const cg105F6 = (title: string, desc: string): string => {
   parts.push(cg105Txt(140, 102, 'eliminate t: divide by 16', 10.8, c105.tealInk, 'middle', '600'))
   parts.push(cg105Txt(140, 118, 'and by 9, then add', 10.8, c105.tealInk, 'middle', '600'))
   parts.push(cg105Txt(614, 356, 'check at t = 0.7:', 11, c105.green, 'middle', '700'))
-  parts.push(cg105Txt(614, 372, 'cos²0.7 + sin²0.7 = 0.5849836 + 0.4150164', 10.8, c105.green, 'middle', '600'))
+  parts.push(cg105Txt(622, 372, 'cos²0.7 + sin²0.7 = 0.5849836 + 0.4150164', 10.8, c105.green, 'middle', '600'))
   parts.push(cg105Txt(614, 388, '= 1.0000000', 11, c105.green, 'middle', '700'))
   // vertices
   for (const v of [[RA, 0], [-RA, 0], [0, RB], [0, -RB]]) {
     parts.push(cg105Dot(CX + v[0], CY - v[1], c105.teal, 3.5))
   }
-  parts.push(cg105Txt(CX + RA, CY + 18, '(4, 0)', 10.5, c105.tealInk, 'middle'))
-  parts.push(cg105Txt(CX - RA, CY + 18, '(−4, 0)', 10.5, c105.tealInk, 'middle'))
-  parts.push(cg105Txt(CX + 44, CY - RB + 4, '(0, 3)', 10.5, c105.tealInk, 'middle'))
+  parts.push(cg105Txt(CX + RA + 20, CY + 18, '(4, 0)', 10.5, c105.tealInk, 'middle'))
+  parts.push(cg105Txt(CX - RA - 26, CY + 18, '(−4, 0)', 10.5, c105.tealInk, 'middle'))
+  parts.push(cg105Txt(CX + 44, CY - RB - 55, '(0, 3)', 10.5, c105.tealInk, 'middle'))
   parts.push(cg105Txt(CX + 44, CY + RB + 12, '(0, −3)', 10.5, c105.tealInk, 'middle'))
   parts.push(cg105Txt(380, 442, 'the cos drives the horizontal swing on the a-circle, the sin the vertical; the ellipse is the a-circle with its heights scaled by 3/4', 10.5, c105.tealInk, 'middle'))
   return cg105Svg(760, 454, title, desc, parts)
@@ -465,7 +466,7 @@ const cg105F6 = (title: string, desc: string): string => {
 /* ------------------------------------------------------------------ */
 const cg105F7 = (title: string, desc: string): string => {
   const parts: string[] = []
-  const OX = 250, OY = 245, u = 22
+  const OX = 250, OY = 245, u = 20
   const bx = OX + 10 * Math.cos(1) * u
   const by = OY - 10 * Math.sin(1) * u
   const px = OX + 4 * Math.cos(1) * u
@@ -486,7 +487,8 @@ const cg105F7 = (title: string, desc: string): string => {
   parts.push(cg105Dot(bx, by, c105.tealInk, 5))
   parts.push(cg105Dot(px, py, c105.amber, 5.5))
   parts.push(cg105Halo(OX - 14, OY + 20, 'O(0, 0)', 11, c105.ink, 'end', '700'))
-  parts.push(cg105Halo(bx + 6, by - 8, 'B = (10cos t, 10sin t) — the moving endpoint', 11, c105.tealInk, 'start', '700'))
+  parts.push(cg105Halo(bx - 30, by - 8, 'B = (10cos t, 10sin t)', 11, c105.tealInk, 'end', '700'))
+  parts.push(cg105Halo(bx - 30, by + 10, '— the moving endpoint', 11, c105.tealInk, 'end', '700'))
   parts.push(cg105Halo(px + 12, py + 6, 'P — the 2 : 3 cut', 11, c105.amber, 'start', '700'))
   // ratio ticks and labels along OB
   parts.push(cg105Tick(OX, OY, px, py, 0.5, c105.amber, 1))
@@ -513,8 +515,8 @@ const cg105F7 = (title: string, desc: string): string => {
   parts.push(cg105Txt(617, 309, 'the section formula of Lesson 1.2', 10.8, c105.ink, 'middle', '600'))
   parts.push(cg105Txt(617, 326, 'now runs on a MOVING endpoint —', 10.8, c105.ink, 'middle', '600'))
   parts.push(cg105Txt(617, 343, 'the ratio imports t into P', 10.8, c105.ink, 'middle', '600'))
-  parts.push(cg105Txt(380, 424, 'one fixed point, one moving endpoint, one fixed ratio: the section formula feeds the parameter into P and the radius-4 circle comes out for free', 10.5, c105.tealInk, 'middle'))
-  return cg105Svg(760, 436, title, desc, parts)
+  parts.push(cg105Txt(380, 460, 'one fixed point, one moving endpoint, one fixed ratio: the section formula feeds the parameter into P and the radius-4 circle comes out for free', 10.5, c105.tealInk, 'middle'))
+  return cg105Svg(760, 472, title, desc, parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -530,15 +532,15 @@ const cg105F8 = (title: string, desc: string): string => {
   // PANEL A — a curve
   parts.push(cg105Rect(8, 26, 366, 208, c105.panel, 0.5, c105.sep, 1.8))
   parts.push(cg105Txt(191, 48, 'PANEL A — A CURVE: the whole rim', 12.5, c105.ink, 'middle', '700'))
-  parts.push(cg105Circ(191, 140, 64, c105.violet, 2.6))
+  parts.push(cg105Circ(191, 140, 38, c105.violet, 2.6))
   parts.push(cg105Dot(191, 140, c105.ink, 4.5))
-  const ax = 191 + 64 * Math.cos(0.7), ay = 140 - 64 * Math.sin(0.7)
+  const ax = 191 + 38 * Math.cos(0.7), ay = 140 - 38 * Math.sin(0.7)
   parts.push(cg105Line(191, 140, ax, ay, c105.amber, 2.2))
   parts.push(cg105Dot(ax, ay, c105.amber, 5))
   parts.push(cg105Halo(ax + 10, ay - 6, 'PA = 5 ✓', 11, c105.amber, 'start', '700'))
   parts.push(cg105Txt(191, 196, 'the condition PA = 5 (A the centre)', 10.8, c105.tealInk, 'middle', '600'))
-  parts.push(cg105Txt(191, 213, 'prices every rim point — and nothing else', 10.8, c105.tealInk, 'middle', '600'))
-  parts.push(cg105Txt(191, 230, 'x² + y² = 25', 11, c105.violet, 'middle', '700'))
+  parts.push(cg105Txt(191, 212, 'prices every rim point — and nothing else', 10.8, c105.tealInk, 'middle', '600'))
+  parts.push(cg105Txt(191, 228, 'x² + y² = 25', 11, c105.violet, 'middle', '700'))
   // PANEL B — a segment
   parts.push(cg105Rect(386, 26, 366, 208, c105.panel, 0.5, c105.sep, 1.8))
   parts.push(cg105Txt(569, 48, 'PANEL B — A SEGMENT: the in-between only', 12.5, c105.ink, 'middle', '700'))
@@ -640,8 +642,8 @@ const cg105S2 = (): string => {
   parts.push(cg105Line(A[0], A[1], B[0], B[1], c105.teal, 3))
   parts.push(cg105Dot(A[0], A[1], c105.tealInk, 5))
   parts.push(cg105Dot(B[0], B[1], c105.tealInk, 5))
-  parts.push(cg105Txt(A[0] - 4, A[1] + 22, 'A(−4, 0)', 11, c105.tealInk, 'middle', '700'))
-  parts.push(cg105Txt(B[0] + 4, B[1] + 22, 'B(4, 0)', 11, c105.tealInk, 'middle', '700'))
+  parts.push(cg105Txt(A[0] - 44, A[1] + 22, 'A(−4, 0)', 11, c105.tealInk, 'middle', '700'))
+  parts.push(cg105Txt(B[0] + 56, B[1] + 22, 'B(4, 0)', 11, c105.tealInk, 'middle', '700'))
   parts.push(cg105Line(P[0], P[1], A[0], A[1], c105.amber, 2.2))
   parts.push(cg105Line(P[0], P[1], B[0], B[1], c105.amber, 2.2))
   const [ua1, ua2] = unit(P[0], P[1], A[0], A[1])
@@ -655,8 +657,8 @@ const cg105S2 = (): string => {
   parts.push(cg105Txt(560, 148, 'the vertices A and B are NOT', 10.8, c105.orange, 'middle', '600'))
   parts.push(cg105Txt(560, 164, 'on the locus — the angle', 10.8, c105.orange, 'middle', '600'))
   parts.push(cg105Txt(560, 180, 'degenerates there', 10.8, c105.orange, 'middle', '600'))
-  parts.push(cg105Txt(380, 292, 'the drawn witness is priced: 16 + 16 = 32 exactly, and the equation agrees with the drawing to the pixel', 10.5, c105.tealInk, 'middle'))
-  return cg105Svg(760, 304, 'Solved on the figure: the right-angle locus on the diameter from (−4, 0) to (4, 0) is the circle x² + y² = 16, witnessed at (0, 4) with PA² + PB² = 32 = AB²', 'A violet circle of radius 128 pixels centred at (250, 160) carries the teal diameter from A(−4, 0) to B(4, 0) and the amber right-angle witness P(0, 4) with a red right-angle mark; notes state PA² + PB² = 32 = AB², the locus x² + y² = 16, and that the vertices are excluded.', parts)
+  parts.push(cg105Txt(380, 310, 'the drawn witness is priced: 16 + 16 = 32 exactly, and the equation agrees with the drawing to the pixel', 10.5, c105.tealInk, 'middle'))
+  return cg105Svg(760, 320, 'Solved on the figure: the right-angle locus on the diameter from (−4, 0) to (4, 0) is the circle x² + y² = 16, witnessed at (0, 4) with PA² + PB² = 32 = AB²', 'A violet circle of radius 128 pixels centred at (250, 160) carries the teal diameter from A(−4, 0) to B(4, 0) and the amber right-angle witness P(0, 4) with a red right-angle mark; notes state PA² + PB² = 32 = AB², the locus x² + y² = 16, and that the vertices are excluded.', parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -667,7 +669,7 @@ const cg105S2 = (): string => {
 /* ------------------------------------------------------------------ */
 const cg105S3 = (): string => {
   const parts: string[] = []
-  const OX = 250, OY = 190, u = 42
+  const OX = 250, OY = 190, u = 36
   const sx = (x: number): number => OX + x * u
   const sy = (y: number): number => OY - y * u
   parts.push(cg105Txt(380, 18, 'S3 — THE BISECTOR OF A(−2, 3), B(4, −1) IS THE LINE 3x − 2y = 1, TRUE TO SCALE', 13, c105.ink, 'middle', '700'))
