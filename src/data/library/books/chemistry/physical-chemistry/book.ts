@@ -6,6 +6,7 @@ import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
+import { chapter8 } from './ch-08'
 
 /**
  * Physical Chemistry — the second book of the Chemistry shelf (the folds: Electrochemistry, Chemical Kinetics and Advanced Chemical Thermodynamics folded in).
@@ -20,9 +21,11 @@ import { chapter7 } from './ch-07'
  * law), ch.5 'Electrochemistry (the fold)' COMPLETE (5 lessons, the RUN 18 open bank + the
  * RUN 19 orchestrator-writes finish), ch.6 'Chemical Kinetics (the fold)' COMPLETE
  * (7 lessons, the RUN 20 ground+seat bank + the RUN 21 five-seat finish on the
- * orchestrator-writes ladder + the RUN 22 assembly close) and ch.7 'The Solid State'
- * COMPLETE (11 lessons, the RUN 23 eleven-seat bank + the RUN 24 assembly close — the
- * planned pool folded out per the no-leak law). Lesson ids use the `pchem-` prefix
+ * orchestrator-writes ladder + the RUN 22 assembly close) , ch.7 'The Solid State'
+ * COMPLETE (11 lessons, the RUN 23 eleven-seat bank + the RUN 24 assembly close) and
+ * ch.8 'Solutions and Colligative Properties' COMPLETE (4 lessons, the RUN 25 four-seat
+ * bank + the same-run assembly close — the planned pool folded out per the no-leak law).
+ * Lesson ids use the `pchem-` prefix
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Physical Chemistry owns the physical register — the THREE folds live here as full chapter sets: Electrochemistry (the Nernst-and-conductance arc), Chemical Kinetics (the rate-law arc) and Advanced Chemical Thermodynamics (the activity-and-partial-molar graduate register). The physics shelf’s heat-and-thermodynamics owns the pure-physics side; quantum-chemistry owns the quantum register; the mathematics shelf’s OR book owns the pure kinetics mathematics — cross-referenced honestly.
@@ -40,21 +43,7 @@ const chapters: Chapter[] = [
   chapter5,
   chapter6,
   chapter7,
-  {
-    number: 8,
-    slug: 'solutions-and-colligatives',
-    title: 'Solutions and Colligative Properties',
-    summary:
-      'The solution ledger: Raoult\u2019s law with the ideal honesty; the two-liquid registers; colligative properties computed — elevation, depression, osmotic pressure with the van\u2019t Hoff factor; and the abnormal-molar-mass register priced honestly.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Raoult\u2019s Ledger',
-      'Elevation and Depression',
-      'Osmotic Pressure',
-      'The Abnormal Register',
-    ],
-  },
+  chapter8,
   {
     number: 9,
     slug: 'gaseous-and-surface',

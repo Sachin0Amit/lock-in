@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-20 04:20:02 (Asia/Kolkata)",
+  "generated": "2026-12-20 06:58:29 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -87996,7 +87996,7 @@
         "description": "The branch’s full register: chemical thermodynamics with the laws’ chemistry dress, chemical and ionic equilibrium with the pH machinery, the folded electrochemistry and chemical-kinetics arcs at full depth, the solid state and solutions registers, gaseous and surface chemistry, and the spectroscopy-and-advanced-thermodynamics doorway to the research register.",
         "status": "in-progress",
         "chaptersPlanned": 12,
-        "chaptersWritten": 7,
+        "chaptersWritten": 8,
         "chapters": [
           {
             "number": 1,
@@ -90755,16 +90755,256 @@
             "slug": "solutions-and-colligatives",
             "title": "Solutions and Colligative Properties",
             "summary": "The solution ledger: Raoult’s law with the ideal honesty; the two-liquid registers; colligative properties computed — elevation, depression, osmotic pressure with the van’t Hoff factor; and the abnormal-molar-mass register priced honestly.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Raoult’s Ledger",
-              "Elevation and Depression",
-              "Osmotic Pressure",
-              "The Abnormal Register"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pchem-raoult-ledger",
+                "number": "8.1",
+                "title": "Raoult’s Ledger",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7081,
+                "readMins": 35,
+                "concepts": [
+                  "the concentration census: mass percent, ppm, mole fraction, molarity, molality",
+                  "the M-to-m conversion craft through the density bridge",
+                  "Henry’s law p = KH x and the solubility register",
+                  "Raoult’s law, volatile-liquid form: partial pressure = x × p°",
+                  "the non-volatile-solute form and relative lowering of vapour pressure",
+                  "ideal solutions: A-A ~ B-B ~ A-B",
+                  "positive and negative deviation with their registers",
+                  "azeotropes: minimum-boiling and maximum-boiling"
+                ],
+                "objectives": [
+                  "Run the concentration census — mass percent, ppm, mole fraction, molarity, molality — and translate between the registers on sight, including the density bridge that converts 0.556 M glucose at d 1.04 into 0.59 m.",
+                  "State Henry’s law p = KH x in read-out form, price gas solubilities from it (0.716 mmol of N2 per litre; 1.85 g of CO2 in a 500 mL soda), and track KH upward with temperature to the scuba register.",
+                  "Run Raoult’s ledger in volatile-liquid form — partial pressures, the total, and the vapour census y(Q) = 0.5532 against x(Q) = 0.40 — and explain why distillation chases the enriched, more volatile component.",
+                  "Handle the non-volatile form p1 = x1 p1° and its relative lowering = x2, walking the urea register (0.100 + 9.90 mol → 0.010 → 7.4 mm Hg → 732.6 mm Hg) and the glycerin-in-ethanol read (0.142 atm).",
+                  "Classify solutions as ideal, positive-deviating or negative-deviating from the A–B interaction, quote the register pairs, and explain both azeotrope directions (95.4% ethanol at 351.5 K; 68% nitric acid at 393.7 K)."
+                ],
+                "prerequisites": [
+                  "pchem-polymorphism-allotropy",
+                  "pchem-acid-strength"
+                ],
+                "sources": [
+                  "ncert-class-12-solutions",
+                  "openstax-chemistry-2e"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "figure": 4,
+                  "callout": 4,
+                  "derivation": 1,
+                  "image": 1,
+                  "example": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "theorem": 1,
+                  "definition": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-elevation-depression",
+                "number": "8.2",
+                "title": "Elevation and Depression",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7741,
+                "readMins": 39,
+                "concepts": [
+                  "the colligative idea: particle counts, not chemical identities",
+                  "vapour-pressure lowering as the single cause of both shifts",
+                  "boiling-point elevation: ΔTb = Kb·m with molality as the dial",
+                  "Kb and Kf from thermodynamics — water registers 0.52 and 1.86",
+                  "the constants register: water, benzene, acetic acid, chloroform, CCl4, camphor",
+                  "molar mass from the shift: M2 = Kb·w2·1000/(ΔTb·w1) and the Kf twin",
+                  "freezing-point depression: ΔTf = Kf·m — antifreeze and road salt at street scale",
+                  "the electrolyte preview: why CaCl2 out-depresses a non-electrolyte, three ions to one"
+                ],
+                "objectives": [
+                  "Read the two-graph vapour-pressure map: locate the solution curve inside the pure curve and extract the boiling-point elevation and the freezing-point depression as the two gaps at the crossings.",
+                  "Run the ΔTb = Kb·m walk to reflex — grams to moles, moles to molality, molality to kelvin — quoting the glucose register (0.1 m, 0.052 K, 373.202 K) at every stage.",
+                  "Derive Kb and Kf for water from R Tb² M/(1000 ΔHvap) and R Tf² M/(1000 ΔHfus) — 0.513 and 1.859 computed, 0.52 and 1.86 registered — and read the six-solvent constants table through the ratio law Kf/Kb = 1.86/0.52 = 3.577.",
+                  "Rearrange both shift laws into molar-mass engines and run them honestly: 57.5 computed where the NCERT print says 58, 213.3 in our own elevation world, 256 for the NCERT benzene depression, and 57.5 again in our solvent-Y world.",
+                  "Stage the street-scale register — 45 g of ethylene glycol in 600 g of water pulling the freezing point to 270.90 K — and preview the electrolyte correction (CaCl2, three ions) that the abnormal-register lesson will formalise."
+                ],
+                "prerequisites": [
+                  "pchem-raoult-ledger",
+                  "pchem-acid-strength"
+                ],
+                "sources": [
+                  "ncert-class-12-solutions",
+                  "openstax-chemistry-2e"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "image": 1,
+                  "callout": 4,
+                  "figure": 4,
+                  "derivation": 1,
+                  "table": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "historical": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-osmotic-pressure",
+                "number": "8.3",
+                "title": "Osmotic Pressure",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7834,
+                "readMins": 39,
+                "concepts": [
+                  "osmosis and the semipermeable membrane",
+                  "osmotic pressure pi = nRT/V",
+                  "why osmometry owns the macromolecule register",
+                  "the isotonic census: hypotonic, isotonic, hypertonic",
+                  "the 0.9 percent normal-saline register",
+                  "reverse osmosis and desalination",
+                  "molar mass from osmometry",
+                  "the molarity-not-molality advantage at room temperature"
+                ],
+                "objectives": [
+                  "Define osmosis and the semipermeable membrane, state the direction rule — solvent net-flows toward the higher osmotic pressure — and read the osmometer experiment from membrane to equilibrium column.",
+                  "State and use the van’t Hoff law πV = nRT and its concentration form π = cRT, fix the R register (0.083 L bar mol⁻¹ K⁻¹ = 0.0821 L atm mol⁻¹ K⁻¹, ratio 1.01325), and convert volumes and temperatures without slipping units.",
+                  "Derive and run the molar-mass walk M₂ = w₂RT/(πV) on the protein register (n = 2.064 × 10⁻⁵ mol, M₂ = 61,039 g/mol) and the polymer register (M₂ = 10,000 g/mol), and reconcile the printed 61,022 with the unrounded walk honestly.",
+                  "Run the isotonic census — hypotonic, isotonic, hypertonic — compute the 0.9% normal-saline register (9/58.44 = 0.154 M; osmolarity 0.308 osmol/L at i = 2), and predict a cell’s fate from π outside versus π inside.",
+                  "State the reverse-osmosis condition (applied pressure greater than π on the solution side, cellulose acetate membranes) and defend the three osmometry advantages — large even when dilute, room temperature, molarity suffices — that hand it the macromolecule register."
+                ],
+                "prerequisites": [
+                  "pchem-elevation-depression",
+                  "pchem-raoult-ledger"
+                ],
+                "sources": [
+                  "ncert-class-12-solutions",
+                  "openstax-chemistry-2e"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "image": 1,
+                  "figure": 4,
+                  "callout": 4,
+                  "derivation": 1,
+                  "example": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "theorem": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-abnormal-register",
+                "number": "8.4",
+                "title": "The Abnormal Register",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7500,
+                "readMins": 38,
+                "concepts": [
+                  "when colligative data disagree: the abnormal molar mass",
+                  "dissociation multiplies particles: i greater than one",
+                  "association halves them: i less than one",
+                  "the van’t Hoff factor i: three equivalent definitions",
+                  "the dilution register: i climbs toward its ideal",
+                  "the weak-electrolyte read: i prices the degree of dissociation",
+                  "the modified colligative equations with i",
+                  "Ka priced from freezing data"
+                ],
+                "objectives": [
+                  "Explain why colligative properties misreport molar masses whenever one formula unit does not travel as one particle, and state the register — i above one is dissociation, i below one is association, i at one is ideal — as the diagnostic that reads the particle census straight off the data.",
+                  "Define the van’t Hoff factor three ways — normal over abnormal molar mass, observed over calculated colligative property, moles of particles after over moles before — and show the three coats return one number, with the inversion law M2(abnormal) = M2(normal)/i as the translator between them.",
+                  "Walk the association register end to end on benzoic acid in benzene — the freezing walk reporting M2 = 241.98 g/mol against a formula mass of 122, i = 122/241.98 = 0.504, and the dimer census i = 1 - x/2 pricing x = 0.992, 99.2% associated.",
+                  "Convert factors into degrees with the general law alpha = (i - 1)/(n - 1), apply the modified equations DTb = i Kb m, DTf = i Kf m, pi = i (n2/V) R T and relative lowering = i × (n2/n1), and track the dilution register as i climbs monotonically toward its ideal n.",
+                  "Extract an acid constant from freezing data alone — the acetic chain i = 1.041, alpha = 0.041, Ka = 1.86 × 10⁻⁵ — and defend the rounding honesty and solvent logic that keep the three-link chain standing."
+                ],
+                "prerequisites": [
+                  "pchem-osmotic-pressure",
+                  "pchem-acid-strength"
+                ],
+                "sources": [
+                  "ncert-class-12-solutions",
+                  "openstax-chemistry-2e"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "image": 1,
+                  "callout": 4,
+                  "figure": 4,
+                  "derivation": 1,
+                  "table": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "historical": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 30156
           },
           {
             "number": 9,
@@ -103960,13 +104200,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 704,
-      "totalLines": 816945,
+      "totalLines": 816934,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 772050,
+        "src/data/library (content model + books)": 772039,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -197816,13 +198056,13 @@
       ]
     },
     {
-      "sha": "54788c2a9370dbde6931e18b8a62fcd745412be5",
-      "short": "54788c2a",
+      "sha": "b2c9bc359fd251ea789f4e9c2eab8c120ed2e1a7",
+      "short": "b2c9bc35",
       "date": "2026-12-19 22:47",
       "message": "exam-gap RUN 37 run-end: engineering/thermodynamics ch.5 'The Second Law' CLOSED COMPLETE 3 of 3 — the ALL-SUBJECTS rotation slot 7's fifth visit (STEP-0 pull-first rode the 20-commit behind state; the stale RUN-3 payload shape superseded by the live pointer; the eng-lane collision check NEGATIVE: the sibling holds strength-of-materials ch.5) — 5.1 'Kelvin-Planck and Clausius, Equivalent' 6,957 words 84/84 (key [1,3,4,3,0]; both statement wordings pinned verbatim; the forward composite 600/1000/-400/0 at COP 2/3 and the converse 600/400/200 at eta 1/3 — one proof serves both directions); 5.2 'Reversibility and Its Honest Census' 7,162 words 70/70 (key [1,0,2,4,2]; the eight-entry irreversibility census; the paddle wheel 15 kJ -> 20.9 K with the 0.98 kJ reversal shortfall; the quality ladder 70/50/25/6.25; the finite-dT forfeiture 2.5 kJ); 5.3 'The Carnot Ceiling' 7,118 words 87/87 (key [1,4,3,0,4]; the air-cycle witness QH 119.36 / QL 59.68 / W 59.68 / eta 0.5 EXACT with V3 5.6569 V4 2.8284 P1..P4 344.4/172.2/15.22/30.44 and the 215.25 isentropic legs cancelling; the principle-1 composite 10 kJ from TL alone; the Kelvin-scale witness 546.32 K; the COP ceilings 7.0/8.0 and the winter 6.4/5.4; the honest margin 70-60 = 10 points at 85.7%); 21,237 chapter words; pin_check_thermo5 134/134 GREEN pre-prose; keys probed FREE vs the LIVE 691-key census (the strict-permutation pool EXHAUSTED — the >= 4-distinct-digit law, pairwise Hamming spread 4, >= 4 vs the book's 11 shipped keys); THE SEAT-RELAUNCH LAW EXTENDED AGAIN (seat B green first try; seats A/C died empty — the proven seat-B agent resumed authored both whole); assemble_thermo5.py -> ch-05.ts 206,341 chars (the { Lesson, Block } import widened the stripper + the Block type carried + the SUMMARY apostrophe fixed to U+2019) + book.ts swap STATUS 5 of 11 (14 written); verify-thermo-ch05 94/94; gates: lint 0 new, lane-scoped tsc 0 lane-file errors, pack v4 1018 written +3 exactly + lib:check PASS, routes 200 x4 on the PROD STANDALONE (the pack-re-run-after-at-source-fixes law learned), SVG audit 12/0 after 1 fix (5.3's ladder labels re-laid), e2e-thermo5 153 PASS / 0 FAIL (quiz 5/5 LIVE x9, dark clean, no overflow 390+1280), coverage 861/861, toc 4023/4023; RESEARCH DUTY: the AP/TS EAPCET re-verify rider TAKEN (the AP half — official PDF identified, 80/40/40 = 160-Q pattern live-verified via two mirrors, Unit 13 prices 'second law, Carnot engine' directly; TS half rides the quarterly window) + the thermo-ch05-ground block banked (LibreTexts ch.6 6.04/6.05 read live; Cengel 10e + GATE ME re-carried; 65 exams / 50 researched); ledgers WORKLOG root+project + PROGRESS examGapRun37 + DETAILED_LOG + SOURCE_LOG + WORK_INVENTORY regenerated + the pointer -> slot 8 computer-science/database-management-systems (the cs-lane collision check at STATE); no token in any file",
-      "filesChanged": 25,
-      "insertions": 12124,
-      "deletions": 6697,
+      "filesChanged": 26,
+      "insertions": 12603,
+      "deletions": 6729,
       "files": [
         {
           "path": ".gitignore",
@@ -197863,6 +198103,11 @@
           "path": "docs/project/WORKLOG.md",
           "add": 13,
           "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 479,
+          "del": 32
         },
         {
           "path": "docs/research/thermodynamics-ch05-wip/part-therm5A.ts",
@@ -197950,33 +198195,145 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "58371759a5fd70a2c1ad7f74b4c131e005916ffd",
+      "short": "58371759",
+      "date": "2026-12-19 22:51",
+      "message": "exam-gap RUN 37 push record — 65b9376c..b2c9bc35 synced (the PHYSICS RUN 23 + FIGURES run 52 mid-fire collision ridden by the FIRST-SHIPPED-STANDS rebase; the four shared-ledger conflicts union-resolved on the remote bases; WORK_INVENTORY regenerated on the merged tree and amended; re-gated on the merged line: verify-thermo-ch05 94/94, pack 1025 written +3 exactly, coverage 861/861, toc 4023/4023; ls-remote == HEAD == b2c9bc35; no token)",
+      "filesChanged": 2,
+      "insertions": 5,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 3,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "48c6d5f6c76c1414e453ca689f582ac91c107f97",
+      "short": "48c6d5f6",
+      "date": "2026-12-20 01:22",
+      "message": "CHEMISTRY RUN 25 bank: physical-chemistry ch.8 'Solutions and Colligative Properties' ground + four seats — pin_check_fphys8.py 78/78 ALL GREEN pre-prose (every concentration conversion, the Henry x=p/KH walks, the Raoult volatile-pair census 168+208=376 with y(Q) 0.5532, the RLVP 0.01/7.4/732.6 walk, the Kb/Kf thermodynamic derivations 0.513/1.859, the colligative M2 walks 57.5/213.3/256/61039/10000, the van't Hoff register 241.98/0.504/99.2 + 1.041/1.86e-5 + the 3.00 and 1.927 worlds); keys probed FREE vs the LIVE 1025-key bank — [0,3,2,1,3]/[1,2,3,2,0]/[1,3,1,0,2]/[2,0,1,2,3], >= 4 distinct digits, pairwise spread 4-8, min spread 4 vs the ch.7 bank (the strict-permutation pool nearly exhausted, 49 free of 1024); REFERENCE-SCAN-FIRST ground = NCERT class-12 Unit 1 'Solutions' (on disk since RUN 23) + OpenStax Chemistry 2e ch.11 sections fetched live via WebFetch (real book CC BY 4.0, extract banked; no working PDF to delete); four seats banked by the swarm (the 8.1/8.2 agents died empty — the proven 8.3 agent resumed and authored 8.1 per the seat-relaunch law; 8.2 relanded staged on the fast tier), 7081/7654/7834/7500 counted words all >= 6000, rasters fphys-8-1-still/fphys-8-2-pond/fphys-8-3-crisps/fphys-8-4-electrolyte webp q88 z-ai-vision strict-audited NO-WATERMARK-GATE clean; no token in any file",
+      "filesChanged": 16,
+      "insertions": 4355,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/fphys-ch08-wip/SPEC_CORE.md",
+          "add": 146,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch08-wip/part-fphys801.ts",
+          "add": 356,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch08-wip/part-fphys802.ts",
+          "add": 310,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch08-wip/part-fphys803.ts",
+          "add": 362,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch08-wip/part-fphys804.ts",
+          "add": 320,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch08-wip/pin_check_fphys8.py",
+          "add": 185,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch08-wip/refs/REF_LOG.md",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch08-wip/refs/extract-ncert-lech101-solutions.md",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch08-wip/refs/ncert-lech101.pdf",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch08-wip/refs/ncert-lech101.txt",
+          "add": 2499,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-8-1-still.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-8-2-pond.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-8-3-crisps.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-8-4-electrolyte.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/fphys8_key_census.ts",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "scripts/fphys8_key_census2.ts",
+          "add": 34,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 225,
+    "chaptersWritten": 226,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1025,
-    "wordsAuthored": 7901815,
+    "lessonsWritten": 1029,
+    "wordsAuthored": 7931971,
     "termsDefined": 9337,
-    "quizItems": 5125,
-    "exerciseQuestions": 11568,
+    "quizItems": 5145,
+    "exerciseQuestions": 11592,
     "blockTotals": {
-      "para": 23885,
-      "callout": 6584,
-      "heading": 6803,
+      "para": 23957,
+      "callout": 6600,
+      "heading": 6827,
       "list": 925,
       "terms": 1337,
-      "image": 141,
+      "image": 145,
       "equation": 1141,
-      "figure": 3686,
-      "derivation": 1635,
-      "table": 2167,
-      "example": 3630,
-      "quiz": 1025,
-      "exercises": 1029,
+      "figure": 3702,
+      "derivation": 1639,
+      "table": 2171,
+      "example": 3634,
+      "quiz": 1029,
+      "exercises": 1033,
       "formula": 2942,
       "algorithm": 574,
       "glossary": 2,
