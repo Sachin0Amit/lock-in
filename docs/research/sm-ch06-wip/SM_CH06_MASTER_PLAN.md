@@ -61,10 +61,32 @@ WS11 channel shear centre (t 8 uniform; web 200, flanges 80, centerline dims):
      F_f = V t b² h/(4I)); couple 169.3480102 N·m; e = 28.2246684 mm BOTH roads
      (e = F_f·h/V and e = b²h²t/(4I) — the identity); e < b (bound); e/b
      0.3528084; tau web root 2.6460627, midheight 3.0595099.
-WS12 centroid/twist: A 2880 mm²; xbar 17.7777778 mm forward of web; gap
-     10.4468906 mm; torque T 62.6813435 N·m; J_open 61440.0 mm⁴; theta =
-     TL/(GJ) over L 2: 0.0265253 rad = 1.5197882 deg; Bredt closed J 368640.0
-     mm⁴ = 6.0 x J_open.
+WS12 centroid/twist: A 2880 mm²; xbar 17.7777778 mm forward of web; the SC
+     sits on the side OPPOSITE the flanges (corrected 2026-12-21, see the
+     CORRECTION note below): gap 46.0024461 mm; torque T 276.0146768 N·m;
+     J_open 61440.0 mm⁴; theta = TL/(GJ) over L 2: 0.1168031 rad =
+     6.6923239 deg; the Bredt closed comparison (tips closed into a
+     200 x 80 tube, A_m = h·b, s = 2(h+b)): J_closed 14628571.4285714 mm⁴
+     = 238.0952381 x J_open, theta_closed 0.0281078 deg.
+
+## CORRECTION (RUN 28 CONTINUATION, 2026-12-21, the engine-truth class)
+The banked WS12 carried two physics slips, caught by the orchestrator's
+pre-authoring re-derivation and fixed at source in scripts/pin_check_sm6.py
+BEFORE any 6.4 prose (engine now 143/143 ALL GREEN):
+  1. THE SIDE: the two one-leg flange forces are anti-parallel (continuity:
+     V up -> bottom flange tip->junction, web up, top flange junction->tip),
+     so they form a couple F_f·h and the external force must sit at
+     e = F_f·h/V on the side OPPOSITE the flanges (SC outside the channel,
+     on the web's free side). The centroid-to-SC distance is xbar + e_sc =
+     46.0024461 mm, NOT e_sc − xbar = 10.4468906 mm; the classic torque
+     form T = P(e + x̄) and the wide-flange limit (SC-to-centroid -> b,
+     growing) both confirm; C-purlin torsion practice agrees.
+  2. BREDT: J = 4·A_m²·t/s needs the ENCLOSED centerline area (closing the
+     tips: A_m = h·b = 16000 mm², s = 2(h+b) = 560 mm), not the material
+     area A 2880 with the doubled open perimeter. Honest closed/open:
+     238.0952381 x, not 6.0 x.
+WS11 (all distances, forces, taus) and WS13 re-derived sound: unchanged.
+No banked seat quotes the old WS12 numbers (grep-verified clean).
 WS13 unsymmetric bending (WS2 rectangle, M_z 12 tilted 15 deg): M_y 3.2153903;
      I_y 2.88e-5 m⁴; corner sigma 21.6987298 (= 15.0 + 6.6987298); NA rotation
      alpha = atan((I_z/I_y) tan theta) = 36.6604323 deg — the NA rotates MORE
@@ -111,8 +133,9 @@ time (badges >= 10.5 units, pill widths computed, no self-halo text).
   som604 'The Shear Centre' — helpers somU*, c604, f604 — WHY an unsymmetric
     open section twists under a centric load; the channel shear-flow ledger
     (flange forces -> couple -> e = F_f·h/V = b²h²t/(4I)), WS11 (both roads,
-    the bound e < b), WS12 (centroid vs shear centre gap -> torque -> theta via
-    J_open; the Bredt closed comparison 6x), WS13 (unsymmetric bending + the NA
+    the bound e < b), WS12 (centroid vs shear centre gap 46.0024461 mm ->
+    torque 276.0146768 N·m -> theta 6.6923239 deg via J_open; the Bredt
+    closed comparison 238.0952381x, theta_closed 0.0281078 deg), WS13 (unsymmetric bending + the NA
     rotation), the design practice (load through the shear centre); figures: F1
     the twisting channel photo-story (SVG), F2 channel shear flow anatomy, F3
     WS11 e both roads, F4 WS12 twist geometry, F5 WS13 rotated NA, F6 the

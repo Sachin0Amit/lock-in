@@ -104,11 +104,13 @@ THE CHAPTER'S OWN WITNESSES (ours, engine-computed):
        e/b 0.3528084; tau web at root 2.6460627, at midheight 3.0595099;
   WS12 THE CENTROID/TWIST WITNESS (6.4): channel centroid xbar 17.7777778
        mm forward of the web centerline; A 2880 mm²; shear centre at
-       28.2246684: gap 10.4468906 mm; loading through the centroid
-       torques T 62.6813435 N·m; J_open 61440.0 mm^4; theta = TL/(GJ)
-       over L 2 m: 0.0265253 rad = 1.5197882 deg; the closed-tube Bredt
-       comparison J_closed 368640.0 mm^4 = 6.0 x J_open — the honest
-       open-vs-closed story;
+       28.2246684 on the side OPPOSITE the flanges (corrected 2026-12-21,
+       see the WS12 block note): gap 46.0024461 mm; loading through the
+       centroid torques T 276.0146768 N·m; J_open 61440.0 mm^4; theta =
+       TL/(GJ) over L 2 m: 0.1168031 rad = 6.6923239 deg; the closed-tube
+       Bredt comparison (tips closed into a 200 x 80 tube, A_m = h*b,
+       s = 2(h+b)): J_closed 14628571.4285714 mm^4 = 238.0952381 x J_open,
+       theta_closed 0.0281078 deg — the honest open-vs-closed story;
   WS13 THE UNSYMMETRIC-BENDING WITNESS (6.4): the WS2 rectangle bent by
        M_z 12 kN·m with the load plane tilted 15 deg: M_y 3.2153903,
        I_y 2.88e-5 m^4; corner sigma 21.6987298 MPa (15.0 + 6.6987298);
@@ -427,22 +429,46 @@ A12 = h11 * t11 + 2.0 * b11 * t11
 pin('WS12 A (mm²)', A12 * 1e6, expect=2880.0, unit='mm²')
 xbar = 2.0 * (b11 * t11) * (b11 / 2.0) / A12
 pin('WS12 centroid xbar (mm)', xbar * 1e3, expect=17.7777778, unit='mm')
-gap = e_sc - xbar
-pin('WS12 SC−centroid gap (mm)', gap * 1e3, expect=10.4468906, unit='mm')
+# RUN 28 CONTINUATION CORRECTION (the 2026-12-21 01:35 IST fire, orchestrator
+# pre-authoring audit): the banked WS12 carried two physics slips, caught by
+# re-deriving the shear-centre geometry from first principles and fixed HERE
+# at source BEFORE any 6.4 prose was written (the engine-truth class).
+#   Slip 1 -- the side: continuity of flow (V up: bottom flange tip->junction,
+#     web up, top flange junction->tip) makes the two one-leg flange forces
+#     ANTI-PARALLEL: a couple of magnitude F_f*h. Matching the external single
+#     force V (tau_z = e*V) against the internal system (V at the web line +
+#     the couple) forces e on the side OPPOSITE the flanges: SC at -e from the
+#     web, so the centroid-to-SC distance is xbar + e_sc, NOT e_sc - xbar
+#     (the wide-flange limit b->inf converges SC-to-centroid to b, growing --
+#     same-side would wrongly converge to 0; the classic T = P(e + xbar)
+#     torque form confirms; cold-formed C-purlin practice agrees: the C's
+#     shear centre lies OUTSIDE the section on the web's free side).
+#   Slip 2 -- Bredt's formula needs the ENCLOSED centerline area, not the
+#     material area: closing the tips makes a 200 x 80 tube with A_m = h*b
+#     and perimeter s = 2(h+b). The banked J = 4*A_material^2*t/(2(h+2b))
+#     matched no standard formula (and its self-consistent 6x ratio was not
+#     physics); the honest closed tube is ~238x stiffer than the open U.
+# WS11 (distances) and WS13 are re-derived sound and unchanged.
+gap = xbar + e_sc
+pin('WS12 SC−centroid gap (mm)', gap * 1e3, expect=46.0024461, unit='mm')
 T12 = V8 * gap
-pin('WS12 torque through centroid (N·m)', T12, expect=62.6813435, unit='N·m')
+pin('WS12 torque through centroid (N·m)', T12, expect=276.0146768, unit='N·m')
 J12 = (h11 + 2.0 * b11) * t11**3 / 3.0
 pin('WS12 J open (mm⁴)', J12 * 1e12, expect=61440.0, unit='mm⁴')
 G12 = 7.69230769e10    # Pa — the library register G 76923.0769 MPa
 L12 = 2.0
 theta12 = T12 * L12 / (G12 * J12)
-pin('WS12 theta (rad)', theta12, expect=0.0265253)
-pin('WS12 theta (deg)', degrees(theta12), expect=1.5197882, unit='deg')
-s_mid = 2.0 * (h11 + 2.0 * b11)
-J_bredt = 4.0 * A12**2 * t11 / s_mid
-pin('WS12 J closed (Bredt, mm⁴)', J_bredt * 1e12, expect=368640.0, unit='mm⁴')
-pin('WS12 closed/open ratio', J_bredt / J12, expect=6.0)
-check('WS12 the closed tube is 6x stiffer in torsion here', abs(J_bredt / J12 - 6.0) < 1e-12)
+pin('WS12 theta (rad)', theta12, expect=0.1168031)
+pin('WS12 theta (deg)', degrees(theta12), expect=6.6923239, unit='deg')
+s_closed = 2.0 * (h11 + b11)          # the closed-tube centerline perimeter
+A_enc = h11 * b11                     # the ENCLOSED centerline area (Bredt)
+J_bredt = 4.0 * A_enc**2 * t11 / s_closed
+pin('WS12 J closed (Bredt, mm⁴)', J_bredt * 1e12, expect=14628571.4285714, unit='mm⁴')
+pin('WS12 closed/open ratio', J_bredt / J12, expect=238.0952381)
+check('WS12 the closed tube is ~238x stiffer in torsion here', abs(J_bredt / J12 - 238.0952381) < 1e-6)
+theta_c12 = theta12 / (J_bredt / J12)
+pin('WS12 theta closed (rad)', theta_c12, expect=0.0004906)
+pin('WS12 theta closed (deg)', degrees(theta_c12), expect=0.0281078, unit='deg')
 
 
 # ==================== WS13 — the unsymmetric-bending witness (6.4) ====================
