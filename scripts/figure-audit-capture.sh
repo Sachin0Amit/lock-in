@@ -30,7 +30,9 @@ LOC=$(agent-browser eval "location.pathname" 2>/dev/null | tr -d '"' || true)
 case "$LOC" in *"$L") ;; *) echo "NAV FAIL (on $LOC)"; exit 1 ;; esac
 
 # expand every exercise solution so solution figures mount (pass B audits)
-agent-browser eval "Array.from(document.querySelectorAll('button')).filter(function(b){return /show solution/i.test(b.textContent||'')}).forEach(function(b){b.click()}); 'expanded'" >/dev/null 2>&1
+# — trusted clicks via snapshot refs (radix ignores programmatic .click())
+REFS=$(agent-browser snapshot 2>/dev/null | grep -oE 'button "Show solution" \[expanded=false, ref=e[0-9]+\]' | grep -oE 'ref=e[0-9]+' | cut -d= -f2 | sort -u)
+for r in $REFS; do agent-browser click @$r >/dev/null 2>&1 || true; done
 agent-browser wait 900 >/dev/null 2>&1 || true
 
 if [ "$MODE" = "dark" ]; then
@@ -38,7 +40,12 @@ if [ "$MODE" = "dark" ]; then
   agent-browser wait 700 >/dev/null 2>&1 || true
 fi
 
+# hide fixed/sticky headers before the full-page shot — they bake into the
+# stitched capture at scroll offsets and read as foreign overlays in crops
+agent-browser eval "Array.from(document.querySelectorAll('header,[class*=sticky],[class*=fixed]')).filter(function(e){const s=getComputedStyle(e);return (s.position==='fixed'||s.position==='sticky')&&e.getBoundingClientRect().height<200}).forEach(function(e){e.style.display='none'}); 'headers-hidden'" >/dev/null 2>&1
+agent-browser wait 300 >/dev/null 2>&1 || true
 agent-browser screenshot "$OUT/$L.$MODE.png" --full >/dev/null 2>&1
+agent-browser eval "Array.from(document.querySelectorAll('header,[class*=sticky],[class*=fixed]')).filter(function(e){return e.style.display==='none'}).forEach(function(e){e.style.display=''}); 'headers-restored'" >/dev/null 2>&1
 agent-browser eval "$PAGE_JS" > "$OUT/$L.$MODE.bboxes.json" 2>/dev/null
 if [ "$MODE" = "dark" ]; then
   agent-browser eval "document.documentElement.classList.remove('dark'); 'light'" >/dev/null 2>&1

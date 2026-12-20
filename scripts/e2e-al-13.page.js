@@ -1,5 +1,6 @@
-// e2e-al-11.page.js — targeted interactivity for Elementary Algebra lesson 1.1
-// (quiz + solutions; intended indices 2,1,2,3,1; prereqs = 1.2 + FM 11.2)
+// e2e-al-13.page.js — targeted interactivity for Elementary Algebra lesson 1.3
+// (Evaluating Expressions: Substitution and Formulas; intended quiz indices
+// 2,1,2,3,1; prereqs = al-expressions-terms-like-terms + fm-patterns-to-formulas)
 var r = {};
 var body = document.querySelector('.lesson-body');
 r.hasBody = !!body;
@@ -30,7 +31,6 @@ r.quizClicked = clicked;
 var showBtns = Array.prototype.slice.call(document.querySelectorAll('button'))
   .filter(function (b) { return /show solution/i.test(b.textContent || ''); });
 r.showButtons = showBtns.length;
-Array.prototype.forEach.call(showBtns, function (b) { b.click(); });
 
 r.katexNodes = document.querySelectorAll('.lesson-body .katex').length;
 r.dollarInText = (document.querySelector('.lesson-body').textContent.match(/\$/g) || []).length;
@@ -39,7 +39,7 @@ r.svgCount = Array.prototype.slice.call(document.querySelectorAll('figure svg'))
 r.rawDollarInSvg = Array.prototype.slice.call(document.querySelectorAll('figure svg text')).filter(function (t) { return !t.closest('.katex'); })
   .filter(function (t) { return /\$|\\tfrac|\\times|\\sqrt/.test(t.textContent || ''); }).length;
 r.tables = document.querySelectorAll('.lesson-body table').length;
-r.termHits = (document.body.textContent.match(/role census|placeholder|generalizer|position letter|unknown|evaluation contract|generalized arithmetic|substitution|sweep discipline|name and sentence/gi) || []).length;
+r.termHits = (document.body.textContent.match(/anchor value|unit audit|machine view|machine table|negatives ride in brackets|collect-then-evaluate|reading backwards|lie detector/gi) || []).length;
 r.prereqChips = Array.prototype.slice.call(document.querySelectorAll('a'))
   .filter(function (a) { return /al-expressions-terms-like-terms|fm-patterns-to-formulas/.test(a.href || ''); }).length;
 r.docScrollW = document.documentElement.scrollWidth;

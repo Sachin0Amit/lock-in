@@ -2325,3 +2325,7 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/verify-dbms-ch05.ts
 !/scripts/e2e-dbms5.sh
 !/docs/research/dbms-ch05-wip/pin_check_db5.py
+
+# figures lane run 53: the lesson-1.3 audit runner + the stale-pull instrument (whitelisted run 53)
+!/scripts/audit-al13.sh
+!/scripts/pull_sync_stale_untracked.sh

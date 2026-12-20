@@ -867,14 +867,14 @@ function machineSvg(): string {
     parts.push(`<line x1="160" y1="${y + 22}" x2="300" y2="${120 + (i - 1.5) * 18 + 60}" stroke="#d97706" stroke-width="1.2"/>`)
     parts.push(`<rect x="40" y="${y}" width="120" height="44" rx="8" fill="none" stroke="#d97706" stroke-width="1.4"/>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="${y + 28}" font-size="14" fill="#d97706" text-anchor="middle" font-weight="600">${rows[i][0]}</text>`)
-    parts.push(`<rect x="560" y="${y}" width="120" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.6"/>`)
+    parts.push(`<rect x="560" y="${y}" width="120" height="44" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.6"/>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="${y + 28}" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">₹ ${rows[i][1]}</text>`)
     parts.push(`<line x1="520" y1="${120 + (i - 1.5) * 18 + 60}" x2="560" y2="${y + 22}" stroke="#d97706" stroke-width="1.2"/>`)
   }
-  parts.push('<rect x="300" y="120" width="220" height="120" rx="10" fill="none" stroke="#2563eb" stroke-width="2"/>')
+  parts.push('<rect x="300" y="120" width="220" height="120" rx="10" fill="none" stroke="#f59e0b" stroke-width="2"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="410" y="170" font-size="17" fill="#1e293b" text-anchor="middle" font-weight="700">C = 50 + 12k</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="410" y="196" font-size="12.5" fill="#64748b" text-anchor="middle">the taxi machine</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="410" y="218" font-size="11.5" fill="#059669" text-anchor="middle">fold once per input</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="410" y="196" font-size="12.5" fill="#92400e" text-anchor="middle">the taxi machine</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="410" y="218" font-size="11.5" fill="#166534" text-anchor="middle">fold once per input</text>')
   parts.push(
     '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="336" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">one fold per input — the formula answers for every k at once</text>'
   )
@@ -897,7 +897,7 @@ function anchorScaleSvg(): string {
   parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
   // the ruler: F from 20 to 240 maps to x 60..660
   const fx = (f: number) => 60 + ((f - 20) / 220) * 600
-  parts.push(`<line x1="60" y1="150" x2="660" y2="150" stroke="#059669" stroke-width="2"/>`)
+  parts.push(`<line x1="60" y1="150" x2="660" y2="150" stroke="#166534" stroke-width="2"/>`)
   const anchors: [number, string, string, string][] = [
     [32, 'freezing', '32 °F', '0 °C'],
     [68, 'room', '68 °F', '20 °C'],
@@ -906,19 +906,250 @@ function anchorScaleSvg(): string {
   ]
   for (const [f, name, fLabel, cLabel] of anchors) {
     const x = fx(f)
-    parts.push(`<circle cx="${x}" cy="150" r="5" fill="none" stroke="#2563eb" stroke-width="2"/>`)
+    parts.push(`<circle cx="${x}" cy="150" r="5" fill="none" stroke="#f59e0b" stroke-width="2"/>`)
     parts.push(`<line x1="${x}" y1="150" x2="${x}" y2="112" stroke="#d97706" stroke-width="1.2"/>`)
     parts.push(`<line x1="${x}" y1="150" x2="${x}" y2="188" stroke="#d97706" stroke-width="1.2"/>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="102" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">${fLabel}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="120" font-size="11" fill="#059669" text-anchor="middle">${name}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="212" font-size="12.5" fill="#64748b" text-anchor="middle" font-weight="700">${cLabel}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="120" font-size="11" fill="#166534" text-anchor="middle">${name}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="212" font-size="12.5" fill="#92400e" text-anchor="middle" font-weight="700">${cLabel}</text>`)
   }
   parts.push(
     '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="258" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="600">C = (F − 32) × 5/9 folds each upper mark to its lower partner — the anchors certify the machine</text>'
   )
   parts.push(
-    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="288" font-size="11.5" fill="#059669" text-anchor="middle">verified in tenths: (98.6 − 32) × 5/9 = 66.6 × 5/9 = 37.0 exactly</text>'
+    '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="288" font-size="11.5" fill="#166534" text-anchor="middle">verified in tenths: (98.6 − 32) × 5/9 = 66.6 × 5/9 = 37.0 exactly</text>'
   )
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* ------------------------------------------------------------------ */
+/* Solution figures (1.3) — Pass C, every value computed from the      */
+/* solution's own numbers (verified: 4×6=24, 4×9=36, 3·16−8+1=41,      */
+/* −6−4=−10, −6+4=−2, ½·14·5=35=70/2, 75/5=15, 90+4−30−1=63,           */
+/* 4·15+3=63, 7²=49, 9+16=25, 333/5=66.6, 333/9=37). Colors-only house */
+/* palette; superscripts as real glyphs; dark-safe ink+halo.           */
+/* ------------------------------------------------------------------ */
+
+/* L1 Q2: the two squares of the perimeter machine — side 6 (120px) and */
+/* side 9 (180px) at 20px/unit, chips carry the 4-side folds.          */
+function alSquarePerimsSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two squares drawn to scale: the side-6 square folds to perimeter 24 and the side-9 square folds to perimeter 36 by the machine P equals 4s">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="260" fill="transparent"/>')
+  // side-6 square: 120px
+  parts.push('<rect x="90" y="40" width="120" height="120" rx="4" fill="none" stroke="#f59e0b" stroke-width="2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="105" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="600">side 6</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="192" font-size="12.5" fill="#92400e" text-anchor="middle" font-weight="700">P = 6 + 6 + 6 + 6 = 24</text>')
+  // side-9 square: 180px (proportional)
+  parts.push('<rect x="430" y="20" width="180" height="180" rx="4" fill="none" stroke="#f59e0b" stroke-width="2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="115" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="600">side 9</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="232" font-size="12.5" fill="#92400e" text-anchor="middle" font-weight="700">P = 9 + 9 + 9 + 9 = 36</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* L2 Q1: the fold ladder of 3x² − 2x + 1 at x = 4 — four stations,    */
+/* the coefficient multiplying the SQUARE (48) before the linear 8.    */
+function alFoldLadder41Svg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The fold ladder of this solution: substitute 3 times 4 squared minus 2 times 4 plus 1, powers first give 16, the coefficient multiplies the square to 48 while the linear term is 8, and the fold 48 minus 8 plus 1 lands on 41">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="210" fill="transparent"/>')
+  const stations: [string, string][] = [
+    ['3(4)² − 2(4) + 1', 'substitute'],
+    ['(4)² = 16', 'powers first'],
+    ['3 × 16 = 48 · 2 × 4 = 8', 'coefficient × square'],
+    ['48 − 8 + 1 = 41', 'the fold'],
+  ]
+  for (let i = 0; i < stations.length; i++) {
+    const x = 10 + i * 178
+    parts.push(`<rect x="${x}" y="56" width="158" height="62" rx="8" fill="none" stroke="#d97706" stroke-width="1.4"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 79}" y="84" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">${stations[i][0]}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 79}" y="104" font-size="10.5" fill="#92400e" text-anchor="middle">${stations[i][1]}</text>`)
+    if (i < 3) {
+      parts.push(`<line x1="${x + 158}" y1="87" x2="${x + 178}" y2="87" stroke="#d97706" stroke-width="1.4"/>`)
+      parts.push(`<path d="M ${x + 172} 83 L ${x + 178} 87 L ${x + 172} 91" fill="none" stroke="#d97706" stroke-width="1.4"/>`)
+    }
+  }
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="160" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">the fold lands on 41 — the coefficient multiplied the square, never the root</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* L2 Q2: the bracket two-road panel — the kept-brackets lane lands on */
+/* −10; the dropped-brackets lane (the silent misread) lands on −2.    */
+function alBracketRoadsSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two roads for this solution: with brackets kept, 2 times minus 3 is minus 6 and minus 2 squared is 4, folding to minus 10; with brackets dropped the squares misread as minus 9 and minus 4 and the fold lands on minus 2">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="250" fill="transparent"/>')
+  // kept lane (the true fold)
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="12" y="40" font-size="11.5" fill="#166534" text-anchor="start" font-weight="700">brackets KEPT</text>')
+  const kept: [string, number][] = [
+    ['2(−3) = −6', 140],
+    ['(−2)² = 4', 340],
+    ['−6 − 4 = −10', 545],
+  ]
+  for (const [t, cx] of kept) {
+    parts.push(`<rect x="${cx - 75}" y="52" width="150" height="44" rx="8" fill="none" stroke="#166534" stroke-width="1.5"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="80" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">${t}</text>`)
+  }
+  parts.push('<line x1="215" y1="74" x2="265" y2="74" stroke="#166534" stroke-width="1.4"/>')
+  parts.push('<line x1="415" y1="74" x2="465" y2="74" stroke="#166534" stroke-width="1.4"/>')
+  // dropped lane (the failure witness)
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="12" y="150" font-size="11.5" fill="#dc2626" text-anchor="start" font-weight="700">brackets DROPPED</text>')
+  const dropped: [string, number][] = [
+    ['−3² = −9', 140],
+    ['−2² = −4', 340],
+    ['−6 − (−4) = −2', 545],
+  ]
+  for (const [t, cx] of dropped) {
+    parts.push(`<rect x="${cx - 75}" y="162" width="150" height="44" rx="8" fill="none" stroke="#dc2626" stroke-width="1.5"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="190" font-size="12.5" fill="#dc2626" text-anchor="middle" font-weight="700">${t}</text>`)
+  }
+  parts.push('<line x1="215" y1="184" x2="265" y2="184" stroke="#dc2626" stroke-width="1.4"/>')
+  parts.push('<line x1="415" y1="184" x2="465" y2="184" stroke="#dc2626" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="236" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="600">kept lands on −10; dropped lands on −2 — the brackets kept the tree intact</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* L3 Q2: the triangle inside its bounding box — 14 × 5 drawn at       */
+/* 20px/unit; the box folds to 70, the triangle to 35 = 70/2.          */
+function alBoundingBox35Svg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The triangle of this solution inside its bounding box: the box measures 14 by 5 and folds to 70 square units, the triangle holds exactly half of it, 35">'
+  )
+  parts.push('<rect x="0" y="0" width="480" height="220" fill="transparent"/>')
+  parts.push('<rect x="40" y="40" width="280" height="100" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="6 4"/>')
+  parts.push('<path d="M 40 140 L 320 140 L 40 40 Z" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="30" y="94" font-size="12" fill="#92400e" text-anchor="middle" font-weight="700">5</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="98" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">triangle = ½ × box = 35</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="168" font-size="12.5" fill="#92400e" text-anchor="middle" font-weight="700">box = 14 × 5 = 70</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="196" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">35 = 70 / 2 — half the bounding box</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* L3 Q3: the undo ladder for 74 — add 1 (75), share by 5 (15), then   */
+/* the forward check 5 × 15 − 1 = 74 returning along the bracket.      */
+function alUndoLadder74Svg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The undo ladder of this solution: 74 plus 1 is 75, 75 shared by 5 is 15, and the forward check 5 times 15 minus 1 returns 74 exactly">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="190" fill="transparent"/>')
+  const cards: [number, string, string][] = [
+    [135, '74', '#1e293b'],
+    [355, '75', '#1e293b'],
+    [575, '15', '#166534'],
+  ]
+  for (const [cx, t, col] of cards) {
+    parts.push(`<rect x="${cx - 55}" y="40" width="110" height="54" rx="8" fill="none" stroke="${col === '#166534' ? '#166534' : '#d97706'}" stroke-width="1.6"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="74" font-size="16" fill="${col}" text-anchor="middle" font-weight="700">${t}</text>`)
+  }
+  parts.push('<line x1="190" y1="67" x2="300" y2="67" stroke="#d97706" stroke-width="1.4"/>')
+  parts.push('<path d="M 294 63 L 300 67 L 294 71" fill="none" stroke="#d97706" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="245" y="38" font-size="11.5" fill="#92400e" text-anchor="middle" font-weight="700">+ 1 (undo the −1)</text>')
+  parts.push('<line x1="410" y1="67" x2="520" y2="67" stroke="#d97706" stroke-width="1.4"/>')
+  parts.push('<path d="M 514 63 L 520 67 L 514 71" fill="none" stroke="#d97706" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="465" y="38" font-size="11.5" fill="#92400e" text-anchor="middle" font-weight="700">÷ 5 (undo the ×5)</text>')
+  parts.push('<path d="M 575 94 L 575 138 L 135 138 L 135 100" fill="none" stroke="#166534" stroke-width="1.4"/>')
+  parts.push('<path d="M 131 106 L 135 100 L 139 106" fill="none" stroke="#166534" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="355" y="158" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">check forward: 5 × 15 − 1 = 74 ✓</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* L4 Q1: the two roads to 63 — the grind (90 + 4 − 30 − 1) and the    */
+/* collect-first rename (4p + 3 → 60 + 3), converging on one badge.    */
+function alTwoRoads63Svg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two roads for this solution at p equals 15: the grind folds 90 plus 4 minus 30 minus 1 to 63, the collect-first rename 4p plus 3 folds 60 plus 3 to 63 — both roads land on the same 63">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="250" fill="transparent"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="12" y="32" font-size="11.5" fill="#92400e" text-anchor="start" font-weight="700">the grind</text>')
+  const grind: [string, number][] = [
+    ['6 × 15 = 90', 130],
+    ['2 × 15 = 30', 310],
+    ['90 + 4 − 30 − 1', 500],
+  ]
+  for (const [t, cx] of grind) {
+    parts.push(`<rect x="${cx - 75}" y="44" width="150" height="50" rx="8" fill="none" stroke="#d97706" stroke-width="1.4"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="75" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="600">${t}</text>`)
+  }
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="12" y="126" font-size="11.5" fill="#166534" text-anchor="start" font-weight="700">collect first, then fold</text>')
+  const collect: [string, number][] = [
+    ['4p + 3', 130],
+    ['4 × 15 + 3', 310],
+  ]
+  for (const [t, cx] of collect) {
+    parts.push(`<rect x="${cx - 75}" y="138" width="150" height="50" rx="8" fill="none" stroke="#166534" stroke-width="1.4"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="169" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="600">${t}</text>`)
+  }
+  parts.push('<line x1="205" y1="69" x2="235" y2="69" stroke="#d97706" stroke-width="1.3"/>')
+  parts.push('<line x1="385" y1="69" x2="425" y2="69" stroke="#d97706" stroke-width="1.3"/>')
+  parts.push('<line x1="205" y1="163" x2="235" y2="163" stroke="#166534" stroke-width="1.3"/>')
+  parts.push('<line x1="385" y1="163" x2="425" y2="163" stroke="#166534" stroke-width="1.3"/>')
+  parts.push('<line x1="575" y1="69" x2="622" y2="112" stroke="#d97706" stroke-width="1.3"/>')
+  parts.push('<line x1="385" y1="163" x2="622" y2="140" stroke="#166534" stroke-width="1.3"/>')
+  parts.push('<rect x="624" y="102" width="80" height="48" rx="10" fill="none" stroke="#d97706" stroke-width="2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="664" y="126" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="700">63</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="664" y="142" font-size="9.5" fill="#92400e" text-anchor="middle">both ways</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* L5 Q2: the lie-detector witness bars at (3, 4) — the left side 49   */
+/* towers over the right side 25; one witness kills the claim.         */
+function alLiarBars4925Svg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The witness bars of this solution at the pair 3 and 4: the left side of the claim folds to 49 and the right side to 25 — two bars of proportional height 118 and 60, unequal on sight">'
+  )
+  parts.push('<rect x="0" y="0" width="420" height="230" fill="transparent"/>')
+  parts.push('<line x1="40" y1="180" x2="380" y2="180" stroke="#92400e" stroke-width="1.5"/>')
+  // left bar: 49 → 118px (2.4 px/unit)
+  parts.push('<rect x="70" y="62" width="90" height="118" fill="#16a34a"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="115" y="52" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">49</text>')
+  // right bar: 25 → 60px (failure witness, red)
+  parts.push('<rect x="250" y="120" width="90" height="60" fill="#dc2626"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="295" y="110" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">25</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="115" y="200" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="600">(3 + 4)²</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="295" y="200" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="600">3² + 4²</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="222" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700">49 ≠ 25 — dead at the first witness</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* L6 Q1: the round trip of the body anchor — 37 °C folds to 98.6 °F   */
+/* and back: ×9/5 then +32 out, −32 then ×5/9 home, landing exactly.   */
+function alRoundTrip37Svg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The round trip of this solution: 37 degrees Celsius folds by 9 fifths plus 32 to 98.6 degrees Fahrenheit, and the undo path minus 32 then times 5 ninths returns to exactly 37">'
+  )
+  parts.push('<rect x="0" y="0" width="560" height="200" fill="transparent"/>')
+  parts.push('<rect x="70" y="60" width="110" height="64" rx="10" fill="none" stroke="#0f766e" stroke-width="1.8"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125" y="88" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">37 °C</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125" y="110" font-size="10" fill="#92400e" text-anchor="middle">Celsius</text>')
+  parts.push('<rect x="380" y="60" width="120" height="64" rx="10" fill="none" stroke="#d97706" stroke-width="1.8"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="88" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">98.6 °F</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="110" font-size="10" fill="#92400e" text-anchor="middle">Fahrenheit</text>')
+  parts.push('<path d="M 180 72 C 260 22, 300 22, 378 72" fill="none" stroke="#d97706" stroke-width="1.5"/>')
+  parts.push('<path d="M 384 64 L 378 72 L 371 66" fill="none" stroke="#d97706" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="30" font-size="11.5" fill="#92400e" text-anchor="middle" font-weight="700">× 9/5, then + 32</text>')
+  parts.push('<path d="M 378 112 C 300 162, 260 162, 182 112" fill="none" stroke="#166534" stroke-width="1.5"/>')
+  parts.push('<path d="M 189 118 L 182 112 L 176 118" fill="none" stroke="#166534" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="180" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">− 32, then × 5/9</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="98" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">37 → 98.6 → 37 ✓</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -2631,6 +2862,13 @@ export const chapter01: Chapter = {
                     'Hence $P(6) = 24$ units and $P(9) = 36$ units — and $P$ answers for every square at a glance.',
                   ],
                   answer: 'P(6) = 24; P(9) = 36',
+                  figures: [
+                    {
+                      caption:
+                        'This solution\'s two folds, drawn to scale: the side-6 square carries perimeter 6 + 6 + 6 + 6 = 24 and the side-9 square carries 9 + 9 + 9 + 9 = 36 — one fold of $P = 4s$ per square, the bigger square visibly wearing the bigger perimeter.',
+                      svg: alSquarePerimsSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'The dress $T_n = 5n - 1$ (FM 11.2): find $T_1$. What does the answer certify?',
@@ -2655,6 +2893,13 @@ export const chapter01: Chapter = {
                     'Hence $41$.',
                   ],
                   answer: '41',
+                  figures: [
+                    {
+                      caption:
+                        'The ladder of this solution, station by station: the square assembles first (16), the coefficient multiplies the SQUARE (48) while the linear term stays 8, and $48 - 8 + 1$ folds to 41.',
+                      svg: alFoldLadder41Svg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Evaluate $2a - b^2$ at $a = -3$, $b = -2$.',
@@ -2666,6 +2911,13 @@ export const chapter01: Chapter = {
                     'Hence $-10$ — the brackets kept the tree intact throughout.',
                   ],
                   answer: '−10',
+                  figures: [
+                    {
+                      caption:
+                        'This solution\'s two roads: with the brackets kept the fold is $-6 - 4 = -10$ (the true value); with the brackets dropped the squares misread to $-9$ and $-4$ and the same fold lands on $-2$ — the bracket law is the whole difference.',
+                      svg: alBracketRoadsSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Build the machine-table row of the taxi for $k = 3$, and audit it.',
@@ -2699,6 +2951,13 @@ export const chapter01: Chapter = {
                     'Audit: a triangle holds half its bounding box ($14 \\times 5 = 70$; $35 = 70/2$) — plausible.',
                   ],
                   answer: 'A = 35 square units',
+                  figures: [
+                    {
+                      caption:
+                        'The audit of this solution, drawn: the triangle sits inside its $14 \\times 5$ bounding box of 70 square units and holds exactly half of it — 35, the value the machine folded.',
+                      svg: alBoundingBox35Svg(),
+                    },
+                  ],
                 },
                 {
                   q: 'The dress $T_n = 5n - 1$ holds 74. Which position is it? Check your answer forward.',
@@ -2709,6 +2968,13 @@ export const chapter01: Chapter = {
                     'Hence 74 sits at position $n = 15$.',
                   ],
                   answer: 'n = 15 (forward check: 74 ✓)',
+                  figures: [
+                    {
+                      caption:
+                        'This solution\'s undo ladder: 74 un-subtracts to 75, 75 un-shares to 15 — and the forward check $5 \\times 15 - 1$ returns 74, closing the ladder.',
+                      svg: alUndoLadder74Svg(),
+                    },
+                  ],
                 },
               ],
             },
@@ -2724,6 +2990,13 @@ export const chapter01: Chapter = {
                     'Hence 63 both ways — the rename is verified at the input, and $4p + 3$ is ready for the next input too.',
                   ],
                   answer: '63 both ways (grind and 4p + 3)',
+                  figures: [
+                    {
+                      caption:
+                        'The two roads of this solution at $p = 15$: the grind lands $90 + 4 - 30 - 1$ on 63; the collected rename $4p + 3$ folds $60 + 3$ to the same 63 — one fold each way, one verdict.',
+                      svg: alTwoRoads63Svg(),
+                    },
+                  ],
                 },
                 {
                   q: 'The dress $T_n = 5n - 1$ holds 49. Which position is it?',
@@ -2760,6 +3033,13 @@ export const chapter01: Chapter = {
                     'Hence the claim is false as a law; the true identity (with the $2ab$ middle term) is ch. 3\'s first special product.',
                   ],
                   answer: '49 ≠ 25 at (3, 4); 100/100 disagreements in [1..10]² — false',
+                  figures: [
+                    {
+                      caption:
+                        'The witness bars of this solution at $(3, 4)$: the claim\'s left side folds to 49 and its right side to 25 — bar against bar, the claim is dead on sight (the sweep found 100 such disagreements).',
+                      svg: alLiarBars4925Svg(),
+                    },
+                  ],
                 },
               ],
             },
@@ -2775,6 +3055,13 @@ export const chapter01: Chapter = {
                     'Hence the two machines undo each other exactly: $37 \\to 98.6 \\to 37$.',
                   ],
                   answer: 'F = 98.6; the round trip returns 37 exactly',
+                  figures: [
+                    {
+                      caption:
+                        'This solution\'s round trip: $37\\,^\\circ\\mathrm{C}$ folds out by $\\times 9/5$ then $+32$ to $98.6\\,^\\circ\\mathrm{F}$, and $-32$ then $\\times 5/9$ brings it home to exactly 37 — the two machines undo each other.',
+                      svg: alRoundTrip37Svg(),
+                    },
+                  ],
                 },
               ],
             },
