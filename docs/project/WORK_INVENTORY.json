@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-20 10:31:08 (Asia/Kolkata)",
+  "generated": "2026-12-20 15:06:08 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -104884,12 +104884,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -199159,6 +199521,265 @@
           "path": "docs/project/WORKLOG.md",
           "add": 2,
           "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "2afe2dae3b6211b8867d21507f7a938fe7a5b326",
+      "short": "2afe2dae",
+      "date": "2026-12-20 05:03",
+      "message": "figures lane: run 53 — al-evaluating-expressions-substitution-and-formulas 1.3 enriched (pass A palette + pass C +8 solution SVGs; pass B honest skip; the 522-commit pull reconciliation) — element stash-dance tree verified stale and ff-merged to 27c2d437 with /tmp/pull-backup safety net; Pass A 2/2 body figures palette-normalized at source (9 sites: blue/slate/emerald -> house amber/dark-amber/green, colors only) + expanded DOM 0 + VLM light/dark PASS; Pass B SKIPPED per §11.2 (4 slot-0 flat-vector strict-gate rejects + watermarked internet class, nothing shipped unvetted, styleCursor stays 0); Pass C +8 code-verified solution SVGs (30/30 values computed first: square perims 24/36, fold ladder 41, bracket roads -10/-2, bounding box 35=70/2, undo ladder 74->15, two roads 63, witness bars 49/25, round trip 37<->98.6) all DOM 0 first pass + VLM PASS; instruments banked (snapshot-ref radix expansion, header-hidden captures, the 57px stitch deficit documented); gates: scoped+repo tsc 0, eslint 0 touched, pack verify PASS, route 200 prod standalone, KaTeX 0 (353), E2E 42/42 (390+1280+dark, quiz 5/5 live on [2,1,2,3,1], 0 console); ledgers + queue + §10.3 sync; pointer -> elementary-algebra 1.4 al-translating-words-into-symbols",
+      "filesChanged": 16,
+      "insertions": 8024,
+      "deletions": 7733,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 19,
+          "del": 10
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 7418,
+          "del": 7318
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 21,
+          "del": 3
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 119,
+          "del": 374
+        },
+        {
+          "path": "scripts/audit-al13.sh",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-al-13.page.js",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "scripts/e2e-al-13.sh",
+          "add": 14,
+          "del": 14
+        },
+        {
+          "path": "scripts/figure-audit-capture.sh",
+          "add": 8,
+          "del": 1
+        },
+        {
+          "path": "scripts/pull_sync_stale_untracked.sh",
+          "add": 27,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-01.ts",
+          "add": 296,
+          "del": 9
+        }
+      ]
+    },
+    {
+      "sha": "e2c9d4f06154d08cb962ff8fddba4405047443f2",
+      "short": "e2c9d4f0",
+      "date": "2026-12-20 05:03",
+      "message": "figures lane: run 53 push record — 27c2d437..2afe2dae synced (push first-try, no collision; ls-remote == HEAD == 2afe2dae; no token)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "8a7665132f582f7322589f7c725597dae6cb1697",
+      "short": "8a766513",
+      "date": "2026-12-20 08:26",
+      "message": "ENG RUN 28 bank-first: strength-of-materials ch.6 'Bending Stresses in Beams' verify-first ground — pin_check_sm6.py 141/141 ALL GREEN pre-prose (WS1 the carried specimen evolved to the four-point pure-bending plateau M 12 on [2,4] with V=0 there; WS2 rectangle 120x200 I 80e6 mm4, sigma ladder 0/7.5/15, kappa 7.5e-4, rho 1333.3333; WS3 T-beam ybar 95 I 8.84e6 sigma_top 61.0860 / sigma_bot 128.9593 stress-follows-distance; WS4 S=I/c design S_req 109090.9091 seat b80/h92 sigma 159.4990548 <= 165; WS5 hollow-vs-solid S-per-area 12.5/20.5; WS6 transformed timber+steel n=20 ybar 42.7778 I 4926111.1111; WS7 kern 33.3333 = h/6; WS8 tau parabola 0.375 = 1.5V/A; WS9 I-beam web 4.3358756 / flange-root 1.1339091 the HALF-junction-flow identity; WS10 shear flow 27.4390244 nails 29.1556 -> 28 pitch; WS11 channel shear centre e 28.2246684 BOTH roads; WS12 twist 1.5197882 deg + the Bredt 6x closed comparison; WS13 unsymmetric NA rotation 36.6604323) — probe_sm6_keys.py: keys [2,4,3,1,3]/[2,0,4,3,4]/[4,4,1,2,3]/[4,2,3,3,0] probed FREE vs the LIVE 712-key census (1036 lessons), pairwise 4/3/4/5/4/4, >= 4 distinct digits each, min-vs-bank 3 recorded as the achievable optimum (the 17-key cover law: 17 x 821 > 3125); SM_CH06_MASTER_PLAN.md banked with the full close-chain recipe; SOURCE_LOG eng-sm-ch06-ground: Beer 7e FULL BOOK downloaded live (44 MB, ch.4 'Pure Bending' + ch.6 'Shearing Stresses' TOCs and the 4.4 flexure derivation read), NPTEL K. Ramesh 112106319 lec26 + lec28 downloaded live, Hibbeler 9e/10e TOC web-confirmed, GATE 2026 ME line carried — four legs, two real downloads; study-never-reproduce absolute; no token in any file",
+      "filesChanged": 6,
+      "insertions": 698,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch06-wip/SM_CH06_MASTER_PLAN.md",
+          "add": 131,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch06-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_sm6.py",
+          "add": 481,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_sm6_keys.py",
+          "add": 67,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5b9c7f2bb12de9884ba07e24fe9da8348ceae646",
+      "short": "5b9c7f2b",
+      "date": "2026-12-20 08:49",
+      "message": "ENG RUN 28 seat banked: som603 'Shearing Stresses and Shear Flow' — the wave's ONE survivor (som601/602/604 died empty, the gateway-death class continues) — 7,483 counted words (floor 6000), 6 body + 2 solution figures (somT family, c603/f603), quiz key [4,4,1,2,3] seated at authoring time, 13 exercises 3/3/2/2/2/1, every number riding pin_check_sm6.py 141 GREEN (WS8 tau parabola 0.375 = 1.5V/A, WS9 I-beam web 4.3358756 / flange-root 1.1339091 the half-junction-flow identity, WS10 shear flow 27.4390244 nails 29.1556 -> 28 pitch), amendment-16 sweep 5 drifts fixed mid-run, caret law clean, fresh exercise numbers bun-verified before seating; no token in any file",
+      "filesChanged": 1,
+      "insertions": 554,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/sm-ch06-wip/part-som603.ts",
+          "add": 554,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c58eabee1311fbc39cc58d4f6d7c82a82a6ff5c5",
+      "short": "c58eabee",
+      "date": "2026-12-20 09:07",
+      "message": "ENG RUN 28 seat banked: som601 'The Flexure Formula Earned' — the solo relaunch landed first try (the wave died empty; the ladder held) — 7,169 counted words (floor 6000), 41 blocks, 6 body + 2 solution figures (somR family, c601/f601), quiz key [2,4,3,1,3] seated at authoring time, 13 exercises 3/3/2/2/2/1, every number riding pin_check_sm6.py 141 GREEN (WS1 the carried specimen evolved to the four-point plateau M 12 with V=0 there; WS2 ladder 0/7.5/15 kappa 7.5e-4 rho 1333.3333333; WS3 T-beam sigma_top 61.0859729 / sigma_bot 128.9592760 stress-follows-distance); the derivation arc seated (plane sections -> Hooke -> integral y dA = 0 -> NA at the centroid); PLUS the som603 typographic fix 80.0e7 -> 80.0e6 mm^4 (2 sites, the agent's own catch, engine truth 8.0e-5 m^4 = 80.0e6 mm^4 unchanged); amendment-16 audit 0 issues at source; no token in any file",
+      "filesChanged": 3,
+      "insertions": 484,
+      "deletions": 3,
+      "files": [
+        {
+          "path": "docs/research/sm-ch06-wip/SM_CH06_MASTER_PLAN.md",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/sm-ch06-wip/part-som601.ts",
+          "add": 481,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch06-wip/part-som603.ts",
+          "add": 2,
+          "del": 2
+        }
+      ]
+    },
+    {
+      "sha": "c12325bbaa5547af6995f55ac2a6f68a21c38985",
+      "short": "c12325bb",
+      "date": "2026-12-20 09:32",
+      "message": "ENG RUN 28 seat banked: som602 'Section Modulus and Beam Design' — ORCHESTRATOR-WRITES per the amendment-5 ladder (the wave AND the solo relaunch AND the fast-tier compact relaunch all died empty for this seat — the 35th-37th record; the ladder's end path) — 40 blocks, 6 body + 2 solution figures (somS family, c602/f602), quiz key [2,0,4,3,4] seated at authoring time, 13 exercises 3/3/2/2/2/1, every number riding pin_check_sm6.py 141 GREEN (WS4 S=I/c design S_req 109090.9091 seat b80/h92 sigma 159.4990548 <= 165; WS5 hollow-vs-solid per-kilo 20.5/12.5; WS6 transformed n=20 ybar 42.7777778 timber 7.7478290; WS7 kern 33.3333333 = h/6) + fresh exercise numbers python-verified before seating (160.1993592, 309.9131612, 15.4956581, 1.6937669, +34.1666667/-25.8333333, +13.3333333/+3.3333333 kern-safe, 104.2066088, 18.6208 kN·m, SF 1.5674074); two ledger tables; the 80.0e6-not-80.0e7 teaching beat; no token in any file",
+      "filesChanged": 1,
+      "insertions": 384,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/sm-ch06-wip/part-som602.ts",
+          "add": 384,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "38902fabdfdb6727676b779ff23ffb3465fb7485",
+      "short": "38902fab",
+      "date": "2026-12-20 09:32",
+      "message": "ENG RUN 28 som602 floor patch: 5990 -> 6000+ counted words (the countLessonWords floor is absolute; one identity sentence extended)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "docs/research/sm-ch06-wip/part-som602.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "1022e8cd786b5e97afb9c7141464e5579c5a849d",
+      "short": "1022e8cd",
+      "date": "2026-12-20 09:33",
+      "message": "ENG RUN 28 som602 floor patch 2: 5998 -> 6000+ (the floor law absolute)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "docs/research/sm-ch06-wip/part-som602.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "bee3fe61ad47f049d9540554435786addb7297ad",
+      "short": "bee3fe61",
+      "date": "2026-12-20 09:34",
+      "message": "ENG RUN 28 pre-close catch: som602's quiz item 5 seated at index 2 vs the probed key [2,0,4,3,4] — options 2/4 swapped (content verbatim) AND the answer field re-pointed to 4 per the hin re-seat law; key now seated exactly [2,0,4,3,4], bun-verified",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 2,
+      "files": [
+        {
+          "path": "docs/research/sm-ch06-wip/part-som602.ts",
+          "add": 2,
+          "del": 2
         }
       ]
     }

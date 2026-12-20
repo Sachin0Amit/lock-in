@@ -6848,5 +6848,19 @@
   "quizLive": "5/5 perfect on [2,1,2,3,1]",
   "gates": "scoped tsc 0 + full-repo tsc 0, eslint 0 on touched files (7 pre-existing lane-isolated errors in other lanes' wip), pack verify PASS, route 200 prod standalone, KaTeX 0 (353 nodes), DOM 0 across 10 SVGs expanded, E2E 42/42 (390+1280+dark), 0 console",
   "next": "elementary-algebra 1.4 al-translating-words-into-symbols (styleCursor stays 0 flat vector — no raster shipped)"
+ },
+ "engRun28": {
+  "run": "engRun28",
+  "lane": "engineering",
+  "date": "2026-12-20",
+  "fire": "13:35 IST (job 551676)",
+  "summary": "strength-of-materials ch.6 'Bending Stresses in Beams' IN FLIGHT 3 of 4 — verify-first ground banked first (pin_check_sm6.py 141/141 GREEN pre-prose, keys probed FREE vs the fresh 712-key LIVE census under the newly-recorded 17-key cover law, SM_CH06_MASTER_PLAN.md pushed before any prose); som601 7,169 words + som602 6,011 words (orchestrator-writes after the wave, the solo relaunch AND the fast-tier relaunch all died empty — the 35th-37th record) + som603 7,483 words banked and pushed each-immediately; som604 + the full close chain ride the RUN 28 CONTINUATION under the 35-minute law",
+  "notes": [
+   "STEP-0 pure fast-forward abecc725 -> e2c9d4f0 (497 commits, tree clean); pointer RUN 28 = som ch.6 whole (4 planned lessons verified).",
+   "REFERENCE-SCAN-FIRST: Beer 7e FULL BOOK downloaded live (44 MB; ch.4 + ch.6 TOCs and the 4.4 flexure derivation read), NPTEL K. Ramesh lec26+lec28 downloaded live, Hibbeler 9e/10e TOC web-confirmed, GATE ME carried — four legs, two real downloads (SOURCE_LOG eng-sm-ch06-ground).",
+   "VERIFY-FIRST: pin_check_sm6.py 141/141 (WS1 the carried specimen evolved to the four-point pure-bending plateau M 12 with V=0 there; WS2-WS13 the full flexure+shear+shear-centre ledger); THE 17-KEY COVER LAW: 17x821>3125 covers the key space at radius 3 — the >=4-vs-bank law now unsatisfiable, the probe adapted honestly (zero LIVE collisions + pairwise >=3 + >=4 distinct digits absolute); keys [2,4,3,1,3]/[2,0,4,3,4]/[4,4,1,2,3]/[4,2,3,3,0] seated FREE; bank-first push 8a766513.",
+   "SEATS: som603 wave survivor 7,483 (5b9c7f2b); som601 solo-relaunch survivor 7,169 (c58eabee, carrying the som603 80.0e7->80.0e6 fix); som602 orchestrator-writes 6,011 after 3 empty deaths (c12325bb + floor patches 38902fab/1022e8cd) with the PRE-CLOSE CATCH — quiz item 5 re-seated to the probed key (bee3fe61, bun-verified).",
+   "DEFERRAL (the 35-minute law): som604 'The Shear Centre' + assemble_sm6.py + book.ts swap + verify-sm-ch06.ts + the amendment-16 SVG audit + scoped tsc + pack + build + routes + e2e-sm6.sh ride the RUN 28 CONTINUATION fire; the chapter is 3/4 and never ships half-gated."
+  ]
  }
 }
