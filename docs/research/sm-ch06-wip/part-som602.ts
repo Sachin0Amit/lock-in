@@ -249,7 +249,7 @@ export const lessonSom602: Lesson = {
             'Take: road two — S = bh²/6 = 120 × 200²/6 = 120 × 40000/6 = 8.0e5 mm³.',
             'Check: identical to every digit — the rectangle identity holds (it is I/c written out).',
             'Check: the unit chain too — bh²/6 has mm × mm² = mm³, the modulus\u2019s own unit, so no conversion was ever owed.',
-            'Hence: S = 8.0e5 mm³ = 8.0e-4 m³, one section one number.'],
+            'Hence: S = 8.0e5 mm³ = 8.0e-4 m³, one section one number — the identity the whole catalogue world rides.'],
           answer: 'S = 8.0e5 mm³ both roads — I/c and bh²/6 agree exactly.' },
         { q: 'At the carried peak M = 18 kN·m, read σ_max through S and confirm it equals seat 6.1\u2019s Mc/I read.',
           solution: ['Split: the S road, then the 6.1 comparison.',
