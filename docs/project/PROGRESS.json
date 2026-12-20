@@ -219,8 +219,8 @@
   "run": "engRun27",
   "lane": "engineering",
   "date": "2026-12-20",
-  "fire": "01:35 IST (job 551676)",
-  "summary": "strength-of-materials ch.5 'Shear Force and Bending Moment Diagrams' IN PROGRESS 2 of 3 seats banked — the wave + fast-tier solo relaunch died empty (the 32nd-34th record); orchestrator-writes landed seats 5.1 + 5.2 on the 116-GREEN pin bank; seat 5.3 (som503) + the full close chain DEFERRED to the next fire per the 35-minute law",
+  "fire": "01:35 IST (bank) + 07:35 IST continuation (job 551676)",
+  "summary": "strength-of-materials ch.5 'Shear Force and Bending Moment Diagrams' CLOSED COMPLETE 3 of 3 — seats 5.1 + 5.2 banked in the 01:35 fire (orchestrator-writes), seat 5.3 som503 banked in the 07:35 continuation (orchestrator-writes, the pointer's expected path after the wave + fast-tier solo died empty) and the full close chain ridden: assembly, book swap, verifier 67/67, the amendment-16 SVG audit 61->0 across three at-source rounds on all 24 figures, scoped tsc 0, pack v124 +3 exactly, build green, routes 200 x5, e2e 99/99 — 18,538 chapter words",
   "notes": [
    "STEP-0 pure fast-forward b0f490d6 -> 894f0941 (tree clean); pointer named RUN 27 = ch.5 whole-chapter swarm (3 planned lessons, verified from book.ts).",
    "REFERENCE-SCAN-FIRST ground eng-sm-ch05-ground banked: Beer 7e ch.5 + Gere & Goodno 9e ch.4 (two real books) + MIT 2.001 LEC 5-6 + MIT 1.050 + NPTEL IITM 112106319 / 112107147 lec25 BMD-SFD + GATE 2026 ME — six legs.",
@@ -229,7 +229,13 @@
    "Seat 5.1 som501 BANKED 6,029 counted words (floor 6000), 6+2 figures (somO/c501/f501), key [2,3,2,3,0], 13 exercises 3/3/2/2/2/1 — WS1 + WS4 walked end to end, the cantilever comparator 72 vs 18 (e4bf6cf2).",
    "Seat 5.2 som502 BANKED 6,148 counted words, 6+2 figures (somP/c502/f502), key re-seated to [3,1,4,1,0] per the hin re-seat law (as-written [2,3,3,1,1] broke the probed key — caught at self-check BEFORE bank), 13 exercises — WS2/WS3/WS5 priced, the relation card (dde47b88).",
    "DEFERRAL (the 35-minute law): seat 5.3 som503 + the close chain (assemble_sm5.py + book.ts slot-5 swap + verify-sm-ch05.ts + tsc/eslint + pack + build + routes + e2e-sm5.sh + the amendment-16 audit) ride the NEXT fire — the recipe banked in the pointer and the master plan.",
-   "No token in any file."
+   "No token in any file.",
+   "CONTINUATION FIRE (07:35 IST): STEP-0 pure fast-forward b0f490d6 -> ebd5651d (tree clean).",
+   "Seat 5.3 authored by orchestrator-writes in three staged saves — 6,361 words, key [1,4,3,0,0] seated at authoring time, 13 exercises, 6+2 figures somQ/c503/f503, every number on the 116-GREEN pin bank; banked + pushed immediately (8296155a).",
+   "The amendment-16 SVG audit ridden BEFORE assembly: sm5_svg_harness.ts over all 24 figures, 61 -> 5 -> 1 -> 0 across three at-source rounds (som501/som502's banked-but-never-audited figures repaired too).",
+   "Pre-close catch: 5.1's quiz prose drifted from the probed key ([2,3,1,1,0] vs [2,3,2,3,0]) — options re-seated per the hin law, explains untouched; one caret-law hit in the assembler head comment rewritten to Unicode superscripts.",
+   "verify-sm-ch05 67/67; scoped tsc 0 (lane files; the verifier rides bun — the @types/node-less sandbox, chemistry-run-25 precedent); eslint skipped honestly (eslint-config-next unresolvable until the node_modules restore; tsc + verifier + e2e carry the static gates); pack v124 +3 exactly; build EXIT 0; routes 200 x5; e2e-sm5 99 PASS / 0 FAIL.",
+   "Pointer -> RUN 28 ch.6 'Bending Stresses in Beams' (4 planned lessons); NEXT-CHAPTER-ON-CLEAN-CLOSE honestly assessed under the 45-minute bar — ch.6 opens at RUN 28."
   ]
  },
  "engRun26": {

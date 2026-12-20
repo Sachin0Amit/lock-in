@@ -5337,3 +5337,13 @@ Step-0 pull 4ad99f0a -> 70f456cc (ff, 2285 files; the fchem-ch04-wip strays + te
 ## RUN 25 (2026-12-20, the chemistry 05:35 IST fire) — physical-chemistry ch.8 'Solutions and Colligative Properties': the four-seat whole-chapter swarm, 30,069 words
 - Pool re-derived from book.ts (4 lessons); ground = NCERT lech101 'Solutions' (on disk) + OpenStax Chemistry 2e ch.11 fetched live (WebFetch); pin_check_fphys8.py 78/78 pre-prose; keys probed free vs the LIVE 1025-key bank ([0,3,2,1,3]/[1,2,3,2,0]/[1,3,1,0,2]/[2,0,1,2,3], 49-candidate pool nearly exhausted).
 - Seats: 8.1 7,081 (proven-agent relaunch after two empty deaths), 8.2 7,654 (fast-tier staged relaunch), 8.3 7,834, 8.4 7,500 (first tries); rasters 4/4 vision-clean; assemble_fphys8.py byte-pass-through (36 consts disjoint) + book.ts swap; verify-book-fphys8.ts 78/78; scoped tsc/eslint 0; pack v73 1029 written (+4 exactly). Deferred: build/routes/e2e/DOM-audit/VLM sweep ride the next fire debt-first.
+
+
+## ENG RUN 27 (2026-12-20, two fires: 01:35 bank + 07:35 continuation) — strength-of-materials ch.5 CLOSED COMPLETE 3 of 3
+
+- Seats: 5.1 som-diagrams-fluent-craft (6,029 words), 5.2 som-load-shear-moment-differential-relations (6,148), 5.3 som-singularity-functions-beam-bookkeeping (6,361) — 18,538 chapter words, all >= the 6,000 floor.
+- Engines: pin_check_sm5.py 116/116 GREEN (WS1-WS6 witnesses, the bracket evaluation census, the degree ladder, the 33-point lattice equality, closures, exercise variants); verify-sm-ch05.ts 67/67 ALL GREEN on the assembled chapter + book integration.
+- Keys: 5.1 [2,3,2,3,0] / 5.2 [3,1,4,1,0] / 5.3 [1,4,3,0,0] — probed FREE vs the LIVE all-books census, pairwise spreads 4/4/4, >= 4 vs the som bank; the 5.1 prose drift caught pre-close and re-seated per the hin law.
+- Figures: 24 code-computed SVGs (8 per seat: 6 body + 2 solution), families somO/somP/somQ disjoint, palettes c501/c502/c503 DLD-value-identical; the amendment-16 audit 61 -> 5 -> 1 -> 0 across three at-source rounds (sm5_svg_harness.ts).
+- Gates: scoped tsc 0 (lane files); pack v124 1036 written (+3 exactly) + verify PASS; build EXIT 0; prod-standalone routes 200 x5; e2e-sm5.sh 99 PASS / 0 FAIL (quiz 5/5 LIVE x9, KaTeX 0, no overflow 390/1280, console 0).
+- Reference ground: SOURCE_LOG eng-sm-ch05-ground (six legs, two real books: Beer 7e ch.5; Gere & Goodno 9e ch.4 the singularity-function arc) + the consumption note this run.

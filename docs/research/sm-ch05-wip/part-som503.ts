@@ -6,10 +6,11 @@ import type { Block, Lesson } from '../../../src/data/library/types'
  * died empty for this seat, the 32nd-34th record, the degraded-gateway law; the
  * pointer named orchestrator-writes the expected path). Every number rides
  * pin_check_sm5.py 116 GREEN at engine truth exactly (the bracket evaluation
- * rule: <x-2>^0 reads 0 at 1.5, 1 at 2 and 1 at 2.5 — evaluate AT a as 1;
- * <x-4>^1 reads 2 at x 6, <x-4>^2 reads 9 at x 7; the degree ladder q^-1 ->
- * V^0 -> M^1; WS6 = WS3 in brackets: V = 10.5<x>^0 - 10<x-2>^0 - 3<x-4>^1 and
- * M = 10.5<x>^1 - 10<x-2>^1 - 1.5<x-4>^2 brute-forced EQUAL to the piecewise
+ * rule: <x−2>⁰ reads 0 at 1.5, 1 at 2 and 1 at 2.5 — evaluate AT a as 1;
+ * <x−4>¹ reads 2 at x 6, <x−4>² reads 9 at x 7; the degree ladder q⁻¹ →
+ * V⁰ → M¹; WS6 = WS3 in brackets: V = 10.5<x>⁰ − 10<x−2>⁰ − 3<x−4>¹ and
+ * M = 10.5<x>¹ − 10<x−2>¹ − 1.5<x−4>² (true superscripts in comments and
+ * prose alike) brute-forced EQUAL to the piecewise
  * road on a 33-point lattice, max |diff| 0.000, M(8) = 0 and V(8-) = -11.5 =
  * -R_B closures; WS1 V(4) -6 / M(5) 6 / M(3) 18 / M(6) 0; WS2 V(2) 4 / M(3) 18
  * / M(6) 0; WS4 V(7) 2 / M(3) 10 / M(6) -4 / M(7) -1 / M(8) 0; WS5 M(3) 6 /

@@ -4,14 +4,16 @@ import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
 
 /**
  * Strength of Materials — the second book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN PROGRESS (ENG RUN 26, 2026-12-19) — ch.1 'Stress: the Concept'
+ * STATUS: IN PROGRESS (ENG RUN 27, 2026-12-20) — ch.1 'Stress: the Concept'
  * COMPLETE (3 of 3), ch.2 'Strain and the Elastic Constants' COMPLETE (4 of 4),
- * ch.3 'Axial Members' COMPLETE (3 of 3) AND ch.4 'Torsion of Circular Shafts'
- * COMPLETE (4 of 4, all gates green); chs 5-9 planned (50 lessons remaining). Registry order honored: Lesson ids will use the `som-` prefix
+ * ch.3 'Axial Members' COMPLETE (3 of 3), ch.4 'Torsion of Circular Shafts'
+ * COMPLETE (4 of 4) AND ch.5 'Shear Force and Bending Moment Diagrams'
+ * COMPLETE (3 of 3, all gates green); chs 6-9 planned (47 lessons remaining). Registry order honored: Lesson ids will use the `som-` prefix
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Strength of Materials owns the deformable body of simple members. Machine Design consumes it for element design; Structural Engineering (civil) consumes it for determinate beams and grows its own indeterminate machinery; Materials Science owns the microstructure story; thin-vessel and thick-cylinder extremes route here; testing cross-references Materials Science’s testing chapters.
@@ -37,20 +39,7 @@ const chapters: Chapter[] = [
   chapter2,
   chapter3,
   chapter4,
-  {
-    number: 5,
-    slug: 'shear-force-and-bending-moment',
-    title: 'Shear Force and Bending Moment Diagrams',
-    summary:
-      'The beam vocabulary (support and load types); internal forces in beams; shear and bending-moment diagrams drawn fluently with the load-shear-moment differential relations; singularity functions as the compact notation; design of prismatic beams for bending introduced — the craft every later structural and machine chapter assumes.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Diagrams as a Fluent Craft',
-      'Load, Shear and Moment: the Differential Relations',
-      'Singularity Functions for Beam Bookkeeping',
-    ],
-  },
+  chapter5,
   {
     number: 6,
     slug: 'bending-stresses',

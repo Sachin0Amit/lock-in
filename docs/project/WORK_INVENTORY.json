@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-20 07:07:12 (Asia/Kolkata)",
+  "generated": "2026-12-20 08:12:41 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -48883,7 +48883,7 @@
         "description": "The deformable body earned from Engineering Mechanics’ statics: stress and strain with the elastic constants and Poisson’s ratio; the stress-strain diagram read honestly on real materials with universal-testing-machine and hardness/impact testing; axial members with statically indeterminate assemblies, thermal effects and stress concentrations; torsion of circular shafts with power transmission; shear-force and bending-moment diagrams as a fluent craft; the flexure formula and bending of beams; shearing stresses in beams and the shear centre; transformation of stress and strain with Mohr’s circle for both planes and strain-gauge rosettes; deflection of beams by double integration, Macaulay’s method and moment-area; thin cylinders; Euler’s theory of columns; and the energy methods (Castigliano) that close the mechanics. Cross-references Engineering Mechanics (the equilibrium engine), Materials Science (the microstructure beneath), Machine Design (the factors of safety this book prices) and hands off to Structural Engineering on the civil shelf for indeterminate analysis and design codes.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 4,
+        "chaptersWritten": 5,
         "chapters": [
           {
             "number": 1,
@@ -49848,15 +49848,197 @@
             "slug": "shear-force-and-bending-moment",
             "title": "Shear Force and Bending Moment Diagrams",
             "summary": "The beam vocabulary (support and load types); internal forces in beams; shear and bending-moment diagrams drawn fluently with the load-shear-moment differential relations; singularity functions as the compact notation; design of prismatic beams for bending introduced — the craft every later structural and machine chapter assumes.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Diagrams as a Fluent Craft",
-              "Load, Shear and Moment: the Differential Relations",
-              "Singularity Functions for Beam Bookkeeping"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "som-diagrams-fluent-craft",
+                "number": "5.1",
+                "title": "The Diagrams as a Fluent Craft",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6029,
+                "readMins": 30,
+                "concepts": [
+                  "shear force diagram",
+                  "bending moment diagram",
+                  "sign convention",
+                  "simply supported beam",
+                  "overhanging beam",
+                  "cantilever",
+                  "point of contraflexure",
+                  "free-end closure"
+                ],
+                "objectives": [
+                  "Draw the shear-force and bending-moment diagrams of determinate beams fluently, reactions first",
+                  "Apply the jump rules: point forces step V, couples step M, everything else stays continuous",
+                  "Use the slope and area reads (dM/dx = V, ΔM = area under V) to locate moments without integrating",
+                  "Close every diagram honestly at free ends and supports, and read the governing section"
+                ],
+                "prerequisites": [
+                  "som-honest-limits-noncircular-thin-walled"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "nptel-iitkgp-som",
+                  "mit-2001-multiaxial-stress"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 20,
+                  "terms": 1,
+                  "figure": 6,
+                  "example": 1,
+                  "table": 1,
+                  "callout": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 8
+              },
+              {
+                "id": "som-load-shear-moment-differential-relations",
+                "number": "5.2",
+                "title": "Load, Shear and Moment: the Differential Relations",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6148,
+                "readMins": 31,
+                "concepts": [
+                  "dV/dx = −w",
+                  "dM/dx = V",
+                  "area under V diagram",
+                  "vertex law",
+                  "couple jump",
+                  "closure discipline",
+                  "signed-area walk"
+                ],
+                "objectives": [
+                  "State and apply the two differential relations dV/dx = −w and dM/dx = V on real load paths",
+                  "Walk ΔM = area under V and ΔV = −area under load as the diagrams are drawn, not after",
+                  "Locate maximum moments by the vertex law (V crossing zero) on distributed-load beams",
+                  "Price the couple’s discontinuity honestly: V continuous, M jumping by the couple",
+                  "Close every diagram at the supports and free ends as the standing error-catch"
+                ],
+                "prerequisites": [
+                  "som-diagrams-fluent-craft"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "nptel-iitkgp-som",
+                  "mit-2001-multiaxial-stress"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 20,
+                  "terms": 1,
+                  "figure": 6,
+                  "example": 1,
+                  "table": 1,
+                  "callout": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "exam": 1,
+                  "historical": 1,
+                  "definition": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 7
+              },
+              {
+                "id": "som-singularity-functions-beam-bookkeeping",
+                "number": "5.3",
+                "title": "Singularity Functions for Beam Bookkeeping",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6361,
+                "readMins": 32,
+                "concepts": [
+                  "singularity functions",
+                  "Macaulay brackets",
+                  "evaluation rule",
+                  "degree ladder",
+                  "one-line V and M",
+                  "couple rungs",
+                  "closure bookkeeping"
+                ],
+                "objectives": [
+                  "State the bracket evaluation rule <x−a>⁰ = 0 for x < a and 1 for x ≥ a, evaluated AT a as 1",
+                  "Integrate load lines to shear and moment lines by the degree ladder (each integration raises the degree by one)",
+                  "Write WS1, WS2, WS3 (WS6), WS4 and WS5 as single bracket lines and evaluate them at any station",
+                  "Price the couple’s rungs honestly: M0<x−a>⁻² in the load line, M0<x−a>⁻¹ in shear, the jump in moment",
+                  "Use the closures as the standing error-catch on any bracket line — the far end must land its demanded value"
+                ],
+                "prerequisites": [
+                  "som-load-shear-moment-differential-relations"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "gere-goodno-mechanics-of-materials",
+                  "mit-2001-multiaxial-stress"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 20,
+                  "terms": 1,
+                  "figure": 6,
+                  "example": 1,
+                  "table": 1,
+                  "callout": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "exam": 1,
+                  "historical": 1,
+                  "definition": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 7
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 18538
           },
           {
             "number": 6,
@@ -104460,13 +104642,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 706,
-      "totalLines": 822030,
+      "totalLines": 822019,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 777135,
+        "src/data/library (content model + books)": 777124,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -104702,12 +104884,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -198659,33 +199203,246 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "102d26f78b061263b0b2f2f633666fc7cfc168c6",
+      "short": "102d26f7",
+      "date": "2026-12-20 01:36",
+      "message": "exam-gap RUN 38 run-end: computer-science/database-management-systems ch.5 'Normalization' CLOSED COMPLETE 4 of 4 — the ALL-SUBJECTS rotation slot 8's second visit (STEP-0 pull-first rode the 20-commit behind state; the stale RUN-3 payload shape superseded by the live pointer; the cs-lane collision check NEGATIVE: the sibling rides algorithms ch.3 per its RUN 68/69 pointer) — 5.1 'The Anomaly Census' 8,742 words (key [2,0,3,1,1]; the season ledger 5x13 = 65 cells on the shipped club facts, the 17 redundant fact-copies, Cara's 2-row update vs Ana's 1 with the missed-row lie, the insert nulls 10 and 6, the delete that takes Nashik and Divya with slip 5, the scaling law 13S vs 36+5S crossing at S = 4.5, ratio 2.6); 5.2 'Functional Dependencies and Closure' 8,852 words (key [4,1,3,2,2]; the six-rule minimal cover, Armstrong priced on the club, the closure walks mid+ 3 / ftitle+ 7 / pair+ 13 / slip+ 13, the lattice finding EXACTLY TWO keys {slip} + {mid, ftitle}, prime 3 / non-prime 10, the seasonal probe holding the key census while the film card drops hall/hour); 5.3 'The Normal-Form Ladder' 7,855 words (key [1,3,4,0,0]; the 2NF partial census 3 FDs / 6 columns and the 3+7+5 split, the lossless pairwise tests member/fee via mid and film/fee via ftitle with the direct pair honestly FALSE, the 3NF census film2's one transitive violation and the 5+3 split, the BCNF audit 4 tables / 16 slots with preservation 6 of 6, the circle witness where BCNF costs preservation 1 of 2); 5.4 'When to Stop Normalizing' 7,269 words (key [3,2,0,4,4]; Ana's 2x2 cartesian sheet = 4 rows, the independent MVDs, the 4NF split recovering the SHIPPED member_phone + companion, 5NF named with the computed sponsor witness, the stopping rule, the door desk as a VIEW); 32,718 chapter words; pin_check_db5 191/191 GREEN pre-prose; keys one-repeat-class pairwise-spread-4 probed FREE vs the LIVE 1035-key census; THE SWARM RODE THE GATEWAY WALL (the one-message 4-seat launch died 2 empty + 2 deadline; seat B staged whole; seat A landed on the sequential single-seat relaunch; seats C and D authored whole by the proven seat-A agent's resumed context per the run-36/37 law); assemble_db5.py -> ch-05.ts 314,895 chars + book.ts swap STATUS 5 of 10; verify-dbms-ch05 42/42 ALL GREEN; gates: lint 0 new, scoped tsc 0 lane errors (3 strict findings in staged v-db5D fixed at source), pack 1029 written +4 exactly + lib:check PASS, routes 200 x4 on the PROD STANDALONE (dev OOM-died twice — the run-24/37 ride), SVG audit 16 SVGs / 0 issues after 1 at-source fix (5.1's Ranbhoomi 70px value vs 60px cells -> cells 72px + canvas 1000, re-audited live clean), coverage 861/861, toc 4023/4023; RESEARCH DUTY: the AP/TS EAPCET rider's TS half TAKEN after four deferrals (the official site eapcet.tsche.ac.in identified — JNTU Hyderabad for TSCHE; the PDF fetch honestly not achieved; the pattern mirror-verified 160 MCQ / 160 marks / 180 min CBT / no negative, Math 80 + Physics 40 + Chemistry 40 — the AP half's shape cross-confirmed); the dbms-ch05-ground block banked (SKS 7e re-carried at STATE; GATE S9 + UGC-NET U4 asserted LIVE by the pin engine); 65 exams / 55 researched; ledgers WORKLOG root+project + PROGRESS examGapRun38 + DETAILED_LOG + SOURCE_LOG + WORK_INVENTORY regenerated + the pointer -> RUN 39 slot 9 physics/foundation-physics (the physics-lane collision check at STATE, skip-and-log to slot 10 chemistry if colliding); no token in any file",
+      "filesChanged": 28,
+      "insertions": 19097,
+      "deletions": 7048,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 15,
+          "del": 2
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 260,
+          "del": 260
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 6787,
+          "del": 6728
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 15,
+          "del": 2
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 386,
+          "del": 34
+        },
+        {
+          "path": "docs/research/dbms-ch05-wip/COMMON_SPEC.md",
+          "add": 196,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch05-wip/part-db5A.ts",
+          "add": 925,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch05-wip/part-db5B.ts",
+          "add": 866,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch05-wip/part-db5C.ts",
+          "add": 931,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch05-wip/part-db5D.ts",
+          "add": 919,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch05-wip/pin_check_db5.py",
+          "add": 539,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch05-wip/spec-db5A.md",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch05-wip/spec-db5B.md",
+          "add": 97,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch05-wip/spec-db5C.md",
+          "add": 106,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch05-wip/spec-db5D.md",
+          "add": 95,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch05-wip/tsconfig.dbms-ch05.json",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch05-wip/v-db5A.ts",
+          "add": 555,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch05-wip/v-db5B.ts",
+          "add": 803,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch05-wip/v-db5C.ts",
+          "add": 650,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dbms-ch05-wip/v-db5D.ts",
+          "add": 730,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_db5.py",
+          "add": 187,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-svg-overlaps.sh",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-dbms-ch05.ts",
+          "add": 186,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/book.ts",
+          "add": 10,
+          "del": 21
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/ch-05.ts",
+          "add": 3702,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "ebd5651dac6da1d7f91f196197ef8be3fa4c7dfb",
+      "short": "ebd5651d",
+      "date": "2026-12-20 01:39",
+      "message": "exam-gap RUN 38 push record — 6d15c968..102d26f7 synced (the CHEMISTRY RUN 25 mid-fire collision ridden by the FIRST-SHIPPED-STANDS rebase; the four shared-ledger conflicts union-resolved on the remote bases; re-gated on the merged line: verify-dbms-ch05 42/42, pack 1033 written +4 exactly, coverage 861/861, toc 4023/4023; ls-remote == HEAD == 102d26f7; no token)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "8296155a21657f4ababacf33242fd40f125ae92a",
+      "short": "8296155a",
+      "date": "2026-12-20 02:32",
+      "message": "ENG RUN 27 CONT seat banked: som503 'Singularity Functions for Beam Bookkeeping' — orchestrator-writes per the amendment-5 ladder (RUN 27's wave AND fast-tier solo relaunch died empty for this seat, the 32nd-34th record; the pointer named orchestrator-writes the expected path) — 6,361 counted words (floor 6000, the chapter's highest), quiz key [1,4,3,0,0] seated at authoring time, 13 exercises 3/3/2/2/2/1, 6 body figures (somQ family, c503/f503, DLD palette) + 2 solution figures (S1 two-road table M(5)=21, S2 bar ledger M(7)=10), every number riding pin_check_sm5.py 116 GREEN (WS6 bracket lines brute-forced == piecewise on the 33-point lattice, closures M(8)=0 / V(8-)=-11.5=-R_B, the couple rungs, E5/E10 pinned reads); SVG-text angle brackets escaped amp-lt semicolon (the injected-svg law), prose brackets raw (React text nodes); THE AMENDMENT-16 SVG AUDIT RIDDEN EARLY: sm5_svg_harness.ts (the eng12 pattern, all 24 ch.5 figures incl. the two banked seats' never-audited figures) 61 issues -> 5 -> 1 -> 0 across three at-source rounds (som501 F1-F6 label re-seatings + the sign-map rules row split 1x4 -> 2x2 + two CLIP axis labels pulled inside; som502 F1-F6 label re-seatings + the couple badge moved to the free left zone with a leader + integrate pills shortened; som503 F3/F4 the -11.5 and M(8)=0 labels moved off the curves, P = 8 kN re-seated clear of the title) — pins re-run GREEN + words re-run unchanged after every round; count_sm5.ts carries all three seats (18,538 chapter words); sm5_svg_harness.ts whitelisted",
+      "filesChanged": 6,
+      "insertions": 561,
+      "deletions": 55,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch05-wip/part-som501.ts",
+          "add": 27,
+          "del": 27
+        },
+        {
+          "path": "docs/research/sm-ch05-wip/part-som502.ts",
+          "add": 28,
+          "del": 27
+        },
+        {
+          "path": "docs/research/sm-ch05-wip/part-som503.ts",
+          "add": 462,
+          "del": 0
+        },
+        {
+          "path": "scripts/count_sm5.ts",
+          "add": 2,
+          "del": 1
+        },
+        {
+          "path": "scripts/sm5_svg_harness.ts",
+          "add": 41,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 227,
+    "chaptersWritten": 228,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1033,
-    "wordsAuthored": 7964689,
-    "termsDefined": 9369,
-    "quizItems": 5165,
-    "exerciseQuestions": 11652,
+    "lessonsWritten": 1036,
+    "wordsAuthored": 7983227,
+    "termsDefined": 9391,
+    "quizItems": 5180,
+    "exerciseQuestions": 11691,
     "blockTotals": {
-      "para": 24069,
-      "callout": 6622,
-      "heading": 6853,
+      "para": 24129,
+      "callout": 6633,
+      "heading": 6875,
       "list": 928,
-      "terms": 1341,
+      "terms": 1344,
       "image": 145,
       "equation": 1141,
-      "figure": 3719,
+      "figure": 3737,
       "derivation": 1645,
-      "table": 2182,
-      "example": 3649,
-      "quiz": 1033,
-      "exercises": 1037,
+      "table": 2185,
+      "example": 3652,
+      "quiz": 1036,
+      "exercises": 1040,
       "formula": 2950,
       "algorithm": 575,
       "glossary": 2,
