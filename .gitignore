@@ -2303,6 +2303,7 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/verify-sm-ch05.ts
 !/scripts/e2e-sm5.sh
 !/scripts/count_sm5.ts
+!/scripts/sm5_svg_harness.ts
 !/scripts/tmp-sm5/
 
 # exam-gap RUN 36 close: the pol ch.5 chain (whitelisted run 36)

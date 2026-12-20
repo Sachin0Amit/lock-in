@@ -58,7 +58,7 @@ const somOF1 = (): string => {
   p.push(somOTxt(336, 96, 'fixed support', 11.5, c501.tealInk))
   const beam = (x: number, y: number, len: number): string => somORect(x, y, len, 9, c501.amber)
   p.push(beam(60, 140, 150), somOCirc(60, 156, 6, c501.white, c501.teal, 2), somOCirc(210, 156, 6, c501.white, c501.teal, 2), somOArrow(135, 118, 135, 136, c501.red, 2))
-  p.push(somOTxt(135, 106, 'P', 11.5, c501.red, 'middle', '700'), somOTxt(135, 186, 'simply supported', 11.5, c501.tealInk))
+  p.push(somOTxt(135, 112, 'P', 11.5, c501.red, 'middle', '700'), somOTxt(135, 186, 'simply supported', 11.5, c501.tealInk))
   p.push(beam(250, 140, 130), somOCirc(250, 156, 6, c501.white, c501.teal, 2), somOCirc(330, 156, 6, c501.white, c501.teal, 2), somOLine(380, 149, 380, 164, c501.amber, 5))
   p.push(somOTxt(352, 186, 'overhanging', 11.5, c501.tealInk))
   p.push(somORect(470, 128, 12, 34, c501.sep, c501.mid, 1.6), beam(482, 140, 120), somOArrow(600, 118, 600, 136, c501.red, 2))
@@ -77,22 +77,22 @@ const somOF2 = (): string => {
   p.push(somOTxt(X(0) - 20, 40, 'R_A 6', 11, c501.tealInk, 'end', '700'))
   p.push(somOCirc(X(6), 58, 7, c501.white, c501.teal, 2))
   p.push(somOTxt(X(6) + 16, 42, 'R_B 6', 11, c501.tealInk, 'start', '700'))
-  p.push(somOArrow(X(3), 20, X(3), 40, c501.red, 2.2))
-  p.push(somOTxt(X(3), 14, 'P 12 kN', 11.5, c501.red, 'middle', '700'))
+  p.push(somOArrow(X(3), 28, X(3), 40, c501.red, 2.2))
+  p.push(somOTxt(X(3) + 10, 34, 'P 12 kN', 11.5, c501.red, 'start', '700'))
   somOLine(X(0), 96, X(6), 96, c501.sep, 1.4)
-  p.push(somOTxt(40, 100, 'V (kN)', 11, c501.mid, 'end'))
+  p.push(somOTxt(54, 100, 'V (kN)', 11, c501.mid, 'end'))
   p.push(somOPoly([[X(0), 96], [X(0), 60], [X(3), 60], [X(3), 132], [X(6), 132], [X(6), 96]], c501.green, 2.4))
   p.push(somOLine(X(0), 96, X(6), 96, c501.sep, 1.2, '4 3'))
-  p.push(somOTxt(X(1.5), 54, '+6', 11, c501.green, 'middle', '700'))
+  p.push(somOTxt(X(1.5), 82, '+6', 11, c501.green, 'middle', '700'))
   p.push(somOTxt(X(4.5), 146, '−6', 11, c501.red, 'middle', '700'))
   p.push(somOLine(X(3), 58, X(3), 134, c501.amber, 1.6, '3 3'))
   p.push(somOTxt(X(3) + 8, 66, 'jump 12 = P', 10.5, c501.amber, 'start', '700'))
   somOLine(X(0), 176, X(6), 176, c501.sep, 1.4)
-  p.push(somOTxt(40, 180, 'M (kN·m)', 11, c501.mid, 'end'))
+  p.push(somOTxt(54, 180, 'M (kN·m)', 11, c501.mid, 'end'))
   p.push(somOPoly([[X(0), 176], [X(3), 128], [X(6), 176]], c501.orange, 2.4))
   p.push(somOPoly([[X(0), 176], [X(3), 128], [X(6), 176]], 'none', 0, c501.orange, ''))
   p.push(somODot(X(3), 128, c501.orange, 5))
-  p.push(somOTxt(X(3), 120, 'M_max 18 = P·L/4', 11, c501.orange, 'middle', '700'))
+  p.push(somOTxt(X(3) + 14, 114, 'M_max 18 = P·L/4', 11, c501.orange, 'start', '700'))
   p.push(somOTxt(X(1), 190, '6', 10.5, c501.mid), somOTxt(X(2), 190, '12', 10.5, c501.mid), somOTxt(X(4), 190, '12', 10.5, c501.mid), somOTxt(X(5), 190, '6', 10.5, c501.mid))
   p.push(somOTxt(320, 226, 'one beam, two pictures: the shear steps, the moment peaks — both close at the ends', 12, c501.mid))
   return somOSvg(640, 250, 'WS1 beam with shear diagram and moment diagram', p.join(''))
@@ -106,7 +106,7 @@ const somOF3 = (): string => {
   p.push(somOArrow(310, 57, 370, 57, c501.green, 2.4))
   p.push(somOTxt(390, 61, 'V + (upward sum on the left)', 11.5, c501.green, 'start', '700'))
   p.push(somOPoly([[150, 52], [150, 26]], 'none', 0), somOArrow(150, 30, 150, 50, c501.green, 2))
-  p.push(somOTxt(150, 22, 'V pushes up on the right face', 11, c501.tealInk))
+  p.push(somOTxt(162, 42, 'V pushes up on the right face', 11, c501.tealInk, 'start'))
   p.push(somOPoly([[110, 96], [200, 116], [290, 96]], c501.orange, 2.6))
   p.push(somOTxt(200, 140, 'M + sagging (the beam smiles)', 11.5, c501.orange, 'middle', '700'))
   p.push(somOPoly([[110, 176], [200, 156], [290, 176]], c501.red, 2.6, 'none', ''))
@@ -118,13 +118,13 @@ const somOF3 = (): string => {
     ['4', 'area under V = ΔM'],
   ]
   rules.forEach(([n, t], i) => {
-    const y = 232 + i * 0
-    const x = 90 + i * 158
+    const y = 224 + Math.floor(i / 2) * 28
+    const x = 90 + (i % 2) * 230
     p.push(somOCirc(x, y, 12, c501.panel, i % 2 ? c501.amber : c501.green, 2.4))
     p.push(somOTxt(x, y + 4.5, n, 11, c501.ink, 'middle', '700'))
     p.push(somOTxt(x + 18, y + 4, t, 10.5, c501.tealInk, 'start'))
   })
-  return somOSvg(640, 262, 'Sign convention map with positive shear and sagging moment', p.join(''))
+  return somOSvg(640, 272, 'Sign convention map with positive shear and sagging moment', p.join(''))
 }
 
 /* F4 — the area read on WS1. */
@@ -135,14 +135,14 @@ const somOF4 = (): string => {
   p.push(somORect(X(0), 48, X(3) - X(0), 34, c501.panel, c501.green, 1.8))
   p.push(somOPoly([[X(0), 82], [X(0), 48], [X(3), 48], [X(3), 82]], c501.green, 2.2))
   p.push(somOTxt((X(0) + X(3)) / 2, 70, '6 × 3 = 18', 11.5, c501.tealInk, 'middle', '700'))
-  p.push(somOTxt((X(0) + X(3)) / 2, 98, 'area under V on [0, 3]', 11, c501.mid))
+  p.push(somOTxt(X(3) + 10, 66, 'area under V on [0, 3]', 11, c501.mid, 'start'))
   somOLine(X(0), 118, X(6), 118, c501.sep, 1.4)
   p.push(somOPoly([[X(0), 118], [X(3), 74], [X(6), 118]], c501.orange, 2.4, c501.panel))
   p.push(somODot(X(3), 74, c501.orange, 5))
   p.push(somOArrow(X(3), 90, X(3), 76, c501.orange, 1.8))
-  p.push(somOTxt(X(3) + 10, 84, 'the area lands as the peak: 18', 11, c501.orange, 'start', '700'))
-  p.push(somOTxt(X(1.5), 134, 'M climbs 6 kN·m per metre — the slope IS the shear', 12, c501.mid))
-  p.push(somOTxt(320, 170, 'the draftsman never integrates twice: draw V, read its area, and M appears', 12, c501.tealInk))
+  p.push(somOTxt(X(3), 136, 'the area lands as the peak: 18', 11, c501.orange, 'middle', '700'))
+  p.push(somOTxt(X(1.5), 158, 'M climbs 6 kN·m per metre — the slope IS the shear', 12, c501.mid))
+  p.push(somOTxt(320, 178, 'the draftsman never integrates twice: draw V, read its area, and M appears', 12, c501.tealInk))
   return somOSvg(640, 196, 'Area under shear diagram becoming moment peak', p.join(''))
 }
 
@@ -155,28 +155,28 @@ const somOF5 = (): string => {
   p.push(somOPoly([[X(0), 60], [X(0) - 13, 42], [X(0) + 13, 42]], c501.teal, 2, c501.white))
   p.push(somOTxt(X(0) - 18, 38, 'R_A 3.33', 10.5, c501.tealInk, 'end', '700'))
   p.push(somOCirc(X(6), 56, 7, c501.white, c501.teal, 2))
-  p.push(somOTxt(X(6) + 2, 38, 'R_B 8.67', 10.5, c501.tealInk, 'start', '700'))
-  p.push(somOArrow(X(3), 18, X(3), 38, c501.red, 2))
-  p.push(somOTxt(X(3), 14, 'P 8 kN', 11, c501.red, 'middle', '700'))
+  p.push(somOTxt(X(6) - 10, 34, 'R_B 8.67', 10.5, c501.tealInk, 'end', '700'))
+  p.push(somOArrow(X(3), 26, X(3), 38, c501.red, 2))
+  p.push(somOTxt(X(3) + 8, 34, 'P 8 kN', 11, c501.red, 'start', '700'))
   for (let i = 0; i < 4; i++) p.push(somOArrow(X(6.25 + i * 0.5), 20, X(6.25 + i * 0.5), 38, c501.red, 1.6))
   p.push(somOTxt(X(7), 14, 'w 2 kN/m', 11, c501.red, 'middle', '700'))
   p.push(somOLine(X(0), 92, X(8), 92, c501.sep, 1.4))
-  p.push(somOTxt(34, 96, 'V (kN)', 10.5, c501.mid, 'end'))
+  p.push(somOTxt(48, 96, 'V (kN)', 10.5, c501.mid, 'end'))
   p.push(somOPoly([[X(0), 92], [X(0), 66], [X(3), 66], [X(3), 112], [X(6), 112], [X(6), 66], [X(8), 92]], c501.green, 2.2))
   p.push(somOLine(X(0), 92, X(8), 92, c501.sep, 1.1, '4 3'))
-  p.push(somOTxt(X(1.5), 60, '+3.33', 10.5, c501.green, 'middle', '700'))
-  p.push(somOTxt(X(4.5), 118, '−4.67', 10.5, c501.red, 'middle', '700'))
-  p.push(somOTxt(X(6) + 8, 62, 'jump +8.67', 10.5, c501.amber, 'start', '700'))
-  p.push(somOTxt(X(7.4), 84, '→ 0', 10.5, c501.green, 'start', '700'))
+  p.push(somOTxt(X(1.5), 78, '+3.33', 10.5, c501.green, 'middle', '700'))
+  p.push(somOTxt(X(4.5), 126, '−4.67', 10.5, c501.red, 'middle', '700'))
+  p.push(somOTxt(X(6) - 10, 74, 'jump +8.67', 10.5, c501.amber, 'end', '700'))
+  p.push(somOTxt(X(7.4), 72, '→ 0', 10.5, c501.green, 'start', '700'))
   p.push(somOLine(X(0), 148, X(8), 148, c501.sep, 1.4))
-  p.push(somOTxt(34, 152, 'M (kN·m)', 10.5, c501.mid, 'end'))
+  p.push(somOTxt(48, 152, 'M (kN·m)', 10.5, c501.mid, 'end'))
   p.push(somOPoly([[X(0), 148], [X(3), 112], [X(5.1428571), 148], [X(6), 164], [X(8), 148]], c501.orange, 2.2))
   p.push(somODot(X(3), 112, c501.orange, 5))
-  p.push(somOTxt(X(3), 104, '+10', 10.5, c501.orange, 'middle', '700'))
+  p.push(somOTxt(X(3) - 10, 100, '+10', 10.5, c501.orange, 'end', '700'))
   p.push(somODot(X(6), 164, c501.red, 5))
   p.push(somOTxt(X(6), 182, '−4 at B', 10.5, c501.red, 'middle', '700'))
   p.push(somOLine(X(5.1428571), 118, X(5.1428571), 166, c501.sep, 1.4, '3 3'))
-  p.push(somOTxt(X(5.1428571), 114, 'contraflexure 5.14', 10.5, c501.mid, 'middle'))
+  p.push(somOTxt(X(5.1428571) + 10, 134, 'contraflexure 5.14', 10.5, c501.mid, 'start'))
   p.push(somOTxt(320, 216, 'the overhang closes both diagrams: V(8) = 0, M(8) = 0 — the free checks', 12, c501.mid))
   return somOSvg(640, 240, 'WS4 overhanging beam with shear and moment diagrams', p.join(''))
 }
@@ -187,7 +187,7 @@ const somOF6 = (): string => {
   p.push(somOTxt(320, 26, 'The craft checklist: six rules every diagram obeys', 13.5, c501.ink, 'middle', '700'))
   const rules: [string, string, string][] = [
     ['1', 'Reactions first', 'the whole picture leans on the two support forces'],
-    ['2', 'V jumps at point forces', 'by exactly the force, up at up-forces'],
+    ['2', 'V jumps at point forces', 'by the force, signed by sense'],
     ['3', 'Slope of M = V', 'the shear value IS the moment slope'],
     ['4', 'Area under V = ΔM', 'walk the areas, land the moments'],
     ['5', 'M extreme where V = 0', 'or where V itself jumps'],
