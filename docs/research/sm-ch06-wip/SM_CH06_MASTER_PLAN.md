@@ -23,7 +23,7 @@ midspan [2,4] is in PURE BENDING (V = 0, M constant 12 kN·m).
 WS1  four-point pure bending: R 6/6; V +6/0/-6; M plateau 12 kN·m on [2,4];
      ladder 6/12/12/12/6; carried peak 18 = P·L/4; M = P1·a identity; plateau 2 m.
 WS2  rectangle 120x200 (b 0.12, h 0.2, E 200 GPa): A 0.024 m²; I_z 8.0e-5 m⁴ =
-     80.0e7 mm⁴; c 0.1 m; at M 12: sigma_max 15.0 MPa, ladder 0/7.5/15,
+     80.0e6 mm⁴; c 0.1 m; at M 12: sigma_max 15.0 MPa, ladder 0/7.5/15,
      epsilon_max 7.5e-5, kappa 7.5e-4 1/m, rho 1333.3333333 m, contraction 0.15 mm
      over 2 m; at carried M 18: sigma_max 22.5; margin to yield 235.0.
 WS3  T-beam (flange 120x20 top + web 20x120, d 140): A_f = A_w 2400 mm²; ybar 95

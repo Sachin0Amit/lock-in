@@ -356,9 +356,9 @@ export const lessonSom603: Lesson = {
       'Read the answer against the expected shape: zero at the fibres, parabola peaking on the neutral axis of a symmetric section.',
     ] },
     { kind: 'heading', text: 'The Rectangle: Reading the Parabola' },
-    { kind: 'para', text: 'Time to feed the formula real numbers, and the honest choice is to reuse the carried register. The WS2 rectangle — 120 mm wide, 200 mm deep, the very section that earned σ = My/I in lesson 6.1 and its stress ladder in 6.2 — now sits in the left half of the four-point beam, where V = 6 kN, the left-half shear of the carried single-load register. The section constants ride over unchanged: I = 8.0e-5 m⁴ = 80.0e7 mm⁴ and A = 0.024 m². Every number below is pinned by the engine at the 7-decimal truth, quoted rather than recomputed. Watch the parabola emerge from five ordinary evaluations of one formula.' },
+    { kind: 'para', text: 'Time to feed the formula real numbers, and the honest choice is to reuse the carried register. The WS2 rectangle — 120 mm wide, 200 mm deep, the very section that earned σ = My/I in lesson 6.1 and its stress ladder in 6.2 — now sits in the left half of the four-point beam, where V = 6 kN, the left-half shear of the carried single-load register. The section constants ride over unchanged: I = 8.0e-5 m⁴ = 80.0e6 mm⁴ and A = 0.024 m². Every number below is pinned by the engine at the 7-decimal truth, quoted rather than recomputed. Watch the parabola emerge from five ordinary evaluations of one formula.' },
     { kind: 'example', title: 'Worked example — WS8: the rectangle at V = 6 kN', steps: [
-      'Carry the register: rectangle 120 × 200 mm in the left half of the four-point beam, V = 6 kN; section constants I = 8.0e-5 m⁴ = 80.0e7 mm⁴, A = 0.024 m².',
+      'Carry the register: rectangle 120 × 200 mm in the left half of the four-point beam, V = 6 kN; section constants I = 8.0e-5 m⁴ = 80.0e6 mm⁴, A = 0.024 m².',
       'Cut at the neutral axis: the area beyond is the half-section above it, so $Q(0) = b h^2/8 = 0.12 \\times 0.2^2/8 = 6.0\\times 10^{-4}$ m³.',
       'Apply the formula at the NA with t = b: τ = VQ/(It) = 6000 × 6.0e-4 / (8.0e-5 × 0.12) = 0.3750000 MPa.',
       'Check the identity: 1.5V/A = 1.5 × 6000/0.024 = 0.3750000 MPa — the same number by the shortcut, exactly as the rectangle promises.',
