@@ -1,0 +1,48 @@
+REFERENCE GROUND — MATHS RUN 155 — coordinate-geometry ch.3 'Pair of Straight Lines'
+Source 1: Cengage M3 'Coordinate Geometry' ch.3 (REAL BOOK, Drive id 1Ld8NHfuZa-nObOkzf-yAG6cupiKhc-6P,
+          12 MB scan, 18 pages rendered 100 DPI, vision-extracted 3 batches, consolidated here)
+Source 2: internet ground — JEE Main 2026 unit 4 (Straight Lines) arc + university syllabus wording
+          ('Pair of straight lines: two straight lines. Equation of bisectors' — Calcutta Univ. B.Sc. Hons. math
+          syllabus, caluniv.ac.in/cbcs-ug/ug-files/UG-Math.pdf) + S.L. Loney Exs. arc (pair joining origin to
+          line-curve intersections) as the sequencing cross-check. Two independent references satisfied.
+
+=== THEORY GROUND (book order) ===
+1. JOINT EQUATION: (a1x+b1y+c1)(a2x+b2y+c2)=0. Ex: (2x+y+3)(x-y+4)=0 => 2x^2-xy-y^2+11x+y-12=0 (sic: book's
+   own expansion; our expansion: 2x^2-x*y-1y^2+11x+11y+12? NO — recompute: (2x+y+3)(x-y+4)=2x^2-2xy+8x+xy-y^2+4y+3x-3y+12=2x^2-xy-y^2+11x+y+12. Book prints -12/+y variants; WE COMPUTE OUR OWN.) Converse: 6x^2+5xy-4y^2=(2x-y)(3x+4y).
+2. GENERAL SECOND-DEGREE EQUATION: ax^2+2hxy+by^2+2gx+2fy+c=0. It is a pair of straight lines iff
+   abc+2fgh-af^2-bg^2-ch^2=0  <=>  det[[a,h,g],[h,b,f],[g,f,c]]=0.
+   Derivation: quadratic in x, x=[-(hy+g)±sqrt((h^2-ab)y^2+2(gh-af)y+(g^2-ac))]/a, linear in y iff
+   4(gh-af)^2-4(h^2-ab)(g^2-ac)=0.
+   CAUTION (book Illustr. 3.4): the condition is NECESSARY but not sufficient — x^2+2y^2-2sqrt3 x-4y+5=0
+   satisfies it yet equals (x-sqrt3)^2+2(y-1)^2=0, a single point.
+3. POINT OF INTERSECTION: ((bg-hf)/(h^2-ab), (af-gh)/(h^2-ab)); partial-differentiation shortcut:
+   ax+hy+g=0, hx+by+f=0 at the point (NOT the component lines).
+4. HOMOGENEOUS EQUATION ax^2+2hxy+by^2=0, h^2>ab: pair through origin. The homogeneous part of a general
+   pair is the pair through the origin PARALLEL to its components.
+   Slopes: m1+m2=-2h/b, m1*m2=a/b (from b(y-m1x)(y-m2x)).
+5. ANGLE BETWEEN PAIR: tan(theta)=2*sqrt(h^2-ab)/|a+b| (acute angle). Parallel/coincident: h^2=ab.
+   Perpendicular: a+b=0.
+6. ANGLE BISECTORS of ax^2+2hxy+by^2=0: (x^2-y^2)/(a-b)=xy/h  <=>  h(x^2-y^2)-(a-b)xy=0.
+   Bisector-of-bisectors: (a-b)(x^2-y^2)+4hxy=0. Mutually bisecting pairs: x^2-2pxy-y^2 and x^2-2qxy-y^2
+   bisect each other iff pq=-1.
+7. HOMOGENIZATION: curve S=ax^2+2hxy+by^2+2gx+2fy+c=0 cut by line lx+my+n=0. From L: 1=(lx+my)/(-n).
+   Substitute into the linear+constant parts: ax^2+2hxy+by^2+(2gx+2fy)(lx+my)/(-n)+c((lx+my)/(-n))^2=0
+   — the pair through the ORIGIN joining O to the line-curve intersection points A, B.
+   Angle of the homogenized pair: tan formula as in (5). Perpendicularity: coefficient sum a+b of the
+   homogenized equation = 0 (Illustr. 3.16: line hx+ky=2hk with circle (x-k)^2+(y-h)^2=c^2 =>
+   perpendicular iff h^2+k^2=c^2; Illustr. 3.17: y=3x+2 with x^2+2xy+3y^2+4x+8y-11=0 =>
+   homogenized 7x^2-2xy-y^2=0, tan=2sqrt2/3).
+8. ROTATIONS/transform ids: pair rotated 90deg: bx^2-2hxy+ay^2=0; image in y=0: y->-y.
+
+=== WORKED-EXAMPLE ARCHETYPES (structure only; ALL content shipped is our own) ===
+- split a non-homogeneous pair (quadratic-in-x / matching-constants methods)
+- lambda for the pair condition; the necessary-not-sufficient caution; intersection on y-axis => 2fgh=bg^2+ch^2
+- parallel pair distance (single-line-repeated form (x+2y)^2+3(x+2y)-4=0)
+- slope identities: tan(alpha+beta) from m1+m2, m1m2; one slope double/square of the other
+- perpendicular-pair parameter; bisector problems; homogenization angles + perpendicularity
+
+=== EXERCISE ARCHETYPES (Single/Multiple Correct, Linked Comprehension, Numerical Value) ===
+split/distance/angle; common-line conditions (ab'-a'b)^2=4(ha'-h'a)(bh'-b'h); equilateral-triangle sides;
+rhombus from (y-mx)^2=a^2(1+m^2); quartic with bisector pair; orthocentre of xy=0 & x+y=1 at (0,0);
+image pairs; homogenized perpendicularity for all m (x^2-mxy-y^2=0); triangle areas (y^2-9xy+18x^2=0 & y=6 => 3).
+Book answer-key flags noted (Numerical 3 prints (2) but derives k=4) — we compute OUR OWN answers.

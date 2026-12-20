@@ -6956,5 +6956,17 @@
   "quizLive": "5/5 perfect on picks [2,1,3,1,0] x3 modes",
   "gates": "scoped tsc 0; full tsc 127 errors ALL eng-lane sm-ch01-wip (0 in touched file); eslint 0; pack verify PASS; route 200 prod standalone; KaTeX 0 (307); DOM 0 across 10 svgs; VLM 10/10 light+dark + raster both modes; E2E 45/45 (390+1280+dark, console 0)",
   "next": "al-powers-and-the-laws-of-exponents (ch.2 opener, run 55), styleCursor 1 ink sketch wash"
+ },
+ "mathsRun155": {
+  "date": "2026-12-21",
+  "fire": "the scheduled 04:05 IST fire (job 555200)",
+  "pull": "ff-only f20a498a -> 68cb10a3; 1,062 stale-wip modifications preserved intact as a git stash per the uncommitted-work law",
+  "riderE2E": "ch.1 battery 9/9 PASS (6 routes 200; quiz 5/5 on 43010/40410/42112/23122/14123/13431 light x6 + dark x2 + 390px; KaTeX/figures/overflow/console clean) after two instrument catches (stale node_modules dev-boot hang -> bun install; compile-race restarts -> hardened walker)",
+  "riderVLM": "INSTRUMENT-BLOCKED 4th attempt (playwright absent; element tags die at the call boundary; tall-viewport CDP texture wall light==dark std 3.8) \u2014 residual debt rides RUN 156",
+  "ground": "Cengage M3-03 whole (12 MB scan, 18 pages, 3 vision-subagent batches \u2014 z-ai CLI 404 wall) + internet syllabus ground -> cg-ch03-wip/ref-m3-03.txt; book misprints flagged, our numbers only",
+  "verifyFirst": "pin_check_cg3.py 77/77 ALL GREEN (5 design-catch fixes en route)",
+  "keys": "3.1 20441, 3.2 43114, 3.3 40233 \u2014 FREE vs the live census; distinct-digit pool exhausted, repeated-digit fallback class",
+  "deferred": "the ch.3 3-seat swarm + full close chain -> RUN 156 (specs staged: CG_CH03_MASTER_PLAN.md + SPEC-CG3-SEATS.md)",
+  "next": "MATHS RUN 156 launches the 3-seat swarm from the staged specs and closes ch.3 whole per the 35-minute law"
  }
 }
