@@ -2318,3 +2318,9 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-thermo5.sh
 !/scripts/e2e-thermo5.page.js
 !/tsconfig.thermo-ch05.json
+
+# exam-gap RUN 38 close: the dbms ch.5 normalization chain (whitelisted run 38)
+!/scripts/assemble_db5.py
+!/scripts/verify-dbms-ch05.ts
+!/scripts/e2e-dbms5.sh
+!/docs/research/dbms-ch05-wip/pin_check_db5.py

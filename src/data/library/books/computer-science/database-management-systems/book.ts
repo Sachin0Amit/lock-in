@@ -3,18 +3,21 @@ import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
 
 /**
  * Database Management Systems — the tenth book of the Computer Science
  * shelf.
  *
  * STATUS: IN PROGRESS — ch.1 'The Database Idea', ch.2 'The Relational
- *   Model', ch.3 'SQL: the Standard Voice' and ch.4 'Database Design and
- *   E-R Modeling' COMPLETE (ch.1-3: CS RUNs 43-55; ch.4: EXAM-GAP LANE
- *   RUN 26, 2026-12-16, whole-chapter 3-of-3 orchestrator-written on the
- *   film-club world with the pin engine 99/99 pre-prose and the three
- *   engines 45/45 + 45/45 + 44/44). Chapters 5-10 planned (normalization,
- *   storage and indexing, query processing, transactions and concurrency,
+ *   Model', ch.3 'SQL: the Standard Voice', ch.4 'Database Design and
+ *   E-R Modeling' and ch.5 'Normalization' COMPLETE (ch.1-3: CS RUNs
+ *   43-55; ch.4: EXAM-GAP LANE RUN 26, 2026-12-16, whole-chapter 3-of-3;
+ *   ch.5: EXAM-GAP LANE RUN 38, 2026-12-20, whole-chapter 4-of-4 on the
+ *   season-ledger continuation of the film-club world, pin engine
+ *   191/191 pre-prose, engines 46+52+48+45 = 191 checks green, quiz
+ *   keys probed FREE vs the LIVE census). Chapters 6-10 planned (storage
+ *   and indexing, query processing, transactions and concurrency,
  *   recovery, the synthesis).
  *
  * POSITIONING (no-duplication contract): the Mathematics shelf's
@@ -47,21 +50,7 @@ const chapters: Chapter[] = [
   chapter2,
   chapter3,
   chapter4,
-  {
-    number: 5,
-    slug: 'normalization',
-    title: 'Normalization',
-    summary:
-      'Why some tables lie: the anomaly census priced on a badly designed relation, functional dependencies with the closure and candidate-key craft (Armstrong\u2019s axioms), the normal-form ladder (1NF through BCNF with the decomposition discipline), the multivalued-and-4NF echo, and the honest question — when to stop normalizing.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Anomaly Census',
-      'Functional Dependencies and Closure',
-      'The Normal-Form Ladder',
-      'When to Stop Normalizing',
-    ],
-  },
+  chapter5,
   {
     number: 6,
     slug: 'storage-and-indexing',

@@ -1,0 +1,21 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node", "bun"]
+  },
+  "include": [
+    "./part-db5A.ts",
+    "./part-db5B.ts",
+    "./part-db5C.ts",
+    "./part-db5D.ts",
+    "./v-db5A.ts",
+    "./v-db5B.ts",
+    "./v-db5C.ts",
+    "./v-db5D.ts",
+    "../../src/data/library/books/computer-science/database-management-systems/ch-05.ts",
+    "../../src/data/library/books/computer-science/database-management-systems/book.ts",
+    "../../scripts/verify-dbms-ch05.ts"
+  ]
+}

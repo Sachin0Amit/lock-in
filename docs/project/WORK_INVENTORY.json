@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-20 06:58:29 (Asia/Kolkata)",
+  "generated": "2026-12-20 07:07:12 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -38284,7 +38284,7 @@
         "description": "The Silberschatz-Korth arc on the shelf. The database idea and its engine census; the relational model with the algebra PROVED; SQL from the basic structure through aggregation, subqueries, views and authorization with a query-writing craft census; E-R modeling and the reduction craft; normalization — the anomaly census, FD closure with Armstrong’s axioms, the normal-form ladder and the when-to-stop honesty; storage and indexing with B+ trees traced and the height arithmetic; query processing — join algorithms compared and the optimizer’s transformations; transactions — ACID priced, serializability, two-phase locking PROVED, isolation levels; recovery — the write-ahead log traced through a worked crash, two-phase commit named. Cross-references Set Theory and Mathematical Logic (the algebra’s mathematics); hands off to Big Data Engineering and Backend Engineering.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 4,
+        "chaptersWritten": 5,
         "chapters": [
           {
             "number": 1,
@@ -39733,17 +39733,277 @@
             "number": 5,
             "slug": "normalization",
             "title": "Normalization",
-            "summary": "Why some tables lie: the anomaly census priced on a badly designed relation, functional dependencies with the closure and candidate-key craft (Armstrong’s axioms), the normal-form ladder (1NF through BCNF with the decomposition discipline), the multivalued-and-4NF echo, and the honest question — when to stop normalizing.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Anomaly Census",
-              "Functional Dependencies and Closure",
-              "The Normal-Form Ladder",
-              "When to Stop Normalizing"
+            "summary": "Why some tables lie: the season ledger priced - the door desk’s 5-row by 13-column sheet, the 17 redundant fact-copies, the update/insert/delete anomalies walked with witnesses (Cara’s two-row move and the missed-row lie, Ranbhoomi’s null ghosts, the delete that takes Nashik and Divya with slip 5), the storage scaling law 13S vs 36+5S crossing at S = 4.5; the dependency machinery that explains it - six business rules as a minimal cover, Armstrong’s axioms priced on the club, the closure walks (mid+ 3, ftitle+ 7, (mid,ftitle)+ 13, slip+ 13) and the candidate-key lattice finding exactly two keys, the seasonal probe that moves hall/hour off the film card; the normal-form ladder run on the ledger - the 2NF partial census and the 3+7+5 split with lossless joins proved at every edge, the 3NF sweep finding film2’s one transitive violation and the 5+3 split, the BCNF audit landing 4 tables in 16 slots with all 6 FDs preserved, and the circle witness where BCNF honestly costs preservation; and the honest stop - Ana’s cartesian sheet lifting the ladder to 4NF and recovering ch.4’s own member_phone and companion tables, 5NF named with a computed sponsor witness, the stopping rule stated, and the door desk rebuilt as a VIEW over normalized storage - every number recomputed by the engines, never transcribed.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "db-anomaly-census",
+                "number": "5.1",
+                "title": "The Anomaly Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8742,
+                "readMins": 44,
+                "concepts": [
+                  "the season ledger",
+                  "update anomaly",
+                  "insert anomaly",
+                  "delete anomaly",
+                  "redundancy census",
+                  "fact-copy",
+                  "storage scaling",
+                  "the redesign preview"
+                ],
+                "objectives": [
+                  "Rebuild the season ledger from the shipped fee census and count its 65 cells honestly.",
+                  "Compute the fact-copy census per column and total the 17 redundant copies of facts the club already stores once.",
+                  "Walk the update, insert and delete anomalies on real club rows and price every cost in cells and touches.",
+                  "Derive the scaling law of 13 × S cells against 36 + 5 × S, its crossover at S = 4.5, and the 2.6 per-slip ratio.",
+                  "Explain why the cure is decomposition rather than a bigger sheet, and where 5.2’s functional-dependency machinery takes over."
+                ],
+                "prerequisites": [
+                  "db-relations-tuples-keys",
+                  "db-reducing-er-to-relations"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch7",
+                  "cs-db-gate-s9",
+                  "cs-db-ugcnet-u4"
+                ],
+                "blockCounts": {
+                  "para": 28,
+                  "heading": 7,
+                  "table": 3,
+                  "callout": 7,
+                  "figure": 4,
+                  "example": 5,
+                  "derivation": 2,
+                  "formula": 2,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "warn": 2,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "db-functional-dependencies-closure",
+                "number": "5.2",
+                "title": "Functional Dependencies and Closure",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8852,
+                "readMins": 44,
+                "concepts": [
+                  "functional dependency",
+                  "Armstrong’s axioms",
+                  "attribute closure",
+                  "candidate key",
+                  "prime attribute",
+                  "minimal cover",
+                  "the seasonal rule",
+                  "key census"
+                ],
+                "objectives": [
+                  "Define a functional dependency and verify or refute one against the ledger’s shipped instance.",
+                  "Derive new FDs with reflexivity, augmentation and transitivity, plus the derived union and decomposition rules.",
+                  "Compute any attribute closure X+ pass by pass with pinned intermediate sizes.",
+                  "Brute-force the subset lattice to certify exactly two candidate keys and the 3/10 prime split.",
+                  "Re-run the no-season probe and state precisely which censuses move and which hold.",
+                  "Produce the minimal cover by right-splitting, extraneous tests and redundancy drops."
+                ],
+                "prerequisites": [
+                  "db-anomaly-census",
+                  "db-relational-algebra-proved"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch7",
+                  "cs-db-gate-s9",
+                  "cs-db-ugcnet-u4"
+                ],
+                "blockCounts": {
+                  "para": 34,
+                  "heading": 7,
+                  "callout": 6,
+                  "list": 1,
+                  "figure": 5,
+                  "table": 2,
+                  "derivation": 1,
+                  "algorithm": 1,
+                  "example": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "db-normal-form-ladder",
+                "number": "5.3",
+                "title": "The Normal-Form Ladder",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7855,
+                "readMins": 39,
+                "concepts": [
+                  "first normal form",
+                  "second normal form",
+                  "partial dependency",
+                  "third normal form",
+                  "BCNF",
+                  "lossless join",
+                  "dependency preservation",
+                  "the circle witness"
+                ],
+                "objectives": [
+                  "State each rung’s law — 1NF, 2NF, 3NF and BCNF — and test the season ledger against it clause by clause.",
+                  "Compute the partial-dependency census and split the ledger losslessly into member2, film2 and fee2.",
+                  "Run the 3NF per-FD test (superkey, prime, or key-subset) and sweep film2 into film3 and hallinfo.",
+                  "Audit the finished BCNF schema: four tables, 16 attribute slots, preservation 6 of 6.",
+                  "Price the circle witness: when BCNF is lossless but loses a rule, and why 3NF keeps it at the redundancy price."
+                ],
+                "prerequisites": [
+                  "db-functional-dependencies-closure"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch7",
+                  "cs-db-gate-s9",
+                  "cs-db-ugcnet-u4"
+                ],
+                "blockCounts": {
+                  "para": 25,
+                  "figure": 4,
+                  "heading": 6,
+                  "callout": 6,
+                  "example": 5,
+                  "derivation": 2,
+                  "table": 3,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 4,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "db-when-to-stop-normalizing",
+                "number": "5.4",
+                "title": "When to Stop Normalizing",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7269,
+                "readMins": 36,
+                "concepts": [
+                  "multivalued dependency",
+                  "fourth normal form",
+                  "join dependency",
+                  "fifth normal form",
+                  "denormalization",
+                  "the stopping rule",
+                  "the door-desk view"
+                ],
+                "objectives": [
+                  "Define the multivalued dependency X →→ Y and test it by the swap procedure on a real instance.",
+                  "Read the cartesian signature on Ana’s sheet — 4 rows, 8 fact cells, 4 unearned pairing claims, 2 + 2 = 4 true facts.",
+                  "Apply the 4NF law and perform the split that recovers the shipped ch.4 tables losslessly.",
+                  "Name 5NF and 6NF honestly — the join dependency priced on the sponsor sketch, the per-attribute split named.",
+                  "State the stopping rule’s three branches and argue the door-desk VIEW as denormalization done right."
+                ],
+                "prerequisites": [
+                  "db-normal-form-ladder",
+                  "db-identification-craft"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch7",
+                  "cs-db-gate-s9",
+                  "cs-db-ugcnet-u4"
+                ],
+                "blockCounts": {
+                  "para": 25,
+                  "heading": 6,
+                  "callout": 3,
+                  "example": 3,
+                  "table": 3,
+                  "figure": 4,
+                  "derivation": 1,
+                  "terms": 1,
+                  "formula": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 32718
           },
           {
             "number": 6,
@@ -104199,14 +104459,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 704,
-      "totalLines": 816934,
+      "srcFilesTracked": 706,
+      "totalLines": 822030,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 772039,
+        "src/data/library (content model + books)": 777135,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -198307,35 +198567,127 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "b95ee86e6aa789db40d0be1c7280aff658a4ec20",
+      "short": "b95ee86e",
+      "date": "2026-12-20 01:30",
+      "message": "CHEMISTRY RUN 25 CLOSE: physical-chemistry ch.8 'Solutions and Colligative Properties' assembled COMPLETE 4 of 4 — assemble_fphys8.py byte-pass-through (267,480 chars, 36 preamble consts disjoint, the 8A-8D primaries renamed lessonFphys801..804, the 8.4 witness alias stripped), book.ts ch.8 slot swap planned->complete + pool folded out per the no-leak law + STATUS refreshed (the ch.7 wording drift caught by the assert, handled via the anchor fallback); verify-book-fphys8.ts 78/78 ALL GREEN (PIN 78/78 subprocess, PT1-4 byte-pass-through, keys vs the LIVE bank, floors 7081/7654/7834/7500 = 30,069 chapter words, figure floors 4+1+2, prereqs resolve, id uniqueness, caret laws 0, Figure-N prefixes 0, amendment-16 static sweep 0); gates: scoped tsc 0 (tsconfig.fphys-ch08.json, types-field dropped for the recycled sandbox), scoped eslint 0, lib:pack v73 PASS 1029 written +4 exactly; DEFERRED debt-first to RUN 26 (the node_modules-empty recycle ate the build window): prod build + routes-200, e2e-fphys8.sh, the amendment-16 DOM audit, the VLM light/dark sweep; ledgers WORKLOG root+project + PROGRESS chemistryRun25 + DETAILED_LOG + SOURCE_LOG + WORK_INVENTORY regenerated + pointer -> RUN 26 (riders first, then ch.9 prep); no token in any file",
+      "filesChanged": 12,
+      "insertions": 2343,
+      "deletions": 56,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 390,
+          "del": 33
+        },
+        {
+          "path": "scripts/assemble_fphys8.py",
+          "add": 205,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book-fphys8.ts",
+          "add": 266,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/book.ts",
+          "add": 7,
+          "del": 18
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/ch-08.ts",
+          "add": 1403,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.fphys-ch08.json",
+          "add": 18,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "6d15c968a34d4630cadb82eee7d3a280ecfcb21a",
+      "short": "6d15c968",
+      "date": "2026-12-20 01:30",
+      "message": "CHEMISTRY RUN 25 push record — b95ee86e synced (58371759..b95ee86e; ls-remote == HEAD == b95ee86e; tree clean; the RUN 26 debt-first riders carry the pointer; no token in any file)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 226,
+    "chaptersWritten": 227,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1029,
-    "wordsAuthored": 7931971,
-    "termsDefined": 9337,
-    "quizItems": 5145,
-    "exerciseQuestions": 11592,
+    "lessonsWritten": 1033,
+    "wordsAuthored": 7964689,
+    "termsDefined": 9369,
+    "quizItems": 5165,
+    "exerciseQuestions": 11652,
     "blockTotals": {
-      "para": 23957,
-      "callout": 6600,
-      "heading": 6827,
-      "list": 925,
-      "terms": 1337,
+      "para": 24069,
+      "callout": 6622,
+      "heading": 6853,
+      "list": 928,
+      "terms": 1341,
       "image": 145,
       "equation": 1141,
-      "figure": 3702,
-      "derivation": 1639,
-      "table": 2171,
-      "example": 3634,
-      "quiz": 1029,
-      "exercises": 1033,
-      "formula": 2942,
-      "algorithm": 574,
+      "figure": 3719,
+      "derivation": 1645,
+      "table": 2182,
+      "example": 3649,
+      "quiz": 1033,
+      "exercises": 1037,
+      "formula": 2950,
+      "algorithm": 575,
       "glossary": 2,
       "definition": 2
     }
