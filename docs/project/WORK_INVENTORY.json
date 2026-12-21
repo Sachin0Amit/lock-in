@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-22 02:18:01 (Asia/Kolkata)",
+  "generated": "2026-12-22 02:11:03 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -34086,7 +34086,7 @@
         "description": "The four-pole algorithms home (CLRS theory, Skiena’s catalog craft, Sedgewick’s implementations, Grokking’s on-ramp). What an algorithm owes plus induction/invariant correctness reasoning and modeling; analysis from the RAM model through Big-Oh to the growth-rate census; divide-and-conquer with recurrences solved three ways (substitution, tree, master) and binary search, Strassen, closest pair; the sorting census to the decision-tree lower bound with linear-time families and selection; searching — BST claims proved, red-black guarantees, augmented structures, randomized hashing; the graph block (BFS/DFS applications, MST with the cut property, Dijkstra derived, flow named); dynamic programming from overlapping subproblems to the canonical census and recognition craft; greedy with its exchange-argument proof duty plus randomized algorithms, Bloom filters and the birthday paradox; amortized analysis and KMP; approximation as NP-coping. Cross-references Data Structures (the engineering), Theory of Computation (the limits); hands off to Machine Learning’s data-bearing cousins.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 3,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -34718,239 +34718,17 @@
             "number": 3,
             "slug": "divide-and-conquer",
             "title": "Divide and Conquer",
-            "summary": "The divide idea and its three-question checklist — self-similarity, independence, a cheap combine — with the frame T(n) = a·T(n/b) + f(n) naming the three costs and the mergesort archetype priced exactly (the quartet 4, 12, 32, 80 with the level audit 64 + 16 = n·lg n + n); recurrences solved three ways — the substitution proof closing at c ≥ 1 with the honest base witness c = 2, the recursion tree as a level-sum ledger (the 4T(n/2)+n audit 240 + 256 = 496), and the master method's three cases against the watershed n^lg a with the four verdicts incl. Strassen's Θ(n^lg 7); binary search as the minimal case (one subproblem, a constant combine, Θ(lg n) with the closed form ⌊lg n⌋ + 1, the walk ledger on the six-key register, the live-range invariant, the lg(n+1) decision-tree floor); and the census: the maximum subarray's crossing-window sum 10 over days 5-13, Strassen's seven products reproducing the classical product with the exponent margin 3.801 at the thousand scale, and the closest pair at √2 behind the δ-strip's 7-point window.",
-            "status": "complete",
-            "lessonsWritten": 4,
-            "plannedLessons": [],
-            "lessons": [
-              {
-                "id": "alg-divide-idea-checklist",
-                "number": "3.1",
-                "title": "The Divide Idea and Its Checklist",
-                "authoredOn": "unknown",
-                "authoredInCommit": "unknown",
-                "unit": "unknown",
-                "words": 7423,
-                "readMins": 37,
-                "concepts": [
-                  "From growth classes to the family that builds them: the recursive split as the design move the ch.2 census prices",
-                  "The three-step census: divide into smaller instances of the same problem, conquer recursively (directly when small), combine into the original answer — the recurrence frame T(n) = a·T(n/b) + f(n) names the three costs",
-                  "The archetype priced exactly: mergesort T(n) = 2T(n/2) + n with T(1) = 1 — the quartet T(2) = 4, T(4) = 12, T(8) = 32, T(16) = 80",
-                  "The level-sum audit at n = 16: four internal levels each summing 16 (16, 2×8, 4×4, 8×2) + 16 unit leaves = 64 + 16 = 80 = n·lg n + n",
-                  "The checklist: divide wins when the subproblems are smaller instances of the SAME problem (self-similarity), independent (no shared work to double-charge), and the combine is cheap",
-                  "The level count rides the halving census: ⌊lg n⌋ + 1 levels — ch.2's logarithm made structural"
-                ],
-                "objectives": [
-                  "recite the three-step census and read a, b and f(n) off any recurrence in the frame's dress",
-                  "price the mergesort quartet 4, 12, 32, 80 exactly and audit the level sums at n = 16",
-                  "apply the three-question checklist to decide whether a problem admits a divide-and-conquer attack",
-                  "connect the recursion tree's depth to the halving census ⌊lg n⌋ + 1 banked in ch.2",
-                  "state why independence (no shared work) is what makes the recurrence honest"
-                ],
-                "prerequisites": [],
-                "sources": [
-                  "cs-alg-clrs3e-ch4",
-                  "cs-alg-clrs3e-ch3"
-                ],
-                "blockCounts": {
-                  "heading": 6,
-                  "para": 22,
-                  "callout": 4,
-                  "figure": 3,
-                  "example": 3,
-                  "derivation": 1,
-                  "terms": 1,
-                  "quiz": 1,
-                  "exercises": 1
-                },
-                "calloutTones": {
-                  "definition": 1,
-                  "insight": 3
-                },
-                "quizItems": 5,
-                "exercisesByLevel": {
-                  "L1": 4,
-                  "L2": 5,
-                  "L3": 4
-                },
-                "exerciseQuestions": 13,
-                "termsDefined": 10
-              },
-              {
-                "id": "alg-recurrences-three-methods",
-                "number": "3.2",
-                "title": "Recurrences: Substitution, Tree, Master",
-                "authoredOn": "unknown",
-                "authoredInCommit": "unknown",
-                "unit": "unknown",
-                "words": 7306,
-                "readMins": 37,
-                "concepts": [
-                  "The frame is a promise, not an answer: three instruments turn T(n) = a·T(n/b) + f(n) into a Θ class",
-                  "Substitution: the guess T(n) ≤ c·n·lg n closes because 2c(n/2)·lg(n/2) + n = c·n·lg n − cn + n ≤ c·n·lg n exactly when c ≥ 1 — the honest base needs the witness c = 2",
-                  "The strengthened-guess trap: when the guess misses by a lower-order term, subtract d·n and re-induct — too-weak guesses fail in ways strengthening fixes",
-                  "The recursion tree as a level-sum ledger: the 4T(n/2)+n tree at n = 16 prices internal sums 16 + 32 + 64 + 128 = 240 plus 256 unit leaves = 496 — the leaves dominate, the Θ(n²) verdict (n^lg 4 = n²)",
-                  "The master method: three cases comparing f(n) against the watershed n^lg a — case 1 below, case 2 on (the ridge Θ(n^lg a · lg n)), case 3 above with the regularity condition",
-                  "The four verdicts priced on OUR recurrences: 2T(n/2)+n → Θ(n lg n) (case 2); 2T(n/2)+1 → Θ(n) (case 1); 4T(n/2)+n → Θ(n²) (case 1, the tree audit); 7T(n/2)+n² → Θ(n^lg 7) — Strassen's exponent lg 7 = 2.807355"
-                ],
-                "objectives": [
-                  "carry a substitution proof through the induction step and the base, exhibiting the witness constant",
-                  "price a recursion tree level by level and name whether internal levels or the leaf bank dominates",
-                  "apply the master method's three cases and state the watershed compare each case hinges on",
-                  "check the regularity condition that case 3 demands",
-                  "reconcile the tree audit with the master verdict on the same recurrence",
-                  "repair a too-weak guess with the strengthened form and re-induct"
-                ],
-                "prerequisites": [
-                  "alg-divide-idea-checklist"
-                ],
-                "sources": [
-                  "cs-alg-clrs3e-ch4",
-                  "cs-alg-clrs3e-ch3"
-                ],
-                "blockCounts": {
-                  "heading": 5,
-                  "para": 23,
-                  "example": 3,
-                  "callout": 2,
-                  "figure": 2,
-                  "derivation": 1,
-                  "table": 1,
-                  "terms": 1,
-                  "quiz": 1,
-                  "exercises": 1
-                },
-                "calloutTones": {
-                  "warn": 1,
-                  "theorem": 1
-                },
-                "quizItems": 5,
-                "exercisesByLevel": {
-                  "L1": 4,
-                  "L2": 5,
-                  "L3": 4
-                },
-                "exerciseQuestions": 13,
-                "termsDefined": 9
-              },
-              {
-                "id": "alg-binary-search-minimal",
-                "number": "3.3",
-                "title": "Binary Search: the Minimal Case",
-                "authoredOn": "unknown",
-                "authoredInCommit": "unknown",
-                "unit": "unknown",
-                "words": 7495,
-                "readMins": 37,
-                "concepts": [
-                  "The minimal divide-and-conquer: ONE subproblem, the constant combine — the discard of half",
-                  "The minimal recurrence T(n) = T(n/2) + 1 with T(1) = 1 priced by the master method: n^lg 1 = 1, f = Θ(1) rides the watershed, case 2 → Θ(lg n); the closed form ⌊lg n⌋ + 1",
-                  "The walk ledger on OUR register [12, 28, 33, 47, 55, 91]: hunting 91, 28 and 47 takes 3 looks, 12 takes only 2, the absent 50 takes exactly 3 — every walk opens at index 2 (33), the register's middle",
-                  "The invariant: if the key is present it lies in the live range [lo, hi] — initialization (the full range), maintenance (the discard is lawful only because the register is sorted), termination (the range empties or the key is found)",
-                  "The decision-tree honesty: n sorted keys → n + 1 outcomes → tree height ≥ lg(n+1) — binary search within one look of the floor",
-                  "The off-by-one cliff: the ceiling steps at the powers of two — 4 looks at n = 15, 5 at n = 16, 5 at n = 17"
-                ],
-                "objectives": [
-                  "price the minimal recurrence through the master method and derive the closed form ⌊lg n⌋ + 1",
-                  "walk every hunt on the six-key register look by look and count the bill, including the failed hunt",
-                  "state the three-leg invariant and name the leg that leans on sortedness",
-                  "derive the lg(n+1) lower bound from the outcome census and place binary search against it",
-                  "locate the ceiling cliffs of ⌊lg n⌋ + 1 at the powers of two"
-                ],
-                "prerequisites": [
-                  "alg-recurrences-three-methods"
-                ],
-                "sources": [
-                  "cs-alg-clrs3e-ch4",
-                  "cs-alg-clrs3e-ch3"
-                ],
-                "blockCounts": {
-                  "heading": 4,
-                  "para": 12,
-                  "callout": 6,
-                  "equation": 1,
-                  "table": 2,
-                  "example": 2,
-                  "figure": 3,
-                  "derivation": 1,
-                  "algorithm": 1,
-                  "quiz": 1,
-                  "exercises": 1
-                },
-                "calloutTones": {
-                  "definition": 1,
-                  "insight": 1,
-                  "exam": 1,
-                  "warn": 1,
-                  "theorem": 1,
-                  "historical": 1
-                },
-                "quizItems": 5,
-                "exercisesByLevel": {
-                  "L1": 4,
-                  "L2": 5,
-                  "L3": 4
-                },
-                "exerciseQuestions": 13,
-                "termsDefined": 0
-              },
-              {
-                "id": "alg-dc-census-flagships",
-                "number": "3.4",
-                "title": "The Census: Subarray, Strassen, Closest Pair",
-                "authoredOn": "unknown",
-                "authoredInCommit": "unknown",
-                "unit": "unknown",
-                "words": 7258,
-                "readMins": 36,
-                "concepts": [
-                  "Three flagships price the frame on real problems: a sum, a product, a distance",
-                  "The maximum subarray on OUR 16-day register: the best window sums 10 over days 5-13 — the crossing-window census (wholly left / wholly right / crossing) prices T(n) = 2T(n/2) + Θ(n) = Θ(n lg n) against the brute O(n²)",
-                  "Strassen on OUR matrices A = [[3,1],[2,4]], B = [[5,2],[1,6]]: the classical C = [[16,12],[14,28]] at 8 multiplications + 4 additions; the seven products M1..M7 = 77, 30, −12, −16, 24, −7, −21 reproduce it at 7 + 18",
-                  "The exponent margin: T(n) = 7T(n/2) + Θ(n²) = Θ(n^lg 7), lg 7 = 2.807355 — at n = 2¹⁰ the bill 7¹⁰ = 282,475,249 vs 8¹⁰ = 1,073,741,824, the factor 3.801 growing without limit",
-                  "The closest pair on OUR 8 points: sort by x, split at the median, δ = min of the halves, the δ-strip with the 7-point packing window — T(n) = 2T(n/2) + Θ(n) = Θ(n lg n)",
-                  "The pair priced: (2,3)-(3,4) at √2 = 1.414214, the second-closest at 3.6056, the strip candidates enumerated on the witness set"
-                ],
-                "objectives": [
-                  "run the three-case census (wholly left, wholly right, crossing) on a sum problem and price its recurrence",
-                  "compute Strassen's seven products on a 2×2 witness and recombine them to the classical product entry by entry",
-                  "price the exponent margin 7¹⁰ against 8¹⁰ and explain why the saving grows without limit",
-                  "execute the closest-pair divide census on a small point set and enumerate the strip candidates",
-                  "apply the 7-point packing argument to bound the strip work",
-                  "read the census: three problems, one frame, one instrument pricing them all"
-                ],
-                "prerequisites": [
-                  "alg-binary-search-minimal"
-                ],
-                "sources": [
-                  "cs-alg-clrs3e-ch4",
-                  "cs-alg-clrs3e-ch34"
-                ],
-                "blockCounts": {
-                  "heading": 9,
-                  "para": 19,
-                  "figure": 3,
-                  "example": 2,
-                  "callout": 4,
-                  "table": 3,
-                  "quiz": 1,
-                  "exercises": 1
-                },
-                "calloutTones": {
-                  "insight": 3,
-                  "exam": 1
-                },
-                "quizItems": 5,
-                "exercisesByLevel": {
-                  "L1": 4,
-                  "L2": 3,
-                  "L3": 5
-                },
-                "exerciseQuestions": 12,
-                "termsDefined": 0
-              }
+            "summary": "The divide idea and its three-question checklist, recurrences solved three ways (substitution, the recursion tree, the master method — each derived, each priced), binary search as the minimal divide-and-conquer, Strassen’s matrix multiplication, and the census: maximum subarray and closest pair.",
+            "status": "planned",
+            "lessonsWritten": 0,
+            "plannedLessons": [
+              "The Divide Idea and Its Checklist",
+              "Recurrences: Substitution, Tree, Master",
+              "Binary Search: the Minimal Case",
+              "The Census: Subarray, Strassen, Closest Pair"
             ],
-            "words": 29482
+            "lessons": [],
+            "words": 0
           },
           {
             "number": 4,
@@ -106019,13 +105797,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 711,
-      "totalLines": 836129,
+      "totalLines": 836138,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 791234,
+        "src/data/library (content model + books)": 791243,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -202301,29 +202079,29 @@
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 233,
+    "chaptersWritten": 232,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1058,
-    "wordsAuthored": 8140135,
-    "termsDefined": 9572,
-    "quizItems": 5290,
-    "exerciseQuestions": 11996,
+    "lessonsWritten": 1054,
+    "wordsAuthored": 8110653,
+    "termsDefined": 9553,
+    "quizItems": 5270,
+    "exerciseQuestions": 11945,
     "blockTotals": {
-      "para": 24564,
-      "callout": 6714,
-      "heading": 7007,
+      "para": 24488,
+      "callout": 6698,
+      "heading": 6983,
       "list": 943,
-      "terms": 1369,
+      "terms": 1367,
       "image": 147,
-      "equation": 1150,
-      "figure": 3838,
-      "derivation": 1669,
-      "table": 2223,
-      "example": 3709,
-      "quiz": 1058,
-      "exercises": 1062,
+      "equation": 1149,
+      "figure": 3827,
+      "derivation": 1666,
+      "table": 2217,
+      "example": 3699,
+      "quiz": 1054,
+      "exercises": 1058,
       "formula": 3000,
-      "algorithm": 576,
+      "algorithm": 575,
       "definition": 3,
       "theorem": 1,
       "glossary": 2
