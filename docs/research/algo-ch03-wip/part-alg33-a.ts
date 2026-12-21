@@ -18,8 +18,8 @@ function alg33LiveRangeSvg(): string {
       const x = 300 + i * cellW
       const live = i >= lo && i <= hi
       const isMid = midIdx !== null && i === midIdx
-      const fill = isMid ? '#dbeafe' : live ? '#e2e8f0' : '#f1f5f9'
-      const stroke = isMid ? '#2563eb' : live ? '#334155' : '#cbd5e1'
+      const fill = isMid ? '#ffffff' : '#e2e8f0'
+      const stroke = isMid ? '#2563eb' : live ? '#334155' : '#e2e8f0'
       const op = live ? 1 : 0.55
       art += `<rect x="${x}" y="${y}" width="66" height="42" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="1.3" opacity="${op}"/>`
       art += `<text x="${x + 33}" y="${y + 20}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" opacity="${op}">${reg[i]}</text>`
@@ -56,15 +56,15 @@ function alg33DecisionTreeSvg(): string {
     if (sub) art += `<text x="${x}" y="${y + 33}" text-anchor="middle" font-size="10.5" fill="#64748b">${sub}</text>`
     return art
   }
-  const leaf = (x: number, y: number, label: string, sub: string): string => {
-    let art = `<rect x="${x - 52}" y="${y}" width="104" height="34" rx="6" fill="#e2e8f0" stroke="#059669" stroke-width="1.3"/>`
+  const leaf = (x: number, y: number, label: string, sub: string, w: number = 104): string => {
+    let art = `<rect x="${x - w / 2}" y="${y}" width="${w}" height="34" rx="6" fill="#e2e8f0" stroke="#059669" stroke-width="1.3"/>`
     art += `<text x="${x}" y="${y + 15}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">${label}</text>`
     art += `<text x="${x}" y="${y + 28}" text-anchor="middle" font-size="10" fill="#64748b">${sub}</text>`
     return art
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" role="img" aria-label="The decision tree of binary search on the six-key register: the root look compares against 33, the two second looks compare against 12 on the left and 55 on the right, and the third looks compare against 28, 47, and 91. Seven leaves hold the seven outcomes — positions of 12, 28, 33, 47, 55, 91 plus the absent verdict — so the tree has height 3, and lg of n plus 1 equals lg 7, about 2.807, forcing at least three comparison levels." font-family="ui-sans-serif, system-ui, sans-serif">
   <text x="470" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE DECISION TREE — six sorted keys, seven outcomes</text>
-  ${node(470, 48, 150, 'look 1: is k = 33?', '#2563eb', '#dbeafe', 'the shared first look — index 2')}
+  ${node(470, 48, 176, 'look 1: is k = 33?', '#2563eb', '#ffffff', 'the shared first look — index 2')}
   ${node(240, 128, 140, 'look 2: is k = 12?', '#2563eb', '#e2e8f0', 'the left range [0, 1]')}
   ${node(700, 128, 140, 'look 2: is k = 55?', '#2563eb', '#e2e8f0', 'the right range [3, 5]')}
   ${node(120, 208, 120, 'look 3: is k = 28?', '#334155', '#e2e8f0', null)}
@@ -89,7 +89,7 @@ function alg33DecisionTreeSvg(): string {
   ${leaf(446, 290, '47 at [3]', 'between 33 and 55')}
   ${leaf(558, 290, '55 at [4]', 'the second look')}
   ${leaf(670, 290, '91 at [5]', 'between 55 and 91')}
-  ${leaf(782, 290, 'ABSENT', 'above 91 — range emptied')}
+  ${leaf(806, 290, 'ABSENT', 'above 91 — range emptied', 152)}
   <text x="470" y="352" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">n = 6 keys → n + 1 = 7 outcomes → height ≥ lg 7 ≈ 2.807 → at least 3 comparison levels</text>
   <text x="470" y="372" text-anchor="middle" font-size="11.5" fill="#64748b">binary search's ⌊lg 6⌋ + 1 = 3-look ceiling sits exactly on that floor</text>
 </svg>`

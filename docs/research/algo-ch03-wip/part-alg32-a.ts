@@ -18,24 +18,24 @@ function alg32TreeLedgerSvg(): string {
     `<rect x="330" y="${y}" width="${w}" height="32" rx="5" fill="${green ? '#059669' : '#2563eb'}" opacity="0.14"/>` +
     `<rect x="330" y="${y}" width="${w}" height="32" rx="5" fill="none" stroke="${green ? '#059669' : '#2563eb'}" stroke-width="1.3"/>` +
     `<text x="${340 + w}" y="${y + 21}" font-size="12.5" font-weight="700" fill="${green ? '#059669' : '#2563eb'}">${cost}</text>`
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" role="img" aria-label="The tree ledger for the recurrence 4T of n over 2 plus n at sixteen keys: level zero, one node of size sixteen, costs 16; level one, four nodes of size eight, costs 32; level two, sixteen nodes of size four, costs 64; level three, sixty-four nodes of size two, costs 128 — the internal ledger 240 — and the leaf bank, 256 unit problems at one each — 256. The leaves dominate: 240 plus 256 equals 496, and the verdict is Theta of n squared, the leaf census n to the lg 4." font-family="ui-sans-serif, system-ui, sans-serif">
-  <text x="470" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE TREE LEDGER — T(n) = 4T(n/2) + n at n = 16</text>
-  <text x="470" y="46" text-anchor="middle" font-size="12" fill="#64748b">the rows GROW with depth — the fan-out outpaces the halving</text>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 440" role="img" aria-label="The tree ledger for the recurrence 4T of n over 2 plus n at sixteen keys: level zero, one node of size sixteen, costs 16; level one, four nodes of size eight, costs 32; level two, sixteen nodes of size four, costs 64; level three, sixty-four nodes of size two, costs 128 — the internal ledger 240 — and the leaf bank, 256 unit problems at one each — 256. The leaves dominate: 240 plus 256 equals 496, and the verdict is Theta of n squared, the leaf census n to the lg 4." font-family="ui-sans-serif, system-ui, sans-serif">
+  <text x="520" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE TREE LEDGER — T(n) = 4T(n/2) + n at n = 16</text>
+  <text x="520" y="46" text-anchor="middle" font-size="12" fill="#64748b">the rows GROW with depth — the fan-out outpaces the halving</text>
   ${row(64, 'level 0', '1 node × 16', '16', 40, false)}
   ${row(118, 'level 1', '4 nodes × 8', '32', 80, false)}
   ${row(172, 'level 2', '16 nodes × 4', '64', 160, false)}
   ${row(226, 'level 3', '64 nodes × 2', '128', 320, false)}
   ${row(280, 'the leaf bank', '256 units × 1', '256', 640, true)}
   <path d="M 318 64 L 318 312" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="4 3"/>
-  <text x="308" y="196" text-anchor="end" font-size="11.5" font-weight="700" fill="#7c3aed">the internal ledger: 240</text>
-  <rect x="640" y="150" width="240" height="64" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="760" y="174" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3aed">240 + 256 = 496</text>
-  <text x="760" y="194" text-anchor="middle" font-size="11.5" fill="#64748b">the leaf bank 256 exceeds all internal work</text>
-  <text x="640" y="252" font-size="12.5" font-weight="700" fill="#dc2626">the leaves dominate:</text>
-  <text x="640" y="270" font-size="12" fill="#334155">256 = 16² = the leaf census nˡᵍ ᵃ</text>
-  <text x="640" y="288" font-size="12" fill="#334155">the verdict: Θ(n²) — the base pays the bill</text>
-  <text x="470" y="360" text-anchor="middle" font-size="12" fill="#64748b">contrast the archetype: 2T(n/2) + n's rows stay flat at 16 — the linear combine spreads the work;</text>
-  <text x="470" y="378" text-anchor="middle" font-size="12" fill="#64748b">the four-ary fan-out piles it into the leaves — two recurrences, two shapes, one instrument</text>
+  <text x="308" y="218" text-anchor="end" font-size="11.5" font-weight="700" fill="#7c3aed">the internal ledger: 240</text>
+  <rect x="430" y="322" width="440" height="44" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="650" y="337" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3aed">240 + 256 = 496</text>
+  <text x="650" y="357" text-anchor="middle" font-size="11.5" fill="#64748b">the leaf bank 256 exceeds all internal work</text>
+  <text x="40" y="340" font-size="12.5" font-weight="700" fill="#dc2626">the leaves dominate:</text>
+  <text x="40" y="358" font-size="12" fill="#334155">256 = 16² = the leaf census nˡᵍ ᵃ</text>
+  <text x="40" y="376" font-size="12" fill="#334155">the verdict: Θ(n²) — the base pays the bill</text>
+  <text x="520" y="398" text-anchor="middle" font-size="12" fill="#64748b">contrast the archetype: 2T(n/2) + n's rows stay flat at 16 — the linear combine spreads the work;</text>
+  <text x="520" y="416" text-anchor="middle" font-size="12" fill="#64748b">the four-ary fan-out piles it into the leaves — two recurrences, two shapes, one instrument</text>
 </svg>`
 }
 

@@ -1,20 +1,25 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 /**
  * Algorithms — the sixth book of the Computer Science shelf.
  *
- * STATUS: IN PROGRESS — 2 of 10 chapters complete (CS RUN 67,
+ * STATUS: IN PROGRESS — 3 of 10 chapters complete (CS RUN 69,
  *   2026-12-15: ch.1 'The Algorithm Idea' 6 lessons — the
  *   definition census, the correctness reasoning, the
  *   computational thinking, the modeling, the expression
  *   layer, the unit review. CS RUN 67, 2026-12-17: ch.2
  *   'Analysis' 4 lessons — the RAM model, the asymptotic
  *   notation priced, the growth census table, the
- *   logarithms. ch.3 'Divide and Conquer' is next per
+ *   logarithms. CS RUN 69, 2026-12-22: ch.3 'Divide and
+ *   Conquer' 4 lessons — the divide idea and its checklist,
+ *   the recurrences solved three ways, binary search the
+ *   minimal case, the census (subarray, Strassen, closest
+ *   pair). ch.4 'Sorting and Selection' is next per
  *   the owner's finish-the-book directive (2026-12-12).
- * 39 planned lessons remain. Lesson ids use the `alg-` prefix
+ * 35 planned lessons remain. Lesson ids use the `alg-` prefix
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Data Structures owns the
@@ -49,21 +54,7 @@ import { chapter2 } from './ch-02'
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
-  {
-    number: 3,
-    slug: 'divide-and-conquer',
-    title: 'Divide and Conquer',
-    summary:
-      'The divide idea and its three-question checklist, recurrences solved three ways (substitution, the recursion tree, the master method — each derived, each priced), binary search as the minimal divide-and-conquer, Strassen\u2019s matrix multiplication, and the census: maximum subarray and closest pair.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Divide Idea and Its Checklist',
-      'Recurrences: Substitution, Tree, Master',
-      'Binary Search: the Minimal Case',
-      'The Census: Subarray, Strassen, Closest Pair',
-    ],
-  },
+  chapter3,
   {
     number: 4,
     slug: 'sorting-and-selection',

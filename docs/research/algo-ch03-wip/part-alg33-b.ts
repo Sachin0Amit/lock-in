@@ -44,6 +44,19 @@ export const blocks33b: Block[] = [
     answer: 'Five hunts: three at the 3-look ceiling, one lucky 2, one failed 3 — the ceiling exact, the worst case ordinary.',
   },
   {
+    kind: 'para',
+    text: 'The census table prices the walks in numbers; the ladder below shows them in space, because the walk\'s shape is easier to trust when you can see the range die. Hunting 47 walks the register three times — and each row of the ladder is the loop\'s state between looks: the live cells bright, the dead cells faded, the probe cell white with the blue ring of the mid write. Read it once slowly and the invariant\'s three legs are all on the page at once: row one is initialization (the full range), each discard is maintenance (sortedness emptying the half), row three is termination (a one-cell range, the key found or the hunt one look from proven absence).',
+  },
+  {
+    kind: 'figure',
+    caption: 'The live-range ladder hunting 47: look 1 probes index 2 (33) — 33 < 47, the left half dies; look 2 probes index 4 (55) — 55 > 47, the right half dies; look 3 probes index 3 and finds 47. The live range halves 6 → 3 → 1, one look per halving, the ceiling ⌊lg 6⌋ + 1 = 3 kept exactly.',
+    svg: alg33LiveRangeSvg(),
+  },
+  {
+    kind: 'para',
+    text: 'Two readings of the ladder are worth carrying into any exam trace you write by hand. First, **the faded cells stay dead forever**: once the left half dies on look 1, no later look ever re-enters it — the discard is permanent, which is precisely what the invariant\'s maintenance leg certifies (the key, if present, was never there). A trace that re-widens the range is a trace with a bug, and the ladder\'s monotone narrowing is the picture of the honest run. Second, **the mid cell is spent**: index 2 is probed on look 1 and never again — the ±1 writes cut mid out of both survivors, which is what makes the range strictly smaller and the loop terminable. Count the bright cells per row: six, three, one — the halving census riding the register, one look per halving, and the third look lands on a one-cell range where the method either hits or certifies absence. That is the whole method: three rows, three looks, nothing wasted.',
+  },
+  {
     kind: 'callout',
     tone: 'exam',
     title: 'Where examinations land on this table',

@@ -15,24 +15,24 @@ function alg31ThreeStepFunnelSvg(): string {
   const level = (y: number, label: string, nodes: number, color: string): string => {
     let art = ''
     for (let i = 0; i < nodes; i++) {
-      const cx = 470 + (i - (nodes - 1) / 2) * (Math.max(150, 620 / nodes))
+      const cx = 470 + (i - (nodes - 1) / 2) * (620 / nodes)
       art += `<rect x="${cx - 46}" y="${y}" width="92" height="40" rx="8" fill="#e2e8f0" stroke="${color}" stroke-width="1.4"/>`
       art += `<text x="${cx}" y="${y + 25}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">${label}</text>`
     }
     return art
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" role="img" aria-label="The three-step divide-and-conquer funnel: a problem of size n divides into two problems of size n over 2, each of those divides again, down to unit problems; the conquer step solves the unit problems directly; the combine arrows return the answers upward level by level. The three census steps are labelled: divide, conquer, combine." font-family="ui-sans-serif, system-ui, sans-serif">
-  <text x="470" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE THREE-STEP FUNNEL — the divide-and-conquer frame</text>
-  <text x="120" y="96" font-size="12.5" font-weight="700" fill="#2563eb">① DIVIDE</text>
-  <text x="120" y="113" font-size="11.5" fill="#64748b">split into smaller</text>
-  <text x="120" y="128" font-size="11.5" fill="#64748b">instances of the</text>
-  <text x="120" y="143" font-size="11.5" fill="#64748b">same problem</text>
-  <text x="120" y="196" font-size="12.5" font-weight="700" fill="#059669">② CONQUER</text>
-  <text x="120" y="213" font-size="11.5" fill="#64748b">solve recursively,</text>
-  <text x="120" y="228" font-size="11.5" fill="#64748b">directly when small</text>
-  <text x="120" y="296" font-size="12.5" font-weight="700" fill="#7c3aed">③ COMBINE</text>
-  <text x="120" y="313" font-size="11.5" fill="#64748b">merge the answers</text>
-  <text x="120" y="328" font-size="11.5" fill="#64748b">into the original's</text>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 400" role="img" aria-label="The three-step divide-and-conquer funnel: a problem of size n divides into two problems of size n over 2, each of those divides again, down to unit problems; the conquer step solves the unit problems directly; the combine arrows return the answers upward level by level. The three census steps are labelled: divide, conquer, combine." font-family="ui-sans-serif, system-ui, sans-serif">
+  <text x="590" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE THREE-STEP FUNNEL — the divide-and-conquer frame</text>
+  <text x="18" y="96" font-size="12.5" font-weight="700" fill="#2563eb">① DIVIDE</text>
+  <text x="18" y="113" font-size="11.5" fill="#64748b">split into smaller</text>
+  <text x="18" y="128" font-size="11.5" fill="#64748b">instances of the</text>
+  <text x="18" y="143" font-size="11.5" fill="#64748b">same problem</text>
+  <text x="18" y="196" font-size="12.5" font-weight="700" fill="#059669">② CONQUER</text>
+  <text x="18" y="213" font-size="11.5" fill="#64748b">solve recursively,</text>
+  <text x="18" y="228" font-size="11.5" fill="#64748b">directly when small</text>
+  <text x="18" y="296" font-size="12.5" font-weight="700" fill="#7c3aed">③ COMBINE</text>
+  <text x="18" y="313" font-size="11.5" fill="#64748b">merge the answers</text>
+  <text x="18" y="328" font-size="11.5" fill="#64748b">into the original's</text>
   ${level(70, 'n', 1, '#2563eb')}
   <line x1="470" y1="110" x2="424" y2="138" stroke="#94a3b8" stroke-width="1.4"/>
   <line x1="470" y1="110" x2="516" y2="138" stroke="#94a3b8" stroke-width="1.4"/>
@@ -46,12 +46,12 @@ function alg31ThreeStepFunnelSvg(): string {
   ${level(300, 'unit', 8, '#059669')}
   <path d="M 380 290 C 300 250 300 130 418 108" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5 4"/>
   <path d="M 418 108 L 406 104 L 412 116 Z" fill="#7c3aed"/>
-  <text x="292" y="204" font-size="11.5" font-weight="700" fill="#7c3aed">the combine returns</text>
-  <text x="655" y="196" font-size="11.5" fill="#64748b">the recurrence frame prices it:</text>
-  <text x="655" y="214" font-size="12" font-weight="700" fill="#1e293b">T(n) = a·T(n/b) + f(n)</text>
-  <text x="655" y="232" font-size="11.5" fill="#64748b">a subproblems of size n/b</text>
-  <text x="655" y="247" font-size="11.5" fill="#64748b">the combine costs f(n)</text>
-  <text x="655" y="262" font-size="11.5" fill="#64748b">the level count rides ⌊lg n⌋ + 1</text>
+  <text x="20" y="250" font-size="11.5" font-weight="700" fill="#7c3aed">the combine returns</text>
+  <text x="880" y="196" font-size="11.5" fill="#64748b">the recurrence frame prices it:</text>
+  <text x="880" y="214" font-size="12" font-weight="700" fill="#1e293b">T(n) = a·T(n/b) + f(n)</text>
+  <text x="880" y="232" font-size="11.5" fill="#64748b">a subproblems of size n/b</text>
+  <text x="880" y="247" font-size="11.5" fill="#64748b">the combine costs f(n)</text>
+  <text x="880" y="262" font-size="11.5" fill="#64748b">the level count rides ⌊lg n⌋ + 1</text>
 </svg>`
 }
 
@@ -65,9 +65,9 @@ function alg31MergesortTreeSvg(): string {
   for (let i = 0; i < 16; i++) {
     leaves += `<rect x="${140 + i * 42}" y="246" width="34" height="26" rx="4" fill="#e2e8f0" stroke="#059669" stroke-width="1.1"/>`
   }
-  leaves += `<text x="470" y="290" text-anchor="middle" font-size="11.5" fill="#64748b">16 unit leaves — T(1) = 1 each — the base of the recursion</text>`
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" role="img" aria-label="The mergesort recursion tree at n equal 16: one node of size 16 at the top, two of size 8, four of size 4, eight of size 2, and sixteen unit leaves. Each internal level costs 16 in combine work (16, 2 times 8, 4 times 4, 8 times 2), so four internal levels cost 64, the leaves cost 16, and the total T of 16 is 80 — the exact arithmetic of n lg n plus n." font-family="ui-sans-serif, system-ui, sans-serif">
-  <text x="470" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE MERGESORT TREE AT n = 16 — T(n) = 2T(n/2) + n, T(1) = 1</text>
+  leaves += `<text x="530" y="290" text-anchor="middle" font-size="11.5" fill="#64748b">16 unit leaves — T(1) = 1 each — the base of the recursion</text>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 400" role="img" aria-label="The mergesort recursion tree at n equal 16: one node of size 16 at the top, two of size 8, four of size 4, eight of size 2, and sixteen unit leaves. Each internal level costs 16 in combine work (16, 2 times 8, 4 times 4, 8 times 2), so four internal levels cost 64, the leaves cost 16, and the total T of 16 is 80 — the exact arithmetic of n lg n plus n." font-family="ui-sans-serif, system-ui, sans-serif">
+  <text x="530" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE MERGESORT TREE AT n = 16 — T(n) = 2T(n/2) + n, T(1) = 1</text>
   ${node(470, 48, 90, '16', '#2563eb', '#e2e8f0')}
   ${node(330, 116, 80, '8', '#2563eb', '#e2e8f0')}
   ${node(610, 116, 80, '8', '#2563eb', '#e2e8f0')}

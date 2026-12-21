@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-21 15:22:19 (Asia/Kolkata)",
+  "generated": "2026-12-22 02:18:01 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -34086,7 +34086,7 @@
         "description": "The four-pole algorithms home (CLRS theory, Skiena’s catalog craft, Sedgewick’s implementations, Grokking’s on-ramp). What an algorithm owes plus induction/invariant correctness reasoning and modeling; analysis from the RAM model through Big-Oh to the growth-rate census; divide-and-conquer with recurrences solved three ways (substitution, tree, master) and binary search, Strassen, closest pair; the sorting census to the decision-tree lower bound with linear-time families and selection; searching — BST claims proved, red-black guarantees, augmented structures, randomized hashing; the graph block (BFS/DFS applications, MST with the cut property, Dijkstra derived, flow named); dynamic programming from overlapping subproblems to the canonical census and recognition craft; greedy with its exchange-argument proof duty plus randomized algorithms, Bloom filters and the birthday paradox; amortized analysis and KMP; approximation as NP-coping. Cross-references Data Structures (the engineering), Theory of Computation (the limits); hands off to Machine Learning’s data-bearing cousins.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -34718,17 +34718,239 @@
             "number": 3,
             "slug": "divide-and-conquer",
             "title": "Divide and Conquer",
-            "summary": "The divide idea and its three-question checklist, recurrences solved three ways (substitution, the recursion tree, the master method — each derived, each priced), binary search as the minimal divide-and-conquer, Strassen’s matrix multiplication, and the census: maximum subarray and closest pair.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Divide Idea and Its Checklist",
-              "Recurrences: Substitution, Tree, Master",
-              "Binary Search: the Minimal Case",
-              "The Census: Subarray, Strassen, Closest Pair"
+            "summary": "The divide idea and its three-question checklist — self-similarity, independence, a cheap combine — with the frame T(n) = a·T(n/b) + f(n) naming the three costs and the mergesort archetype priced exactly (the quartet 4, 12, 32, 80 with the level audit 64 + 16 = n·lg n + n); recurrences solved three ways — the substitution proof closing at c ≥ 1 with the honest base witness c = 2, the recursion tree as a level-sum ledger (the 4T(n/2)+n audit 240 + 256 = 496), and the master method's three cases against the watershed n^lg a with the four verdicts incl. Strassen's Θ(n^lg 7); binary search as the minimal case (one subproblem, a constant combine, Θ(lg n) with the closed form ⌊lg n⌋ + 1, the walk ledger on the six-key register, the live-range invariant, the lg(n+1) decision-tree floor); and the census: the maximum subarray's crossing-window sum 10 over days 5-13, Strassen's seven products reproducing the classical product with the exponent margin 3.801 at the thousand scale, and the closest pair at √2 behind the δ-strip's 7-point window.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "alg-divide-idea-checklist",
+                "number": "3.1",
+                "title": "The Divide Idea and Its Checklist",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7423,
+                "readMins": 37,
+                "concepts": [
+                  "From growth classes to the family that builds them: the recursive split as the design move the ch.2 census prices",
+                  "The three-step census: divide into smaller instances of the same problem, conquer recursively (directly when small), combine into the original answer — the recurrence frame T(n) = a·T(n/b) + f(n) names the three costs",
+                  "The archetype priced exactly: mergesort T(n) = 2T(n/2) + n with T(1) = 1 — the quartet T(2) = 4, T(4) = 12, T(8) = 32, T(16) = 80",
+                  "The level-sum audit at n = 16: four internal levels each summing 16 (16, 2×8, 4×4, 8×2) + 16 unit leaves = 64 + 16 = 80 = n·lg n + n",
+                  "The checklist: divide wins when the subproblems are smaller instances of the SAME problem (self-similarity), independent (no shared work to double-charge), and the combine is cheap",
+                  "The level count rides the halving census: ⌊lg n⌋ + 1 levels — ch.2's logarithm made structural"
+                ],
+                "objectives": [
+                  "recite the three-step census and read a, b and f(n) off any recurrence in the frame's dress",
+                  "price the mergesort quartet 4, 12, 32, 80 exactly and audit the level sums at n = 16",
+                  "apply the three-question checklist to decide whether a problem admits a divide-and-conquer attack",
+                  "connect the recursion tree's depth to the halving census ⌊lg n⌋ + 1 banked in ch.2",
+                  "state why independence (no shared work) is what makes the recurrence honest"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cs-alg-clrs3e-ch4",
+                  "cs-alg-clrs3e-ch3"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 22,
+                  "callout": 4,
+                  "figure": 3,
+                  "example": 3,
+                  "derivation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 5,
+                  "L3": 4
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 10
+              },
+              {
+                "id": "alg-recurrences-three-methods",
+                "number": "3.2",
+                "title": "Recurrences: Substitution, Tree, Master",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7306,
+                "readMins": 37,
+                "concepts": [
+                  "The frame is a promise, not an answer: three instruments turn T(n) = a·T(n/b) + f(n) into a Θ class",
+                  "Substitution: the guess T(n) ≤ c·n·lg n closes because 2c(n/2)·lg(n/2) + n = c·n·lg n − cn + n ≤ c·n·lg n exactly when c ≥ 1 — the honest base needs the witness c = 2",
+                  "The strengthened-guess trap: when the guess misses by a lower-order term, subtract d·n and re-induct — too-weak guesses fail in ways strengthening fixes",
+                  "The recursion tree as a level-sum ledger: the 4T(n/2)+n tree at n = 16 prices internal sums 16 + 32 + 64 + 128 = 240 plus 256 unit leaves = 496 — the leaves dominate, the Θ(n²) verdict (n^lg 4 = n²)",
+                  "The master method: three cases comparing f(n) against the watershed n^lg a — case 1 below, case 2 on (the ridge Θ(n^lg a · lg n)), case 3 above with the regularity condition",
+                  "The four verdicts priced on OUR recurrences: 2T(n/2)+n → Θ(n lg n) (case 2); 2T(n/2)+1 → Θ(n) (case 1); 4T(n/2)+n → Θ(n²) (case 1, the tree audit); 7T(n/2)+n² → Θ(n^lg 7) — Strassen's exponent lg 7 = 2.807355"
+                ],
+                "objectives": [
+                  "carry a substitution proof through the induction step and the base, exhibiting the witness constant",
+                  "price a recursion tree level by level and name whether internal levels or the leaf bank dominates",
+                  "apply the master method's three cases and state the watershed compare each case hinges on",
+                  "check the regularity condition that case 3 demands",
+                  "reconcile the tree audit with the master verdict on the same recurrence",
+                  "repair a too-weak guess with the strengthened form and re-induct"
+                ],
+                "prerequisites": [
+                  "alg-divide-idea-checklist"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch4",
+                  "cs-alg-clrs3e-ch3"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 23,
+                  "example": 3,
+                  "callout": 2,
+                  "figure": 2,
+                  "derivation": 1,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 5,
+                  "L3": 4
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 9
+              },
+              {
+                "id": "alg-binary-search-minimal",
+                "number": "3.3",
+                "title": "Binary Search: the Minimal Case",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7495,
+                "readMins": 37,
+                "concepts": [
+                  "The minimal divide-and-conquer: ONE subproblem, the constant combine — the discard of half",
+                  "The minimal recurrence T(n) = T(n/2) + 1 with T(1) = 1 priced by the master method: n^lg 1 = 1, f = Θ(1) rides the watershed, case 2 → Θ(lg n); the closed form ⌊lg n⌋ + 1",
+                  "The walk ledger on OUR register [12, 28, 33, 47, 55, 91]: hunting 91, 28 and 47 takes 3 looks, 12 takes only 2, the absent 50 takes exactly 3 — every walk opens at index 2 (33), the register's middle",
+                  "The invariant: if the key is present it lies in the live range [lo, hi] — initialization (the full range), maintenance (the discard is lawful only because the register is sorted), termination (the range empties or the key is found)",
+                  "The decision-tree honesty: n sorted keys → n + 1 outcomes → tree height ≥ lg(n+1) — binary search within one look of the floor",
+                  "The off-by-one cliff: the ceiling steps at the powers of two — 4 looks at n = 15, 5 at n = 16, 5 at n = 17"
+                ],
+                "objectives": [
+                  "price the minimal recurrence through the master method and derive the closed form ⌊lg n⌋ + 1",
+                  "walk every hunt on the six-key register look by look and count the bill, including the failed hunt",
+                  "state the three-leg invariant and name the leg that leans on sortedness",
+                  "derive the lg(n+1) lower bound from the outcome census and place binary search against it",
+                  "locate the ceiling cliffs of ⌊lg n⌋ + 1 at the powers of two"
+                ],
+                "prerequisites": [
+                  "alg-recurrences-three-methods"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch4",
+                  "cs-alg-clrs3e-ch3"
+                ],
+                "blockCounts": {
+                  "heading": 4,
+                  "para": 12,
+                  "callout": 6,
+                  "equation": 1,
+                  "table": 2,
+                  "example": 2,
+                  "figure": 3,
+                  "derivation": 1,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "exam": 1,
+                  "warn": 1,
+                  "theorem": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 5,
+                  "L3": 4
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 0
+              },
+              {
+                "id": "alg-dc-census-flagships",
+                "number": "3.4",
+                "title": "The Census: Subarray, Strassen, Closest Pair",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7258,
+                "readMins": 36,
+                "concepts": [
+                  "Three flagships price the frame on real problems: a sum, a product, a distance",
+                  "The maximum subarray on OUR 16-day register: the best window sums 10 over days 5-13 — the crossing-window census (wholly left / wholly right / crossing) prices T(n) = 2T(n/2) + Θ(n) = Θ(n lg n) against the brute O(n²)",
+                  "Strassen on OUR matrices A = [[3,1],[2,4]], B = [[5,2],[1,6]]: the classical C = [[16,12],[14,28]] at 8 multiplications + 4 additions; the seven products M1..M7 = 77, 30, −12, −16, 24, −7, −21 reproduce it at 7 + 18",
+                  "The exponent margin: T(n) = 7T(n/2) + Θ(n²) = Θ(n^lg 7), lg 7 = 2.807355 — at n = 2¹⁰ the bill 7¹⁰ = 282,475,249 vs 8¹⁰ = 1,073,741,824, the factor 3.801 growing without limit",
+                  "The closest pair on OUR 8 points: sort by x, split at the median, δ = min of the halves, the δ-strip with the 7-point packing window — T(n) = 2T(n/2) + Θ(n) = Θ(n lg n)",
+                  "The pair priced: (2,3)-(3,4) at √2 = 1.414214, the second-closest at 3.6056, the strip candidates enumerated on the witness set"
+                ],
+                "objectives": [
+                  "run the three-case census (wholly left, wholly right, crossing) on a sum problem and price its recurrence",
+                  "compute Strassen's seven products on a 2×2 witness and recombine them to the classical product entry by entry",
+                  "price the exponent margin 7¹⁰ against 8¹⁰ and explain why the saving grows without limit",
+                  "execute the closest-pair divide census on a small point set and enumerate the strip candidates",
+                  "apply the 7-point packing argument to bound the strip work",
+                  "read the census: three problems, one frame, one instrument pricing them all"
+                ],
+                "prerequisites": [
+                  "alg-binary-search-minimal"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch4",
+                  "cs-alg-clrs3e-ch34"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 19,
+                  "figure": 3,
+                  "example": 2,
+                  "callout": 4,
+                  "table": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 3,
+                  "L3": 5
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 29482
           },
           {
             "number": 4,
@@ -105797,13 +106019,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 711,
-      "totalLines": 836138,
+      "totalLines": 836129,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 791243,
+        "src/data/library (content model + books)": 791234,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -106039,374 +106261,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -202373,35 +202233,97 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "c6940128bf1bd81c2b9069a9efa336c16be89658",
+      "short": "c6940128",
+      "date": "2026-12-21 09:52",
+      "message": "ENG RUN 30 ledgers + pointer -> RUN 31: WORKLOG root+project blocks (the NINTH RECYCLE ridden honestly, the 43rd-44th empty-death record, the amendment-16 audit 124 -> 0 on BOTH passes, the assembly + 87/87 + v127 + 156/0 gates), PROGRESS engRun30, DETAILED_LOG run block, WORK_INVENTORY regenerated (bun build_work_inventory.ts), ENG_AUTHORING_POINTER.json -> RUN 31 the som ch.8 'Deflection of Beams' ground (four planned lessons som801..som804, pin_check_sm8 verify-first, the sm7-pattern close chain, NEXT-CHAPTER-ON-CLEAN-CLOSE to ch.9 if >= 45 min remain) — no lesson in flight, the tree clean, no token in any file",
+      "filesChanged": 6,
+      "insertions": 936,
+      "deletions": 41,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 857,
+          "del": 36
+        }
+      ]
+    },
+    {
+      "sha": "628989e14433070790ad0ab40ee45d42f08c0710",
+      "short": "628989e1",
+      "date": "2026-12-21 09:52",
+      "message": "ENG RUN 30 push record — 3ca2b4a9..c6940128 synced first-try, ls-remote == HEAD == c6940128 verified; pointer -> RUN 31 the som ch.8 'Deflection of Beams' ground — no token in any file",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 232,
+    "chaptersWritten": 233,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1054,
-    "wordsAuthored": 8110653,
-    "termsDefined": 9553,
-    "quizItems": 5270,
-    "exerciseQuestions": 11945,
+    "lessonsWritten": 1058,
+    "wordsAuthored": 8140135,
+    "termsDefined": 9572,
+    "quizItems": 5290,
+    "exerciseQuestions": 11996,
     "blockTotals": {
-      "para": 24488,
-      "callout": 6698,
-      "heading": 6983,
+      "para": 24564,
+      "callout": 6714,
+      "heading": 7007,
       "list": 943,
-      "terms": 1367,
+      "terms": 1369,
       "image": 147,
-      "equation": 1149,
-      "figure": 3827,
-      "derivation": 1666,
-      "table": 2217,
-      "example": 3699,
-      "quiz": 1054,
-      "exercises": 1058,
+      "equation": 1150,
+      "figure": 3838,
+      "derivation": 1669,
+      "table": 2223,
+      "example": 3709,
+      "quiz": 1058,
+      "exercises": 1062,
       "formula": 3000,
-      "algorithm": 575,
+      "algorithm": 576,
       "definition": 3,
       "theorem": 1,
       "glossary": 2

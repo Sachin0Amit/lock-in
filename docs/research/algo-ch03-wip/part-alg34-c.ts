@@ -23,22 +23,28 @@ function alg34DeltaStripSvg(): string {
   art += `<text x="52" y="34" text-anchor="end" font-size="10.5" fill="#64748b">y</text>`
   // the strip: |x - 7| < delta = 1.4142  ->  x in (5.586, 8.414) -> 283.4..396.6
   art += `<rect x="283" y="40" width="114" height="170" rx="7" fill="#d97706" fill-opacity="0.12" stroke="#d97706" stroke-width="1.3"/>`
-  art += `<text x="340" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706">the δ/2-strip: |x − 7| &lt; δ = 1.414</text>`
+  art += `<text x="340" y="32" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706">the δ/2-strip: |x − 7| &lt; δ = 1.414</text>`
   // the dividing line x = 7
   art += `<line x1="340" y1="40" x2="340" y2="210" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5 3"/>`
-  art += `<text x="340" y="224" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706">the split line x = 7</text>`
+  art += `<text x="250" y="228" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706">the split line x = 7</text>`
   // the 8 points; closest pair joined
   for (const [px, py] of pts) {
     const inStrip = Math.abs(px - 7) < 1.4142
     art += `<circle cx="${X(px)}" cy="${Y(py)}" r="5" fill="${inStrip ? '#d97706' : '#2563eb'}" fill-opacity="0.9" stroke="#1e293b" stroke-width="1"/>`
-    art += `<text x="${X(px)}" y="${Y(py) - 9}" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">(${px}, ${py})</text>`
+    if (px === 6) {
+      art += `<text x="308" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">(${px}, ${py})</text>`
+    } else if (px === 8) {
+      art += `<text x="368" y="192" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">(${px}, ${py})</text>`
+    } else {
+      art += `<text x="${X(px)}" y="${Y(py) - 9}" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">(${px}, ${py})</text>`
+    }
   }
   art += `<line x1="${X(2)}" y1="${Y(3)}" x2="${X(3)}" y2="${Y(4)}" stroke="#059669" stroke-width="2.2"/>`
-  art += `<text x="${X(2) + 52}" y="${Y(3) + 26}" text-anchor="start" font-size="11" font-weight="700" fill="#059669">closest pair: distance √2 = 1.4142</text>`
-  art += `<text x="400" y="248" text-anchor="start" font-size="11" fill="#64748b">strip points (amber): (6, 11) and (8, 0) — their y-gap 11 ≥ δ, so the window rule compares them with NO pair at all</text>`
-  art += `<text x="400" y="266" text-anchor="start" font-size="11" fill="#64748b">the best crossing pair (6, 11)–(11, 10) costs √26 = 5.099 — safely above δ, the halves' census stands</text>`
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 280" role="img" aria-label="The delta-strip panel for the closest-pair divide census: our eight points plotted with the split line at x equals 7, the strip of half-width delta 1.414 around it holding the two amber points 6,11 and 8,0, the closest pair 2,3 and 3,4 joined in green at distance square root of 2 equals 1.4142, and the best crossing pair 6,11 to 11,10 at 5.099 safely above delta." font-family="ui-sans-serif, system-ui, sans-serif">
-  <text x="390" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">THE δ-STRIP CENSUS — our 8 points, the split, the strip, the honest window</text>
+  art += `<text x="66" y="128" text-anchor="start" font-size="11" font-weight="700" fill="#059669">closest pair: distance √2 = 1.4142</text>`
+  art += `<text x="24" y="252" text-anchor="start" font-size="11" fill="#64748b">strip points (amber): (6, 11) and (8, 0) — their y-gap 11 ≥ δ, so the window rule compares them with NO pair at all</text>`
+  art += `<text x="24" y="272" text-anchor="start" font-size="11" fill="#64748b">the best crossing pair (6, 11)–(11, 10) costs √26 = 5.099 — safely above δ, the halves' census stands</text>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 300" role="img" aria-label="The delta-strip panel for the closest-pair divide census: our eight points plotted with the split line at x equals 7, the strip of half-width delta 1.414 around it holding the two amber points 6,11 and 8,0, the closest pair 2,3 and 3,4 joined in green at distance square root of 2 equals 1.4142, and the best crossing pair 6,11 to 11,10 at 5.099 safely above delta." font-family="ui-sans-serif, system-ui, sans-serif">
+  <text x="470" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">THE δ-STRIP CENSUS — our 8 points, the split, the strip, the honest window</text>
   ${art}
 </svg>`
 }
@@ -66,6 +72,51 @@ export const blocks34c: Block[] = [
     tone: 'insight',
     title: 'What the strip teaches about the frame',
     text: 'The δ-strip is the seat\'s third combine step, and each is a different KIND of idea: mergesort\'s merge is bookkeeping (two-finger linear time), binary search\'s discard is an index write (constant time), the subarray\'s crossing census is a small scan theorem (two linear sweeps), Strassen\'s recombination is an ALGEBRAIC identity (eight adds rebuild four entries), and the closest pair\'s strip is a GEOMETRIC packing argument (seven neighbors are enough, the eighth is provably redundant). The frame is indifferent to WHICH idea makes the combine cheap — the master method only asks that $f(n)$ carry a price. That is the seat\'s quiet lesson: the divide step is nearly free (a midpoint, a split), the recursion is self-similar, and the whole craft lives in the combine — the place where every one of these landmark algorithms earned its exponent.',
+  },
+  {
+    kind: 'heading',
+    text: 'The distance census, ranked',
+  },
+  {
+    kind: 'para',
+    text: 'The brute force prices all $\\binom{8}{2} = 28$ pairs in one pass; ranking its results turns the pass into a census worth keeping, because the TOP of the ranking is exactly what the divide method must re-derive, and the SHAPE of the ranking is what the δ-strip must respect. The table carries the eight closest pairs from the engine\'s 28-pair ranking — every distance a squared-integer square root, no rounding hiding a tie — and the reading below it is the seat\'s honesty check on the strip.',
+  },
+  {
+    kind: 'table',
+    caption: 'The engine\'s ranked distance census on the eight points (28 pairs priced, the eight closest shown). Rank 1 is √2 on (2,3)-(3,4); rank 2, √13, sits on the right half; rank 3, √26, is the best CROSSING pair — safely above the δ the halves hand up.',
+    head: ['rank', 'pair', 'distance', 'where it lives'],
+    rows: [
+      ['1', '(2,3)–(3,4)', '√2 ≈ 1.4142', 'the left half — δ comes from here'],
+      ['2', '(11,10)–(13,13)', '√13 ≈ 3.6056', 'the right half'],
+      ['3', '(6,11)–(11,10)', '√26 ≈ 5.0990', 'CROSSING the split — checked in the strip step'],
+      ['4', '(0,12)–(6,11)', '√37 ≈ 6.0828', 'the left half'],
+      ['5', '(3,4)–(8,0)', '√41 ≈ 6.4031', 'crossing — outside the strip\'s reach'],
+      ['6', '(2,3)–(8,0)', '√45 ≈ 6.7082', 'crossing'],
+      ['7', '(6,11)–(13,13)', '√53 ≈ 7.2801', 'crossing'],
+      ['8', '(3,4)–(6,11)', '√58 ≈ 7.6158', 'the left half'],
+    ],
+  },
+  {
+    kind: 'para',
+    text: 'Three facts in the ranking are the strip step\'s whole story told in advance. First, **the winner and the runner-up live on opposite sides**: rank 1 is a left-half pair, rank 2 a right-half pair, so the recursion that returns $\\delta = \\min(\\sqrt{2}, \\sqrt{13}) = \\sqrt{2}$ from the halves is working — the global best never needs the crossing work at all. Second, **the best crossing pair is rank 3, not rank 1**: $\\sqrt{26} \\approx 5.099$ towers above $\\delta = 1.414$, and the strip step\'s job is to CONFIRM that tower, not to climb it — a strip that checks every candidate pair and finds none below $\\delta$ is a successful strip, exactly as a clean medical test is a success. Third, the ranks between 4 and 8 are all $\\ge \\sqrt{37}$: once the halves are solved, nothing in the census can undercut $\\delta$ except a crossing pair, and the packing argument bounds how many such pairs even get compared. The ranking is the proof the method\'s answer is right, priced once in 28 comparisons so the recursion\'s version can be trusted in $\\Theta(n \\lg n)$.',
+  },
+  {
+    kind: 'heading',
+    text: 'The strip walk and the packing ceiling, priced',
+  },
+  {
+    kind: 'para',
+    text: 'Now the strip on our own witness, walked cell by cell. The points sorted by $x$ are already in order — $(0,12), (2,3), (3,4), (6,11)$ left, $(8,0), (11,10), (13,13), (16,4)$ right — and the split at $x = 7$ is clean: no point sits ON the line, so every point has a side. The halves return their bests: the left\'s $\\sqrt{2}$ on $(2,3)$–$(3,4)$, the right\'s $\\sqrt{13}$ on $(11,10)$–$(13,13)$; $\\delta = \\sqrt{2}$. The strip is the set of points within $\\delta$ of the line: $|x - 7| < 1.414$ admits exactly $(6,11)$ (distance 1 from the line) and $(8,0)$ (distance 1) — two points, one candidate pair. The pair\'s $\\Delta y = 11$ already exceeds $\\delta$ on the $y$-window rule alone — the window empties before any distance is squared — and the pair\'s true distance $\\sqrt{125} \\approx 11.1803$ confirms it: the crossing candidate is nowhere near $\\delta$. The method hands up $\\sqrt{2}$, and the 28-pair census above certifies the hand-up.',
+  },
+  {
+    kind: 'para',
+    text: 'Why is checking ONE pair enough in general — why does the strip step not re-run the quadratic bill? The packing argument closes it, and it is worth pricing on the generic strip. Sort the strip\'s points by $y$; any candidate pair with $\\Delta y \\ge \\delta$ is skipped without a distance computation, so only points within $\\delta$ vertically are compared. In a $\\delta \\times \\delta$ square of the strip, two points would sit within $\\delta$ of each other while BOTH lie within $\\delta$ of the line on the SAME side — but each half\'s recursion just certified its own side\'s pairs at distance $\\ge \\delta$, so a $\\delta$-square can hold at most four points per side, eight per full strip square, and a fixed point\'s window reaches at most seven companions beyond itself. That is the **seven-neighbor ceiling**: each strip point is compared with at most seven successors in the $y$-order, the strip work is $\\Theta(n)$ with a constant seven, and the master method\'s case 2 prices the whole method $\\Theta(n \\lg n)$ — the sort\'s own class, with the divide census riding it for free. On our witness the ceiling never even warms: the strip holds two points, their $\\Delta y$ empties the window, and the seven-neighbor bound is money the census never had to spend.',
+  },
+  {
+    kind: 'callout',
+    tone: 'insight',
+    title: 'The presort rider, priced honestly',
+    text: 'One loose end deserves its own entry: the closest-pair census opens with "sort the points by $x$" — a $\\Theta(n \\lg n)$ bill — so where does the sort charge, and does it break the linearithmic verdict? The honest answer is that the sort never runs per level: the method maintains BOTH orders recursively, splitting the $x$-sorted list into two $x$-sorted halves and returning each half\'s $y$-sorted version alongside its $\\delta$, so the combine MERGES the two $y$-orders in $\\Theta(n)$ exactly as mergesort\'s merge does — both orders arrive maintained, the $y$-order the strip needs is built inside the same linear combine, and no separate sort bill is ever paid at depth. The top-level $\\Theta(n \\lg n)$ presort pays for the first split only, and the recurrence $T(n) = 2T(n/2) + \\Theta(n)$ swallows the rest — the same shape the subarray and the merge ride, case 2 pricing the lot at $\\Theta(n \\lg n)$. The exam trap is the opposite of the usual one: students who forget the presort undercount the base case\'s work, and students who charge the sort at every level OVERCOUNT — the merge-inside-the-combine trick is what keeps the honest bill linearithmic, and stating it is worth the marks.',
   },
   {
     kind: 'para',

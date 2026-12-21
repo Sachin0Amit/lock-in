@@ -25,14 +25,14 @@ function alg34StrassenPanelSvg(): string {
     `<text x="70" y="${y}" font-size="12" font-weight="700" fill="#2563eb">${name}</text>` +
     `<text x="170" y="${y}" font-size="11.5" fill="#334155">${expr}</text>` +
     `<text x="520" y="${y}" font-size="12.5" font-weight="700" fill="#059669">${val}</text>`
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380" role="img" aria-label="The Strassen panel: matrices A of 3, 1, 2, 4 and B of 5, 2, 1, 6 feed the seven products M1 through M7 valued 77, 30, minus 12, minus 16, 24, minus 7, minus 21, and the recombination C11 = M1 + M4 - M5 + M7, C12 = M3 + M5, C21 = M2 + M4, C22 = M1 - M2 + M3 + M6 reproduces the classical product 16, 12, 14, 28 exactly — seven multiplications against the classical eight." font-family="ui-sans-serif, system-ui, sans-serif">
-  <text x="390" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE STRASSEN PANEL — seven products reproduce the classical product</text>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" role="img" aria-label="The Strassen panel: matrices A of 3, 1, 2, 4 and B of 5, 2, 1, 6 feed the seven products M1 through M7 valued 77, 30, minus 12, minus 16, 24, minus 7, minus 21, and the recombination C11 = M1 + M4 - M5 + M7, C12 = M3 + M5, C21 = M2 + M4, C22 = M1 - M2 + M3 + M6 reproduces the classical product 16, 12, 14, 28 exactly — seven multiplications against the classical eight." font-family="ui-sans-serif, system-ui, sans-serif">
+  <text x="440" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE STRASSEN PANEL — seven products reproduce the classical product</text>
   ${mat(40, 52, 'A', ['3', '1', '2', '4'])}
   ${mat(240, 52, 'B', ['5', '2', '1', '6'])}
   ${mat(470, 52, 'C (classical)', ['16', '12', '14', '28'])}
   <text x="640" y="72" font-size="11" fill="#64748b">8 mults</text>
   <text x="640" y="88" font-size="11" fill="#64748b">4 adds</text>
-  <text x="390" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">the seven products — each one TWO additions around ONE multiplication</text>
+  <text x="440" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">the seven products — each one TWO additions around ONE multiplication</text>
   ${row(196, 'M1', '(a₁₁ + a₂₂)(b₁₁ + b₂₂) = 7 · 11', '77')}
   ${row(220, 'M2', '(a₂₁ + a₂₂)·b₁₁ = 6 · 5', '30')}
   ${row(244, 'M3', 'a₁₁·(b₁₂ − b₂₂) = 3 · (−4)', '−12')}
@@ -44,7 +44,7 @@ function alg34StrassenPanelSvg(): string {
   <text x="680" y="220" font-size="11.5" font-weight="700" fill="#7c3aed">C₁₂ = −12+24 = 12</text>
   <text x="680" y="244" font-size="11.5" font-weight="700" fill="#7c3aed">C₂₁ = 30−16 = 14</text>
   <text x="680" y="268" font-size="11.5" font-weight="700" fill="#7c3aed">C₂₂ = 77−30−12−7 = 28</text>
-  <text x="390" y="370" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">7 multiplications + 18 additions reproduce the classical 4×4 bill exactly — the exponent drops 3 → lg 7 ≈ 2.807</text>
+  <text x="440" y="370" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">7 multiplications + 18 additions reproduce the classical 4×4 bill exactly — the exponent drops 3 → lg 7 ≈ 2.807</text>
 </svg>`
 }
 
@@ -91,5 +91,32 @@ export const blocks34b: Block[] = [
     tone: 'exam',
     title: 'Where examinations land on Strassen',
     text: 'The GATE and UGC NET repeats are direct: state the seven-product recurrence $T(n) = 7T(n/2) + \\Theta(n^2)$ and price it ($\\Theta(n^{\\lg 7})$, case 1); give $\\lg 7 = 2.807$ against the classical $3$; and count the classical block bill ($8$ mults, $T(n) = 8T(n/2) + \\Theta(n^2) = \\Theta(n^3)$ — case 1 again, watershed exactly $n^3$). The classic traps: quoting Strassen as "fewer additions" (it spends MORE additions — eighteen against four at the 2×2 base — the win is the multiplication exponent); pricing $7T(n/2) + \\Theta(n^2)$ by case 2 (it is case 1 — $n^2$ sits strictly below the $n^{2.807}$ watershed); and the merge-sort twin $T(n) = 2T(n/2) + \\Theta(n)$ misread as case 1 (it is case 2 — $f$ rides exactly ON the watershed). The watershed comparison $f$ against $n^{\\lg a}$ is the whole method, and examiners park a key on each side of it.',
+  },
+  {
+    kind: 'heading',
+    text: 'The recombination ledger, entry by entry',
+  },
+  {
+    kind: 'para',
+    text: 'The panel showed the seven products being formed; the claim that they REPRODUCE the classical product deserves its own ledger, because the recombination is where students stop trusting the method. The four recipes are fixed: $C_{11} = M_1 + M_4 - M_5 + M_7$, $C_{12} = M_3 + M_5$, $C_{21} = M_2 + M_4$, $C_{22} = M_1 - M_2 + M_3 + M_6$. Substituting our seven values — 77, 30, −12, −16, 24, −7, −21 — into the four recipes must return the classical $C = [[16, 12], [14, 28]]$ exactly, entry by entry, or the method is a trick. The table walks every entry\'s arithmetic with nothing hidden.',
+  },
+  {
+    kind: 'table',
+    caption: 'The recombination ledger on our witness: each classical entry rebuilt from the seven products. The sums return 16, 12, 14 and 28 — the classical product reproduced exactly by seven multiplications\' worth of raw material.',
+    head: ['entry', 'recipe', 'the arithmetic on our products', 'value'],
+    rows: [
+      ['C₁₁', 'M₁ + M₄ − M₅ + M₇', '77 − 16 − 24 − 21', '16'],
+      ['C₁₂', 'M₃ + M₅', '−12 + 24', '12'],
+      ['C₂₁', 'M₂ + M₄', '30 − 16', '14'],
+      ['C₂₂', 'M₁ − M₂ + M₃ + M₆', '77 − 30 − 12 − 7', '28'],
+    ],
+  },
+  {
+    kind: 'para',
+    text: 'The four sums are the cheap half of the ledger. The dear half is forming the products themselves: each of the seven product DEFINITIONS combines two matrix entries by addition or subtraction before the one multiplication — M₁ spends two ($A_{11} + A_{22}$, $B_{11} + B_{22}$), M₂ and M₃, M₄, M₅ spend one each, M₆ and M₇ spend two each — ten entry-additions in all, and the four recombination recipes spend eight more (three, one, one, three). Ten plus eight is **eighteen scalar additions or subtractions** against the classical base\'s four, and that is the seat\'s honest accounting: Strassen buys its multiplication from eight down to seven by SPENDING additions from four up to eighteen. At the 2×2 base the trade is a loss; the win exists only because the seven products recurse — the additions grow linearly with the block count while the multiplications grow by the factor seven, and at scale the exponent margin 2.807 against 3 drowns the additive premium. Every exam answer that says "Strassen is faster" without this ledger is only half an answer.',
+  },
+  {
+    kind: 'para',
+    text: 'One more entry deserves its line: what the recursion charges. Each level splits $n$ into $n/2$ blocks, so the multiplication tree has $7^{\\lg n} = n^{\\lg 7}$ leaves — each a 2×2 base product — while the additions accumulate $\\Theta(n^2)$ per level across $\\Theta(\\lg n)$ levels, giving $T(n) = 7\\,T(n/2) + \\Theta(n^2)$. Case 1 prices it: $n^2$ sits strictly below the watershed $n^{\\lg 7} = n^{2.807}$ (with $\\epsilon \\approx 0.807$ to spare), so the leaves dominate and the verdict is $\\Theta(n^{\\lg 7})$. The classical tree, read the same way, is $T(n) = 8\\,T(n/2) + \\Theta(n^2)$ with the watershed exactly $n^3$ — the same $\\Theta(n^2)$ combine, one extra child per node, and the whole gap between $n^{2.807}$ and $n^3$ lives in that one child. The ledger\'s moral: the exponent is decided at the branch factor, the branch factor is decided at the base, and the base\'s honest price is the eighteen-addition bill this section walked.',
   },
 ]

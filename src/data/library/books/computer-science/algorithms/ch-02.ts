@@ -68,7 +68,7 @@ function alg21ThreeCaseLadderSvg(): string {
     return s
   }
   const row = (y0: number, label: string, sub: string, n: number, fill: string, stroke: string, tail: string): string =>
-    `${cells(y0, fill, stroke)}
+    `${cells(y0, n, fill, stroke)}
     <text x="16" y="${y0 + 15}" font-size="12.5" font-weight="700" fill="#1e293b">${label}</text>
     <text x="16" y="${y0 + 30}" font-size="11" fill="#64748b">${sub}</text>
     <text x="${130 + n * 26 + 14}" y="${y0 + 15}" font-size="12" fill="#334155">${tail}</text>`

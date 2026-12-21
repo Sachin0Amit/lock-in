@@ -1,4 +1,14 @@
 
+## 2026-12-22 — CS RUN 69 (fire 1 of the close chain, 01:05 IST Tue fire)
+- Step-0 pull: f20a498a -> 628989e1 fast-forward (ENG RUN 30's line); stale strays (147 files) stashed + reset per the run-26 precedent; tree clean.
+- Bank audit: scan_cs68 found seat 3.3 off-pin (quiz [2,4,0,0,4] vs [2,4,1,0,2]) + 6 non-DLD hexes — fixed at source; ALL CLEAN x12.
+- Engine word floor: 3.3 6,747 -> 7,495; 3.4 5,245 -> 7,258 (two unwired body figures wired + the crossing-arms table + the recombination ledger + the ranked distance census + the strip walk + the packing ceiling + the presort rider); final 7,423/7,306/7,495/7,258.
+- Assembly: assemble_cs68.py (strip amendment; PANEL MATCH) -> ch-03.ts 277,604 chars, 16 builders; book.ts 3 of 10.
+- Pre-existing ch.2 tsc bug fixed at source (cells 4-arg call); verify-cs-alg-ch02 2407/2407 re-green on the live constants.
+- verify-cs-alg-ch03: 2,251/2,251 ALL GREEN. Gates: esbuild/tsc/eslint 0, pack 1058 (+4), exam 774/774, toc 4023/4023, build 0, routes 200 x6.
+- Figure pass 67 -> 0 one round (funnel rebuilt + tree-ledger strip + decision-tree re-sites + delta register/Strassen/strip re-sites); the empty-death wall 3/5 agents; orchestrator-writes for seat 3.4.
+- Deferred to RUN 70: VLM layer + e2e-cs68 + WORK_INVENTORY final + the close record + the next-chapter decision.
+
 ## 2026-12-10 — EXAM-GAP RUN 7 (job 555249): engineering/thermodynamics ch.1 'The Energy Worldview', the whole-chapter swarm on the degraded gateway
 
 STEP 0: remote 4cf00457 ahead of local 1bd89904 by 32 (the hss run-11 close line); anonymous fetch + reset --hard, tree clean. STATE: pointer current = thermodynamics ch.1 (slot 7); eng-lane collision check NEGATIVE (they are on engineering-mechanics ch.4->5; thermodynamics is fifth in their registry order and unplanned) — proceeded; humanities->engineering satisfies the consecutive-subjects law.

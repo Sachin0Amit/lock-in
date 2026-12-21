@@ -14,11 +14,11 @@ function alg33AbsentKeySvg(): string {
     let art = ''
     const cellW = 66
     for (let i = 0; i < 6; i++) {
-      const x = 330 + i * cellW
+      const x = 270 + i * cellW
       const live = i >= lo && i <= hi
       const isMid = midIdx !== null && i === midIdx
-      const fill = isMid ? '#dbeafe' : live ? '#e2e8f0' : '#f1f5f9'
-      const stroke = isMid ? '#2563eb' : live ? '#334155' : '#cbd5e1'
+      const fill = isMid ? '#ffffff' : '#e2e8f0'
+      const stroke = isMid ? '#2563eb' : live ? '#334155' : '#e2e8f0'
       const op = live ? 1 : 0.5
       art += `<rect x="${x}" y="${y}" width="58" height="40" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="1.3" opacity="${op}"/>`
       art += `<text x="${x + 29}" y="${y + 19}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" opacity="${op}">${[12, 28, 33, 47, 55, 91][i]}</text>`
@@ -26,7 +26,7 @@ function alg33AbsentKeySvg(): string {
     }
     art += `<text x="70" y="${y + 19}" font-size="11.5" font-weight="700" fill="${tone}">${tag}</text>`
     art += `<text x="70" y="${y + 35}" font-size="10.5" fill="#64748b">[${lo}, ${hi}]</text>`
-    art += `<text x="760" y="${y + 24}" font-size="11.5" font-weight="700" fill="${tone}">${verdict}</text>`
+    art += `<text x="670" y="${y + 24}" font-size="11.5" font-weight="700" fill="${tone}">${verdict}</text>`
     return art
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-label="The failed hunt for the absent key 50 on the register 12, 28, 33, 47, 55, 91: look one probes index 2, value 33, and 50 is larger so lo moves to 3; look two probes index 4, value 55, and 50 is smaller so hi moves to 3; look three probes index 3, value 47, and 50 is larger so lo moves to 4, which empties the range against hi 3 — three looks and absence proven." font-family="ui-sans-serif, system-ui, sans-serif">
@@ -41,21 +41,22 @@ function alg33AbsentKeySvg(): string {
 /* Solution figure — the lg(n+1) bound panel: the seven outcomes of the
    six-key register stacked against the three-look ceiling. */
 function alg33BoundPanelSvg(): string {
-  const bar = (y: number, label: string, count: number, color: string, note: string): string => {
+  const bar = (y: number, label: string, count: number, color: string, note: string, noteX: number): string => {
     let art = `<text x="230" y="${y + 16}" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e293b">${label}</text>`
     art += `<rect x="240" y="${y}" width="${count * 52}" height="28" rx="5" fill="${color}" fill-opacity="0.16" stroke="${color}" stroke-width="1.3"/>`
     art += `<text x="${240 + count * 52 + 10}" y="${y + 19}" font-size="11.5" font-weight="700" fill="${color}">${count}</text>`
-    art += `<text x="480" y="${y + 19}" font-size="10.5" fill="#64748b">${note}</text>`
+    art += `<text x="${noteX}" y="${y + 19}" font-size="10.5" fill="#64748b">${note}</text>`
     return art
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-label="The lower-bound panel: a comparison-based search among six sorted keys must distinguish seven outcomes — six positions plus the absent verdict — so any such method's decision tree needs at least seven leaves, its height is at least lg 7, about 2.807, and at least three comparison levels; binary search's three-look ceiling sits exactly on that floor." font-family="ui-sans-serif, system-ui, sans-serif">
   <text x="480" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE LOWER BOUND — seven outcomes, lg 7 ≈ 2.807, three levels forced</text>
-  ${bar(56, 'positions 0–5', 6, '#2563eb', 'the key can sit in any of six cells — six outcomes')}
-  ${bar(96, 'absent', 1, '#dc2626', 'below 12, between cells, or above 91 — one outcome as far as the hunt is concerned')}
+  ${bar(56, 'positions 0–5', 6, '#2563eb', 'the key can sit in any of six cells — six outcomes', 584)}
+  ${bar(96, 'absent', 1, '#dc2626', 'below 12, between cells, or above 91 — one outcome as far as the hunt is concerned', 320)}
   <text x="480" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">n + 1 = 7 outcomes → the decision tree needs ≥ 7 leaves → height ≥ lg 7 = 2.807 → ≥ 3 levels</text>
-  <rect x="240" y="170" width="480" height="42" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
-  <text x="480" y="188" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">binary search: ⌊lg 6⌋ + 1 = 3 looks — ON the floor of the bound</text>
-  <text x="480" y="204" text-anchor="middle" font-size="10.5" fill="#64748b">within one look of lg(n+1)'s floor at every register: 15 keys → 4 vs bound lg 16 = 4; 16 keys → 5 vs lg 17 ≈ 4.09</text>
+  <rect x="240" y="166" width="480" height="58" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="480" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">binary search: ⌊lg 6⌋ + 1 = 3 looks — ON the floor of the bound</text>
+  <text x="480" y="200" text-anchor="middle" font-size="10.5" fill="#64748b">within one look of lg(n+1)'s floor at every register:</text>
+  <text x="480" y="216" text-anchor="middle" font-size="10.5" fill="#64748b">15 keys → 4 vs bound lg 16 = 4; 16 keys → 5 vs lg 17 ≈ 4.09</text>
   <text x="480" y="240" text-anchor="middle" font-size="11.5" fill="#64748b">a method that beats it would need a decision tree with fewer than lg(n+1) levels —</text>
   <text x="480" y="258" text-anchor="middle" font-size="11.5" fill="#64748b">that is, fewer leaves than outcomes: impossible, since every leaf answers exactly one outcome</text>
   <text x="480" y="284" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">the ceiling ⌊lg n⌋ + 1 is not an implementation detail — it is the floor of what comparisons can do</text>
@@ -76,6 +77,19 @@ export const blocks33c: Block[] = [
     tone: 'theorem',
     title: 'The comparison floor (banked, CLRS 12.2 spirit)',
     text: 'Any comparison-based search among $n$ sorted keys pays at least $\\lceil \\lg(n+1) \\rceil$ comparisons in the worst case. Binary search pays at most $\\lfloor \\lg n \\rfloor + 1$. The two differ by at most one look at every register ($n = 6$: bound $\\lg 7 \\approx 2.807 \\to 3$ levels forced, ceiling 3 — exact; $n = 16$: bound $\\lg 17 \\approx 4.09 \\to 5$ forced, ceiling 5 — exact). The hunt for a comparison-based method asymptotically better than binary search is over before it starts: the floor and the ceiling already touch.',
+  },
+  {
+    kind: 'para',
+    text: 'The drawing below turns the counting argument into a picture, and the picture is worth a full paragraph of stare because every claim of the bound is visible in it. The root is the shared first look — every hunt on this register, successful or failed, opens at index 2 and asks the same question — and the tree that branches from it has one node per possible probe and one leaf per possible ANSWER. The leaves are not positions of effort; they are verdicts the method must be able to hand down, and there are seven of them: the key sits at one of six cells, or it does not exist in the register at all. A tree with seven leaves needs height at least $\\lg 7 \\approx 2.807$, and height must be a whole number of comparison levels — so three levels are forced, no method escapes them, and binary search\'s three-look ceiling lands exactly on the floor.',
+  },
+  {
+    kind: 'figure',
+    caption: 'The decision tree of the six-key register: the root look 1 compares against 33 (every hunt shares it), the two look-2 nodes against 12 and 55, the three look-3 nodes against 28, 47 and 91 — seven leaves for the seven outcomes (six positions plus the absent verdict), height 3, with lg 7 ≈ 2.807 forcing all three comparison levels.',
+    svg: alg33DecisionTreeSvg(),
+  },
+  {
+    kind: 'para',
+    text: 'Read the tree against the walk ledger and the two artifacts lock together. The root-to-leaf paths ARE the walks: (2, 33) → (4, 55) → (5, 91) is the rightmost inner path, ending in the 91 leaf; the failed hunt for 50 follows the same rightward ladder until the last comparison, then drops into the ABSENT leaf — which is why failure paid the ceiling: the absent verdict lives at the deepest level of this register\'s tree, and no shortcut reaches it early. The five inner nodes are the five distinct probes the mid formula can ever issue on this register ($\\lfloor (0+5)/2 \\rfloor = 2$ first; then the middles of $[0,1]$, $[3,5]$; then the middles of $[0,0]$, $[1,1]$, $[3,3]$, $[4,5]$) — the tree is the method\'s complete question bank, drawn once for all hunts. Count the leaves against the bound: seven leaves is the minimum the seven outcomes demand, the height is the minimum seven leaves permit, and the method sits on both minima at once — the census of optimality, drawn in one figure.',
   },
   {
     kind: 'para',
@@ -138,14 +152,14 @@ export const blocks33c: Block[] = [
       {
         q: 'The discard is lawful ONLY because —',
         options: [
-          'the register is sorted: elements below reg[mid] cannot hold a key above it, so the half discarded is provably empty of the key.',
           'the register has an even number of keys.',
+          'the register is sorted: elements below reg[mid] cannot hold a key above it, so the half discarded is provably empty of the key.',
           'the key is known to be present.',
           'the mid index is computed with the floor convention.',
           'the loop uses while lo ≤ hi rather than lo < hi.',
         ],
-        answer: 0,
-        explain: 'The invariant\'s maintenance leg leans entirely on sortedness: if reg[mid] < k then every element at an index below mid is also < k (the register is ascending), so discarding indices below mid+1 discards only cells that provably cannot hold k — option A, and it is why chapter 1\'s unsorted register had to be hunted linearly. B is irrelevant: the walks on six keys (even) and the quartet\'s odd registers halve the same way. C is backwards — the discard must be lawful BEFORE presence is known, and the failed hunt for 50 discards lawfully too. D and E are convention choices that change which cells are probed, not whether the discard is justified; the floor convention only fixes the mid sequence the census walked.',
+        answer: 1,
+        explain: 'The invariant\'s maintenance leg leans entirely on sortedness: if reg[mid] < k then every element at an index below mid is also < k (the register is ascending), so discarding indices below mid+1 discards only cells that provably cannot hold k — option B, and it is why chapter 1\'s unsorted register had to be hunted linearly. A is irrelevant: the walks on six keys (even) and the quartet\'s odd registers halve the same way. C is backwards — the discard must be lawful BEFORE presence is known, and the failed hunt for 50 discards lawfully too. D and E are convention choices that change which cells are probed, not whether the discard is justified; the floor convention only fixes the mid sequence the census walked.',
       },
       {
         q: 'Every hunt on the six-key register [12, 28, 33, 47, 55, 91] — successful or failed — shares its first look. It is —',
@@ -164,12 +178,12 @@ export const blocks33c: Block[] = [
         options: [
           'n comparisons for a linear scan plus 1 for the mid look.',
           'the n keys plus the mid cell.',
+          'the n positions where the key may sit, plus the one absent verdict — every outcome needs its own leaf.',
           'n levels of recursion plus the base case.',
           'the log\'s n plus one.',
-          'the n positions where the key may sit, plus the one absent verdict — every outcome needs its own leaf.',
         ],
-        answer: 4,
-        explain: 'The decision tree\'s leaves are answers, and the answers on n sorted keys are n + 1: the key sits at one of n positions, or it is absent — option E. A tree with fewer than n + 1 leaves would have to answer two outcomes identically, lying in one of them, which is why the height ≥ lg(n+1) floor is forced. A confuses method with outcome census — the linear scan is one method\'s price, not the problem\'s count. B, C and D attach the extra one to machinery (cells, levels, logs) when it belongs to the OUTCOME LIST: absence is a distinct answer the tree must be able to give, and giving it is what the +1 pays for.',
+        answer: 2,
+        explain: 'The decision tree\'s leaves are answers, and the answers on n sorted keys are n + 1: the key sits at one of n positions, or it is absent — option C. A tree with fewer than n + 1 leaves would have to answer two outcomes identically, lying in one of them, which is why the height ≥ lg(n+1) floor is forced. A confuses method with outcome census — the linear scan is one method\'s price, not the problem\'s count. B, D and E attach the extra one to machinery (cells, levels, logs) when it belongs to the OUTCOME LIST: absence is a distinct answer the tree must be able to give, and giving it is what the +1 pays for.',
       },
     ],
   },

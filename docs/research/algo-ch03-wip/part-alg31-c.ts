@@ -35,7 +35,7 @@ function alg31LevelSumLadderSvg(): string {
   <path d="M 268 84 L 268 316 M 268 316 L 274 316 M 268 84 L 274 84" fill="none" stroke="#7c3aed" stroke-width="1.3"/>
   <rect x="640" y="180" width="216" height="56" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
   <text x="748" y="204" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3aed">4 × 16 + 16 = 80</text>
-  <text x="748" y="224" text-anchor="middle" font-size="11.5" fill="#64748b">= 16 · lg 16 + 16 — the Θ(n lg n) verdict</text>
+  <text x="748" y="254" text-anchor="middle" font-size="11.5" fill="#64748b">= 16 · lg 16 + 16 — the Θ(n lg n) verdict</text>
   <text x="470" y="356" text-anchor="middle" font-size="12" fill="#64748b">the quartet the recurrence prices step by step: T(2) = 4, T(4) = 12, T(8) = 32, T(16) = 80</text>
 </svg>`
 }
@@ -61,7 +61,7 @@ function alg31ChecklistCardSvg(): string {
   <text x="520" y="192" font-size="11.5" font-weight="700" fill="#dc2626">the combine trap</text>
   <text x="520" y="210" font-size="11" fill="#334155">a merge costing n² per node turns the recurrence</text>
   <text x="520" y="226" font-size="11" fill="#334155">into 2T(n/2) + n² = Θ(n²) — the stitching ate</text>
-  <text x="520" y="240" font-size="11" fill="#334155">the split's savings</text>
+  <text x="520" y="248" font-size="11" fill="#334155">the split's savings</text>
   <text x="470" y="286" text-anchor="middle" font-size="12" fill="#64748b">a divide method is a promise about all three steps at once —</text>
   <text x="470" y="304" text-anchor="middle" font-size="12" fill="#64748b">and the promise is only as good as its most expensive step</text>
 </svg>`

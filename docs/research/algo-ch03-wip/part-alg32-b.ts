@@ -34,7 +34,7 @@ function alg32ThreeCasesSvg(): string {
     }
     art += `<path d="${d2}" fill="none" stroke="${color}" stroke-width="1.6" stroke-dasharray="5 4"/>`
     return `<g>
-      <text x="${cx}" y="${gy - 38}" text-anchor="middle" font-size="13" font-weight="700" fill="${color}">${title}</text>
+      <text x="${pos === 'above' ? gx + 10 : cx}" y="${gy - 38}" ${pos === 'above' ? 'text-anchor="start"' : 'text-anchor="middle"'} font-size="13" font-weight="700" fill="${color}">${title}</text>
       ${art}
       <text x="${cx}" y="${gy + gh + 22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">${verdict}</text>
     </g>`

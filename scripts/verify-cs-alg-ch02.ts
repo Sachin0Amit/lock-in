@@ -168,7 +168,7 @@ section('Z2-keys', () => {
     const answers = [...t.matchAll(/answer:\s*(\d)\s*,\s*\n?\s*explain:/g)].map((m) => m[1])
     for (let i = 0; i + 5 <= answers.length; i += 5) banked.push(answers.slice(i, i + 5).join(','))
   }
-  ok(banked.length === 244, `bank census ${banked.length} !== 244 (the seven-book ledger: os 47 + cf 38 + dld 52 + dbms 23 + jav 38 + ds 40 + alg ch.1 6)`)
+  ok(banked.length === 248, `bank census ${banked.length} !== 248 (the live ledger post-ch.3: os 47 + cf 38 + dld 52 + dbms 27 + jav 38 + ds 40 + alg ch.1 6)`)  
   for (const l of chapter2.lessons) {
     const k = quizKey(l.blocks).join(',')
     ok(!banked.includes(k), `lesson ${l.number} key [${k}] collides with a banked tuple`)
@@ -322,7 +322,7 @@ section('Z6-book', () => {
   ok(ch2Entry.lessons.length === 4, `book.ts ch.2 lessons ${ch2Entry.lessons.length} !== 4`)
   ok(algorithms.status === 'in-progress', `book status ${algorithms.status} !== in-progress`)
   ok(algorithms.chapters.length === 10, `book chapters ${algorithms.chapters.length} !== 10`)
-  ok(algorithms.chapters.filter((c) => c.status === 'complete').length === 2, 'the book stands 2 of 10 complete')
+  ok(algorithms.chapters.filter((c) => c.status === 'complete').length === 3, 'the book stands 3 of 10 complete (ch.3 closed by RUN 69)')
   for (const l of chapter2.lessons) ok(l.id.startsWith('alg-'), `lesson id ${l.id} lacks the alg- prefix`)
   // global id uniqueness across the whole library
   const ids = new Set<string>()
