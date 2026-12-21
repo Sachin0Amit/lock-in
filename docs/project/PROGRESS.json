@@ -7100,6 +7100,7 @@
   "recycle": "THE NINTH RECYCLE mid-run (repo rolled back to abecc725); state re-pulled from 3ca2b4a9; fixes replayed from outside-repo replay scripts; three banks held",
   "next": "ENG RUN 31: som ch.8 'Deflection of Beams' ground + seats (four planned lessons), then the ch.8 close chain"
  },
+<<<<<<< HEAD
  "csRun69": {
   "date": "2026-12-22",
   "fire": "scheduled 01:05 IST Tue fire — RUN 69 the ch.3 close chain, banked through the figure pass; VLM + e2e + the close record ride RUN 70 per the staged law",
@@ -7112,29 +7113,15 @@
   "verifier": "verify-cs-alg-ch03.ts (clone of the ch.2 pattern) — 2,251 pass / 0 fail ALL GREEN (Z1 shape 35, Z2 keys 13 vs the live 252-tuple bank minus ch.3's own four = 248, Z3 content 2,061 incl. the exact word censuses 7423/7306/7495/7258 + figure census 5/4/5/3 + exercise census 13/13/13/12 + the L1/L2/L3 ladder, Z4 palette 17 SVGs / 875 hex calls all-DLD, Z5 pins 42 spot-checks incl. the quartet 4/12/32/80, the 496 = 240+256 tree, c = 2, the four master verdicts incl. lg 7 = 2.807355, the walks 3/3/3/2 + the absent 3, the subarray 10 over days 5–13 with the arms 4 + 6, the brute bill 136, the seven products and the recombination arithmetic, the 3.801 margin, √2/3.6056/5.0990, the seven-neighbor ceiling, Z6 book 3-of-10 + the 1058-id uniqueness census)",
   "gates": "esbuild ch-03 + book OK | scoped tsc (tsconfig.cs-alg-ch03.json) 0 | scoped eslint 0 | lib:pack + lib:check PASS 269 books / 1058 written (+4 exactly) / 8,140,135 words | exam-coverage 774/774 | toc-as-lessons 4023/4023 | build EXIT 0 | prod-standalone routes 200 x6 (root + book + 4 lessons) | agent-browser empty-death wall ridden: 3 of 5 figure-fix agents returned empty (the 17th-19th consecutive empty deaths), orchestrator-writes fallback for seat 3.4 + re-delegated seat 3.1 landed",
   "figurePass": "audit-svg-overlaps-expanded on all four lesson routes (solutions expanded): 67 raw findings -> 0 in ONE at-source round — seat 3.1 the funnel rebuilt (three text columns decrowded, the off-canvas unit row's Math.max spacing bug corrected), the mergesort tree viewBox widened 940 -> 1060 (the five level labels clipped), the level-sum ladder + checklist card re-sited; seat 3.2 the tree ledger's annotation column moved to a bottom strip (viewBox 1040x440) and the case-3 label re-sited off the f-curve; seat 3.3 the decision tree's root widened 176 and the ABSENT leaf re-centered (152 wide), the bound panel's note column parameterized, the absent-key builder fixed once for its three mounts; seat 3.4 the delta register's band lifted (labels clear of bar/band borders), the Strassen panel widened to 880 (both copies identical, PANEL MATCH), the delta strip re-sited (strip label above the rect, the strip points' labels inside the strip, the closest-pair annotation to clear space, the bottom lines at x=24, viewBox 940x300)",
-  "pendingRun70": "VLM layer (the Playwright collector pattern, light + true-dark crops on all four lessons) + the e2e battery (clone e2e-cs67.sh, keys wired 3.1 [0,2,0,3,1] / 3.2 [1,0,4,3,1] / 3.3 [2,4,1,0,2] / 3.4 [3,2,4,1,3], no overflow 390/1280, console 0) + WORK_INVENTORY final regen + the close record + the NEXT-CHAPTER decision (ch.4 'Sorting and Selection' if >= 45 min remain)",
-
+  "pendingRun70": "VLM layer (the Playwright collector pattern, light + true-dark crops on all four lessons) + the e2e battery (clone e2e-cs67.sh, keys wired 3.1 [0,2,0,3,1] / 3.2 [1,0,4,3,1] / 3.3 [2,4,1,0,2] / 3.4 [3,2,4,1,3], no overflow 390/1280, console 0) + WORK_INVENTORY final regen + the close record + the NEXT-CHAPTER decision (ch.4 'Sorting and Selection' if >= 45 min remain)"
+=======
  "examGapRun41": {
   "date": "2026-12-22",
   "job": "555249",
   "fire": "03:20 +08 manual-law",
   "completed": "statistics ch.5 'Probability Meets Data: Sampling Distributions' STAGED, not shipped (the run-155 staged-ground shape): pin_check_stat5.py 171/171 GREEN pre-prose (stdlib-only integrators, scipy cross-checked 3 dp; the die census, the enumerated sampling distributions, the EXACT die-36 register over 6^36 outcomes, the t/chi-square tables COMPUTED by integration, the F identity verified, four keys probed FREE); four seat specs written; seat A staged whole (part-stat501.ts 69,799 chars, ~7,360 words, census 2/3/3/3/2/2, key [1,3,0,4,1], orchestrator recount passed); the 4-wave + pair-wave + seat-B-solo all died empty (the wall); the riders (qchem3 ladder/e2e/VLM) + seats B/C/D + assembly ride RUN 42; census gates green on the untouched tree (coverage 867/867, toc 4023/4023)",
   "lastCompleted": "RUN 40 (ch.5 staging banked at RUN 41)",
-  "updated": "2026-12-22",
-
- "engRun31": {
-  "run": "ENG RUN 31",
-  "date": "2026-12-22 (01:35 IST fire, job 551676)",
-  "work": "strength-of-materials ch.8 'Deflection of Beams' — the verify-first ground + all FOUR seats banked (ORCHESTRATOR-WRITES after 5 empty subagent deaths)",
-  "ground": "pin_check_sm8.py 144/144 ALL GREEN pre-prose (DF1-DF10 witness ledger); probe_sm8_keys.py seated [4,0,1,3,0]/[3,0,3,1,2]/[3,1,4,2,3]/[2,0,3,2,1] vs LIVE 730-key census zero collisions; SM_CH08_MASTER_PLAN.md banked; SOURCE_LOG eng-sm-ch08-ground FOUR legs (Beer 7e ch.9 LIVE pp.552-597, Gere/Goodno 9e TOC live, NPTEL IITG 105103684, GATE ME)",
-  "seats": {
-   "som801": "8.1 'The Elastic Curve and Double Integration' — 6,030 words, 6+2 figures, key [4,0,1,3,0]",
-   "som802": "8.2 'Macaulay's Method' — 6,069 words, 6+2 figures, key [3,0,3,1,2]",
-   "som803": "8.3 'The Moment-Area Theorems' — 6,072 words, 6+2 figures, key [3,1,4,2,3]",
-   "som804": "8.4 'Indeterminate Beams by Superposition' — 6,049 words, 6+2 figures, key [2,0,3,2,1]"
-  },
-  "words_note": "seat word counts via countLessonWords on the WIP part files at bank time",
-  "deferred": "the ch.8 close chain (sm8_svg_harness + amendment-16 audit to 0, assemble_sm8.py, book.ts swap, verify-sm-ch08.ts, scoped tsc, lib:pack, build, prod routes, e2e-sm8.sh) rides ENG RUN 32 per the time budget — no lesson in flight, tree clean",
-  "pointer": "ENG_AUTHORING_POINTER.json -> RUN 32 the ch.8 close chain"
+  "updated": "2026-12-22"
+>>>>>>> e3e48dc6c8b1d7f43ec88d01fc0adc4ce4ca6b41
  }
 }
