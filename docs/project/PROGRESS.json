@@ -7049,5 +7049,55 @@
   "domAudit": "expanded 0 issues on all 7 figures",
   "vlm": "light 7/7 PASS + dark 7/7 PASS (two sheet-scale misreads overturned by focused recounts, logged)",
   "e2e": "e2e-al-21 all PASS desktop 1280 + mobile 390 + dark (quiz 5/5 on [0,1,1,2,1], 7 svgs + raster, console 0)"
+ },
+ "engRun30": {
+  "date": "2026-12-21",
+  "fire": "13:35 IST",
+  "job": 551676,
+  "chapter": "strength-of-materials ch.7 Transformation of Stress and Strain — CLOSED COMPLETE 4 of 4",
+  "close": {
+   "audit": "sm7_svg_harness static exit 0 + agent-browser bbox pass 124 -> 0 over all 32 figures (badge floors 10.5, enclosure-vs-arc geometry, pole-tick shifts, som702 F4 re-layout, som704 S2 re-seat; pinned numbers verbatim)",
+   "assembly": "assemble_sm7.py -> ch-07.ts 310,450 bytes byte-pass-through; book.ts ch.7 swap (status complete, plannedLessons [], STATUS 7/9 — 39 lessons remaining)",
+   "gates": "verify-sm-ch07 87/87; scoped tsc 0 (tsconfig.sm-ch07.json); lib:pack v127 1054 written (+4 EXACTLY); build EXIT 0; prod routes 200 x6; e2e-sm7 156 PASS / 0 FAIL (the rebuilt 25-button walker e2e-sm7.page.js)"
+  },
+  "words": {
+   "som701": 8972,
+   "som702": 8977,
+   "som703": 7098,
+   "som704": 6036,
+   "total": 31083
+  },
+  "keys": {
+   "som701": [
+    4,
+    0,
+    1,
+    2,
+    1
+   ],
+   "som702": [
+    1,
+    2,
+    1,
+    4,
+    3
+   ],
+   "som703": [
+    3,
+    4,
+    0,
+    1,
+    1
+   ],
+   "som704": [
+    2,
+    3,
+    4,
+    4,
+    0
+   ]
+  },
+  "recycle": "THE NINTH RECYCLE mid-run (repo rolled back to abecc725); state re-pulled from 3ca2b4a9; fixes replayed from outside-repo replay scripts; three banks held",
+  "next": "ENG RUN 31: som ch.8 'Deflection of Beams' ground + seats (four planned lessons), then the ch.8 close chain"
  }
 }

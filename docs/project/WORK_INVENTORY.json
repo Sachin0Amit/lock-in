@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-21 10:23:06 (Asia/Kolkata)",
+  "generated": "2026-12-21 15:22:19 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -48885,7 +48885,7 @@
         "description": "The deformable body earned from Engineering Mechanics’ statics: stress and strain with the elastic constants and Poisson’s ratio; the stress-strain diagram read honestly on real materials with universal-testing-machine and hardness/impact testing; axial members with statically indeterminate assemblies, thermal effects and stress concentrations; torsion of circular shafts with power transmission; shear-force and bending-moment diagrams as a fluent craft; the flexure formula and bending of beams; shearing stresses in beams and the shear centre; transformation of stress and strain with Mohr’s circle for both planes and strain-gauge rosettes; deflection of beams by double integration, Macaulay’s method and moment-area; thin cylinders; Euler’s theory of columns; and the energy methods (Castigliano) that close the mechanics. Cross-references Engineering Mechanics (the equilibrium engine), Materials Science (the microstructure beneath), Machine Design (the factors of safety this book prices) and hands off to Structural Engineering on the civil shelf for indeterminate analysis and design codes.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 6,
+        "chaptersWritten": 7,
         "chapters": [
           {
             "number": 1,
@@ -50302,16 +50302,254 @@
             "slug": "transformations-mohr",
             "title": "Transformation of Stress and Strain",
             "summary": "Plane stress transformation by the equations and by Mohr’s circle — constructed honestly, read for principal stresses and maximum shear; plane strain transformation with Mohr’s circle again; strain measurement by gauges and rosettes resolved into principal strains and stresses; thin cylinders under pressure as the first transformation application.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Mohr’s Circle for Plane Stress",
-              "Mohr’s Circle for Plane Strain",
-              "Strain Gauges and Rosettes",
-              "Thin Cylinders Under Pressure"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "som-mohrs-circle-plane-stress",
+                "number": "7.1",
+                "title": "Mohr's Circle for Plane Stress",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8972,
+                "readMins": 45,
+                "concepts": [
+                  "plane stress",
+                  "stress transformation",
+                  "Mohr's circle",
+                  "principal planes",
+                  "principal stresses",
+                  "maximum in-plane shear",
+                  "stress invariants",
+                  "the 2-theta rule"
+                ],
+                "objectives": [
+                  "Read the WS1 beam-point state (sigma_x 3.0, tau_xy 0.315, sigma_y 0) off the carried specimen",
+                  "Run the transformation equations and the circle road at 15/30/45 deg and watch them agree",
+                  "Construct Mohr's circle honestly: X below the axis, C, R, and the 2-theta same-sense rule",
+                  "Read the principal and max-shear limits, including the uniaxial and pure-shear degenerate circles"
+                ],
+                "prerequisites": [
+                  "som-shear-centre"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "gere-goodno-mechanics-of-materials",
+                  "nptel-iitkgp-som"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 18,
+                  "figure": 6,
+                  "example": 4,
+                  "derivation": 2,
+                  "formula": 3,
+                  "table": 2,
+                  "callout": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 8
+              },
+              {
+                "id": "som-mohrs-circle-plane-strain",
+                "number": "7.2",
+                "title": "Mohr’s Circle for Plane Strain",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8977,
+                "readMins": 45,
+                "concepts": [
+                  "plane strain",
+                  "strain transformation",
+                  "Mohr’s circle for strain",
+                  "the gamma/2 convention",
+                  "principal strains",
+                  "maximum in-plane shear strain",
+                  "the Hooke loop",
+                  "direction coincidence"
+                ],
+                "objectives": [
+                  "Transform plane strain by the substitution dictionary: sigma becomes eps, tau becomes gamma/2",
+                  "Construct Mohr’s circle for strain to scale and read eps_1, eps_2 and gamma_max = 2R_eps",
+                  "Prove the direction coincidence: principal strain and principal stress axes are the same axes",
+                  "Close the Hooke loop: principal strains hand you the principal stresses without a stress circle"
+                ],
+                "prerequisites": [
+                  "som-mohrs-circle-plane-stress"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "gere-goodno-mechanics-of-materials",
+                  "mit-2001-multiaxial-stress"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 19,
+                  "figure": 6,
+                  "example": 5,
+                  "derivation": 1,
+                  "formula": 3,
+                  "table": 2,
+                  "callout": 1,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 8
+              },
+              {
+                "id": "som-strain-gauges-rosettes",
+                "number": "7.3",
+                "title": "Strain Gauges and Rosettes",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7098,
+                "readMins": 35,
+                "concepts": [
+                  "strain gauge",
+                  "gauge factor",
+                  "rosette",
+                  "rectangular rosette",
+                  "delta rosette",
+                  "strain resolution",
+                  "principal strains from rosettes",
+                  "the stress pipeline"
+                ],
+                "objectives": [
+                  "Read a bonded gauge: resistance tracks its own axial strain through the gauge factor, and a bridge turns that into a voltage",
+                  "Resolve a full plane-strain state from a 45 deg rectangular rosette and read its circle, signs included",
+                  "Resolve the same state from a 60 deg delta rosette and know when the equal-angle wiring wins",
+                  "Walk the full pipeline: three voltages to strains to circle to principal stresses through Hooke"
+                ],
+                "prerequisites": [
+                  "som-mohrs-circle-plane-strain"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "nptel-iitkgp-som",
+                  "gere-goodno-mechanics-of-materials"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 16,
+                  "figure": 6,
+                  "terms": 1,
+                  "example": 5,
+                  "table": 2,
+                  "derivation": 1,
+                  "callout": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 8
+              },
+              {
+                "id": "som-thin-cylinders-pressure",
+                "number": "7.4",
+                "title": "Thin Cylinders Under Pressure",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6036,
+                "readMins": 30,
+                "concepts": [
+                  "thin-walled vessel",
+                  "hoop stress",
+                  "axial stress",
+                  "radial stress",
+                  "the 2:1 ratio",
+                  "absolute maximum shear",
+                  "volumetric strain",
+                  "spherical efficiency"
+                ],
+                "objectives": [
+                  "Earn the hoop and axial stresses of a thin cylinder from two free-body cuts",
+                  "Read the vessel state through Mohr — in-plane 15 against the absolute 30",
+                  "Price the swelling: hoop and axial strains, radial growth, volumetric strain",
+                  "Explain the sphere efficiency from the uniform-stress point-circle limit"
+                ],
+                "prerequisites": [
+                  "som-strain-gauges-rosettes"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "gere-goodno-mechanics-of-materials",
+                  "nptel-iitkgp-som"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 20,
+                  "figure": 6,
+                  "example": 3,
+                  "callout": 1,
+                  "table": 2,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 31083
           },
           {
             "number": 8,
@@ -105558,14 +105796,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 710,
-      "totalLines": 833830,
+      "srcFilesTracked": 711,
+      "totalLines": 836138,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 788935,
+        "src/data/library (content model + books)": 791243,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -105801,12 +106039,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -201552,34 +202152,255 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "904081826501219813e84e80a30246abcf0ad94b",
+      "short": "90408182",
+      "date": "2026-12-21 04:54",
+      "message": "figures lane: run 55 — elementary-algebra 2.1 al-powers-and-the-laws-of-exponents enriched — PASS A caught 12 literal \\u2019 raw-escape leaks (raw-TeX-leak class, fixed at source) + both body figures palette-normalized to the house palette; PASS B slot-1 ink-sketch-wash doubling-culture raster SHIPPED (attempt 2, §3.3 clean, cursor 1->2); PASS C +5 code-verified solution SVGs (1 re-seated after the DOM detector caught 2 real overlaps); expanded DOM 0 on all 7, VLM light+dark 7/7, scoped tsc 0, lint 0, pack v3 verify PASS, route 200 prod standalone, KaTeX 0, E2E all PASS 1280/390/dark (quiz 5/5 live); ledgers + queue (7 done) + pointer -> ch.2 lesson 2.2 at styleCursor 2",
+      "filesChanged": 13,
+      "insertions": 1752,
+      "deletions": 1135,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 18,
+          "del": 11
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 78,
+          "del": 8
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1094,
+          "del": 1077
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 216,
+          "del": 17
+        },
+        {
+          "path": "public/figures/elementary-algebra/al-powers-and-the-laws-of-exponents.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-al-21.page.js",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-al-21.sh",
+          "add": 8,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-02.ts",
+          "add": 286,
+          "del": 20
+        },
+        {
+          "path": "tsconfig.al-ch02.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "3ca2b4a9c35e23d886c993b1b396b86b50d7e667",
+      "short": "3ca2b4a9",
+      "date": "2026-12-21 04:54",
+      "message": "figures lane: run 55 push record — d0df9e3e..90408182 synced first-try, ls-remote == HEAD == 90408182 verified; pointer -> 2.2 at cursor 2 — no token in any file",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "b60f59414e1ff077bc138cb0478a1fe4fee57cde",
+      "short": "b60f5941",
+      "date": "2026-12-21 09:21",
+      "message": "ENG RUN 30 bank-first: sm7_svg_harness.ts (the sm6-pattern amendment-16 harness, static round + /tmp/sm7-svg-page.html render for the agent-browser bbox pass) + the static-round at-source fixes replayed after THE NINTH RECYCLE wiped the first pass (sandbox rolled back to abecc725 mid-run; state re-pulled from origin 3ca2b4a9, replay script kept outside the repo at /home/z/my-project/scripts/replay_sm7_fixes.py) — static audit 32/32 exit 0: som701 label reflows + F2 rect 84->88 + S2 sigma2 re-seat + rotated-line 172; som702 legend/arc texts; som703 F1-F5 pill/text reflows + F4 gauge-label conditional + Sol2 pill re-seat 220 + viewBox 242; som704 F4 3-D triple rebuilt (y0 300, viewBox 600, ticks 10.5) + raw-angle arrows to Unicode + S1 two-line caption + pill re-seat — no token in any file",
+      "filesChanged": 6,
+      "insertions": 350,
+      "deletions": 59,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 1
+        },
+        {
+          "path": "docs/research/sm-ch07-wip/part-som701.ts",
+          "add": 9,
+          "del": 9
+        },
+        {
+          "path": "docs/research/sm-ch07-wip/part-som702.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/sm-ch07-wip/part-som703.ts",
+          "add": 30,
+          "del": 27
+        },
+        {
+          "path": "docs/research/sm-ch07-wip/part-som704.ts",
+          "add": 17,
+          "del": 17
+        },
+        {
+          "path": "scripts/sm7_svg_harness.ts",
+          "add": 283,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "8ba5c5e880c43c6a5530678c15f8bf22f727c78c",
+      "short": "8ba5c5e8",
+      "date": "2026-12-21 09:42",
+      "message": "ENG RUN 30 seat-figure audit driven to ZERO on both passes: static sm7_svg_harness exit 0 + the agent-browser bbox pass (audit-svg-overlaps.page.js over /tmp/sm7-svg-page.html) 124 -> 95 -> 9 -> 1 -> 0 across all 32 figures — orchestrator-writes per the RUN 28 ladder after two empty subagent deaths (the 43rd-44th record): som701 F5 dashed-axes 270->262 + principal labels off the dots + F6/Sol1 tags to the 10.5 floor with per-point offsets; som702 badge floor + F3 X re-seated below-left + F4 the full two-circle re-layout (principal labels above the axes, X/Y outside the rims, the two side notes folded into the middle pill, strain title end-anchored, eps labels above the axes) + F5 eps_2 below the circle + S1 A/X/Y/B re-seated inside the rim at the 10.5 floor + S2 yield label above the panels; som703 F1 backing/grid/leadwire re-seats + F3/F5/Sol1 readings 6px off their badges + F4 eps axis label out of the circle + gauge labels 10.5 + F6 station-3 labels re-seated above/below the small circle + Sol2 principal labels outside the rim + centre label below the dot + caption down; som704 F1 burst y44 + wall labels outward + caption/pill cascade + viewBox 380 + F2 title/pill above the disc + F3 labels off the element border/arrows + F4 pole ticks shifted + axial beside its pole + axis label down + F5 arrows shortened under titles + 30 re-seated + S2 full label-cloud re-seat (ticks shifted at the poles, hoop/axial/radial/in-plane/ABSOLUTE re-seated, radial -> r = 0) — every pinned number verbatim, zero prose/quiz/caption/aria changes — no token in any file",
+      "filesChanged": 4,
+      "insertions": 77,
+      "deletions": 79,
+      "files": [
+        {
+          "path": "docs/research/sm-ch07-wip/part-som701.ts",
+          "add": 10,
+          "del": 10
+        },
+        {
+          "path": "docs/research/sm-ch07-wip/part-som702.ts",
+          "add": 21,
+          "del": 23
+        },
+        {
+          "path": "docs/research/sm-ch07-wip/part-som703.ts",
+          "add": 22,
+          "del": 22
+        },
+        {
+          "path": "docs/research/sm-ch07-wip/part-som704.ts",
+          "add": 24,
+          "del": 24
+        }
+      ]
+    },
+    {
+      "sha": "e818869522b746a6009d93066ae2d09340868088",
+      "short": "e8188695",
+      "date": "2026-12-21 09:45",
+      "message": "ENG RUN 30 assembly bank: assemble_sm7.py (registry ch.7 read dynamically — slug 'transformations-mohr' carried verbatim, TERMINATED seat banners, WIP import strip) -> ch-07.ts 310,450 bytes byte-pass-through, word census 8972/8977/7098/6036 = 31,083 all over the 6,000 floors; book.ts ch.7 swap (import chapter7, slot 7, status complete, plannedLessons [], STATUS refreshed to the 7/9 census — chs 8-9 planned, 39 lessons remaining); verify-sm-ch07.ts 87/87 ALL GREEN (pin subprocess 138, per-seat censuses, keys [4,0,1,2,1]/[1,2,1,4,3]/[3,4,0,1,1]/[2,3,4,4,0] vs the LIVE census + the 21-key som bank at the recorded spread-2 optimum, pairwise 4/4/5/5/4/5, figure floors 6+2 x4 = 32, prereq chain som604 -> som701..som704, id uniqueness, caret law 0, DLD palette, assembly V43-V48) — no token in any file",
+      "filesChanged": 4,
+      "insertions": 2801,
+      "deletions": 18,
+      "files": [
+        {
+          "path": "scripts/assemble_sm7.py",
+          "add": 236,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-sm-ch07.ts",
+          "add": 240,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/strength-of-materials/book.ts",
+          "add": 6,
+          "del": 18
+        },
+        {
+          "path": "src/data/library/books/engineering/strength-of-materials/ch-07.ts",
+          "add": 2319,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "07dfc6834a20d34ddea38a8ba5566f8c784e02f1",
+      "short": "07dfc683",
+      "date": "2026-12-21 09:50",
+      "message": "ENG RUN 30 gates ALL GREEN: scoped tsc (tsconfig.sm-ch07.json) 0; lib:pack v127 PASS (269 books / 2172 chapters / 1054 written = +4 EXACTLY, servers killed first); build EXIT 0 foreground (zombies killed); prod-standalone routes 200 x6 (root + book + 4 lessons); e2e-sm7.sh 156 PASS / 0 FAIL (4 lessons x desktop 1280/mobile 390/dark on the PROD STANDALONE; quiz 5/5 LIVE x12 on the pinned keys via the rebuilt 25-button walker e2e-sm7.page.js — the RUN 28 instrument restored, the lost e2e-sm6.page.js law re-embodied; KaTeX 0; no overflow 390 AND 1280; console 0; vocabulary census swapped to the ch.7 transformation register) — no token in any file",
+      "filesChanged": 2,
+      "insertions": 106,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "scripts/e2e-sm7.sh",
+          "add": 94,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.sm-ch07.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 231,
+    "chaptersWritten": 232,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1050,
-    "wordsAuthored": 8079570,
-    "termsDefined": 9521,
-    "quizItems": 5250,
-    "exerciseQuestions": 11893,
+    "lessonsWritten": 1054,
+    "wordsAuthored": 8110653,
+    "termsDefined": 9553,
+    "quizItems": 5270,
+    "exerciseQuestions": 11945,
     "blockTotals": {
-      "para": 24415,
-      "callout": 6694,
-      "heading": 6958,
-      "list": 942,
-      "terms": 1363,
+      "para": 24488,
+      "callout": 6698,
+      "heading": 6983,
+      "list": 943,
+      "terms": 1367,
       "image": 147,
       "equation": 1149,
-      "figure": 3803,
-      "derivation": 1662,
-      "table": 2209,
-      "example": 3682,
-      "quiz": 1050,
-      "exercises": 1054,
-      "formula": 2994,
+      "figure": 3827,
+      "derivation": 1666,
+      "table": 2217,
+      "example": 3699,
+      "quiz": 1054,
+      "exercises": 1058,
+      "formula": 3000,
       "algorithm": 575,
       "definition": 3,
       "theorem": 1,
