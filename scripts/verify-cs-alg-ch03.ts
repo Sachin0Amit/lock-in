@@ -63,7 +63,7 @@ const PINNED_IDS: Record<string, string> = {
   '3.4': 'alg-dc-census-flagships',
 }
 const PINNED_WORDS: Record<string, number> = {
-  '3.1': 7423, '3.2': 7306, '3.3': 7495, '3.4': 7258,
+  '3.1': 7423, '3.2': 7306, '3.3': 7522, '3.4': 7258,
 }
 const PINNED_FIGURES: Record<string, number> = {
   '3.1': 5, '3.2': 4, '3.3': 5, '3.4': 3,

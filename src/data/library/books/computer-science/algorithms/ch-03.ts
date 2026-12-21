@@ -1423,14 +1423,14 @@ function alg33DecisionTreeSvg(): string {
     art += `<text x="${x}" y="${y + 28}" text-anchor="middle" font-size="10" fill="#64748b">${sub}</text>`
     return art
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" role="img" aria-label="The decision tree of binary search on the six-key register: the root look compares against 33, the two second looks compare against 12 on the left and 55 on the right, and the third looks compare against 28, 47, and 91. Seven leaves hold the seven outcomes — positions of 12, 28, 33, 47, 55, 91 plus the absent verdict — so the tree has height 3, and lg of n plus 1 equals lg 7, about 2.807, forcing at least three comparison levels." font-family="ui-sans-serif, system-ui, sans-serif">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 400" role="img" aria-label="The decision tree of binary search on the six-key register: the root look compares against 33, the two second looks compare against 12 on the left and 55 on the right, and the third looks compare against 28, 47, and 91 on the three surviving paths, while the k below 12 branch empties its range and takes its absent verdict after only two looks. Seven verdict leaves hold the seven outcomes — positions of 12, 28, 33, 47, 55, 91 plus the absent verdict — so the tree has height 3, and lg of n plus 1 equals lg 7, about 2.807, forcing at least three comparison levels on the deepest paths." font-family="ui-sans-serif, system-ui, sans-serif">
   <text x="470" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE DECISION TREE — six sorted keys, seven outcomes</text>
   ${node(470, 48, 176, 'look 1: is k = 33?', '#2563eb', '#ffffff', 'the shared first look — index 2')}
   ${node(240, 128, 140, 'look 2: is k = 12?', '#2563eb', '#e2e8f0', 'the left range [0, 1]')}
   ${node(700, 128, 140, 'look 2: is k = 55?', '#2563eb', '#e2e8f0', 'the right range [3, 5]')}
-  ${node(120, 208, 120, 'look 3: is k = 28?', '#334155', '#e2e8f0', null)}
-  ${node(360, 208, 120, 'look 3: is k = 47?', '#334155', '#e2e8f0', null)}
-  ${node(600, 208, 120, 'look 3: is k = 91?', '#334155', '#e2e8f0', null)}
+  ${node(120, 208, 152, 'ABSENT', '#059669', '#e2e8f0', 'k &lt; 12 — range emptied')}
+  ${node(360, 208, 120, 'look 3: is k = 28?', '#334155', '#e2e8f0', null)}
+  ${node(600, 208, 120, 'look 3: is k = 47?', '#334155', '#e2e8f0', null)}
   ${node(840, 208, 120, 'look 3: is k = 91?', '#334155', '#e2e8f0', null)}
   <line x1="470" y1="88" x2="240" y2="128" stroke="#94a3b8" stroke-width="1.3"/>
   <line x1="470" y1="88" x2="700" y2="128" stroke="#94a3b8" stroke-width="1.3"/>
@@ -1444,7 +1444,7 @@ function alg33DecisionTreeSvg(): string {
   <text x="306" y="192" font-size="11" font-weight="700" fill="#64748b">k &gt; 12</text>
   <text x="646" y="192" font-size="11" font-weight="700" fill="#64748b">k &lt; 55</text>
   <text x="776" y="192" font-size="11" font-weight="700" fill="#64748b">k &gt; 55</text>
-  ${leaf(110, 290, '12 at [0]', 'absent-below')}
+  ${leaf(110, 290, '12 at [0]', 'exact at look 2')}
   ${leaf(222, 290, '28 at [1]', 'between 12 and 33')}
   ${leaf(334, 290, '33 at [2]', 'the root key')}
   ${leaf(446, 290, '47 at [3]', 'between 33 and 55')}
@@ -1715,7 +1715,7 @@ export const blocks33c: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'The decision tree of the six-key register: the root look 1 compares against 33 (every hunt shares it), the two look-2 nodes against 12 and 55, the three look-3 nodes against 28, 47 and 91 — seven leaves for the seven outcomes (six positions plus the absent verdict), height 3, with lg 7 ≈ 2.807 forcing all three comparison levels.',
+    caption: 'The decision tree of the six-key register: the root look 1 compares against 33 (every hunt shares it), the two look-2 nodes against 12 and 55, the three look-3 nodes against 28, 47 and 91 on the surviving paths — the k < 12 branch empties its range after look 2 and takes its absent verdict there — seven verdict leaves for the seven outcomes (six positions plus the absent verdict), height 3, with lg 7 ≈ 2.807 forcing all three comparison levels on the deepest paths.',
     svg: alg33DecisionTreeSvg(),
   },
   {

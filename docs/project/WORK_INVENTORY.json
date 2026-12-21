@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-22 02:11:03 (Asia/Kolkata)",
+  "generated": "2026-12-22 03:32:13 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -34086,7 +34086,7 @@
         "description": "The four-pole algorithms home (CLRS theory, Skiena’s catalog craft, Sedgewick’s implementations, Grokking’s on-ramp). What an algorithm owes plus induction/invariant correctness reasoning and modeling; analysis from the RAM model through Big-Oh to the growth-rate census; divide-and-conquer with recurrences solved three ways (substitution, tree, master) and binary search, Strassen, closest pair; the sorting census to the decision-tree lower bound with linear-time families and selection; searching — BST claims proved, red-black guarantees, augmented structures, randomized hashing; the graph block (BFS/DFS applications, MST with the cut property, Dijkstra derived, flow named); dynamic programming from overlapping subproblems to the canonical census and recognition craft; greedy with its exchange-argument proof duty plus randomized algorithms, Bloom filters and the birthday paradox; amortized analysis and KMP; approximation as NP-coping. Cross-references Data Structures (the engineering), Theory of Computation (the limits); hands off to Machine Learning’s data-bearing cousins.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -34718,17 +34718,239 @@
             "number": 3,
             "slug": "divide-and-conquer",
             "title": "Divide and Conquer",
-            "summary": "The divide idea and its three-question checklist, recurrences solved three ways (substitution, the recursion tree, the master method — each derived, each priced), binary search as the minimal divide-and-conquer, Strassen’s matrix multiplication, and the census: maximum subarray and closest pair.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Divide Idea and Its Checklist",
-              "Recurrences: Substitution, Tree, Master",
-              "Binary Search: the Minimal Case",
-              "The Census: Subarray, Strassen, Closest Pair"
+            "summary": "The divide idea and its three-question checklist — self-similarity, independence, a cheap combine — with the frame T(n) = a·T(n/b) + f(n) naming the three costs and the mergesort archetype priced exactly (the quartet 4, 12, 32, 80 with the level audit 64 + 16 = n·lg n + n); recurrences solved three ways — the substitution proof closing at c ≥ 1 with the honest base witness c = 2, the recursion tree as a level-sum ledger (the 4T(n/2)+n audit 240 + 256 = 496), and the master method's three cases against the watershed n^lg a with the four verdicts incl. Strassen's Θ(n^lg 7); binary search as the minimal case (one subproblem, a constant combine, Θ(lg n) with the closed form ⌊lg n⌋ + 1, the walk ledger on the six-key register, the live-range invariant, the lg(n+1) decision-tree floor); and the census: the maximum subarray's crossing-window sum 10 over days 5-13, Strassen's seven products reproducing the classical product with the exponent margin 3.801 at the thousand scale, and the closest pair at √2 behind the δ-strip's 7-point window.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "alg-divide-idea-checklist",
+                "number": "3.1",
+                "title": "The Divide Idea and Its Checklist",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7423,
+                "readMins": 37,
+                "concepts": [
+                  "From growth classes to the family that builds them: the recursive split as the design move the ch.2 census prices",
+                  "The three-step census: divide into smaller instances of the same problem, conquer recursively (directly when small), combine into the original answer — the recurrence frame T(n) = a·T(n/b) + f(n) names the three costs",
+                  "The archetype priced exactly: mergesort T(n) = 2T(n/2) + n with T(1) = 1 — the quartet T(2) = 4, T(4) = 12, T(8) = 32, T(16) = 80",
+                  "The level-sum audit at n = 16: four internal levels each summing 16 (16, 2×8, 4×4, 8×2) + 16 unit leaves = 64 + 16 = 80 = n·lg n + n",
+                  "The checklist: divide wins when the subproblems are smaller instances of the SAME problem (self-similarity), independent (no shared work to double-charge), and the combine is cheap",
+                  "The level count rides the halving census: ⌊lg n⌋ + 1 levels — ch.2's logarithm made structural"
+                ],
+                "objectives": [
+                  "recite the three-step census and read a, b and f(n) off any recurrence in the frame's dress",
+                  "price the mergesort quartet 4, 12, 32, 80 exactly and audit the level sums at n = 16",
+                  "apply the three-question checklist to decide whether a problem admits a divide-and-conquer attack",
+                  "connect the recursion tree's depth to the halving census ⌊lg n⌋ + 1 banked in ch.2",
+                  "state why independence (no shared work) is what makes the recurrence honest"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cs-alg-clrs3e-ch4",
+                  "cs-alg-clrs3e-ch3"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 22,
+                  "callout": 4,
+                  "figure": 3,
+                  "example": 3,
+                  "derivation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 5,
+                  "L3": 4
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 10
+              },
+              {
+                "id": "alg-recurrences-three-methods",
+                "number": "3.2",
+                "title": "Recurrences: Substitution, Tree, Master",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7306,
+                "readMins": 37,
+                "concepts": [
+                  "The frame is a promise, not an answer: three instruments turn T(n) = a·T(n/b) + f(n) into a Θ class",
+                  "Substitution: the guess T(n) ≤ c·n·lg n closes because 2c(n/2)·lg(n/2) + n = c·n·lg n − cn + n ≤ c·n·lg n exactly when c ≥ 1 — the honest base needs the witness c = 2",
+                  "The strengthened-guess trap: when the guess misses by a lower-order term, subtract d·n and re-induct — too-weak guesses fail in ways strengthening fixes",
+                  "The recursion tree as a level-sum ledger: the 4T(n/2)+n tree at n = 16 prices internal sums 16 + 32 + 64 + 128 = 240 plus 256 unit leaves = 496 — the leaves dominate, the Θ(n²) verdict (n^lg 4 = n²)",
+                  "The master method: three cases comparing f(n) against the watershed n^lg a — case 1 below, case 2 on (the ridge Θ(n^lg a · lg n)), case 3 above with the regularity condition",
+                  "The four verdicts priced on OUR recurrences: 2T(n/2)+n → Θ(n lg n) (case 2); 2T(n/2)+1 → Θ(n) (case 1); 4T(n/2)+n → Θ(n²) (case 1, the tree audit); 7T(n/2)+n² → Θ(n^lg 7) — Strassen's exponent lg 7 = 2.807355"
+                ],
+                "objectives": [
+                  "carry a substitution proof through the induction step and the base, exhibiting the witness constant",
+                  "price a recursion tree level by level and name whether internal levels or the leaf bank dominates",
+                  "apply the master method's three cases and state the watershed compare each case hinges on",
+                  "check the regularity condition that case 3 demands",
+                  "reconcile the tree audit with the master verdict on the same recurrence",
+                  "repair a too-weak guess with the strengthened form and re-induct"
+                ],
+                "prerequisites": [
+                  "alg-divide-idea-checklist"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch4",
+                  "cs-alg-clrs3e-ch3"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 23,
+                  "example": 3,
+                  "callout": 2,
+                  "figure": 2,
+                  "derivation": 1,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 5,
+                  "L3": 4
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 9
+              },
+              {
+                "id": "alg-binary-search-minimal",
+                "number": "3.3",
+                "title": "Binary Search: the Minimal Case",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7522,
+                "readMins": 38,
+                "concepts": [
+                  "The minimal divide-and-conquer: ONE subproblem, the constant combine — the discard of half",
+                  "The minimal recurrence T(n) = T(n/2) + 1 with T(1) = 1 priced by the master method: n^lg 1 = 1, f = Θ(1) rides the watershed, case 2 → Θ(lg n); the closed form ⌊lg n⌋ + 1",
+                  "The walk ledger on OUR register [12, 28, 33, 47, 55, 91]: hunting 91, 28 and 47 takes 3 looks, 12 takes only 2, the absent 50 takes exactly 3 — every walk opens at index 2 (33), the register's middle",
+                  "The invariant: if the key is present it lies in the live range [lo, hi] — initialization (the full range), maintenance (the discard is lawful only because the register is sorted), termination (the range empties or the key is found)",
+                  "The decision-tree honesty: n sorted keys → n + 1 outcomes → tree height ≥ lg(n+1) — binary search within one look of the floor",
+                  "The off-by-one cliff: the ceiling steps at the powers of two — 4 looks at n = 15, 5 at n = 16, 5 at n = 17"
+                ],
+                "objectives": [
+                  "price the minimal recurrence through the master method and derive the closed form ⌊lg n⌋ + 1",
+                  "walk every hunt on the six-key register look by look and count the bill, including the failed hunt",
+                  "state the three-leg invariant and name the leg that leans on sortedness",
+                  "derive the lg(n+1) lower bound from the outcome census and place binary search against it",
+                  "locate the ceiling cliffs of ⌊lg n⌋ + 1 at the powers of two"
+                ],
+                "prerequisites": [
+                  "alg-recurrences-three-methods"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch4",
+                  "cs-alg-clrs3e-ch3"
+                ],
+                "blockCounts": {
+                  "heading": 4,
+                  "para": 12,
+                  "callout": 6,
+                  "equation": 1,
+                  "table": 2,
+                  "example": 2,
+                  "figure": 3,
+                  "derivation": 1,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "exam": 1,
+                  "warn": 1,
+                  "theorem": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 5,
+                  "L3": 4
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 0
+              },
+              {
+                "id": "alg-dc-census-flagships",
+                "number": "3.4",
+                "title": "The Census: Subarray, Strassen, Closest Pair",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7258,
+                "readMins": 36,
+                "concepts": [
+                  "Three flagships price the frame on real problems: a sum, a product, a distance",
+                  "The maximum subarray on OUR 16-day register: the best window sums 10 over days 5-13 — the crossing-window census (wholly left / wholly right / crossing) prices T(n) = 2T(n/2) + Θ(n) = Θ(n lg n) against the brute O(n²)",
+                  "Strassen on OUR matrices A = [[3,1],[2,4]], B = [[5,2],[1,6]]: the classical C = [[16,12],[14,28]] at 8 multiplications + 4 additions; the seven products M1..M7 = 77, 30, −12, −16, 24, −7, −21 reproduce it at 7 + 18",
+                  "The exponent margin: T(n) = 7T(n/2) + Θ(n²) = Θ(n^lg 7), lg 7 = 2.807355 — at n = 2¹⁰ the bill 7¹⁰ = 282,475,249 vs 8¹⁰ = 1,073,741,824, the factor 3.801 growing without limit",
+                  "The closest pair on OUR 8 points: sort by x, split at the median, δ = min of the halves, the δ-strip with the 7-point packing window — T(n) = 2T(n/2) + Θ(n) = Θ(n lg n)",
+                  "The pair priced: (2,3)-(3,4) at √2 = 1.414214, the second-closest at 3.6056, the strip candidates enumerated on the witness set"
+                ],
+                "objectives": [
+                  "run the three-case census (wholly left, wholly right, crossing) on a sum problem and price its recurrence",
+                  "compute Strassen's seven products on a 2×2 witness and recombine them to the classical product entry by entry",
+                  "price the exponent margin 7¹⁰ against 8¹⁰ and explain why the saving grows without limit",
+                  "execute the closest-pair divide census on a small point set and enumerate the strip candidates",
+                  "apply the 7-point packing argument to bound the strip work",
+                  "read the census: three problems, one frame, one instrument pricing them all"
+                ],
+                "prerequisites": [
+                  "alg-binary-search-minimal"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch4",
+                  "cs-alg-clrs3e-ch34"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 19,
+                  "figure": 3,
+                  "example": 2,
+                  "callout": 4,
+                  "table": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 3,
+                  "L3": 5
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 29509
           },
           {
             "number": 4,
@@ -105796,14 +106018,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 711,
-      "totalLines": 836138,
+      "srcFilesTracked": 712,
+      "totalLines": 838863,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 791243,
+        "src/data/library (content model + books)": 793968,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -202073,35 +202295,517 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "fd59de3beaa39e3a276704488824231c277bbdda",
+      "short": "fd59de3b",
+      "date": "2026-12-21 20:24",
+      "message": "ENG RUN 31 ground bank: pin_check_sm8.py 144/144 ALL GREEN pre-prose (DF1-DF10: the double-integration ladder C1 -24/C3 -36/C4 8/C5 -84/C6 72, EIv 0/-23/-40/-46/-40/-23/0, delta 1.4375/2.5/2.875/2.5/1.4375 mm; slope+curvature ladders; Macaulay closed form + bracket semantics; moment-area 48/EI=3e-3 rad, t_B/A 9mm, theta_A -1.5e-3, t_C/A 1.625mm, v(3) -2.875mm THREE roads; superposition one-load sums -40/-46 the FOURTH road; propped R_B 4 kN EXACT, M_A 12 hogging, contraflexure x 1.5; propped curve EIv -14/3..-34/3, max delta 1.2320508mm at sqrt(12)=3.4641016m; serviceability levers 23.9583%/0.5787037/2.8985507) — keys probed FREE [4,0,1,3,0]/[3,0,3,1,2]/[3,1,4,2,3]/[2,0,3,2,1] vs the LIVE 730-key census + 25-key som bank zero collisions pairwise>=3 distinct>=4; SM_CH08_MASTER_PLAN.md banked (seat specs somZ/somA/somB/somC, figure plans 6+2, close chain); Beer 7e ch.9 read LIVE print pp.552-597 (CVUT mirror re-fetch 45.8MB, refs/beer-ch09-extract.md) + Gere/Goodno 9e ch.9-10 TOC live + NPTEL IITG 105103684 lecs 28-33 live -> SOURCE_LOG eng-sm-ch08-ground FOUR legs TWO real books — no token in any file",
+      "filesChanged": 7,
+      "insertions": 1010,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch08-wip/SM_CH08_MASTER_PLAN.md",
+          "add": 137,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch08-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch08-wip/refs/beer-ch09-extract.md",
+          "add": 131,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch08-wip/seated_keys.json",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_sm8.py",
+          "add": 639,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_sm8_keys.py",
+          "add": 64,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "18bbf0c4db4adc0a87a0c6c28f724db515d9e810",
+      "short": "18bbf0c4",
+      "date": "2026-12-21 20:42",
+      "message": "exam-gap RUN 41: statistics ch.5 'Probability Meets Data: Sampling Distributions' STAGED (the run-155 staged-ground shape, nothing half-gated) — verify-first pin_check_stat5.py 171/171 GREEN pre-prose (stdlib-only integrators: closed forms df 1-2 + Simpson; three design catches fixed live; scipy cross-checked 3 dp): the die census (mu 3.5, var 35/12, the SD(xbar) ladder n=1..100), the enumerated {1,2,3} n=2 sampling distributions with/without replacement (Var 1/3 vs 1/6, fpc 1/2), the N=6 crew fpc register, Chebyshev 0.2848 vs normal 0.0610; the skewed population register; the EXACT die-36 honesty register via DP over all 6^36 outcomes (exact 0.04379 vs naive 0.0395 vs cc 0.0438); service/proportion/bolt registers; the exact-binomial trio (0.1013/0.0786/0.1015); the batch (t 1.2286 df 8) and brewing (t 6.957 df 3) registers; the t table df 1..10 and chi-square table df 1..10 COMPUTED by integration (12.706..2.228 and 3.841..18.307); the F(1,5) = t(5)^2 = 6.608 identity verified, F cells 3.326/4.735/3.972, the variance-ratio register 3.3333 vs 3.972, E[F] = d2/(d2-2) — four quiz keys probed FREE vs the LIVE 730-tuple bank + the 14 statistics keys (A [1,3,0,4,1] B [0,2,4,1,0] C [2,4,1,0,2] D [1,1,3,0,4]); four seat specs written; THE SWARM WALL ridden (4-wave empty, A SOLO STAGED WHOLE 69,799 chars ~7,360 words 4+3 figures census 2/3/3/3/2/2 orchestrator-recount PASSED, B+C pair empty, B solo empty); the fire past its budget window -> the staged ground committed, book.ts untouched, no lesson in flight in the shipped tree; the qchem3 riders (SVG ladder 30 annotation findings + 6-lesson e2e + VLM) + seats B/C/D + assembly ride RUN 42; census gates re-run green on the untouched tree (coverage 867/867, toc 4023/4023); WORK_INVENTORY regenerated; pointer -> RUN 42 (ch.5 completion from the staged ground, riders first); the maths-lane collision check NEGATIVE at STATE; no token in any file",
+      "filesChanged": 16,
+      "insertions": 1749,
+      "deletions": 375,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 12,
+          "del": 7
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 9,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 67,
+          "del": 367
+        },
+        {
+          "path": "docs/research/stat-ch05-wip/part-stat501.ts",
+          "add": 662,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch05-wip/pin_check_stat5.py",
+          "add": 441,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch05-wip/scratch_design_stat5.py",
+          "add": 275,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch05-wip/spec-stat501.md",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch05-wip/spec-stat502.md",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch05-wip/spec-stat503.md",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch05-wip/spec-stat504.md",
+          "add": 61,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "e3e48dc6c8b1d7f43ec88d01fc0adc4ce4ca6b41",
+      "short": "e3e48dc6",
+      "date": "2026-12-21 20:44",
+      "message": "exam-gap RUN 41 push record — fd59de3b..18bbf0c4 synced (the ENG RUN 31 mid-fire collision ridden by the FIRST-SHIPPED-STANDS rebase; the one SOURCE_LOG tail conflict union-resolved never-fork; re-gated on the merged line: pin_check_stat5 171/171, coverage 867/867, toc 4023/4023; ls-remote == HEAD == 18bbf0c4; no token)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "ae83b18e2f9bf0cb945b28f46669232c0c22a4e0",
+      "short": "ae83b18e",
+      "date": "2026-12-21 20:48",
+      "message": "cs: RUN 69 fire-1 banked — algorithms ch.3 'Divide and Conquer' ASSEMBLED + GATED + FIGURE-CLEAN (the close chain through the figure pass; VLM + e2e + the chapter push ride RUN 70 per the staged law) — pre-assembly scan caught the banked seat 3.3 OFF-PIN (quiz [2,4,0,0,4] vs the pinned [2,4,1,0,2]; commit 0b53b815's message claimed the pin) fixed at source by the V-law rearrangement + six non-DLD hexes mapped to slate; the ENGINE word floor caught 3.3 6,747 / 3.4 5,245 under 7,000 — expanded at source (the two UNWIRED body figures alg33LiveRangeSvg/alg33DecisionTreeSvg wired + four paragraphs; the crossing-arms table 16 running sums, the Strassen recombination ledger 10+8=18 adds, the ranked distance census top-8, the strip walk with the draft's √85 hand-slip corrected to the engine's √125 ≈ 11.1803, the packing ceiling, the presort rider) — final engine census 7,423/7,306/7,495/7,258; assemble_cs68.py (the STRIP AMENDMENT: later duplicate builder copies stripped, alg34StrassenPanelSvg PANEL MATCH) -> ch-03.ts 277,604 chars 16 builders + book.ts 3 of 10; a REAL pre-existing ch.2 defect caught by the scoped tsc and fixed at source (alg21ThreeCaseLadderSvg's cells() 4-arg call — the RUN 67 ladder rendered WITHOUT its comparison cells); verify-cs-alg-ch03 2,251/2,251 ALL GREEN + verify-cs-alg-ch02 re-green 2,407/2,407 on the live constants (bank 248, 3 of 10); gates esbuild/tsc/eslint 0, lib:pack+check PASS 269/1058 (+4 exactly) / 8,140,135 words, exam 774/774, toc 4023/4023, build 0, routes 200 x6 prod-standalone; the figure pass 67 raw -> 0 in ONE at-source round (funnel rebuilt incl. the off-canvas Math.max unit-row bug, tree 1060, ledger strip 1040x440, decision tree re-sites, absent-key one-fix-three-mounts, register band lift, Strassen 880, strip 940x300); the empty-death wall 3/5 agents, orchestrator-writes for seat 3.4; ledgers (PROGRESS csRun69, WORKLOG x2, SOURCE_LOG, DETAILED_LOG, FIGURE_AUDIT_LOG +4 rows, WORK_INVENTORY regen, pointer -> RUN 70); no token in any file",
+      "filesChanged": 29,
+      "insertions": 4285,
+      "deletions": 509,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 15,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 320,
+          "del": 398
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/AUDIT_FINDINGS_R69.md",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg31-a.ts",
+          "add": 22,
+          "del": 22
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg31-c.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg32-a.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg32-b.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg33-a.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg33-b.ts",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg33-c.ts",
+          "add": 31,
+          "del": 17
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg34-a.ts",
+          "add": 38,
+          "del": 11
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg34-b.ts",
+          "add": 31,
+          "del": 4
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg34-c.ts",
+          "add": 59,
+          "del": 8
+        },
+        {
+          "path": "scripts/assemble_cs68.py",
+          "add": 273,
+          "del": 0
+        },
+        {
+          "path": "scripts/expand_cs34_nums.py",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "scripts/ledgers_r69.py",
+          "add": 94,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_cs68_parts.py",
+          "add": 28,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-alg-ch02.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-alg-ch03.ts",
+          "add": 349,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/book.ts",
+          "add": 9,
+          "del": 18
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/ch-02.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/ch-03.ts",
+          "add": 2733,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.cs-alg-ch03.json",
+          "add": 13,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "65c1463308dc7894ce6cf2ba87c36d8f80cf989b",
+      "short": "65c14633",
+      "date": "2026-12-21 20:49",
+      "message": "Merge branch 'main' of https://github.com/Sachin0Amit/lock-in",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "813aeb8941191c6c12237ef304e78d66534da5df",
+      "short": "813aeb89",
+      "date": "2026-12-21 20:57",
+      "message": "cs: RUN 69 push record — e3e48dc6..65c14633 synced after the FIRST-SHIPPED-STANDS merge of the eng RUN 31 + exam-gap RUN 41 lines (PROGRESS union-resolved, the inventory regen deferred to RUN 70's contract); ls-remote == HEAD == 65c1463308dc; no token in any file",
+      "filesChanged": 2,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "81c46341e882ebcbc3e8c6870aebde65b6f62e77",
+      "short": "81c46341",
+      "date": "2026-12-21 20:55",
+      "message": "ENG RUN 31 seat 8.1 banked: part-som801.ts (som801 'The Elastic Curve and Double Integration', family somZ/c801/f801, 6,030 counted words over the 6,000 floor, 6 body figures F1-F6 + 2 solution figures S1-S2, quiz key [4,0,1,3,0], prereq som-thin-cylinders-pressure, sources beer+gere+nptel; every number rides pin_check_sm8.py 144 GREEN) — ORCHESTRATOR-WRITES per the RUN 28 ladder (5 empty subagent deaths recorded); no token in any file",
+      "filesChanged": 1,
+      "insertions": 474,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/sm-ch08-wip/part-som801.ts",
+          "add": 474,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "8590ded974229b6493ed774e78647aeb49f1f472",
+      "short": "8590ded9",
+      "date": "2026-12-21 20:59",
+      "message": "ENG RUN 31 seat 8.2 banked: part-som802.ts (som802 'Macaulay's Method', family somA/c802/f802, 6,000+ counted words, 6 body figures + 2 solution figures, quiz key [3,0,3,1,2], prereq som-elastic-curve-double-integration; every number rides pin_check_sm8.py 144 GREEN) — ORCHESTRATOR-WRITES; no token in any file",
+      "filesChanged": 1,
+      "insertions": 447,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/sm-ch08-wip/part-som802.ts",
+          "add": 447,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4f32e22ef94b00b453b5f8756d84a85ea1b5b0b0",
+      "short": "4f32e22e",
+      "date": "2026-12-21 21:07",
+      "message": "ENG RUN 31 seat 8.3 banked: part-som803.ts (som803 'The Moment-Area Theorems', family somB/c803/f803, 6,000+ counted words, 6 body figures + 2 solution figures, quiz key [3,1,4,2,3], prereq som-macaulays-method; every number rides pin_check_sm8.py 144 GREEN) — ORCHESTRATOR-WRITES; no token in any file",
+      "filesChanged": 1,
+      "insertions": 407,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/sm-ch08-wip/part-som803.ts",
+          "add": 407,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "1d49d9da6f078640f31a0fdd7261e35274399e8b",
+      "short": "1d49d9da",
+      "date": "2026-12-21 21:13",
+      "message": "ENG RUN 31 seat 8.4 banked: part-som804.ts (som804 'Indeterminate Beams by Superposition', family somC/c804/f804, 6,000+ counted words, 6 body figures + 2 solution figures, quiz key [2,0,3,2,1], prereq som-moment-area-theorems; every number rides pin_check_sm8.py 144 GREEN) — ORCHESTRATOR-WRITES; no token in any file",
+      "filesChanged": 1,
+      "insertions": 409,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/sm-ch08-wip/part-som804.ts",
+          "add": 409,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c00ae33f2eecf201dfdbca057f4647c2688271d1",
+      "short": "c00ae33f",
+      "date": "2026-12-21 21:14",
+      "message": "ENG RUN 31 ledgers + pointer -> RUN 32: WORKLOG root+project blocks (the STEP-0 PAT fetch after the anonymous timeout, the 144/144 ground, the FIVE empty subagent deaths -> ORCHESTRATOR-WRITES, all four seats banked som801 6,030/som802 6,069/som803 6,072/som804 6,049 words, the close chain deferred per the 35-minute law), PROGRESS engRun31, DETAILED_LOG run block, ENG_AUTHORING_POINTER.json -> RUN 32 the som ch.8 close chain (harness+audit to 0, assemble_sm8.py, book.ts swap, verify-sm-ch08.ts, scoped tsc, lib:pack, build, prod routes, e2e-sm8.sh, then ch.9 on NEXT-CHAPTER-ON-CLEAN-CLOSE) — no lesson in flight, no token in any file",
+      "filesChanged": 4,
+      "insertions": 45,
+      "deletions": 9,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 18,
+          "del": 5
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 18,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "73a1681b9b401e4dd1c0533561697decf9cfb46c",
+      "short": "73a1681b",
+      "date": "2026-12-21 21:19",
+      "message": "ENG RUN 31 push record: PROGRESS.json restored to the remote 813aeb89 bytes (the cs lane's own unresolved merge markers ride to RUN 32's step-0 repair, recorded honestly in WORKLOG); the engRun31 ledger record lives in WORKLOG root+project + DETAILED_LOG + the pointer -> RUN 32; no lesson in flight; no token in any file",
+      "filesChanged": 3,
+      "insertions": 7,
+      "deletions": 18,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5,
+          "del": 18
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "354763dbe90f9c228f15cca2929175d146fe72cb",
+      "short": "354763db",
+      "date": "2026-12-21 21:19",
+      "message": "ENG RUN 31 push record block: 813aeb89..73a1681b synced, ls-remote == 73a1681b9b401e4dd1c0533561697decf9cfb46c == HEAD verified — no token in any file",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 232,
+    "chaptersWritten": 233,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1054,
-    "wordsAuthored": 8110653,
-    "termsDefined": 9553,
-    "quizItems": 5270,
-    "exerciseQuestions": 11945,
+    "lessonsWritten": 1058,
+    "wordsAuthored": 8140162,
+    "termsDefined": 9572,
+    "quizItems": 5290,
+    "exerciseQuestions": 11996,
     "blockTotals": {
-      "para": 24488,
-      "callout": 6698,
-      "heading": 6983,
+      "para": 24564,
+      "callout": 6714,
+      "heading": 7007,
       "list": 943,
-      "terms": 1367,
+      "terms": 1369,
       "image": 147,
-      "equation": 1149,
-      "figure": 3827,
-      "derivation": 1666,
-      "table": 2217,
-      "example": 3699,
-      "quiz": 1054,
-      "exercises": 1058,
+      "equation": 1150,
+      "figure": 3838,
+      "derivation": 1669,
+      "table": 2223,
+      "example": 3709,
+      "quiz": 1058,
+      "exercises": 1062,
       "formula": 3000,
-      "algorithm": 575,
+      "algorithm": 576,
       "definition": 3,
       "theorem": 1,
       "glossary": 2

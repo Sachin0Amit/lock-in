@@ -84,7 +84,7 @@ export const blocks33c: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'The decision tree of the six-key register: the root look 1 compares against 33 (every hunt shares it), the two look-2 nodes against 12 and 55, the three look-3 nodes against 28, 47 and 91 — seven leaves for the seven outcomes (six positions plus the absent verdict), height 3, with lg 7 ≈ 2.807 forcing all three comparison levels.',
+    caption: 'The decision tree of the six-key register: the root look 1 compares against 33 (every hunt shares it), the two look-2 nodes against 12 and 55, the three look-3 nodes against 28, 47 and 91 on the surviving paths — the k < 12 branch empties its range after look 2 and takes its absent verdict there — seven verdict leaves for the seven outcomes (six positions plus the absent verdict), height 3, with lg 7 ≈ 2.807 forcing all three comparison levels on the deepest paths.',
     svg: alg33DecisionTreeSvg(),
   },
   {

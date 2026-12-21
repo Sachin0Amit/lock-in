@@ -2362,3 +2362,6 @@ strays-backup*
 !/scripts/assemble_sm7.py
 !/scripts/verify-sm-ch07.ts
 !/scripts/e2e-sm7.sh
+!/scripts/alg3-crops.mjs
+!/scripts/sweep_vlm_alg3.sh
+!/scripts/e2e-cs68.sh
