@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-21 07:32:28 (Asia/Kolkata)",
+  "generated": "2026-12-21 10:23:06 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -6342,8 +6342,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4710,
-                "readMins": 24,
+                "words": 4908,
+                "readMins": 25,
                 "concepts": [
                   "base and exponent anatomy",
                   "the repeated-multiplication definition",
@@ -6379,6 +6379,7 @@
                   "derivation": 2,
                   "figure": 2,
                   "example": 3,
+                  "image": 1,
                   "terms": 1,
                   "quiz": 1,
                   "exercises": 1,
@@ -6538,7 +6539,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 13189
+            "words": 13387
           },
           {
             "number": 3,
@@ -105558,13 +105559,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 710,
-      "totalLines": 833564,
+      "totalLines": 833830,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 788669,
+        "src/data/library (content model + books)": 788935,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -201159,13 +201160,13 @@
       ]
     },
     {
-      "sha": "4ee7cc4837bc36fb17e4caf50438156ac406fe02",
-      "short": "4ee7cc48",
+      "sha": "d5c2f47075702ef4662fe8d52ac25b6125193596",
+      "short": "d5c2f470",
       "date": "2026-12-21 02:00",
       "message": "EXAM-GAP LANE RUN 40 — quantum-chemistry ch.3 'The Schrodinger Craft and the Model Systems' CLOSED COMPLETE 6 of 6 (41,374 words): pin_check_qchem3 266/266 pre-prose; the six-seat swarm's ladder ridden (M/N staged whole first-try; K staged+orchestrator-fixed; L prose staged -> orchestrator-completed exercises+figures; J empty -> solo relaunch staged whole; O empty x2 -> third window staged whole); engines J..O all green; assemble_qchem3 -> ch-03.ts 446,718 chars + book.ts swap; verify-qchem-ch03 46/46; pack 1050 (+6) + lib:check PASS; routes 200 x6 on the PROD STANDALONE (the dev-OOM law); SVG audit 40 -> 30 with the real-harm class fixed at source, the annotation class + e2e grid + VLM sweep riding as the RUN 41 opening riders per the 35-minute law; tsc 0 new / scoped eslint 0; coverage 867/867; toc 4023/4023; RESEARCH: GATE CY Structure lines re-verified verbatim + gate coverageMap += quantum-chemistry + csir-net-chem re-verify attempt logged + SOURCE_LOG +12 registers; pointer -> RUN 41 slot 1 statistics ch.5 (riders first); no token in any file",
       "filesChanged": 37,
-      "insertions": 15337,
-      "deletions": 6484,
+      "insertions": 15643,
+      "deletions": 6488,
       "files": [
         {
           "path": ".gitignore",
@@ -201204,18 +201205,18 @@
         },
         {
           "path": "docs/project/PROGRESS.json",
-          "add": 1082,
-          "del": 1072
+          "add": 1083,
+          "del": 1075
         },
         {
           "path": "docs/project/WORKLOG.md",
-          "add": 13,
+          "add": 14,
           "del": 0
         },
         {
           "path": "docs/project/WORK_INVENTORY.json",
-          "add": 646,
-          "del": 34
+          "add": 950,
+          "del": 35
         },
         {
           "path": "docs/research/qchem-ch03-wip/_scratch_L.py",
@@ -201353,6 +201354,204 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "6c9d05290f8637a40157f272e626019874af49e4",
+      "short": "6c9d0529",
+      "date": "2026-12-21 02:03",
+      "message": "EXAM-GAP LANE RUN 40 push record — 5b153ad9..d5c2f470 synced (one mid-fire collision ridden per FIRST-SHIPPED-STANDS: the maths lane's RUN 155 push record landed mid-fire; WORKLOG unioned NEVER-FORK both blocks kept, PROGRESS rebuilt as origin's tree + examGapRun40 re-applied (284 keys), WORK_INVENTORY regenerated on the merged tree; re-gates verify-qchem-ch03 46/46 + pack 1050 + lib:check PASS + coverage 867/867 + toc 4023/4023; anonymous ls-remote == d5c2f470 == HEAD; tree clean; pointer -> RUN 41 slot 1 statistics ch.5 with the RUN 40 gate-completion riders first; no token in any file)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "3f378b2009a2d1380be470962a2d0014cf9e2293",
+      "short": "3f378b20",
+      "date": "2026-12-21 02:25",
+      "message": "ENG RUN 29 bank-first: som ch.7 'Transformation of Stress and Strain' verify-first ground — pin_check_sm7.py 138/138 ALL GREEN pre-prose (WS1 the carried specimen evolves: the four-point beam at x=1 m, 40 mm below the NA on the WS2 rectangle — sigma_x 3.0 MPa, tau_xy 0.315 MPa, the circle centre 1.5 / R 1.5327182, sigma_1 3.0327182, theta_p 5.9298896; WS2 the 15/30/45 ladder two-roads-pinned; WS3 uniaxial+pure-shear limits; WS4 Beer's plotting rule X=(sigma_x,-tau_xy) read live; WS5 the strain circle gamma_xy 4.095 EXACTLY, eps_1 15.2126681, the theta_p COINCIDENCE tan-2theta 0.21 both roads; WS6 the Hooke loop closes on the same numbers; WS7 the 45 deg rosette resolved 220/60/-40 -> sigma_1 46.2399227; WS8 the delta rosette 150/-30/-60 -> the invariant 3 eps_avg; WS9 the one-gauge-at-30 atom 11.898187; WS10 the cylinder 60/30 hoop/axial, absolute max shear 30 > in-plane 15, delta_r 0.03825; WS11 the sphere 30 uniform, the point-circle, half the hoop; WS12 the WS9 I-beam junction state sigma_1 42.7320765) — keys probed FREE vs the FRESH LIVE 726-key census (dump 2026-12-21T02:17:05Z, 1050 lessons): som701 [4,0,1,2,1] som702 [1,2,1,4,3] som703 [3,4,0,1,1] som704 [2,3,4,4,0], pairwise 4/4/5/5/4/5, min-vs-21-key-bank 2 the achievable optimum recorded (21 x 149 > 3125) — SM_CH07_MASTER_PLAN.md banked (seat specs somV/c701..c704/f701..f704 disjoint, figure plans, 3/3/2/2/2/1 census) + SOURCE_LOG eng-sm-ch07-ground (Beer 7e FULL BOOK downloaded live CVUT route, ch.7 TOC+body pp. 436-511 read live incl. the Mohr construction VERBATIM; Gere & Goodno ch.7-8 arc Cengage live; NPTEL K. Ramesh lecs 6-9+13-14 live; GATE line; four legs two real books) — no prose written yet, no token in any file",
+      "filesChanged": 7,
+      "insertions": 4515,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch07-wip/SM_CH07_MASTER_PLAN.md",
+          "add": 193,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch07-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch07-wip/refs/beer-ch07-extract.md",
+          "add": 3708,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch07-wip/seated_keys.json",
+          "add": 34,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_sm7.py",
+          "add": 504,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_sm7_keys.py",
+          "add": 66,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "b48979b2e29810ae4de7cddd77865b80bcd4a240",
+      "short": "b48979b2",
+      "date": "2026-12-21 02:58",
+      "message": "ENG RUN 29 seats 7.1+7.2 banked (the wave's first two landed, staged): som701 'Mohr's Circle for Plane Stress' 8,972 counted words (floor 6000), 6 body figures somVF1..F6 + 2 solution figures, census 3/3/2/2/2/1, quiz key [4,0,1,2,1] seated exactly, F4 the Mohr circle drawn to scale at 78 px/MPa, helper family somV/c701/f701; som702 'Mohr's Circle for Plane Strain' 8,977 counted words, 6 body figures somWF1..F6 + 2 solution figures, census 3/3/2/2/2/1, quiz key [1,2,1,4,3] seated exactly, the gamma/2 double-radius trap callout + the Hooke loop closed on the engine numbers 3.0327182/-0.0327182, helper family somW/c702/f702; both seats' numbers verbatim from the 138/138 pin engine via SM_CH07_MASTER_PLAN.md; every seat rode countLessonWords + strict tsc green BEFORE the bank; seats 7.3/7.4 relaunching on the smaller-spec fast-tier ladder after the two empty agent deaths (the honest record stands) — no token in any file",
+      "filesChanged": 2,
+      "insertions": 1138,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/sm-ch07-wip/part-som701.ts",
+          "add": 552,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch07-wip/part-som702.ts",
+          "add": 586,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "45db19423b5897c7c0f0d4e6e3a504b64332d2b4",
+      "short": "45db1942",
+      "date": "2026-12-21 03:18",
+      "message": "ENG RUN 29 seat 7.3 banked (staged relaunch landed first try — the smaller-spec fast-tier ladder law pays again): som703 'Strain Gauges and Rosettes' 7,098 counted words (floor 6000), 6 body figures somXF1..F6 (gauge anatomy, the WS9 atom 11.898187, the 45 rosette wired 220/60/-40, the resolution map with the circle to scale + theta_p -6.4973084 clockwise marked, the delta 150/-30/-60 with the invariant 60 = 3 eps_avg, the full voltages->eps->circle->Hooke->sigma pipeline) + 2 solution figures, census 3/3/2/2/2/1, quiz key [3,4,0,1,1] seated exactly, gamma_xy = 2 eps_45 - (eps_0 + eps_90) earned in a derivation, helper family somX/c703/f703; numbers verbatim from the 138/138 pin engine; countLessonWords + strict tsc green BEFORE the bank; the beam-rosette integration rides the carried four-point state (eps_0 15.0 / eps_45 7.2975 / eps_90 -4.5); seat 7.4's second empty death recorded — one final smaller-spec attempt, then ORCHESTRATOR-WRITES per the RUN 28 ladder — no token in any file",
+      "filesChanged": 1,
+      "insertions": 668,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/sm-ch07-wip/part-som703.ts",
+          "add": 668,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "eb04e9bdbb3290e765b9e8e298b2141e92e8ec54",
+      "short": "eb04e9bd",
+      "date": "2026-12-21 03:58",
+      "message": "ENG RUN 29 seat 7.4 banked (ORCHESTRATOR-WRITES — the wave agent died empty twice + the fast-tier final relaunch died on the context deadline, the 40th-42nd empty-death record standing): som704 'Thin Cylinders Under Pressure' 6,036 counted words (floor 6000), 6 body figures somYF1..F6 (hoop free body, axial balance, the already-principal element, the 3-D Mohr triple 15-vs-30, the sphere point-circle comparison, the swelling ledger) + 2 solution figures (the doubled vessel cut + its Mohr triple, python-verified: p 2.4/r 200/t 4 -> 120/60/60-abs/30-ip, delta_r 0.102, eps_v 1140 micro), census 3/3/2/2/2/1, quiz key [2,3,4,4,0] seated EXACTLY after two option-order fixes caught by the census check, helper family somY/c704/f704; the symmetry-argument paragraph + the gauge-tie-in paragraph (eps_45 157.5 = eps_avg on the already-principal state, the 7.3 loop closed) + the rust-pit 2:1 folklore paragraph ride the engine pins; countLessonWords + tsc + the format sweep (0 carets, 0 raw < in text, 0 stray hex) green BEFORE the bank — no token in any file",
+      "filesChanged": 1,
+      "insertions": 434,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/sm-ch07-wip/part-som704.ts",
+          "add": 434,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "250ad17095e761720c6bef8e169273717c9c88ef",
+      "short": "250ad170",
+      "date": "2026-12-21 04:01",
+      "message": "ENG RUN 29 ledgers + pointer -> RUN 30: the som ch.7 close chain — WORKLOG root+project blocks (the ground bank pushed first 3f378b20, seats b48979b2/45db1942/eb04e9bd, the ladder law ridden through the 40th-42nd empty-death record, one non-ff collision reborn clean), PROGRESS engRun29 (four seats, keys, deferral honest), DETAILED_LOG, ENG_AUTHORING_POINTER.json -> RUN 30 (assemble_sm7.py + book.ts ch.7 swap + verify-sm-ch07.ts + tsc + pack + build + routes + e2e-sm7 + the sm7_svg_harness glyph pass, then ch.8 ground under NEXT-CHAPTER-ON-CLEAN-CLOSE if >= 45 min remain); the 35-minute law honest: no lesson in flight, the tree clean, everything pushed",
+      "filesChanged": 5,
+      "insertions": 1165,
+      "deletions": 1080,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1131,
+          "del": 1075
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "91135ebfbee5f4965c31fa96fe47c01e28dac0a6",
+      "short": "91135ebf",
+      "date": "2026-12-21 04:01",
+      "message": "ENG RUN 29 push record — 6c9d0529..250ad170 synced (ls-remote == HEAD == 250ad170; tree clean 0 porcelain; no lesson in flight; pointer -> RUN 30 the ch.7 close chain) — no token in any file",
+      "filesChanged": 2,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "d0df9e3e07a8703e4cd0ef37a9a647b20bb2c38d",
+      "short": "d0df9e3e",
+      "date": "2026-12-21 04:01",
+      "message": "ENG RUN 29 final sync — 91135ebf == HEAD == ls-remote verified; run end clean — no token in any file",
+      "filesChanged": 2,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -201362,7 +201561,7 @@
     "chaptersWritten": 231,
     "chaptersInProgress": 0,
     "lessonsWritten": 1050,
-    "wordsAuthored": 8079372,
+    "wordsAuthored": 8079570,
     "termsDefined": 9521,
     "quizItems": 5250,
     "exerciseQuestions": 11893,
@@ -201372,7 +201571,7 @@
       "heading": 6958,
       "list": 942,
       "terms": 1363,
-      "image": 146,
+      "image": 147,
       "equation": 1149,
       "figure": 3803,
       "derivation": 1662,

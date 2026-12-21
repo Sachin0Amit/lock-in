@@ -45,9 +45,9 @@ function copiesLedgerSvg(): string {
   )
   parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
   // header band
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the product law, counted by copies</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">a² · a³ stacks every copy of a — 2 + 3 = 5</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#92400e" text-anchor="middle">a² · a³ stacks every copy of a — 2 + 3 = 5</text>')
   // three panels
   const panels: [number, string, string][] = [
     [30, 'a²', '2 copies'],
@@ -55,9 +55,9 @@ function copiesLedgerSvg(): string {
     [490, 'a⁵', '5 copies'],
   ]
   for (const [x, title, sub] of panels) {
-    parts.push(`<rect x="${x}" y="90" width="200" height="220" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>`)
+    parts.push(`<rect x="${x}" y="90" width="200" height="220" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 100}" y="116" font-size="17" fill="#1e293b" text-anchor="middle" font-weight="700">${title}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 100}" y="134" font-size="11.5" fill="#059669" text-anchor="middle">${sub} of a</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 100}" y="134" font-size="11.5" fill="#166534" text-anchor="middle">${sub} of a</text>`)
   }
   // unit boxes: one "a" per copy (40x28), centred per panel
   const stacks: [number, number[]][] = [
@@ -67,7 +67,7 @@ function copiesLedgerSvg(): string {
   ]
   for (const [bx, ys] of stacks) {
     for (const y of ys) {
-      parts.push(`<rect x="${bx}" y="${y}" width="40" height="28" rx="4" fill="none" stroke="#64748b" stroke-width="1.3"/>`)
+      parts.push(`<rect x="${bx}" y="${y}" width="40" height="28" rx="4" fill="#ffedd5" stroke="#0f766e" stroke-width="1.3"/>`)
       parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + 20}" y="${y + 19}" font-size="13" fill="#1e293b" text-anchor="middle" font-style="italic">a</text>`)
     }
   }
@@ -75,7 +75,7 @@ function copiesLedgerSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="245" y="205" font-size="22" fill="#1e293b" text-anchor="middle">+</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="475" y="205" font-size="22" fill="#1e293b" text-anchor="middle">=</text>')
   // footer (y = 336 clears the panels, which end at 310)
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="336" font-size="12" fill="#059669" text-anchor="middle">multiplying powers of the same base adds the copy counts — the same counting shape as 1.2\\u2019s collection law</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="336" font-size="12" fill="#166534" text-anchor="middle">multiplying powers of the same base adds the copy counts — the same counting shape as 1.2’s collection law</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -93,9 +93,9 @@ function signAlternatorSvg(): string {
   )
   parts.push('<rect x="0" y="0" width="720" height="300" fill="transparent"/>')
   // the two sign bands
-  parts.push('<rect x="24" y="14" width="684" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/>')
+  parts.push('<rect x="24" y="14" width="684" height="34" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="36" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">even exponent — the sign forgives: the answer is positive</text>')
-  parts.push('<rect x="24" y="58" width="684" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/>')
+  parts.push('<rect x="24" y="58" width="684" height="34" rx="8" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.4"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="80" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">odd exponent — the sign survives: the answer is negative</text>')
   // six value boxes
   const vals: [string, string][] = [
@@ -108,12 +108,12 @@ function signAlternatorSvg(): string {
   ]
   for (let i = 0; i < 6; i++) {
     const x = 24 + 118 * i
-    parts.push(`<rect x="${x}" y="110" width="92" height="64" rx="6" fill="none" stroke="#64748b" stroke-width="1.3"/>`)
+    parts.push(`<rect x="${x}" y="110" width="92" height="64" rx="6" fill="${i % 2 === 1 ? '#fef3c7' : '#ffedd5'}" stroke="${i % 2 === 1 ? '#16a34a' : '#f59e0b'}" stroke-width="1.3"/>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 46}" y="136" font-size="14.5" fill="#1e293b" text-anchor="middle" font-weight="700">${vals[i][0]}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 46}" y="160" font-size="13" fill="#64748b" text-anchor="middle">${vals[i][1]}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 46}" y="160" font-size="13" fill="#92400e" text-anchor="middle">${vals[i][1]}</text>`)
   }
   // footer (y = 270 clears the boxes, which end at 174)
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="270" font-size="12" fill="#059669" text-anchor="middle">the sign of (−a)ⁿ rides the parity of n — sweep-verified for every base a ∈ [1..9] and n ∈ [1..12]</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="270" font-size="12" fill="#166534" text-anchor="middle">the sign of (−a)ⁿ rides the parity of n — sweep-verified for every base a ∈ [1..9] and n ∈ [1..12]</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -281,6 +281,236 @@ function twoDialsSvg(): string {
   return parts.join('')
 }
 
+/* ------------------------------------------------------------------ */
+/* Solution figures for Exercises 2.1 (figures lane run 55).           */
+/* Every drawn value is computed from the exercise's OWN solution      */
+/* numbers (verified by script before drawing): 3^5=243, 3^2=9,        */
+/* 243/9=27; (2^2)^5=4^5=2^10=1024; 2^7=128, 2^4=16, 128/16*4=32=2^5;  */
+/* N(6)=320, N(7)=640, N(8)=1280 vs 1000; census ties n=2,4, square    */
+/* wins only n=3, power wins every n>=5, 2^20=1,048,576 vs 400.        */
+/* ------------------------------------------------------------------ */
+
+function quotientCancellationSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The quotient law counted by copies for x to the fifth over x squared: five copies of x on top, the two bottom copies cancel two of them, and three copies survive — at x equals three, 243 divided by 9 is 27, which is 3 cubed">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="310" fill="transparent"/>')
+  parts.push('<rect x="24" y="14" width="672" height="36" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the quotient law, counted by copies — x⁵ / x²</text>')
+  // survivor bracket above the three surviving boxes
+  parts.push('<line x1="212" y1="72" x2="428" y2="72" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<line x1="212" y1="68" x2="212" y2="76" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<line x1="428" y1="68" x2="428" y2="76" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="320" y="66" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">3 copies survive</text>')
+  // five top copies of x (64x44 at y=88)
+  for (let i = 0; i < 5; i++) {
+    const x = 60 + 76 * i
+    const survivor = i >= 2
+    parts.push(`<rect x="${x}" y="88" width="64" height="44" rx="5" fill="${survivor ? '#fef3c7' : '#ffedd5'}" stroke="${survivor ? '#16a34a' : '#f59e0b'}" stroke-width="${survivor ? 2.1 : 1.4}"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="${x + 32}" y="116" font-size="15" fill="#1e293b" text-anchor="middle" font-style="italic">x</text>`)
+  }
+  // two cancelling copies below, aligned under the first two top copies
+  for (let i = 0; i < 2; i++) {
+    const x = 60 + 76 * i
+    parts.push(`<rect x="${x}" y="188" width="64" height="44" rx="5" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.4"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="${x + 32}" y="216" font-size="15" fill="#1e293b" text-anchor="middle" font-style="italic">x</text>`)
+    // cancel arrows: one line, arrowheads both ends
+    parts.push(`<line x1="${x + 32}" y1="138" x2="${x + 32}" y2="182" stroke="#0f766e" stroke-width="1.6"/>`)
+    parts.push(`<polygon points="${x + 28},144 ${x + 36},144 ${x + 32},136" fill="#0f766e"/>`)
+    parts.push(`<polygon points="${x + 28},176 ${x + 36},176 ${x + 32},184" fill="#0f766e"/>`)
+  }
+  // cancelled-pair bracket under the bottom copies
+  parts.push('<line x1="60" y1="244" x2="200" y2="244" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<line x1="60" y1="240" x2="60" y2="248" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<line x1="200" y1="240" x2="200" y2="248" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="130" y="260" font-size="11.5" fill="#92400e" text-anchor="middle" font-weight="700">2 copies cancel</text>')
+  // value panel right (verified at x = 3)
+  parts.push('<rect x="470" y="80" width="226" height="152" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="583" y="106" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">x⁵ / x² = x³  (5 − 2 = 3)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="583" y="134" font-size="12.5" fill="#92400e" text-anchor="middle">at x = 3:  3⁵ = 243,  3² = 9</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="583" y="160" font-size="12.5" fill="#92400e" text-anchor="middle">243 ÷ 9 = 27</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="583" y="186" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">3³ = 27 — agreement</text>')
+  // footer
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="360" y="296" font-size="12" fill="#166534" text-anchor="middle">five copies on top, two cancel two from below — three remain (the cancellation of step 1, priced at x = 3)</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function powerTowerRectangleSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The power-of-a-power law for y squared raised to the fifth: five copies of y squared stack into a 5 by 2 rectangle of copies of y — 10 copies in all, so y to the tenth; at y equals 2, 4 to the fifth is 1024, the same as 2 to the tenth">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="320" fill="transparent"/>')
+  parts.push('<rect x="24" y="14" width="672" height="36" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the power-of-a-power law — (y²)⁵ is a 5 × 2 rectangle of copies</text>')
+  // the 5 x 2 grid of y-copies (54x32 boxes, rows 82..250)
+  for (let r = 0; r < 5; r++) {
+    for (let c = 0; c < 2; c++) {
+      const x = 100 + 62 * c
+      const y = 82 + 34 * r
+      parts.push(`<rect x="${x}" y="${y}" width="54" height="32" rx="4" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.3"/>`)
+      parts.push(`<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="${x + 27}" y="${y + 21}" font-size="13.5" fill="#1e293b" text-anchor="middle" font-style="italic">y</text>`)
+    }
+  }
+  // outside-exponent brace (rows) on the left of the grid
+  parts.push('<line x1="88" y1="82" x2="88" y2="250" stroke="#16a34a" stroke-width="1.6"/>')
+  parts.push('<line x1="84" y1="82" x2="92" y2="82" stroke="#16a34a" stroke-width="1.6"/>')
+  parts.push('<line x1="84" y1="250" x2="92" y2="250" stroke="#16a34a" stroke-width="1.6"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="76" y="160" font-size="11.5" fill="#166534" text-anchor="end" font-weight="700">5 rows</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="76" y="176" font-size="10.5" fill="#166534" text-anchor="end">outside</text>')
+  // inner-exponent brace (columns) under the grid — clears the last row (bottom 250)
+  parts.push('<line x1="100" y1="262" x2="216" y2="262" stroke="#0f766e" stroke-width="1.6"/>')
+  parts.push('<line x1="100" y1="258" x2="100" y2="266" stroke="#0f766e" stroke-width="1.6"/>')
+  parts.push('<line x1="216" y1="258" x2="216" y2="266" stroke="#0f766e" stroke-width="1.6"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="158" y="282" font-size="11.5" fill="#0f766e" text-anchor="middle" font-weight="700">2 columns — the inner exponent</text>')
+  // reading note beside the grid
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="238" y="110" font-size="12" fill="#1e293b" text-anchor="start">each row is one copy of y² —</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="238" y="128" font-size="12" fill="#1e293b" text-anchor="start">a 54-pixel box holding 2 copies of y</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="238" y="152" font-size="12" fill="#92400e" text-anchor="start">five rows of two → 5 × 2 = 10</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="238" y="170" font-size="12" fill="#92400e" text-anchor="start">copies of y in one run: y¹⁰</text>')
+  // value panel right (verified at y = 2)
+  parts.push('<rect x="480" y="82" width="216" height="168" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="588" y="114" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">(y²)⁵ = y¹⁰  (2 × 5)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="588" y="142" font-size="12.5" fill="#92400e" text-anchor="middle">at y = 2:  y² = 4</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="588" y="168" font-size="12.5" fill="#92400e" text-anchor="middle">4⁵ = 1024</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="588" y="194" font-size="12.5" fill="#92400e" text-anchor="middle">2¹⁰ = 1024</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="588" y="220" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">the rectangle held 1024</text>')
+  // footer
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="360" y="306" font-size="12" fill="#166534" text-anchor="middle">five copies of y², each built of two copies of y — the exponent law is the multiplication table</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function orderMattersSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Order matters for p to the seventh over p to the fourth times p squared: stage one divides first, 7 copies minus 4 cancelling copies leaves 3, giving p cubed; stage two multiplies by 2 more copies, giving p to the fifth; the wrong order p to the 7 minus 4 minus 2 gives just p — at p equals 2, 32 against 2">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="330" fill="transparent"/>')
+  parts.push('<rect x="24" y="14" width="672" height="36" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">order matters — p⁷ ÷ p⁴ · p² settles left to right</text>')
+  // stage 1 panel: the division first
+  parts.push('<rect x="24" y="66" width="320" height="152" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="184" y="88" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">stage 1 — the division settles first</text>')
+  for (let i = 0; i < 7; i++) {
+    const x = 48 + 34 * i
+    const cancelled = i < 4
+    parts.push(`<rect x="${x}" y="100" width="28" height="24" rx="3" fill="${cancelled ? '#ffedd5' : '#fef3c7'}" stroke="${cancelled ? '#f59e0b' : '#16a34a'}" stroke-width="1.3"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="2" paint-order="stroke" stroke-linejoin="round" x="${x + 14}" y="117" font-size="12" fill="#1e293b" text-anchor="middle" font-style="italic">p</text>`)
+    if (cancelled) {
+      parts.push(`<line x1="${x + 3}" y1="100" x2="${x + 25}" y2="124" stroke="#dc2626" stroke-width="1.4"/>`)
+    }
+  }
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="184" y="148" font-size="11.5" fill="#92400e" text-anchor="middle">7 copies, 4 cancel — 3 remain</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="184" y="176" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">p⁷ ÷ p⁴ = p³  (7 − 4 = 3)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="184" y="200" font-size="11.5" fill="#166534" text-anchor="middle">at p = 2:  128 ÷ 16 = 8</text>')
+  // stage 2 panel: then multiply
+  parts.push('<rect x="376" y="66" width="320" height="152" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="536" y="88" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">stage 2 — then the product folds in</text>')
+  for (let i = 0; i < 5; i++) {
+    const x = 396 + 34 * i
+    const second = i >= 3
+    parts.push(`<rect x="${x}" y="100" width="28" height="24" rx="3" fill="${second ? '#fef3c7' : '#ffedd5'}" stroke="${second ? '#16a34a' : '#f59e0b'}" stroke-width="1.3"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="2" paint-order="stroke" stroke-linejoin="round" x="${x + 14}" y="117" font-size="12" fill="#1e293b" text-anchor="middle" font-style="italic">p</text>`)
+  }
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="452" y="148" font-size="11.5" fill="#92400e" text-anchor="middle">the surviving 3 copies + the new 2</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="536" y="176" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">p³ · p² = p⁵  (3 + 2 = 5)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="536" y="200" font-size="11.5" fill="#166534" text-anchor="middle">at p = 2:  8 · 4 = 32 = 2⁵</text>')
+  // the wrong-order strip (failure witness — the one red use)
+  parts.push('<rect x="24" y="240" width="672" height="46" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="360" y="260" font-size="12.5" fill="#dc2626" text-anchor="middle" font-weight="700">the wrong order: p⁷⁻⁴⁻² = p — subtracting both exponents divides twice</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="360" y="278" font-size="11.5" fill="#dc2626" text-anchor="middle">at p = 2 it reads 2, while the true value is 32 — the misread is priced and rejected</text>')
+  // footer
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="360" y="312" font-size="12" fill="#166534" text-anchor="middle">p⁵, not p — divide first, then multiply (the left-to-right tree of Lesson 1.2)</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function doublingWalkSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The doubling walk of the bacteria culture N of t equals 5 times 2 to the t: bars of 320 at hour 6, 640 at hour 7 and 1280 at hour 8 against the 1000 threshold line — the count first passes 1000 at hour 8, one doubling turning 640 into 1280">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
+  parts.push('<rect x="24" y="14" width="672" height="36" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the doubling walk — N(t) = 5 · 2ᵗ against the 1000 line</text>')
+  // baseline
+  parts.push('<line x1="90" y1="280" x2="630" y2="280" stroke="#92400e" stroke-width="1.6"/>')
+  // the 1000 threshold: y = 280 - (1000/1280)*180 = 139.4
+  parts.push('<line x1="90" y1="139" x2="620" y2="139" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="7 5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="628" y="143" font-size="12" fill="#0f766e" text-anchor="start" font-weight="700">1000</text>')
+  // bars: heights 45 / 90 / 180 at the 180-px-per-1280 scale
+  const bars: [number, number, string][] = [
+    [180, 45, '320'],
+    [340, 90, '640'],
+    [500, 180, '1280'],
+  ]
+  for (const [cx, h, label] of bars) {
+    parts.push(`<rect x="${cx - 45}" y="${280 - h}" width="90" height="${h}" rx="4" fill="#f59e0b"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${280 - h - 8}" font-size="13" fill="#92400e" text-anchor="middle" font-weight="700">${label}</text>`)
+  }
+  // crossing callout on the last bar
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="500" y="78" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">first past the 1000 line</text>')
+  // x labels
+  for (const [cx, t] of [[180, 6], [340, 7], [500, 8]] as [number, number][]) {
+    parts.push(`<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="300" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">t = ${t}</text>`)
+  }
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="360" y="320" font-size="11.5" fill="#92400e" text-anchor="middle">N(6) = 5 · 64 = 320,   N(7) = 5 · 128 = 640,   N(8) = 5 · 256 = 1280</text>')
+  // footer
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="360" y="334" font-size="12" fill="#166534" text-anchor="middle">one doubling turned 640 into 1280 — the compounding jump the prose promised</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function censusPanelSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The full census of 2 to the n against n squared for every n from 1 to 20 as a twenty-cell regime strip: green cells where the power wins, amber cells at the ties n equals 2 and 4, and one red cell at n equals 3 where the square wins — witness plates show 4 equals 4, 8 less than 9, 16 equals 16, 32 greater than 25, and 1,048,576 greater than 400">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="310" fill="transparent"/>')
+  parts.push('<rect x="24" y="14" width="672" height="36" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the census — 2ⁿ against n² for every n from 1 to 20</text>')
+  // legend row
+  parts.push('<rect x="36" y="56" width="14" height="14" rx="3" fill="#16a34a"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="56" y="67" font-size="11.5" fill="#166534" text-anchor="start">power wins (every n ≥ 5)</text>')
+  parts.push('<rect x="246" y="56" width="14" height="14" rx="3" fill="#f59e0b"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="266" y="67" font-size="11.5" fill="#92400e" text-anchor="start">ties: n = 2, 4</text>')
+  parts.push('<rect x="384" y="56" width="14" height="14" rx="3" fill="#dc2626"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="404" y="67" font-size="11.5" fill="#dc2626" text-anchor="start">square wins: n = 3 only</text>')
+  // the 20-cell regime strip (30x40 cells)
+  for (let i = 0; i < 20; i++) {
+    const n = i + 1
+    const x = 36 + 33 * i
+    const kind = n === 2 || n === 4 ? 'tie' : n === 3 ? 'loss' : 'win'
+    const fill = kind === 'tie' ? '#f59e0b' : kind === 'loss' ? '#dc2626' : '#16a34a'
+    parts.push(`<rect x="${x}" y="90" width="30" height="40" rx="3" fill="${fill}"/>`)
+    parts.push(`<text x="${x + 15}" y="115" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700">${n}</text>`)
+  }
+  // witness plates (the five priced pairs of the solution)
+  const plates: [string, string][] = [
+    ['n = 2', '4 = 4'],
+    ['n = 3', '8 < 9'],
+    ['n = 4', '16 = 16'],
+    ['n = 5', '32 > 25'],
+    ['n = 20', '1,048,576 > 400'],
+  ]
+  for (let i = 0; i < 5; i++) {
+    const x = 36 + 132 * i
+    parts.push(`<rect x="${x}" y="150" width="124" height="44" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.3"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="2" paint-order="stroke" stroke-linejoin="round" x="${x + 62}" y="168" font-size="10.5" fill="#92400e" text-anchor="middle">${plates[i][0]}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="2" paint-order="stroke" stroke-linejoin="round" x="${x + 62}" y="186" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">${plates[i][1]}</text>`)
+  }
+  // conclusion
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="360" y="232" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">from n = 5 the power wins every time — and the gap only ever widens</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="360" y="254" font-size="11.5" fill="#92400e" text-anchor="middle">each step doubles 2ⁿ but adds only the sliver 2n + 1 to n²</text>')
+  // footer
+  parts.push('<text stroke="#ffffff" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" x="360" y="294" font-size="12" fill="#166534" text-anchor="middle">three regimes, settled by checking every case — the census method itself is the lesson</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
 export const chapter02: Chapter = {
   number: 2,
   slug: 'exponents-and-powers',
@@ -313,8 +543,8 @@ export const chapter02: Chapter = {
       prerequisites: ['al-expressions-terms-like-terms', 'fm-numbers-digits-place-value'],
       sources: ['hall-knight-elementary-algebra', 'ncert-math8-ch10-exponents', 'cengage-jee-style'],
       blocks: [
-        { kind: 'para', text: 'Lesson 1.1 taught the letter to stand for a number, and Lesson 1.2 taught copies of that number to combine: $3x + 2x = 5x$ because three copies plus two copies is five copies. But some quantities grow not by addition of copies — by **multiplication of copies**. A culture of bacteria doubles every hour; a runner\\u2019s prize fund doubles every round of a tournament; the seats of our place-value system (Foundation Mathematics 1.1) march in thousands, ten-thousands, lakhs and crores, each seat ten times the last. Repeated addition got its own shorthand ($3x$ instead of $x + x + x$) back in Lesson 1.2. Repeated multiplication deserves the same dignity — and it gets one, the **power**, whose shorthand is so compact that the whole law book of this chapter fits in three lines.' },
-        { kind: 'para', text: 'The plan of this lesson: first define the power honestly (from repeated multiplication, with every word of the definition doing work), then read its anatomy (base, exponent, value), and then — the heart of the chapter — **prove the three exponent laws** from that definition rather than memorise them. The proofs are all the same one move: count the copies. That is the very move Lesson 1.2 used to prove the collection law, so the letter work of chapter 1 pays its first great dividend here. Along the way we keep every boundary honest: what zero does, what negative bases do to the sign, where the quotient law works and — crucially — where it does not (that failure is next lesson\\u2019s raw material).' },
+        { kind: 'para', text: 'Lesson 1.1 taught the letter to stand for a number, and Lesson 1.2 taught copies of that number to combine: $3x + 2x = 5x$ because three copies plus two copies is five copies. But some quantities grow not by addition of copies — by **multiplication of copies**. A culture of bacteria doubles every hour; a runner’s prize fund doubles every round of a tournament; the seats of our place-value system (Foundation Mathematics 1.1) march in thousands, ten-thousands, lakhs and crores, each seat ten times the last. Repeated addition got its own shorthand ($3x$ instead of $x + x + x$) back in Lesson 1.2. Repeated multiplication deserves the same dignity — and it gets one, the **power**, whose shorthand is so compact that the whole law book of this chapter fits in three lines.' },
+        { kind: 'para', text: 'The plan of this lesson: first define the power honestly (from repeated multiplication, with every word of the definition doing work), then read its anatomy (base, exponent, value), and then — the heart of the chapter — **prove the three exponent laws** from that definition rather than memorise them. The proofs are all the same one move: count the copies. That is the very move Lesson 1.2 used to prove the collection law, so the letter work of chapter 1 pays its first great dividend here. Along the way we keep every boundary honest: what zero does, what negative bases do to the sign, where the quotient law works and — crucially — where it does not (that failure is next lesson’s raw material).' },
         { kind: 'heading', text: 'What a Power Is: the Definition' },
         { kind: 'para', text: 'The definition follows the classic school texts closely in spirit, because it must: a power is a statement about repeated multiplication, and every law we prove later hangs off the exact wording. A quantity $a$ is said to be raised to the power $n$ when $n$ copies of $a$ are multiplied together. The number being copied is the **base**; the copy count is the **exponent** (older books, Hall and Knight among them, say **index**, plural **indices** — the same idea under a second name, and you will meet both names in examination papers).' },
         { kind: 'callout', tone: 'definition', title: 'Definition — power of a number', text: 'A base $a$ raised to a positive whole-number exponent $n$ is the product of $n$ copies of $a$. Thus $a^{n} = a \\cdot a \\cdot \\ldots \\cdot a$ with $a$ appearing exactly $n$ times. For example, $2^{5} = 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 = 32$ (five copies of 2), and $x^{4} = x \\cdot x \\cdot x \\cdot x$ (four copies of $x$).' },
@@ -356,7 +586,7 @@ export const chapter02: Chapter = {
         { kind: 'figure', caption: 'The copies ledger: $a^{2}$ (two copies) times $a^{3}$ (three copies) stacks all five copies of $a$ into $a^{5}$ — the count adds, $2 + 3 = 5$.', svg: copiesLedgerSvg() },
         { kind: 'callout', tone: 'insight', title: 'The same counting shape as Lesson 1.2', text: 'Compare the two proofs. Lesson 1.2 proved the collection law $3x + 2x = 5x$ by counting copies of $x$ under *addition*: three copies plus two copies is five copies. This chapter proves the product law $a^{2} \\cdot a^{3} = a^{5}$ by counting copies of $a$ under *multiplication*: two copies times three copies is five copies. One counting move, two operations — which is why both laws feel inevitable once seen. The difference matters just as much: addition of copies requires the *same letter part* (like terms); multiplication of copies requires the *same base*. $3x + 2y$ stays apart, and so does $a^{2} \\cdot b^{3}$.' },
         { kind: 'para', text: 'The quotient law is the same argument run backwards. Take $a^{5}/a^{2}$: five copies on top, two copies below, and the two below cancel two of the five above — leaving three. So $a^{5}/a^{2} = a^{3}$, and the 3 came from $5 - 2$. In letters: $a^{m}/a^{n} = a^{m-n}$, provided $m > n$ so that the subtraction $m - n$ stays a genuine count of leftover copies. Check it: $2^{5}/2^{2} = 32/4 = 8 = 2^{3}$. The law works, and its whole content is cancellation.' },
-        { kind: 'callout', tone: 'warn', title: 'Caution — the quotient law has a boundary, and it will matter', text: 'The moment $m \\le n$, the subtraction $m - n$ is no longer a count: $2^{2}/2^{5} = 4/32 = 1/8$, and no positive exponent says "one over eight copies". The classical school course simply forbids this case — our law table will carry the condition $m > n$ in brackets, exactly as the older texts do. But the honest reaction is curiosity, not avoidance: $1/8$ is a perfectly good number (ANS chapter 7 built it), and Lesson 2.2 will *repair* the exponent family until it can say $2^{-3} = 1/8$ with every old law still true. The boundary is next lesson\\u2019s doorway.' },
+        { kind: 'callout', tone: 'warn', title: 'Caution — the quotient law has a boundary, and it will matter', text: 'The moment $m \\le n$, the subtraction $m - n$ is no longer a count: $2^{2}/2^{5} = 4/32 = 1/8$, and no positive exponent says "one over eight copies". The classical school course simply forbids this case — our law table will carry the condition $m > n$ in brackets, exactly as the older texts do. But the honest reaction is curiosity, not avoidance: $1/8$ is a perfectly good number (ANS chapter 7 built it), and Lesson 2.2 will *repair* the exponent family until it can say $2^{-3} = 1/8$ with every old law still true. The boundary is next lesson’s doorway.' },
         {
           kind: 'derivation',
           title: 'The Power-of-a-Power Law — raising a power to a power',
@@ -394,10 +624,10 @@ export const chapter02: Chapter = {
           title: 'Theorem — the sign law for negative bases',
           text: 'For a positive base $a$ and positive exponent $n$: $(-a)^{n}$ is **positive** when $n$ is even and **negative** when $n$ is odd. The rule is verified for every $a$ in $1$ through $9$ and every $n$ in $1$ through $12$ — and its reason is one line long: each copy of $-a$ flips the sign, and $n$ flips cancel in pairs exactly when $n$ is even. Equivalently, $(-a)^{n} = a^{n}$ for even $n$ and $(-a)^{n} = -a^{n}$ for odd $n$.',
         },
-        { kind: 'callout', tone: 'warn', title: 'Caution — brackets decide: (−2)² against −2²', text: 'Without brackets, the exponent binds to the number it touches: $-2^{2}$ means $-(2^{2}) = -4$, the negation applied *after* the power. With brackets, the base itself is negative: $(-2)^{2} = 4$. The two agree exactly when the exponent is odd ($(-2)^{3} = -8 = -2^{3}$) and disagree on every even exponent — a census over bases $1$ through $9$ and exponents $1$ through $12$ confirms 54 agreements (all odd) and 54 disagreements (all even). Lesson 1.3\\u2019s rule — negatives ride in brackets — is doing precise work here.' },
+        { kind: 'callout', tone: 'warn', title: 'Caution — brackets decide: (−2)² against −2²', text: 'Without brackets, the exponent binds to the number it touches: $-2^{2}$ means $-(2^{2}) = -4$, the negation applied *after* the power. With brackets, the base itself is negative: $(-2)^{2} = 4$. The two agree exactly when the exponent is odd ($(-2)^{3} = -8 = -2^{3}$) and disagree on every even exponent — a census over bases $1$ through $9$ and exponents $1$ through $12$ confirms 54 agreements (all odd) and 54 disagreements (all even). Lesson 1.3’s rule — negatives ride in brackets — is doing precise work here.' },
         { kind: 'heading', text: 'Exponent or Coefficient? the Contrast That Decides' },
         { kind: 'para', text: 'Lesson 1.1 staged the contrast $3a$ against $a^{3}$ (12 against 64 at $a = 4$); now we can say precisely why they differ. A **coefficient** multiplies — it is a number of copies *added*. An **exponent** counts copies *multiplied*. The two move a quantity at different speeds, which is why $2 \\cdot 3 = 6$ while $2^{3} = 8$, and why $5 \\cdot 2 = 10$ while $5^{2} = 25$. When an expression carries both ($3x^{4}$), read it as a partnership: 3 copies of $x^{4}$ — the coefficient answers "how many blocks", the exponent answers "how heavy is each block".' },
-        { kind: 'para', text: 'The same reading explains the oldest trap in the book: the exponent does **not** distribute over addition. $(3 + 2)^{2} = 5^{2} = 25$, while $3^{2} + 2^{2} = 9 + 4 = 13$ — and Lesson 1.3\\u2019s lie-detector already swept the pair $(a + b)^{2}$ and $a^{2} + b^{2}$ over the grid $1$ through $10$ in each direction and found disagreement in all 100 cells. The missing piece is the cross-term $2 \\cdot 3 \\cdot 2 = 12$ (two of each pair, multiplied): $9 + 12 + 4 = 25$. Chapter 3 will expand $(a + b)^{2}$ properly with the distributive law; for now the census verdict stands — powers of a *sum* are not sums of powers.' },
+        { kind: 'para', text: 'The same reading explains the oldest trap in the book: the exponent does **not** distribute over addition. $(3 + 2)^{2} = 5^{2} = 25$, while $3^{2} + 2^{2} = 9 + 4 = 13$ — and Lesson 1.3’s lie-detector already swept the pair $(a + b)^{2}$ and $a^{2} + b^{2}$ over the grid $1$ through $10$ in each direction and found disagreement in all 100 cells. The missing piece is the cross-term $2 \\cdot 3 \\cdot 2 = 12$ (two of each pair, multiplied): $9 + 12 + 4 = 25$. Chapter 3 will expand $(a + b)^{2}$ properly with the distributive law; for now the census verdict stands — powers of a *sum* are not sums of powers.' },
         {
           kind: 'example',
           title: 'Simplify 2x³ · 3x⁴ and evaluate the result at x = 2',
@@ -418,7 +648,13 @@ export const chapter02: Chapter = {
           ],
         },
         { kind: 'heading', text: 'Powers at Work: Growth That Compounds' },
-        { kind: 'para', text: 'Why did arithmetic spend centuries developing this shorthand? Because repeated multiplication is how the world actually grows. A population that doubles every hour is a power of 2 in disguise; money at compound interest is a power of the growth factor; and the seat names of Foundation Mathematics 1.1 — thousand, lakh, crore — are the powers of ten wearing everyday clothes. The practical signature of a power is **compounding**: adding one to the exponent does not add a fixed amount, it multiplies the whole value by the base. The tower $2^{n}$ climbs $2, 4, 8, 16, 32, \\ldots$ — slowly at first, then unreasonably. By $n = 30$ the tower stands above a billion: $2^{30} = 1{,}073{,}741{,}824$, which is why a computer\\u2019s "gibibyte" (algebraically $2^{30}$ bytes) slightly overshadows the decimal "gigabyte" ($10^{9} = 1{,}000{,}000{,}000$ bytes) — the same exponent, different base, a real seven-percent gap. The same tower crushes $3^{13} = 1{,}594{,}323$ despite the larger base: thirty copies of 2 outweigh thirteen copies of 3.' },
+        { kind: 'para', text: 'Why did arithmetic spend centuries developing this shorthand? Because repeated multiplication is how the world actually grows. A population that doubles every hour is a power of 2 in disguise; money at compound interest is a power of the growth factor; and the seat names of Foundation Mathematics 1.1 — thousand, lakh, crore — are the powers of ten wearing everyday clothes. The practical signature of a power is **compounding**: adding one to the exponent does not add a fixed amount, it multiplies the whole value by the base. The tower $2^{n}$ climbs $2, 4, 8, 16, 32, \\ldots$ — slowly at first, then unreasonably. By $n = 30$ the tower stands above a billion: $2^{30} = 1{,}073{,}741{,}824$, which is why a computer’s "gibibyte" (algebraically $2^{30}$ bytes) slightly overshadows the decimal "gigabyte" ($10^{9} = 1{,}000{,}000{,}000$ bytes) — the same exponent, different base, a real seven-percent gap. The same tower crushes $3^{13} = 1{,}594{,}323$ despite the larger base: thirty copies of 2 outweigh thirteen copies of 3.' },
+        {
+          kind: 'image',
+          caption: 'The compounding scene, in ink and wash: a laboratory bench where a small culture doubles hour by hour — every tick of the hourglass multiplies the whole count by the base, which is why the tower climbs slowly at first, then unreasonably. The worked example below walks exactly this walk.',
+          src: '/figures/elementary-algebra/al-powers-and-the-laws-of-exponents.webp',
+          alt: 'A hand-drawn ink sketch with warm watercolor wash in warm amber, orange and teal on cream paper: a wooden laboratory bench holding a row of glass petri dishes whose circular bacterial colonies grow visibly larger and denser from left to right, a plain hourglass standing beside the dishes, a brass microscope and a stack of notebooks at the bench end.',
+        },
         {
           kind: 'example',
           title: 'A culture of 5 bacteria doubles every hour: N(t) = 5 · 2ᵗ. Find N(6), and the first hour the count passes 1000',
@@ -429,10 +665,10 @@ export const chapter02: Chapter = {
             'Hence the count passes 1000 first at $t = 8$ hours — between the 7th and 8th doublings, exactly the compounding jump the tower diagram promised.',
           ],
         },
-        { kind: 'para', text: 'A final teaser, verified by a full sweep rather than claimed on faith: compare $2^{n}$ with $n^{2}$ for every $n$ from 1 to 20. The census has three regimes. They *tie* at $n = 2$ ($4 = 4$) and $n = 4$ ($16 = 16$); the square wins exactly once, at $n = 3$ ($9 > 8$); and from $n = 5$ onward the power wins every single time — $32 > 25$, $64 > 36$, and the gap only ever widens. This is a miniature of one of mathematics\\u2019 deep patterns (exponential growth eventually outruns polynomial growth), and the pattern\\u2019s full story belongs to later books. What belongs here is the *method*: the census settled the question by checking every case, the same sweep discipline Lesson 1.1 used on the misreadings and this chapter\\u2019s verifier ran over 18 bases and 8 exponent pairs for each law.' },
+        { kind: 'para', text: 'A final teaser, verified by a full sweep rather than claimed on faith: compare $2^{n}$ with $n^{2}$ for every $n$ from 1 to 20. The census has three regimes. They *tie* at $n = 2$ ($4 = 4$) and $n = 4$ ($16 = 16$); the square wins exactly once, at $n = 3$ ($9 > 8$); and from $n = 5$ onward the power wins every single time — $32 > 25$, $64 > 36$, and the gap only ever widens. This is a miniature of one of mathematics’ deep patterns (exponential growth eventually outruns polynomial growth), and the pattern’s full story belongs to later books. What belongs here is the *method*: the census settled the question by checking every case, the same sweep discipline Lesson 1.1 used on the misreadings and this chapter’s verifier ran over 18 bases and 8 exponent pairs for each law.' },
         { kind: 'terms', items: [
           { term: 'Base', def: 'The number being copied in a power. In $a^{n}$ the base is $a$ — the quantity that appears $n$ times in the expanded product. In $(-2)^{5}$ the base is $-2$ (brackets make the whole signed number the base).' },
-          { term: 'Exponent (index)', def: 'The count of copies in a power. In $a^{n}$ the exponent $n$ says how many copies of $a$ are multiplied. Older British texts — Hall and Knight\\u2019s among them — call it the index (plural: indices); the two names are interchangeable.' },
+          { term: 'Exponent (index)', def: 'The count of copies in a power. In $a^{n}$ the exponent $n$ says how many copies of $a$ are multiplied. Older British texts — Hall and Knight’s among them — call it the index (plural: indices); the two names are interchangeable.' },
           { term: 'Power', def: 'The product of $n$ copies of a base: $a^{n}$. Read aloud as "the $n$-th power of $a$" or "$a$ to the $n$". The square ($n = 2$) and cube ($n = 3$) carry their geometric nicknames from area and volume.' },
           { term: 'First power', def: 'The exponent 1 changes nothing: $a^{1} = a$, one copy multiplied by nothing. The notation marks that no multiplication has happened yet.' },
           { term: 'Product law of exponents', def: 'Multiplying powers of the same base adds the exponents: $a^{m} \\cdot a^{n} = a^{m+n}$. Proved by counting copies — a run of $m$ copies times a run of $n$ copies is one run of $m + n$ copies.' },
@@ -473,7 +709,7 @@ export const chapter02: Chapter = {
               q: 'The exponent does not distribute over addition: $(3 + 2)^{2}$ equals',
               options: ['13', '25', '36', '10'],
               answer: 1,
-              explain: 'Brackets first (FM 2.8): $(3 + 2)^{2} = 5^{2} = 25$. The distractors are the three misreads: 13 is the distribute-everything error $3^{2} + 2^{2} = 9 + 4$ — it misses the cross term $2 \\cdot 3 \\cdot 2 = 12$ (and Lesson 1.3\\u2019s census showed the pair disagreeing in all 100 cells of the $[1..10]$ grid); 36 is $(3 \\cdot 2)^{2}$ — the plus quietly turned into a times; 10 is $2(3 + 2)$ — the exponent read as a multiplier of the sum.',
+              explain: 'Brackets first (FM 2.8): $(3 + 2)^{2} = 5^{2} = 25$. The distractors are the three misreads: 13 is the distribute-everything error $3^{2} + 2^{2} = 9 + 4$ — it misses the cross term $2 \\cdot 3 \\cdot 2 = 12$ (and Lesson 1.3’s census showed the pair disagreeing in all 100 cells of the $[1..10]$ grid); 36 is $(3 \\cdot 2)^{2}$ — the plus quietly turned into a times; 10 is $2(3 + 2)$ — the exponent read as a multiplier of the sum.',
             },
           ],
         },
@@ -533,6 +769,12 @@ export const chapter02: Chapter = {
                     'Hence the simplified form reads $3^{3} = 27$ — the cancellation removed exactly two copies.',
                   ],
                   answer: '$x^{3}$ (27 at $x = 3$, both sides)',
+                  figures: [
+                    {
+                      caption: 'The cancellation of this solution, counted: five copies of $x$ on top, the two below cancel two above, three survive — priced at $x = 3$ where 243 ÷ 9 = 27 = 3³.',
+                      svg: quotientCancellationSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Simplify $(y^{2})^{5}$, then verify at $y = 2$.',
@@ -542,6 +784,12 @@ export const chapter02: Chapter = {
                     'Now, the simplified form reads $2^{10} = 1024$ — the rectangle held exactly a thousand and twenty-four copies.',
                   ],
                   answer: '$y^{10}$ (1024 at $y = 2$, both sides)',
+                  figures: [
+                    {
+                      caption: 'The rectangle this solution names: $(y^{2})^{5}$ stacks five rows of two copies of $y$ — 10 copies in all, checked at $y = 2$ where $4^{5} = 1024 = 2^{10}$.',
+                      svg: powerTowerRectangleSvg(),
+                    },
+                  ],
                 },
               ],
             },
@@ -575,6 +823,12 @@ export const chapter02: Chapter = {
                     'Hence the order mattered: dividing first, then multiplying — $p^{5}$, not $p^{7-4-2} = p$.',
                   ],
                   answer: '$p^{5}$ (32 at $p = 2$, both sides)',
+                  figures: [
+                    {
+                      caption: 'The left-to-right order this solution keeps: divide first ($p^{7} ÷ p^{4} = p^{3}$), then multiply ($p^{3} · p^{2} = p^{5}$) — with the wrong-order path $p^{7-4-2} = p$ priced in red at $p = 2$ (2 against 32).',
+                      svg: orderMattersSvg(),
+                    },
+                  ],
                 },
               ],
             },
@@ -599,6 +853,12 @@ export const chapter02: Chapter = {
                     'Hence the count first exceeds 1000 at hour 8 — one doubling turned 640 into 1280, the compounding jump.',
                   ],
                   answer: '$N(6) = 320$; the count first passes 1000 at $t = 8$',
+                  figures: [
+                    {
+                      caption: 'The walk this solution takes: $N(t) = 5 · 2^{t}$ at $t = 6, 7, 8$ — 320, 640, 1280 against the 1000 line, first crossed at $t = 8$.',
+                      svg: doublingWalkSvg(),
+                    },
+                  ],
                 },
               ],
             },
@@ -639,6 +899,12 @@ export const chapter02: Chapter = {
                     'Hence the pattern is a miniature of exponential-versus-polynomial growth: each step multiplies $2^{n}$ by 2 but adds only a shrinking sliver to $n^{2}$ — the gap from $n$ to $n+1$ on the square side is $2n + 1$, while the power side doubles. The full story of that divergence belongs to later books; the census method belongs here.',
                   ],
                   answer: 'ties at $n = 2, 4$; the square wins only at $n = 3$; $2^{n} > n^{2}$ for every $n \\ge 5$',
+                  figures: [
+                    {
+                      caption: 'The census this solution reports: $2^{n}$ against $n^{2}$ over every $n$ from 1 to 20 — ties at 2 and 4, the square\u2019s lone win at 3, power wins from 5 onward, and the widening gap priced at $n = 20$.',
+                      svg: censusPanelSvg(),
+                    },
+                  ],
                 },
               ],
             },

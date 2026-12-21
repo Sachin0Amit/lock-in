@@ -44,4 +44,9 @@ r.prereqChips = Array.prototype.slice.call(document.querySelectorAll('a'))
   .filter(function (a) { return /al-expressions-terms-like-terms|fm-numbers-digits-place-value/.test(a.href || ''); }).length;
 r.docScrollW = document.documentElement.scrollWidth;
 r.innerWidth = window.innerWidth;
+var raster = document.querySelector('.lesson-body img[src*="al-powers-and-the-laws-of-exponents"]');
+r.rasterPresent = !!raster;
+r.rasterLoaded = raster ? raster.naturalWidth : 0;
+var solFigs = Array.prototype.slice.call(document.querySelectorAll('figure svg')).filter(function (x) { return x.getAttribute('viewBox') === '0 0 720 310' || x.getAttribute('viewBox') === '0 0 720 320' || x.getAttribute('viewBox') === '0 0 720 330'; });
+r.solutionSvgCount = solFigs.length;
 JSON.stringify(r);

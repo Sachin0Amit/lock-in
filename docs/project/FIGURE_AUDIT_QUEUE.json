@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
  "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
  "cursor": 73,
  "stats": {
-  "lessonsWithFigures": 1040,
-  "figureTotal": 3761,
-  "done": 82,
-  "pending": 958
+  "lessonsWithFigures": 1050,
+  "figureTotal": 3803,
+  "done": 83,
+  "pending": 967
  },
  "items": [
   {
@@ -766,7 +766,7 @@
    "lessonId": "al-translating-words-into-symbols",
    "bookId": "elementary-algebra",
    "chapter": 1,
-   "figures": 11,
+   "figures": 2,
    "status": "done",
    "lastAudited": "2026-12-21"
   },
@@ -774,8 +774,8 @@
    "lessonId": "al-powers-and-the-laws-of-exponents",
    "bookId": "elementary-algebra",
    "chapter": 2,
-   "figures": 2,
-   "status": "pending"
+   "figures": 7,
+   "status": "done"
   },
   {
    "lessonId": "al-zero-and-negative-exponents-another-repair",
@@ -5772,6 +5772,34 @@
    "status": "pending"
   },
   {
+   "lessonId": "mod-bohrs-rescue",
+   "bookId": "modern-physics",
+   "chapter": 3,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "mod-energy-level-arithmetic",
+   "bookId": "modern-physics",
+   "chapter": 3,
+   "figures": 5,
+   "status": "pending"
+  },
+  {
+   "lessonId": "mod-the-series-census",
+   "bookId": "modern-physics",
+   "chapter": 3,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "mod-the-models-limits",
+   "bookId": "modern-physics",
+   "chapter": 3,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
    "lessonId": "fecon-scarcity-and-choice",
    "bookId": "foundation-economics",
    "chapter": 1,
@@ -7210,6 +7238,48 @@
    "lessonId": "qchem-commutator-pair",
    "bookId": "quantum-chemistry",
    "chapter": 2,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "qchem-the-box-solved",
+   "bookId": "quantum-chemistry",
+   "chapter": 3,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "qchem-conjugation-application",
+   "bookId": "quantum-chemistry",
+   "chapter": 3,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "qchem-oscillator-and-rotor",
+   "bookId": "quantum-chemistry",
+   "chapter": 3,
+   "figures": 5,
+   "status": "pending"
+  },
+  {
+   "lessonId": "qchem-tunnelling-craft",
+   "bookId": "quantum-chemistry",
+   "chapter": 3,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "qchem-delocalization-conjugation",
+   "bookId": "quantum-chemistry",
+   "chapter": 3,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "qchem-hydrate-nmr-tour",
+   "bookId": "quantum-chemistry",
+   "chapter": 3,
    "figures": 4,
    "status": "pending"
   },
