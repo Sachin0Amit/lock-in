@@ -148,8 +148,8 @@ const qchemMFig1 = (): string => {
   // incident / reflected / transmitted arrows
   p.push(qchemMArrow(52, yE + 26, 140, yE + 26, cM.teal, 2.4))
   p.push(qchemMTxt(88, yE + 44, 'incident ψ — oscillating', 10.5, cM.teal, 'middle'))
-  p.push(qchemMArrow(140, yE + 44, 62, yE + 44, cM.amber, 2.2))
-  p.push(qchemMTxt(104, yE + 62, 'reflected', 10.5, cM.amber, 'middle'))
+  p.push(qchemMArrow(140, yE + 58, 62, yE + 58, cM.amber, 2.2))
+  p.push(qchemMTxt(104, yE + 76, 'reflected', 10.5, cM.amber, 'middle'))
   p.push(qchemMArrow(436, yE + 26, 620, yE + 26, cM.green, 2.4))
   p.push(qchemMTxt(528, yE + 44, 'transmitted — smaller but alive', 10.5, cM.green, 'middle'))
   // width bracket
@@ -178,7 +178,7 @@ const qchemMFig2 = (): string => {
   // the daughter nucleus (Rn-222) drawn as a disc left of R
   p.push(`<circle cx="${rToX(3.2)}" cy="${yBase - 10}" r="34" fill="${cM.mint}" opacity="0.35"/>`)
   p.push(`<circle cx="${rToX(3.2)}" cy="${yBase - 10}" r="34" fill="none" stroke="${cM.teal}" stroke-width="2"/>`)
-  p.push(qchemMTxt(rToX(3.2), yBase - 6, 'Rn-222', 10.5, cM.tealInk, 'middle', '700'))
+  p.push(qchemMTxt(rToX(3.2), yBase - 13, 'Rn-222', 10.5, cM.tealInk, 'middle', '700'))
   // the Coulomb tail V(r) = 247.67/r from R to 70 fm
   const curve: [number, number][] = []
   for (let i = 0; i <= 130; i++) {
@@ -256,7 +256,7 @@ const qchemMFig3 = (): string => {
   // the flip arrow across the barrier top
   p.push(qchemMArrow(xC - 100, 130, xC + 100, 130, cM.amber, 2.4))
   p.push(qchemMTxt(xC, 120, 'the flip — through the wall, not over it', 11, cM.amber, 'middle', '700'))
-  p.push(qchemMPill(340, 356, 'tunnelling clock: 23.79 GHz = 9.84e-05 eV — classical bend clock: 1197x faster', 12))
+  p.push(qchemMPill(340, 361, 'tunnelling clock: 23.79 GHz = 9.84e-05 eV — classical bend clock: 1197x faster', 12))
   return qchemMSvg(680, 384, 'The ammonia inversion double well: the umbrella-bend potential with two wells for nitrogen below and above the hydrogen plane, a barrier of 2020 per cm (24.15 kJ per mole) at the planar top, the symmetric and antisymmetric doublet rungs in the wells whose splitting of 0.7933 per cm is drawn magnified about a thousand times for visibility, and the flip arrow that crosses the wall rather than climbing it.', p)
 }
 

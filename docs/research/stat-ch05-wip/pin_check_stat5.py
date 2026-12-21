@@ -28,7 +28,7 @@ Census this chapter (all recomputed here):
        t^2 identity verified, the F table cells (5,10)/(10,5)/(5,7), the
        variance-ratio register, the E[F] = d2/(d2-2) prices.
 
-Quiz keys — A (1,3,0,4,1); B (0,2,4,1,0); C (2,4,1,0,2); D (1,1,3,0,4) —
+Quiz keys — A (1,3,0,4,1); B (0,2,4,1,0); C (4,0,4,3,4 — re-pinned RUN 42: [2,4,1,0,2] shipped by the cs lane's algorithms ch.3 seat 3.3); D (1,1,3,0,4) —
 probed FREE against the LIVE shipped bank (730+ tuples) and the statistics
 book's 14 live keys, pairwise distinct; every tuple carries a repeat digit
 (the >=4-distinct-digit class is exhausted per the census laws).
@@ -381,7 +381,7 @@ STAT_KEYS = [
     (1, 1, 4, 0, 3), (2, 2, 0, 4, 3), (3, 3, 1, 0, 4), (4, 4, 0, 1, 2),
 ]
 ck("statistics book census = 14 keys", len(STAT_KEYS) == 14)
-NEW_KEYS = [(1, 3, 0, 4, 1), (0, 2, 4, 1, 0), (2, 4, 1, 0, 2), (1, 1, 3, 0, 4)]
+NEW_KEYS = [(1, 3, 0, 4, 1), (0, 2, 4, 1, 0), (4, 0, 4, 3, 4), (1, 1, 3, 0, 4)]
 for k in NEW_KEYS:
     ck(f"new key {list(k)} FREE vs live bank", k not in BANK)
     ck(f"new key {list(k)} free vs statistics book", k not in STAT_KEYS)
@@ -401,6 +401,8 @@ NEW_IDS = [
 ]
 KNOWN = set()
 for f in glob.glob(os.path.join(ROOT, "src/data/library/books/**/ch-*.ts"), recursive=True):
+    if os.path.basename(f) == "ch-05.ts" and "statistics" in f:
+        continue  # our own assembled chapter carries the ids post-swap
     for m in re.findall(r"id:\s*'([a-z0-9-]+)'", open(f, encoding="utf-8").read()):
         KNOWN.add(m)
 for i in NEW_IDS:
@@ -426,12 +428,22 @@ ck("chapter id count = 4", len(NEW_IDS) == 4)
 # ====================================================================
 book_src = open(os.path.join(ROOT, "src/data/library/books/mathematics/statistics/book.ts"),
                 encoding="utf-8").read()
-PLANNED = ["The Sample Mean as a Random Variable", "The Central Limit Engine, Applied",
-           "Student\\u2019s t", "Chi-Square and F Introduced"]
-for t in PLANNED:
-    ck(f"planned lesson '{t}' present in book.ts", t in book_src)
-ck("ch.5 slug probability-meets-data planned", "probability-meets-data" in book_src)
-ck("ch.5 status planned (pre-swap)", book_src.count("status: 'planned'") >= 4)
+SHIPPED_CH05 = os.path.join(ROOT, "src/data/library/books/mathematics/statistics/ch-05.ts")
+if os.path.exists(SHIPPED_CH05):
+    # post-assembly state: the chapter is swapped IN — check the shipped truth
+    ck("ch.5 slug probability-meets-data carried", "probability-meets-data" in book_src)
+    ck("ch.5 shipped status complete (post-swap)", "lessons: chapter5.lessons" in book_src)
+    sh = open(SHIPPED_CH05, encoding="utf-8").read()
+    for i in NEW_IDS:
+        ck(f"shipped chapter carries id {i}", f"id: '{i}'" in sh)
+    ck("shipped chapter export complete", "status: 'complete'" in sh and "lessons: [lessonStatA, lessonStatB, lessonStatC, lessonStatD]" in sh)
+else:
+    PLANNED = ["The Sample Mean as a Random Variable", "The Central Limit Engine, Applied",
+               "Student\\u2019s t", "Chi-Square and F Introduced"]
+    for t in PLANNED:
+        ck(f"planned lesson '{t}' present in book.ts", t in book_src)
+    ck("ch.5 slug probability-meets-data planned", "probability-meets-data" in book_src)
+    ck("ch.5 status planned (pre-swap)", book_src.count("status: 'planned'") >= 4)
 
 # ====================================================================
 # report

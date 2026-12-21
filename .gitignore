@@ -2365,3 +2365,10 @@ strays-backup*
 !/scripts/alg3-crops.mjs
 !/scripts/sweep_vlm_alg3.sh
 !/scripts/e2e-cs68.sh
+<<<<<<< HEAD
+=======
+!/scripts/backup_strays_run42.py
+!/scripts/assemble_stat5.py
+!/scripts/verify-stat-ch05.ts
+!/scripts/e2e-qchem3.sh
+>>>>>>> b60f6763 (exam-gap RUN 42: statistics ch.5 'Probability Meets Data: Sampling Distributions' CLOSED COMPLETE 4/4 (27,918 words) from the run-41 staged ground + the qchem3 rider SVG ladder PAID — pin re-pinned at STATE (seat C [4,0,4,3,4]; the cs lane shipped [2,4,1,0,2]; 172/172 assembly-aware); the wave staged D whole and killed B/C empty twice -> ORCHESTRATOR-WRITES B/C (the eng-31/cs-69 ladder law) with honest word-floor expansions (B 6,098 / C 6,082 incl. the 26-batch fixed-point design arithmetic and the E[T²]=df/(df−2) boundary); assemble_stat5.py -> ch-05.ts 276,077 chars + book.ts swap + STATUS refresh; verify-stat-ch05 36/36 ALL GREEN (18 whole-book keys pairwise distinct + library-fresh vs the LIVE 733-bank, census 2/3/3/3/2/2 x4, figure floors, prereqs, palette/TeX laws); qchem3: all six parts fixed at source by the rider agent, ch-03.ts re-assembled, verify-qchem-ch03 46/46, fresh audit 0 issues / 26 SVGs (the 40->30->0 ladder closed), e2e-qchem3.sh written (its run + the stat e2e grid + the VLM sweep + the 25-finding stat svg ladder ride RUN 43's opening per the run-40->41 precedent); gates: pack v4 1062 written (+4 EXACTLY), tsc 0 repo-wide, lint 0 NEW (12 pre-existing tracked debris), fresh build, routes 200 x5, coverage 867/867, toc 4023/4023; ledgers: PROGRESS merge markers union-resolved NEVER-FORK (csRun69 + examGapRun41 kept; 290 keys valid) + examGapRun42, pointer -> RUN 43 slot 2 biology (riders first), WORKLOG root+project, DETAILED_LOG, SOURCE_LOG provenance, WORK_INVENTORY regenerated; no lesson left in flight; no token in any file)

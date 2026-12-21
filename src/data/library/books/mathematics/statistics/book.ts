@@ -3,17 +3,20 @@ import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
 
 /**
  * Statistics — the nineteenth book of the Mathematics shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane RUN 29, 2026-12-17) — ch.1 'Data and
- * Its Shapes' + ch.2 'Central Tendency' + ch.3 'Dispersion' COMPLETE (10
- * written lessons) and ch.4 'Bivariate Data: Correlation and Regression'
+ * STATUS: IN-PROGRESS (exam-gap lane RUN 42, 2026-12-22) — ch.1 'Data and
+ * Its Shapes' + ch.2 'Central Tendency' + ch.3 'Dispersion' + ch.4
+ * 'Bivariate Data: Correlation and Regression' COMPLETE (14 written
+ * lessons) and ch.5 'Probability Meets Data: Sampling Distributions'
  * COMPLETE (4/4 lessons, the ALL-SUBJECTS rotation slot 1's mathematics
- * visit; the maths-lane collision check NEGATIVE at STATE time — the maths
- * lane is on arithmetic-and-number-systems ch.4). Chapters 5-8 planned
- * (13 planned lessons). Lesson ids use the `stat-` prefix.
+ * visit closed from the run-41 staged ground; the STATE-time sibling
+ * collision checks NEGATIVE — the maths lane holds geometry cg-* ch.3).
+ * Chapters 6-8 planned (13 planned lessons). Lesson ids use the `stat-`
+ * prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Foundation Mathematics ch. 10
  * 'Data and Graphs' banked the first census; Probability Theory hands
@@ -70,15 +73,9 @@ const chapters: Chapter[] = [
     slug: 'probability-meets-data',
     title: 'Probability Meets Data: Sampling Distributions',
     summary:
-      'The bridge from Probability Theory: random sampling done honestly, the sample mean as a random variable, the standard error, the sampling distribution of the mean for large samples (the central limit theorem APPLIED — its proof remaining Probability Theory\u2019s promise), the finite-population correction, Student\u2019s t introduced for small samples with its story verified (Gosset, 1908), and the chi-square and F distributions introduced as the tables the testing chapters will spend.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Sample Mean as a Random Variable',
-      'The Central Limit Engine, Applied',
-      'Student\u2019s t',
-      'Chi-Square and F Introduced',
-    ],
+      'The bridge from Probability Theory: random sampling done honestly, the sample mean as a random variable, the standard error, the sampling distribution of the mean for large samples (the central limit theorem applied — its proof remaining Probability Theory’s promise), the finite-population correction, Student’s t introduced for small samples with its story verified (Gosset, 1908), and the chi-square and F distributions introduced as the tables the testing chapters will spend.',
+    status: 'complete',
+    lessons: chapter5.lessons,
   },
   {
     number: 6,

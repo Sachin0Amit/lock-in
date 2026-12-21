@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-22 03:32:13 (Asia/Kolkata)",
+  "generated": "2026-12-22 04:16:22 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -22772,7 +22772,7 @@
         "description": "The book that makes the sample speak. Data and its shapes; central tendency with every measure’s failure mode shown; dispersion with the computational formula derived; bivariate data — Pearson’s r bounded by derivation, Spearman’s ranks, and the two regression lines with least squares derived twice (Differential Calculus’s minimization and Linear Algebra’s projection — the cross-references both books asked for); sampling distributions with the central-limit engine applied and Student’s t introduced with its verified story; estimation with confidence intervals and the honest reading discipline; and the hypothesis-testing family — z, t, chi-square, ANOVA — with p-values read correctly and the multiple-comparisons hazard named. Cross-references Foundation Mathematics, Probability Theory, Differential Calculus and Linear Algebra; hands off to the data-science doorstep and the economics shelf.",
         "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 4,
+        "chaptersWritten": 5,
         "chapters": [
           {
             "number": 1,
@@ -23768,17 +23768,257 @@
             "number": 5,
             "slug": "probability-meets-data",
             "title": "Probability Meets Data: Sampling Distributions",
-            "summary": "The bridge from Probability Theory: random sampling done honestly, the sample mean as a random variable, the standard error, the sampling distribution of the mean for large samples (the central limit theorem APPLIED — its proof remaining Probability Theory’s promise), the finite-population correction, Student’s t introduced for small samples with its story verified (Gosset, 1908), and the chi-square and F distributions introduced as the tables the testing chapters will spend.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Sample Mean as a Random Variable",
-              "The Central Limit Engine, Applied",
-              "Student’s t",
-              "Chi-Square and F Introduced"
+            "summary": "The bridge from Probability Theory: random sampling done honestly, the sample mean as a random variable, the standard error, the sampling distribution of the mean for large samples (the central limit theorem applied — its proof remaining Probability Theory’s promise), the finite-population correction, Student’s t introduced for small samples with its story verified (Gosset, 1908), and the chi-square and F distributions introduced as the tables the testing chapters will spend.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "stat-the-sample-mean-as-a-random-variable",
+                "number": "5.1",
+                "title": "The Sample Mean as a Random Variable",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7256,
+                "readMins": 36,
+                "concepts": [
+                  "sampling distribution",
+                  "standard error",
+                  "sampling variability",
+                  "finite-population correction",
+                  "unbiased estimator",
+                  "with and without replacement",
+                  "Chebyshev inequality",
+                  "square-root law"
+                ],
+                "objectives": [
+                  "Define the sampling distribution of the sample mean and keep it distinct from the population’s distribution and one sample’s own data distribution.",
+                  "Verify E[x̄] = mu on a complete enumeration and argue it from linearity of expectation for every sample size n.",
+                  "Compute the standard error σ/√n at any n and use the quadruple-n law to halve the error.",
+                  "Apply the finite-population correction sqrt((N−n)/(N−1)) with and without replacement, and say honestly when it can be ignored.",
+                  "Contrast the Chebyshev bound with the normal approximation at n = 64 and name precisely what each statement owns."
+                ],
+                "prerequisites": [
+                  "stat-populations-samples-data-types",
+                  "stat-variance-and-standard-deviation-derived"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 19,
+                  "table": 7,
+                  "figure": 4,
+                  "list": 2,
+                  "callout": 6,
+                  "example": 2,
+                  "derivation": 2,
+                  "formula": 4,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1,
+                  "insight": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "stat-the-central-limit-engine-applied",
+                "number": "5.2",
+                "title": "The Central Limit Engine, Applied",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6098,
+                "readMins": 30,
+                "concepts": [
+                  "central limit theorem",
+                  "sampling distribution of the mean",
+                  "standard error of the mean",
+                  "continuity correction",
+                  "sample proportion",
+                  "success-failure condition",
+                  "lattice distribution",
+                  "normal approximation"
+                ],
+                "objectives": [
+                  "State what the central limit theorem licenses in practice and what it still leaves unproved: the shape of the sample mean’s distribution turns normal as n grows, whatever the population’s shape, provided sigma is finite and the draws are independent.",
+                  "Run the z recipe for the sample mean end to end: standardise with sigma over root n, read the normal tail, and price the answer at four decimal places.",
+                  "Compare an exact enumeration against the naive and continuity-corrected normal approximations on the same question, and say precisely what the correction buys.",
+                  "Operate the sample-proportion engine with the success-failure condition as its gate: SD(p-hat) = sqrt(p(1−p)/n), np >= 10 and n(1−p) >= 10.",
+                  "Name the failure modes honestly — lattice boundaries, small n, infinite sigma — and hand each one to the right next engine (5.3’s t, ch.6’s intervals, ch.7’s tests)."
+                ],
+                "prerequisites": [
+                  "stat-the-sample-mean-as-a-random-variable",
+                  "stat-variance-and-standard-deviation-derived"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 19,
+                  "figure": 4,
+                  "table": 1,
+                  "callout": 2,
+                  "derivation": 1,
+                  "example": 1,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "stat-students-t",
+                "number": "5.3",
+                "title": "Student's t",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6082,
+                "readMins": 30,
+                "concepts": [
+                  "Student's t distribution",
+                  "degrees of freedom",
+                  "t statistic",
+                  "heavy tails",
+                  "critical value",
+                  "two-tail probability",
+                  "Cauchy limit",
+                  "pseudonym Student"
+                ],
+                "objectives": [
+                  "Explain why replacing a known sigma with an estimated s changes the game: the denominator itself wobbles, and the t family prices that extra randomness.",
+                  "Compute the t statistic t = (x-bar − mu0)/(s/sqrt(n)) with df = n − 1 and read a two-tail 0.05 critical from the computed table.",
+                  "Price the heavy tails: P(T > 2) at df 1, 3 and 10 against the normal 0.0228, and say what heavier tails do to every verdict.",
+                  "Tell the Gosset register honestly: Guinness quality control, very small samples, the 1908 Biometrika paper, the brewery-safe pseudonym.",
+                  "Judge the twin registers correctly: a big effect survives a tiny sample (t = 6.957 at df 3), a small effect is certified by nothing small (t = 1.2286 at df 8) — and significance is not importance."
+                ],
+                "prerequisites": [
+                  "stat-the-sample-mean-as-a-random-variable",
+                  "stat-the-central-limit-engine-applied"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 21,
+                  "callout": 2,
+                  "figure": 5,
+                  "table": 1,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "stat-chi-square-and-f-introduced",
+                "number": "5.4",
+                "title": "Chi-Square and F Introduced",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8482,
+                "readMins": 42,
+                "concepts": [
+                  "chi-square distribution",
+                  "degrees of freedom",
+                  "upper-tail critical value",
+                  "goodness of fit",
+                  "F distribution",
+                  "variance ratio",
+                  "numerator and denominator df",
+                  "mean of F"
+                ],
+                "objectives": [
+                  "Construct the chi-square family from squared standard normals and state its mean k and variance 2k at every df.",
+                  "Read the chi-square table’s upper-tail 0.05 criticals at df 1 to 10 and explain why they grow monotonically with df.",
+                  "Price a count register end to end: expected counts, the six-cell statistic 2.0364, df 5, and the critical 11.070 — naming honestly what ch. 7 will add.",
+                  "Verify the identity F(1, d2) = t²(d2) through 6.608 = 2.571² and explain why the F table’s df pair is ordered.",
+                  "Price a variance ratio against its F critical (3.3333 against 3.972) and say what the borderline zone does and does not license."
+                ],
+                "prerequisites": [
+                  "stat-the-central-limit-engine-applied",
+                  "stat-variance-and-standard-deviation-derived"
+                ],
+                "sources": [
+                  "openstax-intro-stats-clt"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 23,
+                  "derivation": 2,
+                  "callout": 6,
+                  "equation": 4,
+                  "figure": 4,
+                  "table": 4,
+                  "formula": 3,
+                  "example": 1,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 27918
           },
           {
             "number": 6,
@@ -106018,14 +106258,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 712,
-      "totalLines": 838863,
+      "srcFilesTracked": 713,
+      "totalLines": 841477,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 793968,
+        "src/data/library (content model + books)": 796582,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -202777,34 +203017,202 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "755b59fe09986b8ca02789694ec41ca3980d7021",
+      "short": "755b59fe",
+      "date": "2026-12-21 22:02",
+      "message": "CS RUN 70: algorithms ch.3 'Divide and Conquer' CLOSED COMPLETE — the close chain: step-0 reconcile repaired the cs JSON debt (csRun69/examGapRun41 union, JSON valid 289 keys), the VLM layer 34/34 PASS light+true-dark after TWO real catches — the 3.3 decision tree's shifted third level (28/47/91/91 -> ABSENT/28/47/91, the k<12 branch's impossible third look) fixed at source (part-alg33-a/b/c, re-assembled 277,928 chars, verifier pin 7,495->7,522, 2,251/2,251 ALL GREEN, pack v2 +27 words exactly) and the collector THEME LAW (LS persisted across navigations — 17/34 crops light-impersonating; the collector now sets the theme per job; 17/17 pixel-distinct pairs); e2e-cs68 ALL PASS (quiz 5/5 LIVE x4 on the pinned keys, dark x4, routes 200 x5, console 0, no overflow 390+1280); scoped tsc 0, eslint 0, coverage 867/867, toc 4023/4023; ledgers + FIGURE_AUDIT_LOG 6 rows + WORK_INVENTORY regen + pointer -> RUN 71 (ch.4 'Sorting and Selection' whole-chapter); the ch.4 ground staged in the NEXT-CHAPTER window; no lesson in flight; no token in any file",
+      "filesChanged": 16,
+      "insertions": 2158,
+      "deletions": 1188,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 9,
+          "del": 26
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1100,
+          "del": 1091
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 21
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 737,
+          "del": 33
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg33-a.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/algo-ch03-wip/part-alg33-c.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/alg3-crops.mjs",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs68.sh",
+          "add": 155,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_alg3.sh",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-alg-ch03.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/ch-03.ts",
+          "add": 6,
+          "del": 6
+        }
+      ]
+    },
+    {
+      "sha": "00b7049d76755bf4c518540e86894c468e25db12",
+      "short": "00b7049d",
+      "date": "2026-12-21 22:10",
+      "message": "CS RUN 70 NEXT-CHAPTER GROUND: algorithms ch.4 'Sorting and Selection' staged for RUN 71 — pin_check_alg4.py 88/88 ALL GREEN (the engine caught and corrected 21 from-memory guesses before any prose: mergesort C(7)=14/C(3)=3, the Knuth closed form 2(n+1)H_n-4n, A(8)=16.9214, the walk witness 6, the build-heap bill 14, 2nd-min n+ceil(lg n)-2, the select DP 22/9, the finite-n asymptotic honesty 0.773, the four quiz keys re-seated to the repeat-digit class and probed FREE vs the live 14-tuple alg census); four self-contained seat specs (spec-alg401..404: pinned registers, figure plans 4+2 per seat, 12-exercise ladders, the census, the keys, the hard laws); SOURCE_LOG += the ground block (banked CLRS extracts as the real-book reference + the ds sibling book + the CMU/Stanford internet notes — two-plus independent references, one a real book); the seats ride RUN 71 whole-chapter; no lesson in flight; book.ts untouched; no token in any file",
+      "filesChanged": 9,
+      "insertions": 570,
+      "deletions": 2,
+      "files": [
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/pin_check_alg4.py",
+          "add": 292,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/spec-alg401.md",
+          "add": 79,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/spec-alg402.md",
+          "add": 66,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/spec-alg403.md",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/spec-alg404.md",
+          "add": 57,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7c9dc115b7ab9f8aa60096dcfbad5fa28fe76fb1",
+      "short": "7c9dc115",
+      "date": "2026-12-21 22:10",
+      "message": "CS RUN 70 push record: 354763db..755b59fe (the ch.3 close) + 755b59fe..00b7049d (the ch.4 ground) both synced first-try, ls-remote == 00b7049d == HEAD; tree clean; no lesson in flight; pointer -> RUN 71; no token in any file",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 233,
+    "chaptersWritten": 234,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1058,
-    "wordsAuthored": 8140162,
-    "termsDefined": 9572,
-    "quizItems": 5290,
-    "exerciseQuestions": 11996,
+    "lessonsWritten": 1062,
+    "wordsAuthored": 8168080,
+    "termsDefined": 9604,
+    "quizItems": 5310,
+    "exerciseQuestions": 12056,
     "blockTotals": {
-      "para": 24564,
-      "callout": 6714,
-      "heading": 7007,
-      "list": 943,
-      "terms": 1369,
+      "para": 24646,
+      "callout": 6730,
+      "heading": 7031,
+      "list": 945,
+      "terms": 1373,
       "image": 147,
-      "equation": 1150,
-      "figure": 3838,
-      "derivation": 1669,
-      "table": 2223,
-      "example": 3709,
-      "quiz": 1058,
-      "exercises": 1062,
-      "formula": 3000,
+      "equation": 1154,
+      "figure": 3855,
+      "derivation": 1674,
+      "table": 2236,
+      "example": 3713,
+      "quiz": 1062,
+      "exercises": 1066,
+      "formula": 3007,
       "algorithm": 576,
       "definition": 3,
       "theorem": 1,

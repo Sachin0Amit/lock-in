@@ -23,7 +23,7 @@ LOCKIN EXAM-GAP LANE RUN 41 (statistics ch.5 'Probability Meets Data: Sampling D
 - The brewing register (n = 4, tested against 12.0): x = [12.9, 13.5, 12.8, 13.2]; mean 13.1; s^2 = 0.1 exactly; s = 0.3162 (4 dp); t = 6.957 (3 dp); df = 3; critical 3.182; t > critical -> significant (a big effect survives a tiny sample).
 - The t-tail prices at 2.0: P(T > 2) df 1 (Cauchy) = 0.1476 (4 dp); df 3 = 0.0697 (4 dp); df 10 = 0.0367 (4 dp); P(Z > 2) = 0.0228 (4 dp); the Cauchy tail is ~6.4x the normal tail; df 10 still 1.6x.
 - The t table (two-tail 0.05 criticals, computed by integration): df 1: 12.706; df 2: 4.303; df 3: 3.182; df 4: 2.776; df 5: 2.571; df 6: 2.447; df 7: 2.365; df 8: 2.306; df 9: 2.262; df 10: 2.228. Monotone shrinking; df 100 -> 1.984; the z limit 1.960.
-- Quiz key (answer-index sequence, EXACT): [2, 4, 1, 0, 2].
+- Quiz key (answer-index sequence, EXACT): [4, 0, 4, 3, 4].
 
 ## Outline (sections in this order; each heading followed by 2-4 paragraphs of 3-5 sentences — depth beats length, every symbol explained on first use)
 1. 'The Small-Sample Wall' — why replacing sigma with s changes the game (the extra randomness of s itself); the CLT's honest caveat (n large); the brewery problem as the historical motivation (quality control cannot wait for n = 100 barrels).
@@ -48,7 +48,7 @@ LOCKIN EXAM-GAP LANE RUN 41 (statistics ch.5 'Probability Meets Data: Sampling D
 - L5 (2): the brewing verdict: t 6.957 > 3.182 — state what this licenses and what it does NOT (significance is not importance); design a register where n=4 CANNOT certify (mirror the batch register's logic at df 3).
 - L6 (2): prove the Cauchy limit: the t density at df 1 is 1/(pi(1 + t^2)) — integrate to get the 0.1476 tail at 2.0 (verify: 0.5 - atan(2)/pi); the essay: why Gosset's brewery context produced the right math (small batches were the point, not an approximation to be tolerated).
 
-## Quiz (kind 'quiz', title, 5 items x 5 options; the answer INDEX sequence must be EXACTLY [2,4,1,0,2]; every explain >= 40 chars and says why the wrong options fail; design the questions so the correct option lands on the pinned index)
+## Quiz (kind 'quiz', title, 5 items x 5 options; the answer INDEX sequence must be EXACTLY [4,0,4,3,4]; every explain >= 40 chars and says why the wrong options fail; design the questions so the correct option lands on the pinned index)
 Questions cover: the t statistic's denominator, degrees of freedom, the heavy-tail direction, the df-100 limit, the batch register's verdict.
 
 ## Hard laws

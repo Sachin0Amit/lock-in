@@ -196,7 +196,7 @@ export const lessonQchemO: Lesson = {
   <rect x="0" y="0" width="560" height="250" fill="#ffffff"/>
   <line x1="50" y1="60" x2="50" y2="170" stroke="#166534" stroke-width="3"/>
   <line x1="230" y1="60" x2="230" y2="170" stroke="#166534" stroke-width="3"/>
-  <path d="M 50 170 Q 90 10 140 170 T 230 170" fill="none" stroke="#0d9488" stroke-width="2.5"/>
+  <path d="M 50 170 Q 90 10 140 170 Q 190 10 230 170" fill="none" stroke="#0d9488" stroke-width="2.5"/>
   <line x1="50" y1="170" x2="230" y2="170" stroke="#65a30d" stroke-width="2"/>
   ${qchemOTxt(140, 200, '1D box, width L', 13, '#166534')}
   ${qchemOTxt(140, 220, 'E = h²/8mL²', 13, '#0d9488')}
@@ -247,7 +247,7 @@ export const lessonQchemO: Lesson = {
   <rect x="280" y="215" width="14" height="90" fill="#ea580c"/>
   ${qchemOTxt(287, 206, '0.0095', 11.5, '#ea580c')}
   ${qchemOTxt(70, 344, 'inset scale × 100 — the aperture floor is still', 12, '#166534', 'start')}
-  ${qchemOTxt(70, 362, 'only a tenth of the thermal scale', 12, '#166534', 'start')}
+  ${qchemOTxt(70, 366, 'only a tenth of the thermal scale', 12, '#166534', 'start')}
 </svg>`,
     },
     {
@@ -389,7 +389,7 @@ export const lessonQchemO: Lesson = {
   ${qchemOTxt(252, 138, '5.8673', 12, '#0f766e')}
   ${qchemOTxt(252, 122, '(0.95, 0.99)', 10.5, '#65a30d')}
   <line x1="298" y1="110" x2="298" y2="168" stroke="#16a34a" stroke-width="3.5"/>
-  ${qchemOTxt(298, 100, 'measured ~5.9', 12, '#16a34a')}
+  ${qchemOTxt(298, 104, 'measured ~5.9', 12, '#16a34a')}
   <line x1="452" y1="152" x2="452" y2="168" stroke="#ea580c" stroke-width="3"/>
   ${qchemOTxt(452, 138, '6.0367', 12, '#ea580c')}
   ${qchemOTxt(452, 122, '(0.90, 0.97)', 10.5, '#ea580c')}

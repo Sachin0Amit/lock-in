@@ -130,16 +130,16 @@ const figWellWaves = svgJ(640, 360, 'The infinite well with the two lowest stand
   lineJ(90, 48, 90, 330, cJ.ink, 5),
   lineJ(550, 48, 550, 330, cJ.ink, 5),
   lineJ(90, 330, 550, 330, cJ.ink, 3),
-  // psi 1 panel
-  txtJ(100, 92, 'ψ₁ · E₁ = 0.3760 eV — one half-wave, zero interior nodes', 11, cJ.tealInk, 'start'),
+  // psi 1 panel (caption seated below its dashed baseline, clear of the curve)
+  txtJ(100, 118, 'ψ₁ · E₁ = 0.3760 eV — one half-wave, zero interior nodes', 11, cJ.tealInk, 'start'),
   lineJ(90, 105, 550, 105, cJ.mint, 1.2, '4 5'),
   `<path d="M 90 105 Q 320 -16 550 105" fill="none" stroke="${cJ.green}" stroke-width="3"/>`,
   dotJ(90, 105, cJ.red, 4.5), dotJ(550, 105, cJ.red, 4.5),
   txtJ(562, 109, 'ψ₁', 13, cJ.green, 'start', 'bold'),
   // divider
   lineJ(90, 185, 550, 185, cJ.sand, 1.2, '2 6'),
-  // psi 2 panel
-  txtJ(100, 222, 'ψ₂ · E₂ = 4E₁ = 1.5041 eV — two half-waves, one node', 11, cJ.tealInk, 'start'),
+  // psi 2 panel (caption seated below its dashed baseline, clear of curve/node/caption)
+  txtJ(310, 280, 'ψ₂ · E₂ = 4E₁ = 1.5041 eV — two half-waves, one node', 11, cJ.tealInk, 'end'),
   lineJ(90, 240, 550, 240, cJ.mint, 1.2, '4 5'),
   `<path d="M 90 240 Q 205 100 320 240 T 550 240" fill="none" stroke="${cJ.teal}" stroke-width="3"/>`,
   dotJ(90, 240, cJ.red, 4.5), dotJ(550, 240, cJ.red, 4.5), dotJ(320, 240, cJ.red, 5),
@@ -168,21 +168,22 @@ const figLadderPhotons = svgJ(680, 400, 'The n-squared energy ladder of the infi
   txtJ(112, 252, 'E₃ = 3.3843 eV', 11.5, cJ.tealInk, 'end'),
   txtJ(112, 168, 'E₄ = 6.0165 eV', 11.5, cJ.tealInk, 'end'),
   txtJ(112, 60, 'E₅ = 9.4008 eV', 11.5, cJ.tealInk, 'end'),
-  txtJ(428, 348, 'n = 1', 12, cJ.ink, 'start'),
-  txtJ(428, 312, 'n = 2', 12, cJ.ink, 'start'),
-  txtJ(428, 252, 'n = 3', 12, cJ.ink, 'start'),
-  txtJ(428, 168, 'n = 4', 12, cJ.ink, 'start'),
-  txtJ(428, 60, 'n = 5', 12, cJ.ink, 'start'),
-  // photon arrows (lane separation: x = 452, 498, 612)
+  // photon arrows (lane separation: x = 452, 498, 612) — drawn BEFORE the
+  // rung labels so every haloed label keeps a clean plate over the lanes
   arrowJ(452, 308, 452, 344, cJ.red, 2.5),
-  txtJ(458, 320, '2→1', 12, cJ.red, 'start', 'bold'),
-  txtJ(458, 336, '1099.06 nm', 11.5, cJ.red, 'start'),
+  txtJ(466, 321, '2→1', 12, cJ.red, 'start', 'bold'),
+  txtJ(470, 337, '1099.06 nm', 11.5, cJ.red, 'start'),
   arrowJ(498, 248, 498, 308, cJ.red, 2.5),
   txtJ(504, 264, '3→2', 12, cJ.red, 'start', 'bold'),
   txtJ(504, 280, '659.44 nm', 11.5, cJ.red, 'start'),
   arrowJ(612, 164, 612, 344, cJ.red, 2.5),
   txtJ(606, 240, '4→1', 12, cJ.red, 'end', 'bold'),
   txtJ(606, 256, '219.81 nm', 11.5, cJ.red, 'end'),
+  txtJ(428, 348, 'n = 1', 12, cJ.ink, 'start'),
+  txtJ(428, 312, 'n = 2', 12, cJ.ink, 'start'),
+  txtJ(428, 252, 'n = 3', 12, cJ.ink, 'start'),
+  txtJ(428, 168, 'n = 4', 12, cJ.ink, 'start'),
+  txtJ(428, 60, 'n = 5', 12, cJ.ink, 'start'),
   txtJ(340, 388, 'adjacent gaps grow as (2n+1)E₁ — 3E₁, 5E₁, 7E₁ — so the ladder spreads as it climbs', 11.5, cJ.tealInk, 'middle'),
 ])
 
@@ -1085,9 +1086,9 @@ const figDyeLawLadder = svgK(640, 340, 'The N+1 dye-law ladder for butadiene (5 
   txtK(155, 176, 'HOMO n = 2', 11, cK.tealInk, 'middle', 'bold'),
   txtK(155, 62, 'LUMO n = 3', 11, cK.red, 'middle', 'bold'),
   arrowK(243, 186, 243, 72, cK.red, 2.5),
-  txtK(253, 116, '5 cells', 13, cK.red, 'start', 'bold'),
-  txtK(253, 134, '= 5.71 eV', 12, cK.red, 'start'),
-  txtK(253, 152, '217 nm observed', 11.5, cK.amber, 'start'),
+  txtK(253, 100, '5 cells', 13, cK.red, 'start', 'bold'),
+  txtK(253, 118, '= 5.71 eV', 12, cK.red, 'start'),
+  txtK(253, 136, '217 nm observed', 11.5, cK.amber, 'start'),
   // right panel — hexatriene N = 6 (1 cell = 16 px)
   txtK(462, 330, '(N = 6) hexatriene', 12.5, cK.greenInk, 'middle', 'bold'),
   lineK(370, 300, 540, 300, cK.greenInk, 2),
@@ -1103,7 +1104,7 @@ const figDyeLawLadder = svgK(640, 340, 'The N+1 dye-law ladder for butadiene (5 
   txtK(378, 160, 'n = 3', 12, cK.greenInk, 'end'),
   txtK(378, 48, 'n = 4', 12, cK.red, 'end'),
   txtK(462, 146, 'HOMO n = 3', 11, cK.tealInk, 'middle', 'bold'),
-  txtK(462, 34, 'LUMO n = 4', 11, cK.red, 'middle', 'bold'),
+  txtK(462, 38, 'LUMO n = 4', 11, cK.red, 'middle', 'bold'),
   arrowK(543, 156, 543, 44, cK.red, 2.5),
   txtK(549, 92, '7 cells', 13, cK.red, 'start', 'bold'),
   txtK(549, 110, '= 4.92 eV', 12, cK.red, 'start'),
@@ -1140,7 +1141,7 @@ const figCensusChart = svgK(640, 340, 'Band wavelength against effective box len
   arrowK(70, 300, 620, 300, cK.greenInk, 2),
   arrowK(70, 300, 70, 26, cK.greenInk, 2),
   txtK(618, 304, 'L(eff) in Å', 12, cK.greenInk, 'end'),
-  txtK(30, 40, 'λ (nm)', 12, cK.greenInk, 'start'),
+  txtK(80, 34, 'λ (nm)', 12, cK.greenInk, 'start'),
   txtK(58, 304, '150', 10, cK.tealInk, 'end'),
   txtK(58, 267, '200', 10, cK.tealInk, 'end'),
   txtK(58, 193, '300', 10, cK.tealInk, 'end'),
@@ -1959,7 +1960,7 @@ const qchemLFig1 = (): string => {
   p.push(qchemLTxt(560, yV(1.5) - 12, 'ħω = 0.370831 eV', 11, cL.amber, 'middle', '700'))
   // the ZPE floor callout
   p.push(qchemLTxt(112, yV(0.5) + 18, 'the ZPE floor: ½ħω = 0.185416 eV', 11, cL.amber, 'start', '700'))
-  p.push(qchemLTxt(330, yV(0) + 22, 'the classical minimum: V = 0', 11, cL.mid))
+  p.push(qchemLTxt(430, 400, 'the classical minimum: V = 0', 11, cL.mid, 'start'))
   // titles + notes
   p.push(qchemLTxt(320, 26, 'The harmonic craft: one parabola, one equally-spaced ladder', 13.5, cL.ink, 'middle', '700'))
   p.push(qchemLTxt(320, 50, 'ψv = N · Hv(ξ) · exp(−ξ²/2) — the Hermite polynomials force the ladder', 12, cL.mid))
@@ -2119,7 +2120,7 @@ const qchemLFig4 = (): string => {
   p.push(qchemLTxt(146, base - H - 10, '3.805 — the peak', 10.5, cL.amber, 'middle', '700'))
   p.push(qchemLTxt(175, 56, 'the rotor is HOT: Jmax = 3 at 300 K', 12.5, cL.ink, 'middle', '700'))
   p.push(qchemLTxt(175, 76, 'pop(J) = (2J+1)·exp(−θrot·J(J+1)/T), θrot = 15.24 K', 11, cL.mid))
-  p.push(qchemLTxt(30, 225, 'relative population', 10.5, cL.mid, 'middle', '700'))
+  p.push(qchemLTxt(64, 225, 'relative population', 10.5, cL.mid, 'middle', '700'))
   // right panel: the frozen spring
   p.push(qchemLLine(360, base, 600, base, cL.ink, 1.6))
   p.push(qchemLRect(400, base - H, 70, H, cL.tealPale, cL.teal, 1.6))
@@ -2864,8 +2865,8 @@ const qchemMFig1 = (): string => {
   // incident / reflected / transmitted arrows
   p.push(qchemMArrow(52, yE + 26, 140, yE + 26, cM.teal, 2.4))
   p.push(qchemMTxt(88, yE + 44, 'incident ψ — oscillating', 10.5, cM.teal, 'middle'))
-  p.push(qchemMArrow(140, yE + 44, 62, yE + 44, cM.amber, 2.2))
-  p.push(qchemMTxt(104, yE + 62, 'reflected', 10.5, cM.amber, 'middle'))
+  p.push(qchemMArrow(140, yE + 58, 62, yE + 58, cM.amber, 2.2))
+  p.push(qchemMTxt(104, yE + 76, 'reflected', 10.5, cM.amber, 'middle'))
   p.push(qchemMArrow(436, yE + 26, 620, yE + 26, cM.green, 2.4))
   p.push(qchemMTxt(528, yE + 44, 'transmitted — smaller but alive', 10.5, cM.green, 'middle'))
   // width bracket
@@ -2894,7 +2895,7 @@ const qchemMFig2 = (): string => {
   // the daughter nucleus (Rn-222) drawn as a disc left of R
   p.push(`<circle cx="${rToX(3.2)}" cy="${yBase - 10}" r="34" fill="${cM.mint}" opacity="0.35"/>`)
   p.push(`<circle cx="${rToX(3.2)}" cy="${yBase - 10}" r="34" fill="none" stroke="${cM.teal}" stroke-width="2"/>`)
-  p.push(qchemMTxt(rToX(3.2), yBase - 6, 'Rn-222', 10.5, cM.tealInk, 'middle', '700'))
+  p.push(qchemMTxt(rToX(3.2), yBase - 13, 'Rn-222', 10.5, cM.tealInk, 'middle', '700'))
   // the Coulomb tail V(r) = 247.67/r from R to 70 fm
   const curve: [number, number][] = []
   for (let i = 0; i <= 130; i++) {
@@ -2972,7 +2973,7 @@ const qchemMFig3 = (): string => {
   // the flip arrow across the barrier top
   p.push(qchemMArrow(xC - 100, 130, xC + 100, 130, cM.amber, 2.4))
   p.push(qchemMTxt(xC, 120, 'the flip — through the wall, not over it', 11, cM.amber, 'middle', '700'))
-  p.push(qchemMPill(340, 356, 'tunnelling clock: 23.79 GHz = 9.84e-05 eV — classical bend clock: 1197x faster', 12))
+  p.push(qchemMPill(340, 361, 'tunnelling clock: 23.79 GHz = 9.84e-05 eV — classical bend clock: 1197x faster', 12))
   return qchemMSvg(680, 384, 'The ammonia inversion double well: the umbrella-bend potential with two wells for nitrogen below and above the hydrogen plane, a barrier of 2020 per cm (24.15 kJ per mole) at the planar top, the symmetric and antisymmetric doublet rungs in the wells whose splitting of 0.7933 per cm is drawn magnified about a thousand times for visibility, and the flip arrow that crosses the wall rather than climbing it.', p)
 }
 
@@ -3498,8 +3499,8 @@ const qchemNFig1 = (): string => {
   p.push(qchemNDot(150, 124, cN.amber, 6))
   p.push(`<path d="M 150 124 A 86 86 0 0 1 222 152" fill="none" stroke="${cN.amber}" stroke-width="2.2"/>`)
   p.push(`<polygon points="222,152 214,146 211,158" fill="${cN.amber}"/>`)
-  p.push(qchemNTxt(150, 108, 'ψ(θ) = exp(imθ): one bright, uniform belt —', 11.5, cN.amber))
-  p.push(qchemNTxt(150, 124, 'delocalization in its purest dress', 11.5, cN.amber))
+  p.push(qchemNTxt(120, 108, 'ψ(θ) = exp(imθ): one bright, uniform belt —', 11.5, cN.amber))
+  p.push(qchemNTxt(120, 124, 'delocalization in its purest dress', 11.5, cN.amber))
   p.push(qchemNTxt(150, 322, 'the only law: ψ(θ + 2π) = ψ(θ)', 12, cN.tealInk, 'middle', '700'))
   p.push(qchemNTxt(150, 340, 'no walls — periodicity quantizes', 11.5, cN.mid))
   /* right: the m-ladder */
@@ -3512,7 +3513,7 @@ const qchemNFig1 = (): string => {
       p.push(qchemNLine(rx - rungW / 2, y, rx + rungW / 2, y, cN.teal, 3.4))
     }
     p.push(qchemNTxt(rx - rungW / 2 - 10, y + 4, label, 12, cN.ink, 'end', '700'))
-    p.push(qchemNTxt(rx + rungW / 2 + 10, y + 4, cap, 11.5, hot ? cN.orange : cN.tealInk, 'start', '700'))
+    p.push(qchemNTxt(rx - 13, y + 22, cap, 11.5, hot ? cN.orange : cN.tealInk, 'middle', '700'))
   }
   rung(318, 'm = 0', 'holds 2 e⁻ — non-degenerate', true, false)
   rung(258, 'm = ±1', 'holds 4 e⁻ — doubly degenerate', false, true)
@@ -3566,7 +3567,7 @@ const qchemNFig2 = (): string => {
       if (filled >= 2) p.push(qchemNTxt(bx + 100, y + 23, '↑↓', 13, cN.ink))
       p.push(qchemNTxt(bx - 12, y + 23, label, 12, cN.ink, 'end', '700'))
     }
-    if (tag) p.push(qchemNTxt(bx + 168, y + 23, tag, 11.5, tagColor, 'start', '700'))
+    if (tag) p.push(qchemNTxt(bx + 75, y + 52, tag, 11.5, tagColor, 'middle', '700'))
   }
   level(96, 'm = ±2', 0, 'LUMO — empty', cN.orange, true)
   level(196, 'm = ±1', 2, 'HOMO — full: 4 e⁻', cN.tealInk)
@@ -3577,7 +3578,7 @@ const qchemNFig2 = (): string => {
   p.push(qchemNTxt(bx + 84, 60, "benzene's closed shell", 13, cN.ink, 'middle', '700'))
   p.push(qchemNTxt(bx + 84, 82, 'dE = 3E_ring = 5.8316 eV → 212.5 nm', 12, cN.amber, 'middle', '700'))
   p.push(qchemNTxt(bx + 84, 366, 'every occupied rung full — the 4n+2 census', 11.5, cN.tealInk))
-  p.push(qchemNTxt(bx + 84, 388, 'observed: strong 203.5, weak 254 — the model lands between', 11.5, cN.mid))
+  p.push(qchemNTxt(bx + 40, 388, 'observed: strong 203.5, weak 254 — the model lands between', 11.5, cN.mid))
   return qchemNSvg(640, 406, 'Benzene hexagon with radius 1.40 angstrom beside its six-electron fill map showing the closed shell and the 5.8316 electron-volt gap', p.join(''))
 }
 
@@ -3615,7 +3616,7 @@ const qchemNFig3 = (): string => {
   box(bx, 216, 66, cN.panel, cN.red, '↑')
   box(bx + 84, 216, 66, cN.panel, cN.red, '↑')
   p.push(qchemNTxt(bx - 12, 239, 'm = ±1', 12, cN.ink, 'end', '700'))
-  p.push(qchemNTxt(bx + 168, 239, 'half-filled: 2 unpaired', 11.5, cN.red, 'start', '700'))
+  p.push(qchemNTxt(bx, 268, 'half-filled: 2 unpaired', 11.5, cN.red, 'start', '700'))
   /* m = 0: full */
   box(bx + 42, 312, 66, cN.gold, cN.tealInk, '↑↓')
   p.push(qchemNTxt(bx - 12, 335, 'm = 0', 12, cN.ink, 'end', '700'))
@@ -3643,14 +3644,14 @@ const qchemNFig4 = (): string => {
   const xOf = (nm: number): number => L + ((nm - 150) / (500 - 150)) * (R - L)
   /* the visible-region shading from 380 nm up */
   p.push(qchemNRect(xOf(380), B - 132, xOf(500) - xOf(380), 132, cN.panel, cN.panel, 0.5))
-  p.push(qchemNTxt((xOf(380) + R) / 2, B - 118, 'visible', 11, cN.amber, 'middle', '700'))
+  p.push(qchemNTxt(xOf(380) + 58, B - 118, 'visible', 11, cN.amber, 'middle', '700'))
   /* axis */
   p.push(qchemNLine(L, B, R + 6, B, cN.ink, 1.6))
   for (const nm of [200, 250, 300, 350, 400, 450, 500]) {
     p.push(qchemNLine(xOf(nm), B, xOf(nm), B + 5, cN.mid, 1.2))
     p.push(qchemNTxt(xOf(nm), B + 20, String(nm), 10.5, cN.mid))
   }
-  p.push(qchemNTxt((L + R) / 2, B + 44, 'wavelength (nm)', 11.5, cN.tealInk))
+  p.push(qchemNTxt((L + R) / 2, B + 59, 'wavelength (nm)', 11.5, cN.tealInk))
   /* the three bars */
   const bar = (nm: number, label: string, sub: string, color: string, fill: string): void => {
     const x = xOf(nm)
@@ -4310,7 +4311,7 @@ export const lessonQchemO: Lesson = {
   <rect x="0" y="0" width="560" height="250" fill="#ffffff"/>
   <line x1="50" y1="60" x2="50" y2="170" stroke="#166534" stroke-width="3"/>
   <line x1="230" y1="60" x2="230" y2="170" stroke="#166534" stroke-width="3"/>
-  <path d="M 50 170 Q 90 10 140 170 T 230 170" fill="none" stroke="#0d9488" stroke-width="2.5"/>
+  <path d="M 50 170 Q 90 10 140 170 Q 190 10 230 170" fill="none" stroke="#0d9488" stroke-width="2.5"/>
   <line x1="50" y1="170" x2="230" y2="170" stroke="#65a30d" stroke-width="2"/>
   ${qchemOTxt(140, 200, '1D box, width L', 13, '#166534')}
   ${qchemOTxt(140, 220, 'E = h²/8mL²', 13, '#0d9488')}
@@ -4361,7 +4362,7 @@ export const lessonQchemO: Lesson = {
   <rect x="280" y="215" width="14" height="90" fill="#ea580c"/>
   ${qchemOTxt(287, 206, '0.0095', 11.5, '#ea580c')}
   ${qchemOTxt(70, 344, 'inset scale × 100 — the aperture floor is still', 12, '#166534', 'start')}
-  ${qchemOTxt(70, 362, 'only a tenth of the thermal scale', 12, '#166534', 'start')}
+  ${qchemOTxt(70, 366, 'only a tenth of the thermal scale', 12, '#166534', 'start')}
 </svg>`,
     },
     {
@@ -4503,7 +4504,7 @@ export const lessonQchemO: Lesson = {
   ${qchemOTxt(252, 138, '5.8673', 12, '#0f766e')}
   ${qchemOTxt(252, 122, '(0.95, 0.99)', 10.5, '#65a30d')}
   <line x1="298" y1="110" x2="298" y2="168" stroke="#16a34a" stroke-width="3.5"/>
-  ${qchemOTxt(298, 100, 'measured ~5.9', 12, '#16a34a')}
+  ${qchemOTxt(298, 104, 'measured ~5.9', 12, '#16a34a')}
   <line x1="452" y1="152" x2="452" y2="168" stroke="#ea580c" stroke-width="3"/>
   ${qchemOTxt(452, 138, '6.0367', 12, '#ea580c')}
   ${qchemOTxt(452, 122, '(0.90, 0.97)', 10.5, '#ea580c')}

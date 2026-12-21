@@ -113,7 +113,7 @@ const qchemLFig1 = (): string => {
   p.push(qchemLTxt(560, yV(1.5) - 12, 'ħω = 0.370831 eV', 11, cL.amber, 'middle', '700'))
   // the ZPE floor callout
   p.push(qchemLTxt(112, yV(0.5) + 18, 'the ZPE floor: ½ħω = 0.185416 eV', 11, cL.amber, 'start', '700'))
-  p.push(qchemLTxt(330, yV(0) + 22, 'the classical minimum: V = 0', 11, cL.mid))
+  p.push(qchemLTxt(430, 400, 'the classical minimum: V = 0', 11, cL.mid, 'start'))
   // titles + notes
   p.push(qchemLTxt(320, 26, 'The harmonic craft: one parabola, one equally-spaced ladder', 13.5, cL.ink, 'middle', '700'))
   p.push(qchemLTxt(320, 50, 'ψv = N · Hv(ξ) · exp(−ξ²/2) — the Hermite polynomials force the ladder', 12, cL.mid))
@@ -273,7 +273,7 @@ const qchemLFig4 = (): string => {
   p.push(qchemLTxt(146, base - H - 10, '3.805 — the peak', 10.5, cL.amber, 'middle', '700'))
   p.push(qchemLTxt(175, 56, 'the rotor is HOT: Jmax = 3 at 300 K', 12.5, cL.ink, 'middle', '700'))
   p.push(qchemLTxt(175, 76, 'pop(J) = (2J+1)·exp(−θrot·J(J+1)/T), θrot = 15.24 K', 11, cL.mid))
-  p.push(qchemLTxt(30, 225, 'relative population', 10.5, cL.mid, 'middle', '700'))
+  p.push(qchemLTxt(64, 225, 'relative population', 10.5, cL.mid, 'middle', '700'))
   // right panel: the frozen spring
   p.push(qchemLLine(360, base, 600, base, cL.ink, 1.6))
   p.push(qchemLRect(400, base - H, 70, H, cL.tealPale, cL.teal, 1.6))

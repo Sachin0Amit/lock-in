@@ -72,16 +72,16 @@ const figWellWaves = svgJ(640, 360, 'The infinite well with the two lowest stand
   lineJ(90, 48, 90, 330, cJ.ink, 5),
   lineJ(550, 48, 550, 330, cJ.ink, 5),
   lineJ(90, 330, 550, 330, cJ.ink, 3),
-  // psi 1 panel
-  txtJ(100, 92, 'ψ₁ · E₁ = 0.3760 eV — one half-wave, zero interior nodes', 11, cJ.tealInk, 'start'),
+  // psi 1 panel (caption seated below its dashed baseline, clear of the curve)
+  txtJ(100, 118, 'ψ₁ · E₁ = 0.3760 eV — one half-wave, zero interior nodes', 11, cJ.tealInk, 'start'),
   lineJ(90, 105, 550, 105, cJ.mint, 1.2, '4 5'),
   `<path d="M 90 105 Q 320 -16 550 105" fill="none" stroke="${cJ.green}" stroke-width="3"/>`,
   dotJ(90, 105, cJ.red, 4.5), dotJ(550, 105, cJ.red, 4.5),
   txtJ(562, 109, 'ψ₁', 13, cJ.green, 'start', 'bold'),
   // divider
   lineJ(90, 185, 550, 185, cJ.sand, 1.2, '2 6'),
-  // psi 2 panel
-  txtJ(100, 222, 'ψ₂ · E₂ = 4E₁ = 1.5041 eV — two half-waves, one node', 11, cJ.tealInk, 'start'),
+  // psi 2 panel (caption seated below its dashed baseline, clear of curve/node/caption)
+  txtJ(310, 280, 'ψ₂ · E₂ = 4E₁ = 1.5041 eV — two half-waves, one node', 11, cJ.tealInk, 'end'),
   lineJ(90, 240, 550, 240, cJ.mint, 1.2, '4 5'),
   `<path d="M 90 240 Q 205 100 320 240 T 550 240" fill="none" stroke="${cJ.teal}" stroke-width="3"/>`,
   dotJ(90, 240, cJ.red, 4.5), dotJ(550, 240, cJ.red, 4.5), dotJ(320, 240, cJ.red, 5),
@@ -110,21 +110,22 @@ const figLadderPhotons = svgJ(680, 400, 'The n-squared energy ladder of the infi
   txtJ(112, 252, 'E₃ = 3.3843 eV', 11.5, cJ.tealInk, 'end'),
   txtJ(112, 168, 'E₄ = 6.0165 eV', 11.5, cJ.tealInk, 'end'),
   txtJ(112, 60, 'E₅ = 9.4008 eV', 11.5, cJ.tealInk, 'end'),
-  txtJ(428, 348, 'n = 1', 12, cJ.ink, 'start'),
-  txtJ(428, 312, 'n = 2', 12, cJ.ink, 'start'),
-  txtJ(428, 252, 'n = 3', 12, cJ.ink, 'start'),
-  txtJ(428, 168, 'n = 4', 12, cJ.ink, 'start'),
-  txtJ(428, 60, 'n = 5', 12, cJ.ink, 'start'),
-  // photon arrows (lane separation: x = 452, 498, 612)
+  // photon arrows (lane separation: x = 452, 498, 612) — drawn BEFORE the
+  // rung labels so every haloed label keeps a clean plate over the lanes
   arrowJ(452, 308, 452, 344, cJ.red, 2.5),
-  txtJ(458, 320, '2→1', 12, cJ.red, 'start', 'bold'),
-  txtJ(458, 336, '1099.06 nm', 11.5, cJ.red, 'start'),
+  txtJ(466, 321, '2→1', 12, cJ.red, 'start', 'bold'),
+  txtJ(470, 337, '1099.06 nm', 11.5, cJ.red, 'start'),
   arrowJ(498, 248, 498, 308, cJ.red, 2.5),
   txtJ(504, 264, '3→2', 12, cJ.red, 'start', 'bold'),
   txtJ(504, 280, '659.44 nm', 11.5, cJ.red, 'start'),
   arrowJ(612, 164, 612, 344, cJ.red, 2.5),
   txtJ(606, 240, '4→1', 12, cJ.red, 'end', 'bold'),
   txtJ(606, 256, '219.81 nm', 11.5, cJ.red, 'end'),
+  txtJ(428, 348, 'n = 1', 12, cJ.ink, 'start'),
+  txtJ(428, 312, 'n = 2', 12, cJ.ink, 'start'),
+  txtJ(428, 252, 'n = 3', 12, cJ.ink, 'start'),
+  txtJ(428, 168, 'n = 4', 12, cJ.ink, 'start'),
+  txtJ(428, 60, 'n = 5', 12, cJ.ink, 'start'),
   txtJ(340, 388, 'adjacent gaps grow as (2n+1)E₁ — 3E₁, 5E₁, 7E₁ — so the ladder spreads as it climbs', 11.5, cJ.tealInk, 'middle'),
 ])
 

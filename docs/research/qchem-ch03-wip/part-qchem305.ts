@@ -101,8 +101,8 @@ const qchemNFig1 = (): string => {
   p.push(qchemNDot(150, 124, cN.amber, 6))
   p.push(`<path d="M 150 124 A 86 86 0 0 1 222 152" fill="none" stroke="${cN.amber}" stroke-width="2.2"/>`)
   p.push(`<polygon points="222,152 214,146 211,158" fill="${cN.amber}"/>`)
-  p.push(qchemNTxt(150, 108, 'ψ(θ) = exp(imθ): one bright, uniform belt —', 11.5, cN.amber))
-  p.push(qchemNTxt(150, 124, 'delocalization in its purest dress', 11.5, cN.amber))
+  p.push(qchemNTxt(120, 108, 'ψ(θ) = exp(imθ): one bright, uniform belt —', 11.5, cN.amber))
+  p.push(qchemNTxt(120, 124, 'delocalization in its purest dress', 11.5, cN.amber))
   p.push(qchemNTxt(150, 322, 'the only law: ψ(θ + 2π) = ψ(θ)', 12, cN.tealInk, 'middle', '700'))
   p.push(qchemNTxt(150, 340, 'no walls — periodicity quantizes', 11.5, cN.mid))
   /* right: the m-ladder */
@@ -115,7 +115,7 @@ const qchemNFig1 = (): string => {
       p.push(qchemNLine(rx - rungW / 2, y, rx + rungW / 2, y, cN.teal, 3.4))
     }
     p.push(qchemNTxt(rx - rungW / 2 - 10, y + 4, label, 12, cN.ink, 'end', '700'))
-    p.push(qchemNTxt(rx + rungW / 2 + 10, y + 4, cap, 11.5, hot ? cN.orange : cN.tealInk, 'start', '700'))
+    p.push(qchemNTxt(rx - 13, y + 22, cap, 11.5, hot ? cN.orange : cN.tealInk, 'middle', '700'))
   }
   rung(318, 'm = 0', 'holds 2 e⁻ — non-degenerate', true, false)
   rung(258, 'm = ±1', 'holds 4 e⁻ — doubly degenerate', false, true)
@@ -169,7 +169,7 @@ const qchemNFig2 = (): string => {
       if (filled >= 2) p.push(qchemNTxt(bx + 100, y + 23, '↑↓', 13, cN.ink))
       p.push(qchemNTxt(bx - 12, y + 23, label, 12, cN.ink, 'end', '700'))
     }
-    if (tag) p.push(qchemNTxt(bx + 168, y + 23, tag, 11.5, tagColor, 'start', '700'))
+    if (tag) p.push(qchemNTxt(bx + 75, y + 52, tag, 11.5, tagColor, 'middle', '700'))
   }
   level(96, 'm = ±2', 0, 'LUMO — empty', cN.orange, true)
   level(196, 'm = ±1', 2, 'HOMO — full: 4 e⁻', cN.tealInk)
@@ -180,7 +180,7 @@ const qchemNFig2 = (): string => {
   p.push(qchemNTxt(bx + 84, 60, "benzene's closed shell", 13, cN.ink, 'middle', '700'))
   p.push(qchemNTxt(bx + 84, 82, 'dE = 3E_ring = 5.8316 eV → 212.5 nm', 12, cN.amber, 'middle', '700'))
   p.push(qchemNTxt(bx + 84, 366, 'every occupied rung full — the 4n+2 census', 11.5, cN.tealInk))
-  p.push(qchemNTxt(bx + 84, 388, 'observed: strong 203.5, weak 254 — the model lands between', 11.5, cN.mid))
+  p.push(qchemNTxt(bx + 40, 388, 'observed: strong 203.5, weak 254 — the model lands between', 11.5, cN.mid))
   return qchemNSvg(640, 406, 'Benzene hexagon with radius 1.40 angstrom beside its six-electron fill map showing the closed shell and the 5.8316 electron-volt gap', p.join(''))
 }
 
@@ -218,7 +218,7 @@ const qchemNFig3 = (): string => {
   box(bx, 216, 66, cN.panel, cN.red, '↑')
   box(bx + 84, 216, 66, cN.panel, cN.red, '↑')
   p.push(qchemNTxt(bx - 12, 239, 'm = ±1', 12, cN.ink, 'end', '700'))
-  p.push(qchemNTxt(bx + 168, 239, 'half-filled: 2 unpaired', 11.5, cN.red, 'start', '700'))
+  p.push(qchemNTxt(bx, 268, 'half-filled: 2 unpaired', 11.5, cN.red, 'start', '700'))
   /* m = 0: full */
   box(bx + 42, 312, 66, cN.gold, cN.tealInk, '↑↓')
   p.push(qchemNTxt(bx - 12, 335, 'm = 0', 12, cN.ink, 'end', '700'))
@@ -246,14 +246,14 @@ const qchemNFig4 = (): string => {
   const xOf = (nm: number): number => L + ((nm - 150) / (500 - 150)) * (R - L)
   /* the visible-region shading from 380 nm up */
   p.push(qchemNRect(xOf(380), B - 132, xOf(500) - xOf(380), 132, cN.panel, cN.panel, 0.5))
-  p.push(qchemNTxt((xOf(380) + R) / 2, B - 118, 'visible', 11, cN.amber, 'middle', '700'))
+  p.push(qchemNTxt(xOf(380) + 58, B - 118, 'visible', 11, cN.amber, 'middle', '700'))
   /* axis */
   p.push(qchemNLine(L, B, R + 6, B, cN.ink, 1.6))
   for (const nm of [200, 250, 300, 350, 400, 450, 500]) {
     p.push(qchemNLine(xOf(nm), B, xOf(nm), B + 5, cN.mid, 1.2))
     p.push(qchemNTxt(xOf(nm), B + 20, String(nm), 10.5, cN.mid))
   }
-  p.push(qchemNTxt((L + R) / 2, B + 44, 'wavelength (nm)', 11.5, cN.tealInk))
+  p.push(qchemNTxt((L + R) / 2, B + 59, 'wavelength (nm)', 11.5, cN.tealInk))
   /* the three bars */
   const bar = (nm: number, label: string, sub: string, color: string, fill: string): void => {
     const x = xOf(nm)
