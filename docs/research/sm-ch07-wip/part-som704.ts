@@ -55,22 +55,22 @@ const somYF1 = (): string => {
   g.push(`<path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 0 ${cx + r} ${cy}" fill="none" stroke="${c704.ink}" stroke-width="10"/>`)
   g.push(`<path d="M ${cx - 112} ${cy} A 112 112 0 0 0 ${cx + 112} ${cy}" fill="none" stroke="${c704.ink}" stroke-width="4"/>`)
   g.push(somYRect(cx - r - 6, cy - 7, 12, 14, c704.teal, c704.ink, 1.5), somYRect(cx + r - 6, cy - 7, 12, 14, c704.teal, c704.ink, 1.5))
-  g.push(somYTxt(cx - r - 26, cy + 26, 'sigma_h·t·L', 11, c704.teal, 'middle', '700'), somYTxt(cx + r + 26, cy + 26, 'sigma_h·t·L', 11, c704.teal, 'middle', '700'))
+  g.push(somYTxt(cx - r - 40, cy + 40, 'sigma_h·t·L', 11, c704.teal, 'middle', '700'), somYTxt(cx + r + 40, cy + 40, 'sigma_h·t·L', 11, c704.teal, 'middle', '700'))
   for (const a of [30, 70, 110, 150]) {
     const th = (Math.PI * a) / 180
     const xi = cx - 100 * Math.cos(th), yi = cy + 100 * Math.sin(th)
     const xo = cx - 70 * Math.cos(th), yo = cy + 70 * Math.sin(th)
     g.push(somYArrow(xi, yi, xo, yo, c704.red, 2.2))
   }
-  g.push(somYTxt(cx, cy + 128, 'p·2r·L pushes the half-tube down — the projected footprint of the curved wall', 11, c704.red, 'middle', '700'))
-  g.push(somYTxt(cx, 26, 'burst balance: p·2r·L = sigma_h·2t·L → sigma_h = pr/t = 60.0 MPa', 11.5, c704.amber, 'middle', '700'))
-  g.push(somYPill(340, 330, 'two wall bands carry the burst: the hoop stress is pr/t, the bigger twin', 12))
-  return somYSvg(680, 352, 'The hoop free body: the half-cylinder cut lengthwise with the pressure load and the two wall-tension bands', g)
+  g.push(somYTxt(cx, cy + 146, 'p·2r·L pushes the half-tube down — the projected footprint of the curved wall', 11, c704.red, 'middle', '700'))
+  g.push(somYTxt(cx, 44, 'burst balance: p·2r·L = sigma_h·2t·L → sigma_h = pr/t = 60.0 MPa', 11.5, c704.amber, 'middle', '700'))
+  g.push(somYPill(340, 360, 'two wall bands carry the burst: the hoop stress is pr/t, the bigger twin', 12))
+  return somYSvg(680, 380, 'The hoop free body: the half-cylinder cut lengthwise with the pressure load and the two wall-tension bands', g)
 }
 
 const somYF2 = (): string => {
   const g: string[] = []
-  g.push(somYTxt(340, 20, 'THE AXIAL FORCE BALANCE — THE END VIEW', 12, c704.ink))
+  g.push(somYTxt(340, 12, 'THE AXIAL FORCE BALANCE — THE END VIEW', 12, c704.ink))
   const cx = 250, cy = 170, r = 110, ri = 96
   g.push(somYCirc(cx, cy, r, c704.panel, c704.ink, 2.5), somYCirc(cx, cy, ri, c704.white, c704.ink, 2))
   g.push(somYTxt(cx, cy - 36, 'pressure disc', 11, c704.red, 'middle', '700'))
@@ -81,7 +81,7 @@ const somYF2 = (): string => {
   g.push(somYCirc(ex, ey, 70, 'none', c704.ink, 2.5), somYCirc(ex, ey, 58, c704.teal, c704.ink, 1.6))
   g.push(somYArrow(ex, ey - 20, ex + 46, ey - 20, c704.amber, 2.2), somYTxt(ex + 58, ey - 16, 'L', 11, c704.amber, 'start', '700'))
   g.push(somYTxt(ex, ey + 92, 'closed ends pull the shell: sigma_a axial', 10.5, c704.ink, 'middle', '700'))
-  g.push(somYPill(340, 60, 'p·pi·r² = sigma_a·2·pi·r·t → sigma_a = pr/2t — HALF the hoop', 12))
+  g.push(somYPill(340, 42, 'p·pi·r² = sigma_a·2·pi·r·t → sigma_a = pr/2t — HALF the hoop', 12))
   return somYSvg(680, 330, 'The axial force balance: the pressure disc against the wall ring, the closed-end view', g)
 }
 
@@ -91,15 +91,15 @@ const somYF3 = (): string => {
   const s = 120, x = 230, y = 90
   g.push(somYRect(x, y, s, s, 'none', c704.ink, 2.5))
   g.push(somYArrow(x - 66, y + s / 2, x - 10, y + s / 2, c704.teal, 2.6), somYArrow(x + s + 66, y + s / 2, x + s + 10, y + s / 2, c704.teal, 2.6))
-  g.push(somYTxt(x + s / 2, y - 14, 'sigma_h = 60.0 MPa', 11.5, c704.teal, 'middle', '700'))
-  g.push(somYTxt(x + s / 2, y + s + 22, 'hoop — around the circumference', 10.5, c704.teal, 'middle', '700'))
+  g.push(somYTxt(x + s / 2 - 10, y - 14, 'sigma_h = 60.0 MPa', 11.5, c704.teal, 'end', '700'))
+  g.push(somYTxt(312, y + s + 30, 'hoop — around the circumference', 10.5, c704.teal, 'start', '700'))
   g.push(somYArrow(x + s / 2, y - 52, x + s / 2, y - 6, c704.green, 2.6), somYArrow(x + s / 2, y + s + 52, x + s / 2, y + s + 6, c704.green, 2.6))
   g.push(somYTxt(x + s + 100, y + s / 2 - 6, 'sigma_a = 30.0 MPa', 11.5, c704.green, 'middle', '700'))
   g.push(somYTxt(x + s + 100, y + s / 2 + 12, 'axial — along the axis', 10.5, c704.green, 'middle', '700'))
   g.push(somYLine(x + s / 2, y + s / 2, x + s / 2 + 30, y + s / 2 - 30, c704.amber, 1.6, '4 3'))
-  g.push(somYTxt(x + s / 2 + 44, y + s / 2 - 36, 'no shear arrows: symmetry', 10.5, c704.amber, 'start', '700'))
-  g.push(somYTxt(x + s / 2 + 44, y + s / 2 - 18, 'makes these planes principal', 10.5, c704.amber, 'start', '700'))
-  g.push(somYTxt(x - 60, y + s + 60, 'radial ~ 0 at the wall (third principal, out of plane)', 10.5, c704.mid, 'start', '700'))
+  g.push(somYTxt(x + s / 2 + 64, y + s / 2 - 36, 'no shear arrows: symmetry', 10.5, c704.amber, 'start', '700'))
+  g.push(somYTxt(x + s / 2 + 64, y + s / 2 - 22, 'makes these planes principal', 10.5, c704.amber, 'start', '700'))
+  g.push(somYTxt(x - 60, y + s + 72, 'radial ~ 0 at the wall (third principal, out of plane)', 10.5, c704.mid, 'start', '700'))
   g.push(somYPill(340, 316, '60 / 30 / ~0 — Mohr reads this state with NO rotation at all', 12))
   return somYSvg(680, 340, 'The vessel stress element: hoop 60, axial 30, radial about zero, already principal', g)
 }
@@ -109,14 +109,14 @@ const somYF4 = (): string => {
   g.push(somYTxt(340, 20, 'THE VESSEL MOHR TRIPLE — IN-PLANE 15, ABSOLUTE 30', 12, c704.ink))
   const y0 = 300, x0 = 70, ppm = 8.6
   g.push(somYArrow(x0, y0, 630, y0, c704.ink, 2))
-  g.push(somYTxt(596, y0 + 16, 'sigma (MPa)', 10.5, c704.mid, 'start'))
-  for (const v of [0, 15, 30, 45, 60]) g.push(somYDot(x0 + v * ppm, y0, c704.mid, 2.5), somYTxt(x0 + v * ppm, y0 + 16, String(v), 10.5, c704.mid))
+  g.push(somYTxt(596, y0 + 30, 'sigma (MPa)', 10.5, c704.mid, 'start'))
+  for (const v of [0, 15, 30, 45, 60]) g.push(somYDot(x0 + v * ppm, y0, c704.mid, 2.5), somYTxt(x0 + v * ppm + (v === 30 ? -16 : v === 60 ? 16 : 0), y0 + 16, String(v), 10.5, c704.mid))
   const c1x = x0 + 45 * ppm, r1 = 15 * ppm
   const c3x = x0 + 30 * ppm, r3 = 30 * ppm
   g.push(somYCirc(c1x, y0, r1, 'none', c704.teal, 2.6))
   g.push(somYCirc(c3x, y0, r3, 'none', c704.amber, 2.4, '6 4'))
   g.push(somYDot(x0 + 60 * ppm, y0, c704.ink, 4), somYTxt(x0 + 60 * ppm + 38, y0 - 10, 'hoop 60', 10.5, c704.ink, 'middle', '700'))
-  g.push(somYDot(x0 + 30 * ppm, y0, c704.ink, 4), somYTxt(x0 + 30 * ppm, y0 - 26, 'axial 30', 10.5, c704.ink, 'middle', '700'))
+  g.push(somYDot(x0 + 30 * ppm, y0, c704.ink, 4), somYTxt(x0 + 30 * ppm + 22, y0 - 26, 'axial 30', 10.5, c704.ink, 'start', '700'))
   g.push(somYDot(x0, y0, c704.ink, 4), somYTxt(x0, y0 - 10, 'radial 0', 10, c704.ink, 'middle', '700'))
   g.push(somYDot(c1x, y0 - r1, c704.teal, 4), somYTxt(c1x, y0 - r1 - 8, 'in-plane max shear 15', 10.5, c704.teal, 'middle', '700'))
   g.push(somYDot(c3x, y0 - r3, c704.amber, 4), somYTxt(c3x + 100, y0 - r3 + 4, 'ABSOLUTE max shear 30', 10.5, c704.amber, 'start', '700'))
@@ -132,13 +132,13 @@ const somYF5 = (): string => {
   const x1 = 130, y1 = 80, s1 = 100
   g.push(somYRect(x1, y1, s1, s1, 'none', c704.ink, 2.2))
   g.push(somYArrow(x1 - 40, y1 + s1 / 2, x1 - 6, y1 + s1 / 2, c704.teal, 2.2), somYArrow(x1 + s1 + 40, y1 + s1 / 2, x1 + s1 + 6, y1 + s1 / 2, c704.teal, 2.2))
-  g.push(somYArrow(x1 + s1 / 2, y1 - 34, x1 + s1 / 2, y1 - 4, c704.green, 2.2), somYArrow(x1 + s1 / 2, y1 + s1 + 34, x1 + s1 / 2, y1 + s1 + 4, c704.green, 2.2))
-  g.push(somYTxt(x1 + s1 / 2, y1 - 40, '60', 10.5, c704.teal, 'middle', '700'), somYTxt(x1 + s1 / 2, y1 + s1 + 52, '30', 10.5, c704.green, 'middle', '700'))
+  g.push(somYArrow(x1 + s1 / 2, y1 - 22, x1 + s1 / 2, y1 - 4, c704.green, 2.2), somYArrow(x1 + s1 / 2, y1 + s1 + 24, x1 + s1 / 2, y1 + s1 + 4, c704.green, 2.2))
+  g.push(somYTxt(x1 + s1 / 2, y1 - 40, '60', 10.5, c704.teal, 'middle', '700'), somYTxt(x1 + s1 / 2, y1 + s1 + 40, '30', 10.5, c704.green, 'middle', '700'))
   g.push(somYTxt(180, 236, 'circle centre 45, R 15 (in-plane)', 10, c704.mid, 'middle', '700'))
   g.push(somYTxt(500, 52, 'SPHERE (same r, t, p)', 11, c704.ink, 'middle', '700'))
   const x2 = 450, y2 = 80, s2 = 100
   g.push(somYRect(x2, y2, s2, s2, 'none', c704.ink, 2.2))
-  const arrs: [number, number, number, number][] = [[x2 - 40, y2 + s2 / 2, x2 - 6, y2 + s2 / 2], [x2 + s2 + 40, y2 + s2 / 2, x2 + s2 + 6, y2 + s2 / 2], [x2 + s2 / 2, y2 - 34, x2 + s2 / 2, y2 - 4], [x2 + s2 / 2, y2 + s2 + 34, x2 + s2 / 2, y2 + s2 + 4], [x2 - 28, y2 - 28, x2 - 6, y2 - 6], [x2 + s2 + 28, y2 + s2 + 28, x2 + s2 + 6, y2 + s2 + 6]]
+  const arrs: [number, number, number, number][] = [[x2 - 40, y2 + s2 / 2, x2 - 6, y2 + s2 / 2], [x2 + s2 + 40, y2 + s2 / 2, x2 + s2 + 6, y2 + s2 / 2], [x2 + s2 / 2, y2 - 22, x2 + s2 / 2, y2 - 4], [x2 + s2 / 2, y2 + s2 + 34, x2 + s2 / 2, y2 + s2 + 4], [x2 - 28, y2 - 28, x2 - 6, y2 - 6], [x2 + s2 + 28, y2 + s2 + 28, x2 + s2 + 6, y2 + s2 + 6]]
   for (const [ax, ay, bx, by] of arrs) g.push(somYArrow(ax, ay, bx, by, c704.amber, 2.2))
   g.push(somYTxt(x2 + s2 / 2, y2 - 40, '30 every direction', 10.5, c704.amber, 'middle', '700'))
   g.push(somYTxt(500, 236, 'circle shrinks to a POINT at 30', 10, c704.amber, 'middle', '700'))
@@ -190,14 +190,14 @@ const somYSol2 = (): string => {
   g.push(somYTxt(170, 20, 'the exercise vessel Mohr triple', 11, c704.ink, 'middle', '700'))
   const y0 = 150, x0 = 40, ppm = 1.7
   g.push(somYArrow(x0, y0, 330, y0, c704.ink, 2))
-  for (const v of [0, 30, 60, 90, 120]) g.push(somYDot(x0 + v * ppm, y0, c704.mid, 2.2), somYTxt(x0 + v * ppm, y0 + 14, String(v), 9.5, c704.mid))
+  for (const v of [0, 30, 60, 90, 120]) g.push(somYDot(x0 + v * ppm, y0, c704.mid, 2.2), somYTxt(x0 + v * ppm + (v === 0 ? -12 : v === 60 ? -14 : v === 120 ? 14 : 0), y0 + 14, String(v), 10.5, c704.mid))
   g.push(somYCirc(x0 + 90 * ppm, y0, 30 * ppm, 'none', c704.teal, 2.2))
   g.push(somYCirc(x0 + 60 * ppm, y0, 60 * ppm, 'none', c704.amber, 2, '5 4'))
-  g.push(somYDot(x0 + 120 * ppm, y0, c704.ink, 3.6), somYTxt(x0 + 120 * ppm, y0 - 9, 'hoop 120', 9.5, c704.ink, 'middle', '700'))
-  g.push(somYDot(x0 + 60 * ppm, y0, c704.ink, 3.6), somYTxt(x0 + 60 * ppm, y0 - 9, 'axial 60', 9.5, c704.ink, 'middle', '700'))
-  g.push(somYDot(x0, y0, c704.ink, 3.6), somYTxt(x0, y0 - 9, 'radial 0', 9.5, c704.ink, 'middle', '700'))
-  g.push(somYDot(x0 + 90 * ppm, y0 - 30 * ppm, c704.teal, 3.4), somYTxt(x0 + 90 * ppm, y0 - 30 * ppm - 8, 'in-plane 30', 9.5, c704.teal, 'middle', '700'))
-  g.push(somYDot(x0 + 60 * ppm, y0 - 60 * ppm, c704.amber, 3.4), somYTxt(x0 + 96, y0 - 60 * ppm - 4, 'ABSOLUTE 60', 9.5, c704.amber, 'start', '700'))
+  g.push(somYDot(x0 + 120 * ppm, y0, c704.ink, 3.6), somYTxt(x0 + 120 * ppm + 36, y0 - 9, 'hoop 120', 10.5, c704.ink, 'middle', '700'))
+  g.push(somYDot(x0 + 60 * ppm, y0, c704.ink, 3.6), somYTxt(x0 + 60 * ppm - 24, y0 - 9, 'axial 60', 10.5, c704.ink, 'end', '700'))
+  g.push(somYDot(x0, y0, c704.ink, 3.6), somYTxt(x0 - 4, y0 - 9, 'r = 0', 10.5, c704.ink, 'end', '700'))
+  g.push(somYDot(x0 + 90 * ppm, y0 - 30 * ppm, c704.teal, 3.4), somYTxt(x0 + 90 * ppm, y0 - 20, 'in-plane 30', 10.5, c704.teal, 'middle', '700'))
+  g.push(somYDot(x0 + 60 * ppm, y0 - 60 * ppm, c704.amber, 3.4), somYTxt(x0 + 96, y0 - 110, 'ABSOLUTE 60', 10.5, c704.amber, 'start', '700'))
   g.push(somYPill(170, 300, 'same shape as WS10, doubled: p 2.4 vs 1.2 MPa', 11))
   return somYSvg(340, 320, 'Solution figure: the exercise vessel Mohr circles with the in-plane and absolute shear reads', g)
 }

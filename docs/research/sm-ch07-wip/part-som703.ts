@@ -72,7 +72,7 @@ const somXF1 = (): string => {
   g.push(somXTxt(260, 256, 'specimen surface (the free surface — plane stress)', 10.5, c703.mid))
   // backing
   g.push(somXRect(130, 150, 260, 44, c703.white, c703.ink, 1.8, 3))
-  g.push(somXTxt(340, 172, 'paper backing — cements the grid to the surface', 10.5, c703.mid, 'start'))
+  g.push(somXTxt(260, 144, 'paper backing', 10.5, c703.mid, 'middle', '700'))
   // serpentine grid (horizontal lines, U-turns at the ends)
   const rows = [160, 169, 178]
   const ser: [number, number][] = [[160, rows[0]]]
@@ -86,8 +86,8 @@ const somXF1 = (): string => {
   g.push(somXLine(160, rows[0], 96, rows[0], c703.amber, 2), somXDot(96, rows[0], c703.amber, 3.5))
   g.push(somXLine(358, rows[2], 424, rows[2], c703.amber, 2), somXDot(424, rows[2], c703.amber, 3.5))
   g.push(somXTxt(78, 142, 'leadwire', 9.5, c703.amber, 'start', '700'))
-  g.push(somXTxt(452, 192, 'leadwire', 9.5, c703.amber, 'start', '700'))
-  g.push(somXTxt(244, 138, 'metallic grid — the sensitive length', 11, c703.amber, 'middle', '700'))
+  g.push(somXTxt(440, 192, 'leadwire', 9.5, c703.amber, 'end', '700'))
+  g.push(somXTxt(244, 130, 'metallic grid — the sensitive length', 11, c703.amber, 'middle', '700'))
   // measurement axis arrow
   g.push(somXArrow(150, 286, 380, 286, c703.teal, 2.2))
   g.push(somXTxt(265, 302, 'grid axis = the ONE direction this gauge reads', 10.5, c703.teal, 'middle', '700'))
@@ -152,9 +152,9 @@ const somXF3 = (): string => {
   g.push(somXBadge(ox + 126, oy, 'a'))
   g.push(somXBadge(ox + 92, oy - 92, 'b'))
   g.push(somXBadge(ox, oy - 126, 'c'))
-  g.push(somXTxt(ox + 126, oy + 22, '220', 11, c703.amber, 'middle', '700'))
-  g.push(somXTxt(ox + 92, oy - 106, '60', 11, c703.teal, 'middle', '700'))
-  g.push(somXTxt(ox, oy - 140, '−40', 11, c703.orange, 'middle', '700'))
+  g.push(somXTxt(ox + 132, oy + 28, '220', 11, c703.amber, 'middle', '700'))
+  g.push(somXTxt(ox + 92, oy - 112, '60', 11, c703.teal, 'middle', '700'))
+  g.push(somXTxt(ox, oy - 146, '−40', 11, c703.orange, 'middle', '700'))
   // angle arcs
   g.push(`<path d="M ${ox + 40} ${oy} A 40 40 0 0 0 ${ox + 28.3} ${oy - 28.3}" fill="none" stroke="${c703.mid}" stroke-width="1.3"/>`)
   g.push(`<path d="M ${ox + 28.3} ${oy - 28.3} A 40 40 0 0 0 ${ox} ${oy - 40}" fill="none" stroke="${c703.mid}" stroke-width="1.3"/>`)
@@ -210,7 +210,7 @@ const somXF4 = (): string => {
   const X = (e: number): number => cx + e * k
   const Y = (h: number): number => cy - h * k
   g.push(somXLine(X(-70), cy, X(250), cy, c703.sep, 1.3))
-  g.push(somXTxt(X(-70), cy - 8, 'eps', 10, c703.mid, 'start'))
+  g.push(somXTxt(445, 190, 'eps', 10.5, c703.mid, 'middle'))
   g.push(somXCirc(cx, cy, 133.4166406 * k, 'none', c703.teal, 2.6))
   // diameter
   g.push(somXLine(X(-43.4166406), cy, X(223.4166406), cy, c703.tealInk, 1.4, '5 4'))
@@ -231,7 +231,7 @@ const somXF4 = (): string => {
     const dy = i === 1 ? 12 : -10
     g.push(i === 0
       ? somXTxt(p[0] - 10, p[1] + dy, pl[i], 10, pcol[i], 'end', '700')
-      : somXTxt(p[0] + (i === 2 ? 14 : 10), p[1] + dy, pl[i], 10, pcol[i], 'start', '700'))
+      : somXTxt(p[0] + (i === 2 ? 14 : 10), p[1] + dy, pl[i], 10.5, pcol[i], 'start', '700'))
   })
   // radius to gauge a and the 2 theta_p arc
   g.push(somXLine(cx, cy, pa[0][0], pa[0][1], c703.amber, 1.8, '6 4'))
@@ -256,9 +256,9 @@ const somXF5 = (): string => {
   g.push(somXBadge(ox + 116, oy, 'a'))
   g.push(somXBadge(ox + 62, oy - 104, 'b'))
   g.push(somXBadge(ox - 62, oy - 104, 'c'))
-  g.push(somXTxt(ox + 118, oy + 22, '150', 11, c703.amber, 'middle', '700'))
-  g.push(somXTxt(ox + 62, oy - 118, '−30', 11, c703.teal, 'middle', '700'))
-  g.push(somXTxt(ox - 62, oy - 118, '−60', 11, c703.orange, 'middle', '700'))
+  g.push(somXTxt(ox + 124, oy + 28, '150', 11, c703.amber, 'middle', '700'))
+  g.push(somXTxt(ox + 62, oy - 124, '−30', 11, c703.teal, 'middle', '700'))
+  g.push(somXTxt(ox - 62, oy - 124, '−60', 11, c703.orange, 'middle', '700'))
   g.push(`<path d="M ${ox + 36} ${oy} A 36 36 0 0 0 ${ox + 18} ${oy - 31.2}" fill="none" stroke="${c703.mid}" stroke-width="1.3"/>`)
   g.push(`<path d="M ${ox + 18} ${oy - 31.2} A 36 36 0 0 0 ${ox - 18} ${oy - 31.2}" fill="none" stroke="${c703.mid}" stroke-width="1.3"/>`)
   g.push(somXTxt(ox + 46, oy - 12, '60', 10, c703.mid, 'start'))
@@ -320,9 +320,9 @@ const somXF6 = (): string => {
   g.push(somXCirc(446, 156, 44, 'none', c703.teal, 2.2))
   g.push(somXLine(402, 156, 490, 156, c703.tealInk, 1.2, '4 3'))
   g.push(somXDot(446, 156, c703.ink, 3))
-  g.push(somXTxt(446, 124, 'eps_1 223.4166406', 9.5, c703.teal, 'middle', '700'))
-  g.push(somXTxt(446, 192, 'eps_2 −43.4166406', 9.5, c703.orange, 'middle', '700'))
-  g.push(somXTxt(446, 226, 'centre 90 · R 133.4166406', 9.5, c703.mid, 'middle'))
+  g.push(somXTxt(446, 100, 'eps_1 223.4166406', 10.5, c703.teal, 'middle', '700'))
+  g.push(somXTxt(446, 216, 'eps_2 −43.4166406', 10.5, c703.orange, 'middle', '700'))
+  g.push(somXTxt(446, 232, 'centre 90 · R 133.4166406', 9.5, c703.mid, 'middle'))
   // arrow
   g.push(somXArrow(520, 147, 548, 147, c703.teal, 2.4))
   // station 4: Hooke
@@ -356,9 +356,9 @@ const somXSol1 = (): string => {
   g.push(somXBadge(ox + 100, oy, 'a'))
   g.push(somXBadge(ox + 74, oy - 74, 'b'))
   g.push(somXBadge(ox, oy - 100, 'c'))
-  g.push(somXTxt(ox + 100, oy + 20, '15.0', 10, c703.amber, 'middle', '700'))
-  g.push(somXTxt(ox + 74, oy - 88, '7.2975', 10, c703.teal, 'middle', '700'))
-  g.push(somXTxt(ox, oy - 114, '−4.5', 10, c703.orange, 'middle', '700'))
+  g.push(somXTxt(ox + 106, oy + 26, '15.0', 10, c703.amber, 'middle', '700'))
+  g.push(somXTxt(ox + 74, oy - 94, '7.2975', 10, c703.teal, 'middle', '700'))
+  g.push(somXTxt(ox, oy - 118, '−4.5', 10, c703.orange, 'middle', '700'))
   g.push(somXTxt(150, 214, 'tension side of the carried beam, x = 1 m', 9.5, c703.mid))
   // right: the one-line resolution
   g.push(somXLine(280, 34, 280, 210, c703.sep, 1.3, '6 5'))
@@ -380,18 +380,18 @@ const somXSol2 = (): string => {
   g.push(somXCirc(cx, cy, 133.4166406 * k, 'none', c703.teal, 2.2))
   g.push(somXLine(cx - 133.4166406 * k, cy, cx + 133.4166406 * k, cy, c703.tealInk, 1.2, '4 3'))
   g.push(somXDot(cx, cy, c703.ink, 3.5))
-  g.push(somXTxt(cx, cy + 14, 'centre 90', 9.5, c703.ink, 'middle', '700'))
+  g.push(somXTxt(cx, cy + 20, 'centre 90', 10.5, c703.ink, 'middle', '700'))
   g.push(somXDot(cx + 133.4166406 * k, cy, c703.teal, 4.5))
-  g.push(somXTxt(cx + 133.4166406 * k, cy - 10, 'eps_1 223.4166406', 9.5, c703.teal, 'middle', '700'))
+  g.push(somXTxt(cx + 133.4166406 * k + 7, cy - 10, 'eps_1 223.4166406', 10.5, c703.teal, 'start', '700'))
   g.push(somXDot(cx - 133.4166406 * k, cy, c703.orange, 4.5))
-  g.push(somXTxt(cx - 133.4166406 * k, cy - 10, 'eps_2 −43.4166406', 9.5, c703.orange, 'middle', '700'))
+  g.push(somXTxt(cx - 133.4166406 * k - 7, cy - 10, 'eps_2 −43.4166406', 10.5, c703.orange, 'end', '700'))
   g.push(somXDot(cx + 220 * k, cy + 30 * k, c703.amber, 4))
   g.push(somXTxt(cx + 220 * k + 6, cy + 30 * k + 4, 'a', 9.5, c703.amber, 'start', '700'))
   g.push(somXDot(cx + 60 * k, cy + 130 * k, c703.teal, 4))
   g.push(somXTxt(cx + 60 * k - 8, cy + 130 * k + 10, 'b', 9.5, c703.teal, 'end', '700'))
   g.push(somXDot(cx - 40 * k, cy - 30 * k, c703.orange, 4))
-  g.push(somXTxt(cx - 40 * k - 8, cy - 30 * k - 6, 'c', 9.5, c703.orange, 'end', '700'))
-  g.push(somXTxt(200, 216, '2 theta_p −12.9946168 on the circle; theta_p −6.4973084', 9.5, c703.mid))
+  g.push(somXTxt(cx - 40 * k - 8, cy - 30 * k - 6, 'c', 10.5, c703.orange, 'end', '700'))
+  g.push(somXTxt(200, 226, '2 theta_p −12.9946168 on the circle; theta_p −6.4973084', 9.5, c703.mid))
   // right: the physical element with the principal direction
   g.push(somXLine(400, 40, 400, 210, c703.sep, 1.3, '6 5'))
   const ex = 480, ey = 130

@@ -173,7 +173,7 @@ const somVF5 = (): string => {
   g.push(somVTxt(190, 56, 'UNIAXIAL — σx 3.0 ALONE', 12, c701.ink, 'middle', '700'))
   g.push(somVTxt(480, 56, 'PURE SHEAR — τ 0.315 ALONE', 12, c701.ink, 'middle', '700'))
   // left panel: centre 1.5, R 1.5 at 40 px/MPa, sigma=0 at px 130, cy 190
-  g.push(somVLine(60, 190, 320, 190, c701.mid, 1.4), somVLine(130, 110, 130, 270, c701.mid, 1.4, '4 4'))
+  g.push(somVLine(60, 190, 320, 190, c701.mid, 1.4), somVLine(130, 110, 130, 262, c701.mid, 1.4, '4 4'))
   g.push(`<circle cx="190" cy="190" r="60" fill="none" stroke="${c701.teal}" stroke-width="2.6"/>`)
   g.push(somVDot(250, 190, c701.orange, 5), somVDot(130, 190, c701.orange, 5), somVDot(190, 130, c701.red, 4.5), somVDot(190, 250, c701.red, 4.5))
   g.push(somVTxt(256, 186, 'σ1 = 3.0', 11, c701.orange, 'start', '700'))
@@ -182,13 +182,13 @@ const somVF5 = (): string => {
   g.push(somVTxt(190, 278, 'θp = 0 — the x-face IS principal', 10.5, c701.mid, 'middle'))
   g.push(somVTxt(190, 296, 'the circle passes through the origin — σ2 = 0', 10.5, c701.mid, 'middle'))
   // right panel: centre 0, R 0.315 at 150 px/MPa, sigma=0 at px 480, cy 190
-  g.push(somVLine(360, 190, 660, 190, c701.mid, 1.4), somVLine(480, 110, 480, 270, c701.mid, 1.4, '4 4'))
+  g.push(somVLine(360, 190, 660, 190, c701.mid, 1.4), somVLine(480, 110, 480, 262, c701.mid, 1.4, '4 4'))
   g.push(`<circle cx="480" cy="190" r="47.25" fill="none" stroke="${c701.teal}" stroke-width="2.6"/>`)
   g.push(somVDot(480, 237.25, c701.teal, 4.5), somVDot(480, 142.75, c701.teal, 4.5), somVDot(527.25, 190, c701.orange, 5), somVDot(432.75, 190, c701.orange, 5))
   g.push(somVTxt(480, 134, 'Y (0, +0.315)', 10.5, c701.tealInk, 'middle', '700'))
   g.push(somVTxt(480, 256, 'X (0, −0.315)', 10.5, c701.tealInk, 'middle', '700'))
-  g.push(somVTxt(533, 186, 'σ1 = +0.315 at +45°', 10.5, c701.orange, 'start', '700'))
-  g.push(somVTxt(427, 186, 'σ2 = −0.315', 10.5, c701.orange, 'end', '700'))
+  g.push(somVTxt(538, 186, 'σ1 = +0.315 at +45°', 10.5, c701.orange, 'start', '700'))
+  g.push(somVTxt(421, 186, 'σ2 = −0.315', 10.5, c701.orange, 'end', '700'))
   g.push(somVTxt(480, 278, 'the 45° planes: why brittle torsion shafts break on a 45° helix', 10.5, c701.amber, 'middle', '700'))
   g.push(somVPill(350, 322, 'two limits, one grammar: R = (σ1 − σ2)/2 — 1.5 and 0.315 MPa', 11))
   return somVSvg(700, 340, 'The two limit circles side by side: the uniaxial circle of centre 1.5 and radius 1.5 passing through sigma_1 = 3.0 and sigma_2 = 0 with tau max 1.5 on the 45 degree planes, and the pure-shear circle centred on the origin of radius 0.315 with principal stresses plus and minus 0.315 on the 45 degree diagonal planes.', g)
@@ -210,7 +210,7 @@ const somVF6 = (): string => {
   for (const [px, py, qx, qy, tag] of dia) g.push(somVLine(322.5, 130, px, py, c701.mid, 1.3, '4 3') + somVLine(322.5, 130, qx, qy, c701.mid, 1.3, '4 3'))
   for (const [px, py, , , tag] of dia) {
     g.push(somVDot(px, py, c701.teal, 4))
-    g.push(somVTxt(px + 8, py - 4, tag, 10, c701.tealInk, 'start', '700'))
+    g.push(somVTxt(px + 8, py - 4, tag, 10.5, c701.tealInk, 'start', '700'))
   }
   g.push(somVDot(322.5, 130, c701.ink, 4.5), somVTxt(322.5, 122, 'C', 11, c701.ink, 'middle', '700'))
   // sum chips
@@ -238,17 +238,17 @@ const somVSol1 = (): string => {
   g.push(somVLine(90, 165, 470, 165, c701.mid, 1.3), somVLine(150, 70, 150, 260, c701.mid, 1.3, '4 4'))
   g.push(`<circle cx="228" cy="165" r="79.7" fill="none" stroke="${c701.teal}" stroke-width="2.4"/>`)
   // sweep points theta 0/15/30/45
-  const pts: [number, number, string][] = [[306.0, 181.4, '0°'], [303.7, 140.2, '15°'], [281.2, 105.6, '30°'], [244.4, 87.0, '45°']]
-  for (const [px, py, tag] of pts) {
+  const pts: [number, number, string, number, number][] = [[306.0, 181.4, '0°', 7, 12], [303.7, 140.2, '15°', 7, 12], [281.2, 105.6, '30°', 8, -9], [244.4, 87.0, '45°', 2.6, -9]]
+  for (const [px, py, tag, dx, dy] of pts) {
     g.push(somVDot(px, py, c701.orange, 4.5))
-    g.push(somVTxt(px + 7, py + 12, tag, 10, c701.orange, 'start', '700'))
+    g.push(somVTxt(px + dx, py + dy, tag, 10.5, c701.orange, 'start', '700'))
   }
-  g.push(somVDot(228, 165, c701.ink, 4), somVTxt(222, 178, 'C (1.5, 0)', 10.5, c701.ink, 'end', '700'))
+  g.push(somVDot(228, 165, c701.ink, 4), somVTxt(222, 190, 'C (1.5, 0)', 10.5, c701.ink, 'end', '700'))
   g.push(somVDot(307.7, 165, c701.red, 5), somVTxt(316, 172, 'A: σ1 = 3.0327182', 10.5, c701.red, 'start', '700'))
   g.push(somVDot(226.3, 165, c701.red, 5), somVTxt(140, 130, 'B: σ2 = −0.0327182', 10.5, c701.red, 'end', '700'))
   g.push(somVLine(146, 133, 220, 158, c701.sep, 1.2, '3 3'))
   g.push(somVLine(228, 165, 306, 181.4, c701.amber, 1.8))
-  g.push(somVTxt(262, 186, 'R = 1.5327182', 10, c701.amber, 'middle', '700'))
+  g.push(somVTxt(262, 186, 'R = 1.5327182', 10.5, c701.amber, 'middle', '700'))
   g.push(somVTxt(280, 292, '2θp = 11.8597791° → θp = 5.9298896° CCW — the sweep rides the circle', 10.5, c701.mid))
   g.push(somVTxt(280, 310, 'each stop is one (σx′, τx′y′) pair — the equations road lands on the same dots', 10.5, c701.mid))
   return somVSvg(560, 330, 'Solution diagram: the WS1 Mohr circle with the ladder sweep points at 0, 15, 30 and 45 degrees marked on it, centre C at 1.5 MPa, radius 1.5327182, principal points A and B, and the 2-theta_p rotation labelled.', g)

@@ -33,7 +33,7 @@ const somWArrow = (x1: number, y1: number, x2: number, y2: number, color = c702.
 }
 // amendment-16 companions: badges light disc with dark digit r >= 11, pills width-computed generous
 const somWBadge = (cx: number, cy: number, label: string): string =>
-  somWCirc(cx, cy, 11, c702.panel, c702.ink, 1.5) + somWTxt(cx, cy + 3.5, label, 10, c702.ink, 'middle', '700')
+  somWCirc(cx, cy, 11, c702.panel, c702.ink, 1.5) + somWTxt(cx, cy + 3.5, label, 10.5, c702.ink, 'middle', '700')
 const somWPill = (cx: number, cy: number, s: string, size = 12): string => {
   const wpx = Math.ceil(s.length * size * 0.62 + 24)
   const x = cx - wpx / 2
@@ -120,16 +120,16 @@ const somWF3 = (): string => {
   g.push(somWDot(380.97, cy, c702.teal, 5), somWDot(104.02, cy, c702.teal, 5))
   g.push(somWDot(cx, 25.5, c702.tealInk), somWDot(cx, 304.5, c702.tealInk))
   g.push(somWDot(cx, cy, c702.ink, 3.5))
-  g.push(somWTxt(378, 212, 'X (15.0, −2.0475)', 10.5, c702.amber, 'middle', '700'))
-  g.push(somWTxt(105, 120, 'Y (−4.5, +2.0475)', 10.5, c702.amber, 'middle', '700'))
+  g.push(somWTxt(320, 216, 'X (15.0, −2.0475)', 10.5, c702.amber, 'middle', '700'))
+  g.push(somWTxt(60, 120, 'Y (−4.5, +2.0475)', 10.5, c702.amber, 'middle', '700'))
   g.push(somWTxt(388, 152, 'A', 10.5, c702.teal, 'start', '700'))
   g.push(somWTxt(98, 152, 'B', 10.5, c702.teal, 'end', '700'))
   g.push(somWTxt(cx, 18, 'D: gamma/2 = +R_eps = 9.9626681', 10.5, c702.tealInk, 'middle', '700'))
   g.push(somWTxt(cx, 322, 'E: gamma/2 = −9.9626681', 10.5, c702.tealInk, 'middle', '700'))
   g.push(somWTxt(236, 153, 'C (5.25, 0)', 10.5, c702.ink, 'end', '700'))
-  g.push(somWTxt(282, 192, '2 theta_p', 10, c702.red, 'middle', '700'))
+  g.push(somWTxt(282, 192, '2 theta_p', 10.5, c702.red, 'middle', '700'))
   // tick reads on the eps axis
-  g.push(somWTxt(168, 180, '0', 10, c702.mid))
+  g.push(somWTxt(168, 180, '0', 10.5, c702.mid))
   // legend column
   const leg: [string, string][] = [
     ['MOHR\u2019S CIRCLE FOR STRAIN — to scale', c702.ink],
@@ -159,28 +159,26 @@ const somWF4 = (): string => {
   g.push(`<path d="M ${c1x + 50 * Math.cos(0.2069895)} ${c1y + 50 * Math.sin(0.2069895)} A 50 50 0 0 0 ${c1x + 50} ${c1y}" fill="none" stroke="${c702.red}" stroke-width="1.6"/>`)
   g.push(somWDot(c1x + 1.5327182 * s1, c1y, c702.teal, 4.5), somWDot(c1x - 1.5327182 * s1, c1y, c702.teal, 4.5))
   g.push(somWDot(c1x + 1.5 * s1, c1y + 0.315 * s1, c702.amber), somWDot(c1x - 1.5 * s1, c1y - 0.315 * s1, c702.amber))
-  g.push(somWTxt(c1x + 1.5327182 * s1 + 8, c1y + 4, 'sigma_1 = 3.0327182', 10.5, c702.teal, 'start', '700'))
-  g.push(somWTxt(c1x - 1.5327182 * s1 - 8, c1y + 4, 'sigma_2 = −0.0327182', 10.5, c702.teal, 'end', '700'))
-  g.push(somWTxt(c1x + 1.5 * s1, c1y + 0.315 * s1 + 16, 'X (3.0, −0.315)', 10, c702.amber, 'middle', '700'))
-  g.push(somWTxt(c1x - 1.5 * s1, c1y - 0.315 * s1 - 8, 'Y (0, +0.315)', 10, c702.amber, 'middle', '700'))
-  g.push(somWTxt(c1x + 66, c1y + 26, '2 theta_p', 10, c702.red, 'start', '700'))
+  g.push(somWTxt(c1x + 1.5327182 * s1 + 8, c1y - 8, 'sigma_1 = 3.0327182', 10.5, c702.teal, 'start', '700'))
+  g.push(somWTxt(c1x - 1.5327182 * s1 - 8, c1y - 8, 'sigma_2 = −0.0327182', 10.5, c702.teal, 'end', '700'))
+  g.push(somWTxt(c1x + 1.5 * s1 + 49, c1y + 14, 'X (3.0, −0.315)', 10, c702.amber, 'start', '700'))
+  g.push(somWTxt(c1x - 1.5 * s1 - 9, c1y - 24, 'Y (0, +0.315)', 10, c702.amber, 'end', '700'))
+  g.push(somWTxt(c1x + 66, c1y + 32, '2 theta_p', 10, c702.red, 'start', '700'))
   // middle band: the shared angle
-  g.push(somWPill(340, 186, 'theta_p = 5.9298896 deg — THE SAME ANGLE, both alphabets', 11.5))
-  g.push(somWTxt(560, 208, 'tan 2 theta_p = 0.21', 11, c702.red, 'middle', '700'))
-  g.push(somWTxt(560, 190, 'both roads, one direction', 10, c702.mid, 'middle'))
+  g.push(somWPill(340, 186, 'theta_p = 5.9298896 deg — THE SAME ANGLE (tan 2 theta_p = 0.21)', 11.5))
   // bottom deck: strain circle (8 px per micro)
   const c2x = 480, c2y = 274, s2 = 8
-  g.push(somWTxt(340, 224, 'STRAIN CIRCLE (micro) — seat 7.2', 11.5, c702.ink, 'middle', '700'))
+  g.push(somWTxt(240, 218, 'STRAIN CIRCLE (micro) — seat 7.2', 11.5, c702.ink, 'end', '700'))
   g.push(somWLine(300, c2y, 660, c2y, c702.ink, 1.4))
   g.push(somWCirc(c2x, c2y, 9.9626681 * s2, 'none', c702.teal, 2.6))
   g.push(somWLine(c2x + 9.75 * s2, c2y + 2.0475 * s2, c2x - 9.75 * s2, c2y - 2.0475 * s2, c702.amber, 1.8))
   g.push(`<path d="M ${c2x + 60 * Math.cos(0.2069895)} ${c2y + 60 * Math.sin(0.2069895)} A 60 60 0 0 0 ${c2x + 60} ${c2y}" fill="none" stroke="${c702.red}" stroke-width="1.6"/>`)
   g.push(somWDot(c2x + 9.9626681 * s2, c2y, c702.teal, 4.5), somWDot(c2x - 9.9626681 * s2, c2y, c702.teal, 4.5))
   g.push(somWDot(c2x + 9.75 * s2, c2y + 2.0475 * s2, c702.amber), somWDot(c2x - 9.75 * s2, c2y - 2.0475 * s2, c702.amber))
-  g.push(somWTxt(c2x + 9.9626681 * s2 + 8, c2y + 4, 'eps_1 = 15.2126681', 10, c702.teal, 'start', '700'))
-  g.push(somWTxt(c2x - 9.9626681 * s2 - 8, c2y + 4, 'eps_2 = −4.7126681', 10.5, c702.teal, 'end', '700'))
-  g.push(somWTxt(c2x + 9.75 * s2, c2y + 2.0475 * s2 + 16, 'X (15.0, −2.0475)', 10, c702.amber, 'middle', '700'))
-  g.push(somWTxt(c2x - 9.75 * s2, c2y - 2.0475 * s2 - 8, 'Y (−4.5, +2.0475)', 10, c702.amber, 'middle', '700'))
+  g.push(somWTxt(c2x + 9.9626681 * s2 + 8, c2y - 8, 'eps_1 = 15.2126681', 10, c702.teal, 'start', '700'))
+  g.push(somWTxt(c2x - 9.9626681 * s2 - 8, c2y - 8, 'eps_2 = −4.7126681', 10.5, c702.teal, 'end', '700'))
+  g.push(somWTxt(676, c2y + 20, 'X (15.0, −2.0475)', 10, c702.amber, 'end', '700'))
+  g.push(somWTxt(c2x - 9.75 * s2 - 10, c2y - 28, 'Y (−4.5, +2.0475)', 10, c702.amber, 'end', '700'))
   // left margin note
   g.push(somWRect(30, 232, 200, 92, c702.white, c702.ink, 1.6, 8))
   g.push(somWTxt(130, 254, 'WHY THEY SHARE IT', 10.5, c702.ink, 'middle', '700'))
@@ -200,7 +198,7 @@ const somWF5 = (): string => {
   g.push(somWDot(c1x + 9.9626681 * s1, c1y, c702.teal, 4.5), somWDot(c1x - 9.9626681 * s1, c1y, c702.teal, 4.5))
   g.push(somWTxt(c1x, 62, 'eps circle (micro)', 11, c702.teal, 'middle', '700'))
   g.push(somWTxt(c1x + 9.9626681 * s1 + 6, c1y + 18, 'eps_1 15.2126681', 10, c702.teal, 'start', '700'))
-  g.push(somWTxt(110, 216, 'eps_2 −4.7126681', 10, c702.teal, 'middle', '700'))
+  g.push(somWTxt(110, 222, 'eps_2 −4.7126681', 10, c702.teal, 'middle', '700'))
   g.push(somWTxt(c1x, c1y - 9.9626681 * s1 - 8, 'R_eps 9.9626681', 10, c702.tealInk, 'middle', '700'))
   g.push(somWTxt(c1x, 238, 'eps_avg 5.25', 10, c702.tealInk, 'middle', '700'))
   // middle: the Hooke arrows
@@ -267,10 +265,10 @@ const somWSol1 = (): string => {
     [225.74, 93.19, '15 deg'], [203.19, 58.64, '30 deg'], [166.38, 40.0, '45 deg'],
   ]
   for (const [x, y, s] of ladder) { g.push(somWDot(x, y, c702.orange, 4.5)); g.push(somWTxt(x + 8, y - 6, s, 10, c702.orange, 'start', '700')) }
-  g.push(somWDot(228, 134.38, c702.amber), somWTxt(228, 150, 'X', 10, c702.amber, 'middle', '700'))
-  g.push(somWDot(72, 101.62, c702.amber), somWTxt(72, 92, 'Y', 10, c702.amber, 'middle', '700'))
+  g.push(somWDot(228, 134.38, c702.amber), somWTxt(238, 154, 'X', 10, c702.amber, 'middle', '700'))
+  g.push(somWDot(72, 101.62, c702.amber), somWTxt(64, 88, 'Y', 10, c702.amber, 'middle', '700'))
   g.push(somWDot(cx + 79.7, cy, c702.teal, 4.5), somWDot(cx - 79.7, cy, c702.teal, 4.5))
-  g.push(somWTxt(cx + 79.7, cy + 16, 'A', 10, c702.teal, 'middle', '700'), somWTxt(cx - 79.7, cy + 16, 'B', 10, c702.teal, 'middle', '700'))
+  g.push(somWTxt(218, 112, 'A', 10.5, c702.teal, 'middle', '700'), somWTxt(cx - 79.7, cy + 36, 'B', 10, c702.teal, 'middle', '700'))
   g.push(somWDot(cx, cy, c702.ink, 3), somWTxt(150, 212, 'C (5.25, 0), R_eps 9.9626681', 10, c702.ink, 'middle', '700'))
   const list: [string, string][] = [
     ['THE LADDER, CIRCLE-READ', c702.ink],
@@ -301,7 +299,7 @@ const somWSol2 = (): string => {
   g.push(somWTxt(328, 138, 'seat 7.1\u2019s circle, reproduced', 9.5, c702.mid, 'middle'))
   g.push(somWArrow(416, 100, 454, 100, c702.amber, 2.4))
   g.push(somWTxt(435, 88, 'VS', 10, c702.amber, 'middle', '700'))
-  g.push(somWTxt(435, 118, 'sigma_y 250', 9.5, c702.mid, 'middle'))
+  g.push(somWTxt(435, 48, 'sigma_y 250', 9.5, c702.mid, 'middle'))
   g.push(somWRect(458, 54, 92, 92, c702.panel, c702.ink, 1.8, 8))
   g.push(somWTxt(504, 76, 'VERDICT', 10.5, c702.ink, 'middle', '700'))
   g.push(somWTxt(504, 98, '246.9672818', 10.5, c702.orange, 'middle', '700'))
