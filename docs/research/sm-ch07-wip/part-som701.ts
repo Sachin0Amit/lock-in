@@ -34,7 +34,7 @@ const somVArrow = (x1: number, y1: number, x2: number, y2: number, color = c701.
 }
 // amendment-16 companions: badges light disc with dark digit r >= 10.5, pills width-computed generous
 const somVBadge = (cx: number, cy: number, label: string): string =>
-  somVCirc(cx, cy, 11, c701.panel, c701.ink, 1.5) + somVTxt(cx, cy + 3.5, label, 10, c701.ink, 'middle', '700')
+  somVCirc(cx, cy, 11, c701.panel, c701.ink, 1.5) + somVTxt(cx, cy + 3.5, label, 10.5, c701.ink, 'middle', '700')
 const somVPill = (cx: number, cy: number, s: string, size = 12): string => {
   const wpx = Math.ceil(s.length * size * 0.62 + 24)
   const x = cx - wpx / 2
@@ -115,7 +115,7 @@ const somVF2 = (): string => {
 
 const somVF3 = (): string => {
   const g: string[] = []
-  g.push(somVRect(80, 22, 540, 84, c701.white, c701.ink, 1.8, 8))
+  g.push(somVRect(80, 22, 540, 88, c701.white, c701.ink, 1.8, 8))
   g.push(somVTxt(200, 44, '1 — THE WEDGE (cut along x′)', 12.5, c701.ink, 'middle', '700'))
   g.push(somVTxt(200, 66, 'the oblique face ΔA tilts θ from the x-face;', 11.5, c701.mid))
   g.push(somVTxt(200, 86, 'its partners shrink to ΔA cosθ and ΔA sinθ', 11.5, c701.mid))
@@ -123,11 +123,11 @@ const somVF3 = (): string => {
   g.push(somVTxt(495, 56, 'ΔA', 9.5, c701.amber, 'middle', '700'))
   g.push(somVTxt(566, 64, 'ΔA cosθ', 9.5, c701.mid, 'start'))
   g.push(somVTxt(505, 106, 'ΔA sinθ', 9.5, c701.mid, 'middle'))
-  g.push(somVArrow(350, 112, 350, 130, c701.teal, 2.5), somVTxt(364, 124, 'equilibrium along x′ and y′ — two force sums, two equations', 10.5, c701.mid, 'start'))
+  g.push(somVArrow(350, 112, 350, 130, c701.teal, 2.5), somVTxt(364, 124, 'equilibrium along x′ and y′ — two force sums', 10.5, c701.mid, 'start'))
   g.push(somVRect(80, 134, 540, 66, c701.white, c701.ink, 1.8, 8))
   g.push(somVTxt(350, 158, '2 — THE TWO FORCE SUMS', 12.5, c701.ink, 'middle', '700'))
   g.push(somVTxt(350, 182, 'ΣF along x′ = 0 delivers σx′; ΣF along y′ = 0 delivers τx′y′ — nothing but statics', 11.5, c701.mid))
-  g.push(somVArrow(350, 206, 350, 224, c701.teal, 2.5), somVTxt(364, 218, 'the double-angle identities compress the squared terms', 10.5, c701.mid, 'start'))
+  g.push(somVArrow(350, 206, 350, 224, c701.teal, 2.5), somVTxt(364, 218, 'the double-angle identities compress the algebra', 10.5, c701.mid, 'start'))
   g.push(somVRect(80, 228, 540, 112, c701.white, c701.ink, 1.8, 8))
   g.push(somVTxt(350, 252, '3 — THE THREE EQUATIONS (plane stress)', 12.5, c701.ink, 'middle', '700'))
   g.push(somVTxt(350, 278, 'σx′ = ½(σx + σy) + ½(σx − σy) cos 2θ + τxy sin 2θ', 11.5, c701.ink, 'middle', '700'))
@@ -249,7 +249,7 @@ const somVSol1 = (): string => {
   g.push(somVLine(146, 133, 220, 158, c701.sep, 1.2, '3 3'))
   g.push(somVLine(228, 165, 306, 181.4, c701.amber, 1.8))
   g.push(somVTxt(262, 186, 'R = 1.5327182', 10, c701.amber, 'middle', '700'))
-  g.push(somVTxt(280, 292, '2θp = 11.8597791° → θp = 5.9298896° CCW — the sweep rides the circle: 0 → 15 → 30 → 45°', 10.5, c701.mid))
+  g.push(somVTxt(280, 292, '2θp = 11.8597791° → θp = 5.9298896° CCW — the sweep rides the circle', 10.5, c701.mid))
   g.push(somVTxt(280, 310, 'each stop is one (σx′, τx′y′) pair — the equations road lands on the same dots', 10.5, c701.mid))
   return somVSvg(560, 330, 'Solution diagram: the WS1 Mohr circle with the ladder sweep points at 0, 15, 30 and 45 degrees marked on it, centre C at 1.5 MPa, radius 1.5327182, principal points A and B, and the 2-theta_p rotation labelled.', g)
 }
@@ -270,12 +270,12 @@ const somVSol2 = (): string => {
   g.push(somVTxt(410, 22, 'THE PRINCIPAL DIRECTIONS', 11, c701.ink, 'middle', '700'))
   g.push(somVRect(360, 60, 100, 100, c701.white, c701.ink, 2))
   g.push(somVLine(354, 110, 466, 110, c701.sep, 1.3, '4 4'), somVLine(410, 54, 410, 166, c701.sep, 1.3, '4 4'))
-  g.push(`<g transform="rotate(-5.9298896 410 110)">` + somVLine(340, 110, 480, 110, c701.orange, 2.2) + somVLine(410, 40, 410, 180, c701.orange, 2.2) + `</g>`)
+  g.push(`<g transform="rotate(-5.9298896 410 110)">` + somVLine(340, 110, 480, 110, c701.orange, 2.2) + somVLine(410, 40, 410, 172, c701.orange, 2.2) + `</g>`)
   g.push(`<path d="M 440 110 A 30 30 0 0 0 439.8 106.9" fill="none" stroke="${c701.amber}" stroke-width="1.8"/>`)
   g.push(somVTxt(446, 102, 'θp', 10, c701.amber, 'start', '700'))
-  g.push(somVTxt(474, 92, 'σ1 = 3.0327182', 10.5, c701.orange, 'start', '700'))
-  g.push(somVTxt(474, 114, 'σ2 = −0.0327182', 10.5, c701.orange, 'start', '700'))
-  g.push(somVTxt(405, 190, 'τ = 0 on both principal faces — θp = 5.9298896° CCW', 10, c701.tealInk, 'middle', '700'))
+  g.push(somVTxt(474, 92, 'σ1 3.0327182', 10.5, c701.orange, 'start', '700'))
+  g.push(somVTxt(474, 124, 'σ2 −0.0327182', 10.5, c701.orange, 'start', '700'))
+  g.push(somVTxt(405, 190, 'τ = 0 on the principal faces — θp = 5.9298896°', 10, c701.tealInk, 'middle', '700'))
   g.push(somVTxt(300, 226, '45° further on: the max-shear planes, σ′ = 1.5, τmax = 1.5327182', 10.5, c701.amber, 'middle', '700'))
   return somVSvg(560, 250, 'Solution diagram: the 2-D state element with sigma_x 3.0, sigma_y 0 and tau_xy 0.315 on the left, and on the right the same element with the principal axes dashed and rotated 5.9298896 degrees counterclockwise carrying sigma_1 and sigma_2 with zero shear.', g)
 }

@@ -35,7 +35,7 @@ const somXArrow = (x1: number, y1: number, x2: number, y2: number, color = c703.
 }
 // amendment-16 companions: badges light disc with dark digit r >= 11, pills width-computed generous
 const somXBadge = (cx: number, cy: number, label: string): string =>
-  somXCirc(cx, cy, 11, c703.panel, c703.ink, 1.5) + somXTxt(cx, cy + 3.5, label, 10, c703.ink, 'middle', '700')
+  somXCirc(cx, cy, 11, c703.panel, c703.ink, 1.5) + somXTxt(cx, cy + 3.5, label, 10.5, c703.ink, 'middle', '700')
 const somXPill = (cx: number, cy: number, s: string, size = 12): string => {
   const wpx = Math.ceil(s.length * size * 0.62 + 24)
   const x = cx - wpx / 2
@@ -94,14 +94,14 @@ const somXF1 = (): string => {
   // right column: the electrical story
   g.push(somXLine(470, 60, 470, 280, c703.sep, 1.5, '6 5'))
   g.push(somXTxt(575, 60, 'THE ELECTRICAL STORY', 12, c703.ink))
-  g.push(somXTxt(575, 84, 'elongate the grid: longer, thinner wire', 10.5, c703.mid))
-  g.push(somXTxt(575, 102, 'resistance R rises with the stretch', 10.5, c703.mid))
+  g.push(somXTxt(575, 84, 'stretch it: longer, thinner wire', 10.5, c703.mid))
+  g.push(somXTxt(575, 102, 'resistance R rises with stretch', 10.5, c703.mid))
   g.push(somXTxt(575, 126, 'dR/R = GF · eps, GF about 2.0', 11.5, c703.amber, 'middle', '700'))
   g.push(somXTxt(575, 150, 'the Wheatstone bridge turns dR/R', 10.5, c703.mid))
-  g.push(somXTxt(575, 168, 'into a bridge voltage — the raw read', 10.5, c703.mid))
+  g.push(somXTxt(575, 168, 'into a voltage — the raw read', 10.5, c703.mid))
   g.push(somXPill(575, 206, 'voltage in, strain out', 12))
-  g.push(somXTxt(575, 252, 'GF calibrates the gauge: about 2 for', 10.5, c703.mid))
-  g.push(somXTxt(575, 270, 'metal foil — quoted on every datasheet', 10.5, c703.mid))
+  g.push(somXTxt(575, 252, 'GF calibrates the gauge: about 2', 10.5, c703.mid))
+  g.push(somXTxt(575, 270, 'for metal foil — the datasheet', 10.5, c703.mid))
   return somXF1Wrap(g)
 }
 const somXF1Wrap = (g: string[]): string =>
@@ -123,10 +123,10 @@ const somXF2 = (): string => {
   // right column: the one-line atom
   g.push(somXLine(340, 40, 340, 300, c703.sep, 1.5, '6 5'))
   g.push(somXTxt(510, 48, 'WHAT THE GAUGE REPORTS', 12, c703.ink))
-  g.push(somXTxt(510, 74, 'eps(theta) = eps_avg + R_eps · cos(2 theta_p − 2 theta)', 11.5, c703.ink, 'middle', '700'))
+  g.push(somXTxt(510, 74, 'eps(θ) = eps_avg + R_eps cos(2θp − 2θ)', 11.5, c703.ink, 'middle', '700'))
   g.push(somXTxt(510, 100, 'carried WS5 state: eps_x 15.0, eps_y −4.5,', 10.5, c703.mid))
   g.push(somXTxt(510, 118, 'gamma_xy 4.095 microstrain system', 10.5, c703.mid))
-  g.push(somXTxt(510, 142, 'eps_avg 5.25 · R_eps 9.9626681 · theta_p 5.9298896 deg', 10.5, c703.tealInk, 'middle', '700'))
+  g.push(somXTxt(510, 142, 'eps_avg 5.25 · R_eps 9.9626681 · θp 5.9298896', 10.5, c703.tealInk, 'middle', '700'))
   g.push(somXTxt(510, 166, 'at theta = 30 deg: cos(2 theta_p − 60 deg) road and', 10.5, c703.mid))
   g.push(somXTxt(510, 184, 'the component road agree to 1e-15 — one number:', 10.5, c703.mid))
   g.push(somXPill(510, 220, 'eps(30 deg) = 11.898187 microstrain', 12.5))
@@ -179,7 +179,7 @@ const somXF3 = (): string => {
   g.push(somXTxt(545, 232, 'eps_x = eps_a = 220 · eps_y = eps_c = −40', 10.5, c703.ink, 'middle', '700'))
   g.push(somXTxt(545, 252, 'gamma_xy = 2 eps_b − eps_a − eps_c', 10.5, c703.ink, 'middle', '700'))
   g.push(somXTxt(545, 268, '= 120 − 180 = −60 micro-rad', 10.5, c703.red, 'middle', '700'))
-  g.push(somXPill(545, 296, 'negative gamma — clockwise swing ahead', 11))
+  g.push(somXPill(545, 296, 'negative gamma — clockwise swing', 11))
   return somXSvg(680, 330, 'The 45 degree rectangular rosette wired at one point: three gauges at 0, 45 and 90 degrees reading 220, 60 and minus 40 microstrain, with the ledger eps x 220, eps y minus 40, gamma xy = 2 eps b minus eps a minus eps c = minus 60 micro-rad.', g)
 }
 
@@ -193,7 +193,7 @@ const somXF4 = (): string => {
     ['2 eps_b − eps_a − eps_c', 'gamma_xy = −60 micro-rad'],
     ['(eps_x + eps_y)/2', 'centre = 90 microstrain'],
     ['sqrt(130² + 30²)', 'R = 133.4166406 micro'],
-    ['centre + R, centre − R', 'eps_1 223.4166406, eps_2 −43.4166406'],
+    ['centre ± R', 'eps_1 223.4166406, eps_2 −43.4166406'],
     ['tan 2 theta_p = −60/260', 'theta_p = −6.4973084 deg'],
     ['2 R', 'gamma_max = 266.8332813 micro-rad'],
   ]
@@ -210,33 +210,36 @@ const somXF4 = (): string => {
   const X = (e: number): number => cx + e * k
   const Y = (h: number): number => cy - h * k
   g.push(somXLine(X(-70), cy, X(250), cy, c703.sep, 1.3))
-  g.push(somXTxt(X(250) + 6, cy + 4, 'eps', 10, c703.mid, 'start'))
+  g.push(somXTxt(X(-70), cy - 8, 'eps', 10, c703.mid, 'start'))
   g.push(somXCirc(cx, cy, 133.4166406 * k, 'none', c703.teal, 2.6))
   // diameter
   g.push(somXLine(X(-43.4166406), cy, X(223.4166406), cy, c703.tealInk, 1.4, '5 4'))
   g.push(somXDot(cx, cy, c703.ink, 4))
-  g.push(somXTxt(cx + 8, cy + 16, 'centre 90', 10, c703.ink, 'start', '700'))
+  g.push(somXTxt(cx - 15, cy + 17, 'centre 90', 10.5, c703.ink, 'start', '700'))
   // principal points
   g.push(somXDot(X(223.4166406), cy, c703.teal, 5))
-  g.push(somXTxt(X(223.4166406) - 4, cy - 12, 'eps_1 223.4166406', 10, c703.teal, 'end', '700'))
+  g.push(somXTxt(X(223.4166406) - 62, cy - 21, 'eps_1', 10.5, c703.teal, 'start', '700'))
+  g.push(somXTxt(X(223.4166406) - 62, cy - 9, '223.4166406', 10.5, c703.teal, 'start', '700'))
   g.push(somXDot(X(-43.4166406), cy, c703.orange, 5))
-  g.push(somXTxt(X(-43.4166406) + 4, cy - 12, 'eps_2 −43.4166406', 10, c703.orange, 'start', '700'))
+  g.push(somXTxt(490, cy + 35, 'eps_2 −43.4166406', 10.5, c703.orange, 'middle', '700'))
   // gauge points: a (220, −30), b (60, −130), c (−40, +30) in (eps, gamma/2)
   const pa: [number, number][] = [[X(220), Y(-30)], [X(60), Y(-130)], [X(-40), Y(30)]]
   const pl = ['a 220', 'b 60', 'c −40']
   const pcol = [c703.amber, c703.teal, c703.orange]
   pa.forEach((p, i) => {
     g.push(somXDot(p[0], p[1], pcol[i], 5))
-    const dx = i === 2 ? 14 : 10
-    const dy = i === 1 ? 16 : -10
-    g.push(somXTxt(p[0] + dx, p[1] + dy, pl[i], 10, pcol[i], 'start', '700'))
+    const dy = i === 1 ? 12 : -10
+    g.push(i === 0
+      ? somXTxt(p[0] - 10, p[1] + dy, pl[i], 10, pcol[i], 'end', '700')
+      : somXTxt(p[0] + (i === 2 ? 14 : 10), p[1] + dy, pl[i], 10, pcol[i], 'start', '700'))
   })
   // radius to gauge a and the 2 theta_p arc
   g.push(somXLine(cx, cy, pa[0][0], pa[0][1], c703.amber, 1.8, '6 4'))
   g.push(`<path d="M ${X(60)} ${cy} A ${60 * k} ${60 * k} 0 0 1 ${cx + 60 * k * Math.cos(-12.9946168 * Math.PI / 180)} ${cy - 60 * k * Math.sin(-12.9946168 * Math.PI / 180)}" fill="none" stroke="${c703.red}" stroke-width="1.4"/>`)
-  g.push(somXTxt(cx + 74, cy + 40, '2 theta_p −12.9946168', 10, c703.red, 'start', '700'))
-  g.push(somXTxt(cx - 8, Y(-130) + 22, 'gamma_xy/2 plotted with its sign', 9.5, c703.mid, 'start'))
-  g.push(somXPill(510, 356, 'theta_p −6.4973084 deg — the axis swings CLOCKWISE', 11.5))
+  g.push(somXTxt(596, 241, '2 theta_p', 10.5, c703.red, 'start', '700'))
+  g.push(somXTxt(596, 253, '−12.9946168', 10.5, c703.red, 'start', '700'))
+  g.push(somXTxt(cx - 8, Y(-130) + 22, 'gamma_xy/2 plotted signed', 9.5, c703.mid, 'start'))
+  g.push(somXPill(500, 356, 'theta_p −6.4973084 deg — axis swings CLOCKWISE', 11.5))
   return somXSvg(680, 386, 'The 45 rosette resolution map: the ledger from readings 220, 60, minus 40 to the state eps x 220, eps y minus 40, gamma xy minus 60, centre 90, R 133.4166406, principal strains 223.4166406 and minus 43.4166406, theta p minus 6.4973084 degrees, gamma max 266.8332813, beside the strain circle drawn to scale with the three gauge points and the clockwise principal swing.', g)
 }
 
@@ -269,7 +272,7 @@ const somXF5 = (): string => {
   g.push(somXTxt(535, 100, '= 3 × eps_avg — holds for ANY state', 10.5, c703.mid, 'middle'))
   const led: [string, string][] = [
     ['eps_x = eps_a = 150', 'eps_y = (2(eps_b + eps_c) − eps_a)/3 = −110'],
-    ['gamma_xy = 2(eps_b − eps_c)/sqrt(3) = 34.6410162', 'centre 20 · R 131.1487705'],
+    ['gamma_xy = 2(eps_b − eps_c)/√3 = 34.6410162', 'centre 20 · R 131.1487705'],
     ['eps_1 151.1487705 · eps_2 −111.1487705', 'gamma_max 262.2975410 micro-rad'],
   ]
   let yy = 132
@@ -278,7 +281,7 @@ const somXF5 = (): string => {
     g.push(somXTxt(535, yy + 16, r, 9.5, c703.mid, 'middle'))
     yy += 42
   }
-  g.push(somXPill(535, 258, 'equal-angle symmetry — the delta wins near-hydrostatic states', 10.5))
+  g.push(somXPill(535, 258, 'equal-angle symmetry — the delta wins', 10.5))
   g.push(somXTxt(535, 300, 'same point, same physics, different wiring', 10.5, c703.tealInk, 'middle', '700'))
   return somXSvg(680, 330, 'The 60 degree delta rosette: three gauges at 0, 60 and 120 degrees reading 150, minus 30 and minus 60 microstrain, with the invariant sum 60 equal to three times the average strain and the resolved state eps x 150, eps y minus 110, gamma xy 34.6410162 micro-rad, centre 20, R 131.1487705.', g)
 }
@@ -388,7 +391,7 @@ const somXSol2 = (): string => {
   g.push(somXTxt(cx + 60 * k - 8, cy + 130 * k + 10, 'b', 9.5, c703.teal, 'end', '700'))
   g.push(somXDot(cx - 40 * k, cy - 30 * k, c703.orange, 4))
   g.push(somXTxt(cx - 40 * k - 8, cy - 30 * k - 6, 'c', 9.5, c703.orange, 'end', '700'))
-  g.push(somXTxt(200, 216, '2 theta_p −12.9946168 deg on the circle — theta_p −6.4973084 on the metal', 9.5, c703.mid))
+  g.push(somXTxt(200, 216, '2 theta_p −12.9946168 on the circle; theta_p −6.4973084', 9.5, c703.mid))
   // right: the physical element with the principal direction
   g.push(somXLine(400, 40, 400, 210, c703.sep, 1.3, '6 5'))
   const ex = 480, ey = 130
@@ -397,10 +400,10 @@ const somXSol2 = (): string => {
   g.push(somXTxt(ex + 66, ey + 4, 'x', 10, c703.tealInk, 'start', '700'))
   const ang = 6.4973084 * Math.PI / 180
   g.push(somXLine(ex - 62 * Math.cos(ang), ey + 62 * Math.sin(ang), ex + 62 * Math.cos(ang), ey - 62 * Math.sin(ang), c703.red, 2.2))
-  g.push(somXTxt(ex + 52, ey - 40, 'eps_1 axis', 9.5, c703.red, 'start', '700'))
-  g.push(somXTxt(ex, ey + 66, '6.4973084 deg CLOCKWISE from x', 9.5, c703.red, 'middle', '700'))
-  g.push(somXPill(480, 196, 'tension along the tilted axis: eps_1 223.4166406', 10))
-  return somXSvg(560, 230, 'Solution diagram: the WS7 strain circle resolved to scale with centre 90, principal strains 223.4166406 and minus 43.4166406 microstrain, the three gauge points marked, and beside it the physical element whose principal tensile axis lies 6.4973084 degrees clockwise from the x axis.', g)
+  g.push(somXTxt(ex + 48, ey - 40, 'eps_1', 9.5, c703.red, 'start', '700'))
+  g.push(somXTxt(ex - 20, ey + 66, '6.4973084 deg CLOCKWISE from x', 9.5, c703.red, 'middle', '700'))
+  g.push(somXPill(480, 220, 'eps_1 223.4166406', 10))
+  return somXSvg(560, 242, 'Solution diagram: the WS7 strain circle resolved to scale with centre 90, principal strains 223.4166406 and minus 43.4166406 microstrain, the three gauge points marked, and beside it the physical element whose principal tensile axis lies 6.4973084 degrees clockwise from the x axis.', g)
 }
 
 // ------------------------------------------------------------------

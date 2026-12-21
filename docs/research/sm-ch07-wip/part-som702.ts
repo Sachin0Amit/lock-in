@@ -137,13 +137,13 @@ const somWF3 = (): string => {
     ['vertical axis: gamma/2 (micro-rad)', c702.mid],
     ['centre C: eps_avg = 5.25 micro', c702.tealInk],
     ['R_eps = 9.9626681 micro', c702.tealInk],
-    ['eps_1 = 15.2126681, eps_2 = −4.7126681', c702.teal],
+    ['eps_1 15.2126681 · eps_2 −4.7126681', c702.teal],
     ['gamma_max = 2R_eps = 19.9253363', c702.orange],
-    ['2 theta_p = 11.8597791 deg (arc X to A)', c702.red],
+    ['2 theta_p = 11.8597791 deg, arc X→A', c702.red],
     ['ordinate plots gamma/2 — the halving', c702.orange],
   ]
   leg.forEach(([s, col], i) => g.push(somWTxt(432, 56 + i * 24, s, 11, col, 'start', i === 0 ? '700' : '600')))
-  g.push(somWPill(540, 306, 'to scale — ordinate halved, honest circle', 11))
+  g.push(somWPill(528, 306, 'to scale — ordinate halved, honest circle', 11))
   return somWSvg(680, 344, 'Mohr\u2019s circle for plane strain drawn to scale: horizontal eps axis and halved gamma over 2 ordinate, centre C at 5.25 micro, radius 9.9626681 micro, X plotted at 15.0 minus 2.0475 and Y at minus 4.5 plus 2.0475, principal reads eps_1 15.2126681 and eps_2 minus 4.7126681 at A and B, the 2 theta_p arc of 11.8597791 degrees, and the vertical diameter reading gamma_max 19.9253363 micro-rad.', g)
 }
 
@@ -177,7 +177,7 @@ const somWF4 = (): string => {
   g.push(`<path d="M ${c2x + 60 * Math.cos(0.2069895)} ${c2y + 60 * Math.sin(0.2069895)} A 60 60 0 0 0 ${c2x + 60} ${c2y}" fill="none" stroke="${c702.red}" stroke-width="1.6"/>`)
   g.push(somWDot(c2x + 9.9626681 * s2, c2y, c702.teal, 4.5), somWDot(c2x - 9.9626681 * s2, c2y, c702.teal, 4.5))
   g.push(somWDot(c2x + 9.75 * s2, c2y + 2.0475 * s2, c702.amber), somWDot(c2x - 9.75 * s2, c2y - 2.0475 * s2, c702.amber))
-  g.push(somWTxt(c2x + 9.9626681 * s2 + 8, c2y + 4, 'eps_1 = 15.2126681', 10.5, c702.teal, 'start', '700'))
+  g.push(somWTxt(c2x + 9.9626681 * s2 + 8, c2y + 4, 'eps_1 = 15.2126681', 10, c702.teal, 'start', '700'))
   g.push(somWTxt(c2x - 9.9626681 * s2 - 8, c2y + 4, 'eps_2 = −4.7126681', 10.5, c702.teal, 'end', '700'))
   g.push(somWTxt(c2x + 9.75 * s2, c2y + 2.0475 * s2 + 16, 'X (15.0, −2.0475)', 10, c702.amber, 'middle', '700'))
   g.push(somWTxt(c2x - 9.75 * s2, c2y - 2.0475 * s2 - 8, 'Y (−4.5, +2.0475)', 10, c702.amber, 'middle', '700'))
@@ -278,7 +278,7 @@ const somWSol1 = (): string => {
     ['30 deg: eps 11.8981870', c702.orange],
     ['45 deg: eps 7.2975000', c702.orange],
     ['g/2: −3.1018130 / −7.4199977 / −9.75', c702.tealInk],
-    ['sum eps_x\u2019 + eps_y\u2019 = 10.5 at EVERY angle', c702.teal],
+    ['sum eps_x\u2019 + eps_y\u2019 = 10.5 — invariant', c702.teal],
   ]
   list.forEach(([s, col], i) => g.push(somWTxt(296, 66 + i * 24, s, 10.5, col, 'start', i === 0 ? '700' : '600')))
   return somWSvg(560, 218, 'Solution diagram: the WS5 strain circle with centre 5.25 micro and radius 9.9626681 micro carrying the ladder points X-prime at 15, 30 and 45 degrees reading eps 14.7174977, 11.8981870 and 7.2975 with halved shears minus 3.1018130, minus 7.4199977 and minus 9.75, and the invariant sum 10.5 micro at every angle.', g)

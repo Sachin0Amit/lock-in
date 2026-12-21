@@ -2357,3 +2357,8 @@ strays-backup*
 !/scripts/verify-qchem-ch03.ts
 # exception: the RUN 40 qchem ch.3 assembly + verifier + staged-splice (committed every ship)
 !/scripts/splice_L_exercises.py
+# --- eng lane RUN 30 (strength-of-materials ch.7 transformation chain) ---
+!/scripts/sm7_svg_harness.ts
+!/scripts/assemble_sm7.py
+!/scripts/verify-sm-ch07.ts
+!/scripts/e2e-sm7.sh
