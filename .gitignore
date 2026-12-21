@@ -2346,3 +2346,14 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-sm6.sh
 !/scripts/count_sm6.ts
 !/scripts/sm6_svg_harness.ts
+
+# the step-0 stray backups (never commit)
+.strays-backup*
+strays-backup*
+
+# exception: the RUN 40 qchem ch.3 assembly + verifier + staged-splice (committed every ship)
+!/scripts/assemble_qchem3.py
+# exception: the RUN 40 qchem ch.3 assembly + verifier + staged-splice (committed every ship)
+!/scripts/verify-qchem-ch03.ts
+# exception: the RUN 40 qchem ch.3 assembly + verifier + staged-splice (committed every ship)
+!/scripts/splice_L_exercises.py

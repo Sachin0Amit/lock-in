@@ -1,17 +1,19 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 /**
  * Quantum Chemistry — the eighth book of the Chemistry shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane RUN 28, 2026-12-17) — ch.1 'The Chemical
- * Origins of Quantum' COMPLETE (5/5, RUN 9) and ch.2 'Postulates and
- * Operators' COMPLETE (4/4 lessons, the ALL-SUBJECTS rotation slot 10's
- * chemistry visit; the chemistry-lane collision check NEGATIVE at STATE
- * time — the chemistry lane is on physical-chemistry ch.6). Chapters 3-8
- * planned. Lesson ids use the `qchem-` prefix (verified unused across all
- * existing lesson ids).
+ * STATUS: IN-PROGRESS (exam-gap lane RUN 40, 2026-12-21) — ch.1 'The Chemical
+ * Origins of Quantum' COMPLETE (5/5, RUN 9), ch.2 'Postulates and
+ * Operators' COMPLETE (4/4, RUN 28) and ch.3 'The Schrodinger Craft and
+ * the Model Systems' COMPLETE (6/6 lessons, the ALL-SUBJECTS rotation
+ * slot 10's chemistry visit; the chemistry-lane collision check NEGATIVE
+ * at STATE time — the chemistry lane rides physical-chemistry ch.9 per
+ * its RUN 26 pointer). Chapters 4-8 planned. Lesson ids use the `qchem-`
+ * prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Quantum Chemistry owns the chemist’s quantum register (the GATE CY Physical Chemistry section’s structure-and-quantum half, read this pass — postulates, operators, the Schrodinger equations). The physics shelf’s quantum-mechanics book owns the formalism deep side; the computational book owns the applied machinery — cross-referenced honestly both ways.
  *
@@ -37,16 +39,8 @@ const chapters: Chapter[] = [
     title: 'The Schrodinger Craft and the Model Systems',
     summary:
       'The time-independent equation solved for the model census: the particle-in-a-box with the conjugation application — the dye spectra\u2019s honesty; the harmonic oscillator\u2019s level arithmetic; the rigid rotor\u2019s rotational register; and the tunnelling craft with the alpha-honesty told.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Box Solved',
-      'The Conjugation Application',
-      'The Oscillator-and-Rotor',
-      'The Tunnelling Craft',
-      'Delocalization and conjugation',
-      'A guided tour of the 13C NMR spectra of some hydrate formation',
-    ],
+    status: 'complete',
+    lessons: chapter3.lessons,
   },
   {
     number: 4,

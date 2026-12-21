@@ -45,7 +45,7 @@
     "statistics",
     "combinatorics"
    ],
-   "note": " RUN 27 row-extension (2026-12-17, OFFICIAL source): the NTA information-bulletin syllabus PDF (cdnbbsr.s3waas.gov.in, government CDN) Unit 17 'Dual Nature of Matter and Radiation' \u2014 'Dual nature of radiation, Photoelectric effect, Hertz and Lenard's observations, Einstein's photoelectric equation' verbatim; the written ch.2 'Photons and the Photoelectric Effect' (4 lessons, 28,253 words) maps the unit's photoelectric half line-for-line. RUN 39 row-extension (2026-12-21, the written-coverage upkeep): the banked Unit 18 register (read at the 2026-11-16 planning pass \u2014 \"Atoms and Nuclei\": alpha-particle scattering, Bohr model, energy levels, hydrogen spectrum) \u2014 the written ch.3 'Atomic Models and Hydrogen's Spectra' (4 lessons, 26,335 words: Bohr's rescue / the energy-level arithmetic / the series census / the model's limits) maps the unit's atoms half line-for-line; 12 of the book's 32 planned lessons now written."
+   "note": " RUN 27 row-extension (2026-12-17, OFFICIAL source): the NTA information-bulletin syllabus PDF (cdnbbsr.s3waas.gov.in, government CDN) Unit 17 'Dual Nature of Matter and Radiation' — 'Dual nature of radiation, Photoelectric effect, Hertz and Lenard's observations, Einstein's photoelectric equation' verbatim; the written ch.2 'Photons and the Photoelectric Effect' (4 lessons, 28,253 words) maps the unit's photoelectric half line-for-line. RUN 39 row-extension (2026-12-21, the written-coverage upkeep): the banked Unit 18 register (read at the 2026-11-16 planning pass — \"Atoms and Nuclei\": alpha-particle scattering, Bohr model, energy levels, hydrogen spectrum) — the written ch.3 'Atomic Models and Hydrogen's Spectra' (4 lessons, 26,335 words: Bohr's rescue / the energy-level arithmetic / the series census / the model's limits) maps the unit's atoms half line-for-line; 12 of the book's 32 planned lessons now written."
   },
   {
    "id": "jee-advanced",
@@ -85,13 +85,13 @@
    "category": "medical-entrance",
    "conductor": "NTA",
    "status": "researched",
-   "researched": "2026-11-10 (mathematics scope: no maths section) + 2026-11-30 (BIOLOGY scope verified for the exam-gap lane ALL-SUBJECTS rotation slot 2: biology - the NTA NEET (UG) syllabus prices biology at HALF the paper: Botany + Zoology, 90 questions / 360 of 720 marks; Unit III \"Cell Structure and Function\" opens with \"cell theory and cell as the basic unit of life\", then the structure and function of the organelles; the techniques register (light and electron microscopy, cell fractionation) rides the same unit; cell-biology ch.1 \"The Theory and the Tools\" (cell101-104) closes this ground); 2026-12-18 (exam-gap lane RUN 30: the written-coverage census extended to the WRITTEN cell-biology ch.3 'Membranes and Transport' \u2014 the written lesson set now carries the fluid-mosaic evidence chain, the tonicity arithmetic with the water-potential register, the Na/K pump + electrochemical gradient + Nernst ground, and the endocytosis/exocytosis bulk register (cell-the-fluid-mosaics-sea, cell-the-tonicity-arithmetic, cell-the-pumps-and-the-gradient, cell-endocytosis-and-exocytosis)",
+   "researched": "2026-11-10 (mathematics scope: no maths section) + 2026-11-30 (BIOLOGY scope verified for the exam-gap lane ALL-SUBJECTS rotation slot 2: biology - the NTA NEET (UG) syllabus prices biology at HALF the paper: Botany + Zoology, 90 questions / 360 of 720 marks; Unit III \"Cell Structure and Function\" opens with \"cell theory and cell as the basic unit of life\", then the structure and function of the organelles; the techniques register (light and electron microscopy, cell fractionation) rides the same unit; cell-biology ch.1 \"The Theory and the Tools\" (cell101-104) closes this ground); 2026-12-18 (exam-gap lane RUN 30: the written-coverage census extended to the WRITTEN cell-biology ch.3 'Membranes and Transport' — the written lesson set now carries the fluid-mosaic evidence chain, the tonicity arithmetic with the water-potential register, the Na/K pump + electrochemical gradient + Nernst ground, and the endocytosis/exocytosis bulk register (cell-the-fluid-mosaics-sea, cell-the-tonicity-arithmetic, cell-the-pumps-and-the-gradient, cell-endocytosis-and-exocytosis)",
    "mathSection": "-",
    "mathUnits": [],
    "coverageMap": [
     "cell-biology"
    ],
-   "note": "kept for completeness since 2026-11-10; 2026-11-30 the biology discipline opened under the ALL-SUBJECTS law and NEET UG was upgraded to researched with the biology scope (the flagship driver of rotation slot 2) RUN 39 row-extension (2026-12-21, the written-coverage upkeep): the NEET physics 'Atoms and Nuclei' unit (the banked 2026 syllabus register) \u2014 the written modern-physics ch.3 (Bohr model arithmetic, the -13.6/n2 eV ladder, the full series census, the Franck-Hertz register) maps the unit's atoms half; the NEET-driven bio half of the shelf rides slot 2 per the rotation.",
+   "note": "kept for completeness since 2026-11-10; 2026-11-30 the biology discipline opened under the ALL-SUBJECTS law and NEET UG was upgraded to researched with the biology scope (the flagship driver of rotation slot 2) RUN 39 row-extension (2026-12-21, the written-coverage upkeep): the NEET physics 'Atoms and Nuclei' unit (the banked 2026 syllabus register) — the written modern-physics ch.3 (Bohr model arithmetic, the -13.6/n2 eV ladder, the full series census, the Franck-Hertz register) maps the unit's atoms half; the NEET-driven bio half of the shelf rides slot 2 per the rotation.",
    "coverageDetail": [
     {
      "book": "cell-biology",
@@ -113,7 +113,7 @@
       "cell-the-pumps-and-the-gradient",
       "cell-endocytosis-and-exocytosis"
      ],
-     "examUnit": "Unit III Cell Structure and Function (structure of the cell membrane; transport across the membrane \u2014 diffusion, osmosis, tonicity, facilitated + active transport)"
+     "examUnit": "Unit III Cell Structure and Function (structure of the cell membrane; transport across the membrane — diffusion, osmosis, tonicity, facilitated + active transport)"
     }
    ]
   },
@@ -124,12 +124,12 @@
    "category": "civil-service",
    "conductor": "UPSC",
    "status": "researched",
-   "researched": "CSAT paper 2 scope (comprehension, logical reasoning and analytical ability, general mental ability, basic numeracy, data interpretation; basic-numeracy topic census) (web-checked 2026-11-10) | exam-gap RUN 36 (2026-12-20): political-science ch.5 \"Constitutions and Institutions\" closed COMPLETE 3/3 (constitutions and the rule of law, executives and leadership, the American foundations glance) \u2014 the GS2 polity/institutions share now prices the book's WRITTEN ch.1-5",
+   "researched": "CSAT paper 2 scope (comprehension, logical reasoning and analytical ability, general mental ability, basic numeracy, data interpretation; basic-numeracy topic census) (web-checked 2026-11-10) | exam-gap RUN 36 (2026-12-20): political-science ch.5 \"Constitutions and Institutions\" closed COMPLETE 3/3 (constitutions and the rule of law, executives and leadership, the American foundations glance) — the GS2 polity/institutions share now prices the book's WRITTEN ch.1-5",
    "mathSection": "CSAT Paper 2 (qualifying, 33%)",
    "mathUnits": [
     "basic numeracy: HCF/LCM, ratio and proportion, mixture and alligation, time-speed-distance, time and work, averages, percentages",
     "data interpretation (charts, graphs, tables)",
-    "logical reasoning and general mental ability (number series, codes \u2014 Mathematical Logic's ground)"
+    "logical reasoning and general mental ability (number series, codes — Mathematical Logic's ground)"
    ],
    "coverageMap": [
     "quantitative-aptitude",
@@ -146,7 +146,7 @@
    "category": "pg-entrance-engineering",
    "conductor": "IISc/IITs",
    "status": "researched",
-   "researched": "gate2026.iitg.ac.in MA syllabus PDF + the common engineering-mathematics sections (linear algebra/calculus/differential equations/probability) (web-checked 2026-11-10) + GATE 2026 CSE syllabus PDF (gate2026.iitg.ac.in, CS_2026_Syllabus.pdf \u2014 the ten sections; web-checked 2026-11-15) + exam-gap RUN 7 (2026-12-10, the engineering rotation NEW-DISCIPLINE flagship verification): the GATE 2026 ME syllabus PDF (gate2026.iitg.ac.in ME_2026_Syllabus.pdf) fetched and its Section 3 Thermodynamics line transcribed VERBATIM: \"Thermodynamic systems and processes; properties of pure substances, behavior of ideal and real gases; zeroth and first laws of thermodynamics, calculation of work and heat in various processes; second law of thermodynamics; thermodynamic property charts and tables, availability and irreversibility; thermodynamic relations\" + the Applications line (compressors; vapour and gas power cycles with regeneration and reheat; IC engines air-standard Otto/Diesel/dual; refrigeration and psychrometry; turbomachinery). Thermodynamics ch.1 (systems/properties/zeroth law/processes-cycles) opens this register. run-21 extension: the WRITTEN ch.3 mapping \u2014 thermodynamics ch.3 'Properties of Pure Substances' (3.1 the saturation dome/regions/ladder + 3.2 quality/steam-tables/ideal-gas-lie/compressibility) covers the syllabus line's 'pure substances; property charts and tables; ideal and real gases' items verbatim from the banked GATE 2026 ME Section 3 text and the FE Mechanical item-11 property topics | run-25 extension (2026-12-16, the engineering slot's fourth visit): the WRITTEN ch.4 mapping \u2014 thermodynamics ch.4 'Control Volumes' (4.1 the steady-flow device census priced end to end, 4.2 throttles/mixing with the flash quality, 4.3 unsteady fill/blowdown, 4.4 compressors with the two-stage intercooled optimum) covers the syllabus line's 'calculation of work and heat in various processes' items and the Applications line's 'compressors' item verbatim from the banked GATE 2026 ME Section 3 text (officially fetched run 7) and the FE Mechanical item-11 energy-balance topics exam-gap RUN 26 (2026-12-16, the CS-shelf DBMS visit): the WRITTEN ch.4 mapping \u2014 database-management-systems ch.4 'Database Design and E-R Modeling' (4.1 'The E-R Model and Cardinality': entity sets, the five attribute kinds, the four mapping cardinalities, total/partial participation, weak entity sets; 4.2 'Reducing Diagrams to Relations': the nine-card reduction, union keys, the fold law; 4.3 'The Design-Issues Census': entity-vs-attribute, ternary-vs-binary with the phantom census, aggregation, the null's ledger) covers the GATE 2026 CSE Section 9 'ER-model' line's ground floor with three written lessons (25,700+ words)",
+   "researched": "gate2026.iitg.ac.in MA syllabus PDF + the common engineering-mathematics sections (linear algebra/calculus/differential equations/probability) (web-checked 2026-11-10) + GATE 2026 CSE syllabus PDF (gate2026.iitg.ac.in, CS_2026_Syllabus.pdf — the ten sections; web-checked 2026-11-15) + exam-gap RUN 7 (2026-12-10, the engineering rotation NEW-DISCIPLINE flagship verification): the GATE 2026 ME syllabus PDF (gate2026.iitg.ac.in ME_2026_Syllabus.pdf) fetched and its Section 3 Thermodynamics line transcribed VERBATIM: \"Thermodynamic systems and processes; properties of pure substances, behavior of ideal and real gases; zeroth and first laws of thermodynamics, calculation of work and heat in various processes; second law of thermodynamics; thermodynamic property charts and tables, availability and irreversibility; thermodynamic relations\" + the Applications line (compressors; vapour and gas power cycles with regeneration and reheat; IC engines air-standard Otto/Diesel/dual; refrigeration and psychrometry; turbomachinery). Thermodynamics ch.1 (systems/properties/zeroth law/processes-cycles) opens this register. run-21 extension: the WRITTEN ch.3 mapping — thermodynamics ch.3 'Properties of Pure Substances' (3.1 the saturation dome/regions/ladder + 3.2 quality/steam-tables/ideal-gas-lie/compressibility) covers the syllabus line's 'pure substances; property charts and tables; ideal and real gases' items verbatim from the banked GATE 2026 ME Section 3 text and the FE Mechanical item-11 property topics | run-25 extension (2026-12-16, the engineering slot's fourth visit): the WRITTEN ch.4 mapping — thermodynamics ch.4 'Control Volumes' (4.1 the steady-flow device census priced end to end, 4.2 throttles/mixing with the flash quality, 4.3 unsteady fill/blowdown, 4.4 compressors with the two-stage intercooled optimum) covers the syllabus line's 'calculation of work and heat in various processes' items and the Applications line's 'compressors' item verbatim from the banked GATE 2026 ME Section 3 text (officially fetched run 7) and the FE Mechanical item-11 energy-balance topics exam-gap RUN 26 (2026-12-16, the CS-shelf DBMS visit): the WRITTEN ch.4 mapping — database-management-systems ch.4 'Database Design and E-R Modeling' (4.1 'The E-R Model and Cardinality': entity sets, the five attribute kinds, the four mapping cardinalities, total/partial participation, weak entity sets; 4.2 'Reducing Diagrams to Relations': the nine-card reduction, union keys, the fold law; 4.3 'The Design-Issues Census': entity-vs-attribute, ternary-vs-binary with the phantom census, aggregation, the null's ledger) covers the GATE 2026 CSE Section 9 'ER-model' line's ground floor with three written lessons (25,700+ words) + exam-gap RUN 40 (2026-12-21): the CY (Chemistry) Section-1 'Structure' lines RE-VERIFIED verbatim from the official 2026 syllabus text (transcribed, aubsp mirror of gate2026.iitg.ac.in): 'Postulates of quantum mechanics. Operators. Time dependent and time independent Schrodinger equations. Born interpretation. Dirac bra-ket notation. Particle in a box: infinite and finite square wells; concept of tunnelling; particle in 1D, 2D and 3D-box; applications. Harmonic oscillator: harmonic and anharmonic potentials; hermite polynomials. Rotational motion: Angular momentum operators, Rigid rotor.' — the written quantum-chemistry book now prices this register: ch.3 'The Schrodinger Craft and the Model Systems' WRITTEN COMPLETE 6/6 (box + conjugation + oscillator/rotor + tunnelling + the ring + the hydrate tour) per the run-40 pin register 266/266; coverageMap gains 'quantum-chemistry'.",
    "mathSection": "Engineering Mathematics section (XE-A) + MA paper",
    "mathUnits": [
     "linear algebra: matrix algebra, systems of linear equations, eigenvalues/eigenvectors, LU decomposition",
@@ -178,9 +178,10 @@
     "computer-networks",
     "assembly-and-microprocessors",
     "abstract-algebra",
-    "thermodynamics"
+    "thermodynamics",
+    "quantum-chemistry"
    ],
-   "note": "the GATE MA (Mathematics) paper additionally maps the real analysis / abstract algebra / topology / complex analysis spines \u2014 the shelf's university pole",
+   "note": "the GATE MA (Mathematics) paper additionally maps the real analysis / abstract algebra / topology / complex analysis spines — the shelf's university pole",
    "csSection": "GATE CS paper (Computer Science and Information Technology), 10 sections",
    "csUnits": [
     "S1 Engineering Mathematics: discrete mathematics (logic, sets, relations, functions, partial orders, lattices, monoids, groups, graphs, combinatorics), linear algebra, calculus, probability and statistics",
@@ -202,7 +203,7 @@
    "category": "pg-fellowship",
    "conductor": "NTA",
    "status": "researched",
-   "researched": "paper 1 units: V mathematical reasoning and aptitude (number series, letter series, codes, relationships), VII data interpretation (web-checked 2026-11-10) + UGC NET CS&A code-87 syllabus PDF (ugcnetonline.in \u2014 the ten units; web-checked 2026-11-15) | exam-gap RUN 5: Economics paper-II unit 2 (macro) scope-noted from the ugcnetonline.in unit lists - national income determination and accounting, social accounting, the GDP/GVA concept family | exam-gap RUN 6: Political Science paper-II unit 1 scope-noted (political theory + the approaches) and unit 2 (research methodology and methods) \u2014 the unit-2 fold hosted as pol ch.1 lesson 1.5 (the planned lesson title verbatim) | exam-gap RUN 15 (2026-12-13): the official PS syllabus PDF (ugcnetonline.in/showPdf.php?p1=NTA_All_R_Syllabus/02/Political%20Science_English.pdf) unit 1 'Political Theory' concepts register read verbatim \u2014 Liberty, Equality, Justice, Rights, Democracy, Power, Citizenship, Political Traditions; the WRITTEN ch.2 lessons 2.1-2.4 of political-science are the library's owners of the liberty/equality/justice/rights/citizenship cluster (2.1 freedom's two readings, 2.2 equality and social justice with the Rawls/Nozick/Ambedkar register, 2.3 rights and citizenship with the Hohfeld/UDHR/Article-19 census, 2.4 secularism and nationalism)",
+   "researched": "paper 1 units: V mathematical reasoning and aptitude (number series, letter series, codes, relationships), VII data interpretation (web-checked 2026-11-10) + UGC NET CS&A code-87 syllabus PDF (ugcnetonline.in — the ten units; web-checked 2026-11-15) | exam-gap RUN 5: Economics paper-II unit 2 (macro) scope-noted from the ugcnetonline.in unit lists - national income determination and accounting, social accounting, the GDP/GVA concept family | exam-gap RUN 6: Political Science paper-II unit 1 scope-noted (political theory + the approaches) and unit 2 (research methodology and methods) — the unit-2 fold hosted as pol ch.1 lesson 1.5 (the planned lesson title verbatim) | exam-gap RUN 15 (2026-12-13): the official PS syllabus PDF (ugcnetonline.in/showPdf.php?p1=NTA_All_R_Syllabus/02/Political%20Science_English.pdf) unit 1 'Political Theory' concepts register read verbatim — Liberty, Equality, Justice, Rights, Democracy, Power, Citizenship, Political Traditions; the WRITTEN ch.2 lessons 2.1-2.4 of political-science are the library's owners of the liberty/equality/justice/rights/citizenship cluster (2.1 freedom's two readings, 2.2 equality and social justice with the Rawls/Nozick/Ambedkar register, 2.3 rights and citizenship with the Hohfeld/UDHR/Article-19 census, 2.4 secularism and nationalism)",
    "mathSection": "Paper 1 (teaching/research aptitude, common)",
    "mathUnits": [
     "mathematical reasoning: number series, letter series, codes and coding-decoding, relationships",
@@ -271,7 +272,7 @@
    "category": "university-entrance",
    "conductor": "NTA",
    "status": "researched",
-   "researched": "cuet.nta.nic.in 2026 syllabus; Mathematics (319/319 Applied Mathematics PDF: algebra/calculus units) (web-checked 2026-11-10) + NTA CUET(UG) 308 Computer Science/Information Practices syllabus PDF (cuet.nta.nic.in / cdnbbsr.s3waas.gov.in; web-checked 2026-11-15) | exam-gap RUN 5: CUET-UG economics domain scope-noted - the macro section opens on national income and the circular flow (NCERT class-12 macro spine) | exam-gap RUN 6: CUET-UG political-science domain scope-noted (polity + the concepts register) \u2014 the pol ch.1 ground | exam-gap RUN 14 (2026-12-12): the NTA CUET(UG) 2026 Information Bulletin (cuet.nta.nic.in, the official PDF) read verbatim \u2014 37 subjects = 13 languages + 23 domain + 01 General Aptitude Test; Hindi is language #2; LANGUAGE SUBJECTS are tested 'through reading comprehension (based on different types of passages \u2014 Factual, Literary, and Narrative), Literary Aptitude and Vocabulary' (bulletin wording); 50 questions per test paper, 60 minutes, +5 correct / -1 wrong, CBT; the exam-gap hindi book's reading-ladder ground (ch.1) serves this paper | exam-gap RUN 15 (2026-12-13): the official CUET(UG)-2026 syllabus page (cuet.nta.nic.in/cuetug-2026-syllabus) verified \u2014 Political Science is Domain 34 on the class-12 NCERT spine (Politics in India Since Independence + Contemporary World Politics); the class-11 Political Theory arc the library's ch.2 now serves in full (freedom's negative/positive readings, equality and social justice, rights and citizenship, secularism and nationalism) prices the domain's foundational vocabulary and the GT section's polity share | exam-gap RUN 36 (2026-12-20): pol ch.5 institutions register written \u2014 the Domain-34 polity share prices the book's written ch.1-5",
+   "researched": "cuet.nta.nic.in 2026 syllabus; Mathematics (319/319 Applied Mathematics PDF: algebra/calculus units) (web-checked 2026-11-10) + NTA CUET(UG) 308 Computer Science/Information Practices syllabus PDF (cuet.nta.nic.in / cdnbbsr.s3waas.gov.in; web-checked 2026-11-15) | exam-gap RUN 5: CUET-UG economics domain scope-noted - the macro section opens on national income and the circular flow (NCERT class-12 macro spine) | exam-gap RUN 6: CUET-UG political-science domain scope-noted (polity + the concepts register) — the pol ch.1 ground | exam-gap RUN 14 (2026-12-12): the NTA CUET(UG) 2026 Information Bulletin (cuet.nta.nic.in, the official PDF) read verbatim — 37 subjects = 13 languages + 23 domain + 01 General Aptitude Test; Hindi is language #2; LANGUAGE SUBJECTS are tested 'through reading comprehension (based on different types of passages — Factual, Literary, and Narrative), Literary Aptitude and Vocabulary' (bulletin wording); 50 questions per test paper, 60 minutes, +5 correct / -1 wrong, CBT; the exam-gap hindi book's reading-ladder ground (ch.1) serves this paper | exam-gap RUN 15 (2026-12-13): the official CUET(UG)-2026 syllabus page (cuet.nta.nic.in/cuetug-2026-syllabus) verified — Political Science is Domain 34 on the class-12 NCERT spine (Politics in India Since Independence + Contemporary World Politics); the class-11 Political Theory arc the library's ch.2 now serves in full (freedom's negative/positive readings, equality and social justice, rights and citizenship, secularism and nationalism) prices the domain's foundational vocabulary and the GT section's polity share | exam-gap RUN 36 (2026-12-20): pol ch.5 institutions register written — the Domain-34 polity share prices the book's written ch.1-5",
    "mathSection": "Section II Domain: Mathematics / Applied Mathematics",
    "mathUnits": [
     "algebra: matrices, determinants, linear equations",
@@ -321,7 +322,7 @@
    "category": "university-entrance",
    "conductor": "NTA",
    "status": "researched",
-   "researched": "2026-12-17 \u2014 exam-gap RUN 28 upgrade adjacent->researched from the OFFICIAL source: the NTA CUET (PG) portal (exams.nta.nic.in/cuet-pg) fetched and transcribed this fire \u2014 the 2026 cycle ran 6-27 March 2026 (the official admit-card and result notices), syllabi live under the official /cuet-pg/syllabus/ portal, and the Science domain carries the 30 test papers SCQP01-SCQP30 VERBATIM from the official Syllabus-for-Science page: SCQP08 Chemistry, SCQP19 Mathematics, SCQP24 Physics, SCQP05 Biochemistry, SCQP22 Nanoscience, SCQP27 Statistics, SCQP09 CS&IT among them (each paper's syllabus PDF is the per-code official file). The PG exit level sits above the shelf's undergraduate register: its Chemistry paper's quantum-and-structure half is the same ground the quantum-chemistry book covers at first pass \u2014 mapped to the written qchem lessons, no topic gap.",
+   "researched": "2026-12-17 — exam-gap RUN 28 upgrade adjacent->researched from the OFFICIAL source: the NTA CUET (PG) portal (exams.nta.nic.in/cuet-pg) fetched and transcribed this fire — the 2026 cycle ran 6-27 March 2026 (the official admit-card and result notices), syllabi live under the official /cuet-pg/syllabus/ portal, and the Science domain carries the 30 test papers SCQP01-SCQP30 VERBATIM from the official Syllabus-for-Science page: SCQP08 Chemistry, SCQP19 Mathematics, SCQP24 Physics, SCQP05 Biochemistry, SCQP22 Nanoscience, SCQP27 Statistics, SCQP09 CS&IT among them (each paper's syllabus PDF is the per-code official file). The PG exit level sits above the shelf's undergraduate register: its Chemistry paper's quantum-and-structure half is the same ground the quantum-chemistry book covers at first pass — mapped to the written qchem lessons, no topic gap.",
    "mathSection": "-",
    "mathUnits": [],
    "coverageMap": [
@@ -340,7 +341,7 @@
    "researched": "the QA syllabus census (arithmetic-dominant: arithmetic, algebra, geometry and mensuration, number system, modern math; 22 questions/40 minutes) (web-checked 2026-11-10)",
    "mathSection": "Quantitative Ability section",
    "mathUnits": [
-    "arithmetic: percentages, profit-loss, interest, ratio, time-work, time-speed-distance, mixtures \u2014 the commercial family",
+    "arithmetic: percentages, profit-loss, interest, ratio, time-work, time-speed-distance, mixtures — the commercial family",
     "algebra: equations, functions, logarithms, progressions, inequalities, maxima-minima",
     "geometry and mensuration: triangles, circles, polygons, 3D solids",
     "number system: divisibility, remainders, HCF/LCM, factors",
@@ -366,7 +367,7 @@
    "category": "law-entrance",
    "conductor": "Consortium of NLUs",
    "status": "researched",
-   "researched": "exam-gap lane RUN 6-resume (2026-12-09, the humanities/polity rotation's adjacent upgrade): the official consortiumofnlus.ac.in CLAT UG question format verified live \u2014 120 questions, one mark each; the five sections and their official weightages: Current Affairs including General Knowledge 28-32 questions (~25%), Legal Reasoning 28-32 (~25%), English Language 22-26 (~20%), Logical Reasoning 22-26 (~20%), Quantitative Techniques 10-14 (~10%, class-10 arithmetic and data interpretation). The political-science ch.1 register (power, authority, legitimacy, the state's definitions, the Constitution's making) prices the GK section's polity share directly | RUN 20 re-verify (2026-12-14, the humanities slot's third visit): the official consortiumofnlus.ac.in CLAT 2027 UG syllabus page read live \u2014 the format CONFIRMED UNCHANGED for the 2027 cycle: a 2-hour test, 120 multiple-choice questions carrying 1 mark each, negative marking of 0.25 marks per wrong answer, five subjects (English Language; Current Affairs including General Knowledge; Legal Reasoning; Logical Reasoning; Quantitative Techniques) with ~450-word passage-based comprehension throughout, and the official note that the paper tests aptitude and skills rather than prior legal knowledge. The political-science ch.3 ideologies register (liberalism-conservatism-socialism-feminism-ecologism, the political economy) prices the Current-Affairs-and-Legal-Reasoning passage ground directly. | RUN 23 re-verify (2026-12-15, the languages slot's third visit of the ALL-SUBJECTS rotation): the consortium's live pages re-read (clat2026.consortiumofnlus.ac.in UG syllabus + question-format pages; the CLAT 2027 press-release window on consortiumofnlus.ac.in \u2014 applications 3 Aug 2026, exam 6 Dec 2026) \u2014 the UG format CONFIRMED UNCHANGED for the 2027 cycle: 2 hours, 120 MCQs, 1 mark each, 0.25 negative marking, the five sections and their official weightages (Current Affairs incl. GK 28-32, Legal Reasoning 28-32, English Language 22-26, Logical Reasoning 22-26, Quantitative Techniques 10-14), ~450-word passage-based comprehension throughout. WRITTEN-COVERAGE MAP EXTENSION (the run-22 mapping class): the languages shelf's hindi book ch.3 'The Verbal System' (the TAM census, the ne rule, the participles and compounds, the conjunctive craft \u2014 written 2026-12-15) prices the UPSC/state-PSC compulsory-Hindi register's grammar ground (the vyakarana share of the compulsory paper), cross-serving the CLAT comprehension-skill register through the shared grammar-of-reading method; the CLAT English Language section's own ground stays priced by the lang lane's english book (ch.1-3 written, ch.4 in the lang pointer).",
+   "researched": "exam-gap lane RUN 6-resume (2026-12-09, the humanities/polity rotation's adjacent upgrade): the official consortiumofnlus.ac.in CLAT UG question format verified live — 120 questions, one mark each; the five sections and their official weightages: Current Affairs including General Knowledge 28-32 questions (~25%), Legal Reasoning 28-32 (~25%), English Language 22-26 (~20%), Logical Reasoning 22-26 (~20%), Quantitative Techniques 10-14 (~10%, class-10 arithmetic and data interpretation). The political-science ch.1 register (power, authority, legitimacy, the state's definitions, the Constitution's making) prices the GK section's polity share directly | RUN 20 re-verify (2026-12-14, the humanities slot's third visit): the official consortiumofnlus.ac.in CLAT 2027 UG syllabus page read live — the format CONFIRMED UNCHANGED for the 2027 cycle: a 2-hour test, 120 multiple-choice questions carrying 1 mark each, negative marking of 0.25 marks per wrong answer, five subjects (English Language; Current Affairs including General Knowledge; Legal Reasoning; Logical Reasoning; Quantitative Techniques) with ~450-word passage-based comprehension throughout, and the official note that the paper tests aptitude and skills rather than prior legal knowledge. The political-science ch.3 ideologies register (liberalism-conservatism-socialism-feminism-ecologism, the political economy) prices the Current-Affairs-and-Legal-Reasoning passage ground directly. | RUN 23 re-verify (2026-12-15, the languages slot's third visit of the ALL-SUBJECTS rotation): the consortium's live pages re-read (clat2026.consortiumofnlus.ac.in UG syllabus + question-format pages; the CLAT 2027 press-release window on consortiumofnlus.ac.in — applications 3 Aug 2026, exam 6 Dec 2026) — the UG format CONFIRMED UNCHANGED for the 2027 cycle: 2 hours, 120 MCQs, 1 mark each, 0.25 negative marking, the five sections and their official weightages (Current Affairs incl. GK 28-32, Legal Reasoning 28-32, English Language 22-26, Logical Reasoning 22-26, Quantitative Techniques 10-14), ~450-word passage-based comprehension throughout. WRITTEN-COVERAGE MAP EXTENSION (the run-22 mapping class): the languages shelf's hindi book ch.3 'The Verbal System' (the TAM census, the ne rule, the participles and compounds, the conjunctive craft — written 2026-12-15) prices the UPSC/state-PSC compulsory-Hindi register's grammar ground (the vyakarana share of the compulsory paper), cross-serving the CLAT comprehension-skill register through the shared grammar-of-reading method; the CLAT English Language section's own ground stays priced by the lang lane's english book (ch.1-3 written, ch.4 in the lang pointer).",
    "mathSection": "Quantitative Techniques section",
    "mathUnits": [
     "class-10 arithmetic",
@@ -425,7 +426,7 @@
    "category": "defence-entrance",
    "conductor": "UPSC",
    "status": "researched",
-   "researched": "exam-gap lane RUN 6-resume (2026-12-09, the humanities/polity rotation's second adjacent upgrade): the UPSC CDS written pattern verified live \u2014 IMA/INA/AFA three papers (English, General Knowledge, Elementary Mathematics, 100 marks each, 300 total; 120 questions per paper) and OTA two papers (English + GK, 200 total), two hours per paper with one-third negative marking; the GK paper spans current affairs, Indian history and culture, geography, polity, economics and general science \u2014 the polity share (roughly 17 of 120 questions in recent years) prices this lane's political-science register directly, and the Elementary Mathematics paper (arithmetic, number system, algebra, trigonometry, geometry, mensuration, statistics) is served by the maths shelf's written chapters | RE-VERIFIED exam-gap lane RUN 24 (2026-12-16) from the official UPSC pages: the CDS-II 2025 notice No.F.8/01/2025-E.I(B) (the exam 14 September 2025) and upsc.gov.in confirm the twice-yearly cadence (CDS-I in April, CDS-II in September; applications December and May), the written pattern IMA/INA/AFA three papers of 100 marks each in two hours (300 total, 6 hours) and OTA two papers (200 total, 4 hours), the SSB interview stage after the written, and the unmarried-graduate eligibility (IMA/OTA any degree; INA B.E./B.Tech; AFA degree with Physics and Mathematics at 10+2). The GK paper's polity share is now served by the political-science book's WRITTEN ch.1-4 (this fire closed ch.4 'Democracy and Representation' \u2014 the democracy models, legitimacy, regimes census, voting/party systems and pressure groups registers).",
+   "researched": "exam-gap lane RUN 6-resume (2026-12-09, the humanities/polity rotation's second adjacent upgrade): the UPSC CDS written pattern verified live — IMA/INA/AFA three papers (English, General Knowledge, Elementary Mathematics, 100 marks each, 300 total; 120 questions per paper) and OTA two papers (English + GK, 200 total), two hours per paper with one-third negative marking; the GK paper spans current affairs, Indian history and culture, geography, polity, economics and general science — the polity share (roughly 17 of 120 questions in recent years) prices this lane's political-science register directly, and the Elementary Mathematics paper (arithmetic, number system, algebra, trigonometry, geometry, mensuration, statistics) is served by the maths shelf's written chapters | RE-VERIFIED exam-gap lane RUN 24 (2026-12-16) from the official UPSC pages: the CDS-II 2025 notice No.F.8/01/2025-E.I(B) (the exam 14 September 2025) and upsc.gov.in confirm the twice-yearly cadence (CDS-I in April, CDS-II in September; applications December and May), the written pattern IMA/INA/AFA three papers of 100 marks each in two hours (300 total, 6 hours) and OTA two papers (200 total, 4 hours), the SSB interview stage after the written, and the unmarried-graduate eligibility (IMA/OTA any degree; INA B.E./B.Tech; AFA degree with Physics and Mathematics at 10+2). The GK paper's polity share is now served by the political-science book's WRITTEN ch.1-4 (this fire closed ch.4 'Democracy and Representation' — the democracy models, legitimacy, regimes census, voting/party systems and pressure groups registers).",
    "mathSection": "Elementary Mathematics paper",
    "mathUnits": [
     "arithmetic",
@@ -449,7 +450,7 @@
     "https://upsc.gov.in/exam/combined-defence-services"
    ],
    "note": "upgraded adjacent -> researched; the UPSC three-paper/two-paper split and the GK topic register corroborated against upsc.gov.in's notification pattern (pw.live/unacademy/byjus corroboration)",
-   "reverified": "exam-gap lane run 18 (2026-12-14, the languages rotation's fire): the row's live cycle re-verified against the OFFICIAL upsc.gov.in CDS page \u2014 Combined Defence Services Examination (II), 2026, Examination Notice No. 11/2026-CDS-II, date of notification 20 May 2026, date of commencement of examination 13 Sep 2026, duration one day; the notification PDF itself 404'd at fetch time (twice), so the row's pattern numbers (100/100/100, 2h papers, SSB 300/200, one-third negative) stand as researched in run 6 and were NOT re-quoted from a secondary source this fire"
+   "reverified": "exam-gap lane run 18 (2026-12-14, the languages rotation's fire): the row's live cycle re-verified against the OFFICIAL upsc.gov.in CDS page — Combined Defence Services Examination (II), 2026, Examination Notice No. 11/2026-CDS-II, date of notification 20 May 2026, date of commencement of examination 13 Sep 2026, duration one day; the notification PDF itself 404'd at fetch time (twice), so the row's pattern numbers (100/100/100, 2h papers, SSB 300/200, one-third negative) stand as researched in run 6 and were NOT re-quoted from a secondary source this fire"
   },
   {
    "id": "ssc-cgl",
@@ -485,7 +486,7 @@
    "category": "banking",
    "conductor": "IBPS",
    "status": "researched",
-   "researched": "exam-gap lane RUN 10 (2026-12-11, the statistics rotation's adjacent upgrade): the official CRP PO/MT-XVI Detailed Notification (ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf, dated 30.06.2026) downloaded and read \u2014 the structure of examination VERBATIM: preliminary 100 Q / 100 marks / 60 min (English Language 30 Q / 30 marks / 20 min; Quantitative Aptitude 35 Q / 30 marks / 20 min; Reasoning Ability 35 Q / 40 marks / 20 min, separately timed, sectional cut-offs); mains objective 170 Q / 200 marks / 160 min (Reasoning 40/60/45 min; General/Economy/Banking/Digital/Financial Awareness incl. RBI circulars 50/60/35; English Language 40/20/35; DATA ANALYSIS & INTERPRETATION 40 Q / 60 marks / 45 min) plus a descriptive paper (2 Q, 25 marks, 30 min, essay & comprehension) and a Personality Test (self-report) + Common Interview; the DA&I mains section \u2014 the heaviest mains test alongside Reasoning at 60 marks \u2014 is the statistics-adjacent craft served by the maths shelf's statistics chapters (means, dispersion, CV) and the QA/DI ground",
+   "researched": "exam-gap lane RUN 10 (2026-12-11, the statistics rotation's adjacent upgrade): the official CRP PO/MT-XVI Detailed Notification (ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf, dated 30.06.2026) downloaded and read — the structure of examination VERBATIM: preliminary 100 Q / 100 marks / 60 min (English Language 30 Q / 30 marks / 20 min; Quantitative Aptitude 35 Q / 30 marks / 20 min; Reasoning Ability 35 Q / 40 marks / 20 min, separately timed, sectional cut-offs); mains objective 170 Q / 200 marks / 160 min (Reasoning 40/60/45 min; General/Economy/Banking/Digital/Financial Awareness incl. RBI circulars 50/60/35; English Language 40/20/35; DATA ANALYSIS & INTERPRETATION 40 Q / 60 marks / 45 min) plus a descriptive paper (2 Q, 25 marks, 30 min, essay & comprehension) and a Personality Test (self-report) + Common Interview; the DA&I mains section — the heaviest mains test alongside Reasoning at 60 marks — is the statistics-adjacent craft served by the maths shelf's statistics chapters (means, dispersion, CV) and the QA/DI ground",
    "mathSection": "Quantitative Aptitude (prelims) + Data Analysis & Interpretation (mains)",
    "mathUnits": [
     "simplification and approximation",
@@ -507,7 +508,7 @@
    "category": "banking",
    "conductor": "SBI",
    "status": "researched",
-   "researched": "exam-gap lane RUN 10 (2026-12-11, the statistics rotation's adjacent upgrade): the official SBI careers portal (sbi.bank.in/web/careers/current-openings) live-verified carrying advertisement CRPD/PO/2026-27/09 for 1,500 Probationary Officers with its English detailed advertisement PDF, corrigendum and Acquaint Yourself booklet \u2014 the recruitment phases VERBATIM: Preliminary Examination, Main Examination, Interview, and an Online Psychometric Test in remote proctored mode; the mains' DATA ANALYSIS & INTERPRETATION section (30 questions, 60 marks, 45 minutes per the advertisement structure as mirrored on the official result portals \u2014 the mains marks split 60+60+20+60 = 200 plus the 50-mark descriptive) is the statistics-adjacent craft: mean/average-based DI sets, consistency comparisons and percentage-change tables \u2014 served by the maths shelf's statistics chapters",
+   "researched": "exam-gap lane RUN 10 (2026-12-11, the statistics rotation's adjacent upgrade): the official SBI careers portal (sbi.bank.in/web/careers/current-openings) live-verified carrying advertisement CRPD/PO/2026-27/09 for 1,500 Probationary Officers with its English detailed advertisement PDF, corrigendum and Acquaint Yourself booklet — the recruitment phases VERBATIM: Preliminary Examination, Main Examination, Interview, and an Online Psychometric Test in remote proctored mode; the mains' DATA ANALYSIS & INTERPRETATION section (30 questions, 60 marks, 45 minutes per the advertisement structure as mirrored on the official result portals — the mains marks split 60+60+20+60 = 200 plus the 50-mark descriptive) is the statistics-adjacent craft: mean/average-based DI sets, consistency comparisons and percentage-change tables — served by the maths shelf's statistics chapters",
    "mathSection": "Quantitative Aptitude (prelims) + Data Analysis & Interpretation (mains)",
    "mathUnits": [
     "the IBPS-family census",
@@ -525,7 +526,7 @@
    "category": "civil-service",
    "conductor": "state PSCs",
    "status": "researched",
-   "researched": "2026-12-12 \u2014 upgraded adjacent->researched from the OFFICIAL UPPSC papers portal (uppsc.up.nic.in OuterPages/PreQuesPapers: 'Upper Subordinate Services (PCS) Pre. Examination-2025 (GENERAL STUDIES-I)' named verbatim) + the corroborated structure (two papers: General Studies-I + Paper-II CSAT qualifying at 33% = 66/200; GS-I scope: History, Indian Polity & Constitution, Geography, Indian Economy, General Science, Current Affairs); the library maps GS-I's polity/economy/history/geography across the political-science, economics and humanities shelves; the CSAT aptitude ride stays as logged 2026-11-10",
+   "researched": "2026-12-12 — upgraded adjacent->researched from the OFFICIAL UPPSC papers portal (uppsc.up.nic.in OuterPages/PreQuesPapers: 'Upper Subordinate Services (PCS) Pre. Examination-2025 (GENERAL STUDIES-I)' named verbatim) + the corroborated structure (two papers: General Studies-I + Paper-II CSAT qualifying at 33% = 66/200; GS-I scope: History, Indian Polity & Constitution, Geography, Indian Economy, General Science, Current Affairs); the library maps GS-I's polity/economy/history/geography across the political-science, economics and humanities shelves; the CSAT aptitude ride stays as logged 2026-11-10",
    "mathSection": "aptitude papers (varies by state)",
    "mathUnits": [
     "basic numeracy",
@@ -549,7 +550,7 @@
    "mathSection": "Mathematics section",
    "mathUnits": [
     "matrices and their applications (algebra, determinants, adjoint and inverse, consistency)",
-    "trigonometry (functions, inverse functions, heights and distances \u2014 retained in VITEEE though dropped from JEE Main 2024)",
+    "trigonometry (functions, inverse functions, heights and distances — retained in VITEEE though dropped from JEE Main 2024)",
     "complex numbers and quadratic equations",
     "analytical geometry (2D straight lines/circles, 3D direction cosines/planes)",
     "differential and integral calculus (limits, derivatives, applications, definite integrals, area, ODEs)",
@@ -577,7 +578,7 @@
    "category": "engineering-and-medical-entrance",
    "conductor": "state bodies",
    "status": "researched",
-   "researched": "2026-11-10 (mathematics scope, adjacent) + 2026-12-11 (exam-gap lane RUN 11, the biology rotation's adjacent upgrade): the MHT-CET 2026 official syllabus PDF (cetcell.mahacet.org, the Maharashtra CET Cell) read VERBATIM - 'MHT-CET will consist of 3 question papers of Multiple Choice Questions (MCQ) and each paper will be of 100 marks. Biology and Mathematics subjects.' The PCB group carries Physics-Chemistry (100: 50+50) and a BIOLOGY paper of 100 marks (50 Botany + 50 Zoology, 1 mark each); the Information Brochure (cetcell.mahacet.org, updated 10.02.2026) prices the PCB group and four-option MCQs. The syllabus follows the class 11-12 NCERT+state HSC board curriculum, so the cell register (cell theory, prokaryotic cell, cell organelles) is direct ground. AP/TS EAPCET agriculture-and-pharmacy streams price Botany 40 + Zoology 40 + Physics 40 + Chemistry 40 = 160 Q per the state EAPCET schemes (mirrored by the exam-prep censuses this pass; the official APSCHE/TSCHE syllabus PDFs ride a later re-verify); KEA's KCET prices a 60-MCQ biology paper per the KEA pattern (not live-verified this pass - honest note). Biology scope tie-in for RUN 11: cell-biology ch.2 'The Prokaryotic Architecture' (nucleoid, 70S ribosomes, the wall and the Gram stain, the surface appendages, plasmids and endospores) serves the MHT-CET/KCET/EAPCET cell-structure questions directly. | exam-gap RUN 36 (2026-12-20): the AP/TS EAPCET official-syllabus PDF re-verify rider deferred a THIRD time (runs 34, 35, 36) \u2014 the clock went to the chapter close; rides the next fire | exam-gap RUN 37 (2026-12-20): the AP/TS EAPCET official-syllabus re-verify rider TAKEN after three deferrals (runs 34/35/36) \u2014 the OFFICIAL AP EAPCET 2026 engineering syllabus PDF identified live (cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Syllabus_Engineering.pdf; WebFetch PDF conversion failed \u2014 honest note; the sandbox blocks direct curl), the pattern and unit structure cross-checked live against two mirrors (collegedunia + vedantu): the engineering stream prices Mathematics 80 + Physics 40 + Chemistry 40 = 160 MCQs / 160 marks / 180 minutes / CBT / no negative marking / English-Telugu media; Physics 30 units with Unit 12 'Thermal Properties of Matter', Unit 13 'Thermodynamics' ('Zeroth and first laws, thermodynamic processes (isothermal, adiabatic, isochoric, isobaric, cyclic), heat engines, refrigerators, second law, Carnot engine') and Unit 14 'Kinetic Theory'. Thermodynamics scope tie-in for RUN 37: the second-law chapter just shipped (therm-kelvin-planck-clausius-equivalent, therm-reversibility-honest-census, therm-carnot-ceiling \u2014 the two statements, the reversibility census, the Carnot engine and the COP ceilings) serves EAPCET Unit 13's 'heat engines, refrigerators, second law, Carnot engine' line directly. TS EAPCET (eapcet.tgche.ac.in under Notifications) rides the same intermediate ground \u2014 its PDF re-verify rides the next quarterly window (honest note).",
+   "researched": "2026-11-10 (mathematics scope, adjacent) + 2026-12-11 (exam-gap lane RUN 11, the biology rotation's adjacent upgrade): the MHT-CET 2026 official syllabus PDF (cetcell.mahacet.org, the Maharashtra CET Cell) read VERBATIM - 'MHT-CET will consist of 3 question papers of Multiple Choice Questions (MCQ) and each paper will be of 100 marks. Biology and Mathematics subjects.' The PCB group carries Physics-Chemistry (100: 50+50) and a BIOLOGY paper of 100 marks (50 Botany + 50 Zoology, 1 mark each); the Information Brochure (cetcell.mahacet.org, updated 10.02.2026) prices the PCB group and four-option MCQs. The syllabus follows the class 11-12 NCERT+state HSC board curriculum, so the cell register (cell theory, prokaryotic cell, cell organelles) is direct ground. AP/TS EAPCET agriculture-and-pharmacy streams price Botany 40 + Zoology 40 + Physics 40 + Chemistry 40 = 160 Q per the state EAPCET schemes (mirrored by the exam-prep censuses this pass; the official APSCHE/TSCHE syllabus PDFs ride a later re-verify); KEA's KCET prices a 60-MCQ biology paper per the KEA pattern (not live-verified this pass - honest note). Biology scope tie-in for RUN 11: cell-biology ch.2 'The Prokaryotic Architecture' (nucleoid, 70S ribosomes, the wall and the Gram stain, the surface appendages, plasmids and endospores) serves the MHT-CET/KCET/EAPCET cell-structure questions directly. | exam-gap RUN 36 (2026-12-20): the AP/TS EAPCET official-syllabus PDF re-verify rider deferred a THIRD time (runs 34, 35, 36) — the clock went to the chapter close; rides the next fire | exam-gap RUN 37 (2026-12-20): the AP/TS EAPCET official-syllabus re-verify rider TAKEN after three deferrals (runs 34/35/36) — the OFFICIAL AP EAPCET 2026 engineering syllabus PDF identified live (cets.apsche.ap.gov.in/EAPCET/PDF/APEAPCET2026_Syllabus_Engineering.pdf; WebFetch PDF conversion failed — honest note; the sandbox blocks direct curl), the pattern and unit structure cross-checked live against two mirrors (collegedunia + vedantu): the engineering stream prices Mathematics 80 + Physics 40 + Chemistry 40 = 160 MCQs / 160 marks / 180 minutes / CBT / no negative marking / English-Telugu media; Physics 30 units with Unit 12 'Thermal Properties of Matter', Unit 13 'Thermodynamics' ('Zeroth and first laws, thermodynamic processes (isothermal, adiabatic, isochoric, isobaric, cyclic), heat engines, refrigerators, second law, Carnot engine') and Unit 14 'Kinetic Theory'. Thermodynamics scope tie-in for RUN 37: the second-law chapter just shipped (therm-kelvin-planck-clausius-equivalent, therm-reversibility-honest-census, therm-carnot-ceiling — the two statements, the reversibility census, the Carnot engine and the COP ceilings) serves EAPCET Unit 13's 'heat engines, refrigerators, second law, Carnot engine' line directly. TS EAPCET (eapcet.tgche.ac.in under Notifications) rides the same intermediate ground — its PDF re-verify rides the next quarterly window (honest note).",
    "mathSection": "Mathematics paper",
    "mathUnits": [
     "the NCERT 11/12 base",
@@ -654,7 +655,7 @@
    "category": "university-entrance-mathematics",
    "conductor": "ISI (Kolkata/Bangalore)",
    "status": "researched",
-   "researched": "admission.isical.ac.in syllabus/sample-questions page \u2014 algebra, geometry, trigonometry and calculus at the IIT-plus level, with the CMI entrance sharing this ground (web-checked 2026-11-10)",
+   "researched": "admission.isical.ac.in syllabus/sample-questions page — algebra, geometry, trigonometry and calculus at the IIT-plus level, with the CMI entrance sharing this ground (web-checked 2026-11-10)",
    "mathSection": "Mathematics paper (UGA)",
    "mathUnits": [
     "algebra at olympiad-adjacent depth (polynomials, inequalities)",
@@ -673,7 +674,7 @@
     "number-theory",
     "combinatorics"
    ],
-   "note": "the CMI entrance rides the same scope \u2014 the olympiad craft census in Combinatorics ch. 6 and Number Theory's harder ground"
+   "note": "the CMI entrance rides the same scope — the olympiad craft census in Combinatorics ch. 6 and Number Theory's harder ground"
   },
   {
    "id": "sat",
@@ -682,7 +683,7 @@
    "category": "university-entrance",
    "conductor": "College Board",
    "status": "researched",
-   "researched": "satsuite.collegeboard.org math section (web-checked 2026-11-10) + the 2026-12-17 exam-gap RUN 29 re-verify from the official PSDA page (satsuite.collegeboard.org/sat/whats-on-the-test/math/types/problem-solving): the Problem-Solving and Data Analysis domain names its skills verbatim \u2014 ratios/rates/proportional relationships and units; percentages; one-variable data; distributions; TWO-VARIABLE DATA: MODELS AND SCATTERPLOTS (fit models to data, compare linear with exponential growth, read scatterplots and lines/curves of best fit); probability and conditional probability; inference from sample statistics and margin of error; evaluating statistical claims \u2014 with the math section carrying two adaptive modules",
+   "researched": "satsuite.collegeboard.org math section (web-checked 2026-11-10) + the 2026-12-17 exam-gap RUN 29 re-verify from the official PSDA page (satsuite.collegeboard.org/sat/whats-on-the-test/math/types/problem-solving): the Problem-Solving and Data Analysis domain names its skills verbatim — ratios/rates/proportional relationships and units; percentages; one-variable data; distributions; TWO-VARIABLE DATA: MODELS AND SCATTERPLOTS (fit models to data, compare linear with exponential growth, read scatterplots and lines/curves of best fit); probability and conditional probability; inference from sample statistics and margin of error; evaluating statistical claims — with the math section carrying two adaptive modules",
    "mathSection": "Math section (two adaptive modules)",
    "mathUnits": [
     "algebra (linear equations and systems, linear functions)",
@@ -699,7 +700,7 @@
     "probability-theory",
     "quantitative-aptitude"
    ],
-   "note": "RUN 29 written-coverage mapping: statistics ch.4 'Bivariate Data: Correlation and Regression' (4 lessons, 24,102 words) serves the Two-variable data standard directly \u2014 scatterplot reading and the Anscombe discipline (4.1), Pearson's r derived and bounded (4.2), the rank correlation (4.3) and the least-squares line pair with prediction honesty (4.4); the ch.1-3 descriptive ground serves One-variable data and Distributions"
+   "note": "RUN 29 written-coverage mapping: statistics ch.4 'Bivariate Data: Correlation and Regression' (4 lessons, 24,102 words) serves the Two-variable data standard directly — scatterplot reading and the Anscombe discipline (4.1), Pearson's r derived and bounded (4.2), the rank correlation (4.3) and the least-squares line pair with prediction honesty (4.4); the ch.1-3 descriptive ground serves One-variable data and Distributions"
   },
   {
    "id": "act",
@@ -823,7 +824,7 @@
    "category": "school-leaving",
    "conductor": "Cambridge/Pearson",
    "status": "researched",
-   "researched": "Pearson Edexcel A-Level Mathematics specification topic list + Cambridge 9709 pure 2/3 scope (web-checked 2026-11-10) + Cambridge 9618 2026 syllabus PDF (cambridgeinternational.org/Images/697372-2026-syllabus.pdf \u2014 20 content sections; web-checked 2026-11-15)",
+   "researched": "Pearson Edexcel A-Level Mathematics specification topic list + Cambridge 9709 pure 2/3 scope (web-checked 2026-11-10) + Cambridge 9618 2026 syllabus PDF (cambridgeinternational.org/Images/697372-2026-syllabus.pdf — 20 content sections; web-checked 2026-11-15)",
    "mathSection": "Pure Mathematics 1-4 (+ Mechanics, Statistics)",
    "mathUnits": [
     "proof, algebra and functions (incl. modulus, partial fractions, composite/inverse, transformations)",
@@ -1047,7 +1048,7 @@
    "category": "law-entrance",
    "conductor": "LSAC",
    "status": "not-applicable",
-   "researched": "2026-11-10 \u2014 analytical reasoning and logic, not mathematics (no quantitative section)",
+   "researched": "2026-11-10 — analytical reasoning and logic, not mathematics (no quantitative section)",
    "mathSection": "-",
    "mathUnits": [],
    "coverageMap": []
@@ -1059,7 +1060,7 @@
    "category": "medical-entrance",
    "conductor": "AAMC",
    "status": "researched",
-   "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: scope verified against the AAMC-corroborated content frame \u2014 the MCAT tests biological/biochemical, chemical/physical and psychological foundations; GROSS ANATOMY IS NOT A DEDICATED MCAT DOMAIN: the exam reaches this chapter's ground only through its organ-system passages. The anatomy book serves MCAT indirectly (the position/plane language in bio-passage framing); the physiology register belongs to the medical-physiology book per the shelf's no-duplication contract); 2026-12-11 (exam-gap lane run 12: the coverage census extended to the WRITTEN anatomy ch.2 'The Upper Limb' \u2014 the written-lesson set now carries the plexus/compartments/injuries/vessels ground)",
+   "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: scope verified against the AAMC-corroborated content frame — the MCAT tests biological/biochemical, chemical/physical and psychological foundations; GROSS ANATOMY IS NOT A DEDICATED MCAT DOMAIN: the exam reaches this chapter's ground only through its organ-system passages. The anatomy book serves MCAT indirectly (the position/plane language in bio-passage framing); the physiology register belongs to the medical-physiology book per the shelf's no-duplication contract); 2026-12-11 (exam-gap lane run 12: the coverage census extended to the WRITTEN anatomy ch.2 'The Upper Limb' — the written-lesson set now carries the plexus/compartments/injuries/vessels ground)",
    "mathSection": "-",
    "mathUnits": [],
    "coverageMap": [
@@ -1097,7 +1098,7 @@
       "anat-the-retroperitoneal-register-held",
       "anat-the-femoral-triangle-and-the-lower-limb-core"
      ],
-     "examUnit": "Pre-clinical: Anatomy \u2014 the abdomen and the pelvis (the wall stack, the inguinal canal and the hernia geography, the peritoneal reflections and the organ censuses, the retroperitoneal register and the great-vessel ladder, the pelvic floor and perineal pouches, the femoral triangle's NAVEL, the saphenous and sciatic cores)"
+     "examUnit": "Pre-clinical: Anatomy — the abdomen and the pelvis (the wall stack, the inguinal canal and the hernia geography, the peritoneal reflections and the organ censuses, the retroperitoneal register and the great-vessel ladder, the pelvic floor and perineal pouches, the femoral triangle's NAVEL, the saphenous and sciatic cores)"
     }
    ],
    "note": "upgraded from not-applicable at run 4 with the honest indirect-scope verdict (AAMC frame; no dedicated anatomy domain)"
@@ -1109,7 +1110,7 @@
    "category": "medical-entrance",
    "conductor": "UCAT Consortium",
    "status": "not-applicable",
-   "researched": "2026-11-10 \u2014 no mathematics section (verbal/decision/situational reasoning)",
+   "researched": "2026-11-10 — no mathematics section (verbal/decision/situational reasoning)",
    "mathSection": "-",
    "mathUnits": [],
    "coverageMap": []
@@ -1121,7 +1122,7 @@
    "category": "language",
    "conductor": "British Council/IDP/Cambridge",
    "status": "not-applicable",
-   "researched": "2026-12-19 \u2014 slot-5 flagship verification duty (exam-gap RUN 35): the row re-checked from ielts.org official sources; the four-section census + the band reporting law recorded add-only in coverageDetail",
+   "researched": "2026-12-19 — slot-5 flagship verification duty (exam-gap RUN 35): the row re-checked from ielts.org official sources; the four-section census + the band reporting law recorded add-only in coverageDetail",
    "mathSection": "-",
    "mathUnits": [],
    "coverageMap": [],
@@ -1167,7 +1168,7 @@
    "category": "language",
    "conductor": "ETS",
    "status": "not-applicable",
-   "researched": "2026-12-19 \u2014 slot-5 flagship verification duty (exam-gap RUN 35): the row re-checked from ets.org official sources; the January 21, 2026 1-6 scale change + the served section census recorded add-only in coverageDetail",
+   "researched": "2026-12-19 — slot-5 flagship verification duty (exam-gap RUN 35): the row re-checked from ets.org official sources; the January 21, 2026 1-6 scale change + the served section census recorded add-only in coverageDetail",
    "mathSection": "-",
    "mathUnits": [],
    "coverageMap": [],
@@ -1216,7 +1217,7 @@
    "category": "language",
    "conductor": "JEES",
    "status": "not-applicable",
-   "researched": "2026-11-10 \u2014 language examination",
+   "researched": "2026-11-10 — language examination",
    "mathSection": "-",
    "mathUnits": [],
    "coverageMap": []
@@ -1228,7 +1229,7 @@
    "category": "language",
    "conductor": "Goethe-Institut",
    "status": "not-applicable",
-   "researched": "2026-11-10 \u2014 language examination",
+   "researched": "2026-11-10 — language examination",
    "mathSection": "-",
    "mathUnits": [],
    "coverageMap": []
@@ -1240,7 +1241,7 @@
    "category": "language",
    "conductor": "CIEP",
    "status": "not-applicable",
-   "researched": "2026-11-10 \u2014 language examination",
+   "researched": "2026-11-10 — language examination",
    "mathSection": "-",
    "mathUnits": [],
    "coverageMap": []
@@ -1252,7 +1253,7 @@
    "category": "language",
    "conductor": "Instituto Cervantes",
    "status": "not-applicable",
-   "researched": "2026-11-10 \u2014 language examination",
+   "researched": "2026-11-10 — language examination",
    "mathSection": "-",
    "mathUnits": [],
    "coverageMap": []
@@ -1264,7 +1265,7 @@
    "category": "language",
    "conductor": "Chinese Testing International",
    "status": "not-applicable",
-   "researched": "2026-11-10 \u2014 language examination",
+   "researched": "2026-11-10 — language examination",
    "mathSection": "-",
    "mathUnits": [],
    "coverageMap": []
@@ -1276,7 +1277,7 @@
    "category": "language",
    "conductor": "NIIED",
    "status": "not-applicable",
-   "researched": "2026-11-10 \u2014 language examination",
+   "researched": "2026-11-10 — language examination",
    "mathSection": "-",
    "mathUnits": [],
    "coverageMap": []
@@ -1288,7 +1289,7 @@
    "category": "olympiad",
    "conductor": "IMO Foundation",
    "status": "researched",
-   "researched": "the standard subject classification (algebra, combinatorics, geometry, number theory \u2014 the L6 problem craft; olympiad arc mapped in the full-shelf planning pass) (web-checked 2026-11-10)",
+   "researched": "the standard subject classification (algebra, combinatorics, geometry, number theory — the L6 problem craft; olympiad arc mapped in the full-shelf planning pass) (web-checked 2026-11-10)",
    "mathSection": "6-problem, 2-day paper",
    "mathUnits": [
     "algebra (functional equations, inequalities, polynomials)",
@@ -1308,7 +1309,7 @@
   },
   {
    "id": "amc-aime-usamo",
-   "name": "AMC 10/12 \u2192 AIME \u2192 USAMO/USAJMO (the MAA ladder)",
+   "name": "AMC 10/12 → AIME → USAMO/USAJMO (the MAA ladder)",
    "region": "USA",
    "category": "olympiad",
    "conductor": "MAA",
@@ -1338,7 +1339,7 @@
    "category": "olympiad",
    "conductor": "MAA",
    "status": "researched",
-   "researched": "the Putnam topic census (geometry, algebra, trigonometry, calculus, linear algebra, combinatorics, probability, number theory, complex numbers \u2014 undergraduate problem-solving) (web-checked 2026-11-10)",
+   "researched": "the Putnam topic census (geometry, algebra, trigonometry, calculus, linear algebra, combinatorics, probability, number theory, complex numbers — undergraduate problem-solving) (web-checked 2026-11-10)",
    "mathSection": "12-problem, 2-session paper",
    "mathUnits": [
     "calculus and real analysis at problem depth",
@@ -1469,7 +1470,7 @@
    "category": "professional-licensing",
    "conductor": "NCEES",
    "status": "researched",
-   "researched": "ncees.org FE CBT specs (the mathematics + probability and statistics sections across disciplines: algebra, trig, calculus, linear algebra, differential equations; probability distributions, estimation, regression) (web-checked 2026-11-10) + exam-gap RUN 7 (2026-12-10): the NCEES FE Mechanical CBT specs PDF (ncees.org FE-Mechanical-CBT-specs.pdf) fetched; item 11 Thermodynamics carries 10-15 questions across topics A-K (properties of ideal gases and pure substances; energy transfers; laws of thermodynamics; processes; performance of components; power cycles; refrigeration and heat pump cycles; nonreacting mixtures; psychrometrics; HVAC; combustion). Thermodynamics ch.1 covers topics A/C/D at first-pass depth. run-21 extension: the WRITTEN ch.3 mapping \u2014 thermodynamics ch.3 'Properties of Pure Substances' (3.1 the saturation dome/regions/ladder + 3.2 quality/steam-tables/ideal-gas-lie/compressibility) covers the syllabus line's 'pure substances; property charts and tables; ideal and real gases' items verbatim from the banked GATE 2026 ME Section 3 text and the FE Mechanical item-11 property topics | run-25 extension (2026-12-16, the offline row-extension class per the run-16/22 precedent): the FE Mechanical energy-balances-for-control-volumes ground now has a written owner \u2014 thermodynamics ch.4 'Control Volumes' (the steady-flow census, the throttle's isenthalpic line, the transient fill/blowdown laws, the compressor register with the isothermal floor and the sqrt optimum). HONEST NOTE: the live NCEES re-fetch timed out at five attempts this fire (ncees.org/exams/fe-exam/, the FE-Mechanical-CBT-specs PDF, the specifications and help pages all unreachable) \u2014 the row extension rides the banked 2026-11-10 official register unchanged; a live re-verify rides a later fire",
+   "researched": "ncees.org FE CBT specs (the mathematics + probability and statistics sections across disciplines: algebra, trig, calculus, linear algebra, differential equations; probability distributions, estimation, regression) (web-checked 2026-11-10) + exam-gap RUN 7 (2026-12-10): the NCEES FE Mechanical CBT specs PDF (ncees.org FE-Mechanical-CBT-specs.pdf) fetched; item 11 Thermodynamics carries 10-15 questions across topics A-K (properties of ideal gases and pure substances; energy transfers; laws of thermodynamics; processes; performance of components; power cycles; refrigeration and heat pump cycles; nonreacting mixtures; psychrometrics; HVAC; combustion). Thermodynamics ch.1 covers topics A/C/D at first-pass depth. run-21 extension: the WRITTEN ch.3 mapping — thermodynamics ch.3 'Properties of Pure Substances' (3.1 the saturation dome/regions/ladder + 3.2 quality/steam-tables/ideal-gas-lie/compressibility) covers the syllabus line's 'pure substances; property charts and tables; ideal and real gases' items verbatim from the banked GATE 2026 ME Section 3 text and the FE Mechanical item-11 property topics | run-25 extension (2026-12-16, the offline row-extension class per the run-16/22 precedent): the FE Mechanical energy-balances-for-control-volumes ground now has a written owner — thermodynamics ch.4 'Control Volumes' (the steady-flow census, the throttle's isenthalpic line, the transient fill/blowdown laws, the compressor register with the isothermal floor and the sqrt optimum). HONEST NOTE: the live NCEES re-fetch timed out at five attempts this fire (ncees.org/exams/fe-exam/, the FE-Mechanical-CBT-specs PDF, the specifications and help pages all unreachable) — the row extension rides the banked 2026-11-10 official register unchanged; a live re-verify rides a later fire",
    "mathSection": "Mathematics + Probability and Statistics sections (all discipline specs)",
    "mathUnits": [
     "engineering mathematics: algebra, trigonometry, exponential/logarithmic functions, analytic geometry, calculus (single + partial), linear algebra, differential equations, numerical methods",
@@ -1495,7 +1496,7 @@
    "category": "olympiad",
    "conductor": "IPhO",
    "status": "researched",
-   "researched": "2026-12-10 \u2014 exam-gap RUN 8 NEW-DISCIPLINE flagship verification, upgraded adjacent->researched from the OFFICIAL source: the Statutes of the International Physics Olympiads and Syllabus (ipho-new.org/statutes-syllabus, amended through IPhO 2023; the IPhO Syllabus Committee's document) fetched and transcribed this fire. VERBATIM statistical-physics line: \"Planck's law (explained qualitatively, does not need to be remembered), Wien's displacement law; the Stefan-Boltzmann law.\" \u2014 EXACTLY the ground modern-physics ch.1 'The Quantum Crisis' (mod101-104) now closes: the Planck distribution built from the quantised ladder, the displacement law DERIVED from the peak condition 5(1-e^-x)=x, the Stefan-Boltzmann law derived from the Bose integral. VERBATIM quantum-physics ground: \"Photoelectric effect.\" (Structure of matter); \"Particles (knowledge of charge and spin): electrons, electron neutrinos, protons, neutrons, photons; Compton scattering.\"; \"Energy levels of hydrogen-like atoms (circular orbits only) and of parabolic potentials; quantization of angular momentum.\" \u2014 the photoelectric/Compton ground is chapter 2's (planned); the hydrogen-levels ground is ch.3's. Thermodynamics/statistical physics section also names \"equipartition theorem\" \u2014 the classical failure mechanism of mod101. The syllabus's problem guidance notes the level is found from past IPhO questions.",
+   "researched": "2026-12-10 — exam-gap RUN 8 NEW-DISCIPLINE flagship verification, upgraded adjacent->researched from the OFFICIAL source: the Statutes of the International Physics Olympiads and Syllabus (ipho-new.org/statutes-syllabus, amended through IPhO 2023; the IPhO Syllabus Committee's document) fetched and transcribed this fire. VERBATIM statistical-physics line: \"Planck's law (explained qualitatively, does not need to be remembered), Wien's displacement law; the Stefan-Boltzmann law.\" — EXACTLY the ground modern-physics ch.1 'The Quantum Crisis' (mod101-104) now closes: the Planck distribution built from the quantised ladder, the displacement law DERIVED from the peak condition 5(1-e^-x)=x, the Stefan-Boltzmann law derived from the Bose integral. VERBATIM quantum-physics ground: \"Photoelectric effect.\" (Structure of matter); \"Particles (knowledge of charge and spin): electrons, electron neutrinos, protons, neutrons, photons; Compton scattering.\"; \"Energy levels of hydrogen-like atoms (circular orbits only) and of parabolic potentials; quantization of angular momentum.\" — the photoelectric/Compton ground is chapter 2's (planned); the hydrogen-levels ground is ch.3's. Thermodynamics/statistical physics section also names \"equipartition theorem\" — the classical failure mechanism of mod101. The syllabus's problem guidance notes the level is found from past IPhO questions.",
    "mathSection": "-",
    "mathUnits": [
     "the calculus/vector shelf as tools"
@@ -1515,7 +1516,7 @@
    "category": "olympiad",
    "conductor": "IChO",
    "status": "researched",
-   "researched": "2026-12-10 \u2014 exam-gap RUN 9 NEW-DISCIPLINE chemistry flagship verification, upgraded adjacent->researched from the OFFICIAL source: the Syllabus for the IChO theoretical part (icho.sk official file, the IChO syllabus document carried by the Regulations' Appendix C framework) fetched and transcribed this fire. VERBATIM structure ground (\u00a71.2 The hydrogen atom): 'Concept of energy levels'; 'Understanding the simplest Schrodinger equation'; 'Square of the wave function and probability'; 'Quantum numbers (n, l, ml)'. The official Level definitions, verbatim: 'Level 1: These topics are included in the overwhelming majority of secondary school chemistry programs and need not to be mentioned in the preparatory problems.' / 'Level 2: These topics are included in a substantial number of secondary school programs and maybe used without exemplification in the preparatory problems.' / 'Level 3: These topics are not included in the majority of secondary school programs and can only be used in the competition if examples are given in the preparatory problems.' \u2014 the \u00a71.2 ground maps to quantum-chemistry ch.1 (the crisis registers, Bohr's seed, the wave honesty: energy levels, the wavefunction-probability idea, the quantum-number preview) with ch.2-4 carrying the Schrodinger craft and the orbital shapes the syllabus names.",
+   "researched": "2026-12-10 — exam-gap RUN 9 NEW-DISCIPLINE chemistry flagship verification, upgraded adjacent->researched from the OFFICIAL source: the Syllabus for the IChO theoretical part (icho.sk official file, the IChO syllabus document carried by the Regulations' Appendix C framework) fetched and transcribed this fire. VERBATIM structure ground (§1.2 The hydrogen atom): 'Concept of energy levels'; 'Understanding the simplest Schrodinger equation'; 'Square of the wave function and probability'; 'Quantum numbers (n, l, ml)'. The official Level definitions, verbatim: 'Level 1: These topics are included in the overwhelming majority of secondary school chemistry programs and need not to be mentioned in the preparatory problems.' / 'Level 2: These topics are included in a substantial number of secondary school programs and maybe used without exemplification in the preparatory problems.' / 'Level 3: These topics are not included in the majority of secondary school programs and can only be used in the competition if examples are given in the preparatory problems.' — the §1.2 ground maps to quantum-chemistry ch.1 (the crisis registers, Bohr's seed, the wave honesty: energy levels, the wavefunction-probability idea, the quantum-number preview) with ch.2-4 carrying the Schrodinger craft and the orbital shapes the syllabus names.",
    "mathSection": "-",
    "mathUnits": [],
    "coverageMap": [
@@ -1529,7 +1530,7 @@
    "category": "olympiad",
    "conductor": "IBO",
    "status": "researched",
-   "researched": "2026-11-30 (exam-gap lane run 2) \u2014 en.wikipedia.org/wiki/International_Biology_Olympiad: first held 1990 in Czechoslovakia, annual, hosted by a different country each year; every member country sends the four winners of its National Biology Olympiad (plus two jury members), selected through typically 3-5 national rounds that engage more than 1 million students in life sciences each year; IBO 2026 = Vilnius, Lithuania, July 12-19. The run-1 note stands: the theoretical exam spans cell biology, plant and animal anatomy and physiology, ecology and evolution, with statistics as a tool; 2026-12-18 (exam-gap lane RUN 30 re-verification: the 37th IBO 2026 = Vilnius, Lithuania, July 12-19, 2026 re-confirmed across the IBO community announcements and the national-olympiad calendars (ibo-info.org's about pages were mid-restructure at fetch time, the office contact + navigation confirmed live); the theory + practical two-component structure per international IBO standards re-confirmed; the cell-biology register the theoretical exam prices is carried by the WRITTEN cell-biology ch.1-3)",
+   "researched": "2026-11-30 (exam-gap lane run 2) — en.wikipedia.org/wiki/International_Biology_Olympiad: first held 1990 in Czechoslovakia, annual, hosted by a different country each year; every member country sends the four winners of its National Biology Olympiad (plus two jury members), selected through typically 3-5 national rounds that engage more than 1 million students in life sciences each year; IBO 2026 = Vilnius, Lithuania, July 12-19. The run-1 note stands: the theoretical exam spans cell biology, plant and animal anatomy and physiology, ecology and evolution, with statistics as a tool; 2026-12-18 (exam-gap lane RUN 30 re-verification: the 37th IBO 2026 = Vilnius, Lithuania, July 12-19, 2026 re-confirmed across the IBO community announcements and the national-olympiad calendars (ibo-info.org's about pages were mid-restructure at fetch time, the office contact + navigation confirmed live); the theory + practical two-component structure per international IBO standards re-confirmed; the cell-biology register the theoretical exam prices is carried by the WRITTEN cell-biology ch.1-3)",
    "mathSection": "-",
    "mathUnits": [],
    "coverageMap": [
@@ -1547,7 +1548,7 @@
    "category": "olympiad",
    "conductor": "IOI",
    "status": "researched",
-   "researched": "2026-12-12 \u2014 upgraded adjacent->researched from the OFFICIAL IOI 2025 syllabus PDF (ioinformatics.org/files/ioi-syllabus-2025.pdf, section AL3b read verbatim): included (check) stacks and queues; representations of graphs (adjacency lists/matrix); binary heaps; union-find; statically balanced BSTs (Fenwick/segment trees); balanced BSTs; augmented BSTs; excluded (cross) data structures for dynamically changing trees (link/cut trees) \u2014 the cs data-structures book (ch.2 stacks/queues, ch.3 linked lists, ch.5 BSTs/AVL) sits squarely inside the included census; the 2026-11-15 syllabus-census ride stays logged",
+   "researched": "2026-12-12 — upgraded adjacent->researched from the OFFICIAL IOI 2025 syllabus PDF (ioinformatics.org/files/ioi-syllabus-2025.pdf, section AL3b read verbatim): included (check) stacks and queues; representations of graphs (adjacency lists/matrix); binary heaps; union-find; statically balanced BSTs (Fenwick/segment trees); balanced BSTs; augmented BSTs; excluded (cross) data structures for dynamically changing trees (link/cut trees) — the cs data-structures book (ch.2 stacks/queues, ch.3 linked lists, ch.5 BSTs/AVL) sits squarely inside the included census; the 2026-11-15 syllabus-census ride stays logged",
    "mathSection": "-",
    "mathUnits": [
     "algorithmic thinking, graphs, counting"
@@ -1570,7 +1571,7 @@
     "computer-fundamentals",
     "theory-of-computation"
    ],
-   "csSection": "IOI syllabus (the \u2713-category census)",
+   "csSection": "IOI syllabus (the ✓-category census)",
    "csUnits": [
     "Mathematics: integers and modular arithmetic, primes, fractions and percentages, plane geometry (points, vectors, polygons, distances)",
     "Discrete structures: functions, relations and sets, basic logic, proof techniques, counting, graphs and trees, discrete probability",
@@ -1587,7 +1588,7 @@
    "category": "olympiad",
    "conductor": "NCERT/DST",
    "status": "researched",
-   "researched": "exam-gap RUN 14 (2026-12-12): NCERT's official NTSE page (ncert.nic.in/national-talent-examination.php) shows the scheme POSTPONED \u2014 the verbatim notice titles 'NTSE 2021-22 postponed' and 'NTSE 2021 examination postponed' stand; the last held stage-II ran 24/10/21 and no new NTSE has been conducted since; scholarship-distribution contacts remain on the page. The surviving talent route is DST's INSPIRE-SHE (online-inspire.gov.in): B.Sc./B.S. (Hons.) students within the TOP 1 PERCENT of their State/Central education board (the official implementation guidelines' verbatim eligibility line); the SHE-2025 application call is open till 14 Dec 2026 (official home notice). | prior note 2026-11-10 \u2014 NTSE's MAT/SAT papers carry school-level mathematical aptitude; INSPIRE-SHE rides board marks",
+   "researched": "exam-gap RUN 14 (2026-12-12): NCERT's official NTSE page (ncert.nic.in/national-talent-examination.php) shows the scheme POSTPONED — the verbatim notice titles 'NTSE 2021-22 postponed' and 'NTSE 2021 examination postponed' stand; the last held stage-II ran 24/10/21 and no new NTSE has been conducted since; scholarship-distribution contacts remain on the page. The surviving talent route is DST's INSPIRE-SHE (online-inspire.gov.in): B.Sc./B.S. (Hons.) students within the TOP 1 PERCENT of their State/Central education board (the official implementation guidelines' verbatim eligibility line); the SHE-2025 application call is open till 14 Dec 2026 (official home notice). | prior note 2026-11-10 — NTSE's MAT/SAT papers carry school-level mathematical aptitude; INSPIRE-SHE rides board marks",
    "mathSection": "MAT/SAT (NTSE)",
    "mathUnits": [
     "school-level mathematical aptitude",
@@ -1709,7 +1710,7 @@
    "category": "medical-licensure",
    "conductor": "NBEMS (National Board of Examinations in Medical Sciences)",
    "status": "researched",
-   "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: the NBEMS screening test for foreign medical graduates runs twice yearly; the syllabus spans 19 MBBS subjects in two papers \u2014 Part A pre-clinical + para-clinical (ANATOMY FIRST AMONG THE PRE-CLINICAL), Part B clinical; anatomy-1 'The Language and the Planes' closes the language/planes/regions entry ground); 2026-12-11 (exam-gap lane run 12: the coverage census extended to the WRITTEN anatomy ch.2 'The Upper Limb' \u2014 the written-lesson set now carries the plexus/compartments/injuries/vessels ground); 2026-12-13 (exam-gap lane run 17: the coverage census extended to the WRITTEN anatomy ch.3 'The Thorax' \u2014 the written-lesson set now carries the thoracic wall + VAN intercostal plane, the pleural recesses + the consequence register, the 4-compartment mediastinal map, the surface-auscultation ground (anat301-304) and the veterinary-anatomy comparative register (anat305, the BVSc pricing)); 2026-12-18 (exam-gap lane RUN 32, the anatomy ch.5 close: the coverage census extended to the WRITTEN anatomy ch.5 'The Head and Neck' \u2014 the written-lesson set now carries the skull's foramina register, the parotid's facial-nerve craft, the twelve cranial nerves walked with their clinical signs, and the recurrent-laryngeal thyroid-surgery honesty (anat501-504); the honest repair: the run-17 note claimed a ch.3 coverageDetail extension that was never written \u2014 the ch.3 'The Thorax' mapping is added this fire alongside ch.5; OFFICIAL-SOURCE NOTE: natboard.edu.in returned Error 408 and an Html Convert Error and nmc.org.in returned 404 at fetch time this fire (the runs-4/31 honest-fetch-failure precedent) \u2014 the anatomy weightage (~17 marks of the 300-mark screening total, the NBEMS syllabus defined by reference to the NMC competency-based MBBS curriculum, head/neck/brain/spinal-cord named in the Anatomy line) stands CORROBORATED (the NBEMS-referenced 2026 blueprint corroboration in the run-4 note stands), the primary bulletin fetch re-rider logged",
+   "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: the NBEMS screening test for foreign medical graduates runs twice yearly; the syllabus spans 19 MBBS subjects in two papers — Part A pre-clinical + para-clinical (ANATOMY FIRST AMONG THE PRE-CLINICAL), Part B clinical; anatomy-1 'The Language and the Planes' closes the language/planes/regions entry ground); 2026-12-11 (exam-gap lane run 12: the coverage census extended to the WRITTEN anatomy ch.2 'The Upper Limb' — the written-lesson set now carries the plexus/compartments/injuries/vessels ground); 2026-12-13 (exam-gap lane run 17: the coverage census extended to the WRITTEN anatomy ch.3 'The Thorax' — the written-lesson set now carries the thoracic wall + VAN intercostal plane, the pleural recesses + the consequence register, the 4-compartment mediastinal map, the surface-auscultation ground (anat301-304) and the veterinary-anatomy comparative register (anat305, the BVSc pricing)); 2026-12-18 (exam-gap lane RUN 32, the anatomy ch.5 close: the coverage census extended to the WRITTEN anatomy ch.5 'The Head and Neck' — the written-lesson set now carries the skull's foramina register, the parotid's facial-nerve craft, the twelve cranial nerves walked with their clinical signs, and the recurrent-laryngeal thyroid-surgery honesty (anat501-504); the honest repair: the run-17 note claimed a ch.3 coverageDetail extension that was never written — the ch.3 'The Thorax' mapping is added this fire alongside ch.5; OFFICIAL-SOURCE NOTE: natboard.edu.in returned Error 408 and an Html Convert Error and nmc.org.in returned 404 at fetch time this fire (the runs-4/31 honest-fetch-failure precedent) — the anatomy weightage (~17 marks of the 300-mark screening total, the NBEMS syllabus defined by reference to the NMC competency-based MBBS curriculum, head/neck/brain/spinal-cord named in the Anatomy line) stands CORROBORATED (the NBEMS-referenced 2026 blueprint corroboration in the run-4 note stands), the primary bulletin fetch re-rider logged",
    "coverageMap": [
     "anatomy"
    ],
@@ -1734,7 +1735,7 @@
       "anat-the-nerve-injury-registers-priced",
       "anat-the-vascular-register-named"
      ],
-     "examUnit": "Pre-clinical: Anatomy \u2014 the upper limb (plexus 5-3-6-3-5, compartments + the 1.5 exception, the nerve-injury registers, the vascular register)"
+     "examUnit": "Pre-clinical: Anatomy — the upper limb (plexus 5-3-6-3-5, compartments + the 1.5 exception, the nerve-injury registers, the vascular register)"
     },
     {
      "book": "anatomy",
@@ -1745,7 +1746,7 @@
       "anat-the-retroperitoneal-register-held",
       "anat-the-femoral-triangle-and-the-lower-limb-core"
      ],
-     "examUnit": "Pre-clinical: Anatomy \u2014 the abdomen and the pelvis (the wall stack, the inguinal canal and the hernia geography, the peritoneal reflections and the organ censuses, the retroperitoneal register and the great-vessel ladder, the pelvic floor and perineal pouches, the femoral triangle's NAVEL, the saphenous and sciatic cores)"
+     "examUnit": "Pre-clinical: Anatomy — the abdomen and the pelvis (the wall stack, the inguinal canal and the hernia geography, the peritoneal reflections and the organ censuses, the retroperitoneal register and the great-vessel ladder, the pelvic floor and perineal pouches, the femoral triangle's NAVEL, the saphenous and sciatic cores)"
     },
     {
      "book": "anatomy",
@@ -1757,7 +1758,7 @@
       "anat-the-surface-anatomy-with-the-auscultation-points",
       "anat-veterinary-anatomy-four-divisions"
      ],
-     "examUnit": "Pre-clinical: Anatomy \u2014 the thorax (the wall and the VAN intercostal plane, the pleural recesses and their consequences, the 4-compartment mediastinal map, the surface-auscultation ground; the veterinary comparative register)"
+     "examUnit": "Pre-clinical: Anatomy — the thorax (the wall and the VAN intercostal plane, the pleural recesses and their consequences, the 4-compartment mediastinal map, the surface-auscultation ground; the veterinary comparative register)"
     },
     {
      "book": "anatomy",
@@ -1768,11 +1769,11 @@
       "anat-the-twelve-nerves-walked-with-their-signs",
       "anat-the-recurrent-laryngeal-honesty-priced"
      ],
-     "examUnit": "Pre-clinical: Anatomy \u2014 the head and neck (the skull's foramina register, the parotid's facial-nerve craft, the twelve cranial nerves with their injury signs, the recurrent-laryngeal and thyroid-surgery honesty, the neck's triangles and fascial spaces)"
+     "examUnit": "Pre-clinical: Anatomy — the head and neck (the skull's foramina register, the parotid's facial-nerve craft, the twelve cranial nerves with their injury signs, the recurrent-laryngeal and thyroid-surgery honesty, the neck's triangles and fascial spaces)"
     }
    ],
    "note": "added at run 4 from NBEMS + corroboration (Collegedunia/Shiksha/PW 2026 syllabus pages name Anatomy first in the pre-clinical register)",
-   "notes": "RUN 34 rider UNBLOCKED (2026-12-19): the run-32 fetch failed because the bulletin moved \u2014 the OFFICIAL NBEMS FMGE June 2026 information bulletin now lives at nbe.edu.in/IB/FMGE%20JUNE%202026%20information%20bulletin.pdf; the fetch confirmed the two-part structure (Part A pre-clinical + para-clinical 100 marks, Part B clinical 200 marks; 300 questions total, English only, the 150-mark pass bar) \u2014 recorded from the official bulletin URL found via web search this fire (the natboard.edu.in path stays logged as the historical blocker)."
+   "notes": "RUN 34 rider UNBLOCKED (2026-12-19): the run-32 fetch failed because the bulletin moved — the OFFICIAL NBEMS FMGE June 2026 information bulletin now lives at nbe.edu.in/IB/FMGE%20JUNE%202026%20information%20bulletin.pdf; the fetch confirmed the two-part structure (Part A pre-clinical + para-clinical 100 marks, Part B clinical 200 marks; 300 questions total, English only, the 150-mark pass bar) — recorded from the official bulletin URL found via web search this fire (the natboard.edu.in path stays logged as the historical blocker)."
   },
   {
    "id": "usmle-step1",
@@ -1781,7 +1782,7 @@
    "category": "medical-licensure",
    "conductor": "NBME / FSMB (the USMLE program)",
    "status": "researched",
-   "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: verified from usmle.org official materials \u2014 Step 1 is constructed from an INTEGRATED CONTENT OUTLINE organizing basic-science material along two dimensions, organ system and physician task; foundational science is assessed within the organ-system domains; image-based stems open with the plane/region/anatomical-language ground this chapter closes); 2026-12-11 (exam-gap lane run 12: the coverage census extended to the WRITTEN anatomy ch.2 'The Upper Limb' \u2014 the written-lesson set now carries the plexus/compartments/injuries/vessels ground); 2026-12-13 (exam-gap lane run 17: the coverage census extended to the WRITTEN anatomy ch.3 'The Thorax' \u2014 the written-lesson set now carries the thoracic wall + VAN intercostal plane, the pleural recesses + the consequence register, the 4-compartment mediastinal map, the surface-auscultation ground (anat301-304) and the veterinary-anatomy comparative register (anat305, the BVSc pricing))",
+   "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: verified from usmle.org official materials — Step 1 is constructed from an INTEGRATED CONTENT OUTLINE organizing basic-science material along two dimensions, organ system and physician task; foundational science is assessed within the organ-system domains; image-based stems open with the plane/region/anatomical-language ground this chapter closes); 2026-12-11 (exam-gap lane run 12: the coverage census extended to the WRITTEN anatomy ch.2 'The Upper Limb' — the written-lesson set now carries the plexus/compartments/injuries/vessels ground); 2026-12-13 (exam-gap lane run 17: the coverage census extended to the WRITTEN anatomy ch.3 'The Thorax' — the written-lesson set now carries the thoracic wall + VAN intercostal plane, the pleural recesses + the consequence register, the 4-compartment mediastinal map, the surface-auscultation ground (anat301-304) and the veterinary-anatomy comparative register (anat305, the BVSc pricing))",
    "coverageMap": [
     "anatomy"
    ],
@@ -1817,7 +1818,7 @@
       "anat-the-retroperitoneal-register-held",
       "anat-the-femoral-triangle-and-the-lower-limb-core"
      ],
-     "examUnit": "Pre-clinical: Anatomy \u2014 the abdomen and the pelvis (the wall stack, the inguinal canal and the hernia geography, the peritoneal reflections and the organ censuses, the retroperitoneal register and the great-vessel ladder, the pelvic floor and perineal pouches, the femoral triangle's NAVEL, the saphenous and sciatic cores)"
+     "examUnit": "Pre-clinical: Anatomy — the abdomen and the pelvis (the wall stack, the inguinal canal and the hernia geography, the peritoneal reflections and the organ censuses, the retroperitoneal register and the great-vessel ladder, the pelvic floor and perineal pouches, the femoral triangle's NAVEL, the saphenous and sciatic cores)"
     }
    ],
    "note": "added at run 4 from usmle.org (Step 1 content outline and specifications pages)"
@@ -1841,7 +1842,7 @@
     "ugc-net-econ-syllabus"
    ],
    "coverageDetail": {
-    "macroeconomics": "written mapping (exam-gap RUN 33, 2026-12-19): macroeconomics ch.3 \"The Keynesian Cross\" covers the IES general economics paper 1 register \u2014 the consumption function and the propensity ledger (MPC/MPS/APC/APS, break-even), the multiplier 1/(1-MPC) and its round-by-round geometry, the paradox of thrift under autonomous investment, the planned S = I equilibrium with ex-post/ex-ante distinction, and the determination of income and employment with the deflationary/inflationary gap pair. Ch.1 (national income accounting) and ch.2 (money and banking) are written since runs 5/13. Official-syllabus re-verify rides the next economics fire."
+    "macroeconomics": "written mapping (exam-gap RUN 33, 2026-12-19): macroeconomics ch.3 \"The Keynesian Cross\" covers the IES general economics paper 1 register — the consumption function and the propensity ledger (MPC/MPS/APC/APS, break-even), the multiplier 1/(1-MPC) and its round-by-round geometry, the paradox of thrift under autonomous investment, the planned S = I equilibrium with ex-post/ex-ante distinction, and the determination of income and employment with the deflationary/inflationary gap pair. Ch.1 (national income accounting) and ch.2 (money and banking) are written since runs 5/13. Official-syllabus re-verify rides the next economics fire."
    }
   },
   {
@@ -1851,7 +1852,7 @@
    "category": "school-exit",
    "conductor": "College Board",
    "status": "researched",
-   "researched": "2026-12-10 \u2014 exam-gap RUN 8 NEW-DISCIPLINE flagship verification, ADDED researched from the OFFICIAL source: the AP Physics 2 Course and Exam Description, Effective Fall 2019 (College Board, \u00a9 2019; PDF fetched and transcribed this fire) plus the AP Central exam page (apcentral.collegeboard.org, 42 MCQ + 4 FRQ, hybrid digital). VERBATIM unit weightings (multiple-choice section, the CED's seven units): Fluids 10\u201312%; Thermodynamics 12\u201318%; Electric Force, Field, and Potential 18\u201322%; Circuits 10\u201314%; Geometric and Physical Optics 12\u201314%; Quantum, Atomic, and Nuclear Physics 10\u201312%. The Quantum/Atomic/Nuclear unit is modern-physics ch.1-ch.2's exam ground: the CED's Big Idea 7 (PROBABILITY: \"the mathematics of probability can be used to ... interpret the behavior of quantum mechanical systems\") frames the blackbody/photon register that ch.1 'The Quantum Crisis' closes and ch.2 'Photons and the Photoelectric Effect' (planned) will close.",
+   "researched": "2026-12-10 — exam-gap RUN 8 NEW-DISCIPLINE flagship verification, ADDED researched from the OFFICIAL source: the AP Physics 2 Course and Exam Description, Effective Fall 2019 (College Board, © 2019; PDF fetched and transcribed this fire) plus the AP Central exam page (apcentral.collegeboard.org, 42 MCQ + 4 FRQ, hybrid digital). VERBATIM unit weightings (multiple-choice section, the CED's seven units): Fluids 10–12%; Thermodynamics 12–18%; Electric Force, Field, and Potential 18–22%; Circuits 10–14%; Geometric and Physical Optics 12–14%; Quantum, Atomic, and Nuclear Physics 10–12%. The Quantum/Atomic/Nuclear unit is modern-physics ch.1-ch.2's exam ground: the CED's Big Idea 7 (PROBABILITY: \"the mathematics of probability can be used to ... interpret the behavior of quantum mechanical systems\") frames the blackbody/photon register that ch.1 'The Quantum Crisis' closes and ch.2 'Photons and the Photoelectric Effect' (planned) will close.",
    "physicsSection": "Seven units (CED Fall 2019): 1 Fluids 10-12%; 2 Thermodynamics 12-18%; 3 Electric Force/Field/Potential 18-22%; 4 Circuits 10-14%; 5 Magnetism and Electromagnetism (weighting rides the E&M block); 6 Geometric and Physical Optics 12-14%; 7 Quantum, Atomic, and Nuclear Physics 10-12%. Big Ideas: WAVES (energy/momentum transfer without mass transfer) and PROBABILITY (quantum-system interpretation).",
    "mathUnits": [],
    "coverageMap": [
@@ -1869,7 +1870,7 @@
    "category": "research-fellowship / lectureship",
    "conductor": "CSIR HRDG (Human Resource Development Group)",
    "status": "researched",
-   "researched": "2026-12-10 \u2014 exam-gap RUN 9 NEW-DISCIPLINE addition, researched from the OFFICIAL source: the CSIR HRDG 'Proposed Syllabus for Chemical Science' PDF (csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/20201221135711180chemical_science_syllabus.pdf) fetched and transcribed this fire. VERBATIM Physical Chemistry ground: '1. Basic principles of quantum mechanics: Postulates; operator algebra; exactly-solvable systems: particle-in-a-box, harmonic oscillator and the hydrogen atom, including shapes of atomic orbitals; orbital and spin angular momenta; tunneling.' VERBATIM: '3. Atomic structure and spectroscopy; term symbols; many-electron systems and antisymmetry principle.' \u2014 the Part-B/Part-C quantum register this book's quantum-chemistry shelf serves: ch.1 opens the register (the crisis registers, Bohr's ladder, the wave honesty, the dual register, the experimental verdicts), ch.2 carries the postulates-and-operators craft, ch.3 the exactly-solvable systems the syllabus names item for item (box/oscillator/rotor), ch.4 the hydrogen atom's orbitals.",
+   "researched": "2026-12-10 — exam-gap RUN 9 NEW-DISCIPLINE addition, researched from the OFFICIAL source: the CSIR HRDG 'Proposed Syllabus for Chemical Science' PDF (csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/20201221135711180chemical_science_syllabus.pdf) fetched and transcribed this fire. VERBATIM Physical Chemistry ground: '1. Basic principles of quantum mechanics: Postulates; operator algebra; exactly-solvable systems: particle-in-a-box, harmonic oscillator and the hydrogen atom, including shapes of atomic orbitals; orbital and spin angular momenta; tunneling.' VERBATIM: '3. Atomic structure and spectroscopy; term symbols; many-electron systems and antisymmetry principle.' — the Part-B/Part-C quantum register this book's quantum-chemistry shelf serves: ch.1 opens the register (the crisis registers, Bohr's ladder, the wave honesty, the dual register, the experimental verdicts), ch.2 carries the postulates-and-operators craft, ch.3 the exactly-solvable systems the syllabus names item for item (box/oscillator/rotor), ch.4 the hydrogen atom's orbitals. + RUN 40 STATE re-verify (2026-12-21): three syllabus transcriptions checked this fire (shiksha, freejobalert, the official bulletin PDFs — the latter two do not parse in this sandbox); the run-9 OFFICIAL CSIR HRDG read stands banked and its verbatim exactly-solvable-systems line ('particle-in-a-box, harmonic oscillator ... tunneling') is now WRITTEN against: quantum-chemistry ch.3 CLOSED COMPLETE 6/6 on the run-40 pin register (the syllabus's 'exactly-solvable systems' line priced item for item; the hydrate tour adds the applied register the Part-C applied questions ride).",
    "coverageMap": [
     "quantum-chemistry"
    ]
@@ -1881,7 +1882,7 @@
    "category": "school-board",
    "conductor": "CBSE",
    "status": "researched",
-   "researched": "exam-gap RUN 14 (2026-12-12): the OFFICIAL CBSE curriculum PDF 'Hindi (Aadhaar), subject code 302, classes 11-12 (2025-26)' (cbseacademic.nic.in) read verbatim \u2014 the class-11 paper runs three sections: KHAND-K unreach literature (apathit gadyansh ~250 words + padyansh ~100 words, comprehension/thinking/analysis) 18 marks, KHAND-KH expression and medium (AbhivYakti aur Madhyam textbook: creative writing ~120 words 6 marks, formal letter 5 marks, text questions) 22 marks, KHAND-G on the AROH bhag-1 and VITAN bhag-1 textbooks 40 marks, plus LISTENING-SPEAKING (shravan-vachan) 5 + PROJECT 5 = 20 internal; total 100 (80 written + 20 internal), 3 hours. Class 12 mirrors the structure on AROH/VITAN bhag-2 (the same 18/22/40 + 20). Prescribed texts verbatim: Aroh-1/2 and Vitan-1/2 (NCERT), AbhivYakti aur Madhyam (NCERT); the class-12 Aroh poetry/prose list read verbatim (Kabir baad, Meera baad, and others). The varn-vichchhed (akshara-splitting) grammar ground of the class 6-10 ladder is the exam-gap hindi book ch.1's direct service area",
+   "researched": "exam-gap RUN 14 (2026-12-12): the OFFICIAL CBSE curriculum PDF 'Hindi (Aadhaar), subject code 302, classes 11-12 (2025-26)' (cbseacademic.nic.in) read verbatim — the class-11 paper runs three sections: KHAND-K unreach literature (apathit gadyansh ~250 words + padyansh ~100 words, comprehension/thinking/analysis) 18 marks, KHAND-KH expression and medium (AbhivYakti aur Madhyam textbook: creative writing ~120 words 6 marks, formal letter 5 marks, text questions) 22 marks, KHAND-G on the AROH bhag-1 and VITAN bhag-1 textbooks 40 marks, plus LISTENING-SPEAKING (shravan-vachan) 5 + PROJECT 5 = 20 internal; total 100 (80 written + 20 internal), 3 hours. Class 12 mirrors the structure on AROH/VITAN bhag-2 (the same 18/22/40 + 20). Prescribed texts verbatim: Aroh-1/2 and Vitan-1/2 (NCERT), AbhivYakti aur Madhyam (NCERT); the class-12 Aroh poetry/prose list read verbatim (Kabir baad, Meera baad, and others). The varn-vichchhed (akshara-splitting) grammar ground of the class 6-10 ladder is the exam-gap hindi book ch.1's direct service area",
    "mathSection": "",
    "mathUnits": [],
    "coverageMap": [
@@ -2337,5 +2338,5 @@
    ]
   }
  ],
- "note": "The 2026-11-16 Engineering full-shelf planning pass mapped the GATE 2026 ME/CE/EE/EC syllabi (downloaded + extracted; every topic line routed to an owning engineering book \u2014 the registers live in docs/research/ENGINEERING_TOC_SURVEY.md). Per-examination research (registry entries carrying the branch papers' researched sections + coverage maps, the CS exam-coverage pass precedent) is still its own pending workflow \u2014 the natural next directive."
+ "note": "The 2026-11-16 Engineering full-shelf planning pass mapped the GATE 2026 ME/CE/EE/EC syllabi (downloaded + extracted; every topic line routed to an owning engineering book — the registers live in docs/research/ENGINEERING_TOC_SURVEY.md). Per-examination research (registry entries carrying the branch papers' researched sections + coverage maps, the CS exam-coverage pass precedent) is still its own pending workflow — the natural next directive."
 }

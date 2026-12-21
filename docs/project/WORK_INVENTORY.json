@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-21 04:18:21 (Asia/Kolkata)",
+  "generated": "2026-12-21 07:32:28 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -93027,7 +93027,7 @@
         "description": "The quantum register priced for chemistry: the postulates-and-operators craft, the model systems solved — the box applied to conjugation and the rotor to rotation, the hydrogen atom’s orbital census, the many-electron approximation register, the molecular-orbital machinery with the LCAO craft, and the spectroscopy-and-DFT doorway.",
         "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -93670,18 +93670,423 @@
             "slug": "schrodinger-and-models",
             "title": "The Schrodinger Craft and the Model Systems",
             "summary": "The time-independent equation solved for the model census: the particle-in-a-box with the conjugation application — the dye spectra’s honesty; the harmonic oscillator’s level arithmetic; the rigid rotor’s rotational register; and the tunnelling craft with the alpha-honesty told.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Box Solved",
-              "The Conjugation Application",
-              "The Oscillator-and-Rotor",
-              "The Tunnelling Craft",
-              "Delocalization and conjugation",
-              "A guided tour of the 13C NMR spectra of some hydrate formation"
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "qchem-the-box-solved",
+                "number": "3.1",
+                "title": "The Box Solved",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6167,
+                "readMins": 31,
+                "concepts": [
+                  "time-independent Schrodinger equation",
+                  "infinite square well",
+                  "boundary conditions",
+                  "normalization",
+                  "quantum number",
+                  "node",
+                  "degeneracy",
+                  "finite well penetration"
+                ],
+                "objectives": [
+                  "Assemble the time-independent Schrodinger equation from the ch.2 operator craft and read it as an eigenvalue problem.",
+                  "Solve the infinite square well: general solution, boundary conditions, quantization, normalized standing waves.",
+                  "Read the wavefunction: probability densities, nodes, expectation values and the orthonormality census.",
+                  "Extend the box to two and three dimensions and audit the degeneracy tables, including the accidental degeneracies of the cube.",
+                  "Price the finite well leak (decay length 0.195 nm) and the Boltzmann honesty that locks populations into the ground state."
+                ],
+                "prerequisites": [
+                  "qchem-operator-craft",
+                  "qchem-postulates-read"
+                ],
+                "sources": [
+                  "gate-cy-2026",
+                  "csir-net-chem",
+                  "nist-codata",
+                  "openstax-university-physics"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 21,
+                  "equation": 1,
+                  "terms": 4,
+                  "callout": 6,
+                  "derivation": 2,
+                  "table": 3,
+                  "figure": 4,
+                  "example": 1,
+                  "formula": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 1,
+                  "theorem": 1,
+                  "warn": 2,
+                  "insight": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 17
+              },
+              {
+                "id": "qchem-conjugation-application",
+                "number": "3.2",
+                "title": "The Conjugation Application",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6083,
+                "readMins": 30,
+                "concepts": [
+                  "free-electron model",
+                  "conjugated polyene",
+                  "effective box length",
+                  "HOMO-LUMO gap",
+                  "cyanine dye",
+                  "bond alternation",
+                  "Woodward-Fieser register"
+                ],
+                "objectives": [
+                  "Derive the dye law — the HOMO-LUMO gap of an N-electron conjugated chain equals $(N+1)E_{\\text{cell}}$ — from level filling alone.",
+                  "Extract an effective box length from an observed or estimated absorption band and split it into the geometric chain plus end corrections.",
+                  "Reproduce the polyene census (butadiene, hexatriene, octatetraene, beta-carotene) and keep every observed band, Woodward-Fieser estimate and model prediction labelled.",
+                  "Diagnose the naive-box failure for long polyenes and connect it to bond alternation (the Peierls honesty) and to the cyanine exception.",
+                  "Judge what the free-electron model is worth in the examination register: which bands it predicts, which it only fits, and which it cannot own."
+                ],
+                "prerequisites": [
+                  "qchem-the-box-solved",
+                  "qchem-operator-craft"
+                ],
+                "sources": [
+                  "gate-cy-2026",
+                  "csir-net-chem",
+                  "nist-codata",
+                  "libretexts-duke-dyes"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 22,
+                  "figure": 4,
+                  "callout": 5,
+                  "terms": 2,
+                  "derivation": 1,
+                  "table": 2,
+                  "example": 1,
+                  "list": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "theorem": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              },
+              {
+                "id": "qchem-oscillator-and-rotor",
+                "number": "3.3",
+                "title": "The Oscillator-and-Rotor",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7088,
+                "readMins": 35,
+                "concepts": [
+                  "harmonic oscillator",
+                  "Hermite polynomials",
+                  "zero-point energy",
+                  "Morse potential",
+                  "anharmonicity",
+                  "rigid rotor",
+                  "rotational constant",
+                  "isotope shift"
+                ],
+                "objectives": [
+                  "Solve the harmonic TISE by the Hermite craft and state where quantization enters: $E_v = (v+\\tfrac{1}{2})\\hbar\\omega$ rungs with a zero-point floor no vibrational state can empty.",
+                  "Run the HCl register end-to-end: reduced mass 0.97959 u, ħω = 0.370831 eV, ZPE 17.89 kJ/mol, force constant 517.0 N/m and the 10.72 pm ground-state amplitude.",
+                  "Apply the anharmonic Morse register: the 2885.31 cm⁻¹ fundamental sitting below ħω, the contracting E_v ladder and the dissociation honesty (model 5.250 eV against measured 4.618 eV).",
+                  "Price the rigid rotor: moment of inertia, B̃ = 10.5934 cm⁻¹, the J(J+1) ladder, the 472.0 and 236.0 μm lines, and the round-trip bond length 1.2746 Å.",
+                  "Run the population and isotope censuses: J_max = 3 at 300 K against a v ≥ 1 fraction of 5.893 × 10⁻⁷, and the DCl split (B̃ 5.4490, ω̃ 2145.12 cm⁻¹) by the sqrt-mu law."
+                ],
+                "prerequisites": [
+                  "qchem-the-box-solved",
+                  "qchem-uncertainty-applied"
+                ],
+                "sources": [
+                  "gate-cy-2026",
+                  "csir-net-chem",
+                  "nist-codata",
+                  "hcl-spectroscopic-register",
+                  "herzberg-handbook"
+                ],
+                "blockCounts": {
+                  "para": 17,
+                  "heading": 6,
+                  "derivation": 4,
+                  "equation": 3,
+                  "figure": 5,
+                  "callout": 8,
+                  "example": 2,
+                  "table": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "exam": 4,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "qchem-tunnelling-craft",
+                "number": "3.4",
+                "title": "The Tunnelling Craft",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8634,
+                "readMins": 43,
+                "concepts": [
+                  "finite square well",
+                  "barrier penetration",
+                  "evanescent wave",
+                  "transmission coefficient",
+                  "Gamow factor",
+                  "alpha decay",
+                  "ammonia inversion",
+                  "scanning tunnelling microscope"
+                ],
+                "objectives": [
+                  "Solve the finite square well and the barrier problem by matching waves at the edges, and name the evanescent exponential that lives in every classically forbidden region",
+                  "Compute kappa = sqrt(2m(V0 − E))/hbar and the transmission coefficient T for rectangular barriers at engine-pinned values, including the 2.8390e-04 Illustration",
+                  "Price alpha decay with the Coulomb barrier top, the Gamow exponent G = 2π Z_d Z_alpha alpha c/v, and the Geiger–Nuttall line — and tell the naive-model honesty honestly",
+                  "Explain the ammonia inversion double well: the 0.7933 cm⁻¹ splitting, the 23.79 GHz tunnelling clock and the 1197x ratio to the classical bend",
+                  "Apply the exponential-craft law — 7.78x per Å — to the scanning tunnelling microscope and to every exam question that prices tunnelling current or rate"
+                ],
+                "prerequisites": [
+                  "qchem-the-box-solved",
+                  "qchem-postulates-read"
+                ],
+                "sources": [
+                  "gate-cy-2026",
+                  "csir-net-chem",
+                  "nist-codata",
+                  "libretexts-rioux-ammonia",
+                  "cern-ra226-chain"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "figure": 4,
+                  "derivation": 2,
+                  "example": 3,
+                  "terms": 1,
+                  "equation": 1,
+                  "table": 2,
+                  "callout": 6,
+                  "list": 1,
+                  "formula": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "qchem-delocalization-conjugation",
+                "number": "3.5",
+                "title": "Delocalization and conjugation",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6203,
+                "readMins": 31,
+                "concepts": [
+                  "particle on a ring",
+                  "angular momentum quantization",
+                  "cyclic polyene",
+                  "aromatic 4n+2 census",
+                  "degeneracy",
+                  "annulene",
+                  "delocalization"
+                ],
+                "objectives": [
+                  "Derive the ring ladder E_m = m²ħ²/2I from single-valuedness ψ(θ + 2π) = ψ(θ), and state why periodicity quantizes without walls.",
+                  "Read the ±m degeneracy law off the m² dependence: m = 0 non-degenerate, every ±m pair doubly degenerate with capacity 2 + 4m.",
+                  "Price benzene from the pinned register: I = 1.7854 × 10⁻⁵⁰ kg m², E_ring = 1.9448 eV, dE = 5.8316 eV → 212.5 nm, and place it honestly between the observed 203.5 / 254 nm bands.",
+                  "Run the cyclic electron census on cyclobutadiene (open shell) and on [10]/[14]annulene (closed shells at 323.0 / 452.3 nm), reading the 4n / 4n+2 rule off the levels.",
+                  "State the gap-closure law dE ∝ (2m+1)/r² with r ∝ N, and the model’s edges (electron–electron repulsion, bond alternation) that chapter 6’s MO machinery repairs."
+                ],
+                "prerequisites": [
+                  "qchem-conjugation-application",
+                  "qchem-the-box-solved"
+                ],
+                "sources": [
+                  "gate-cy-2026",
+                  "csir-net-chem",
+                  "nist-codata",
+                  "atkins-mqm"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 17,
+                  "derivation": 1,
+                  "figure": 4,
+                  "table": 1,
+                  "callout": 6,
+                  "equation": 1,
+                  "example": 2,
+                  "list": 1,
+                  "formula": 5,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 2,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "qchem-hydrate-nmr-tour",
+                "number": "3.6",
+                "title": "A guided tour of the 13C NMR spectra of some hydrate formation",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7215,
+                "readMins": 36,
+                "concepts": [
+                  "clathrate hydrate",
+                  "structure I",
+                  "cage occupancy",
+                  "spherical box",
+                  "quasiclassical register",
+                  "13C MAS NMR",
+                  "chemical-shift census",
+                  "hydration number"
+                ],
+                "objectives": [
+                  "Draw the structure I unit cell and count its 46 water molecules, 2 small cages and 6 large cages.",
+                  "Price a methane guest in either cage with the spherical-box formula E = h²/8mR² and place the level against kT.",
+                  "State the quasiclassical honesty: a 16 u guest rattles at 0.0035 kT and is locked by classical van der Waals contact, not quantum confinement.",
+                  "Read a 13C MAS NMR spectrum of sI methane hydrate as a cage census — two lines (−4.3, −6.7 ppm), split 2.4 ppm, intensity 1:3 — and convert occupancies into a hydration number.",
+                  "Convert the register into yield and energy: 170 v/v, 121.7 kg CH4 per m³ hydrate, 6.08 GJ/m³ (LHV), ~2.6 MPa equilibrium at 273.15 K."
+                ],
+                "prerequisites": [
+                  "qchem-tunnelling-craft",
+                  "qchem-the-box-solved"
+                ],
+                "sources": [
+                  "gate-cy-2026",
+                  "csir-net-chem",
+                  "nist-codata",
+                  "seo2003-hydrate-nmr",
+                  "usgs-kvenvolden-1980",
+                  "mh21-hydrate-equilibrium"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 19,
+                  "callout": 5,
+                  "figure": 4,
+                  "table": 1,
+                  "terms": 1,
+                  "derivation": 1,
+                  "example": 2,
+                  "list": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 41390
           },
           {
             "number": 4,
@@ -105152,14 +105557,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 709,
-      "totalLines": 828645,
+      "srcFilesTracked": 710,
+      "totalLines": 833564,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 783750,
+        "src/data/library (content model + books)": 788669,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -200438,34 +200843,544 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "b59bf572b81e23038ff7bc45c15ed39b7f867ff7",
+      "short": "b59bf572",
+      "date": "2026-12-20 22:45",
+      "message": "EXAM-GAP LANE RUN 39: modern-physics ch.3 'Atomic Models and Hydrogen's Spectra' CLOSED COMPLETE 4/4 (26,335 words)",
+      "filesChanged": 35,
+      "insertions": 16024,
+      "deletions": 3487,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 47,
+          "del": 42
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 2334,
+          "del": 2325
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1129,
+          "del": 1071
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 419,
+          "del": 35
+        },
+        {
+          "path": "docs/research/mod-ch03-wip/COMMON_SPEC.md",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch03-wip/check_mod3A.ts",
+          "add": 80,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch03-wip/check_mod3B.ts",
+          "add": 71,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch03-wip/check_mod3C.ts",
+          "add": 71,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch03-wip/check_mod3D.ts",
+          "add": 71,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch03-wip/part-mod3A.ts",
+          "add": 711,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch03-wip/part-mod3B.ts",
+          "add": 577,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch03-wip/part-mod3C.ts",
+          "add": 524,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch03-wip/part-mod3D.ts",
+          "add": 652,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch03-wip/pin_check_mod3.py",
+          "add": 387,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch03-wip/refs/leph204-atoms.pdf",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch03-wip/refs/leph204-atoms.txt",
+          "add": 1077,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch03-wip/refs/leph212.pdf",
+          "add": 3608,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch03-wip/seg-m3B-1.ts",
+          "add": 279,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch03-wip/seg-m3B-2.ts",
+          "add": 107,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch03-wip/seg-m3B-3.ts",
+          "add": 168,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch03-wip/seg-m3C-1.ts",
+          "add": 262,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch03-wip/seg-m3C-2.ts",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch03-wip/seg-m3C-3.ts",
+          "add": 136,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch03-wip/seg-m3D-3.ts",
+          "add": 144,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_mod3.py",
+          "add": 164,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod3-lesson.page.js",
+          "add": 47,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod3.sh",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-mod-ch03.ts",
+          "add": 194,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/modern-physics/book.ts",
+          "add": 12,
+          "del": 14
+        },
+        {
+          "path": "src/data/library/books/physics/modern-physics/ch-03.ts",
+          "add": 2510,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "1bb073959a9659208fb1791d6d16531a8a07ad07",
+      "short": "1bb07395",
+      "date": "2026-12-20 22:49",
+      "message": "EXAM-GAP LANE RUN 39 push record — 363329e3..b59bf572 synced (two mid-fire collisions ridden per FIRST-SHIPPED-STANDS: the ENG RUN 28 CONTINUATION close and the figures run 54 landed mid-fire; the shared ledgers resolved NEVER-FORK both times; re-gated on each merged tree — verify-mod-ch03 36/36, pack 1044 written, lib:check PASS, coverage 866/866, toc 4023/4023; anonymous ls-remote == b59bf572 == HEAD; tree clean; pointer -> RUN 40 slot 10 chemistry/quantum-chemistry ch.3; no token in any file)",
+      "filesChanged": 2,
+      "insertions": 5,
+      "deletions": 13,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 3,
+          "del": 13
+        }
+      ]
+    },
+    {
+      "sha": "153e51314626b56fe77ec6af65b8d13daaa8dba2",
+      "short": "153e5131",
+      "date": "2026-12-20 23:32",
+      "message": "maths RUN 155: riders + ch.3 ground staged — the ch.1 e2e battery PAID 9/9 (two instrument catches: the stale-node_modules dev-boot hang -> bun install; the compile-race restarts -> hardened walker; quiz 5/5 on the six pinned keys light x6 + dark x2 + 390px, KaTeX/figures/overflow/console clean); the ch.1 VLM sweep instrument-blocked 4th attempt (playwright absent, element tags die at the call boundary, the tall-viewport CDP texture wall light==dark std 3.8) -> residual debt rides RUN 156; the ch.1 SVG pass's shipped verification stands on the DOM audit 135->0 + this e2e; ch.3 'Pair of Straight Lines' ground STAGED per reference-scan-first (Cengage M3-03 whole: Drive download 12 MB, 18 pages 100 DPI, 3 vision-subagent batches over the z-ai CLI 404 wall, ref-m3-03.txt consolidated with book-misprint flags; internet syllabus ground; SOURCE_LOG logged); pin_check_cg3.py 77/77 ALL GREEN (5 honest design-catch fixes: the E4 engine bg-term slip -> (-32/23,17/23), the 3.2 bisector checks re-based on true bisector slopes, the 3.3 E2 example re-derived x^2-4xy+y^2=0/60deg); keys probed FREE vs the LIVE census 20441/43114/40233 (distinct-digit pool exhausted -> the honest repeated-digit fallback class); CG_CH03_MASTER_PLAN.md + SPEC-CG3-SEATS.md staged (3 self-contained specs, template part-cg201); the 3-seat swarm + close chain deferred to RUN 156 per the 35-minute law — no seat started, no lesson in flight, nothing half-gated; step-0 pull: ff-only f20a498a->68cb10a3, 1,062 stale-wip modifications preserved intact as a git stash per the uncommitted-work law; ledgers closed (root+project blocks, PROGRESS mathsRun155, pointer -> RUN 156); no token in any file",
+      "filesChanged": 15,
+      "insertions": 942,
+      "deletions": 153,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 153,
+          "del": 153
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/research/CG_CH03_MASTER_PLAN.md",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch03-wip/SPEC-CG3-SEATS.md",
+          "add": 55,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch03-wip/ref-m3-03.txt",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/cg155-crops.mjs",
+          "add": 76,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cg155.sh",
+          "add": 114,
+          "del": 0
+        },
+        {
+          "path": "scripts/ledgers_run155.py",
+          "add": 56,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_cg3.py",
+          "add": 214,
+          "del": 0
+        },
+        {
+          "path": "scripts/vlm-sweep-cg155.sh",
+          "add": 70,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5b153ad962bf62579dd665599c2cb60397208e4e",
+      "short": "5b153ad9",
+      "date": "2026-12-20 23:34",
+      "message": "maths RUN 155 push record — 1bb07395..153e5131 synced (first push rejected non-ff by figures 54 + exam-gap RUN 39; FIRST-SHIPPED-STANDS rebase, ledgers union-resolved NEVER-FORK, PROGRESS 283 keys with all three lanes' entries, pointer RUN 156 intact, pin engine re-green on the merged line; ls-remote == 153e5131 == HEAD; tree clean; no lesson in flight) — no token",
+      "filesChanged": 2,
+      "insertions": 16,
+      "deletions": 12,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 14,
+          "del": 12
+        }
+      ]
+    },
+    {
+      "sha": "4ee7cc4837bc36fb17e4caf50438156ac406fe02",
+      "short": "4ee7cc48",
+      "date": "2026-12-21 02:00",
+      "message": "EXAM-GAP LANE RUN 40 — quantum-chemistry ch.3 'The Schrodinger Craft and the Model Systems' CLOSED COMPLETE 6 of 6 (41,374 words): pin_check_qchem3 266/266 pre-prose; the six-seat swarm's ladder ridden (M/N staged whole first-try; K staged+orchestrator-fixed; L prose staged -> orchestrator-completed exercises+figures; J empty -> solo relaunch staged whole; O empty x2 -> third window staged whole); engines J..O all green; assemble_qchem3 -> ch-03.ts 446,718 chars + book.ts swap; verify-qchem-ch03 46/46; pack 1050 (+6) + lib:check PASS; routes 200 x6 on the PROD STANDALONE (the dev-OOM law); SVG audit 40 -> 30 with the real-harm class fixed at source, the annotation class + e2e grid + VLM sweep riding as the RUN 41 opening riders per the 35-minute law; tsc 0 new / scoped eslint 0; coverage 867/867; toc 4023/4023; RESEARCH: GATE CY Structure lines re-verified verbatim + gate coverageMap += quantum-chemistry + csir-net-chem re-verify attempt logged + SOURCE_LOG +12 registers; pointer -> RUN 41 slot 1 statistics ch.5 (riders first); no token in any file",
+      "filesChanged": 37,
+      "insertions": 15337,
+      "deletions": 6484,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 162,
+          "del": 5260
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 44,
+          "del": 39
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 62,
+          "del": 61
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1082,
+          "del": 1072
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 646,
+          "del": 34
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/_scratch_L.py",
+          "add": 127,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/exL_block.txt",
+          "add": 214,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/part-qchem301.ts",
+          "add": 898,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/part-qchem302.ts",
+          "add": 892,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/part-qchem303.ts",
+          "add": 871,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/part-qchem304.ts",
+          "add": 682,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/part-qchem305.ts",
+          "add": 718,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/part-qchem306.ts",
+          "add": 795,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/pin_check_qchem3.py",
+          "add": 588,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/spec-qchemJ.md",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/spec-qchemK.md",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/spec-qchemL.md",
+          "add": 43,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/spec-qchemM.md",
+          "add": 44,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/spec-qchemN.md",
+          "add": 44,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/spec-qchemO.md",
+          "add": 43,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/v-qchem301.ts",
+          "add": 453,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/v-qchem302.ts",
+          "add": 413,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/v-qchem303.ts",
+          "add": 271,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/v-qchem304.ts",
+          "add": 244,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/v-qchem305.ts",
+          "add": 188,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/v-qchem306.ts",
+          "add": 225,
+          "del": 0
+        },
+        {
+          "path": "eslint.config.mjs",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/assemble_qchem3.py",
+          "add": 186,
+          "del": 0
+        },
+        {
+          "path": "scripts/splice_L_exercises.py",
+          "add": 105,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-qchem-ch03.ts",
+          "add": 205,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/quantum-chemistry/book.ts",
+          "add": 11,
+          "del": 17
+        },
+        {
+          "path": "src/data/library/books/chemistry/quantum-chemistry/ch-03.ts",
+          "add": 4924,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 230,
+    "chaptersWritten": 231,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1044,
-    "wordsAuthored": 8037982,
-    "termsDefined": 9461,
-    "quizItems": 5220,
-    "exerciseQuestions": 11803,
+    "lessonsWritten": 1050,
+    "wordsAuthored": 8079372,
+    "termsDefined": 9521,
+    "quizItems": 5250,
+    "exerciseQuestions": 11893,
     "blockTotals": {
-      "para": 24301,
-      "callout": 6658,
-      "heading": 6925,
-      "list": 937,
-      "terms": 1353,
+      "para": 24415,
+      "callout": 6694,
+      "heading": 6958,
+      "list": 942,
+      "terms": 1363,
       "image": 146,
-      "equation": 1143,
-      "figure": 3778,
-      "derivation": 1651,
-      "table": 2199,
-      "example": 3671,
-      "quiz": 1044,
-      "exercises": 1048,
-      "formula": 2965,
+      "equation": 1149,
+      "figure": 3803,
+      "derivation": 1662,
+      "table": 2209,
+      "example": 3682,
+      "quiz": 1050,
+      "exercises": 1054,
+      "formula": 2994,
       "algorithm": 575,
       "definition": 3,
       "theorem": 1,

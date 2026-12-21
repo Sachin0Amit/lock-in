@@ -1,0 +1,214 @@
+    {
+      kind: 'exercises',
+      title: 'The oscillator-and-rotor register',
+      sets: [
+        {
+          level: 'L1',
+          questions: [
+            {
+              q: 'The zero-point floor of HCl is 0.185416 eV. Explain in one sentence why no amount of cooling can remove it, and why that floor is a direct fingerprint of the wave craft.',
+              solution: [
+                'Split the claim: a classical oscillator can sit motionless at the well bottom, so a genuine zero-energy ground state would need a wavefunction with no curvature and no width.',
+                'Now, the well confines the wave, and a confined wave must bend — the kinetic-energy operator reads that bending as energy.',
+                'So, the lowest state carries the curvature of the ground wave itself, priced at exactly half the rung spacing: $E_0 = \\tfrac{1}{2}\\hbar\\omega = 0.185416$ eV.',
+                'Hence the floor is unrefundable — it is the uncertainty register of lesson 2.3 wearing a parabola.',
+              ],
+              answer: 'The confined ground-state wave must bend, and that bending is priced at half a rung: 0.185416 eV, forever',
+            },
+            {
+              q: 'Why does the rotational spectrum of a rigid diatomic collapse to lines equally spaced by $2\\tilde{B}$ in wavenumber, rather than tracking the quadratic growth of the levels themselves?',
+              solution: [
+                'Take the level law: $E_J = \\tilde{B}J(J+1)$ in cm⁻¹.',
+                'Now, a transition carries one quantum of angular momentum, $\\Delta J = +1$, so the line sits at the difference of neighbouring levels.',
+                'Check the difference: $E_{J+1} - E_J = \\tilde{B}[(J+1)(J+2) - J(J+1)] = 2\\tilde{B}(J+1)$.',
+                'Hence the lines differ by exactly $2\\tilde{B}$ because differences of a quadratic are linear — the comb is even while the ladder is not.',
+              ],
+              answer: 'Because the neighbour difference of B̃J(J+1) is 2B̃(J+1) — differences of a quadratic are linear',
+            },
+          ],
+        },
+        {
+          level: 'L2',
+          questions: [
+            {
+              q: 'Convert the HCl zero-point energy to a molar quantity and confirm the 17.89 kJ/mol register. What consequence does it have for the vibrational population at room temperature?',
+              solution: [
+                'Split the conversion: one molecule carries $E_0 = 0.185416$ eV.',
+                'Take the mole: $0.185416 \\times 96.485 = 17.89$ kJ/mol.',
+                'Now, kT at 300 K is 0.025852 eV, so the first excited rung at 0.556247 eV sits 21.5 kT above the floor.',
+                'So, the v ≥ 1 population is $e^{-14.35} = 5.893\\times10^{-7}$ — the spring is vibrationally frozen at room temperature.',
+                'Hence the molar floor is a real thermodynamic quantity: 17.89 kJ/mol of energy no rotation of the sample can touch.',
+              ],
+              answer: 'ZPE = 17.89 kJ/mol; the v ≥ 1 population at 300 K is 5.893e-07 — frozen',
+            },
+            {
+              q: 'For HCl, compute the rotational energy of the J = 3 level in cm⁻¹, and the wavenumber of the J = 3 → 4 absorption line.',
+              solution: [
+                'Take the ladder: $E_J = \\tilde{B}J(J+1)$ with $\\tilde{B} = 10.5934$ cm⁻¹.',
+                'Now, $E_3 = 10.5934 \\times 3 \\times 4 = 127.1208$ cm⁻¹.',
+                'Take the line: $E_4 - E_3 = \\tilde{B}(4 \\times 5 - 3 \\times 4) = \\tilde{B} \\times 8 = 84.7472$ cm⁻¹.',
+                'Hence the line lands at 84.7472 cm⁻¹ — four comb steps of 21.1868 above the origin, exactly on the even comb.',
+              ],
+              answer: 'E(J=3) = 127.1208 cm⁻¹; the J = 3 → 4 line sits at 84.7472 cm⁻¹',
+            },
+            {
+              q: 'The J = 0 → 1 line of HCl is observed at 21.1868 cm⁻¹. Recover the bond length, quoting every constant you use, and state why this is called the round trip.',
+              solution: [
+                'Split the craft: the line at $2\\tilde{B}$ gives $\\tilde{B} = 10.5934$ cm⁻¹.',
+                'Take the inertia: $I = h/(8\\pi^2 c \\tilde{B}) = 2.6425\\times10^{-47}$ kg m².',
+                'Now, the geometry: $I = \\mu r_0^2$ with $\\mu$(HCl) = 0.979593 u = 1.6266×10⁻²⁷ kg.',
+                'So, $r_0 = \\sqrt{I/\\mu} = 1.2746$ Å.',
+                'Hence the round trip: a wavenumber measured in a microwave cavity returns a bond length to four decimal places — spectroscopy is the chemist’s ruler.',
+              ],
+              answer: 'B̃ = 10.5934 cm⁻¹ → I = 2.6425e-47 kg m² → r₀ = 1.2746 Å — the round trip closed',
+              figures: [
+                {
+                  caption: 'The round trip: one microwave line through the inertia formula to the bond length',
+                  svg: __FIG_ROUNDTRIP__,
+                },
+              ],
+            },
+          ],
+        },
+        {
+          level: 'L3',
+          questions: [
+            {
+              q: 'The harmonic register prices the HCl 0 → 1 line at 2990.955 cm⁻¹, but the measured fundamental is 2885.31 cm⁻¹. Verify 2885.31 from the Morse register and name the shortfall.',
+              solution: [
+                'Take the Morse ladder: $E_v = (v+\\tfrac12)\\tilde{\\omega}_e - (v+\\tfrac12)^2\\tilde{\\omega}_e\\tilde{x}_e$ with 2990.955 and 52.82 cm⁻¹.',
+                'Now, $E_0 = 1.5 \\times 2990.955 - 0.25 \\times 52.82 = 4473.2275$ cm⁻¹.',
+                'So, $E_1 = 2.5 \\times 2990.955 - 2.25 \\times 52.82 = 7358.5425$ cm⁻¹.',
+                'Check the difference: $7358.5425 - 4473.2275 = 2885.315 \\approx 2885.31$ cm⁻¹.',
+                'Hence the shortfall is the quadratic term — the fundamental undercuts the harmonic price by exactly $2\\tilde{\\omega}_e\\tilde{x}_e = 105.64$ cm⁻¹.',
+              ],
+              answer: 'The fundamental is 2885.31 cm⁻¹, short of ω̃e by 2ω̃eχe = 105.64 cm⁻¹ — anharmonicity in one line',
+            },
+            {
+              q: 'Compute the vibrational temperature of HCl from ω̃e = 2990.955 cm⁻¹ and use it to explain, in one line, why the 300 K census freezes the spring while the rotor turns.',
+              solution: [
+                'Take the definition: $\\theta_{\\mathrm{vib}} = hc\\tilde{\\omega}_e/k_B = 1.43877 \\times 2990.955$.',
+                'Now, $\\theta_{\\mathrm{vib}} = 4303.7$ K.',
+                'Compare the room: at 300 K the bath holds $300/4303.7 = 0.07$ of the vibrational temperature — Boltzmann suppresses the first rung by $e^{-14.35}$.',
+                'Hence the contrast with θ_rot = 15.24 K, far below 300 K: the rotor is hot with many J rungs seeded, the spring is frozen on its zero-point floor.',
+              ],
+              answer: 'θ_vib = 4303.7 K vs θ_rot = 15.24 K — at 300 K the spring is frozen and the rotor is hot',
+            },
+            {
+              q: 'Predict the fundamental vibrational frequency of DCl from the HCl register, state the scaling law you use, and reconcile it with ω̃e(DCl) = 2145.12 cm⁻¹.',
+              solution: [
+                'Split the physics: the force constant is set by the electrons, so it is isotope-independent.',
+                'Now, $\\omega = \\sqrt{k/\\mu}$, so $\\tilde{\\omega} \\propto \\mu^{-1/2}$.',
+                'Take the masses: $\\mu$(HCl)/$\\mu$(DCl) = 0.979593/1.904410 = 0.514660.',
+                'So, the factor is $\\sqrt{0.514660} = 0.717203$, and $\\tilde{\\omega}_e$(DCl) = 2990.955 × 0.717203 = 2145.12 cm⁻¹.',
+                'Hence prediction and measurement close the loop — the sqrt-mu law identifies deuterated bands unambiguously.',
+              ],
+              answer: 'ω̃e(DCl) = 2990.955 × 0.717203 = 2145.12 cm⁻¹ — the sqrt-mu law lands it',
+            },
+          ],
+        },
+        {
+          level: 'L4',
+          questions: [
+            {
+              q: 'From ω̃e = 2990.955 cm⁻¹ and μ(HCl) = 0.979593 u, compute the HCl force constant in N/m and say what the value prices physically.',
+              solution: [
+                'Take the oscillator register: $\\omega = 2\\pi c\\,\\tilde{\\omega}_e = 2\\pi \\times 2.99792458\\times10^{10} \\times 2.990955\\times10^{5} = 5.6385\\times10^{14}$ rad/s.',
+                'Now, the stiffness: $k = \\mu\\omega^2 = (1.6266\\times10^{-27}\\,\\mathrm{kg}) \\times (5.6385\\times10^{14})^2$.',
+                'Check the square: $\\omega^2 = 3.1793\\times10^{29}$ s⁻².',
+                'So, $k = 517$ N/m.',
+                'Hence the physical read: 517 N/m is a stiff chemical spring — a 1 pm stretch stores about a quarter of a kJ/mol, the scale of a real bond’s restoring craft.',
+              ],
+              answer: 'k = μω² = 517 N/m — a stiff single-bond spring priced from one wavenumber',
+            },
+            {
+              q: 'Compute the classical turning-point amplitude of the HCl v = 0 state, and reconcile the picometre answer with the zero-point energy you already know.',
+              solution: [
+                'Take the amplitude craft: at the turning point all the energy is potential, $\\tfrac12 kA^2 = E_0$.',
+                'Now, $A = \\sqrt{2E_0/k} = \\sqrt{5.941\\times10^{-20}/517}$ m.',
+                'Check the division: $2E_0 = 5.941\\times10^{-20}$ J over 517 N/m gives $1.1490\\times10^{-22}$ m².',
+                'So, $A = 1.072\\times10^{-11}$ m = 10.72 pm.',
+                'Hence the reconciliation: the same floor read as energy is 0.185416 eV, read as geometry is 10.72 pm — the wave swings a tenth of an ångström around the bond.',
+              ],
+              answer: 'A(v=0) = 10.72 pm — the zero-point floor seen as geometry instead of energy',
+              figures: [
+                {
+                  caption: 'The v = 0 swing: the 10.72 pm amplitude on the parabola, riding above the true bottom',
+                  svg: __FIG_AMP__,
+                },
+              ],
+            },
+            {
+              q: 'The Morse census prices the HCl dissociation energy at 5.250 eV, but thermochemistry says D_e = 4.618 eV. Diagnose the shortfall honestly and quantify it.',
+              solution: [
+                'Take the model number: $\\tilde{\\omega}_e^2/(4\\tilde{\\omega}_e\\tilde{x}_e) = (2990.955)^2/211.28 = 42350$ cm⁻¹ = 5.250 eV.',
+                'Now, the measured register: D₀ = 427.8 kJ/mol = 4.433 eV, and $D_e = D_0 + E_0 = 4.433 + 0.185416 = 4.618$ eV.',
+                'So, the model overprices by $5.250 - 4.618 = 0.632$ eV — about 61 kJ/mol.',
+                'Hence the diagnosis: a two-parameter Morse curve fit to the first rungs cannot know the real well’s far wall — higher-order anharmonicities bend the approach to dissociation, and the census quotes its optimism honestly.',
+              ],
+              answer: 'The Morse estimate overprices D_e by 0.632 eV — a two-parameter well cannot know its own far wall',
+            },
+          ],
+        },
+        {
+          level: 'L5',
+          questions: [
+            {
+              q: 'Assemble the hot-rotor/frozen-spring census at 300 K: θ_rot, θ_vib, the most-populated J, and the v ≥ 1 population — then state the design lesson for microwave versus infrared spectroscopy of room-temperature gases.',
+              solution: [
+                'Take the temperatures: θ_rot = 1.43877 × 10.5934 = 15.24 K; θ_vib = 1.43877 × 2990.955 = 4303.7 K.',
+                'Now, the rotor census: the population $(2J+1)e^{-\\theta_{\\mathrm{rot}}\\text{-scaled ladder}/T}$ peaks at J = 3 at 300 K (and at J = 1 at 100 K) — many rungs live.',
+                'Check the spring: $e^{-\\hbar\\omega/kT} = e^{-14.35}$, so the v ≥ 1 share is $5.893\\times10^{-7}$ — the ground rung owns the molecule.',
+                'So, the design lesson: microwave spectra of room-temperature gases are rich with populated lines, while infrared vibrational spectra are ground-state absorption unless the sample is heated.',
+                'Hence the two instruments read the same bond at two different temperatures of excitation — the census is the syllabus line priced.',
+              ],
+              answer: 'θ_rot = 15.24 K with J_max = 3; θ_vib = 4303.7 K with v ≥ 1 share 5.893e-07 — microwave reads a hot comb, infrared reads a frozen floor',
+              figures: [
+                {
+                  caption: 'The contrast panel: the rotor comb seeded to J = 3 against the oscillator pinned on v = 0',
+                  svg: __FIG_CONTRAST__,
+                },
+              ],
+            },
+            {
+              q: 'A rotational spectrum of a pure HCl sample shows one comb with B̃ = 10.5934 cm⁻¹ and a second, weaker comb with B̃ = 5.4490 cm⁻¹. Identify the second carrier quantitatively and explain the weaker intensity.',
+              solution: [
+                'Split the clue: $\\tilde{B} \\propto 1/\\mu$ at fixed bond length.',
+                'Now, the ratio: $10.5934/5.4490 = 1.9440$, so the carrier’s reduced mass is 1.9440 times HCl’s.',
+                'Take the isotope: replacing H (1.007825 u) by D (2.014102 u) moves μ from 0.979593 u to 1.904410 u — a factor 1.9440. Identified: DCl.',
+                'Check the bond: the same scaling back through $r_0 = \\sqrt{I/\\mu}$ returns 1.2746 Å — the isotope rides one bond.',
+                'Hence the weaker intensity: natural deuterium is only about 0.016 % of hydrogen, so the DCl comb rides at isotope abundance — the spacing identifies the mass, the intensity prices the census.',
+              ],
+              answer: 'The weak comb is DCl: μ ratio 1.9440 → B̃ = 5.4490 cm⁻¹ on the same 1.2746 Å bond, dimmed by deuterium’s natural abundance',
+            },
+          ],
+        },
+        {
+          level: 'L6',
+          questions: [
+            {
+              q: 'Derive the Morse-model dissociation census for HCl: show that E_v turns over at v = 28, quote the model D_e, and explain how two spectroscopic constants price the whole well.',
+              solution: [
+                'Take the ladder with the census constants: $E_v = (v+\\tfrac12) \\times 2990.955 - (v+\\tfrac12)^2 \\times 52.82$ cm⁻¹.',
+                'Now, treat $E_v$ as a parabola in $x = v + \\tfrac12$: it peaks where $\\tilde{\\omega}_e - 2x\\,\\tilde{\\omega}_e\\tilde{x}_e = 0$, that is $x = 2990.955/105.64 = 28.31$.',
+                'So, the last bound level is the integer just below the peak: v = 28.',
+                'Check the peak height: $\\tilde{\\omega}_e^2/(4\\tilde{\\omega}_e\\tilde{x}_e) = 42350$ cm⁻¹ = 5.250 eV.',
+                'Hence the census: two constants (ω̃e and ω̃eχe) price the whole ladder, its turnover, and the well depth — with the honest 0.632 eV optimism already diagnosed.',
+              ],
+              answer: 'E_v peaks at v = 28; D_e(model) = 42350 cm⁻¹ = 5.250 eV — a two-constant census of the whole well',
+            },
+            {
+              q: 'Research craft: a hypothetical carrier has the same bond as HCl but double the reduced mass. Quantify what happens to B̃, to the 0 → 1 rotational line spacing, and to ω̃, and identify which register an astronomer would use to detect the change.',
+              solution: [
+                'Take the three laws at fixed bond: $I = \\mu r^2$ doubles; $\\tilde{B} \\propto 1/I$ halves; $\\omega \\propto \\mu^{-1/2}$ shrinks by $\\sqrt{2}$.',
+                'Now, quantify: $\\tilde{B} \\to 5.2967$ cm⁻¹; the 0 → 1 line at $2\\tilde{B}$ moves from 21.1868 to 10.5934 cm⁻¹ — deeper into the microwave; $\\tilde{\\omega} \\to 0.7071\\,\\tilde{\\omega}$.',
+                'Check against the real register: the known isotope pairs (HCl/DCl) show exactly these two scalings — the comb by the mass ratio, the spring by its square root.',
+                'So, the astronomer’s tool is the rotational comb: the halved B̃ moves the lines by clean factors of two, an unambiguous fingerprint of the heavier carrier.',
+                'Hence the lesson closes on itself: one bond, two registers, every mass change priced by 1/μ and 1/√μ.',
+              ],
+              answer: 'B̃ and the 0 → 1 spacing halve (1/μ law); ω̃ shrinks by 0.7071 (1/√μ law); the microwave comb is the detector',
+            },
+          ],
+        },
+      ],
+    },
