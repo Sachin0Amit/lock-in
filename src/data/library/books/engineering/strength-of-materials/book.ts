@@ -6,16 +6,18 @@ import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
+import { chapter7 } from './ch-07'
 
 /**
  * Strength of Materials — the second book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN PROGRESS (ENG RUN 28, 2026-12-20) — ch.1 'Stress: the Concept'
+ * STATUS: IN PROGRESS (ENG RUN 30, 2026-12-21) — ch.1 'Stress: the Concept'
  * COMPLETE (3 of 3), ch.2 'Strain and the Elastic Constants' COMPLETE (4 of 4),
  * ch.3 'Axial Members' COMPLETE (3 of 3), ch.4 'Torsion of Circular Shafts'
  * COMPLETE (4 of 4), ch.5 'Shear Force and Bending Moment Diagrams'
- * COMPLETE (3 of 3) AND ch.6 'Bending Stresses in Beams'
- * COMPLETE (4 of 4, all gates green); chs 7-9 planned (43 lessons remaining). Registry order honored: Lesson ids will use the `som-` prefix
+ * COMPLETE (3 of 3), ch.6 'Bending Stresses in Beams' COMPLETE (4 of 4)
+ * AND ch.7 'Transformation of Stress and Strain'
+ * COMPLETE (4 of 4, all gates green); chs 8-9 planned (39 lessons remaining). Registry order honored: Lesson ids will use the `som-` prefix
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Strength of Materials owns the deformable body of simple members. Machine Design consumes it for element design; Structural Engineering (civil) consumes it for determinate beams and grows its own indeterminate machinery; Materials Science owns the microstructure story; thin-vessel and thick-cylinder extremes route here; testing cross-references Materials Science’s testing chapters.
@@ -43,21 +45,7 @@ const chapters: Chapter[] = [
   chapter4,
   chapter5,
   chapter6,
-  {
-    number: 7,
-    slug: 'transformations-mohr',
-    title: 'Transformation of Stress and Strain',
-    summary:
-      'Plane stress transformation by the equations and by Mohr\u2019s circle — constructed honestly, read for principal stresses and maximum shear; plane strain transformation with Mohr\u2019s circle again; strain measurement by gauges and rosettes resolved into principal strains and stresses; thin cylinders under pressure as the first transformation application.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Mohr\u2019s Circle for Plane Stress',
-      'Mohr\u2019s Circle for Plane Strain',
-      'Strain Gauges and Rosettes',
-      'Thin Cylinders Under Pressure',
-    ],
-  },
+  chapter7,
   {
     number: 8,
     slug: 'deflection-of-beams',
