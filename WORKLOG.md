@@ -2646,3 +2646,8 @@ LEDGER HYGIENE: the shipped tree's run-42 rebase debris repaired — .gitignore'
 **DEFERRAL (staged law, the RUN 71 precedent):** the build + prod-standalone routes + e2e-cg3.sh battery + the 24-SVG audit-svg-overlaps pass + the VLM crops sweep + WORK_INVENTORY regen ride RUN 157's opening; the chapter stands assembled, verified, packed, pushed — never half-gated.
 
 **Key census:** +3 keys (20441/43114/40233) = the maths lane's ch.3 tuples; the whole-library census reads 1,075 shipped keys at verify time (1,078 written lessons).
+
+
+---
+
+## RUN 156 push record — c89360da..43b81933 synced (first-try push, ls-remote == HEAD == 43b81933 verified at the record's writing) — the ch.3 close landed whole with the verifier at 63/63 and pack at 1,078 (+3 EXACTLY); the close-chain remainder (build/routes/e2e-cg3/svg-audit/VLM-full/WORK_INVENTORY) rides RUN 157 debt-first per the staged law; no token in any file
