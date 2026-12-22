@@ -3,12 +3,12 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Anatomy — the first book of the Medical Sciences shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane run 32, 2026-12-18) — ch.1 'The
+ * STATUS: IN-PROGRESS (exam-gap lane run 44, 2026-12-23) — ch.1 'The
  * Language and the Planes' + ch.2 'The Upper Limb' + ch.3 'The Thorax'
  * + ch.4 'The Abdomen and the Pelvis' + ch.5 'The Head and Neck'
- * COMPLETE (21 written lessons in 5 written chapters); chapters 6-8
- * planned. Lesson ids use the `anat-` prefix (verified unused across
- * all existing lesson ids).
+ * + ch.6 'The Neuroanatomy Core' COMPLETE (25 written lessons in 6
+ * written chapters); chapters 7-8 planned. Lesson ids use the
+ * `anat-` prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Anatomy owns the human regional-and-clinical register. The general-and-comparative architecture belongs to the biology shelf’s animal-anatomy (the sibling views — the general there, the human clinic here); the embryology’s full arc to developmental-biology with the congenital-abnormality register priced here for the clinic; the physiology belongs to medical-physiology; the histology to histology; the NEET-and-FMGE lines are priced here.
  *
@@ -22,6 +22,7 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -29,21 +30,7 @@ const chapters: Chapter[] = [
   chapter3,
   chapter4,
   chapter5,
-  {
-    number: 6,
-    slug: 'neuroanatomy',
-    title: 'The Neuroanatomy Core',
-    summary:
-      'The brain\u2019s register: the spinal cord\u2019s architecture (the grey-and-white matter, the ascending-and-descending tracts — the corticospinal-and-spinothalamic-and-posterior-column honesty with the clinical hemisection\u2019s Brown-Sequard receipt); the brainstem\u2019s three levels (the midbrain, pons and medulla with the cranial-nerve nuclei\u2019s honesty); the cerebellum\u2019s basal-ganglia registers (the movement\u2019s modulators with the Parkinson\u2019s Huntington\u2019s clinical honesty previewed); the diencephalon (the thalamus as the relay, the hypothalamus as the homeostatic head); the cerebral hemispheres\u2019 lobes-and-areas (the cortical map with the Broca\u2019s Wernicke\u2019s language honesty); the ventricles-and-CSF (the production-and-absorption with the hydrocephalus consequence); and the blood supply (the circle of Willis with the stroke syndromes priced straight).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Cord\u2019s Tracts with the Hemisection Receipt',
-      'The Brainstem\u2019s Levels Named',
-      'The Language Areas\u2019 Honesty',
-      'The Circle-and-Stroke Register Priced Straight',
-    ],
-  },
+  chapter6,
   {
     number: 7,
     slug: 'embryology-clinical',

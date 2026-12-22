@@ -1,0 +1,25 @@
+# BRIEF anat601 — lesson 6.1 "The Cord's Tracts with the Hemisection Receipt" (RUN 44, anatomy ch.6)
+
+Read `docs/research/anatomy-ch06-wip/SPEC-CORE.md` FIRST — it binds everything below.
+
+- id: `anat-the-cords-tracts-and-the-hemisection-receipt`  number: '6.1'
+- title: `The Cord's Tracts with the Hemisection Receipt`
+- concepts (6-8): gray matter horns, dorsal column–medial lemniscus, spinothalamic tract, lateral corticospinal tract, anterior white commissure, pyramidal decussation, conus medullaris, Brown-Séquard syndrome
+- prerequisites: `['anat-the-recurrent-laryngeal-honesty-priced']` (WRITTEN — the ch.5 tail)
+- sources: `['lasts-brainstem-ground', 'statpearls-spinal-cord', 'statpearls-brown-sequard', 'teachmeanatomy-ascending-tracts', 'moore-coa-register']`
+- quiz key PINNED: **[1, 2, 2, 3, 4]**
+- engine file: v-anat601.ts; part file: part-anat601.ts; helpers/palette prefix: **a61** (const a61 = {...}, f61 helpers) so sibling seats cannot collide.
+
+## CONTENT OUTLINE (EVERY number pinned in pin_check_anat601.py section (A); recompute each in YOUR engine)
+1. **Opening**: ch.5 walked the head and neck; the chapter now climbs INTO the skull's own register — but the cord comes first, because the tracts are the body's wiring diagram and the hemisection is the exam's favourite receipt. One paragraph: the cord as the great bidirectional cable (31 segments, the wiring's census).
+2. **The cord's gross architecture**: ends at L1–L2 in the adult (the conus medullaris); below it the cauda equina (the lumbar cistern's root bundle — why lumbar puncture at L3/L4 is safe); 31 segments = 8 cervical + 12 thoracic + 5 lumbar + 5 sacral + 1 coccygeal (PINNED arithmetic 8+12+5+5+1 = 31); the gray butterfly (dorsal horns sensory, ventral horns motor, lateral horn T1–L2 sympathetic) + the white columns (dorsal, lateral, ventral).
+3. **The dorsal column–medial lemniscus (DCML)**: carries fine touch, vibration, proprioception; FIRST-order neuron to the medulla, decussates in the CAUDAL MEDULLA (the internal arcuate fibers — the sensory decussation), second-order ascends as the medial lemniscus; the body's map upside-down in the columns (sacral midline). Figure F1: the DCML ladder (receptor -> dorsal root -> dorsal column -> nucleus gracilis/cuneatus -> decussation -> medial lemniscus -> VPL -> S1) with the decussation level marked.
+4. **The spinothalamic (anterolateral) system**: pain, temperature, crude touch; second-order neuron in the dorsal horn, decussates in the ANTERIOR WHITE COMMISSURE within 1–2 segments of entry, ascends CONTRALATERALLY; the 1–2 segment offset is the hemisection's signature (PINNED). Figure F2: the spinothalamic ladder with the AWC crossing drawn 1–2 segments above the entry.
+5. **The lateral corticospinal tract**: the voluntary-motor highway; the pyramid carries ~1,000,000 fibers (PINNED), ~700,000 small myelinated at 1–4 µm (PINNED: 70%); ~85% decussate in the pyramidal decussation (Last's LIVE range 75–90%, the lesson pins ~85%) forming the LATERAL tract; the rest stay anterior (the uncrossed ventral tract). Figure F3: the corticospinal ladder with the 85% split drawn at the medulla.
+6. **The hemisection receipt (the lesson's spine — Brown-Séquard)**: a RIGHT T10 hemisection cut ALL THREE tracts on the right; the side model (PINNED in the engine as a tract table): DCML (decussated ABOVE) -> IPSILATERAL loss of vibration/proprioception/fine touch below; CST (decussated ABOVE) -> IPSILATERAL spastic UMN paresis below; STT (decussated 1–2 ABOVE entry) -> CONTRALATERAL pain/temp loss starting ~T12 (1–2 segments below the level); PLUS the at-level band: segmental LMN sign + a band of complete loss in the hemised segments; the untouched left half keeps motor + special sense. Figure F4: the Brown-Séquard panel — a cord cross-section with the three tracts coloured and the six-sign receipt table beside it (sides pinned: R/R/R/L/R/L).
+7. **Worked Illustrations** (>= 3, >= 4 steps each): (a) the segment arithmetic 8+12+5+5+1 = 31 and why the cord is SHORTER than the column (the vertebral growth outruns the cord — the conus at L1–L2); (b) the side-model walk for the right T10 hemisection (each tract: entry level -> decussation level -> symptom side — the engine's tract_side function embodied); (c) the pyramid census 1,000,000 fibers, 700,000 small = 70%, and what 1–4 µm conduction buys (the small-fiber share).
+8. **Exam corner** (tone 'exam'): NEET PG/USMLE Step 1 (the lesion-localisation questions price this receipt directly), FMGE/NEXT (the tract table), MCAT (the decussation logic); the classic exam stem: 'loss of pain on ONE side and proprioception on the OTHER' = the Brown-Séquard signature.
+9. Quiz (key [1,2,2,3,4]) + Exercises (15, 2/3/3/3/2/2; >= 3 solutions carry small SVGs — the side-model strip, the segment bar, the tract-ladder mini).
+
+## FIGURE LAW
+Body F1–F4 above; >= 3 solution SVGs. Vivid palette copied from the ch.5 exemplar renamed a61/f61; SVG text PLAIN (minus U+2212, en dashes, no carets); labels match the prose terms; strokes >= 1.2.

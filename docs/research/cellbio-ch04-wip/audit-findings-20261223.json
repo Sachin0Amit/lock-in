@@ -1,0 +1,1065 @@
+[
+ {
+  "lesson": "cell-lysosomes-and-vacuoles",
+  "svg": 0,
+  "size": null,
+  "cap": "The pH ladder drawn to scale: a horizontal axis from pH zero to pH eight with th",
+  "issues": [
+   {
+    "type": "TEXT/TEXT",
+    "a": "lumen acidity \u2192",
+    "b": "THE SPINE: lysosome 4.5\u20135.0 < vacuole \u2248 5.5 < cytosol 7.2 \u2014 every digestive enzyme inside is an ACID hydrolase",
+    "aAt": [
+     812,
+     391,
+     88,
+     13
+    ],
+    "bAt": [
+     167,
+     393,
+     647,
+     13
+    ],
+    "ov": [
+     1.5,
+     11.1
+    ]
+   },
+   {
+    "type": "TEXT/TEXT",
+    "a": "pH \u2248 5.5 \u2014 the sap",
+    "b": "pH 7.2 \u2192 4.75 (mid-band): \u2248 280-fold",
+    "aAt": [
+     664,
+     188,
+     98,
+     12
+    ],
+    "bAt": [
+     686,
+     193,
+     198,
+     13
+    ],
+    "ov": [
+     75.5,
+     7.1
+    ]
+   },
+   {
+    "type": "TEXT/TEXT",
+    "a": "pH 7.2 \u2014 near neutral",
+    "b": "WHY THE LADDER IS BOUGHT",
+    "aAt": [
+     820,
+     256,
+     113,
+     12
+    ],
+    "bAt": [
+     696,
+     253,
+     179,
+     13
+    ],
+    "ov": [
+     54.1,
+     10
+    ]
+   },
+   {
+    "type": "TEXT/TEXT",
+    "a": "cytosol",
+    "b": "H\u207a leaks back; buffers soak it up;",
+    "aAt": [
+     760,
+     280,
+     40,
+     13
+    ],
+    "bAt": [
+     698,
+     276,
+     174,
+     12
+    ],
+    "ov": [
+     40.3,
+     8.1
+    ]
+   },
+   {
+    "type": "TEXT/RECT",
+    "a": "pH 0",
+    "g": "rect#7",
+    "aAt": [
+     138,
+     373,
+     24,
+     12
+    ],
+    "at": [
+     153,
+     386
+    ]
+   },
+   {
+    "type": "TEXT/RECT",
+    "a": "pH 2",
+    "g": "rect#7",
+    "aAt": [
+     322,
+     373,
+     24,
+     12
+    ],
+    "at": [
+     340,
+     386
+    ]
+   },
+   {
+    "type": "TEXT/RECT",
+    "a": "pH 3",
+    "g": "rect#7",
+    "aAt": [
+     414,
+     373,
+     24,
+     12
+    ],
+    "at": [
+     415,
+     386
+    ]
+   },
+   {
+    "type": "TEXT/RECT",
+    "a": "pH 4",
+    "g": "rect#7",
+    "aAt": [
+     506,
+     373,
+     24,
+     12
+    ],
+    "at": [
+     528,
+     386
+    ]
+   },
+   {
+    "type": "TEXT/RECT",
+    "a": "pH 5",
+    "g": "rect#7",
+    "aAt": [
+     598,
+     373,
+     24,
+     12
+    ],
+    "at": [
+     603,
+     386
+    ]
+   },
+   {
+    "type": "TEXT/RECT",
+    "a": "pH 6",
+    "g": "rect#7",
+    "aAt": [
+     690,
+     373,
+     24,
+     12
+    ],
+    "at": [
+     715,
+     386
+    ]
+   },
+   {
+    "type": "TEXT/RECT",
+    "a": "pH 7",
+    "g": "rect#7",
+    "aAt": [
+     782,
+     373,
+     24,
+     12
+    ],
+    "at": [
+     790,
+     386
+    ]
+   },
+   {
+    "type": "TEXT/RECT",
+    "a": "pH 4.5\u20135.0 \u2014 the stomach",
+    "g": "rect#5",
+    "aAt": [
+     519,
+     120,
+     136,
+     12
+    ],
+    "at": [
+     620,
+     127
+    ]
+   },
+   {
+    "type": "TEXT/PATH",
+    "a": "lysosomal lumen",
+    "g": "path#2",
+    "aAt": [
+     459,
+     144,
+     93,
+     13
+    ],
+    "at": [
+     547,
+     144
+    ]
+   },
+   {
+    "type": "TEXT/PATH",
+    "a": "lysosomal lumen",
+    "g": "path#3",
+    "aAt": [
+     459,
+     144,
+     93,
+     13
+    ],
+    "at": [
+     547,
+     154
+    ]
+   },
+   {
+    "type": "TEXT/PATH",
+    "a": "lysosomal lumen",
+    "g": "path#4",
+    "aAt": [
+     459,
+     144,
+     93,
+     13
+    ],
+    "at": [
+     550,
+     158
+    ]
+   },
+   {
+    "type": "TEXT/LINE",
+    "a": "lysosomal lumen",
+    "g": "line#18",
+    "aAt": [
+     459,
+     144,
+     93,
+     13
+    ],
+    "at": [
+     462,
+     150
+    ]
+   },
+   {
+    "type": "TEXT/RECT",
+    "a": "lysosomal lumen",
+    "g": "rect#4",
+    "aAt": [
+     459,
+     144,
+     93,
+     13
+    ],
+    "at": [
+     460,
+     146
+    ]
+   },
+   {
+    "type": "TEXT/RECT",
+    "a": "plant vacuole",
+    "g": "rect#5",
+    "aAt": [
+     571,
+     212,
+     74,
+     13
+    ],
+    "at": [
+     620,
+     224
+    ]
+   }
+  ]
+ },
+ {
+  "lesson": "cell-lysosomes-and-vacuoles",
+  "svg": 1,
+  "size": null,
+  "cap": "Two digestion paths converge on a central lysosome drawn as a large circle fille",
+  "issues": [
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "THE LYSOSOME",
+    "g": "circle#2",
+    "aAt": [
+     439,
+     172,
+     102,
+     15
+    ],
+    "at": [
+     473,
+     184
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "THE LYSOSOME",
+    "g": "circle#3",
+    "aAt": [
+     439,
+     172,
+     102,
+     15
+    ],
+    "at": [
+     495,
+     172
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "THE LYSOSOME",
+    "g": "circle#4",
+    "aAt": [
+     439,
+     172,
+     102,
+     15
+    ],
+    "at": [
+     519,
+     188
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "pH 4.5\u20135.0",
+    "g": "circle#4",
+    "aAt": [
+     462,
+     193,
+     57,
+     13
+    ],
+    "at": [
+     517,
+     192
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "pH 4.5\u20135.0",
+    "g": "circle#10",
+    "aAt": [
+     462,
+     193,
+     57,
+     13
+    ],
+    "at": [
+     488,
+     207
+    ]
+   },
+   {
+    "type": "TEXT/ELLIPSE",
+    "a": "a worn mitochondrion",
+    "g": "ellipse#1",
+    "aAt": [
+     829,
+     138,
+     110,
+     12
+    ],
+    "at": [
+     849,
+     149
+    ]
+   },
+   {
+    "type": "TEXT/ELLIPSE",
+    "a": "a worn mitochondrion",
+    "g": "ellipse#2",
+    "aAt": [
+     829,
+     138,
+     110,
+     12
+    ],
+    "at": [
+     868,
+     151
+    ]
+   },
+   {
+    "type": "CLIP/text",
+    "a": "a double membrane wraps the organelle \u2014",
+    "aAt": [
+     777,
+     276,
+     214,
+     12
+    ],
+    "vb": [
+     0,
+     0,
+     980,
+     440
+    ]
+   }
+  ]
+ },
+ {
+  "lesson": "cell-membrane-assembly-and-protein-targeting",
+  "svg": 0,
+  "size": null,
+  "cap": "Four panels. Panel one: a free ribosome with a new chain emerging, an orange sig",
+  "issues": [
+   {
+    "type": "TEXT/PATH",
+    "a": "ER membrane",
+    "g": "path#7",
+    "aAt": [
+     803,
+     292,
+     70,
+     12
+    ],
+    "at": [
+     836,
+     294
+    ]
+   }
+  ]
+ },
+ {
+  "lesson": "cell-membrane-assembly-and-protein-targeting",
+  "svg": 2,
+  "size": null,
+  "cap": "A traffic map with the ER as a box on the left, the Golgi as a box on the right,",
+  "issues": [
+   {
+    "type": "TEXT/RECT",
+    "a": "lesson 4\u2019s destination",
+    "g": "rect#5",
+    "aAt": [
+     735,
+     410,
+     109,
+     12
+    ],
+    "at": [
+     757,
+     418
+    ]
+   },
+   {
+    "type": "TEXT/RECT",
+    "a": "exocytosis out, endocytosis in",
+    "g": "rect#5",
+    "aAt": [
+     134,
+     410,
+     153,
+     12
+    ],
+    "at": [
+     133,
+     418
+    ]
+   },
+   {
+    "type": "TEXT/PATH",
+    "a": "TGN \u2192 endosome: lysosomal",
+    "g": "path#4",
+    "aAt": [
+     489,
+     307,
+     141,
+     11
+    ],
+    "at": [
+     554,
+     306
+    ]
+   },
+   {
+    "type": "TEXT/RECT",
+    "a": "LDL particles and receptors carried in",
+    "g": "rect#5",
+    "aAt": [
+     410,
+     409,
+     180,
+     11
+    ],
+    "at": [
+     427,
+     418
+    ]
+   }
+  ]
+ },
+ {
+  "lesson": "cell-membrane-assembly-and-protein-targeting",
+  "svg": 3,
+  "size": null,
+  "cap": "Two panels. Left panel, the zipper: a vesicle carries four orange v-SNARE pins t",
+  "issues": [
+   {
+    "type": "TEXT/TEXT",
+    "a": "fusion \u2014 cargo delivered",
+    "b": "so the SNAREs can be used again",
+    "aAt": [
+     134,
+     364,
+     131,
+     12
+    ],
+    "bAt": [
+     150,
+     363,
+     162,
+     11
+    ],
+    "ov": [
+     115.7,
+     10
+    ]
+   },
+   {
+    "type": "TEXT/TEXT",
+    "a": "GOLGI",
+    "b": "KDEL cargo",
+    "aAt": [
+     814,
+     158,
+     42,
+     15
+    ],
+    "bAt": [
+     773,
+     167,
+     54,
+     11
+    ],
+    "ov": [
+     13,
+     6
+    ]
+   },
+   {
+    "type": "TEXT/LINE",
+    "a": "v",
+    "g": "line#4",
+    "aAt": [
+     153,
+     251,
+     7,
+     11
+    ],
+    "at": [
+     156,
+     263
+    ]
+   },
+   {
+    "type": "TEXT/LINE",
+    "a": "v",
+    "g": "line#5",
+    "aAt": [
+     183,
+     251,
+     7,
+     11
+    ],
+    "at": [
+     186,
+     263
+    ]
+   },
+   {
+    "type": "TEXT/LINE",
+    "a": "v",
+    "g": "line#6",
+    "aAt": [
+     213,
+     251,
+     7,
+     11
+    ],
+    "at": [
+     216,
+     263
+    ]
+   },
+   {
+    "type": "TEXT/LINE",
+    "a": "v",
+    "g": "line#7",
+    "aAt": [
+     243,
+     251,
+     7,
+     11
+    ],
+    "at": [
+     246,
+     263
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "an escaped resident",
+    "g": "circle#1",
+    "aAt": [
+     785,
+     184,
+     102,
+     12
+    ],
+    "at": [
+     807,
+     190
+    ]
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "NSF",
+    "aAt": [
+     86,
+     356,
+     20,
+     11
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   }
+  ]
+ },
+ {
+  "lesson": "cell-the-envelope-and-its-pores",
+  "svg": 0,
+  "size": null,
+  "cap": "A cross-section of the nuclear pore complex drawn to scale. Two horizontal membr",
+  "issues": [
+   {
+    "type": "TEXT/TEXT",
+    "a": "cytoplasmic ring",
+    "b": "scaffold \u2248 120 nm across \u2014 the pore dwarfs the ribosome it stands beside",
+    "aAt": [
+     448,
+     84,
+     83,
+     12
+    ],
+    "bAt": [
+     296,
+     76,
+     388,
+     12
+    ],
+    "ov": [
+     83.4,
+     4
+    ]
+   }
+  ]
+ },
+ {
+  "lesson": "cell-the-envelope-and-its-pores",
+  "svg": 1,
+  "size": null,
+  "cap": "A five-stage ladder of the import cycle. Stage one, dock: cargo with its NLS mee",
+  "issues": [
+   {
+    "type": "TEXT/RECT",
+    "a": "Ran hydrolyses its GTP to GDP in the cytosol; importin \u03b2 is freed for the next ticket",
+    "g": "rect#9",
+    "aAt": [
+     120,
+     478,
+     435,
+     12
+    ],
+    "at": [
+     135,
+     490
+    ]
+   },
+   {
+    "type": "CLIP/text",
+    "a": "importin \u03b2 free again \u2014 the cycle closes",
+    "aAt": [
+     -153,
+     284,
+     201,
+     12
+    ],
+    "vb": [
+     0,
+     0,
+     980,
+     560
+    ]
+   }
+  ]
+ },
+ {
+  "lesson": "cell-the-envelope-and-its-pores",
+  "svg": 2,
+  "size": null,
+  "cap": "A traffic diagram of one nuclear pore drawn as a vertical channel between cytopl",
+  "issues": [
+   {
+    "type": "TEXT/TEXT",
+    "a": "EXPORT LANE",
+    "b": "passes ONLY with importins attached",
+    "aAt": [
+     629,
+     199,
+     82,
+     13
+    ],
+    "bAt": [
+     652,
+     191,
+     178,
+     11
+    ],
+    "ov": [
+     58.8,
+     3.1
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "the ~40 nm",
+    "g": "circle#13",
+    "aAt": [
+     464,
+     219,
+     52,
+     11
+    ],
+    "at": [
+     514,
+     218
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "channel",
+    "g": "circle#14",
+    "aAt": [
+     471,
+     233,
+     38,
+     11
+    ],
+    "at": [
+     479,
+     244
+    ]
+   }
+  ]
+ },
+ {
+  "lesson": "cell-the-envelope-and-its-pores",
+  "svg": 3,
+  "size": null,
+  "cap": "A two-panel figure. Left panel, interphase: an ellipse for the nucleus with pore",
+  "issues": [
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "the intermediate-filament mesh",
+    "g": "circle#32",
+    "aAt": [
+     188,
+     238,
+     155,
+     12
+    ],
+    "at": [
+     188,
+     251
+    ]
+   }
+  ]
+ },
+ {
+  "lesson": "cell-the-golgis-sorting-craft",
+  "svg": 0,
+  "size": null,
+  "cap": "A Golgi stack panorama: an ellipse labelled E R at the left hands cargo through ",
+  "issues": [
+   {
+    "type": "TEXT/RECT",
+    "a": "cisterna 1",
+    "g": "rect#1",
+    "aAt": [
+     471,
+     124,
+     50,
+     12
+    ],
+    "at": [
+     481,
+     128
+    ]
+   }
+  ]
+ },
+ {
+  "lesson": "cell-the-golgis-sorting-craft",
+  "svg": 1,
+  "size": null,
+  "cap": "A labelled diagram of the fourteen sugar en bloc tree: an Asn anchor box at the ",
+  "issues": [
+   {
+    "type": "TINY/BADGE",
+    "a": "G",
+    "aAt": [
+     234,
+     87,
+     8,
+     11
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "G",
+    "aAt": [
+     286,
+     75,
+     8,
+     11
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "G",
+    "aAt": [
+     338,
+     87,
+     8,
+     11
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   }
+  ]
+ },
+ {
+  "lesson": "cell-the-golgis-sorting-craft",
+  "svg": 3,
+  "size": null,
+  "cap": "A four slab ladder with cargo flowing upward from the bottom: C I S with mannosi",
+  "issues": [
+   {
+    "type": "TEXT/RECT",
+    "a": "caps with sialic acid; sorts tagged enzymes to the lysosome",
+    "g": "rect#5",
+    "aAt": [
+     400,
+     114,
+     315,
+     12
+    ],
+    "at": [
+     680,
+     119
+    ]
+   }
+  ]
+ },
+ {
+  "lesson": "cell-the-two-faces-of-the-er",
+  "svg": 0,
+  "size": null,
+  "cap": "A city-map diagram of the endoplasmic reticulum: a nucleus ring with amber pore ",
+  "issues": [
+   {
+    "type": "TINY/BADGE",
+    "a": "the envelope\u2019s outer",
+    "aAt": [
+     114,
+     141,
+     93,
+     11
+    ],
+    "fs": 9.5,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "membrane = the ER\u2019s",
+    "aAt": [
+     112,
+     155,
+     97,
+     11
+    ],
+    "fs": 9.5,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "northern face",
+    "aAt": [
+     130,
+     169,
+     61,
+     11
+    ],
+    "fs": 9.5,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   }
+  ]
+ },
+ {
+  "lesson": "cell-the-two-faces-of-the-er",
+  "svg": 1,
+  "size": null,
+  "cap": "A log-scale ladder chart with a molar axis from ten to the minus eighth to ten t",
+  "issues": [
+   {
+    "type": "TEXT/TEXT",
+    "a": "free Ca\u00b2\u207a concentration (molar, log scale)",
+    "b": "0.1 \u00b5M \u00d7 1,000 = 100 \u00b5M \u2014 the ladder the twitch runs on",
+    "aAt": [
+     397,
+     394,
+     215,
+     12
+    ],
+    "bAt": [
+     331,
+     395,
+     318,
+     13
+    ],
+    "ov": [
+     215.3,
+     11.1
+    ]
+   },
+   {
+    "type": "CLIP/text",
+    "a": "the store the release channels empty in milliseconds",
+    "aAt": [
+     744,
+     251,
+     250,
+     11
+    ],
+    "vb": [
+     0,
+     0,
+     980,
+     430
+    ]
+   },
+   {
+    "type": "CLIP/text",
+    "a": "release channels fire it back \u2014 milliseconds",
+    "aAt": [
+     782,
+     186,
+     231,
+     12
+    ],
+    "vb": [
+     0,
+     0,
+     980,
+     430
+    ]
+   }
+  ]
+ },
+ {
+  "lesson": "cell-the-two-faces-of-the-er",
+  "svg": 2,
+  "size": null,
+  "cap": "A bilayer cross-section between a cytosol band above and an ER lumen band below;",
+  "issues": [
+   {
+    "type": "TEXT/TEXT",
+    "a": "CYTOSOL \u2014 the synthesis enzymes\u2019 side",
+    "b": "the ringed heads: ALL new lipids land HERE \u2014 cytosolic leaflet only",
+    "aAt": [
+     88,
+     95,
+     237,
+     13
+    ],
+    "bAt": [
+     190,
+     106,
+     340,
+     12
+    ],
+    "ov": [
+     134.6,
+     2
+    ]
+   },
+   {
+    "type": "TEXT/RECT",
+    "a": "one-way, headgroup-choosy",
+    "g": "rect#4",
+    "aAt": [
+     545,
+     193,
+     128,
+     11
+    ],
+    "at": [
+     660,
+     193
+    ]
+   },
+   {
+    "type": "TEXT/RECT",
+    "a": "ATP spent per cargo carried",
+    "g": "rect#4",
+    "aAt": [
+     545,
+     213,
+     126,
+     11
+    ],
+    "at": [
+     660,
+     214
+    ]
+   }
+  ]
+ }
+]

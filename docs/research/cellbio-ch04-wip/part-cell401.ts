@@ -157,7 +157,7 @@ const cell4Fig1 = (o: { aria: string }): string => {
   /* cytoplasmic and nuclear rings */
   parts.push(cell4Rect(scaL, outY - 14, scaR - scaL, 16, c41.panel, c41.green, 2.6))
   parts.push(cell4Rect(scaL, inY2 - 2, scaR - scaL, 16, c41.panel, c41.green, 2.6))
-  parts.push(cell4Txt(490, outY - 20, 'cytoplasmic ring', 10.5, c41.green, 'middle', '700'))
+  parts.push(cell4Txt(700, 106, 'cytoplasmic ring', 10.5, c41.green, 'middle', '700'))
   parts.push(cell4Txt(490, inY2 + 28, 'nuclear ring', 10.5, c41.green, 'middle', '700'))
   parts.push(cell4Txt(402, 220, 'scaffold', 11, c41.green, 'middle', '700'))
   parts.push(cell4Txt(402, 236, 'columns', 11, c41.green, 'middle', '700'))
@@ -217,7 +217,7 @@ const cell4Fig2 = (o: { aria: string }): string => {
   const bx = 100
   const bw = 520
   const bh = 72
-  const gap = 18
+  const gap = 14
   const stages: [string, string, string][] = [
     ['STAGE 1 — DOCK', 'cargo bearing its NLS meets importin α + importin β at the pore’s cytoplasmic face', c41.green],
     ['STAGE 2 — TRANSIT', 'the ticketed complex crosses the ~40 nm central channel — no energy spent on the way in', c41.amber],
@@ -246,7 +246,10 @@ const cell4Fig2 = (o: { aria: string }): string => {
   /* the cycle-closing return arrow on the left */
   parts.push(cell4Path(`M ${bx - 26} ${centers[4]} L ${bx - 44} ${centers[4]} L ${bx - 44} ${centers[0]} L ${bx - 26} ${centers[0]}`, c41.green, 2.2, '6 4'))
   parts.push(cell4Arrow(bx - 26, centers[0], bx - 18, centers[0], c41.green, 2.2))
-  parts.push(cell4Txt(bx - 52, (centers[0] + centers[4]) / 2, 'importin β free again — the cycle closes', 10.5, c41.green, 'end', '700'))
+  parts.push(cell4Txt(65, 58, 'importin β', 10, c41.green, 'middle', '700'))
+  parts.push(cell4Txt(65, 72, 'free again —', 10, c41.green, 'middle', '700'))
+  parts.push(cell4Txt(65, 86, 'the cycle', 10, c41.green, 'middle', '700'))
+  parts.push(cell4Txt(65, 100, 'closes', 10, c41.green, 'middle', '700'))
 
   /* the annotation cards on the right */
   parts.push(cell4Rect(650, 78, 300, 116, c41.panel, c41.amber, 2))
@@ -271,9 +274,9 @@ const cell4Fig2 = (o: { aria: string }): string => {
   parts.push(cell4Txt(800, 444, 'export mirrors import, ticketed too', 10.5, c41.tealInk, 'middle'))
 
   /* the summary card */
-  parts.push(cell4Rect(100, 490, 850, 52, c41.panel, c41.green, 2))
-  parts.push(cell4Txt(525, 512, 'FIVE STAGES, ONE LAW: cargo in on a ticket, carrier out on Ran-GTP, the switch reset by hydrolysis', 12, c41.ink, 'middle', '700'))
-  parts.push(cell4Txt(525, 532, 'the pore itself spends nothing — the gradient does the steering', 11, c41.tealInk, 'middle'))
+  parts.push(cell4Rect(100, 500, 850, 52, c41.panel, c41.green, 2))
+  parts.push(cell4Txt(525, 522, 'FIVE STAGES, ONE LAW: cargo in on a ticket, carrier out on Ran-GTP, the switch reset by hydrolysis', 12, c41.ink, 'middle', '700'))
+  parts.push(cell4Txt(525, 542, 'the pore itself spends nothing — the gradient does the steering', 11, c41.tealInk, 'middle'))
   return cell4Svg(W, H, o.aria, parts)
 }
 
@@ -298,8 +301,8 @@ const cell4Fig3 = (o: { aria: string }): string => {
   parts.push(cell4Txt(490, 332, 'nuclear ring', 10, c41.green, 'middle', '700'))
   parts.push(cell4Line(455, 158, 455, 288, c41.orange, 2, '5 4'))
   parts.push(cell4Line(525, 158, 525, 288, c41.orange, 2, '5 4'))
-  parts.push(cell4Txt(490, 228, 'the ~40 nm', 10, c41.orange, 'middle', '700'))
-  parts.push(cell4Txt(490, 242, 'channel', 10, c41.orange, 'middle'))
+  parts.push(cell4Txt(490, 134, 'the ~40 nm', 10, c41.orange, 'middle', '700'))
+  parts.push(cell4Txt(490, 148, 'channel', 10, c41.orange, 'middle'))
 
   /* region labels */
   parts.push(cell4Txt(120, 100, 'CYTOPLASM', 12.5, c41.tealInk, 'start', '700'))
@@ -310,7 +313,7 @@ const cell4Fig3 = (o: { aria: string }): string => {
   parts.push(cell4Txt(290, 210, 'IMPORT LANE', 11.5, c41.orange, 'middle', '700'))
   parts.push(cell4Txt(290, 240, 'in — ticketed', 10, c41.tealInk, 'middle'))
   parts.push(cell4Arrow(560, 223, 780, 223, c41.green, 2.6))
-  parts.push(cell4Txt(670, 210, 'EXPORT LANE', 11.5, c41.green, 'middle', '700'))
+  parts.push(cell4Txt(670, 216, 'EXPORT LANE', 11.5, c41.green, 'middle', '700'))
   parts.push(cell4Txt(670, 240, 'out — ticketed too', 10, c41.tealInk, 'middle'))
 
   /* cargo class 1: ions and small metabolites — tiny dots both ways */
@@ -361,7 +364,7 @@ const cell4Fig4 = (o: { aria: string }): string => {
   parts.push(cell4Path('M 132 274 Q 190 254 258 250 M 258 250 Q 330 252 408 272', c41.amber, 2.2, '6 4'))
   parts.push(cell4Path('M 168 306 Q 236 290 302 290 M 302 290 Q 356 292 396 302', c41.amber, 2.2, '6 4'))
   parts.push(cell4Txt(265, 232, 'nuclear lamina — lamins A/C and B,', 11, c41.amber, 'middle', '700'))
-  parts.push(cell4Txt(265, 248, 'the intermediate-filament mesh', 10.5, c41.tealInk, 'middle'))
+  parts.push(cell4Txt(265, 244, 'the intermediate-filament mesh', 10.5, c41.tealInk, 'middle'))
   /* chromatin loops anchored to the lamina */
   parts.push(cell4Path('M 190 254 Q 214 300 190 320 Q 176 300 190 254', c41.teal, 2))
   parts.push(cell4Path('M 300 258 Q 322 296 302 318 Q 292 288 300 258', c41.teal, 2))

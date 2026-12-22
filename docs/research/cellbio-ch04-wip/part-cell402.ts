@@ -125,9 +125,9 @@ const cell4Fig1 = (o: { aria: string }): string => {
   /* the nucleus, continuous with the network */
   parts.push(cell4Ring(160, 140, 72, c42.panel, c42.teal, 2.4))
   parts.push(cell4Txt(160, 132, 'NUCLEUS', 12, c42.tealInk, 'middle', '700'))
-  parts.push(cell4Txt(160, 150, 'the envelope’s outer', 9.5, c42.tealInk, 'middle'))
-  parts.push(cell4Txt(160, 164, 'membrane = the ER’s', 9.5, c42.tealInk, 'middle'))
-  parts.push(cell4Txt(160, 178, 'northern face', 9.5, c42.tealInk, 'middle'))
+  parts.push(cell4Txt(160, 150, 'the envelope’s outer', 10.5, c42.tealInk, 'middle'))
+  parts.push(cell4Txt(160, 164, 'membrane = the ER’s', 10.5, c42.tealInk, 'middle'))
+  parts.push(cell4Txt(160, 178, 'northern face', 10.5, c42.tealInk, 'middle'))
   for (let i = 0; i < 8; i++) {
     const a = (-0.7 + i * 0.4) * Math.PI
     parts.push(cell4Dot(160 + 72 * Math.cos(a), 140 + 72 * Math.sin(a), c42.amber, 3.6))
@@ -201,7 +201,7 @@ const cell4Fig2 = (o: { aria: string }): string => {
 
   const ox = 130
   const px = 150 // pixels per decade
-  const axisY = 356
+  const axisY = 340
   parts.push(cell4Line(ox, axisY, ox + 5 * px, axisY, c42.ink, 2.4))
   parts.push(cell4Arrow(ox + 5 * px, axisY, ox + 5 * px + 16, axisY, c42.ink, 2))
   const ticks: [number, string][] = [[0, '10⁻⁸'], [1, '10⁻⁷'], [2, '10⁻⁶'], [3, '10⁻⁵'], [4, '10⁻⁴'], [5, '10⁻³']]
@@ -210,7 +210,7 @@ const cell4Fig2 = (o: { aria: string }): string => {
     parts.push(cell4Line(tx, axisY, tx, axisY + 8, c42.ink, 2))
     parts.push(cell4Txt(tx, axisY + 26, lab + ' M', 11, c42.ink, 'middle'))
   }
-  parts.push(cell4Txt(ox + 2.5 * px, axisY + 48, 'free Ca²⁺ concentration (molar, log scale)', 11, c42.ink, 'middle', '700'))
+  parts.push(cell4Txt(ox + 2.5 * px, axisY + 46, 'free Ca²⁺ concentration (molar, log scale)', 11, c42.ink, 'middle', '700'))
 
   /* the cytosol bar: one decade of log length */
   parts.push(cell4Block(ox, 120, px, 34, c42.panel2, c42.orange, 2.4))
@@ -224,13 +224,14 @@ const cell4Fig2 = (o: { aria: string }): string => {
   /* the lumen bar: four decades */
   parts.push(cell4Block(ox, 228, 4 * px, 34, c42.panel, c42.green, 2.4))
   parts.push(cell4Txt(ox + 4 * px + 14, 244, 'SR lumen — 100 µM (10⁻⁴ M): the ceiling', 12, c42.green, 'start', '700'))
-  parts.push(cell4Txt(ox + 4 * px + 14, 260, 'the store the release channels empty in milliseconds', 10, c42.tealInk, 'start'))
+  parts.push(cell4Txt(ox + 4 * px + 14, 260, 'the store the channels empty in milliseconds', 10, c42.tealInk, 'start'))
 
   /* SERCA up, release down */
   parts.push(cell4Arrow(ox + 245, 220, ox + 245, 166, c42.green, 2.6))
   parts.push(cell4Txt(ox + 258, 190, 'SERCA pumps uphill — 1 ATP per 2 Ca²⁺', 11, c42.green, 'start', '700'))
   parts.push(cell4Arrow(ox + 640, 166, ox + 640, 220, c42.red, 2.6))
-  parts.push(cell4Txt(ox + 652, 196, 'release channels fire it back — milliseconds', 11, c42.red, 'start', '700'))
+  parts.push(cell4Txt(ox + 652, 196, 'release channels fire it', 11, c42.red, 'start', '700'))
+  parts.push(cell4Txt(ox + 652, 210, 'back — milliseconds', 11, c42.red, 'start', '700'))
 
   /* the ratio bracket */
   parts.push(cell4Line(ox, 296, ox + 4 * px, 296, c42.mid, 1.8))
@@ -276,8 +277,8 @@ const cell4Fig3 = (o: { aria: string }): string => {
   parts.push(cell4Txt(360, 202, 'the hydrophobic midline', 10, c42.tealInk, 'middle', '700'))
 
   /* the new-lipid callout */
-  parts.push(cell4Arrow(214, 122, 214, 140, c42.red, 2))
-  parts.push(cell4Txt(360, 116, 'the ringed heads: ALL new lipids land HERE — cytosolic leaflet only', 10.5, c42.red, 'middle', '700'))
+  parts.push(cell4Arrow(214, 126, 214, 142, c42.red, 2))
+  parts.push(cell4Txt(360, 120, 'the ringed heads: ALL new lipids land HERE — cytosolic leaflet only', 10.5, c42.red, 'middle', '700'))
 
   /* the flippase: a pump straddling the membrane, flipping one lipid across */
   parts.push(cell4Ellipse(500, 210, 17, 36, c42.panel, c42.green, 2.4))
@@ -285,9 +286,9 @@ const cell4Fig3 = (o: { aria: string }): string => {
   parts.push(cell4Txt(500, 220, 'flip', 8, c42.green, 'middle'))
   parts.push(cell4Path('M 470 152 C 442 190, 442 238, 470 268', c42.green, 2.4))
   parts.push(cell4Head(473, 271, 47, c42.green, 9))
-  parts.push(cell4Txt(545, 186, 'flippase — ATP-driven,', 10.5, c42.green, 'start', '700'))
-  parts.push(cell4Txt(545, 202, 'one-way, headgroup-choosy', 9.5, c42.tealInk, 'start'))
-  parts.push(cell4Txt(545, 222, 'ATP spent per cargo carried', 9.5, c42.tealInk, 'start'))
+  parts.push(cell4Txt(522, 186, 'flippase — ATP-driven,', 10.5, c42.green, 'start', '700'))
+  parts.push(cell4Txt(522, 202, 'one-way, headgroup-choosy', 9.5, c42.tealInk, 'start'))
+  parts.push(cell4Txt(522, 222, 'ATP spent per cargo carried', 9.5, c42.tealInk, 'start'))
 
   /* the side cards */
   parts.push(cell4Rect(660, 76, 280, 84, c42.panel, c42.green, 2))

@@ -206,7 +206,7 @@ const cell4AFig1 = (o: { aria: string }): string => {
   /* cytoplasmic and nuclear rings */
   parts.push(cell4ARect(scaL, outY - 14, scaR - scaL, 16, c41.panel, c41.green, 2.6))
   parts.push(cell4ARect(scaL, inY2 - 2, scaR - scaL, 16, c41.panel, c41.green, 2.6))
-  parts.push(cell4ATxt(490, outY - 20, 'cytoplasmic ring', 10.5, c41.green, 'middle', '700'))
+  parts.push(cell4ATxt(700, 106, 'cytoplasmic ring', 10.5, c41.green, 'middle', '700'))
   parts.push(cell4ATxt(490, inY2 + 28, 'nuclear ring', 10.5, c41.green, 'middle', '700'))
   parts.push(cell4ATxt(402, 220, 'scaffold', 11, c41.green, 'middle', '700'))
   parts.push(cell4ATxt(402, 236, 'columns', 11, c41.green, 'middle', '700'))
@@ -266,7 +266,7 @@ const cell4AFig2 = (o: { aria: string }): string => {
   const bx = 100
   const bw = 520
   const bh = 72
-  const gap = 18
+  const gap = 14
   const stages: [string, string, string][] = [
     ['STAGE 1 — DOCK', 'cargo bearing its NLS meets importin α + importin β at the pore’s cytoplasmic face', c41.green],
     ['STAGE 2 — TRANSIT', 'the ticketed complex crosses the ~40 nm central channel — no energy spent on the way in', c41.amber],
@@ -295,7 +295,10 @@ const cell4AFig2 = (o: { aria: string }): string => {
   /* the cycle-closing return arrow on the left */
   parts.push(cell4APath(`M ${bx - 26} ${centers[4]} L ${bx - 44} ${centers[4]} L ${bx - 44} ${centers[0]} L ${bx - 26} ${centers[0]}`, c41.green, 2.2, '6 4'))
   parts.push(cell4AArrow(bx - 26, centers[0], bx - 18, centers[0], c41.green, 2.2))
-  parts.push(cell4ATxt(bx - 52, (centers[0] + centers[4]) / 2, 'importin β free again — the cycle closes', 10.5, c41.green, 'end', '700'))
+  parts.push(cell4ATxt(65, 58, 'importin β', 10, c41.green, 'middle', '700'))
+  parts.push(cell4ATxt(65, 72, 'free again —', 10, c41.green, 'middle', '700'))
+  parts.push(cell4ATxt(65, 86, 'the cycle', 10, c41.green, 'middle', '700'))
+  parts.push(cell4ATxt(65, 100, 'closes', 10, c41.green, 'middle', '700'))
 
   /* the annotation cards on the right */
   parts.push(cell4ARect(650, 78, 300, 116, c41.panel, c41.amber, 2))
@@ -320,9 +323,9 @@ const cell4AFig2 = (o: { aria: string }): string => {
   parts.push(cell4ATxt(800, 444, 'export mirrors import, ticketed too', 10.5, c41.tealInk, 'middle'))
 
   /* the summary card */
-  parts.push(cell4ARect(100, 490, 850, 52, c41.panel, c41.green, 2))
-  parts.push(cell4ATxt(525, 512, 'FIVE STAGES, ONE LAW: cargo in on a ticket, carrier out on Ran-GTP, the switch reset by hydrolysis', 12, c41.ink, 'middle', '700'))
-  parts.push(cell4ATxt(525, 532, 'the pore itself spends nothing — the gradient does the steering', 11, c41.tealInk, 'middle'))
+  parts.push(cell4ARect(100, 500, 850, 52, c41.panel, c41.green, 2))
+  parts.push(cell4ATxt(525, 522, 'FIVE STAGES, ONE LAW: cargo in on a ticket, carrier out on Ran-GTP, the switch reset by hydrolysis', 12, c41.ink, 'middle', '700'))
+  parts.push(cell4ATxt(525, 542, 'the pore itself spends nothing — the gradient does the steering', 11, c41.tealInk, 'middle'))
   return cell4ASvg(W, H, o.aria, parts)
 }
 
@@ -347,8 +350,8 @@ const cell4AFig3 = (o: { aria: string }): string => {
   parts.push(cell4ATxt(490, 332, 'nuclear ring', 10, c41.green, 'middle', '700'))
   parts.push(cell4ALine(455, 158, 455, 288, c41.orange, 2, '5 4'))
   parts.push(cell4ALine(525, 158, 525, 288, c41.orange, 2, '5 4'))
-  parts.push(cell4ATxt(490, 228, 'the ~40 nm', 10, c41.orange, 'middle', '700'))
-  parts.push(cell4ATxt(490, 242, 'channel', 10, c41.orange, 'middle'))
+  parts.push(cell4ATxt(490, 134, 'the ~40 nm', 10, c41.orange, 'middle', '700'))
+  parts.push(cell4ATxt(490, 148, 'channel', 10, c41.orange, 'middle'))
 
   /* region labels */
   parts.push(cell4ATxt(120, 100, 'CYTOPLASM', 12.5, c41.tealInk, 'start', '700'))
@@ -359,7 +362,7 @@ const cell4AFig3 = (o: { aria: string }): string => {
   parts.push(cell4ATxt(290, 210, 'IMPORT LANE', 11.5, c41.orange, 'middle', '700'))
   parts.push(cell4ATxt(290, 240, 'in — ticketed', 10, c41.tealInk, 'middle'))
   parts.push(cell4AArrow(560, 223, 780, 223, c41.green, 2.6))
-  parts.push(cell4ATxt(670, 210, 'EXPORT LANE', 11.5, c41.green, 'middle', '700'))
+  parts.push(cell4ATxt(670, 216, 'EXPORT LANE', 11.5, c41.green, 'middle', '700'))
   parts.push(cell4ATxt(670, 240, 'out — ticketed too', 10, c41.tealInk, 'middle'))
 
   /* cargo class 1: ions and small metabolites — tiny dots both ways */
@@ -410,7 +413,7 @@ const cell4AFig4 = (o: { aria: string }): string => {
   parts.push(cell4APath('M 132 274 Q 190 254 258 250 M 258 250 Q 330 252 408 272', c41.amber, 2.2, '6 4'))
   parts.push(cell4APath('M 168 306 Q 236 290 302 290 M 302 290 Q 356 292 396 302', c41.amber, 2.2, '6 4'))
   parts.push(cell4ATxt(265, 232, 'nuclear lamina — lamins A/C and B,', 11, c41.amber, 'middle', '700'))
-  parts.push(cell4ATxt(265, 248, 'the intermediate-filament mesh', 10.5, c41.tealInk, 'middle'))
+  parts.push(cell4ATxt(265, 244, 'the intermediate-filament mesh', 10.5, c41.tealInk, 'middle'))
   /* chromatin loops anchored to the lamina */
   parts.push(cell4APath('M 190 254 Q 214 300 190 320 Q 176 300 190 254', c41.teal, 2))
   parts.push(cell4APath('M 300 258 Q 322 296 302 318 Q 292 288 300 258', c41.teal, 2))
@@ -689,9 +692,9 @@ const cell4BFig1 = (o: { aria: string }): string => {
   /* the nucleus, continuous with the network */
   parts.push(cell4BRing(160, 140, 72, c42.panel, c42.teal, 2.4))
   parts.push(cell4BTxt(160, 132, 'NUCLEUS', 12, c42.tealInk, 'middle', '700'))
-  parts.push(cell4BTxt(160, 150, 'the envelope’s outer', 9.5, c42.tealInk, 'middle'))
-  parts.push(cell4BTxt(160, 164, 'membrane = the ER’s', 9.5, c42.tealInk, 'middle'))
-  parts.push(cell4BTxt(160, 178, 'northern face', 9.5, c42.tealInk, 'middle'))
+  parts.push(cell4BTxt(160, 150, 'the envelope’s outer', 10.5, c42.tealInk, 'middle'))
+  parts.push(cell4BTxt(160, 164, 'membrane = the ER’s', 10.5, c42.tealInk, 'middle'))
+  parts.push(cell4BTxt(160, 178, 'northern face', 10.5, c42.tealInk, 'middle'))
   for (let i = 0; i < 8; i++) {
     const a = (-0.7 + i * 0.4) * Math.PI
     parts.push(cell4BDot(160 + 72 * Math.cos(a), 140 + 72 * Math.sin(a), c42.amber, 3.6))
@@ -765,7 +768,7 @@ const cell4BFig2 = (o: { aria: string }): string => {
 
   const ox = 130
   const px = 150 // pixels per decade
-  const axisY = 356
+  const axisY = 340
   parts.push(cell4BLine(ox, axisY, ox + 5 * px, axisY, c42.ink, 2.4))
   parts.push(cell4BArrow(ox + 5 * px, axisY, ox + 5 * px + 16, axisY, c42.ink, 2))
   const ticks: [number, string][] = [[0, '10⁻⁸'], [1, '10⁻⁷'], [2, '10⁻⁶'], [3, '10⁻⁵'], [4, '10⁻⁴'], [5, '10⁻³']]
@@ -774,7 +777,7 @@ const cell4BFig2 = (o: { aria: string }): string => {
     parts.push(cell4BLine(tx, axisY, tx, axisY + 8, c42.ink, 2))
     parts.push(cell4BTxt(tx, axisY + 26, lab + ' M', 11, c42.ink, 'middle'))
   }
-  parts.push(cell4BTxt(ox + 2.5 * px, axisY + 48, 'free Ca²⁺ concentration (molar, log scale)', 11, c42.ink, 'middle', '700'))
+  parts.push(cell4BTxt(ox + 2.5 * px, axisY + 46, 'free Ca²⁺ concentration (molar, log scale)', 11, c42.ink, 'middle', '700'))
 
   /* the cytosol bar: one decade of log length */
   parts.push(cell4BBlock(ox, 120, px, 34, c42.panel2, c42.orange, 2.4))
@@ -788,13 +791,14 @@ const cell4BFig2 = (o: { aria: string }): string => {
   /* the lumen bar: four decades */
   parts.push(cell4BBlock(ox, 228, 4 * px, 34, c42.panel, c42.green, 2.4))
   parts.push(cell4BTxt(ox + 4 * px + 14, 244, 'SR lumen — 100 µM (10⁻⁴ M): the ceiling', 12, c42.green, 'start', '700'))
-  parts.push(cell4BTxt(ox + 4 * px + 14, 260, 'the store the release channels empty in milliseconds', 10, c42.tealInk, 'start'))
+  parts.push(cell4BTxt(ox + 4 * px + 14, 260, 'the store the channels empty in milliseconds', 10, c42.tealInk, 'start'))
 
   /* SERCA up, release down */
   parts.push(cell4BArrow(ox + 245, 220, ox + 245, 166, c42.green, 2.6))
   parts.push(cell4BTxt(ox + 258, 190, 'SERCA pumps uphill — 1 ATP per 2 Ca²⁺', 11, c42.green, 'start', '700'))
   parts.push(cell4BArrow(ox + 640, 166, ox + 640, 220, c42.red, 2.6))
-  parts.push(cell4BTxt(ox + 652, 196, 'release channels fire it back — milliseconds', 11, c42.red, 'start', '700'))
+  parts.push(cell4BTxt(ox + 652, 196, 'release channels fire it', 11, c42.red, 'start', '700'))
+  parts.push(cell4BTxt(ox + 652, 210, 'back — milliseconds', 11, c42.red, 'start', '700'))
 
   /* the ratio bracket */
   parts.push(cell4BLine(ox, 296, ox + 4 * px, 296, c42.mid, 1.8))
@@ -840,8 +844,8 @@ const cell4BFig3 = (o: { aria: string }): string => {
   parts.push(cell4BTxt(360, 202, 'the hydrophobic midline', 10, c42.tealInk, 'middle', '700'))
 
   /* the new-lipid callout */
-  parts.push(cell4BArrow(214, 122, 214, 140, c42.red, 2))
-  parts.push(cell4BTxt(360, 116, 'the ringed heads: ALL new lipids land HERE — cytosolic leaflet only', 10.5, c42.red, 'middle', '700'))
+  parts.push(cell4BArrow(214, 126, 214, 142, c42.red, 2))
+  parts.push(cell4BTxt(360, 120, 'the ringed heads: ALL new lipids land HERE — cytosolic leaflet only', 10.5, c42.red, 'middle', '700'))
 
   /* the flippase: a pump straddling the membrane, flipping one lipid across */
   parts.push(cell4BEllipse(500, 210, 17, 36, c42.panel, c42.green, 2.4))
@@ -849,9 +853,9 @@ const cell4BFig3 = (o: { aria: string }): string => {
   parts.push(cell4BTxt(500, 220, 'flip', 8, c42.green, 'middle'))
   parts.push(cell4BPath('M 470 152 C 442 190, 442 238, 470 268', c42.green, 2.4))
   parts.push(cell4BHead(473, 271, 47, c42.green, 9))
-  parts.push(cell4BTxt(545, 186, 'flippase — ATP-driven,', 10.5, c42.green, 'start', '700'))
-  parts.push(cell4BTxt(545, 202, 'one-way, headgroup-choosy', 9.5, c42.tealInk, 'start'))
-  parts.push(cell4BTxt(545, 222, 'ATP spent per cargo carried', 9.5, c42.tealInk, 'start'))
+  parts.push(cell4BTxt(522, 186, 'flippase — ATP-driven,', 10.5, c42.green, 'start', '700'))
+  parts.push(cell4BTxt(522, 202, 'one-way, headgroup-choosy', 9.5, c42.tealInk, 'start'))
+  parts.push(cell4BTxt(522, 222, 'ATP spent per cargo carried', 9.5, c42.tealInk, 'start'))
 
   /* the side cards */
   parts.push(cell4BRect(660, 76, 280, 84, c42.panel, c42.green, 2))
@@ -1174,7 +1178,7 @@ const cell4CFig1 = (o: { aria: string }): string => {
   parts.push(cell4CTxt(cM.x, cM.y + 4, 'M', 10.5, c43.tealInk, 'middle', '700'))
   for (const cap of caps) {
     parts.push(cell4CRing(cap.x, cap.y, 9, c43.white, c43.orange, 2.2))
-    parts.push(cell4CTxt(cap.x, cap.y + 4, 'G', 10, c43.orange, 'middle', '700'))
+    parts.push(cell4CTxt(cap.x, cap.y + 4, 'G', 10.5, c43.orange, 'middle', '700'))
   }
 
   /* family legend + counts under the tree */
@@ -1280,13 +1284,13 @@ const cell4CFig3 = (o: { aria: string }): string => {
     { y: 330, face: 'CIS', color: c43.teal, enzyme: 'mannosidase I', action: 'trims three mannose off the 14-sugar tree' },
     { y: 252, face: 'MEDIAL', color: c43.amber, enzyme: 'GlcNAc-transferase I', action: 'adds the first GlcNAc — the complex-tree commit' },
     { y: 174, face: 'TRANS', color: c43.orange, enzyme: 'galactosyltransferase', action: 'adds galactose to the growing branch tips' },
-    { y: 96, face: 'TGN', color: c43.green, enzyme: 'sialyltransferase + the M6P receptor read', action: 'caps with sialic acid; sorts tagged enzymes to the lysosome' },
+    { y: 96, face: 'TGN', color: c43.green, enzyme: 'sialyltransferase + the M6P receptor read', action: 'caps with sialic acid; the M6P sort targets the lysosome' },
   ]
   for (const s of slabs) {
     parts.push(cell4CRect(80, s.y, 560, 62, c43.panel, s.color, 2.2))
     parts.push(cell4CTxt(120, s.y + 28, s.face, 13, s.color, 'start', '700'))
     parts.push(cell4CTxt(120, s.y + 48, s.enzyme, 11.5, c43.ink, 'start', '700'))
-    parts.push(cell4CTxt(400, s.y + 28, s.action, 11, c43.tealInk, 'start'))
+    parts.push(cell4CTxt(s.face === 'TGN' ? 330 : 400, s.y + 28, s.action, 11, c43.tealInk, 'start'))
     parts.push(cell4CTxt(400, s.y + 48, 'resident here — acts before passing the cargo on', 10, c43.tealInk, 'start'))
   }
   /* flow arrows up the left rail */
@@ -1351,9 +1355,9 @@ const cell4CFig4 = (o: { aria: string }): string => {
   parts.push(cell4CTxt(660, 386, 'are final here', 10, c43.orange, 'middle'))
 
   /* the sugar-writer band above the stack */
-  parts.push(cell4CRect(330, 84, 330, 44, c43.panel, c43.orange, 2))
-  parts.push(cell4CTxt(495, 104, 'IN BETWEEN: the sugar-writers stamp', 11, c43.ink, 'middle', '700'))
-  parts.push(cell4CTxt(495, 120, 'every departing protein’s address', 10.5, c43.tealInk, 'middle'))
+  parts.push(cell4CRect(330, 76, 330, 44, c43.panel, c43.orange, 2))
+  parts.push(cell4CTxt(495, 96, 'IN BETWEEN: the sugar-writers stamp', 11, c43.ink, 'middle', '700'))
+  parts.push(cell4CTxt(495, 112, 'every departing protein’s address', 10.5, c43.tealInk, 'middle'))
 
   /* export vesicles at the right */
   for (const v of [{ x: 726, y: 160 }, { x: 748, y: 216 }, { x: 730, y: 272 }]) {
@@ -1609,31 +1613,27 @@ const cell4DFig1 = (o: { aria: string }): string => {
   parts.push(cell4DArrow(px(8) + 14, oy, px(8) + 26, oy, c44.ink, 2))
   for (let p = 0; p <= 8; p++) {
     parts.push(cell4DLine(px(p), oy, px(p), oy + 8, c44.ink, 2))
-    parts.push(cell4DTxt(px(p), oy + 27, 'pH ' + String(p), 11, c44.ink, 'middle'))
+    parts.push(cell4DTxt(px(p), oy + 24, 'pH ' + String(p), 11, c44.ink, 'middle'))
   }
-  parts.push(cell4DTxt(px(8) - 30, oy + 46, 'lumen acidity →', 11.5, c44.ink, 'middle', '700'))
+  parts.push(cell4DTxt(876, 420, 'lumen acidity →', 11.5, c44.ink, 'middle', '700'))
 
   /* the neutral mark at pH 7 */
   parts.push(cell4DLine(px(7), 84, px(7), oy, c44.teal, 1.8, '6 5'))
   parts.push(cell4DTxt(px(7), 100, 'the neutral mark, pH 7.0', 10.5, c44.tealInk, 'middle', '700'))
 
-  /* row tracks */
+  /* row tracks — notes and names re-homed clear of the two ledger cards */
   const rows = [
-    { y: 150, name: 'lysosomal lumen', lo: 4.5, hi: 5.0, fill: c44.orange, note: 'pH 4.5–5.0 — the stomach' },
-    { y: 218, name: 'plant vacuole', lo: 5.5, hi: 5.5, fill: c44.teal, note: 'pH ≈ 5.5 — the sap' },
-    { y: 286, name: 'cytosol', lo: 7.2, hi: 7.2, fill: c44.green, note: 'pH 7.2 — near neutral' },
+    { y: 150, name: 'lysosomal lumen', lo: 4.5, hi: 5.0, fill: c44.orange, note: 'pH 4.5–5.0 — the stomach', nx: 540, nanchor: 'middle' as const },
+    { y: 218, name: 'plant vacuole', lo: 5.5, hi: 5.5, fill: c44.teal, note: 'pH ≈ 5.5 — the sap', nx: 616, nanchor: 'end' as const },
+    { y: 286, name: 'cytosol', lo: 7.2, hi: 7.2, fill: c44.green, note: 'pH 7.2 — near neutral', nx: 142, ny: 311, nanchor: 'end' as const },
   ]
   for (const row of rows) {
     parts.push(cell4DLine(x0, row.y, px(8), row.y, c44.faint, 1.6))
     const bx = px(row.lo)
     const bw = Math.max(px(row.hi) - px(row.lo), 6)
     parts.push(cell4DBlock(bx, row.y - 13, bw, 26, row.fill, c44.ink, 2))
-    if (row.hi > row.lo) {
-      parts.push(cell4DTxt(bx + bw / 2, row.y - 20, row.note, 11, c44.orange, 'middle', '700'))
-    } else {
-      parts.push(cell4DTxt(bx + 8, row.y - 20, row.note, 11, row.fill === c44.teal ? c44.tealInk : c44.green, 'start', '700'))
-    }
-    parts.push(cell4DTxt(bx - 12, row.y + 5, row.name, 11.5, c44.ink, 'end', '700'))
+    parts.push(cell4DTxt(row.nx, row.ny ?? row.y - 20, row.note, 11, row.fill === c44.orange ? c44.orange : row.fill === c44.teal ? c44.tealInk : c44.green, row.nanchor, '700'))
+    parts.push(cell4DTxt(x0 - 8, row.y + 5, row.name, 11.5, c44.ink, 'end', '700'))
   }
 
   /* the V-ATPase pump feeding the lysosome band */
@@ -1809,12 +1809,14 @@ const cell4DFig4 = (o: { aria: string }): string => {
   parts.push(cell4DTxt(W / 2, 28, 'two digestion paths, one stomach: phagocytosis’s food vacuoles and autophagy’s autophagosomes both fuse with the lysosome', 13, c44.ink, 'middle', '700'))
   parts.push(cell4DTxt(W / 2, 50, 'either way the ending is identical — acid hydrolases at pH 4.5–5.0, and monomers recycled to the cytosol', 11.5, c44.tealInk, 'middle'))
 
-  /* the lysosome at centre */
+  /* the lysosome at centre — the two labels re-homed with a leader so the
+     enzyme-dot ring stays readable */
   const lcx = 490
   const lcy = 218
   parts.push(cell4DRing(lcx, lcy, 92, c44.panel2, c44.green, 3))
-  parts.push(cell4DTxt(lcx, lcy - 34, 'THE LYSOSOME', 13, c44.ink, 'middle', '700'))
-  parts.push(cell4DTxt(lcx, lcy - 14, 'pH 4.5–5.0', 11.5, c44.orange, 'middle', '700'))
+  parts.push(cell4DTxt(320, 120, 'THE LYSOSOME', 13, c44.ink, 'end', '700'))
+  parts.push(cell4DTxt(320, 140, 'pH 4.5–5.0', 11.5, c44.orange, 'end', '700'))
+  parts.push(cell4DLine(328, 130, 420, 170, c44.amber, 1.8, '5 4'))
   const hdots = [[-40, -8], [-22, -34], [0, -46], [24, -30], [42, -6], [30, 22], [8, 38], [-18, 30], [-42, 18], [2, -8], [-24, 6], [26, 4]]
   for (const [dx, dy] of hdots) parts.push(cell4DDot(lcx + dx, lcy + dy, c44.red, 5))
   parts.push(cell4DTxt(lcx, lcy + 62, 'more than 50 acid hydrolases', 10.5, c44.red, 'middle', '700'))
@@ -1836,11 +1838,11 @@ const cell4DFig4 = (o: { aria: string }): string => {
   const ax = 884
   parts.push(cell4DEllipse(ax, 196, 54, 40, c44.panel, c44.amber, 2.4))
   parts.push(cell4DPath(`M ${ax - 30} 196 L ${ax - 12} 188 L ${ax + 6} 200 L ${ax + 24} 190`, c44.amber, 2.2))
-  parts.push(cell4DTxt(ax, 148, 'a worn mitochondrion', 10.5, c44.tealInk, 'middle'))
+  parts.push(cell4DTxt(ax, 134, 'a worn mitochondrion', 10.5, c44.tealInk, 'middle'))
   parts.push(cell4DEllipse(ax, 196, 70, 54, 'none', c44.green, 2.6))
   parts.push(cell4DEllipse(ax, 196, 62, 47, 'none', c44.green, 2))
   parts.push(cell4DTxt(ax, 268, 'AUTOPHAGY', 12, c44.green, 'middle', '700'))
-  parts.push(cell4DTxt(ax, 286, 'a double membrane wraps the organelle —', 10.5, c44.tealInk, 'middle'))
+  parts.push(cell4DTxt(ax, 286, 'a double membrane wraps it —', 10.5, c44.tealInk, 'middle'))
   parts.push(cell4DTxt(ax, 302, 'the AUTOPHAGOSOME ferries it', 10.5, c44.tealInk, 'middle'))
   parts.push(cell4DArrow(ax - 74, 240, lcx + 104, 240, c44.green, 2.6))
   parts.push(cell4DTxt(734, 250, 'fusion', 11, c44.green, 'middle', '700'))
@@ -2093,7 +2095,7 @@ const cell4EFig1 = (o: { aria: string }): string => {
   const memY = py + 188
   for (let i = 2; i < 4; i++) {
     parts.push(cell4EBlock(px[i] + 8, memY, pw - 16, 12, c45.panel, c45.teal, 1.8))
-    parts.push(cell4ETxt(px[i] + pw / 2, memY + 30, 'ER membrane', 10.5, c45.tealInk, 'middle', '700'))
+    parts.push(cell4ETxt(i === 3 ? px[i] + pw / 2 - 58 : px[i] + pw / 2, memY + 30, 'ER membrane', 10.5, c45.tealInk, 'middle', '700'))
     parts.push(cell4ETxt(px[i] + pw / 2, py + ph - 12, 'ER LUMEN', 11, c45.tealInk, 'middle', '700'))
   }
 
@@ -2249,8 +2251,8 @@ const cell4EFig3 = (o: { aria: string }): string => {
   /* lane 3 — clathrin TGN → endosome */
   parts.push(cell4EArrow(790, 290, 790, 342, c45.amber, 4))
   parts.push(cell4ETxt(880, 316, 'clathrin', 11.5, c45.amber, 'middle', '700'))
-  parts.push(cell4ETxt(560, 316, 'TGN → endosome: lysosomal', 10, c45.tealInk, 'middle'))
-  parts.push(cell4ETxt(560, 332, 'enzymes (M6P-tagged) and secretory cargo', 10, c45.tealInk, 'middle'))
+  parts.push(cell4ETxt(860, 300, 'TGN → endosome: lysosomal', 10, c45.tealInk, 'middle', '700'))
+  parts.push(cell4ETxt(640, 340, 'enzymes (M6P-tagged) and secretory cargo', 10, c45.tealInk, 'middle'))
 
   /* lane 4 — clathrin endocytosis: plasma membrane → endosome */
   parts.push(cell4EArrow(364, 394, 636, 394, c45.amber, 4))
@@ -2260,10 +2262,10 @@ const cell4EFig3 = (o: { aria: string }): string => {
   /* the secretory exit (dashed) */
   parts.push(cell4EPath('M 660 290 L 400 330 L 368 346', c45.mid, 2.4, '6 5'))
   parts.push(cell4EHead(368, 346, 200, c45.mid, 8.5))
-  parts.push(cell4ETxt(520, 300, 'exocytosis lane (uncoated vesicles out)', 10, c45.tealInk, 'middle'))
+  parts.push(cell4ETxt(620, 270, 'exocytosis lane (uncoated vesicles out)', 10, c45.tealInk, 'middle'))
 
-  parts.push(cell4ERect(60, 452 - 34, 880, 34, c45.panel, c45.green, 2))
-  parts.push(cell4ETxt(W / 2, 438, 'THE CENSUS: 3 families × 3 directions — COPII forward, COPI back, clathrin down; every vesicle wears one', 11.5, c45.ink, 'middle', '700'))
+  parts.push(cell4ERect(60, 428, 880, 34, c45.panel, c45.green, 2))
+  parts.push(cell4ETxt(W / 2, 448, 'THE CENSUS: 3 families × 3 directions — COPII forward, COPI back, clathrin down; every vesicle wears one', 11.5, c45.ink, 'middle', '700'))
   return cell4ESvg(W, H, o.aria, parts)
 }
 
@@ -2284,7 +2286,7 @@ const cell4EFig4 = (o: { aria: string }): string => {
   /* v-SNAREs on the vesicle bottom */
   for (const vx of [156, 186, 216, 246]) {
     parts.push(cell4ELine(vx, 214, vx, 244, c45.orange, 3))
-    parts.push(cell4ETxt(vx, 260, 'v', 10, c45.orange, 'middle', '700'))
+    parts.push(cell4ETxt(vx - 8, 238, 'v', 10, c45.orange, 'middle', '700'))
   }
   /* target membrane */
   parts.push(cell4EBlock(70, 280, 400, 12, c45.panel, c45.teal, 1.8))
@@ -2303,10 +2305,10 @@ const cell4EFig4 = (o: { aria: string }): string => {
   parts.push(cell4ETxt(330, 262, 'membranes pulled flush', 10.5, c45.tealInk, 'middle'))
   /* fusion result */
   parts.push(cell4EArrow(200, 312, 200, 352, c45.green, 2.8))
-  parts.push(cell4ETxt(200, 374, 'fusion — cargo delivered', 11, c45.green, 'middle', '700'))
+  parts.push(cell4ETxt(200, 390, 'fusion — cargo delivered', 11, c45.green, 'middle', '700'))
   /* NSF */
   parts.push(cell4ERing(96, 360, 18, c45.white, c45.red, 2.4))
-  parts.push(cell4ETxt(96, 365, 'NSF', 10, c45.red, 'middle', '700'))
+  parts.push(cell4ETxt(96, 365, 'NSF', 10.5, c45.red, 'middle', '700'))
   parts.push(cell4ETxt(150, 356, 'NSF untangles the zip', 10.5, c45.red, 'start', '700'))
   parts.push(cell4ETxt(150, 372, 'so the SNAREs can be used again', 10, c45.tealInk, 'start'))
 
@@ -2323,8 +2325,8 @@ const cell4EFig4 = (o: { aria: string }): string => {
   parts.push(cell4ETxt(835, 194, 'an escaped resident', 10.5, c45.tealInk, 'middle'))
   parts.push(cell4ETxt(835, 212, 'turns up here', 10.5, c45.tealInk, 'middle'))
   /* the escapee */
-  parts.push(cell4EDot(800, 190, c45.orange, 7))
-  parts.push(cell4ETxt(800, 176, 'KDEL cargo', 9.5, c45.orange, 'middle', '700'))
+  parts.push(cell4EDot(868, 232, c45.orange, 7))
+  parts.push(cell4ETxt(868, 254, 'KDEL cargo', 9.5, c45.orange, 'middle', '700'))
   /* COPI fetch arrow back */
   parts.push(cell4EArrow(756, 200, 694, 200, c45.orange, 4))
   parts.push(cell4ETxt(725, 188, 'COPI fetches', 11, c45.orange, 'middle', '700'))
@@ -5598,7 +5600,7 @@ export const chapter4: Chapter = {
   slug: 'endomembrane-system',
   title: 'The Endomembrane System',
   summary:
-    'The manufacturing network: the nuclear envelope with its pores as the information gate; the endoplasmic reticulum\u2019s two faces (rough with ribosomes as the protein factory, smooth as the lipid-and-detox line); the Golgi apparatus as the postal sorting centre with its cis and trans faces; lysosomes as the recycling stomach with the Tay-Sachs register priced honestly; vacuoles — the plant cell\u2019s water tower; and vesicular traffic as the whole system\u2019s bloodstream, with the secretion path traced from ribosome to plasma membrane.',
+    'The endomembrane system’s network.',
   status: 'complete',
   lessons: [lessonCell401, lessonCell402, lessonCell403, lessonCell404, lessonCell405],
 }

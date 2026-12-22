@@ -138,7 +138,7 @@ const cell4Fig1 = (o: { aria: string }): string => {
   const memY = py + 188
   for (let i = 2; i < 4; i++) {
     parts.push(cell4Block(px[i] + 8, memY, pw - 16, 12, c45.panel, c45.teal, 1.8))
-    parts.push(cell4Txt(px[i] + pw / 2, memY + 30, 'ER membrane', 10.5, c45.tealInk, 'middle', '700'))
+    parts.push(cell4Txt(i === 3 ? px[i] + pw / 2 - 58 : px[i] + pw / 2, memY + 30, 'ER membrane', 10.5, c45.tealInk, 'middle', '700'))
     parts.push(cell4Txt(px[i] + pw / 2, py + ph - 12, 'ER LUMEN', 11, c45.tealInk, 'middle', '700'))
   }
 
@@ -294,8 +294,8 @@ const cell4Fig3 = (o: { aria: string }): string => {
   /* lane 3 — clathrin TGN → endosome */
   parts.push(cell4Arrow(790, 290, 790, 342, c45.amber, 4))
   parts.push(cell4Txt(880, 316, 'clathrin', 11.5, c45.amber, 'middle', '700'))
-  parts.push(cell4Txt(560, 316, 'TGN → endosome: lysosomal', 10, c45.tealInk, 'middle'))
-  parts.push(cell4Txt(560, 332, 'enzymes (M6P-tagged) and secretory cargo', 10, c45.tealInk, 'middle'))
+  parts.push(cell4Txt(860, 300, 'TGN → endosome: lysosomal', 10, c45.tealInk, 'middle', '700'))
+  parts.push(cell4Txt(640, 340, 'enzymes (M6P-tagged) and secretory cargo', 10, c45.tealInk, 'middle'))
 
   /* lane 4 — clathrin endocytosis: plasma membrane → endosome */
   parts.push(cell4Arrow(364, 394, 636, 394, c45.amber, 4))
@@ -305,10 +305,10 @@ const cell4Fig3 = (o: { aria: string }): string => {
   /* the secretory exit (dashed) */
   parts.push(cell4Path('M 660 290 L 400 330 L 368 346', c45.mid, 2.4, '6 5'))
   parts.push(cell4Head(368, 346, 200, c45.mid, 8.5))
-  parts.push(cell4Txt(520, 300, 'exocytosis lane (uncoated vesicles out)', 10, c45.tealInk, 'middle'))
+  parts.push(cell4Txt(620, 270, 'exocytosis lane (uncoated vesicles out)', 10, c45.tealInk, 'middle'))
 
-  parts.push(cell4Rect(60, 452 - 34, 880, 34, c45.panel, c45.green, 2))
-  parts.push(cell4Txt(W / 2, 438, 'THE CENSUS: 3 families × 3 directions — COPII forward, COPI back, clathrin down; every vesicle wears one', 11.5, c45.ink, 'middle', '700'))
+  parts.push(cell4Rect(60, 428, 880, 34, c45.panel, c45.green, 2))
+  parts.push(cell4Txt(W / 2, 448, 'THE CENSUS: 3 families × 3 directions — COPII forward, COPI back, clathrin down; every vesicle wears one', 11.5, c45.ink, 'middle', '700'))
   return cell4Svg(W, H, o.aria, parts)
 }
 
@@ -329,7 +329,7 @@ const cell4Fig4 = (o: { aria: string }): string => {
   /* v-SNAREs on the vesicle bottom */
   for (const vx of [156, 186, 216, 246]) {
     parts.push(cell4Line(vx, 214, vx, 244, c45.orange, 3))
-    parts.push(cell4Txt(vx, 260, 'v', 10, c45.orange, 'middle', '700'))
+    parts.push(cell4Txt(vx - 8, 238, 'v', 10, c45.orange, 'middle', '700'))
   }
   /* target membrane */
   parts.push(cell4Block(70, 280, 400, 12, c45.panel, c45.teal, 1.8))
@@ -348,10 +348,10 @@ const cell4Fig4 = (o: { aria: string }): string => {
   parts.push(cell4Txt(330, 262, 'membranes pulled flush', 10.5, c45.tealInk, 'middle'))
   /* fusion result */
   parts.push(cell4Arrow(200, 312, 200, 352, c45.green, 2.8))
-  parts.push(cell4Txt(200, 374, 'fusion — cargo delivered', 11, c45.green, 'middle', '700'))
+  parts.push(cell4Txt(200, 390, 'fusion — cargo delivered', 11, c45.green, 'middle', '700'))
   /* NSF */
   parts.push(cell4Ring(96, 360, 18, c45.white, c45.red, 2.4))
-  parts.push(cell4Txt(96, 365, 'NSF', 10, c45.red, 'middle', '700'))
+  parts.push(cell4Txt(96, 365, 'NSF', 10.5, c45.red, 'middle', '700'))
   parts.push(cell4Txt(150, 356, 'NSF untangles the zip', 10.5, c45.red, 'start', '700'))
   parts.push(cell4Txt(150, 372, 'so the SNAREs can be used again', 10, c45.tealInk, 'start'))
 
@@ -368,8 +368,8 @@ const cell4Fig4 = (o: { aria: string }): string => {
   parts.push(cell4Txt(835, 194, 'an escaped resident', 10.5, c45.tealInk, 'middle'))
   parts.push(cell4Txt(835, 212, 'turns up here', 10.5, c45.tealInk, 'middle'))
   /* the escapee */
-  parts.push(cell4Dot(800, 190, c45.orange, 7))
-  parts.push(cell4Txt(800, 176, 'KDEL cargo', 9.5, c45.orange, 'middle', '700'))
+  parts.push(cell4Dot(868, 232, c45.orange, 7))
+  parts.push(cell4Txt(868, 254, 'KDEL cargo', 9.5, c45.orange, 'middle', '700'))
   /* COPI fetch arrow back */
   parts.push(cell4Arrow(756, 200, 694, 200, c45.orange, 4))
   parts.push(cell4Txt(725, 188, 'COPI fetches', 11, c45.orange, 'middle', '700'))

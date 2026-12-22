@@ -2386,3 +2386,8 @@ strays-backup*
 # exception: ENG RUN 33 som ch.9 ground engine + key probe (bank-first, committed every ship)
 !/scripts/pin_check_sm9.py
 !/scripts/probe_sm9_keys.py
+# exception: EXAM-GAP RUN 44 close-chain + riders (the run-43 precedent)
+!/scripts/assemble_anat6.py
+!/scripts/verify-anat-ch06.ts
+!/scripts/e2e-cellbio4.sh
+!/scripts/e2e-cellbio4-lesson.page.js

@@ -129,31 +129,27 @@ const cell4Fig1 = (o: { aria: string }): string => {
   parts.push(cell4Arrow(px(8) + 14, oy, px(8) + 26, oy, c44.ink, 2))
   for (let p = 0; p <= 8; p++) {
     parts.push(cell4Line(px(p), oy, px(p), oy + 8, c44.ink, 2))
-    parts.push(cell4Txt(px(p), oy + 27, 'pH ' + String(p), 11, c44.ink, 'middle'))
+    parts.push(cell4Txt(px(p), oy + 24, 'pH ' + String(p), 11, c44.ink, 'middle'))
   }
-  parts.push(cell4Txt(px(8) - 30, oy + 46, 'lumen acidity →', 11.5, c44.ink, 'middle', '700'))
+  parts.push(cell4Txt(876, 420, 'lumen acidity →', 11.5, c44.ink, 'middle', '700'))
 
   /* the neutral mark at pH 7 */
   parts.push(cell4Line(px(7), 84, px(7), oy, c44.teal, 1.8, '6 5'))
   parts.push(cell4Txt(px(7), 100, 'the neutral mark, pH 7.0', 10.5, c44.tealInk, 'middle', '700'))
 
-  /* row tracks */
+  /* row tracks — notes and names re-homed clear of the two ledger cards */
   const rows = [
-    { y: 150, name: 'lysosomal lumen', lo: 4.5, hi: 5.0, fill: c44.orange, note: 'pH 4.5–5.0 — the stomach' },
-    { y: 218, name: 'plant vacuole', lo: 5.5, hi: 5.5, fill: c44.teal, note: 'pH ≈ 5.5 — the sap' },
-    { y: 286, name: 'cytosol', lo: 7.2, hi: 7.2, fill: c44.green, note: 'pH 7.2 — near neutral' },
+    { y: 150, name: 'lysosomal lumen', lo: 4.5, hi: 5.0, fill: c44.orange, note: 'pH 4.5–5.0 — the stomach', nx: 540, nanchor: 'middle' as const },
+    { y: 218, name: 'plant vacuole', lo: 5.5, hi: 5.5, fill: c44.teal, note: 'pH ≈ 5.5 — the sap', nx: 616, nanchor: 'end' as const },
+    { y: 286, name: 'cytosol', lo: 7.2, hi: 7.2, fill: c44.green, note: 'pH 7.2 — near neutral', nx: 142, ny: 311, nanchor: 'end' as const },
   ]
   for (const row of rows) {
     parts.push(cell4Line(x0, row.y, px(8), row.y, c44.faint, 1.6))
     const bx = px(row.lo)
     const bw = Math.max(px(row.hi) - px(row.lo), 6)
     parts.push(cell4Block(bx, row.y - 13, bw, 26, row.fill, c44.ink, 2))
-    if (row.hi > row.lo) {
-      parts.push(cell4Txt(bx + bw / 2, row.y - 20, row.note, 11, c44.orange, 'middle', '700'))
-    } else {
-      parts.push(cell4Txt(bx + 8, row.y - 20, row.note, 11, row.fill === c44.teal ? c44.tealInk : c44.green, 'start', '700'))
-    }
-    parts.push(cell4Txt(bx - 12, row.y + 5, row.name, 11.5, c44.ink, 'end', '700'))
+    parts.push(cell4Txt(row.nx, row.ny ?? row.y - 20, row.note, 11, row.fill === c44.orange ? c44.orange : row.fill === c44.teal ? c44.tealInk : c44.green, row.nanchor, '700'))
+    parts.push(cell4Txt(x0 - 8, row.y + 5, row.name, 11.5, c44.ink, 'end', '700'))
   }
 
   /* the V-ATPase pump feeding the lysosome band */
@@ -329,12 +325,14 @@ const cell4Fig4 = (o: { aria: string }): string => {
   parts.push(cell4Txt(W / 2, 28, 'two digestion paths, one stomach: phagocytosis’s food vacuoles and autophagy’s autophagosomes both fuse with the lysosome', 13, c44.ink, 'middle', '700'))
   parts.push(cell4Txt(W / 2, 50, 'either way the ending is identical — acid hydrolases at pH 4.5–5.0, and monomers recycled to the cytosol', 11.5, c44.tealInk, 'middle'))
 
-  /* the lysosome at centre */
+  /* the lysosome at centre — the two labels re-homed with a leader so the
+     enzyme-dot ring stays readable */
   const lcx = 490
   const lcy = 218
   parts.push(cell4Ring(lcx, lcy, 92, c44.panel2, c44.green, 3))
-  parts.push(cell4Txt(lcx, lcy - 34, 'THE LYSOSOME', 13, c44.ink, 'middle', '700'))
-  parts.push(cell4Txt(lcx, lcy - 14, 'pH 4.5–5.0', 11.5, c44.orange, 'middle', '700'))
+  parts.push(cell4Txt(320, 120, 'THE LYSOSOME', 13, c44.ink, 'end', '700'))
+  parts.push(cell4Txt(320, 140, 'pH 4.5–5.0', 11.5, c44.orange, 'end', '700'))
+  parts.push(cell4Line(328, 130, 420, 170, c44.amber, 1.8, '5 4'))
   const hdots = [[-40, -8], [-22, -34], [0, -46], [24, -30], [42, -6], [30, 22], [8, 38], [-18, 30], [-42, 18], [2, -8], [-24, 6], [26, 4]]
   for (const [dx, dy] of hdots) parts.push(cell4Dot(lcx + dx, lcy + dy, c44.red, 5))
   parts.push(cell4Txt(lcx, lcy + 62, 'more than 50 acid hydrolases', 10.5, c44.red, 'middle', '700'))
@@ -356,11 +354,11 @@ const cell4Fig4 = (o: { aria: string }): string => {
   const ax = 884
   parts.push(cell4Ellipse(ax, 196, 54, 40, c44.panel, c44.amber, 2.4))
   parts.push(cell4Path(`M ${ax - 30} 196 L ${ax - 12} 188 L ${ax + 6} 200 L ${ax + 24} 190`, c44.amber, 2.2))
-  parts.push(cell4Txt(ax, 148, 'a worn mitochondrion', 10.5, c44.tealInk, 'middle'))
+  parts.push(cell4Txt(ax, 134, 'a worn mitochondrion', 10.5, c44.tealInk, 'middle'))
   parts.push(cell4Ellipse(ax, 196, 70, 54, 'none', c44.green, 2.6))
   parts.push(cell4Ellipse(ax, 196, 62, 47, 'none', c44.green, 2))
   parts.push(cell4Txt(ax, 268, 'AUTOPHAGY', 12, c44.green, 'middle', '700'))
-  parts.push(cell4Txt(ax, 286, 'a double membrane wraps the organelle —', 10.5, c44.tealInk, 'middle'))
+  parts.push(cell4Txt(ax, 286, 'a double membrane wraps it —', 10.5, c44.tealInk, 'middle'))
   parts.push(cell4Txt(ax, 302, 'the AUTOPHAGOSOME ferries it', 10.5, c44.tealInk, 'middle'))
   parts.push(cell4Arrow(ax - 74, 240, lcx + 104, 240, c44.green, 2.6))
   parts.push(cell4Txt(734, 250, 'fusion', 11, c44.green, 'middle', '700'))

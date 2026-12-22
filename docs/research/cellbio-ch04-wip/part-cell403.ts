@@ -171,7 +171,7 @@ const cell4Fig1 = (o: { aria: string }): string => {
   parts.push(cell4Txt(cM.x, cM.y + 4, 'M', 10.5, c43.tealInk, 'middle', '700'))
   for (const cap of caps) {
     parts.push(cell4Ring(cap.x, cap.y, 9, c43.white, c43.orange, 2.2))
-    parts.push(cell4Txt(cap.x, cap.y + 4, 'G', 10, c43.orange, 'middle', '700'))
+    parts.push(cell4Txt(cap.x, cap.y + 4, 'G', 10.5, c43.orange, 'middle', '700'))
   }
 
   /* family legend + counts under the tree */
@@ -277,13 +277,13 @@ const cell4Fig3 = (o: { aria: string }): string => {
     { y: 330, face: 'CIS', color: c43.teal, enzyme: 'mannosidase I', action: 'trims three mannose off the 14-sugar tree' },
     { y: 252, face: 'MEDIAL', color: c43.amber, enzyme: 'GlcNAc-transferase I', action: 'adds the first GlcNAc — the complex-tree commit' },
     { y: 174, face: 'TRANS', color: c43.orange, enzyme: 'galactosyltransferase', action: 'adds galactose to the growing branch tips' },
-    { y: 96, face: 'TGN', color: c43.green, enzyme: 'sialyltransferase + the M6P receptor read', action: 'caps with sialic acid; sorts tagged enzymes to the lysosome' },
+    { y: 96, face: 'TGN', color: c43.green, enzyme: 'sialyltransferase + the M6P receptor read', action: 'caps with sialic acid; the M6P sort targets the lysosome' },
   ]
   for (const s of slabs) {
     parts.push(cell4Rect(80, s.y, 560, 62, c43.panel, s.color, 2.2))
     parts.push(cell4Txt(120, s.y + 28, s.face, 13, s.color, 'start', '700'))
     parts.push(cell4Txt(120, s.y + 48, s.enzyme, 11.5, c43.ink, 'start', '700'))
-    parts.push(cell4Txt(400, s.y + 28, s.action, 11, c43.tealInk, 'start'))
+    parts.push(cell4Txt(s.face === 'TGN' ? 330 : 400, s.y + 28, s.action, 11, c43.tealInk, 'start'))
     parts.push(cell4Txt(400, s.y + 48, 'resident here — acts before passing the cargo on', 10, c43.tealInk, 'start'))
   }
   /* flow arrows up the left rail */
@@ -348,9 +348,9 @@ const cell4Fig4 = (o: { aria: string }): string => {
   parts.push(cell4Txt(660, 386, 'are final here', 10, c43.orange, 'middle'))
 
   /* the sugar-writer band above the stack */
-  parts.push(cell4Rect(330, 84, 330, 44, c43.panel, c43.orange, 2))
-  parts.push(cell4Txt(495, 104, 'IN BETWEEN: the sugar-writers stamp', 11, c43.ink, 'middle', '700'))
-  parts.push(cell4Txt(495, 120, 'every departing protein’s address', 10.5, c43.tealInk, 'middle'))
+  parts.push(cell4Rect(330, 76, 330, 44, c43.panel, c43.orange, 2))
+  parts.push(cell4Txt(495, 96, 'IN BETWEEN: the sugar-writers stamp', 11, c43.ink, 'middle', '700'))
+  parts.push(cell4Txt(495, 112, 'every departing protein’s address', 10.5, c43.tealInk, 'middle'))
 
   /* export vesicles at the right */
   for (const v of [{ x: 726, y: 160 }, { x: 748, y: 216 }, { x: 730, y: 272 }]) {

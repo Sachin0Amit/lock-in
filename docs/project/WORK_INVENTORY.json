@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-22 10:09:29 (Asia/Kolkata)",
+  "generated": "2026-12-23 03:32:18 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -96656,7 +96656,7 @@
             "number": 4,
             "slug": "endomembrane-system",
             "title": "The Endomembrane System",
-            "summary": "The manufacturing network: the nuclear envelope with its pores as the information gate; the endoplasmic reticulum’s two faces (rough with ribosomes as the protein factory, smooth as the lipid-and-detox line); the Golgi apparatus as the postal sorting centre with its cis and trans faces; lysosomes as the recycling stomach with the Tay-Sachs register priced honestly; vacuoles — the plant cell’s water tower; and vesicular traffic as the whole system’s bloodstream, with the secretion path traced from ribosome to plasma membrane.",
+            "summary": "The endomembrane system’s network.",
             "status": "complete",
             "lessonsWritten": 5,
             "plannedLessons": [],
@@ -100076,7 +100076,7 @@
         "description": "The medical anatomical discipline: the language and planes first (the anatomical position, the directional terms, the planes and the imaging cross-sections); the regional register — the upper limb from the shoulder’s brachial plexus to the hand’s thenar eminence; the thorax with its walls, the pleural cavities, the mediastinum and the heart’s surface anatomy; the abdomen’s nine-region map with the peritoneal reflections and the retroperitoneal organs; the pelvis and lower limb with the pelvic diaphragm and the femoral triangle; the head and neck with the triangles, the cranial nerves’ exits and the cervical fascia; the neuroanatomy core (the spinal cord’s tracts, the brainstem’s levels, the basal ganglia, the ventricles and the cortical lobes with the internal capsule’s honesty); the embryological view cross-referenced for the congenital register; the sectional-and-imaging correlate (the CT and MRI planes read with the landmarks); and the living-and-clinical craft — the surface projections, the percussion-and-auscultation landmarks and the common nerve-injury registers priced for the ward.",
         "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 5,
+        "chaptersWritten": 6,
         "chapters": [
           {
             "number": 1,
@@ -101401,16 +101401,283 @@
             "slug": "neuroanatomy",
             "title": "The Neuroanatomy Core",
             "summary": "The brain’s register: the spinal cord’s architecture (the grey-and-white matter, the ascending-and-descending tracts — the corticospinal-and-spinothalamic-and-posterior-column honesty with the clinical hemisection’s Brown-Sequard receipt); the brainstem’s three levels (the midbrain, pons and medulla with the cranial-nerve nuclei’s honesty); the cerebellum’s basal-ganglia registers (the movement’s modulators with the Parkinson’s Huntington’s clinical honesty previewed); the diencephalon (the thalamus as the relay, the hypothalamus as the homeostatic head); the cerebral hemispheres’ lobes-and-areas (the cortical map with the Broca’s Wernicke’s language honesty); the ventricles-and-CSF (the production-and-absorption with the hydrocephalus consequence); and the blood supply (the circle of Willis with the stroke syndromes priced straight).",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Cord’s Tracts with the Hemisection Receipt",
-              "The Brainstem’s Levels Named",
-              "The Language Areas’ Honesty",
-              "The Circle-and-Stroke Register Priced Straight"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "anat-the-cords-tracts-and-the-hemisection-receipt",
+                "number": "6.1",
+                "title": "The Cord’s Tracts with the Hemisection Receipt",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8194,
+                "readMins": 41,
+                "concepts": [
+                  "gray matter horns",
+                  "dorsal column–medial lemniscus",
+                  "spinothalamic tract",
+                  "lateral corticospinal tract",
+                  "anterior white commissure",
+                  "pyramidal decussation",
+                  "conus medullaris",
+                  "Brown-Séquard syndrome"
+                ],
+                "objectives": [
+                  "Recite the cord’s census — 8 + 12 + 5 + 5 + 1 = 31 segments — and price the conus medullaris at L1–L2 with the cauda equina below it.",
+                  "Draw the three ladders — dorsal column–medial lemniscus, spinothalamic and lateral corticospinal — each with its entry, its crossing address and its side of loss.",
+                  "Recompute the pyramid census: about 1 million fibers, 700,000 of them small myelinated at 1–4 µm — the 70% share — with 85% crossing inside Last’s 75 to 90 live range.",
+                  "Write the six-sign Brown-Séquard receipt for a right T10 hemisection and read its sides: right, right, right, left, right, left.",
+                  "Apply the side model to any level: ask whether each tract decussated above the lesion, and price the at-level band and the spared half."
+                ],
+                "prerequisites": [
+                  "anat-the-recurrent-laryngeal-honesty-priced"
+                ],
+                "sources": [
+                  "lasts-brainstem-ground",
+                  "statpearls-spinal-cord",
+                  "statpearls-brown-sequard",
+                  "teachmeanatomy-ascending-tracts",
+                  "moore-coa-register"
+                ],
+                "blockCounts": {
+                  "para": 15,
+                  "callout": 6,
+                  "heading": 7,
+                  "list": 1,
+                  "equation": 2,
+                  "derivation": 3,
+                  "figure": 4,
+                  "table": 2,
+                  "example": 3,
+                  "formula": 3,
+                  "terms": 2,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "anat-the-brainstems-levels-named",
+                "number": "6.2",
+                "title": "The Brainstem’s Levels Named",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7615,
+                "readMins": 38,
+                "concepts": [
+                  "midbrain tectum",
+                  "cerebral aqueduct",
+                  "pons transverse fibers",
+                  "medullary pyramids",
+                  "pyramidal decussation",
+                  "cranial-nerve nuclei columns",
+                  "inferior olive",
+                  "fourth ventricle"
+                ],
+                "objectives": [
+                  "Read the brainstem as 3 levels and recite the cranial-nerve census: 2 + 4 + 4 = 10, with I and II priced to the forebrain.",
+                  "Name each level’s landmarks — the tectum’s 4 colliculi and the aqueduct of Sylvius, the pons’ transverse fibers and middle cerebellar peduncle, the medulla’s pyramids and olive — and price the injury at each.",
+                  "Recompute the pyramid census: about 1 million fibers each, 2 million in the pair, 85% crossing inside Last’s 75 to 90 live range, 15% staying uncrossed.",
+                  "Walk the fourth ventricle’s floor and seat the trigones and nuclei by the rule of thumb.",
+                  "Derive the two law-signs at survey depth — the trochlear exception and the Weber’s crossing — from the levels alone."
+                ],
+                "prerequisites": [
+                  "anat-the-cords-tracts-and-the-hemisection-receipt"
+                ],
+                "sources": [
+                  "lasts-brainstem-ground",
+                  "statpearls-spinal-cord",
+                  "moore-coa-register",
+                  "grays-students-register"
+                ],
+                "blockCounts": {
+                  "para": 17,
+                  "callout": 5,
+                  "heading": 8,
+                  "figure": 4,
+                  "derivation": 2,
+                  "list": 1,
+                  "table": 2,
+                  "equation": 1,
+                  "formula": 2,
+                  "example": 3,
+                  "terms": 2,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 11
+              },
+              {
+                "id": "anat-the-language-areas-honesty",
+                "number": "6.3",
+                "title": "The Language Areas’ Honesty",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7203,
+                "readMins": 36,
+                "concepts": [
+                  "Broca’s area",
+                  "Wernicke’s area",
+                  "arcuate fasciculus",
+                  "Brodmann areas",
+                  "dominant hemisphere",
+                  "expressive aphasia",
+                  "receptive aphasia",
+                  "conduction aphasia"
+                ],
+                "objectives": [
+                  "Place the language map on the dominant hemisphere and price the 95% left-dominant split with its 5% atypical remainder.",
+                  "Pin Broca’s area — BA 44 + 45 in the inferior frontal gyrus — to expressive aphasia’s non-fluent, comprehension-intact register.",
+                  "Pin Wernicke’s area — BA 22 in the posterior superior temporal gyrus — to receptive aphasia’s fluent, comprehension-lost register.",
+                  "Trace the arcuate fasciculus from BA 22 to BA 44/45 and derive conduction aphasia as the disconnection receipt: repetition alone lost.",
+                  "Run the aphasia table at the bedside — fluency, comprehension, repetition — and separate aphasia from dysarthria."
+                ],
+                "prerequisites": [
+                  "anat-the-brainstems-levels-named"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 17,
+                  "callout": 10,
+                  "list": 1,
+                  "heading": 7,
+                  "figure": 4,
+                  "terms": 2,
+                  "table": 1,
+                  "example": 3,
+                  "derivation": 1,
+                  "formula": 2,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 4,
+                  "insight": 2,
+                  "historical": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 11
+              },
+              {
+                "id": "anat-the-circle-and-the-stroke-register",
+                "number": "6.4",
+                "title": "The Circle and the Stroke Register Priced Straight",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7937,
+                "readMins": 40,
+                "concepts": [
+                  "circle of Willis",
+                  "anterior communicating artery",
+                  "posterior communicating artery",
+                  "middle cerebral artery",
+                  "homunculus territory",
+                  "homonymous hemianopia",
+                  "choroid plexus",
+                  "hydrocephalus"
+                ],
+                "objectives": [
+                  "Recite the circle of Willis as a census — 2 + 1 + 2 + 2 + 2 = 9 named vessels — and walk the vertebrobasilar inflow from the subclavians to the PCA pair.",
+                  "Sort any stroke stem by the homunculus: ACA medial leg, MCA lateral face and arm (the commonest territory), PCA occipital vision with homonymous hemianopia.",
+                  "Print the Wallenberg receipt — the lateral medullary wedge’s 5 signs — and explain the crossed sensory finding by the decussations’ heights.",
+                  "Run the CSF arithmetic cold: 0.35 mL each minute, 504 ≈ 500 mL a day made, 150 mL held, about 3.3 renewals a day, and the +144 mL drift that is the hydrocephalus arithmetic.",
+                  "Name the ventricular chain end to end and price the aqueduct as the narrowest link whose stenosis is the classic obstructive register."
+                ],
+                "prerequisites": [
+                  "anat-the-brainstems-levels-named"
+                ],
+                "sources": [
+                  "wiki-circle-of-willis",
+                  "statpearls-brown-sequard",
+                  "lasts-brainstem-ground",
+                  "moore-coa-register",
+                  "grays-students-register"
+                ],
+                "blockCounts": {
+                  "para": 14,
+                  "callout": 6,
+                  "heading": 7,
+                  "figure": 4,
+                  "list": 1,
+                  "table": 2,
+                  "formula": 2,
+                  "equation": 1,
+                  "derivation": 2,
+                  "example": 3,
+                  "terms": 2,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 30949
           },
           {
             "number": 7,
@@ -107044,13 +107311,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 716,
-      "totalLines": 852439,
+      "totalLines": 852428,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 807544,
+        "src/data/library (content model + books)": 807533,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -204783,34 +205050,270 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "20423ab1dfdcbbd0fd88b6a853046ce0adfcb097",
+      "short": "20423ab1",
+      "date": "2026-12-22 04:40",
+      "message": "figures lane: run 56 — al-zero-and-negative-exponents-another-repair 2.2 enriched on the reconciled tree (stale-tree reconcile: 0 local-only commits, 2696 strays backed up, reset to origin/main ae4555b6, fire-30's unshipped work re-applied verified byte-identical: the 46-breach ch-02.ts repalette + slot-2 raster + 3 audit rows; Pass A 2/2 body clean DOM 0 + VLM light+dark at full res, sheet misreads overturned at source; Pass B slot-2 storybook watercolor raster shipped 5/5 (the ladder-of-exponents scene, kind:'image' wired, prose-referenced, SOURCE_LOG provenance); Pass C +6 solution SVGs wired with code-verified values (parity-through-bar, two-route-1/16, exponent-chain, flip-back-tower, decay-walk, sandwich-line); DOM 0 all 8 expanded SVGs; VLM light 6/6 + dark 6/6, the top-edge title slice proven a crop-offset artifact by full-page inspection; gates tsc 0 repo-wide / scoped eslint 0 / pack verify PASS 1075 written / route 200 / KaTeX 269 nodes 0 errors / e2e-al-22 desktop+mobile 390+dark ALL PASS quiz 5/5; ledgers WORKLOG root+project + FIGURE_AUDIT_LOG +5 + SOURCE_LOG + queue touched 2->9 done (85/990) + pointer -> run 57 lesson 2.3 al-scientific-notation-and-orders-of-magnitude styleCursor 3 + PROGRESS + WORK_INVENTORY regenerated; no token in any file",
+      "filesChanged": 10,
+      "insertions": 7815,
+      "deletions": 7590,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 18,
+          "del": 11
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 186,
+          "del": 9
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 7149,
+          "del": 7149
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 80,
+          "del": 374
+        },
+        {
+          "path": "public/figures/elementary-algebra/al-zero-and-negative-exponents-another-repair.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-02.ts",
+          "add": 297,
+          "del": 47
+        }
+      ]
+    },
+    {
+      "sha": "f9909e3f87800bdd206bce557616040b0c262a77",
+      "short": "f9909e3f",
+      "date": "2026-12-22 04:40",
+      "message": "figures lane: run 56 push record + the honest budget deferral (lesson 2.3 rides run 57 whole) — no token in any file",
+      "filesChanged": 2,
+      "insertions": 8,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c0aaaa7900bc1c597d04639f52abc5d18640ce2a",
+      "short": "c0aaaa79",
+      "date": "2026-12-22 08:40",
+      "message": "ENG RUN 33 ground banked: som ch.9 'Columns, Buckling and Energy Methods' — pin_check_sm9.py 43/43 ALL GREEN (C1 end-condition census both axes two-roads incl. FD eigenvalue + exact tan-root 4.4934095, C3 slenderness/Johnson/crushing 6,000 kN, C4 secant one-read + RK4 two-roads, C5 Castigliano lands the three ch.8 anchors 2.5/2.875/1.5e-3 as the FIFTH road, C6 energy family shear 0.312%, C7 impact IF 110.5490758 + energy identity + exact IF 12 at h 0.5, C8 keys seated [1,0,4,1,3]/[3,2,0,0,1]/[3,4,1,0,0]/[0,3,1,4,4] probed FREE vs live 749-census + 29-bank min spread 2); probe_sm9_keys.py; fresh census dump 1075 lessons; SM_CH09_MASTER_PLAN.md + 4 seat specs banked pre-prose (bank-first law); reference ground: Beer 7e ch.10 arc (CVUT mirror DOWN this fire, honest log), Gere 9e ch.11 Cengage LIVE-confirmed, NPTEL 105103684 W11-12 lecs 39-48 LIVE-extracted, Purdue ME323 topic 18 PDF fetched, LibreTexts ch.15 arc, GATE ME register — REFERENCE_EXTRACT.md banked",
+      "filesChanged": 11,
+      "insertions": 1384,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch09-wip/SM_CH09_MASTER_PLAN.md",
+          "add": 149,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch09-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch09-wip/refs/REFERENCE_EXTRACT.md",
+          "add": 142,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch09-wip/seated_keys.json",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch09-wip/spec-som901.md",
+          "add": 128,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch09-wip/spec-som902.md",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch09-wip/spec-som903.md",
+          "add": 111,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch09-wip/spec-som904.md",
+          "add": 107,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_sm9.py",
+          "add": 535,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_sm9_keys.py",
+          "add": 65,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "264ed35bb6f4d14db193a88a35c7c60b224f70e0",
+      "short": "264ed35b",
+      "date": "2026-12-22 09:40",
+      "message": "ENG RUN 33 wave staged: the four som ch.9 seats orchestrator-written as STAGED PARTIALS (the degraded-gateway ladder: wave 1 + wave 2 all died empty, 8 agent deaths, zero files landed — the orchestrator staged part-som90{1..4}.ts before the cap: helpers + 6 compact figures each + example + 12-exercise rosters + seated-key quizzes, ALL FOUR PARSE, paras 7-11 vs the 19-par gate = honest partials, enrichment rides RUN 34); pointer -> RUN 34 (enrichment + the close chain: the som STATUS flips to complete); SOURCE_LOG eng-sm-ch09-ground (6 legs, CVUT down honest); both WORKLOGs",
+      "filesChanged": 7,
+      "insertions": 5186,
+      "deletions": 2,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 10,
+          "del": 2
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4010,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch09-wip/part-som901.ts",
+          "add": 306,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch09-wip/part-som902.ts",
+          "add": 302,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch09-wip/part-som903.ts",
+          "add": 265,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch09-wip/part-som904.ts",
+          "add": 279,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "d83056373c279d6dd327aaddceac19092cb98f79",
+      "short": "d8305637",
+      "date": "2026-12-22 09:43",
+      "message": "ENG RUN 33 push-record repair: the lone abecc725-era real marker line dropped from root WORKLOG.md (line-anchored, the RUN 32 precedent) + the RUN 33 push record appended to both WORKLOGs; synced HEAD recorded",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c89360da1008f095a9d18348b524e030b550befa",
+      "short": "c89360da",
+      "date": "2026-12-22 09:43",
+      "message": "ENG RUN 33 final sync record: d8305637 terminal (ls-remote verified at the record's writing; the 264ed35b citation superseded by the amend-reconciliation)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 237,
+    "chaptersWritten": 238,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1075,
-    "wordsAuthored": 8270902,
-    "termsDefined": 9674,
-    "quizItems": 5375,
-    "exerciseQuestions": 12241,
+    "lessonsWritten": 1079,
+    "wordsAuthored": 8301851,
+    "termsDefined": 9720,
+    "quizItems": 5395,
+    "exerciseQuestions": 12301,
     "blockTotals": {
-      "para": 24927,
-      "callout": 6776,
-      "heading": 7114,
-      "list": 949,
-      "terms": 1385,
+      "para": 24990,
+      "callout": 6803,
+      "heading": 7143,
+      "list": 953,
+      "terms": 1393,
       "image": 148,
-      "equation": 1168,
-      "figure": 3914,
-      "derivation": 1696,
-      "table": 2253,
-      "example": 3743,
-      "quiz": 1075,
-      "exercises": 1079,
-      "formula": 3017,
+      "equation": 1172,
+      "figure": 3930,
+      "derivation": 1704,
+      "table": 2260,
+      "example": 3755,
+      "quiz": 1079,
+      "exercises": 1083,
+      "formula": 3026,
       "algorithm": 578,
       "definition": 3,
       "theorem": 1,
