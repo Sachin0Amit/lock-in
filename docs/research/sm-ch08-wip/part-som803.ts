@@ -175,7 +175,7 @@ const somBS1 = (): string => {
   g.push(somBTxt(350, 20, 'S1 — THE t_B/A CENTROID WALK, DRAWN', 12, c803.ink))
   g.push(somBPoly([[xa, 60], [x2m, 26], [x4m, 26], [xd, 60]], c803.amber, 2.4))
   g.push(somBLine(xa, 60, xd, 60, c803.sep, 1.2, '6 4'))
-  const walks: [number, number, string][] = [[143.3, 'A1 × 4/3 = 16'], [xc, 'A2 × 3 = 72'], [516.7, 'A3 × 4 2/3 = 56']]
+  const walks: [number, string][] = [[143.3, 'A1 × 4/3 = 16'], [xc, 'A2 × 3 = 72'], [516.7, 'A3 × 4 2/3 = 56']]
   for (const [px, lab] of walks) {
     g.push(somBDot(px, 42, c803.orange, 4))
     g.push(somBLine(px, 42, px, 88, c803.sep, 1.1, '4 3'))

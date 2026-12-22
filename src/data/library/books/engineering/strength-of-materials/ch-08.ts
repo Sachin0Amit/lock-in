@@ -16,7 +16,7 @@ import type { Block, Chapter, Lesson } from '../../../types'
  * moment-area theorems and the superposition road all read at the source),
  * Gere & Goodno 9e ch.9-10 arc (Cengage, live), NPTEL IITG lecs 28-33 (live),
  * GATE 2026 ME Section 2, and the library's own ch.1-7 registers (E 200 GPa,
- * nu 0.30, I_z 80.0e6 mm^4, EI 16,000 kN·m²) — FOUR independent legs, TWO
+ * nu 0.30, I_z 80.0e6 mm⁴, EI 16,000 kN·m²) — FOUR independent legs, TWO
  * real books. THE AMENDMENT-16 SVG AUDIT: scripts/sm8_svg_harness.ts over
  * all 32 chapter figures (6 body + 2 solution per seat), ridden to ZERO on
  * BOTH passes before this assembly (the static round AND the agent-browser
@@ -1166,7 +1166,7 @@ const somBS1 = (): string => {
   g.push(somBTxt(350, 20, 'S1 — THE t_B/A CENTROID WALK, DRAWN', 12, c803.ink))
   g.push(somBPoly([[xa, 60], [x2m, 26], [x4m, 26], [xd, 60]], c803.amber, 2.4))
   g.push(somBLine(xa, 60, xd, 60, c803.sep, 1.2, '6 4'))
-  const walks: [number, number, string][] = [[143.3, 'A1 × 4/3 = 16'], [xc, 'A2 × 3 = 72'], [516.7, 'A3 × 4 2/3 = 56']]
+  const walks: [number, string][] = [[143.3, 'A1 × 4/3 = 16'], [xc, 'A2 × 3 = 72'], [516.7, 'A3 × 4 2/3 = 56']]
   for (const [px, lab] of walks) {
     g.push(somBDot(px, 42, c803.orange, 4))
     g.push(somBLine(px, 42, px, 88, c803.sep, 1.1, '4 3'))
@@ -1749,7 +1749,7 @@ export const lessonSom804: Lesson = {
           'The propped solution IS primary-loads + 4 kN-up-at-B on the cantilever, by construction — the identity to verify is the reverse read.',
           'At B: 288 (primary sag) − 4 × 72 (the rescue) = 0 — the cantilever tip lands on the axis, becoming the roller.',
           'At the stations: EI v_prop(x) = EI v_primary(x) − 4 × EI v_unit(x); the engine verifies the identity at 1, 2, 3, 4, 5 — the release was honest, the reconstruction closes.',
-    { kind: 'para', text: 'The reverse-superposition check in the battery is the seat’s quiet masterpiece of verification, and it deserves its frame before you meet it. The propped solution was BUILT as primary-loads plus a 4 kN tip rescue on the cantilever; reversing the construction — taking the propped curve and subtracting the rescue’s own field — must walk you back to the primary cantilever’s curve exactly. At the tip the arithmetic is one line (288 − 4 × 72 = 0); at the interior stations the engine verifies the identity on the full ladder. A construction that verifies in BOTH directions is not just consistent — it is self-contained, needing no external truth to stand on. That is the standard this chapter holds every closure to: forward road, reverse road, one curve.' },
+    'The reverse-superposition check in the battery is the seat’s quiet masterpiece of verification, and it deserves its frame before you meet it. The propped solution was BUILT as primary-loads plus a 4 kN tip rescue on the cantilever; reversing the construction — taking the propped curve and subtracting the rescue’s own field — must walk you back to the primary cantilever’s curve exactly. At the tip the arithmetic is one line (288 − 4 × 72 = 0); at the interior stations the engine verifies the identity on the full ladder. A construction that verifies in BOTH directions is not just consistent — it is self-contained, needing no external truth to stand on. That is the standard this chapter holds every closure to: forward road, reverse road, one curve.',
         ], answer: 'The propped curve is the cantilever curve minus 4 kN of tip rescue at every station — the superposition identity, verified both ways.' },
         { q: 'Design-note essay: write the honest specification comparison a client should see between the SS and propped versions of this specimen — sag, utilization, support demands, and the settle sensitivity.', solution: [
           'Sag: 2.875 mm (SS) vs 1.2320508 mm (propped) — the propped design more than halves the governing deflection.',

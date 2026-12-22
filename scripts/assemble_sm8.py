@@ -58,7 +58,7 @@ CHAPTER_HEAD = """import type { Block, Chapter, Lesson } from '../../../types'
  * moment-area theorems and the superposition road all read at the source),
  * Gere & Goodno 9e ch.9-10 arc (Cengage, live), NPTEL IITG lecs 28-33 (live),
  * GATE 2026 ME Section 2, and the library's own ch.1-7 registers (E 200 GPa,
- * nu 0.30, I_z 80.0e6 mm^4, EI 16,000 kN·m²) — FOUR independent legs, TWO
+ * nu 0.30, I_z 80.0e6 mm⁴, EI 16,000 kN·m²) — FOUR independent legs, TWO
  * real books. THE AMENDMENT-16 SVG AUDIT: scripts/sm8_svg_harness.ts over
  * all 32 chapter figures (6 body + 2 solution per seat), ridden to ZERO on
  * BOTH passes before this assembly (the static round AND the agent-browser
