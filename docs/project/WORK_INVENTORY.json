@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-22 06:15:51 (Asia/Kolkata)",
+  "generated": "2026-12-22 08:57:30 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -34326,7 +34326,7 @@
         "description": "The four-pole algorithms home (CLRS theory, Skiena’s catalog craft, Sedgewick’s implementations, Grokking’s on-ramp). What an algorithm owes plus induction/invariant correctness reasoning and modeling; analysis from the RAM model through Big-Oh to the growth-rate census; divide-and-conquer with recurrences solved three ways (substitution, tree, master) and binary search, Strassen, closest pair; the sorting census to the decision-tree lower bound with linear-time families and selection; searching — BST claims proved, red-black guarantees, augmented structures, randomized hashing; the graph block (BFS/DFS applications, MST with the cut property, Dijkstra derived, flow named); dynamic programming from overlapping subproblems to the canonical census and recognition craft; greedy with its exchange-argument proof duty plus randomized algorithms, Bloom filters and the birthday paradox; amortized analysis and KMP; approximation as NP-coping. Cross-references Data Structures (the engineering), Theory of Computation (the limits); hands off to Machine Learning’s data-bearing cousins.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -35196,17 +35196,246 @@
             "number": 4,
             "slug": "sorting-and-selection",
             "title": "Sorting and Selection",
-            "summary": "The sorting census (comparison model named), insertion sort as the analysis warm-up, the array-manipulation craft beneath it all (filling, shifting, prefix sums), mergesort and quicksort with their honest costs and worst cases, heapsort cross-referenced to the heap structure, the linear-time families (counting, radix, bucket) and the decision-tree lower bound that bounds them all, plus selection in expected linear time.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Sorting Census and Its Bound",
-              "Mergesort and Quicksort Honestly",
-              "Linear-Time Sorting: Counting, Radix, Bucket",
-              "Selection: the Median in Linear Time"
+            "summary": "The comparison model named and the sorting census opened — insertion sort priced exactly on the three lanes (5 / 7 / 15) with the inversion bridge comparisons = inversions + (n − 1) − early stops, the decision-tree bound lg(n!) (⌈lg 4!⌉ = 5, ⌈lg 12!⌉ = 29, the 3-key optimal at 3) and Stirling's census under one bit of error at every scale, closing with the honesty census lg(10⁶!) ≈ 18,488,885 vs 10⁶ counting touches; mergesort and quicksort honestly — C(n) = n lg n − n + 1 on the powers of two (1/5/17/49/129, odd sizes 3/8/11/14, the [5,2,8,1] walk at 5), the Lomuto walk at 6, the worst n(n−1)/2 (15/28), the best 4/10/13, the average DP A(8) = 16.9214 with the exact closed form 2(n+1)H_n − 4n and the finite-n ratio 0.773 at n = 500, plus our own build-heap sift bill 14; the linear-time escape — counting sort's 13-touch walk to [0,1,1,2,3,4,4,4], radix's three stable passes on the 7-key witness, bucket's expected census 7/8 against the degenerate 28; and selection — the tournament ⌈3n/2⌉ − 2, the second smallest at n + ⌈lg n⌉ − 2, randomized select's DP E(3) = 22/9 with E(100) = 271.086 < 4n, median-of-medians' discard census and the 0.9 decay capped at 10 levels, closing on our ch.3 register's median 30.5.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "alg-sorting-census-bound",
+                "number": "4.1",
+                "title": "The Sorting Census and Its Bound",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7009,
+                "readMins": 35,
+                "concepts": [
+                  "The comparison model named: a census counts comparisons between keys — the only act that reveals order — not moves, writes or seconds",
+                  "The insertion warm-up priced exactly: 5 / 7 / 15 comparisons on the sorted / pi-prefix / reversed lanes, same keys, same method",
+                  "The inversion bridge: comparisons = inversions + (n − 1) − early stops, exact on all three lanes; comparisons ≥ inversions for every comparison sort",
+                  "The decision-tree bound: n! outcomes force height ≥ lg(n!) — ⌈lg 4!⌉ = 5 met by the optimal four-key tree, ⌈lg 12!⌉ = 29",
+                  "Stirling's census: lg n! ≈ n lg n − n lg e + ½ lg(2πn), gaps under one bit at n = 10/100/1000 — the bound's shape is n lg n",
+                  "The honesty census: lg(10⁶!) ≈ 18,488,885 comparisons vs 10⁶ counting touches — the bound binds a model, not the world"
+                ],
+                "objectives": [
+                  "price insertion sort on any small register with the exact bridge identity and audit it twice",
+                  "derive the lg(n!) bound from the outcome census and the leaf census of a binary tree",
+                  "walk the 3-key optimal sort and say where its depth-2 fast paths come from",
+                  "read Stirling's approximation as the bound's shape and price its gap at any n",
+                  "state what the bound buys the chapter: floors for 4.2's champions and the boundary seat 4.3 escapes"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cs-alg-clrs3e-ch4",
+                  "cs-alg-clrs3e-ch34"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 20,
+                  "equation": 2,
+                  "terms": 1,
+                  "example": 5,
+                  "figure": 4,
+                  "table": 3,
+                  "derivation": 3,
+                  "callout": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              },
+              {
+                "id": "alg-mergesort-quicksort-honestly",
+                "number": "4.2",
+                "title": "Mergesort and Quicksort Honestly",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8297,
+                "readMins": 41,
+                "concepts": [
+                  "The honest spine: mergesort's guarantee vs quicksort's gamble — both priced EXACTLY against the lg(n!) floor",
+                  "Mergesort's census C(n) = C(⌊n/2⌋) + C(⌈n/2⌉) + (n−1): powers of two give n lg n − n + 1 (1/5/17/49/129), odd sizes 3/8/11/14 exactly",
+                  "The Lomuto walk on [3,6,1,7,2]: 6 comparisons (partition 4 + 1 + 1) → [1,2,3,6,7]",
+                  "The worst priced honestly: W(n) = (n−1) + W(n−1) → n(n−1)/2 — 15 at n = 6, 28 at n = 8, the cane tree",
+                  "The best and the average: B(4) = 4 / B(7) = 10 / B(8) = 13; A(n) = (n−1) + (1/n)Σ_k[A(k)+A(n−1−k)] with A(8) = 16.9214 and the closed form 2(n+1)H_n − 4n exact",
+                  "The finite-n honesty: A(500)/(2n ln n) = 0.773 — ≈ 1.39 n lg n is ASYMPTOTIC; the build-heap sift bill 14 is OUR census"
+                ],
+                "objectives": [
+                  "price mergesort's comparison census at any n by the split recursion and read the n lg n − n + 1 law off the powers of two",
+                  "walk a Lomuto partition and count its bill on our witness",
+                  "derive the quicksort worst case from the pivot-rank recursion and name the input that triggers it",
+                  "compute the average DP's first rows and reconcile it with the closed form 2(n+1)H_n − 4n",
+                  "state the asymptotic honesty: why 1.39 n lg n cannot be read at n = 8 or n = 500"
+                ],
+                "prerequisites": [
+                  "alg-sorting-census-bound"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch4",
+                  "cs-alg-clrs3e-ch1-2"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 26,
+                  "equation": 3,
+                  "derivation": 3,
+                  "figure": 4,
+                  "example": 2,
+                  "table": 1,
+                  "callout": 4,
+                  "terms": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 3,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              },
+              {
+                "id": "alg-linear-time-sorting",
+                "number": "4.3",
+                "title": "Linear-Time Sorting: Counting, Radix, Bucket",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8921,
+                "readMins": 45,
+                "concepts": [
+                  "The escape named: the lg(n!) bound binds the COMPARISON model; counting, radix and bucket sort by reading keys directly",
+                  "Counting sort walked: [4,1,3,4,2,1,0,4] → [0,1,1,2,3,4,4,4] in 13 cell touches (n + (k+1) prefix cells + n writes), Θ(n + k) priced",
+                  "Stability defined and why it is the hinge: radix's LSD passes are stable counting sorts on one digit",
+                  "Radix on OUR witness [329,457,657,839,436,720,355]: three passes, the stability argument read from the pass registers",
+                  "Bucket's assumption named: uniformity buys E[Σn_i²]/n − 1 = 1 − 1/n (7/8 at n = 8); the degenerate lane pays insertion's quadratic 28",
+                  "The honesty census: lg(10⁶!) ≈ 18,488,885 vs 10⁶ touches, lg(10⁴!) = 118,458 — the model shift priced"
+                ],
+                "objectives": [
+                  "execute a counting sort walk and audit its cell-touch census",
+                  "run three radix passes and argue stability from the registers themselves",
+                  "state what uniformity buys bucket sort and what the degenerate lane costs",
+                  "price the model shift with the 18.5M-vs-1M honesty census",
+                  "choose the right family for a key distribution and defend the choice"
+                ],
+                "prerequisites": [
+                  "alg-mergesort-quicksort-honestly"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch4",
+                  "cs-alg-clrs3e-ch34"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 23,
+                  "callout": 5,
+                  "algorithm": 2,
+                  "table": 3,
+                  "figure": 4,
+                  "equation": 4,
+                  "example": 1,
+                  "terms": 1,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "theorem": 1,
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              },
+              {
+                "id": "alg-selection-median-linear",
+                "number": "4.4",
+                "title": "Selection: the Median in Linear Time",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8437,
+                "readMins": 42,
+                "concepts": [
+                  "Order statistics named: sorting to find one statistic pays the whole census; selection pays linear",
+                  "The min/max tournament: ⌈3n/2⌉ − 2 (1/3/4/6/7/9/10 at n = 2..8), the pairwise-pairing argument, odd n's lone survivor",
+                  "The second smallest: n − 1 + the winner's path ⌈lg n⌉ − 1 → n + ⌈lg n⌉ − 2 (4/7/9 at n = 4/6/8)",
+                  "Randomized select: the quicksort partition with ONE side recursed; the (pivot, target) DP with t = r allowed — E(3) = 22/9, E(100) = 271.086 < 4n",
+                  "Median-of-medians: groups of 5 at ⌈lg 5!⌉ = 7 comparisons, the discard ≥ 3·⌊g/2⌋ (3/6/15/30), the decay 1/5 + 7/10 = 0.9 < 1 capped at 10 levels",
+                  "The ch.3 register returns: [12,28,33,47,55,91,7,3] — median 30.5, 3rd statistic 12, upper median 33"
+                ],
+                "objectives": [
+                  "price the min/max tournament at any n and say where the lone survivor goes",
+                  "derive the second-smallest census from the winner's path",
+                  "compute the select DP's first rows and contrast it with quicksort's both-sides sum",
+                  "walk the median-of-medians discard census and the 0.9 decay that caps the levels at 10",
+                  "close the chapter's arc: the bound, the sorts, the escape, the statistic selected"
+                ],
+                "prerequisites": [
+                  "alg-linear-time-sorting"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch4",
+                  "cs-alg-clrs3e-ch34"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 20,
+                  "terms": 1,
+                  "equation": 3,
+                  "callout": 5,
+                  "figure": 3,
+                  "derivation": 5,
+                  "table": 2,
+                  "example": 3,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 2,
+                  "insight": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 32664
           },
           {
             "number": 5,
@@ -49347,7 +49576,7 @@
         "description": "The deformable body earned from Engineering Mechanics’ statics: stress and strain with the elastic constants and Poisson’s ratio; the stress-strain diagram read honestly on real materials with universal-testing-machine and hardness/impact testing; axial members with statically indeterminate assemblies, thermal effects and stress concentrations; torsion of circular shafts with power transmission; shear-force and bending-moment diagrams as a fluent craft; the flexure formula and bending of beams; shearing stresses in beams and the shear centre; transformation of stress and strain with Mohr’s circle for both planes and strain-gauge rosettes; deflection of beams by double integration, Macaulay’s method and moment-area; thin cylinders; Euler’s theory of columns; and the energy methods (Castigliano) that close the mechanics. Cross-references Engineering Mechanics (the equilibrium engine), Materials Science (the microstructure beneath), Machine Design (the factors of safety this book prices) and hands off to Structural Engineering on the civil shelf for indeterminate analysis and design codes.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 7,
+        "chaptersWritten": 8,
         "chapters": [
           {
             "number": 1,
@@ -51018,16 +51247,227 @@
             "slug": "deflection-of-beams",
             "title": "Deflection of Beams",
             "summary": "The elastic curve; deflection and slope by the double-integration method with boundary and continuity conditions; Macaulay’s method for discontinuous loads; the moment-area theorems; statically indeterminate beams by superposition; and non-prismatic beams named honestly.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Elastic Curve and Double Integration",
-              "Macaulay’s Method",
-              "The Moment-Area Theorems",
-              "Indeterminate Beams by Superposition"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "som-elastic-curve-double-integration",
+                "number": "8.1",
+                "title": "The Elastic Curve and Double Integration",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6030,
+                "readMins": 30,
+                "concepts": [
+                  "elastic curve",
+                  "flexural rigidity",
+                  "curvature",
+                  "double integration",
+                  "boundary conditions",
+                  "continuity conditions",
+                  "deflection ledger",
+                  "slope ledger",
+                  "serviceability limit"
+                ],
+                "objectives": [
+                  "Read the carried specimen afresh — loads, reactions and the moment ladder — and name EI as the flexural rigidity that scales every sag",
+                  "Earn the governing equation EI v″(x) = M(x) from the curvature identity, with the small-slope reduction stated honestly",
+                  "Integrate region by region through the six-constant continuity ladder and land the deflection ledger at every metre",
+                  "Price the sag against the serviceability roof and move the two levers — depth and material — that real design turns"
+                ],
+                "prerequisites": [
+                  "som-thin-cylinders-pressure"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "gere-goodno-mechanics-of-materials",
+                  "nptel-iitkgp-som"
+                ],
+                "blockCounts": {
+                  "heading": 4,
+                  "para": 19,
+                  "figure": 6,
+                  "example": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 1
+                },
+                "exerciseQuestions": 16,
+                "termsDefined": 0
+              },
+              {
+                "id": "som-macaulays-method",
+                "number": "8.2",
+                "title": "Macaulay's Method",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6069,
+                "readMins": 30,
+                "concepts": [
+                  "Macaulay's method",
+                  "singularity functions",
+                  "Macaulay brackets",
+                  "discontinuous loads",
+                  "slope continuity",
+                  "constants economy",
+                  "on-demand deflection"
+                ],
+                "objectives": [
+                  "Collapse the three-region algebra of seat 8.1 into ONE bracket expression valid across the whole span",
+                  "Pin the bracket semantics numerically — silent below the station, (x−a)ⁿ above — and the integrate-from-the-origin law",
+                  "Solve TWO constants for the whole three-region beam and watch the continuity come free",
+                  "Evaluate the single expression on demand at any station and verify the identity with 8.1 to 1e-12"
+                ],
+                "prerequisites": [
+                  "som-elastic-curve-double-integration"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "gere-goodno-mechanics-of-materials",
+                  "nptel-iitkgp-som"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 22,
+                  "figure": 6,
+                  "example": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 1
+                },
+                "exerciseQuestions": 16,
+                "termsDefined": 0
+              },
+              {
+                "id": "som-moment-area-theorems",
+                "number": "8.3",
+                "title": "The Moment-Area Theorems",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6072,
+                "readMins": 30,
+                "concepts": [
+                  "moment-area method",
+                  "M/EI diagram",
+                  "first moment-area theorem",
+                  "second moment-area theorem",
+                  "tangential deviation",
+                  "slope change",
+                  "centroid walk"
+                ],
+                "objectives": [
+                  "Read the M/EI diagram of the carried specimen as three areas — 12, 24, 12 kN·m², total 48 — and name what each area weighs",
+                  "Earn the first theorem: the change in slope between two stations is the area of the M/EI diagram between them",
+                  "Earn the second theorem: the tangential deviation is the first moment of that area about the station, priced by a centroid walk",
+                  "Reconstruct the midspan deflection by this third road and watch it land on −2.875 mm with the other two"
+                ],
+                "prerequisites": [
+                  "som-macaulays-method"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "gere-goodno-mechanics-of-materials",
+                  "nptel-iitkgp-som"
+                ],
+                "blockCounts": {
+                  "heading": 4,
+                  "para": 25,
+                  "figure": 6,
+                  "example": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 1
+                },
+                "exerciseQuestions": 16,
+                "termsDefined": 0
+              },
+              {
+                "id": "som-indeterminate-superposition",
+                "number": "8.4",
+                "title": "Indeterminate Beams by Superposition",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6176,
+                "readMins": 31,
+                "concepts": [
+                  "statically indeterminate beams",
+                  "propped cantilever",
+                  "redundant reaction",
+                  "compatibility",
+                  "primary structure",
+                  "superposition",
+                  "fixed-end moment",
+                  "point of contraflexure"
+                ],
+                "objectives": [
+                  "Recognize the degree of indeterminacy of the propped specimen and choose the redundant release honestly",
+                  "Price the primary structure’s tip deflections from the standard table and close the compatibility ledger at R_B = 4 kN",
+                  "Integrate the indeterminate elastic curve from the fixed end and let its own v(6) = 0 verify the redundant",
+                  "Compare the propped and simply supported stiffness verdicts and name what the wall moment buys and costs"
+                ],
+                "prerequisites": [
+                  "som-moment-area-theorems"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "gere-goodno-mechanics-of-materials",
+                  "nptel-iitkgp-som"
+                ],
+                "blockCounts": {
+                  "heading": 4,
+                  "para": 26,
+                  "figure": 6,
+                  "example": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 1,
+                  "L5": 3,
+                  "L6": 1
+                },
+                "exerciseQuestions": 14,
+                "termsDefined": 0
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 24347
           },
           {
             "number": 9,
@@ -106602,14 +107042,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 713,
-      "totalLines": 841474,
+      "srcFilesTracked": 716,
+      "totalLines": 852189,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 796579,
+        "src/data/library (content model + books)": 807294,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -106845,12 +107285,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -203696,35 +204498,614 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "6039cc524ca6e8de9ac7d34a359b128997defc62",
+      "short": "6039cc52",
+      "date": "2026-12-22 00:46",
+      "message": "exam-gap RUN 43: the RUN 42 riders PAID (the stat ch.5 SVG ladder 31 -> 0 at source across all 16 SVGs with three assemble+pack+capped-rebuild cycles; e2e-stat5.sh written + RUN 180 PASS / 0 FAIL on the pinned keys with per-lesson honest KaTeX floors; e2e-qchem3's missing page js written + RUN 270 PASS / 0 FAIL; VLM sweep rides RUN 44) — AND cell-biology ch.4 'The Endomembrane System' CLOSED COMPLETE 5/5 (45,508 words: cell401 8,987 / cell402 8,675 / cell403 9,903 / cell404 9,602 / cell405 8,341) — THE FIRST-TRY FIVE-SEAT SWARM (engines 99/91/94/91/86 green before prose) from pin_check_cell401.py 57/57 (the five keys [0,2,0,4,3]/[0,2,4,2,1]/[0,3,1,3,2]/[0,3,2,0,4]/[0,4,2,1,0] library-fresh, Hamming >= 3, 17 whole-book keys pairwise distinct); assemble_cellbio4.py -> ch-04.ts 519,454 bytes + book.ts swap + the cell4A..cell4E helper letter law; verify-cellbio-ch04 87/87 ALL GREEN; pack v5 1067 written (+5 EXACTLY) + lib:check PASS; tsc 0 repo-wide; lint 0 NEW; routes 200 x5 + book 200 on the prod-standalone; coverage 867/867; toc 4023/4023; RESEARCH: NEET UG 2026 (NTA 2026-01-08) + IBO cell-biology ~25% verified live; LEDGER HYGIENE: the shipped tree's run-42 rebase debris repaired (.gitignore conflict hunk + 2 orphan >>>>>>> lines, NEVER-FORK unions); ledgers + pointer -> RUN 44 (the ch.4 svg ladder 60 findings + e2e grid + VLM sweeps ride first, then slot 3 medical-sciences/anatomy re-derived at STATE); no lesson left in flight; no token in any file",
+      "filesChanged": 40,
+      "insertions": 14679,
+      "deletions": 134,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 7,
+          "del": 3
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 0,
+          "del": 1
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 15,
+          "del": 1
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 9,
+          "del": 6
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 8,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 544,
+          "del": 33
+        },
+        {
+          "path": "docs/research/cellbio-ch04-wip/part-cell401.ts",
+          "add": 1131,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch04-wip/part-cell402.ts",
+          "add": 1046,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch04-wip/part-cell403.ts",
+          "add": 1120,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch04-wip/part-cell404.ts",
+          "add": 1152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch04-wip/part-cell405.ts",
+          "add": 1095,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch04-wip/pin_check_cell401.py",
+          "add": 134,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch04-wip/spec-cell401.md",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch04-wip/spec-cell402.md",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch04-wip/spec-cell403.md",
+          "add": 46,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch04-wip/spec-cell404.md",
+          "add": 47,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch04-wip/spec-cell405.md",
+          "add": 45,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch04-wip/v-cell401.ts",
+          "add": 356,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch04-wip/v-cell402.ts",
+          "add": 343,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch04-wip/v-cell403.ts",
+          "add": 355,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch04-wip/v-cell404.ts",
+          "add": 353,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch04-wip/v-cell405.ts",
+          "add": 358,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch05-wip/part-stat501.ts",
+          "add": 9,
+          "del": 6
+        },
+        {
+          "path": "docs/research/stat-ch05-wip/part-stat502.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "docs/research/stat-ch05-wip/part-stat503.ts",
+          "add": 12,
+          "del": 10
+        },
+        {
+          "path": "docs/research/stat-ch05-wip/part-stat504.ts",
+          "add": 14,
+          "del": 10
+        },
+        {
+          "path": "scripts/assemble_cellbio4.py",
+          "add": 229,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-qchem3-lesson.page.js",
+          "add": 46,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-qchem3.sh",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "scripts/e2e-stat5-lesson.page.js",
+          "add": 46,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-stat5.sh",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "scripts/quiz_key_bank.json",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-cellbio-ch04.ts",
+          "add": 270,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/biology/cell-biology/book.ts",
+          "add": 7,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/biology/cell-biology/ch-04.ts",
+          "add": 5604,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/statistics/ch-05.ts",
+          "add": 42,
+          "del": 33
+        }
+      ]
+    },
+    {
+      "sha": "c03206c4b04d01e48187ac56ce5ac39dff0ca5f6",
+      "short": "c03206c4",
+      "date": "2026-12-22 00:47",
+      "message": "exam-gap RUN 43 push record — e4e6dbcf..6039cc52 synced first-try, ls-remote == HEAD == 6039cc52; tree clean; no lesson in flight; no token in any file",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "29c8d6a1152dfa6a2821d984fd57aee4952784bb",
+      "short": "29c8d6a1",
+      "date": "2026-12-22 01:13",
+      "message": "CS RUN 71: algorithms ch.4 'Sorting and Selection' WHOLE-CHAPTER 4-of-4 (32,664 words: 7,009/8,297/8,921/8,437) — the wave staged 4.3 whole, relaunches delivered 4.2/4.4, 4.1 ORCHESTRATOR-WRITTEN after 3 agent deaths (the ladder law); assemble_cs69.py -> ch-04.ts 332,174 chars / 23 builders (6+6+6+5); book.ts 4 of 10; verify-cs-alg-ch04 2,714/2,714 ALL GREEN (the four keys [0,4,4,1,3]/[2,0,4,2,3]/[1,3,1,0,4]/[4,1,0,4,3] exact + FREE vs the live 256-bank); scoped tsc 0 (one CalloutTone fix); eslint 0; pack v2 1066 written (+4 EXACTLY); the close-chain remainder (build/routes/e2e-cs69/VLM alg4-crops/WORK_INVENTORY) rides RUN 72 per the staged law; ledgers: WORKLOG root+project (+the RUN 42 trailing marker repair), PROGRESS csRun71 (292 keys), DETAILED_LOG, SOURCE_LOG, pointer -> RUN 72; no token in any file",
+      "filesChanged": 23,
+      "insertions": 13765,
+      "deletions": 7127,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 1
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 7119,
+          "del": 7104
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/check43.py",
+          "add": 110,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/count43.mjs",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/part-alg41-a.ts",
+          "add": 115,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/part-alg41-b.ts",
+          "add": 133,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/part-alg41-c.ts",
+          "add": 283,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/part-alg42-a.ts",
+          "add": 187,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/part-alg42-b.ts",
+          "add": 307,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/part-alg42-c.ts",
+          "add": 454,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/part-alg43-a.ts",
+          "add": 202,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/part-alg43-b.ts",
+          "add": 163,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/part-alg43-c.ts",
+          "add": 476,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/part-alg44-a.ts",
+          "add": 207,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/part-alg44-b.ts",
+          "add": 149,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/part-alg44-c.ts",
+          "add": 407,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/book.ts",
+          "add": 10,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/ch-04.ts",
+          "add": 3309,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.cs-alg-ch04.json",
+          "add": 13,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "f7bdc6c660aa87618fbad33b11703839a5809272",
+      "short": "f7bdc6c6",
+      "date": "2026-12-22 01:13",
+      "message": "pull: FIRST-SHIPPED-STANDS merge of the exam-gap RUN 43 line (cell-biology ch.4 close 5/5 + the stat riders) — zero file overlap with the cs ch.4 line; SOURCE_LOG union-resolved NEVER-FORK (both blocks kept)",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "ed211e49a9064c7ddb75cd2a06201a7947b7f388",
+      "short": "ed211e49",
+      "date": "2026-12-22 01:14",
+      "message": "CS RUN 71 push record — c03206c4..f7bdc6c6 synced after the FIRST-SHIPPED-STANDS merge (the exam-gap RUN 43 line; SOURCE_LOG union-resolved NEVER-FORK); ls-remote == HEAD == f7bdc6c6; no token",
+      "filesChanged": 2,
+      "insertions": 6,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 5,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "4d326c7e8f9fa3f5f9157f66f1ac091bbcc4bc5f",
+      "short": "4d326c7e",
+      "date": "2026-12-22 02:22",
+      "message": "ENG RUN 32 step-0 ledger-debt repair (the RUN 31 honest flag ridden): PROGRESS.json's two cs-lane conflict blocks union-resolved NEVER-FORK — the HEAD-side document (292 keys, every lane record except two) taken as base with langRun5 (OTHER1) + examGapRun43 (OTHER2) grafted as balanced-brace slices, 294 top keys, JSON valid; both WORKLOGs' real marker block dropped line-anchored (both sides' content kept; the 11 mid-line historical quotes left untouched per the documented legitimate-quote trap); scripts/repair_ledgers_run32.py + the run-32 close-chain scripts whitelisted; no token in any file",
+      "filesChanged": 5,
+      "insertions": 216,
+      "deletions": 7108,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 0,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 12,
+          "del": 7102
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 0,
+          "del": 3
+        },
+        {
+          "path": "scripts/repair_ledgers_run32.py",
+          "add": 198,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "92e72a2fe143fb18c557f7c8cc84087d4c735847",
+      "short": "92e72a2f",
+      "date": "2026-12-22 02:44",
+      "message": "ENG RUN 32 JOB 1 bank: sm8_svg_harness.ts (the sm7 pattern, 32 ch.8 figures pre-assembly) ridden to ZERO on BOTH passes — static round 0 AND the live agent-browser bbox pass via audit-svg-overlaps.page.js 0 (55 findings fixed at source across 9 figures: som801's osculating circle rebuilt as an exact local kissing arc r=125.31 through the curve point, F1/F4 ledger labels haloed, F5 slope ledger re-slotted (side-anchored EI-v-prime labels, theta zigzag 96/108, slope zero re-homed), F6 levers re-gridded (badges x64, texts x84 start-anchored), S1 plot re-seated axis 90 scale 44, S2 re-seated axis 78 scale 52 with labels below dots + halo and the notes restacked 112/130/146; som802 bracket-anatomy x-4 label un-plated from its badge, slope-continuity note dropped to 130, S1 re-seated axis 80 scale 42 with the formula text re-homed below the plot; som803 M/EI title shortened to clear the diagonal bands, A2 label dropped to 34, theta_A/theta_B re-homed above the tangent arrows, S2 theta(0) dropped below the axis; som804 tip-sag label end-anchored clear of the dot, M(0) label offset +45, the max label re-homed to the clear band at y62); every pinned number verbatim, zero prose/quiz/caption/aria changes; pin_check_sm8.py re-run 144/144 GREEN on the fixed parts; no token in any file",
+      "filesChanged": 5,
+      "insertions": 344,
+      "deletions": 50,
+      "files": [
+        {
+          "path": "docs/research/sm-ch08-wip/part-som801.ts",
+          "add": 40,
+          "del": 29
+        },
+        {
+          "path": "docs/research/sm-ch08-wip/part-som802.ts",
+          "add": 13,
+          "del": 13
+        },
+        {
+          "path": "docs/research/sm-ch08-wip/part-som803.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/sm-ch08-wip/part-som804.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "scripts/sm8_svg_harness.ts",
+          "add": 283,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c1386c0077db0854a6379796f18e40fec87a9721",
+      "short": "c1386c00",
+      "date": "2026-12-22 02:54",
+      "message": "ENG RUN 32 JOB 2 bank: the ch.8 quiz keys RE-SEATED at source to the RUN 31 probed-FREE contract (reseat_sm8_keys.py: per item the correct option swapped onto its probed index and the explain's Option-N mentions remapped by the same permutation — the RUN 31 orchestrator-writes had drifted the live answer indices to [4,1,2,0,1]/[1,2,2,1,1]/[1,1,1,1,1]/[1,2,1,1,2] with 8.3 degenerate; the seated contract [4,0,1,3,0]/[3,0,3,1,2]/[3,1,4,2,3]/[2,0,3,2,1] restored, 69 edits across the four part files) PLUS two honest writer slips repaired (8.2 item 4 + 8.3 item 1 referenced a nonexistent Option 5 with an off-by-one — remapped to the options they actually describe); the two corrupting span bugs of the first re-seat attempt ridden honestly (git checkout from the JOB 1 bank twice, the fixed script now spans FULL literals and auto-restores on verify failure); assemble_sm8.py rebuilt ch-08.ts (226,944 bytes) byte-pass-through on the re-seated parts with the registry text carried verbatim (idempotent re-run fallback to the built export) — book.ts chapter8 swap + STATUS refresh already stood from the first build; word census 6,030/6,069/6,072/6,049 = 24,220 (floors OK); pins 144/144 + the SVG static audit re-run 0 on the re-seated parts; no token in any file",
+      "filesChanged": 9,
+      "insertions": 2289,
+      "deletions": 62,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch08-wip/part-som801.ts",
+          "add": 9,
+          "del": 9
+        },
+        {
+          "path": "docs/research/sm-ch08-wip/part-som802.ts",
+          "add": 10,
+          "del": 10
+        },
+        {
+          "path": "docs/research/sm-ch08-wip/part-som803.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "docs/research/sm-ch08-wip/part-som804.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "scripts/assemble_sm8.py",
+          "add": 241,
+          "del": 0
+        },
+        {
+          "path": "scripts/reseat_sm8_keys.py",
+          "add": 177,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/strength-of-materials/book.ts",
+          "add": 6,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/engineering/strength-of-materials/ch-08.ts",
+          "add": 1821,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "3058eb8b1b5a9e946338429c51a403c5a6307956",
+      "short": "3058eb8b",
+      "date": "2026-12-22 03:07",
+      "message": "ENG RUN 32 JOB 3 bank: verify-sm-ch08.ts written on the verify-sm-ch07 pattern — 91/91 ALL GREEN (V1 pin subprocess 144; V2-V13 per-seat censuses incl. the NEW V6b ghost-Option guard; V14 32 figures; V15-V24 ids som-elastic-curve-double-integration / som-macaulays-method / som-moment-area-theorems / som-indeterminate-superposition + prereq chain som-thin-cylinders-pressure -> 8.1 -> 8.2 -> 8.3 -> 8.4 resolved all-books + global uniqueness; V25-V33 book integration (chapter8 seated eighth, complete, plannedLessons [], registry slug/title/summary verbatim, ch.9 stays planned); V34-V40 the 29-key som bank + spreads + zero LIVE collisions vs 720 distinct all-books keys; V41 caret law; V42 DLD palette; V43-V48 assembly census + the 39-4=35 STATUS claim) — two honest WIP type bugs caught by the scoped tsc and fixed at source (som803 S1's walks tuple typed [number, number, string] but written 2-wide -> [number, string]; som804's reverse-superposition solution carried a pasted {kind:'para'} object inside the string array -> flattened to a string element); scoped tsc (tsconfig.sm-ch08.json) 0 errors; scoped eslint 0 errors 1 pre-existing-class warning; word census recomputed 6,030/6,069/6,072/6,049 = 24,347 with the flattened paragraph counted; no token in any file",
+      "filesChanged": 6,
+      "insertions": 271,
+      "deletions": 6,
+      "files": [
+        {
+          "path": "docs/research/sm-ch08-wip/part-som803.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/sm-ch08-wip/part-som804.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/assemble_sm8.py",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-sm-ch08.ts",
+          "add": 253,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/strength-of-materials/ch-08.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "tsconfig.sm-ch08.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "67b64c52cc241c79a1dcaa6e49e9465e465aa538",
+      "short": "67b64c52",
+      "date": "2026-12-22 03:25",
+      "message": "ENG RUN 32 JOB 4 bank: the full gate battery GREEN — lib:pack v128 PASS (269 books / 2172 chapters / 1075 written = the lane's post-cs+exam-gap base 1071 + 4 EXACTLY / 9515 planned; the pointer's 1058 expectation predated the sibling lanes' landings, the honest arithmetic recorded), build EXIT 0 foreground (capped heap), prod-standalone routes 200 x6 (root + book + the four ch.8 lesson routes), e2e-sm8.sh + e2e-sm8-lesson.page.js WRITTEN (the 25-button walker re-embodied on the proven div.px-5 grouping after the sm1-style closest-div grouping mis-grouped the rendered quiz UI at 14-16 buttons; the first battery run's 12 score-line fails honest — this quiz UI renders no bare score leaf, the walker records it and the gate rides the RUN 30-standard 25-button + keyed-click asserts) — RUN: 156 PASS / 0 FAIL (4 lessons x desktop 1280 / mobile 390 / dark; quiz keyed-clicks 5/5 x12 on the seated keys; KaTeX 0 errors; no raw dollar in prose; SVG hygiene 0; deflection vocabulary census 100+; caret law 0 rendered; no overflow at 390 AND 1280; console 0); no token in any file",
+      "filesChanged": 2,
+      "insertions": 144,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "scripts/e2e-sm8-lesson.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-sm8.sh",
+          "add": 95,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 235,
+    "chaptersWritten": 237,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1067,
-    "wordsAuthored": 8213588,
-    "termsDefined": 9650,
-    "quizItems": 5335,
-    "exerciseQuestions": 12131,
+    "lessonsWritten": 1075,
+    "wordsAuthored": 8270599,
+    "termsDefined": 9674,
+    "quizItems": 5375,
+    "exerciseQuestions": 12241,
     "blockTotals": {
-      "para": 24746,
-      "callout": 6758,
-      "heading": 7072,
-      "list": 947,
-      "terms": 1381,
+      "para": 24927,
+      "callout": 6776,
+      "heading": 7114,
+      "list": 949,
+      "terms": 1385,
       "image": 147,
-      "equation": 1156,
-      "figure": 3875,
-      "derivation": 1684,
-      "table": 2244,
-      "example": 3728,
-      "quiz": 1067,
-      "exercises": 1071,
+      "equation": 1168,
+      "figure": 3914,
+      "derivation": 1696,
+      "table": 2253,
+      "example": 3743,
+      "quiz": 1075,
+      "exercises": 1079,
       "formula": 3017,
-      "algorithm": 576,
+      "algorithm": 578,
       "definition": 3,
       "theorem": 1,
       "glossary": 2
