@@ -2376,3 +2376,9 @@ strays-backup*
 !/scripts/e2e-stat5.sh
 !/scripts/e2e-stat5-lesson.page.js
 !/scripts/e2e-qchem3-lesson.page.js
+!/scripts/repair_ledgers_run32.py
+!/scripts/sm8_svg_harness.ts
+!/scripts/assemble_sm8.py
+!/scripts/verify-sm-ch08.ts
+!/scripts/e2e-sm8.sh
+!/scripts/e2e-sm8-lesson.page.js
