@@ -3,11 +3,13 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Cell Biology — the second book of the Biology shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane run 30, 2026-12-18) — ch.1 'The
+ * STATUS: IN-PROGRESS (exam-gap lane run 43, 2026-12-22) — ch.1 'The
  * Theory and the Tools' COMPLETE (4 written lessons, run 3), ch.2
- * 'The Prokaryotic Architecture' COMPLETE (4, run 11) and ch.3
+ * 'The Prokaryotic Architecture' COMPLETE (4, run 11), ch.3
  * 'Membranes and Transport' COMPLETE (4 written lessons: 3.1-3.4,
- * run 30); chapters 4-9 planned. Lesson ids use the `cell-` prefix.
+ * run 30) and ch.4 'The Endomembrane System' COMPLETE (5 written
+ * lessons: 4.1-4.5, run 43); chapters 5-9 planned. Lesson ids use
+ * the `cell-` prefix.
  *
  * POSITIONING (no-duplication contract): Cell Biology owns the general register of cell structure and division. The metabolism itself (glycolysis through oxidative phosphorylation) belongs to the chemistry shelf’s biochemistry book; the central dogma machinery (replication, transcription, translation) belongs to molecular-biology; the bacterial cell’s deep physiology belongs to microbiology; cytokinesis specifics of plants are cross-referenced from plant-anatomy; NEET’s cell-division unit is priced here.
  *
@@ -19,27 +21,13 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
 
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
   chapter3,
-  {
-    number: 4,
-    slug: 'endomembrane-system',
-    title: 'The Endomembrane System',
-    summary:
-      'The manufacturing network: the nuclear envelope with its pores as the information gate; the endoplasmic reticulum\u2019s two faces (rough with ribosomes as the protein factory, smooth as the lipid-and-detox line); the Golgi apparatus as the postal sorting centre with its cis and trans faces; lysosomes as the recycling stomach with the Tay-Sachs register priced honestly; vacuoles — the plant cell\u2019s water tower; and vesicular traffic as the whole system\u2019s bloodstream, with the secretion path traced from ribosome to plasma membrane.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Envelope and Its Pores',
-      'The Two Faces of the ER',
-      'The Golgi\u2019s Sorting Craft',
-      'Lysosomes and Vacuoles',
-      'Membrane Assembly and Protein Targeting',
-    ],
-  },
+  chapter4,
   {
     number: 5,
     slug: 'energy-organelles',

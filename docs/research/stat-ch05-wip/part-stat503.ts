@@ -155,7 +155,7 @@ const statCFig2 = (): string => {
     p.push(statCTxt(x0 + rw.v * scale + 8, rw.y + 4, rw.val, 12, rw.color, 'start', '700'))
     p.push(statCTxt(x0 + 4, rw.y + 22, rw.note, 10.5, cC.mid, 'start'))
   })
-  p.push(statCTxt(200, 228, 'the same threshold 2.0, priced by each engine — the heavier the tails, the larger the surprise mass', 11.5, cC.tealInk, 'middle'))
+  p.push(statCTxt(200, 228, 'the same threshold 2.0 — heavier tails, larger surprise mass', 11.5, cC.tealInk, 'middle'))
   return statCSvg(400, 240, 'The tail-price ladder at the threshold 2.0: bars of 0.1476 for the Cauchy, 0.0697 at df 3, 0.0367 at df 10 and 0.0228 for the normal', p.join(''))
 }
 
@@ -183,11 +183,13 @@ const statCFig3 = (): string => {
     p.push(statCDot(mx(d), my(v), d === 1 ? cC.red : d === 8 ? cC.orange : cC.tealInk, 4))
     if ([1, 2, 3, 5, 8, 10].includes(d)) p.push(statCTxt(mx(d) + (d === 1 ? 4 : 0), my(v) - 8, `${v}`, 11, cC.ink, d === 1 ? 'start' : 'middle', '700'))
   })
-  // the z limit line
+  // the z limit line (its label lives at the LEFT end — the right end crowds
+  // the df 8/df 10 value labels and the df 100 point)
   p.push(statCLine(x0, my(1.960), x1, my(1.960), cC.amber, 1.8, '5 4'))
-  p.push(statCTxt(x1 - 4, my(1.960) - 7, 'the z limit: 1.960', 11, cC.amber, 'end', '700'))
+  p.push(statCTxt(x0 + 4, my(1.960) - 7, 'the z limit: 1.960', 11, cC.amber, 'start', '700'))
   p.push(statCDot(x1 + 12, my(1.984), cC.amber, 4))
-  p.push(statCTxt(x1 + 12, my(1.984) - 9, 'df 100: 1.984', 11, cC.amber, 'end', '700'))
+  p.push(statCTxt(x1 + 8, my(1.984) + 14, 'df 100', 11, cC.amber, 'start', '700'))
+  p.push(statCTxt(x1 + 8, my(1.984) + 28, '1.984', 11, cC.amber, 'start', '700'))
   p.push(statCTxt(320, 244, 'df 1\u2019s 12.706 is the family\u2019s shock value; the curve collapses onto the normal limit as df grows', 11.5, cC.tealInk, 'middle'))
   return statCSvg(640, 260, 'The critical-value shrink curve: the two-tail 0.05 criticals from 12.706 at df 1 down to 2.228 at df 10, with the 1.984 point at df 100 and the 1.960 z-limit line', p.join(''))
 }
@@ -211,7 +213,7 @@ const statCFig4 = (): string => {
   p.push(statCTxt(165, 214, 't sits BELOW the line: not significant', 11.5, cC.red, 'middle', '700'))
   // right panel: brewing register (df 3, t 6.957 vs critical 3.182)
   p.push(statCRect(330, 40, 290, 180, cC.panel, cC.amber, 1.6, 4))
-  p.push(statCTxt(475, 60, 'BREWING REGISTER (df = 3)', 11.5, cC.ink, 'middle', '700'))
+  p.push(statCTxt(465, 60, 'BREWING REGISTER (df 3)', 11.5, cC.ink, 'middle', '700'))
   p.push(statCLine(350, base, 460 + 120, base, cC.ink, 1.5))
   p.push(statCRect(560, base - 150, 40, 150, cC.amber, cC.amber, 1.5, 3))
   p.push(statCTxt(580, base - 156, 't = 6.957', 12, cC.ink, 'middle', '700'))
@@ -236,12 +238,12 @@ const statCSol1 = (): string => {
     { y: 188, a: 't = 0.1111 / 0.0904', b: 't = 1.2286', note: 'the price: 1.2286 against 2.306' },
   ]
   rows.forEach((rw) => {
-    p.push(statCRect(30, rw.y - 17, 340, 34, cC.panel2, cC.structure, 1.2, 3))
-    p.push(statCTxt(42, rw.y + 4, rw.a, 11.5, cC.ink, 'start', '700'))
-    p.push(statCTxt(205, rw.y + 4, rw.b, 11.5, cC.tealInk, 'start', '700'))
-    p.push(statCTxt(42, rw.y + 14, rw.note, 10.5, cC.mid, 'start'))
+    p.push(statCRect(30, rw.y - 17, 340, 38, cC.panel2, cC.structure, 1.2, 3))
+    p.push(statCTxt(42, rw.y + 2, rw.a, 11.5, cC.ink, 'start', '700'))
+    p.push(statCTxt(205, rw.y + 2, rw.b, 11.5, cC.tealInk, 'start', '700'))
+    p.push(statCTxt(42, rw.y + 16, rw.note, 10.5, cC.mid, 'start'))
   })
-  p.push(statCTxt(200, 222, 'every denominator is a GUESS at sigma — the t family prices the guessing', 11.5, cC.tealInk, 'middle'))
+  p.push(statCTxt(200, 222, 'every denominator is a GUESS at sigma — the t family prices it', 11.5, cC.tealInk, 'middle'))
   return statCSvg(400, 230, 'The batch-register solution figure: four rows pricing the signal 0.1111, the noise s 0.2713, the denominator 0.0904 and the t statistic 1.2286', p.join(''))
 }
 

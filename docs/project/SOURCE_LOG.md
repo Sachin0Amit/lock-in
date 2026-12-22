@@ -483,3 +483,10 @@ The chapter's seats consumed the banked reference ground eng-sm-ch01-ground (Bee
 - The Gosset register: William Sealy Gosset, 'The Probable Error of the Mean', Biometrika 1908, the Guinness brewery pseudonym story — cited history told in OUR OWN words; his prose quoted nowhere.
 - The quiz-key freshness probe: the LIVE shipped bank (733 tuples at RUN 42 STATE) re-census; seat C's replacement key [4,0,4,3,4] probed FREE (the cs lane's algorithms ch.3 3.3 ships [2,4,1,0,2]).
 - RESEARCH DUTY deferral: no new registry entries this fire (the window went to the orchestrator-writes ladder); the biology flagship verification (NEET/IBO/A-Level/AP Biology/MCAT/IB) + one or two adjacent upgrades ride RUN 43's opening per the pointer.
+
+## 2026-12-22 — EXAM-GAP LANE RUN 43 — the new-discipline flagship verification + the research duty
+
+- NEET UG 2026: the syllabus officially released 2026-01-08 by the National Testing Agency (finalised by the NMC's Undergraduate Medical Education Board); biology remains half the paper (360/720); the class-11/12 NCERT-based unit structure intact incl. the cell register ('Cell: The Unit of Life' ground) the cell-biology book serves. Sources: the NTA-released syllabus as reported by the Indian Express NEET-UG-2026 syllabus listing and the Kalla-medu hosted official syllabus PDF (both fetched live 2026-12-22). The registry's neet-ug row stands; the row's written-coverage note extended: ch.4 'The Endomembrane System' (run 43) prices the endomembrane/Golgi/lysosome register of the NEET cell unit.
+- IBO: the International Biology Olympiad's theory weighting for Cell Biology ~25% (the IBO syllabus's seven areas with cell biology the largest single block; consistent with the 2026/2027 cycle prep guides fetched live 2026-12-22 — the cerebrum/biolympiads listings are secondary confirmations, the ibio registry row stands on the official ibo-info.org syllabus banked at run 30).
+- The adjacent-upgrade duty: the neet-ug row's written-coverage note is the one registry edit this fire (add-only); the quarterly re-verify window stays 2027-01 per the pointer.
+

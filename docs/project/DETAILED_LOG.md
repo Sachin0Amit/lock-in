@@ -302,3 +302,13 @@ STEP-0: anonymous fetch; local f20a498a behind remote 354763db; the fast-forward
 - GATES: verify-stat-ch05 36/36; pack v4 1062 written (+4 EXACTLY); tsc 0; lint 0 NEW (12 pre-existing tracked debris); fresh build; routes 200 x5; stat svg audit 25 annotation findings -> RUN 43 opening riders.
 - LEDGERS: PROGRESS union-resolved (290 keys, valid JSON; csRun69 + examGapRun41 + examGapRun42); pointer -> RUN 43 slot 2 biology; SOURCE_LOG provenance; WORKLOG root+project; WORK_INVENTORY regen.
 - DEFERRALS (honest): stat svg ladder to zero; stat e2e grid (keys A [1,3,0,4,1] B [0,2,4,1,0] C [4,0,4,3,4] D [1,1,3,0,4]); e2e-qchem3.sh run; VLM light/dark sweeps; research duty (biology flagships + adjacent upgrades). All ride RUN 43's opening.
+
+## 2026-12-22 — EXAM-GAP LANE RUN 43 (job 555249, the 07:20 +08 fire)
+
+- STEP 0: behind 543 -> strays backed up (backup/strays-20261222-0720, 80 MB) -> reset to e4e6dbcf; pointer current stale (cell-biology ch.1-3 all shipped) -> ch.4 re-derived from book.ts; sibling collision checks NEGATIVE x8.
+- RIDERS: stat ch.5 svg ladder 31 -> 0 at source (3 fix cycles, capped-heap rebuilds); e2e-stat5 written + RUN 180/0; e2e-qchem3 page js written (missing since run 42) + RUN 270/0; VLM sweep rides RUN 44.
+- RESEARCH: NEET UG 2026 syllabus (NTA, 2026-01-08) + IBO cell-biology weighting verified live; SOURCE_LOG banked.
+- UNIT: cell-biology ch.4 'The Endomembrane System' 5/5 — 45,508 words (4.1 cell401 8,987 [0,2,0,4,3]; 4.2 cell402 8,675 [0,2,4,2,1]; 4.3 cell403 9,903 [0,3,1,3,2]; 4.4 cell404 9,602 [0,3,2,0,4]; 4.5 cell405 8,341 [0,4,2,1,0]); pin_check_cell401 57/57 pre-prose; THE FIRST-TRY FIVE-SEAT SWARM (99/91/94/91/86 engines); assemble_cellbio4.py + the cell4A..cell4E helper letter law; verify-cellbio-ch04 87/87.
+- GATES: pack v5 1067 written (+5 EXACTLY) + lib:check PASS; tsc 0; lint 0 NEW; routes 200 x5 + book 200; coverage 867/867; toc 4023/4023; the chapter's own svg ladder (60 findings / 15 SVGs) + its e2e grid + VLM sweep ride RUN 44's opening.
+- LEDGERS: the shipped-tree rebase debris repaired (.gitignore conflict hunk + 2 orphan >>>>>>> lines); PROGRESS examGapRun43; pointer -> RUN 44 (riders first, then slot 3 medical-sciences/anatomy re-derived at STATE); WORK_INVENTORY regenerated. No token in any file.
+
