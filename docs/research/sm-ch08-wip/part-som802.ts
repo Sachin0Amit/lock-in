@@ -409,25 +409,25 @@ export const lessonSom802: Lesson = {
     { kind: 'quiz', title: 'Seat 8.2 check', items: [
       { q: 'The Macaulay bracket ⟨x−a⟩ⁿ evaluates to…', options: [
         '(x−a)ⁿ everywhere — an ordinary power wearing brackets',
-        '0 for x < a and (x−a)ⁿ for x ≥ a — silent below, awake above',
-        '0 for x > a — a cutoff that silences after the station',
         '|x−a|ⁿ — the absolute-value power, symmetric about a',
+        '0 for x > a — a cutoff that silences after the station',
+        '0 for x < a and (x−a)ⁿ for x ≥ a — silent below, awake above',
         'a random switch decided by the load\u2019s direction',
-      ], answer: 1, explain: 'The bracket law has exactly two clauses: identically zero below the station a — the beam has not yet met the load — and the ordinary power (x−a)ⁿ from a onward. Option 0 erases the whole point: without the silent zone there would be no regions to collapse and no constants to save. Option 2 inverts the law, which would make the moment jump DOWN after the load instead of stepping into it. Option 3\u2019s absolute value is the mirror-image function the brackets were invented to avoid — it kinks at a instead of waking smoothly. Option 4 invents a switch the definition does not contain.' },
+      ], answer: 3, explain: 'The bracket law has exactly two clauses: identically zero below the station a — the beam has not yet met the load — and the ordinary power (x−a)ⁿ from a onward. Option 0 erases the whole point: without the silent zone there would be no regions to collapse and no constants to save. Option 2 inverts the law, which would make the moment jump DOWN after the load instead of stepping into it. Option 1\u2019s absolute value is the mirror-image function the brackets were invented to avoid — it kinks at a instead of waking smoothly. Option 4 invents a switch the definition does not contain.' },
       { q: 'For the carried three-region specimen, the Macaulay form needs how many constants, closed by which conditions?', options: [
-        'Six constants closed by six conditions — same as the region method',
-        'Four constants closed by the four continuity conditions',
         'Two constants closed by v(0) = 0 and v(6) = 0 — the supports alone',
+        'Four constants closed by the four continuity conditions',
+        'Six constants closed by six conditions — same as the region method',
         'One constant closed by symmetry',
         'Zero constants — the brackets close everything themselves',
-      ], answer: 2, explain: 'Integrating from the origin without re-anchoring leaves ONE pair of constants, C1 and C2, and the two support zeros close them: C2 = 0 falls out of v(0) with every bracket silent, and C1 = −24 falls out of v(6) = 216 − 64 − 8 + 6C1. Option 0 is seat 8.1\u2019s honest tax, which the method exists to abolish. Option 1 miscounts — the continuity conditions are not imposed at all; the bracket derivative chain enforces them automatically. Option 3\u2019s symmetry shortcut is a check, not a closure. Option 4 forgets that SOME constants always ride an integrated second-order ODE.' },
+      ], answer: 0, explain: 'Integrating from the origin without re-anchoring leaves ONE pair of constants, C1 and C2, and the two support zeros close them: C2 = 0 falls out of v(0) with every bracket silent, and C1 = −24 falls out of v(6) = 216 − 64 − 8 + 6C1. Option 2 is seat 8.1\u2019s honest tax, which the method exists to abolish. Option 1 miscounts — the continuity conditions are not imposed at all; the bracket derivative chain enforces them automatically. Option 3\u2019s symmetry shortcut is a check, not a closure. Option 4 forgets that SOME constants always ride an integrated second-order ODE.' },
       { q: 'At the load station x = 2, the slope of the elastic curve is…', options: [
         'kinked — the concentrated force bends the slope abruptly',
         'stepped — the slope jumps by the shear increment',
-        'continuous: EI v′ = −12 kN·m³ on BOTH sides of the station',
         'zero — the slope vanishes at every load station',
+        'continuous: EI v′ = −12 kN·m³ on BOTH sides of the station',
         'undefined — the bracket makes the derivative ambiguous there',
-      ], answer: 2, explain: 'A concentrated force puts the jump one derivative up the ladder: V steps, M corners, v″ kinks — and v′ passes through the station untouched, reading −12 kN·m³ on both sides (3×4 − 24 with the just-woken bracket contributing −3ε² → 0). Option 0 is the classic confusion — it is an applied COUPLE that kinks the slope. Option 1 confuses the slope with the shear it integrates. Option 3 invents zeros the ledger does not carry (the slope is zero only at midspan). Option 4 denies the continuity the bracket\u2019s derivative chain guarantees — the switch-on is differentiable, so the slope is perfectly well defined.' },
+      ], answer: 3, explain: 'A concentrated force puts the jump one derivative up the ladder: V steps, M corners, v″ kinks — and v′ passes through the station untouched, reading −12 kN·m³ on both sides (3×4 − 24 with the just-woken bracket contributing −3ε² → 0). Option 0 is the classic confusion — it is an applied COUPLE that kinks the slope. Option 1 confuses the slope with the shear it integrates. Option 2 invents zeros the ledger does not carry (the slope is zero only at midspan). Option 4 denies the continuity the bracket\u2019s derivative chain guarantees — the switch-on is differentiable, so the slope is perfectly well defined.' },
       { q: 'The on-demand read at x = 2.5 gives EI v(2.5) =…', options: [
         '−46 kN·m³ — the midspan value borrowed',
         '−44.5 kN·m³, sag 2.78125 mm — one bracket awake',
@@ -437,11 +437,11 @@ export const lessonSom802: Lesson = {
       ], answer: 1, explain: 'At x = 2.5 only the first bracket is awake: EI v = 2.5³ − ⟨0.5⟩³ − 0 − 24×2.5 = 15.625 − 0.125 − 60 = −44.5 kN·m³, and the unit chain 44.5/16,000 × 1000 lands the sag at 2.78125 mm. Option 0 borrows the midspan peak — but 2.5 m is not yet the peak. Option 2 reuses the station at x = 2. Option 3 reaches for the quarter-point. Option 4 gets the arithmetic right and the sign wrong — the sag is DOWNWARD, EI v is negative, and the sign discipline is half the marks.' },
       { q: 'Why must the Macaulay identity with seat 8.1\u2019s region constants hold to machine precision?', options: [
         'Because both roads use the same EI — any two methods agree when EI matches',
-        'Because the brackets are pre-computed origin shifts — the same integral re-expressed',
         'Because the engine rounds both to seven decimals before comparing',
+        'Because the brackets are pre-computed origin shifts — the same integral re-expressed',
         'Because the specimen is symmetric — symmetry forces all methods to agree',
         'It need not — the two roads are independent approximations that happen to land close',
-      ], answer: 1, explain: 'The bracket ⟨x−a⟩³ evaluated beyond a IS the shifted-origin polynomial the region integration would have produced, with the shift folded into the constants — so the two expressions are the same integral wearing two costumes, and their agreement at every station is exact to floating-point round-off (1e-12), not approximate. Option 0 confuses a shared constant with a shared integral. Option 3 — the verifier compares raw doubles. Option 4\u2019s symmetry explains one station, not the identity across all of them. Option 5 surrenders the exactness that makes the method worth teaching — these are not two approximations, they are one truth in two notations.' },
+      ], answer: 2, explain: 'The bracket ⟨x−a⟩³ evaluated beyond a IS the shifted-origin polynomial the region integration would have produced, with the shift folded into the constants — so the two expressions are the same integral wearing two costumes, and their agreement at every station is exact to floating-point round-off (1e-12), not approximate. Option 0 confuses a shared constant with a shared integral. Option 1 — the verifier compares raw doubles. Option 3\u2019s symmetry explains one station, not the identity across all of them. Option 4 surrenders the exactness that makes the method worth teaching — these are not two approximations, they are one truth in two notations.' },
     ] },
   ],
 }

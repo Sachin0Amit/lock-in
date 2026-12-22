@@ -2382,3 +2382,4 @@ strays-backup*
 !/scripts/verify-sm-ch08.ts
 !/scripts/e2e-sm8.sh
 !/scripts/e2e-sm8-lesson.page.js
+!/scripts/reseat_sm8_keys.py

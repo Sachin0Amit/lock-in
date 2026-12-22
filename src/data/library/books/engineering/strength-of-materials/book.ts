@@ -7,17 +7,18 @@ import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
+import { chapter8 } from './ch-08'
 
 /**
  * Strength of Materials — the second book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN PROGRESS (ENG RUN 30, 2026-12-21) — ch.1 'Stress: the Concept'
+ * STATUS: IN PROGRESS (ENG RUN 32, 2026-12-22) — ch.1 'Stress: the Concept'
  * COMPLETE (3 of 3), ch.2 'Strain and the Elastic Constants' COMPLETE (4 of 4),
  * ch.3 'Axial Members' COMPLETE (3 of 3), ch.4 'Torsion of Circular Shafts'
  * COMPLETE (4 of 4), ch.5 'Shear Force and Bending Moment Diagrams'
- * COMPLETE (3 of 3), ch.6 'Bending Stresses in Beams' COMPLETE (4 of 4)
- * AND ch.7 'Transformation of Stress and Strain'
- * COMPLETE (4 of 4, all gates green); chs 8-9 planned (39 lessons remaining). Registry order honored: Lesson ids will use the `som-` prefix
+ * COMPLETE (3 of 3), ch.6 'Bending Stresses in Beams' COMPLETE (4 of 4),
+ * ch.7 'Transformation of Stress and Strain' COMPLETE (4 of 4)
+ * AND ch.8 'Deflection of Beams' COMPLETE (4 of 4, all gates green); ch.9 planned (35 lessons remaining). Registry order honored: Lesson ids will use the `som-` prefix
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Strength of Materials owns the deformable body of simple members. Machine Design consumes it for element design; Structural Engineering (civil) consumes it for determinate beams and grows its own indeterminate machinery; Materials Science owns the microstructure story; thin-vessel and thick-cylinder extremes route here; testing cross-references Materials Science’s testing chapters.
@@ -46,21 +47,7 @@ const chapters: Chapter[] = [
   chapter5,
   chapter6,
   chapter7,
-  {
-    number: 8,
-    slug: 'deflection-of-beams',
-    title: 'Deflection of Beams',
-    summary:
-      'The elastic curve; deflection and slope by the double-integration method with boundary and continuity conditions; Macaulay\u2019s method for discontinuous loads; the moment-area theorems; statically indeterminate beams by superposition; and non-prismatic beams named honestly.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Elastic Curve and Double Integration',
-      'Macaulay\u2019s Method',
-      'The Moment-Area Theorems',
-      'Indeterminate Beams by Superposition',
-    ],
-  },
+  chapter8,
   {
     number: 9,
     slug: 'columns-and-energy-methods',
