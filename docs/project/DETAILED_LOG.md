@@ -343,3 +343,7 @@ STEP-0: anonymous fetch; local f20a498a behind remote 354763db; the fast-forward
 ---
 
 ## RUN 156 push record — c89360da..43b81933 synced (first-try push, ls-remote == HEAD == 43b81933 verified at the record's writing) — the ch.3 close landed whole with the verifier at 63/63 and pack at 1,078 (+3 EXACTLY); the close-chain remainder (build/routes/e2e-cg3/svg-audit/VLM-full/WORK_INVENTORY) rides RUN 157 debt-first per the staged law; no token in any file
+## 2026-12-23 — ENG RUN 34 — som ch.9 seats enriched to the gate (staged-partial completion)
+- jobs: shape repair at source -> enrichment +44 paras -> solution figures somQF7/somRF7 -> floors 6,140/6,011/6,056/6,051 ALL PASS -> caret/undefined/$ sanity 0 -> close chain deferred to RUN 35 (35-minute law); pointer regression (the never-landed RUN 34 text of 264ed35b) found + repaired.
+- scripts: fix_sm9_exercise_shape.py, enrich_sm9_a.py, enrich_sm9_a2.py, enrich_sm9_b.py, enrich_sm9_final.py, runend_sm9_enrich.py, census_sm9_wip.ts — all banked in scripts/.
+- no token in any file.
