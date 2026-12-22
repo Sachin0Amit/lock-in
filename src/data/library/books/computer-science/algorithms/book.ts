@@ -2,11 +2,12 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
 
 /**
  * Algorithms — the sixth book of the Computer Science shelf.
  *
- * STATUS: IN PROGRESS — 3 of 10 chapters complete (CS RUN 69,
+ * STATUS: IN PROGRESS — 4 of 10 chapters complete (CS RUN 71,
  *   2026-12-15: ch.1 'The Algorithm Idea' 6 lessons — the
  *   definition census, the correctness reasoning, the
  *   computational thinking, the modeling, the expression
@@ -17,9 +18,13 @@ import { chapter3 } from './ch-03'
  *   Conquer' 4 lessons — the divide idea and its checklist,
  *   the recurrences solved three ways, binary search the
  *   minimal case, the census (subarray, Strassen, closest
- *   pair). ch.4 'Sorting and Selection' is next per
- *   the owner's finish-the-book directive (2026-12-12).
- * 35 planned lessons remain. Lesson ids use the `alg-` prefix
+ *   pair). CS RUN 71, 2026-12-22: ch.4 'Sorting and
+ *   Selection' 4 lessons — the sorting census and its
+ *   bound, mergesort and quicksort honestly, linear-time
+ *   sorting, selection. ch.5 'Searching: Structures as
+ *   Machinery' is next per the owner's finish-the-book
+ *   directive (2026-12-12).
+ * 31 planned lessons remain. Lesson ids use the `alg-` prefix
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Data Structures owns the
@@ -55,21 +60,7 @@ const chapters: Chapter[] = [
   chapter1,
   chapter2,
   chapter3,
-  {
-    number: 4,
-    slug: 'sorting-and-selection',
-    title: 'Sorting and Selection',
-    summary:
-      'The sorting census (comparison model named), insertion sort as the analysis warm-up, the array-manipulation craft beneath it all (filling, shifting, prefix sums), mergesort and quicksort with their honest costs and worst cases, heapsort cross-referenced to the heap structure, the linear-time families (counting, radix, bucket) and the decision-tree lower bound that bounds them all, plus selection in expected linear time.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Sorting Census and Its Bound',
-      'Mergesort and Quicksort Honestly',
-      'Linear-Time Sorting: Counting, Radix, Bucket',
-      'Selection: the Median in Linear Time',
-    ],
-  },
+  chapter4,
   {
     number: 5,
     slug: 'searching-structures-as-machinery',

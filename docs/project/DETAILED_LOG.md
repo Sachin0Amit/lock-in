@@ -302,3 +302,10 @@ STEP-0: anonymous fetch; local f20a498a behind remote 354763db; the fast-forward
 - GATES: verify-stat-ch05 36/36; pack v4 1062 written (+4 EXACTLY); tsc 0; lint 0 NEW (12 pre-existing tracked debris); fresh build; routes 200 x5; stat svg audit 25 annotation findings -> RUN 43 opening riders.
 - LEDGERS: PROGRESS union-resolved (290 keys, valid JSON; csRun69 + examGapRun41 + examGapRun42); pointer -> RUN 43 slot 2 biology; SOURCE_LOG provenance; WORKLOG root+project; WORK_INVENTORY regen.
 - DEFERRALS (honest): stat svg ladder to zero; stat e2e grid (keys A [1,3,0,4,1] B [0,2,4,1,0] C [4,0,4,3,4] D [1,1,3,0,4]); e2e-qchem3.sh run; VLM light/dark sweeps; research duty (biology flagships + adjacent upgrades). All ride RUN 43's opening.
+
+## 2026-12-22 — CS RUN 71 — algorithms ch.4 'Sorting and Selection' whole-chapter (4 seats, 32,664 words)
+- Swarm: 4 planned agents; the gateway wall killed 6 of 9 launches; the ladder law held — 4.3 staged whole in wave 1 (before its own deadline), 4.2 delivered on relaunch 2, 4.4 on relaunch 3, 4.1 ORCHESTRATOR-WRITTEN after 3 deaths (the eng-31/cs-69/stat-42 law). One orchestrator arithmetic slip caught mid-write and fixed at source ([4,2,5,2,1]: 7 + 4 − 2 = 9).
+- Pins: pin_check_alg4.py 88/88 re-run; A(4) = 29/6 ≈ 4.8333 computed on the engine DP; Stirling pairs + A(n)/n points precomputed.
+- Assembly: assemble_cs69.py → ch-04.ts 332,174 chars / 23 builders (6+6+6+5), book.ts 4 of 10.
+- Gates: verify-cs-alg-ch04 2,714/2,714; scoped tsc 0; eslint 0; pack v2 1066 written (+4 EXACTLY).
+- Deferred to RUN 72: build + routes + e2e-cs69 + alg4-crops.mjs VLM (theme law) + WORK_INVENTORY regen.
