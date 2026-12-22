@@ -59,7 +59,7 @@ const somAF1 = (): string => {
   g.push(somABadge(256.7, 140, '2'))
   g.push(somAArrow(256.7, 148, 256.7, 162, c802.teal, 2))
   g.push(somATxt(256.7, 178, 'switches ON at x = 2', 10, c802.teal, 'middle', '700'))
-  g.push(somATxt(443.3 + 60, 128, '⟨x−4⟩: silent before 4 m', 10.5, c802.amber, 'middle', '700'))
+  g.push(somATxt(458, 124, '⟨x−4⟩: silent before 4 m', 10.5, c802.amber, 'start', '700'))
   g.push(somABadge(443.3, 140, '4'))
   g.push(somAArrow(443.3, 148, 443.3, 162, c802.amber, 2))
   g.push(somATxt(443.3, 178, 'switches ON at x = 4', 10, c802.amber, 'middle', '700'))
@@ -136,7 +136,7 @@ const somAF3 = (): string => {
     g.push(somALine(px, 44, px, 60, c802.sep, 1.2, '4 3'))
     g.push(somATxt(px, 38, lab, 10, c802.teal, 'middle', '700'))
   }
-  g.push(somATxt(xc, 120, 'the slope passes through the load stations untouched — the bracket derivative chain', 10.5, c802.mid))
+  g.push(somATxt(xc, 130, 'the slope passes through the load stations untouched — the bracket derivative chain', 10.5, c802.mid))
   g.push(somARect(100, 140, 500, 56, c802.panel, c802.sep, 1.2))
   g.push(somATxt(350, 158, 'WHY AUTOMATIC: d/dx of ⟨x−a⟩ⁿ is n⟨x−a⟩ⁿ⁻¹ — still silent before a', 10.5, c802.tealInk))
   g.push(somATxt(350, 176, 'so the slope form carries the same brackets, and continuity rides for free', 10, c802.mid))
@@ -147,14 +147,14 @@ const somAF3 = (): string => {
 const somAF4 = (): string => {
   const g: string[] = []
   const xa = 70, x1m = 163.3, x2m = 256.7, xc = 350, x4m = 443.3, x5m = 536.7, xd = 630
-  g.push(somATxt(350, 20, 'TWO ROADS, ONE TRUTH — THE IDENTITY WITH 8.1 AT 1e-12', 12, c802.ink))
-  g.push(somALine(xa, 56, xd, 56, c802.sep, 1.4, '6 4'))
+  g.push(somATxt(350, 14, 'TWO ROADS, ONE TRUTH — THE IDENTITY WITH 8.1 AT 1e-12', 12, c802.ink))
+  g.push(somALine(xa, 78, xd, 78, c802.sep, 1.4, '6 4'))
   const stations: [number, number, string][] = [[1, -23, '−23'], [2, -40, '−40'], [3, -46, '−46'], [4, -40, '−40'], [5, -23, '−23']]
   for (const [st, mm, eiv] of stations) {
     const px = xa + st * 93.33
     const closed = st <= 2 ? st ** 3 - 24 * st : st <= 4 ? 6 * st ** 2 - 36 * st + 8 : 18 * st ** 2 - st ** 3 - 84 * st + 72
-    g.push(somADot(px, 56 + (mm / 48) * 54, c802.teal, 4))
-    g.push(somATxt(px, 56 + (mm / 48) * 54 - 10, eiv, 10.5, c802.tealInk, 'middle', '700'))
+    g.push(somADot(px, 78 + (mm / 48) * 42, c802.teal, 4))
+    g.push(somATxt(px, 78 + (mm / 48) * 42 - 10, eiv, 10.5, c802.tealInk, 'middle', '700'))
     g.push(somATxt(px, 96, `x = ${st}`, 9.5, c802.mid))
   }
   g.push(somATxt(350, 122, 'Macaulay reads and region reads agree to 1e-12 at every station', 10.5, c802.amber, 'middle', '700'))
@@ -206,21 +206,21 @@ const somAS1 = (): string => {
   const g: string[] = []
   const xa = 70, x2m = 256.7, xc = 350
   g.push(somATxt(350, 20, 'S1 — THE LOAD-POINT DEFLECTION BY MACAULAY', 12, c802.ink))
-  g.push(somATxt(350, 40, 'EI v(2) = 8 − ⟨0⟩³ − 0 − 48 = −40 kN·m³ — the bracket just waking: ⟨x−2⟩³ at x = 2+1e-8', 10, c802.tealInk))
-  g.push(somALine(xa, 70, xc + 200, 70, c802.sep, 1.2, '5 4'))
+  g.push(somALine(xa, 80, xc + 200, 80, c802.sep, 1.2, '5 4'))
   const curve: [number, number][] = []
   for (let i = 0; i <= 60; i++) {
     const x = (i * 6.0) / 60
     const eiv = x <= 2 ? x ** 3 - 24 * x : x <= 4 ? 6 * x ** 2 - 36 * x + 8 : 18 * x ** 2 - x ** 3 - 84 * x + 72
-    curve.push([xa + x * 93.33, 70 + (eiv / 48) * 54])
+    curve.push([xa + x * 93.33, 80 + (eiv / 48) * 42])
   }
   g.push(somAPoly(curve, c802.amber, 2.6))
-  g.push(somADot(x2m, 70 + (-40 / 48) * 54, c802.teal, 4.5))
-  g.push(somATxt(x2m, 70 + (-40 / 48) * 54 - 10, '−40 kN·m³', 10.5, c802.teal, 'middle', '700'))
+  g.push(somADot(x2m, 80 + (-40 / 48) * 42, c802.teal, 4.5))
+  g.push(somATxt(x2m, 80 + (-40 / 48) * 42 - 10, '−40 kN·m³', 10.5, c802.teal, 'middle', '700'))
   g.push(somAArrow(x2m, 90, x2m, 78, c802.red, 2))
   g.push(somATxt(x2m + 8, 96, '6 kN', 10, c802.red, 'start', '700'))
-  g.push(somATxt(xc, 140, 'delta(2) = 40/16,000 × 1000 = 2.5 mm down — the first load point priced', 10.5, c802.amber))
-  g.push(somATxt(xc, 160, 'the bracket contributes exactly 0 at the switch instant — the wake is continuous', 10, c802.mid))
+  g.push(somATxt(xc, 132, 'EI v(2) = 8 − ⟨0⟩³ − 0 − 48 = −40 kN·m³ — the bracket just waking: ⟨x−2⟩³ at x = 2+1e-8', 10, c802.tealInk))
+  g.push(somATxt(xc, 148, 'delta(2) = 40/16,000 × 1000 = 2.5 mm down — the first load point priced', 10.5, c802.amber))
+  g.push(somATxt(xc, 166, 'the bracket contributes exactly 0 at the switch instant — the wake is continuous', 10, c802.mid))
   return somASvg(700, 174, 'Solution sketch of the load-point deflection by the Macaulay expression with the bracket waking at the switch instant', g)
 }
 

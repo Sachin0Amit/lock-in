@@ -47,7 +47,7 @@ const somBPill = (cx: number, cy: number, s: string, size = 12): string => {
 const somBF1 = (): string => {
   const g: string[] = []
   const xa = 70, x2m = 256.7, xc = 350, x4m = 443.3, xd = 630
-  g.push(somBTxt(350, 20, 'THE M/EI DIAGRAM — THE AREA THAT ANSWERS', 12, c803.ink))
+  g.push(somBTxt(350, 20, 'THE M/EI DIAGRAM ANSWERS', 12, c803.ink))
   g.push(somBLine(xa, 60, xd, 60, c803.sep, 1.4, '6 4'))
   // M diagram to scale: 12 kN·m peak = 54 px (4.5 px per kN·m)
   g.push(somBPoly([[xa, 60], [x2m, 60 - 54]], c803.amber, 2.6, 'none'))
@@ -55,7 +55,7 @@ const somBF1 = (): string => {
   g.push(somBPoly([[x4m, 60 - 54], [xd, 60]], c803.amber, 2.6))
   g.push(somBPoly([[xa, 60], [x2m, 60 - 54], [x2m, 60]], c803.panel, 1.4, 'rgba(0,0,0,0)'))
   g.push(somBTxt((xa + x2m) / 2 - 20, 30, 'A1 = 12', 10.5, c803.teal, 'middle', '700'))
-  g.push(somBTxt(xc, 24, 'A2 = 24 (the plateau)', 10.5, c803.teal, 'middle', '700'))
+  g.push(somBTxt(xc, 34, 'A2 = 24 (the plateau)', 10.5, c803.teal, 'middle', '700'))
   g.push(somBTxt((x4m + xd) / 2 + 20, 30, 'A3 = 12', 10.5, c803.teal, 'middle', '700'))
   g.push(somBTxt(xc, 76, 'total area 48 kN·m² ÷ EI 16,000 kN·m² = 3.0e-3 rad', 10.5, c803.ink, 'middle', '700'))
   g.push(somBTxt(xa - 8, 64, 'A', 11, c803.ink, 'end', '700'), somBTxt(xd + 8, 64, 'B', 11, c803.ink, 'start', '700'))
@@ -72,7 +72,7 @@ const somBF2 = (): string => {
   g.push(somBLine(xa, 70, xd, 70, c803.sep, 1.2, '6 4'))
   g.push(somBTxt(xa, 88, 'A', 11, c803.ink), somBTxt(xd, 88, 'B', 11, c803.ink))
   g.push(somBArrow(xa, 70, xa + 34, 60, c803.teal, 2.2), somBArrow(xd, 70, xd - 34, 60, c803.teal, 2.2))
-  g.push(somBTxt(xa + 40, 56, 'theta_A', 10, c803.teal, 'start', '700'), somBTxt(xd - 40, 56, 'theta_B', 10, c803.teal, 'end', '700'))
+  g.push(somBTxt(96, 48, 'theta_A', 10, c803.teal, 'end', '700'), somBTxt(604, 48, 'theta_B', 10, c803.teal, 'end', '700'))
   g.push(somBPill(350, 118, 'theta_B − theta_A = area of M/EI = 48/16,000 = 3.0e-3 rad', 11))
   g.push(somBTxt(350, 146, 'check against 8.1\u2019s slope ladder: +1.5e-3 − (−1.5e-3) = 3.0e-3 — two roads identical', 10.5, c803.amber, 'middle', '700'))
   g.push(somBTxt(350, 166, 'the theorem is the integral ∫M/EI dx wearing geometry — nothing new enters', 10, c803.mid))
@@ -194,7 +194,7 @@ const somBS2 = (): string => {
   g.push(somBLine(xa, 70, xc, 70, c803.sep, 1.2, '6 4'))
   g.push(somBTxt((xa + x2m) / 2, 46, 'A1 = 12 kN·m²', 10.5, c803.teal, 'middle', '700'))
   g.push(somBArrow(xa, 70, xa + 30, 61, c803.teal, 2.2))
-  g.push(somBTxt(xa + 36, 62, 'theta(0)', 9.5, c803.teal, 'start', '700'))
+  g.push(somBTxt(xa + 36, 82, 'theta(0)', 9.5, c803.teal, 'start', '700'))
   g.push(somBArrow(x2m, 70, x2m - 30, 61, c803.teal, 2.2))
   g.push(somBTxt(x2m - 36, 62, 'theta(2)', 9.5, c803.teal, 'end', '700'))
   g.push(somBTxt(xc, 96, 'slope change from A to x = 2: area/EI = 12/16,000 = 7.5e-4 rad', 10.5, c803.amber))

@@ -40,6 +40,11 @@ const somZPill = (cx: number, cy: number, s: string, size = 12): string => {
   const y = cy - size - 5
   return `<rect x="${x}" y="${y}" width="${wpx}" height="${size * 2 + 6}" rx="6" fill="${c801.panel}" stroke="${c801.ink}" stroke-width="1.5"/>` + somZTxt(cx, y + size + 4, s, size, c801.ink, 'middle', '700')
 }
+// halo label: dark ink with a white paint-order halo — drawn AFTER the curve
+// it annotates, the white plate interrupts the geometry behind the glyphs
+// (the amendment-16 live-pass exemption; fill stays dark so the SMUDGE law holds)
+const somZHalo = (x: number, y: number, s: string, size = 13, color = c801.ink, anchor = 'middle', weight = '600'): string =>
+  `<text x="${x}" y="${y}" font-family="${f801}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">${s}</text>`
 
 // ------------------------------------------------------------------
 // six body figures somZF1..somZF6
@@ -69,13 +74,13 @@ const somZF1 = (): string => {
   for (const [st, mm] of [[1, 1.4375], [2, 2.5], [3, 2.875], [4, 2.5], [5, 1.4375]] as [number, number][]) {
     const px = xa + st * 93.33
     g.push(somZDot(px, 146 + mm * 20, c801.amber, 3.5))
-    g.push(somZTxt(px, 146 + mm * 20 + 16, `${mm} mm`, 10, c801.tealInk))
+    g.push(somZHalo(px, 146 + mm * 20 + 16, `${mm} mm`, 10, c801.tealInk))
   }
   g.push(somZTxt(xc, 240, 'delta_max = 2.875 mm at x = 3 m — max by symmetry, v′(3) = 0', 10.5, c801.amber, 'middle', '700'))
   // deck C — the ladder
   g.push(somZTxt(350, 268, 'DECK C — THE ODE LADDER: CURVATURE → SLOPE → DEFLECTION', 12, c801.ink))
   g.push(somZPill(150, 296, 'v″ = M/EI', 11), somZArrow(208, 296, 244, 296, c801.teal, 2.2), somZPill(300, 296, 'v′ = theta', 11), somZArrow(358, 296, 394, 296, c801.teal, 2.2), somZPill(450, 296, 'v = the sag', 11))
-  g.push(somZTxt(560, 300, 'each arrow = one integral', 10, c801.mid))
+  g.push(somZTxt(585, 300, 'each arrow = one integral', 10, c801.mid))
   return somZSvg(700, 320, 'The carried four-point specimen with its elastic curve exaggerated twenty times, sag 2.875 mm at midspan, and the curvature-slope-deflection ladder', g)
 }
 
@@ -85,10 +90,14 @@ const somZF2 = (): string => {
   // deck A — the curved segment and its radius
   g.push(somZTxt(170, 46, 'DECK A — A CURVED SEGMENT OF THE BEAM', 11, c801.tealInk))
   g.push(somZPoly([[60, 130], [130, 96], [210, 80], [290, 80]], c801.amber, 3))
-  g.push(somZCirc(96, 260, 190, 'none', c801.sep, 1.4, '6 5'))
-  g.push(somZDot(96, 260, c801.mid, 3))
-  g.push(somZTxt(96, 276, 'centre of curvature', 10, c801.mid))
-  g.push(somZLine(96, 260, 210, 80, c801.sep, 1.4, '6 4'))
+  // the osculating construction: centre C=(150,190) through the curve point
+  // P=(210,80) — r = |CP| = sqrt(60^2 + 110^2) = 125.31 exactly, drawn as the
+  // kissing arc through P (span +-35 deg about the CP direction, endpoints
+  // (136.03,65.48) -> (262.23,134.29)) so the construction stays local to deck A
+  g.push(`<path d="M 136.03 65.48 A 125.31 125.31 0 0 1 262.23 134.29" fill="none" stroke="${c801.sep}" stroke-width="1.4" stroke-dasharray="6 5"/>`)
+  g.push(somZDot(150, 190, c801.mid, 3))
+  g.push(somZTxt(150, 206, 'centre of curvature', 10, c801.mid))
+  g.push(somZLine(150, 190, 210, 80, c801.sep, 1.4, '6 4'))
   g.push(somZTxt(150, 170, 'rho', 11, c801.mid, 'start', '700'))
   g.push(somZTxt(175, 62, '1/rho ≈ d²v/dx² (the small-slope reduction)', 10.5, c801.teal, 'start', '700'))
   // deck B — the moment-curvature pair
@@ -159,8 +168,8 @@ const somZF4 = (): string => {
     const px = xa + st * 93.33
     g.push(somZDot(px, 44 + mm * 20, c801.teal, 3.5))
     g.push(somZLine(px, 44, px, 44 + mm * 20, c801.sep, 1.2, '4 3'))
-    g.push(somZTxt(px, 44 + mm * 20 - 8, `EI·v = ${eiv}`, 10, c801.tealInk, 'middle', '700'))
-    g.push(somZTxt(px, 44 + mm * 20 + 15, `${mm} mm`, 10, c801.mid))
+    g.push(somZHalo(px, 44 + mm * 20 - 8, `EI·v = ${eiv}`, 10, c801.tealInk, 'middle', '700'))
+    g.push(somZHalo(px, 44 + mm * 20 + 15, `${mm} mm`, 10, c801.mid))
   }
   g.push(somZTxt(x1m, 34, 'x = 1', 10, c801.mid), somZTxt(xc, 34, 'x = 3', 10, c801.mid), somZTxt(x5m, 34, 'x = 5', 10, c801.mid))
   g.push(somZTxt(350, 218, 'symmetry: v(1) = v(5) = −23, v(2) = v(4) = −40, max −46 kN·m³ at x = 3', 10.5, c801.amber, 'middle', '700'))
@@ -184,10 +193,12 @@ const somZF5 = (): string => {
     const py = 56 + (val / 24) * -28
     g.push(somZDot(px, 56, c801.teal, 3.5))
     if (val !== 0) g.push(somZArrow(px, 56, px, py, c801.amber, 2.2))
-    g.push(somZTxt(px, py - 8, eiv, 10, c801.tealInk, 'middle', '700'))
-    g.push(somZTxt(px, 92, th, 9.5, c801.mid))
+    if (val < 0) g.push(somZTxt(px + 12, py - 8, eiv, 10, c801.tealInk, 'start', '700'))
+    else if (val > 0) g.push(somZTxt(px - 12, py - 8, eiv, 10, c801.tealInk, 'end', '700'))
+    else g.push(somZTxt(px, 70, eiv, 10, c801.tealInk, 'middle', '700'))
+    g.push(somZTxt(px, px === xc ? 96 : px === x2m || px === x4m ? 108 : 96, th, 9.5, c801.mid))
   }
-  g.push(somZTxt(xc, 56, 'slope zero', 9.5, c801.teal, 'middle', '700'))
+  g.push(somZTxt(358, 52, 'slope zero', 9.5, c801.teal, 'start', '700'))
   g.push(somZTxt(350, 122, 'antisymmetry: theta(0) = −theta(6) — the symmetric load buys a symmetric sag', 10.5, c801.amber, 'middle', '700'))
   // curvature deck
   g.push(somZTxt(350, 150, 'DECK B — CURVATURE IS THE M/EI DIAGRAM', 11, c801.ink))
@@ -217,12 +228,12 @@ const somZF6 = (): string => {
   g.push(somZTxt(350, 104, 'utilization 2.875 / 12 = 0.2395833 — 23.9583% of the roof, honest margin', 10.5, c801.mid))
   // levers
   g.push(somZTxt(350, 136, 'THE TWO LEVERS ON THE SAG', 11, c801.tealInk))
-  g.push(somZBadge(120, 172, '1'), somZTxt(240, 168, 'DEPTH LEVER — h 200 → 240 (b 120 fixed)', 10.5, c801.ink, 'middle', '700'))
-  g.push(somZTxt(240, 188, "I′ = 120 × 240³/12 = 138.24e6 mm⁴; delta × I/I′ = 0.5787037 → 1.6637731 mm", 10, c801.tealInk))
-  g.push(somZTxt(240, 204, 'stiffness rides I, and I rides the CUBE of the depth', 10, c801.mid))
-  g.push(somZBadge(120, 236, '2'), somZTxt(240, 232, 'MATERIAL LEVER — steel 200 GPa → aluminium 69 GPa', 10.5, c801.ink, 'middle', '700'))
-  g.push(somZTxt(240, 252, 'delta × 200/69 = 2.8985507 → 8.3333333 mm — same shape, softer metal', 10, c801.tealInk))
-  g.push(somZTxt(240, 268, 'nearly three times the sag, the E lever alone', 10, c801.mid))
+  g.push(somZBadge(64, 172, '1'), somZTxt(84, 168, 'DEPTH LEVER — h 200 → 240 (b 120 fixed)', 10.5, c801.ink, 'start', '700'))
+  g.push(somZTxt(84, 188, "I′ = 120 × 240³/12 = 138.24e6 mm⁴; delta × I/I′ = 0.5787037 → 1.6637731 mm", 10, c801.tealInk, 'start'))
+  g.push(somZTxt(84, 204, 'stiffness rides I, and I rides the CUBE of the depth', 10, c801.mid, 'start'))
+  g.push(somZBadge(64, 236, '2'), somZTxt(84, 232, 'MATERIAL LEVER — steel 200 GPa → aluminium 69 GPa', 10.5, c801.ink, 'start', '700'))
+  g.push(somZTxt(84, 252, 'delta × 200/69 = 2.8985507 → 8.3333333 mm — same shape, softer metal', 10, c801.tealInk, 'start'))
+  g.push(somZTxt(84, 268, 'nearly three times the sag, the E lever alone', 10, c801.mid, 'start'))
   // table anchors
   g.push(somZTxt(350, 300, 'TABLE ANCHORS ON THIS EI: center load PL³/48EI = 1.6875 mm · cantilever tips 4.0 / 14.0 · release L³/3EI = 4.5 mm', 10, c801.tealInk))
   return somZSvg(700, 316, 'The serviceability deck with the twelve millimetre roof, the utilization bar, the depth and material levers and the standard table anchors', g)
@@ -240,13 +251,13 @@ const somZS1 = (): string => {
   for (let i = 0; i <= 20; i++) {
     const x = (i * 2.0) / 20
     const eiv = x ** 3 - 24 * x
-    pts.push([xa + x * 93.33, 70 + (eiv / 48) * 60])
+    pts.push([xa + x * 93.33, 90 + (eiv / 48) * 44])
   }
   g.push(somZPoly(pts, c801.amber, 2.6))
-  g.push(somZLine(xa, 70, x2m + 10, 70, c801.sep, 1.2, '5 4'))
-  g.push(somZDot(x1m, 70 + (-23 / 48) * 60, c801.teal, 4))
-  g.push(somZLine(x1m, 70, x1m, 70 + (-23 / 48) * 60, c801.sep, 1.2, '4 3'))
-  g.push(somZTxt(x1m + 8, 70 + (-23 / 48) * 60 + 4, '−23 kN·m³', 10, c801.teal, 'start', '700'))
+  g.push(somZLine(xa, 90, x2m + 10, 90, c801.sep, 1.2, '5 4'))
+  g.push(somZDot(x1m, 90 + (-23 / 48) * 44, c801.teal, 4))
+  g.push(somZLine(x1m, 90, x1m, 90 + (-23 / 48) * 44, c801.sep, 1.2, '4 3'))
+  g.push(somZHalo(x1m + 8, 90 + (-23 / 48) * 44 + 4, '−23 kN·m³', 10, c801.teal, 'start', '700'))
   g.push(somZTxt(x1m, 130 + 16, 'x = 1 m — the quarter-point station', 10, c801.mid))
   g.push(somZTxt(350, 176, 'delta = 23/16,000 × 1000 = 1.4375 mm down — the region-1 parabola is all the machinery needed', 10.5, c801.amber))
   return somZSvg(700, 190, 'Solution sketch of the quarter-point deflection read directly from the region one cubic form', g)
@@ -256,24 +267,24 @@ const somZS2 = (): string => {
   const g: string[] = []
   const xa = 70, xc = 350, xd = 630
   g.push(somZTxt(350, 20, 'S2 — THE NUMERICAL ROAD CONFIRMS THE CLOSED FORM', 12, c801.ink))
-  g.push(somZTxt(350, 40, 'fine trapezoid walk, h = 0.0005 m: integrate M twice from x = 0', 10.5, c801.tealInk))
-  g.push(somZLine(xa, 70, xd, 70, c801.sep, 1.2, '5 4'))
+  g.push(somZLine(xa, 78, xd, 78, c801.sep, 1.2, '5 4'))
   const walk: [number, number][] = []
   const num = { 1: -22.9992, 2: -39.997, 3: -45.994, 4: -39.991, 5: -22.9887 }
   for (let i = 0; i <= 60; i++) {
     const x = (i * 6.0) / 60
     const closed = x <= 2 ? x ** 3 - 24 * x : x <= 4 ? 6 * x ** 2 - 36 * x + 8 : 18 * x ** 2 - x ** 3 - 84 * x + 72
-    walk.push([xa + x * 93.33, 70 + (closed / 48) * 60])
+    walk.push([xa + x * 93.33, 78 + (closed / 48) * 52])
   }
   g.push(somZPoly(walk, c801.amber, 2.4))
   for (const st of [1, 2, 3, 4, 5]) {
     const px = xa + st * 93.33
     const closed = st <= 2 ? st ** 3 - 24 * st : st <= 4 ? 6 * st ** 2 - 36 * st + 8 : 18 * st ** 2 - st ** 3 - 84 * st + 72
-    g.push(somZDot(px, 70 + (closed / 48) * 60, c801.teal, 3.5))
-    g.push(somZTxt(px, 70 + (closed / 48) * 60 - 8, String((num as Record<string, number>)[st]), 9.5, c801.tealInk, 'middle', '700'))
+    g.push(somZDot(px, 78 + (closed / 48) * 52, c801.teal, 3.5))
+    g.push(somZHalo(px, 78 + (closed / 48) * 52 + 16, String((num as Record<string, number>)[st]), 9.5, c801.tealInk, 'middle', '700'))
   }
-  g.push(somZTxt(xc, 118, 'the walk lands within 0.03 kN·m³ of −46 at midspan — two roads, one truth', 10.5, c801.amber))
-  g.push(somZTxt(350, 140, 'and the shooting identity: C1 = −(double integral of M)/6 = −24, the slope constant found numerically', 10, c801.mid))
+  g.push(somZTxt(xc, 112, 'fine trapezoid walk, h = 0.0005 m: integrate M twice from x = 0', 10.5, c801.tealInk))
+  g.push(somZTxt(xc, 130, 'the walk lands within 0.03 kN·m³ of −46 at midspan — two roads, one truth', 10.5, c801.amber))
+  g.push(somZTxt(350, 146, 'and the shooting identity: C1 = −(double integral of M)/6 = −24, the slope constant found numerically', 10, c801.mid))
   return somZSvg(700, 154, 'Solution sketch of the numerical trapezoid road confirming the closed-form elastic curve at every station', g)
 }
 

@@ -82,7 +82,7 @@ const somCF2 = (): string => {
   }
   g.push(somCPoly(curve, c804.amber, 2.6))
   g.push(somCDot(xd, 44 + 60, c804.teal, 4))
-  g.push(somCTxt(xd - 10, 116, 'tip sag 18 mm', 10.5, c804.teal, 'middle', '700'))
+  g.push(somCTxt(620, 120, 'tip sag 18 mm', 10.5, c804.teal, 'end', '700'))
   g.push(somCTxt(350, 140, 'EI delta1 = P a²(3L−a)/6EI = 64 kN·m³ (a = 2) · EI delta2 = 224 kN·m³ (a = 4)', 10.5, c804.ink, 'middle', '700'))
   g.push(somCTxt(350, 160, 'sum 288 kN·m³ = 18.0 mm · the unit release at the tip: L³/3EI = 72 kN·m³ = 4.5 mm per kN', 10.5, c804.tealInk, 'middle', '700'))
   return somCSvg(700, 174, 'The primary cantilever released from the roller with both tip deflections and the unit release priced', g)
@@ -117,14 +117,14 @@ const somCF4 = (): string => {
   g.push(somCPoly(pts, c804.amber, 2.6))
   // labels
   g.push(somCDot(xa, 96 + 12 * 2.2, c804.red, 4))
-  g.push(somCTxt(xa + 30, 96 + 12 * 2.2 + 4, 'M(0) = −12', 10, c804.red, 'start', '700'))
+  g.push(somCTxt(xa + 45, 96 + 12 * 2.2 + 4, 'M(0) = −12', 10, c804.red, 'start', '700'))
   g.push(somCDot(x4m, 96 - 8 * 2.2, c804.teal, 4))
   g.push(somCTxt(x4m + 8, 96 - 8 * 2.2 - 6, 'M(4) = +8 — the sagging peak', 10, c804.teal, 'start', '700'))
   const cxp = xa + 1.5 * 93.33
   g.push(somCDot(cxp, 96, c804.orange, 4.5))
   g.push(somCTxt(cxp, 78, 'contraflexure x = 1.5', 10, c804.orange, 'middle', '700'))
   g.push(somCDot(xd, 96, c804.teal, 3.5))
-  g.push(somCTxt(xd, 112, 'M(6) = 0 — the roller end free', 9.5, c804.mid, 'middle', '700'))
+  g.push(somCTxt(xd, 112, 'M(6) = 0 — the roller end free', 9.5, c804.mid, 'end', '700'))
   g.push(somCTxt(350, 140, 'M(x) = 8x − 12 − 6⟨x−2⟩ − 6⟨x−4⟩ kN·m, sagging-positive — the integration checks itself at B', 10.5, c804.mid))
   return somCSvg(700, 154, 'The propped beam moment diagram with the wall hogging twelve, the sagging peak eight at x four and the contraflexure point at one and a half metres', g)
 }
@@ -150,7 +150,7 @@ const somCF5 = (): string => {
   const xstar = 3.4641016
   const eivstar = -19.7128129
   g.push(somCDot(xa + xstar * 93.33, 50 + (eivstar / 40) * 40, c804.orange, 5))
-  g.push(somCTxt(xa + xstar * 93.33 + 8, 50 + (eivstar / 40) * 40 - 10, 'max −19.7128129', 10, c804.orange, 'start', '700'))
+  g.push(somCTxt(xa + xstar * 93.33 + 10, 62, 'max −19.7128129', 10, c804.orange, 'start', '700'))
   g.push(somCTxt(xc, 130, 'x* = the root of EI v′ on [2,4] = the root of 12 = 3.4641016 m · delta_max = 1.2320508 mm', 10.5, c804.amber, 'middle', '700'))
   g.push(somCTxt(xc, 150, 'compatibility EI v(6) = 288 − 216 − 64 − 8 = 0 — the integration ITSELF verifies R_B', 10, c804.tealInk))
   return somCSvg(700, 164, 'The propped elastic curve with the fixed-end flat start, the ladder values and the maximum marked at the root of twelve', g)
