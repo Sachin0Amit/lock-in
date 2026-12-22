@@ -132,34 +132,34 @@ function extensionLadderSvg(): string {
     '<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The extension ladder: before the repair the exponents are positive counts and the quotient law works only when the top exponent is larger; after the repair the exponents span all integers and every law works for every nonzero base, with zero excluded">'
   )
   parts.push('<rect x="0" y="0" width="720" height="380" fill="transparent"/>')
-  parts.push('<rect x="24" y="14" width="684" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="24" y="14" width="684" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="36" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the same ladder ANS climbed — now run on the exponents</text>')
   // left panel: BEFORE
-  parts.push('<rect x="24" y="60" width="320" height="240" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="24" y="60" width="320" height="240" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="86" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">BEFORE (Lesson 2.1)</text>')
-  parts.push('<rect x="44" y="100" width="280" height="80" rx="6" fill="none" stroke="#64748b" stroke-width="1.3"/>')
+  parts.push('<rect x="44" y="100" width="280" height="80" rx="6" fill="#ffedd5" stroke="#92400e" stroke-width="1.3"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="58" y="124" font-size="12" fill="#1e293b" font-weight="700">exponents are counts</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="58" y="144" font-size="11.5" fill="#059669">m, n ∈ 1, 2, 3, …</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="58" y="164" font-size="11.5" fill="#059669">a⁰ unspeakable</text>')
-  parts.push('<rect x="44" y="200" width="280" height="80" rx="6" fill="none" stroke="#64748b" stroke-width="1.3"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="58" y="144" font-size="11.5" fill="#166534">m, n ∈ 1, 2, 3, …</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="58" y="164" font-size="11.5" fill="#166534">a⁰ unspeakable</text>')
+  parts.push('<rect x="44" y="200" width="280" height="80" rx="6" fill="#ffedd5" stroke="#92400e" stroke-width="1.3"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="58" y="224" font-size="12" fill="#1e293b" font-weight="700">quotient law restricted</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="58" y="244" font-size="11.5" fill="#059669">aᵐ / aⁿ needs m &gt; n</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="58" y="264" font-size="11.5" fill="#059669">2² / 2⁵ = 1/8 unspeakable</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="58" y="244" font-size="11.5" fill="#166534">aᵐ / aⁿ needs m &gt; n</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="58" y="264" font-size="11.5" fill="#166534">2² / 2⁵ = 1/8 unspeakable</text>')
   // right panel: AFTER
-  parts.push('<rect x="376" y="60" width="320" height="240" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="376" y="60" width="320" height="240" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="536" y="86" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">AFTER (this lesson)</text>')
-  parts.push('<rect x="396" y="100" width="280" height="56" rx="6" fill="none" stroke="#64748b" stroke-width="1.3"/>')
+  parts.push('<rect x="396" y="100" width="280" height="56" rx="6" fill="#ffedd5" stroke="#92400e" stroke-width="1.3"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="410" y="122" font-size="12" fill="#1e293b" font-weight="700">exponents span all integers</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="410" y="142" font-size="11.5" fill="#059669">…, −2, −1, 0, 1, 2, …</text>')
-  parts.push('<rect x="396" y="166" width="280" height="56" rx="6" fill="none" stroke="#64748b" stroke-width="1.3"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="410" y="142" font-size="11.5" fill="#166534">…, −2, −1, 0, 1, 2, …</text>')
+  parts.push('<rect x="396" y="166" width="280" height="56" rx="6" fill="#ffedd5" stroke="#92400e" stroke-width="1.3"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="410" y="188" font-size="12" fill="#1e293b" font-weight="700">every law survives</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="410" y="208" font-size="11.5" fill="#059669">product, quotient, towers — swept</text>')
-  parts.push('<rect x="396" y="232" width="280" height="56" rx="6" fill="none" stroke="#64748b" stroke-width="1.3"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="410" y="208" font-size="11.5" fill="#166534">product, quotient, towers — swept</text>')
+  parts.push('<rect x="396" y="232" width="280" height="56" rx="6" fill="#ffedd5" stroke="#92400e" stroke-width="1.3"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="410" y="254" font-size="12" fill="#1e293b" font-weight="700">one base stays outside</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="410" y="274" font-size="11.5" fill="#059669">a = 0: no 0⁰, no 0⁻ⁿ — honest</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="410" y="274" font-size="11.5" fill="#166534">a = 0: no 0⁰, no 0⁻ⁿ — honest</text>')
   // arrow between panels
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="356" y="185" font-size="20" fill="#1e293b" text-anchor="middle">→</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="352" font-size="12" fill="#059669" text-anchor="middle">the charter: new answers for dead questions, old numbers unchanged, old laws alive, no new failures</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="352" font-size="12" fill="#166534" text-anchor="middle">the charter: new answers for dead questions, old numbers unchanged, old laws alive, no new failures</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -176,29 +176,29 @@ function flipMapSvg(): string {
     '<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The fraction-bar flip map: a negative exponent moves its factor across the fraction bar and the exponent turns positive — numerators with negative exponents go down, denominators with negative exponents come up">'
   )
   parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
-  parts.push('<rect x="24" y="14" width="684" height="36" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="24" y="14" width="684" height="36" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="37" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">a negative exponent means: cross the bar, lose the sign</text>')
   // left panel: above the bar
-  parts.push('<rect x="30" y="80" width="300" height="180" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="80" width="300" height="180" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="106" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">above the bar (numerator)</text>')
-  parts.push('<rect x="50" y="126" width="260" height="56" rx="6" fill="none" stroke="#64748b" stroke-width="1.3"/>')
+  parts.push('<rect x="50" y="126" width="260" height="56" rx="6" fill="#ffedd5" stroke="#92400e" stroke-width="1.3"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="150" font-size="13.5" fill="#1e293b" text-anchor="middle">x⁻⁵ sits on top</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="170" font-size="11.5" fill="#059669" text-anchor="middle">it moves DOWN as x⁵</text>')
-  parts.push('<rect x="50" y="192" width="260" height="56" rx="6" fill="none" stroke="#64748b" stroke-width="1.3"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="170" font-size="11.5" fill="#166534" text-anchor="middle">it moves DOWN as x⁵</text>')
+  parts.push('<rect x="50" y="192" width="260" height="56" rx="6" fill="#ffedd5" stroke="#92400e" stroke-width="1.3"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="216" font-size="13.5" fill="#1e293b" text-anchor="middle">x⁵ · x⁻³ = x² stays top</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="236" font-size="11.5" fill="#059669" text-anchor="middle">the −3 rides along legally</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="236" font-size="11.5" fill="#166534" text-anchor="middle">the −3 rides along legally</text>')
   // right panel: below the bar
-  parts.push('<rect x="390" y="80" width="300" height="180" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="390" y="80" width="300" height="180" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="106" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">below the bar (denominator)</text>')
-  parts.push('<rect x="410" y="126" width="260" height="56" rx="6" fill="none" stroke="#64748b" stroke-width="1.3"/>')
+  parts.push('<rect x="410" y="126" width="260" height="56" rx="6" fill="#ffedd5" stroke="#92400e" stroke-width="1.3"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="150" font-size="13.5" fill="#1e293b" text-anchor="middle">y⁻⁴ sits underneath</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="170" font-size="11.5" fill="#059669" text-anchor="middle">it comes UP as y⁴ — multiply</text>')
-  parts.push('<rect x="410" y="192" width="260" height="56" rx="6" fill="none" stroke="#64748b" stroke-width="1.3"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="170" font-size="11.5" fill="#166534" text-anchor="middle">it comes UP as y⁴ — multiply</text>')
+  parts.push('<rect x="410" y="192" width="260" height="56" rx="6" fill="#ffedd5" stroke="#92400e" stroke-width="1.3"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="216" font-size="13.5" fill="#1e293b" text-anchor="middle">x⁻² / y⁻³ = y³ / x²</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="236" font-size="11.5" fill="#059669" text-anchor="middle">both cross — it inverts</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="236" font-size="11.5" fill="#166534" text-anchor="middle">both cross — it inverts</text>')
   // arrow between panels
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="356" y="175" font-size="20" fill="#1e293b" text-anchor="middle">⇅</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="310" font-size="12" fill="#059669" text-anchor="middle">swept Frac-exact: 1/x⁻ⁿ = xⁿ, x⁻ᵃ/y⁻ᵇ = yᵇ/xᵃ, (a/b)⁻ⁿ = (b/a)ⁿ — the sign of the exponent flips, the value never lies</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="310" font-size="12" fill="#166534" text-anchor="middle">swept Frac-exact: 1/x⁻ⁿ = xⁿ, x⁻ᵃ/y⁻ᵇ = yᵇ/xᵃ, (a/b)⁻ⁿ = (b/a)ⁿ — the sign of the exponent flips, the value never lies</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -216,7 +216,7 @@ function powersOfTenLadderSvg(): string {
     '<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The powers-of-ten ladder from ten to the minus six up to ten to the ninth, each rung labelled with its SI prefix name: micro at ten to the minus six, milli at ten to the minus three, one at ten to the zero, kilo at ten to the three, mega at ten to the six, giga at ten to the nine — every rung multiplies by ten">'
   )
   parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
-  parts.push('<rect x="24" y="14" width="684" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="24" y="14" width="684" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="36" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the exponent is the rung count on the ladder of tens</text>')
   const stations: [string, string, string][] = [
     ['10⁻⁶', 'micro- (µ)', 'millionth'],
@@ -228,15 +228,15 @@ function powersOfTenLadderSvg(): string {
   ]
   for (let i = 0; i < 6; i++) {
     const x = 24 + 116 * i
-    parts.push(`<rect x="${x}" y="90" width="104" height="120" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>`)
+    parts.push(`<rect x="${x}" y="90" width="104" height="120" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 52}" y="122" font-size="17" fill="#1e293b" text-anchor="middle" font-weight="700">${stations[i][0]}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 52}" y="152" font-size="12" fill="#64748b" text-anchor="middle">${stations[i][1]}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 52}" y="176" font-size="11" fill="#059669" text-anchor="middle">${stations[i][2]}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 52}" y="152" font-size="12" fill="#92400e" text-anchor="middle">${stations[i][1]}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 52}" y="176" font-size="11" fill="#166534" text-anchor="middle">${stations[i][2]}</text>`)
 
   }
-  parts.push('<rect x="24" y="240" width="684" height="40" rx="8" fill="none" stroke="#64748b" stroke-width="1.4"/>')
+  parts.push('<rect x="24" y="240" width="684" height="40" rx="8" fill="#ffedd5" stroke="#92400e" stroke-width="1.4"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="265" font-size="12.5" fill="#1e293b" text-anchor="middle">each rung multiplies by 10 — the six school prefixes of FM 9.2 (kilo to milli) extended by mega, giga, micro</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="336" font-size="12" fill="#059669" text-anchor="middle">the standard form names a number by its rung (the exponent) and its digits (the coefficient) — two dials, one number</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="336" font-size="12" fill="#166534" text-anchor="middle">the standard form names a number by its rung (the exponent) and its digits (the coefficient) — two dials, one number</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -254,29 +254,237 @@ function twoDialsSvg(): string {
     '<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The two dials of a number in standard form: the coefficient carries the digits between one inclusive and ten exclusive — the precision dial; the exponent carries the place-shifts — the size dial; worked rows show one point zero seven three seven four one eight two four times ten to the ninth and six point two times ten to the minus four">'
   )
   parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
-  parts.push('<rect x="24" y="14" width="684" height="36" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="24" y="14" width="684" height="36" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="37" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">a × 10ᵏ — two dials, one number</text>')
   // left panel: the coefficient (precision dial)
-  parts.push('<rect x="30" y="80" width="300" height="180" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="80" width="300" height="180" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="106" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">the coefficient a — precision dial</text>')
-  parts.push('<rect x="50" y="126" width="260" height="56" rx="6" fill="none" stroke="#64748b" stroke-width="1.3"/>')
+  parts.push('<rect x="50" y="126" width="260" height="56" rx="6" fill="#ffedd5" stroke="#92400e" stroke-width="1.3"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="150" font-size="13" fill="#1e293b" text-anchor="middle">1 ≤ a &lt; 10 — the digits you measured</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="170" font-size="11.5" fill="#059669" text-anchor="middle">its length = the significant digits</text>')
-  parts.push('<rect x="50" y="192" width="260" height="56" rx="6" fill="none" stroke="#64748b" stroke-width="1.3"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="170" font-size="11.5" fill="#166534" text-anchor="middle">its length = the significant digits</text>')
+  parts.push('<rect x="50" y="192" width="260" height="56" rx="6" fill="#ffedd5" stroke="#92400e" stroke-width="1.3"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="216" font-size="13" fill="#1e293b" text-anchor="middle">1.073741824 → ten digits, all exact</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="236" font-size="11.5" fill="#059669" text-anchor="middle">1.07 → three digits, a softer claim</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="236" font-size="11.5" fill="#166534" text-anchor="middle">1.07 → three digits, a softer claim</text>')
   // right panel: the exponent (size dial)
-  parts.push('<rect x="390" y="80" width="300" height="180" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="390" y="80" width="300" height="180" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="106" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">the exponent k — size dial</text>')
-  parts.push('<rect x="410" y="126" width="260" height="56" rx="6" fill="none" stroke="#64748b" stroke-width="1.3"/>')
+  parts.push('<rect x="410" y="126" width="260" height="56" rx="6" fill="#ffedd5" stroke="#92400e" stroke-width="1.3"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="150" font-size="13" fill="#1e293b" text-anchor="middle">k = the place-shifts of the point</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="170" font-size="11.5" fill="#059669" text-anchor="middle">k &gt; 0 big, k &lt; 0 small, k = 0 the unit rung</text>')
-  parts.push('<rect x="410" y="192" width="260" height="56" rx="6" fill="none" stroke="#64748b" stroke-width="1.3"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="170" font-size="11.5" fill="#166534" text-anchor="middle">k &gt; 0 big, k &lt; 0 small, k = 0 the unit rung</text>')
+  parts.push('<rect x="410" y="192" width="260" height="56" rx="6" fill="#ffedd5" stroke="#92400e" stroke-width="1.3"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="216" font-size="13" fill="#1e293b" text-anchor="middle">10⁹ → nine shifts right (giga rung)</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="236" font-size="11.5" fill="#059669" text-anchor="middle">10⁻⁴ → four shifts left (a ten-thousandth)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="236" font-size="11.5" fill="#166534" text-anchor="middle">10⁻⁴ → four shifts left (a ten-thousandth)</text>')
   // arrow between panels
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="356" y="175" font-size="20" fill="#1e293b" text-anchor="middle">↔</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="310" font-size="12" fill="#059669" text-anchor="middle">changing a refines the claim; changing k moves the number — the two dials never trade jobs</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="310" font-size="12" fill="#166534" text-anchor="middle">changing a refines the claim; changing k moves the number — the two dials never trade jobs</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Solution figures for Exercises 2.2 (figures lane run 56).           */
+/* Every drawn value computed from the exercise's OWN solution         */
+/* numbers (verified by fractions script before drawing):              */
+/* (-2)^-2 = 1/4, (-2)^-3 = -1/8 with 1/4*4 = 1, -1/8*-8 = 1;          */
+/* 2^5/2^9 = 32/512 = 1/16 = 2^-4; -2+5+3 = 6, (1/4)*32/(1/8) = 64;    */
+/* (1/2)^3 = 1/8, 1/(1/8) = 8 = 2^3; decay 100/50/25/12.5/6.25;        */
+/* 1/16 = 0.0625 < 1/10 = 0.1 < 1/8 = 0.125 sandwich at n = -4.        */
+/* ------------------------------------------------------------------ */
+
+function al22ParityThroughBarSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The sign law riding through the fraction bar: minus two to the minus two reciprocates the square to one quarter, positive, because the even exponent forgives; minus two to the minus three reciprocates the cube to minus one eighth, because the odd exponent keeps the sign; both products rebuild the identity">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="300" fill="transparent"/>')
+  parts.push('<rect x="24" y="14" width="684" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="36" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the sign law rides through the bar: parity of n decides</text>')
+  // left panel: the even exponent
+  parts.push('<rect x="24" y="64" width="320" height="170" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="92" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">(\u22122)\u207B\u00B2 \u2014 even exponent</text>')
+  parts.push('<rect x="40" y="104" width="288" height="104" rx="6" fill="#ffedd5" stroke="#92400e" stroke-width="1.3"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="130" font-size="12.5" fill="#1e293b" text-anchor="middle">reciprocate the square: 1/(\u22122)\u00B2</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="158" font-size="14" fill="#166534" text-anchor="middle" font-weight="700">(\u22122)\u207B\u00B2 = 1/4</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="184" font-size="11.5" fill="#166534" text-anchor="middle">the even exponent forgives \u2014 value positive</text>')
+  // right panel: the odd exponent
+  parts.push('<rect x="376" y="64" width="320" height="170" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="536" y="92" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">(\u22122)\u207B\u00B3 \u2014 odd exponent</text>')
+  parts.push('<rect x="392" y="104" width="288" height="104" rx="6" fill="#ffedd5" stroke="#92400e" stroke-width="1.3"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="536" y="130" font-size="12.5" fill="#1e293b" text-anchor="middle">reciprocate the cube: 1/(\u22122)\u00B3</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="536" y="158" font-size="14" fill="#92400e" text-anchor="middle" font-weight="700">(\u22122)\u207B\u00B3 = \u22121/8</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="536" y="184" font-size="11.5" fill="#166534" text-anchor="middle">the odd exponent keeps the sign</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="272" font-size="12" fill="#166534" text-anchor="middle">both products rebuild the identity: 1/4 \u00B7 4 = 1 and \u22121/8 \u00B7 (\u22128) = 1 \u2014 parity ruled both crossings</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function al22TwoRoute16Svg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One quotient, two routes, one value at x = 2: route one reads 2 to the 5 over 2 to the 9 directly as 32 over 512, which cancels to one sixteenth; route two rides the repaired law to x to the minus 4, which reciprocates to 1 over 16; both routes land on the same plate, one sixteenth">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="330" fill="transparent"/>')
+  parts.push('<rect x="24" y="14" width="684" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="36" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">one quotient, two routes, one value \u2014 x\u2075/x\u2079 at x = 2</text>')
+  // route one: direct arithmetic
+  parts.push('<rect x="24" y="64" width="320" height="150" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="92" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">route one \u2014 direct arithmetic</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="124" font-size="13" fill="#1e293b" text-anchor="middle">2\u2075/2\u2079 = 32/512</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="154" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">= 1/16 (cancel the 32)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="186" font-size="11.5" fill="#92400e" text-anchor="middle">512 = 32 \u00B7 16</text>')
+  // route two: the repaired law
+  parts.push('<rect x="376" y="64" width="320" height="150" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="536" y="92" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">route two \u2014 the repaired law</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="536" y="124" font-size="13" fill="#1e293b" text-anchor="middle">2\u2075/2\u2079 = 2\u207B\u2074</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="536" y="154" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">= 1/2\u2074 = 1/16</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="536" y="186" font-size="11.5" fill="#92400e" text-anchor="middle">2\u2074 = 16</text>')
+  // bracket connectors to the shared plate
+  parts.push('<line x1="184" y1="218" x2="184" y2="232" stroke="#92400e" stroke-width="1.4"/>')
+  parts.push('<line x1="536" y1="218" x2="536" y2="232" stroke="#92400e" stroke-width="1.4"/>')
+  parts.push('<line x1="184" y1="232" x2="536" y2="232" stroke="#92400e" stroke-width="1.4"/>')
+  parts.push('<line x1="360" y1="232" x2="360" y2="246" stroke="#92400e" stroke-width="1.4"/>')
+  parts.push('<rect x="300" y="246" width="120" height="44" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="274" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">1/16</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="314" font-size="12" fill="#166534" text-anchor="middle">agreement exactly where 2.1\u2019s law table stopped at \u201Cm &gt; n\u201D</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function al22ExponentChainSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The exponent chain of this solution: a to the minus 2 times a to the 5 divided by a to the minus 3; the three exponents add across the whole chain, minus 2 plus 5 plus 3 equals 6, giving a to the 6; the check at a = 2 prices the chain at 64, which is 2 to the 6">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="270" fill="transparent"/>')
+  parts.push('<rect x="24" y="14" width="684" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="36" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the chain adds every exponent \u2014 dividing by a\u207B\u00B3 adds +3</text>')
+  // three chain chips
+  parts.push('<rect x="40" y="70" width="190" height="56" rx="6" fill="#ffedd5" stroke="#92400e" stroke-width="1.3"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="135" y="97" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">a\u207B\u00B2</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="135" y="117" font-size="11.5" fill="#92400e" text-anchor="middle">contributes \u22122</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="247" y="105" font-size="20" fill="#1e293b" text-anchor="middle">+</text>')
+  parts.push('<rect x="265" y="70" width="190" height="56" rx="6" fill="#ffedd5" stroke="#92400e" stroke-width="1.3"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="97" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">a\u2075</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="117" font-size="11.5" fill="#92400e" text-anchor="middle">contributes +5</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="472" y="105" font-size="20" fill="#1e293b" text-anchor="middle">\u00F7</text>')
+  parts.push('<rect x="490" y="70" width="190" height="56" rx="6" fill="#ffedd5" stroke="#0f766e" stroke-width="1.3"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="585" y="97" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">a\u207B\u00B3</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="585" y="117" font-size="11.5" fill="#0f766e" text-anchor="middle">dividing ADDS +3</text>')
+  // sum band
+  parts.push('<rect x="40" y="150" width="640" height="44" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="178" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">\u22122 + 5 + 3 = 6  \u2192  a\u2076</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="228" font-size="12" fill="#166534" text-anchor="middle">at a = 2: (1/4) \u00B7 32 \u00F7 (1/8) = 8 \u00B7 8 = 64 = 2\u2076</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function al22FlipBackTowerSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A negative tower walked in stages: cube first, one half cubed is one eighth; then reciprocate, 1 over one eighth is 8; the value is 8, which is 2 to the 3; the tower law multiplies the exponents, minus 1 times minus 3 equals plus 3">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="290" fill="transparent"/>')
+  parts.push('<rect x="24" y="14" width="684" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="36" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">a negative tower: cube first, then flip back whole</text>')
+  // stage one
+  parts.push('<rect x="24" y="64" width="200" height="110" rx="8" fill="#ffedd5" stroke="#92400e" stroke-width="1.3"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="124" y="92" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">cube first</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="124" y="124" font-size="13" fill="#1e293b" text-anchor="middle">(1/2)\u00B3 = 1/8</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="124" y="150" font-size="11" fill="#92400e" text-anchor="middle">one eighth</text>')
+  parts.push('<line x1="228" y1="119" x2="252" y2="119" stroke="#0f766e" stroke-width="1.6"/>')
+  parts.push('<polygon points="252,114 260,119 252,124" fill="#0f766e"/>')
+  // stage two
+  parts.push('<rect x="260" y="64" width="200" height="110" rx="8" fill="#ffedd5" stroke="#0f766e" stroke-width="1.3"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="92" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">reciprocate</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="124" font-size="13" fill="#1e293b" text-anchor="middle">1/(1/8) = 8</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="150" font-size="11" fill="#0f766e" text-anchor="middle">flip the eighth</text>')
+  parts.push('<line x1="464" y1="119" x2="488" y2="119" stroke="#0f766e" stroke-width="1.6"/>')
+  parts.push('<polygon points="488,114 496,119 488,124" fill="#0f766e"/>')
+  // stage three
+  parts.push('<rect x="496" y="64" width="200" height="110" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="596" y="92" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">the value</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="596" y="124" font-size="15" fill="#166534" text-anchor="middle" font-weight="700">8 = 2\u00B3</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="596" y="150" font-size="11" fill="#166534" text-anchor="middle">eight eighths rebuilt</text>')
+  // law band
+  parts.push('<rect x="24" y="196" width="684" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="223" font-size="13" fill="#1e293b" text-anchor="middle">the tower law: (2\u207B\u00B9)\u207B\u00B3 = 2\u00B3 \u2014 the exponents multiply, (\u22121) \u00B7 (\u22123) = +3</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="272" font-size="11.5" fill="#166534" text-anchor="middle">hand check: 1/(1/2)\u00B3 = 1/(1/8) = 8 \u2014 the two negatives flipped it back</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function al22DecayWalkSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The decay walk of this solution: the medicine signal starts at 100 micrograms at t = 0 and halves every 3 hours; the bars fall 100, 50, 25, 12.5 and 6.25 micrograms at t = 0, 3, 6, 9 and 12 hours, four halvings in all; N of 12 equals 100 times 2 to the minus 4, which is 6.25">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="330" fill="transparent"/>')
+  parts.push('<rect x="24" y="14" width="684" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="36" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the decay walk: N(t) = 100 \u00B7 2\u207B\u1D57/\u00B3 \u2014 four halvings, 12 hours</text>')
+  // baseline
+  parts.push('<line x1="50" y1="260" x2="690" y2="260" stroke="#92400e" stroke-width="1.5"/>')
+  // bars: heights 1.8 px per microgram on a 100-unit bar of 180 px
+  const bars: [number, number, string, string][] = [
+    [90, 180, '100', 't = 0'],
+    [225, 90, '50', 't = 3'],
+    [360, 45, '25', 't = 6'],
+    [495, 22.5, '12.5', 't = 9'],
+    [630, 11.25, '6.25', 't = 12'],
+  ]
+  for (const [x, h, val, tlabel] of bars) {
+    const top = 260 - h
+    parts.push(`<rect x="${x}" y="${top}" width="80" height="${h}" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.3"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 40}" y="${top - 8}" font-size="12.5" fill="#92400e" text-anchor="middle" font-weight="700">${val}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 40}" y="282" font-size="11" fill="#1e293b" text-anchor="middle">${tlabel}</text>`)
+  }
+  // halving markers between bars
+  const halves: [number, number][] = [[197, 125], [332, 192], [462, 226], [592, 243]]
+  for (const [hx, hy] of halves) {
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${hx}" y="${hy}" font-size="11" fill="#0f766e" text-anchor="middle" font-weight="700">\u00F72</text>`)
+  }
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="312" font-size="11.5" fill="#166534" text-anchor="middle">N(0) = 100 \u00B7 2\u2070 = 100 \u2014 start, not nothing; N(12) = 100 \u00B7 2\u207B\u2074 = 6.25 \u2014 one line carried the whole decay</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function al22SandwichLineSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The increasing line of powers of two: rungs at 1 over 128, 1 over 64, 1 over 32, 1 over 16, 1 over 8, 1 over 4, 1 over 2 and 1, each step multiplying by two; the value one tenth sits strictly between the 1 over 16 rung and the 1 over 8 rung, pinning n = minus 4; the inequality plate reads 1/16 = 0.0625 is less than 1/10 = 0.1 is less than 1/8 = 0.125">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="310" fill="transparent"/>')
+  parts.push('<rect x="24" y="14" width="684" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="36" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">one increasing line of powers: 1/10 sits between exactly one adjacent pair</text>')
+  // the line and its rungs
+  parts.push('<line x1="60" y1="170" x2="660" y2="170" stroke="#92400e" stroke-width="1.5"/>')
+  const rungs: [number, string, string][] = [
+    [80, '1/128', '\u22127'],
+    [160, '1/64', '\u22126'],
+    [240, '1/32', '\u22125'],
+    [320, '1/16', '\u22124'],
+    [400, '1/8', '\u22123'],
+    [480, '1/4', '\u22122'],
+    [560, '1/2', '\u22121'],
+    [640, '1', '0'],
+  ]
+  for (const [x, val, nlabel] of rungs) {
+    parts.push(`<line x1="${x}" y1="162" x2="${x}" y2="178" stroke="#92400e" stroke-width="1.4"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="148" font-size="12" fill="#1e293b" text-anchor="middle">${val}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="196" font-size="10.5" fill="#92400e" text-anchor="middle">${nlabel}</text>`)
+  }
+  // ring the two sandwiching rungs
+  parts.push('<circle cx="320" cy="170" r="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>')
+  parts.push('<circle cx="400" cy="170" r="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>')
+  // the 1/10 marker between them
+  parts.push('<circle cx="360" cy="170" r="9" fill="#ffedd5" stroke="#0f766e" stroke-width="1.6"/>')
+  parts.push('<line x1="360" y1="130" x2="360" y2="159" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="4 3"/>')
+  parts.push('<rect x="330" y="104" width="60" height="26" rx="6" fill="#ffedd5" stroke="#0f766e" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="122" font-size="12.5" fill="#0f766e" text-anchor="middle" font-weight="700">1/10</text>')
+  // inequality plate
+  parts.push('<rect x="24" y="240" width="684" height="36" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="263" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">1/16 = 0.0625 &lt; 1/10 = 0.1 &lt; 1/8 = 0.125 \u2014 n = \u22124</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="296" font-size="11" fill="#166534" text-anchor="middle">each step multiplies by 2 \u2014 strictly increasing, so exactly one pair can sandwich 1/10</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -1048,7 +1256,13 @@ export const chapter02: Chapter = {
           ],
         },
         { kind: 'heading', text: 'Another Repair, the Same Ladder' },
-        { kind: 'para', text: 'Step back and see the ladder whole. ANS chapter 6 repaired subtraction with the integers; ANS chapter 7 repaired division with the rationals; this lesson repaired the quotient law with zero and negative exponents. Three repairs, one charter — new answers for dead questions, old numbers unchanged, old laws alive, no new failures — and each repair *tightened* the algebra it entered: subtraction became total, division became total, and now the exponent laws became unconditional. The classical texts felt the same pressure: Hall and Knight’s chapter on indices proves the positive-exponent laws first and then requires the zero, negative and fractional indices "to be governed by the same laws" — the permanence principle in full 1885 dress. (Fractional indices — $a^{1/2}$ as the square root — are the ladder’s next rung, and they wait for a later course where roots can be defined honestly.)' },
+        { kind: 'para', text: 'Step back and see the ladder whole. ANS chapter 6 repaired subtraction with the integers; ANS chapter 7 repaired division with the rationals; this lesson repaired the quotient law with zero and negative exponents. Three repairs, one charter — new answers for dead questions, old numbers unchanged, old laws alive, no new failures — and each repair *tightened* the algebra it entered: subtraction became total, division became total, and now the exponent laws became unconditional. The classical texts felt the same pressure: Hall and Knight’s chapter on indices proves the positive-exponent laws first and then requires the zero, negative and fractional indices "to be governed by the same laws" — the permanence principle in full 1885 dress. (Fractional indices — $a^{1/2}$ as the square root — are the ladder’s next rung, and they wait for a later course where roots can be defined honestly.) The picture below draws the ladder of exponents exactly so: the rungs above the grass line are the positive exponents the old definition could count, the grass line itself is the zero rung this lesson forced to 1, and the buried rungs — real, load-bearing, underground — are the negative exponents the repair added below the boundary.' },
+        {
+          kind: 'image',
+          caption: 'The ladder of exponents, in storybook wash: the rungs above the grass line are the positive exponents (the counts Lesson 2.1 could speak), the ground line itself is the zero rung ($a^{0} = 1$, the seat this lesson paid for), and the rungs continuing below ground are the negative exponents — the repair’s extension beneath the boundary, every rung load-bearing, the zero base alone fenced off.',
+          src: '/figures/elementary-algebra/al-zero-and-negative-exponents-another-repair.webp',
+          alt: 'A soft storybook watercolor on cream paper: a tall wooden ladder standing in a garden cross-section, its upper rungs rising above a grassy ground line and its lower rungs continuing down through a cut-earth trench below the line, a straw hat resting on the grass beside ferns and stones.',
+        },
         { kind: 'callout', tone: 'historical', title: 'Historical note — the permanence principle', text: 'Peacock stated the principle of the permanence of equivalent forms in the 1830s (his *Algebra* argued that the laws of ordinary arithmetic should remain in force for the extended symbols), and Hankel sharpened it in 1867 into the permanence principle this series quotes: extensions of a number system may introduce new answers, but must preserve the old laws. The zero and negative exponents are the principle’s cleanest school-level illustration — the laws *force* $a^{0} = 1$ and $a^{-n} = 1/a^{n}$ on any nonzero base, leaving nothing to taste. ANS chapter 6 carried the same principle through the integers; it will carry the complex numbers two books from now.' },
         { kind: 'para', text: 'The payoff for the repair arrives immediately. With negative exponents available, numbers grotesquely small stop being grotesque: $0.000{,}000{,}0207$ becomes $2.07 \\times 10^{-8}$ — one line, every digit significant, the exponent carrying the decimal journey. That is **scientific notation**, and it pays the whole practical bill of this chapter; Lesson 2.3 collects. First, the summary of what this lesson banked.' },
         { kind: 'terms', items: [
@@ -1131,6 +1345,12 @@ export const chapter02: Chapter = {
                     'Hence the sign law of 2.1 survives the repair untouched — parity still rules.',
                   ],
                   answer: '$(-2)^{-2} = \\tfrac{1}{4}$, $(-2)^{-3} = -\\tfrac{1}{8}$',
+                  figures: [
+                    {
+                      caption: 'The sign law of this solution riding through the bar: $(-2)^{-2}$ reciprocates the square to $1/4$ (the even exponent forgives), $(-2)^{-3}$ reciprocates the cube to $-1/8$ (the odd exponent keeps the sign) — and both products rebuild the identity.',
+                      svg: al22ParityThroughBarSvg(),
+                    },
+                  ],
                 },
               ],
             },
@@ -1154,6 +1374,12 @@ export const chapter02: Chapter = {
                     'Check, at $x = 2$: the original reads $32/512 = 1/16$, and the repaired form reads $2^{-4} = 1/16$ — agreement exactly where 2.1 stopped.',
                   ],
                   answer: '$x^{5}/x^{9} = x^{-4} = \\dfrac{1}{x^{4}}$ ($\\tfrac{1}{16}$ at $x = 2$, both sides)',
+                  figures: [
+                    {
+                      caption: 'The two routes of this solution at $x = 2$: the direct reading $2^{5}/2^{9} = 32/512 = 1/16$ and the repaired law $2^{-4} = 1/16$ — one value, agreement exactly where 2.1 stopped.',
+                      svg: al22TwoRoute16Svg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Simplify $2^{-3} \\cdot 2^{7}$.',
@@ -1177,6 +1403,12 @@ export const chapter02: Chapter = {
                     'Check, at $a = 2$: the original reads $\\tfrac{1}{4} \\cdot 32 \\div \\tfrac{1}{8} = 8 \\cdot 8 = 64$, and $2^{6} = 64$ — agreement.',
                   ],
                   answer: '$a^{-2} \\cdot a^{5}/a^{-3} = a^{6}$ (64 at $a = 2$, both sides)',
+                  figures: [
+                    {
+                      caption: 'The chain of this solution priced: the exponents add across the whole chain, $-2 + 5 + 3 = 6$, and the check at $a = 2$ reads $(1/4) \\cdot 32 \\div (1/8) = 64 = 2^{6}$ on both sides.',
+                      svg: al22ExponentChainSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Simplify $(2^{-1})^{-3}$.',
@@ -1186,6 +1418,12 @@ export const chapter02: Chapter = {
                     'Check, by hand: $(2^{-1})^{-3} = (\\tfrac{1}{2})^{-3} = 1/(\\tfrac{1}{2})^{3} = 1/\\tfrac{1}{8} = 8$ — the two negatives rebuilt eight eighths.',
                   ],
                   answer: '$(2^{-1})^{-3} = 2^{3} = 8$',
+                  figures: [
+                    {
+                      caption: 'The negative tower of this solution walked in stages: cube first ($(1/2)^{3} = 1/8$), then flip back whole ($1/(1/8) = 8$) — the value is $8 = 2^{3}$, the tower law’s $(-1) \\cdot (-3) = +3$.',
+                      svg: al22FlipBackTowerSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Simplify $(x^{-2}y^{3})^{-2}$ ($x, y \\neq 0$), then verify at $x = 2$, $y = 3$.',
@@ -1218,6 +1456,12 @@ export const chapter02: Chapter = {
                     'Hence four halvings took 100 down to 6.25 — the negative exponent carried the whole decay on one line.',
                   ],
                   answer: '$N(0) = 100$; $N(12) = 6.25$ micrograms ($25/4$)',
+                  figures: [
+                    {
+                      caption: 'The decay walk of this solution: the bars fall $100, 50, 25, 12.5, 6.25$ micrograms at $t = 0, 3, 6, 9, 12$ hours — four halvings; $N(12) = 100 \\cdot 2^{-4} = 6.25$, one line carrying the whole decay.',
+                      svg: al22DecayWalkSvg(),
+                    },
+                  ],
                 },
               ],
             },
@@ -1258,6 +1502,12 @@ export const chapter02: Chapter = {
                     'Hence $n = -4$ is the unique pin — the sweep confirms no other integer in the range satisfies both halves, and the doubling argument extends the uniqueness to every $n$ beyond it.',
                   ],
                   answer: '$n = -4$ is the unique solution: $2^{-4} = \\tfrac{1}{16} < \\tfrac{1}{10} < \\tfrac{1}{8} = 2^{-3}$',
+                  figures: [
+                    {
+                      caption: 'The sandwich line of this solution: the powers of two form one increasing line ($\\ldots, 1/32, 1/16, 1/8, \\ldots$), and $1/10$ sits strictly between the $1/16 = 0.0625$ rung and the $1/8 = 0.125$ rung — pinning $n = -4$ uniquely.',
+                      svg: al22SandwichLineSvg(),
+                    },
+                  ],
                 },
               ],
             },

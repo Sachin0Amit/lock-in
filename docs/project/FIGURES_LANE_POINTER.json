@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-21 (run 55 done — al-powers-and-the-laws-of-exponents enriched, elementary-algebra ch.2 opener walked; Pass A caught TWO real defect classes at source — 12 literal \\u2019 raw-escape leaks replaced with real apostrophes (the raw-TeX-leak class; the only elementary-algebra file carrying it; 7 sibling-book files logged for their lanes) + both body figures palette-normalized blue/slate/emerald -> house amber/teal/dark-amber/green with parity coding; Pass B slot-1 ink-sketch-wash doubling-culture raster SHIPPED on attempt 2 (attempt 1: clock-face numerals, §3.3 reject — cursor -> 2); Pass C +5 solution SVGs (18 values code-verified; DOM caught 2 real overlaps in the rectangle figure, re-seated); expanded DOM 0 on all 7; VLM light+dark 7/7; E2E all PASS 1280/390/dark; next: ch.2 lesson 2.2 al-zero-and-negative-exponents-another-repair at slot 2 storybook watercolor)",
+ "updated": "2026-12-22 (run 56 done — al-zero-and-negative-exponents-another-repair 2.2, enriched on the reconciled tree: Step-0 pull rode the stale-tree reconcile law (sibling RUN-42/43 precedent) — local HEAD run-32-era vs origin run-55 state, 0 local-only commits, 2696 strays backed up to /tmp/strays-backup-run56, reset --hard to origin/main ae4555b6, then fire-30's unshipped work re-applied (the 46-breach ch-02.ts repalette verified byte-identical, the slot-2 raster, the 3 audit rows); Pass A 2/2 body clean (DOM 0; VLM light+dark PASS at full res — the sheet's '2³ misread' and 'unpeakable' flags overturned: exact strings '2² / 2⁵ = 1/8 unspeakable' and 'unspeakable' confirmed at source and at full-res re-audit; twenty-second consecutive clean Pass A); Pass B slot-2 soft storybook watercolor raster SHIPPED (the ladder-of-exponents scene: upper rungs above the grass line, the ground line the zero rung, lower rungs through a cut-earth trench; 5/5 layer-2 audit; wired kind:'image' with teaching caption/alt, prose-referenced; provenance in SOURCE_LOG); Pass C +6 solution SVGs wired (L1Q3 parity-through-bar, L2Q2 two-route-1/16, L3Q1 exponent-chain, L3Q2 flip-back-tower, L4Q2 decay-walk 1.8 px/µg, L6Q1 sandwich line — every drawn value code-verified with fractions before wiring; one mangled-loop artifact in the fire-30 draft proved a bash-render display artifact, the source syntax was correct); DOM 0 across all 8 expanded SVGs; VLM light 6/6 + dark 6/6 (the sheet's top-edge title slice proven a crop-offset artifact by full-page direct inspection); gates tsc 0 repo-wide / scoped eslint 0 (12 pre-existing sibling debris untouched) / pack verify PASS 1075 written / route 200 / KaTeX 269 nodes 0 errors / e2e-al-22 desktop 1280 + mobile 390 + dark ALL PASS (quiz 5/5 live on the seated keys, no overflow, console 0); ledgers WORKLOG + FIGURE_AUDIT_LOG (+5 rows) + SOURCE_LOG (raster provenance) + queue touched entry 2->9 done + §10.3 sync; next: ch.2 lesson 2.3 al-scientific-notation-and-orders-of-magnitude at slot 3 isometric miniature diorama; the 2.3 helpers' in-context layer-2 audit rides that walk per the fire-30 rider note)\n\n2026-12-21 (run 55 done — al-powers-and-the-laws-of-exponents enriched, elementary-algebra ch.2 opener walked; Pass A caught TWO real defect classes at source — 12 literal \\u2019 raw-escape leaks replaced with real apostrophes (the raw-TeX-leak class; the only elementary-algebra file carrying it; 7 sibling-book files logged for their lanes) + both body figures palette-normalized blue/slate/emerald -> house amber/teal/dark-amber/green with parity coding; Pass B slot-1 ink-sketch-wash doubling-culture raster SHIPPED on attempt 2 (attempt 1: clock-face numerals, §3.3 reject — cursor -> 2); Pass C +5 solution SVGs (18 values code-verified; DOM caught 2 real overlaps in the rectangle figure, re-seated); expanded DOM 0 on all 7; VLM light+dark 7/7; E2E all PASS 1280/390/dark; next: ch.2 lesson 2.2 al-zero-and-negative-exponents-another-repair at slot 2 storybook watercolor)",
  "lane": "figures",
  "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
  "current": {
   "book": "elementary-algebra",
-  "bookOrderNote": "third book of the registry order (foundation-mathematics walked COMPLETE runs 1-40; arithmetic-and-number-systems walked COMPLETE runs 41-50; elementary-algebra ch.1 walked COMPLETE runs 51-54 with 1.1-1.4; ch.2 opener 2.1 walked COMPLETE run 55; its 12 chapters / 41 lessons are all written (book COMPLETE run 99); the walk continues with 2.2 'Zero and Negative Exponents: Another Repair' — the next written lesson in registry order",
+  "bookOrderNote": "third book of the registry order (foundation-mathematics walked COMPLETE runs 1-40; arithmetic-and-number-systems walked COMPLETE runs 41-50; elementary-algebra ch.1 walked COMPLETE runs 51-54 with 1.1-1.4; ch.2 opener 2.1 walked COMPLETE run 55; 2.2 walked COMPLETE run 56; its 12 chapters / 41 lessons are all written (book COMPLETE run 99); the walk continues with 2.3 'Scientific Notation and Orders of Magnitude' — the next written lesson in registry order",
   "chapter": 2,
-  "lessonId": "al-zero-and-negative-exponents-another-repair",
-  "lessonTitle": "Zero and Negative Exponents: Another Repair",
-  "lessonNumber": "2.2",
+  "lessonId": "al-scientific-notation-and-orders-of-magnitude",
+  "lessonTitle": "Scientific Notation and Orders of Magnitude",
+  "lessonNumber": "2.3",
   "status": "pending",
-  "statusNote": "run 56 target; PASS A audits ch.2 lesson 2.2's figures (46 palette breaches logged in ch-02.ts lines 130+ ride this visit), PASS B attempts slot 2 (soft storybook watercolor scene — the cursor advanced to 2 when run 55 SHIPPED its slot-1 ink-sketch-wash raster), PASS C adds computed solution SVGs per the standing discipline"
+  "statusNote": "run 57 target; PASS A audits ch.2 lesson 2.3's figures (the fire-30 file-rider repaletted the 2.3 helpers powersOfTenLadderSvg + twoDialsSvg in ch-02.ts — their in-context layer-2 audit rides this visit), PASS B attempts slot 3 (isometric miniature diorama scene — the cursor advanced to 3 when run 56 SHIPPED its slot-2 storybook watercolor raster), PASS C adds computed solution SVGs per the standing discipline"
  },
  "order": [
   {
@@ -55,7 +55,7 @@
   "paper-cut layered collage",
   "retro screen-print with grain, limited warm palette"
  ],
- "styleCursor": 2,
+ "styleCursor": 3,
  "styleCursorNote": "the cursor advances ONLY when a raster ships: run 55 shipped its slot-1 ink-sketch-wash raster (attempt 2 passed the strict 5-point gate; attempt 1 rejected for clock-face numerals — the §3.3 law), so the cycle moves to slot 2 (soft storybook watercolor scene) for the next lesson with a raster attempt",
  "accuracyCatches": [
   {
@@ -92,10 +92,10 @@
   "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
  ],
  "lastDone": {
-  "lessonId": "al-powers-and-the-laws-of-exponents",
-  "date": "2026-12-21",
-  "run": "figures lane run 55 (job 557902, the 12:05 +08 / 09:35 IST fire)",
-  "summary": "Step-0 pull rode the RUN-26 precedent: local 0 ahead / 556 behind with 1040 stale strays stashed whole as pre-run-fire-20261221-1205-strays-backup (kept, never dropped), ff-merged to d0df9e3e, tree clean. Pass A caught TWO real classes: 12 literal \\u2019 raw-escape leaks rendered on the packed page (figure footer + paras + callouts + terms + quiz explain — the raw-TeX-leak class; ch-02.ts is the only elementary-algebra file carrying it; 7 sibling-book files logged for their lanes) — replaced with real apostrophes; both body figures palette-normalized at source (colors only, geometry byte-identical; signAlternator parity-coded). Pass B SHIPPED: slot-1 ink-sketch-wash doubling-culture raster (attempt 2 passed the strict 5-point gate; attempt 1 rejected for clock-face numerals), webp q88 218,608 B, embedded after the compounding paragraph, naturalWidth green after standalone public sync + lazy-load scroll priming; cursor 1 -> 2. Pass C +5 solution SVGs (L2Q2 cancellation 243÷9=27=3³; L2Q3 the 5×2 rectangle 4⁵=2¹⁰=1024; L3Q3 order-matters 128/16·4=32=2⁵ with the red wrong-order strip 2≠32; L4Q2 doubling bars 320/640/1280 vs the 1000 line; L6Q1 the 20-cell census strip + 5 witness plates) — 18 drawn values code-verified first; the DOM detector caught 2 REAL overlaps in the rectangle figure (brace cut the last grid row, label grazed the glyphs), re-seated at recomputed coordinates. Expanded DOM 0 on all 7; VLM light 7/7 + dark 7/7 (two sheet-scale misreads overturned by focused full-scale recounts, logged in FIGURE_AUDIT_LOG). Gates green: scoped tsc 0 (full tsc 0 total), scoped eslint 0 (full-lint's 12 errors all other lanes' wip segments), pack verify PASS (v3, 1050 written), route 200 prod standalone (dev OOM'd twice — the known 4GB wall — the battery rode a supervised standalone), KaTeX 0 (352), E2E e2e-al-21 updated to the enriched truth and ALL PASS 1280/390/dark (quiz 5/5 live, 17 Sol. pills, console 0). No quiz keys, answers, ids or numbering touched."
+  "lessonId": "al-zero-and-negative-exponents-another-repair",
+  "date": "2026-12-22",
+  "run": "figures lane run 56 (job 557902, the 12:05 +08 / 09:35 IST fire, trace cron-agent-loop-202612221205)",
+  "summary": "Stale-tree reconcile first (0 local-only commits, 2696 strays backed up + reset to origin/main ae4555b6, fire-30's unshipped work re-applied verified); Pass A 2/2 body clean + 46-breach repalette confirmed; Pass B slot-2 storybook-wash raster shipped 5/5; Pass C +6 solution SVGs wired with code-verified values; DOM 0 all 8; VLM light+dark PASS all; gates all green (tsc 0 / eslint scoped 0 / pack PASS / route 200 / KaTeX 0 / e2e-al-22 all viewports PASS quiz 5/5); pointer -> run 57 lesson 2.3, styleCursor 3"
  },
  "history": [
   {
@@ -503,6 +503,13 @@
    "lesson": "al-powers-and-the-laws-of-exponents",
    "verdict": "done",
    "figures": "2 body palette-normalized + 12 raw-escape leaks fixed at source + 5 solution SVGs added (1 re-seated after DOM caught 2 real overlaps) + 1 raster shipped (slot 1 ink sketch wash, attempt 2)"
+  },
+  {
+   "run": 56,
+   "date": "2026-12-22",
+   "lesson": "al-zero-and-negative-exponents-another-repair",
+   "verdict": "done",
+   "figures": "2 body repaletted+re-audited + 6 solution SVGs added (values code-verified; 1 bash-render artifact disproven) + slot-2 storybook watercolor raster SHIPPED (styleCursor 2 -> 3); the run rode the stale-tree reconcile + fire-30 re-apply"
   }
  ],
  "statusNote": "run 54 target: elementary-algebra 1.4 al-translating-words-into-symbols; styleCursor STAYS slot 0 (flat vector) — run 53 shipped NO raster (4 strict-gate rejects + watermarked internet class), the cursor advances only when an AI raster actually ships, so lesson 1.4 attempts slot 0 again; standing notes: expand solutions via snapshot-ref clicks (radix law), hide fixed headers before full-page captures, remember the stitcher's 57px deficit on deep-page crops, re-pack after every src edit, kill every server/browser before pack+build (the 4GB OOM law), foreground build then detached server start, prod standalone is the reliable instrument"

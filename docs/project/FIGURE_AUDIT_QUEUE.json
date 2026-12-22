@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
  "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
  "cursor": 73,
  "stats": {
-  "lessonsWithFigures": 1050,
-  "figureTotal": 3803,
-  "done": 83,
-  "pending": 967
+  "lessonsWithFigures": 1075,
+  "figureTotal": 3914,
+  "done": 85,
+  "pending": 990
  },
  "items": [
   {
@@ -774,15 +774,17 @@
    "lessonId": "al-powers-and-the-laws-of-exponents",
    "bookId": "elementary-algebra",
    "chapter": 2,
-   "figures": 7,
-   "status": "done"
+   "figures": 2,
+   "status": "done",
+   "lastAudited": "2026-11-11"
   },
   {
    "lessonId": "al-zero-and-negative-exponents-another-repair",
    "bookId": "elementary-algebra",
    "chapter": 2,
-   "figures": 2,
-   "status": "pending"
+   "figures": 9,
+   "status": "done",
+   "note": "run 56 done: 2 body SVGs repaletted+audited, 6 solution SVGs added+audited, 1 storybook-wash raster shipped (5/5)"
   },
   {
    "lessonId": "al-scientific-notation-and-orders-of-magnitude",
@@ -2314,6 +2316,34 @@
    "status": "pending"
   },
   {
+   "lessonId": "stat-the-sample-mean-as-a-random-variable",
+   "bookId": "statistics",
+   "chapter": 5,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "stat-the-central-limit-engine-applied",
+   "bookId": "statistics",
+   "chapter": 5,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "stat-students-t",
+   "bookId": "statistics",
+   "chapter": 5,
+   "figures": 5,
+   "status": "pending"
+  },
+  {
+   "lessonId": "stat-chi-square-and-f-introduced",
+   "bookId": "statistics",
+   "chapter": 5,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
    "lessonId": "cf-the-basic-structure-and-operation-of-the-computer",
    "bookId": "computer-fundamentals",
    "chapter": 1,
@@ -3291,6 +3321,62 @@
    "bookId": "algorithms",
    "chapter": 2,
    "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "alg-divide-idea-checklist",
+   "bookId": "algorithms",
+   "chapter": 3,
+   "figures": 3,
+   "status": "pending"
+  },
+  {
+   "lessonId": "alg-recurrences-three-methods",
+   "bookId": "algorithms",
+   "chapter": 3,
+   "figures": 2,
+   "status": "pending"
+  },
+  {
+   "lessonId": "alg-binary-search-minimal",
+   "bookId": "algorithms",
+   "chapter": 3,
+   "figures": 3,
+   "status": "pending"
+  },
+  {
+   "lessonId": "alg-dc-census-flagships",
+   "bookId": "algorithms",
+   "chapter": 3,
+   "figures": 3,
+   "status": "pending"
+  },
+  {
+   "lessonId": "alg-sorting-census-bound",
+   "bookId": "algorithms",
+   "chapter": 4,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "alg-mergesort-quicksort-honestly",
+   "bookId": "algorithms",
+   "chapter": 4,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "alg-linear-time-sorting",
+   "bookId": "algorithms",
+   "chapter": 4,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "alg-selection-median-linear",
+   "bookId": "algorithms",
+   "chapter": 4,
+   "figures": 3,
    "status": "pending"
   },
   {
@@ -4424,6 +4510,62 @@
    "lessonId": "som-shear-centre",
    "bookId": "strength-of-materials",
    "chapter": 6,
+   "figures": 6,
+   "status": "pending"
+  },
+  {
+   "lessonId": "som-mohrs-circle-plane-stress",
+   "bookId": "strength-of-materials",
+   "chapter": 7,
+   "figures": 6,
+   "status": "pending"
+  },
+  {
+   "lessonId": "som-mohrs-circle-plane-strain",
+   "bookId": "strength-of-materials",
+   "chapter": 7,
+   "figures": 6,
+   "status": "pending"
+  },
+  {
+   "lessonId": "som-strain-gauges-rosettes",
+   "bookId": "strength-of-materials",
+   "chapter": 7,
+   "figures": 6,
+   "status": "pending"
+  },
+  {
+   "lessonId": "som-thin-cylinders-pressure",
+   "bookId": "strength-of-materials",
+   "chapter": 7,
+   "figures": 6,
+   "status": "pending"
+  },
+  {
+   "lessonId": "som-elastic-curve-double-integration",
+   "bookId": "strength-of-materials",
+   "chapter": 8,
+   "figures": 6,
+   "status": "pending"
+  },
+  {
+   "lessonId": "som-macaulays-method",
+   "bookId": "strength-of-materials",
+   "chapter": 8,
+   "figures": 6,
+   "status": "pending"
+  },
+  {
+   "lessonId": "som-moment-area-theorems",
+   "bookId": "strength-of-materials",
+   "chapter": 8,
+   "figures": 6,
+   "status": "pending"
+  },
+  {
+   "lessonId": "som-indeterminate-superposition",
+   "bookId": "strength-of-materials",
+   "chapter": 8,
    "figures": 6,
    "status": "pending"
   },
@@ -7364,6 +7506,41 @@
    "lessonId": "cell-endocytosis-and-exocytosis",
    "bookId": "cell-biology",
    "chapter": 3,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "cell-the-envelope-and-its-pores",
+   "bookId": "cell-biology",
+   "chapter": 4,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "cell-the-two-faces-of-the-er",
+   "bookId": "cell-biology",
+   "chapter": 4,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "cell-the-golgis-sorting-craft",
+   "bookId": "cell-biology",
+   "chapter": 4,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "cell-lysosomes-and-vacuoles",
+   "bookId": "cell-biology",
+   "chapter": 4,
+   "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "cell-membrane-assembly-and-protein-targeting",
+   "bookId": "cell-biology",
+   "chapter": 4,
    "figures": 4,
    "status": "pending"
   },
