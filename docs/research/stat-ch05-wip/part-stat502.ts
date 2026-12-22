@@ -113,7 +113,7 @@ const statBBell = (cx: number, baseY: number, s: number, uSpan: number, pxPerUni
 const statBFig1 = (): string => {
   const p: string[] = []
   p.push(statBRect(0, 0, 400, 250, cB.white, cB.white, 1.2, 0))
-  p.push(statBTxt(200, 18, 'THE SKEWED TEACHING POPULATION: FIVE UNITS, ONE LONG TAIL', 12, cB.tealInk, 'middle', '700'))
+  p.push(statBTxt(200, 18, 'THE SKEWED TEACHING POPULATION: ONE LONG TAIL', 12, cB.tealInk, 'middle', '700'))
   const centers = [63, 133, 203, 273, 343]
   const values = [1, 2, 2, 3, 7]
   centers.forEach((cx, k) => {
@@ -125,7 +125,7 @@ const statBFig1 = (): string => {
   // the mu = 3 balance line
   p.push(statBLine(30, 210 - (3 / 7) * 150, 375, 210 - (3 / 7) * 150, cB.amber, 1.8, '5 4'))
   p.push(statBTxt(373, 210 - (3 / 7) * 150 - 7, 'mu = 3', 11.5, cB.amber, 'end', '700'))
-  p.push(statBTxt(200, 245, 'values 1, 2, 2, 3, 7:  mu = 3,  var = 4.4,  sigma = 2.0976 — the tail is the lesson', 11.5, cB.tealInk, 'middle'))
+  p.push(statBTxt(200, 245, 'values 1, 2, 2, 3, 7 —  mu = 3,  var = 4.4,  sigma = 2.0976', 11.5, cB.tealInk, 'middle'))
   return statBSvg(400, 250, 'The skewed teaching population: five bars of heights 1, 2, 2, 3 and 7 with the mean line mu = 3 and the register mu 3, var 4.4, sigma 2.0976', p.join(''))
 }
 
@@ -157,7 +157,7 @@ const statBFig2 = (): string => {
     // the one-sigma band
     const sPx = pn.s * pxPerUnit
     const cX = x0 + 15 + (3.5 / 7) * 160
-    p.push(`<rect x="${rB(cX - sPx)}" y="42" width="${rB(2 * sPx)}" height="146" fill="${cB.faint}" fill-opacity="0.25"/>`)
+    p.push(`<rect x="${rB(cX - sPx)}" y="42" width="${rB(2 * sPx)}" height="${rB(128)}" fill="${cB.faint}" fill-opacity="0.25"/>`)
     p.push(statBTxt(x0 + 95, 56, pn.n, 11.5, cB.ink, 'middle', '700'))
     p.push(statBTxt(x0 + 95, 206, pn.label, 11, cB.tealInk, 'middle', '700'))
   })
@@ -172,21 +172,21 @@ const statBFig2 = (): string => {
 const statBFig3 = (): string => {
   const p: string[] = []
   p.push(statBRect(0, 0, 400, 240, cB.white, cB.white, 1.2, 0))
-  p.push(statBTxt(200, 18, 'THE DIE-36 HONESTY REGISTER: THREE ANSWERS TO ONE QUESTION', 12, cB.tealInk, 'middle', '700'))
+  p.push(statBTxt(200, 18, 'THE DIE-36 HONESTY REGISTER: THREE ANSWERS', 12, cB.tealInk, 'middle', '700'))
   p.push(statBTxt(200, 36, 'P(sum of 36 dice >= 144) — exact vs naive vs continuity-corrected', 11, cB.mid, 'middle'))
   const rows = [
     { y: 80, v: 0.0395, label: 'naive normal', val: '0.0395', color: cB.red, note: 'z = 1.7566, no correction' },
     { y: 124, v: 0.0438, label: 'continuity-corrected', val: '0.0438', color: cB.amber, note: 'z = 1.7078, the 143.5 half-step' },
-    { y: 168, v: 0.04379, label: 'EXACT (all 6 to the 36 outcomes)', val: '0.04379', color: cB.structure, note: 'the full enumeration\u2019s verdict' },
+    { y: 168, v: 0.04379, label: 'EXACT', val: '0.04379', color: cB.structure, note: 'the full 6-to-36 enumeration\u2019s verdict' },
   ]
-  const x0 = 130, wMax = 210, scale = wMax / 0.05
+  const x0 = 145, wMax = 190, scale = wMax / 0.05
   rows.forEach((rw) => {
     p.push(statBRect(x0, rw.y - 14, rw.v * scale, 28, rw.color, rw.color, 1.4, 3))
     p.push(statBTxt(x0 - 8, rw.y + 5, rw.label, 11, cB.ink, 'end', '700'))
     p.push(statBTxt(x0 + rw.v * scale + 8, rw.y + 5, rw.val, 12, rw.color, 'start', '700'))
     p.push(statBTxt(x0 + 4, rw.y + 26, rw.note, 10.5, cB.mid, 'start'))
   })
-  p.push(statBTxt(200, 215, 'the naive tail misses the exact price by 0.0043; the corrected tail lands on it', 11.5, cB.tealInk, 'middle'))
+  p.push(statBTxt(200, 215, 'the naive tail misses by 0.0043; the corrected tail lands on it', 11.5, cB.tealInk, 'middle'))
   return statBSvg(400, 240, 'The die-36 honesty register: three horizontal bars pricing the same tail at 0.0395 naive, 0.0438 corrected and 0.04379 exact', p.join(''))
 }
 

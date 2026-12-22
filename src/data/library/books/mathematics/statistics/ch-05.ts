@@ -220,9 +220,12 @@ const statAFig3 = (): string => {
   ]
   const poly = pts.map(([x, y]) => `${rA(x)},${rA(y)}`).join(' ')
   p.push(`<polyline points="${poly}" fill="none" stroke="${cA.orange}" stroke-width="2.4"/>`)
-  pts.forEach(([x, y, val, nlab]) => {
+  pts.forEach(([x, y, val, nlab], i) => {
     p.push(statADot(x, y, cA.orange, 4))
-    p.push(statATxt(x, y - 9, val, 11, cA.amber, 'middle', '700'))
+    // the first rung's value sits clear of the y-axis arrow (a middle-anchored
+    // label here grazes the axis line and its arrowhead)
+    if (i === 0) p.push(statATxt(x + 9, y - 9, val, 11, cA.amber, 'start', '700'))
+    else p.push(statATxt(x, y - 9, val, 11, cA.amber, 'middle', '700'))
     p.push(statATxt(x, 230, nlab, 11, cA.ink, 'middle', '700'))
   })
   // axes
@@ -242,14 +245,14 @@ const statAFig4 = (): string => {
   p.push(statARect(0, 0, 400, 264, cA.white, cA.white, 1.2, 0))
   p.push(statATxt(200, 18, 'THE CREW REGISTER: THE CORRECTION AT WORK', 12, cA.tealInk, 'middle', '700'))
   const bars: Array<[number, number, string, string, string, string]> = [
-    [105, 120, '6.6667', 'with replacement', '13.3333/2', 'fpc 1 (none)'],
-    [200, 96, '5.3333', 'without, n = 2', '6.6667 × 4/5', 'fpc 0.8944'],
-    [295, 48, '2.6667', 'without, n = 3', '6.6667 × 3/10', 'fpc 0.7746'],
+    [90, 120, '6.6667', 'with replacement', '13.3333/2', 'fpc 1 (none)'],
+    [205, 96, '5.3333', 'without, n = 2', '6.6667 × 4/5', 'fpc 0.8944'],
+    [310, 48, '2.6667', 'without, n = 3', '6.6667 × 3/10', 'fpc 0.7746'],
   ]
   bars.forEach(([cx, h, val, lab1, lab2, fpc]) => {
     p.push(statARect(cx - 32, 190 - h, 64, h, cA.panel2, cA.structure, 1.8, 3))
     p.push(statATxt(cx, 190 - h - 8, val, 12, cA.orange, 'middle', '700'))
-    p.push(statATxt(cx, 206, lab1, 11.5, cA.ink, 'middle', '700'))
+    p.push(statATxt(cx, 206, lab1, 11, cA.ink, 'middle', '700'))
     p.push(statATxt(cx, 220, lab2, 11, cA.mid, 'middle'))
     p.push(statATxt(cx, 190 - h / 2 + 4, fpc, 11, cA.tealInk, 'middle', '700'))
   })
@@ -824,7 +827,7 @@ const statBBell = (cx: number, baseY: number, s: number, uSpan: number, pxPerUni
 const statBFig1 = (): string => {
   const p: string[] = []
   p.push(statBRect(0, 0, 400, 250, cB.white, cB.white, 1.2, 0))
-  p.push(statBTxt(200, 18, 'THE SKEWED TEACHING POPULATION: FIVE UNITS, ONE LONG TAIL', 12, cB.tealInk, 'middle', '700'))
+  p.push(statBTxt(200, 18, 'THE SKEWED TEACHING POPULATION: ONE LONG TAIL', 12, cB.tealInk, 'middle', '700'))
   const centers = [63, 133, 203, 273, 343]
   const values = [1, 2, 2, 3, 7]
   centers.forEach((cx, k) => {
@@ -836,7 +839,7 @@ const statBFig1 = (): string => {
   // the mu = 3 balance line
   p.push(statBLine(30, 210 - (3 / 7) * 150, 375, 210 - (3 / 7) * 150, cB.amber, 1.8, '5 4'))
   p.push(statBTxt(373, 210 - (3 / 7) * 150 - 7, 'mu = 3', 11.5, cB.amber, 'end', '700'))
-  p.push(statBTxt(200, 245, 'values 1, 2, 2, 3, 7:  mu = 3,  var = 4.4,  sigma = 2.0976 — the tail is the lesson', 11.5, cB.tealInk, 'middle'))
+  p.push(statBTxt(200, 245, 'values 1, 2, 2, 3, 7 —  mu = 3,  var = 4.4,  sigma = 2.0976', 11.5, cB.tealInk, 'middle'))
   return statBSvg(400, 250, 'The skewed teaching population: five bars of heights 1, 2, 2, 3 and 7 with the mean line mu = 3 and the register mu 3, var 4.4, sigma 2.0976', p.join(''))
 }
 
@@ -868,7 +871,7 @@ const statBFig2 = (): string => {
     // the one-sigma band
     const sPx = pn.s * pxPerUnit
     const cX = x0 + 15 + (3.5 / 7) * 160
-    p.push(`<rect x="${rB(cX - sPx)}" y="42" width="${rB(2 * sPx)}" height="146" fill="${cB.faint}" fill-opacity="0.25"/>`)
+    p.push(`<rect x="${rB(cX - sPx)}" y="42" width="${rB(2 * sPx)}" height="${rB(128)}" fill="${cB.faint}" fill-opacity="0.25"/>`)
     p.push(statBTxt(x0 + 95, 56, pn.n, 11.5, cB.ink, 'middle', '700'))
     p.push(statBTxt(x0 + 95, 206, pn.label, 11, cB.tealInk, 'middle', '700'))
   })
@@ -883,21 +886,21 @@ const statBFig2 = (): string => {
 const statBFig3 = (): string => {
   const p: string[] = []
   p.push(statBRect(0, 0, 400, 240, cB.white, cB.white, 1.2, 0))
-  p.push(statBTxt(200, 18, 'THE DIE-36 HONESTY REGISTER: THREE ANSWERS TO ONE QUESTION', 12, cB.tealInk, 'middle', '700'))
+  p.push(statBTxt(200, 18, 'THE DIE-36 HONESTY REGISTER: THREE ANSWERS', 12, cB.tealInk, 'middle', '700'))
   p.push(statBTxt(200, 36, 'P(sum of 36 dice >= 144) — exact vs naive vs continuity-corrected', 11, cB.mid, 'middle'))
   const rows = [
     { y: 80, v: 0.0395, label: 'naive normal', val: '0.0395', color: cB.red, note: 'z = 1.7566, no correction' },
     { y: 124, v: 0.0438, label: 'continuity-corrected', val: '0.0438', color: cB.amber, note: 'z = 1.7078, the 143.5 half-step' },
-    { y: 168, v: 0.04379, label: 'EXACT (all 6 to the 36 outcomes)', val: '0.04379', color: cB.structure, note: 'the full enumeration\u2019s verdict' },
+    { y: 168, v: 0.04379, label: 'EXACT', val: '0.04379', color: cB.structure, note: 'the full 6-to-36 enumeration\u2019s verdict' },
   ]
-  const x0 = 130, wMax = 210, scale = wMax / 0.05
+  const x0 = 145, wMax = 190, scale = wMax / 0.05
   rows.forEach((rw) => {
     p.push(statBRect(x0, rw.y - 14, rw.v * scale, 28, rw.color, rw.color, 1.4, 3))
     p.push(statBTxt(x0 - 8, rw.y + 5, rw.label, 11, cB.ink, 'end', '700'))
     p.push(statBTxt(x0 + rw.v * scale + 8, rw.y + 5, rw.val, 12, rw.color, 'start', '700'))
     p.push(statBTxt(x0 + 4, rw.y + 26, rw.note, 10.5, cB.mid, 'start'))
   })
-  p.push(statBTxt(200, 215, 'the naive tail misses the exact price by 0.0043; the corrected tail lands on it', 11.5, cB.tealInk, 'middle'))
+  p.push(statBTxt(200, 215, 'the naive tail misses by 0.0043; the corrected tail lands on it', 11.5, cB.tealInk, 'middle'))
   return statBSvg(400, 240, 'The die-36 honesty register: three horizontal bars pricing the same tail at 0.0395 naive, 0.0438 corrected and 0.04379 exact', p.join(''))
 }
 
@@ -1463,7 +1466,7 @@ const statCFig2 = (): string => {
     p.push(statCTxt(x0 + rw.v * scale + 8, rw.y + 4, rw.val, 12, rw.color, 'start', '700'))
     p.push(statCTxt(x0 + 4, rw.y + 22, rw.note, 10.5, cC.mid, 'start'))
   })
-  p.push(statCTxt(200, 228, 'the same threshold 2.0, priced by each engine — the heavier the tails, the larger the surprise mass', 11.5, cC.tealInk, 'middle'))
+  p.push(statCTxt(200, 228, 'the same threshold 2.0 — heavier tails, larger surprise mass', 11.5, cC.tealInk, 'middle'))
   return statCSvg(400, 240, 'The tail-price ladder at the threshold 2.0: bars of 0.1476 for the Cauchy, 0.0697 at df 3, 0.0367 at df 10 and 0.0228 for the normal', p.join(''))
 }
 
@@ -1491,11 +1494,13 @@ const statCFig3 = (): string => {
     p.push(statCDot(mx(d), my(v), d === 1 ? cC.red : d === 8 ? cC.orange : cC.tealInk, 4))
     if ([1, 2, 3, 5, 8, 10].includes(d)) p.push(statCTxt(mx(d) + (d === 1 ? 4 : 0), my(v) - 8, `${v}`, 11, cC.ink, d === 1 ? 'start' : 'middle', '700'))
   })
-  // the z limit line
+  // the z limit line (its label lives at the LEFT end — the right end crowds
+  // the df 8/df 10 value labels and the df 100 point)
   p.push(statCLine(x0, my(1.960), x1, my(1.960), cC.amber, 1.8, '5 4'))
-  p.push(statCTxt(x1 - 4, my(1.960) - 7, 'the z limit: 1.960', 11, cC.amber, 'end', '700'))
+  p.push(statCTxt(x0 + 4, my(1.960) - 7, 'the z limit: 1.960', 11, cC.amber, 'start', '700'))
   p.push(statCDot(x1 + 12, my(1.984), cC.amber, 4))
-  p.push(statCTxt(x1 + 12, my(1.984) - 9, 'df 100: 1.984', 11, cC.amber, 'end', '700'))
+  p.push(statCTxt(x1 + 8, my(1.984) + 14, 'df 100', 11, cC.amber, 'start', '700'))
+  p.push(statCTxt(x1 + 8, my(1.984) + 28, '1.984', 11, cC.amber, 'start', '700'))
   p.push(statCTxt(320, 244, 'df 1\u2019s 12.706 is the family\u2019s shock value; the curve collapses onto the normal limit as df grows', 11.5, cC.tealInk, 'middle'))
   return statCSvg(640, 260, 'The critical-value shrink curve: the two-tail 0.05 criticals from 12.706 at df 1 down to 2.228 at df 10, with the 1.984 point at df 100 and the 1.960 z-limit line', p.join(''))
 }
@@ -1519,7 +1524,7 @@ const statCFig4 = (): string => {
   p.push(statCTxt(165, 214, 't sits BELOW the line: not significant', 11.5, cC.red, 'middle', '700'))
   // right panel: brewing register (df 3, t 6.957 vs critical 3.182)
   p.push(statCRect(330, 40, 290, 180, cC.panel, cC.amber, 1.6, 4))
-  p.push(statCTxt(475, 60, 'BREWING REGISTER (df = 3)', 11.5, cC.ink, 'middle', '700'))
+  p.push(statCTxt(465, 60, 'BREWING REGISTER (df 3)', 11.5, cC.ink, 'middle', '700'))
   p.push(statCLine(350, base, 460 + 120, base, cC.ink, 1.5))
   p.push(statCRect(560, base - 150, 40, 150, cC.amber, cC.amber, 1.5, 3))
   p.push(statCTxt(580, base - 156, 't = 6.957', 12, cC.ink, 'middle', '700'))
@@ -1544,12 +1549,12 @@ const statCSol1 = (): string => {
     { y: 188, a: 't = 0.1111 / 0.0904', b: 't = 1.2286', note: 'the price: 1.2286 against 2.306' },
   ]
   rows.forEach((rw) => {
-    p.push(statCRect(30, rw.y - 17, 340, 34, cC.panel2, cC.structure, 1.2, 3))
-    p.push(statCTxt(42, rw.y + 4, rw.a, 11.5, cC.ink, 'start', '700'))
-    p.push(statCTxt(205, rw.y + 4, rw.b, 11.5, cC.tealInk, 'start', '700'))
-    p.push(statCTxt(42, rw.y + 14, rw.note, 10.5, cC.mid, 'start'))
+    p.push(statCRect(30, rw.y - 17, 340, 38, cC.panel2, cC.structure, 1.2, 3))
+    p.push(statCTxt(42, rw.y + 2, rw.a, 11.5, cC.ink, 'start', '700'))
+    p.push(statCTxt(205, rw.y + 2, rw.b, 11.5, cC.tealInk, 'start', '700'))
+    p.push(statCTxt(42, rw.y + 16, rw.note, 10.5, cC.mid, 'start'))
   })
-  p.push(statCTxt(200, 222, 'every denominator is a GUESS at sigma — the t family prices the guessing', 11.5, cC.tealInk, 'middle'))
+  p.push(statCTxt(200, 222, 'every denominator is a GUESS at sigma — the t family prices it', 11.5, cC.tealInk, 'middle'))
   return statCSvg(400, 230, 'The batch-register solution figure: four rows pricing the signal 0.1111, the noise s 0.2713, the denominator 0.0904 and the t statistic 1.2286', p.join(''))
 }
 
@@ -2041,7 +2046,7 @@ const statDFig2 = (): string => {
   const grid: Array<[string, number]> = [['5', 167.5], ['10', 125], ['15', 82.5], ['20', 40]]
   grid.forEach(([lab, gy]) => {
     p.push(statDLine(48, gy, 384, gy, cD.faint, 1.2, '2 4'))
-    p.push(statDTxt(44, gy + 4, lab, 11, cD.mid, 'end'))
+    p.push(statDTxt(38, gy + 4, lab, 11, cD.mid, 'end'))
   })
   // the ten pinned criticals: x = 52 + (k−1)×36.4, y = 210 − v×8.5
   const pts: Array<[number, number, string]> = [
@@ -2056,14 +2061,14 @@ const statDFig2 = (): string => {
     // odd k below-right of the point, even k above it — clear of the rising line
     if (k % 2 === 0) p.push(statDTxt(x + 14, y + 14, val, 11, cD.ink, 'middle', '700'))
     else p.push(statDTxt(k === 9 ? x - 4 : x, y - 10, val, 11, cD.ink, 'middle', '700'))
-    p.push(statDTxt(x, 224, `${k + 1}`, 11, cD.ink, 'middle', '700'))
+    p.push(statDTxt(x, 227, `${k + 1}`, 11, cD.ink, 'middle', '700'))
   })
   // axes
   p.push(statDArrow(48, 210, 388, 210, cD.ink, 2))
   p.push(statDArrow(48, 210, 48, 34, cD.ink, 2))
   p.push(statDTxt(54, 38, 'critical', 11, cD.ink, 'start', '700'))
-  p.push(statDTxt(216, 240, 'degrees of freedom (df)', 11.5, cD.ink, 'middle'))
-  p.push(statDTxt(216, 254, 'monotone rise 3.841 → 18.307 — each extra square pushes the tail out', 11, cD.amber, 'middle', 'normal', 'italic'))
+  p.push(statDTxt(216, 242, 'degrees of freedom (df)', 11.5, cD.ink, 'middle'))
+  p.push(statDTxt(216, 257, 'monotone rise 3.841 → 18.307 — each square pushes the tail out', 11, cD.amber, 'middle', 'normal', 'italic'))
   return statDSvg(400, 264, 'The chi-square upper-tail 0.05 criticals plotted against df from 1 to 10: the ten labeled points rise monotonically from 3.841 through 5.991, 7.815, 9.488, 11.070, 12.592, 14.067, 15.507 and 16.919 to 18.307', p.join(''))
 }
 
@@ -2089,13 +2094,17 @@ const statDFig3 = (): string => {
     p.push(statDRect(cx - 15, top, 30, 200 - top, cD.panel2, cD.structure, 1.8, 3))
     p.push(statDTxt(cx, top - 6, lab, 11.5, cD.orange, 'middle', '700'))
   })
-  // the flat expected line at 18.3333
+  // the flat expected line at 18.3333 (its tag stacks in the free band between
+  // the 'count' axis label and bar 3's value, with a dotted leader — every
+  // spot along the line itself collides with a bar value or the margin box)
   p.push(statDLine(44, 77.8, 388, 77.8, cD.amber, 2, '6 4'))
-  p.push(statDTxt(48, 72, 'expected 18.3333', 11, cD.amber, 'start', '700'))
+  p.push(statDLine(98, 61, 98, 75, cD.amber, 1.5, '2 3'))
+  p.push(statDTxt(112, 43, 'expected', 11, cD.amber, 'middle', '700'))
+  p.push(statDTxt(112, 57, '18.3333', 11, cD.amber, 'middle', '700'))
   // the register box: statistic vs critical
-  p.push(statDRect(250, 26, 138, 40, cD.panel, cD.sep, 1.6, 4))
-  p.push(statDTxt(319, 40, 'statistic 2.0364', 11, cD.ink, 'middle', '700'))
-  p.push(statDTxt(319, 56, 'critical 11.070 (df 5)', 11, cD.orange, 'middle', '700'))
+  p.push(statDRect(250, 24, 138, 36, cD.panel, cD.sep, 1.6, 4))
+  p.push(statDTxt(319, 37, 'statistic 2.0364', 11, cD.ink, 'middle', '700'))
+  p.push(statDTxt(319, 53, 'critical 11.070 (df 5)', 11, cD.orange, 'middle', '700'))
   // axes
   p.push(statDArrow(44, 200, 388, 200, cD.ink, 2))
   p.push(statDArrow(44, 200, 44, 40, cD.ink, 2))
@@ -2125,7 +2134,7 @@ const statDFig4 = (): string => {
   p.push(statDRect(63, 93.6, 44, 106.4, cD.panel2, cD.structure, 1.8, 3))
   p.push(statDTxt(85, 86.6, '3.326', 11.5, cD.orange, 'middle', '700'))
   p.push(statDRect(128, 48.5, 44, 151.5, cD.panel, cD.structure, 1.8, 3))
-  p.push(statDTxt(150, 66, '4.735', 11.5, cD.white, 'middle', '700'))
+  p.push(statDTxt(150, 66, '4.735', 11.5, cD.orange, 'middle', '700'))
   p.push(statDTxt(85, 216, 'F(5, 10)', 11, cD.ink, 'middle', '700'))
   p.push(statDTxt(150, 216, 'F(10, 5)', 11, cD.ink, 'middle', '700'))
   // right: the register ratio 3.3333 against the F(5,7) critical 3.972

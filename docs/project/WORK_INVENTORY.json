@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-22 04:16:22 (Asia/Kolkata)",
+  "generated": "2026-12-22 06:15:51 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -95352,7 +95352,7 @@
         "description": "The cell as biology’s atom: the theory and the tools that established it (light and electron microscopy, cell fractionation); the prokaryotic architecture against the eukaryotic; the plasma membrane’s fluid-mosaic structure and its transport census — diffusion, osmosis, facilitated diffusion and the active pumps; the endomembrane system (nuclear envelope, ER, Golgi, lysosomes) as the eukaryote’s manufacturing and shipping network; mitochondria and chloroplasts as the energy organelles with their own DNA and the endosymbiotic explanation; the cytoskeleton’s three fibres and the extracellular matrix; the cell cycle with mitosis as division of the nucleus, meiosis as division for sex; and cell signalling — how cells receive, transduce and respond to messages.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -96216,17 +96216,361 @@
             "slug": "endomembrane-system",
             "title": "The Endomembrane System",
             "summary": "The manufacturing network: the nuclear envelope with its pores as the information gate; the endoplasmic reticulum’s two faces (rough with ribosomes as the protein factory, smooth as the lipid-and-detox line); the Golgi apparatus as the postal sorting centre with its cis and trans faces; lysosomes as the recycling stomach with the Tay-Sachs register priced honestly; vacuoles — the plant cell’s water tower; and vesicular traffic as the whole system’s bloodstream, with the secretion path traced from ribosome to plasma membrane.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Envelope and Its Pores",
-              "The Two Faces of the ER",
-              "The Golgi’s Sorting Craft",
-              "Lysosomes and Vacuoles",
-              "Membrane Assembly and Protein Targeting"
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "cell-the-envelope-and-its-pores",
+                "number": "4.1",
+                "title": "The Envelope and Its Pores",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8987,
+                "readMins": 45,
+                "concepts": [
+                  "nuclear envelope",
+                  "nuclear pore complex",
+                  "nucleoporin",
+                  "nuclear localization signal",
+                  "Ran-GTP gradient",
+                  "nuclear lamina",
+                  "importin",
+                  "perinuclear space"
+                ],
+                "objectives": [
+                  "Replay the architecture: two membranes fused at the pores, a 30–50 nm perinuclear space continuous with the ER lumen, and the envelope recognised as regional ER specialisation",
+                  "Recompute the NPC census: ~120 MDa = the 80S ribosome’s 4.3 MDa × 28; ~30 nucleoporins × ~34 copies = 1,020 ≈ ~1,000 subunits; a ~40 nm channel inside a ~120 nm scaffold",
+                  "Run the ticket system end to end: the PKKKRKV NLS (7 residues, 4 lysines), importin α + importin β, and the Ran-GTP-inside / Ran-GDP-outside gradient that ratchets every run",
+                  "Price the selectivity’s edge: what diffuses, what needs a ticket, why 22–25 nm NLS-gold proves the mechanism, and why the pore runs hundreds of two-way events per second",
+                  "Explain the lamina: lamins A/C and B stiffening the inner face, shelving chromatin, and phosphorylating themselves apart at mitosis before the ER rebuilds the wall",
+                  "Work the clearance arithmetic: (40 − 25) ÷ 2 = 7.5 nm per side, and what that tightness says about folded, functional cargo"
+                ],
+                "prerequisites": [
+                  "cell-endocytosis-and-exocytosis"
+                ],
+                "sources": [
+                  "campbell-endomembrane-register",
+                  "alberts-mboc-vesicular-traffic",
+                  "blobel-1999-signal",
+                  "de-duve-lysosome-register",
+                  "ncert-11-cell-unit-of-life"
+                ],
+                "blockCounts": {
+                  "para": 21,
+                  "list": 1,
+                  "heading": 9,
+                  "callout": 5,
+                  "terms": 2,
+                  "figure": 4,
+                  "table": 2,
+                  "derivation": 2,
+                  "equation": 1,
+                  "formula": 3,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "historical": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              },
+              {
+                "id": "cell-the-two-faces-of-the-er",
+                "number": "4.2",
+                "title": "The Two Faces of the ER",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8675,
+                "readMins": 43,
+                "concepts": [
+                  "rough ER",
+                  "smooth ER",
+                  "sarcoplasmic reticulum",
+                  "cytochrome P450",
+                  "flippase",
+                  "phospholipid synthesis",
+                  "calcium store",
+                  "ribosome studding"
+                ],
+                "objectives": [
+                  "Trace the envelope’s second face: how the nuclear envelope’s outer membrane runs continuously into the ER, the network that claims more than half of a typical cell’s total membrane (100 units total, the ER alone more than 50)",
+                  "Recompute the calcium ladder: 0.1 µM free Ca²⁺ at rest against ~100 µM in the ER/SR lumen — exactly 1,000-fold, three log decades, with the ~1 µM trigger sitting tenfold above the floor",
+                  "Price the smooth face’s three trades: lipid manufacture on the cytosolic leaflet with flippases evening the books, the hepatic P450 detox line (57 functional human CYP genes), and the sarcoplasmic reticulum’s SERCA/release pair",
+                  "Explain the flippase bookkeeping: why one-sided synthesis buckles a bilayer, what flippase spends (ATP per cargo), and how flippase differs from scramblase",
+                  "Walk the P450 chemistry: hydrophobic drug → hydroxylated → water-soluble → excretable, with the CYP3A4 naming craft and the grapefruit-juice trap",
+                  "Say where every secretory-path protein is born (the rough face, through the Sec61 translocon) and why the muscle twitch is the SR ladder’s electricity"
+                ],
+                "prerequisites": [
+                  "cell-the-envelope-and-its-pores"
+                ],
+                "sources": [
+                  "campbell-endomembrane-register",
+                  "alberts-mboc-vesicular-traffic",
+                  "blobel-1999-signal",
+                  "de-duve-lysosome-register",
+                  "ncert-11-cell-unit-of-life"
+                ],
+                "blockCounts": {
+                  "para": 19,
+                  "heading": 9,
+                  "callout": 5,
+                  "terms": 1,
+                  "table": 1,
+                  "figure": 4,
+                  "derivation": 2,
+                  "equation": 1,
+                  "formula": 1,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "cell-the-golgis-sorting-craft",
+                "number": "4.3",
+                "title": "The Golgi’s Sorting Craft",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9903,
+                "readMins": 50,
+                "concepts": [
+                  "cis face",
+                  "trans face",
+                  "cisternae",
+                  "N-linked glycosylation",
+                  "O-linked glycosylation",
+                  "mannose-6-phosphate",
+                  "I-cell disease",
+                  "vesicular transport"
+                ],
+                "objectives": [
+                  "Read the Golgi as a post office: entry at the cis face, exit at the trans face, and the sugar-writers stamping every departing protein’s address in between",
+                  "Recompute the en-bloc sugar census: Glc3Man9GlcNAc2 = 3 glucose + 9 mannose + 2 N-acetylglucosamine = 14 sugars, transferred whole onto an Asn of the N-X-S/T sequon in the ER",
+                  "Walk the station ladder and name the residents: cis mannosidase I, medial GlcNAc-transferase I, trans galactosyltransferase and sialyltransferase, with the TGN’s M6P-receptor read",
+                  "Distinguish the two glycosylation crafts: N-linked begins en bloc in the ER and is edited by the Golgi; O-linked is Golgi-only, built sugar by sugar onto Ser/Thr",
+                  "Trace the M6P address law — tag written in the cis Golgi by GlcNAc phosphotransferase, read at the TGN — and predict the whole I-cell disease phenotype (mucolipidosis II) from the missing writer",
+                  "State the stack’s geometry honestly: 4–8 cisternae, cisternal maturation versus vesicular shuttle both named, and the KDEL retrieval loop that fetches escaped ER residents home"
+                ],
+                "prerequisites": [
+                  "cell-the-two-faces-of-the-er"
+                ],
+                "sources": [
+                  "campbell-endomembrane-register",
+                  "alberts-mboc-vesicular-traffic",
+                  "blobel-1999-signal",
+                  "de-duve-lysosome-register",
+                  "ncert-11-cell-unit-of-life"
+                ],
+                "blockCounts": {
+                  "para": 19,
+                  "heading": 9,
+                  "callout": 6,
+                  "figure": 4,
+                  "terms": 2,
+                  "derivation": 2,
+                  "table": 1,
+                  "formula": 1,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 13
+              },
+              {
+                "id": "cell-lysosomes-and-vacuoles",
+                "number": "4.4",
+                "title": "Lysosomes and Vacuoles",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9602,
+                "readMins": 48,
+                "concepts": [
+                  "lysosome",
+                  "acid hydrolase",
+                  "V-ATPase",
+                  "autophagy",
+                  "Tay-Sachs",
+                  "tonoplast",
+                  "turgor pressure",
+                  "food vacuole"
+                ],
+                "objectives": [
+                  "Recompute the pH ladder — lysosomal lumen 4.5–5.0, plant vacuole ≈ 5.5, cytosol 7.2 — and convert each gap into a hydrogen-ion fold (≈ 500-fold, ≈ 50-fold, ≈ 280-fold at the mid-band)",
+                  "Explain how the V-ATPase buys the ladder, why it must run continuously, and how a cholesterol-free, heavily glycosylated inner face lets the lysosome resist its own lumen",
+                  "Census the more than 50 luminal acid hydrolases by substrate class and trace the two digestion paths — phagocytosis’s food vacuoles and autophagy’s autophagosomes — to their shared fusion and recycling",
+                  "Replay de Duve’s 1949 latency experiment as a logic chain — same enzyme, different access — and connect it to the 1955 naming and the 1974 Nobel, 25 years after the observation",
+                  "Work the Tay-Sachs register: HEXA deficiency, GM2 ganglioside accumulation, the ~1/30 ≈ 3.3% Ashkenazi carrier frequency, the two-carrier 1/4 risk, and what carrier screening buys",
+                  "Price the plant vacuole: the tonoplast, the up-to-90% volume share and its 10%-shell consequence for the cytoplasm, turgor pressure of 0.3–1 MPa as several atmospheres, and the wilting leaf as a turgor story"
+                ],
+                "prerequisites": [
+                  "cell-the-golgis-sorting-craft"
+                ],
+                "sources": [
+                  "campbell-endomembrane-register",
+                  "alberts-mboc-vesicular-traffic",
+                  "blobel-1999-signal",
+                  "de-duve-lysosome-register",
+                  "ncert-11-cell-unit-of-life"
+                ],
+                "blockCounts": {
+                  "para": 25,
+                  "heading": 8,
+                  "callout": 6,
+                  "table": 2,
+                  "derivation": 2,
+                  "figure": 4,
+                  "terms": 2,
+                  "list": 1,
+                  "example": 3,
+                  "formula": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "insight": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "cell-membrane-assembly-and-protein-targeting",
+                "number": "4.5",
+                "title": "Membrane Assembly and Protein Targeting",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8341,
+                "readMins": 42,
+                "concepts": [
+                  "signal peptide",
+                  "signal recognition particle",
+                  "Sec61 translocon",
+                  "COPII",
+                  "COPI",
+                  "clathrin",
+                  "KDEL retrieval",
+                  "SNARE"
+                ],
+                "objectives": [
+                  "State the signal hypothesis and replay its four stages: signal emergence, SRP capture with elongation paused, docking at Sec61, and synthesis resumed into the lumen",
+                  "Recompute the insulin arithmetic end to end: 110 − 24 = 86, 86 − 51 = 35, 21 + 30 = 51, and both rebuilds (24 + 51 + 35 = 110; 21 + 30 + 35 = 86)",
+                  "Assign every vesicle to its coat: COPII forward (ER→Golgi, Sar1-GTP), COPI backward (Golgi→ER, Arf1-GTP), clathrin down (TGN→endosome and plasma-membrane endocytosis)",
+                  "Explain the retrieval tags KDEL (luminal residents) and KKXX (membrane residents) and argue why statistical sorting plus retrieval is an honest system",
+                  "Describe the SNARE zipper — v-SNARE and t-SNARE winding together — and NSF’s role in untangling the zip so the machinery can be reused",
+                  "Close the chapter’s five-station map — envelope gates, ER workshops, Golgi sorting, lysosomal recycling, vesicular traffic — into one answer for the systems question"
+                ],
+                "prerequisites": [
+                  "cell-lysosomes-and-vacuoles"
+                ],
+                "sources": [
+                  "campbell-endomembrane-register",
+                  "alberts-mboc-vesicular-traffic",
+                  "blobel-1999-signal",
+                  "de-duve-lysosome-register",
+                  "ncert-11-cell-unit-of-life"
+                ],
+                "blockCounts": {
+                  "para": 16,
+                  "heading": 6,
+                  "callout": 6,
+                  "figure": 4,
+                  "derivation": 2,
+                  "table": 2,
+                  "terms": 1,
+                  "example": 3,
+                  "formula": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "warn": 2,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 45508
           },
           {
             "number": 5,
@@ -106259,13 +106603,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 713,
-      "totalLines": 841477,
+      "totalLines": 841474,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 796582,
+        "src/data/library (content model + books)": 796579,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -203185,34 +203529,201 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "cd265b8c739b3fe2bdb7889d3626ee0a584e556c",
+      "short": "cd265b8c",
+      "date": "2026-12-21 22:46",
+      "message": "exam-gap RUN 42 push record (the mid-fire cs RUN 70 collision ridden by the FIRST-SHIPPED-STANDS rebase; all shared ledgers union-resolved NEVER-FORK on the remote base: PROGRESS 291 keys valid with csRun69+csRun70+examGapRun41+examGapRun42, WORKLOG root+project, DETAILED_LOG, SOURCE_LOG, .gitignore unioned; WORK_INVENTORY regenerated on the merged tree) — statistics ch.5 'Probability Meets Data: Sampling Distributions' CLOSED COMPLETE 4/4 (27,918 words: A 7,256 / B 6,098 / C 6,082 / D 8,482) from the run-41 staged ground + the qchem3 rider SVG ladder PAID (0 issues / 26 SVGs; verify-qchem-ch03 46/46) — pin re-pinned at STATE (seat C [4,0,4,3,4]; the cs lane shipped [2,4,1,0,2]; 172/172 assembly-aware); the wave staged D whole and killed B/C empty twice -> ORCHESTRATOR-WRITES B/C (the eng-31/cs-69 ladder law) with honest word-floor expansions incl. the 26-batch fixed-point design arithmetic and the E[T²]=df/(df−2) boundary; assemble_stat5.py -> ch-05.ts 276,077 chars + book.ts swap + STATUS refresh; verify-stat-ch05 36/36 ALL GREEN (18 whole-book keys pairwise distinct + library-fresh, census 2/3/3/3/2/2 x4, figure floors, prereqs, palette/TeX laws); e2e-qchem3.sh written (its run + the stat e2e grid + the VLM sweep + the 25-finding stat svg ladder ride RUN 43's opening per the run-40->41 precedent); gates: pack v4 1062 written (+4 EXACTLY), tsc 0 repo-wide, lint 0 NEW, fresh build, routes 200 x5, coverage 867/867, toc 4023/4023; pointer -> RUN 43 slot 2 biology (riders first); no lesson left in flight; no token in any file",
+      "filesChanged": 27,
+      "insertions": 6731,
+      "deletions": 1226,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 11,
+          "del": 8
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1099,
+          "del": 1091
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 442,
+          "del": 34
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/part-qchem301.ts",
+          "add": 13,
+          "del": 12
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/part-qchem302.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/part-qchem303.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/part-qchem304.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/part-qchem305.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "docs/research/qchem-ch03-wip/part-qchem306.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/stat-ch05-wip/check_stat5_all.ts",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch05-wip/part-stat502.ts",
+          "add": 599,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch05-wip/part-stat503.ts",
+          "add": 589,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch05-wip/part-stat504.ts",
+          "add": 708,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch05-wip/pin_check_stat5.py",
+          "add": 20,
+          "del": 8
+        },
+        {
+          "path": "docs/research/stat-ch05-wip/spec-stat503.md",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/assemble_stat5.py",
+          "add": 179,
+          "del": 0
+        },
+        {
+          "path": "scripts/backup_strays_run42.py",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-qchem3.sh",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-stat-ch05.ts",
+          "add": 190,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/quantum-chemistry/ch-03.ts",
+          "add": 35,
+          "del": 34
+        },
+        {
+          "path": "src/data/library/books/mathematics/statistics/book.ts",
+          "add": 12,
+          "del": 15
+        },
+        {
+          "path": "src/data/library/books/mathematics/statistics/ch-05.ts",
+          "add": 2615,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "e4e6dbcf3c8e2c28ba47e149ede8d5af2bc99b4f",
+      "short": "e4e6dbcf",
+      "date": "2026-12-21 22:47",
+      "message": "exam-gap RUN 42 push record — 7c9dc115..cd265b8c synced (the cs RUN 70 mid-fire collision ridden by the FIRST-SHIPPED-STANDS rebase; ledgers union-resolved NEVER-FORK; re-gated 36/36 + 867/867 + 4023/4023 on the merged line; ls-remote == HEAD == cd265b8c; no token)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 234,
+    "chaptersWritten": 235,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1062,
-    "wordsAuthored": 8168080,
-    "termsDefined": 9604,
-    "quizItems": 5310,
-    "exerciseQuestions": 12056,
+    "lessonsWritten": 1067,
+    "wordsAuthored": 8213588,
+    "termsDefined": 9650,
+    "quizItems": 5335,
+    "exerciseQuestions": 12131,
     "blockTotals": {
-      "para": 24646,
-      "callout": 6730,
-      "heading": 7031,
-      "list": 945,
-      "terms": 1373,
+      "para": 24746,
+      "callout": 6758,
+      "heading": 7072,
+      "list": 947,
+      "terms": 1381,
       "image": 147,
-      "equation": 1154,
-      "figure": 3855,
-      "derivation": 1674,
-      "table": 2236,
-      "example": 3713,
-      "quiz": 1062,
-      "exercises": 1066,
-      "formula": 3007,
+      "equation": 1156,
+      "figure": 3875,
+      "derivation": 1684,
+      "table": 2244,
+      "example": 3728,
+      "quiz": 1067,
+      "exercises": 1071,
+      "formula": 3017,
       "algorithm": 576,
       "definition": 3,
       "theorem": 1,

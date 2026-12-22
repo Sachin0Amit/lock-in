@@ -146,7 +146,7 @@ const statDFig2 = (): string => {
   const grid: Array<[string, number]> = [['5', 167.5], ['10', 125], ['15', 82.5], ['20', 40]]
   grid.forEach(([lab, gy]) => {
     p.push(statDLine(48, gy, 384, gy, cD.faint, 1.2, '2 4'))
-    p.push(statDTxt(44, gy + 4, lab, 11, cD.mid, 'end'))
+    p.push(statDTxt(38, gy + 4, lab, 11, cD.mid, 'end'))
   })
   // the ten pinned criticals: x = 52 + (k−1)×36.4, y = 210 − v×8.5
   const pts: Array<[number, number, string]> = [
@@ -161,14 +161,14 @@ const statDFig2 = (): string => {
     // odd k below-right of the point, even k above it — clear of the rising line
     if (k % 2 === 0) p.push(statDTxt(x + 14, y + 14, val, 11, cD.ink, 'middle', '700'))
     else p.push(statDTxt(k === 9 ? x - 4 : x, y - 10, val, 11, cD.ink, 'middle', '700'))
-    p.push(statDTxt(x, 224, `${k + 1}`, 11, cD.ink, 'middle', '700'))
+    p.push(statDTxt(x, 227, `${k + 1}`, 11, cD.ink, 'middle', '700'))
   })
   // axes
   p.push(statDArrow(48, 210, 388, 210, cD.ink, 2))
   p.push(statDArrow(48, 210, 48, 34, cD.ink, 2))
   p.push(statDTxt(54, 38, 'critical', 11, cD.ink, 'start', '700'))
-  p.push(statDTxt(216, 240, 'degrees of freedom (df)', 11.5, cD.ink, 'middle'))
-  p.push(statDTxt(216, 254, 'monotone rise 3.841 → 18.307 — each extra square pushes the tail out', 11, cD.amber, 'middle', 'normal', 'italic'))
+  p.push(statDTxt(216, 242, 'degrees of freedom (df)', 11.5, cD.ink, 'middle'))
+  p.push(statDTxt(216, 257, 'monotone rise 3.841 → 18.307 — each square pushes the tail out', 11, cD.amber, 'middle', 'normal', 'italic'))
   return statDSvg(400, 264, 'The chi-square upper-tail 0.05 criticals plotted against df from 1 to 10: the ten labeled points rise monotonically from 3.841 through 5.991, 7.815, 9.488, 11.070, 12.592, 14.067, 15.507 and 16.919 to 18.307', p.join(''))
 }
 
@@ -194,13 +194,17 @@ const statDFig3 = (): string => {
     p.push(statDRect(cx - 15, top, 30, 200 - top, cD.panel2, cD.structure, 1.8, 3))
     p.push(statDTxt(cx, top - 6, lab, 11.5, cD.orange, 'middle', '700'))
   })
-  // the flat expected line at 18.3333
+  // the flat expected line at 18.3333 (its tag stacks in the free band between
+  // the 'count' axis label and bar 3's value, with a dotted leader — every
+  // spot along the line itself collides with a bar value or the margin box)
   p.push(statDLine(44, 77.8, 388, 77.8, cD.amber, 2, '6 4'))
-  p.push(statDTxt(48, 72, 'expected 18.3333', 11, cD.amber, 'start', '700'))
+  p.push(statDLine(98, 61, 98, 75, cD.amber, 1.5, '2 3'))
+  p.push(statDTxt(112, 43, 'expected', 11, cD.amber, 'middle', '700'))
+  p.push(statDTxt(112, 57, '18.3333', 11, cD.amber, 'middle', '700'))
   // the register box: statistic vs critical
-  p.push(statDRect(250, 26, 138, 40, cD.panel, cD.sep, 1.6, 4))
-  p.push(statDTxt(319, 40, 'statistic 2.0364', 11, cD.ink, 'middle', '700'))
-  p.push(statDTxt(319, 56, 'critical 11.070 (df 5)', 11, cD.orange, 'middle', '700'))
+  p.push(statDRect(250, 24, 138, 36, cD.panel, cD.sep, 1.6, 4))
+  p.push(statDTxt(319, 37, 'statistic 2.0364', 11, cD.ink, 'middle', '700'))
+  p.push(statDTxt(319, 53, 'critical 11.070 (df 5)', 11, cD.orange, 'middle', '700'))
   // axes
   p.push(statDArrow(44, 200, 388, 200, cD.ink, 2))
   p.push(statDArrow(44, 200, 44, 40, cD.ink, 2))
@@ -230,7 +234,7 @@ const statDFig4 = (): string => {
   p.push(statDRect(63, 93.6, 44, 106.4, cD.panel2, cD.structure, 1.8, 3))
   p.push(statDTxt(85, 86.6, '3.326', 11.5, cD.orange, 'middle', '700'))
   p.push(statDRect(128, 48.5, 44, 151.5, cD.panel, cD.structure, 1.8, 3))
-  p.push(statDTxt(150, 66, '4.735', 11.5, cD.white, 'middle', '700'))
+  p.push(statDTxt(150, 66, '4.735', 11.5, cD.orange, 'middle', '700'))
   p.push(statDTxt(85, 216, 'F(5, 10)', 11, cD.ink, 'middle', '700'))
   p.push(statDTxt(150, 216, 'F(10, 5)', 11, cD.ink, 'middle', '700'))
   // right: the register ratio 3.3333 against the F(5,7) critical 3.972

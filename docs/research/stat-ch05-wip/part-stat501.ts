@@ -170,9 +170,12 @@ const statAFig3 = (): string => {
   ]
   const poly = pts.map(([x, y]) => `${rA(x)},${rA(y)}`).join(' ')
   p.push(`<polyline points="${poly}" fill="none" stroke="${cA.orange}" stroke-width="2.4"/>`)
-  pts.forEach(([x, y, val, nlab]) => {
+  pts.forEach(([x, y, val, nlab], i) => {
     p.push(statADot(x, y, cA.orange, 4))
-    p.push(statATxt(x, y - 9, val, 11, cA.amber, 'middle', '700'))
+    // the first rung's value sits clear of the y-axis arrow (a middle-anchored
+    // label here grazes the axis line and its arrowhead)
+    if (i === 0) p.push(statATxt(x + 9, y - 9, val, 11, cA.amber, 'start', '700'))
+    else p.push(statATxt(x, y - 9, val, 11, cA.amber, 'middle', '700'))
     p.push(statATxt(x, 230, nlab, 11, cA.ink, 'middle', '700'))
   })
   // axes
@@ -192,14 +195,14 @@ const statAFig4 = (): string => {
   p.push(statARect(0, 0, 400, 264, cA.white, cA.white, 1.2, 0))
   p.push(statATxt(200, 18, 'THE CREW REGISTER: THE CORRECTION AT WORK', 12, cA.tealInk, 'middle', '700'))
   const bars: Array<[number, number, string, string, string, string]> = [
-    [105, 120, '6.6667', 'with replacement', '13.3333/2', 'fpc 1 (none)'],
-    [200, 96, '5.3333', 'without, n = 2', '6.6667 × 4/5', 'fpc 0.8944'],
-    [295, 48, '2.6667', 'without, n = 3', '6.6667 × 3/10', 'fpc 0.7746'],
+    [90, 120, '6.6667', 'with replacement', '13.3333/2', 'fpc 1 (none)'],
+    [205, 96, '5.3333', 'without, n = 2', '6.6667 × 4/5', 'fpc 0.8944'],
+    [310, 48, '2.6667', 'without, n = 3', '6.6667 × 3/10', 'fpc 0.7746'],
   ]
   bars.forEach(([cx, h, val, lab1, lab2, fpc]) => {
     p.push(statARect(cx - 32, 190 - h, 64, h, cA.panel2, cA.structure, 1.8, 3))
     p.push(statATxt(cx, 190 - h - 8, val, 12, cA.orange, 'middle', '700'))
-    p.push(statATxt(cx, 206, lab1, 11.5, cA.ink, 'middle', '700'))
+    p.push(statATxt(cx, 206, lab1, 11, cA.ink, 'middle', '700'))
     p.push(statATxt(cx, 220, lab2, 11, cA.mid, 'middle'))
     p.push(statATxt(cx, 190 - h / 2 + 4, fpc, 11, cA.tealInk, 'middle', '700'))
   })
