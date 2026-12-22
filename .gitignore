@@ -2383,3 +2383,6 @@ strays-backup*
 !/scripts/e2e-sm8.sh
 !/scripts/e2e-sm8-lesson.page.js
 !/scripts/reseat_sm8_keys.py
+# exception: ENG RUN 33 som ch.9 ground engine + key probe (bank-first, committed every ship)
+!/scripts/pin_check_sm9.py
+!/scripts/probe_sm9_keys.py
