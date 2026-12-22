@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.sticky.json","compilerOptions":{"noEmit":true},"files":["src/data/library/books/mathematics/coordinate-geometry/ch-03.ts","src/data/library/books/mathematics/coordinate-geometry/book.ts","src/data/library/types.ts","src/data/library/index.ts","scripts/verify-book6-ch03.ts"]}

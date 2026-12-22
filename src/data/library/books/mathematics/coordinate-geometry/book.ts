@@ -1,11 +1,12 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 /**
  * Coordinate Geometry — the sixth book of the Mathematics shelf.
  *
- * STATUS: IN-PROGRESS (maths lane RUNS 148-152, 2026-12-08/09-11) — ch.1 'The
+ * STATUS: IN-PROGRESS (maths lane RUNS 148-156, 2026-12-08/09-23) — ch.3 'Pair
  * Coordinate System and the Locus Idea' COMPLETE (6/6) and ch.2 'Straight Lines'
  * COMPLETE (5/5, RUNS 150-152). Chapters 3-13 planned. Lesson ids use the `cg-` prefix (verified
  * unused across all existing lesson ids).
@@ -53,20 +54,7 @@ import { chapter2 } from './ch-02'
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
-  {
-    number: 3,
-    slug: 'pair-of-straight-lines',
-    title: 'Pair of Straight Lines',
-    summary:
-      'Two lines in one equation: the general second-degree equation that factors, the homogeneous second-degree equation through the origin, the angle between the pair, the combined equation of the angle bisectors, and homogenization — the craft of pairing a curve with a pair of lines through the origin. A short, sharp chapter that arms the conic chapters ahead.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'One Equation, Two Lines',
-      'Angle Bisectors of a Pair',
-      'Homogenization: Curves through the Origin',
-    ],
-  },
+  chapter3,
   {
     number: 4,
     slug: 'the-circle',

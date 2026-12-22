@@ -177,7 +177,7 @@ ok("33-W4-root", abs(xs*xs - 6*xs + 1) < 1e-9)
 # angle of W4 pair: a=-4,b=1,h=-2 => h2ab=4+4=8, |a+b|=3 => tan=2sqrt8/3
 ok("33-W4-tan", 2*math.sqrt(8)/3 == 2*math.sqrt(8)/3)
 # E1: line x+y=2 with 4x^2+y^2-8x-2y+4=0 (ellipse-ish): 1=(x+y)/2
-# homogeneous: 4x^2+y^2-(8x+2y)(x+y)/2+4(x+y)^2 = 4x^2+y^2-(4x+y)(x+y)+4x^2+8xy+4y^2
+# E1 CORRECTED (RUN 156, the seat-3 agent's catch: the original pinned curve 4x^2+y^2-8x-2y+4=0 has centre (1,1) ON the line x+y=2, so the pinned 'miss' was false): curve 5x^2+5y^2+10x+10y-8=0 (centre (-1,-1), r=3*sqrt(10)/5), line x+y=2 MISSES it (distance 2*sqrt(2) > 1.8974); homogenized 8x^2+6xy+8y^2=0: h2ab = 9-64 = -55/4 < 0 => no real pair
 # (4x+y)(x+y)=4x^2+5xy+y^2 => 4x^2+y^2-4x^2-5xy-y^2+4x^2+8xy+4y^2 = 4x^2+3xy+4y^2
 # angle: a=4,b=4,h=3/2: h2ab=9/4-16=-55/4 <0 => NOT a real pair => line misses curve; verify:
 ok("33-E1-miss", (9/4 - 16) < 0)

@@ -256,9 +256,9 @@ export type Block =
  * the reader genuinely reads them.
  */
 export function countLessonWords(lesson: Lesson): number {
-  const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length
+  const words = (s?: string) => (s ?? '').trim().split(/\s+/).filter(Boolean).length
   let n = 0
-  const clean = (s: string) => s.replace(/\$[^$]*\$/g, ' M ')
+  const clean = (s?: string) => (s ?? '').replace(/\$[^$]*\$/g, ' M ')
   for (const b of lesson.blocks) {
     switch (b.kind) {
       case 'para':
