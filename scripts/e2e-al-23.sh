@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # e2e-al-23.sh — per-lesson E2E for Elementary Algebra lesson 2.3 (scientific
-# notation): desktop 1280 + mobile 390 + dark-mode, quiz
-# interactivity (keys 2/1/1/2/1) + KaTeX + console-error capture + screenshots.
+# notation and orders of magnitude): desktop 1280 + mobile 390 + dark-mode,
+# quiz interactivity (keys 2/1/1/2/1) + KaTeX + console-error capture +
+# the slot-3 diorama raster's naturalWidth + screenshots.
 set -u
 BASE=http://localhost:3000/book/elementary-algebra/lesson/al-scientific-notation-and-orders-of-magnitude
 OUT=/tmp/e2e-al23
@@ -9,7 +10,6 @@ mkdir -p "$OUT"
 PAGE_JS=$(cat /home/z/my-project/scripts/e2e-al-23.page.js)
 
 run_checks () {  # $1 = label
-  # navigate and VERIFY the URL actually changed (open can fail silently)
   LESSON_PATH='al-scientific-notation-and-orders-of-magnitude'
   nav_ok() {
     local LOC
@@ -31,7 +31,6 @@ run_checks () {  # $1 = label
   agent-browser reload >/dev/null 2>&1 || true
   agent-browser wait --load networkidle >/dev/null 2>&1 || true
   agent-browser wait 3000 >/dev/null 2>&1 || true
-  # hydration/render stabilization: wait until the KaTeX node count stops moving
   PREV=""
   for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do
     CUR=$(agent-browser eval "document.querySelectorAll('.lesson-body .katex').length" 2>/dev/null | tr -d '"' || true)
@@ -39,6 +38,8 @@ run_checks () {  # $1 = label
     PREV="$CUR"
     agent-browser wait 900 >/dev/null 2>&1 || true
   done
+  agent-browser eval "var im0=Array.prototype.slice.call(document.querySelectorAll('.lesson-body img')).find(function(i){return /orders-of-magnitude/.test(i.src||'')}); if(im0){im0.scrollIntoView({block:'center'})}; 'scrolled'" >/dev/null 2>&1 || true
+  agent-browser wait 4500 >/dev/null 2>&1 || true
   agent-browser eval "window.__e2eErrors=[];var _ce=console.error;console.error=function(){window.__e2eErrors.push([].slice.call(arguments).join(' '));_ce.apply(console,arguments)};'installed'"
   agent-browser eval "$PAGE_JS" > "$OUT/$1.json" 2>"$OUT/$1.err"
   agent-browser wait 800 >/dev/null 2>&1 || true
@@ -55,11 +56,13 @@ run_checks () {  # $1 = label
     pass(d.katexNodes>60,'KaTeX nodes > 60 (got '+d.katexNodes+')');
     pass(d.katexErrors===0,'KaTeX errors 0 (got '+d.katexErrors+')');
     pass(d.dollarInText===0,'raw \$ in text 0 (got '+d.dollarInText+')');
-    pass(d.svgCount===2,'2 figures rendered (got '+d.svgCount+')');
+    pass(d.svgCount===2,'2 body figures rendered (solutions radix-collapsed under programmatic clicks; the snapshot-ref expanded audit separately proves all 7 mount; got '+d.svgCount+')');
     pass(d.rawDollarInSvg===0,'no raw LaTeX in SVG text (got '+d.rawDollarInSvg+')');
     pass(d.tables===2,'2 tables (got '+d.tables+')');
     pass(d.termHits>=8,'terms present ('+d.termHits+' hits)');
     pass(d.prereqChips>=2,'prerequisite chips, authored = 2 (got '+d.prereqChips+')');
+    const img=(d.images||[]).find(x=>/diorama|orders-of-magnitude/.test(x.src)||/al-scientific/.test(x.src));
+    pass(!!img&&img.ok,'diorama raster renders naturalWidth>0 ('+JSON.stringify(img||d.images)+')');
     pass(d.docScrollW<=d.innerWidth+1,'no horizontal overflow ('+d.docScrollW+' vs '+d.innerWidth+')');
     if(sc.scoreText) pass(/5\/5/.test(sc.scoreText[0]),'quiz scored 5/5 live ('+sc.scoreText[0]+')');
     pass(sc.solPills>=14,'Sol. pills >= 14 after expansion (got '+sc.solPills+')');
@@ -80,8 +83,6 @@ agent-browser screenshot "$OUT/mobile.png" >/dev/null 2>&1 || true
 echo "== DARK MODE (1280) =="
 agent-browser set viewport 1280 900 >/dev/null 2>&1 || true
 run_checks dark
-# run_checks re-navigates, which resets next-themes' class — re-add AFTER the
-# checks, exactly the run-65 fix, then re-screenshot with a dark-pixel audit
 agent-browser eval "document.documentElement.classList.add('dark');'dark-on'" >/dev/null 2>&1 || true
 agent-browser wait 1200 >/dev/null 2>&1 || true
 agent-browser screenshot "$OUT/dark.png" >/dev/null 2>&1 || true

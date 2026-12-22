@@ -490,6 +490,217 @@ function al22SandwichLineSvg(): string {
 }
 
 /* ------------------------------------------------------------------ */
+/* Solution figures for Exercises 2.3 (figures lane run 57).           */
+/* Every drawn value computed from the exercise's OWN solution         */
+/* numbers (verified by script before drawing):                        */
+/* 3400 = 3.4 x 10^3 (3 shifts), 89200 = 8.92 x 10^4 (4 shifts),       */
+/* 0.0047 = 4.7 x 10^-3 (3 shifts right);                              */
+/* 730000 = 7.3 x 10^5 (2 sig figs), 0.000301 = 3.01 x 10^-4 (3 sig    */
+/* figs, interior zero counts);                                        */
+/* 9.6/3.2 = 3, 7-3 = 4, result 3 x 10^4 = 30,000;                     */
+/* 1.5e11 / 3e8 = 0.5 x 10^3 -> 5 x 10^2 s = 500 s = 8 min 20 s;       */
+/* rung line: 2^-4 rung -2 (0.0625), 3^13 = 1.594323 x 10^6 and        */
+/* 5 x 10^6 on rung 6 (1.594323 < 5), 10^9 and 2^30 = 1.073741824 x    */
+/* 10^9 on rung 9 (1 < 1.073741824).                                   */
+/* ------------------------------------------------------------------ */
+
+function al23ShiftTrioSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The shift engine on three conversions: three thousand four hundred shifts its point three seats left to three point four times ten to the third; eighty-nine thousand two hundred shifts four seats left to eight point nine two times ten to the fourth; zero point zero zero four seven shifts its point three seats right to four point seven times ten to the minus three">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="312" fill="transparent"/>')
+  parts.push('<rect x="24" y="14" width="684" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="36" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the shift engine — count the point\u2019s seats, that count is the exponent</text>')
+  const rows: [string, string, string, string, string][] = [
+    ['3400', '3 shifts left', '3.4 × 10³', '#f59e0b', 'large: the point walks left, k > 0'],
+    ['89200', '4 shifts left', '8.92 × 10⁴', '#f59e0b', 'large: the point walks left, k > 0'],
+    ['0.0047', '3 shifts right', '4.7 × 10⁻³', '#0f766e', 'small: the point walks right, k < 0'],
+  ]
+  for (let i = 0; i < 3; i++) {
+    const y = 66 + 74 * i
+    parts.push(`<rect x="24" y="${y}" width="684" height="62" rx="8" fill="${i < 2 ? '#fef3c7' : '#ffedd5'}" stroke="${rows[i][3]}" stroke-width="1.4"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="${y + 38}" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="700">${rows[i][0]}</text>`)
+    // three or four shift arrows between the plain decimal and the standard form
+    const arrows = i === 1 ? 4 : 3
+    const ax0 = 148
+    for (let a = 0; a < arrows; a++) {
+      const ax = ax0 + a * 34
+      const dir = i < 2 ? -1 : 1
+      parts.push(`<line x1="${ax}" y1="${y + 31}" x2="${ax + 20 * dir}" y2="${y + 31}" stroke="${rows[i][3]}" stroke-width="2"/>`)
+      parts.push(`<path d="M ${ax + 20 * dir} ${y + 31} l ${8 * -dir} -5 l 0 10 Z" fill="${rows[i][3]}"/>`)
+    }
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="298" y="${y + 24}" font-size="12" fill="${i < 2 ? '#92400e' : '#0f766e'}" text-anchor="middle" font-weight="700">${rows[i][1]}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="298" y="${y + 44}" font-size="10.5" fill="#166534" text-anchor="middle">${rows[i][4]}</text>`)
+    parts.push(`<rect x="392" y="${y + 15}" width="150" height="32" rx="6" fill="#ffffff" stroke="${rows[i][3]}" stroke-width="1.3"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="467" y="${y + 37}" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">${rows[i][2]}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="640" y="${y + 37}" font-size="10.5" fill="#166534" text-anchor="middle">k = ${i === 0 ? 3 : i === 1 ? 4 : -3}</text>`)
+  }
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="296" font-size="11" fill="#166534" text-anchor="middle">check by expansion: 3.4 × 1000 = 3400; 8.92 × 10,000 = 89,200; 4.7 × 0.001 = 0.0047 — all three agree</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function al23SigDigitRolesSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The digit roles on two coefficients: seven point three times ten to the fifth carries two significant digits — the seven and the three, the padding zeros never entered the coefficient; three point zero one times ten to the minus four carries three significant digits — the interior zero sits between nonzero digits and counts">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="260" fill="transparent"/>')
+  parts.push('<rect x="24" y="14" width="684" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="36" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">which digits are the claim? the coefficient\u2019s length is the precision</text>')
+  // panel 1: 730000 -> 7.3 x 10^5 (2 sig figs)
+  parts.push('<rect x="24" y="62" width="326" height="150" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="187" y="88" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">730,000 — five shifts left</text>')
+  parts.push('<rect x="87" y="104" width="52" height="34" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="113" y="127" font-size="15" fill="#166534" text-anchor="middle" font-weight="700">7</text>')
+  parts.push('<rect x="145" y="104" width="52" height="34" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="171" y="127" font-size="15" fill="#166534" text-anchor="middle" font-weight="700">3</text>')
+  for (let z = 0; z < 4; z++) {
+    parts.push(`<rect x="${203 + 26 * z}" y="104" width="20" height="34" rx="5" fill="transparent" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4 3"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${213 + 26 * z}" y="127" font-size="15" fill="#dc2626" text-anchor="middle">0</text>`)
+  }
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="187" y="162" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">7.3 × 10⁵ — two significant digits</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="187" y="184" font-size="10.5" fill="#166534" text-anchor="middle">the padding zeros never entered the coefficient</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="187" y="202" font-size="10" fill="#92400e" text-anchor="middle">green discs: measured digits · dashed red: padding, no claim</text>')
+  // panel 2: 0.000301 -> 3.01 x 10^-4 (3 sig figs)
+  parts.push('<rect x="382" y="62" width="326" height="150" rx="8" fill="#ffedd5" stroke="#0f766e" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="88" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">0.000301 — four shifts right</text>')
+  parts.push('<rect x="445" y="104" width="52" height="34" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="471" y="127" font-size="15" fill="#166534" text-anchor="middle" font-weight="700">3</text>')
+  parts.push('<rect x="503" y="104" width="52" height="34" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="529" y="127" font-size="15" fill="#0f766e" text-anchor="middle" font-weight="700">0</text>')
+  parts.push('<rect x="561" y="104" width="52" height="34" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="587" y="127" font-size="15" fill="#166534" text-anchor="middle" font-weight="700">1</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="162" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">3.01 × 10⁻⁴ — three significant digits</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="184" font-size="10.5" fill="#166534" text-anchor="middle">the interior zero sits between nonzero digits and counts</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="202" font-size="10" fill="#92400e" text-anchor="middle">the four leading zeros of 0.000301 pad — none enter 3.01</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="240" font-size="11" fill="#166534" text-anchor="middle">zeros that pad carry nothing; zeros inside or trailing the coefficient are measured claims</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function al23TwoJobQuotientSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The two-job division of nine point six times ten to the seventh by three point two times ten to the third: the coefficient job divides nine point six by three point two to get three, the exponent job subtracts three from seven to get four, and the two results rejoin as three times ten to the fourth, which is thirty thousand">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="280" fill="transparent"/>')
+  parts.push('<rect x="24" y="14" width="684" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="36" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">(9.6 × 10⁷) / (3.2 × 10³) — two jobs, no new arithmetic</text>')
+  // coefficient lane
+  parts.push('<rect x="24" y="62" width="326" height="120" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="187" y="88" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">job 1 — the coefficients divide</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="187" y="118" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">9.6 / 3.2 = 3</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="187" y="142" font-size="10.5" fill="#166534" text-anchor="middle">plain number arithmetic — the digits job</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="187" y="164" font-size="10.5" fill="#92400e" text-anchor="middle">expansion check: 96,000,000 / 3,200 = 30,000</text>')
+  // exponent lane
+  parts.push('<rect x="382" y="62" width="326" height="120" rx="8" fill="#ffedd5" stroke="#0f766e" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="88" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">job 2 — the exponents subtract</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="118" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">10⁷ / 10³ = 10⁷⁻³ = 10⁴</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="142" font-size="10.5" fill="#166534" text-anchor="middle">the quotient law of Lesson 2.1 — the size job</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="164" font-size="10.5" fill="#92400e" text-anchor="middle">the rung gap 4 already whispered the answer\u2019s size</text>')
+  // merge arrows: each lane drops, then both horizontals MEET at the centre and
+  // one shared arrow drops into the result plate's top edge (no floating ends)
+  parts.push('<line x1="187" y1="182" x2="187" y2="212" stroke="#f59e0b" stroke-width="1.6"/>')
+  parts.push('<line x1="545" y1="182" x2="545" y2="212" stroke="#0f766e" stroke-width="1.6"/>')
+  parts.push('<line x1="187" y1="212" x2="366" y2="212" stroke="#f59e0b" stroke-width="1.4"/>')
+  parts.push('<line x1="545" y1="212" x2="366" y2="212" stroke="#0f766e" stroke-width="1.4"/>')
+  parts.push('<line x1="366" y1="212" x2="366" y2="220" stroke="#16a34a" stroke-width="1.8"/>')
+  parts.push('<path d="M 366 222 l -5 -8 l 10 0 Z" fill="#16a34a"/>')
+  // result plate
+  parts.push('<rect x="260" y="222" width="212" height="34" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="245" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">3 × 10⁴ = 30,000</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="272" font-size="10.5" fill="#166534" text-anchor="middle">canonical as it lands — no renormalisation needed this time</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function al23SunlightQuotientSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The sunlight computation as a journey: light travels three times ten to the eighth metres each second across one point five times ten to the eleventh metres of space, the two-job quotient gives zero point five times ten to the third, renormalised to five times ten to the second seconds, and five hundred seconds is eight and a third minutes — about eight minutes twenty seconds">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="280" fill="transparent"/>')
+  parts.push('<rect x="24" y="14" width="684" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="36" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">how long does sunlight take? a two-job quotient, then renormalise</text>')
+  // the space journey band
+  parts.push('<rect x="24" y="62" width="684" height="96" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>')
+  parts.push('<circle cx="92" cy="110" r="26" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>')
+  for (let a = 0; a < 8; a++) {
+    const ang = (Math.PI / 4) * a
+    const x1 = 92 + 30 * Math.cos(ang), y1 = 110 + 30 * Math.sin(ang)
+    const x2 = 92 + 40 * Math.cos(ang), y2 = 110 + 40 * Math.sin(ang)
+    parts.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#f59e0b" stroke-width="2"/>`)
+  }
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="160" font-size="11" fill="#92400e" text-anchor="middle" font-weight="700">the Sun</text>')
+  parts.push('<circle cx="620" cy="110" r="14" fill="#ffedd5" stroke="#0f766e" stroke-width="1.8"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="160" font-size="11" fill="#0f766e" text-anchor="middle" font-weight="700">the Earth</text>')
+  parts.push('<line x1="140" y1="110" x2="592" y2="110" stroke="#92400e" stroke-width="2" stroke-dasharray="9 6"/>')
+  parts.push('<path d="M 592 110 l -10 -5 l 0 10 Z" fill="#92400e"/>')
+  parts.push('<rect x="300" y="76" width="132" height="26" rx="6" fill="#ffffff" stroke="#92400e" stroke-width="1.3"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="94" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">1.5 × 10¹¹ m</text>')
+  parts.push('<rect x="300" y="122" width="132" height="26" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="140" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">3 × 10⁸ m/s</text>')
+  // the two-job quotient row
+  parts.push('<rect x="24" y="172" width="684" height="52" rx="8" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="188" y="203" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">coefficients: 1.5 / 3 = 0.5</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="203" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">exponents: 10¹¹⁻⁸ = 10³</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="203" font-size="11" fill="#92400e" text-anchor="middle">raw: 0.5 × 10³</text>')
+  // renormalised result plate
+  parts.push('<rect x="150" y="234" width="420" height="34" rx="7" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="257" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">renormalise: 5 × 10² s = 500 s = 8⅓ minutes — about 8 min 20 s</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function al23RungLineSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The family ordered on the rung line: two to the minus four sits on rung minus two at six point two five times ten to the minus two, three to the thirteenth at one point five nine four three two three times ten to the sixth and five times ten to the sixth share rung six with the coefficient settling the tie, and ten to the ninth and two to the thirtieth at one point zero seven three seven four one eight two four times ten to the ninth share rung nine with one less than one point zero seven settling that tie">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="300" fill="transparent"/>')
+  parts.push('<rect x="24" y="14" width="684" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="36" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the family on the rung line — rungs decide coarsely, coefficients finely</text>')
+  // the rung axis: rungs -2, 6, 9 as stations (spaced evenly, honest labels)
+  parts.push('<line x1="60" y1="160" x2="660" y2="160" stroke="#92400e" stroke-width="2"/>')
+  parts.push('<path d="M 668 160 l -12 -5 l 0 10 Z" fill="#92400e"/>')
+  const stations: [number, string, string][] = [
+    [140, 'rung −2', '10⁻²'],
+    [380, 'rung 6', '10⁶'],
+    [580, 'rung 9', '10⁹'],
+  ]
+  for (const [sx, lab, pow] of stations) {
+    parts.push(`<line x1="${sx}" y1="148" x2="${sx}" y2="172" stroke="#92400e" stroke-width="2"/>`)
+    parts.push(`<rect x="${sx - 44}" y="178" width="88" height="24" rx="6" fill="#ffedd5" stroke="#92400e" stroke-width="1.3"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${sx}" y="195" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">${lab} · ${pow}</text>`)
+  }
+  // members above the axis — two-line white plates (tag + detail INSIDE the
+  // plate), connectors run plate-bottom -> axis tick with NO text in their path;
+  // pair members spread 120px so their 100px plates never touch; winner members
+  // carry green (the correct side of each tie), red reserved for failures only
+  const members: [number, string, string, string][] = [
+    [140, '2⁻⁴', '6.25 × 10⁻²', '#0f766e'],
+    [320, '3¹³', '1.594323 × 10⁶', '#f59e0b'],
+    [440, '5 × 10⁶', '1.59 &lt; 5 wins', '#16a34a'],
+    [550, '10⁹', '1 &lt; 1.07 wins', '#f59e0b'],
+    [660, '2³⁰', '1.073741824 × 10⁹', '#16a34a'],
+  ]
+  for (const [mx, tag, detail, col] of members) {
+    parts.push(`<rect x="${mx - 50}" y="62" width="100" height="40" rx="6" fill="#ffffff" stroke="${col}" stroke-width="1.4"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${mx}" y="80" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">${tag}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${mx}" y="96" font-size="8" fill="#166534" text-anchor="middle">${detail}</text>`)
+    parts.push(`<line x1="${mx}" y1="102" x2="${mx}" y2="160" stroke="${col}" stroke-width="1.4"/>`)
+  }
+  parts.push('<rect x="24" y="222" width="684" height="40" rx="8" fill="#ffedd5" stroke="#92400e" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="242" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">2⁻⁴ &lt; 3¹³ &lt; 5 × 10⁶ &lt; 10⁹ &lt; 2³⁰ — rungs −2, 6, 6, 9, 9</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="256" font-size="10" fill="#166534" text-anchor="middle">same-rung pairs settled by the coefficient: 1.594323 &lt; 5 on rung 6; 1 &lt; 1.073741824 on rung 9</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="284" font-size="10.5" fill="#166534" text-anchor="middle">both decisions verified exactly — the order is a theorem, not an impression</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* ------------------------------------------------------------------ */
 /* Solution figures for Exercises 2.1 (figures lane run 55).           */
 /* Every drawn value is computed from the exercise's OWN solution      */
 /* numbers (verified by script before drawing): 3^5=243, 3^2=9,        */
@@ -1568,7 +1779,13 @@ export const chapter02: Chapter = {
           ],
         },
         { kind: 'para', text: 'The ladder figure shows why the same notation serves both directions: the exponent counts rungs from the unit rung at $10^{0} = 1$ — up for big, down for small — and the everyday prefix names (FM 9.2 banked kilo through milli; the SI carries mega at $10^{6}$, giga at $10^{9}$, micro at $10^{-6}$, nano at $10^{-9}$, per the units chapter of NCERT class 11 physics) ride the same rail. A gigahertz, a microsecond, a nanometre — each name is an exponent wearing a prefix.' },
-        { kind: 'para', text: 'The rungs are not decoration — they are the daily vocabulary of technology. A phone’s processor has features measured in **nanometres** ($10^{-9}$ m — a billionth of a metre, a few hundred atoms across); its clock ticks in **gigahertz** ($10^{9}$ cycles per second); a coffee cup cools on the scale of **minutes** ($10^{2}$ seconds) while a microprocessor switch flips in **nanoseconds** ($10^{-9}$ s); the wifi bands live at 2.4 **giga**hertz while the mains hums at 50 **hertz** — nine rungs apart, which is why the mains hum never interferes with the wifi. Every one of those sentences is an order-of-magnitude statement, and the notation lets you make it without writing a single run of zeros.' },
+        { kind: 'para', text: 'The rungs are not decoration — they are the daily vocabulary of technology. A phone’s processor has features measured in **nanometres** ($10^{-9}$ m — a billionth of a metre, a few hundred atoms across); its clock ticks in **gigahertz** ($10^{9}$ cycles per second); a coffee cup cools on the scale of **minutes** ($10^{2}$ seconds) while a microprocessor switch flips in **nanoseconds** ($10^{-9}$ s); the wifi bands live at 2.4 **giga**hertz while the mains hums at 50 **hertz** — nine rungs apart, which is why the mains hum never interferes with the wifi. Every one of those sentences is an order-of-magnitude statement, and the notation lets you make it without writing a single run of zeros. The diorama below stages the rungs in miniature: each terrace holds one everyday object, and every step up the platform is one order of magnitude — one rung of the ladder — between neighbours.' },
+        {
+          kind: 'image',
+          caption: 'The rungs of scale, in an isometric miniature diorama: everyday objects one terrace apart — a microchip, a cup, a bicycle, a car, a cottage, a city tower — each step up the platform roughly one order of magnitude, the coarse comparison the standard form’s exponent makes precise.',
+          src: '/figures/elementary-algebra/al-scientific-notation-and-orders-of-magnitude.webp',
+          alt: 'An isometric miniature diorama on a cream backdrop: a stepped platform of six wide terraces, each terrace holding one small everyday object — a microchip, a coffee cup, a bicycle, a car, a cottage and a small tower — rendered in a warm amber, orange and teal miniature style with gentle long shadows.',
+        },
         { kind: 'para', text: 'One refinement keeps the comparison honest. The **exponent gap** between two numbers is usually, but not exactly, the base-ten logarithm of their ratio — when the coefficients are both near the middle of their range, the gap counts the rungs well; when a coefficient sits at an edge (like 1.073741824 just above 1), the true ratio can climb a rung beyond what the gap suggests. The exact reading is always available: compute the ratio itself and put IT in standard form. For the chapter’s running pair, $2^{30}/2^{-4} = 2^{34} = 17{,}179{,}869{,}184 = 1.7179869184 \\times 10^{10}$ — the ratio’s own exponent says ten whole orders (plus a factor 1.7), while the rung gap counts eleven inclusive rungs. Two honest counts, two slightly different questions; the standard form answers both.' },
         { kind: 'heading', text: 'Computing in Standard Form: the Laws Do the Work' },
         { kind: 'para', text: 'Here the chapter pays its deepest dividend: **no new arithmetic is needed**. Multiplying two standard-form numbers is two independent jobs — the coefficients multiply (plain number arithmetic), the exponents add (the product law of 2.1). Dividing subtracts the exponents (the quotient law, unrestricted since 2.2). A power applies the tower law (exponents multiply). The only new habit is **renormalisation**: the raw result’s coefficient can drift outside $[1, 10)$ — say to $13.5$ or to $0.5$ — and then the whole thing walks one or more rungs until the clause is satisfied. Renormalisation is not a trick; it is the definition of the form applied again.' },
@@ -1689,6 +1906,12 @@ export const chapter02: Chapter = {
                     'Check, by expansion: $3.4 \\times 1000 = 3400$; $8.92 \\times 10{,}000 = 89{,}200$; $4.7 \\times 0.001 = 0.0047$ — all three agree.',
                   ],
                   answer: '$3.4 \\times 10^{3}$; $8.92 \\times 10^{4}$; $4.7 \\times 10^{-3}$',
+                  figures: [
+                    {
+                      caption: 'The shift engine on all three conversions of THIS solution: 3400 walks its point 3 seats left to $3.4 \\times 10^{3}$, 89,200 walks 4 seats left to $8.92 \\times 10^{4}$, and 0.0047 walks 3 seats right to $4.7 \\times 10^{-3}$ — the shift count is the exponent, checked by expansion at the bottom.',
+                      svg: al23ShiftTrioSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Write in plain decimals: $5 \\times 10^{3}$ and $9.1 \\times 10^{-2}$.',
@@ -1721,6 +1944,12 @@ export const chapter02: Chapter = {
                     'Hence the coefficient’s length is the precision claim, independent of the size dial.',
                   ],
                   answer: '$7.3 \\times 10^{5}$ (2 sig figs); $3.01 \\times 10^{-4}$ (3 sig figs)',
+                  figures: [
+                    {
+                      caption: 'The digit roles of THIS solution, counted: in $7.3 \\times 10^{5}$ the two green digits are the claim and the four dashed zeros are padding that never entered the coefficient; in $3.01 \\times 10^{-4}$ the interior zero sits between nonzero digits and counts — three claims, two versus three significant digits.',
+                      svg: al23SigDigitRolesSvg(),
+                    },
+                  ],
                 },
                 {
                   q: '$47.25 \\times 10^{2}$ and $4.725 \\times 10^{3}$ name the same value. Which is standard form, and why?',
@@ -1763,6 +1992,12 @@ export const chapter02: Chapter = {
                     'Check, by expanding: $96{,}000{,}000 / 3{,}200 = 30{,}000$ — agreement, and the rung gap $4$ already whispered the answer’s size.',
                   ],
                   answer: '$3 \\times 10^{4}$ (= 30,000)',
+                  figures: [
+                    {
+                      caption: 'The two jobs of THIS quotient rejoining: the coefficient lane divides $9.6/3.2 = 3$, the exponent lane subtracts $7-3 = 4$, and the two meet at $3 \\times 10^{4} = 30{,}000$ — canonical as it lands, with the expansion check priced in the lane.',
+                      svg: al23TwoJobQuotientSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Compute $(8 \\times 10^{-5}) / (2 \\times 10^{-3})$.',
@@ -1799,6 +2034,12 @@ export const chapter02: Chapter = {
                     'Hence about eight minutes and twenty seconds — the two-dial method computing a famous fact in two lines.',
                   ],
                   answer: '$5 \\times 10^{2}$ s $= 8\\tfrac{1}{3}$ minutes (about 8 min 20 s)',
+                  figures: [
+                    {
+                      caption: 'The journey of THIS solution: light at $3 \\times 10^{8}$ m/s crossing $1.5 \\times 10^{11}$ m, the two-job quotient reading $0.5 \\times 10^{3}$ raw, renormalised to $5 \\times 10^{2}$ seconds — $500$ s $= 8\\tfrac{1}{3}$ minutes, about 8 min 20 s.',
+                      svg: al23SunlightQuotientSvg(),
+                    },
+                  ],
                 },
               ],
             },
@@ -1840,6 +2081,12 @@ export const chapter02: Chapter = {
                     'Hence the full order: $2^{-4} < 3^{13} < 5 \\times 10^{6} < 10^{9} < 2^{30}$ — rungs decide coarsely, coefficients decide finely, and both decisions were verified exactly.',
                   ],
                   answer: '$2^{-4} < 3^{13} < 5 \\times 10^{6} < 10^{9} < 2^{30}$ (rungs $-2, 6, 6, 9, 9$; same-rung pairs settled by coefficient)',
+                  figures: [
+                    {
+                      caption: 'The rung line of THIS ordering: $2^{-4}$ on rung $-2$; $3^{13}$ ($1.594323 \\times 10^{6}$) and $5 \\times 10^{6}$ share rung 6 with the coefficient settling the tie; $10^{9}$ and $2^{30}$ ($1.073741824 \\times 10^{9}$) share rung 9 likewise — the full order read straight off the line.',
+                      svg: al23RungLineSvg(),
+                    },
+                  ],
                 },
               ],
             },

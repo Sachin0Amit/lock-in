@@ -288,6 +288,10 @@ server.log
 !/scripts/e2e-al-22.sh
 !/scripts/e2e-al-22.page.js
 
+# figures lane run 57: lesson 2.3 e2e pair (the al-22 pattern)
+!/scripts/e2e-al-23.sh
+!/scripts/e2e-al-23.page.js
+
 # per-lesson E2E scripts for Elementary Algebra ch. 3 (whitelisted run 71)
 !/scripts/verify-book3-ch03.ts
 !/scripts/e2e-al-31.sh

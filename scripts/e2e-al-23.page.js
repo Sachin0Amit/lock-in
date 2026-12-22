@@ -1,5 +1,5 @@
 // e2e-al-23.page.js — targeted interactivity for Elementary Algebra lesson 2.3
-// (quiz + solutions; intended indices 2,1,1,2,1; prereqs = 2.2 + FM 9.2)
+// (scientific notation; intended indices 2,1,1,2,1; prereqs = 2.2 + FM metric)
 var r = {};
 var body = document.querySelector('.lesson-body');
 r.hasBody = !!body;
@@ -39,9 +39,11 @@ r.svgCount = Array.prototype.slice.call(document.querySelectorAll('figure svg'))
 r.rawDollarInSvg = Array.prototype.slice.call(document.querySelectorAll('figure svg text')).filter(function (t) { return !t.closest('.katex'); })
   .filter(function (t) { return /\$|\\tfrac|\\times|\\sqrt/.test(t.textContent || ''); }).length;
 r.tables = document.querySelectorAll('.lesson-body table').length;
-r.termHits = (document.body.textContent.match(/standard form|scientific notation|coefficient|order of magnitude|significant|renormalis|place-shift|rung/gi) || []).length;
+r.termHits = (document.body.textContent.match(/standard form|mantissa|canonical clause|place-shift|renormalisation|significant digits|order of magnitude|sand reckoner/gi) || []).length;
 r.prereqChips = Array.prototype.slice.call(document.querySelectorAll('a'))
   .filter(function (a) { return /al-zero-and-negative-exponents-another-repair|fm-the-metric-system/.test(a.href || ''); }).length;
+r.images = Array.prototype.slice.call(document.querySelectorAll('.lesson-body img'))
+  .map(function (im) { return { src: (im.getAttribute('src') || '').slice(-60), ok: im.naturalWidth > 0 }; });
 r.docScrollW = document.documentElement.scrollWidth;
 r.innerWidth = window.innerWidth;
 JSON.stringify(r);
