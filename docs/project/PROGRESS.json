@@ -506,7 +506,7 @@
  },
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-23",
+ "updated": "2026-12-22",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -2638,7 +2638,7 @@
   "completionReview": "BOOK_FORMAT checklist 7/7; exam corners 3/3; ids unique book-wide 48/48; ch-11 flipped complete + plannedLessons emptied; book.ts status → complete; totals recomputed by scripts/build_work_inventory.ts",
   "citationKeys": "NEW ncert-math7-gp-ch4 (gegp104) + ncert-math6-ch11 (matchstick charter) + ncert-math7-ch4 (Simple Equations, the balance-method charter); zero downloads"
  },
- "lastCompleted": "EXAM-GAP RUN 44: cell-biology ch.4 riders paid (svg 60->0 + e2e 225/0) and anatomy ch.6 whole-chapter swarm closed 4/4 (anat-the-cords-tracts-and-the-hemisection-receipt / anat-the-brainstems-levels-named / anat-the-language-areas-honesty / anat-the-circle-and-the-stroke-register); keys [1,2,2,3,4] [1,2,3,3,4] [3,2,1,0,0] [4,3,2,2,1] library-fresh; verifier 76/76; pack 1079 written",
+ "lastCompleted": "EXAM-GAP RUN 35: hindi ch.4 whole-chapter swarm closed 4/4 (hin-sov-core-discipline / hin-negation-interrogation / hin-relative-correlative-engine / hin-complex-sentence-craft); keys re-seated [0,1,1,3,4]/[0,1,2,2,4]/[0,1,2,4,4]/[3,0,1,3,4]; the slot-5 flagship verification duty (ielts/toefl) executed add-only; slot 6 humanities rides RUN 36",
  "run55Extras": {
   "fired": "2026-11-05 23:11 IST from job 504365 (the correct two-lesson job; job 498279 idle this window — no ninth fire logged)",
   "delivered": "ANS ch. 4 opens 2/4: 4.1 The Primes Never End: Euclid's Proof and the Sieve (5,233 words) + 4.2 The Fundamental Theorem of Arithmetic (5,117 words), verify-first with 167 checks (sections A–V)",
@@ -7207,6 +7207,13 @@
   "chapter": "coordinate-geometry ch.3 Pair of Straight Lines 3/3",
   "keys": 295,
   "notes": "keys 20441/43114/40233; verify 63/63; pack 1078 (+3); E1 pin corrected; VLM rider partial; build/e2e/VLM-full ride RUN 157"
+ },
+ "mathsRun157": {
+  "date": "2026-12-23",
+  "lane": "maths",
+  "chapter": "coordinate-geometry ch.4 The Circle 3 of 5 SEATS BANKED COMPLETE AT SOURCE (staged-seats law; assembly + close ride RUN 158)",
+  "keys": 297,
+  "notes": "seats banked: 4.1 cg-circle-equation-all-forms 10,493 words key 42123 / 4.2 cg-position-intersection-tangent-length 10,218 key 41221 / 4.3 cg-tangents-normals-chord-of-contact 8,037 key 40412 (each 6 body figs + 11-question L1-L5 ladder + 2-3 solution figs); 4.4=43310 and 4.5=41433 seated FREE pre-assembly, bodies ride RUN 158; keys counted PRE-assembly (not yet live in book.ts); pin_check_cg4 170/170; riders paid: build EXIT 0 + routes 200 x4 + e2e-cg3.sh written+launched; deferred: 24-SVG audit + VLM sweep + the e2e green run"
  },
  "examGapRun44": {
   "date": "2026-12-23",

@@ -2391,3 +2391,9 @@ strays-backup*
 !/scripts/verify-anat-ch06.ts
 !/scripts/e2e-cellbio4.sh
 !/scripts/e2e-cellbio4-lesson.page.js
+# maths RUN 157: the ch.4 pin engine + census + stitcher + battery (whitelisted)
+!/scripts/pin_check_cg4.py
+!/scripts/cg4_key_census.ts
+!/scripts/cg4_word_census.ts
+!/scripts/stitch_cg4.py
+!/scripts/e2e-cg3.sh

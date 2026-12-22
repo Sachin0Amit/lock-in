@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-23 03:32:18 (Asia/Kolkata)",
+  "generated": "2026-12-23 03:45:03 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -17739,7 +17739,7 @@
         "description": "The book where geometry and algebra fuse completely. The coordinate system and the locus idea; straight lines in every form; the pair of lines; the circle with its radical-axis theory; the three conics — parabola, ellipse, hyperbola — each with tangents, normals, parametric forms and famous properties; then the unified conic family with eccentricity as the dial. The third dimension follows: points, spheres and direction cosines, vector algebra with its three products, and lines and planes in space including skew lines. Every formula derived; Geometry’s theorems cross-referenced where the algebra leans on them; Advanced Algebra’s quadratic work cashed as the second-degree family. Cross-references Elementary Algebra, Geometry, Advanced Algebra and Trigonometry; hands off to Differential Calculus, with Multivariable Calculus named as the sequel.",
         "status": "in-progress",
         "chaptersPlanned": 13,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -18512,16 +18512,208 @@
             "number": 3,
             "slug": "pair-of-straight-lines",
             "title": "Pair of Straight Lines",
-            "summary": "Two lines in one equation: the general second-degree equation that factors, the homogeneous second-degree equation through the origin, the angle between the pair, the combined equation of the angle bisectors, and homogenization — the craft of pairing a curve with a pair of lines through the origin. A short, sharp chapter that arms the conic chapters ahead.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "One Equation, Two Lines",
-              "Angle Bisectors of a Pair",
-              "Homogenization: Curves through the Origin"
+            "summary": "Two lines in one equation: the general second-degree equation that factors, the pair condition and its honest degenerate readings, the angle between the pair read straight from the coefficients, the combined equation of the angle bisectors with its equidistance certificate, and homogenization — the craft of pairing a curve with a pair of lines through the origin. A short, sharp chapter that arms the conic chapters ahead.",
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "cg-one-equation-two-lines",
+                "number": "3.1",
+                "title": "One Equation, Two Lines",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11116,
+                "readMins": 56,
+                "concepts": [
+                  "joint equation of two lines",
+                  "general second-degree equation",
+                  "the pair condition and its determinant",
+                  "necessary versus sufficient conditions",
+                  "splitting a pair into its components",
+                  "point of intersection of a pair",
+                  "parallel pair and the distance between its lines"
+                ],
+                "objectives": [
+                  "Assemble the joint equation of two lines as the product (a₁x + b₁y + c₁)(a₂x + b₂y + c₂) = 0, prove the product-zero logic that makes the product the union of the two lines, and expand products to read off the six coefficients a, b, 2h, 2g, 2f, c on the witnesses 2x² + xy − 3y² + 5x + 5y + 2 and 6x² + 5xy − 4y² + 7x + 13y − 3",
+                  "State the general second-degree equation ax² + 2hxy + by² + 2gx + 2fy + c = 0, explain the half-coefficients h, g, f that the 2s hide, and certify the pair condition abc + 2fgh − af² − bg² − ch² = 0 both algebraically (through the quadratic in x) and structurally (the 3×3 determinant), watching it land exactly 0 on 2x² + 5xy + 2y² + x + 5y − 3",
+                  "Honour the necessary-not-sufficient honesty: complete squares on x² + 2y² − 2√3x − 4y + 5 = 0 to expose (x − √3)² + 2(y − 1)², the single point (√3, 1) that satisfies the condition without being a pair of lines",
+                  "Split a general pair by both methods — the quadratic in x with its perfect-square discriminant, and the matching-constants method through the homogeneous part — on the witnesses (2x + 3y + 1)(x − y + 2) and (3x + y − 4)(x − 2y + 1), and borrow the angle table tan θ = 2√(h² − ab)/|a + b| to certify tan θ = 5 on the first",
+                  "Derive and operate the point of intersection ((bg − hf)/(h² − ab), (af − gh)/(h² − ab)) and the partial-derivative shortcut ax + hy + g = 0, hx + by + f = 0, honouring the NOT-the-component-lines caution, on the witnesses (−7/3, 5/3), (−32/23, 17/23) and (−7/5, 3/5)",
+                  "Handle the parallel case h² = ab: read the shared direction from the homogeneous part, split (x + 2y)² − 5(x + 2y) + 6 = 0 into x + 2y − 2 = 0 and x + 2y − 3 = 0, and compute the band distance |n₁ − n₂|/√(l² + m²) on the witnesses 1/√5 = 0.4472136 and 8/5 = 1.6000000"
+                ],
+                "prerequisites": [
+                  "cg-line-slope-and-the-forms-of-its-equation",
+                  "cg-the-family-of-lines"
+                ],
+                "sources": [
+                  "cg-ch03-cengage-m3-03",
+                  "cg-ch03-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 18,
+                  "heading": 8,
+                  "callout": 8,
+                  "equation": 10,
+                  "figure": 6,
+                  "derivation": 3,
+                  "example": 5,
+                  "table": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 1,
+                  "theorem": 2,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 14
+              },
+              {
+                "id": "cg-angle-bisectors-of-a-pair",
+                "number": "3.2",
+                "title": "Angle Bisectors of a Pair",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7257,
+                "readMins": 36,
+                "concepts": [
+                  "angle between a pair of lines",
+                  "slope census of a homogeneous pair",
+                  "the parallel special case",
+                  "the perpendicular special case",
+                  "combined equation of the angle bisectors",
+                  "bisector of the bisectors",
+                  "mutually bisecting pairs"
+                ],
+                "objectives": [
+                  "Read the slope census of a homogeneous pair straight from its coefficients — the sum $m_1 + m_2 = -2h/b$ and the product $m_1 m_2 = a/b$ — and derive the angle formula tan θ = 2√(h²−ab)/|a+b| on the chapter witnesses 4/3 and 1",
+                  "Certify the two coefficient-level special cases: h² = ab makes the members parallel (one direction, zero angle) and a + b = 0 makes them perpendicular (slope product −1), each verified against its own worked pair",
+                  "Derive the combined equation of the angle bisectors from the equidistance condition, land it in the divided form (x²−y²)/(a−b) = xy/h and the universal form h(x²−y²) = (a−b)xy, and honour both degenerate readings — h = 0 gives the axes, a = b gives the diagonals",
+                  "Witness the bisector machine on the chapter register: the pair x² − 4y² = 0 bisected by xy = 0, the pair 2x² + 5xy + 2y² + 3x + 4y − 1 = 0 with angle tan = 3/4 and bisectors x² − y² = 0, and the pair 7x² − 2xy − y² = 0 bisected by x² − y² + 8xy = 0 with the equidistant slope witness 4 − √17",
+                  "Prove and use the bisector-of-bisectors theorem (a − b)(x² − y²) + 4hxy = 0, and the mutually-bisecting theorem: the pairs x² − 2pxy − y² and x² − 2qxy − y² bisect each other exactly when pq = −1, witnessed at p = 2, q = −1/2",
+                  "Read which bisector bisects which angle, connect the machinery to the family and rotation lessons of Chapter 2, and assemble the second-degree toolkit the conic chapters will inherit"
+                ],
+                "prerequisites": [
+                  "cg-one-equation-two-lines",
+                  "cg-angles-distances-and-concurrency"
+                ],
+                "sources": [
+                  "cg-ch03-cengage-m3-03",
+                  "cg-ch03-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 15,
+                  "heading": 5,
+                  "formula": 1,
+                  "equation": 5,
+                  "figure": 6,
+                  "example": 4,
+                  "callout": 1,
+                  "derivation": 1,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              },
+              {
+                "id": "cg-homogenization-curves-through-origin",
+                "number": "3.3",
+                "title": "Homogenization: Curves through the Origin",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9726,
+                "readMins": 49,
+                "concepts": [
+                  "homogenization of a curve by a line",
+                  "the chord-pair through the origin",
+                  "angle of the homogenized pair",
+                  "perpendicular chord condition for a circle",
+                  "the miss case and the trichotomy",
+                  "chapter synthesis: the second-degree toolkit"
+                ],
+                "objectives": [
+                  "Read any cutting line lx + my + n = 0 as the substitution machine 1 = −(lx+my)/n, explain why the line must miss the origin for the machine to run, and justify why multiplying only the linear and constant parts of the curve by this 1 produces exactly the joint equation of the two origin-directed rays OA and OB",
+                  "Homogenize a general curve ax² + 2hxy + by² + 2gx + 2fy + c = 0 against a cutting line into the homogeneous second-degree pair of Equation (3.22), and certify every homogenization on explicit chord endpoints, as in the witness 119x² − 34xy − 17y² = 0 and the parabola witness y² − 4x² − 4xy = 0",
+                  "Compute the angle between OA and OB from the homogenized pair’s own coefficients through tan θ = 2√(h²−ab)/|a+b|, landing the witnesses 2√2/3, 3 and 2√8/3, and refuse the classic error of reading a, h, b from the curve’s quadratic part instead",
+                  "Test perpendicularity of the chord-rays from a + b of the homogenized equation, derive the origin-centred circle condition r²(l² + m²) = 2n², verify it on 25·2 = 2·25, and invert it to design lines such as x + y = ±3 on x² + y² = 9 whose chords subtend right angles at the origin",
+                  "Read the sign of h² − ab as the full trichotomy — two real rays, one doubled ray (tangency), no real pair (the miss) — prove the miss case independently by substitution as in 10(x − 1)² + 22 > 0, and report imaginary pairs honestly instead of forcing real lines",
+                  "Close the chapter by assembling the 3.1 pair condition, the 3.2 bisector machine and the 3.3 homogenization into one second-degree toolkit, and trace how the conic chapters — beginning with ch. 4, The Circle — spend that toolkit at every turn"
+                ],
+                "prerequisites": [
+                  "cg-one-equation-two-lines",
+                  "cg-angle-bisectors-of-a-pair",
+                  "cg-rotation-of-axes-and-the-invariants"
+                ],
+                "sources": [
+                  "cg-ch03-cengage-m3-03",
+                  "cg-ch03-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 19,
+                  "heading": 6,
+                  "callout": 7,
+                  "figure": 6,
+                  "equation": 10,
+                  "derivation": 2,
+                  "example": 7,
+                  "list": 1,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "warn": 2,
+                  "theorem": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 12
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 28099
           },
           {
             "number": 4,
@@ -96656,7 +96848,7 @@
             "number": 4,
             "slug": "endomembrane-system",
             "title": "The Endomembrane System",
-            "summary": "The endomembrane system’s network.",
+            "summary": "The manufacturing network: the nuclear envelope with its pores as the information gate; the endoplasmic reticulum’s two faces (rough with ribosomes as the protein factory, smooth as the lipid-and-detox line); the Golgi apparatus as the postal sorting centre with its cis and trans faces; lysosomes as the recycling stomach with the Tay-Sachs register priced honestly; vacuoles — the plant cell’s water tower; and vesicular traffic as the whole system’s bloodstream, with the secretion path traced from ribosome to plasma membrane.",
             "status": "complete",
             "lessonsWritten": 5,
             "plannedLessons": [],
@@ -100076,7 +100268,7 @@
         "description": "The medical anatomical discipline: the language and planes first (the anatomical position, the directional terms, the planes and the imaging cross-sections); the regional register — the upper limb from the shoulder’s brachial plexus to the hand’s thenar eminence; the thorax with its walls, the pleural cavities, the mediastinum and the heart’s surface anatomy; the abdomen’s nine-region map with the peritoneal reflections and the retroperitoneal organs; the pelvis and lower limb with the pelvic diaphragm and the femoral triangle; the head and neck with the triangles, the cranial nerves’ exits and the cervical fascia; the neuroanatomy core (the spinal cord’s tracts, the brainstem’s levels, the basal ganglia, the ventricles and the cortical lobes with the internal capsule’s honesty); the embryological view cross-referenced for the congenital register; the sectional-and-imaging correlate (the CT and MRI planes read with the landmarks); and the living-and-clinical craft — the surface projections, the percussion-and-auscultation landmarks and the common nerve-injury registers priced for the ward.",
         "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 6,
+        "chaptersWritten": 5,
         "chapters": [
           {
             "number": 1,
@@ -101401,283 +101593,16 @@
             "slug": "neuroanatomy",
             "title": "The Neuroanatomy Core",
             "summary": "The brain’s register: the spinal cord’s architecture (the grey-and-white matter, the ascending-and-descending tracts — the corticospinal-and-spinothalamic-and-posterior-column honesty with the clinical hemisection’s Brown-Sequard receipt); the brainstem’s three levels (the midbrain, pons and medulla with the cranial-nerve nuclei’s honesty); the cerebellum’s basal-ganglia registers (the movement’s modulators with the Parkinson’s Huntington’s clinical honesty previewed); the diencephalon (the thalamus as the relay, the hypothalamus as the homeostatic head); the cerebral hemispheres’ lobes-and-areas (the cortical map with the Broca’s Wernicke’s language honesty); the ventricles-and-CSF (the production-and-absorption with the hydrocephalus consequence); and the blood supply (the circle of Willis with the stroke syndromes priced straight).",
-            "status": "complete",
-            "lessonsWritten": 4,
-            "plannedLessons": [],
-            "lessons": [
-              {
-                "id": "anat-the-cords-tracts-and-the-hemisection-receipt",
-                "number": "6.1",
-                "title": "The Cord’s Tracts with the Hemisection Receipt",
-                "authoredOn": "unknown",
-                "authoredInCommit": "unknown",
-                "unit": "unknown",
-                "words": 8194,
-                "readMins": 41,
-                "concepts": [
-                  "gray matter horns",
-                  "dorsal column–medial lemniscus",
-                  "spinothalamic tract",
-                  "lateral corticospinal tract",
-                  "anterior white commissure",
-                  "pyramidal decussation",
-                  "conus medullaris",
-                  "Brown-Séquard syndrome"
-                ],
-                "objectives": [
-                  "Recite the cord’s census — 8 + 12 + 5 + 5 + 1 = 31 segments — and price the conus medullaris at L1–L2 with the cauda equina below it.",
-                  "Draw the three ladders — dorsal column–medial lemniscus, spinothalamic and lateral corticospinal — each with its entry, its crossing address and its side of loss.",
-                  "Recompute the pyramid census: about 1 million fibers, 700,000 of them small myelinated at 1–4 µm — the 70% share — with 85% crossing inside Last’s 75 to 90 live range.",
-                  "Write the six-sign Brown-Séquard receipt for a right T10 hemisection and read its sides: right, right, right, left, right, left.",
-                  "Apply the side model to any level: ask whether each tract decussated above the lesion, and price the at-level band and the spared half."
-                ],
-                "prerequisites": [
-                  "anat-the-recurrent-laryngeal-honesty-priced"
-                ],
-                "sources": [
-                  "lasts-brainstem-ground",
-                  "statpearls-spinal-cord",
-                  "statpearls-brown-sequard",
-                  "teachmeanatomy-ascending-tracts",
-                  "moore-coa-register"
-                ],
-                "blockCounts": {
-                  "para": 15,
-                  "callout": 6,
-                  "heading": 7,
-                  "list": 1,
-                  "equation": 2,
-                  "derivation": 3,
-                  "figure": 4,
-                  "table": 2,
-                  "example": 3,
-                  "formula": 3,
-                  "terms": 2,
-                  "exercises": 1,
-                  "quiz": 1
-                },
-                "calloutTones": {
-                  "definition": 1,
-                  "insight": 1,
-                  "warn": 2,
-                  "historical": 1,
-                  "exam": 1
-                },
-                "quizItems": 5,
-                "exercisesByLevel": {
-                  "L1": 2,
-                  "L2": 3,
-                  "L3": 3,
-                  "L4": 3,
-                  "L5": 2,
-                  "L6": 2
-                },
-                "exerciseQuestions": 15,
-                "termsDefined": 12
-              },
-              {
-                "id": "anat-the-brainstems-levels-named",
-                "number": "6.2",
-                "title": "The Brainstem’s Levels Named",
-                "authoredOn": "unknown",
-                "authoredInCommit": "unknown",
-                "unit": "unknown",
-                "words": 7615,
-                "readMins": 38,
-                "concepts": [
-                  "midbrain tectum",
-                  "cerebral aqueduct",
-                  "pons transverse fibers",
-                  "medullary pyramids",
-                  "pyramidal decussation",
-                  "cranial-nerve nuclei columns",
-                  "inferior olive",
-                  "fourth ventricle"
-                ],
-                "objectives": [
-                  "Read the brainstem as 3 levels and recite the cranial-nerve census: 2 + 4 + 4 = 10, with I and II priced to the forebrain.",
-                  "Name each level’s landmarks — the tectum’s 4 colliculi and the aqueduct of Sylvius, the pons’ transverse fibers and middle cerebellar peduncle, the medulla’s pyramids and olive — and price the injury at each.",
-                  "Recompute the pyramid census: about 1 million fibers each, 2 million in the pair, 85% crossing inside Last’s 75 to 90 live range, 15% staying uncrossed.",
-                  "Walk the fourth ventricle’s floor and seat the trigones and nuclei by the rule of thumb.",
-                  "Derive the two law-signs at survey depth — the trochlear exception and the Weber’s crossing — from the levels alone."
-                ],
-                "prerequisites": [
-                  "anat-the-cords-tracts-and-the-hemisection-receipt"
-                ],
-                "sources": [
-                  "lasts-brainstem-ground",
-                  "statpearls-spinal-cord",
-                  "moore-coa-register",
-                  "grays-students-register"
-                ],
-                "blockCounts": {
-                  "para": 17,
-                  "callout": 5,
-                  "heading": 8,
-                  "figure": 4,
-                  "derivation": 2,
-                  "list": 1,
-                  "table": 2,
-                  "equation": 1,
-                  "formula": 2,
-                  "example": 3,
-                  "terms": 2,
-                  "exercises": 1,
-                  "quiz": 1
-                },
-                "calloutTones": {
-                  "definition": 1,
-                  "insight": 1,
-                  "warn": 2,
-                  "exam": 1
-                },
-                "quizItems": 5,
-                "exercisesByLevel": {
-                  "L1": 2,
-                  "L2": 3,
-                  "L3": 3,
-                  "L4": 3,
-                  "L5": 2,
-                  "L6": 2
-                },
-                "exerciseQuestions": 15,
-                "termsDefined": 11
-              },
-              {
-                "id": "anat-the-language-areas-honesty",
-                "number": "6.3",
-                "title": "The Language Areas’ Honesty",
-                "authoredOn": "unknown",
-                "authoredInCommit": "unknown",
-                "unit": "unknown",
-                "words": 7203,
-                "readMins": 36,
-                "concepts": [
-                  "Broca’s area",
-                  "Wernicke’s area",
-                  "arcuate fasciculus",
-                  "Brodmann areas",
-                  "dominant hemisphere",
-                  "expressive aphasia",
-                  "receptive aphasia",
-                  "conduction aphasia"
-                ],
-                "objectives": [
-                  "Place the language map on the dominant hemisphere and price the 95% left-dominant split with its 5% atypical remainder.",
-                  "Pin Broca’s area — BA 44 + 45 in the inferior frontal gyrus — to expressive aphasia’s non-fluent, comprehension-intact register.",
-                  "Pin Wernicke’s area — BA 22 in the posterior superior temporal gyrus — to receptive aphasia’s fluent, comprehension-lost register.",
-                  "Trace the arcuate fasciculus from BA 22 to BA 44/45 and derive conduction aphasia as the disconnection receipt: repetition alone lost.",
-                  "Run the aphasia table at the bedside — fluency, comprehension, repetition — and separate aphasia from dysarthria."
-                ],
-                "prerequisites": [
-                  "anat-the-brainstems-levels-named"
-                ],
-                "sources": [],
-                "blockCounts": {
-                  "para": 17,
-                  "callout": 10,
-                  "list": 1,
-                  "heading": 7,
-                  "figure": 4,
-                  "terms": 2,
-                  "table": 1,
-                  "example": 3,
-                  "derivation": 1,
-                  "formula": 2,
-                  "exercises": 1,
-                  "quiz": 1
-                },
-                "calloutTones": {
-                  "definition": 4,
-                  "insight": 2,
-                  "historical": 1,
-                  "warn": 2,
-                  "exam": 1
-                },
-                "quizItems": 5,
-                "exercisesByLevel": {
-                  "L1": 2,
-                  "L2": 3,
-                  "L3": 3,
-                  "L4": 3,
-                  "L5": 2,
-                  "L6": 2
-                },
-                "exerciseQuestions": 15,
-                "termsDefined": 11
-              },
-              {
-                "id": "anat-the-circle-and-the-stroke-register",
-                "number": "6.4",
-                "title": "The Circle and the Stroke Register Priced Straight",
-                "authoredOn": "unknown",
-                "authoredInCommit": "unknown",
-                "unit": "unknown",
-                "words": 7937,
-                "readMins": 40,
-                "concepts": [
-                  "circle of Willis",
-                  "anterior communicating artery",
-                  "posterior communicating artery",
-                  "middle cerebral artery",
-                  "homunculus territory",
-                  "homonymous hemianopia",
-                  "choroid plexus",
-                  "hydrocephalus"
-                ],
-                "objectives": [
-                  "Recite the circle of Willis as a census — 2 + 1 + 2 + 2 + 2 = 9 named vessels — and walk the vertebrobasilar inflow from the subclavians to the PCA pair.",
-                  "Sort any stroke stem by the homunculus: ACA medial leg, MCA lateral face and arm (the commonest territory), PCA occipital vision with homonymous hemianopia.",
-                  "Print the Wallenberg receipt — the lateral medullary wedge’s 5 signs — and explain the crossed sensory finding by the decussations’ heights.",
-                  "Run the CSF arithmetic cold: 0.35 mL each minute, 504 ≈ 500 mL a day made, 150 mL held, about 3.3 renewals a day, and the +144 mL drift that is the hydrocephalus arithmetic.",
-                  "Name the ventricular chain end to end and price the aqueduct as the narrowest link whose stenosis is the classic obstructive register."
-                ],
-                "prerequisites": [
-                  "anat-the-brainstems-levels-named"
-                ],
-                "sources": [
-                  "wiki-circle-of-willis",
-                  "statpearls-brown-sequard",
-                  "lasts-brainstem-ground",
-                  "moore-coa-register",
-                  "grays-students-register"
-                ],
-                "blockCounts": {
-                  "para": 14,
-                  "callout": 6,
-                  "heading": 7,
-                  "figure": 4,
-                  "list": 1,
-                  "table": 2,
-                  "formula": 2,
-                  "equation": 1,
-                  "derivation": 2,
-                  "example": 3,
-                  "terms": 2,
-                  "exercises": 1,
-                  "quiz": 1
-                },
-                "calloutTones": {
-                  "definition": 1,
-                  "insight": 1,
-                  "warn": 2,
-                  "historical": 1,
-                  "exam": 1
-                },
-                "quizItems": 5,
-                "exercisesByLevel": {
-                  "L1": 2,
-                  "L2": 3,
-                  "L3": 3,
-                  "L4": 3,
-                  "L5": 2,
-                  "L6": 2
-                },
-                "exerciseQuestions": 15,
-                "termsDefined": 12
-              }
+            "status": "planned",
+            "lessonsWritten": 0,
+            "plannedLessons": [
+              "The Cord’s Tracts with the Hemisection Receipt",
+              "The Brainstem’s Levels Named",
+              "The Language Areas’ Honesty",
+              "The Circle-and-Stroke Register Priced Straight"
             ],
-            "words": 30949
+            "lessons": [],
+            "words": 0
           },
           {
             "number": 7,
@@ -107310,14 +107235,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 716,
-      "totalLines": 852428,
+      "srcFilesTracked": 717,
+      "totalLines": 855457,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 807533,
+        "src/data/library (content model + books)": 810562,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -205286,6 +205211,245 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "43b81933fbc7425a0922c0a709364fc5da51c36a",
+      "short": "43b81933",
+      "date": "2026-12-22 20:06",
+      "message": "maths RUN 156: coordinate-geometry ch.3 'Pair of Straight Lines' CLOSED COMPLETE 3-of-3 (28,064 words: 11,116/7,222/9,726) — the whole-chapter swarm with the orchestrator ladder (wave 1 monoliths died empty, wave 2 staged agents landed cg303-body whole + cg301-body via the staged-write law through a context death, orchestrator wrote the three helpers sets + cg302 body); pins pin_check_cg3 77/77 with the E1 miss-case CORRECTED (the pinned curve's centre sat ON the pinned line — false miss; corrected curve 5x^2+5y^2+10x+10y-8=0, pair 8x^2+6xy+8y^2=0, h2ab -55/4, distance 2sqrt2 > 3sqrt10/5); keys 20441/43114/40233 FREE vs the live 1,075-census; assemble_cg3.py -> ch-03.ts 293,745 chars + book.ts swap (3 of 13); verify-book6-ch03 63/63 ALL GREEN (word floors, key disjointness, body figs 6+2 x3, caret 0 across 24 SVGs, prereq ids, global uniqueness, ch.1/ch.2 keys untouched); scoped tsc 0 (one real catch fixed: the cg302 derivation shipped without its required result field; remaining compile errors are the physics lane's pre-existing modern-physics defects — untouched); eslint 0; esbuild clean; lib:pack v2 PASS 269 books / 1,078 written (+3 EXACTLY); SHARED-INFRA: countLessonWords made null-safe (another lane's undefined-field lesson walled every allBooks import); rider: the ch.1 VLM sweep PARTIAL via the new capture path (light 3/3 PASS on centres lesson, dark + 5 lessons ride RUN 157); ledgers all four + pointer -> RUN 157 (build/routes/e2e-cg3/svg-audit/VLM-full/WORK_INVENTORY ride 157 debt-first per the staged law); step-0 reconcile: HEAD f20a498a -> c89360da with 1,547 stale-echo files identical and the 4 real deltas backed up gitignored; no token in any file",
+      "filesChanged": 24,
+      "insertions": 10521,
+      "deletions": 1123,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1109,
+          "del": 1102
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch03-wip/RIDER156_VLM_NOTE.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch03-wip/part-cg301-body.ts",
+          "add": 767,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch03-wip/part-cg301-helpers.ts",
+          "add": 322,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch03-wip/part-cg301.ts",
+          "add": 1091,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch03-wip/part-cg302-body.ts",
+          "add": 511,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch03-wip/part-cg302-helpers.ts",
+          "add": 314,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch03-wip/part-cg302.ts",
+          "add": 827,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch03-wip/part-cg303-body.ts",
+          "add": 749,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch03-wip/part-cg303-helpers.ts",
+          "add": 311,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch03-wip/part-cg303.ts",
+          "add": 1062,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cg3.py",
+          "add": 158,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_cg3.py",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-book6-ch03.ts",
+          "add": 163,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/coordinate-geometry/book.ts",
+          "add": 3,
+          "del": 15
+        },
+        {
+          "path": "src/data/library/books/mathematics/coordinate-geometry/ch-03.ts",
+          "add": 3029,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/types.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "tsconfig.cg-ch03.json",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "3606637ceb6e7101babbcdaf93aec29e1e023c16",
+      "short": "3606637c",
+      "date": "2026-12-22 20:06",
+      "message": "maths RUN 156 push record — c89360da..43b81933 synced first-try (ls-remote == HEAD == 43b81933 at the record's writing) — no token",
+      "filesChanged": 3,
+      "insertions": 15,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 5,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "b1668a8dc33ce2de532f5072df009db357ea0b80",
+      "short": "b1668a8d",
+      "date": "2026-12-22 20:28",
+      "message": "ENG RUN 34 bank: som ch.9 seats 9.1-9.4 ENRICHED TO THE GATE 4 of 4 — the RUN 33 staged partials completed per the STAGED SEATS law (orchestrator-writes; the RUN 33 ladder died 8-for-8 on these seats, the honest economical read logged): exercises contract-shape repaired at source (sets[{level,questions}] L1-L6 3/3/2/2/1/1 x4, instructions preserved as paras, the 9.N.ts title slip fixed), +44 paras of prose riding ONLY the pinned witness ledger (pin_check_sm9.py 43/43), 24,258 counted words (6,140/6,011/6,056/6,051) ALL at the 6,000 floor + the 19-par gate cleared, the spec's missing solution figures banked (somQF7 the sigma-cr-lambda read-located map on 9.2 L2; somRF7 the axial PL/AE bar on 9.3 L4 — floors 2/2/2/3 met), caret 0 / undefined 0 / no new raw dollars; THE FINDING: 264ed35b's pointer->RUN-34 never landed on disk, repaired here; the close chain (assemble + book.ts swap + som STATUS flip + SVG audit + verify + tsc + pack/build/e2e) honestly UNRUN per the 35-minute law, rides RUN 35; ledgers: PROGRESS engRun34 (296 keys), pointer -> RUN 35 close chain, both WORKLOGs, SOURCE_LOG consumption note, DETAILED_LOG; no token in any file",
+      "filesChanged": 10,
+      "insertions": 1392,
+      "deletions": 1167,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1118,
+          "del": 1103
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 1,
+          "del": 3
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/sm-ch09-wip/part-som901.ts",
+          "add": 74,
+          "del": 14
+        },
+        {
+          "path": "docs/research/sm-ch09-wip/part-som902.ts",
+          "add": 76,
+          "del": 14
+        },
+        {
+          "path": "docs/research/sm-ch09-wip/part-som903.ts",
+          "add": 58,
+          "del": 14
+        },
+        {
+          "path": "docs/research/sm-ch09-wip/part-som904.ts",
+          "add": 41,
+          "del": 14
+        }
+      ]
+    },
+    {
+      "sha": "46cf37b7cc80ea2d42d7fcee9795854b09223865",
+      "short": "46cf37b7",
+      "date": "2026-12-22 20:29",
+      "message": "ENG RUN 34 push record: the maths-collision rebase reconciled (union NEVER-FORK, PROGRESS 297 keys both engRun34+mathsRun156), b1668a8d terminal, ls-remote == HEAD verified — no token in any file",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -205294,26 +205458,26 @@
     "booksLive": 269,
     "chaptersWritten": 238,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1079,
-    "wordsAuthored": 8301851,
-    "termsDefined": 9720,
-    "quizItems": 5395,
-    "exerciseQuestions": 12301,
+    "lessonsWritten": 1078,
+    "wordsAuthored": 8299001,
+    "termsDefined": 9708,
+    "quizItems": 5390,
+    "exerciseQuestions": 12278,
     "blockTotals": {
-      "para": 24990,
-      "callout": 6803,
-      "heading": 7143,
-      "list": 953,
-      "terms": 1393,
+      "para": 24979,
+      "callout": 6792,
+      "heading": 7133,
+      "list": 951,
+      "terms": 1388,
       "image": 148,
-      "equation": 1172,
-      "figure": 3930,
-      "derivation": 1704,
-      "table": 2260,
-      "example": 3755,
-      "quiz": 1079,
-      "exercises": 1083,
-      "formula": 3026,
+      "equation": 1193,
+      "figure": 3932,
+      "derivation": 1702,
+      "table": 2256,
+      "example": 3759,
+      "quiz": 1078,
+      "exercises": 1082,
+      "formula": 3030,
       "algorithm": 578,
       "definition": 3,
       "theorem": 1,

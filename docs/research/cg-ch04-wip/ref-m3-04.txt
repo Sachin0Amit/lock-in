@@ -1,0 +1,496 @@
+================================================================================
+REFERENCE EXTRACTION NOTES — Cengage JEE, Module M3 Coordinate Geometry,
+Chapter 4 "Circle" (printed 4.1–4.50)
+Task 2-a | LockIn Library authoring reference (method-shape extraction only)
+================================================================================
+
+PAGE-OFFSET CALIBRATION
+-----------------------
+Source PDF: temporary-references/m3-04/m3-04.pdf, 89 pages, pure scan (no text
+layer; extraction done via Tesseract OCR on 100-DPI renders page-NN.jpg).
+
+  * PDF pages 1–2  : chapter table of contents (no printed 4.x number).
+  * PDF pages 3–52 : printed pages 4.1–4.50.
+  * CALIBRATED OFFSET: printed page 4.N  ==  PDF page (N + 2).
+    Verified independently at PDF 3 → 4.1, PDF 20 → 4.18, PDF 38 → 4.36,
+    PDF 52 → 4.50. This matches the m2-module precedent (printed N = PDF N+2).
+  * PDF pages 53–89 : book's "Solutions" section (headers S.x) — worked answers
+    to Concept Application Exercises 4.1–4.6 and the end-of-chapter Exercises.
+    Used only to sample solving patterns for archetypes; NOT reproduced here.
+
+NOTATION CONVENTIONS USED THROUGHOUT THIS MODULE (book's register)
+------------------------------------------------------------------
+* General circle: S = x^2 + y^2 + 2gx + 2fy + c = 0.
+  Centre C = (-g, -f) = (-(coeff of x)/2, -(coeff of y)/2); radius
+  r = sqrt(g^2 + f^2 - c). Requires coefficients of x^2 and y^2 to be unity.
+* Reality trichotomy: g^2+f^2-c > 0 real circle; = 0 point circle (radius 0,
+  equation collapses to (x+g)^2+(y+f)^2 = 0); < 0 no real circle (imaginary).
+* General 2nd-degree curve ax^2 + by^2 + 2hxy + 2gx + 2fy + c = 0 represents a
+  circle iff a = b, h = 0 and determinant Δ = abc + 2fgh - af^2 - bg^2 - ch^2
+  is nonzero; point circle = same but Δ = 0.
+* S1 (read "S-one"): the value of S at a point P(x1,y1):
+  S1 = x1^2 + y1^2 + 2g·x1 + 2f·y1 + c. Its sign positions the point
+  (S1 < 0 inside, = 0 on, > 0 outside). Its square root is the tangent length.
+* T: the "polar-style bilinear" expression obtained from S by the standard
+  replacements x^2 → x·x1, y^2 → y·y1, 2x → x + x1, 2y → y + y1:
+  T = x·x1 + y·y1 + g(x + x1) + f(y + y1) + c.
+* L: a fixed straight line (e.g. lx + my + n = 0); λ (book prints it as a
+  capital 'A' in places): real parameter for families.
+* P(θ) shorthand: point with parametric angle θ on a circle.
+
+================================================================================
+SECTION-BY-SECTION EXTRACTION
+================================================================================
+
+1) DEFINITION + CENTRE-RADIUS FORM (printed 4.1; PDF 3–4)
+----------------------------------------------------------
+Register:
+  * Centre-radius equation: (x - h)^2 + (y - k)^2 = r^2, centre C(h,k).
+    Derived as the locus "distance CP = r" with P(x,y) variable (square the
+    distance equation — one-step derivation).
+  * Centre at origin: x^2 + y^2 = r^2.
+  * Concentric circles: same centre, different radii (common centre C(h,k),
+    varying r).
+Derivation shape: definition of locus (constant distance from fixed point) →
+distance formula → squared equation. No alternatives offered.
+Illustration patterns seen here (summarised, not copied): circle inscribed in /
+circumscribed about a symmetric figure (square from |x|,|y| = 1 lines);
+circumcircle of an equilateral triangle using circumcentre = centroid; circle
+of given radius touching a given line at a given point (centre on the
+perpendicular at contact, two sides); locus by eliminating a trig parameter
+(square-and-add the two linear equations); rational-point counting arguments
+(irrational centre ⇒ at most two rational points).
+
+2) CIRCLE TOUCHING ONE/ BOTH AXES + GENERAL FORM (printed 4.4–4.7; PDF 6–9)
+----------------------------------------------------------------------------
+Register (touching-axes shapes, all read off from centre = radius geometry):
+  * Touches x-axis: centre (α, β), radius |β| → (x-α)^2 + (y-β)^2 = β^2.
+  * Touches y-axis: radius |α| → (x-α)^2 + (y-β)^2 = α^2.
+  * Touches both axes: centre (a, a) (or with sign pattern per quadrant),
+    radius |a| → (x-a)^2 + (y-a)^2 = a^2, equivalently
+    x^2 + y^2 - 2a x - 2a y + a^2 = 0.
+Derivation shape: radius is the (unsigned) perpendicular distance from the
+centre to the axis = the coordinate that changes; touching both axes forces
+centre coordinates equal in magnitude.
+General form (printed 4.5):
+  * x^2 + y^2 + 2gx + 2fy + c = 0; centre (-g,-f); r = sqrt(g^2+f^2-c);
+    complete-the-square rewrite shown explicitly.
+  * Reality cases as above; point circle concept.
+  * Discriminant test for a general quadratic to be a circle (a = b, h = 0,
+    Δ ≠ 0; Δ = 0 ⇒ point circle).
+  * Intercepts on the axes (printed 4.7): put y = 0 → x^2 + 2gx + c = 0;
+    x-intercept length = 2·sqrt(g^2 - c); y-intercept = 2·sqrt(f^2 - c)
+    (real only when the radicand is non-negative; zero ⇒ circle touches axis).
+Derivation shape for intercepts: solve the restricted quadratic, difference of
+roots; book also shows the direct "plug y = 0 and solve" method in illustrations.
+Illustration patterns: circle touching both axes and a third line (centre (a,a),
+distance to the line = |a|, solve for a, two answers); circle through a point
+touching two lines ⇒ centre on an angle bisector, equate two distance
+expressions; image of a circle in a line (reflect the centre, keep the radius);
+Apollonius-type locus (ratio of distances to two fixed points ≠ 1 ⇒ circle);
+sum of squared distances to vertices of equilateral triangle constant ⇒ circle;
+four reciprocal-coordinate points on a circle ⇒ product of parameters = 1
+(plug (m,1/m) into S = 0, view as quartic in m, Vieta).
+
+3) THREE POINTS / SOME MORE FORMS (printed 4.7–4.10; PDF 9–12)
+---------------------------------------------------------------
+Register + derivation shapes:
+  * Circle through three points: the general form has exactly three free
+    constants (g, f, c) ⇒ three point conditions give three linear equations
+    in g, f, c; solve and back-substitute. (This is the book's only method:
+    undetermined coefficients; no determinant formula is used.)
+  * Chord-endpoints-subtending-angle form: ends of the chord A(x1,y1),
+    B(x2,y2); chord subtends angle θ at a variable point P on the circumference.
+    From tan(angle between AP and BP) = tan θ the book obtains
+    (x-x1)(x-x2) + (y-y1)(y-y2) = ±cotθ · [(y-y1)(x-x2) - (x-x1)(y-y2)].
+    Two sign choices ⇒ two circles (θ and π-θ subtended on the two arcs).
+    Derivation: slope of AP, slope of BP, tan of the angle between two lines.
+  * Diameter-endpoints form (θ = 90°, cot 90° = 0):
+    (x-x1)(x-x2) + (y-y1)(y-y2) = 0. Called the smallest circle through the
+    two points (diameter = straight-line distance). Derivation: angle in a
+    semicircle is 90° (Thales), so the diameter form is the angle-form with
+    cot 90° = 0; alternatively dot product (P-A)·(P-B) = 0.
+  * Circumcircle of triangle PAB where PA, PB are tangents from P to a
+    centred circle: O, A, P, B concyclic with OP as diameter ⇒ equation
+    x(x-x1) + y(y-y1) = 0 pattern (dot-product/diameter form with O as an end).
+Illustration patterns: circle through 2 points with centre on a given line
+(same undetermined-coefficients solve with the line condition as 3rd equation);
+cyclic quadrilateral check (four lines in order: solve circumcircle of three
+vertices, verify the fourth satisfies it); minimal-radius circle through two
+points = diameter form; roots-of-quadratics trick (abscissae/ordinates of P, Q
+are roots of two quadratics ⇒ diameter form expands via Vieta sums/products to
+x^2+y^2+2ax+2py-b^2-q^2 = 0); nearest/farthest points on a circle from an
+external point lie on the line through the centre (AB is a diameter; use
+ratio division); feet of perpendiculars / angle bisectors produce a diameter.
+
+4) PARAMETRIC FORM (printed 4.10–4.12; PDF 12–14)
+--------------------------------------------------
+Register:
+  * x^2 + y^2 = a^2  ⇔  x = a cos θ, y = a sin θ, θ ∈ [0, 2π).
+    θ = angle of CP with the positive x-axis; P(θ) = (a cos θ, a sin θ).
+  * (x-h)^2 + (y-k)^2 = a^2 ⇔ x = h + a cos θ, y = k + a sin θ.
+  * General circle: x = -g + r cos θ, y = -f + r sin θ.
+Derivation shape: boundedness ⇒ sine/cosine parameterisation; inverse map
+(square-and-add to recover the Cartesian equation from a parametric equation).
+Illustration patterns: parametric equation → centre/radius (square-and-add);
+locus of the intersection of tangents at two points whose parametric angles
+differ by a fixed angle (use tangent at P(θ): x cos θ + y sin θ = a, geometry
+in triangle OPR, eliminate θ); locus of intersection of two chords/lines
+through parametric points with fixed angle difference (eliminate α, β via
+trig identities); centroid of triangle formed by a parametric point and the
+axis-projections of the centre (write centroid in terms of cos θ, sin θ,
+square-and-add ⇒ circle of radius r/3).
+
+5) CIRCUMSCRIBING TRIANGLE / QUADRILATERAL (printed 4.11; PDF 13)
+------------------------------------------------------------------
+Register:
+  * Two second-degree curves S1 = 0, S2 = 0 through the needed points: any
+    curve through their intersections is S1 + λS2 = 0; it is a circle iff the
+    two ways of forcing (x^2 and y^2 coefficients equal; xy coefficient zero)
+    give the same λ — that consistency is also the cyclicity test.
+  * Quadrilateral formed by four lines L1, L2, L3, L4 (in order):
+    circumcircle is L1·L2 + λ·L3·L4 = 0 (products of pairs of opposite side
+    lines — each product vanishes on two vertices).
+  * Triangle formed by three lines L1, L2, L3:
+    circumcircle is L1·L2 + λ·L2·L3 + μ·L3·L1 = 0; λ, μ from the two
+    conditions (equal x^2,y^2 coefficients; zero xy coefficient).
+Derivation shape: degenerate-conic pencil through the vertices; solve for the
+parameter(s) by matching circle conditions. Illustration: sides of a
+quadrilateral given as four line equations → write the pencil, check λ
+consistency (proves cyclic), expand to get the circle.
+
+6) POSITION OF POINT / MAX-MIN DISTANCE (printed 4.12–4.14; PDF 14–16)
+-----------------------------------------------------------------------
+Register:
+  * Position: P(x1,y1) outside/on/inside ⇔ S1 > 0 / = 0 / < 0 (equivalently
+    compare CP with r). The book also states the region reading:
+    S(x,y) < 0 is the interior region, S(x,y) > 0 the exterior.
+  * Max distance from P to the circle = PC + r (farthest point on line CP
+    beyond the centre); min distance = |PC - r| (nearest point on segment CP).
+    Nearest/farthest points obtained either parametrically
+    (C + r·(unit vector toward/away P)) or by section formula along CP.
+Derivation shape: pure distance comparison with centre; the max/min points
+lie on the line joining P to the centre.
+Illustration patterns: "larger segment" membership = inside circle AND same
+side of the chord line as the centre (two sign conditions, intersect the
+parameter ranges); circle avoiding both axes while keeping a given point
+inside (radius < distance of centre from each axis; S1 < 0 condition; intersect
+inequalities); area of a region described by two annular inequalities plus a
+double-cone inequality (sector subtraction); point on a ray through concentric
+circles (parametric along the ray, read off the parameter interval).
+
+7) LINE ∩ CIRCLE, TANGENT LENGTH, SECANTS, CHORD BISECTED (printed 4.14–4.19; PDF 16–21)
+-----------------------------------------------------------------------------------------
+Register:
+  * Line vs circle trichotomy by perpendicular distance d(C, line) vs r:
+    secant (two points) ⇔ d < r (quadratic discriminant > 0);
+    tangent ⇔ d = r (discriminant = 0);
+    no meet ⇔ d > r (discriminant < 0). Book derives both ways: substitute
+    y = mx + a into S = 0 and inspect the quadratic's discriminant, or use
+    the distance formula.
+  * Length of tangent from P(x1,y1): sqrt(S1). Derivation: right triangle
+    PCA (A = contact) ⇒ PA^2 = CP^2 - r^2 = S1 by expansion.
+  * Secant theorem shapes: two chords through an interior point:
+    AP·BP = CP·DP (similar triangles); tangent-secant from an exterior point:
+    PC^2 = PA·PB where C is the contact. Algebraic alternative: parametrise
+    the secant through P as P + t·(cosθ, sinθ), substitute in S = 0, get a
+    quadratic in t whose roots are PA, PB (signed); product of roots = S1 =
+    constant ⇒ tangent-secant power. Power of a point = S1.
+  * Chord bisected at a given point M(x1,y1): equation is T = S1.
+    Derivation: centre-to-midpoint radius is perpendicular to the chord
+    (product of slopes = -1), write the chord, then add g·x1 + f·y1 + c to
+    both sides to reveal T = S1. Property: among all chords through M, this
+    one is farthest from the centre, hence of minimum length.
+Illustration patterns: range of slope m for a line to cut a circle (distance
+condition, strict/non-strict); line lying strictly between two circles
+(centres on opposite sides of the line, and distance > r for each — combine
+sign tests); "AB subtends a right angle" locus = real intersections with the
+diameter-circle of AB; circle inscribed in a triangle formed by two axes and a
+variable line (touch condition on the hypotenuse line); triangle area formed
+by two tangents from P and the chord of contact (use tanθ = r/OP geometry);
+two concentric circles, tangent-length geometry → centroid position (similar
+triangles); tangent angle between tangents from a point on one circle to a
+related circle (express tangent length and radius, get tan(θ/2) = ratio).
+Common-chord length: distance from centre to the chord line (perpendicular
+distance formula), half-chord by Pythagoras, double it. Concyclic intercepts
+test: OP·OQ = OR·OS (equal power of the origin w.r.t. the circle through the
+four axis points).
+
+8) TANGENT AND NORMAL (printed 4.19–4.25; PDF 21–27)
+-----------------------------------------------------
+Register (the full tangent family — the heart of the module):
+  a) Tangent at a point P(x1,y1) ON the circle S = 0:  T = 0, i.e.
+     x·x1 + y·y1 + g(x + x1) + f(y + y1) + c = 0.
+     Derivation: radius CP slope → tangent perpendicular; or implicit
+     differentiation (dy/dx = -(x+g)/(y+f)) → point-slope; algebraically
+     rearranged into the T form. Special shapes:
+       - circle (x-h)^2 + (y-k)^2 = r^2 at (x1,y1):
+         (x-h)(x1-h) + (y-k)(y1-k) = r^2;
+       - x^2 + y^2 = a^2 at P(θ): x cosθ + y sinθ = a.
+  b) Tangent of given slope m: for x^2 + y^2 = a^2:
+     y = mx ± a·sqrt(1 + m^2); condition for y = mx + a0 to touch:
+     a0^2 = a^2(1 + m^2). Point of contact:
+     ( -a·m/√(1+m^2), ±a/√(1+m^2) ) with sign matched to the tangent chosen.
+     For the general circle S = 0:
+     y + f = m(x + g) ± √(1 + m^2)·√(g^2 + f^2 - c).
+     The two parallel tangents touch at the ends of a diameter perpendicular
+     to their direction. Derivation: distance from centre to line = radius,
+     solve for the intercept; or discriminant-zero of the substituted quadratic.
+  c) Tangents from an external point P(x1,y1): take y - y1 = m(x - x1),
+     impose distance-from-centre = radius → quadratic in m with the two
+     slopes; (for x^2+y^2=a^2 the same via y1 = m x1 ± a√(1+m^2)). Two real
+     slopes ⇔ P outside; equal ⇔ on; none ⇔ inside.
+  d) PAIR OF TANGENTS from P(x1,y1):  SS1 = T^2 (a second-degree equation in
+     x, y representing the two tangent lines jointly).
+     Derivation for the centred circle: let Q(α,β) be a generic point on a
+     tangent through P; the line PQ is at distance a from O; eliminate to get
+     (x·x1 + y·y1 - a^2)^2 = (x^2+y^2-a^2)(x1^2+y1^2-a^2); then generalise:
+     T^2 = S·S1 with the same T, S, S1 notation. Angle between the two
+     tangents: read the joint equation as a·x^2 + 2h·xy + b·y^2 = 0 and use
+     tanθ = 2√(h^2 - ab)/|a + b|; alternatively sin(θ/2) = r/PC.
+  e) CHORD OF CONTACT from P(x1,y1):  T = 0. Derivation: write T = 0 as the
+     tangent at the two contact points Q, R; since both tangent equations
+     pass through P, Q and R both satisfy the single line equation
+     x·x1 + y·y1 + g(x+x1) + f(y+y1) + c = 0 — that line is QR. Note: if P
+     lies on the circle, T = 0 degenerates to the tangent at P (Q, R → P).
+  f) DIRECTOR CIRCLE: locus of intersection points of perpendicular tangents
+     = concentric circle of radius r√2:
+       x^2 + y^2 = 2a^2 (centred case);
+       (x+g)^2 + (y+f)^2 = 2(g^2 + f^2 - c) (general).
+     Derivation: the slope-quadratic of (c) has roots m1, m2; perpendicularity
+     ⇔ m1·m2 = -1 ⇔ product of roots = -1 ⇒ h^2 + k^2 = 2a^2.
+  g) NORMAL at P(x1,y1): the line through P and the centre (every diameter is
+     a normal). Equation: y - y1 = [(y1 + f)/(x1 + g)]·(x - x1); of given
+     slope m: y - y1 = m(x - x1) chosen to pass through C(-g,-f).
+     (Slope-of-normal = -1/(slope-of-tangent); also from dy/dx.)
+Illustration patterns: tangent parallel/perpendicular to a given line
+(match slope, distance = radius; two answers); "tangent with slope m to
+translated circle = shift of the standard tangent" trick; common tangent to
+two circles via slope + double distance conditions; tangent at ends of a
+diameter inclined at θ: (x-a)cosθ + (y-b)sinθ = ±r; equal-intercepts tangent
+(line in intercept form, distance = radius); tangent at one circle's point that
+also touches a second circle (solve tangent ∩ circle, discriminant zero);
+third tangent cut by two parallel tangents: RQ endpoints, show centre-joining
+lines perpendicular (slope product -1); pair of tangents from origin to a
+given circle → combined homogeneous equation; chord-of-contact as the polar of
+P: given a line as chord of contact, find P by comparing coefficients with
+T = 0; family of chords of contact from points on a line are concurrent
+(write T = 0 with (t, 4-2t), split into a pencil of lines); director circle
+pass-through test for orthogonal tangents from a point; normal(s) at points
+with a fixed ordinate (intersect circle with the line, join each point to the
+centre); normal parallel to a given line (slope match + through centre).
+
+9) DIFFERENT CASES OF TWO CIRCLES (printed 4.25–4.32; PDF 27–35)
+-----------------------------------------------------------------
+Register — RADICAL AXIS:
+  * Definition: locus of points with equal tangent lengths to the two circles.
+  * For S1 = x^2+y^2+2g1x+2f1y+c1 = 0 and S2 = x^2+y^2+2g2x+2f2y+c2 = 0
+    (both with unitary x^2, y^2 coefficients — normalise first!):
+    radical axis: S1 - S2 = 0, i.e. 2(g1-g2)x + 2(f1-f2)y + (c1-c2) = 0.
+  * Slope of radical axis = -(g1-g2)/(f1-f2) ⇒ perpendicular to the line of
+    centres C1C2 (whose slope is (f1-f2)/(g1-g2)).
+  * Radical axis bisects the segments of every common tangent between the
+    contact points.
+  * Three circles taken in pairs: the three radical axes are concurrent
+    (shown via the line-family trick: (S1-S2) + λ(S2-S3) = 0 contains
+    S1 - S3 = 0 at λ = 1). Concurrency point = RADICAL CENTRE; it is the
+    unique point with equal tangent lengths to all three circles; equivalently
+    the centre of the unique circle cutting all three orthogonally, whose
+    radius is that common tangent length.
+
+Register — THE FIVE CONTACT/POSITION CASES (d = C1C2):
+  1. DISJOINT (outside each other): d > r1 + r2.
+     4 common tangents: 2 direct (meet at external division point D of C1C2
+     in ratio r1:r2), 2 transverse (meet at internal division point T in
+     ratio r1:r2); C1, C2, T, D collinear; if r1 = r2, D is at infinity
+     (direct tangents parallel). Lengths:
+       direct common tangent   = √(d^2 - (r1 - r2)^2);
+       transverse common tangent = √(d^2 - (r1 + r2)^2).
+     Derivation: translate one tangent to form a right triangle with legs
+     d and (r1 ∓ r2). (These are exactly Pythagoras on the shifted-radius
+     triangles; the book draws both figures.)
+  2. EXTERNAL TOUCH: d = r1 + r2. 3 common tangents; the tangent at the
+     contact point IS the radical axis (S1 - S2 = 0); contact point divides
+     C1C2 internally in ratio r1:r2; D still exists (external division).
+  3. INTERNAL TOUCH: d = |r1 - r2|. Exactly 1 common tangent = the common
+     tangent at contact = radical axis; contact point divides C1C2
+     EXTERNALLY in ratio r1:r2.
+  4. INTERSECTING (two points): |r1 - r2| < d < r1 + r2.
+     2 direct common tangents only; common chord = radical axis = S1 - S2 = 0;
+     find intersection points by solving S = 0 with the radical axis;
+     common-chord length: 2·√(r1^2 - CM^2) where CM = distance from a centre
+     to the radical axis. Angle between circles = angle between tangents at a
+     common point = angle between the radii to that point:
+       cosθ = (r1^2 + r2^2 - d^2) / (2·r1·r2).
+     ORTHOGONAL intersection ⇔ tangent of one at the common point passes
+     through the other's centre ⇔ d^2 = r1^2 + r2^2 ⇔, in general-form
+     coefficients,  2g1·g2 + 2f1·f2 = c1 + c2.  (Derivation: expand
+     (C1C2)^2 = (r1^2 + r2^2) in g, f, c.)
+     Companion result: if two circles both cut a third orthogonally, the
+     radical axis of the two passes through the third's centre (tangent
+     lengths from that centre to the two circles equal its radius to the
+     third). Hence radical centre of three circles = centre of the circle
+     cutting all three orthogonally.
+  5. CONTAINED (one inside the other, no touch): d < |r1 - r2|.
+     NO common tangents; radical axis does not meet either circle.
+Also recorded: "circle S1 bisects the circumference of S2" ⇔ their common
+chord passes through S2's centre ⇔ 2g(g - g') + 2f(f - f') = c - c'.
+Common-tangent construction (method shape): locate D (external division,
+r1:r2) or T (internal division, r1:r2) on C1C2, draw a generic line through it
+with slope m, impose distance-from-centre = r for one circle, solve the
+resulting quadratic in m (one root may be ∞ ⇒ vertical line x = const).
+Illustration patterns: classify a given pair (compute d, r1, r2, compare);
+touching-confirmation problems (d = r1 + r2), then contact point via section
+formula and common tangent via S1 - S2 = 0; circle with fixed centre touching
+a given circle (r = d ± r_given, two answers external/internal); smallest/
+largest circle through a point touching a given circle (contact on the line
+joining centres; diameter form with the point and the division point on the
+common normal); locus of centre of a variable circle touching a given circle
+and passing through a fixed point (eliminate the radius via d = r ± r_given);
+touching with a prescribed tangent-angle at a centre (right-triangle
+sin(θ/2) = r/d); orthogonality value-finds (plug coefficients into
+2g1g2 + 2f1f2 = c1 + c2, normalise non-unitary leading coefficients first);
+smallest circle cutting two given circles orthogonally (orthogonality gives
+two linear conditions in g, f, c; express radius, minimise the quadratic);
+intersection-of-tangents at the common points of two circles = pole of the
+common chord: compare the given common chord with T = 0 of the first circle;
+touching families / tangency between growing circles over time (radii increase
+at fixed rates; touch when d(t) = r1(t) ± r2(t); solve for t, keep positive
+root).
+
+10) FAMILY OF CIRCLES (printed 4.33–4.35; PDF 35–37)
+-----------------------------------------------------
+Register — four canonical families (λ real parameter):
+  1. Through the intersection points of a fixed circle S = 0 and a fixed
+     line L = 0:   S + λL = 0.
+  2. Through the intersection points of two fixed circles S1 = 0, S2 = 0:
+     S1 + λS2 = 0, with λ ≠ -1 (λ = -1 kills the quadratic part and leaves
+     the radical axis).
+  3. Through two given points A, B:  (diameter circle in A, B) + λ·(line AB)
+     = 0, i.e. (x-x1)(x-x2) + (y-y1)(y-y2) + λ·L_AB = 0. Smallest member =
+     diameter member (λ chosen so the centre lies on AB / the points are the
+     diameter ends).
+  4. Touching a given line L = 0 at a given point P on it:
+     (point circle at P) + λ·L = 0, i.e. (x - x1)^2 + (y - y1)^2 + λ·L = 0.
+Derivation shape: a curve through the common points of two curves stays in
+the pencil S + λL / S1 + λS2 because the added term vanishes at those points;
+for case 3 the book composes the degenerate members (diameter circle + the
+line) since "two points" = intersection of those two curves.
+Illustration patterns: recognise a given one-parameter family as S + λL = 0
+by grouping the parameter times a common linear factor → read off the two
+fixed points (solve S = 0, L = 0); circle through intersection points and one
+more point (solve for λ); smallest circle through circle∩line points (centre
+on the chord → solve for λ so that centre satisfies L = 0); circle touching a
+circle at a prescribed point (it shares the tangent there ⇒ family = point/
+tangent construction: touching the tangent line at P, use case 4 with the
+tangent line, pin λ by one more condition); concurrency of common chords of a
+fixed circle with every member of a family (subtract equations → pencil of
+lines → concurrent at the fixed point); tangent-length ratio constant along a
+family (write each member as f + λg = 0, take sqrt of the evaluated
+expressions, ratio simplifies parameter-free).
+
+================================================================================
+PROBLEM ARCHETYPES (own-words catalogue of the module's question styles;
+sampled from inline Illustrations, Concept Application Exercises 4.1–4.6,
+end-of-chapter Exercises and the Solutions section)
+================================================================================
+A1. Tangency-to-a-line radius hunt: given centre (or centre constraint) and a
+    tangent line, radius = perpendicular distance from centre to the line.
+A2. Axis-touching circle builds: touch one axis at a given point (centre
+    offset perpendicular to the axis), touch both axes (centre (±a, ±a)), or
+    touch both axes plus a third line (solve |linear form at (a,a)| = |a|).
+A3. Three-condition determination: unknowns (g, f, c) pinned by two points
+    plus a centre-line/centre-axis condition; solve the 3-linear-equation system.
+A4. Minimal circle through two points: diameter (dot-product) form; also used
+    for circumcircle of O + two tangent-contact points (OP as diameter) and
+    for nearest/farthest-point diameters.
+A5. Angle-subtended-by-chord circle: build from two chord ends and cot θ
+    (two sign answers, one per arc); θ = 90° collapses to the diameter form.
+A6. Circumcircle of a line-defined polygon: L1L2 + λL3L4 = 0 for quadrilaterals
+    (λ-consistency ⇔ cyclic), three-line triangle version with two parameters.
+A7. Intercept engineering: given x/y intercept lengths, write 2√(g²−c),
+    2√(f²−c) and solve; or find the locus of the centre as intercepts vary
+    (eliminate c → relation between -g and -f, often a hyperbola/conic).
+A8. Parametric locus machine: points expressed as (h + r cosθ, k + r sinθ)
+    (or via P(θ) tangents/chords), eliminate θ by square-and-add or trig
+    identities; centroid/orthocentre-type combinations scale the radius.
+A9. Region/inequality interrogation: inside-outside via sign of S1; "major
+    segment" = inside ∧ same side of chord as centre; circle avoiding axes =
+    radius < centre-to-axis distance; combine parameter inequalities.
+A10. Max/min distance to a circle: PC ± r along the centre-point line, with
+     nearest/farthest points via unit-vector offset or section formula.
+A11. Line-between-two-circles feasibility: strict distance inequalities for
+     both circles plus opposite-side sign test for the centres.
+A12. Chord bookkeeping: chord with given midpoint (T = S1); shortest chord
+     through a point = one bisected there; locus of chord midpoints through a
+     fixed point (a circle: the perpendicularity (x+g)(x−x1)+(y+f)(y−y1)=0);
+     chord length via centre-to-line distance and Pythagoras.
+A13. Tangent-length arithmetic: √S1 values from mixed data (two points' tangent
+     lengths determine the circle family; third point predicts another);
+     ratio of tangent lengths from a point to two fixed circles = locus circle.
+A14. Secant-power exploitation: PA·PB = S1 constant for all lines through P;
+     concyclicity of four axis-intercepts via equal products; midpoint-locus
+     of equal-intercept chords.
+A15. Tangent construction & angle: tangents from an external point via slope
+     quadratic (distance = radius), then angle between them from sin(θ/2) =
+     r/PC or from the joint pair-of-tangents equation (tanθ = 2√(h²−ab)/|a+b|).
+A16. Polar-flavoured chord-of-contact problems: identify P from a given
+     chord-of-contact line (match T = 0 coefficients); fixed-point concurrence
+     of chords of contact from points on a line (pencil-of-lines split);
+     distance between two chords of contact; chord-of-contact length.
+A17. Director-circle use: point with perpendicular tangents lies on
+     x²+y² = 2a²; conversely "tangents from origin orthogonal" ⇒ origin on the
+     director circle ⇒ parameter constraint; chord of contact from a director-
+     circle point subtends 90° at the centre (square geometry, length = 2r√2… book
+     computes via the inscribed square).
+A18. Two-circle case analysis: compute d, r1, r2; classify into the five cases;
+     produce contact point (internal/external division in r1:r2), common
+     tangent at contact (S1 − S2 = 0), count and construct common tangents via
+     the division points D/T with the distance-equals-radius algorithm.
+A19. Orthogonality algebra: 2g1g2 + 2f1f2 = c1 + c2 (normalise first); smallest
+     circle cutting two circles orthogonally (linear constraints + radius
+     minimisation); circle cutting three circles orthogonally = radical-centre
+     construction; common-chord length of an orthogonal pair (2r1r2/√(r1²+r2²)-type).
+A20. Family-of-circles recognition/selection: rewrite a parameterised equation
+     as S + λL or S1 + λS2 to expose fixed points; pick the member through an
+     extra point, the smallest member (centre on the common chord), or the
+     member touching a line at a given point (point-circle + λL); concurrency
+     of variable common chords via radical-axis pencil.
+A21. Kinematic touch problems: radii/positions linear in time; touching
+     instants from d(t) = r1(t) + r2(t) (external) and d(t) = |r1(t) − r2(t)|
+     (internal); reject non-positive times.
+A22. Triangle-geometry mash-ups: incircle of a triangle given by its side
+     lines (centre = incentre via angle-bisector reasoning, radius = distance
+     to a side); circumcircle from circumcentre + orthocenter (Euler relation
+     to recover a vertex, then three-point circle); feet-of-perpendicular /
+     bisector configurations producing a diameter.
+A23. Locus-of-centre under touch constraints: variable circle touching a fixed
+     circle (internally/externally) and passing through a fixed point or
+     keeping a fixed tangent angle ⇒ eliminate radius between the distance
+     equation and the point condition (often a conic).
+
+================================================================================
+COVERAGE GAPS (honest notes for the authoring team)
+================================================================================
+* ORTHOGONALITY is covered (condition 2g1g2 + 2f1f2 = c1 + c2, printed 4.30)
+  but a dedicated COAXAL-SYSTEMS theory (coaxal family definition, limiting
+  points, coaxal membership tests, common radical axis as the family skeleton)
+  is NOT a topic of this module. The closest material is the family-of-circles
+  section (S + λL, S1 + λS2 = 0) and the "bisects the circumference" result.
+  ⇒ Our ch.4 seat "Orthogonal and Coaxal Systems of Circles" needs an
+  INTERNET GROUND LEG for the coaxal-system half; the orthogonal half is
+  grounded here.
+* No determinant/closed-form circumcircle formula is given (only the
+  undetermined-coefficients method); if our chapter wants a 3x3 determinant
+  formula, that must be sourced elsewhere.
+* Point-of-contact formula for the slope tangent is stated only for the
+  centred circle x²+y² = a²; for translated circles the book expects you to
+  shift the contact point.
+* Director-circle derivations are given for the centred case and then stated
+  for the general circle (the general-case proof is left as a shift).
+* The book's exercise sets (CAE 4.1–4.6 + five end-of-chapter exercise types +
+  JEE archives) are multiple-choice-heavy; archetype A14/A17/A21 draw on
+  solutions-section patterns.
+
+— End of extraction notes (Task 2-a). All content above is method-shape
+summary in our own words; no book prose or exercise items are reproduced. —
