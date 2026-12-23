@@ -86,24 +86,33 @@ pin_exact("C2 Grashof test 210<=220", 1 if (s_ + l_) <= (p_ + q_) else 0, 1)
 
 def grashof_class(links, ground_idx):
     """links = (a,b,c,d) as (crank, coupler, rocker, ground) labels loose —
-    returns the inversion family for fixing links[ground_idx]."""
+    returns the inversion family for fixing links[ground_idx].
+    RUN 37 CORRECTION: the family law reads ADJACENCY of the shortest link to
+    the fixed one, not the longest: fix s -> double crank; s adjacent to the
+    fixed link -> crank rocker; s opposite (the coupler role) -> double rocker.
+    The classic s-opposite-l table (fix l -> double rocker) holds ONLY when s
+    and l are opposite in the cycle; the carried register has s = crank ADJACENT
+    to l = ground, where fixing l IS the carried crank-rocker itself. Cycle
+    adjacency here: crank-coupler, coupler-rocker, rocker-ground, ground-crank."""
     s, l = min(links), max(links)
     mids = sorted(links)[1:3]
     grashof = (s + l) <= sum(mids)
     if not grashof:
         return "triple rocker"
+    s_idx = links.index(s)
+    adj = {(0, 1), (1, 0), (1, 2), (2, 1), (2, 3), (3, 2), (3, 0), (0, 3)}
     if links[ground_idx] == s:
         return "double crank"
-    if links[ground_idx] == l:
-        return "double rocker"
-    return "crank rocker"
+    if (s_idx, ground_idx) in adj:
+        return "crank rocker"
+    return "double rocker"
 
 
 links = (60, 120, 100, 150)
 pin("C2 ground=crank(60) family", 1 if grashof_class(links, 0) == "double crank" else 0, 1)
-pin("C2 ground=ground(150) family", 1 if grashof_class(links, 3) == "double rocker" else 0, 1)
+pin("C2 ground=ground(150) family", 1 if grashof_class(links, 3) == "crank rocker" else 0, 1)
 pin("C2 ground=coupler(120) family", 1 if grashof_class(links, 1) == "crank rocker" else 0, 1)
-pin("C2 ground=rocker(100) family", 1 if grashof_class(links, 2) == "crank rocker" else 0, 1)
+pin("C2 ground=rocker(100) family", 1 if grashof_class(links, 2) == "double rocker" else 0, 1)
 ng = (60, 200, 100, 150)
 for gi, gname in [(0, "crank"), (1, "long side"), (2, "short side"), (3, "ground")]:
     pin(f"C2 non-Grashof ground={gname} triple rocker",

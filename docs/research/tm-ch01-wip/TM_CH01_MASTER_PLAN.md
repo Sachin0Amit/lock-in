@@ -83,11 +83,16 @@ C1 THE CHAIN RELATIONS + MOBILITY CENSUS (1.1):
 C2 THE GRASHOF CENSUS (1.2), carried four-bar:
    - s + l = 60 + 150 = 210 ≤ p + q = 100 + 120 = 220 → GRASHOF, margin
      10 mm; s is the input crank → crank-rocker;
-   - the inversion family census: ground = s (60) → double crank;
-     ground = l (150) → double rocker; ground = coupler (120) →
-     crank-rocker; ground = rocker (100) → crank-rocker; a NON-Grashof
-     variant (60/150/200/100: s + l = 260 > p + q = 250) → triple rocker
-     at every ground choice (all four reads engine-computed);
+   - the inversion family census (RUN 37 correction — the family law reads
+     the ADJACENCY of the shortest link to the fixed one; s = crank is
+     ADJACENT to l = ground here, so fixing l IS the carried crank-rocker
+     itself): ground = s (60) → double crank; ground = ground (150) →
+     crank-rocker (the carried mechanism); ground = coupler (120) →
+     crank-rocker; ground = rocker (100) → double rocker (the rotating-
+     coupler class); a NON-Grashof variant (60/200/100/150: s + l = 260 >
+     p + q = 250) → triple rocker at every ground choice (all four reads
+     engine-computed; the RUN 36 table's two mislabeled entries caught at
+     authoring time and re-seated, engine 72/72 GREEN on the adjacency law);
    - the transmission-angle stations: crank-ground collinear, g = d − a
      = 90: cos μ = (b² + c² − g²)/(2bc) → μ₁ 47.2214423°; g = d + a = 210:
      μ₂ line-angle 145.1683008° → the acute transmission read 34.8316992°;

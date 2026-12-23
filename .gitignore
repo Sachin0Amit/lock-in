@@ -2421,3 +2421,6 @@ strays-backup*
 !/scripts/alg4-crops.mjs
 !/scripts/sweep_vlm_alg4.sh
 !/scripts/fix_cs72_formula_fields.py
+!/scripts/assemble_tm1.py
+!/scripts/verify-tm-ch01.ts
+!/scripts/update_ledgers_run37.py

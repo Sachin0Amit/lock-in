@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-24 01:47:48 (Asia/Kolkata)",
+  "generated": "2026-12-24 02:30:25 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -52211,25 +52211,278 @@
         "discipline": "engineering",
         "level": "Second-year theory of machines and vibrations → machine design readiness",
         "description": "The dynamics of engineered links: kinematic pairs, chains and inversions with degrees of freedom; velocity analysis by the instantaneous-centre and relative-velocity methods; acceleration analysis including the Coriolis engine; cams and followers designed against displacement diagrams; toothed gearing from the law of gearing to tooth interference; gear trains — simple, compound and the epicyclic craft; flywheels against turning-moment diagrams and the governor family; balancing of rotating and reciprocating masses; the gyroscopic couple priced on vehicles; and the vibrations arc — free and forced vibration of single-degree-of-freedom systems, damping and resonance, vibration isolation, whirling and critical speeds of shafts. Cross-references Engineering Mechanics (the kinetics engine), Machine Design (gears and brakes at design level) and hands off to Machine Design and Robotics and Automation.",
-        "status": "planned",
+        "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 0,
+        "chaptersWritten": 1,
         "chapters": [
           {
             "number": 1,
             "slug": "mechanisms-and-inversion",
             "title": "Mechanisms and Inversion",
             "summary": "Links, kinematic pairs and chains; the four-bar chain and its inversions (crank-rocker, double-crank, double-rocker read from Grashof’s law); the slider-crank chain and its inversions; degrees of freedom by Gruebler’s criterion; mechanical advantage and transmission angle — the vocabulary every machine analysis speaks.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Kinematic Pairs and Chains",
-              "The Four-Bar Family and Grashof’s Law",
-              "The Slider-Crank and Its Inversions",
-              "Maintenance — Failure Concepts And Characteristics, Reliability, Failure"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "tom-kinematic-pairs-and-chains",
+                "number": "1.1",
+                "title": "Kinematic Pairs and Chains",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7002,
+                "readMins": 35,
+                "concepts": [
+                  "kinematic link",
+                  "resistant body",
+                  "constrained motion",
+                  "lower pair",
+                  "higher pair",
+                  "kinematic chain",
+                  "degrees of freedom",
+                  "Kutzbach criterion",
+                  "Grübler's equation"
+                ],
+                "objectives": [
+                  "Name every part of a machine as a link and say what makes it a resistant body.",
+                  "Classify any kinematic pair three independent ways — by relative motion, by contact, by closure.",
+                  "Test whether a multi-loop assembly deserves the name kinematic chain using l = 2p − 4 and j = (3l−4)/2.",
+                  "Run the Kutzbach mobility census and read its verdict: structure, single-input mechanism, two-input mechanism, or redundant constraints."
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "khurmi-gupta-theory-of-machines",
+                  "rattan-theory-of-machines",
+                  "nptel-iitkgp-kom",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 21,
+                  "figure": 6,
+                  "callout": 4,
+                  "terms": 1,
+                  "table": 1,
+                  "equation": 2,
+                  "example": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 1,
+                  "L6": 1
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              },
+              {
+                "id": "tom-four-bar-family-grashof-law",
+                "number": "1.2",
+                "title": "The Four-Bar Family and Grashof’s Law",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6025,
+                "readMins": 30,
+                "concepts": [
+                  "four-bar chain",
+                  "quadric cycle",
+                  "crank",
+                  "rocker",
+                  "coupler",
+                  "Grashof's law",
+                  "inversion family",
+                  "transmission angle",
+                  "double rocker"
+                ],
+                "objectives": [
+                  "Name the four links of the four-bar chain by their roles and draw the carried workshop register to scale.",
+                  "Apply Grashof’s law as the family’s constitution: s + l ≤ p + q, with the margin read as a design number.",
+                  "Read the inversion family census honestly: which link is fixed decides crank-rocker, double crank or double rocker — and a non-Grashof chain is a triple rocker at every choice.",
+                  "Judge the family’s quality with the transmission angle at the two crank-collinear stations and act on the honest verdict."
+                ],
+                "prerequisites": [
+                  "tom-kinematic-pairs-and-chains"
+                ],
+                "sources": [
+                  "khurmi-gupta-theory-of-machines",
+                  "rattan-theory-of-machines",
+                  "nptel-iitkgp-kom",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 4,
+                  "para": 22,
+                  "figure": 6,
+                  "terms": 1,
+                  "callout": 3,
+                  "table": 1,
+                  "example": 1,
+                  "list": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "theorem": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 1,
+                  "L6": 1
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              },
+              {
+                "id": "tom-slider-crank-inversions",
+                "number": "1.3",
+                "title": "The Slider-Crank and Its Inversions",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7263,
+                "readMins": 36,
+                "concepts": [
+                  "single slider-crank chain",
+                  "piston displacement law",
+                  "rod obliquity",
+                  "stroke identity",
+                  "inversions of a chain",
+                  "Gnome rotary engine",
+                  "oscillating cylinder engine",
+                  "quick-return mechanism",
+                  "time ratio"
+                ],
+                "objectives": [
+                  "Earn the exact piston displacement law from the carried engine register and read the seven-station ledger at engine precision.",
+                  "Price the two-term approximation honestly against the exact law at the half-stroke station and state the delta as a fraction of stroke.",
+                  "Ground the single slider-crank chain four ways, name the machine each inversion becomes, and verify the DOF-invariance law.",
+                  "Run the quick-return timing engine on the shaper register: extreme-position geometry, return angle alpha, time ratio, and stroke."
+                ],
+                "prerequisites": [
+                  "tom-kinematic-pairs-and-chains"
+                ],
+                "sources": [
+                  "khurmi-gupta-theory-of-machines",
+                  "rattan-theory-of-machines",
+                  "nptel-iitkgp-kom",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 24,
+                  "callout": 5,
+                  "terms": 2,
+                  "figure": 6,
+                  "derivation": 1,
+                  "table": 1,
+                  "example": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "historical": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 1,
+                  "L6": 1
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 12
+              },
+              {
+                "id": "tom-maintenance-failure-reliability",
+                "number": "1.4",
+                "title": "Maintenance — Failure Concepts And Characteristics, Reliability, Failure",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7835,
+                "readMins": 39,
+                "concepts": [
+                  "pair failure modes",
+                  "wear and wear rate",
+                  "contact fatigue",
+                  "bath-tub curve",
+                  "failure rate",
+                  "reliability R(t)",
+                  "MTBF",
+                  "series systems",
+                  "availability"
+                ],
+                "objectives": [
+                  "Read the pairs of 1.1 at service: turning pairs as bearing wear and seizure, sliding pairs as way wear and stick-slip, rolling and higher pairs as contact fatigue, screw pairs as thread wear",
+                  "File failures by characteristic — progressive wear, cyclic fatigue, corrosion, overload, and the faulty design/assembly/operation triad — and read the bath-tub curve’s three regimes",
+                  "Run the reliability engine on the carried register: R(t) = exp(−λt) at λ = 2×10⁻⁵ per hour, MTBF = 50,000 h, the three pinned stations, and the series identity R⁴ = exp(−4λt)",
+                  "Price wear-out in hours (75,000 h = 1.5 × MTBF) and read availability A = MTBF/(MTBF + MTTR) = 0.9992006 across the maintenance families"
+                ],
+                "prerequisites": [
+                  "tom-kinematic-pairs-and-chains"
+                ],
+                "sources": [
+                  "khurmi-gupta-theory-of-machines",
+                  "nptel-iitkgp-kom",
+                  "gate-pi-syllabus",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 20,
+                  "figure": 6,
+                  "callout": 6,
+                  "terms": 2,
+                  "example": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "definition": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 1,
+                  "L6": 1
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 14
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 28125
           },
           {
             "number": 2,
@@ -108026,14 +108279,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 720,
-      "totalLines": 867034,
+      "srcFilesTracked": 721,
+      "totalLines": 869356,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 822139,
+        "src/data/library (content model + books)": 824461,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -108269,12 +108522,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -207430,33 +208045,317 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "ac97872d98dee488ad0aeebe66c6c5ed50ee29a9",
+      "short": "ac97872d",
+      "date": "2026-12-23 20:19",
+      "message": "CS RUN 72: algorithms ch.4 'Sorting and Selection' CLOSE-CHAIN COMPLETE — step-0 stale-tree reconcile at scale (562 incoming, 1,490 strays classified by blob hash, all deltas verified OLDER snapshots, ff-merge to aa947d5d, nothing novel lost); recycled-sandbox chain pack v1 1091 PASS + build 0 + standalone + routes 200 x5; e2e-cs69 written and run twice ALL PASS (pinned keys 5/5 x4 light + dark x4 + 390px + console 0); the battery caught three real classes RUN 71's gates missed — 23 $-wrapped formula fields in 4.4 (22 live katex-errors -> bare-LaTeX house-style, 0 errors, nodes 74->86), the raw-'<' SVG-swallow class in 4.1's decision-tree edge labels (a<b parsed as an HTML tag consuming the rest of the SVG; &lt; escapes, tree renders whole), the Stirling log-scale overflow (n=1000 bar 144px off-canvas; multiplier 38->20); nine more overlap/clip fixes at source across all four lessons + 4 caption double-prefixes stripped, one VLM claim overturned by the DOM textContent test; VLM alg4 sweep 46 crops light+true-dark ALL PASS (12/12/12/10) after three rounds; scoped tsc 0, eslint 0, WORK_INVENTORY regenerated; ch.4 CLOSED 4/4, the book stands 5 of 10; ch.5 deferred to RUN 73 per the 35-minute law; no token in any file",
+      "filesChanged": 23,
+      "insertions": 656,
+      "deletions": 562,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 56,
+          "del": 46
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 88,
+          "del": 373
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/part-alg41-a.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/part-alg41-b.ts",
+          "add": 14,
+          "del": 13
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/part-alg41-c.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/part-alg42-a.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/part-alg42-b.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/part-alg42-c.ts",
+          "add": 9,
+          "del": 9
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/part-alg43-a.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/part-alg44-a.ts",
+          "add": 16,
+          "del": 16
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/part-alg44-b.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "docs/research/algo-ch04-wip/part-alg44-c.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "scripts/alg4-crops.mjs",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs69.sh",
+          "add": 156,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_cs72_formula_fields.py",
+          "add": 68,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_alg4.sh",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/ch-04.ts",
+          "add": 72,
+          "del": 71
+        }
+      ]
+    },
+    {
+      "sha": "35ac696ceea2c0085d548aba99903b67435961cd",
+      "short": "35ac696c",
+      "date": "2026-12-23 20:19",
+      "message": "CS RUN 72 push record: aa947d5d..ac97872d synced first try; ls-remote == HEAD == ac97872d verified — no token",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "61291e187d29bbecf3261df0fdf5b87a0c7055bd",
+      "short": "61291e18",
+      "date": "2026-12-23 20:19",
+      "message": "CS RUN 72 second push record: the record commit 35ac696c synced; ls-remote == HEAD verified — no token",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4861e70508af6949f9d6d0a2142fe673f2894d2f",
+      "short": "4861e705",
+      "date": "2026-12-23 20:58",
+      "message": "ENG RUN 37 close: theory-of-machines ch.1 'Mechanisms and Inversion' CLOSED COMPLETE 4 of 4 (28,125 counted words: tom101 7,002 / tom102 6,025 / tom103 7,263 / tom104 7,835) — the THIRD engineering book OPENS (book.ts 'planned' -> 'in-progress', 1 of 10 chapters). The degraded-gateway wave killed 3 agents empty (2-seat wave + solo relaunch, zero disk writes); the RUN 33 som901 orchestrator staged-write fallback authored tom101+tom102 directly to the full floors on the banked specs. THE PLAN DRIFT CAUGHT AND RE-SEATED: pin_check_tm1.py grashof_class carried the classic s-opposite-l inversion table onto the carried register (crank 60 ADJACENT to ground 150 — fixing 150 IS the carried crank-rocker itself); patched to the adjacency law (fix s -> double crank, s adjacent -> crank-rocker, s opposite -> double rocker), 2 C2 witnesses re-seated, engine 72/72 ALL GREEN re-run, master plan + spec patched to the engine. assemble_tm1.py byte-pass-through ch-01.ts 286,769 B (registry ch.1 slug/title/summary verbatim) + the book.ts swap (status complete, plannedLessons [], lessons 1.1->1.2->1.3->1.4) + the STATUS 1/10 refresh. verify-tm-ch01.ts 62 PASS / 0 FAIL (pin engine subprocess, word floors, keys = the probed contract, quiz 5x5 explains >= 60, censuses 3/3/2/2/1/1 x4, figure floors 6+2/2/2/5, aria, prereqs, ids, caret 0, DLD palette 0 strays, integration). scoped tsc exit 0 (after the TS2345 tomAF2 poly arg-order fix at source), scoped eslint clean, lib:pack 1095 = 1091 + 4 tom verify PASS (pack v130, 8,425,828 words), BUILD EXIT 0 (49 s, 31/31 pages, BUILD_ID present). Deferrals honest to ENG RUN 38 DEBT-FIRST: prod routes + e2e-tm1 pair + the amendment-16 SVG live audit over the chapter's 30 figures. STUDY-NEVER-REPRODUCE absolute. No token in any file.",
+      "filesChanged": 21,
+      "insertions": 9867,
+      "deletions": 543,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5616,
+          "del": 479
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 297,
+          "del": 24
+        },
+        {
+          "path": "docs/research/tm-ch01-wip/TM_CH01_MASTER_PLAN.md",
+          "add": 10,
+          "del": 5
+        },
+        {
+          "path": "docs/research/tm-ch01-wip/part-tom101.ts",
+          "add": 597,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch01-wip/part-tom102.ts",
+          "add": 482,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch01-wip/spec-tom102.md",
+          "add": 8,
+          "del": 6
+        },
+        {
+          "path": "scripts/assemble_tm1.py",
+          "add": 230,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_tm1.py",
+          "add": 15,
+          "del": 6
+        },
+        {
+          "path": "scripts/update_ledgers_run37.py",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-tm-ch01.ts",
+          "add": 101,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/book.ts",
+          "add": 7,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/ch-01.ts",
+          "add": 2333,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.tm-ch01.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 241,
+    "chaptersWritten": 242,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1091,
-    "wordsAuthored": 8397731,
-    "termsDefined": 9779,
-    "quizItems": 5455,
-    "exerciseQuestions": 12441,
+    "lessonsWritten": 1095,
+    "wordsAuthored": 8425856,
+    "termsDefined": 9815,
+    "quizItems": 5475,
+    "exerciseQuestions": 12489,
     "blockTotals": {
-      "para": 25238,
-      "callout": 6843,
-      "heading": 7217,
-      "list": 957,
-      "terms": 1398,
+      "para": 25325,
+      "callout": 6861,
+      "heading": 7239,
+      "list": 958,
+      "terms": 1404,
       "image": 149,
-      "equation": 1244,
-      "figure": 4002,
-      "derivation": 1723,
-      "table": 2265,
-      "example": 3790,
-      "quiz": 1091,
-      "exercises": 1095,
+      "equation": 1246,
+      "figure": 4026,
+      "derivation": 1724,
+      "table": 2268,
+      "example": 3794,
+      "quiz": 1095,
+      "exercises": 1099,
       "formula": 3058,
       "algorithm": 578,
       "definition": 3,

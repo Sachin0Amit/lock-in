@@ -92,11 +92,13 @@ quote EXACTLY these, never re-derive by hand)
 - Carried workshop four-bar: ground d 150, crank a 60, coupler b 120,
   rocker c 100 mm; s = 60, l = 150, p = 100, q = 120; s + l = 210,
   p + q = 220; Grashof margin 10 mm; test 210 ≤ 220 TRUE.
-- Inversion family census: ground = crank (60) → double crank; ground =
-  ground (150) → double rocker; ground = coupler (120) → crank-rocker;
-  ground = rocker (100) → crank-rocker; the NON-Grashof variant
-  (60/200/100/150: s + l = 260 > p + q = 250, margin 10) → triple rocker
-  at every ground choice.
+- Inversion family census (RUN 37 adjacency correction): ground = crank (60)
+  → double crank; ground = ground (150) → crank-rocker (the carried
+  mechanism itself — s is adjacent to the fixed link); ground = coupler
+  (120) → crank-rocker; ground = rocker (100) → double rocker (the
+  rotating-coupler class); the NON-Grashof variant (60/200/100/150:
+  s + l = 260 > p + q = 250, margin 10) → triple rocker at every ground
+  choice.
 - Transmission-angle stations: g₁ = d − a = 90 mm, g₂ = d + a = 210 mm;
   cos μ = (b² + c² − g²)/(2bc); μ₁ = 47.2214423°; μ₂ line-angle =
   145.1683008° → acute transmission read 34.8316992°; μ_min =
@@ -111,7 +113,7 @@ in c102 are the whole allowed set, NO other hex anywhere)
 - tomBF2 DECK: the Grashof test strip — s + l = 210 vs p + q = 220 as two
   stacked bars with the 10 mm margin pill (PASS verdict on the light disc).
 - tomBF3 DECK: the inversion family 4-panel (fix each link → family name
-  pill: double crank / double rocker / crank rocker x2).
+  pill: double crank / crank rocker / crank rocker / double rocker).
 - tomBF4 DECK: the structural roles row — beam engine, coupling rod,
   Watt's indicator as THREE schematic panels (our own stick drawings).
 - tomBF5 DECK: the transmission-angle stations — the two collinear

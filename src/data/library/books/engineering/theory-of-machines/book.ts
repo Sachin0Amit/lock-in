@@ -1,11 +1,13 @@
 import type { Book, Chapter } from '../../../types'
+import { chapter1 } from './ch-01'
 
 /**
  * Theory of Machines — the third book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: PLANNED (Engineering full-shelf planning pass, 2026-11-16) — 10 chapters /
- * 67 planned lessons, zero written. Lesson ids will use the `tom-` prefix
- * (verified unused across all existing lesson ids).
+ * STATUS: IN PROGRESS (ENG RUN 37, 2026-12-24) — ch.1 'Mechanisms and Inversion'
+ * COMPLETE (4 of 4, all gates green — 28,125 counted words); ch.2 'Velocity
+ * Analysis' through ch.10 'Vibrations' planned (39 planned lessons remaining).
+ * Lesson ids use the `tom-` prefix (verified unused across all existing ids).
  *
  * POSITIONING (no-duplication contract): Theory of Machines owns mechanism kinematics, gearing, governors, balancing, gyroscopics and vibrations. Machine Design grows the element design (gear tooth as a loaded member, brake capacity); Engineering Mechanics owns the bare kinetics theorems; Robotics and Automation inherits the kinematic machinery for manipulators; the vibrations arc serves every branch that spins or oscillates.
  *
@@ -26,21 +28,7 @@ import type { Book, Chapter } from '../../../types'
  *   civil register leans on the same chapter-pair).
  */
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'mechanisms-and-inversion',
-    title: 'Mechanisms and Inversion',
-    summary:
-      'Links, kinematic pairs and chains; the four-bar chain and its inversions (crank-rocker, double-crank, double-rocker read from Grashof\u2019s law); the slider-crank chain and its inversions; degrees of freedom by Gruebler\u2019s criterion; mechanical advantage and transmission angle — the vocabulary every machine analysis speaks.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Kinematic Pairs and Chains',
-      'The Four-Bar Family and Grashof\u2019s Law',
-      'The Slider-Crank and Its Inversions',
-      'Maintenance \u2014 Failure Concepts And Characteristics, Reliability, Failure',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'velocity-analysis',
@@ -177,7 +165,7 @@ export const theoryOfMachines: Book = {
   discipline: 'engineering',
   level: 'Second-year theory of machines and vibrations → machine design readiness',
   description: 'The dynamics of engineered links: kinematic pairs, chains and inversions with degrees of freedom; velocity analysis by the instantaneous-centre and relative-velocity methods; acceleration analysis including the Coriolis engine; cams and followers designed against displacement diagrams; toothed gearing from the law of gearing to tooth interference; gear trains — simple, compound and the epicyclic craft; flywheels against turning-moment diagrams and the governor family; balancing of rotating and reciprocating masses; the gyroscopic couple priced on vehicles; and the vibrations arc — free and forced vibration of single-degree-of-freedom systems, damping and resonance, vibration isolation, whirling and critical speeds of shafts. Cross-references Engineering Mechanics (the kinetics engine), Machine Design (gears and brakes at design level) and hands off to Machine Design and Robotics and Automation.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#d97706', '#92400e'],
   chapters,
 }

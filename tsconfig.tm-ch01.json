@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "src/data/library/books/engineering/theory-of-machines/ch-01.ts",
+    "src/data/library/books/engineering/theory-of-machines/book.ts",
+    "src/data/library/types.ts"
+  ]
+}
