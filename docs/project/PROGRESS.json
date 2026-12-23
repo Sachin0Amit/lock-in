@@ -5635,6 +5635,20 @@
    "salvage": "the degraded-gateway wave (3 agents dead empty) -> the RUN 33 som901 orchestrator staged write, both new seats authored directly to the full floors"
   }
  ],
+ "examGapRun46": {
+  "run": 46,
+  "date": "2026-12-24",
+  "job": "555249",
+  "what": "macroeconomics ch.4 'The IS-LM Machinery' CLOSED COMPLETE (4 lessons, 25,287 words, engines 80/98/105/89, verifier 97/0, svg audit 59->0, e2e 12-mode GREEN on pinned keys, pack 1095); step-0 reset onto aa947d5d + the non-ff rebase onto dba2d5dc; research duty: ugc-net macro mapping extended, gate econSection added (IIT Guwahati confirmed official), coverage census 869/869",
+  "lastCompleted": "macro-isl-crowding-out-priced",
+  "updated": "2026-12-24T06:40:00+08:00"
+ },
+ "lastRun": {
+  "lane": "exam-gap",
+  "run": 46,
+  "date": "2026-12-24",
+  "result": "macro ch.4 closed complete + pushed"
+ },
  "csRun73": {
   "run": "csRun73",
   "date": "2026-12-24",
