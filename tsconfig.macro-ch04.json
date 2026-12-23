@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node", "bun"]
+  },
+  "include": [
+    "src/data/library/books/economics-commerce/macroeconomics/ch-04.ts",
+    "src/data/library/books/economics-commerce/macroeconomics/book.ts",
+    "src/data/library/types.ts",
+    "docs/research/macroeconomics-ch04-wip/part-macro4A.ts",
+    "docs/research/macroeconomics-ch04-wip/part-macro4B.ts",
+    "docs/research/macroeconomics-ch04-wip/part-macro4C.ts",
+    "docs/research/macroeconomics-ch04-wip/part-macro4D.ts",
+    "docs/research/macroeconomics-ch04-wip/v-macro4A.ts",
+    "docs/research/macroeconomics-ch04-wip/v-macro4B.ts",
+    "docs/research/macroeconomics-ch04-wip/v-macro4C.ts",
+    "docs/research/macroeconomics-ch04-wip/v-macro4D.ts"
+  ]
+}

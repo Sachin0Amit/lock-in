@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-24 02:30:25 (Asia/Kolkata)",
+  "generated": "2026-12-24 03:22:13 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -85114,7 +85114,7 @@
         "description": "The intermediate macro course: national-income accounting’s measurement craft, the IS-LM aggregate-demand machinery, the Phillips-curve and expectations register, fiscal and monetary policy’s transmission, growth theory’s Solow engine, and the open-economy preview with the doorway to the modern research register. Cross-references monetary-economics (the banking deepening), international-economics (the open-economy register) and public-economics; hands off honestly.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -86066,16 +86066,272 @@
             "slug": "is-lm-model",
             "title": "The IS-LM Machinery",
             "summary": "The IS curve derived from the investment register; the LM curve from the money-market arithmetic; the joint equilibrium solved with the comparative statics — fiscal and monetary shifts read; crowding-out priced; and the model’s limitations told honestly.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "IS Derived",
-              "LM Derived",
-              "Comparative Statics",
-              "Crowding-Out Priced"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "macro-isl-is-derived",
+                "number": "4.1",
+                "title": "IS Derived",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6361,
+                "readMins": 32,
+                "concepts": [
+                  "the IS curve",
+                  "the investment schedule",
+                  "the goods-market equilibrium ladder",
+                  "the multiplier-slope bridge",
+                  "fiscal shifts of IS",
+                  "the leakage-injection identity"
+                ],
+                "objectives": [
+                  "Build the IS curve from primitives: consumption with taxes, the investment schedule, and government spending",
+                  "Solve the goods-market equilibrium ladder line by line into Y = 3600 − 100r",
+                  "Read the intercept 3600 = 4 × 900 and the slope −mult·d = −4 × 25 = −100 off the IS equation",
+                  "Trace a fiscal change (ΔG or ΔT) into a parallel shift of IS and size the shift with the multiplier",
+                  "Verify the leakage-injection identity S + T = I + G at any point on the IS curve",
+                  "Recompute intercept and slope in variant worlds (V2 with b = 0.8, V3 with a proportional tax)"
+                ],
+                "prerequisites": [
+                  "macro-kc-mpc-ledger",
+                  "macro-kc-multiplier-geometry"
+                ],
+                "sources": [
+                  "keynes-1936-general-theory",
+                  "ncert-macro-xii-income-determination"
+                ],
+                "blockCounts": {
+                  "para": 18,
+                  "callout": 5,
+                  "heading": 7,
+                  "derivation": 1,
+                  "figure": 4,
+                  "table": 1,
+                  "example": 1,
+                  "formula": 5,
+                  "equation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "macro-isl-lm-derived",
+                "number": "4.2",
+                "title": "LM Derived",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6759,
+                "readMins": 34,
+                "concepts": [
+                  "money demand",
+                  "real balances",
+                  "the LM curve",
+                  "the k/h slope anatomy",
+                  "the money-market diagram",
+                  "liquidity trap versus classical limits",
+                  "nominal versus real money"
+                ],
+                "objectives": [
+                  "Derive the LM curve from money-market equilibrium: $kY - h\\,r = M/P$ rearranged into $Y = (M/P)/k + (h/k)\\,r$, pinned in world V as $Y = 2000 + 100\\,r$",
+                  "Read the LM table both ways — income from rate and rate from income — using the intercept $2000 = M/(P \\cdot k)$ and the inverse $r = 0.01Y - 20$",
+                  "Separate shifts of the LM curve (changes in $M/P$, the intercept) from movements along it (changes in $Y$ or $r$)",
+                  "Explain the slope anatomy $dr/dY = k/h$: steeper when the transaction coefficient $k$ rises, flatter when the interest sensitivity $h$ rises, and compare worlds M2 and M3",
+                  "Locate the liquidity-trap and classical limits of the family and connect the classical corner to velocity and the quantity theory"
+                ],
+                "prerequisites": [
+                  "macro-mon-lm-groundwork",
+                  "macro-isl-is-derived"
+                ],
+                "sources": [
+                  "ncert-12-macro-leec103",
+                  "ncert-macro-income-determination",
+                  "mankiw-macro-arc"
+                ],
+                "blockCounts": {
+                  "para": 22,
+                  "heading": 8,
+                  "callout": 5,
+                  "derivation": 1,
+                  "figure": 4,
+                  "table": 1,
+                  "example": 3,
+                  "formula": 3,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 11
+              },
+              {
+                "id": "macro-isl-comparative-statics",
+                "number": "4.3",
+                "title": "Comparative Statics",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6172,
+                "readMins": 31,
+                "concepts": [
+                  "the joint solve",
+                  "the fiscal shift endpoint",
+                  "the monetary shift endpoint",
+                  "policy accommodation",
+                  "the crowding preview",
+                  "steep-IS / flat-LM regimes",
+                  "the policy mix"
+                ],
+                "objectives": [
+                  "Run the joint solve r = (a_IS − a_LM)/(β + γ) on any shifted IS–LM pair and land the endpoint (r, Y) with a built-in check",
+                  "Derive the fiscal endpoint (10, 3000) and close its receipts ledger: ΔI = −50, ΔC = +150, identity 2300 + 300 + 400 = 3000",
+                  "Derive the monetary endpoint (6, 3000) and the accommodated endpoint (8, 3200), and explain why Δr = 0 under accommodation",
+                  "Price the tax cut (8.6, 2860) and the balanced-budget increase (8.5, 2850) through the same three-line solve",
+                  "Explain how steep-IS and flat-LM regimes reshape endpoints, and design the policy mix (ΔM/P = −200) that pins Y = 2800"
+                ],
+                "prerequisites": [
+                  "macro-isl-is-derived",
+                  "macro-isl-lm-derived"
+                ],
+                "sources": [
+                  "ncert-macro-income-determination",
+                  "mankiw-macro-arc"
+                ],
+                "blockCounts": {
+                  "para": 21,
+                  "heading": 7,
+                  "derivation": 1,
+                  "formula": 2,
+                  "figure": 4,
+                  "callout": 6,
+                  "terms": 1,
+                  "example": 1,
+                  "table": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "exam": 2,
+                  "insight": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              },
+              {
+                "id": "macro-isl-crowding-out-priced",
+                "number": "4.4",
+                "title": "Crowding-Out Priced",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6018,
+                "readMins": 30,
+                "concepts": [
+                  "the promise",
+                  "the wedge",
+                  "the investment displacement",
+                  "the honesty formula",
+                  "the fiscal ratio",
+                  "policy accommodation",
+                  "the liquidity-trap limit",
+                  "the classical limit"
+                ],
+                "objectives": [
+                  "Compute the multiplier promise attached to any ΔG and say precisely what it assumes.",
+                  "Re-run the joint solve on the shifted IS and report the actual endpoint (10, 3000).",
+                  "Dissect the wedge: ΔI = d·Δr = 25 × 2 = 50, and the gap identity gap = mult × |ΔI| = 4 × 50.",
+                  "State and apply the honesty formula ΔY_actual = promise − mult·d·Δr.",
+                  "Read the two policy ratios — fiscal 2, accommodated 4 — off the same ΔG = 100.",
+                  "Re-derive the trap and classical receipts and name which lever dies in which limit."
+                ],
+                "prerequisites": [
+                  "macro-isl-comparative-statics"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 19,
+                  "terms": 1,
+                  "callout": 8,
+                  "derivation": 1,
+                  "formula": 2,
+                  "figure": 4,
+                  "table": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 1,
+                  "warn": 2,
+                  "exam": 2,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 25310
           },
           {
             "number": 5,
@@ -108279,14 +108535,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 721,
-      "totalLines": 869356,
+      "srcFilesTracked": 722,
+      "totalLines": 871850,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 824461,
+        "src/data/library (content model + books)": 826955,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -108522,374 +108778,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -208215,13 +208109,13 @@
       ]
     },
     {
-      "sha": "4861e70508af6949f9d6d0a2142fe673f2894d2f",
-      "short": "4861e705",
+      "sha": "9d9df2e022cbe8a61a38957e6439bf8997dcd2a9",
+      "short": "9d9df2e0",
       "date": "2026-12-23 20:58",
       "message": "ENG RUN 37 close: theory-of-machines ch.1 'Mechanisms and Inversion' CLOSED COMPLETE 4 of 4 (28,125 counted words: tom101 7,002 / tom102 6,025 / tom103 7,263 / tom104 7,835) — the THIRD engineering book OPENS (book.ts 'planned' -> 'in-progress', 1 of 10 chapters). The degraded-gateway wave killed 3 agents empty (2-seat wave + solo relaunch, zero disk writes); the RUN 33 som901 orchestrator staged-write fallback authored tom101+tom102 directly to the full floors on the banked specs. THE PLAN DRIFT CAUGHT AND RE-SEATED: pin_check_tm1.py grashof_class carried the classic s-opposite-l inversion table onto the carried register (crank 60 ADJACENT to ground 150 — fixing 150 IS the carried crank-rocker itself); patched to the adjacency law (fix s -> double crank, s adjacent -> crank-rocker, s opposite -> double rocker), 2 C2 witnesses re-seated, engine 72/72 ALL GREEN re-run, master plan + spec patched to the engine. assemble_tm1.py byte-pass-through ch-01.ts 286,769 B (registry ch.1 slug/title/summary verbatim) + the book.ts swap (status complete, plannedLessons [], lessons 1.1->1.2->1.3->1.4) + the STATUS 1/10 refresh. verify-tm-ch01.ts 62 PASS / 0 FAIL (pin engine subprocess, word floors, keys = the probed contract, quiz 5x5 explains >= 60, censuses 3/3/2/2/1/1 x4, figure floors 6+2/2/2/5, aria, prereqs, ids, caret 0, DLD palette 0 strays, integration). scoped tsc exit 0 (after the TS2345 tomAF2 poly arg-order fix at source), scoped eslint clean, lib:pack 1095 = 1091 + 4 tom verify PASS (pack v130, 8,425,828 words), BUILD EXIT 0 (49 s, 31/31 pages, BUILD_ID present). Deferrals honest to ENG RUN 38 DEBT-FIRST: prod routes + e2e-tm1 pair + the amendment-16 SVG live audit over the chapter's 30 figures. STUDY-NEVER-REPRODUCE absolute. No token in any file.",
       "filesChanged": 21,
-      "insertions": 9867,
-      "deletions": 543,
+      "insertions": 10488,
+      "deletions": 5662,
       "files": [
         {
           "path": ".gitignore",
@@ -208255,8 +208149,8 @@
         },
         {
           "path": "docs/project/PROGRESS.json",
-          "add": 5616,
-          "del": 479
+          "add": 5598,
+          "del": 5585
         },
         {
           "path": "docs/project/SOURCE_LOG.md",
@@ -208270,8 +208164,8 @@
         },
         {
           "path": "docs/project/WORK_INVENTORY.json",
-          "add": 297,
-          "del": 24
+          "add": 936,
+          "del": 37
         },
         {
           "path": "docs/research/tm-ch01-wip/TM_CH01_MASTER_PLAN.md",
@@ -208329,34 +208223,206 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "dba2d5dc9ac47d90868864ec5a7a46aa0b5bbb5d",
+      "short": "dba2d5dc",
+      "date": "2026-12-23 21:01",
+      "message": "ENG RUN 37 push record: the non-ff reconcile (CS RUN 72 landed mid-run) ridden per FIRST-SHIPPED-STANDS — rebase + NEVER-FORK ledger stitch + amend 9d9df2e0; retry synced 61291e18..9d9df2e0, ls-remote == HEAD verified. No token in any file.",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "252cf3a149895de6975983db8a109f9588b90dea",
+      "short": "252cf3a1",
+      "date": "2026-12-23 21:50",
+      "message": "EXAM-GAP RUN 46: macroeconomics ch.4 'The IS-LM Machinery' CLOSED COMPLETE — the four RUN 45-staged seats landed (4.1 IS Derived 6,361w 80/80 key [0,1,3,4,2]; 4.2 LM Derived 6,736w 98/98 key [4,0,2,1,3]; 4.3 Comparative Statics 6,172w 105/105 key [2,3,1,4,0]; 4.4 Crowding-Out Priced 6,018w 89/89 key [0,2,4,3,1] — seats 4.1-4.3 swarm, 4.4 orchestrator-solo after two empty swarm deaths per the amendment-5 ladder); 25,287 words whole; the 18-key whole-book bank distinct; assemble_macro4 -> ch-04.ts 267,025 bytes + book.ts swap (18 written in 4 chapters, 6 planned); verify-macro-ch04.ts 97/97; svg audit ladder 59->0 at source across all four lessons; pack +4 EXACTLY = 1095 written / 8,423,013 words / db PASS under the PACK LAW; routes 200 x4; e2e-macro4 12 modes GREEN (4 lessons x desktop-1280/mobile-390/dark, quiz 5/5 LIVE on pinned keys, no overflow 390 AND 1280, console 0); research duty: ugc-net macro mapping ch.1-4 WRITTEN, gate econSection added (IIT Guwahati confirmed official via gate2026.iitg.ac.in), gate coverageMap += macroeconomics, the ugc-net coverageMap bogus 'economics' id repaired at source (coverage 869/869, toc 4023/4023 GREEN); ledgers + pointer -> RUN 47 slot 5 LANGUAGES (english) with the flagship-verification rider; no token in any file",
+      "filesChanged": 28,
+      "insertions": 10096,
+      "deletions": 3060,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 8,
+          "del": 1
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 5,
+          "del": 1
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 1
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 296,
+          "del": 291
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 2372,
+          "del": 2371
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 16,
+          "del": 2
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 308,
+          "del": 376
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/part-macro4A.ts",
+          "add": 548,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/part-macro4B.ts",
+          "add": 604,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/part-macro4C.ts",
+          "add": 690,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/part-macro4D.ts",
+          "add": 624,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/spec-macro4A.md",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/spec-macro4B.md",
+          "add": 116,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/spec-macro4C.md",
+          "add": 120,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/spec-macro4D.md",
+          "add": 124,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/v-macro4A.ts",
+          "add": 210,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/v-macro4B.ts",
+          "add": 225,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/v-macro4C.ts",
+          "add": 254,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/v-macro4D.ts",
+          "add": 251,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_macro4.py",
+          "add": 190,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-macro4-one-life.sh",
+          "add": 28,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-macro4-lesson.page.js",
+          "add": 46,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-macro4.sh",
+          "add": 95,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-macro-ch04.ts",
+          "add": 290,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/macroeconomics/book.ts",
+          "add": 5,
+          "del": 17
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/macroeconomics/ch-04.ts",
+          "add": 2505,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.macro-ch04.json",
+          "add": 21,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 242,
+    "chaptersWritten": 243,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1095,
-    "wordsAuthored": 8425856,
-    "termsDefined": 9815,
-    "quizItems": 5475,
-    "exerciseQuestions": 12489,
+    "lessonsWritten": 1099,
+    "wordsAuthored": 8451166,
+    "termsDefined": 9852,
+    "quizItems": 5495,
+    "exerciseQuestions": 12549,
     "blockTotals": {
-      "para": 25325,
-      "callout": 6861,
-      "heading": 7239,
-      "list": 958,
-      "terms": 1404,
+      "para": 25405,
+      "callout": 6885,
+      "heading": 7268,
+      "list": 960,
+      "terms": 1408,
       "image": 149,
-      "equation": 1246,
-      "figure": 4026,
-      "derivation": 1724,
-      "table": 2268,
-      "example": 3794,
-      "quiz": 1095,
-      "exercises": 1099,
-      "formula": 3058,
+      "equation": 1247,
+      "figure": 4042,
+      "derivation": 1728,
+      "table": 2272,
+      "example": 3800,
+      "quiz": 1099,
+      "exercises": 1103,
+      "formula": 3070,
       "algorithm": 578,
       "definition": 3,
       "theorem": 1,

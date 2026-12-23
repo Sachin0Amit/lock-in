@@ -2,13 +2,15 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
 
 /**
  * Macroeconomics — the third book of the Economics, Commerce & Finance shelf.
  *
-  * STATUS: IN-PROGRESS (exam-gap lane RUN 34, 2026-12-19) — ch.1 'National Income
+  * STATUS: IN-PROGRESS (exam-gap lane RUN 46, 2026-12-24) — ch.1 'National Income
  * Accounting' + ch.2 'Money and the Economy: The Macro View' + ch.3 'The Keynesian
- * Cross' COMPLETE (14 written lessons in 3 written chapters); chapters 4-10 planned.
+ * Cross' + ch.4 'The IS-LM Machinery' COMPLETE (18 written lessons in 4 written
+ * chapters); chapters 5-10 planned.
  * Lesson ids use the `macro-` prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Macroeconomics owns the aggregate register (UGC NET Economics unit 2 read this pass). Monetary-economics owns the money-and-banking deep side; public-economics owns the government-budget deep side; international-economics owns the open-economy deep side; each is previewed here, never duplicated.
@@ -22,21 +24,7 @@ const chapters: Chapter[] = [
   chapter1,
   chapter2,
   chapter3,
-  {
-    number: 4,
-    slug: 'is-lm-model',
-    title: 'The IS-LM Machinery',
-    summary:
-      'The IS curve derived from the investment register; the LM curve from the money-market arithmetic; the joint equilibrium solved with the comparative statics — fiscal and monetary shifts read; crowding-out priced; and the model\u2019s limitations told honestly.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'IS Derived',
-      'LM Derived',
-      'Comparative Statics',
-      'Crowding-Out Priced',
-    ],
-  },
+  chapter4,
   {
     number: 5,
     slug: 'aggregate-demand-and-supply',

@@ -2424,3 +2424,12 @@ strays-backup*
 !/scripts/assemble_tm1.py
 !/scripts/verify-tm-ch01.ts
 !/scripts/update_ledgers_run37.py
+# exception: the exam-gap lane RUN 45/46 macroeconomics-ch04 bank + close chain (the per-run pattern)
+!/docs/research/macroeconomics-ch04-wip/
+# (pin_check_macro4.py lives in docs/research/macroeconomics-ch04-wip/ - whitelisted by the dir rule above)
+!/scripts/assemble_macro4.py
+!/scripts/verify-macro-ch04.ts
+!/scripts/e2e-macro4.sh
+!/scripts/e2e-macro4-lesson.page.js
+!/scripts/audit-macro4-one-life.sh
+!/tsconfig.macro-ch04.json

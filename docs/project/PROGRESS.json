@@ -554,7 +554,7 @@
   },
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24T06:40:00+08:00",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -5634,5 +5634,19 @@
       "deferrals": "prod routes + e2e-tm1 pair + the amendment-16 SVG live audit ride ENG RUN 38 DEBT-FIRST",
       "salvage": "the degraded-gateway wave (3 agents dead empty) -> the RUN 33 som901 orchestrator staged write, both new seats authored directly to the full floors"
     }
-  ]
+  ],
+  "examGapRun46": {
+    "run": 46,
+    "date": "2026-12-24",
+    "job": "555249",
+    "what": "macroeconomics ch.4 'The IS-LM Machinery' CLOSED COMPLETE (4 lessons, 25,287 words, engines 80/98/105/89, verifier 97/0, svg audit 59->0, e2e 12-mode GREEN on pinned keys, pack 1095); step-0 reset onto aa947d5d + the non-ff rebase onto dba2d5dc; research duty: ugc-net macro mapping extended, gate econSection added (IIT Guwahati confirmed official), coverage census 869/869",
+    "lastCompleted": "macro-isl-crowding-out-priced",
+    "updated": "2026-12-24T06:40:00+08:00"
+  },
+  "lastRun": {
+    "lane": "exam-gap",
+    "run": 46,
+    "date": "2026-12-24",
+    "result": "macro ch.4 closed complete + pushed"
+  }
 }
