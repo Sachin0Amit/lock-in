@@ -4534,3 +4534,20 @@ method shapes only; every roster, witness, figure and quiz item shipped is OUR O
 time. CORRECTIONS logged: the plan's E2 pin (orthogonal circle through (1,2),(3,4) to the unit circle) was repaired from c = −1 to c = +1 — the census 0 = −1 + c and the
 raw law d² = 53 = 1 + 52 both demand it; the shipped circle is x² + y² − 14x + 4y + 1 = 0. The plan's W5 decimals were repaired to the exact fractions
 (lambda = (12 ± √19)/20; points ≈ (5.2718, 5.5436) and (3.5282, 2.0564)). No token in any file.
+## 2026-12-23 — EXAM-GAP RUN 45 (job 555249, the 07:20 +08 fire) — provenance
+
+- **ugc-net economics extension (adjacent upgrade, add-only):** the NTA UGC NET
+  Economics paper-2 unit lists corroborated this fire via web search (the
+  netugc.com syllabus guide: Unit 1 Micro-Economic Analysis — demand analysis
+  Marshallian/Hicksian/revealed-preference, production and costs; the
+  timesnownews unit-wise page: Unit 2 Macro Economics — national income
+  concepts and measurement, classical and Keynesian output-employment
+  determination). The ugc-net row's coverageMap extended with
+  economics/microeconomics/macroeconomics tied to the shelf (microeconomics
+  WRITTEN 11/11; macroeconomics ch.1-3 WRITTEN, ch.4 IS-LM staged with the
+  108/108 pin register). The pre-existing CS/maths mapping untouched.
+- **No book downloads this fire** (the unit's prose deferred; the ch.4
+  reference scan rides RUN 46's seats per SPEC-CORE's research note).
+- No image assets this fire; no new internet figures; provenance lines for
+  the anatomy rider fixes: none needed (positional re-seats only, no new
+  sources).

@@ -126,7 +126,7 @@ function f61Fig1(o: { aria: string }): string {
   p.push(f61Txt(190, 492, 'the map upside down inside', { size: 9, fill: a61.tealInk, anchor: 'middle' }))
   p.push(f61Arrow(190, 518, 190, 502, a61.structure, 2))
   p.push(f61Rrect(100, 522, 180, 30, 8, a61.tintA, a61.conn, 1.6))
-  p.push(f61Txt(190, 542, 'the receptor · skin, joint, spindle', { size: 9, fill: a61.ink, anchor: 'middle' }))
+  p.push(f61Txt(190, 542, 'the receptor · skin, joint, spindle', { size: 9.5, fill: a61.ink, anchor: 'middle' }))
   p.push(f61Rrect(380, 40, 420, 190, 10, a61.paper, a61.structure, 1.8))
   p.push(f61Txt(400, 64, 'first order', { size: 11, fill: a61.teal, bold: true }))
   p.push(f61Txt(400, 80, 'receptor to the medulla — no synapse on the way up', { size: 10, fill: a61.ink }))
@@ -275,10 +275,10 @@ function f61Fig4(o: { aria: string }): string {
   p.push(f61Line(180, 88, 180, 512, a61.warn, 1.8, '6 4'))
   p.push(f61Line(240, 118, 282, 158, a61.warn, 2.2))
   p.push(f61Line(282, 118, 240, 158, a61.warn, 2.2))
-  p.push(f61Rrect(224, 92, 26, 22, 6, a61.warn, a61.warn, 1.4))
-  p.push(f61Txt(237, 107, 'R', { size: 11, fill: a61.white, anchor: 'middle', bold: true }))
-  p.push(f61Rrect(110, 92, 26, 22, 6, a61.teal, a61.teal, 1.4))
-  p.push(f61Txt(123, 107, 'L', { size: 11, fill: a61.white, anchor: 'middle', bold: true }))
+  p.push(f61Rrect(204, 104, 26, 22, 6, a61.warn, a61.warn, 1.4))
+  p.push(f61Txt(217, 119, 'R', { size: 11, fill: a61.white, anchor: 'middle', bold: true }))
+  p.push(f61Rrect(130, 104, 26, 22, 6, a61.teal, a61.teal, 1.4))
+  p.push(f61Txt(143, 119, 'L', { size: 11, fill: a61.white, anchor: 'middle', bold: true }))
   p.push(f61Txt(180, 546, 'the cord in section at T10 · the right half cut', { size: 10, fill: a61.tealInk, anchor: 'middle' }))
   p.push(f61Rrect(196, 165, 64, 24, 5, a61.white, a61.teal, 1.6))
   p.push(f61Txt(228, 181, 'DCML', { size: 10, fill: a61.teal, anchor: 'middle', bold: true }))
@@ -301,7 +301,7 @@ function f61Fig4(o: { aria: string }): string {
     { sign: 'segmental LMN sign at the level', why: 'the hemised segments — root and horn cut', side: 'right' },
     { sign: 'pain and temperature lost from about T12 down', why: 'the spinothalamic lane, crossing 1–2 above entry', side: 'left' },
     { sign: 'band of complete loss at the lesioned segments', why: 'all three lanes cut at once', side: 'right' },
-    { sign: 'motor and special sense kept on the untouched half', why: 'the left half keeps its lanes', side: 'left' },
+    { sign: 'motor and special sense kept on the intact half', why: 'the left half keeps its lanes', side: 'left' },
   ]
   for (let i = 0; i < rows.length; i++) {
     const y = 96 + i * 56

@@ -203,7 +203,7 @@
    "category": "pg-fellowship",
    "conductor": "NTA",
    "status": "researched",
-   "researched": "paper 1 units: V mathematical reasoning and aptitude (number series, letter series, codes, relationships), VII data interpretation (web-checked 2026-11-10) + UGC NET CS&A code-87 syllabus PDF (ugcnetonline.in — the ten units; web-checked 2026-11-15) | exam-gap RUN 5: Economics paper-II unit 2 (macro) scope-noted from the ugcnetonline.in unit lists - national income determination and accounting, social accounting, the GDP/GVA concept family | exam-gap RUN 6: Political Science paper-II unit 1 scope-noted (political theory + the approaches) and unit 2 (research methodology and methods) — the unit-2 fold hosted as pol ch.1 lesson 1.5 (the planned lesson title verbatim) | exam-gap RUN 15 (2026-12-13): the official PS syllabus PDF (ugcnetonline.in/showPdf.php?p1=NTA_All_R_Syllabus/02/Political%20Science_English.pdf) unit 1 'Political Theory' concepts register read verbatim — Liberty, Equality, Justice, Rights, Democracy, Power, Citizenship, Political Traditions; the WRITTEN ch.2 lessons 2.1-2.4 of political-science are the library's owners of the liberty/equality/justice/rights/citizenship cluster (2.1 freedom's two readings, 2.2 equality and social justice with the Rawls/Nozick/Ambedkar register, 2.3 rights and citizenship with the Hohfeld/UDHR/Article-19 census, 2.4 secularism and nationalism)",
+   "researched": "paper 1 units: V mathematical reasoning and aptitude (number series, letter series, codes, relationships), VII data interpretation (web-checked 2026-11-10) + UGC NET CS&A code-87 syllabus PDF (ugcnetonline.in — the ten units; web-checked 2026-11-15) | exam-gap RUN 5: Economics paper-II unit 2 (macro) scope-noted from the ugcnetonline.in unit lists - national income determination and accounting, social accounting, the GDP/GVA concept family | exam-gap RUN 6: Political Science paper-II unit 1 scope-noted (political theory + the approaches) and unit 2 (research methodology and methods) — the unit-2 fold hosted as pol ch.1 lesson 1.5 (the planned lesson title verbatim) | exam-gap RUN 15 (2026-12-13): the official PS syllabus PDF (ugcnetonline.in/showPdf.php?p1=NTA_All_R_Syllabus/02/Political%20Science_English.pdf) unit 1 'Political Theory' concepts register read verbatim — Liberty, Equality, Justice, Rights, Democracy, Power, Citizenship, Political Traditions; the WRITTEN ch.2 lessons 2.1-2.4 of political-science are the library's owners of the liberty/equality/justice/rights/citizenship cluster (2.1 freedom's two readings, 2.2 equality and social justice with the Rawls/Nozick/Ambedkar register, 2.3 rights and citizenship with the Hohfeld/UDHR/Article-19 census, 2.4 secularism and nationalism) | 2026-12-23 (exam-gap RUN 45 adjacent upgrade, add-only: the ECONOMICS paper-2 units mapped to the shelf — Unit 1 Micro-Economic Analysis (demand analysis Marshallian/Hicksian/revealed-preference, production and costs) -> the written microeconomics book; Unit 2 Macro Economics (national income concepts and measurement; classical and Keynesian output-employment determination) -> macroeconomics ch.1-3 WRITTEN and ch.4 IS-LM STAGED with the 108/108 pin register; corroborated this fire against the official NTA UGC NET Economics paper-2 unit lists (web search corroboration, netugc.com + timesnownews syllabus pages); the CS/maths mapping above untouched)",
    "mathSection": "Paper 1 (teaching/research aptitude, common)",
    "mathUnits": [
     "mathematical reasoning: number series, letter series, codes and coding-decoding, relationships",
@@ -246,7 +246,10 @@
     "internet-of-things",
     "artificial-intelligence",
     "natural-language-processing",
-    "machine-learning"
+    "machine-learning",
+    "economics",
+    "microeconomics",
+    "macroeconomics"
    ],
    "csSection": "Paper 2: Computer Science and Applications (code 87), 10 units",
    "csUnits": [

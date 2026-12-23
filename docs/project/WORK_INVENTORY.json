@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-23 05:31:36 (Asia/Kolkata)",
+  "generated": "2026-12-23 07:06:50 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -101900,7 +101900,7 @@
             "number": 6,
             "slug": "neuroanatomy",
             "title": "The Neuroanatomy Core",
-            "summary": "The brain’s register: the spinal cord’s architecture (the grey-and-white matter, the ascending-and-descending tracts — the corticospinal-and-spinothalamic-and-posterior-column honesty with the clinical hemisection’s Brown-Sequard receipt); the brainstem’s three levels (the midbrain, pons and medulla with the cranial-nerve nuclei’s honesty); the cerebellum’s basal-ganglia registers (the movement’s modulators with the Parkinson’s Huntington’s clinical honesty previewed); the diencephalon (the thalamus as the relay, the hypothalamus as the homeostatic head); the cerebral hemispheres’ lobes-and-areas (the cortical map with the Broca’s Wernicke’s language honesty); the ventricles-and-CSF (the production-and-absorption with the hydrocephalus consequence); and the blood supply (the circle of Willis with the stroke syndromes priced straight).",
+            "summary": "The neuroanatomy core.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -107811,13 +107811,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 719,
-      "totalLines": 865423,
+      "totalLines": 865429,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 820528,
+        "src/data/library (content model + books)": 820534,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -206620,6 +206620,159 @@
           "path": "tsconfig.cg-ch04.json",
           "add": 8,
           "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "146e44976674c4b117c6cc0bae8084b2c6e76056",
+      "short": "146e4497",
+      "date": "2026-12-23 00:02",
+      "message": "maths RUN 158 post-rebase: WORK_INVENTORY regenerated on the union line (figures 57 absorbed; pack verify PASS 1087 on the merged tree; verify-book6-ch04 re-run 102/102) — no token in any file",
+      "filesChanged": 1,
+      "insertions": 228,
+      "deletions": 9,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 228,
+          "del": 9
+        }
+      ]
+    },
+    {
+      "sha": "a26688f67e1fc18fe9f86534cb20833d195e2406",
+      "short": "a26688f6",
+      "date": "2026-12-23 00:02",
+      "message": "maths RUN 158 push record: the figures-57 collision ridden by the FIRST-SHIPPED-STANDS rebase (three conflicts union-resolved NEVER-FORK, pack 1087 + verify 102/102 re-run on the union tree); HEAD synced, ls-remote == HEAD verified — no token in any file",
+      "filesChanged": 2,
+      "insertions": 6,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 3,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "8200f89f4acaa649794f862c7ca7af486fffa4fc",
+      "short": "8200f89f",
+      "date": "2026-12-23 01:33",
+      "message": "exam-gap RUN 45 run-end: the anatomy ch.6 riders PAID IN FULL — the fresh-build SVG audit ladder 40 findings -> 0 across all 16 SVGs of the four neuroanatomy lessons (the haiku-tier fix agent after two empty default-tier deaths + one orchestrator fix: the sylvian-fissure line endpoint shortened clear of the posterior-superior label; the PACK LAW ridden: assemble_anat6 + lib:pack + capped-heap builds at NODE_OPTIONS=2048 x3, one server life per lesson, the OOM law re-banked — build 137 only when chrome survived); e2e-anat6.sh + e2e-anat6-lesson.page.js WRITTEN on the e2e-cellbio4 pattern and RUN 180 PASS / 0 FAIL (4 lessons x desktop-1280/mobile-390/dark; quiz 5/5 LIVE on the pinned keys [1,2,2,3,4]/[1,2,3,3,4]/[3,2,1,0,0]/[4,3,2,2,1]; honest KaTeX floors 15/10/14/18 from the live census 17/11/16/20; no overflow 390 AND 1280; console 0). SLOT 4 STAGED, NOT SHIPPED (the 35-minute law, the run-41 precedent): microeconomics found COMPLETE 11/11 at STATE -> the unit re-derived to macroeconomics ch.4 'The IS-LM Machinery' per the run-5/33 precedent; verify-first COMPLETE pre-prose — pin_check_macro4.py 108/108 (the world-V spine IS Y=3600-100r / LM Y=2000+100r / equilibrium (8, 2800) with every identity; all comparative-statics endpoints (10,3000)/(6,3000)/(8,3200)/(8.6,2860)/(8.5,2850); the crowding-out triplet 400/200/400; all 60 exercise answers 15/lesson at 2/3/3/3/2/2; TWO honest re-picks: the balanced-budget endpoint re-derived to (8.5, 2850) dY=50 ratio 0.5, and the four quiz keys re-picked [0,1,3,4,2]/[4,0,2,1,3]/[2,3,1,4,0]/[0,2,4,3,1] under the EXHAUSTED-PERMUTATION census fact — every whole-library 5-permutation of 120 already shipped across 1082 lessons, even the run-44 anat6 keys sit in today's bank, so the operative bars are the strict whole-book bank + the 111-window donor census + the recent ships); SPEC-CORE.md banked with the four-seat launch contract for RUN 46 wave 1 (part-macro4A..D.ts, assemble_macro4.py, verify-macro-ch04.ts); lesson ids macro-isl-* unused library-wide, prereqs resolve; sibling collisions NEGATIVE at STATE (no dedicated econ lane). RESEARCH DUTY: ugc-net row extended add-only with the ECONOMICS paper-2 mapping (Unit 1 Micro -> the written microeconomics book; Unit 2 Macro -> macro ch.1-3 written + ch.4 staged), corroborated against the official NTA unit lists; SOURCE_LOG provenance. DEFERRALS: the VLM light/dark sweep on the anat6 seats + the deferred cellbio/stat/qchem sweep + the four macro seats ride RUN 46's opening. Ledgers WORKLOG/DETAILED_LOG (root + project) + PROGRESS examGapRun45 + SOURCE_LOG + the pointer -> RUN 46 + WORK_INVENTORY regenerated. No lesson in flight; nothing half-gated; no token in any file",
+      "filesChanged": 21,
+      "insertions": 1651,
+      "deletions": 195,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 14,
+          "del": 6
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 20,
+          "del": 49
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 9,
+          "del": 4
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 5,
+          "del": 2
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 38,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 17,
+          "del": 1
+        },
+        {
+          "path": "docs/research/anatomy-ch06-wip/audit-findings-20261223-0720.json",
+          "add": 830,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch06-wip/part-anat601.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/research/anatomy-ch06-wip/part-anat602.ts",
+          "add": 25,
+          "del": 23
+        },
+        {
+          "path": "docs/research/anatomy-ch06-wip/part-anat603.ts",
+          "add": 10,
+          "del": 10
+        },
+        {
+          "path": "docs/research/anatomy-ch06-wip/part-anat604.ts",
+          "add": 31,
+          "del": 27
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/SPEC-CORE.md",
+          "add": 135,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/pin_check_macro4.py",
+          "add": 251,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat6-lesson.page.js",
+          "add": 46,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat6.sh",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/medical-sciences/anatomy/ch-06.ts",
+          "add": 73,
+          "del": 67
         }
       ]
     }

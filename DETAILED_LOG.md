@@ -328,9 +328,17 @@ STEP-0: anonymous fetch; local f20a498a behind remote 354763db; the fast-forward
 - Deferral: seats 4.4 (body) + 4.5 (pair) ride RUN 158 wave 1 with the proven smaller specs, then the full close chain (assemble_cg4.py -> ch-04.ts -> book.ts swap -> verify-book6-ch04 -> tsc/eslint/pack/build/routes/ledgers). book.ts untouched; ch.4 planned; no lesson in flight. No token in any file.
 
 
-## 2026-12-23 — maths RUN 158 (coordinate-geometry ch.4 'The Circle' CLOSED COMPLETE 5/5)
-Step-0 reconcile: stale-echo reset to 751d5234 (1,148 files backed up to backups/stale-echo-20261223-0635.tar.gz). Swarm: 9 subagent deaths (3 waves) -> orchestrator-writes
-per the staged-seats law: cg404-body + cg405-helpers + cg405-body authored at source; pin corrections E2 (c = −1 -> +1, circle x² + y² − 14x + 4y + 1 = 0) and W5 decimals
-(exact fractions). Assembly: stitch_cg4 5/5 esbuild 0 -> assemble_cg4.py -> ch-04.ts 519,152 chars + book.ts swap (4 of 13). Gates: verify-book6-ch04 102/102; scoped tsc 0
-(derivation-steps + statement/result + tone warn conversions); scoped eslint 0; lib:pack v2 1,087 (+5 EXACTLY) PASS; WORK_INVENTORY regenerated. Deferrals: prod
-build/routes tail -> RUN 159 confirm; e2e-cg4 + ch.4/ch.3 SVG audits + ch.1 VLM sweep ride RUN 159 debt-first. Pointer -> RUN 159. No token in any file.
+## 2026-12-23 — EXAM-GAP RUN 45 (job 555249) detail
+
+- STEP 0: ls-remote a433275b vs local c21510be (571 behind, 0 ahead); strays-backup-20261223-fire0720 (2,790 files, 704M); reset --hard; clean tree.
+- Anatomy ch.6 SVG ladder: 40 -> 0 (fresh-build metric class; 3 build cycles at NODE_OPTIONS=2048; one server life per lesson audit; the OOM law: build 137 when chrome survived, clean otherwise).
+- e2e-anat6.sh + e2e-anat6-lesson.page.js: 180 PASS / 0 FAIL (keys [1,2,2,3,4]/[1,2,3,3,4]/[3,2,1,0,0]/[4,3,2,2,1] live 5/5; KaTeX floors 15/10/14/18 from census 17/11/16/20; vocabulary 357-380).
+- Macro ch.4 staging: pin_check_macro4.py 108/108 (spine + endpoints + 60 exercise answers + key law + id/prereq hygiene); SPEC-CORE.md banked; the exhausted-key census fact logged; seats deferred to RUN 46 wave 1 per the 35-minute law.
+- Research duty: ugc-net economics mapping add-only from the official NTA unit lists; SOURCE_LOG block written.
+## 2026-12-23 — EXAM-GAP RUN 45 (job 555249) detail
+
+- STEP 0: ls-remote a433275b vs local c21510be (571 behind, 0 ahead); strays-backup-20261223-fire0720 (2,790 files, 704M); reset --hard; clean tree.
+- Anatomy ch.6 SVG ladder: 40 -> 0 (fresh-build metric class; 3 build cycles at NODE_OPTIONS=2048; one server life per lesson audit; the OOM law: build 137 when chrome survived, clean otherwise).
+- e2e-anat6.sh + e2e-anat6-lesson.page.js: 180 PASS / 0 FAIL (keys [1,2,2,3,4]/[1,2,3,3,4]/[3,2,1,0,0]/[4,3,2,2,1] live 5/5; KaTeX floors 15/10/14/18 from census 17/11/16/20; vocabulary 357-380).
+- Macro ch.4 staging: pin_check_macro4.py 108/108 (spine + endpoints + 60 exercise answers + key law + id/prereq hygiene); SPEC-CORE.md banked; the exhausted-key census fact logged; seats deferred to RUN 46 wave 1 per the 35-minute law.
+- Research duty: ugc-net economics mapping add-only from the official NTA unit lists; SOURCE_LOG block written.

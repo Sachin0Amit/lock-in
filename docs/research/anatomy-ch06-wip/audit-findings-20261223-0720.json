@@ -1,0 +1,830 @@
+{
+ "anat601": {
+  "lesson": "anat-the-cords-tracts-and-the-hemisection-receipt",
+  "svgs": [
+   {
+    "svg": 0,
+    "cap": "the brainstem panorama with midbrain pons and medulla panels and all ten cranial nerve exits labelled at their levels",
+    "file": "",
+    "lesson": "",
+    "W": 820,
+    "H": 560,
+    "texts": 29,
+    "issues": []
+   },
+   {
+    "svg": 1,
+    "cap": "the midbrain in cross section with tectum, cerebral aqueduct, red nucleus, substantia nigra and crura labelled, beside the 80 percent dopaminergic loss law",
+    "file": "",
+    "lesson": "",
+    "W": 820,
+    "H": 480,
+    "texts": 23,
+    "issues": [
+     {
+      "type": "TEXT/TEXT",
+      "a": "tectum \u00b7 the visual reflex roof",
+      "b": "about 80% of the dopaminergic",
+      "aAt": [
+       464,
+       99,
+       156,
+       13
+      ],
+      "bAt": [
+       562,
+       106,
+       166,
+       13
+      ],
+      "ov": [
+       58.4,
+       5.8
+      ]
+     },
+     {
+      "type": "TEXT/CIRCLE",
+      "a": "red nucleus",
+      "g": "circle#1",
+      "aAt": [
+       209,
+       241,
+       66,
+       12
+      ],
+      "at": [
+       268,
+       246
+      ]
+     },
+     {
+      "type": "TEXT/RECT",
+      "a": "tectum \u00b7 the visual reflex roof",
+      "g": "rect#6",
+      "aAt": [
+       464,
+       99,
+       156,
+       13
+      ],
+      "at": [
+       520,
+       110
+      ]
+     },
+     {
+      "type": "TEXT/RECT",
+      "a": "the aqueduct of Sylvius",
+      "g": "rect#6",
+      "aAt": [
+       464,
+       146,
+       124,
+       13
+      ],
+      "at": [
+       520,
+       148
+      ]
+     },
+     {
+      "type": "TEXT/RECT",
+      "a": "red nucleus \u00b7 superior colliculus level",
+      "g": "rect#6",
+      "aAt": [
+       464,
+       194,
+       194,
+       13
+      ],
+      "at": [
+       520,
+       198
+      ]
+     }
+    ]
+   },
+   {
+    "svg": 2,
+    "cap": "the pyramidal decussation close up with two pyramids of 1 million fibers each, 85 percent crossing and 15 percent staying uncrossed as the anterior corticospinal tract",
+    "file": "",
+    "lesson": "",
+    "W": 820,
+    "H": 520,
+    "texts": 18,
+    "issues": []
+   },
+   {
+    "svg": 3,
+    "cap": "the fourth ventricle floor map with median sulcus, facial colliculus, hypoglossal trigone, vagal trigone, solitarius and vestibular areas labelled",
+    "file": "",
+    "lesson": "",
+    "W": 820,
+    "H": 520,
+    "texts": 14,
+    "issues": [
+     {
+      "type": "TEXT/ELLIPSE",
+      "a": "vestibular area",
+      "g": "ellipse#0",
+      "aAt": [
+       215,
+       236,
+       79,
+       13
+      ],
+      "at": [
+       272,
+       249
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "anat602": {
+  "lesson": "anat-the-brainstems-levels-named",
+  "svgs": [
+   {
+    "svg": 0,
+    "cap": "the circle of Willis scheme with nine named vessels around the ring, the vertebrobasilar inflow from the subclavians, and three territory fans for ACA medial, MCA lateral and PCA occipital",
+    "file": "",
+    "lesson": "",
+    "W": 820,
+    "H": 560,
+    "texts": 24,
+    "issues": [
+     {
+      "type": "TEXT/PATH",
+      "a": "ACA \u00b7 A1",
+      "g": "path#0",
+      "aAt": [
+       235,
+       176,
+       53,
+       13
+      ],
+      "at": [
+       271,
+       189
+      ]
+     },
+     {
+      "type": "TEXT/PATH",
+      "a": "ACA \u00b7 A1",
+      "g": "path#1",
+      "aAt": [
+       411,
+       176,
+       53,
+       13
+      ],
+      "at": [
+       429,
+       189
+      ]
+     },
+     {
+      "type": "TEXT/PATH",
+      "a": "PCA \u00b7 P1",
+      "g": "path#6",
+      "aAt": [
+       504,
+       322,
+       52,
+       13
+      ],
+      "at": [
+       531,
+       335
+      ]
+     },
+     {
+      "type": "TEXT/LINE",
+      "a": "vertebral \u00d7 2",
+      "g": "line#5",
+      "aAt": [
+       358,
+       479,
+       67,
+       12
+      ],
+      "at": [
+       393,
+       492
+      ]
+     },
+     {
+      "type": "TEXT/LINE",
+      "a": "subclavian",
+      "g": "line#6",
+      "aAt": [
+       144,
+       539,
+       53,
+       12
+      ],
+      "at": [
+       150,
+       544
+      ]
+     },
+     {
+      "type": "TEXT/PATH",
+      "a": "ACA \u00b7 medial",
+      "g": "path#4",
+      "aAt": [
+       609,
+       162,
+       79,
+       13
+      ],
+      "at": [
+       609,
+       171
+      ]
+     },
+     {
+      "type": "TEXT/PATH",
+      "a": "MCA \u00b7 lateral",
+      "g": "path#5",
+      "aAt": [
+       666,
+       290,
+       80,
+       13
+      ],
+      "at": [
+       726,
+       291
+      ]
+     },
+     {
+      "type": "TEXT/PATH",
+      "a": "face and arm",
+      "g": "path#5",
+      "aAt": [
+       675,
+       309,
+       63,
+       11
+      ],
+      "at": [
+       720,
+       310
+      ]
+     }
+    ]
+   },
+   {
+    "svg": 1,
+    "cap": "the homunculus territory strip with the medial leg segment bracketed to the ACA and the lateral arm hand and face segments bracketed to the MCA, with the stroke receipts for each",
+    "file": "",
+    "lesson": "",
+    "W": 820,
+    "H": 480,
+    "texts": 27,
+    "issues": [
+     {
+      "type": "TEXT/LINE",
+      "a": "(the ACA side)",
+      "g": "line#2",
+      "aAt": [
+       96,
+       80,
+       64,
+       10
+      ],
+      "at": [
+       140,
+       80
+      ]
+     },
+     {
+      "type": "TEXT/LINE",
+      "a": "(the ACA side)",
+      "g": "line#3",
+      "aAt": [
+       96,
+       80,
+       64,
+       10
+      ],
+      "at": [
+       140,
+       80
+      ]
+     }
+    ]
+   },
+   {
+    "svg": 2,
+    "cap": "the lateral medullary wedge in section with the trigeminal tract, spinothalamic tract, nucleus ambiguus and sympathetic fibers labelled, beside the cross receipt boxes and the five sign chips",
+    "file": "",
+    "lesson": "",
+    "W": 820,
+    "H": 520,
+    "texts": 31,
+    "issues": [
+     {
+      "type": "TEXT/TEXT",
+      "a": "the trigeminal tract",
+      "b": "the RIGHT face loses pain and temp",
+      "aAt": [
+       406,
+       148,
+       122,
+       13
+      ],
+      "bAt": [
+       519,
+       159,
+       242,
+       14
+      ],
+      "ov": [
+       9.2,
+       1.7
+      ]
+     },
+     {
+      "type": "TEXT/TEXT",
+      "a": "the face\u2019s pain and temp, not yet crossed",
+      "b": "the RIGHT face loses pain and temp",
+      "aAt": [
+       406,
+       167,
+       198,
+       11
+      ],
+      "bAt": [
+       519,
+       159,
+       242,
+       14
+      ],
+      "ov": [
+       85.4,
+       5.9
+      ]
+     },
+     {
+      "type": "TEXT/TEXT",
+      "a": "the spinothalamic tract",
+      "b": "the wedge holds the trigeminal tract",
+      "aAt": [
+       406,
+       214,
+       145,
+       13
+      ],
+      "bAt": [
+       544,
+       206,
+       193,
+       13
+      ],
+      "ov": [
+       7.4,
+       4.8
+      ]
+     },
+     {
+      "type": "TEXT/TEXT",
+      "a": "the larynx, pharynx and palate pool",
+      "b": "the LEFT body loses pain and temp",
+      "aAt": [
+       406,
+       295,
+       170,
+       11
+      ],
+      "bAt": [
+       521,
+       289,
+       237,
+       14
+      ],
+      "ov": [
+       55,
+       7.9
+      ]
+     },
+     {
+      "type": "TEXT/RECT",
+      "a": "PICA / vertebral wedge",
+      "g": "rect#1",
+      "aAt": [
+       262,
+       90,
+       136,
+       13
+      ],
+      "at": [
+       266,
+       90
+      ]
+     },
+     {
+      "type": "TEXT/RECT",
+      "a": "the trigeminal tract",
+      "g": "rect#2",
+      "aAt": [
+       406,
+       148,
+       122,
+       13
+      ],
+      "at": [
+       470,
+       149
+      ]
+     },
+     {
+      "type": "TEXT/RECT",
+      "a": "the face\u2019s pain and temp, not yet crossed",
+      "g": "rect#2",
+      "aAt": [
+       406,
+       167,
+       198,
+       11
+      ],
+      "at": [
+       470,
+       168
+      ]
+     },
+     {
+      "type": "TEXT/RECT",
+      "a": "the spinothalamic tract",
+      "g": "rect#2",
+      "aAt": [
+       406,
+       214,
+       145,
+       13
+      ],
+      "at": [
+       470,
+       213
+      ]
+     },
+     {
+      "type": "TEXT/RECT",
+      "a": "the LEFT body\u2019s pain and temp, already crossed",
+      "g": "rect#2",
+      "aAt": [
+       406,
+       233,
+       229,
+       11
+      ],
+      "at": [
+       470,
+       241
+      ]
+     },
+     {
+      "type": "TEXT/RECT",
+      "a": "the nucleus ambiguus",
+      "g": "rect#3",
+      "aAt": [
+       406,
+       276,
+       136,
+       13
+      ],
+      "at": [
+       470,
+       279
+      ]
+     },
+     {
+      "type": "TEXT/RECT",
+      "a": "the larynx, pharynx and palate pool",
+      "g": "rect#3",
+      "aAt": [
+       406,
+       295,
+       170,
+       11
+      ],
+      "at": [
+       470,
+       298
+      ]
+     },
+     {
+      "type": "TEXT/RECT",
+      "a": "the sympathetic fibers",
+      "g": "rect#3",
+      "aAt": [
+       406,
+       330,
+       140,
+       13
+      ],
+      "at": [
+       470,
+       334
+      ]
+     },
+     {
+      "type": "TEXT/RECT",
+      "a": "their loss is the Horner sign",
+      "g": "rect#3",
+      "aAt": [
+       406,
+       349,
+       131,
+       11
+      ],
+      "at": [
+       470,
+       353
+      ]
+     }
+    ]
+   },
+   {
+    "svg": 3,
+    "cap": "the ventricular chain from the lateral ventricles through the foramina of Monro, third ventricle, narrow cerebral aqueduct and fourth ventricle to the subarachnoid space, with the day budget, drain and narrow link panels",
+    "file": "",
+    "lesson": "",
+    "W": 820,
+    "H": 560,
+    "texts": 33,
+    "issues": [
+     {
+      "type": "TEXT/TEXT",
+      "a": "the midline aperture",
+      "b": "the lateral apertures \u00d7 2",
+      "aAt": [
+       281,
+       318,
+       92,
+       10
+      ],
+      "bAt": [
+       371,
+       318,
+       112,
+       10
+      ],
+      "ov": [
+       2.4,
+       10.1
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "anat603": {
+  "lesson": "anat-the-language-areas-honesty",
+  "svgs": [
+   {
+    "svg": 0,
+    "cap": "the dorsal column medial lemniscus ladder with receptor, dorsal column, caudal medulla first relay, sensory decussation, medial lemniscus, VPL thalamus and S1 labelled",
+    "file": "",
+    "lesson": "",
+    "W": 820,
+    "H": 560,
+    "texts": 33,
+    "issues": [
+     {
+      "type": "TINY/PILL",
+      "a": "the receptor \u00b7 skin, joint, spindle",
+      "aAt": [
+       117,
+       534,
+       146,
+       10
+      ],
+      "fs": 9,
+      "note": "chip/pill label below 9.5 \u2014 enlarge the label (and compute the pill width from it)"
+     }
+    ]
+   },
+   {
+    "svg": 1,
+    "cap": "the spinothalamic ladder with nociceptor, dorsal horn second-order neuron, climb of 1 to 2 segments, anterior white commissure crossing, contralateral tract, VPL and S1, beside the 1 to 2 segment offset panel",
+    "file": "",
+    "lesson": "",
+    "W": 820,
+    "H": 520,
+    "texts": 30,
+    "issues": []
+   },
+   {
+    "svg": 2,
+    "cap": "the corticospinal ladder from motor cortex through internal capsule, crus, pons and pyramid to the pyramidal decussation with 85 percent crossing to the lateral tract and 15 percent staying as the anterior tract, beside the pyramid census and live range panels",
+    "file": "",
+    "lesson": "",
+    "W": 820,
+    "H": 540,
+    "texts": 32,
+    "issues": []
+   },
+   {
+    "svg": 3,
+    "cap": "the spinal cord in section at T10 with the right half hemisected, the dorsal column, lateral corticospinal and spinothalamic lanes marked, beside the six-sign Brown-Sequard receipt table with sides right right right left right left",
+    "file": "",
+    "lesson": "",
+    "W": 860,
+    "H": 560,
+    "texts": 42,
+    "issues": [
+     {
+      "type": "TEXT/TEXT",
+      "a": "motor and special sense kept on the untouched half",
+      "b": "left",
+      "aAt": [
+       524,
+       386,
+       294,
+       12
+      ],
+      "bAt": [
+       810,
+       394,
+       20,
+       12
+      ],
+      "ov": [
+       8.6,
+       3.5
+      ]
+     },
+     {
+      "type": "TEXT/ELLIPSE",
+      "a": "R",
+      "g": "ellipse#0",
+      "aAt": [
+       233,
+       96,
+       9,
+       13
+      ],
+      "at": [
+       240,
+       109
+      ]
+     },
+     {
+      "type": "TEXT/ELLIPSE",
+      "a": "L",
+      "g": "ellipse#0",
+      "aAt": [
+       119,
+       96,
+       7,
+       13
+      ],
+      "at": [
+       120,
+       109
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "anat604": {
+  "lesson": "anat-the-circle-and-the-stroke-register",
+  "svgs": [
+   {
+    "svg": 0,
+    "cap": "the fluency by comprehension grid with the four classic aphasia cells and repetition as the third axis",
+    "file": "",
+    "lesson": "",
+    "W": 820,
+    "H": 560,
+    "texts": 23,
+    "issues": []
+   },
+   {
+    "svg": 1,
+    "cap": "lateral surface of the dominant hemisphere with BA 44 and 45 and BA 22 pinned and the arcuate fasciculus arcing between them",
+    "file": "",
+    "lesson": "",
+    "W": 820,
+    "H": 560,
+    "texts": 15,
+    "issues": [
+     {
+      "type": "TEXT/PATH",
+      "a": "parietal lobe",
+      "g": "path#1",
+      "aAt": [
+       445,
+       160,
+       69,
+       13
+      ],
+      "at": [
+       515,
+       160
+      ]
+     },
+     {
+      "type": "TEXT/PATH",
+      "a": "BA 44 + 45",
+      "g": "path#0",
+      "aAt": [
+       95,
+       460,
+       81,
+       15
+      ],
+      "at": [
+       150,
+       470
+      ]
+     },
+     {
+      "type": "TEXT/PATH",
+      "a": "inferior frontal gyrus",
+      "g": "path#0",
+      "aAt": [
+       95,
+       480,
+       108,
+       13
+      ],
+      "at": [
+       203,
+       484
+      ]
+     },
+     {
+      "type": "TEXT/PATH",
+      "a": "posterior superior",
+      "g": "path#0",
+      "aAt": [
+       660,
+       262,
+       94,
+       13
+      ],
+      "at": [
+       731,
+       263
+      ]
+     },
+     {
+      "type": "TEXT/PATH",
+      "a": "temporal gyrus",
+      "g": "path#0",
+      "aAt": [
+       660,
+       278,
+       80,
+       13
+      ],
+      "at": [
+       735,
+       277
+      ]
+     },
+     {
+      "type": "TEXT/PATH",
+      "a": "comprehension map",
+      "g": "path#0",
+      "aAt": [
+       660,
+       296,
+       108,
+       13
+      ],
+      "at": [
+       737,
+       297
+      ]
+     }
+    ]
+   },
+   {
+    "svg": 2,
+    "cap": "the word repetition circuit strip with the conduction cut drawn mid arc",
+    "file": "",
+    "lesson": "",
+    "W": 820,
+    "H": 360,
+    "texts": 13,
+    "issues": []
+   },
+   {
+    "svg": 3,
+    "cap": "the dominance bar with about 95 percent left dominant and about 5 percent atypical",
+    "file": "",
+    "lesson": "",
+    "W": 820,
+    "H": 430,
+    "texts": 12,
+    "issues": []
+   }
+  ]
+ }
+}

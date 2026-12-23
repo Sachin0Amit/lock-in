@@ -348,3 +348,12 @@ STEP-0: anonymous fetch; local f20a498a behind remote 354763db; the fast-forward
 - scripts: fix_sm9_exercise_shape.py, enrich_sm9_a.py, enrich_sm9_a2.py, enrich_sm9_b.py, enrich_sm9_final.py, runend_sm9_enrich.py, census_sm9_wip.ts — all banked in scripts/.
 - no token in any file.
 2026-12-23 — FIGURES LANE RUN 57 (job 557902, trace 202612230605): elementary-algebra 2.3 al-scientific-notation-and-orders-of-magnitude enriched whole on the reconciled tree (HEAD -> d6e6a6cc). Pass A 2/2 body clean (DOM 0; VLM light+dark PASS, banner-slice artifact overturned at margins). Pass B slot-3 isometric diorama raster shipped 5/5, wired + prose-referenced, lazy-load proven (nw=895). Pass C +5 solution SVGs (values code-verified first), 3 real defects fixed at source with recomputed geometry (arrow counts re-audited exact 3/4/3; two-job merge re-attached at the plate; rung line rebuilt as two-line plates with axis-reaching connectors). DOM 0 all 7 expanded; gates: scoped tsc 0 (tsconfig.al-ch02.json; full-repo tsc OOMs at 4GB — logged) / eslint 0 / pack verify PASS 1082 / route 200 / KaTeX 209 0 errors / e2e-al-23 48/48 (desktop+390+dark, quiz 5/5, raster ok). Ledger hygiene: run-44 marker lines dropped from root WORKLOG/DETAILED_LOG/project SOURCE_LOG (union kept). Queue 86/1082; pointer -> run 58 (3.1), styleCursor 4.
+
+
+## 2026-12-23 — EXAM-GAP RUN 45 (job 555249) detail
+
+- STEP 0: ls-remote a433275b vs local c21510be (571 behind, 0 ahead); strays-backup-20261223-fire0720 (2,790 files, 704M); reset --hard; clean tree.
+- Anatomy ch.6 SVG ladder: 40 -> 0 (fresh-build metric class; 3 build cycles at NODE_OPTIONS=2048; one server life per lesson audit; the OOM law: build 137 when chrome survived, clean otherwise).
+- e2e-anat6.sh + e2e-anat6-lesson.page.js: 180 PASS / 0 FAIL (keys [1,2,2,3,4]/[1,2,3,3,4]/[3,2,1,0,0]/[4,3,2,2,1] live 5/5; KaTeX floors 15/10/14/18 from census 17/11/16/20; vocabulary 357-380).
+- Macro ch.4 staging: pin_check_macro4.py 108/108 (spine + endpoints + 60 exercise answers + key law + id/prereq hygiene); SPEC-CORE.md banked; the exhausted-key census fact logged; seats deferred to RUN 46 wave 1 per the 35-minute law.
+- Research duty: ugc-net economics mapping add-only from the official NTA unit lists; SOURCE_LOG block written.

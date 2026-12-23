@@ -2401,3 +2401,6 @@ strays-backup*
 !/scripts/cg4_word_census.ts
 !/scripts/stitch_cg4.py
 !/scripts/e2e-cg3.sh
+
+!scripts/e2e-anat6.sh
+!scripts/e2e-anat6-lesson.page.js

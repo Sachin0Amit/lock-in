@@ -250,3 +250,22 @@
 - **INTERNET: CMU 15-451/15451 course notes (cs.cmu.edu/~15451-s25/notes.pdf, 'Integer sorting' lecture — CLRS ch.8 coverage) + CMU 15-451 selection lecture (cs.cmu.edu/~15451-f23/lectures/lecture01-selection.pdf, CLRS ch.9 coverage) + Stanford CS161 notes (web.stanford.edu/class/archive/cs/cs161/cs161.1258/notes.pdf: stable sorting, decision trees, the comparison lower bound)** — fetched/read via WebSearch snippets this run (the topics confirmed: the comparison-model lower bound, counting/radix/bucket as the model-shift escape, randomized-select + median-of-medians as the ch.9 arc). Theory framing only; zero numbers shipped from these sources (every pinned number comes from pin_check_alg4.py).
 - **The pin engine: docs/research/algo-ch04-wip/pin_check_alg4.py — 88/88 ALL GREEN (stdlib-only, re-runs anywhere).** The engine caught and corrected 21 of the orchestrator's from-memory guesses before any prose: the pi-prefix insertion census (7 not 9), its inversions (3 not 5), lg(12!) = 28.8355 (not 28.8411), lg(1000!) = 8529.4, mergesort C(7) = 14 and C(3) = 3 (the hand-splits were wrong), quicksort best B(8) = 13/B(4) = 4, the Knuth closed form indexed 2(n+1)H_n − 4n (not H_{n+1}), A(8) = 16.9214, the walk witness 6 comparisons (not 10), the build-heap sift bill 14 on OUR witness (our own census, no CLRS figure attribution), the 2nd-min formula n + ⌈lg n⌉ − 2 giving 4/7/9 (the wants were off by one), the select DP 22/9 at n = 3 (the model allows t = r — named), and the finite-n asymptotic honesty (A(500)/(2n ln n) = 0.773 — the −(4−2γ)n term still priced; the ~1.39 n lg n claim stated as asymptotic only).
 - **THE STAGING LAW (working copies):** pin_check_alg4.py + spec-alg401..404.md live in docs/research/algo-ch04-wip/ as the chapter's tracked wip ground (delete at unit completion per the standing step-(2d) law — the close chain rides RUN 71).
+
+
+## 2026-12-23 — EXAM-GAP RUN 45 (job 555249, the 07:20 +08 fire) — provenance
+
+- **ugc-net economics extension (adjacent upgrade, add-only):** the NTA UGC NET
+  Economics paper-2 unit lists corroborated this fire via web search (the
+  netugc.com syllabus guide: Unit 1 Micro-Economic Analysis — demand analysis
+  Marshallian/Hicksian/revealed-preference, production and costs; the
+  timesnownews unit-wise page: Unit 2 Macro Economics — national income
+  concepts and measurement, classical and Keynesian output-employment
+  determination). The ugc-net row's coverageMap extended with
+  economics/microeconomics/macroeconomics tied to the shelf (microeconomics
+  WRITTEN 11/11; macroeconomics ch.1-3 WRITTEN, ch.4 IS-LM staged with the
+  108/108 pin register). The pre-existing CS/maths mapping untouched.
+- **No book downloads this fire** (the unit's prose deferred; the ch.4
+  reference scan rides RUN 46's seats per SPEC-CORE's research note).
+- No image assets this fire; no new internet figures; provenance lines for
+  the anatomy rider fixes: none needed (positional re-seats only, no new
+  sources).
