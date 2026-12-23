@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-23 05:28:21 (Asia/Kolkata)",
+  "generated": "2026-12-23 05:31:36 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -6480,8 +6480,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4014,
-                "readMins": 20,
+                "words": 4307,
+                "readMins": 22,
                 "concepts": [
                   "the standard form a x 10ᵏ",
                   "the canonical clause 1 <= a < 10",
@@ -6515,6 +6515,7 @@
                   "callout": 4,
                   "figure": 2,
                   "table": 2,
+                  "image": 1,
                   "example": 3,
                   "terms": 1,
                   "quiz": 1,
@@ -6540,7 +6541,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 13690
+            "words": 13983
           },
           {
             "number": 3,
@@ -107809,14 +107810,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 718,
-      "totalLines": 859399,
+      "srcFilesTracked": 719,
+      "totalLines": 865423,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 814504,
+        "src/data/library (content model + books)": 820528,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -206403,6 +206404,224 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "51f445693ffe90ffff264b33edfa616ab75fdd26",
+      "short": "51f44569",
+      "date": "2026-12-22 22:54",
+      "message": "figures lane: run 57 — al-scientific-notation-and-orders-of-magnitude 2.3 enriched whole on the reconciled tree (stale-tree reconcile: 0 local-only commits, 22 differing files backed up to strays-backup-20261223-fire33, reset+ff e9e08356->d6e6a6cc; e2e-al-23 harness rewritten on the tracked run-70 shell, whitelisted; tsconfig.al-ch02.json refreshed) — Pass A 2/2 body clean (DOM 0 basic+expanded; VLM light+dark PASS, the top-banner sheet slice proven a crop-offset artifact by generous-margin re-crops, third documented overturn); Pass B slot-3 isometric miniature diorama raster SHIPPED first-attempt (the rungs-of-scale terraced scene, text-free generation, webp q88 63,640 bytes, 5/5 layer-2 audit, kind:'image' wired with teaching caption/alt, prose-referenced, lazy-load proven naturalWidth 895, public/ copied into standalone + restart); Pass C +5 solution SVGs wired with code-verified values (shift-trio 3400/89200/0.0047, digit-roles 2-vs-3 sig figs, two-job quotient 9.6/3.2=3, sunlight journey 5x10^2 s, rung line -2/6/9 with coefficient ties) — THREE real defects fixed at source with recomputed geometry (sheet-scale arrow miscounts overturned at full res + arrows enlarged/labels re-seated -> counts EXACT 3/4/3; two-job merge's floating ends -> both horizontals meet at centre + one drop-arrow onto the plate; rung line's text-slicing connectors + 12px floating ends -> rebuilt as two-line white plates, text-free connectors extended to the axis, red mis-use -> green winners); DOM 0 all 7 expanded; VLM light+dark PASS all; gates: scoped tsc 0 (tsconfig.al-ch02.json; full-repo tsc OOMs at the 4GB wall even at 3.2GB heap — the library outgrew the sandbox envelope, the sibling lanes' scoped precedent ridden + logged) / scoped eslint 0 / pack verify PASS 1082 / route 200 / KaTeX 209 nodes 0 errors / e2e-al-23 48/48 desktop 1280 + mobile 390 + dark (quiz 5/5 on seated keys 2/1/1/2/1, raster naturalWidth>0 all modes, no overflow, console 0); LEDGER HYGIENE: the run-44 rebase's live conflict-marker lines dropped line-anchored from root WORKLOG + root DETAILED_LOG + project SOURCE_LOG (both union sides kept, the RUN-32/33 precedent); ledgers WORKLOG both + FIGURE_AUDIT_LOG +9 + SOURCE_LOG raster provenance + queue touched 2->7 done (86/1082) + pointer -> run 58 (al-what-a-polynomial-is-terms-degree-and-family 3.1, styleCursor 4 paper-cut collage) + WORK_INVENTORY regenerated (PROGRESS counts legitimately unchanged, authoring-owned, honest note); no token in any file",
+      "filesChanged": 14,
+      "insertions": 940,
+      "deletions": 108,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 20,
+          "del": 13
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 97,
+          "del": 46
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 523,
+          "del": 38
+        },
+        {
+          "path": "public/figures/elementary-algebra/al-scientific-notation-and-orders-of-magnitude.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-al-23.page.js",
+          "add": 4,
+          "del": 2
+        },
+        {
+          "path": "scripts/e2e-al-23.sh",
+          "add": 8,
+          "del": 7
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-02.ts",
+          "add": 248,
+          "del": 1
+        },
+        {
+          "path": "tsconfig.al-ch02.json",
+          "add": 2,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "a433275be44fe93af1bdcb9425415beefb711ee4",
+      "short": "a433275b",
+      "date": "2026-12-22 22:55",
+      "message": "figures lane: run 57 push record — 51f44569 pushed second-try after the maths RUN 157 collision (rebase + union-resolve NEVER-FORK; ls-remote == HEAD == 51f44569 verified; no token in any file)",
+      "filesChanged": 2,
+      "insertions": 6,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 3,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "768ea004d3a2f7af5be46d2bd7cac478254844b2",
+      "short": "768ea004",
+      "date": "2026-12-23 00:01",
+      "message": "maths RUN 158 rebase onto figures RUN 57: shared ledgers union-resolved NEVER-FORK (root WORKLOG + project SOURCE_LOG both sides kept; WORK_INVENTORY taken theirs then regenerated on the union tree)",
+      "filesChanged": 21,
+      "insertions": 10943,
+      "deletions": 63,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 48,
+          "del": 1
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 48,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 506,
+          "del": 38
+        },
+        {
+          "path": "docs/research/cg-ch04-wip/SPEC-cg404-body.md",
+          "add": 160,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch04-wip/SPEC-cg405-body.md",
+          "add": 144,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch04-wip/SPEC-cg405-full.md",
+          "add": 172,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch04-wip/SPEC-cg405-helpers.md",
+          "add": 122,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch04-wip/SPEC-rider-debt-first.md",
+          "add": 84,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch04-wip/part-cg404-body.ts",
+          "add": 541,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch04-wip/part-cg404.ts",
+          "add": 1175,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch04-wip/part-cg405-body.ts",
+          "add": 509,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch04-wip/part-cg405-helpers.ts",
+          "add": 550,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch04-wip/part-cg405.ts",
+          "add": 1059,
+          "del": 0
+        },
+        {
+          "path": "scripts/stitch_cg4.py",
+          "add": 9,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/mathematics/coordinate-geometry/book.ts",
+          "add": 7,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/mathematics/coordinate-geometry/ch-04.ts",
+          "add": 5776,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.cg-ch04.json",
+          "add": 8,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -206412,7 +206631,7 @@
     "chaptersWritten": 240,
     "chaptersInProgress": 0,
     "lessonsWritten": 1087,
-    "wordsAuthored": 8373019,
+    "wordsAuthored": 8373312,
     "termsDefined": 9779,
     "quizItems": 5435,
     "exerciseQuestions": 12393,
@@ -206422,7 +206641,7 @@
       "heading": 7201,
       "list": 957,
       "terms": 1398,
-      "image": 148,
+      "image": 149,
       "equation": 1244,
       "figure": 3978,
       "derivation": 1723,
