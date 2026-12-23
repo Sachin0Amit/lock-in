@@ -2734,3 +2734,6 @@ RESEARCH DUTY: the run-44 reference scan banked in SOURCE_LOG.md (Last's LIVE + 
 - **LEDGERS:** PROGRESS engRun35; both WORKLOGs + both DETAILED_LOGs appended (this record); both SOURCE_LOGs carry the provenance note (no NEW downloads this fire — the chapter's ground stands on RUN 33's banked scan); WORK_INVENTORY regenerated on the closed book; the pointer -> ENG RUN 36 (theory-of-machines ch.1 ground, the registry's THIRD engineering book).
 - **NO-TOKEN LAW:** the PAT lived only inside the single-use HTTPS push URLs (never written to any file, config, log, message or commit, never echoed; push output credential-masked).
 
+
+## 2026-12-23 — ENG RUN 35 PUSH RECORD — 9621be02..b70c7021 synced FIRST TRY: the run's single bank commit (24 files, 3504 insertions — ch-09.ts + the book.ts swap + the seven RUN 35 scripts + the four audited/re-seated wip parts + the eight ledgers + the pointer) pushed via the one-time PAT URL; anonymous ls-remote confirms refs/heads/main == b70c702140a5f2f3b6e53d03ded36ff935d503ec == local HEAD at this record's writing. The PAT lived only inside the single-use HTTPS push URL (never written to any file, config, log, message or commit, never echoed; push output credential-masked). No token in any file.
+
