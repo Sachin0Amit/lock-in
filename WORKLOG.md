@@ -2832,3 +2832,5 @@ pointer records. book.ts's ch.4 swap is type-safe (scoped tsc 0) — the dev/pro
 - **LEDGERS:** PROGRESS csRun72; this WORKLOG + project WORKLOG + both DETAILED_LOGs appended; the CS pointer → RUN 73. SOURCE_LOG: no new sources this run (a close-chain — no authoring, no reference fetches; the ch.5 scan rides RUN 73). No token in any file.
 
 ## 2026-12-24 — CS RUN 72 PUSH RECORD — aa947d5d..ac97872d synced FIRST TRY on the one-time HTTPS URL; ls-remote via the same one-time URL form confirms refs/heads/main == ac97872d98dee488ad0aeebe66c6c5ed50ee29a9 == local HEAD at this record's writing. The PAT lived only inside the two single-use HTTPS push/ls-remote URLs (never written to any file, config, log, message or commit, never echoed; output credential-masked). Tree clean (the untracked strays-backup and reference working copies stay untracked local per the standing laws). No token in any file.
+
+## 2026-12-24 — CS RUN 72 SECOND PUSH — the push record itself shipped: ac97872d..35ac696c synced first try; ls-remote == HEAD == 35ac696ceea2c0085d548aba99903b67435961cd verified. Run ends SYNCED, tree clean, no lesson in flight. No token.
