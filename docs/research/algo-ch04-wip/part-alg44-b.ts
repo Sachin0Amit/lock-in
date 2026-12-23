@@ -32,7 +32,7 @@ function alg44SelectDPPanelSvg(): string {
   art += `<text x="276" y="182" text-anchor="middle" font-size="10.5" fill="#334155">0 further comparisons</text>`
   art += `<rect x="356" y="150" width="140" height="38" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>`
   art += `<text x="426" y="174" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">r below t → keep RIGHT</text>`
-  art += `<text x="240" y="132" text-anchor="middle" font-size="10.5" fill="#64748b">the pivot lands at rank r: one side dies, one side recurses, and equality stops the hunt</text>`
+  art += `<text x="240" y="200" text-anchor="middle" font-size="10.5" fill="#64748b">the pivot lands at rank r: one side dies, one recurses, equality stops the hunt</text>`
   const rows = [
     { y: 64, t1: 'CASE r = 1 · probability 1/3 · the pivot is the smallest', t2: 'the target hides right: recurse on 2 keys, E(2, 1) = 1' },
     { y: 126, t1: 'CASE r = 2 · probability 1/3 · here r = t', t2: 'the model stops, honestly named — 0 further comparisons' },
@@ -71,7 +71,7 @@ export const blocks44b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Part A priced the extremes exactly; now the median, where no bracket helps. The chapter\'s most successful engine is the right starting point: partition, the machine seat 4.2 already priced inside quicksort. Choose a pivot, sweep the register once — $n - 1$ comparisons — and the sweep leaves the smaller keys on the left, the larger on the right, and the pivot at its FINAL rank r, the rank it would hold in the sorted order. Quicksort then recurses on both sides, and that both-sides sum is precisely what compounds into its $n \\lg n$-shaped expected bill. Selection notices something greedy and true: to find the k-th smallest, exactly one side contains the answer. If the pivot lands at $r > k$, the target hides among the $r - 1$ keys to the left; if $r < k$, among the $n - r$ keys to the right; if $r = k$, the pivot itself is the answer and the hunt is over.',
+    text: 'Part A priced the extremes exactly; now the median, where no bracket helps. The chapter\'s most successful engine is the right starting point: partition, the machine seat 4.2 already priced inside quicksort. Choose a pivot, sweep the register once — n - 1 \\text{ comparisons} — and the sweep leaves the smaller keys on the left, the larger on the right, and the pivot at its FINAL rank r, the rank it would hold in the sorted order. Quicksort then recurses on both sides, and that both-sides sum is precisely what compounds into its $n \\lg n$-shaped expected bill. Selection notices something greedy and true: to find the k-th smallest, exactly one side contains the answer. If the pivot lands at $r > k$, the target hides among the $r - 1$ keys to the left; if $r < k$, among the $n - r$ keys to the right; if $r = k$, the pivot itself is the answer and the hunt is over.',
   },
   {
     kind: 'para',
@@ -96,12 +96,12 @@ export const blocks44b: Block[] = [
     title: 'The E(3) enumeration: three pivot cases, three targets',
     statement: 'Compute E(3) directly from the (r, t) dynamic program, walking every pivot case at every target, with t = r allowed as a stopping case.',
     steps: [
-      { label: 'the model, named honestly', formula: '$E(n, t) = (n - 1) + \\frac{1}{n} \\big( \\sum_{r < t} E(n - r,\\, t - r) + \\sum_{r > t} E(r - 1,\\, t) \\big)$', explanation: 'Each call pays n − 1 for the partition, then recurses on exactly one side; the sum r = t term is absent because it contributes zero, the case the model explicitly allows.' },
-      { label: 'the base', formula: '$E(1, t) = 0, \\;\\; E(2, 1) = E(2, 2) = 1$', explanation: 'A one-key hunt is free; a two-key hunt pays one partition comparison and then either stops or recurses on a single key — so E(2) = 1, the first pinned value.' },
-      { label: 'target t = 1', formula: '$E(3, 1) = 2 + \\frac{1}{3}(0 + E(1, 1) + E(2, 1)) = 2 + \\frac{1}{3} = \\frac{7}{3}$', explanation: 'At r = 1 the pivot IS the minimum and the hunt stops; at r = 2 and r = 3 the target hides left, in subproblems of size 1 and 2 respectively.' },
-      { label: 'target t = 2', formula: '$E(3, 2) = 2 + \\frac{1}{3}(E(2, 1) + 0 + E(2, 2)) = 2 + \\frac{2}{3} = \\frac{8}{3}$', explanation: 'The median hunt: r = 1 keeps the right side, r = 2 stops with t = r, r = 3 keeps the left side — the three cases the figure boxes beside the strip.' },
-      { label: 'target t = 3', formula: '$E(3, 3) = \\frac{7}{3}$', explanation: 'The mirror of t = 1: stopping early at r = 3, otherwise recursing right into sizes 2 and 1. Symmetry makes the two extreme targets identical, as they must be.' },
-      { label: 'the average over t', formula: '$E(3) = \\frac{1}{3} \\left( \\frac{7}{3} + \\frac{8}{3} + \\frac{7}{3} \\right) = \\frac{22}{9} \\approx 2.4444$', explanation: 'With the target uniform, the three rows average into the pinned E(3): the middle target is the dearest because no pivot rank stops it for free except exactly r = 2.' },
+      { label: 'the model, named honestly', formula: 'E(n, t) = (n - 1) + \\frac{1}{n} \\big( \\sum_{r < t} E(n - r,\\, t - r) + \\sum_{r > t} E(r - 1,\\, t) \\big)', explanation: 'Each call pays n − 1 for the partition, then recurses on exactly one side; the sum r = t term is absent because it contributes zero, the case the model explicitly allows.' },
+      { label: 'the base', formula: 'E(1, t) = 0, \\;\\; E(2, 1) = E(2, 2) = 1', explanation: 'A one-key hunt is free; a two-key hunt pays one partition comparison and then either stops or recurses on a single key — so E(2) = 1, the first pinned value.' },
+      { label: 'target t = 1', formula: 'E(3, 1) = 2 + \\frac{1}{3}(0 + E(1, 1) + E(2, 1)) = 2 + \\frac{1}{3} = \\frac{7}{3}', explanation: 'At r = 1 the pivot IS the minimum and the hunt stops; at r = 2 and r = 3 the target hides left, in subproblems of size 1 and 2 respectively.' },
+      { label: 'target t = 2', formula: 'E(3, 2) = 2 + \\frac{1}{3}(E(2, 1) + 0 + E(2, 2)) = 2 + \\frac{2}{3} = \\frac{8}{3}', explanation: 'The median hunt: r = 1 keeps the right side, r = 2 stops with t = r, r = 3 keeps the left side — the three cases the figure boxes beside the strip.' },
+      { label: 'target t = 3', formula: 'E(3, 3) = \\frac{7}{3}', explanation: 'The mirror of t = 1: stopping early at r = 3, otherwise recursing right into sizes 2 and 1. Symmetry makes the two extreme targets identical, as they must be.' },
+      { label: 'the average over t', formula: 'E(3) = \\frac{1}{3} \\left( \\frac{7}{3} + \\frac{8}{3} + \\frac{7}{3} \\right) = \\frac{22}{9} \\approx 2.4444', explanation: 'With the target uniform, the three rows average into the pinned E(3): the middle target is the dearest because no pivot rank stops it for free except exactly r = 2.' },
     ],
     result: 'E(3) = 22/9 ≈ 2.4444 comparisons — the full three-case walk, boxed beside the pivot-rank strip in the figure, with E(2) = 1 confirmed on the way.',
   },

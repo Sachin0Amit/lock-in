@@ -64,8 +64,8 @@ function alg41ComparisonCensusSvg(): string {
     art += `<text x="18" y="${y + 18}" font-size="12.5" font-weight="700" fill="#1e293b">${name}</text>`
     art += `<text x="18" y="${y + 35}" font-size="10.5" fill="#64748b">${sub}</text>`
     art += `<text x="250 + ${cells.length - 1} * 74 + 96" y="${y + 27}" font-size="0" fill="#1e293b"> </text>`
-    art += `<rect x="${250 + cells.length * 74 - 62 + 26}" y="${y + 2}" width="118" height="38" rx="9" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`
-    art += `<text x="${250 + cells.length * 74 - 62 + 85}" y="${y + 26}" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">${bill}</text>`
+    art += `<rect x="${250 + (cells.length - 1) * 74 + 88}" y="${y + 2}" width="132" height="38" rx="9" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`
+    art += `<text x="${250 + (cells.length - 1) * 74 + 154}" y="${y + 26}" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">${bill}</text>`
     return art
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-label="The comparison census on three lanes: the already-sorted register 1 2 3 4 5 6 costs 5 comparisons; our pi-prefix register 3 1 4 1 5 9 costs 7; the reversed register 6 5 4 3 2 1 costs 15. Same six keys, same method, bills set by the starting order." font-family="ui-sans-serif, system-ui, sans-serif">
@@ -99,7 +99,7 @@ function alg41InversionBridgeSvg(): string {
   <text x="480" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE INVERSION BRIDGE — three arcs, three repairs</text>
   <text x="480" y="54" text-anchor="middle" font-size="11.5" fill="#64748b">a pair (larger earlier, smaller later) is an inversion; the sort exists to flip every arc</text>
   ${arc(0, 1, '(3, 1)', '#2563eb', 96)}
-  ${arc(0, 3, '(3, 1)', '#7c3aed', 66)}
+  ${arc(0, 3, '(3, 1)', '#7c3aed', 78)}
   ${arc(2, 3, '(4, 1)', '#059669', 96)}
   ${art}
   <text x="480" y="262" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">inversions([3, 1, 4, 1, 5, 9]) = 3 — and insertion sort's scan witnesses each exactly once</text>
@@ -179,30 +179,31 @@ function alg41DecisionTree4Svg(): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" role="img" aria-label="The four-key optimal decision tree drawn to depth 3: the root compares a and b; each branch compares a second pair; each third-level node compares a third pair or settles an order directly. The leaf census panel beside it reads: 24 outcomes, so depth is at least lg 24 = 4.585, hence at least 5 comparisons — and the optimal tree achieves exactly 5." font-family="ui-sans-serif, system-ui, sans-serif">
   <text x="470" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE FOUR-KEY DECISION TREE — drawn to depth 3, counted to 24 leaves</text>
   ${node(400, 64, 'a : b', '#2563eb')}
-  ${edge(400, 80, 262, 128, 'a<b', '#059669', 316, 108)}
+  ${edge(400, 80, 262, 128, 'a&lt;b', '#059669', 316, 108)}
   ${edge(400, 80, 538, 128, 'a>b', '#dc2626', 548, 108)}
   ${node(262, 144, 'c : d', '#2563eb', 96)}
   ${node(538, 144, 'b : c', '#2563eb', 96)}
-  ${edge(262, 160, 190, 210, 'c<d', '#059669', 200, 190)}
+  ${edge(262, 160, 190, 210, 'c&lt;d', '#059669', 200, 190)}
   ${edge(262, 160, 336, 210, 'c>d', '#dc2626', 330, 190)}
-  ${edge(538, 160, 466, 210, 'b<c', '#059669', 474, 190)}
+  ${edge(538, 160, 466, 210, 'b&lt;c', '#059669', 474, 190)}
   ${edge(538, 160, 612, 210, 'b>c', '#dc2626', 606, 190)}
   ${node(190, 226, 'a : c', '#7c3aed', 84)}
   ${node(336, 226, 'a : c', '#7c3aed', 84)}
   ${node(466, 226, 'a : d', '#7c3aed', 84)}
   ${node(612, 226, 'b : d', '#7c3aed', 84)}
-  <rect x="716" y="86" width="240" height="220" rx="12" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
+  <rect x="716" y="86" width="240" height="240" rx="12" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
   <text x="836" y="116" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">THE LEAF CENSUS</text>
-  <text x="732" y="146" font-size="12" fill="#334155">4 distinct keys → 4! = 24 outcomes</text>
-  <text x="732" y="172" font-size="12" fill="#334155">a binary tree reaching 24 leaves</text>
-  <text x="732" y="192" font-size="12" fill="#334155">needs depth ≥ lg 24 = 4.5850</text>
-  <text x="732" y="224" font-size="13.5" font-weight="800" fill="#1e293b">hence ≥ ⌈4.5850⌉ = 5 comparisons</text>
-  <text x="732" y="252" font-size="12" fill="#059669">the optimal tree achieves exactly 5 —</text>
-  <text x="732" y="270" font-size="12" fill="#059669">every root-to-leaf path 5 edges long</text>
-  <text x="732" y="292" font-size="10.5" fill="#64748b">the drawing compresses depth 3+; the census counts all 24</text>
+  <text x="726" y="146" font-size="12" fill="#334155">4 distinct keys → 4! = 24 outcomes</text>
+  <text x="726" y="172" font-size="12" fill="#334155">a binary tree reaching 24 leaves</text>
+  <text x="726" y="192" font-size="12" fill="#334155">needs depth ≥ lg 24 = 4.5850</text>
+  <text x="726" y="226" font-size="12.5" font-weight="800" fill="#1e293b">hence ≥ ⌈4.5850⌉ = 5 comparisons</text>
+  <text x="726" y="254" font-size="11.5" fill="#059669">the optimal tree achieves exactly 5 —</text>
+  <text x="726" y="272" font-size="11.5" fill="#059669">every root-to-leaf path 5 edges long</text>
+  <text x="726" y="296" font-size="10.5" fill="#64748b">the drawing compresses depth 3+;</text>
+  <text x="726" y="312" font-size="10.5" fill="#64748b">the census counts all 24 leaves</text>
   <text x="400" y="300" text-anchor="middle" font-size="11.5" fill="#64748b">⋮  the third level settles each branch's remaining pair — the full tree fans to 24 leaves  ⋮</text>
   <rect x="150" y="368" width="680" height="66" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
-  <text x="490" y="394" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">24 outcomes → depth ≥ lg 24 = 4.585 → 5 comparisons — the bound, and the optimal tree meets it</text>
+  <text x="490" y="394" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">24 outcomes → depth ≥ lg 24 = 4.585 → 5 comparisons — the bound, and the optimal tree meets it</text>
   <text x="490" y="418" text-anchor="middle" font-size="11" fill="#64748b">every comparison sort of 4 distinct keys walks some root-to-leaf path; the longest path IS its worst-case bill</text>
 </svg>`
 }
@@ -218,7 +219,7 @@ function alg41StirlingGapSvg(): string {
     ['1000', 8529.3980, 8529.3979, '+0.0001'],
   ]
   const bandX = [90, 250, 420, 590, 780]
-  const hOf = (v: number): number => Math.log2(v) * 38
+  const hOf = (v: number): number => Math.log2(v) * 20
   let art = ''
   data.forEach(([n, exact, stir, gap], i) => {
     const x = bandX[i]
@@ -345,7 +346,7 @@ function alg41ThreeKeyTreeSolSvg(): string {
   ${leaf(860, 318, 'c &lt; b &lt; a', '#7c3aed')}
   <text x="320" y="356" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">depth 2 — the fast paths finish early</text>
   <text x="790" y="356" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">depth 3 — the survivors meet</text>
-  <rect x="240" y="376" width="440" height="30" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <rect x="200" y="376" width="520" height="30" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
   <text x="460" y="396" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">6 leaves = 3!; two paths of 2, four paths of 3 — worst case 3 = ⌈lg 6⌉</text>
 </svg>`
 }
@@ -628,13 +629,13 @@ function alg42MergeLedgerSvg(): string {
   <text x="385" y="300" text-anchor="middle" font-size="11" fill="#64748b">leaf · bill 0</text>
   <text x="615" y="300" text-anchor="middle" font-size="11" fill="#64748b">leaf · bill 0</text>
   <text x="745" y="300" text-anchor="middle" font-size="11" fill="#64748b">leaf · bill 0</text>
-  <rect x="390" y="308" width="220" height="46" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.6"/>
-  <text x="500" y="328" text-anchor="middle" font-size="13.5" font-weight="700" fill="#059669">1 + 1 + 3 = 5 comparisons</text>
-  <text x="500" y="346" text-anchor="middle" font-size="11.5" fill="#334155">C(4) = 5 — the exact census at size four</text>
-  <text x="70" y="330" font-size="12.5" font-weight="700" fill="#7c3aed">the ch.3 tree, now an invoice:</text>
-  <text x="70" y="348" font-size="12" fill="#334155">the split tree you learned to draw</text>
-  <text x="70" y="366" font-size="12" fill="#334155">becomes a bill you can sum to</text>
-  <text x="70" y="384" font-size="12" fill="#334155">the unit comparison</text>
+  <rect x="390" y="306" width="220" height="40" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.6"/>
+  <text x="500" y="331" text-anchor="middle" font-size="13.5" font-weight="700" fill="#059669">1 + 1 + 3 = 5 comparisons</text>
+  <text x="500" y="366" text-anchor="middle" font-size="11.5" fill="#334155">C(4) = 5 — the exact census at size four</text>
+  <text x="70" y="316" font-size="12.5" font-weight="700" fill="#7c3aed">the ch.3 tree, now an invoice:</text>
+  <text x="70" y="334" font-size="12" fill="#334155">the split tree you learned to draw</text>
+  <text x="70" y="352" font-size="12" fill="#334155">becomes a bill you can sum to</text>
+  <text x="70" y="370" font-size="12" fill="#334155">the unit comparison</text>
   <text x="500" y="388" text-anchor="middle" font-size="12" fill="#64748b">annotation strip — three facts the ledger fixes: the split is forced (2 + 2), the merge bills are forced (n − 1),</text>
   <text x="500" y="406" text-anchor="middle" font-size="12" fill="#64748b">so the total 5 is forced — no input, lucky or cruel, can move it; and at 8 keys the same ledger sums to 17,</text>
   <text x="500" y="424" text-anchor="middle" font-size="12" fill="#64748b">which is exactly n lg n − n + 1 at the power of two — the closed form the derivation below earns</text>
@@ -714,7 +715,7 @@ export const blocks42a: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'Figure 1. The mergesort ledger on the witness [5, 2, 8, 1]: the split tree of chapter 3 turned into an invoice, each internal node stamped with its n − 1 merge bill, the three bills boxed at 5.',
+    caption: 'The mergesort ledger on the witness [5, 2, 8, 1]: the split tree of chapter 3 turned into an invoice, each internal node stamped with its n − 1 merge bill, the three bills boxed at 5.',
     svg: alg42MergeLedgerSvg(),
   },
   {
@@ -885,8 +886,8 @@ function alg42HarmonicCurveSvg(): string {
   <line x1="100" y1="60" x2="100" y2="340" stroke="#94a3b8" stroke-width="1.3"/>
   <line x1="100" y1="340" x2="900" y2="340" stroke="#94a3b8" stroke-width="1.3"/>
   <line x1="100" y1="298" x2="900" y2="91" stroke="#d97706" stroke-width="1.6" stroke-dasharray="7 5"/>
-  <text x="640" y="112" font-size="12" font-weight="700" fill="#d97706">the asymptote 1.39 lg n — slope 2 ln 2</text>
-  <text x="640" y="128" font-size="11" fill="#d97706">the dots ride below it: the correction is real money</text>
+  <text x="150" y="104" font-size="12" font-weight="700" fill="#d97706">the asymptote 1.39 lg n — slope 2 ln 2</text>
+  <text x="150" y="120" font-size="11" fill="#d97706">the dots ride below it: the correction is real money</text>
   <polyline points="100,325 260,304 420,277 580,245 740,209 900,171" fill="none" stroke="#2563eb" stroke-width="2"/>
   <circle cx="100" cy="325" r="5" fill="#2563eb"/>
   <circle cx="260" cy="304" r="5" fill="#2563eb"/>
@@ -920,7 +921,7 @@ export const blocks42b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Quicksort keeps half of the divide-and-conquer skeleton and gambles away the other half. The recursion is the same shape — sort a segment by splitting it into smaller segments — but the split is no longer structural. Quicksort picks a **pivot** (here: the last element of the segment, the classic textbook choice), **partitions** the segment around it, and recurses on the two sides. The partition is beautifully honest: it compares every non-pivot key against the pivot exactly once, so an $n$-key partition always bills exactly $n - 1$ comparisons. The gamble lives entirely in *where the pivot lands*: if it lands mid-segment, the two sides are near-halves and the recursion looks like mergesort\'s; if it lands at the edge, one side is empty and nothing has been learned except that one key was in the wrong place to ask about.',
+    text: 'Quicksort keeps half of the divide-and-conquer skeleton and gambles away the other half. The recursion is the same shape — sort a segment by splitting it into smaller segments — but the split is no longer structural. Quicksort picks a **pivot** (here: the last element of the segment, the classic textbook choice), **partitions** the segment around it, and recurses on the two sides. The partition is beautifully honest: it compares every non-pivot key against the pivot exactly once, so an $n$-key partition always bills exactly n - 1 \\text{ comparisons}. The gamble lives entirely in *where the pivot lands*: if it lands mid-segment, the two sides are near-halves and the recursion looks like mergesort\'s; if it lands at the edge, one side is empty and nothing has been learned except that one key was in the wrong place to ask about.',
   },
   {
     kind: 'para',
@@ -940,7 +941,7 @@ export const blocks42b: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'Figure 2. The gamble panel: three inputs into the same code — six sorted keys (cane tree, bill 15), the five-key witness (bill 6), eight lucky keys (balanced tree, bill 13). The scan is honest; the split shape decides everything.',
+    caption: 'The gamble panel: three inputs into the same code — six sorted keys (cane tree, bill 15), the five-key witness (bill 6), eight lucky keys (balanced tree, bill 13). The scan is honest; the split shape decides everything.',
     svg: alg42QuicksortGambleSvg(),
   },
   {
@@ -953,7 +954,7 @@ export const blocks42b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Now the bad news, priced with the same ledger discipline. On an already-sorted segment, the last-element pivot is the *maximum*, so every partition splits into $n - 1$ keys on one side and zero on the other: one key settled per partition, at a cost of $n - 1$ comparisons each. The recursion never branches — it slithers. Writing $W(n)$ for the worst-case bill, the census is $W(n) = (n - 1) + W(n - 1)$ with $W(1) = 0$, and the unrolling is a single staircase.',
+    text: 'Now the bad news, priced with the same ledger discipline. On an already-sorted segment, the last-element pivot is the *maximum*, so every partition splits into $n - 1$ keys on one side and zero on the other: one key settled per partition, at a cost of n - 1 \\text{ comparisons} each. The recursion never branches — it slithers. Writing $W(n)$ for the worst-case bill, the census is $W(n) = (n - 1) + W(n - 1)$ with $W(1) = 0$, and the unrolling is a single staircase.',
   },
   {
     kind: 'derivation',
@@ -1066,7 +1067,7 @@ export const blocks42b: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'Figure 3. The harmonic climb: A(n)/n at the six engine points, chasing the dashed asymptote of slope 1.39 lg n — with the honest annotation that the −(4 − 2γ)·n term is still priced at n = 500 (ratio 0.773).',
+    caption: 'The harmonic climb: A(n)/n at the six engine points, chasing the dashed asymptote of slope 1.39 lg n — with the honest annotation that the −(4 − 2γ)·n term is still priced at n = 500 (ratio 0.773).',
     svg: alg42HarmonicCurveSvg(),
   },
   {
@@ -1149,8 +1150,8 @@ function alg42HeapSiftSvg(): string {
   <circle cx="470" cy="310" r="22" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
   <text x="470" y="315" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">7</text>
   <text x="442" y="306" text-anchor="end" font-size="11" fill="#64748b">a10</text>
-  <text x="560" y="140" font-size="11" fill="#64748b">a sift of one level bills 1–2:</text>
-  <text x="560" y="156" font-size="11" fill="#64748b">pick the larger child, compare, sink</text>
+  <text x="660" y="66" text-anchor="middle" font-size="11" fill="#64748b">a sift of one level bills 1–2:</text>
+  <text x="660" y="80" text-anchor="middle" font-size="11" fill="#64748b">pick the larger child, compare, sink</text>
   <rect x="800" y="86" width="176" height="150" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
   <text x="812" y="106" font-size="11.5" font-weight="700" fill="#334155">s1 · sift at a5 (16): 1</text>
   <text x="812" y="128" font-size="11.5" font-weight="700" fill="#334155">s2 · sift at a4 (2): 2</text>
@@ -1166,9 +1167,9 @@ function alg42HeapSiftSvg(): string {
   <text x="60" y="386" font-size="12" fill="#334155">every level of descent costs a larger-child pick</text>
   <text x="60" y="404" font-size="12" fill="#334155">(1 comparison for two children, 1 for one)</text>
   <text x="60" y="422" font-size="12" fill="#334155">plus one node-versus-child comparison</text>
-  <text x="560" y="384" text-anchor="middle" font-size="12" fill="#64748b">the sifted heap reads [16, 14, 10, 8, 7, 9, 3, 2, 4, 1] — every parent now dominates its children —</text>
-  <text x="560" y="402" text-anchor="middle" font-size="12" fill="#64748b">and 14 sits well under the general ceiling 2n = 20 for this witness; the bill is OURS, engine-computed,</text>
-  <text x="560" y="420" text-anchor="middle" font-size="12" fill="#64748b">never a borrowed figure — the structure belongs to the data-structures book, the arithmetic is ours</text>
+  <text x="620" y="384" text-anchor="middle" font-size="12" fill="#64748b">the sifted heap reads [16, 14, 10, 8, 7, 9, 3, 2, 4, 1] —</text>
+  <text x="620" y="402" text-anchor="middle" font-size="12" fill="#64748b">every parent now dominates its children; 14 sits well under</text>
+  <text x="620" y="420" text-anchor="middle" font-size="12" fill="#64748b">the ceiling 2n = 20 — the bill is OURS, engine-computed, never borrowed</text>
 </svg>`
 }
 
@@ -1234,7 +1235,7 @@ function alg42LomutoStripSvg(): string {
   <text x="353" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">7</text>
   <rect x="392" y="64" width="58" height="34" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
   <text x="421" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#d97706">2</text>
-  <text x="470" y="86" font-size="11" fill="#d97706">← pivot (last key, never self-compared)</text>
+  <text x="120" y="115" font-size="11" fill="#d97706">the orange 2 is the pivot — the last key, never self-compared</text>
   <rect x="560" y="58" width="410" height="120" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
   <text x="576" y="82" font-size="11.5" font-weight="700" fill="#2563eb">tick 1 · scan 3: 3 > 2 → stays put</text>
   <text x="576" y="106" font-size="11.5" font-weight="700" fill="#2563eb">tick 2 · scan 6: 6 > 2 → stays put</text>
@@ -1251,8 +1252,8 @@ function alg42LomutoStripSvg(): string {
   <text x="353" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">7</text>
   <rect x="392" y="160" width="58" height="34" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
   <text x="421" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">6</text>
-  <text x="470" y="182" font-size="11" fill="#2563eb">← pivot landed at rank two, in the seam</text>
-  <rect x="120" y="210" width="330" height="38" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="470" y="196" font-size="11" fill="#2563eb">← pivot landed at rank two, in the seam</text>
+  <rect x="120" y="206" width="330" height="46" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
   <text x="285" y="234" text-anchor="middle" font-size="12.5" font-weight="700" fill="#059669">bill: 4 comparisons — the top partition of the witness</text>
   <text x="620" y="234" font-size="11.5" fill="#64748b">then [1] is free and [3, 7, 6] bills 1 + 1: the witness totals 6</text>
 </svg>`
@@ -1273,7 +1274,7 @@ export const blocks42c: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'Figure 4. The build-heap sift census on [4, 1, 3, 2, 16, 9, 10, 14, 8, 7]: the array as a tree, the five sift bills stamped at their nodes, 14 boxed — our bill, engine-computed, never a borrowed figure.',
+    caption: 'The build-heap sift census on [4, 1, 3, 2, 16, 9, 10, 14, 8, 7]: the array as a tree, the five sift bills stamped at their nodes, 14 boxed — our bill, engine-computed, never a borrowed figure.',
     svg: alg42HeapSiftSvg(),
   },
   {
@@ -1604,7 +1605,7 @@ function alg43CountingRegisterSvg(): string {
   art += arrow(258, 286, 'place — decrement C[v], write the key (right-to-left)', '#7c3aed')
   // the census box
   art += `<rect x="300" y="352" width="704" height="64" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>`
-  art += `<text x="320" y="378" font-size="12.5" font-weight="700" fill="#1e293b">THE CENSUS — 5 prefix cells + 8 placement writes = 13 cell touches on the 8-key / 5-cell register</text>`
+  art += `<text x="320" y="378" font-size="12.5" font-weight="700" fill="#1e293b">THE CENSUS — 5 prefix cells + 8 placement writes = 13 cell touches</text>`
   art += `<text x="320" y="400" font-size="11.5" fill="#64748b">grouped as n + (k + 1) = 8 + 5 — the Θ(n + k) reading: linear in the keys plus the value range</text>`
   art += `<circle cx="946" cy="384" r="23" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>`
   art += `<text x="946" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">13</text>`
@@ -2472,7 +2473,7 @@ export const blocks44a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The lazy route is sort-then-index: pay the full census $\\lceil \\lg n! \\rceil$ comparisons — asymptotically $n \\lg n$ — and then read off position k. That bill buys the ENTIRE order, all n statistics at once, when the client asked for one. The gap between the two prices is the subject of this seat. For the extremes the gap is dramatic and fully elementary: the minimum alone can be certified with $n - 1$ comparisons, and the minimum and maximum TOGETHER can be certified with $\\lceil 3n/2 \\rceil - 2$, a census we will walk pairing by pairing on our own register. For the median the gap resisted the field for a decade before a five-key trick closed it with a deterministic linear-time guarantee. Both stories belong to the same discipline: pay only for the information the answer requires, and prove that no cheaper information suffices.',
+    text: 'The lazy route is sort-then-index: pay the full census $\\lceil \\lg n! \\rceil$ comparisons — asymptotically $n \\lg n$ — and then read off position k. That bill buys the ENTIRE order, all n statistics at once, when the client asked for one. The gap between the two prices is the subject of this seat. For the extremes the gap is dramatic and fully elementary: the minimum alone can be certified with n - 1 \\text{ comparisons}, and the minimum and maximum TOGETHER can be certified with \\lceil 3n/2 \\rceil - 2, a census we will walk pairing by pairing on our own register. For the median the gap resisted the field for a decade before a five-key trick closed it with a deterministic linear-time guarantee. Both stories belong to the same discipline: pay only for the information the answer requires, and prove that no cheaper information suffices.',
   },
   {
     kind: 'terms',
@@ -2504,11 +2505,11 @@ export const blocks44a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Start with the warm-up that already contains the whole philosophy. Finding the minimum alone is the simplest census in the book: every key except the champion must lose at least once, each comparison produces exactly one loss, so $n - 1$ comparisons are necessary and the straight scan achieves them. Finding the maximum alone is the mirror image. The lazy method runs the two scans separately and pays $2n - 3$ comparisons for the pair — run the min scan on all n keys, then the max scan on the surviving n − 1. The pairwise tournament cuts that bill by making every comparison work twice: the loser of a match is disqualified from the maximum race (it lost to somebody), and the winner is disqualified from the minimum race (it beat somebody). One comparison, two pieces of certified information.',
+    text: 'Start with the warm-up that already contains the whole philosophy. Finding the minimum alone is the simplest census in the book: every key except the champion must lose at least once, each comparison produces exactly one loss, so n - 1 \\text{ comparisons} are necessary and the straight scan achieves them. Finding the maximum alone is the mirror image. The lazy method runs the two scans separately and pays $2n - 3$ comparisons for the pair — run the min scan on all n keys, then the max scan on the surviving n − 1. The pairwise tournament cuts that bill by making every comparison work twice: the loser of a match is disqualified from the maximum race (it lost to somebody), and the winner is disqualified from the minimum race (it beat somebody). One comparison, two pieces of certified information.',
   },
   {
     kind: 'para',
-    text: 'So pair the keys up. Round one matches key against key: $\\lfloor n/2 \\rfloor$ comparisons produce $\\lceil n/2 \\rceil$ winners who still have a chance at the maximum and $\\lfloor n/2 \\rfloor$ losers who still have a chance at the minimum. Then run two independent single-elimination races: the winners need $\\lceil n/2 \\rceil - 1$ further comparisons to crown a maximum, and the losers need $\\lfloor n/2 \\rfloor - 1$ to crown a minimum. For even n the bill is $n/2$ plus $(n/2 - 1)$ plus $(n/2 - 1)$, which is $3n/2 - 2$. For odd n one key sits out the pairing, and the lone survivor must enter BOTH races — it has neither won nor lost — so it costs two extra comparisons instead of one, and the bill becomes $3(n-1)/2$, which equals $\\lceil 3n/2 \\rceil - 2$ for every odd n. The figure below walks the whole thing on our eight-key register.',
+    text: 'So pair the keys up. Round one matches key against key: \\lfloor n/2 \\rfloor \\text{ comparisons} produce $\\lceil n/2 \\rceil$ winners who still have a chance at the maximum and $\\lfloor n/2 \\rfloor$ losers who still have a chance at the minimum. Then run two independent single-elimination races: the winners need $\\lceil n/2 \\rceil - 1$ further comparisons to crown a maximum, and the losers need $\\lfloor n/2 \\rfloor - 1$ to crown a minimum. For even n the bill is $n/2$ plus $(n/2 - 1)$ plus $(n/2 - 1)$, which is 3n/2 - 2. For odd n one key sits out the pairing, and the lone survivor must enter BOTH races — it has neither won nor lost — so it costs two extra comparisons instead of one, and the bill becomes 3(n-1)/2, which equals \\lceil 3n/2 \\rceil - 2 for every odd n. The figure below walks the whole thing on our eight-key register.',
   },
   {
     kind: 'figure',
@@ -2520,12 +2521,12 @@ export const blocks44a: Block[] = [
     title: 'The min/max census, both directions at once',
     statement: 'Price the minimum and the maximum together under the pairwise tournament, for every n from 2 upward.',
     steps: [
-      { label: 'pair the keys', formula: '$\\lfloor n/2 \\rfloor$ comparisons', explanation: 'Each pairing is one comparison that yields one winner (still alive for the maximum, dead for the minimum) and one loser (the reverse). After pairing, no key is alive in both races except a possible odd survivor.' },
-      { label: 'the winners race for the max', formula: '$\\lceil n/2 \\rceil - 1$ comparisons', explanation: 'A single-elimination race among the round-one winners crowns the maximum; a race among m keys costs m − 1, and every remaining key must lose exactly once to be eliminated.' },
-      { label: 'the losers race for the min', formula: '$\\lfloor n/2 \\rfloor - 1$ comparisons', explanation: 'The mirror race among the round-one losers crowns the minimum; here elimination requires a win, and again each comparison eliminates exactly one key.' },
-      { label: 'even n', formula: '$3n/2 - 2$', explanation: 'For even n the pieces are n/2 + (n/2 − 1) + (n/2 − 1); at n = 2 this gives 1, at n = 4 it gives 4, at n = 6 it gives 7, and at n = 8 it gives 10 — all four verified in the census table below.' },
-      { label: 'odd n: the lone survivor', formula: '$3(n-1)/2$', explanation: 'The unpaired key has neither won nor lost, so it must play in both races: the bill is (n − 1)/2 pairings plus ((n + 1)/2 − 1) twice, which the census confirms as 3, 6, 9 at n = 3, 5, 7.' },
-      { label: 'the lower bound', formula: '$\\lceil 3n/2 \\rceil - 2$', explanation: 'The adversary argument: n − 2 keys must each record at least one loss AND one win, and a comparison against a virgin key yields only one useful new fact, so at most n/2 comparisons can be double-duty — the bill cannot drop below ⌈3n/2⌉ − 2.' },
+      { label: 'pair the keys', formula: '\\lfloor n/2 \\rfloor \\text{ comparisons}', explanation: 'Each pairing is one comparison that yields one winner (still alive for the maximum, dead for the minimum) and one loser (the reverse). After pairing, no key is alive in both races except a possible odd survivor.' },
+      { label: 'the winners race for the max', formula: '\\lceil n/2 \\rceil - 1 \\text{ comparisons}', explanation: 'A single-elimination race among the round-one winners crowns the maximum; a race among m keys costs m − 1, and every remaining key must lose exactly once to be eliminated.' },
+      { label: 'the losers race for the min', formula: '\\lfloor n/2 \\rfloor - 1 \\text{ comparisons}', explanation: 'The mirror race among the round-one losers crowns the minimum; here elimination requires a win, and again each comparison eliminates exactly one key.' },
+      { label: 'even n', formula: '3n/2 - 2', explanation: 'For even n the pieces are n/2 + (n/2 − 1) + (n/2 − 1); at n = 2 this gives 1, at n = 4 it gives 4, at n = 6 it gives 7, and at n = 8 it gives 10 — all four verified in the census table below.' },
+      { label: 'odd n: the lone survivor', formula: '3(n-1)/2', explanation: 'The unpaired key has neither won nor lost, so it must play in both races: the bill is (n − 1)/2 pairings plus ((n + 1)/2 − 1) twice, which the census confirms as 3, 6, 9 at n = 3, 5, 7.' },
+      { label: 'the lower bound', formula: '\\lceil 3n/2 \\rceil - 2', explanation: 'The adversary argument: n − 2 keys must each record at least one loss AND one win, and a comparison against a virgin key yields only one useful new fact, so at most n/2 comparisons can be double-duty — the bill cannot drop below ⌈3n/2⌉ − 2.' },
     ],
     result: 'Minimum and maximum together cost exactly ⌈3n/2⌉ − 2 comparisons — 1, 3, 4, 6, 7, 9, 10 for n = 2 through 8 — and no comparison tree can do better.',
   },
@@ -2565,24 +2566,24 @@ export const blocks44a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The tournament that crowned the maximum quietly built a data structure for the NEXT question. Think about who can be the second smallest: it lost exactly one comparison in its life — to the eventual maximum — because if it had lost to anybody else, that somebody would be smaller than it and smaller than the champion, a contradiction. So the second smallest lives among the keys the champion beat directly. And here the tournament\'s shape pays off: a well-run bracket makes the champion play only $\\lceil \\lg n \\rceil$ matches, one per round, so the beaten list has at most $\\lceil \\lg n \\rceil$ names no matter how large n is. The minimum of that short list is the second smallest, and finding it costs at most $\\lceil \\lg n \\rceil - 1$ further comparisons.',
+    text: 'The tournament that crowned the maximum quietly built a data structure for the NEXT question. Think about who can be the second smallest: it lost exactly one comparison in its life — to the eventual maximum — because if it had lost to anybody else, that somebody would be smaller than it and smaller than the champion, a contradiction. So the second smallest lives among the keys the champion beat directly. And here the tournament\'s shape pays off: a well-run bracket makes the champion play only \\lceil \\lg n \\rceil \\text{ matches}, one per round, so the beaten list has at most $\\lceil \\lg n \\rceil$ names no matter how large n is. The minimum of that short list is the second smallest, and finding it costs at most $\\lceil \\lg n \\rceil - 1$ further comparisons.',
   },
   {
     kind: 'derivation',
     title: 'The second-smallest census n + ⌈lg n⌉ − 2',
     statement: 'Price the second smallest as a tournament plus a champions\'-victims runoff, and confirm the pinned values at n = 4, 6, 8.',
     steps: [
-      { label: 'run the tournament', formula: '$n - 1$ comparisons', explanation: 'A single-elimination bracket over n keys crowns the maximum in n − 1 comparisons, and the bracket can be arranged perfectly balanced so every key wins the same number of times on the champion\'s road.' },
-      { label: "the champion's road length", formula: '$\\lceil \\lg n \\rceil$ matches', explanation: 'In a balanced bracket each round halves the field, so the champion plays ⌈lg n⌉ matches and directly beats exactly that many keys; any key not on this list lost to someone else and cannot be second.' },
-      { label: 'the runoff among the victims', formula: '$\\lceil \\lg n \\rceil - 1$ comparisons', explanation: 'The smallest element of the beaten list is the second smallest, and a minimum among ⌈lg n⌉ candidates costs ⌈lg n⌉ − 1 — a tiny race, since the list grows only logarithmically.' },
-      { label: 'the total', formula: '$n + \\lceil \\lg n \\rceil - 2$', explanation: 'Adding the pieces gives n − 1 + ⌈lg n⌉ − 1; at n = 4 the census is 4, at n = 6 it is 7, and at n = 8 it is 9 — each pinned and each reproduced in the L2 exercise below with a figure.' },
-      { label: 'why it is tight', formula: 'the victims\' lower bound', explanation: 'The champion must win n − 1 times, and a comparison tree can be arranged so its road has length at least ⌈lg n⌉ — fewer victims would mean some key lost to a non-champion, and that key could then be second smallest without the algorithm knowing.' },
+      { label: 'run the tournament', formula: 'n - 1 \\text{ comparisons}', explanation: 'A single-elimination bracket over n keys crowns the maximum in n − 1 comparisons, and the bracket can be arranged perfectly balanced so every key wins the same number of times on the champion\'s road.' },
+      { label: "the champion's road length", formula: '\\lceil \\lg n \\rceil \\text{ matches}', explanation: 'In a balanced bracket each round halves the field, so the champion plays ⌈lg n⌉ matches and directly beats exactly that many keys; any key not on this list lost to someone else and cannot be second.' },
+      { label: 'the runoff among the victims', formula: '\\lceil \\lg n \\rceil - 1 \\text{ comparisons}', explanation: 'The smallest element of the beaten list is the second smallest, and a minimum among ⌈lg n⌉ candidates costs ⌈lg n⌉ − 1 — a tiny race, since the list grows only logarithmically.' },
+      { label: 'the total', formula: 'n + \\lceil \\lg n \\rceil - 2', explanation: 'Adding the pieces gives n − 1 + ⌈lg n⌉ − 1; at n = 4 the census is 4, at n = 6 it is 7, and at n = 8 it is 9 — each pinned and each reproduced in the L2 exercise below with a figure.' },
+      { label: 'why it is tight', formula: '\\text{the victims\' lower bound}', explanation: 'The champion must win n − 1 times, and a comparison tree can be arranged so its road has length at least ⌈lg n⌉ — fewer victims would mean some key lost to a non-champion, and that key could then be second smallest without the algorithm knowing.' },
     ],
     result: 'The second smallest costs exactly n + ⌈lg n⌉ − 2 comparisons — 4, 7, 9 at n = 4, 6, 8 — and the second LARGEST costs the same by symmetry.',
   },
   {
     kind: 'para',
-    text: 'Run it on our register to see the census breathe. The maximum tournament ended with 91 as champion, and 91\'s direct victims were exactly three keys: 55 in round one, 7 in round two, and 47 in the final — that is $\\lceil \\lg 8 \\rceil = 3$ matches, one per round, exactly as the balanced bracket promised. The runoff compares 55 with 7 (7 survives), then 7 with 47 (7 survives again), and the second smallest is 7, found with two extra comparisons. The total bill is 7 + 2 = 9, which is $n + \\lceil \\lg n \\rceil - 2$ at n = 8 to the digit. The sorted census of the register — [3, 7, 12, 28, 33, 47, 55, 91] — agrees: 3 is the minimum, 7 is the second smallest, and nothing cheaper than nine comparisons could have certified either.',
+    text: 'Run it on our register to see the census breathe. The maximum tournament ended with 91 as champion, and 91\'s direct victims were exactly three keys: 55 in round one, 7 in round two, and 47 in the final — that is $\\lceil \\lg 8 \\rceil = 3$ matches, one per round, exactly as the balanced bracket promised. The runoff compares 55 with 7 (7 survives), then 7 with 47 (7 survives again), and the second smallest is 7, found with two extra comparisons. The total bill is 7 + 2 = 9, which is n + \\lceil \\lg n \\rceil - 2 at n = 8 to the digit. The sorted census of the register — [3, 7, 12, 28, 33, 47, 55, 91] — agrees: 3 is the minimum, 7 is the second smallest, and nothing cheaper than nine comparisons could have certified either.',
   },
   {
     kind: 'callout',
@@ -2632,7 +2633,7 @@ function alg44SelectDPPanelSvg(): string {
   art += `<text x="276" y="182" text-anchor="middle" font-size="10.5" fill="#334155">0 further comparisons</text>`
   art += `<rect x="356" y="150" width="140" height="38" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>`
   art += `<text x="426" y="174" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">r below t → keep RIGHT</text>`
-  art += `<text x="240" y="132" text-anchor="middle" font-size="10.5" fill="#64748b">the pivot lands at rank r: one side dies, one side recurses, and equality stops the hunt</text>`
+  art += `<text x="240" y="200" text-anchor="middle" font-size="10.5" fill="#64748b">the pivot lands at rank r: one side dies, one recurses, equality stops the hunt</text>`
   const rows = [
     { y: 64, t1: 'CASE r = 1 · probability 1/3 · the pivot is the smallest', t2: 'the target hides right: recurse on 2 keys, E(2, 1) = 1' },
     { y: 126, t1: 'CASE r = 2 · probability 1/3 · here r = t', t2: 'the model stops, honestly named — 0 further comparisons' },
@@ -2671,7 +2672,7 @@ export const blocks44b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Part A priced the extremes exactly; now the median, where no bracket helps. The chapter\'s most successful engine is the right starting point: partition, the machine seat 4.2 already priced inside quicksort. Choose a pivot, sweep the register once — $n - 1$ comparisons — and the sweep leaves the smaller keys on the left, the larger on the right, and the pivot at its FINAL rank r, the rank it would hold in the sorted order. Quicksort then recurses on both sides, and that both-sides sum is precisely what compounds into its $n \\lg n$-shaped expected bill. Selection notices something greedy and true: to find the k-th smallest, exactly one side contains the answer. If the pivot lands at $r > k$, the target hides among the $r - 1$ keys to the left; if $r < k$, among the $n - r$ keys to the right; if $r = k$, the pivot itself is the answer and the hunt is over.',
+    text: 'Part A priced the extremes exactly; now the median, where no bracket helps. The chapter\'s most successful engine is the right starting point: partition, the machine seat 4.2 already priced inside quicksort. Choose a pivot, sweep the register once — n - 1 \\text{ comparisons} — and the sweep leaves the smaller keys on the left, the larger on the right, and the pivot at its FINAL rank r, the rank it would hold in the sorted order. Quicksort then recurses on both sides, and that both-sides sum is precisely what compounds into its $n \\lg n$-shaped expected bill. Selection notices something greedy and true: to find the k-th smallest, exactly one side contains the answer. If the pivot lands at $r > k$, the target hides among the $r - 1$ keys to the left; if $r < k$, among the $n - r$ keys to the right; if $r = k$, the pivot itself is the answer and the hunt is over.',
   },
   {
     kind: 'para',
@@ -2696,12 +2697,12 @@ export const blocks44b: Block[] = [
     title: 'The E(3) enumeration: three pivot cases, three targets',
     statement: 'Compute E(3) directly from the (r, t) dynamic program, walking every pivot case at every target, with t = r allowed as a stopping case.',
     steps: [
-      { label: 'the model, named honestly', formula: '$E(n, t) = (n - 1) + \\frac{1}{n} \\big( \\sum_{r < t} E(n - r,\\, t - r) + \\sum_{r > t} E(r - 1,\\, t) \\big)$', explanation: 'Each call pays n − 1 for the partition, then recurses on exactly one side; the sum r = t term is absent because it contributes zero, the case the model explicitly allows.' },
-      { label: 'the base', formula: '$E(1, t) = 0, \\;\\; E(2, 1) = E(2, 2) = 1$', explanation: 'A one-key hunt is free; a two-key hunt pays one partition comparison and then either stops or recurses on a single key — so E(2) = 1, the first pinned value.' },
-      { label: 'target t = 1', formula: '$E(3, 1) = 2 + \\frac{1}{3}(0 + E(1, 1) + E(2, 1)) = 2 + \\frac{1}{3} = \\frac{7}{3}$', explanation: 'At r = 1 the pivot IS the minimum and the hunt stops; at r = 2 and r = 3 the target hides left, in subproblems of size 1 and 2 respectively.' },
-      { label: 'target t = 2', formula: '$E(3, 2) = 2 + \\frac{1}{3}(E(2, 1) + 0 + E(2, 2)) = 2 + \\frac{2}{3} = \\frac{8}{3}$', explanation: 'The median hunt: r = 1 keeps the right side, r = 2 stops with t = r, r = 3 keeps the left side — the three cases the figure boxes beside the strip.' },
-      { label: 'target t = 3', formula: '$E(3, 3) = \\frac{7}{3}$', explanation: 'The mirror of t = 1: stopping early at r = 3, otherwise recursing right into sizes 2 and 1. Symmetry makes the two extreme targets identical, as they must be.' },
-      { label: 'the average over t', formula: '$E(3) = \\frac{1}{3} \\left( \\frac{7}{3} + \\frac{8}{3} + \\frac{7}{3} \\right) = \\frac{22}{9} \\approx 2.4444$', explanation: 'With the target uniform, the three rows average into the pinned E(3): the middle target is the dearest because no pivot rank stops it for free except exactly r = 2.' },
+      { label: 'the model, named honestly', formula: 'E(n, t) = (n - 1) + \\frac{1}{n} \\big( \\sum_{r < t} E(n - r,\\, t - r) + \\sum_{r > t} E(r - 1,\\, t) \\big)', explanation: 'Each call pays n − 1 for the partition, then recurses on exactly one side; the sum r = t term is absent because it contributes zero, the case the model explicitly allows.' },
+      { label: 'the base', formula: 'E(1, t) = 0, \\;\\; E(2, 1) = E(2, 2) = 1', explanation: 'A one-key hunt is free; a two-key hunt pays one partition comparison and then either stops or recurses on a single key — so E(2) = 1, the first pinned value.' },
+      { label: 'target t = 1', formula: 'E(3, 1) = 2 + \\frac{1}{3}(0 + E(1, 1) + E(2, 1)) = 2 + \\frac{1}{3} = \\frac{7}{3}', explanation: 'At r = 1 the pivot IS the minimum and the hunt stops; at r = 2 and r = 3 the target hides left, in subproblems of size 1 and 2 respectively.' },
+      { label: 'target t = 2', formula: 'E(3, 2) = 2 + \\frac{1}{3}(E(2, 1) + 0 + E(2, 2)) = 2 + \\frac{2}{3} = \\frac{8}{3}', explanation: 'The median hunt: r = 1 keeps the right side, r = 2 stops with t = r, r = 3 keeps the left side — the three cases the figure boxes beside the strip.' },
+      { label: 'target t = 3', formula: 'E(3, 3) = \\frac{7}{3}', explanation: 'The mirror of t = 1: stopping early at r = 3, otherwise recursing right into sizes 2 and 1. Symmetry makes the two extreme targets identical, as they must be.' },
+      { label: 'the average over t', formula: 'E(3) = \\frac{1}{3} \\left( \\frac{7}{3} + \\frac{8}{3} + \\frac{7}{3} \\right) = \\frac{22}{9} \\approx 2.4444', explanation: 'With the target uniform, the three rows average into the pinned E(3): the middle target is the dearest because no pivot rank stops it for free except exactly r = 2.' },
     ],
     result: 'E(3) = 22/9 ≈ 2.4444 comparisons — the full three-case walk, boxed beside the pivot-rank strip in the figure, with E(2) = 1 confirmed on the way.',
   },
@@ -2903,9 +2904,9 @@ export const blocks44c: Block[] = [
     title: 'The group census: ⌈lg 5!⌉ = 7, seat 4.1 returning',
     statement: 'Price sorting one group of five, and watch the chapter\'s opening bound reappear as selection\'s price list.',
     steps: [
-      { label: 'the lower bound', formula: '$\\lceil \\lg 5! \\rceil = \\lceil \\lg 120 \\rceil = 7$', explanation: 'Five keys admit 5! = 120 orderings, lg 120 lies strictly between 6 and 7, so any comparison tree ordering five keys needs a leaf at depth at least 7 — seat 4.1\'s bound, evaluated at n = 5.' },
+      { label: 'the lower bound', formula: '\\lceil \\lg 5! \\rceil = \\lceil \\lg 120 \\rceil = 7', explanation: 'Five keys admit 5! = 120 orderings, lg 120 lies strictly between 6 and 7, so any comparison tree ordering five keys needs a leaf at depth at least 7 — seat 4.1\'s bound, evaluated at n = 5.' },
       { label: 'the match', formula: '7 comparisons suffice', explanation: 'A bound-tight five-key sort meets the floor exactly, so the census per group is 7, neither optimistic nor wasteful.' },
-      { label: 'the aggregate', formula: '$7 \\lfloor n/5 \\rfloor = \\Theta(n)$', explanation: 'Linear in n at a constant of 7/5 comparisons per key, paid once before any recursion — the cheapest possible receipt for the information the medians row carries.' },
+      { label: 'the aggregate', formula: '7 \\lfloor n/5 \\rfloor = \\Theta(n)', explanation: 'Linear in n at a constant of 7/5 comparisons per key, paid once before any recursion — the cheapest possible receipt for the information the medians row carries.' },
     ],
     result: 'Each group of five sorts at exactly ⌈lg 5!⌉ = 7 comparisons — the bound that opened the chapter closing the loop as selection\'s own price list.',
   },
@@ -2925,11 +2926,11 @@ export const blocks44c: Block[] = [
     title: 'The discard census: ≥ 3·⌊g/2⌋ keys eliminated',
     statement: 'Count the keys the pivot certifies off, and pin the census at n = 10, 25, 50, 100.',
     steps: [
-      { label: 'the medians row', formula: '$g = \\lfloor n/5 \\rfloor$ medians', explanation: 'Each group median exceeds two keys of its own group — its lower two — so every median arrives at the pivot election carrying two certified subordinates.' },
-      { label: 'the pivot election', formula: 'the median of the $g$ medians', explanation: 'At least half the group medians are greater than or equal to the pivot; those ⌊g/2⌋ groups are the discard donors.' },
+      { label: 'the medians row', formula: 'g = \\lfloor n/5 \\rfloor \\text{ medians}', explanation: 'Each group median exceeds two keys of its own group — its lower two — so every median arrives at the pivot election carrying two certified subordinates.' },
+      { label: 'the pivot election', formula: '\text{the median of the } g \text{ medians}', explanation: 'At least half the group medians are greater than or equal to the pivot; those ⌊g/2⌋ groups are the discard donors.' },
       { label: 'the donation', formula: '3 keys per donor group', explanation: 'A donor group\'s median is ≥ the pivot, and so are its two upper keys — three certifiably-large keys per donor, none of them the pivot itself.' },
-      { label: 'the census', formula: 'eliminated $\\geq 3 \\lfloor g/2 \\rfloor$', explanation: 'Pinned and engine-verified: n = 10 discards ≥ 3, n = 25 ≥ 6, n = 50 ≥ 15, n = 100 ≥ 30 — exactly 0.30n at the hundred mark.' },
-      { label: 'the recursion bound', formula: '$n - 3\\lfloor g/2 \\rfloor \\leq 7n/10$ (plus rounding)', explanation: 'At n = 100 the survivor side holds at most 70 keys; the fraction 7n/10 in the recurrence is this census wearing asymptotic clothes.' },
+      { label: 'the census', formula: 'eliminated \\geq 3 \\lfloor g/2 \\rfloor', explanation: 'Pinned and engine-verified: n = 10 discards ≥ 3, n = 25 ≥ 6, n = 50 ≥ 15, n = 100 ≥ 30 — exactly 0.30n at the hundred mark.' },
+      { label: 'the recursion bound', formula: 'n - 3\\lfloor g/2 \\rfloor \\leq 7n/10 \\text{ (plus rounding)}', explanation: 'At n = 100 the survivor side holds at most 70 keys; the fraction 7n/10 in the recurrence is this census wearing asymptotic clothes.' },
     ],
     result: 'The pivot eliminates ≥ 3·⌊g/2⌋ = 3, 6, 15, 30 keys at n = 10, 25, 50, 100 — 0.30n at the pin — so the survivor recursion holds ≤ 7n/10 of the register.',
   },

@@ -66,8 +66,8 @@ function alg42HeapSiftSvg(): string {
   <circle cx="470" cy="310" r="22" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
   <text x="470" y="315" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">7</text>
   <text x="442" y="306" text-anchor="end" font-size="11" fill="#64748b">a10</text>
-  <text x="560" y="140" font-size="11" fill="#64748b">a sift of one level bills 1–2:</text>
-  <text x="560" y="156" font-size="11" fill="#64748b">pick the larger child, compare, sink</text>
+  <text x="660" y="66" text-anchor="middle" font-size="11" fill="#64748b">a sift of one level bills 1–2:</text>
+  <text x="660" y="80" text-anchor="middle" font-size="11" fill="#64748b">pick the larger child, compare, sink</text>
   <rect x="800" y="86" width="176" height="150" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
   <text x="812" y="106" font-size="11.5" font-weight="700" fill="#334155">s1 · sift at a5 (16): 1</text>
   <text x="812" y="128" font-size="11.5" font-weight="700" fill="#334155">s2 · sift at a4 (2): 2</text>
@@ -83,9 +83,9 @@ function alg42HeapSiftSvg(): string {
   <text x="60" y="386" font-size="12" fill="#334155">every level of descent costs a larger-child pick</text>
   <text x="60" y="404" font-size="12" fill="#334155">(1 comparison for two children, 1 for one)</text>
   <text x="60" y="422" font-size="12" fill="#334155">plus one node-versus-child comparison</text>
-  <text x="560" y="384" text-anchor="middle" font-size="12" fill="#64748b">the sifted heap reads [16, 14, 10, 8, 7, 9, 3, 2, 4, 1] — every parent now dominates its children —</text>
-  <text x="560" y="402" text-anchor="middle" font-size="12" fill="#64748b">and 14 sits well under the general ceiling 2n = 20 for this witness; the bill is OURS, engine-computed,</text>
-  <text x="560" y="420" text-anchor="middle" font-size="12" fill="#64748b">never a borrowed figure — the structure belongs to the data-structures book, the arithmetic is ours</text>
+  <text x="620" y="384" text-anchor="middle" font-size="12" fill="#64748b">the sifted heap reads [16, 14, 10, 8, 7, 9, 3, 2, 4, 1] —</text>
+  <text x="620" y="402" text-anchor="middle" font-size="12" fill="#64748b">every parent now dominates its children; 14 sits well under</text>
+  <text x="620" y="420" text-anchor="middle" font-size="12" fill="#64748b">the ceiling 2n = 20 — the bill is OURS, engine-computed, never borrowed</text>
 </svg>`
 }
 
@@ -151,7 +151,7 @@ function alg42LomutoStripSvg(): string {
   <text x="353" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">7</text>
   <rect x="392" y="64" width="58" height="34" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
   <text x="421" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#d97706">2</text>
-  <text x="470" y="86" font-size="11" fill="#d97706">← pivot (last key, never self-compared)</text>
+  <text x="120" y="115" font-size="11" fill="#d97706">the orange 2 is the pivot — the last key, never self-compared</text>
   <rect x="560" y="58" width="410" height="120" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
   <text x="576" y="82" font-size="11.5" font-weight="700" fill="#2563eb">tick 1 · scan 3: 3 > 2 → stays put</text>
   <text x="576" y="106" font-size="11.5" font-weight="700" fill="#2563eb">tick 2 · scan 6: 6 > 2 → stays put</text>
@@ -168,8 +168,8 @@ function alg42LomutoStripSvg(): string {
   <text x="353" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">7</text>
   <rect x="392" y="160" width="58" height="34" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
   <text x="421" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">6</text>
-  <text x="470" y="182" font-size="11" fill="#2563eb">← pivot landed at rank two, in the seam</text>
-  <rect x="120" y="210" width="330" height="38" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="470" y="196" font-size="11" fill="#2563eb">← pivot landed at rank two, in the seam</text>
+  <rect x="120" y="206" width="330" height="46" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
   <text x="285" y="234" text-anchor="middle" font-size="12.5" font-weight="700" fill="#059669">bill: 4 comparisons — the top partition of the witness</text>
   <text x="620" y="234" font-size="11.5" fill="#64748b">then [1] is free and [3, 7, 6] bills 1 + 1: the witness totals 6</text>
 </svg>`
@@ -190,7 +190,7 @@ export const blocks42c: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'Figure 4. The build-heap sift census on [4, 1, 3, 2, 16, 9, 10, 14, 8, 7]: the array as a tree, the five sift bills stamped at their nodes, 14 boxed — our bill, engine-computed, never a borrowed figure.',
+    caption: 'The build-heap sift census on [4, 1, 3, 2, 16, 9, 10, 14, 8, 7]: the array as a tree, the five sift bills stamped at their nodes, 14 boxed — our bill, engine-computed, never a borrowed figure.',
     svg: alg42HeapSiftSvg(),
   },
   {

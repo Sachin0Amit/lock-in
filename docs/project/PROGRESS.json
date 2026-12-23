@@ -1,52 +1,52 @@
 {
-"engRun36": {
- "run": "engRun36",
- "date": "2026-12-23",
- "job": "551676",
- "fire": "13:35 IST scheduled (trace cron-agent-loop-202612231605)",
- "chapter": "theory-of-machines ch.1 'Mechanisms and Inversion' OPENED — the registry's THIRD engineering book: the verify-first ground banked whole + pushed BEFORE any prose; 2 of 4 seats landed complete; 1.1+1.2 deferred to ENG RUN 37 per the 35-minute law",
- "ground": "REFERENCE-SCAN-FIRST: Khurmi & Gupta ch.5 (real book, wip refs PDF), NPTEL IIT KGP 112105268, CGK criterion, GATE 2026 ME Section 2 x4; TM_CH01_MASTER_PLAN.md; pin_check_tm1.py 72/72 (11 plan drifts caught pre-prose); probe_tm1_keys.py 4 keys FREE vs the fresh 765-key LIVE census; 4 specs; ground commit e62d639e pushed d40ca40c..e62d639e first try",
- "seats": {
-  "1.3": "tom-slider-crank-inversions BANKED, 7,263 counted words, key [2,4,2,1,3], 6 body + 2 solution figures, census 3/3/2/2/1/1 (staged-writes salvage after the agent deadline)",
-  "1.4": "tom-maintenance-failure-reliability BANKED, 7,835 counted words, key [2,3,0,4,3], 6 body + 5 solution figures, census 3/3/2/2/1/1 (landed first try)"
+ "engRun36": {
+  "run": "engRun36",
+  "date": "2026-12-23",
+  "job": "551676",
+  "fire": "13:35 IST scheduled (trace cron-agent-loop-202612231605)",
+  "chapter": "theory-of-machines ch.1 'Mechanisms and Inversion' OPENED — the registry's THIRD engineering book: the verify-first ground banked whole + pushed BEFORE any prose; 2 of 4 seats landed complete; 1.1+1.2 deferred to ENG RUN 37 per the 35-minute law",
+  "ground": "REFERENCE-SCAN-FIRST: Khurmi & Gupta ch.5 (real book, wip refs PDF), NPTEL IIT KGP 112105268, CGK criterion, GATE 2026 ME Section 2 x4; TM_CH01_MASTER_PLAN.md; pin_check_tm1.py 72/72 (11 plan drifts caught pre-prose); probe_tm1_keys.py 4 keys FREE vs the fresh 765-key LIVE census; 4 specs; ground commit e62d639e pushed d40ca40c..e62d639e first try",
+  "seats": {
+   "1.3": "tom-slider-crank-inversions BANKED, 7,263 counted words, key [2,4,2,1,3], 6 body + 2 solution figures, census 3/3/2/2/1/1 (staged-writes salvage after the agent deadline)",
+   "1.4": "tom-maintenance-failure-reliability BANKED, 7,835 counted words, key [2,3,0,4,3], 6 body + 5 solution figures, census 3/3/2/2/1/1 (landed first try)"
+  },
+  "deferred": [
+   "1.1 tom101 (agent died empty, zero disk writes)",
+   "1.2 tom102 (agent died empty, zero disk writes)"
+  ],
+  "keys": {
+   "1.1": [
+    1,
+    3,
+    4,
+    1,
+    0
+   ],
+   "1.2": [
+    4,
+    3,
+    2,
+    3,
+    1
+   ],
+   "1.3": [
+    2,
+    4,
+    2,
+    1,
+    3
+   ],
+   "1.4": [
+    2,
+    3,
+    0,
+    4,
+    3
+   ]
+  },
+  "laws": "bank-first ridden (ground pushed before prose); staged seats saved the deadline seat; 35-minute law absolute (no new seat after 14:57 IST); study-never-reproduce; no token in any file",
+  "trace": "cron-agent-loop-202612231605"
  },
- "deferred": [
-  "1.1 tom101 (agent died empty, zero disk writes)",
-  "1.2 tom102 (agent died empty, zero disk writes)"
- ],
- "keys": {
-  "1.1": [
-   1,
-   3,
-   4,
-   1,
-   0
-  ],
-  "1.2": [
-   4,
-   3,
-   2,
-   3,
-   1
-  ],
-  "1.3": [
-   2,
-   4,
-   2,
-   1,
-   3
-  ],
-  "1.4": [
-   2,
-   3,
-   0,
-   4,
-   3
-  ]
- },
- "laws": "bank-first ridden (ground pushed before prose); staged seats saved the deadline seat; 35-minute law absolute (no new seat after 14:57 IST); study-never-reproduce; no token in any file",
- "trace": "cron-agent-loop-202612231605"
-},
  "examGapRun39": {
   "run": "examGapRun39",
   "date": "2026-12-21",
@@ -5611,5 +5611,15 @@
   "rasterNote": "slot-4 paper-cut collage attempted 5 generations across 3 scenes, all strict-gate rejects (wood/3D/count drift); cursor stays 4 per the run-53 law; rejected PNG deleted",
   "gates": "verifier 436/436; scoped tsc 0 (tsconfig.al-ch03.json); eslint 0; pack v5 PASS 1091 written; route 200; KaTeX 231/0; DOM 0 expanded; e2e-al-31 0 FAIL x3 modes x2 runs",
   "trace": "cron-agent-loop-202612231205"
+ },
+ "csRun72": {
+  "date": "2026-12-24",
+  "fire": "scheduled 01:05 IST Thu fire (trace cron-agent-loop-202612240335) — algorithms ch.4 CLOSE-CHAIN COMPLETE (the RUN 71 deferred remainder)",
+  "chapter": "algorithms ch.4 'Sorting and Selection' — the close-chain remainder per the staged law: step-0 stale-tree reconcile (154 tracked deltas verified OLDER snapshots + 1,336 collision strays cleared by blob-hash classification, backups /tmp/conflict_backup_20261224, ff-merge f20a498a -> aa947d5d, 562 incoming commits, nothing novel lost), deps reinstalled + lib:pack v1 1091 verified on the recycled sandbox, bun run build EXIT 0, prod standalone restart, routes 200 x5",
+  "gates": "e2e-cs69.sh ALL PASS x2 runs (4 lessons x light-on-pinned-keys 5/5 + dark x4 + 390px no-overflow + routes 200 x5 + console 0); VLM sweep alg4-crops 46 crops light+true-dark across 3 rounds -> ALL PASS (4.1 12/12, 4.2 12/12, 4.3 12/12, 4.4 10/10) after 12 REAL at-source fixes; scoped tsc 0 (tsconfig.cs-alg-ch04.json); scoped eslint 0; WORK_INVENTORY regenerated",
+  "fixes": "the deferred battery caught THREE real defect classes RUN 71's gates could not see: (1) 23 broken formula fields in 4.4 (the $-wrapped + prose display-math class -> 22 katex-errors live; rewritten bare-LaTeX house-style, katexErrors 0, nodes 74->86); (2) the catastrophic raw-'<' SVG tag class — edge labels 'a<b'/'c<d'/'b<c' in 4.1's decision tree parsed as HTML <b> tags that swallowed the rest of the SVG (only root + one edge rendered; the VLM's blank-tree claim verified by eye, fixed with &lt; escapes, tree renders fully); (3) the log-scale overflow — Stirling bars at hOf=lg(v)*38 put the n=1000 bar 144px off-canvas (multiplier -> 20, all bars + labels inside); plus 9 overlap/clip fixes at source (4.1 census chips width 132 + chip re-seat clear of the 6th tile, the purple inversion-arc label raised clear of the subtitle, the census panel title re-centered at the panel + bold/green lines re-margined + grey line split, the bottom band text dropped to font 12; 4.2 the merge-ledger green box resized + C(4) line moved below it + the ch.3 annotation column raised, the asymptote annotation moved to the clear upper-left band, the build-heap bottom blocks narrowed + de-conflicted, the sift annotation moved to the clear top band, the Lomuto pivot/seam labels re-seated clear of the tick-list box + the bill pill given height, 4 caption 'Figure N.' double-prefixes stripped; 4.3 the census line shortened clear of the 13 badge; 4.4 the select-DP fan-line-vs-annotation crossing re-seated at y=200 clear of line 3)",
+  "verdict": "every VLM claim verified BY EYE before fixing (the run-57/58 overturn precedent honored); one auditor claim OVERTURNED by the DOM textContent test (the 4.1 three-key tree leaf labels render 'a < b < c' correctly — the low-res crop misread); ch.4 CLOSED COMPLETE 4/4, the book stands 5 of 10 chapters",
+  "deferral": "the 35-minute law: ch.5 'Searching: Structures as Machinery' NOT opened (the close-chain + 3 VLM rounds consumed the budget); the whole-chapter contract rides CS RUN 73 per the pointer",
+  "keys": "quiz keys untouched: [0,4,4,1,3] / [2,0,4,2,3] / [1,3,1,0,4] / [4,1,0,4,3] (the RUN 71 probed-FREE contract re-verified live 5/5 x4)"
  }
 }

@@ -18,30 +18,31 @@ function alg41DecisionTree4Svg(): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" role="img" aria-label="The four-key optimal decision tree drawn to depth 3: the root compares a and b; each branch compares a second pair; each third-level node compares a third pair or settles an order directly. The leaf census panel beside it reads: 24 outcomes, so depth is at least lg 24 = 4.585, hence at least 5 comparisons — and the optimal tree achieves exactly 5." font-family="ui-sans-serif, system-ui, sans-serif">
   <text x="470" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE FOUR-KEY DECISION TREE — drawn to depth 3, counted to 24 leaves</text>
   ${node(400, 64, 'a : b', '#2563eb')}
-  ${edge(400, 80, 262, 128, 'a<b', '#059669', 316, 108)}
+  ${edge(400, 80, 262, 128, 'a&lt;b', '#059669', 316, 108)}
   ${edge(400, 80, 538, 128, 'a>b', '#dc2626', 548, 108)}
   ${node(262, 144, 'c : d', '#2563eb', 96)}
   ${node(538, 144, 'b : c', '#2563eb', 96)}
-  ${edge(262, 160, 190, 210, 'c<d', '#059669', 200, 190)}
+  ${edge(262, 160, 190, 210, 'c&lt;d', '#059669', 200, 190)}
   ${edge(262, 160, 336, 210, 'c>d', '#dc2626', 330, 190)}
-  ${edge(538, 160, 466, 210, 'b<c', '#059669', 474, 190)}
+  ${edge(538, 160, 466, 210, 'b&lt;c', '#059669', 474, 190)}
   ${edge(538, 160, 612, 210, 'b>c', '#dc2626', 606, 190)}
   ${node(190, 226, 'a : c', '#7c3aed', 84)}
   ${node(336, 226, 'a : c', '#7c3aed', 84)}
   ${node(466, 226, 'a : d', '#7c3aed', 84)}
   ${node(612, 226, 'b : d', '#7c3aed', 84)}
-  <rect x="716" y="86" width="240" height="220" rx="12" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
+  <rect x="716" y="86" width="240" height="240" rx="12" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
   <text x="836" y="116" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">THE LEAF CENSUS</text>
-  <text x="732" y="146" font-size="12" fill="#334155">4 distinct keys → 4! = 24 outcomes</text>
-  <text x="732" y="172" font-size="12" fill="#334155">a binary tree reaching 24 leaves</text>
-  <text x="732" y="192" font-size="12" fill="#334155">needs depth ≥ lg 24 = 4.5850</text>
-  <text x="732" y="224" font-size="13.5" font-weight="800" fill="#1e293b">hence ≥ ⌈4.5850⌉ = 5 comparisons</text>
-  <text x="732" y="252" font-size="12" fill="#059669">the optimal tree achieves exactly 5 —</text>
-  <text x="732" y="270" font-size="12" fill="#059669">every root-to-leaf path 5 edges long</text>
-  <text x="732" y="292" font-size="10.5" fill="#64748b">the drawing compresses depth 3+; the census counts all 24</text>
+  <text x="726" y="146" font-size="12" fill="#334155">4 distinct keys → 4! = 24 outcomes</text>
+  <text x="726" y="172" font-size="12" fill="#334155">a binary tree reaching 24 leaves</text>
+  <text x="726" y="192" font-size="12" fill="#334155">needs depth ≥ lg 24 = 4.5850</text>
+  <text x="726" y="226" font-size="12.5" font-weight="800" fill="#1e293b">hence ≥ ⌈4.5850⌉ = 5 comparisons</text>
+  <text x="726" y="254" font-size="11.5" fill="#059669">the optimal tree achieves exactly 5 —</text>
+  <text x="726" y="272" font-size="11.5" fill="#059669">every root-to-leaf path 5 edges long</text>
+  <text x="726" y="296" font-size="10.5" fill="#64748b">the drawing compresses depth 3+;</text>
+  <text x="726" y="312" font-size="10.5" fill="#64748b">the census counts all 24 leaves</text>
   <text x="400" y="300" text-anchor="middle" font-size="11.5" fill="#64748b">⋮  the third level settles each branch's remaining pair — the full tree fans to 24 leaves  ⋮</text>
   <rect x="150" y="368" width="680" height="66" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
-  <text x="490" y="394" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">24 outcomes → depth ≥ lg 24 = 4.585 → 5 comparisons — the bound, and the optimal tree meets it</text>
+  <text x="490" y="394" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">24 outcomes → depth ≥ lg 24 = 4.585 → 5 comparisons — the bound, and the optimal tree meets it</text>
   <text x="490" y="418" text-anchor="middle" font-size="11" fill="#64748b">every comparison sort of 4 distinct keys walks some root-to-leaf path; the longest path IS its worst-case bill</text>
 </svg>`
 }
@@ -57,7 +58,7 @@ function alg41StirlingGapSvg(): string {
     ['1000', 8529.3980, 8529.3979, '+0.0001'],
   ]
   const bandX = [90, 250, 420, 590, 780]
-  const hOf = (v: number): number => Math.log2(v) * 38
+  const hOf = (v: number): number => Math.log2(v) * 20
   let art = ''
   data.forEach(([n, exact, stir, gap], i) => {
     const x = bandX[i]

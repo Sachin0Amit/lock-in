@@ -64,7 +64,7 @@ function alg43CountingRegisterSvg(): string {
   art += arrow(258, 286, 'place — decrement C[v], write the key (right-to-left)', '#7c3aed')
   // the census box
   art += `<rect x="300" y="352" width="704" height="64" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>`
-  art += `<text x="320" y="378" font-size="12.5" font-weight="700" fill="#1e293b">THE CENSUS — 5 prefix cells + 8 placement writes = 13 cell touches on the 8-key / 5-cell register</text>`
+  art += `<text x="320" y="378" font-size="12.5" font-weight="700" fill="#1e293b">THE CENSUS — 5 prefix cells + 8 placement writes = 13 cell touches</text>`
   art += `<text x="320" y="400" font-size="11.5" fill="#64748b">grouped as n + (k + 1) = 8 + 5 — the Θ(n + k) reading: linear in the keys plus the value range</text>`
   art += `<circle cx="946" cy="384" r="23" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>`
   art += `<text x="946" y="390" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">13</text>`

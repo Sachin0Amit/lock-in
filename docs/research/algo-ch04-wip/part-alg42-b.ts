@@ -112,8 +112,8 @@ function alg42HarmonicCurveSvg(): string {
   <line x1="100" y1="60" x2="100" y2="340" stroke="#94a3b8" stroke-width="1.3"/>
   <line x1="100" y1="340" x2="900" y2="340" stroke="#94a3b8" stroke-width="1.3"/>
   <line x1="100" y1="298" x2="900" y2="91" stroke="#d97706" stroke-width="1.6" stroke-dasharray="7 5"/>
-  <text x="640" y="112" font-size="12" font-weight="700" fill="#d97706">the asymptote 1.39 lg n — slope 2 ln 2</text>
-  <text x="640" y="128" font-size="11" fill="#d97706">the dots ride below it: the correction is real money</text>
+  <text x="150" y="104" font-size="12" font-weight="700" fill="#d97706">the asymptote 1.39 lg n — slope 2 ln 2</text>
+  <text x="150" y="120" font-size="11" fill="#d97706">the dots ride below it: the correction is real money</text>
   <polyline points="100,325 260,304 420,277 580,245 740,209 900,171" fill="none" stroke="#2563eb" stroke-width="2"/>
   <circle cx="100" cy="325" r="5" fill="#2563eb"/>
   <circle cx="260" cy="304" r="5" fill="#2563eb"/>
@@ -167,7 +167,7 @@ export const blocks42b: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'Figure 2. The gamble panel: three inputs into the same code — six sorted keys (cane tree, bill 15), the five-key witness (bill 6), eight lucky keys (balanced tree, bill 13). The scan is honest; the split shape decides everything.',
+    caption: 'The gamble panel: three inputs into the same code — six sorted keys (cane tree, bill 15), the five-key witness (bill 6), eight lucky keys (balanced tree, bill 13). The scan is honest; the split shape decides everything.',
     svg: alg42QuicksortGambleSvg(),
   },
   {
@@ -293,7 +293,7 @@ export const blocks42b: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'Figure 3. The harmonic climb: A(n)/n at the six engine points, chasing the dashed asymptote of slope 1.39 lg n — with the honest annotation that the −(4 − 2γ)·n term is still priced at n = 500 (ratio 0.773).',
+    caption: 'The harmonic climb: A(n)/n at the six engine points, chasing the dashed asymptote of slope 1.39 lg n — with the honest annotation that the −(4 − 2γ)·n term is still priced at n = 500 (ratio 0.773).',
     svg: alg42HarmonicCurveSvg(),
   },
   {

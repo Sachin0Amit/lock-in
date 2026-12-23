@@ -48,7 +48,7 @@ function alg41ThreeKeyTreeSolSvg(): string {
   ${leaf(860, 318, 'c &lt; b &lt; a', '#7c3aed')}
   <text x="320" y="356" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">depth 2 — the fast paths finish early</text>
   <text x="790" y="356" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">depth 3 — the survivors meet</text>
-  <rect x="240" y="376" width="440" height="30" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <rect x="200" y="376" width="520" height="30" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
   <text x="460" y="396" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">6 leaves = 3!; two paths of 2, four paths of 3 — worst case 3 = ⌈lg 6⌉</text>
 </svg>`
 }

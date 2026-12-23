@@ -21,8 +21,8 @@ function alg41ComparisonCensusSvg(): string {
     art += `<text x="18" y="${y + 18}" font-size="12.5" font-weight="700" fill="#1e293b">${name}</text>`
     art += `<text x="18" y="${y + 35}" font-size="10.5" fill="#64748b">${sub}</text>`
     art += `<text x="250 + ${cells.length - 1} * 74 + 96" y="${y + 27}" font-size="0" fill="#1e293b"> </text>`
-    art += `<rect x="${250 + cells.length * 74 - 62 + 26}" y="${y + 2}" width="118" height="38" rx="9" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`
-    art += `<text x="${250 + cells.length * 74 - 62 + 85}" y="${y + 26}" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">${bill}</text>`
+    art += `<rect x="${250 + (cells.length - 1) * 74 + 88}" y="${y + 2}" width="132" height="38" rx="9" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`
+    art += `<text x="${250 + (cells.length - 1) * 74 + 154}" y="${y + 26}" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">${bill}</text>`
     return art
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-label="The comparison census on three lanes: the already-sorted register 1 2 3 4 5 6 costs 5 comparisons; our pi-prefix register 3 1 4 1 5 9 costs 7; the reversed register 6 5 4 3 2 1 costs 15. Same six keys, same method, bills set by the starting order." font-family="ui-sans-serif, system-ui, sans-serif">
@@ -56,7 +56,7 @@ function alg41InversionBridgeSvg(): string {
   <text x="480" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE INVERSION BRIDGE — three arcs, three repairs</text>
   <text x="480" y="54" text-anchor="middle" font-size="11.5" fill="#64748b">a pair (larger earlier, smaller later) is an inversion; the sort exists to flip every arc</text>
   ${arc(0, 1, '(3, 1)', '#2563eb', 96)}
-  ${arc(0, 3, '(3, 1)', '#7c3aed', 66)}
+  ${arc(0, 3, '(3, 1)', '#7c3aed', 78)}
   ${arc(2, 3, '(4, 1)', '#059669', 96)}
   ${art}
   <text x="480" y="262" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">inversions([3, 1, 4, 1, 5, 9]) = 3 — and insertion sort's scan witnesses each exactly once</text>

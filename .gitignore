@@ -2416,3 +2416,8 @@ strays-backup*
 # exception: the eng-lane TM ch.1 verify-first scripts (the RUN 36 bank)
 !/scripts/pin_check_tm1.py
 !/scripts/probe_tm1_keys.py
+
+!/scripts/e2e-cs69.sh
+!/scripts/alg4-crops.mjs
+!/scripts/sweep_vlm_alg4.sh
+!/scripts/fix_cs72_formula_fields.py

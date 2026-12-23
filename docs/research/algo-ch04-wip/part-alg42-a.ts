@@ -45,13 +45,13 @@ function alg42MergeLedgerSvg(): string {
   <text x="385" y="300" text-anchor="middle" font-size="11" fill="#64748b">leaf · bill 0</text>
   <text x="615" y="300" text-anchor="middle" font-size="11" fill="#64748b">leaf · bill 0</text>
   <text x="745" y="300" text-anchor="middle" font-size="11" fill="#64748b">leaf · bill 0</text>
-  <rect x="390" y="308" width="220" height="46" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.6"/>
-  <text x="500" y="328" text-anchor="middle" font-size="13.5" font-weight="700" fill="#059669">1 + 1 + 3 = 5 comparisons</text>
-  <text x="500" y="346" text-anchor="middle" font-size="11.5" fill="#334155">C(4) = 5 — the exact census at size four</text>
-  <text x="70" y="330" font-size="12.5" font-weight="700" fill="#7c3aed">the ch.3 tree, now an invoice:</text>
-  <text x="70" y="348" font-size="12" fill="#334155">the split tree you learned to draw</text>
-  <text x="70" y="366" font-size="12" fill="#334155">becomes a bill you can sum to</text>
-  <text x="70" y="384" font-size="12" fill="#334155">the unit comparison</text>
+  <rect x="390" y="306" width="220" height="40" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.6"/>
+  <text x="500" y="331" text-anchor="middle" font-size="13.5" font-weight="700" fill="#059669">1 + 1 + 3 = 5 comparisons</text>
+  <text x="500" y="366" text-anchor="middle" font-size="11.5" fill="#334155">C(4) = 5 — the exact census at size four</text>
+  <text x="70" y="316" font-size="12.5" font-weight="700" fill="#7c3aed">the ch.3 tree, now an invoice:</text>
+  <text x="70" y="334" font-size="12" fill="#334155">the split tree you learned to draw</text>
+  <text x="70" y="352" font-size="12" fill="#334155">becomes a bill you can sum to</text>
+  <text x="70" y="370" font-size="12" fill="#334155">the unit comparison</text>
   <text x="500" y="388" text-anchor="middle" font-size="12" fill="#64748b">annotation strip — three facts the ledger fixes: the split is forced (2 + 2), the merge bills are forced (n − 1),</text>
   <text x="500" y="406" text-anchor="middle" font-size="12" fill="#64748b">so the total 5 is forced — no input, lucky or cruel, can move it; and at 8 keys the same ledger sums to 17,</text>
   <text x="500" y="424" text-anchor="middle" font-size="12" fill="#64748b">which is exactly n lg n − n + 1 at the power of two — the closed form the derivation below earns</text>
@@ -131,7 +131,7 @@ export const blocks42a: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'Figure 1. The mergesort ledger on the witness [5, 2, 8, 1]: the split tree of chapter 3 turned into an invoice, each internal node stamped with its n − 1 merge bill, the three bills boxed at 5.',
+    caption: 'The mergesort ledger on the witness [5, 2, 8, 1]: the split tree of chapter 3 turned into an invoice, each internal node stamped with its n − 1 merge bill, the three bills boxed at 5.',
     svg: alg42MergeLedgerSvg(),
   },
   {
