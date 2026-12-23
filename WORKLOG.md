@@ -2738,3 +2738,6 @@ Parabola' whole-chapter swarm (3 planned lessons). No lesson in flight at close;
 RUN 158 BUILD POSTSCRIPT: the tail's `bun run build` was OOM-KILLED (exit 137, the 4 GB box's documented wall) even after the dev servers were killed — per the time
 budget the run ships verify-green (102/102) + pack v2 (+5 EXACTLY) and the clean rebuild + prod routes 200 x6 + e2e-cg4 ride RUN 159's opening debt-first, exactly as the
 pointer records. book.ts's ch.4 swap is type-safe (scoped tsc 0) — the dev/prod serve of ch.4 is a confirmed restart, not an open question. No lesson in flight.
+
+
+## 2026-12-23 — MATHS LANE RUN 158 PUSH RECORD — the run-end push was REJECTED non-fast-forward (the figures lane RUN 57 landed mid-fire: a433275b); anonymous fetch + rebase of the RUN 158 commit onto FETCH_HEAD, three conflicts union-resolved NEVER-FORK (root WORKLOG + project SOURCE_LOG both sides' blocks kept; WORK_INVENTORY taken theirs then regenerated on the union tree), pack verify re-run PASS 1087 on the merged tree, verify-book6-ch04 re-run 102/102; pushed as a433275b..146e4497 synced. No token in any file.
