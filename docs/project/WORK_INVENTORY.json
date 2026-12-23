@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-24 04:21:36 (Asia/Kolkata)",
+  "generated": "2026-12-24 04:23:18 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -85350,7 +85350,7 @@
         "description": "The intermediate macro course: national-income accounting’s measurement craft, the IS-LM aggregate-demand machinery, the Phillips-curve and expectations register, fiscal and monetary policy’s transmission, growth theory’s Solow engine, and the open-economy preview with the doorway to the modern research register. Cross-references monetary-economics (the banking deepening), international-economics (the open-economy register) and public-economics; hands off honestly.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -86302,16 +86302,272 @@
             "slug": "is-lm-model",
             "title": "The IS-LM Machinery",
             "summary": "The IS curve derived from the investment register; the LM curve from the money-market arithmetic; the joint equilibrium solved with the comparative statics — fiscal and monetary shifts read; crowding-out priced; and the model’s limitations told honestly.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "IS Derived",
-              "LM Derived",
-              "Comparative Statics",
-              "Crowding-Out Priced"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "macro-isl-is-derived",
+                "number": "4.1",
+                "title": "IS Derived",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6361,
+                "readMins": 32,
+                "concepts": [
+                  "the IS curve",
+                  "the investment schedule",
+                  "the goods-market equilibrium ladder",
+                  "the multiplier-slope bridge",
+                  "fiscal shifts of IS",
+                  "the leakage-injection identity"
+                ],
+                "objectives": [
+                  "Build the IS curve from primitives: consumption with taxes, the investment schedule, and government spending",
+                  "Solve the goods-market equilibrium ladder line by line into Y = 3600 − 100r",
+                  "Read the intercept 3600 = 4 × 900 and the slope −mult·d = −4 × 25 = −100 off the IS equation",
+                  "Trace a fiscal change (ΔG or ΔT) into a parallel shift of IS and size the shift with the multiplier",
+                  "Verify the leakage-injection identity S + T = I + G at any point on the IS curve",
+                  "Recompute intercept and slope in variant worlds (V2 with b = 0.8, V3 with a proportional tax)"
+                ],
+                "prerequisites": [
+                  "macro-kc-mpc-ledger",
+                  "macro-kc-multiplier-geometry"
+                ],
+                "sources": [
+                  "keynes-1936-general-theory",
+                  "ncert-macro-xii-income-determination"
+                ],
+                "blockCounts": {
+                  "para": 18,
+                  "callout": 5,
+                  "heading": 7,
+                  "derivation": 1,
+                  "figure": 4,
+                  "table": 1,
+                  "example": 1,
+                  "formula": 5,
+                  "equation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "macro-isl-lm-derived",
+                "number": "4.2",
+                "title": "LM Derived",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6759,
+                "readMins": 34,
+                "concepts": [
+                  "money demand",
+                  "real balances",
+                  "the LM curve",
+                  "the k/h slope anatomy",
+                  "the money-market diagram",
+                  "liquidity trap versus classical limits",
+                  "nominal versus real money"
+                ],
+                "objectives": [
+                  "Derive the LM curve from money-market equilibrium: $kY - h\\,r = M/P$ rearranged into $Y = (M/P)/k + (h/k)\\,r$, pinned in world V as $Y = 2000 + 100\\,r$",
+                  "Read the LM table both ways — income from rate and rate from income — using the intercept $2000 = M/(P \\cdot k)$ and the inverse $r = 0.01Y - 20$",
+                  "Separate shifts of the LM curve (changes in $M/P$, the intercept) from movements along it (changes in $Y$ or $r$)",
+                  "Explain the slope anatomy $dr/dY = k/h$: steeper when the transaction coefficient $k$ rises, flatter when the interest sensitivity $h$ rises, and compare worlds M2 and M3",
+                  "Locate the liquidity-trap and classical limits of the family and connect the classical corner to velocity and the quantity theory"
+                ],
+                "prerequisites": [
+                  "macro-mon-lm-groundwork",
+                  "macro-isl-is-derived"
+                ],
+                "sources": [
+                  "ncert-12-macro-leec103",
+                  "ncert-macro-income-determination",
+                  "mankiw-macro-arc"
+                ],
+                "blockCounts": {
+                  "para": 22,
+                  "heading": 8,
+                  "callout": 5,
+                  "derivation": 1,
+                  "figure": 4,
+                  "table": 1,
+                  "example": 3,
+                  "formula": 3,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 11
+              },
+              {
+                "id": "macro-isl-comparative-statics",
+                "number": "4.3",
+                "title": "Comparative Statics",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6172,
+                "readMins": 31,
+                "concepts": [
+                  "the joint solve",
+                  "the fiscal shift endpoint",
+                  "the monetary shift endpoint",
+                  "policy accommodation",
+                  "the crowding preview",
+                  "steep-IS / flat-LM regimes",
+                  "the policy mix"
+                ],
+                "objectives": [
+                  "Run the joint solve r = (a_IS − a_LM)/(β + γ) on any shifted IS–LM pair and land the endpoint (r, Y) with a built-in check",
+                  "Derive the fiscal endpoint (10, 3000) and close its receipts ledger: ΔI = −50, ΔC = +150, identity 2300 + 300 + 400 = 3000",
+                  "Derive the monetary endpoint (6, 3000) and the accommodated endpoint (8, 3200), and explain why Δr = 0 under accommodation",
+                  "Price the tax cut (8.6, 2860) and the balanced-budget increase (8.5, 2850) through the same three-line solve",
+                  "Explain how steep-IS and flat-LM regimes reshape endpoints, and design the policy mix (ΔM/P = −200) that pins Y = 2800"
+                ],
+                "prerequisites": [
+                  "macro-isl-is-derived",
+                  "macro-isl-lm-derived"
+                ],
+                "sources": [
+                  "ncert-macro-income-determination",
+                  "mankiw-macro-arc"
+                ],
+                "blockCounts": {
+                  "para": 21,
+                  "heading": 7,
+                  "derivation": 1,
+                  "formula": 2,
+                  "figure": 4,
+                  "callout": 6,
+                  "terms": 1,
+                  "example": 1,
+                  "table": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "exam": 2,
+                  "insight": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              },
+              {
+                "id": "macro-isl-crowding-out-priced",
+                "number": "4.4",
+                "title": "Crowding-Out Priced",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6018,
+                "readMins": 30,
+                "concepts": [
+                  "the promise",
+                  "the wedge",
+                  "the investment displacement",
+                  "the honesty formula",
+                  "the fiscal ratio",
+                  "policy accommodation",
+                  "the liquidity-trap limit",
+                  "the classical limit"
+                ],
+                "objectives": [
+                  "Compute the multiplier promise attached to any ΔG and say precisely what it assumes.",
+                  "Re-run the joint solve on the shifted IS and report the actual endpoint (10, 3000).",
+                  "Dissect the wedge: ΔI = d·Δr = 25 × 2 = 50, and the gap identity gap = mult × |ΔI| = 4 × 50.",
+                  "State and apply the honesty formula ΔY_actual = promise − mult·d·Δr.",
+                  "Read the two policy ratios — fiscal 2, accommodated 4 — off the same ΔG = 100.",
+                  "Re-derive the trap and classical receipts and name which lever dies in which limit."
+                ],
+                "prerequisites": [
+                  "macro-isl-comparative-statics"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 19,
+                  "terms": 1,
+                  "callout": 8,
+                  "derivation": 1,
+                  "formula": 2,
+                  "figure": 4,
+                  "table": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 1,
+                  "warn": 2,
+                  "exam": 2,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 25310
           },
           {
             "number": 5,
@@ -108515,14 +108771,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 721,
-      "totalLines": 869347,
+      "srcFilesTracked": 723,
+      "totalLines": 875831,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 824452,
+        "src/data/library (content model + books)": 830936,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -208224,34 +208480,397 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "a8837a12eaff6f6da3f4529a33ef0be425a157b0",
+      "short": "a8837a12",
+      "date": "2026-12-23 21:50",
+      "message": "EXAM-GAP RUN 46: macroeconomics ch.4 'The IS-LM Machinery' CLOSED COMPLETE — the four RUN 45-staged seats landed (4.1 IS Derived 6,361w 80/80 key [0,1,3,4,2]; 4.2 LM Derived 6,736w 98/98 key [4,0,2,1,3]; 4.3 Comparative Statics 6,172w 105/105 key [2,3,1,4,0]; 4.4 Crowding-Out Priced 6,018w 89/89 key [0,2,4,3,1] — seats 4.1-4.3 swarm, 4.4 orchestrator-solo after two empty swarm deaths per the amendment-5 ladder); 25,287 words whole; the 18-key whole-book bank distinct; assemble_macro4 -> ch-04.ts 267,025 bytes + book.ts swap (18 written in 4 chapters, 6 planned); verify-macro-ch04.ts 97/97; svg audit ladder 59->0 at source across all four lessons; pack +4 EXACTLY = 1095 written / 8,423,013 words / db PASS under the PACK LAW; routes 200 x4; e2e-macro4 12 modes GREEN (4 lessons x desktop-1280/mobile-390/dark, quiz 5/5 LIVE on pinned keys, no overflow 390 AND 1280, console 0); research duty: ugc-net macro mapping ch.1-4 WRITTEN, gate econSection added (IIT Guwahati confirmed official via gate2026.iitg.ac.in), gate coverageMap += macroeconomics, the ugc-net coverageMap bogus 'economics' id repaired at source (coverage 869/869, toc 4023/4023 GREEN); ledgers + pointer -> RUN 47 slot 5 LANGUAGES (english) with the flagship-verification rider; no token in any file",
+      "filesChanged": 28,
+      "insertions": 10261,
+      "deletions": 3091,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 8,
+          "del": 1
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 5,
+          "del": 1
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 1
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 296,
+          "del": 291
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 2372,
+          "del": 2371
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 16,
+          "del": 2
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 473,
+          "del": 407
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/part-macro4A.ts",
+          "add": 548,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/part-macro4B.ts",
+          "add": 604,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/part-macro4C.ts",
+          "add": 690,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/part-macro4D.ts",
+          "add": 624,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/spec-macro4A.md",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/spec-macro4B.md",
+          "add": 116,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/spec-macro4C.md",
+          "add": 120,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/spec-macro4D.md",
+          "add": 124,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/v-macro4A.ts",
+          "add": 210,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/v-macro4B.ts",
+          "add": 225,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/v-macro4C.ts",
+          "add": 254,
+          "del": 0
+        },
+        {
+          "path": "docs/research/macroeconomics-ch04-wip/v-macro4D.ts",
+          "add": 251,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_macro4.py",
+          "add": 190,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-macro4-one-life.sh",
+          "add": 28,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-macro4-lesson.page.js",
+          "add": 46,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-macro4.sh",
+          "add": 95,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-macro-ch04.ts",
+          "add": 290,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/macroeconomics/book.ts",
+          "add": 5,
+          "del": 17
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/macroeconomics/ch-04.ts",
+          "add": 2505,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.macro-ch04.json",
+          "add": 21,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "545c1f8db5ca47a3fa57b01c8979d84853910ee9",
+      "short": "545c1f8d",
+      "date": "2026-12-23 21:53",
+      "message": "EXAM-GAP RUN 46 push record: dba2d5dc..a8837a12 synced (the CS RUN 72 + ENG RUN 37 non-ff reconcile ridden by the FIRST-SHIPPED-STANDS rebase; six shared-ledger conflicts union-resolved NEVER-FORK + WORK_INVENTORY regenerated on the merged tree + re-gated 97/0 / 870/870 / 4023/4023 / pack 1099 PASS; ls-remote == HEAD == a8837a12 verified) — no token in any file",
+      "filesChanged": 2,
+      "insertions": 15,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "6ce0f2daf1761ad2059172c7a8e45a429a4f2550",
+      "short": "6ce0f2da",
+      "date": "2026-12-23 22:52",
+      "message": "CS RUN 73: algorithms ch.5 'Searching: Structures as Machinery' WHOLE-CHAPTER 4-of-4 (38,886 words: 8,586/9,913/10,752/9,635) — the wave survived 3 of 4 first-try, seat 5.2 closed by the smaller relaunch after its agent died at the deadline with a+b staged; pins engine pin_check_alg5.py 77/77 BEFORE any prose (CLRS-style RB fixup engine, exact occupancy enumerations over all 4^6/6^6 assignments, the 272-function universal-family census, the 12/17 expected-pairs bound, the two rotation mini-witnesses); assemble_cs70.py -> ch-05.ts 446,004 chars / 32 builders (8 per seat: 6 body + 2 solution-embedded); book.ts 5 of 10 + history advanced, 27 planned lessons remain; verify-cs-alg-ch05 54/54 ALL GREEN (keys [0,1,2,4,3]/[4,0,2,3,1]/[0,2,3,1,4]/[1,3,4,2,0] probed FREE vs the live 430-bank); scoped tsc 0, eslint 0, pack v2 1099 = 1095 + 4 EXACTLY (269 books, 8,468,902 words); step-0 pull at scale (157 tracked + 2,372 untracked strays classified by blob hash, all older snapshots, ff-merge f20a498a -> dba2d5dc, stash archive + /tmp backup); build/routes/e2e-cs70/VLM alg5-crops DEFERRED to RUN 74 per the staged law; ledgers + pointer -> RUN 74; no token in any file",
+      "filesChanged": 34,
+      "insertions": 30103,
+      "deletions": 6029,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5614,
+          "del": 5598
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 302,
+          "del": 407
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/clrs3e-ch11-14-ref.txt",
+          "add": 6303,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/part-alg51-a.ts",
+          "add": 206,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/part-alg51-b.ts",
+          "add": 200,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/part-alg51-c.ts",
+          "add": 280,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/part-alg52-a.ts",
+          "add": 200,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/part-alg52-b.ts",
+          "add": 494,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/part-alg52-c.ts",
+          "add": 410,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/part-alg53-a.ts",
+          "add": 208,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/part-alg53-b.ts",
+          "add": 418,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/part-alg53-c.ts",
+          "add": 329,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/part-alg54-a.ts",
+          "add": 264,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/part-alg54-b.ts",
+          "add": 395,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/part-alg54-c.ts",
+          "add": 345,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/pin_check_alg5.py",
+          "add": 363,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/sedgewick4e-ch31-34-ref.txt",
+          "add": 8797,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/spec-alg501.md",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/spec-alg502.md",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/spec-alg503.md",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/spec-alg504.md",
+          "add": 135,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs70.py",
+          "add": 294,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-alg-ch05.ts",
+          "add": 114,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/book.ts",
+          "add": 11,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/ch-05.ts",
+          "add": 3989,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.cs-alg-ch05.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "8809debc972610cbd992860920549775430bc1d6",
+      "short": "8809debc",
+      "date": "2026-12-23 22:52",
+      "message": "pull: FIRST-SHIPPED-STANDS merge of exam-gap RUN 46 (macroeconomics ch.4 close) into CS RUN 73's line — zero lesson-file overlap; shared ledgers union-resolved NEVER-FORK",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 243,
+    "chaptersWritten": 244,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1099,
-    "wordsAuthored": 8468902,
-    "termsDefined": 9840,
-    "quizItems": 5495,
-    "exerciseQuestions": 12537,
+    "lessonsWritten": 1103,
+    "wordsAuthored": 8494212,
+    "termsDefined": 9877,
+    "quizItems": 5515,
+    "exerciseQuestions": 12597,
     "blockTotals": {
-      "para": 25439,
-      "callout": 6881,
-      "heading": 7268,
-      "list": 959,
-      "terms": 1409,
+      "para": 25519,
+      "callout": 6905,
+      "heading": 7297,
+      "list": 961,
+      "terms": 1413,
       "image": 149,
-      "equation": 1253,
-      "figure": 4050,
-      "derivation": 1734,
-      "table": 2279,
-      "example": 3808,
-      "quiz": 1099,
-      "exercises": 1103,
-      "formula": 3069,
+      "equation": 1254,
+      "figure": 4066,
+      "derivation": 1738,
+      "table": 2283,
+      "example": 3814,
+      "quiz": 1103,
+      "exercises": 1107,
+      "formula": 3081,
       "algorithm": 578,
       "definition": 3,
       "theorem": 1,
