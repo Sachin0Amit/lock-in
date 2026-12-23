@@ -1,4 +1,52 @@
 {
+"engRun36": {
+ "run": "engRun36",
+ "date": "2026-12-23",
+ "job": "551676",
+ "fire": "13:35 IST scheduled (trace cron-agent-loop-202612231605)",
+ "chapter": "theory-of-machines ch.1 'Mechanisms and Inversion' OPENED — the registry's THIRD engineering book: the verify-first ground banked whole + pushed BEFORE any prose; 2 of 4 seats landed complete; 1.1+1.2 deferred to ENG RUN 37 per the 35-minute law",
+ "ground": "REFERENCE-SCAN-FIRST: Khurmi & Gupta ch.5 (real book, wip refs PDF), NPTEL IIT KGP 112105268, CGK criterion, GATE 2026 ME Section 2 x4; TM_CH01_MASTER_PLAN.md; pin_check_tm1.py 72/72 (11 plan drifts caught pre-prose); probe_tm1_keys.py 4 keys FREE vs the fresh 765-key LIVE census; 4 specs; ground commit e62d639e pushed d40ca40c..e62d639e first try",
+ "seats": {
+  "1.3": "tom-slider-crank-inversions BANKED, 7,263 counted words, key [2,4,2,1,3], 6 body + 2 solution figures, census 3/3/2/2/1/1 (staged-writes salvage after the agent deadline)",
+  "1.4": "tom-maintenance-failure-reliability BANKED, 7,835 counted words, key [2,3,0,4,3], 6 body + 5 solution figures, census 3/3/2/2/1/1 (landed first try)"
+ },
+ "deferred": [
+  "1.1 tom101 (agent died empty, zero disk writes)",
+  "1.2 tom102 (agent died empty, zero disk writes)"
+ ],
+ "keys": {
+  "1.1": [
+   1,
+   3,
+   4,
+   1,
+   0
+  ],
+  "1.2": [
+   4,
+   3,
+   2,
+   3,
+   1
+  ],
+  "1.3": [
+   2,
+   4,
+   2,
+   1,
+   3
+  ],
+  "1.4": [
+   2,
+   3,
+   0,
+   4,
+   3
+  ]
+ },
+ "laws": "bank-first ridden (ground pushed before prose); staged seats saved the deadline seat; 35-minute law absolute (no new seat after 14:57 IST); study-never-reproduce; no token in any file",
+ "trace": "cron-agent-loop-202612231605"
+},
  "examGapRun39": {
   "run": "examGapRun39",
   "date": "2026-12-21",
