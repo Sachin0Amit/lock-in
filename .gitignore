@@ -2412,3 +2412,7 @@ strays-backup*
 
 !scripts/e2e-anat6.sh
 !scripts/e2e-anat6-lesson.page.js
+
+# exception: the eng-lane TM ch.1 verify-first scripts (the RUN 36 bank)
+!/scripts/pin_check_tm1.py
+!/scripts/probe_tm1_keys.py
