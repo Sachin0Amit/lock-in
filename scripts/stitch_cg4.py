@@ -19,12 +19,19 @@ def stitch(seat):
     open(out, "w", encoding="utf-8").write(merged)
     return out
 
-for seat in ["cg401", "cg402", "cg403"]:
+for seat in ["cg401", "cg402", "cg403", "cg404", "cg405"]:
+    helpers = os.path.join(WIP, f"part-{seat}-helpers.ts")
+    body = os.path.join(WIP, f"part-{seat}-body.ts")
+    if not (os.path.exists(helpers) and os.path.exists(body)):
+        print(f"SKIP {seat}: helpers={os.path.exists(helpers)} body={os.path.exists(body)}")
+        continue
     p = stitch(seat)
     print(f"stitched {p}: {os.path.getsize(p)} bytes")
 
 # quick syntax probe per part with bun/tsc via a scoped tsconfig-less check
-for seat in ["cg401", "cg402", "cg403"]:
+for seat in ["cg401", "cg402", "cg403", "cg404", "cg405"]:
     p = os.path.join(WIP, f"part-{seat}.ts")
+    if not os.path.exists(p):
+        continue
     r = subprocess.run(["bun", "build", "--no-bundle", p], capture_output=True, text=True, timeout=120)
     print(f"esbuild {seat}: exit={r.returncode} err={r.stderr.strip()[:400]}")

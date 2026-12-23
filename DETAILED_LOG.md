@@ -326,3 +326,11 @@ STEP-0: anonymous fetch; local f20a498a behind remote 354763db; the fast-forward
 - Ground: Cengage m3-04 (Drive 1T3kPyP7pRDQGYnbBWMX8vUpZLPn8iL5B, 64 MB) downloaded + OCR-extracted (ref-m3-04.txt 496 lines, REF_EXTRACT.md); MathWorld Coaxal Circles fetched (the coaxal half); keys probed FREE (42123/41221/40412/43310/41433); pin_check_cg4.py 170/170 GREEN (13 hand-slips caught pre-prose); CG_CH04_MASTER_PLAN.md banked pre-prose.
 - Swarm: wave 1 (5 seats + rider) hit the gateway context-deadline wave; staged-write law saved cg401 whole + cg404 helpers; wave 2 smaller specs landed cg402 (first try) and cg403 (retry); 4.4-body + 4.5 died empty twice; the 35-minute law closed the window. Landed: cg401 10,493 w / cg402 10,218 w / cg403 8,037 w, keys 42123/41221/40412 exact, ladders 11 (L1:3/L2:3/L3:2/L4:2/L5:1), body figs 6 each, solution figs 2-3 each; stitched part-cg401/402/403.ts parse clean through the bun census import.
 - Deferral: seats 4.4 (body) + 4.5 (pair) ride RUN 158 wave 1 with the proven smaller specs, then the full close chain (assemble_cg4.py -> ch-04.ts -> book.ts swap -> verify-book6-ch04 -> tsc/eslint/pack/build/routes/ledgers). book.ts untouched; ch.4 planned; no lesson in flight. No token in any file.
+
+
+## 2026-12-23 — maths RUN 158 (coordinate-geometry ch.4 'The Circle' CLOSED COMPLETE 5/5)
+Step-0 reconcile: stale-echo reset to 751d5234 (1,148 files backed up to backups/stale-echo-20261223-0635.tar.gz). Swarm: 9 subagent deaths (3 waves) -> orchestrator-writes
+per the staged-seats law: cg404-body + cg405-helpers + cg405-body authored at source; pin corrections E2 (c = −1 -> +1, circle x² + y² − 14x + 4y + 1 = 0) and W5 decimals
+(exact fractions). Assembly: stitch_cg4 5/5 esbuild 0 -> assemble_cg4.py -> ch-04.ts 519,152 chars + book.ts swap (4 of 13). Gates: verify-book6-ch04 102/102; scoped tsc 0
+(derivation-steps + statement/result + tone warn conversions); scoped eslint 0; lib:pack v2 1,087 (+5 EXACTLY) PASS; WORK_INVENTORY regenerated. Deferrals: prod
+build/routes tail -> RUN 159 confirm; e2e-cg4 + ch.4/ch.3 SVG audits + ch.1 VLM sweep ride RUN 159 debt-first. Pointer -> RUN 159. No token in any file.

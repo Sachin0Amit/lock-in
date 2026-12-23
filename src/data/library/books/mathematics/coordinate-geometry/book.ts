@@ -2,13 +2,16 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
 
 /**
  * Coordinate Geometry — the sixth book of the Mathematics shelf.
  *
- * STATUS: IN-PROGRESS (maths lane RUNS 148-156, 2026-12-08/09-23) — ch.3 'Pair
- * Coordinate System and the Locus Idea' COMPLETE (6/6) and ch.2 'Straight Lines'
- * COMPLETE (5/5, RUNS 150-152). Chapters 3-13 planned. Lesson ids use the `cg-` prefix (verified
+ * STATUS: IN-PROGRESS (maths lane RUNS 148-158, 2026-12-08/12-23) — ch.1 'The
+ * Coordinate System and the Locus Idea' COMPLETE (6/6), ch.2 'Straight Lines'
+ * COMPLETE (5/5, RUNS 150-152), ch.3 'Pair of Straight Lines' COMPLETE (3/3,
+ * RUNS 155-156) and ch.4 'The Circle' COMPLETE (5/5, RUNS 157-158).
+ * Chapters 5-13 planned. Lesson ids use the `cg-` prefix (verified
  * unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Elementary Algebra chapter 10
@@ -55,22 +58,7 @@ const chapters: Chapter[] = [
   chapter1,
   chapter2,
   chapter3,
-  {
-    number: 4,
-    slug: 'the-circle',
-    title: 'The Circle',
-    summary:
-      'Geometry\u2019s most symmetric figure, now computed: centre-radius and general forms, circles touching the axes, three-point circles, the parametric form, position of a point, line\u2013circle intersections, the tangent and normal in all their forms, the pair of tangents, chord of contact, director circle, and the two-circle theory — radical axis, radical centre, and every contact case priced. Geometry\u2019s chapter-6 theorems cross-referenced wherever the algebra leans on them. The secant of a circle — the chord’s limiting shadow — named so tangent theory never floats free of its parent.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Equation of a Circle in All Its Forms',
-      'Position, Intersection and the Length of a Tangent',
-      'Tangents, Normals, Chord of Contact',
-      'Two Circles: the Radical Axis and Contact Cases',
-      'Orthogonal and Coaxal Systems of Circles',
-    ],
-  },
+  chapter4,
   {
     number: 5,
     slug: 'the-parabola',

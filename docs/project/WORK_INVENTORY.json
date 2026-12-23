@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-23 04:22:35 (Asia/Kolkata)",
+  "generated": "2026-12-23 05:28:21 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -6480,8 +6480,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4307,
-                "readMins": 22,
+                "words": 4014,
+                "readMins": 20,
                 "concepts": [
                   "the standard form a x 10ᵏ",
                   "the canonical clause 1 <= a < 10",
@@ -6515,7 +6515,6 @@
                   "callout": 4,
                   "figure": 2,
                   "table": 2,
-                  "image": 1,
                   "example": 3,
                   "terms": 1,
                   "quiz": 1,
@@ -6541,7 +6540,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 13983
+            "words": 13690
           },
           {
             "number": 3,
@@ -17740,7 +17739,7 @@
         "description": "The book where geometry and algebra fuse completely. The coordinate system and the locus idea; straight lines in every form; the pair of lines; the circle with its radical-axis theory; the three conics — parabola, ellipse, hyperbola — each with tangents, normals, parametric forms and famous properties; then the unified conic family with eccentricity as the dial. The third dimension follows: points, spheres and direction cosines, vector algebra with its three products, and lines and planes in space including skew lines. Every formula derived; Geometry’s theorems cross-referenced where the algebra leans on them; Advanced Algebra’s quadratic work cashed as the second-degree family. Cross-references Elementary Algebra, Geometry, Advanced Algebra and Trigonometry; hands off to Differential Calculus, with Multivariable Calculus named as the sequel.",
         "status": "in-progress",
         "chaptersPlanned": 13,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -18721,17 +18720,324 @@
             "slug": "the-circle",
             "title": "The Circle",
             "summary": "Geometry’s most symmetric figure, now computed: centre-radius and general forms, circles touching the axes, three-point circles, the parametric form, position of a point, line–circle intersections, the tangent and normal in all their forms, the pair of tangents, chord of contact, director circle, and the two-circle theory — radical axis, radical centre, and every contact case priced. Geometry’s chapter-6 theorems cross-referenced wherever the algebra leans on them. The secant of a circle — the chord’s limiting shadow — named so tangent theory never floats free of its parent.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Equation of a Circle in All Its Forms",
-              "Position, Intersection and the Length of a Tangent",
-              "Tangents, Normals, Chord of Contact",
-              "Two Circles: the Radical Axis and Contact Cases",
-              "Orthogonal and Coaxal Systems of Circles"
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "cg-circle-equation-all-forms",
+                "number": "4.1",
+                "title": "The Equation of a Circle in All Its Forms",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10493,
+                "readMins": 52,
+                "concepts": [
+                  "the centre–radius form",
+                  "circles touching the axes",
+                  "the general form and its reality trichotomy",
+                  "the diameter form",
+                  "three-point circles",
+                  "the parametric form"
+                ],
+                "objectives": [
+                  "Derive the centre–radius form $(x-h)^2 + (y-k)^2 = r^2$ from the locus definition, expand it fluently into the general form, and certify the pinned W1 circle — centre (3, −2), r = 5 — as x² + y² − 6x + 4y − 12 = 0 by verifying all four witness points (−1, 1), (7, 1), (3, 3) and (−2, −2) on it by direct substitution",
+                  "Build circles touching the axes from the single geometric fact that the radius equals the distance from the centre to the axis: the both-axes costume of W2 (centre (4, 4), r = 4, x² + y² − 8x − 8y + 16 = 0, contacts (0, 4) and (4, 0)), the one-axis costume of W3 (centre (5, 3), r = 3, x² + y² − 10x − 6y + 25 = 0), and the touching-both-axes-plus-a-point quadratic a² − 6a + 5 = 0 that answers twice with r = 1 and r = 5",
+                  "Convert any circle to the general form x² + y² + 2gx + 2fy + c = 0, recover the centre (−g, −f) and r² = g² + f² − c by completing the square, apply the axis-intercept lengths 2√(g² − c) and 2√(f² − c), and enforce the reality trichotomy honestly on the pinned W6 pair: the point circle x² + y² − 4x + 6y + 13 = 0 collapsed to (2, −3), and the imaginary x² + y² + 2x − 2y + 8 = 0 with r² = −6, where the only truthful verdict is that no real circle exists",
+                  "Produce the diameter form (x − x₁)(x − x₂) + (y − y₁)(y − y₂) = 0 from Thales’ right-angle theorem, verify the pinned W5 circle through (1, 2) and (5, 6) — x² + y² − 6x − 8y + 17 = 0, centre (3, 4), r² = 8 — and deploy it to construct smallest circles, as in the engine witness through (2, 3) and (6, 7): x² + y² − 8x − 10y + 33 = 0, centre (4, 5), r² = 8, with the gap 4√2 as diameter",
+                  "Determine a circle through three non-collinear points by undetermined coefficients — three linear equations in g, f, c — landing the pinned W4 circle through (0, 0), (4, 0), (0, 3): x² + y² − 4x − 3y = 0, centre (2, 3/2), r = 5/2, and read the same circle instantly from the right-angle shortcut that makes the hypotenuse a diameter",
+                  "Parametrize any circle as P(θ) = (h + r cos θ, k + r sin θ) — on the W1 circle, P(θ) = (3 + 5cos θ, −2 + 5sin θ) with the pinned values P(π/2) = (3, 3), P(π) = (−2, −2) and P(60°) = (11/2, −2 + 5√3/2), whose offsets satisfy (5/2)² + (5√3/2)² = 25 — recover the Cartesian equation by square-and-add, and keep θ anchored at the centre, never at the origin"
+                ],
+                "prerequisites": [
+                  "cg-rotation-of-axes-and-the-invariants",
+                  "cg-the-family-of-lines"
+                ],
+                "sources": [
+                  "cg-ch04-cengage-m3-04",
+                  "cg-ch04-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 23,
+                  "heading": 7,
+                  "callout": 5,
+                  "derivation": 4,
+                  "equation": 10,
+                  "figure": 6,
+                  "example": 5,
+                  "list": 1,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 1
+                },
+                "exerciseQuestions": 11,
+                "termsDefined": 13
+              },
+              {
+                "id": "cg-position-intersection-tangent-length",
+                "number": "4.2",
+                "title": "Position, Intersection and the Length of a Tangent",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10218,
+                "readMins": 51,
+                "concepts": [
+                  "the S₁ sign trichotomy",
+                  "maximum and minimum distance PC ± r",
+                  "the line–circle trichotomy",
+                  "the tangent length √S₁",
+                  "the power of a point",
+                  "the chord bisected at a point: T = S₁"
+                ],
+                "objectives": [
+                  "Evaluate S₁ = x₁² + y₁² + 2gx₁ + 2fy₁ + c at any point against any circle, prove the identity S₁ = PC² − r² that makes the sign a position verdict, and certify the trichotomy on the workhorse circle C at (7, 3) with S₁ = 16 > 0, at (7, −1) with S₁ = 0 and at (3, −1) with S₁ = −24 < 0",
+                  "Compute the greatest and least distances from a point to a circle as PC + r and |PC − r| along the line CP, land the witnesses √41 + 5 ≈ 11.4031 and √41 − 5 ≈ 1.4031 for the external point (7, 3) and 6 and 4 for the interior point (3, −1), and exhibit the nearest and farthest points on CP",
+                  "Classify every line–circle meeting twice over — by the distance d(C, line) against r and by the discriminant of the substituted quadratic — certify the secant witness y = x + 1 on C (d = 2√2 ≈ 2.828 < 5, substitution 2x² − 17 = 0, chord 2√17 ≈ 8.2462), and report the honest miss 4x − 3y + 25 = 0 with d = 7.2 > 5",
+                  "Solve tangency hunts by the boundary condition distance = radius, as in 3x + 4y + k = 0 touching x² + y² = 25 for k = ±25 and x − y + c₀ = 0 touching C for c₀ = −3 ± 5√2, and locate the contact point as the foot of the perpendicular from the centre",
+                  "Derive the tangent length √S₁ from the right triangle PCA, weld it to the power of a point PA·PB = S₁ through the product-of-roots argument, verify the pinned identity (√41 − 5)(√41 + 5) = 41 − 25 = 16 at (7, 3), and recognise the 5-12-13 triangle in the witness PC = 13 giving S₁ = 144 and tangent length 12",
+                  "Write the chord bisected at a point M as T = S₁, produce the witness chord 2x + 3y = 14 for M(4, 2) on C with S₁ = −12 and CM² = 13 and length 4√3 ≈ 6.9282, verify the perpendicularity CM ⊥ chord through (2, 3)·(3, −2) = 0, and prove this chord is the shortest through M"
+                ],
+                "prerequisites": [
+                  "cg-circle-equation-all-forms",
+                  "cg-angles-distances-and-concurrency"
+                ],
+                "sources": [
+                  "cg-ch04-cengage-m3-04",
+                  "cg-ch04-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 21,
+                  "heading": 7,
+                  "callout": 6,
+                  "equation": 10,
+                  "derivation": 5,
+                  "figure": 6,
+                  "example": 5,
+                  "table": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 8
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "theorem": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 1
+                },
+                "exerciseQuestions": 11,
+                "termsDefined": 12
+              },
+              {
+                "id": "cg-tangents-normals-chord-of-contact",
+                "number": "4.3",
+                "title": "Tangents, Normals, Chord of Contact",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8037,
+                "readMins": 40,
+                "concepts": [
+                  "the tangent at a point: T = 0",
+                  "the normal at a point",
+                  "the slope form and the touch condition",
+                  "the pair of tangents SS₁ = T²",
+                  "the chord of contact T = 0",
+                  "the director circle"
+                ],
+                "objectives": [
+                  "Write the tangent at any point of any circle through the T = 0 machine — $x x_1 + y y_1 = a^2$ on the canonical circle and $x x_1 + y y_1 + g(x + x_1) + f(y + y_1) + c = 0$ in general form — justify it by the double-root limiting-secant argument, and produce the witnesses 3x + 4y = 25 at (3, 4) on x² + y² = 25 (W1) and 3x + 4y − 27 = 0 at (5, 3) on the workhorse C (W5)",
+                  "Construct the normal at a point as the radius produced — the line through the contact point and the centre, always — landing the witnesses 4x − 3y = 0 at (3, 4) through the origin (W1) and 4x − 3y − 11 = 0 at (5, 3) through (2, −1) on C (W5), and certify each tangent–normal pair perpendicular by the dot product, as in (3, 4)·(4, −3) = 0",
+                  "Deploy the slope form y = mx ± a√(1+m²) together with the touch condition c₀² = a²(1+m²): sweep the m = 3/4 family on x² + y² = 25 down to exactly the twin tangents 3x − 4y ± 25 = 0 touching at (−3, 4) and (3, −4) (W2), and read the horizontal special case y = 5 as the m = 0 tangent with contact (0, 5), the condition faithfully reporting 25 = 25(1 + 0) (E4)",
+                  "Hunt the tangents from an external point twice over — by the slope quadratic (x₁² − a²)m² − 2x₁y₁m + (y₁² − a²) = 0, which for (7, 1) against x² + y² = 9 reads 20m² − 7m − 4 = 0 with roots (7 ± 3√41)/40 ≈ 0.6552 and −0.3052 (W3), and by the angle formula sin(θ/2) = r/PC giving θ ≈ 50.21° there and the clean θ = 60° for the tangents from (6, 0) with slopes ±1/√3 (E2)",
+                  "Assemble the pair of tangents SS₁ = T² and the chord of contact T = 0 from the same T machinery: expand the witness 41(x² + y² − 9) = (7x + y − 9)² into 4x² + 7xy − 20y² − 63x − 9y + 225 = 0 (W3), write the chord of contact 7x + y = 9 with distance 9/√50 ≈ 1.2728 < 3 and contact abscissae x = (63 ± 3√41)/50 (W4), and its cousin 5x + 12y = 25 from (5, 12) with tangent length 12 and OP = 13 (E3)",
+                  "Derive the director circle x² + y² = 2a² and its general avatar (x + g)² + (y + f)² = 2(g² + f² − c) — x² + y² = 18 of radius 3√2 ≈ 4.2426 with the witness (3, 3) whose tangents x = 3 and y = 3 meet at 90° (W6), and (x − 2)² + (y + 1)² = 50 for the workhorse C — while keeping the honest negative: (4, 2) lies inside C with S₁ = −12, and no real tangents exist there (E5)"
+                ],
+                "prerequisites": [
+                  "cg-circle-equation-all-forms",
+                  "cg-position-intersection-tangent-length",
+                  "cg-line-slope-and-the-forms-of-its-equation"
+                ],
+                "sources": [
+                  "cg-ch04-cengage-m3-04",
+                  "cg-ch04-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 20,
+                  "heading": 9,
+                  "callout": 3,
+                  "equation": 10,
+                  "derivation": 2,
+                  "figure": 6,
+                  "example": 5,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 5
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 1
+                },
+                "exerciseQuestions": 11,
+                "termsDefined": 0
+              },
+              {
+                "id": "cg-two-circles-radical-axis-contact",
+                "number": "4.4",
+                "title": "Two Circles: the Radical Axis and Contact Cases",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7174,
+                "readMins": 36,
+                "concepts": [
+                  "the radical axis S − S₂ = 0",
+                  "perpendicularity to the line of centres",
+                  "the five contact cases priced",
+                  "the radical centre of three circles",
+                  "common tangents: direct and transverse",
+                  "equal radii and the midpoint read"
+                ],
+                "objectives": [
+                  "Derive the radical axis as the subtracted equation $S - S_2 = 0$ — the quadratic terms cancel and a straight line survives — write its general avatar, and land the chapter witness: the workhorse circle $C$ and $C_2(6,7)$ with $r_2 = 3$ give $8x + 16y - 96 = 0$, i.e. $x + 2y - 12 = 0$ (W1)",
+                  "Prove the radical axis perpendicular to the line of centres by comparing direction vectors — the axis normal $(1,2)$ is exactly the centres direction $(4,8)$ scaled — and locate the foot of the perpendicular from $C(2,-1)$ at $(22/5, 19/5) = (4.4, 3.8)$ (W1)",
+                  "Price all five contact cases from the two comparisons $d$ against $r_1 + r_2$ and $d$ against $|r_1 - r_2|$: disjoint $C$–$C_2$ ($d = 4\\sqrt{5} \\approx 8.9443 > 8$, four common tangents), external touch $C$–$C_4$ ($d = 8 = 5 + 3$, touch $(7,-1)$, three tangents), internal touch $C$–$C_5$ ($d = 4 = |9 - 5|$, touch $(-3,-1)$, one tangent), intersecting $C$–$C_6$ ($d = \\sqrt{18} \\approx 4.2426 \\in (1,9)$, two tangents), contained $C$–$C_7$ ($d = \\sqrt{5} \\approx 2.2361 < 4$, zero tangents) (W3, W4, W5, W6)",
+                  "Construct the common tangents of a disjoint pair through the homothety centres and price them: the transverse length $\\sqrt{d^2 - (r_1+r_2)^2} = \\sqrt{80 - 64} = 4$ and the direct length $\\sqrt{d^2 - (r_1-r_2)^2} = \\sqrt{80 - 4} = 2\\sqrt{19} \\approx 8.7178$ (W1)",
+                  "Assemble the radical centre of three circles from their radical axes taken in pairs — $C$, $C_2$, $C_3(4,1)$ with $r_3 = \\sqrt{5}$ meet at $(4,4)$ with power $4$ to all three — and verify the orthogonal circle $x^2 + y^2 - 8x - 8y + 28 = 0$ centred there cuts all three orthogonally by the census $2g_1g_2 + 2f_1f_2$ against $c_1 + c_2$: $8 = -20 + 28$, $104 = 76 + 28$, $40 = 12 + 28$ (W2, W2b)",
+                  "Read the equal-radius case as a midpoint theorem — the radical axis bisects the line of centres — and carry the honest negatives: the contained pair admits no common tangent at all, and the intersecting pair $C$–$C_6$ cuts on $2x + 2y - 11 = 0$ with chord $2\\sqrt{119/8} \\approx 7.7139$ (W5, and the QF2 pair $x^2+y^2=25$ with $x^2+y^2-8x-6y=0$ at $CM = 2.5$, chord $5\\sqrt{3} \\approx 8.6603$)"
+                ],
+                "prerequisites": [
+                  "cg-circle-equation-all-forms",
+                  "cg-position-intersection-tangent-length",
+                  "cg-tangents-normals-chord-of-contact"
+                ],
+                "sources": [
+                  "cg-ch04-cengage-m3-04",
+                  "cg-ch04-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 22,
+                  "heading": 8,
+                  "callout": 7,
+                  "equation": 8,
+                  "derivation": 1,
+                  "figure": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 4,
+                  "insight": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 1
+                },
+                "exerciseQuestions": 11,
+                "termsDefined": 0
+              },
+              {
+                "id": "cg-orthogonal-coaxal-systems",
+                "number": "4.5",
+                "title": "Orthogonal and Coaxal Systems of Circles",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7147,
+                "readMins": 36,
+                "concepts": [
+                  "the orthogonality condition 2g₁g₂ + 2f₁f₂ = c₁ + c₂",
+                  "orthogonal families through a point",
+                  "the coaxal system and its common radical axis",
+                  "limiting points, real and imaginary",
+                  "membership by the constant-ratio read",
+                  "the S + λL family and inverse points"
+                ],
+                "objectives": [
+                  "Derive the orthogonality condition $2g_1g_2 + 2f_1f_2 = c_1 + c_2$ from the demand that the tangents at a crossing meet at 90° — equivalently $d^2 = r_1^2 + r_2^2$ expanded and cancelled — and certify the witness pair $x^2 + y^2 = 25$ and $x^2 + y^2 - 10x - 10y + 25 = 0$: $d^2 = 50 = 25 + 25$ with crossings $(0, 5)$ and $(5, 0)$ (W1)",
+                  "Build the orthogonal family through a point — every circle through $(0, 0)$ orthogonal to the $(5, 5)$ circle satisfies $c = 0$ and $g + f = -2.5$ — and land the member census: $x^2 + y^2 - 5y = 0$ (centre $(0, 2.5)$, $r = 2.5$) through both crossings $(0, 0)$ and $(0, 5)$ (W2)",
+                  "Assemble the canonical coaxal system $x^2 + y^2 + 2\\lambda x + 9 = 0$ — centres $(-\\lambda, 0)$ collinear, ONE common radical axis $x = 0$, and the orthogonal companion system $x^2 + y^2 + 2\\mu y - 9 = 0$ with the condition $0 = 9 + (-9)$ holding for EVERY $\\lambda$ and $\\mu$ — and read its limiting points $(\\pm 3, 0)$ as the zero-radius members at $\\lambda = \\pm 3$ (W3)",
+                  "Price the two coaxal types honestly: the $c = +16$ family shrinks to the real limiting points $(\\pm 4, 0)$, while the $c = -16$ cousin has radii $\\sqrt{\\lambda^2 + 16}$ that NEVER vanish — imaginary limiting points, the MathWorld register (E1); and certify membership by the constant-ratio read $(M - C)/(C_2 - C) = 1/2$ on every coefficient, with the honest note that the pinned member $x^2 + y^2 - 8x - 6y + 28 = 0$ has $r^2 = -3$ — an algebraic member that is not a real circle (W4)",
+                  "Compute the $C, C_2$ system’s own limiting points from the point-circle condition $80\\lambda^2 - 96\\lambda + 25 = 0$, i.e. $\\lambda = (12 \\pm \\sqrt{19})/20 \\approx 0.8179 / 0.3821$, landing the two points $((22 \\pm \\sqrt{19})/5, (19 \\pm 2\\sqrt{19})/5) \\approx (5.2718, 5.5436)$ and $(3.5282, 2.0564)$ (W5); and deploy the $S + \\lambda L$ family $C + \\lambda(x + y - 8) = 0$ — the member through $(0, 0)$ at $\\lambda = -5/2$ giving $2x^2 + 2y^2 - 13x - y = 0$ — plus the inversion read: the inverse of $(4, 0)$ in $x^2 + y^2 + 10x + 16 = 0$ is $(-4, 0)$, the two limiting points pairing under $OP \\cdot OP' = r^2$ (W6, E6)",
+                  "Solve the smallest-orthogonal-circle optimisation: the centre must ride the radical axis $x + 2y = 14.5$, and the power $\rho^2 = (h - 2)^2 + (k + 1)^2 - 25$ is minimised exactly at the perpendicular foot $(49/10, 24/5) = (4.9, 4.8)$ with $\rho^2 = 341/20 \\approx 17.05$, $\\rho \\approx 4.1294$ (E3) — then close the chapter: five lessons, one circle grown into a whole theory of pairs and systems, handed to the parabola"
+                ],
+                "prerequisites": [
+                  "cg-tangents-normals-chord-of-contact",
+                  "cg-two-circles-radical-axis-contact",
+                  "cg-circle-equation-all-forms"
+                ],
+                "sources": [
+                  "cg-ch04-cengage-m3-04",
+                  "cg-ch04-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 19,
+                  "heading": 8,
+                  "callout": 3,
+                  "derivation": 1,
+                  "equation": 9,
+                  "figure": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 1
+                },
+                "exerciseQuestions": 11,
+                "termsDefined": 0
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 43069
           },
           {
             "number": 5,
@@ -107504,13 +107810,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 718,
-      "totalLines": 859658,
+      "totalLines": 859399,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 814763,
+        "src/data/library (content model + books)": 814504,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -205935,34 +206241,196 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "51c415e4ef955221328ae740449d9c1776799eea",
+      "short": "51c415e4",
+      "date": "2026-12-22 22:15",
+      "message": "maths RUN 157: ch.4 'The Circle' 3 of 5 seats BANKED COMPLETE AT SOURCE (staged-seats law, the RUN 33/34 precedent) — cg401 'The Equation of a Circle in All Its Forms' 10,493 words key 42123 / cg402 'Position, Intersection and the Length of a Tangent' 10,218 words key 41221 / cg403 'Tangents, Normals, Chord of Contact' 8,037 words key 40412, each 6 body SVGs + 11-question L1-L5 ladder + 2-3 solution figures, quiz keys exact; pin_check_cg4.py 170/170 GREEN (13 hand-slips caught pre-prose), keys 43310/41433 seated FREE pre-assembly for 4.4/4.5; reference ground banked (Cengage m3-04 Drive download + OCR method-shape extraction ref-m3-04.txt + MathWorld Coaxal Circles internet leg); CG_CH04_MASTER_PLAN.md pre-prose; RIDERS PAID: bun build EXIT 0, prod routes 200 x4, e2e-cg3.sh written AND RUN GREEN 5/5 (3.1/3.2/3.3 light+dark+390px on keys 20441/43114/40233) — the RUN 156 browser deferral paid in full; step-0 reconcile reset the stale snapshot echo (1,134 dirty + 982 untracked backed up gitignored) to 46cf37b7; DEFERRAL (35-minute law): 4.4-body + 4.5 ride RUN 158 wave 1 with the proven smaller specs, then assemble_cg4.py -> ch-04.ts -> book.ts swap -> verify-book6-ch04 -> pack/build close chain, plus the 24-SVG expanded audit + the ch.1 VLM sweep; ledgers all updated, WORK_INVENTORY regenerated; book.ts untouched, ch.4 stays planned, no lesson in flight; no token in any file",
+      "filesChanged": 26,
+      "insertions": 9441,
+      "deletions": 474,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 7,
+          "del": 3
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 9,
+          "del": 2
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 153,
+          "del": 153
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 3
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 474,
+          "del": 310
+        },
+        {
+          "path": "docs/research/CG_CH04_MASTER_PLAN.md",
+          "add": 159,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch04-wip/REF_EXTRACT.md",
+          "add": 69,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch04-wip/part-cg401-body.ts",
+          "add": 758,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch04-wip/part-cg401-helpers.ts",
+          "add": 444,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch04-wip/part-cg401.ts",
+          "add": 1201,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch04-wip/part-cg402-body.ts",
+          "add": 798,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch04-wip/part-cg402-helpers.ts",
+          "add": 423,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch04-wip/part-cg402.ts",
+          "add": 1221,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch04-wip/part-cg403-body.ts",
+          "add": 642,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch04-wip/part-cg403-helpers.ts",
+          "add": 414,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch04-wip/part-cg403.ts",
+          "add": 1056,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch04-wip/part-cg404-helpers.ts",
+          "add": 634,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch04-wip/ref-m3-04.txt",
+          "add": 496,
+          "del": 0
+        },
+        {
+          "path": "scripts/cg4_key_census.ts",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "scripts/cg4_word_census.ts",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cg3.sh",
+          "add": 124,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_cg4.py",
+          "add": 271,
+          "del": 0
+        },
+        {
+          "path": "scripts/stitch_cg4.py",
+          "add": 30,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "751d5234b81c42478c6256cbbe584c0f06d6e912",
+      "short": "751d5234",
+      "date": "2026-12-22 22:16",
+      "message": "maths RUN 157 push record: the exam-gap RUN 44 collision ridden by the FIRST-SHIPPED-STANDS rebase (six conflicts union-resolved NEVER-FORK, PROGRESS 299 keys both lanes); 51c415e4 synced, ls-remote == HEAD verified — no token in any file",
+      "filesChanged": 2,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 239,
+    "chaptersWritten": 240,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1082,
-    "wordsAuthored": 8330243,
-    "termsDefined": 9754,
-    "quizItems": 5410,
-    "exerciseQuestions": 12338,
+    "lessonsWritten": 1087,
+    "wordsAuthored": 8373019,
+    "termsDefined": 9779,
+    "quizItems": 5435,
+    "exerciseQuestions": 12393,
     "blockTotals": {
-      "para": 25042,
-      "callout": 6819,
-      "heading": 7162,
-      "list": 955,
-      "terms": 1396,
-      "image": 149,
-      "equation": 1197,
-      "figure": 3948,
-      "derivation": 1710,
-      "table": 2263,
-      "example": 3771,
-      "quiz": 1082,
-      "exercises": 1086,
-      "formula": 3039,
+      "para": 25147,
+      "callout": 6843,
+      "heading": 7201,
+      "list": 957,
+      "terms": 1398,
+      "image": 148,
+      "equation": 1244,
+      "figure": 3978,
+      "derivation": 1723,
+      "table": 2265,
+      "example": 3786,
+      "quiz": 1087,
+      "exercises": 1091,
+      "formula": 3058,
       "algorithm": 578,
       "definition": 3,
       "theorem": 1,

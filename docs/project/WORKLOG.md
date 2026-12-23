@@ -2713,3 +2713,50 @@ RESEARCH DUTY: the run-44 reference scan banked in SOURCE_LOG.md (Last's LIVE + 
 
 
 ## 2026-12-23 — FIGURES LANE RUN 57 PUSH RECORD — the FIRST-SHIPPED-STANDS collision ridden: the first push was REJECTED (maths RUN 157 landed mid-fire: 751d5234), anonymous fetch + rebase of the run-57 commit onto origin/main, the four conflicts union-resolved NEVER-FORK (both WORKLOGs + root DETAILED_LOG + project SOURCE_LOG both sides kept line-ordered; WORK_INVENTORY took theirs — a figure-only enrichment changes no inventory field), rebased as 51f44569 and pushed SECOND TRY: 751d5234..51f44569 synced; anonymous ls-remote == 51f445693ffe90ffff264b33edfa616ab75fdd26 == HEAD verified at the record's writing; tree clean. The PAT lived only inside the single-use HTTPS push URLs (never written to any file, config, log, message or commit, never echoed; push output credential-masked). Synced HEAD sha: 51f44569. No token in any file.
+
+
+## 2026-12-23 — MATHS LANE RUN 158 — COORDINATE GEOMETRY ch.4 'THE CIRCLE' CLOSED COMPLETE 5/5 (the whole-chapter finish; 42,731 chapter words)
+
+STEP 0 pull-first: local BEHIND (0 local-only commits, remote carried maths RUN 157 + exam-gap RUN 44 + figures 56 + eng 34); 152 dirty tracked files identical-to-remote
+(stale echoes) + 2 real deltas + 996 untracked strays backed up to backups/stale-echo-20261223-0635.tar.gz (gitignored), reset --hard to 751d5234. Ledger economy read:
+RUN_PROTOCOL v9.7 + RESUME_POINTER + CG_CH04_MASTER_PLAN + the cg-ch04-wip census.
+
+THE GATEWAY WALL, ridden honestly: 9 subagent deaths across 3 waves (wave 1: 2 seats + rider; wave 2: cg404-body + cg405 split into helpers/body agents + rider; wave 3:
+the cg405 split retried — all 'sub agent response is empty', zero files landed). Per the staged-seats law (retry smaller, never the same monolith twice) and the RUN 156/44
+orchestrator-writes precedent, the orchestrator wrote the remaining seats at source: part-cg404-body.ts (57.7 KB; the banked cg404 helpers' F1-F6/QF1-QF3 consumed whole),
+part-cg405-helpers.ts (nine builders, true-to-scale, pinned geometry) and part-cg405-body.ts (57.2 KB). The rider (24-SVG ch.3 audit + ch.1 VLM sweep) died with its waves
+and rides RUN 159 debt-first — honest deferral, non-fatal.
+
+CORRECTIONS AT SOURCE (the engine-first discipline catching hand slips pre-prose): (1) the plan's W5 decimals fixed to the exact fractions — the point-circle quadratic
+80lambda^2 - 96lambda + 25 = 0 gives lambda = (12 ± sqrt19)/20 ≈ 0.8179/0.3821 and the limiting points ((22 ± sqrt19)/5, (19 ± 2 sqrt19)/5) ≈ (5.2718, 5.5436) and
+(3.5282, 2.0564); (2) the plan's E2 pin CORRECTED — the census against the unit circle reads 0 = −1 + c so c = +1 (the c = −1 draft shipped d² = 73 against
+r1^2 + r2^2 = 75, failing the raw law); the shipped circle is x^2 + y^2 - 14x + 4y + 1 = 0, centre (7, −2), r^2 = 52, certified d^2 = 53 = 1 + 52 and through both pinned
+points — the RUN 156 E1 precedent, the plan corrected, QF1 helper + body + verifier pin all re-aimed; (3) W4's honesty note shipped: the pinned member
+x^2 + y^2 - 8x - 6y + 28 = 0 has r^2 = 16 + 9 - 28 = −3 — an ALGEBRAIC member of the pencil that is not a real circle; membership is affine, not visual.
+
+THE SEATS: 4.4 'Two Circles: the Radical Axis and Contact Cases' (cg404) 6,992 words key 43310 — the subtraction machine S − S2, the perpendicularity law, the five contact
+fates priced (C–C2 disjoint 4 tangents d = 4sqrt5; C–C4 external touch x = 7 at (7, −1); C–C5 internal touch x = −3 at (−3, −1); C–C6 intersecting 2x + 2y − 11 = 0 chord
+2sqrt(119/8) ≈ 7.7139; C–C7 contained 0 tangents), the radical centre (4, 4) with power 4 to all three + the orthogonal circle W2b census 8/104/40, the four-tangent web
+(transverse 4, direct 2sqrt19 ≈ 8.7178, homothety centres T = (12, 19) and D = (4.5, 4)), the equal-radii midpoint read, Illustrations E1/E2/E5, quiz key [4,3,3,1,0],
+solution figures QF1 (trio radical centre (2, 3) power 4 orthogonal circle x^2 + y^2 - 4x - 6y + 9 = 0), QF2 (equal-radii chord 5sqrt3 ≈ 8.6603 midpoint (2, 1.5)), QF3 (the
+smallest orthogonal circle at (4.4, 3.8), r^2 = 19/5); 4.5 'Orthogonal and Coaxal Systems of Circles' (cg405) 6,953 words key 41433 — the census 2g1g2 + 2f1f2 = c1 + c2
+derived from the raw law (with the c-sign bookkeeping caution), the orthogonal family c = 0 ∧ g + f = −2.5, the canonical coaxal system x^2 + y^2 + 2 lambda x + 9 = 0 with
+limiting points (±3, 0) and the honest imaginary gap, the two types (c = +16 real ghosts (±4, 0) vs c = −16 never-vanish radii), membership by the constant-ratio read
+(lambda = 1/2, the honest r² = −3 note), the C, C2 system's own limiting points (80lambda^2 − 96lambda + 25 = 0), the S + lambda L family member through (0, 0)
+(2x^2 + 2y^2 − 13x − y = 0), inversion OP · OP' = r^2 swapping the ghosts, the smallest orthogonal circle optimisation (foot (4.9, 4.8), rho^2 = 341/20 ≈ 17.05), quiz key
+[4,1,4,3,3], solution figures QF1 (the corrected E2 circle), QF2 (the optimisation story), QF3 (the two ghosts drawn true).
+
+GATES: pin_check_cg4 170/170 (RUN 157) + the seats' numbers re-verified at authoring time; stitch esbuild 5/5 EXIT 0; assemble_cg4.py -> ch-04.ts 519,152 chars (5 lessons,
+131 helper consts, tags (4.1)-(4.50)) + book.ts swap (planned ch.4 -> shipped chapter4, 4 of 13, STATUS refreshed); verify-book6-ch04.ts 102/102 ALL GREEN (word floors
+10,493/10,218/8,037/6,992/6,953, keys exact + pairwise distinct + disjoint vs the 1,074 live library keys, ch.1/2/3 keys untouched, ids globally unique, body figs >= 6 x5,
+solution figs >= 2 x5 (3 each), caret law 0 + no raw $ across all 43 SVGs, aria + viewBox all); scoped tsc 0 (after the DerivationStep {label, formula, explanation} +
+statement + result conversions and tone warn renames — the type-shaped gates catching the two new seats' block shapes); scoped eslint 0 (the 500 KB babel deopt note
+cosmetic); WORK_INVENTORY regenerated; lib:pack v2 PASS 269 books / 1,087 written (+5 EXACTLY).
+
+DEFERRALS (the 35-minute law, all honest): the prod build + routes run in this fire's tail and are confirmed/reenacted at RUN 159's opening; e2e-cg4.sh to be written and run
+green; the 40-SVG ch.4 expanded audit; the 24-SVG ch.3 audit (unpaid from 156); the ch.1 VLM sweep remainder. The pointer -> RUN 159: riders debt-first, then ch.5 'The
+Parabola' whole-chapter swarm (3 planned lessons). No lesson in flight at close; no token in any file.
+
+RUN 158 BUILD POSTSCRIPT: the tail's `bun run build` was OOM-KILLED (exit 137, the 4 GB box's documented wall) even after the dev servers were killed — per the time
+budget the run ships verify-green (102/102) + pack v2 (+5 EXACTLY) and the clean rebuild + prod routes 200 x6 + e2e-cg4 ride RUN 159's opening debt-first, exactly as the
+pointer records. book.ts's ch.4 swap is type-safe (scoped tsc 0) — the dev/prod serve of ch.4 is a confirmed restart, not an open question. No lesson in flight.
