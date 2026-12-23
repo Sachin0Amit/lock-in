@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # e2e-al-31.sh — per-lesson E2E for Elementary Algebra lesson 3.1 (what a
-# polynomial is): desktop 1280 + mobile 390 + dark-mode, quiz
-# interactivity (keys 1/0/1/1/0) + KaTeX + console-error capture + screenshots.
+# polynomial is: terms, degree and family; intended indices 1,0,1,1,0):
+# desktop 1280 + mobile 390 + dark mode, quiz interactivity + KaTeX +
+# console-error capture + screenshots.
 set -u
 BASE=http://localhost:3000/book/elementary-algebra/lesson/al-what-a-polynomial-is-terms-degree-and-family
 OUT=/tmp/e2e-al31
@@ -9,7 +10,6 @@ mkdir -p "$OUT"
 PAGE_JS=$(cat /home/z/my-project/scripts/e2e-al-31.page.js)
 
 run_checks () {  # $1 = label
-  # navigate and VERIFY the URL actually changed (open can fail silently)
   LESSON_PATH='al-what-a-polynomial-is-terms-degree-and-family'
   nav_ok() {
     local LOC
@@ -31,7 +31,6 @@ run_checks () {  # $1 = label
   agent-browser reload >/dev/null 2>&1 || true
   agent-browser wait --load networkidle >/dev/null 2>&1 || true
   agent-browser wait 3000 >/dev/null 2>&1 || true
-  # hydration/render stabilization: wait until the KaTeX node count stops moving
   PREV=""
   for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do
     CUR=$(agent-browser eval "document.querySelectorAll('.lesson-body .katex').length" 2>/dev/null | tr -d '"' || true)
@@ -42,7 +41,7 @@ run_checks () {  # $1 = label
   agent-browser eval "window.__e2eErrors=[];var _ce=console.error;console.error=function(){window.__e2eErrors.push([].slice.call(arguments).join(' '));_ce.apply(console,arguments)};'installed'"
   agent-browser eval "$PAGE_JS" > "$OUT/$1.json" 2>"$OUT/$1.err"
   agent-browser wait 800 >/dev/null 2>&1 || true
-  agent-browser eval "JSON.stringify({scoreText:(document.body.textContent.match(/You scored[^·]*/g)||[]).slice(0,1),solPills:Array.prototype.slice.call(document.querySelectorAll('span')).filter(function(s){return s.textContent.trim()==='Sol.';}).length,consoleErrors:(window.__e2eErrors||[]).length})" > "$OUT/$1.score" 2>"$OUT/$1.score.err"
+  agent-browser eval "JSON.stringify({scoreText:(document.body.textContent.match(/You scored[^·]*/g)||[]).slice(0,1),solPills:Array.prototype.slice.call(document.querySelectorAll('span')).filter(function(s){return s.textContent.trim()==='Sol.';}).length,figsAfter:Array.prototype.slice.call(document.querySelectorAll('figure svg')).filter(function(x){return !x.closest('.katex');}).length,consoleErrors:(window.__e2eErrors||[]).length})" > "$OUT/$1.score" 2>"$OUT/$1.score.err"
   node -e "
     const fs=require('fs');
     const parse=(p)=>{let raw=fs.readFileSync(p,'utf8').trim();let d=JSON.parse(raw);if(typeof d==='string')d=JSON.parse(d);return d};
@@ -55,12 +54,13 @@ run_checks () {  # $1 = label
     pass(d.katexNodes>60,'KaTeX nodes > 60 (got '+d.katexNodes+')');
     pass(d.katexErrors===0,'KaTeX errors 0 (got '+d.katexErrors+')');
     pass(d.dollarInText===0,'raw \$ in text 0 (got '+d.dollarInText+')');
-    pass(d.svgCount===2,'2 figures rendered (got '+d.svgCount+')');
+    pass(d.svgCount>=2,'2 body figures mount synchronously (got '+d.svgCount+')');
     pass(d.rawDollarInSvg===0,'no raw LaTeX in SVG text (got '+d.rawDollarInSvg+')');
-    pass(d.tables===2,'2 tables (got '+d.tables+')');
-    pass(d.termHits>=8,'terms present ('+d.termHits+' hits)');
+    pass(d.tables===2,'2 tables in 3.1 (got '+d.tables+')');
+    pass(d.termHits>=10,'terms present ('+d.termHits+' hits)');
     pass(d.prereqChips>=2,'prerequisite chips, authored = 2 (got '+d.prereqChips+')');
     pass(d.docScrollW<=d.innerWidth+1,'no horizontal overflow ('+d.docScrollW+' vs '+d.innerWidth+')');
+    pass(sc.figsAfter===6,'6 figures after expansion: 2 body + 4 solution (got '+sc.figsAfter+')');
     if(sc.scoreText) pass(/5\/5/.test(sc.scoreText[0]),'quiz scored 5/5 live ('+sc.scoreText[0]+')');
     pass(sc.solPills>=14,'Sol. pills >= 14 after expansion (got '+sc.solPills+')');
     pass((sc.consoleErrors||0)===0,'console errors 0 (got '+sc.consoleErrors+')');
@@ -80,8 +80,6 @@ agent-browser screenshot "$OUT/mobile.png" >/dev/null 2>&1 || true
 echo "== DARK MODE (1280) =="
 agent-browser set viewport 1280 900 >/dev/null 2>&1 || true
 run_checks dark
-# run_checks re-navigates, which resets next-themes' class — re-add AFTER the
-# checks, exactly the run-65 fix, then re-screenshot with a dark-pixel audit
 agent-browser eval "document.documentElement.classList.add('dark');'dark-on'" >/dev/null 2>&1 || true
 agent-browser wait 1200 >/dev/null 2>&1 || true
 agent-browser screenshot "$OUT/dark.png" >/dev/null 2>&1 || true

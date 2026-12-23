@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node", "bun"]
+  },
+  "include": [
+    "src/data/library/books/mathematics/elementary-algebra/ch-03.ts",
+    "src/data/library/books/mathematics/elementary-algebra/book.ts",
+    "src/data/library/types.ts"
+  ]
+}

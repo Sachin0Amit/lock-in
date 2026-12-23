@@ -61,11 +61,11 @@ function termAnatomySvg(): string {
   )
   parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
   // header band
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the anatomy of a term, and the family album</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">every polynomial is a sum of terms — each term is a number carrying a power</text>')
   // LEFT panel: anatomy of −7x⁴
-  parts.push('<rect x="30" y="90" width="320" height="220" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="90" width="320" height="220" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="112" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">anatomy: −7x⁴</text>')
   const anatomyRows: [string, string][] = [
     ['coefficient: −7', 'the number of copies — never counted toward degree'],
@@ -79,7 +79,7 @@ function termAnatomySvg(): string {
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${44 + 135}" y="${y + 34}" font-size="10.5" fill="#059669" text-anchor="middle">${sub}</text>`)
   })
   // RIGHT panel: the family gallery
-  parts.push('<rect x="390" y="90" width="300" height="220" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="390" y="90" width="300" height="220" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="112" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">the family album</text>')
   const gallery: [string, string][] = [
     ['5x² — monomial', 'one term · degree 2'],
@@ -100,25 +100,28 @@ function termAnatomySvg(): string {
 }
 
 /* ------------------------------------------------------------------ */
-/* Figure 2 (3.1): the polynomial sieve. Header (30,18,660,44); five   */
-/* rows at y=96/138/180/222/264: expression box (40,y,300,34) + verdict*/
-/* pill (360,y,84,34) + reason text (no rect); footer text y=316.      */
+/* Figure 2 (3.1): the polynomial sieve. viewBox WIDENED to 800 (the   */
+/* longest reason ends ~x=783; the old 736 box clipped it) while the   */
+/* pinned rects keep their verified 720-frame positions: header        */
+/* (30,18,660,44); five rows at y=96/138/180/222/264: expression box   */
+/* (40,y,300,34) + verdict pill (360,y,84,34) + reason text x=448;     */
+/* footer text y=316. PASS pills green, FAIL red, frame teal.          */
 /* ------------------------------------------------------------------ */
 
 function polynomialSieveSvg(): string {
   const parts: string[] = []
   parts.push(
-    '<svg viewBox="0 0 736 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The polynomial sieve: five expressions pass or fail the family test. x cubed minus two x plus one passes, the constant eight passes, one over x fails for its negative exponent, root x fails for its fractional exponent, and two to the power x fails because the variable sits in the exponent.">'
+    '<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The polynomial sieve: five expressions pass or fail the family test. x cubed minus two x plus one passes, the constant eight passes, one over x fails for its negative exponent, root x fails for its fractional exponent, and two to the power x fails because the variable sits in the exponent.">'
   )
-  parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="0" y="0" width="800" height="340" fill="transparent"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the polynomial sieve</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">one question only: does every letter part carry a nonnegative integer exponent?</text>')
   const rows: [string, string, string][] = [
     ['x³ − 2x + 1', 'PASS', 'exponents 3, 1, 0 — all nonnegative integers'],
     ['8', 'PASS', 'the constant 8 = 8x⁰ — exponent 0 is legal (2.2)'],
     ['1/x', 'FAIL', '1/x = x⁻¹ — exponent −1 is not a nonnegative integer'],
-    ['√x', 'FAIL', '√x = $x^{1/2}$ — exponent ½ is not an integer'],
+    ['√x', 'FAIL', '√x carries the fractional exponent ½ — not an integer'],
     ['2ˣ', 'FAIL', 'the variable sits in the EXPONENT — a different family'],
   ]
   rows.forEach(([expr, verdict, reason], i) => {
@@ -126,12 +129,207 @@ function polynomialSieveSvg(): string {
     parts.push(`<rect x="40" y="${y}" width="300" height="34" rx="6" fill="none" stroke="#059669" stroke-width="1"/>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${40 + 150}" y="${y + 22}" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">${expr}</text>`)
     const pill = verdict === 'PASS' ? 'PASS' : 'FAIL'
-    const ink = verdict === 'PASS' ? '#2563eb' : '#dc2626'
+    const ink = verdict === 'PASS' ? '#16a34a' : '#dc2626'
     parts.push(`<rect x="360" y="${y}" width="84" height="34" rx="17" fill="none" stroke="${ink}" stroke-width="1.5"/>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="402" y="${y + 22}" font-size="12.5" fill="${ink}" text-anchor="middle" font-weight="700">${pill}</text>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="448" y="${y + 22}" font-size="11" fill="#059669" text-anchor="start">${reason}</text>`)
   })
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="316" font-size="11.5" fill="#059669" text-anchor="middle">the boundary lives in the exponent of the letter part — never in the coefficient</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* ------------------------------------------------------------------ */
+/* Solution figure (3.1 L1 Q3): the substitution machine at two        */
+/* inputs, p(2) = 3 and p(−1) = 6 (both verified against the           */
+/* solution's own arithmetic 8−6+1 and 2+3+1). Header (30,14,660,44);  */
+/* two rows y=78/170: input box (40,y,100,52), terms box (170,y,360,52)*/
+/* with 3 chips 110x32 at x=180/295/410 (y+10), output pill (560,y,120,*/
+/* 52); footer y=262.                                                  */
+/* ------------------------------------------------------------------ */
+
+function substitutionMachineSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The substitution machine run twice on p of x equals two x squared minus three x plus one: at x equals 2 the terms read 8, minus 6 and 1, summing to 3; at x equals minus 1 the terms read 2, plus 3 and 1, summing to 6.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="300" fill="transparent"/>')
+  parts.push('<rect x="30" y="14" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="33" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the substitution machine, two inputs</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="50" font-size="11.5" fill="#78716c" text-anchor="middle">p(x) = 2x² − 3x + 1 — every term evaluated, then summed</text>')
+  const arrow = (x1: number, y1: number, x2: number, y2: number) => {
+    parts.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#78716c" stroke-width="1.5"/>`)
+    parts.push(`<polygon points="${x2},${y2} ${x2 - 7},${y2 - 4} ${x2 - 7},${y2 + 4}" fill="#78716c"/>`)
+  }
+  const rows: [string, [string, string, string], string][] = [
+    ['x = 2', ['2x² = 8', '−3x = −6', '1 = 1'], 'p(2) = 3'],
+    ['x = −1', ['2x² = 2', '−3x = +3', '1 = 1'], 'p(−1) = 6'],
+  ]
+  rows.forEach(([inp, chips, out], i) => {
+    const y = 78 + i * 92
+    parts.push(`<rect x="40" y="${y}" width="100" height="52" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="${y + 23}" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">${inp}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="${y + 41}" font-size="10" fill="#0f766e" text-anchor="middle">input</text>`)
+    arrow(146, y + 26, 168, y + 26)
+    parts.push(`<rect x="170" y="${y}" width="360" height="52" rx="6" fill="none" stroke="#059669" stroke-width="1"/>`)
+    chips.forEach((c, j) => {
+      const cx = 180 + j * 115
+      parts.push(`<rect x="${cx}" y="${y + 10}" width="110" height="32" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>`)
+      parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 55}" y="${y + 31}" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">${c}</text>`)
+    })
+    arrow(536, y + 26, 558, y + 26)
+    parts.push(`<rect x="560" y="${y}" width="120" height="52" rx="26" fill="none" stroke="#16a34a" stroke-width="2"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="${y + 31}" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">${out}</text>`)
+  })
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="262" font-size="11.5" fill="#059669" text-anchor="middle">the value table is the machine run input by input — p(2) = 8 − 6 + 1 = 3 and p(−1) = 2 + 3 + 1 = 6</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* ------------------------------------------------------------------ */
+/* Solution figure (3.1 L3 Q1): the symmetric valley of q(x) = x²−4x.  */
+/* Five computed points (0,0) (1,−3) (2,−4) (3,−3) (4,0) at x=60+150v, */
+/* y = 240 − 40·((X−360)/150)² (parabola sampled every 50px); axis y=80;*/
+/* dashed symmetry line x=360; header (30,14,660,44); footer y=326.    */
+/* ------------------------------------------------------------------ */
+
+function valleyTableSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The value table of q of x equals x squared minus four x drawn as a valley: the five points 0 0, 1 minus 3, 2 minus 4, 3 minus 3 and 4 0 sit on a parabola symmetric about x equals 2, with zeros at x equals 0 and x equals 4.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
+  parts.push('<rect x="30" y="14" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="33" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the value table as a valley: q(x) = x² − 4x</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="50" font-size="11.5" fill="#78716c" text-anchor="middle">down to the minimum at x = 2, then back up — symmetric</text>')
+  parts.push('<line x1="40" y1="80" x2="690" y2="80" stroke="#78716c" stroke-width="1.5"/>')
+  parts.push('<line x1="60" y1="60" x2="60" y2="260" stroke="#78716c" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="696" y="84" font-size="11" fill="#78716c" text-anchor="start">x</text>')
+  parts.push('<polyline points="60,80 110,128.9 160,168.9 210,200 260,222.2 310,235.6 360,240 410,235.6 460,222.2 510,200 560,168.9 610,128.9 660,80" fill="none" stroke="#16a34a" stroke-width="2.5"/>')
+  parts.push('<line x1="360" y1="80" x2="360" y2="240" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="5,4"/>')
+  const pts: [number, number, string, string, number][] = [
+    [60, 80, '(0, 0)', 'middle', 66],
+    [210, 200, '(1, −3)', 'middle', 186],
+    [360, 240, '(2, −4)', 'middle', 258],
+    [510, 200, '(3, −3)', 'middle', 186],
+    [660, 80, '(4, 0)', 'middle', 66],
+  ]
+  for (const [px, py, label] of pts) {
+    parts.push(`<circle cx="${px}" cy="${py}" r="5" fill="#f59e0b" stroke="#166534" stroke-width="1.5"/>`)
+  }
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="66" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">(0, 0)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="186" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">(1, −3)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="258" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">(2, −4) minimum</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="510" y="186" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">(3, −3)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="660" y="66" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">(4, 0)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="306" font-size="10.5" fill="#0f766e" text-anchor="middle">axis of symmetry x = 2 — the valley walls climb equally</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="326" font-size="11.5" fill="#059669" text-anchor="middle">the five outputs 0, −3, −4, −3, 0 — zeros where the valley meets the axis, at x = 0 and x = 4</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* ------------------------------------------------------------------ */
+/* Solution figure (3.1 L4 Q1): the table-walk bars of r(x)=x³−2x+1    */
+/* at x=−2..2 reading −3, 2, 1, 0, 5 (verified); scale 18px per unit,  */
+/* baseline y=230; chips y=70 at X=100/230/360/490/620; zero witness   */
+/* teal at x=1; header (30,14,660,44); footer y=306.                   */
+/* ------------------------------------------------------------------ */
+
+function zeroWalkSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The value table of r of x equals x cubed minus two x plus one walked as bars: minus 3, 2, 1, 0 and 5 at x equals minus 2, minus 1, 0, 1 and 2, with the single zero at x equals 1 marked as the seed of the factor x minus 1.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="320" fill="transparent"/>')
+  parts.push('<rect x="30" y="14" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="33" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the table-walk: five inputs, one zero</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="50" font-size="11.5" fill="#78716c" text-anchor="middle">r(x) = x³ − 2x + 1 walked at x = −2, −1, 0, 1, 2</text>')
+  const cols: [number, string, number][] = [
+    [100, 'x = −2', -3],
+    [230, 'x = −1', 2],
+    [360, 'x = 0', 1],
+    [490, 'x = 1', 0],
+    [620, 'x = 2', 5],
+  ]
+  parts.push('<line x1="50" y1="230" x2="670" y2="230" stroke="#78716c" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="44" y="234" font-size="10.5" fill="#78716c" text-anchor="end">0</text>')
+  for (const [cx, label, v] of cols) {
+    parts.push(`<rect x="${cx - 45}" y="70" width="90" height="34" rx="5" fill="none" stroke="#0f766e" stroke-width="1.2"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="92" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">${label}</text>`)
+    if (v > 0) {
+      const top = 230 - v * 18
+      parts.push(`<rect x="${cx - 22}" y="${top}" width="44" height="${v * 18}" fill="#f59e0b" stroke="#166534" stroke-width="1"/>`)
+      parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${top + 16}" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">${v}</text>`)
+      parts.push(`<line x1="${cx}" y1="104" x2="${cx}" y2="${top - 5}" stroke="#78716c" stroke-width="1.5"/>`)
+      parts.push(`<polygon points="${cx},${top - 2} ${cx - 4},${top - 9} ${cx + 4},${top - 9}" fill="#78716c"/>`)
+    } else if (v < 0) {
+      const bot = 230 - v * 18
+      parts.push(`<rect x="${cx - 22}" y="230" width="44" height="${-v * 18}" fill="#f59e0b" stroke="#166534" stroke-width="1"/>`)
+      parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${bot - 8}" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">${v}</text>`)
+      parts.push(`<line x1="${cx}" y1="104" x2="${cx}" y2="226" stroke="#78716c" stroke-width="1.5"/>`)
+      parts.push(`<polygon points="${cx},228 ${cx - 4},221 ${cx + 4},221" fill="#78716c"/>`)
+    } else {
+      parts.push(`<circle cx="${cx}" cy="230" r="7" fill="#fef3c7" stroke="#0f766e" stroke-width="2"/>`)
+      parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="206" font-size="11.5" fill="#0f766e" text-anchor="middle" font-weight="700">r(1) = 0 — the zero</text>`)
+      parts.push(`<line x1="${cx}" y1="104" x2="${cx}" y2="219" stroke="#78716c" stroke-width="1.5"/>`)
+      parts.push(`<polygon points="${cx},221 ${cx - 4},214 ${cx + 4},214" fill="#78716c"/>`)
+    }
+  }
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="306" font-size="11.5" fill="#059669" text-anchor="middle">four nonzero values and one zero — the seed of the factor (x − 1) chapter 4 harvests</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* ------------------------------------------------------------------ */
+/* Solution figure (3.1 L6 Q1): the five degree seats. Six printed     */
+/* terms sorted into seats {4,3,2,1,0}: seat 4 collects 3+7 → 10x⁴,    */
+/* seat 2 collects 2−1−5 → −4x², seat 0 stays 1 (all verified); seats  */
+/* 3 and 1 empty (dashed). Five boxes 120x160 at x=20/160/300/440/580, */
+/* y=80; result band (30,258,660,44); footer y=326.                    */
+/* ------------------------------------------------------------------ */
+
+function degreeSeatsSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The five degree seats of a degree-four polynomial: the six printed terms drop into seats 4, 2 and 0 — three x to the fourth plus seven x to the fourth collect to ten x to the fourth, two x squared minus x squared minus five x squared collect to minus four x squared, and the constant stays 1 — seats 3 and 1 empty, three terms out of six printed.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
+  parts.push('<rect x="30" y="14" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="33" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the five degree seats</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="50" font-size="11.5" fill="#78716c" text-anchor="middle">six printed terms drop in — three sums collect out, two seats never filled</text>')
+  const seatX = [20, 160, 300, 440, 580]
+  const seatName = ['degree 4', 'degree 3', 'degree 2', 'degree 1', 'degree 0']
+  seatX.forEach((sx, i) => {
+    const dashed = i === 1 || i === 3
+    parts.push(`<rect x="${sx}" y="80" width="120" height="160" rx="8" fill="none" stroke="${dashed ? '#78716c' : '#0f766e'}" stroke-width="${dashed ? '1.2' : '1.5'}"${dashed ? ' stroke-dasharray="6,4"' : ''}/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${sx + 60}" y="100" font-size="11.5" fill="${dashed ? '#78716c' : '#0f766e'}" text-anchor="middle" font-weight="700">${seatName[i]}</text>`)
+  })
+  const chip = (sx: number, y: number, label: string) => {
+    parts.push(`<rect x="${sx + 10}" y="${y}" width="100" height="26" rx="5" fill="#fef3c7" stroke="#16a34a" stroke-width="1"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${sx + 60}" y="${y + 18}" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">${label}</text>`)
+  }
+  const sumBand = (sx: number, y: number, h: number, label: string, fs = 12.5) => {
+    parts.push(`<rect x="${sx + 7}" y="${y}" width="106" height="${h}" rx="5" fill="#0f766e" stroke="#166534" stroke-width="1.5"/>`)
+    parts.push(`<text x="${sx + 60}" y="${y + h - 9}" font-size="${fs}" fill="#ffffff" text-anchor="middle" font-weight="700">${label}</text>`)
+  }
+  // seat 4: 3x⁴ + 7x⁴ = 10x⁴
+  chip(20, 112, '3x⁴'); chip(20, 144, '7x⁴'); sumBand(20, 184, 30, '10x⁴')
+  // seat 3: empty (marked on the dashed box)
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="165" font-size="11" fill="#78716c" text-anchor="middle">empty</text>')
+  // seat 2: 2x² − x² − 5x² = −4x²
+  chip(300, 112, '2x²'); chip(300, 144, '−x²'); chip(300, 176, '−5x²'); sumBand(300, 208, 26, '−4x²', 12)
+  // seat 1: empty
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="165" font-size="11" fill="#78716c" text-anchor="middle">empty</text>')
+  // seat 0: the constant 1 stays
+  chip(580, 112, '1'); sumBand(580, 184, 30, 'stays 1', 11.5)
+  // result band
+  parts.push('<rect x="30" y="258" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  const res: [number, number, string][] = [[50, 200, 'degree 4 → 10x⁴'], [270, 200, 'degree 2 → −4x²'], [490, 180, 'degree 0 → 1']]
+  for (const [rx, rw, label] of res) {
+    parts.push(`<rect x="${rx}" y="268" width="${rw}" height="26" rx="5" fill="none" stroke="#16a34a" stroke-width="1"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rx + rw / 2}" y="286" font-size="11.5" fill="#1e293b" text-anchor="middle">${label}</text>`)
+  }
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="326" font-size="11.5" fill="#059669" text-anchor="middle">the pigeonhole bound: at most five collected terms — here three of six printed survive collection</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -687,6 +885,12 @@ export const chapter03: Chapter = {
                     'Hence 3 and 6 — and note $p(-1)$ came out larger than $p(2)$: value tables need not climb.',
                   ],
                   answer: '$p(2) = 3$, $p(-1) = 6$',
+                  figures: [
+                    {
+                      caption: 'This solution’s substitution machine run twice: at $x = 2$ the terms read 8, −6, 1 — output 3; at $x = -1$ they read 2, +3, 1 — output 6. Same machine, same order, two fingerprints.',
+                      svg: substitutionMachineSvg(),
+                    },
+                  ],
                 },
               ],
             },
@@ -738,6 +942,12 @@ export const chapter03: Chapter = {
                     'Hence $0, -3, -4, -3, 0$ — a symmetric valley around $x = 2$: the quadratic dips to its minimum and returns. Graphs (chapter 8) draw exactly this.',
                   ],
                   answer: '$0, -3, -4, -3, 0$ — symmetric around $x = 2$',
+                  figures: [
+                    {
+                      caption: 'This solution’s table drawn: the five outputs land on a valley symmetric about $x = 2$, its zeros where the walls meet the axis at $x = 0$ and $x = 4$ — the picture chapter 8 draws properly.',
+                      svg: valleyTableSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'State the degree (in all letters, and in $x$) of $5x^{2}y^{3}$, $-2xy^{4}$ and $7x^{2}y$.',
@@ -775,6 +985,12 @@ export const chapter03: Chapter = {
                     'Hence the table reads $-3, 2, 1, 0, 5$ and the only zero in the set is $x = 1$ — the seed chapter 4 harvests into a factor $(x - 1)$.',
                   ],
                   answer: '$-3, 2, 1, 0, 5$; the zero is $x = 1$',
+                  figures: [
+                    {
+                      caption: 'This solution’s walk as bars: −3, 2, 1, 0, 5 at $x = -2$ up to $2$ — the single zero at $x = 1$ circled, the seed of the factor $(x - 1)$.',
+                      svg: zeroWalkSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Simplify $3x^{2} - 5 + 2x - x^{2} + 4 + x^{3}$ and state the degree of the collected form.',
@@ -827,6 +1043,12 @@ export const chapter03: Chapter = {
                     'Hence the mess spent six lines to say what three terms say: collection is compression, and the five-seat pigeonhole is the compression’s limit.',
                   ],
                   answer: 'at most 5 terms (degrees $0..4$); $1+x+x^{2}+x^{3}+x^{4}$ meets the bound; the mess collects to $10x^{4} - 4x^{2} + 1$',
+                  figures: [
+                    {
+                      caption: 'This solution’s pigeonhole drawn: the six printed terms drop into the five degree seats — seat 4 collects $3x^{4} + 7x^{4} = 10x^{4}$, seat 2 collects $2x^{2} - x^{2} - 5x^{2} = -4x^{2}$, seat 0 stays $1$, and seats 3 and 1 sit empty.',
+                      svg: degreeSeatsSvg(),
+                    },
+                  ],
                 },
               ],
             },

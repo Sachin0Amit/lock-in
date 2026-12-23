@@ -1,5 +1,5 @@
 // e2e-al-31.page.js — targeted interactivity for Elementary Algebra lesson 3.1
-// (quiz + solutions; intended indices 1,0,1,1,0; prereqs = AL 1.2 + AL 2.1)
+// (what a polynomial is: terms, degree and family; intended quiz indices 1,0,1,1,0; prereqs = 1.2 + 2.1)
 var r = {};
 var body = document.querySelector('.lesson-body');
 r.hasBody = !!body;
@@ -37,9 +37,9 @@ r.dollarInText = (document.querySelector('.lesson-body').textContent.match(/\$/g
 r.katexErrors = document.querySelectorAll('.katex-error').length;
 r.svgCount = Array.prototype.slice.call(document.querySelectorAll('figure svg')).filter(function (x) { return !x.closest('.katex'); }).length;
 r.rawDollarInSvg = Array.prototype.slice.call(document.querySelectorAll('figure svg text')).filter(function (t) { return !t.closest('.katex'); })
-  .filter(function (t) { return /\$|\\tfrac|\\times|\\sqrt/.test(t.textContent || ''); }).length;
+  .filter(function (t) { return /\$|\\tfrac|\\times|\\sqrt|\\cdot|\\neq|\\iff/.test(t.textContent || ''); }).length;
 r.tables = document.querySelectorAll('.lesson-body table').length;
-r.termHits = (document.body.textContent.match(/polynomial|monomial|binomial|trinomial|multinomial|coefficient|degree|standard form|sieve|substitution/gi) || []).length;
+r.termHits = (document.body.textContent.match(/polynomial|monomial|binomial|trinomial|degree|coefficient|standard form|zero polynomial/gi) || []).length;
 r.prereqChips = Array.prototype.slice.call(document.querySelectorAll('a'))
   .filter(function (a) { return /al-expressions-terms-like-terms|al-powers-and-the-laws-of-exponents/.test(a.href || ''); }).length;
 r.docScrollW = document.documentElement.scrollWidth;

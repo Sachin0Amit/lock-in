@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-23 08:20:46 (Asia/Kolkata)",
+  "generated": "2026-12-23 10:31:22 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -6559,8 +6559,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4989,
-                "readMins": 25,
+                "words": 5122,
+                "readMins": 26,
                 "concepts": [
                   "the polynomial family",
                   "terms, coefficients and letter parts",
@@ -6828,7 +6828,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 18656
+            "words": 18789
           },
           {
             "number": 4,
@@ -108026,14 +108026,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 719,
-      "totalLines": 865417,
+      "srcFilesTracked": 720,
+      "totalLines": 867033,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 820522,
+        "src/data/library (content model + books)": 822138,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -108269,374 +108269,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -207384,6 +207022,158 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "b70c702140a5f2f3b6e53d03ded36ff935d503ec",
+      "short": "b70c7021",
+      "date": "2026-12-23 02:52",
+      "message": "ENG RUN 35 bank: strength-of-materials ch.9 CLOSED COMPLETE + THE BOOK 'complete' — the second engineering book closes (33 lessons, 9/9 chapters). The close chain ridden whole: (1) the amendment-16 SVG audit to ZERO on BOTH passes (sm9_svg_harness.ts new: static 16->0 — somPF1 'STABLE' re-seat + 'restoring couple' re-seat, somPF5 verdict shortened + I_z/I_y pills respaced cy 296/330 + viewBox 346, somQF1 r-pill cx 175 + viewBox 346 + pills respaced, somQF3 regime plates #fef3c7/#d1fae5 -> DLD #e2e8f0, somQF2/somQF7 axis titles y0+30 + cap labels re-placed, somQF5 'e' halo raised, somPF4 sig labels haloed at y+30 + the crush line drawn before the bars, somPF6 pill cx 500 + nL-halo 240 + the table-vs-exact lines haloed, somRF2 'P' end-anchored, somRF4 the ch.8 anchors end-anchored inside their rows, somSF2 epsilon re-seated + three halos, somSF3 the delta ledger split to three halo lines; the agent-browser live bbox pass 53->2->0) — the ladder 69->0; (2) TWO at-source repairs: the som904 IF-curve mk() dropped somSDot's returned dots (now pushed) and the RUN 33 somQF7 stray-duplicate contamination deleted from part-som901.ts (assembly-breaking; the verify V45b duplicate-declaration guard added); (3) the QUIZ-KEY DRIFT re-seated at source (reseat_sm9_keys.py new, the RUN 32 class: the writers' live keys [1,2,2,1,3]/[1,3,1,2,1]/[1,0,1,1,1]/[1,0,1,2,2] -> the RUN 33 probed-FREE contract [1,0,4,1,3]/[3,2,0,0,1]/[3,4,1,0,0]/[0,3,1,4,4] — option contents swapped per item, positions intact, explain Option-N mentions remapped, pre-seat backups, RE-SEAT VERIFIED); (4) the somRDot dead-helper cy typo fixed (tsc TS2304); (5) assemble_sm9.py new: ch-09.ts 223,053 bytes byte-pass-through from the four wip parts (24,258 counted words 6,140/6,011/6,056/6,051, floors OK) + the book.ts ch.9 planned object swapped for the chapter9 import (complete, plannedLessons [], 9.1->9.2->9.3->9.4) + the STATUS comment refreshed to the 9/9 census (33 lessons, 0 remaining) + THE BOOK-STATUS FLIP 'in-progress' -> 'complete'; (6) verify-sm-ch09.ts new 92/92 ALL GREEN (the pin engine 43/43 subprocess, per-seat censuses, keys seated, V6b ghosts 0, figure floors 6+2/2/2/3 = 33, prereq chain 8.4->9.1->9.2 / 8.4->9.3->9.4 resolved all-books, ids unique, the BOOK-CLOSE audit, registry match verbatim, the 33-key som bank min spread >= 2 vs the 29 banked, pairwise >= 3, >= 4 distinct digits, ZERO all-books collisions across 732 distinct keys, caret law 0, DLD zero strays, exports seated once + the V45b guard); (7) scoped tsc (tsconfig.sm-ch09.json) + scoped eslint CLEAN (deps re-installed on the recycled sandbox); (8) lib:pack 1091 = 1087 + 4 verify PASS (269 books, pack v129, 8,397,570 words — the pointer's stale 1079 baseline superseded by the live 1087 truth); (9) build EXIT 0 under the PACK LAW (NODE_OPTIONS=2048, nothing else running); (10) prod-standalone routes 200 x6 (root + book + four lessons); (11) e2e-sm9.sh + e2e-sm9-lesson.page.js new RUN TWICE 156 PASS / 0 FAIL (4 lessons x desktop-1280/mobile-390/dark, quiz 5/5 LIVE x12 on the re-seated keys, 25-button x12, show-solution >= 5 x12, KaTeX 0 errors, no raw $, SVG hygiene, caret 0 rendered, no overflow 390 AND 1280 x8, console 0 x12); ledgers: WORKLOG/DETAILED_LOG/SOURCE_LOG (root + project, the RUN 35 record + the provenance note) + PROGRESS engRun35 + the pointer -> ENG RUN 36 (theory-of-machines ch.1 ground, the registry's THIRD engineering book) + WORK_INVENTORY regenerated on the closed book; the som-ch09-wip audit-fix + reseat edits at source; .gitignore whitelist for the seven RUN 35 scripts; no token in any file",
+      "filesChanged": 24,
+      "insertions": 3504,
+      "deletions": 184,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 18,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 646,
+          "del": 37
+        },
+        {
+          "path": "docs/research/sm-ch09-wip/part-som901.ts",
+          "add": 25,
+          "del": 60
+        },
+        {
+          "path": "docs/research/sm-ch09-wip/part-som902.ts",
+          "add": 25,
+          "del": 25
+        },
+        {
+          "path": "docs/research/sm-ch09-wip/part-som903.ts",
+          "add": 13,
+          "del": 13
+        },
+        {
+          "path": "docs/research/sm-ch09-wip/part-som904.ts",
+          "add": 26,
+          "del": 21
+        },
+        {
+          "path": "scripts/assemble_sm9.py",
+          "add": 253,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-sm9-lesson.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-sm9.sh",
+          "add": 95,
+          "del": 0
+        },
+        {
+          "path": "scripts/reseat_sm9_keys.py",
+          "add": 176,
+          "del": 0
+        },
+        {
+          "path": "scripts/sm9_svg_harness.ts",
+          "add": 282,
+          "del": 0
+        },
+        {
+          "path": "scripts/update_ledgers_run35.py",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-sm-ch09.ts",
+          "add": 261,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/strength-of-materials/book.ts",
+          "add": 11,
+          "del": 23
+        },
+        {
+          "path": "src/data/library/books/engineering/strength-of-materials/ch-09.ts",
+          "add": 1393,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.sm-ch09.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "24bcaed6b916a20b802b149dbb8c8752cb502163",
+      "short": "24bcaed6",
+      "date": "2026-12-23 02:52",
+      "message": "ENG RUN 35 push record: 9621be02..b70c7021 synced first try (the som ch.9 close + the BOOK COMPLETE; ls-remote == HEAD == b70c7021 verified) — no token in any file",
+      "filesChanged": 2,
+      "insertions": 6,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 3,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -207393,7 +207183,7 @@
     "chaptersWritten": 241,
     "chaptersInProgress": 0,
     "lessonsWritten": 1091,
-    "wordsAuthored": 8397570,
+    "wordsAuthored": 8397703,
     "termsDefined": 9779,
     "quizItems": 5455,
     "exerciseQuestions": 12441,
