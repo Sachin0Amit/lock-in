@@ -23,7 +23,7 @@ const somRRect = (x: number, y: number, w: number, h: number, fill: string, stro
 const somRCirc = (cx: number, cy: number, r: number, fill: string, stroke = '', sw = 1.8, dash = ''): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const somRDot = (x: number, y: number, color = c903.ink, r = 4): string =>
-  `<circle cx="${x}" cy="${cy}" r="${r}" fill="${color}"/>`
+  `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`
 const somRPoly = (pts: [number, number][], color = c903.ink, w = 2.5, fill = 'none', dash = ''): string =>
   `<polyline points="${pts.map((p) => `${p[0]},${p[1]}`).join(' ')}" fill="${fill}" stroke="${color}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const somRArrow = (x1: number, y1: number, x2: number, y2: number, color = c903.ink, w = 2.5): string => {
@@ -69,7 +69,7 @@ const somRF2 = (): string => {
   g.push(somRTxt(350, 20, 'CASTIGLIANO\u2019S SECOND THEOREM — THE DERIVATIVE OF THE STORED ENERGY', 11.5, c903.ink))
   g.push(somRPill(350, 46, 'δ = ∂U/∂P  (forces)     θ = ∂U/∂M₀  (couples)', 11.5))
   g.push(somRLine(90, 90, 270, 90, c903.sep, 2), somRArrow(180, 60, 180, 84, c903.red, 2.2))
-  g.push(somRTxt(180, 52, 'P', 12, c903.red, 'middle', '700'))
+  g.push(somRTxt(168, 52, 'P', 12, c903.red, 'end', '700'))
   g.push(somRPoly([[90, 90], [135, 100], [180, 106], [225, 100], [270, 90]], c903.amber, 2))
   g.push(somRTxt(180, 124, 'the displacement δ at P, in P\u2019s own direction', 10.5, c903.ink))
   g.push(somRTxt(180, 142, '= the rate the stored energy grows with P', 10.5, c903.mid))
@@ -112,7 +112,7 @@ const somRF4 = (): string => {
     g.push(somRTxt(120, y + 20, name, 10.5, c903.ink, 'start'))
     g.push(somRTxt(120, y + 36, 'this lesson, by Castigliano', 9.5, c903.mid, 'start'))
     g.push(somRTxt(430, y + 28, ours, 13, col, 'middle', '700'))
-    g.push(somRTxt(560, y + 28, '≈ ' + anchor8, 9.5, c903.mid, 'start'))
+    g.push(somRTxt(600, y + 28, '≈ ' + anchor8, 9.5, c903.mid, 'end'))
     y += 54
   }
   g.push(somRRect(90, 218, 520, 34, c903.panel, c903.teal, 1.5))
@@ -271,18 +271,18 @@ export const lessonSom903: Lesson = {
     { kind: 'quiz', items: [
       { q: 'Castigliano\u2019s second theorem prices…', options: [
         'the rotation at every support of any loaded beam',
-        'the displacement at a load\u2019s point of application, in the load\u2019s own direction, as ∂U/∂P',
-        'the strain energy stored at midspan of the beam',
         'the stress at the outer fiber of the critical section',
+        'the strain energy stored at midspan of the beam',
+        'the displacement at a load\u2019s point of application, in the load\u2019s own direction, as ∂U/∂P',
         'the buckling load of any slender member',
-      ], answer: 1, explain: 'δ = ∂U/∂P: the derivative of the STORED ENERGY with respect to a force is that force-point\u2019s displacement in the force\u2019s direction — option 1. Option 2 borrows the couple form (θ = ∂U/∂M₀) for the wrong quantity. Option 0 overgeneralizes: rotations need a dummy couple at the station, and supports are just one possible station. Options 3 and 4 are other chapters\u2019 currencies — stress is the flexure ladder\u2019s, buckling is 9.1\u2019s.' },
+      ], answer: 3, explain: 'δ = ∂U/∂P: the derivative of the STORED ENERGY with respect to a force is that force-point\u2019s displacement in the force\u2019s direction — option 3. Option 2 borrows the couple form (θ = ∂U/∂M₀) for the wrong quantity. Option 0 overgeneralizes: rotations need a dummy couple at the station, and supports are just one possible station. Options 3 and 4 are other chapters\u2019 currencies — stress is the flexure ladder\u2019s, buckling is 9.1\u2019s.' },
       { q: 'On the carried specimen, the strain energy at P = 6 kN reads…', options: [
-        '15 J EXACT — U = 20P²/(3EI), two roads agree',
+        '0 J — no work is stored in a statically determinate beam',
         '5 J — the plateau\u2019s share alone, mistaken for the total',
         '30 J — the squaring forgotten in the assembly',
         '1.5 J — a unit slip in the kN·m³ trail',
-        '0 J — no work is stored in a statically determinate beam',
-      ], answer: 0, explain: 'U = 20 × 36/(3 × 16,000) = 0.015 kN·m = 15 J EXACT, and the midpoint-numerics road lands the same number to 1e-6 — option 0 with its two-road certificate. Option 1 is a real share (the plateau contributes 8P²/2EI of the 40P²/3 total) but not the sum. Option 2 doubles it. Option 3 slips the kN·m³ → J chain by ten. Option 4 denies the spring the beam provably is — the 2.5 mm sag IS stored work.' },
+        '15 J EXACT — U = 20P²/(3EI), two roads agree',
+      ], answer: 4, explain: 'U = 20 × 36/(3 × 16,000) = 0.015 kN·m = 15 J EXACT, and the midpoint-numerics road lands the same number to 1e-6 — option 4 with its two-road certificate. Option 1 is a real share (the plateau contributes 8P²/2EI of the 40P²/3 total) but not the sum. Option 2 doubles it. Option 3 slips the kN·m³ → J chain by ten. Option 0 denies the spring the beam provably is — the 2.5 mm sag IS stored work.' },
       { q: 'The dummy-load artifice is needed because…', options: [
         'the theorem only works on simply supported beams',
         'the theorem prices displacements at load points, and a dummy stands in where no real load acts',
@@ -291,19 +291,19 @@ export const lessonSom903: Lesson = {
         'the energy must always be zero at the dummy\u2019s station',
       ], answer: 1, explain: 'δ = ∂U/∂P differentiates AT a load — midspan of the carried specimen has no load, so a fictitious Q is applied, carried alive through U(P, Q), differentiated, THEN vanished: option 1. Option 2 invents a convergence story. Option 3 inverts the order — removing the real load destroys the problem. Option 4 invents a boundary condition the energy never had. The whole craft is the ORDER: differentiate first, vanish second.' },
       { q: 'The midspan deflection of the carried specimen by the dummy-Q road is…', options: [
-        '2.5 mm — the load-point value borrowed for midspan',
         '2.875 mm — 23P/(3EI), matching ch.8\u2019s EI v(3) = −46',
+        '2.5 mm — the load-point value borrowed for midspan',
         '5.0 mm — the sum of the two load-point reads',
         '1.4375 mm — the quarter-point value of ch.8\u2019s ledger',
         '2.0 mm — the plateau moment misread as a deflection',
-      ], answer: 1, explain: 'δ_mid = ∂U/∂Q|_(Q→0) = 23P/(3EI) = 23 × 6/48,000 m = 2.875 mm — option 1, equal to chapter 8\u2019s anchor 46/16,000 × 1,000 and to the engine\u2019s integral road to 1e-4. Option 0 is the load-point deflection — the dummy exists precisely because midspan is NOT a load point. Option 2 is ∂U/∂P\u2019s SUM (both load points), never halved by symmetry. Option 3 is the quarter-point sag — a real ch.8 number for the wrong station. Option 4 confuses a moment with a displacement.' },
+      ], answer: 0, explain: 'δ_mid = ∂U/∂Q|_(Q→0) = 23P/(3EI) = 23 × 6/48,000 m = 2.875 mm — option 0, equal to chapter 8\u2019s anchor 46/16,000 × 1,000 and to the engine\u2019s integral road to 1e-4. Option 1 is the load-point deflection — the dummy exists precisely because midspan is NOT a load point. Option 2 is ∂U/∂P\u2019s SUM (both load points), never halved by symmetry. Option 3 is the quarter-point sag — a real ch.8 number for the wrong station. Option 4 confuses a moment with a displacement.' },
       { q: 'The axial member\u2019s Castigliano read on the WS2 bar at P = 1,000 kN is…', options: [
-        '8.3333333 mm — a factor-ten unit slip',
         '0.8333333 mm — PL/(AE) at engine precision',
+        '8.3333333 mm — a factor-ten unit slip',
         '0.0833333 mm — the bar\u2019s strain misapplied',
         '2.5 mm — the beam\u2019s load-point value reused',
         '0 — axial members store no energy',
-      ], answer: 1, explain: 'δ = PL/(AE) = 1,000,000 N × 4,000 mm/(24,000 mm² × 200,000 N/mm²) = 0.8333333 mm — option 1, the engine\u2019s C5e read. Option 0 is exactly ten times it — the classic mm/m slip the shelf\u2019s unit-chain law guards against. Option 3 borrows a beam answer for a bar. Option 4 denies U = P²L/(2AE) — the axial member is the family\u2019s simplest spring, and 9.4\u2019s impact ladder rides it.' },
+      ], answer: 0, explain: 'δ = PL/(AE) = 1,000,000 N × 4,000 mm/(24,000 mm² × 200,000 N/mm²) = 0.8333333 mm — option 0, the engine\u2019s C5e read. Option 1 is exactly ten times it — the classic mm/m slip the shelf\u2019s unit-chain law guards against. Option 3 borrows a beam answer for a bar. Option 4 denies U = P²L/(2AE) — the axial member is the family\u2019s simplest spring, and 9.4\u2019s impact ladder rides it.' },
     ] },
   ],
 }

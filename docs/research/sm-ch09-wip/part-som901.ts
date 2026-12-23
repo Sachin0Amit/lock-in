@@ -57,8 +57,8 @@ const somPF1 = (): string => {
   g.push(somPLine(60, 40, 60, 120, c901.sep, 2), somPTxt(60, 34, 'P', 13, c901.red, 'middle', '700'))
   g.push(somPArrow(60, 46, 60, 70, c901.red, 2.2))
   g.push(somPLine(60, 120, 100, 110, c901.amber, 2.5), somPDot(60, 120, c901.ink), somPDot(100, 110, c901.ink))
-  g.push(somPHalo(96, 98, 'θ', 12, c901.amber), somPTxt(140, 88, 'restoring couple resists the tilt', 11, c901.mid, 'start'))
-  g.push(somPTxt(60, 140, 'STABLE below the critical load', 11, c901.teal))
+  g.push(somPHalo(96, 98, 'θ', 12, c901.amber), somPTxt(128, 88, 'restoring couple wins', 11, c901.mid, 'start'))
+  g.push(somPTxt(110, 140, 'STABLE below the critical load', 11, c901.teal))
   // deck B: the P ladder
   g.push(somPTxt(350, 60, 'DECK B — LOAD UP, THE TILT GROWS: P &lt; Pcr SAFE, P &gt; Pcr BUCKLED', 11, c901.tealInk))
   g.push(somPLine(250, 80, 250, 160, c901.sep, 2), somPLine(330, 80, 330, 160, c901.sep, 2))
@@ -111,15 +111,15 @@ const somPF3 = (): string => {
   ]
   for (const [cx, name, le, pcr, col] of panels) {
     const x0 = cx - 70
-    g.push(somPRect(x0, 44, 140, 118, '#ffffff', c901.sep, 1.2, 6))
+    g.push(somPRect(x0, 44, 140, 132, '#ffffff', c901.sep, 1.2, 6))
     g.push(somPTxt(cx, 62, name, 11, col, 'middle', '700'))
     g.push(somPLine(x0 + 20, 130, x0 + 120, 130, c901.sep, 2))
     g.push(somPPoly([[x0 + 70, 78], [x0 + 70, 130]], col, 2.2))
     g.push(somPArrow(x0 + 70, 78, x0 + 70, 94, col, 2))
-    g.push(somPTxt(cx, 96, 'P', 11, col, 'middle', '700'))
+    g.push(somPHalo(cx, 96, 'P', 11, col, 'middle', '700'))
     g.push(somPBadge(cx, 146, 'Le'))
-    g.push(somPTxt(cx, 168, le, 10, c901.ink))
-    g.push(somPTxt(cx, 184, pcr, 10.5, col, 'middle', '700'))
+    g.push(somPTxt(cx, 170, le, 10, c901.ink))
+    g.push(somPTxt(cx, 190, pcr, 10.5, col, 'middle', '700'))
   }
   g.push(somPRect(70, 206, 560, 30, c901.panel, c901.ink, 1.2))
   g.push(somPTxt(350, 226, 'the effective length generalizes the pinned read: Pcr = π²EI/Le², σcr = π²E/(Le/r)²', 11, c901.ink))
@@ -137,17 +137,17 @@ const somPF4 = (): string => {
   ]
   const x0 = 230, scale = 340 / 40000
   g.push(somPLine(x0, 44, x0, 190, c901.ink, 2))
+  const crush = 6000 * scale
+  g.push(somPLine(x0 + crush, 44, x0 + crush, 190, c901.red, 2, '6 4'))
   let y = 58
   for (const [name, v, col, sig] of bars) {
     const w = v * scale
     g.push(somPRect(x0, y, w, 22, col, '', 0, 4))
     g.push(somPHalo(x0 + w + 8, y + 15, `${v.toLocaleString('en-US', { maximumFractionDigits: 4 })} kN`, 10.5, c901.ink, 'start'))
     g.push(somPTxt(x0 - 10, y + 15, name, 10.5, c901.ink, 'end'))
-    g.push(somPTxt(x0 + w / 2, y + 37, sig, 9.5, c901.mid))
+    g.push(somPHalo(x0 + w / 2, y + 30, sig, 9.5, c901.mid))
     y += 34
   }
-  const crush = 6000 * scale
-  g.push(somPLine(x0 + crush, 44, x0 + crush, 190, c901.red, 2, '6 4'))
   g.push(somPHalo(x0 + crush, 200, 'crushing 6,000 kN', 10.5, c901.red))
   g.push(somPRect(70, 216, 560, 30, c901.panel, c901.red, 1.2))
   g.push(somPTxt(350, 236, 'the pinned and fixed-free reads sit BELOW the line (elastic, honest); the fixed-pair reads exceed it', 10.5, c901.ink))
@@ -161,8 +161,8 @@ const somPF5 = (): string => {
   g.push(somPRect(120, 60, 120, 200, c901.panel, c901.ink, 2))
   g.push(somPLine(180, 48, 180, 272, c901.ink, 1.5, '5 4'), somPLine(100, 160, 260, 160, c901.teal, 1.5, '5 4'))
   g.push(somPTxt(180, 44, 'z (strong)', 10, c901.ink), somPTxt(268, 163, 'y (weak)', 10, c901.teal, 'start'))
-  g.push(somPPill(180, 300, 'I_z 80.0e6 mm⁴ → EI 16,000 kN·m²', 10.5))
-  g.push(somPPill(180, 322, 'I_y 28.8e6 mm⁴ → EI 5,760 kN·m²', 10.5))
+  g.push(somPPill(180, 296, 'I_z 80.0e6 mm⁴ → EI 16,000 kN·m²', 10.5))
+  g.push(somPPill(180, 330, 'I_y 28.8e6 mm⁴ → EI 5,760 kN·m²', 10.5))
   // verdict panel
   g.push(somPRect(330, 60, 300, 110, '#ffffff', c901.sep, 1.2, 6))
   g.push(somPTxt(480, 82, 'both axes pinned, L = 4 m', 11, c901.ink))
@@ -172,8 +172,8 @@ const somPF5 = (): string => {
   g.push(somPRect(330, 182, 300, 60, c901.panel, c901.red, 1.2))
   g.push(somPTxt(480, 204, 'the column bows about the WEAK axis', 11, c901.red, 'middle', '700'))
   g.push(somPTxt(480, 224, 'h³ vs b³: the shape law of rectangular buckling', 10, c901.ink))
-  g.push(somPTxt(480, 262, 'brace the weak direction and the strong census governs — bracing is design leverage', 10.5, c901.mid))
-  return somPSvg(700, 280, 'The WS2 section with strong and weak axes and the both-axes verdict: buckling takes the weak axis at 3553.06 kilonewtons', g)
+  g.push(somPTxt(480, 262, 'brace the weak direction — bracing is design leverage', 10.5, c901.mid))
+  return somPSvg(700, 346, 'The WS2 section with strong and weak axes and the both-axes verdict: buckling takes the weak axis at 3553.06 kilonewtons', g)
 }
 const somPF6 = (): string => {
   const g: string[] = []
@@ -191,14 +191,14 @@ const somPF6 = (): string => {
   // the y=x line
   g.push(somPLine(80, 230, 560, 90, c901.amber, 2, '7 5'))
   g.push(somPDot(216, 193, c901.red, 5))
-  g.push(somPHalo(228, 186, 'nL = 4.4934095', 11, c901.red, 'start', '700'))
-  g.push(somPPill(430, 254, 'Le = π/nL · L = 0.699156L = 2.7966226 m', 10.5))
+  g.push(somPHalo(240, 186, 'nL = 4.4934095', 11, c901.red, 'start', '700'))
+  g.push(somPPill(500, 254, 'Le = π/nL · L = 0.699156L = 2.7966226 m', 10.5))
   g.push(somPRect(70, 60, 160, 120, c901.panel, c901.ink, 1.2, 6))
   g.push(somPTxt(150, 84, 'table vs exact', 10.5, c901.ink, 'middle', '700'))
-  g.push(somPTxt(150, 106, '0.7L read:', 10, c901.mid, 'middle'))
-  g.push(somPTxt(150, 124, '20,142.0498 kN', 10.5, c901.ink, 'middle', '700'))
-  g.push(somPTxt(150, 144, 'exact root:', 10, c901.mid, 'middle'))
-  g.push(somPTxt(150, 162, '20,190.7286 kN', 10.5, c901.teal, 'middle', '700'))
+  g.push(somPHalo(150, 106, '0.7L read:', 10, c901.mid, 'middle'))
+  g.push(somPHalo(150, 124, '20,142.0498 kN', 10.5, c901.ink, 'middle', '700'))
+  g.push(somPHalo(150, 144, 'exact root:', 10, c901.mid, 'middle'))
+  g.push(somPHalo(150, 162, '20,190.7286 kN', 10.5, c901.teal, 'middle', '700'))
   g.push(somPTxt(350, 292, 'the 0.7L table read is 0.24% conservative — the theory\u2019s own root prices the honest bound', 11, c901.mid))
   return somPSvg(700, 304, 'The tan(nL)=nL construction: the exact fixed-pinned root at 4.4934 against the diagonal, with the 0.7L table comparison', g)
 }
@@ -206,41 +206,6 @@ const somPF6 = (): string => {
 // ------------------------------------------------------------------
 // lesson export (9.1)
 // ------------------------------------------------------------------
-const somQF7 = (): string => {
-  const g: string[] = []
-  g.push(somQTxt(350, 20, 'SOL. FIGURE — THE σcr–λ READ LOCATED: λ = 115.4700538, BOTH CONVENTIONS QUOTED', 11, c902.ink))
-  const x0 = 120, y0 = 210, wpx = 460, hpx = 150
-  g.push(somQLine(x0, y0, x0 + wpx, y0, c902.ink, 2), somQLine(x0, y0, x0, y0 - hpx - 20, c902.ink, 2))
-  g.push(somQTxt(x0 + wpx / 2, y0 + 22, 'λ = Le/r', 10.5, c902.ink))
-  g.push(somQHalo(x0 - 12, y0 - hpx - 8, 'σcr MPa', 10.5, c902.ink, 'middle'))
-  const pts: [number, number][] = []
-  for (let lam = 45; lam <= 200; lam += 2) {
-    const s = Math.min(2200, Math.PI * Math.PI * 200000 / (lam * lam))
-    pts.push([x0 + (lam - 40) / 160 * wpx, y0 - Math.min(s, 2200) / 2200 * hpx])
-  }
-  g.push(somQPoly(pts, c902.teal, 2.4))
-  const y250 = y0 - 250 / 2200 * hpx
-  g.push(somQLine(x0, y250, x0 + wpx, y250, c902.red, 1.8, '6 4'))
-  g.push(somQHalo(x0 + wpx - 60, y250 - 6, 'σy = 250', 10, c902.red, 'middle'))
-  const ppts: [number, number][] = []
-  for (let lam = 88.8576588; lam <= 125.6637061; lam += 1.5) {
-    const s = 250 * (1 - lam / (2 * 125.6637061))
-    ppts.push([x0 + (lam - 40) / 160 * wpx, y0 - s / 2200 * hpx])
-  }
-  g.push(somQPoly(ppts, c902.amber, 2.2, 'none', '4 3'))
-  const lamX = x0 + (115.4700538 - 40) / 160 * wpx
-  const pyE = y0 - 148.0440660 / 2200 * hpx
-  g.push(somQLine(lamX, y0, lamX, pyE - 16, c902.green, 1.5, '4 3'))
-  g.push(somQHalo(lamX, y0 + 14, 'λ = 115.4700538', 9.5, c902.green, 'middle'))
-  g.push(somQCirc(lamX, pyE, 5, c902.teal, c902.ink, 1.5))
-  g.push(somQHalo(lamX + 118, pyE - 12, 'Euler 148.0441 — legal by the yield wall', 9.5, c902.teal, 'middle'))
-  const pyJ = y0 - 135.1398135 / 2200 * hpx
-  g.push(somQCirc(lamX, pyJ, 5, c902.amber, c902.ink, 1.5))
-  g.push(somQHalo(lamX + 112, pyJ + 18, 'Johnson 135.1398 — the 0.5σy cap\u2019s read', 9.5, c902.amber, 'middle'))
-  g.push(somQRect(110, 246, 480, 30, c902.panel, c902.ink, 1.2, 6))
-  g.push(somQTxt(350, 266, 'the exercise\u2019s read located on the map — the verdict names its convention, both honest', 9.5, c902.ink))
-  return somQSvg(700, 288, 'The sigma-cr lambda graph with the weak-axis exercise read located and both convention reads quoted', g)
-}
 export const lessonSom901: Lesson = {
   id: 'som-euler-column-end-condition-census',
   number: '9.1',
@@ -334,19 +299,19 @@ export const lessonSom901: Lesson = {
         'the column\u2019s radius of gyration times its slenderness',
       ], answer: 1, explain: 'The effective length is the pinned-pinned EQUIVALENT: each end pair maps to a half-sine of a particular wavelength, so fixed-free behaves as 2L, fixed-pinned as 0.7L, fixed-fixed as 0.5L — and one formula P_cr = π²EI/Le² prices them all. Option 0 ignores the end conditions entirely. Option 2 confuses buckling with yielding — different verdicts. Option 3 borrows the mode ladder\u2019s wavelength for the wrong census. Option 4 scrambles the definition of slenderness itself.' },
       { q: 'On the carried WS2 column at L = 4 m (EI_z = 16,000 kN·m²), the pinned-pinned Euler load reads…', options: [
-        '6,000 kN — the crushing load mistaken for the buckling load',
-        '2,467.4011 kN — the fixed-free read borrowed for the pinned case',
         '9,869.6044 kN — π²·16,000/4² at engine precision',
+        '2,467.4011 kN — the fixed-free read borrowed for the pinned case',
+        '6,000 kN — the crushing load mistaken for the buckling load',
         '39,478.4176 kN — the second mode\u2019s load',
         '3,553.0576 kN — the weak-axis read',
-      ], answer: 2, explain: 'P_cr = π²·EI_z/Le² with Le = L = 4 m gives π²·16,000/16 = 9,869.6044011 kN — option 2, and the FD eigenvalue road confirms it to 6e-9. Option 0 is the crushing cap (σ_y·A = 6,000 kN), a DIFFERENT verdict. Option 1 is the fixed-free read (Le = 8 m). Option 3 is the n = 2 mode (4×). Option 4 is the weak-axis pinned read — the axis that actually governs unbraced, but not what a strong-axis census quote prices.' },
+      ], answer: 0, explain: 'P_cr = π²·EI_z/Le² with Le = L = 4 m gives π²·16,000/16 = 9,869.6044011 kN — option 0, and the FD eigenvalue road confirms it to 6e-9. Option 2 is the crushing cap (σ_y·A = 6,000 kN), a DIFFERENT verdict. Option 1 is the fixed-free read (Le = 8 m). Option 3 is the n = 2 mode (4×). Option 4 is the weak-axis pinned read — the axis that actually governs unbraced, but not what a strong-axis census quote prices.' },
       { q: 'An unbraced pin-ended WS2 column buckles…', options: [
         'about its strong axis — the bigger I must be better',
         'about whichever axis the load\u2019s eccentricity chooses',
-        'about its weak axis, at 3,553.0576 kN for L = 4 m',
-        'in torsion, because the rectangle twists under load',
         'never — the pinned ends stabilize both axes equally',
-      ], answer: 2, explain: 'Buckling takes the axis that gives the SMALLER critical load: I_y = 28.8e6 mm⁴ gives EI_y = 5,760 kN·m² and P_cr = 3,553.0576 kN, versus 9,869.6044 kN on the strong axis — a ratio of exactly (200/120)² = 2.7777778. Option 0 inverts the physics. Option 1 invents an eccentricity the ideal column does not have. Option 3 confuses buckling with torsional-flexural modes of open sections — not this rectangle\u2019s verdict. Option 4 denies the axis anisotropy the section\u2019s own geometry imposes.' },
+        'in torsion, because the rectangle twists under load',
+        'about its weak axis, at 3,553.0576 kN for L = 4 m',
+      ], answer: 4, explain: 'Buckling takes the axis that gives the SMALLER critical load: I_y = 28.8e6 mm⁴ gives EI_y = 5,760 kN·m² and P_cr = 3,553.0576 kN, versus 9,869.6044 kN on the strong axis — a ratio of exactly (200/120)² = 2.7777778. Option 0 inverts the physics. Option 1 invents an eccentricity the ideal column does not have. Option 3 confuses buckling with torsional-flexural modes of open sections — not this rectangle\u2019s verdict. Option 2 denies the axis anisotropy the section\u2019s own geometry imposes.' },
       { q: 'The exact effective-length factor for the fixed-pinned column is…', options: [
         'exactly 0.7 by definition of the end condition',
         '0.699156, from the first root nL = 4.4934095 of tan(nL) = nL',

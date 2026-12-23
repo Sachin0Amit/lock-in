@@ -8,17 +8,19 @@ import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
 import { chapter8 } from './ch-08'
+import { chapter9 } from './ch-09'
 
 /**
  * Strength of Materials — the second book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN PROGRESS (ENG RUN 32, 2026-12-22) — ch.1 'Stress: the Concept'
- * COMPLETE (3 of 3), ch.2 'Strain and the Elastic Constants' COMPLETE (4 of 4),
- * ch.3 'Axial Members' COMPLETE (3 of 3), ch.4 'Torsion of Circular Shafts'
- * COMPLETE (4 of 4), ch.5 'Shear Force and Bending Moment Diagrams'
- * COMPLETE (3 of 3), ch.6 'Bending Stresses in Beams' COMPLETE (4 of 4),
- * ch.7 'Transformation of Stress and Strain' COMPLETE (4 of 4)
- * AND ch.8 'Deflection of Beams' COMPLETE (4 of 4, all gates green); ch.9 planned (35 lessons remaining). Registry order honored: Lesson ids will use the `som-` prefix
+ * STATUS: COMPLETE (ENG RUN 35, 2026-12-23) — ALL NINE chapters COMPLETE:
+ * ch.1 'Stress: the Concept' COMPLETE (3 of 3), ch.2 'Strain and the Elastic
+ * Constants' COMPLETE (4 of 4), ch.3 'Axial Members' COMPLETE (3 of 3),
+ * ch.4 'Torsion of Circular Shafts' COMPLETE (4 of 4), ch.5 'Shear Force and
+ * Bending Moment Diagrams' COMPLETE (3 of 3), ch.6 'Bending Stresses in Beams'
+ * COMPLETE (4 of 4), ch.7 'Transformation of Stress and Strain' COMPLETE (4 of 4),
+ * ch.8 'Deflection of Beams' COMPLETE (4 of 4) AND ch.9 'Columns, Buckling and
+ * Energy Methods' COMPLETE (4 of 4, all gates green) — 33 lessons, 0 remaining. Registry order honored: Lesson ids will use the `som-` prefix
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Strength of Materials owns the deformable body of simple members. Machine Design consumes it for element design; Structural Engineering (civil) consumes it for determinate beams and grows its own indeterminate machinery; Materials Science owns the microstructure story; thin-vessel and thick-cylinder extremes route here; testing cross-references Materials Science’s testing chapters.
@@ -48,21 +50,7 @@ const chapters: Chapter[] = [
   chapter6,
   chapter7,
   chapter8,
-  {
-    number: 9,
-    slug: 'columns-and-energy-methods',
-    title: 'Columns, Buckling and Energy Methods',
-    summary:
-      'Euler\u2019s theory of columns for the pin-ended case and every end condition census; slenderness ratio and the design implications; eccentric loading and secant formula named; then the energy close — strain energy of members, Castigliano\u2019s theorem applied to deflections, and impact loading priced.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Euler\u2019s Column and the End-Condition Census',
-      'Slenderness: Buckling versus Crushing',
-      'Castigliano\u2019s Theorem',
-      'Strain Energy and Impact Loading',
-    ],
-  },
+  chapter9,
 ]
 
 export const strengthOfMaterials: Book = {
@@ -72,7 +60,7 @@ export const strengthOfMaterials: Book = {
   discipline: 'engineering',
   level: 'First mechanics of materials course → machine and structural design readiness',
   description: 'The deformable body earned from Engineering Mechanics\u2019 statics: stress and strain with the elastic constants and Poisson\u2019s ratio; the stress-strain diagram read honestly on real materials with universal-testing-machine and hardness/impact testing; axial members with statically indeterminate assemblies, thermal effects and stress concentrations; torsion of circular shafts with power transmission; shear-force and bending-moment diagrams as a fluent craft; the flexure formula and bending of beams; shearing stresses in beams and the shear centre; transformation of stress and strain with Mohr\u2019s circle for both planes and strain-gauge rosettes; deflection of beams by double integration, Macaulay\u2019s method and moment-area; thin cylinders; Euler\u2019s theory of columns; and the energy methods (Castigliano) that close the mechanics. Cross-references Engineering Mechanics (the equilibrium engine), Materials Science (the microstructure beneath), Machine Design (the factors of safety this book prices) and hands off to Structural Engineering on the civil shelf for indeterminate analysis and design codes.',
-  status: 'in-progress',
+  status: 'complete',
   accent: ['#a16207', '#78350f'],
   chapters,
 }

@@ -269,3 +269,6 @@
 - No image assets this fire; no new internet figures; provenance lines for
   the anatomy rider fixes: none needed (positional re-seats only, no new
   sources).
+
+## 2026-12-23 — ENG RUN 35 (the ch.9 close chain): no NEW sources this fire — the chapter's reference ground stands on RUN 33's banked scan (Beer, Johnston, DeWolf & Mazurek + Gere & Goodno via the downloaded book PDFs, the LibreTexts 15.1 column census, NPTEL IIT KGP lectures, GATE 2026 ME Section 2 — see the sm-ch09 entries above + docs/research/sm-ch09-wip/refs/REFERENCE_EXTRACT.md). The audit/re-seat/assembly/gate work touched no sources, downloaded no pages, generated no rasters — all 33 chapter figures are code-computed SVG on the DLD slate (amendment 12a's always-instrument for graphs and diagrams).
+

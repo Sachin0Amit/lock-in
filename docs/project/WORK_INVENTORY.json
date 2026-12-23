@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-23 07:06:50 (Asia/Kolkata)",
+  "generated": "2026-12-23 08:20:46 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -50075,9 +50075,9 @@
         "discipline": "engineering",
         "level": "First mechanics of materials course → machine and structural design readiness",
         "description": "The deformable body earned from Engineering Mechanics’ statics: stress and strain with the elastic constants and Poisson’s ratio; the stress-strain diagram read honestly on real materials with universal-testing-machine and hardness/impact testing; axial members with statically indeterminate assemblies, thermal effects and stress concentrations; torsion of circular shafts with power transmission; shear-force and bending-moment diagrams as a fluent craft; the flexure formula and bending of beams; shearing stresses in beams and the shear centre; transformation of stress and strain with Mohr’s circle for both planes and strain-gauge rosettes; deflection of beams by double integration, Macaulay’s method and moment-area; thin cylinders; Euler’s theory of columns; and the energy methods (Castigliano) that close the mechanics. Cross-references Engineering Mechanics (the equilibrium engine), Materials Science (the microstructure beneath), Machine Design (the factors of safety this book prices) and hands off to Structural Engineering on the civil shelf for indeterminate analysis and design codes.",
-        "status": "in-progress",
+        "status": "complete",
         "chaptersPlanned": 9,
-        "chaptersWritten": 8,
+        "chaptersWritten": 9,
         "chapters": [
           {
             "number": 1,
@@ -51975,16 +51975,232 @@
             "slug": "columns-and-energy-methods",
             "title": "Columns, Buckling and Energy Methods",
             "summary": "Euler’s theory of columns for the pin-ended case and every end condition census; slenderness ratio and the design implications; eccentric loading and secant formula named; then the energy close — strain energy of members, Castigliano’s theorem applied to deflections, and impact loading priced.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Euler’s Column and the End-Condition Census",
-              "Slenderness: Buckling versus Crushing",
-              "Castigliano’s Theorem",
-              "Strain Energy and Impact Loading"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "som-euler-column-end-condition-census",
+                "number": "9.1",
+                "title": "Euler’s Column and the End-Condition Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6140,
+                "readMins": 31,
+                "concepts": [
+                  "buckling instability",
+                  "stability",
+                  "Euler load",
+                  "effective length",
+                  "end conditions",
+                  "sine modes",
+                  "radius of gyration",
+                  "weak-axis buckling",
+                  "critical stress"
+                ],
+                "objectives": [
+                  "Feel the instability before the formula — why a column can fail at loads far below the yield load, and what stability means for the straight state",
+                  "Earn the Euler ODE EI v″ + P v = 0 from the carried curvature identity and solve its sine-mode family",
+                  "Census the four canonical end conditions on the carried WS2 column at L = 4 m, on BOTH axes, with effective lengths and pinned Pcr reads",
+                  "Name the honest jurisdiction of the elastic read — where σcr crosses yield, Euler speaks past its authority and lesson 9.2 takes over"
+                ],
+                "prerequisites": [
+                  "som-indeterminate-superposition"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "gere-goodno-mechanics-of-materials",
+                  "nptel-iitkgp-som"
+                ],
+                "blockCounts": {
+                  "heading": 4,
+                  "para": 24,
+                  "figure": 6,
+                  "example": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 1,
+                  "L6": 1
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "som-slenderness-buckling-versus-crushing",
+                "number": "9.2",
+                "title": "Slenderness: Buckling versus Crushing",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6011,
+                "readMins": 30,
+                "concepts": [
+                  "radius of gyration",
+                  "slenderness ratio",
+                  "critical stress",
+                  "transition slenderness",
+                  "Johnson formula",
+                  "crushing load",
+                  "secant formula",
+                  "eccentric loading",
+                  "regime census"
+                ],
+                "objectives": [
+                  "Convert the Euler load into a stress read and locate the section’s two slendernesses λ = Le/r on the carried WS2 column",
+                  "Price the two honest transition slendernesses — the yield-intersect 88.8576588 and the practical 0.5σy cap 125.6637061 — and label each convention",
+                  "Apply the Johnson parabolic transition on the intermediate regime with its continuity read, and cap every design at the 6,000 kN crushing load",
+                  "Read the secant formula once, honestly — the amplification factor, the π/2 singularity on Euler’s own load, and the eccentricity tax"
+                ],
+                "prerequisites": [
+                  "som-euler-column-end-condition-census"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "gere-goodno-mechanics-of-materials",
+                  "nptel-iitkgp-som"
+                ],
+                "blockCounts": {
+                  "heading": 4,
+                  "para": 23,
+                  "figure": 6,
+                  "example": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 1,
+                  "L6": 1
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "som-castiglianos-theorem",
+                "number": "9.3",
+                "title": "Castigliano’s Theorem",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6056,
+                "readMins": 30,
+                "concepts": [
+                  "strain energy",
+                  "Castigliano’s second theorem",
+                  "dummy load",
+                  "energy methods",
+                  "deflection pricing",
+                  "compatibility",
+                  "region ladder",
+                  "truss family",
+                  "indeterminate forward"
+                ],
+                "objectives": [
+                  "Store the carried specimen’s bending energy honestly — U = ∫M²/(2EI) dx = 20P²/(3EI) EXACT, 15 J at the working load",
+                  "State and USE Castigliano’s second theorem δ = ∂U/∂P, with the dummy-load artifice for displacements where no load acts",
+                  "Land the three ch.8 anchors — 2.5 mm, 2.875 mm, 1.5e-3 rad — by the FIFTH independent road and verify the ladder’s unity",
+                  "Name the theorem’s family (axial, truss, indeterminate) and its honest limits (linear-elastic, small-deflection)"
+                ],
+                "prerequisites": [
+                  "som-indeterminate-superposition"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "gere-goodno-mechanics-of-materials",
+                  "nptel-iitkgp-som"
+                ],
+                "blockCounts": {
+                  "heading": 4,
+                  "para": 22,
+                  "figure": 6,
+                  "example": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 1,
+                  "L6": 1
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "som-strain-energy-and-impact-loading",
+                "number": "9.4",
+                "title": "Strain Energy and Impact Loading",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6051,
+                "readMins": 30,
+                "concepts": [
+                  "strain energy",
+                  "axial member energy",
+                  "bending energy",
+                  "shear energy",
+                  "modulus of resilience",
+                  "impact factor",
+                  "sudden loading",
+                  "energy conservation",
+                  "book close"
+                ],
+                "objectives": [
+                  "Assemble the member energy family — axial P²L/(2AE), bending ∫M²/(2EI), shear f_s∫V²/(2GA) — with the honest 0.312% shear verdict",
+                  "Bank the elastic spring’s account: u_r = σy²/(2E) = 0.15625 N/mm² and the WS2 bar’s 15 kJ yield bank",
+                  "Price impact loading end to end: δst, the IF ladder, σmax = 46.0621149 MPa, and the conservation identity that certifies it",
+                  "Close the book’s energy story — the stiffness tension, the family map, and the nine-chapter arc’s verdict"
+                ],
+                "prerequisites": [
+                  "som-castiglianos-theorem"
+                ],
+                "sources": [
+                  "beer-mechanics-of-materials",
+                  "gere-goodno-mechanics-of-materials",
+                  "nptel-iitkgp-som"
+                ],
+                "blockCounts": {
+                  "heading": 4,
+                  "para": 22,
+                  "figure": 6,
+                  "example": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 1,
+                  "L6": 1
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 24258
           }
         ]
       },
@@ -107811,13 +108027,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 719,
-      "totalLines": 865429,
+      "totalLines": 865417,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 820534,
+        "src/data/library (content model + books)": 820522,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -108053,12 +108269,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -206661,13 +207239,13 @@
       ]
     },
     {
-      "sha": "8200f89f4acaa649794f862c7ca7af486fffa4fc",
-      "short": "8200f89f",
+      "sha": "ca51ad82b7cdf056084a4e4d7ed50cd847345036",
+      "short": "ca51ad82",
       "date": "2026-12-23 01:33",
       "message": "exam-gap RUN 45 run-end: the anatomy ch.6 riders PAID IN FULL — the fresh-build SVG audit ladder 40 findings -> 0 across all 16 SVGs of the four neuroanatomy lessons (the haiku-tier fix agent after two empty default-tier deaths + one orchestrator fix: the sylvian-fissure line endpoint shortened clear of the posterior-superior label; the PACK LAW ridden: assemble_anat6 + lib:pack + capped-heap builds at NODE_OPTIONS=2048 x3, one server life per lesson, the OOM law re-banked — build 137 only when chrome survived); e2e-anat6.sh + e2e-anat6-lesson.page.js WRITTEN on the e2e-cellbio4 pattern and RUN 180 PASS / 0 FAIL (4 lessons x desktop-1280/mobile-390/dark; quiz 5/5 LIVE on the pinned keys [1,2,2,3,4]/[1,2,3,3,4]/[3,2,1,0,0]/[4,3,2,2,1]; honest KaTeX floors 15/10/14/18 from the live census 17/11/16/20; no overflow 390 AND 1280; console 0). SLOT 4 STAGED, NOT SHIPPED (the 35-minute law, the run-41 precedent): microeconomics found COMPLETE 11/11 at STATE -> the unit re-derived to macroeconomics ch.4 'The IS-LM Machinery' per the run-5/33 precedent; verify-first COMPLETE pre-prose — pin_check_macro4.py 108/108 (the world-V spine IS Y=3600-100r / LM Y=2000+100r / equilibrium (8, 2800) with every identity; all comparative-statics endpoints (10,3000)/(6,3000)/(8,3200)/(8.6,2860)/(8.5,2850); the crowding-out triplet 400/200/400; all 60 exercise answers 15/lesson at 2/3/3/3/2/2; TWO honest re-picks: the balanced-budget endpoint re-derived to (8.5, 2850) dY=50 ratio 0.5, and the four quiz keys re-picked [0,1,3,4,2]/[4,0,2,1,3]/[2,3,1,4,0]/[0,2,4,3,1] under the EXHAUSTED-PERMUTATION census fact — every whole-library 5-permutation of 120 already shipped across 1082 lessons, even the run-44 anat6 keys sit in today's bank, so the operative bars are the strict whole-book bank + the 111-window donor census + the recent ships); SPEC-CORE.md banked with the four-seat launch contract for RUN 46 wave 1 (part-macro4A..D.ts, assemble_macro4.py, verify-macro-ch04.ts); lesson ids macro-isl-* unused library-wide, prereqs resolve; sibling collisions NEGATIVE at STATE (no dedicated econ lane). RESEARCH DUTY: ugc-net row extended add-only with the ECONOMICS paper-2 mapping (Unit 1 Micro -> the written microeconomics book; Unit 2 Macro -> macro ch.1-3 written + ch.4 staged), corroborated against the official NTA unit lists; SOURCE_LOG provenance. DEFERRALS: the VLM light/dark sweep on the anat6 seats + the deferred cellbio/stat/qchem sweep + the four macro seats ride RUN 46's opening. Ledgers WORKLOG/DETAILED_LOG (root + project) + PROGRESS examGapRun45 + SOURCE_LOG + the pointer -> RUN 46 + WORK_INVENTORY regenerated. No lesson in flight; nothing half-gated; no token in any file",
       "filesChanged": 21,
-      "insertions": 1651,
-      "deletions": 195,
+      "insertions": 1768,
+      "deletions": 198,
       "files": [
         {
           "path": ".gitignore",
@@ -206706,12 +207284,12 @@
         },
         {
           "path": "docs/project/PROGRESS.json",
-          "add": 10,
+          "add": 8,
           "del": 0
         },
         {
           "path": "docs/project/SOURCE_LOG.md",
-          "add": 38,
+          "add": 17,
           "del": 0
         },
         {
@@ -206721,8 +207299,8 @@
         },
         {
           "path": "docs/project/WORK_INVENTORY.json",
-          "add": 17,
-          "del": 1
+          "add": 157,
+          "del": 4
         },
         {
           "path": "docs/research/anatomy-ch06-wip/audit-findings-20261223-0720.json",
@@ -206775,33 +207353,64 @@
           "del": 67
         }
       ]
+    },
+    {
+      "sha": "9621be02f578a10c5110ea8ca09dc7e6cffa2a73",
+      "short": "9621be02",
+      "date": "2026-12-23 01:38",
+      "message": "exam-gap RUN 45 push record: a26688f6..ca51ad82 synced (the maths RUN 158 collision ridden by the FIRST-SHIPPED-STANDS rebase; five shared-ledger conflicts union-resolved NEVER-FORK + one marker slip fixed forward with zero markers verified across all eight ledgers; WORK_INVENTORY regenerated on the union tree, pack verify PASS 1087; ls-remote == HEAD == ca51ad82 verified) — no token in any file",
+      "filesChanged": 4,
+      "insertions": 12,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 3,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 240,
+    "chaptersWritten": 241,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1087,
-    "wordsAuthored": 8373312,
+    "lessonsWritten": 1091,
+    "wordsAuthored": 8397570,
     "termsDefined": 9779,
-    "quizItems": 5435,
-    "exerciseQuestions": 12393,
+    "quizItems": 5455,
+    "exerciseQuestions": 12441,
     "blockTotals": {
-      "para": 25147,
+      "para": 25238,
       "callout": 6843,
-      "heading": 7201,
+      "heading": 7217,
       "list": 957,
       "terms": 1398,
       "image": 149,
       "equation": 1244,
-      "figure": 3978,
+      "figure": 4002,
       "derivation": 1723,
       "table": 2265,
-      "example": 3786,
-      "quiz": 1087,
-      "exercises": 1091,
+      "example": 3790,
+      "quiz": 1091,
+      "exercises": 1095,
       "formula": 3058,
       "algorithm": 578,
       "definition": 3,

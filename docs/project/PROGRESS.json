@@ -7186,6 +7186,23 @@
   "deferred": "NEXT-CHAPTER-ON-CLEAN-CLOSE NOT exercised — the close chain + the re-seat repair + the two recoveries consumed the window; the ch.9 'Columns, Buckling and Energy Methods' ground (which CLOSES THE BOOK) rides RUN 33",
   "push": "recorded in WORKLOG at run end"
  },
+ "engRun35": {
+  "run": "engRun35",
+  "date": "2026-12-23",
+  "job": "551676",
+  "fire": "07:35 IST scheduled (trace cron-agent-loop-202612231005)",
+  "chapter": "strength-of-materials ch.9 'Columns, Buckling and Energy Methods' CLOSED COMPLETE 4 of 4 (24,258 counted words: som901 6,140 / som902 6,011 / som903 6,056 / som904 6,051) + THE BOOK FLIPS 'complete' — the SECOND engineering book closes (33 lessons, 9/9 chapters)",
+  "seats": {
+   "9.1": "som-euler-column-end-condition-census, 24 paras, 6,140 words, key [1,0,4,1,3] (re-seated to the RUN 33 contract)",
+   "9.2": "som-slenderness-buckling-versus-crushing, 23 paras, 6,011 words, key [3,2,0,0,1] (re-seated), +somQF7 solution figure",
+   "9.3": "som-castiglianos-theorem, 22 paras, 6,056 words, key [3,4,1,0,0] (re-seated), +somRF7 solution figure",
+   "9.4": "som-strain-energy-and-impact-loading, 22 paras, 6,051 words, key [0,3,1,4,4] (re-seated), +3 solution figures"
+  },
+  "gates": "SVG dual audit 69->0 (sm9_svg_harness static 16->0 + the agent-browser live bbox pass 53->2->0), verify-sm-ch09 92/92 ALL GREEN (pin engine 43/43 subprocess + the BOOK-CLOSE audit + zero all-books key collisions), scoped tsc CLEAN, scoped eslint CLEAN, lib:pack 1091 = 1087 + 4 verify PASS, build EXIT 0 (PACK LAW, NODE_OPTIONS=2048), prod-standalone routes 200 x6, e2e-sm9 156 PASS / 0 FAIL (quiz 5/5 x12 on the re-seated keys, no overflow 390 AND 1280, console 0)",
+  "repairs": "the somQF7 stray-duplicate contamination in part-som901.ts deleted (the assembly-breaking class; verify V45b guard added); the quiz-key drift re-seated at source (reseat_sm9_keys.py, the RUN 32 class — option contents swapped per item, explain Option-N mentions remapped, pre-seat backups in /tmp, RE-SEAT VERIFIED); the somRDot dead-helper cy typo fixed (tsc TS2304); the som904 IF-curve marker dots now rendered (mk() dropped somSDot's return)",
+  "assembly": "assemble_sm9.py byte-pass-through ch-09.ts 223,053 bytes; book.ts ch.9 planned object -> the chapter9 import (complete, plannedLessons [], 9.1->9.2->9.3->9.4); STATUS comment -> the 9/9 census (33 lessons, 0 remaining); book status 'in-progress' -> 'complete'",
+  "next": "ENG RUN 36: theory-of-machines ch.1 ground (the registry's THIRD engineering book) per the pointer — REFERENCE-SCAN-FIRST, bank-first, then the seat wave"
+ },
  "engRun34": {
   "run": "engRun34",
   "date": "2026-12-23",

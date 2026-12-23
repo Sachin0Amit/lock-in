@@ -79,10 +79,10 @@ const somSF2 = (): string => {
   g.push(somSPoly([[x0, y0], [x0 + w * 0.62, y0 - h], [x0 + w * 0.62, y0], [x0, y0]], c904.teal, 2.2))
   g.push(somSPoly([[x0 + w * 0.62, y0 - h], [x0 + w, y0 - h * 0.8], [x0 + w * 1.15, y0 - h * 0.5]], c904.red, 2.2))
   g.push(somSHalo(x0 + w * 0.62, y0 - h - 10, 'σy = 250 MPa', 10.5, c904.red, 'middle'))
-  g.push(somSTxt(x0 + w * 0.3, y0 - 34, 'u_r triangle', 10, c904.teal, 'middle', '700'))
-  g.push(somSTxt(x0 + w * 0.85, y0 - h * 0.65, 'toughness =', 10, c904.mid, 'start'))
-  g.push(somSTxt(x0 + w * 0.85, y0 - h * 0.5, 'the whole diagram', 10, c904.mid, 'start'))
-  g.push(somSTxt(x0 + w + 78, y0 - h * 0.2, 'ε', 11, c904.ink, 'middle'))
+  g.push(somSHalo(x0 + w * 0.3, y0 - 34, 'u_r triangle', 10, c904.teal, 'middle', '700'))
+  g.push(somSHalo(x0 + w * 0.85, y0 - h * 0.65, 'toughness =', 10, c904.mid, 'start'))
+  g.push(somSHalo(x0 + w * 0.85, y0 - h * 0.5, 'the whole diagram', 10, c904.mid, 'start'))
+  g.push(somSTxt(330, 180, 'ε', 11, c904.ink, 'middle'))
   g.push(somSPill(220, 226, 'u_r = σy²/(2E) = 0.15625 N/mm² EXACT', 11))
   g.push(somSPill(500, 130, 'yield bank of the WS2 bar:', 10.5))
   g.push(somSPill(500, 158, 'u_r × V = 15 kJ EXACT (V = 9.6e7 mm³)', 11))
@@ -97,8 +97,9 @@ const somSF3 = (): string => {
   g.push(somSTxt(196, 110, 'h', 11, c904.red, 'start', '700'))
   g.push(somSRect(160, 152, 40, 100, c904.panel, c904.ink, 2))
   g.push(somSLine(150, 262, 230, 262, c904.ink, 2.5))
-  g.push(somSHalo(240, 200, 'δst = 0.0083333 mm', 10, c904.teal, 'start'))
-  g.push(somSHalo(240, 216, 'δmax = 0.9212423 mm (×110.5490758)', 10, c904.red, 'start'))
+  g.push(somSHalo(232, 200, 'δst = 0.0083333 mm', 10, c904.teal, 'start'))
+  g.push(somSHalo(220, 216, 'δmax = 0.9212423 mm', 10, c904.red, 'start'))
+  g.push(somSHalo(226, 232, '(×110.5490758)', 10, c904.red, 'start'))
   g.push(somSTxt(180, 284, 'the WS2 bar: A 24,000 mm², L 4 m', 10, c904.mid))
   g.push(somSRect(330, 60, 300, 130, '#ffffff', c904.sep, 1.2, 6))
   g.push(somSTxt(480, 84, 'IF = 1 + √(1 + 2h/δst)', 11.5, c904.ink, 'middle', '700'))
@@ -108,7 +109,7 @@ const somSF3 = (): string => {
   g.push(somSTxt(480, 172, 'σst = 0.4166667 MPa static', 10, c904.mid))
   g.push(somSRect(330, 200, 300, 44, c904.panel, c904.ink, 1.2))
   g.push(somSTxt(480, 220, 'the SAME bar that carried 2.4 kJ gently at 100 MPa', 10, c904.ink))
-  g.push(somSTxt(480, 238, 'takes a 46 MPa punch from a 10 kN drop — stiffness is the lever', 10, c904.mid))
+  g.push(somSTxt(480, 238, 'takes a 46 MPa punch from a 10 kN drop — stiffness decides', 10, c904.mid))
   return somSSvg(700, 296, 'The impact anatomy: weight drop height and the amplified bar with the impact factor 110.55', g)
 }
 const somSF4 = (): string => {
@@ -129,12 +130,16 @@ const somSF4 = (): string => {
   const mk = (k: number, label: string, col: string) => {
     const IFv = 1 + Math.sqrt(1 + k)
     const px = x0 + k / 200 * w, py = y0 - IFv / 115 * h
-    somSDot(px, py, col, 5)
+    g.push(somSDot(px, py, col, 5))
     g.push(somSHalo(px + 8, py - 6, label, 10, col, 'start'))
   }
   mk(0, 'h = 0: IF = 2 EXACT (sudden)', c904.amber)
   mk(120, 'h = 0.5 mm: IF = 12 EXACT', c904.orange)
-  mk(199, 'h = 50 mm: IF = 110.5490758', c904.red)
+  {
+    const px = x0 + 199 / 200 * w, py = y0 - (1 + Math.sqrt(1 + 199)) / 115 * h
+    g.push(somSDot(px, py, c904.red, 5))
+    g.push(somSHalo(690, 170, 'h = 50 mm: IF = 110.5490758', 10, c904.red, 'end'))
+  }
   g.push(somSTxt(350, 240, 'the square root flattens the cliff: doubling the height never doubles the factor', 10.5, c904.mid))
   g.push(somSTxt(350, 264, 'the two EXACT reads (2 and 12) are the curve\u2019s honest anchors — the engine pins both', 10.5, c904.mid))
   return somSSvg(700, 282, 'The impact factor curve with the three marked reads: sudden 2, quasi-sudden 12 and the 50 mm drop 110.55', g)
@@ -176,7 +181,7 @@ const somSF6 = (): string => {
   g.push(somSTxt(495, 146, 'and the book\u2019s story closes on energy', 9.5, c904.mid))
   g.push(somSRect(70, 168, 560, 40, c904.panel, c904.teal, 1.5))
   g.push(somSTxt(350, 190, 'STRENGTH OF MATERIALS — COMPLETE: nine chapters, from the first stress element to the falling weight', 11, c904.tealInk, 'middle', '700'))
-  g.push(somSTxt(350, 228, 'the shelf\u2019s second book ends where its energy story began: every load, gentle or sudden, is a spring\u2019s account', 10.5, c904.mid))
+  g.push(somSTxt(350, 228, 'the shelf\u2019s second book ends where its energy story began: every load is a spring\u2019s account', 10.5, c904.mid))
   return somSSvg(700, 244, 'The book closing deck: the stiffness tension, the chapter energy map and the completion strip', g)
 }
 
@@ -267,19 +272,19 @@ export const lessonSom904: Lesson = {
     ] },
     { kind: 'quiz', items: [
       { q: 'The axial strain energy of the carried bar at σ = 100 MPa reads…', options: [
-        '2.4 J — a factor-of-a-thousand unit slip',
         '2.4 kJ — P²L/(2AE) at engine precision',
+        '2.4 J — a factor-of-a-thousand unit slip',
         '4.8 kJ — the triangle rule misapplied',
         '15 kJ — the yield bank mistaken for the working read',
         '0.24 kJ — the area borrowed as energy',
-      ], answer: 1, explain: 'U = P²L/(2AE) with P = 2,400 kN, L = 4 m, A = 24,000 mm², E = 200 GPa gives 2.4e6 N·mm = 2.4 kJ — option 1, the engine\u2019s C6a. Option 0 slips the N·mm → kJ chain by 1,000. Option 2 doubles the triangle. Option 3 is the bar\u2019s bank at YIELD (15 kJ, u_r·V) — a real number for the wrong load. Option 4 scrambles the formula\u2019s anatomy.' },
+      ], answer: 0, explain: 'U = P²L/(2AE) with P = 2,400 kN, L = 4 m, A = 24,000 mm², E = 200 GPa gives 2.4e6 N·mm = 2.4 kJ — option 0, the engine\u2019s C6a. Option 1 slips the N·mm → kJ chain by 1,000. Option 2 doubles the triangle. Option 3 is the bar\u2019s bank at YIELD (15 kJ, u_r·V) — a real number for the wrong load. Option 4 scrambles the formula\u2019s anatomy.' },
       { q: 'The modulus of resilience of the carried material reads…', options: [
-        '0.15625 N/mm² — σy²/(2E) EXACT',
+        '156.25 N/mm² — a unit-chain slip',
         '0.3125 N/mm² — the triangle doubled',
         '0.0625 N/mm² — E misread as 800 GPa',
-        '156.25 N/mm² — a unit-chain slip',
+        '0.15625 N/mm² — σy²/(2E) EXACT',
         '250 N/mm² — the yield stress mistaken for the energy',
-      ], answer: 0, explain: 'u_r = σ_y²/(2E) = 250²/(2 × 200,000) = 62,500/400,000 = 0.15625 N/mm² EXACT — option 0, the engine\u2019s C6b, and multiplied by the bar\u2019s 9.6e7 mm³ it banks exactly 15 kJ. Option 1 doubles the triangle (that is the FULL rectangle to yield, not the resilience). Option 2 and 3 are unit-chain errors. Option 4 confuses a stress with an energy density — the whole point of u_r is that yield is a STRESS but resilience is a bank.' },
+      ], answer: 3, explain: 'u_r = σ_y²/(2E) = 250²/(2 × 200,000) = 62,500/400,000 = 0.15625 N/mm² EXACT — option 3, the engine\u2019s C6b, and multiplied by the bar\u2019s 9.6e7 mm³ it banks exactly 15 kJ. Option 1 doubles the triangle (that is the FULL rectangle to yield, not the resilience). Option 2 and 3 are unit-chain errors. Option 4 confuses a stress with an energy density — the whole point of u_r is that yield is a STRESS but resilience is a bank.' },
       { q: 'A load applied suddenly (h = 0) produces an impact factor of…', options: [
         '1 — the static case, no amplification',
         '2 EXACTLY — the sudden load\u2019s floor',
@@ -290,17 +295,17 @@ export const lessonSom904: Lesson = {
       { q: 'For W = 10 kN dropped h = 50 mm on the carried bar, the peak stress reads…', options: [
         '0.4166667 MPa — the static stress without amplification',
         '4.606 MPa — a factor-ten slip on the IF',
-        '46.0621149 MPa — IF·σ_st at engine precision',
-        '110.5490758 MPa — the IF quoted as a stress',
         '250 MPa — yield, because impact always yields',
-      ], answer: 2, explain: 'σ_max = IF·σ_st = 110.5490758 × 0.4166667 = 46.0621149 MPa — option 2, the engine\u2019s C7d, certified by the conservation books at 509,212.42298 N·mm. Option 0 is the static read the impact amplifies. Option 1 slips a factor of ten. Option 3 quotes the FACTOR as if it were the stress — the ladder\u2019s most tempting fumble. Option 4 claims the bank\u2019s ceiling is always hit; the elastic story holds at 46 MPa with 250 in reserve.' },
+        '110.5490758 MPa — the IF quoted as a stress',
+        '46.0621149 MPa — IF·σ_st at engine precision',
+      ], answer: 4, explain: 'σ_max = IF·σ_st = 110.5490758 × 0.4166667 = 46.0621149 MPa — option 4, the engine\u2019s C7d, certified by the conservation books at 509,212.42298 N·mm. Option 0 is the static read the impact amplifies. Option 1 slips a factor of ten. Option 3 quotes the FACTOR as if it were the stress — the ladder\u2019s most tempting fumble. Option 2 claims the bank\u2019s ceiling is always hit; the elastic story holds at 46 MPa with 250 in reserve.' },
       { q: 'The shear-energy verdict on the carried specimen is honest because…', options: [
         'shear energy is always zero in beams',
         'the f_s factor cancels the GA term exactly',
-        'it is QUOTED at 0.0468 J = 0.312% of bending and set aside by its own arithmetic',
-        'the plateau region carries no shear, so none is stored',
         'Castigliano\u2019s theorem forbids shear energy',
-      ], answer: 2, explain: 'U_s = f_s∫V²/(2GA)dx with f_s = 6/5 computes 4.68e-5 kN·m = 0.0468 J on the carried specimen — 0.312% of bending\u2019s 15 J, the engine\u2019s C6d — and the honest read QUOTES the number and sets it aside BY ARITHMETIC, never by assumption: option 2. Option 0 overclaims (shear energy is real and nonzero). Option 1 invents a cancellation. Option 3 is even wrong about the specimen (V = 6 kN lives on the end spans, and the plateau\u2019s V = 0 is exactly why the share is small). Option 4 misattributes a theorem.' },
+        'the plateau region carries no shear, so none is stored',
+        'it is QUOTED at 0.0468 J = 0.312% of bending and set aside by its own arithmetic',
+      ], answer: 4, explain: 'U_s = f_s∫V²/(2GA)dx with f_s = 6/5 computes 4.68e-5 kN·m = 0.0468 J on the carried specimen — 0.312% of bending\u2019s 15 J, the engine\u2019s C6d — and the honest read QUOTES the number and sets it aside BY ARITHMETIC, never by assumption: option 4. Option 0 overclaims (shear energy is real and nonzero). Option 1 invents a cancellation. Option 3 is even wrong about the specimen (V = 6 kN lives on the end spans, and the plateau\u2019s V = 0 is exactly why the share is small). Option 2 misattributes a theorem.' },
     ] },
   ],
 }

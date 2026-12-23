@@ -53,10 +53,10 @@ const somQF1 = (): string => {
   g.push(somQRect(90, 60, 120, 200, c902.panel, c902.ink, 2))
   g.push(somQLine(150, 48, 150, 272, c902.ink, 1.5, '5 4'), somQLine(70, 160, 230, 160, c902.teal, 1.5, '5 4'))
   g.push(somQTxt(150, 44, 'z axis, r_z = 57.7350 mm', 10, c902.ink))
-  g.push(somQTxt(238, 163, 'y axis, r_y = 34.6410 mm', 10, c902.teal, 'start'))
+  g.push(somQTxt(238, 163, 'r_y = 34.6410 mm', 10, c902.teal, 'start'))
   g.push(somQArrow(150, 160, 210, 160, c902.teal, 2), somQArrow(150, 160, 150, 100, c902.ink, 2))
-  g.push(somQPill(150, 300, 'r = √(I/A):  I_z 80.0e6 / 24,000 → 57.7350 mm', 10.5))
-  g.push(somQPill(150, 322, 'I_y 28.8e6 / 24,000 → 34.6410 mm', 10.5))
+  g.push(somQPill(175, 296, 'r = √(I/A):  I_z 80.0e6 / 24,000 → 57.7350 mm', 10.5))
+  g.push(somQPill(150, 330, 'I_y 28.8e6 / 24,000 → 34.6410 mm', 10.5))
   g.push(somQRect(330, 60, 300, 130, '#ffffff', c902.sep, 1.2, 6))
   g.push(somQTxt(480, 84, 'λ = Le/r — the slenderness ratio', 11.5, c902.ink, 'middle', '700'))
   g.push(somQTxt(480, 108, 'strong axis: λ = 4,000/57.7350 = 69.2820323', 10.5, c902.teal))
@@ -64,14 +64,14 @@ const somQF1 = (): string => {
   g.push(somQTxt(480, 152, 'one section, two slendernesses — the axis picks', 10, c902.mid))
   g.push(somQTxt(480, 220, 'r is the distance at which the section\u2019s area', 10, c902.mid))
   g.push(somQTxt(480, 238, 'would ride to make its own I — the compactness read', 10, c902.mid))
-  return somQSvg(700, 260, 'The WS2 section with both gyration radii and the two slenderness ratios 69.28 and 115.47', g)
+  return somQSvg(700, 346, 'The WS2 section with both gyration radii and the two slenderness ratios 69.28 and 115.47', g)
 }
 const somQF2 = (): string => {
   const g: string[] = []
   g.push(somQTxt(350, 20, 'THE σcr–λ MAP — WHERE THE EULER HYPERBOLA MEETS THE CAPS', 12, c902.ink))
   const x0 = 120, y0 = 210, wpx = 460, hpx = 150
   g.push(somQLine(x0, y0, x0 + wpx, y0, c902.ink, 2), somQLine(x0, y0, x0, y0 - hpx - 20, c902.ink, 2))
-  g.push(somQTxt(x0 + wpx / 2, y0 + 22, 'λ = Le/r', 10.5, c902.ink))
+  g.push(somQTxt(x0 + wpx / 2, y0 + 30, 'λ = Le/r', 10.5, c902.ink))
   g.push(somQHalo(x0 - 12, y0 - hpx - 8, 'σcr MPa', 10.5, c902.ink, 'middle'))
   // Euler hyperbola: sigma = pi-squared E / lam-squared; scale: lam 40..200 -> x, sigma 10..2000 -> y (log-ish linear cap)
   const pts: [number, number][] = []
@@ -89,7 +89,7 @@ const somQF2 = (): string => {
   // 0.5 sigma line 125
   const y125 = y0 - 125 / 2200 * hpx
   g.push(somQLine(x0, y125, x0 + wpx, y125, c902.amber, 1.8, '6 4'))
-  g.push(somQHalo(x0 + wpx - 80, y125 - 6, '0.5 σy = 125', 10, c902.amber, 'middle'))
+  g.push(somQHalo(x0 + wpx - 160, y125 - 6, '0.5 σy = 125', 10, c902.amber, 'middle'))
   // the two lambdas
   const lx1 = x0 + (88.8576588 - 40) / 160 * wpx
   const lx2 = x0 + (125.6637061 - 40) / 160 * wpx
@@ -106,10 +106,10 @@ const somQF3 = (): string => {
   g.push(somQRect(70, 50, 180, 60, c902.panel, c902.ink, 1.5, 6))
   g.push(somQTxt(160, 74, 'STOCKY  λ ≲ 40', 11, c902.ink, 'middle', '700'))
   g.push(somQTxt(160, 94, 'crushing governs: P = 6,000 kN', 10, c902.mid))
-  g.push(somQRect(260, 50, 180, 60, '#fef3c7', c902.amber, 1.5, 6))
+  g.push(somQRect(260, 50, 180, 60, '#e2e8f0', c902.amber, 1.5, 6))
   g.push(somQTxt(350, 74, 'INTERMEDIATE', 11, c902.amber, 'middle', '700'))
   g.push(somQTxt(350, 94, 'Johnson parabola prices the mix', 10, c902.ink))
-  g.push(somQRect(450, 50, 180, 60, '#d1fae5', c902.teal, 1.5, 6))
+  g.push(somQRect(450, 50, 180, 60, '#e2e8f0', c902.teal, 1.5, 6))
   g.push(somQTxt(540, 74, 'SLENDER  λ ≥ λc', 11, c902.teal, 'middle', '700'))
   g.push(somQTxt(540, 94, 'Euler speaks honestly', 10, c902.ink))
   g.push(somQArrow(540, 116, 540, 150, c902.teal, 2), somQArrow(350, 116, 350, 150, c902.amber, 2))
@@ -163,7 +163,7 @@ const somQF5 = (): string => {
   g.push(somQLine(120, 60, 120, 200, c902.sep, 2), somQDot(120, 200, c902.ink))
   g.push(somQPoly([[120, 200], [150, 186], [185, 180], [220, 184], [240, 200]], c902.amber, 2.2))
   g.push(somQArrow(100, 60, 100, 130, c902.red, 2.2), somQTxt(88, 100, 'P', 12, c902.red, 'end', '700'))
-  g.push(somQHalo(120, 214, 'e', 11, c902.red), somQArrow(108, 204, 130, 204, c902.red, 1.5))
+  g.push(somQHalo(120, 194, 'e', 11, c902.red), somQArrow(108, 204, 130, 204, c902.red, 1.5))
   g.push(somQHalo(185, 168, 'v_max = e(sec θ − 1)', 10.5, c902.amber))
   g.push(somQPill(180, 240, 'e = 20 mm, c = 60 mm, ec/r² = 1.0 EXACT', 10.5))
   g.push(somQRect(300, 60, 330, 130, '#ffffff', c902.sep, 1.2, 6))
@@ -175,7 +175,7 @@ const somQF5 = (): string => {
   g.push(somQRect(300, 200, 330, 44, c902.panel, c902.red, 1.2))
   g.push(somQTxt(465, 220, 'the singularity: θ(Pcr) = π/2 EXACT — sec θ blows up', 10.5, c902.red, 'middle', '700'))
   g.push(somQTxt(465, 238, 'the formula\u2019s own limit lands on Euler\u2019s load', 10, c902.ink))
-  g.push(somQTxt(350, 272, 'eccentricity is real columns\u2019 quiet tax: the amplification factor 2.4871829 doubles the core stress before buckling', 10.5, c902.mid))
+  g.push(somQTxt(350, 272, 'eccentricity\u2019s quiet tax: the amplification factor 2.4871829 doubles the core stress before buckling', 10.5, c902.mid))
   return somQSvg(700, 288, 'The secant formula anatomy: eccentric load, amplified deflection, the 103.63 MPa read and the pi/2 singularity', g)
 }
 const somQF6 = (): string => {
@@ -183,8 +183,8 @@ const somQF6 = (): string => {
   g.push(somQTxt(350, 20, 'THE THREE-STEP RECIPE — AND THE CARRIED COLUMN\u2019S HONEST VERDICT', 11.5, c902.ink))
   const steps: [number, string, string][] = [
     [140, 'CALCULATE', 'λ = Le/r and λc = π√(2E/σy)'],
-    [350, 'COMPARE', 'λ vs λc: 69.28 and 115.47 vs 125.66'],
-    [560, 'CHOOSE', 'Euler above, Johnson below — label the convention'],
+    [350, 'COMPARE', 'λ vs λc: 69.28 and 115.47'],
+    [560, 'CHOOSE', 'Euler above, Johnson below'],
   ]
   for (const [cx, t, d] of steps) {
     g.push(somQRect(cx - 85, 44, 170, 62, c902.panel, c902.ink, 1.5, 6))
@@ -210,7 +210,7 @@ const somQF7 = (): string => {
   g.push(somQTxt(350, 20, 'SOL. FIGURE — THE σcr–λ READ LOCATED: λ = 115.4700538, BOTH CONVENTIONS QUOTED', 11, c902.ink))
   const x0 = 120, y0 = 210, wpx = 460, hpx = 150
   g.push(somQLine(x0, y0, x0 + wpx, y0, c902.ink, 2), somQLine(x0, y0, x0, y0 - hpx - 20, c902.ink, 2))
-  g.push(somQTxt(x0 + wpx / 2, y0 + 22, 'λ = Le/r', 10.5, c902.ink))
+  g.push(somQTxt(x0 + wpx / 2, y0 + 30, 'λ = Le/r', 10.5, c902.ink))
   g.push(somQHalo(x0 - 12, y0 - hpx - 8, 'σcr MPa', 10.5, c902.ink, 'middle'))
   const pts: [number, number][] = []
   for (let lam = 45; lam <= 200; lam += 2) {
@@ -220,7 +220,7 @@ const somQF7 = (): string => {
   g.push(somQPoly(pts, c902.teal, 2.4))
   const y250 = y0 - 250 / 2200 * hpx
   g.push(somQLine(x0, y250, x0 + wpx, y250, c902.red, 1.8, '6 4'))
-  g.push(somQHalo(x0 + wpx - 60, y250 - 6, 'σy = 250', 10, c902.red, 'middle'))
+  g.push(somQHalo(x0 + 60, y250 - 6, 'σy = 250', 10, c902.red, 'middle'))
   const ppts: [number, number][] = []
   for (let lam = 88.8576588; lam <= 125.6637061; lam += 1.5) {
     const s = 250 * (1 - lam / (2 * 125.6637061))
@@ -235,7 +235,7 @@ const somQF7 = (): string => {
   g.push(somQHalo(lamX + 118, pyE - 12, 'Euler 148.0441 — legal by the yield wall', 9.5, c902.teal, 'middle'))
   const pyJ = y0 - 135.1398135 / 2200 * hpx
   g.push(somQCirc(lamX, pyJ, 5, c902.amber, c902.ink, 1.5))
-  g.push(somQHalo(lamX + 112, pyJ + 18, 'Johnson 135.1398 — the 0.5σy cap\u2019s read', 9.5, c902.amber, 'middle'))
+  g.push(somQHalo(lamX + 135, pyJ + 14, 'Johnson 135.1398 — the 0.5σy cap\u2019s read', 9.5, c902.amber, 'middle'))
   g.push(somQRect(110, 246, 480, 30, c902.panel, c902.ink, 1.2, 6))
   g.push(somQTxt(350, 266, 'the exercise\u2019s read located on the map — the verdict names its convention, both honest', 9.5, c902.ink))
   return somQSvg(700, 288, 'The sigma-cr lambda graph with the weak-axis exercise read located and both convention reads quoted', g)
@@ -326,32 +326,32 @@ export const lessonSom902: Lesson = {
     { kind: 'quiz', items: [
       { q: 'The radius of gyration r of a section about an axis measures…', options: [
         'the distance from the axis to the section\u2019s centroid',
-        'the distance at which the whole area would ride to reproduce its own second moment I',
-        'the section\u2019s depth divided by two',
         'the column\u2019s effective length per unit slenderness',
+        'the section\u2019s depth divided by two',
+        'the distance at which the whole area would ride to reproduce its own second moment I',
         'the yield strain of the material',
-      ], answer: 1, explain: 'r = √(I/A): compress the whole area to one annulus of radius r and the second moment is preserved — option 1. Option 0 is the centroid, a different distance. Option 2 is c, the extreme-fiber distance, which the secant formula uses but the slenderness does not. Option 3 scrambles λ\u2019s own definition. Option 4 belongs to the material, not the geometry.' },
+      ], answer: 3, explain: 'r = √(I/A): compress the whole area to one annulus of radius r and the second moment is preserved — option 3. Option 0 is the centroid, a different distance. Option 2 is c, the extreme-fiber distance, which the secant formula uses but the slenderness does not. Option 1 scrambles λ\u2019s own definition. Option 4 belongs to the material, not the geometry.' },
       { q: 'On the carried WS2 column at L = 4 m pinned, the weak-axis slenderness reads…', options: [
         '57.7350269 — a radius borrowed as a ratio',
         '69.2820323 — the strong axis\u2019s read',
-        '88.8576588 — the transition slenderness mistaken for the column\u2019s own',
         '115.4700538 — 4,000/34.6410162 at engine precision',
+        '88.8576588 — the transition slenderness mistaken for the column\u2019s own',
         '125.6637061 — the practical cap itself',
-      ], answer: 3, explain: 'λ = Le/r_y = 4,000/34.6410162 = 115.4700538 — option 3. Option 1 is the strong-axis slenderness (r_z = 57.7350269 mm gives 69.2820323). Options 2 and 4 are the two transition slendernesses of the MATERIAL — real numbers, but properties of E and σ_y, not of this column\u2019s geometry. The design compares the column\u2019s λ against them; it must never confuse the two sides of that comparison.' },
+      ], answer: 2, explain: 'λ = Le/r_y = 4,000/34.6410162 = 115.4700538 — option 2. Option 1 is the strong-axis slenderness (r_z = 57.7350269 mm gives 69.2820323). Options 2 and 4 are the two transition slendernesses of the MATERIAL — real numbers, but properties of E and σ_y, not of this column\u2019s geometry. The design compares the column\u2019s λ against them; it must never confuse the two sides of that comparison.' },
       { q: 'A column with λ = 69.2820323 (E 200 GPa, σ_y 250 MPa) should have its critical stress priced by…', options: [
-        'the Euler hyperbola — always the first choice',
         'the Johnson parabola — λ is below both transitions, Euler\u2019s 411.2335 MPa read is void',
+        'the Euler hyperbola — always the first choice',
         'the crushing load alone — the column cannot buckle',
         'the secant formula — every real column is eccentric',
         'Rankine\u2019s formula — the only design-legal one',
-      ], answer: 1, explain: 'λ 69.2820323 sits below the yield-intersect 88.8576588 (and below the practical cap 125.6637061), so the intermediate regime\u2019s Johnson parabola governs: 250[1 − 69.2820323/251.3274123] = 181.0838881 MPa. Euler\u2019s 411.2335153 MPa exceeds yield by 64% — option 0 is exactly the jurisdiction error lesson 9.1 ended on. Option 2 overclaims stockiness (this λ is intermediate, not stocky). Option 3 is the eccentricity tool, not the regime tool. Option 4\u2019s family is named in the chapter but its constants are a design-code story, not this census.' },
+      ], answer: 0, explain: 'λ 69.2820323 sits below the yield-intersect 88.8576588 (and below the practical cap 125.6637061), so the intermediate regime\u2019s Johnson parabola governs: 250[1 − 69.2820323/251.3274123] = 181.0838881 MPa. Euler\u2019s 411.2335153 MPa exceeds yield by 64% — option 1 is exactly the jurisdiction error lesson 9.1 ended on. Option 2 overclaims stockiness (this λ is intermediate, not stocky). Option 3 is the eccentricity tool, not the regime tool. Option 4\u2019s family is named in the chapter but its constants are a design-code story, not this census.' },
       { q: 'The crushing load of the carried column (A = 24,000 mm², σ_y = 250 MPa) is…', options: [
-        '3,553.0576 kN — the weak-axis Euler load',
-        '4,346.0 kN — the strong-axis Johnson load',
         '6,000 kN EXACT — the ceiling no end condition escapes',
+        '4,346.0 kN — the strong-axis Johnson load',
+        '3,553.0576 kN — the weak-axis Euler load',
         '9,869.6044 kN — the strong-axis Euler load',
         '20,142.0498 kN — the fixed-pinned Euler read',
-      ], answer: 2, explain: 'σ_y·A = 250 × 24,000 = 6,000 kN EXACT — option 2, the material\u2019s own verdict. The other options are real census reads (weak-axis Euler, strong-axis Johnson, strong-axis pinned Euler, fixed-pinned Euler) but all of them are BUCKLING stories; the crushing cap is the floor of every regime and the ceiling of every elastic claim — the fixed-pair Euler reads of 9.1 stand far above it and are void precisely there.' },
+      ], answer: 0, explain: 'σ_y·A = 250 × 24,000 = 6,000 kN EXACT — option 0, the material\u2019s own verdict. The other options are real census reads (weak-axis Euler, strong-axis Johnson, strong-axis pinned Euler, fixed-pinned Euler) but all of them are BUCKLING stories; the crushing cap is the floor of every regime and the ceiling of every elastic claim — the fixed-pair Euler reads of 9.1 stand far above it and are void precisely there.' },
       { q: 'As P approaches Euler\u2019s P_cr, the secant formula\u2019s angle θ reaches…', options: [
         'π — the formula completes a full wave',
         'π/2 EXACTLY, and sec θ diverges — the formula\u2019s own limit is Euler\u2019s load',
