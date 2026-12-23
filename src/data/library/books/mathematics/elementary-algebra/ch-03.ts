@@ -349,13 +349,15 @@ function distributiveGridSvg(): string {
     '<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The distributive grid for two x plus three times x minus four: four cells, two x squared, minus eight x, three x, minus twelve, collected into two x squared minus five x minus twelve.">'
   )
   parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the distributive grid: (2x + 3)(x − 4)</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">every term of the first meets every term of the second — four cells, then collect</text>')
   // LEFT panel: the 2×2 grid
-  parts.push('<rect x="30" y="84" width="350" height="170" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="106" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">the four cells</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125" y="126" font-size="12" fill="#64748b" text-anchor="middle">× | x        −4   (columns of x − 4)</text>')
+  parts.push('<rect x="30" y="84" width="350" height="170" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="106" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">the four cells — columns of x − 4</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="45" y="126" font-size="12" fill="#64748b" text-anchor="middle">×</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125" y="126" font-size="12" fill="#64748b" text-anchor="middle" font-weight="700">x</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="265" y="126" font-size="12" fill="#64748b" text-anchor="middle" font-weight="700">−4</text>')
   const cells: [number, number, string, string][] = [
     [60, 134, '2x²', '2x · x'],
     [200, 134, '−8x', '2x · (−4)'],
@@ -368,7 +370,7 @@ function distributiveGridSvg(): string {
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 65}" y="${cy + 42}" font-size="10.5" fill="#059669" text-anchor="middle">${small}</text>`)
   }
   // RIGHT panel: why the grid is lawful
-  parts.push('<rect x="410" y="84" width="280" height="170" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="410" y="84" width="280" height="170" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="102" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">why every cell is legal</text>')
   const notes: [string, string][] = [
     ['distributivity twice', 'a(b + c) = ab + ac, applied twice — AL 1.1’s field law'],
@@ -381,7 +383,7 @@ function distributiveGridSvg(): string {
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="${y + 40}" font-size="9.5" fill="#059669" text-anchor="middle">${sub}</text>`)
   })
   // collection band
-  parts.push('<rect x="30" y="272" width="660" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="272" width="660" height="40" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   const collected: [number, string][] = [
     [44, 'x²:  2x²'],
     [260, 'x:  −8x + 3x = −5x'],
@@ -408,7 +410,7 @@ function convolutionColumnsSvg(): string {
     '<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The convolution columns of x plus two times x plus three: the four products, x times x equals x squared, x times three equals three x, two times x equals two x, two times three equals six, land in three columns by their degree, giving x squared, five x and six.">'
   )
   parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the convolution columns: (x + 2)(x + 3)</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">four products, three landing zones — each product falls into the column of its degree</text>')
   const prods: [number, number, string, string][] = [
@@ -428,7 +430,7 @@ function convolutionColumnsSvg(): string {
     [480, '1 column', 'gathers 2 · 3 = 6'],
   ]
   for (const [cx, title, sub] of cols) {
-    parts.push(`<rect x="${cx}" y="220" width="180" height="90" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>`)
+    parts.push(`<rect x="${cx}" y="220" width="180" height="90" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 90}" y="252" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">${title}</text>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 90}" y="274" font-size="11" fill="#059669" text-anchor="middle">${sub}</text>`)
   }
@@ -438,6 +440,225 @@ function convolutionColumnsSvg(): string {
 }
 
 /* ------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------ */
+/* Solution figures (3.2, figures lane run 59): six computed SVGs for  */
+/* the exercise solutions, every value drawn from the solution's own   */
+/* numbers (verified by script before authoring). House palette;       */
+/* viewBoxes with >= 8px margin; honest aria-labels; dark-safe.        */
+/* ------------------------------------------------------------------ */
+
+/* S1 (L1 q1): the sum and the difference by columns, the -7 flip witnessed. */
+function solE1ColumnFlipSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two column panels: the sum collects five plus two equals seven in the x column and three minus seven equals minus four in the constants column, giving seven x minus four; the difference flips the minus seven to plus seven, giving three x plus ten.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="300" fill="transparent"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">exercise 1 by columns: the sum and the difference</text>')
+  // LEFT panel: the sum
+  parts.push('<rect x="30" y="48" width="330" height="196" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="74" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">the sum: (5x + 3) + (2x − 7)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="108" font-size="12.5" fill="#1e293b" text-anchor="middle">x column: 5 + 2 = 7</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="134" font-size="12.5" fill="#1e293b" text-anchor="middle">1 column: 3 − 7 = −4</text>')
+  parts.push('<rect x="50" y="156" width="290" height="40" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="181" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">sum = 7x − 4</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="226" font-size="10.5" fill="#0f766e" text-anchor="middle">like terms gather, signs ride along</text>')
+  // RIGHT panel: the difference with the flip
+  parts.push('<rect x="390" y="48" width="300" height="196" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="74" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">the difference: (5x + 3) − (2x − 7)</text>')
+  parts.push('<rect x="452" y="86" width="176" height="24" rx="5" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="103" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">the minus flips −7 to +7</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="134" font-size="12.5" fill="#1e293b" text-anchor="middle">x column: 5 − 2 = 3</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="158" font-size="12.5" fill="#1e293b" text-anchor="middle">1 column: 3 + 7 = 10</text>')
+  parts.push('<rect x="410" y="176" width="260" height="40" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="201" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">difference = 3x + 10</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="236" font-size="10.5" fill="#0f766e" text-anchor="middle">the flip made the constant the larger one</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="280" font-size="11.5" fill="#0f766e" text-anchor="middle">distribute the minus through BOTH terms before collecting</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* S2 (L2 q3): the half-flip trap, column by column. */
+function solHalfFlipTrapSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three column boxes for subtracting x squared plus two x minus one from three x squared minus x plus four: x squared gives three minus one equals two, x gives minus one minus two equals minus three, and the constants column highlighted amber shows four plus one equals five because the minus one flips, so the difference is two x squared minus three x plus five.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="280" fill="transparent"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">(3x² − x + 4) − (x² + 2x − 1): three columns, one flip</text>')
+  const cols: [number, string, string, string][] = [
+    [110, 'x²', '3 − 1 = 2', ''],
+    [290, 'x', '−1 − 2 = −3', ''],
+    [470, '1', '4 + 1 = 5', '#fef3c7'],
+  ]
+  for (const [cx, head, body, fill] of cols) {
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 70}" y="62" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">${head}</text>`)
+    parts.push(`<rect x="${cx}" y="74" width="140" height="96" rx="8" fill="${fill || 'none'}" stroke="#16a34a" stroke-width="1.2"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 70}" y="116" font-size="12.5" fill="#1e293b" text-anchor="middle">${body}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 70}" y="152" font-size="11" fill="#0f766e" text-anchor="middle">${head === '1' ? 'the −1 flips to +1' : 'sign rides the term'}</text>`)
+  }
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="660" y="128" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">half-flip</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="660" y="142" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">trap seat</text>')
+  parts.push('<line x1="626" y1="130" x2="612" y2="126" stroke="#f59e0b" stroke-width="1.2"/>')
+  parts.push('<rect x="110" y="200" width="500" height="40" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="225" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">difference = 2x² − 3x + 5</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="264" font-size="11.5" fill="#0f766e" text-anchor="middle">check at x = 2: (12 − 2 + 4) − (4 + 4 − 1) = 7 and 8 − 6 + 5 = 7 — agreement</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* S3 (L3 q1): (x^2+2)(x^2-2) — the exact cancellation column. */
+function solZeroColumnSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The grid for x squared plus two times x squared minus two: four cells x to the fourth, minus two x squared, two x squared and minus four, with the x squared column highlighted showing minus two plus two equals zero, so the product is x to the fourth minus four.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">(x² + 2)(x² − 2): the middle column cancels exactly</text>')
+  // column heads
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="66" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">x²</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="66" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">−2</text>')
+  // row heads
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="72" y="140" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">x²</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="72" y="220" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">2</text>')
+  // the x^2 collection highlight band (behind the two cells of that column)
+  parts.push('<rect x="305" y="80" width="200" height="170" rx="8" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2"/>')
+  const cells: [number, number, string, string][] = [
+    [115, 90, 'x⁴', 'x² · x²'],
+    [315, 90, '−2x²', 'x² · (−2)'],
+    [115, 170, '2x²', '2 · x²'],
+    [315, 170, '−4', '2 · (−2)'],
+  ]
+  for (const [cx, cy, big, small] of cells) {
+    parts.push(`<rect x="${cx}" y="${cy}" width="150" height="60" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 75}" y="${cy + 27}" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">${big}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 75}" y="${cy + 47}" font-size="10.5" fill="#16a34a" text-anchor="middle">${small}</text>`)
+  }
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="405" y="268" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">x² column: −2 + 2 = 0 — cancels</text>')
+  const collected: [number, string][] = [
+    [44, 'x⁴:  1'],
+    [260, 'x²:  0'],
+    [476, '1:  −4'],
+  ]
+  parts.push('<rect x="30" y="284" width="660" height="36" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
+  for (const [cx, label] of collected) {
+    parts.push(`<rect x="${cx}" y="290" width="200" height="24" rx="5" fill="none" stroke="#0f766e" stroke-width="1"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 100}" y="306" font-size="11.5" fill="#1e293b" text-anchor="middle">${label}</text>`)
+  }
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="336" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">product = x⁴ − 4 — the difference of squares at degree 4</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* S4 (L4 q1): the two passes of (x+1)(x+2)(x+4). */
+function solTwoPassGridSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-pass expansion of x plus one times x plus two times x plus four: pass one gives x squared plus three x plus two; pass two multiplies by x plus four producing six cells x cubed, four x squared, three x squared, twelve x, two x and eight; the columns collect seven x squared and fourteen x, giving x cubed plus seven x squared plus fourteen x plus eight.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">(x + 1)(x + 2)(x + 4) — the two passes</text>')
+  // PASS 1 row
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="70" font-size="12" fill="#1e293b" text-anchor="start" font-weight="700">pass 1</text>')
+  const p1: [number, string][] = [[100, 'x²'], [200, '2x'], [300, 'x'], [400, '2']]
+  for (const [cx, label] of p1) {
+    parts.push(`<rect x="${cx}" y="52" width="84" height="30" rx="5" fill="none" stroke="#16a34a" stroke-width="1"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 42}" y="72" font-size="12" fill="#1e293b" text-anchor="middle">${label}</text>`)
+  }
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="72" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700">→ x² + 3x + 2</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="100" font-size="10.5" fill="#0f766e" text-anchor="start">the four cells of (x + 1)(x + 2), collected</text>')
+  // PASS 2 row
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="148" font-size="12" fill="#1e293b" text-anchor="start" font-weight="700">pass 2</text>')
+  const p2: [number, string][] = [[100, 'x³'], [192, '4x²'], [284, '3x²'], [376, '12x'], [468, '2x'], [560, '8']]
+  for (const [cx, label] of p2) {
+    parts.push(`<rect x="${cx}" y="130" width="84" height="30" rx="5" fill="none" stroke="#16a34a" stroke-width="1"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 42}" y="150" font-size="12" fill="#1e293b" text-anchor="middle">${label}</text>`)
+  }
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="180" font-size="10.5" fill="#0f766e" text-anchor="start">six cells: (x² + 3x + 2) meets every term of (x + 4)</text>')
+  // collection band
+  parts.push('<rect x="30" y="200" width="660" height="72" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
+  const gathered: [number, string][] = [
+    [44, 'x³:  1'],
+    [205, 'x²:  4 + 3 = 7'],
+    [366, 'x:  12 + 2 = 14'],
+    [527, '1:  8'],
+  ]
+  for (const [cx, label] of gathered) {
+    parts.push(`<rect x="${cx}" y="216" width="148" height="40" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 76}" y="241" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">${label}</text>`)
+  }
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="330" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">product = x³ + 7x² + 14x + 8 — degree 1 + 1 + 1 = 3, read in advance</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="352" font-size="11" fill="#0f766e" text-anchor="middle">check at x = 1: (2)(3)(5) = 30 and 1 + 7 + 14 + 8 = 30 — agreement</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* S5 (L5 q1): the degree census — drop, vanish, keep. */
+function solDegreeCensusSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three panels for sums of degree-three polynomials: x cubed minus x plus minus x cubed plus two x equals x, degree one, the drop; x cubed plus minus x cubed equals zero, the vanish; x cubed plus x cubed equals two x cubed, degree three kept because one plus one equals two is nonzero.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="300" fill="transparent"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">f and g both degree 3 — the three behaviours of deg(f + g)</text>')
+  const panels: [number, string, string[], string][] = [
+    [30, 'the drop', ['x³ − x', '+ (−x³ + 2x)', '—', 'sum = x', 'degree 1'], 'both leaders cancelled'],
+    [260, 'the vanish', ['x³', '+ (−x³)', '—', 'sum = 0', 'degree undefined'], 'total cancellation'],
+    [490, 'the keep', ['x³', '+ x³', '—', 'sum = 2x³', 'degree 3'], 'leaders 1 + 1 = 2 ≠ 0'],
+  ]
+  for (const [px, title, lines, note] of panels) {
+    parts.push(`<rect x="${px}" y="52" width="200" height="200" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px + 100}" y="78" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">${title}</text>`)
+    lines.forEach((ln, i) => {
+      const y = 104 + i * 24
+      parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px + 100}" y="${y}" font-size="${i === 3 ? 13 : 12}" fill="#1e293b" text-anchor="middle"${i === 3 ? ' font-weight="700"' : ''}>${ln}</text>`)
+    })
+    parts.push(`<rect x="${px + 14}" y="216" width="172" height="24" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px + 100}" y="232" font-size="10" fill="#1e293b" text-anchor="middle">${note}</text>`)
+  }
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="284" font-size="11.5" fill="#0f766e" text-anchor="middle">drops and vanishings happen exactly when the leaders can cancel</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* S6 (L6 q1): the coefficient rows and the add-the-two-neighbours rule. */
+function solNeighbourRowsSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three coefficient rows one two one, one three three one and one four six four one drawn as discs, with arrows from each coefficient to the child below it that gathers it with its neighbour: three equals two plus one, three equals one plus two, six equals three plus three.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the add-the-two-neighbours rule — each coefficient gathers its two parents</text>')
+  const rows: [number, number[], number[], string][] = [
+    [100, [240, 330, 420], [1, 2, 1], '(x+1)²'],
+    [190, [195, 285, 375, 465], [1, 3, 3, 1], '(x+1)³'],
+    [280, [150, 240, 330, 420, 510], [1, 4, 6, 4, 1], '(x+1)⁴'],
+  ]
+  // parent arrows first (behind discs)
+  const arrows: [number, number, number, number][] = [
+    [240, 330, 285, 190], [330, 330, 285, 190],
+    [330, 420, 375, 190], [420, 420, 375, 190],
+    [285, 375, 330, 280], [375, 375, 330, 280],
+  ]
+  for (const [x1, x2, cx, cy] of arrows) {
+    parts.push(`<line x1="${x1}" y1="${cy - 62}" x2="${cx}" y2="${cy - 26}" stroke="#16a34a" stroke-width="1.4"/>`)
+    void x2
+  }
+  for (const [cy, xs, vals, label] of rows) {
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="${cy + 5}" font-size="12" fill="#1e293b" text-anchor="start" font-weight="700">${label}</text>`)
+    xs.forEach((cx, i) => {
+      parts.push(`<circle cx="${cx}" cy="${cy}" r="19" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>`)
+      parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${cy + 5}" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">${vals[i]}</text>`)
+    })
+  }
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="195" font-size="11.5" fill="#1e293b" text-anchor="start">3 = 2 + 1, 3 = 1 + 2</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="285" font-size="11.5" fill="#1e293b" text-anchor="start">6 = 3 + 3</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="322" font-size="11.5" fill="#0f766e" text-anchor="middle">rows 1-2-1, 1-3-3-1, 1-4-6-4-1 — every middle coefficient the sum of its two parents</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
 /* Figure 5 (3.3): the corner-cut square — (a−b)² drawn. Header        */
 /* (30,18,660,44); LEFT panel (30,84,340,220); big a-square            */
 /* (70,96,200,200); vertical b-strip (245,96,25,200); horizontal       */
@@ -1271,6 +1492,12 @@ export const chapter03: Chapter = {
                     'Hence the sum $7x - 4$ and the difference $3x + 10$ — and note the difference’s constant exceeds the sum’s: the flip did that.',
                   ],
                   answer: '$7x - 4$ and $3x + 10$',
+                  figures: [
+                    {
+                      caption: 'This solution’s column work side by side: the sum gathers 5 + 2 = 7 and 3 − 7 = −4, while the difference — after the minus flips the −7 to +7 — gathers 5 − 2 = 3 and 3 + 7 = 10. The flip is why the difference’s constant beats the sum’s.',
+                      svg: solE1ColumnFlipSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Compute $(2x^{2} + x) + (x^{2} - 5x)$.',
@@ -1324,6 +1551,12 @@ export const chapter03: Chapter = {
                     'Check at $x = 2$: the parts give $(12 - 2 + 4) - (4 + 4 - 1) = 14 - 7 = 7$, and the answer gives $8 - 6 + 5 = 7$ — agreement.',
                   ],
                   answer: '$2x^{2} - 3x + 5$',
+                  figures: [
+                    {
+                      caption: 'This solution’s three columns with the half-flip trap’s seat highlighted: the constants column reads 4 + 1 = 5 only because the −1 flipped to +1; the other columns ride their signs unchanged, giving 2x² − 3x + 5.',
+                      svg: solHalfFlipTrapSvg(),
+                    },
+                  ],
                 },
               ],
             },
@@ -1339,6 +1572,12 @@ export const chapter03: Chapter = {
                     'Check at $x = 3$: $(11)(7) = 77$ and $81 - 4 = 77$ — agreement.',
                   ],
                   answer: '$x^{4} - 4$',
+                  figures: [
+                    {
+                      caption: 'This solution’s grid with the cancellation witnessed: the x² column gathers −2x² and +2x², which sum to exactly 0, leaving x⁴ − 4 — the difference-of-squares shape at degree 4.',
+                      svg: solZeroColumnSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Expand $(x + 2)^{2}$ and identify the cross term.',
@@ -1375,6 +1614,12 @@ export const chapter03: Chapter = {
                     'Hence the degree read in advance ($1 + 1 + 1 = 3$) and the coefficients gathered on the diagonal, twice over.',
                   ],
                   answer: '$x^{3} + 7x^{2} + 14x + 8$',
+                  figures: [
+                    {
+                      caption: 'This solution’s two passes drawn out: pass 1 collects (x + 1)(x + 2) into x² + 3x + 2; pass 2 spreads those three terms against x and 4 into six cells, and the columns gather 4 + 3 = 7 and 12 + 2 = 14 — with the degree 1 + 1 + 1 = 3 read in advance.',
+                      svg: solTwoPassGridSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Expand $(x^{2} + 2x + 1)(x - 1)$.',
@@ -1400,6 +1645,12 @@ export const chapter03: Chapter = {
                     'Hence all three behaviours — and the census’s rule explains every one: drops and vanishings happen exactly when the leaders can cancel.',
                   ],
                   answer: '$(x^{3}-x) + (-x^{3}+2x) = x$ (degree 1); $x^{3} + (-x^{3}) = 0$ (undefined); $x^{3} + x^{3} = 2x^{3}$ (degree 3)',
+                  figures: [
+                    {
+                      caption: 'This solution’s three constructions as a census panel: the drop (both leaders cancelled, degree 1), the vanish (total cancellation, the degreeless zero), and the keep (1 + 1 = 2 ≠ 0, degree 3 survives).',
+                      svg: solDegreeCensusSvg(),
+                    },
+                  ],
                 },
                 {
                   q: 'Expand $(x + 1)(x + 2)(x + 3)(x + 4)$ and verify at $x = 1$ and $x = 2$.',
@@ -1429,6 +1680,12 @@ export const chapter03: Chapter = {
                     'Hence the rows $1\\text{-}2\\text{-}1$, $1\\text{-}3\\text{-}3\\text{-}1$, $1\\text{-}4\\text{-}6\\text{-}4\\text{-}1$ — the binomial-coefficient rows al-Karajī tabulated in Baghdad around 1000, built here by the grid, centuries before Pascal named the triangle.',
                   ],
                   answer: 'rows $1,2,1$ · $1,3,3,1$ · $1,4,6,4,1$ — each entry the sum of the two above it',
+                  figures: [
+                    {
+                      caption: 'This solution’s coefficient rows as discs with the parents arrows drawn: 3 = 2 + 1 and 3 = 1 + 2 build row 1-3-3-1, and 6 = 3 + 3 builds the middle of row 1-4-6-4-1 — the add-the-two-neighbours rule the grid ran.',
+                      svg: solNeighbourRowsSvg(),
+                    },
+                  ],
                 },
               ],
             },
