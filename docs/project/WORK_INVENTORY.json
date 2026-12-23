@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-24 02:30:25 (Asia/Kolkata)",
+  "generated": "2026-12-24 04:21:36 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -34827,7 +34827,7 @@
         "description": "The four-pole algorithms home (CLRS theory, Skiena’s catalog craft, Sedgewick’s implementations, Grokking’s on-ramp). What an algorithm owes plus induction/invariant correctness reasoning and modeling; analysis from the RAM model through Big-Oh to the growth-rate census; divide-and-conquer with recurrences solved three ways (substitution, tree, master) and binary search, Strassen, closest pair; the sorting census to the decision-tree lower bound with linear-time families and selection; searching — BST claims proved, red-black guarantees, augmented structures, randomized hashing; the graph block (BFS/DFS applications, MST with the cut property, Dijkstra derived, flow named); dynamic programming from overlapping subproblems to the canonical census and recognition craft; greedy with its exchange-argument proof duty plus randomized algorithms, Bloom filters and the birthday paradox; amortized analysis and KMP; approximation as NP-coping. Cross-references Data Structures (the engineering), Theory of Computation (the limits); hands off to Machine Learning’s data-bearing cousins.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 4,
+        "chaptersWritten": 5,
         "chapters": [
           {
             "number": 1,
@@ -35942,17 +35942,253 @@
             "number": 5,
             "slug": "searching-structures-as-machinery",
             "title": "Searching: Structures as Machinery",
-            "summary": "Symbol tables as the search abstraction, binary search trees with red-black trees’ guarantees (the structure craft cross-referenced to Data Structures — here the algorithmic claims PROVED), augmented structures (order statistics and interval trees), hashing’s randomized analysis, and tries with substring search (KMP previewed).",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Symbol Tables and the BST Claims",
-              "Red-Black Trees: the Guarantees Proved",
-              "Augmenting Structures: Order Statistics and Intervals",
-              "Hashing as a Randomized Analysis"
+            "summary": "Symbol tables as the search abstraction — the nine-operation contract priced on a seven-key witness tree (height 3, average depth 11/7, the unsuccessful census, rank, select, floor and ceiling) against the decision-tree floor ceil lg(n+1); red-black trees as the cure PROVED — five color clauses, a pure-recolor witness (6 recolors, 0 rotations), the two rotation mini-witnesses, and the four-step guarantee h <= 2 lg(n+1) with the price table 6/8/20 against perfect floors 3/4/10; augmentation — size fields answering select and rank at O(lg n) (sizes {20:7, 8:3, 26:3}, the walks select(4) = 20, rank(23) = 5, the O(1) rotation re-derivation) and max-high fields answering interval overlaps on the six-bar witness; hashing as a randomized analysis — the progression register's division failure and prime cure, the multiplicative honesty, a 272-function universal family enumerated to its expected-pairs bound 12/17, the exact chaining census (2.5 / 1.625 / 2.818359375), and the occupancy frame 3.004472 at the thousand scale against the comparison floor 10.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "alg-symbol-tables-bst-claims",
+                "number": "5.1",
+                "title": "Symbol Tables and the BST Claims",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9324,
+                "readMins": 47,
+                "concepts": [
+                  "The symbol-table contract: nine operations the ADT owes (get, put, contains, min, max, floor, ceiling, rank, select) — ch.3 priced the hunt, this seat prices the whole contract",
+                  "The witness tree built in insert order fork, bash, kill, cron, nice, grep, tar — depths 0,1,1,2,2,2,3, height 3, average successful depth 11/7 = 1.571429",
+                  "The unsuccessful hunt census: aaa 2, dog 3, heap 3, quark 4, sed 4, zoo 4 — max = height + 1, one honest step over the lg(n+1) = 3 floor",
+                  "The ordered operations priced on the size-free tree: rank(grep) = 3, rank(kill) = 4, select(4) = grep, select(7) = tar, floor(heap) = grep, ceiling(heap) = kill",
+                  "The disease named: the sorted-insert chain reaches height 6 = n − 1 — the worst case the next seat buys down",
+                  "The decision-tree floor: ceil lg(n+1) at n = 7/15/63/1000 → 3/4/6/10; the random-BST frame 2 ln n = 1.3863 lg n → 13.815511 at n = 1000, the average above the floor"
+                ],
+                "objectives": [
+                  "state the nine-operation contract and name which operations need ORDER, not just membership",
+                  "rebuild the witness tree from the pinned insert order and read every depth off it",
+                  "walk successful and unsuccessful hunts and price both in comparisons",
+                  "execute rank and select as size-free walks and read floor/ceiling off the gap",
+                  "derive the ceil lg(n+1) decision-tree floor and place the witness tree against it",
+                  "state why the sorted-insert chain is the worst case and what a guarantee would have to buy"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cs-alg-clrs3e-ch11-14",
+                  "cs-alg-sedgewick4e-ch3"
+                ],
+                "blockCounts": {
+                  "heading": 10,
+                  "para": 25,
+                  "terms": 1,
+                  "equation": 2,
+                  "figure": 6,
+                  "table": 4,
+                  "callout": 6,
+                  "example": 7,
+                  "formula": 3,
+                  "derivation": 2,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "insight": 5,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              },
+              {
+                "id": "alg-red-black-guarantees",
+                "number": "5.2",
+                "title": "Red-Black Trees: the Guarantees Proved",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10583,
+                "readMins": 53,
+                "concepts": [
+                  "The cure proved: five color clauses as a height CONTRACT — every node red or black, the root black, NIL black, red nodes have black children, every root-to-NIL path carries the same black count",
+                  "The witness register 23, 41, 8, 36, 55, 3, 47, 61, 14 runs PURE RECOLOR: per-insert ops (1,0),(0,0),(0,0),(3,0),(0,0),(0,0),(2,0),(0,0),(0,0) — 6 recolors, 0 rotations",
+                  "The final tree: in-order colors 3R 8B 14R 23B 36B 41R 47R 55B 61R — 5 red, 4 black, black-height 3, height 4 levels (3 edges)",
+                  "The rotation mini-witnesses: [10,5,1] straight-line costs (1,0),(0,0),(1,1); [10,1,5] zigzag costs (1,0),(0,0),(1,2) — both end in-order 1R 5B 10R, at most 2 rotations per insert",
+                  "The guarantee proved in four steps: bh >= h/2, so n ≥ 2ᵇʰ − 1, so bh <= lg(n+1), so h <= 2 lg(n+1) — 2 lg(n+1) = 6/8/20 at n = 7/15/1023 against perfect floors 3/4/10",
+                  "At n = 1,000,000 the ceiling reads 39.863137 edges against the perfect floor 20 — the price of the guarantee never exceeds double the perfect shape"
+                ],
+                "objectives": [
+                  "check any colored tree against the five clauses and compute its black-height",
+                  "trace the witness register insert by insert and price every recolor and rotation",
+                  "classify a violation by the uncle's color and the shape (straight line vs zigzag) and name the fix",
+                  "carry the four-step proof through with the witness numbers stamped at each clause",
+                  "read the guarantee table against the perfect-BST floor and state the price of the promise",
+                  "bound the per-insert cost: at most 2 rotations and O(lg n) recolors, every insertion"
+                ],
+                "prerequisites": [
+                  "alg-symbol-tables-bst-claims"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch11-14",
+                  "cs-alg-sedgewick4e-ch3"
+                ],
+                "blockCounts": {
+                  "heading": 4,
+                  "para": 32,
+                  "callout": 5,
+                  "figure": 6,
+                  "equation": 1,
+                  "table": 2,
+                  "example": 1,
+                  "terms": 1,
+                  "list": 1,
+                  "derivation": 1,
+                  "formula": 2,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "warn": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              },
+              {
+                "id": "alg-augmenting-os-intervals",
+                "number": "5.3",
+                "title": "Augmenting Structures: Order Statistics and Intervals",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11856,
+                "readMins": 59,
+                "concepts": [
+                  "The augmentation principle: one extra field, subtree-local, maintained in O(1) under rotation — the guaranteed tree from 5.2 taught to carry data",
+                  "The size-augmented witness (20, 8, 26, 3, 12, 23, 31): sizes {20:7, 8:3, 26:3, leaves 1} — order-statistic trees answer select and rank at O(lg n)",
+                  "The select walks: select(4) = 20 (the root, left size 3), select(2) = 8 (i = 2 = 1 + 1), select(6) = 26 — three cases priced",
+                  "The rank walks: rank(23) = 5, rank(12) = 3, rank(31) = 7 — the accumulator adds left-subtree sizes plus one per right turn",
+                  "The rotation audit: after the root rotation the sizes re-derive ONLY at the two touched nodes (8 → 7, 20 → 5) — five chips untouched, the O(1) claim honest",
+                  "Interval trees: max-high augmentation on the six intervals [4,9],[1,6],[16,21],[8,12],[19,24],[11,15] — overlap queries [7,10] → {[4,9],[8,12]}, [13,18] → {[11,15],[16,21]}, [5,5] → {[1,6],[4,9]}, [22,26] → {[19,24]}"
+                ],
+                "objectives": [
+                  "state the augmentation principle and name the two designs it powers",
+                  "rebuild the size map on the witness and walk select(4), select(2) and select(6) case by case",
+                  "execute rank walks with the accumulator and reconcile them with brute-force order",
+                  "verify the rotation-preservation law: only the two touched nodes re-derive",
+                  "build the max-high augmentation and run the overlap walk on the pinned queries",
+                  "design an augmentation for a new query (the range-count essay)"
+                ],
+                "prerequisites": [
+                  "alg-red-black-guarantees"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch11-14",
+                  "cs-alg-sedgewick4e-ch3"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 29,
+                  "callout": 5,
+                  "equation": 2,
+                  "figure": 6,
+                  "table": 2,
+                  "derivation": 3,
+                  "example": 3,
+                  "terms": 2,
+                  "formula": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "theorem": 2,
+                  "warn": 1,
+                  "insight": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              },
+              {
+                "id": "alg-hashing-randomized-analysis",
+                "number": "5.4",
+                "title": "Hashing as a Randomized Analysis",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11283,
+                "readMins": 56,
+                "concepts": [
+                  "The comparison floor attacked: hashing computes the slot from the key's value — the decision-tree law ceil lg(n+1) no longer applies",
+                  "The progression register 7, 15, 23, 31, 39, 47, 55: division m = 8 rains all seven keys into slot 7; m = 7 (prime) spreads them perfectly — the prime-table law priced",
+                  "The multiplicative method at A = (sqrt(5)-1)/2, m = 8: slots [2,2,1,1,0,0,7] — four distinct; the golden constant does not cure this register",
+                  "The universal family h_{a,b}(k) = ((a·k + b) mod 17) mod 6 on keys [2,5,10,14]: 272 functions, expected collision pairs 12/17 = 0.705882 <= C(4,2)/m = 1, 112 zero-collision functions, 0 collapses",
+                  "The exact chaining census (n = 6, m = 4, all 4⁶ = 4096 assignments): E[unsuccessful probes] = 2.5, E[successful probes per key] = 1.625, E[max chain] = 2.818359375",
+                  "The occupancy census: E[max load] = 2.408179012 at n = m = 6 exact; the frame lg n/lg lg n reads 3.004472 at 1000, 4.610671 at 10⁶, 6.105410 at 10⁹ against comparison floors 10/20/30 — expectation, never guarantee"
+                ],
+                "objectives": [
+                  "read the addressing spectrum: direct addressing, comparison search, hashing — and name what each pays",
+                  "price the division method on the progression register and state why the prime modulus cures it",
+                  "evaluate a universal family on a witness key set and verify the collision-pair bound",
+                  "derive E[unsuccessful] = 1 + alpha and E[successful] = 1 + (n−1)/(2m) and check them on the exact census",
+                  "reconcile the expected-max-load frame with the comparison floor at the same scale",
+                  "state the honest model census: hashing buys EXPECTED O(1), comparisons buy GUARANTEED O(lg n) — and what universal hashing does to the adversarial register"
+                ],
+                "prerequisites": [
+                  "alg-augmenting-os-intervals"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch11-14",
+                  "cs-alg-sedgewick4e-ch3",
+                  "cs-alg-mit-6.006-l4"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 28,
+                  "figure": 6,
+                  "terms": 1,
+                  "equation": 2,
+                  "example": 3,
+                  "formula": 5,
+                  "table": 3,
+                  "callout": 4,
+                  "derivation": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 2,
+                  "insight": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 43046
           },
           {
             "number": 6,
@@ -108280,13 +108516,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 721,
-      "totalLines": 869356,
+      "totalLines": 869347,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 824461,
+        "src/data/library (content model + books)": 824452,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -108522,374 +108758,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -208215,13 +208089,13 @@
       ]
     },
     {
-      "sha": "4861e70508af6949f9d6d0a2142fe673f2894d2f",
-      "short": "4861e705",
+      "sha": "9d9df2e022cbe8a61a38957e6439bf8997dcd2a9",
+      "short": "9d9df2e0",
       "date": "2026-12-23 20:58",
       "message": "ENG RUN 37 close: theory-of-machines ch.1 'Mechanisms and Inversion' CLOSED COMPLETE 4 of 4 (28,125 counted words: tom101 7,002 / tom102 6,025 / tom103 7,263 / tom104 7,835) — the THIRD engineering book OPENS (book.ts 'planned' -> 'in-progress', 1 of 10 chapters). The degraded-gateway wave killed 3 agents empty (2-seat wave + solo relaunch, zero disk writes); the RUN 33 som901 orchestrator staged-write fallback authored tom101+tom102 directly to the full floors on the banked specs. THE PLAN DRIFT CAUGHT AND RE-SEATED: pin_check_tm1.py grashof_class carried the classic s-opposite-l inversion table onto the carried register (crank 60 ADJACENT to ground 150 — fixing 150 IS the carried crank-rocker itself); patched to the adjacency law (fix s -> double crank, s adjacent -> crank-rocker, s opposite -> double rocker), 2 C2 witnesses re-seated, engine 72/72 ALL GREEN re-run, master plan + spec patched to the engine. assemble_tm1.py byte-pass-through ch-01.ts 286,769 B (registry ch.1 slug/title/summary verbatim) + the book.ts swap (status complete, plannedLessons [], lessons 1.1->1.2->1.3->1.4) + the STATUS 1/10 refresh. verify-tm-ch01.ts 62 PASS / 0 FAIL (pin engine subprocess, word floors, keys = the probed contract, quiz 5x5 explains >= 60, censuses 3/3/2/2/1/1 x4, figure floors 6+2/2/2/5, aria, prereqs, ids, caret 0, DLD palette 0 strays, integration). scoped tsc exit 0 (after the TS2345 tomAF2 poly arg-order fix at source), scoped eslint clean, lib:pack 1095 = 1091 + 4 tom verify PASS (pack v130, 8,425,828 words), BUILD EXIT 0 (49 s, 31/31 pages, BUILD_ID present). Deferrals honest to ENG RUN 38 DEBT-FIRST: prod routes + e2e-tm1 pair + the amendment-16 SVG live audit over the chapter's 30 figures. STUDY-NEVER-REPRODUCE absolute. No token in any file.",
       "filesChanged": 21,
-      "insertions": 9867,
-      "deletions": 543,
+      "insertions": 10488,
+      "deletions": 5662,
       "files": [
         {
           "path": ".gitignore",
@@ -208255,8 +208129,8 @@
         },
         {
           "path": "docs/project/PROGRESS.json",
-          "add": 5616,
-          "del": 479
+          "add": 5598,
+          "del": 5585
         },
         {
           "path": "docs/project/SOURCE_LOG.md",
@@ -208270,8 +208144,8 @@
         },
         {
           "path": "docs/project/WORK_INVENTORY.json",
-          "add": 297,
-          "del": 24
+          "add": 936,
+          "del": 37
         },
         {
           "path": "docs/research/tm-ch01-wip/TM_CH01_MASTER_PLAN.md",
@@ -208329,34 +208203,55 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "dba2d5dc9ac47d90868864ec5a7a46aa0b5bbb5d",
+      "short": "dba2d5dc",
+      "date": "2026-12-23 21:01",
+      "message": "ENG RUN 37 push record: the non-ff reconcile (CS RUN 72 landed mid-run) ridden per FIRST-SHIPPED-STANDS — rebase + NEVER-FORK ledger stitch + amend 9d9df2e0; retry synced 61291e18..9d9df2e0, ls-remote == HEAD verified. No token in any file.",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 242,
+    "chaptersWritten": 243,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1095,
-    "wordsAuthored": 8425856,
-    "termsDefined": 9815,
-    "quizItems": 5475,
-    "exerciseQuestions": 12489,
+    "lessonsWritten": 1099,
+    "wordsAuthored": 8468902,
+    "termsDefined": 9840,
+    "quizItems": 5495,
+    "exerciseQuestions": 12537,
     "blockTotals": {
-      "para": 25325,
-      "callout": 6861,
-      "heading": 7239,
-      "list": 958,
-      "terms": 1404,
+      "para": 25439,
+      "callout": 6881,
+      "heading": 7268,
+      "list": 959,
+      "terms": 1409,
       "image": 149,
-      "equation": 1246,
-      "figure": 4026,
-      "derivation": 1724,
-      "table": 2268,
-      "example": 3794,
-      "quiz": 1095,
-      "exercises": 1099,
-      "formula": 3058,
+      "equation": 1253,
+      "figure": 4050,
+      "derivation": 1734,
+      "table": 2279,
+      "example": 3808,
+      "quiz": 1099,
+      "exercises": 1103,
+      "formula": 3069,
       "algorithm": 578,
       "definition": 3,
       "theorem": 1,

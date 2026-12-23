@@ -3,11 +3,12 @@ import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
 
 /**
  * Algorithms — the sixth book of the Computer Science shelf.
  *
- * STATUS: IN PROGRESS — 4 of 10 chapters complete (CS RUN 71,
+ * STATUS: IN PROGRESS — 5 of 10 chapters complete (CS RUN 71,
  *   2026-12-15: ch.1 'The Algorithm Idea' 6 lessons — the
  *   definition census, the correctness reasoning, the
  *   computational thinking, the modeling, the expression
@@ -21,10 +22,14 @@ import { chapter4 } from './ch-04'
  *   pair). CS RUN 71, 2026-12-22: ch.4 'Sorting and
  *   Selection' 4 lessons — the sorting census and its
  *   bound, mergesort and quicksort honestly, linear-time
- *   sorting, selection. ch.5 'Searching: Structures as
- *   Machinery' is next per the owner's finish-the-book
- *   directive (2026-12-12).
- * 31 planned lessons remain. Lesson ids use the `alg-` prefix
+ *   sorting, selection. CS RUN 73, 2026-12-24: ch.5
+ *   'Searching: Structures as Machinery' 4 lessons — the
+ *   symbol-table contract and the BST claims, the red-black
+ *   guarantees proved, augmentation (order statistics and
+ *   intervals), hashing as a randomized analysis. ch.6
+ *   'Graph Algorithms' is next per the owner's
+ *   finish-the-book directive (2026-12-12).
+ * 27 planned lessons remain. Lesson ids use the `alg-` prefix
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Data Structures owns the
@@ -61,21 +66,7 @@ const chapters: Chapter[] = [
   chapter2,
   chapter3,
   chapter4,
-  {
-    number: 5,
-    slug: 'searching-structures-as-machinery',
-    title: 'Searching: Structures as Machinery',
-    summary:
-      'Symbol tables as the search abstraction, binary search trees with red-black trees\u2019 guarantees (the structure craft cross-referenced to Data Structures — here the algorithmic claims PROVED), augmented structures (order statistics and interval trees), hashing\u2019s randomized analysis, and tries with substring search (KMP previewed).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Symbol Tables and the BST Claims',
-      'Red-Black Trees: the Guarantees Proved',
-      'Augmenting Structures: Order Statistics and Intervals',
-      'Hashing as a Randomized Analysis',
-    ],
-  },
+  chapter5,
   {
     number: 6,
     slug: 'graph-algorithms',

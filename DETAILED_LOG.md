@@ -1,3 +1,10 @@
+## CS RUN 73 — algorithms ch.5 'Searching: Structures as Machinery' (2026-12-24, 03:05 IST Thu fire)
+
+- Whole-chapter 4-of-4 swarm: 38,886 counted words (8,586 + 9,913 + 10,752 + 9,635), 32 SVG builders (8 per seat: 6 body + 2 solution-embedded), 48 exercises (12 × L1/L2/L3 4/4/4), 4 quizzes on probed-FREE keys [0,1,2,4,3] / [4,0,2,3,1] / [0,2,3,1,4] / [1,3,4,2,0].
+- Ground: CLRS 3e ch.11-14 + Sedgewick 4e §3.1-3.4 extracts re-downloaded and banked; ds sibling cross-ref; MIT 6.006 L4 internet pole; pins engine 77/77 before any prose (clean CLRS-style RB fixup; exact occupancy enumerations over all 4^6 and 6^6 assignments; the 272-function universal-family census).
+- Wave: 3 of 4 seats complete first try (the best wave survival on record); seat 5.2 lost its agent at the context deadline after parts a+b and was completed by the smaller relaunch on part-c.
+- Gates: verify-cs-alg-ch05.ts 54/54; scoped tsc 0; scoped eslint 0; lib:pack 1,099 = 1,095 + 4 EXACTLY.
+- Deferred to RUN 74 (the staged law): fresh build, prod routes, e2e-cs70 (light + dark x4, 390px, console 0), VLM alg5-crops sweep, the close record + ch.6 decision.
 
 ## 2026-12-10 — EXAM-GAP RUN 7 (job 555249): engineering/thermodynamics ch.1 'The Energy Worldview', the whole-chapter swarm on the degraded gateway
 

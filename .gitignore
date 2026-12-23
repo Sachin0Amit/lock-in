@@ -2127,6 +2127,11 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/pins_alg2.py
 !/scripts/scan_cs67.py
 !/scripts/assemble_cs67.py
+!/scripts/assemble_cs70.py
+!/scripts/verify-cs-alg-ch05.ts
+!/tsconfig.cs-alg-ch05.json
+# cs RUN 73 algorithms ch.5 close (the same bank-before-prose law)
+!/docs/research/algo-ch05-wip/
 !/scripts/verify-cs-alg-ch02.ts
 !/scripts/fix_alg67_figures.py
 !/scripts/e2e-cs67.sh
