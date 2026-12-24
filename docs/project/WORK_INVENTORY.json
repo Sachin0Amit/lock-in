@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-24 05:50:41 (Asia/Kolkata)",
+  "generated": "2026-12-24 06:13:58 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -66107,7 +66107,7 @@
         "description": "Hindi as a complete course for the learner who wants the real thing. The Devanagari script first (the vowels and consonants’ full census, the matras, the conjuncts — the script’s celebrated one-sound-one-letter honesty priced as the learner’s luck); the phonetics (the nasalisation, the aspirated’s pairs, the stress); the nominal system (the gender’s logic with its honest exceptions, the case’s postpositional engine — the vibhakti census, the pronouns’ forms, the adjectives’s agreement); the verbal system (the root and stem, the tense-aspect-mood census — the habitual, continuous, perfect family, the participles, the compound verbs’ craft); the sentence’s order (the SOV core, the negation and interrogation, the complex sentence’s conjunctive participle craft); the vocabulary’s registers (the tadbhava-tatsama-deshaja triad as Hindi’s own three-storey house, the synonyms’ craft, the idioms and proverbs’ census); the reading and writing (the story and essay’s craft, the letter and nibandh’s frames); the listening and speaking (the media’s Hindi, the conversation’s registers — the honorifics’ tum-tum-aap ladder); the literature’s survey (the Adi kal to the present — Kabir, Tulsidas, Premchand, the Nayi Kavita named); and the exam door (the boards, the competitive Hindi register). Cross-references Sanskrit (the parent’s script and the tatsama treasury) and hands off to the reader’s own Hindustani ear.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 4,
+        "chaptersWritten": 5,
         "chapters": [
           {
             "number": 1,
@@ -67234,16 +67234,263 @@
             "slug": "vocabulary-registers",
             "title": "The Vocabulary’s Registers",
             "summary": "The three-storey house: the tadbhava floor (the inherited words’ natural speech — the deshaja and the tadbhava’s everyday register); the tatsama floor (the Sanskrit’s direct loans — the formal and the literary register, the government’s rajbhasha register’s core); the persianate-ara floor (the Urdu-line’s Khari Boli partner — the adab, the shauq, the dushman register priced as the shared Hindustani inheritance); the modern floor (the English loans’ Hindi citizenship — the naturalised vs the code-mix’s line priced honestly); the synonyms’ craft (the shabdarth’s fine pairs — the ghar-ghata, the dekhaa-darshan registers); the idioms and proverbs’ census (the muhaavare and the lokoktiyan’s frequency-ranked set); and the word’s gender memory method.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Three-Storey House",
-              "The Modern Floor’s Citizenship Line",
-              "The Idioms and Proverbs Census",
-              "The Gender Memory Method"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "hin-three-storey-house",
+                "number": "5.1",
+                "title": "The Three-Storey House",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6200,
+                "readMins": 31,
+                "concepts": [
+                  "तद्भव (tadbhava) — the inherited floor",
+                  "तत्सम (tatsama) — the Sanskrit loft",
+                  "the persianate-ara wing",
+                  "देहज (deshaja) — the hearth words",
+                  "the register-picker craft",
+                  "the 8-pair bridge census",
+                  "the purity myth, priced honestly"
+                ],
+                "objectives": [
+                  "classify any common Hindi word onto its floor of the three-storey house",
+                  "recite the eight tadbhava→tatsama bridges with both words and glosses",
+                  "name the six persianate register words and their Arabic/Persian routes",
+                  "price the register-picker rule: choose the floor by distance and occasion",
+                  "refuse the purity myth: explain why living Hindi floors through all three registers"
+                ],
+                "prerequisites": [
+                  "hin-sov-core-discipline"
+                ],
+                "sources": [
+                  "hin-ch05-ground"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 21,
+                  "callout": 5,
+                  "terms": 1,
+                  "figure": 6,
+                  "table": 2,
+                  "derivation": 1,
+                  "example": 2,
+                  "list": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "hin-modern-citizenship-line",
+                "number": "5.2",
+                "title": "The Modern Floor’s Citizenship Line",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6209,
+                "readMins": 31,
+                "concepts": [
+                  "the naturalised loan — रेल, स्कूल, कम्प्यूटर",
+                  "the code-mix guest — मीटिंग कल है",
+                  "the citizenship line: script + endings",
+                  "the adaptation engine (phonology → grammar)",
+                  "the nukta letters’ modern service",
+                  "the purist coinage’s honest pricing",
+                  "the loan ladder’s three rungs"
+                ],
+                "objectives": [
+                  "apply the citizenship line to any English word in a Hindi sentence",
+                  "name the five naturalised drill loans and their adaptation moves",
+                  "break a code-mix sentence into the English island and the Hindi frame",
+                  "price the purist coinage honestly: where it lives, why the street keeps the loan",
+                  "run the three-station adaptation flow (arrival → phonology → grammar) on a new loan"
+                ],
+                "prerequisites": [
+                  "hin-three-storey-house"
+                ],
+                "sources": [
+                  "hin-ch05-ground"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 21,
+                  "callout": 4,
+                  "terms": 1,
+                  "figure": 7,
+                  "derivation": 1,
+                  "formula": 1,
+                  "table": 1,
+                  "example": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "hin-idioms-proverbs-census",
+                "number": "5.3",
+                "title": "The Idioms and Proverbs Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6211,
+                "readMins": 31,
+                "concepts": [
+                  "मुहावरा — the idiom’s drifted phrase",
+                  "लोकोक्ति — the proverb’s packaged moral",
+                  "the muhaavara-vs-lokokti split",
+                  "the decode craft: image → drift → meaning",
+                  "the 12-row muhaavare census",
+                  "the 6-row lokoktiyan ledger",
+                  "the idiom’s grammatical frame"
+                ],
+                "objectives": [
+                  "sort any idiom row as muhaavara or lokokti with the one-question test",
+                  "decode a new idiom by the three-step craft: literal image, drift, actual meaning",
+                  "recite the 12-row muhaavare census with literal and actual meanings",
+                  "recite the 6-row lokoktiyan ledger with its morals",
+                  "conjugate an idiom inside a sentence using its frame verb"
+                ],
+                "prerequisites": [
+                  "hin-three-storey-house"
+                ],
+                "sources": [
+                  "hin-ch05-ground"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 22,
+                  "callout": 4,
+                  "terms": 1,
+                  "figure": 6,
+                  "table": 2,
+                  "derivation": 1,
+                  "example": 1,
+                  "formula": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "hin-gender-memory-method",
+                "number": "5.4",
+                "title": "The Gender Memory Method",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7260,
+                "readMins": 36,
+                "concepts": [
+                  "the six gender leans R1-R6",
+                  "the 10-word gender ledger",
+                  "the 3 + 3 honest exceptions",
+                  "natural gender — the living override",
+                  "the decision order: nature, lean, exception, ledger",
+                  "स्त्रीलिंग and पुल्लिंग at exam speed"
+                ],
+                "objectives": [
+                  "apply the six leans R1-R6 to any new noun and call its gender with the rule named",
+                  "carry the 10-word ledger (5 masculine, 5 feminine) as the method’s memory spine",
+                  "name the 3 + 3 honest exceptions and refuse the endings-are-laws trap",
+                  "override the leans with natural gender (R6) wherever a living being appears",
+                  "run the decision order — nature, lean, exception, ledger — on unseen words at exam speed"
+                ],
+                "prerequisites": [
+                  "hin-genders-logic"
+                ],
+                "sources": [
+                  "hin-ch05-ground"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 16,
+                  "callout": 4,
+                  "terms": 1,
+                  "figure": 4,
+                  "derivation": 1,
+                  "formula": 1,
+                  "table": 1,
+                  "example": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 25880
           },
           {
             "number": 6,
@@ -108771,14 +109018,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 723,
-      "totalLines": 876087,
+      "srcFilesTracked": 724,
+      "totalLines": 877462,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 831192,
+        "src/data/library (content model + books)": 832567,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -109067,13 +109314,13 @@
     "examRegistry": {
       "file": "docs/project/EXAM_REGISTRY.json",
       "target": "50+ examinations (≥10 Indian, ≥20 international)",
-      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 55 researched with mathUnits + coverage maps, 0 adjacent, 10 not-applicable",
-      "entries": 65,
+      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 55 researched with mathUnits + coverage maps, 0 adjacent, 12 not-applicable",
+      "entries": 67,
       "researched": 55,
       "adjacent": 0,
-      "notApplicable": 10,
+      "notApplicable": 12,
       "india": 27,
-      "intl": 38,
+      "intl": 40,
       "gate": "scripts/verify_topic_coverage.ts section I (standing gate — must stay green on every ship)"
     }
   },
@@ -208957,34 +209204,181 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "daad1c1ccb70b871936ddd806b755816cd8c3d42",
+      "short": "daad1c1c",
+      "date": "2026-12-24 00:22",
+      "message": "CS RUN 74: algorithms ch.5 'Searching: Structures as Machinery' CLOSE-CHAIN COMPLETE — the RUN 73 deferred battery ridden DEBT-FIRST: step-0 reconcile at scale (575 incoming, 1,540 strays classified by blob hash, 9 tracked deltas all OLDER snapshots, ff-merge f20a498a->095360e3, 0 novel work lost); pack v2 PASS 1103 + build EXIT 0 + standalone + routes 200 x5; e2e-cs70.mjs (new, the Playwright collector with the THEME LAW + the STRUCTURAL quiz finder immune to custom titles) ALL PASS — quiz 5/5 LIVE on the pinned keys [0,1,2,4,3]/[4,0,2,3,1]/[0,2,3,1,4]/[1,3,4,2,0] x4, 8 SVGs/seat, KaTeX 0, raw-$ 0, no overflow 390+1280, console 0, dark x4; the VLM alg5-crops sweep 64 crops light+true-dark — 10 claims verified REAL by eye and fixed AT SOURCE (edge labels clear of their lines, captions below chip bands, footnotes inside their panels, ticks clear of bar fill, value label off the dashed line, callout boxes widened, census font re-seated, slot-3 annotation clear of the dashed box), the strict re-audit caught 2 more real overflows (5.1 fig5 red-box subtitle, 5.4 fig4 summary pill — both fixed + PASS), the 6 seat-5.2 'Figure N.' caption double-prefixes stripped (the RUN 72 class); the Eax scare OVERTURNED as a terminal '[m' display artifact (bracket-escaped reads prove the files correct — no fix applied, detector note rides the pointer); re-gates after every wave: verify-cs-alg-ch05 54/54, scoped tsc 0, pack v6 PASS 1103 = 8,494,478 words; ch.6 NOT opened per the 35-minute law (~35 min at clean close < the 45-minute threshold) — rides RUN 75; ledgers: PROGRESS csRun74, WORKLOG + DETAILED_LOG x2, pointer -> RUN 75, WORK_INVENTORY regenerated, .gitignore whitelist for the six new scripts; no token in any file",
+      "filesChanged": 23,
+      "insertions": 6180,
+      "deletions": 5706,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5659,
+          "del": 5635
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 33,
+          "del": 12
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/part-alg51-a.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/part-alg51-b.ts",
+          "add": 1,
+          "del": 2
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/part-alg52-a.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/part-alg52-b.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/part-alg53-a.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/part-alg53-c.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/part-alg54-a.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/algo-ch05-wip/part-alg54-b.ts",
+          "add": 10,
+          "del": 10
+        },
+        {
+          "path": "scripts/alg5-crops.mjs",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit_vlm_alg5.sh",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit_vlm_alg5_fixed.sh",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit_vlm_alg5_fixed2.sh",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs70.mjs",
+          "add": 203,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify_reconcile_20261224.py",
+          "add": 32,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/ch-05.ts",
+          "add": 27,
+          "del": 28
+        }
+      ]
+    },
+    {
+      "sha": "3d02d0d9c22b4b030df48aa5d602452266abec95",
+      "short": "3d02d0d9",
+      "date": "2026-12-24 00:23",
+      "message": "CS RUN 74 push record — 095360e3..daad1c1c synced first try; ls-remote == HEAD == daad1c1c verified — no token in any file",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 244,
+    "chaptersWritten": 245,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1103,
-    "wordsAuthored": 8494466,
-    "termsDefined": 9877,
-    "quizItems": 5515,
-    "exerciseQuestions": 12597,
+    "lessonsWritten": 1107,
+    "wordsAuthored": 8520346,
+    "termsDefined": 9901,
+    "quizItems": 5535,
+    "exerciseQuestions": 12657,
     "blockTotals": {
-      "para": 25519,
-      "callout": 6905,
-      "heading": 7297,
-      "list": 961,
-      "terms": 1413,
+      "para": 25599,
+      "callout": 6922,
+      "heading": 7318,
+      "list": 965,
+      "terms": 1417,
       "image": 149,
       "equation": 1254,
-      "figure": 4066,
-      "derivation": 1738,
-      "table": 2283,
-      "example": 3814,
-      "quiz": 1103,
-      "exercises": 1107,
-      "formula": 3081,
+      "figure": 4089,
+      "derivation": 1742,
+      "table": 2289,
+      "example": 3819,
+      "quiz": 1107,
+      "exercises": 1111,
+      "formula": 3085,
       "algorithm": 578,
       "definition": 3,
       "theorem": 1,

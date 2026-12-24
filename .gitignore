@@ -2445,3 +2445,11 @@ strays-backup*
 !/scripts/audit_vlm_alg5_fixed.sh
 !/scripts/audit_vlm_alg5_fixed2.sh
 !/scripts/verify_reconcile_20261224.py
+
+# exception: the exam-gap lane RUN 47 hindi-ch05 bank + close chain (the per-run pattern)
+!/docs/research/hindi-ch05-wip/
+!/scripts/gen_hin5_engines.py
+!/scripts/assemble_hin5.py
+!/scripts/verify-hindi-ch05.ts
+!/scripts/update_registry_run47.py
+!/tsconfig.hin-ch05.json

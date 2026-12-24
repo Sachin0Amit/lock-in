@@ -408,3 +408,4 @@ STEP-0: anonymous fetch; local f20a498a behind remote 354763db; the fast-forward
 - THE 35-MINUTE LAW: ch.6 NOT opened (~35 min at clean close < 45 threshold); the RUN 75 contract (ground → pins → specs → whole-chapter swarm → close-chain) rides the pointer.
 - LEDGERS: PROGRESS csRun74; WORKLOG ×2 + DETAILED_LOG ×2 appended; pointer → RUN 75; WORK_INVENTORY regenerated; SOURCE_LOG unchanged (no new sources — a close-chain).
 - NO-TOKEN LAW: the PAT lived only inside the single-use HTTPS push/ls-remote URLs (never in any file/config/log/commit; output credential-masked).
+| 2026-12-24 | exam-gap | RUN 47 | hindi ch.5 'The Vocabulary's Registers' 4/4 (the vocabulary's registers: floors, citizenship, attic, gender) | collision POSITIVE (lang lane holds english ch.4) -> hindi re-derived; swarm wall 8 empty -> wave3 D + 3 orchestrator-solo | pin 42/42; engines 78/60/70/67; verify-hindi-ch05 91/91; pack 1107 (+4); coverage 870/870; toc 4023/4023; registry 67 |

@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node", "bun"]
+  },
+  "include": [
+    "src/data/library/books/languages/hindi/ch-05.ts",
+    "src/data/library/books/languages/hindi/book.ts",
+    "src/data/library/types.ts",
+    "docs/research/hindi-ch05-wip/part-hin501.ts",
+    "docs/research/hindi-ch05-wip/part-hin502.ts",
+    "docs/research/hindi-ch05-wip/part-hin503.ts",
+    "docs/research/hindi-ch05-wip/part-hin504.ts",
+    "docs/research/hindi-ch05-wip/v-hin501.ts",
+    "docs/research/hindi-ch05-wip/v-hin502.ts",
+    "docs/research/hindi-ch05-wip/v-hin503.ts",
+    "docs/research/hindi-ch05-wip/v-hin504.ts"
+  ]
+}

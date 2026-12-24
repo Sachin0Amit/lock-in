@@ -1,6 +1,7 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
 import { chapter2 } from './ch-02'
 import { chapter1 } from './ch-01'
 
@@ -11,7 +12,8 @@ import { chapter1 } from './ch-01'
  * the Sounds' COMPLETE (4 written lessons, run 14), ch.2 'The Nominal System'
  * COMPLETE (5 written lessons, run 18) and ch.3 'The Verbal System' COMPLETE
  * (4 written lessons, run 23) and ch.4 'The Sentence\u2019s Craft' COMPLETE
- * (4 written lessons, run 35); chapters 5-9 planned.
+ * (4 written lessons, run 35) and ch.5 'The Vocabulary\u2019s
+ * Registers' COMPLETE (4 written lessons, exam-gap RUN 47); chapters 6-9 planned.
  * Lesson ids use the `hin-` prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Hindi owns the Hindi register (the standard Khari Boli line and its registers). Sanskrit owns the classical parent (the two share Devanagari — the script’s lessons cross-referenced; the tatsama vocabulary’s deep etymons live in the Sanskrit book); the Urdu register’s shared Khari Boli base is named honestly (the future Urdu book, if promoted, will cross-reference — the Hindustani’s one-spoken-two-written register priced); the Cultural Studies book’s Indian popular register cross-references for the media’s Hindi; the Indian History book’s culture thread names the Bhakti literature’s Hindi antecedents.
@@ -27,21 +29,7 @@ const chapters: Chapter[] = [
   chapter2,
   chapter3,
   chapter4,
-  {
-    number: 5,
-    slug: 'vocabulary-registers',
-    title: 'The Vocabulary\u2019s Registers',
-    summary:
-      'The three-storey house: the tadbhava floor (the inherited words\u2019 natural speech — the deshaja and the tadbhava\u2019s everyday register); the tatsama floor (the Sanskrit\u2019s direct loans — the formal and the literary register, the government\u2019s rajbhasha register\u2019s core); the persianate-ara floor (the Urdu-line\u2019s Khari Boli partner — the adab, the shauq, the dushman register priced as the shared Hindustani inheritance); the modern floor (the English loans\u2019 Hindi citizenship — the naturalised vs the code-mix\u2019s line priced honestly); the synonyms\u2019 craft (the shabdarth\u2019s fine pairs — the ghar-ghata, the dekhaa-darshan registers); the idioms and proverbs\u2019 census (the muhaavare and the lokoktiyan\u2019s frequency-ranked set); and the word\u2019s gender memory method.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Three-Storey House',
-      'The Modern Floor\u2019s Citizenship Line',
-      'The Idioms and Proverbs Census',
-      'The Gender Memory Method',
-    ],
-  },
+  chapter5,
   {
     number: 6,
     slug: 'reading-writing',
