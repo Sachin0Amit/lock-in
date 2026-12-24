@@ -2494,3 +2494,16 @@ strays-backup*
 !/scripts/vlm_audit.sh
 # exception: the dev/prod server self-heal probe (servers die between calls)
 !/scripts/dev_up.sh
+
+# exception: the exam-gap lane RUN 49 thermodynamics-ch06 bank + close chain (the per-run pattern)
+!/docs/research/thermodynamics-ch06-wip/
+!/scripts/assemble_thermo6.py
+!/scripts/verify-thermo-ch06.ts
+!/tsconfig.thermo-ch06.json
+!/scripts/e2e-therm-61.page.js
+!/scripts/e2e-therm-62.page.js
+!/scripts/e2e-therm-63.page.js
+!/scripts/e2e-therm-64.page.js
+!/scripts/e2e-therm-65.page.js
+!/scripts/e2e-therm-ch6.sh
+!/scripts/sweep_vlm_pol_ch6.sh
