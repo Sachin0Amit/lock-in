@@ -4,10 +4,10 @@
  "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
  "cursor": 73,
  "stats": {
-  "lessonsWithFigures": 1107,
-  "figureTotal": 4089,
-  "done": 88,
-  "pending": 1019
+  "lessonsWithFigures": 1114,
+  "figureTotal": 4128,
+  "done": 90,
+  "pending": 1024
  },
  "items": [
   {
@@ -816,7 +816,7 @@
    "lessonId": "al-special-products-the-identities-proved",
    "bookId": "elementary-algebra",
    "chapter": 3,
-   "figures": 8,
+   "figures": 2,
    "status": "done",
    "lastAudited": "2026-12-24"
   },
@@ -825,7 +825,9 @@
    "bookId": "elementary-algebra",
    "chapter": 3,
    "figures": 2,
-   "status": "pending"
+   "status": "done",
+   "lastAudited": "2026-12-25",
+   "note": "run 61 done: 2 body figures fixed (8x blue->teal, subs 9->10.5, empty text node) + 4 solution SVGs added (code-verified; the JS-escape \\div caption leak caught+fixed) + slot-4 paper-cut raster SHIPPED first-try (webp, cursor 4->5); DOM 0/6 expanded + VLM light 6/6 dark 6/6 (2 claims overturned by crop inspection); e2e-al-34 45 PASS / 0 FAIL"
   },
   {
    "lessonId": "al-common-factors-and-grouping",
@@ -4716,6 +4718,27 @@
    "status": "pending"
   },
   {
+   "lessonId": "tom-instantaneous-centre-method",
+   "bookId": "theory-of-machines",
+   "chapter": 2,
+   "figures": 7,
+   "status": "pending"
+  },
+  {
+   "lessonId": "tom-velocity-images-worked-mechanisms",
+   "bookId": "theory-of-machines",
+   "chapter": 2,
+   "figures": 6,
+   "status": "pending"
+  },
+  {
+   "lessonId": "tom-turbo-machinery-pumps-pelton-kaplan",
+   "bookId": "theory-of-machines",
+   "chapter": 2,
+   "figures": 6,
+   "status": "pending"
+  },
+  {
    "lessonId": "therm-systems-boundaries-properties",
    "bookId": "thermodynamics",
    "chapter": 1,
@@ -5154,6 +5177,34 @@
    "bookId": "political-science",
    "chapter": 5,
    "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "pol-constitution-making-features",
+   "bookId": "political-science",
+   "chapter": 6,
+   "figures": 5,
+   "status": "pending"
+  },
+  {
+   "lessonId": "pol-rights-duties-directives",
+   "bookId": "political-science",
+   "chapter": 6,
+   "figures": 5,
+   "status": "pending"
+  },
+  {
+   "lessonId": "pol-basic-structure-earned",
+   "bookId": "political-science",
+   "chapter": 6,
+   "figures": 5,
+   "status": "pending"
+  },
+  {
+   "lessonId": "pol-amendments-census",
+   "bookId": "political-science",
+   "chapter": 6,
+   "figures": 5,
    "status": "pending"
   },
   {

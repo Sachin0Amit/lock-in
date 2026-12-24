@@ -895,6 +895,158 @@ function solSymmetricLineSvg(): string {
   return parts.join('')
 }
 
+/* S1 (3.4 L3 q1): the four-move tableau for (x²+9x+20)÷(x+5).         */
+/* Header y=28; LEFT tableau lines x=52/72, baselines 76/106/136/166/   */
+/* 198 with rules y=114/174 (x 50..240); bring-down note x=140 y=136;   */
+/* repeat note x=252 y=166; RIGHT 4 move chips 220x40 at (470,          */
+/* 64/108/152/196) ends y=236; result box (100,244,520,40); footer      */
+/* y=330. Values from the solution (checked: (x+5)(x+4)=x²+9x+20,       */
+/* f(−5)=0).                                                            */
+function solLongDivMovesSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The long-division tableau of x squared plus nine x plus twenty divided by x plus five: the leaders divide to x then four, each product writes the whole divisor beneath, and the second subtraction lands on zero — quotient x plus four, remainder zero, exact.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">(x² + 9x + 20) ÷ (x + 5) — the four moves, run twice</text>')
+  // LEFT: the tableau as text lines + thin rules
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="52" y="76" font-size="13.5" fill="#1e293b">x + 5 ) x² +  9x + 20 ( x + 4</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="72" y="106" font-size="13.5" fill="#1e293b">x² +  5x</text>')
+  parts.push('<line x1="50" y1="114" x2="240" y2="114" stroke="#16a34a" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="72" y="136" font-size="13.5" fill="#1e293b">4x + 20</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="136" font-size="10.5" fill="#64748b">the 20 comes down</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="72" y="166" font-size="13.5" fill="#1e293b">4x + 20</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="252" y="166" font-size="10.5" fill="#64748b">move 2 again: 4 · (x + 5)</text>')
+  parts.push('<line x1="50" y1="174" x2="240" y2="174" stroke="#16a34a" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="72" y="198" font-size="12.5" fill="#16a34a" font-weight="700">0 — the remainder: EXACT</text>')
+  // RIGHT: the four move chips
+  const moves: [string, string][] = [
+    ['1 · divide the leaders', 'x² ÷ x = x'],
+    ['2 · multiply the whole divisor', 'x(x + 5) = x² + 5x'],
+    ['3 · subtract', '9x − 5x = 4x'],
+    ['4 · bring down, repeat', '20 down; 4x ÷ x = 4'],
+  ]
+  moves.forEach(([title, sub], i) => {
+    const y = 64 + i * 44
+    parts.push(`<rect x="470" y="${y}" width="220" height="40" rx="6" fill="none" stroke="#16a34a" stroke-width="1.1"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="${y + 16}" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">${title}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="${y + 32}" font-size="10.5" fill="#0f766e" text-anchor="middle">${sub}</text>`)
+  })
+  parts.push('<rect x="100" y="244" width="520" height="40" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="269" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">quotient x + 4, remainder 0 — EXACT</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="330" font-size="12" fill="#0f766e" text-anchor="middle">check: (x + 5)(x + 4) = x² + 9x + 20 · the theorem: f(−5) = 25 − 45 + 20 = 0</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* S2 (3.4 L4 q1): the evaluate-never-divide strip for f(2) = 14.       */
+/* Header y=28; 4 term chips 140x54 at x=60/230/400/570 y=64 (heads     */
+/* y=86, subs y=106); arrows x=130/300/470/640 y 122..136; value chips  */
+/* 140x40 y=140; sum band (60,204,600,40); result box (180,268,360,40); */
+/* footer y=338. Values from the solution (checked: f(2)=14, the long   */
+/* division back-product).                                              */
+function solRemThmStrip14Svg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The remainder theorem read of x cubed plus three x squared minus four x plus two at x equals two: the terms land on eight, twelve, minus eight and two, the strip sums to fourteen, and fourteen is the remainder with no division performed.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the remainder theorem at work: f(x) = x³ + 3x² − 4x + 2 at x = 2</text>')
+  const terms: [number, string, string][] = [
+    [60, 'x³', '(2)³ = 8'],
+    [230, '3x²', '3·(2)² = 12'],
+    [400, '−4x', '−4·(2) = −8'],
+    [570, '2', 'the constant = 2'],
+  ]
+  for (const [cx, head, sub] of terms) {
+    parts.push(`<rect x="${cx}" y="64" width="140" height="54" rx="6" fill="none" stroke="#0f766e" stroke-width="1.2"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 70}" y="86" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">${head}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 70}" y="106" font-size="10.5" fill="#64748b" text-anchor="middle">${sub}</text>`)
+    parts.push(`<line x1="${cx + 70}" y1="122" x2="${cx + 70}" y2="136" stroke="#64748b" stroke-width="1.2"/>`)
+  }
+  const vals: [number, string][] = [[60, '8'], [230, '+12'], [400, '−8'], [570, '+2']]
+  for (const [cx, v] of vals) {
+    parts.push(`<rect x="${cx}" y="140" width="140" height="40" rx="6" fill="none" stroke="#16a34a" stroke-width="1.3"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 70}" y="165" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">${v}</text>`)
+  }
+  parts.push('<rect x="60" y="204" width="600" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="229" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">8 + 12 − 8 + 2 = 14 — the remainder, read by evaluation alone</text>')
+  parts.push('<rect x="180" y="268" width="360" height="40" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="293" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">remainder 14 — no division performed</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="338" font-size="11.5" fill="#0f766e" text-anchor="middle">check: (x − 2)(x² + 5x + 6) + 14 = x³ + 3x² − 4x + 2 — agreement</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* S3 (3.4 L5 q1): the k-hunt balance for remainder 1 at x = −1.        */
+/* Header y=28; 4 chips 130x50 at x=100/250/400/550 y=64 (heads y=86,   */
+/* subs y=104); arrows x=165/315/465/585 y 114..128; collect band       */
+/* (80,132,560,40); demand band (80,192,560,40); solve box              */
+/* (240,252,240,44); footer y=330. Values from the solution (checked:   */
+/* f(−1) = k + 7; k = −6 gives 1; k = −5 gives 2).                      */
+function solKHuntSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The k-hunt for x cubed plus k x squared minus five x plus three on the divisor x plus one: substituting x equals minus one collects minus one, k, five and three into k plus seven; the demand that the remainder equal one gives k plus seven equals one, so k equals minus six.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="350" fill="transparent"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the k-hunt: (x³ + kx² − 5x + 3) on the divisor (x + 1)</text>')
+  const seats: [number, string, string][] = [
+    [100, '−1', '(−1)³'],
+    [250, 'k', 'k·(−1)²'],
+    [400, '+5', '−5·(−1)'],
+    [550, '+3', 'the constant'],
+  ]
+  for (const [cx, head, sub] of seats) {
+    parts.push(`<rect x="${cx}" y="64" width="130" height="50" rx="6" fill="none" stroke="#0f766e" stroke-width="1.2"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 65}" y="86" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">${head}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 65}" y="104" font-size="10.5" fill="#64748b" text-anchor="middle">${sub}</text>`)
+    parts.push(`<line x1="${cx + 65}" y1="114" x2="${cx + 65}" y2="128" stroke="#64748b" stroke-width="1.2"/>`)
+  }
+  parts.push('<rect x="80" y="132" width="560" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="157" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">f(−1) = −1 + k + 5 + 3 = k + 7</text>')
+  parts.push('<rect x="80" y="192" width="560" height="40" rx="8" fill="none" stroke="#64748b" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="217" font-size="12.5" fill="#1e293b" text-anchor="middle">the demanded remainder: 1 — so k + 7 = 1</text>')
+  parts.push('<rect x="240" y="252" width="240" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="279" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">k = 1 − 7 = −6</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="330" font-size="11.5" fill="#0f766e" text-anchor="middle">check: −1 − 6 + 5 + 3 = 1 — met · k = −5 would leave 2, the near miss priced</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* S4 (3.4 L6 q1): the mirrored divisions of x⁴ − 1, side by side.      */
+/* Header y=28; LEFT panel (40,60,310,140) head y=84, witness y=106,    */
+/* quotient y=132, remainder y=156; RIGHT panel (370,60,310,140) same   */
+/* rows; product band (40,220,640,40); result box (120,276,480,40);     */
+/* footer y=340. Values from the solution (checked: both products       */
+/* return x⁴ − 1; f(1) = f(−1) = 0).                                    */
+function solMirrorDivsSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The two mirrored divisions of x to the fourth minus one: dividing by x plus one gives quotient x cubed minus x squared plus x minus one and dividing by x minus one gives quotient x cubed plus x squared plus x plus one, both remainder zero, both products returning x to the fourth minus one — the chained difference of squares.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="350" fill="transparent"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">x⁴ − 1 divided both ways — the sign-mirror pair</text>')
+  const panels: [number, string, string, string, string][] = [
+    [40, '÷ (x + 1)', '(−1)⁴ − 1 = 1 − 1 = 0 — the witness', 'quotient x³ − x² + x − 1', 'remainder 0'],
+    [370, '÷ (x − 1)', '1⁴ − 1 = 1 − 1 = 0 — the witness', 'quotient x³ + x² + x + 1', 'remainder 0'],
+  ]
+  for (const [px, head, witness, quo, rem] of panels) {
+    parts.push(`<rect x="${px}" y="60" width="310" height="140" rx="8" fill="none" stroke="#0f766e" stroke-width="1.3"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px + 155}" y="84" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">${head}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px + 155}" y="106" font-size="10.5" fill="#64748b" text-anchor="middle">${witness}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px + 155}" y="132" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">${quo}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px + 155}" y="156" font-size="11.5" fill="#16a34a" text-anchor="middle" font-weight="700">${rem}</text>`)
+  }
+  parts.push('<rect x="40" y="220" width="640" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="245" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">both products return x⁴ − 1: (x + 1)(x³ − x² + x − 1) = (x − 1)(x³ + x² + x + 1)</text>')
+  parts.push('<rect x="120" y="276" width="480" height="40" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="301" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the chained identity: x⁴ − 1 = (x² + 1)(x + 1)(x − 1)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="340" font-size="11.5" fill="#0f766e" text-anchor="middle">the two remainder-0 divisions prove the difference-of-squares chain — 3.3’s identity earned from division</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
 /* Figure 5 (3.3): the corner-cut square — (a−b)² drawn. Header        */
 /* (30,18,660,44); LEFT panel (30,84,340,220); big a-square            */
 /* (70,96,200,200); vertical b-strip (245,96,25,200); horizontal       */
@@ -1022,11 +1174,11 @@ function divisionTableauSvg(): string {
     '<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The long-division tableau of x squared plus eleven x plus thirty divided by x plus six: divide the leaders, multiply the whole divisor, subtract, bring down, repeat — quotient x plus five, remainder zero.">'
   )
   parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the long-division tableau: (x² + 11x + 30) ÷ (x + 6)</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">divide the leaders · multiply the whole divisor · subtract · bring down · repeat</text>')
   // LEFT panel: the tableau, drawn as text lines + thin rules
-  parts.push('<rect x="30" y="84" width="410" height="220" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="84" width="410" height="220" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="252" y="112" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">the work, arranged in descending powers</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="52" y="146" font-size="13.5" fill="#1e293b">x + 6 ) x² + 11x + 30 ( x + 5</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="52" y="176" font-size="13.5" fill="#1e293b">x² +  6x</text>')
@@ -1037,19 +1189,18 @@ function divisionTableauSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="52" y="270" font-size="13.5" fill="#dc2626" font-weight="700">0   ← the remainder: the division is EXACT</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="52" y="292" font-size="10.5" fill="#059669">check: (x + 6)(x + 5) = x² + 11x + 30 — agreement</text>')
   // RIGHT panel: the four moves
-  parts.push('<rect x="470" y="84" width="220" height="220" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="90" font-size="12" fill="#1e293b" text-anchor="middle"> </text>')
+  parts.push('<rect x="470" y="84" width="220" height="220" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   const steps: [string, string][] = [
-    ['1 · divide the leaders', 'x² ÷ x = x — the first quotient term'],
-    ['2 · multiply the WHOLE divisor', 'x(x + 6) = x² + 6x, written under'],
+    ['1 · divide the leaders', 'x² ÷ x = x — first quotient term'],
+    ['2 · multiply the WHOLE divisor', 'x(x + 6) = x² + 6x — under'],
     ['3 · subtract', '11x − 6x = 5x — the leader dies'],
-    ['4 · bring down, repeat', '30 comes down; 5x ÷ x = 5; stop at 0'],
+    ['4 · bring down, repeat', '30 down; 5x ÷ x = 5 — stop at 0'],
   ]
   steps.forEach(([title, sub], i) => {
     const y = 100 + i * 52
     parts.push(`<rect x="485" y="${y}" width="190" height="44" rx="6" fill="none" stroke="#059669" stroke-width="1"/>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="${y + 18}" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">${title}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="${y + 34}" font-size="9" fill="#059669" text-anchor="middle">${sub}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="${y + 34}" font-size="10.5" fill="#059669" text-anchor="middle">${sub}</text>`)
   })
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="336" font-size="11.5" fill="#059669" text-anchor="middle">the quotient rides on the bracket at ( x + 5 — the same shelf the arithmetic long division of FM ch. 2 used</text>')
   parts.push('</svg>')
@@ -1070,14 +1221,14 @@ function remainderMapSvg(): string {
     '<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The remainder theorem map: dividing f of x by x minus a gives a quotient and a constant remainder; substituting x equals a kills the product term, so the remainder is f of a — evaluate, never divide.">'
   )
   parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the remainder theorem: r = f(a)</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">the division identity, evaluated at the one value that kills the product term</text>')
   // the four stations
-  parts.push('<rect x="40" y="110" width="170" height="56" rx="8" fill="none" stroke="#2563eb" stroke-width="1.2"/>')
+  parts.push('<rect x="40" y="110" width="170" height="56" rx="8" fill="none" stroke="#0f766e" stroke-width="1.2"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125" y="132" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">f(x)</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125" y="152" font-size="9.5" fill="#059669" text-anchor="middle">the dividend — any polynomial</text>')
-  parts.push('<rect x="260" y="110" width="170" height="56" rx="8" fill="none" stroke="#2563eb" stroke-width="1.2"/>')
+  parts.push('<rect x="260" y="110" width="170" height="56" rx="8" fill="none" stroke="#0f766e" stroke-width="1.2"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="345" y="132" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">÷ (x − a)</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="345" y="152" font-size="9.5" fill="#059669" text-anchor="middle">the divisor gate — linear, monic</text>')
   parts.push('<rect x="480" y="88" width="180" height="50" rx="8" fill="none" stroke="#059669" stroke-width="1"/>')
@@ -1094,12 +1245,12 @@ function remainderMapSvg(): string {
   parts.push('<path d="M 345 170 C 345 240, 420 250, 474 216" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="6 4"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="292" y="232" font-size="11" fill="#64748b" font-weight="700">at x = a :</text>')
   // verdict band
-  parts.push('<rect x="30" y="272" width="660" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="272" width="660" height="40" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<rect x="60" y="280" width="180" height="24" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="296" font-size="10.5" fill="#1e293b" text-anchor="middle">f(a) = 0 · q(a) + r</text>')
   parts.push('<rect x="300" y="280" width="180" height="24" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="296" font-size="10.5" fill="#1e293b" text-anchor="middle">the product term DIES at x = a</text>')
-  parts.push('<rect x="540" y="280" width="150" height="24" rx="5" fill="none" stroke="#2563eb" stroke-width="1.2"/>')
+  parts.push('<rect x="540" y="280" width="150" height="24" rx="5" fill="none" stroke="#0f766e" stroke-width="1.2"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="615" y="296" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">so r = f(a)</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="340" font-size="11.5" fill="#059669" text-anchor="middle">evaluate, never divide — the substitution machine of 1.3, promoted to a theorem</text>')
   parts.push('</svg>')
@@ -2403,6 +2554,13 @@ answer: '$x^{2} + 4y^{2} + 9 + 4xy + 6x + 12y$',
             'So, the quotient is $x^{2} + 4x + 3$ and the remainder is $9$.',
             'Now the theorem this lesson will prove: the remainder on dividing by $x - 2$ should be $f(2) = 8 + 8 - 10 + 3 = 9$ — agreement, without dividing at all.',
           ] },
+          { kind: 'para', text: 'The tableau rewards a second look in a different medium. Cut the same division out of paper — one band for each row of the work, stacked in order — and the algorithm’s shape becomes something the hand can feel: a band laid beneath the dividend for each product, the subtraction tearing the leader away, and the final band splitting into equal blocks when the division comes out exact. Nothing in the picture below is measured; everything in it is *ordered* — the order the four moves impose on every division this chapter will run.' },
+          {
+            kind: 'image',
+            caption: 'The long-division algorithm’s shape, cut in layered paper: each torn band is one row of the tableau stacked in working order — divide the leaders, multiply the whole divisor, subtract, bring down — and when the division comes out exact, the final band splits into equal blocks with nothing left over. The scene carries the ORDER the four moves impose; the arithmetic lives in the tableau above.',
+            src: '/figures/elementary-algebra/al-dividing-polynomials.webp',
+            alt: 'A paper-cut layered collage on cream: horizontal bands of torn amber, orange and teal paper stacked in rows like a division worksheet, one band split into three equal paper blocks, soft paper shadows.',
+          },
           { kind: 'para', text: 'The non-exact case is the norm, not the exception — and the stop rule is what makes it honest. Hall and Knight’s art. 54: when the division is not exact, carry on **until the remainder is of lower dimensions than the divisor** — lower total degree in the letter part. The remainder is then too small to hide another copy of the divisor: any further subtraction would go negative, the same impossibility that stops FM’s digit division. Division by $x^{3}$, say, must stop by degree 2; division by a linear $x - a$ must stop by degree 0 — the remainder is a bare number.' },
           { kind: 'callout', tone: 'warn', title: 'Caution — zero coefficients for the missing degrees', text: 'The classic long-division wreck: dividing $x^{4} + 16$ by $x + 2$ without writing the missing powers. The dividend must be read $x^{4} + 0x^{3} + 0x^{2} + 0x + 16$ — three explicit zero seats — or the bring-downs misalign and the subtractions mix degrees. Done properly: quotient $x^{3} - 2x^{2} + 4x - 8$ with remainder $32$ — and the remainder theorem confirms it instantly: $f(-2) = 16 + 16 = 32$. Skipped seats do not merely inconvenience; they produce confidently wrong quotients, the polynomial twin of FM’s place-value misalignment. Zero coefficients are cheap; wrong columns are not.' },
           { kind: 'para', text: 'The arrangement itself is a choice. Descending powers is the working default, but Hall and Knight demonstrate the **ascending** arrangement on exactly the kind of divisor that descends handles awkwardly — a divisor written with its constant first. Their example: divide $15a^{4} + 2a^{3} - 39a^{2} - 16a + 10$ by $2 - 4a - 5a^{2}$, ascending, and the quotient reads $5 + 2a - 3a^{2}$ with remainder $0$ — the same work run from the small end. The direction is a bookkeeping preference; the identity it serves does not care.' },
@@ -2639,6 +2797,12 @@ answer: '$x^{2} + 4y^{2} + 9 + 4xy + 6x + 12y$',
                       'Check: $(x + 5)(x + 4) = x^{2} + 9x + 20$ — agreement; and the theorem’s read: $f(-5) = 25 - 45 + 20 = 0$.',
                     ],
                     answer: '$x + 4$, remainder $0$',
+                    figures: [
+                      {
+                        caption: 'This solution’s four moves run twice on $(x^{2} + 9x + 20) \\div (x + 5)$: the leaders divide to $x$ then $4$, each product writes the whole divisor beneath, and the second subtraction lands on $0$ — quotient $x + 4$, remainder $0$.',
+                        svg: solLongDivMovesSvg(),
+                      },
+                    ],
                   },
                   {
                     q: 'Divide $(x^{2} - 3x - 28)$ by $(x + 4)$ by long division.',
@@ -2674,6 +2838,12 @@ answer: '$x^{2} + 4y^{2} + 9 + 4xy + 6x + 12y$',
                       'Check honestly: long division gives quotient $x^{2} + 5x + 6$ and remainder $14$ — and $(x - 2)(x^{2} + 5x + 6) + 14 = x^{3} + 3x^{2} - 4x + 2$ — agreement.',
                     ],
                     answer: '$14$',
+                    figures: [
+                      {
+                        caption: 'This solution’s evaluate-never-divide read: each term of $f$ lands on its value at $x = 2$ — $8$, $12$, $-8$, $2$ — and the strip sums to $14$, the remainder, with the division never performed.',
+                        svg: solRemThmStrip14Svg(),
+                      },
+                    ],
                   },
                   {
                     q: 'Find the remainder when $(2x^{3} - 5x + 1)$ is divided by $(x + 1)$ — and mind the sign.',
@@ -2699,6 +2869,12 @@ answer: '$x^{2} + 4y^{2} + 9 + 4xy + 6x + 12y$',
                       'Check: with $k = -6$, $f(-1) = -1 - 6 + 5 + 3 = 1$ — the condition met (and $k = -5$ would leave $2$ — the near miss priced).',
                     ],
                     answer: '$k = -6$',
+                    figures: [
+                      {
+                        caption: 'This solution’s $k$-hunt as a balance: $f(-1)$ collects to $-1 + k + 5 + 3 = k + 7$, the demand sets $k + 7 = 1$, and the box solves $k = -6$ — the $k = -5$ near miss priced in the footer.',
+                        svg: solKHuntSvg(),
+                      },
+                    ],
                   },
                   {
                     q: 'Show that $(x - 3)$ is a factor of $(x^{3} - 6x^{2} + 11x - 6)$, and find the quotient.',
@@ -2725,6 +2901,12 @@ answer: '$x^{2} + 4y^{2} + 9 + 4xy + 6x + 12y$',
                       'Hence the pair of divisions proves the two-step difference of squares $x^{4} - 1 = (x^{2} + 1)(x + 1)(x - 1)$ — 3.3’s chained identity, now earned from division.',
                     ],
                     answer: 'quotients $x^{3} - x^{2} + x - 1$ and $x^{3} + x^{2} + x + 1$, both remainder $0$ — proving $x^{4} - 1 = (x^{2} + 1)(x^{2} - 1)$',
+                    figures: [
+                      {
+                        caption: 'This solution’s mirrored pair side by side: dividing $x^{4} - 1$ by $x + 1$ and by $x - 1$ gives the sign-flipped quotients $x^{3} - x^{2} + x - 1$ and $x^{3} + x^{2} + x + 1$, both remainder $0$ — the chained identity.',
+                        svg: solMirrorDivsSvg(),
+                      },
+                    ],
                   },
                 ],
               },

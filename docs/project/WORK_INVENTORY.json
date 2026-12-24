@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-25 03:07:11 (Asia/Kolkata)",
+  "generated": "2026-12-25 04:24:10 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -6766,8 +6766,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4246,
-                "readMins": 21,
+                "words": 4543,
+                "readMins": 23,
                 "concepts": [
                   "the division identity f = d·q + r",
                   "long division on descending powers",
@@ -6796,10 +6796,11 @@
                   "cengage-jee-style"
                 ],
                 "blockCounts": {
-                  "para": 15,
+                  "para": 16,
                   "heading": 5,
                   "figure": 2,
                   "example": 4,
+                  "image": 1,
                   "callout": 4,
                   "equation": 2,
                   "derivation": 2,
@@ -6828,7 +6829,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 19295
+            "words": 19592
           },
           {
             "number": 4,
@@ -109480,13 +109481,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 726,
-      "totalLines": 882257,
+      "totalLines": 882439,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 837362,
+        "src/data/library (content model + books)": 837544,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -210688,6 +210689,78 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "d791e2055ec948929ce6750622165c04d0337768",
+      "short": "d791e205",
+      "date": "2026-12-24 21:37",
+      "message": "maths RUN 159 close: ledgers appended (both WORKLOGs + both DETAILED_LOGs + PROGRESS mathsRun159 + SOURCE_LOG cg-ch05-ground + WORK_INVENTORY regenerated) + the pointer → RUN 160 DEBT-FIRST (5.3 orchestrator-writes first-try, then the close chain assemble_cg5→ch-05.ts→book.ts swap→verify-book6-ch05→pack→build→e2e-cg5, then the THREE-fires-old SVG/VLM audit debt); the 5.2 body's two thinking-out-loud artifacts cleaned to exact math in the same commit. Chapter OPEN 2 of 3, book.ts untouched, no lesson in flight. No token in any file",
+      "filesChanged": 8,
+      "insertions": 383,
+      "deletions": 369,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 347,
+          "del": 367
+        }
+      ]
+    },
+    {
+      "sha": "3bfe75469f132d98e026a8b75be5c01da597fc29",
+      "short": "3bfe7546",
+      "date": "2026-12-24 21:37",
+      "message": "maths RUN 159 push record: 255ac62e..d791e205 synced (4 pushes total this run: 345130fa/aa911336/255ac62e/d791e205); ls-remote == HEAD == d791e205 verified; the exam-gap + ENG collisions ridden by FIRST-SHIPPED-STANDS rebases; no token",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -210697,17 +210770,17 @@
     "chaptersWritten": 247,
     "chaptersInProgress": 0,
     "lessonsWritten": 1114,
-    "wordsAuthored": 8578574,
+    "wordsAuthored": 8578871,
     "termsDefined": 9957,
     "quizItems": 5570,
     "exerciseQuestions": 12753,
     "blockTotals": {
-      "para": 25796,
+      "para": 25797,
       "callout": 6966,
       "heading": 7385,
       "list": 970,
       "terms": 1424,
-      "image": 149,
+      "image": 150,
       "equation": 1259,
       "figure": 4128,
       "derivation": 1750,

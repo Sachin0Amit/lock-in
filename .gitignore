@@ -2488,3 +2488,9 @@ strays-backup*
 !/scripts/e2e-hin-54.page.js
 !/scripts/e2e-hin-ch5.sh
 !/scripts/sweep_vlm_hin_ch5.sh
+# exception: the figures-lane viewport per-figure capture instrument (run 61)
+!/scripts/capture-figs-viewport.sh
+# exception: the strict VLM audit runner over the viewport crops
+!/scripts/vlm_audit.sh
+# exception: the dev/prod server self-heal probe (servers die between calls)
+!/scripts/dev_up.sh
