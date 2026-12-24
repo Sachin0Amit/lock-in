@@ -73,10 +73,10 @@ function alg51InsertionTreeSvg(): string {
   ${badge(92, '0')}${badge(182, '1')}${badge(272, '2')}${badge(362, '3')}
   ${edge(450, 92, 290, 182, 'bash &lt; fork', 352, 124)}
   ${edge(450, 92, 610, 182, 'kill > fork', 556, 124)}
-  ${edge(290, 182, 380, 272, 'cron > bash', 348, 230)}
-  ${edge(610, 182, 530, 272, 'grep &lt; kill', 546, 230)}
-  ${edge(610, 182, 690, 272, 'nice > kill', 674, 230)}
-  ${edge(690, 272, 770, 362, 'tar > nice', 754, 320)}
+  ${edge(290, 182, 380, 272, 'cron > bash', 296, 230)}
+  ${edge(610, 182, 530, 272, 'grep &lt; kill', 522, 230)}
+  ${edge(610, 182, 690, 272, 'nice > kill', 700, 230)}
+  ${edge(690, 272, 770, 362, 'tar > nice', 782, 320)}
   ${nullLine(290, 182, 205, 272)}${nullSq(205, 272)}
   ${nullLine(380, 272, 330, 352)}${nullSq(330, 352)}
   ${nullLine(380, 272, 430, 352)}${nullSq(430, 352)}

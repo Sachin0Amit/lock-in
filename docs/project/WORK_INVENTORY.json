@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-24 04:27:36 (Asia/Kolkata)",
+  "generated": "2026-12-24 05:50:41 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -36011,7 +36011,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10583,
+                "words": 10571,
                 "readMins": 53,
                 "concepts": [
                   "The cure proved: five color clauses as a height CONTRACT — every node red or black, the root black, NIL black, red nodes have black children, every root-to-NIL path carries the same black count",
@@ -36188,7 +36188,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 43046
+            "words": 43034
           },
           {
             "number": 6,
@@ -108772,13 +108772,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 723,
-      "totalLines": 876088,
+      "totalLines": 876087,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 831193,
+        "src/data/library (content model + books)": 831192,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -208882,13 +208882,13 @@
       ]
     },
     {
-      "sha": "ad3209776e65adb6f2846c582f3f24784d609379",
-      "short": "ad320977",
+      "sha": "186523b06c5cdad69902a4730ce636d0c4c1e1d7",
+      "short": "186523b0",
       "date": "2026-12-23 22:55",
       "message": "figures lane: run 59 — elementary-algebra 3.2 'Adding, Subtracting and Multiplying Polynomials' enriched: Step-0 stale-tree reconcile at scale (630 commits integrated, 2760 strays classified by blob hash — 144 tracked OLDER snapshots, 2592 byte-identical echoes, 12 stale intermediates backed up, 0 novel work lost, ff-merge e9e08356->545c1f8d); Pass A both body figures FIXED at source — six #2563eb blue palette breaches recolored teal #0f766e (the section-2.7 law) + the ambiguous '× | x −4' header split into three recomputed labels (x=45/125/265), the VLM's banner-clip/stray-heading/dark-caption claims all OVERTURNED by generous-margin re-crops (the run-58 artifact class); Pass B slot-4 paper-cut collage: THREE strict-gate generations across three scenes ALL REJECTED (wood/3D, photographic, scene drift), no raster shipped, rejected PNG deleted, cursor STAYS 4 per the run-53 law; Pass C +6 solution SVGs wired with code-verified values (S1 sum/difference columns with the flip chip 7x-4/3x+10, S2 half-flip-trap columns 2x^2-3x+5, S3 cancellation grid x^4-4, S4 two-pass walk x^3+7x^2+14x+8, S5 drop/vanish/keep degree census, S6 coefficient-row discs with parent arrows 3=2+1/3=1+2/6=3+3) — one real VLM catch fixed at source (S4's fourth gather chip overflowed its band 10px; re-seated 44/205/366/527 w=148); DOM 0 across all 8 expanded SVGs; VLM light+dark PASS 8/8; gates: scoped tsc 0 / scoped eslint 0 / pack verify PASS / route 200 / KaTeX 0 / 390px no overflow / server log clean / verify-book3-ch03 436/436 GREEN; the OOM law rode hard (dev compile OOM-killed 3x, prod-standalone carried the audits, two capped-heap builds); ledgers: WORKLOG root+project + FIGURE_AUDIT_LOG (9 lines) + queue 3.2->done (8 figs) + pointer -> 3.3 (run 60, cursor 4) + PROGRESS figuresLaneRun59 + WORK_INVENTORY regenerated + DETAILED_LOG; no raster -> no SOURCE_LOG entry; no token in any file",
       "filesChanged": 9,
-      "insertions": 14317,
-      "deletions": 14438,
+      "insertions": 14380,
+      "deletions": 13981,
       "files": [
         {
           "path": "WORKLOG.md",
@@ -208927,13 +208927,34 @@
         },
         {
           "path": "docs/project/WORK_INVENTORY.json",
-          "add": 37,
-          "del": 464
+          "add": 100,
+          "del": 7
         },
         {
           "path": "src/data/library/books/mathematics/elementary-algebra/ch-03.ts",
           "add": 265,
           "del": 8
+        }
+      ]
+    },
+    {
+      "sha": "095360e37fc6ef02860b4a9f09b96bb393239d5d",
+      "short": "095360e3",
+      "date": "2026-12-23 22:57",
+      "message": "figures lane: run 59 push record — 612d20dd..186523b0 synced (the CS RUN 73 non-ff reconcile ridden by the FIRST-SHIPPED-STANDS rebase; PROGRESS.json key-merged with the mid-rebase repair verified VALID, WORK_INVENTORY regenerated on the union tree, pack verify PASS 1103; ls-remote == HEAD == 186523b0 verified) — no token in any file",
+      "filesChanged": 2,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
         }
       ]
     }
@@ -208945,7 +208966,7 @@
     "chaptersWritten": 244,
     "chaptersInProgress": 0,
     "lessonsWritten": 1103,
-    "wordsAuthored": 8494478,
+    "wordsAuthored": 8494466,
     "termsDefined": 9877,
     "quizItems": 5515,
     "exerciseQuestions": 12597,

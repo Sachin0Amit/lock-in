@@ -62,7 +62,7 @@ function alg51ChainWorstSvg(): string {
   <text x="480" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE CHAIN AND THE WITNESS — same keys, two insertion orders</text>
   <text x="480" y="46" text-anchor="middle" font-size="11" fill="#64748b">sorted inserts push every key right forever; the witness order spreads them over three levels</text>
   ${art}
-  <rect x="330" y="205" width="212" height="54" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+  <rect x="318" y="205" width="236" height="54" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
   <text x="436" y="228" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">height 6 = n − 1</text>
   <text x="436" y="248" text-anchor="middle" font-size="10.5" fill="#dc2626">every insert went right — the worst case</text>
   <rect x="330" y="283" width="212" height="40" rx="9" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5"/>
@@ -75,7 +75,6 @@ function alg51ChainWorstSvg(): string {
   <rect x="596" y="316" width="240" height="54" rx="9" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
   <text x="716" y="339" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">height 3 — the witness order</text>
   <text x="716" y="359" text-anchor="middle" font-size="10.5" fill="#059669">hunt for tar: 3 levels down the right spine</text>
-  <text x="250" y="418" text-anchor="middle" font-size="10.5" fill="#64748b">seven discs, one vertical run</text>
   <text x="480" y="418" text-anchor="middle" font-size="11" fill="#334155">the insertion order alone sets the height — 6 versus 3 on the same seven keys; the chain IS the linear hunt</text>
 </svg>`
 }

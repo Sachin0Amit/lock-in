@@ -125,10 +125,10 @@ function alg51InsertionTreeSvg(): string {
   ${badge(92, '0')}${badge(182, '1')}${badge(272, '2')}${badge(362, '3')}
   ${edge(450, 92, 290, 182, 'bash &lt; fork', 352, 124)}
   ${edge(450, 92, 610, 182, 'kill > fork', 556, 124)}
-  ${edge(290, 182, 380, 272, 'cron > bash', 348, 230)}
-  ${edge(610, 182, 530, 272, 'grep &lt; kill', 546, 230)}
-  ${edge(610, 182, 690, 272, 'nice > kill', 674, 230)}
-  ${edge(690, 272, 770, 362, 'tar > nice', 754, 320)}
+  ${edge(290, 182, 380, 272, 'cron > bash', 296, 230)}
+  ${edge(610, 182, 530, 272, 'grep &lt; kill', 522, 230)}
+  ${edge(610, 182, 690, 272, 'nice > kill', 700, 230)}
+  ${edge(690, 272, 770, 362, 'tar > nice', 782, 320)}
   ${nullLine(290, 182, 205, 272)}${nullSq(205, 272)}
   ${nullLine(380, 272, 330, 352)}${nullSq(330, 352)}
   ${nullLine(380, 272, 430, 352)}${nullSq(430, 352)}
@@ -323,7 +323,7 @@ function alg51ChainWorstSvg(): string {
   <text x="480" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE CHAIN AND THE WITNESS — same keys, two insertion orders</text>
   <text x="480" y="46" text-anchor="middle" font-size="11" fill="#64748b">sorted inserts push every key right forever; the witness order spreads them over three levels</text>
   ${art}
-  <rect x="330" y="205" width="212" height="54" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+  <rect x="318" y="205" width="236" height="54" rx="9" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
   <text x="436" y="228" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">height 6 = n − 1</text>
   <text x="436" y="248" text-anchor="middle" font-size="10.5" fill="#dc2626">every insert went right — the worst case</text>
   <rect x="330" y="283" width="212" height="40" rx="9" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5"/>
@@ -336,7 +336,6 @@ function alg51ChainWorstSvg(): string {
   <rect x="596" y="316" width="240" height="54" rx="9" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
   <text x="716" y="339" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e293b">height 3 — the witness order</text>
   <text x="716" y="359" text-anchor="middle" font-size="10.5" fill="#059669">hunt for tar: 3 levels down the right spine</text>
-  <text x="250" y="418" text-anchor="middle" font-size="10.5" fill="#64748b">seven discs, one vertical run</text>
   <text x="480" y="418" text-anchor="middle" font-size="11" fill="#334155">the insertion order alone sets the height — 6 versus 3 on the same seven keys; the chain IS the linear hunt</text>
 </svg>`
 }
@@ -861,7 +860,7 @@ export const blocks52a: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'Figure 1. The color contract as a panel: five chip rows, one clause per row, each stamped with its role in the height proof and a tiny glyph; the footer splits the clauses into the three the proof spends (2, 4, 5) and the two that anchor its endpoints (1, 3).',
+    caption: 'The color contract as a panel: five chip rows, one clause per row, each stamped with its role in the height proof and a tiny glyph; the footer splits the clauses into the three the proof spends (2, 4, 5) and the two that anchor its endpoints (1, 3).',
     svg: alg52ColorContractSvg(),
   },
   {
@@ -1118,7 +1117,7 @@ function alg52SingleRotationSvg(): string {
   <rect x="60" y="322" width="13" height="13" fill="#1e293b" stroke="#64748b" stroke-width="0.7"/>
   <rect x="104" y="322" width="13" height="13" fill="#1e293b" stroke="#64748b" stroke-width="0.7"/>
   <text x="190" y="352" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">clause 4 violated: red parent 5R over red child 1R</text>
-  <text x="190" y="370" text-anchor="middle" font-size="11.5" fill="#334155">the uncle is the NIL sentinel — black, so colors alone cannot repair this</text>
+  <text x="250" y="370" text-anchor="middle" font-size="11.5" fill="#334155">the uncle is the NIL sentinel — black, so colors alone cannot repair this</text>
   <path d="M 132 172 Q 185 62 258 104" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4"/>
   <polygon points="266,109 250,108 255,96" fill="#7c3aed"/>
   <text x="490" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c3aed">ONE right rotation at 10</text>
@@ -1225,7 +1224,7 @@ function alg52DoubleRotationSvg(): string {
   <text x="910" y="313" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">in-order: 1R · 5B · 10R</text>
   <rect x="800" y="330" width="220" height="26" rx="6" fill="#e2e8f0"/>
   <text x="910" y="347" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">bh 2 · 2 levels · bill (1, 2)</text>
-  <text x="910" y="382" text-anchor="middle" font-size="11.5" fill="#334155">same final tree as [10, 5, 1] — the rotations converge</text>
+  <text x="780" y="382" text-anchor="middle" font-size="11.5" fill="#334155">same final tree as [10, 5, 1] — the rotations converge</text>
   <text x="530" y="412" text-anchor="middle" font-size="11.5" fill="#64748b">the cap, priced: no insertion ever needs more than two rotations — one to straighten a zigzag, one to finish</text>
 </svg>`
 }
@@ -1306,7 +1305,7 @@ export const blocks52b: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'Figure 2. The insert-36 cascade alone: the three-node family (parent 41R, child 36R, uncle 8R, grandparent 23B) before and after the flip, the arrow labeled with the two black flips and the grandparent red, the root re-black coda stamped, bill (3, 0) boxed.',
+    caption: 'The insert-36 cascade alone: the three-node family (parent 41R, child 36R, uncle 8R, grandparent 23B) before and after the flip, the arrow labeled with the two black flips and the grandparent red, the root re-black coda stamped, bill (3, 0) boxed.',
     svg: alg52RecolorCascadeSvg(),
   },
   {
@@ -1323,7 +1322,7 @@ export const blocks52b: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'Figure 3. The witness tree\'s growth in three frames: after 23, 41, 8 (black root, two red children, the NIL sentinels drawn); after 36 (the cascade\'s flips stamped R→B with the root\'s B→R→B coda); and the final nine-key tree with every node\'s color, the in-order strip 3R 8B 14R 23B 36B 41R 47R 55B 61R printed beneath in each key\'s own color.',
+    caption: 'The witness tree\'s growth in three frames: after 23, 41, 8 (black root, two red children, the NIL sentinels drawn); after 36 (the cascade\'s flips stamped R→B with the root\'s B→R→B coda); and the final nine-key tree with every node\'s color, the in-order strip 3R 8B 14R 23B 36B 41R 47R 55B 61R printed beneath in each key\'s own color.',
     svg: alg52WitnessGrowthSvg(),
   },
   {
@@ -1340,7 +1339,7 @@ export const blocks52b: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'Figure 4. The [10, 5, 1] straight-line case: before (red parent 5R over red child 1R, black NIL uncle, sentinels drawn), the recolor pair stamped, the single right-rotation arc at 10 drawn as the only structural move, and the after tree 5B with red children 1R and 10R — bill (1, 1).',
+    caption: 'The [10, 5, 1] straight-line case: before (red parent 5R over red child 1R, black NIL uncle, sentinels drawn), the recolor pair stamped, the single right-rotation arc at 10 drawn as the only structural move, and the after tree 5B with red children 1R and 10R — bill (1, 1).',
     svg: alg52SingleRotationSvg(),
   },
   {
@@ -1353,7 +1352,7 @@ export const blocks52b: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'Figure 5. The [10, 1, 5] zigzag case in three frames: the zigzag violation, the one left rotation at 1 that straightens it, the same two recolors stamped on frame B, and the one right rotation at 10 into the final tree 1R · 5B · 10R — identical to the straight-line witness, bill (1, 2).',
+    caption: 'The [10, 1, 5] zigzag case in three frames: the zigzag violation, the one left rotation at 1 that straightens it, the same two recolors stamped on frame B, and the one right rotation at 10 into the final tree 1R · 5B · 10R — identical to the straight-line witness, bill (1, 2).',
     svg: alg52DoubleRotationSvg(),
   },
   {
@@ -1424,7 +1423,7 @@ export const blocks52b: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'Figure 6. The ceiling 2 lg(n+1) against the perfect floor ceil lg(n+1) at n = 7, 15, 1023 and 1,000,000: paired bars 6/3, 8/4, 20/10 and 39.86/20 — the ceiling never exceeds double the perfect shape, and the million-key row prices the exact arithmetic.',
+    caption: 'The ceiling 2 lg(n+1) against the perfect floor ceil lg(n+1) at n = 7, 15, 1023 and 1,000,000: paired bars 6/3, 8/4, 20/10 and 39.86/20 — the ceiling never exceeds double the perfect shape, and the million-key row prices the exact arithmetic.',
     svg: alg52GuaranteeChartSvg(),
   },
   {
@@ -1936,8 +1935,8 @@ function alg53SizeTreeSvg(): string {
     art += `<text x="${n.x}" y="${n.y + 50}" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">s = ${n.s}</text>`
   }
   art += `<text x="520" y="56" text-anchor="middle" font-size="11.5" fill="#334155">root size = 1 + 3 (left subtree) + 3 (right subtree) = 7 — the whole tree, counted at the root</text>`
-  art += `<text x="520" y="412" text-anchor="middle" font-size="11.5" fill="#334155">every leaf carries 1 — a subtree of itself alone; 8 and 26 each root three nodes (themselves plus two leaves)</text>`
-  art += `<text x="520" y="440" text-anchor="middle" font-size="11.5" fill="#64748b">shape: root 20; 8 with children 3 and 12; 26 with children 23 and 31 — the plain BST on insert order 20, 8, 26, 3, 12, 23, 31</text>`
+  art += `<text x="520" y="424" text-anchor="middle" font-size="11.5" fill="#334155">every leaf carries 1 — a subtree of itself alone; 8 and 26 each root three nodes (themselves plus two leaves)</text>`
+  art += `<text x="520" y="456" text-anchor="middle" font-size="11.5" fill="#64748b">shape: root 20; 8 with children 3 and 12; 26 with children 23 and 31 — the plain BST on insert order 20, 8, 26, 3, 12, 23, 31</text>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 470" role="img" aria-label="The order-statistic witness tree in its pinned shape. The root is 20 with a size chip of 7, its left child is 8 with size 3 and its right child is 26 with size 3, and the four leaves 3, 12, 23 and 31 each carry a size chip of 1. The annotation above the root reads the root size as 1 plus 3 plus 3 equals 7, and the legend fixes the shape as the plain binary search tree on the insert order 20, 8, 26, 3, 12, 23, 31." font-family="ui-sans-serif, system-ui, sans-serif">
   <text x="520" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE OS WITNESS — SEVEN KEYS, EVERY NODE CARRYING ITS SUBTREE SIZE</text>
   ${art}
@@ -2538,7 +2537,7 @@ function alg53SelectSolSvg(): string {
   art += `<text x="540" y="282" font-size="12" fill="#334155">the left subtree carries size 1 (node 23), and the</text>`
   art += `<text x="540" y="304" font-size="12" fill="#334155">carried rank equals the node's local rank: i = 2 = 1 + 1</text>`
   art += `<text x="540" y="332" font-size="13" font-weight="700" fill="#1e293b">stop — select(6) = 26, two nodes visited</text>`
-  art += `<text x="520" y="404" text-anchor="middle" font-size="11.5" fill="#64748b">violet: the walk's single right turn · green ring: the stop node · blue chips: the size carries consulted</text>`
+  art += `<text x="520" y="424" text-anchor="middle" font-size="11.5" fill="#64748b">violet: the walk's single right turn · green ring: the stop node · blue chips: the size carries consulted</text>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 430" role="img" aria-label="The select(6) walk as a solution diagram. At the root 20 the left subtree carries size 3 and the rank 6 exceeds 3 plus 1, so the violet path takes the single right turn and the carry subtracts four: the rank becomes 2. At 26 the left subtree carries size 1 and the carried rank 2 equals 1 plus 1, the stop case, so the walk stops with node 26 ringed green. The verdict reads select(6) equals 26 with two nodes visited, matching the sixth entry of the in-order list 3, 8, 12, 20, 23, 26, 31." font-family="ui-sans-serif, system-ui, sans-serif">
   <text x="520" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">SOLUTION — select(6): ONE RIGHT TURN, ONE STOP CASE</text>
   ${art}
@@ -2882,7 +2881,7 @@ function alg54AddressSpectrumSvg(): string {
   art += `<polygon points="410,314 420,319 410,324" fill="#059669"/>`
   art += `<rect x="424" y="304" width="90" height="30" rx="6" fill="#ffffff" stroke="#059669" stroke-width="2"/>`
   art += `<text x="469" y="324" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">slot 6</text>`
-  art += `<text x="424" y="352" font-size="10.5" fill="#64748b">no comparisons spent on the way in — the randomization is the price</text>`
+  art += `<text x="424" y="360" font-size="10.5" fill="#64748b">no comparisons spent on the way in — the randomization is the price</text>`
   art += `<text x="480" y="390" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">three ways to name where a key lives — one buys order, one guarantees depth, one computes the address and prices it in expectation</text>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" role="img" aria-label="The addressing spectrum as three lanes with their cost tags. Direct addressing keeps a cell for every possible key, so lookup is constant time but the space is the whole key universe, here shown holding the register keys 7 through 55 in cells labeled by the keys themselves. Comparison search descends a decision tree whose every question is an ordering question, and its depth floor of ceiling lg of n plus 1 comparisons is guaranteed, about 10 comparisons at n equals 1000. Hashing computes the address directly from the key's value, illustrated by 55 entering the function k mod 7 and landing in slot 6 with no comparisons spent, at an expected cost of 1 plus the load factor alpha." font-family="ui-sans-serif, system-ui, sans-serif">
   <rect x="0" y="0" width="980" height="400" fill="#ffffff"/>
@@ -3131,11 +3130,11 @@ function alg54MultiplicativeSvg(): string {
   }
   art += `<text x="80" y="150" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">h(k) =</text>`
   art += `<text x="80" y="166" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">⌊8 · frac(A·k)⌋</text>`
-  art += `<rect x="150" y="246" width="710" height="54" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>`
+  art += `<rect x="120" y="246" width="770" height="54" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>`
   art += `<text x="505" y="269" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">A = (√5 − 1)/2 = 0.6180339887498949 — the golden-ratio conjugate, one multiply and one truncate</text>`
   art += `<text x="505" y="290" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">no division, no primality requirement — and no magic: each key advances frac by frac(8A) = 0.944272, a slow glide</text>`
-  art += `<rect x="150" y="318" width="710" height="66" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>`
-  art += `<text x="505" y="343" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">THE HONEST CENSUS — slots [2, 2, 1, 1, 0, 0, 7]: FOUR distinct slots, pairs at slots 2, 1, 0, and 55 alone at slot 7</text>`
+  art += `<rect x="120" y="318" width="770" height="66" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>`
+  art += `<text x="505" y="343" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">THE HONEST CENSUS — slots [2, 2, 1, 1, 0, 0, 7]: FOUR distinct slots, pairs at slots 2, 1, 0, and 55 alone at slot 7</text>`
   art += `<text x="505" y="368" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7c3aed">the golden-ratio constant did not cure this register — the cure was the prime modulus m = 7 of part A</text>`
   art += `<text x="490" y="412" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">seven keys sample seven points of a gentle glide — adjacent progression keys stay adjacent until the wrap, and the pairs are the receipt</text>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" role="img" aria-label="The multiplicative method applied to the register 7, 15, 23, 31, 39, 47, 55 with m equals 8 and the golden-ratio constant A equals 0.6180339887498949, using h of k equals floor of 8 times the fractional part of A times k. The table shows slot 0 holding the pair 39 and 47, slot 1 holding the pair 23 and 31, slot 2 holding the pair 7 and 15, slots 3 through 6 empty, and slot 7 holding 55 alone — the pinned census 2, 2, 1, 1, 0, 0, 7 with four distinct slots. The note box gives the constant and the honest conclusion: the golden-ratio constant did not cure this register; the cure was the prime modulus m equals 7." font-family="ui-sans-serif, system-ui, sans-serif">
@@ -3156,30 +3155,30 @@ function alg54UniversalFamilySvg(): string {
   for (const t of [0, 35, 70, 105, 140]) {
     const y = base - t * scale
     art += `<line x1="120" y1="${y}" x2="930" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`
-    art += `<text x="112" y="${y + 4}" text-anchor="end" font-size="10.5" fill="#64748b">${t}</text>`
+    art += `<text x="94" y="${y + 4}" text-anchor="end" font-size="10.5" fill="#64748b">${t}</text>`
   }
   art += `<line x1="120" y1="${base}" x2="930" y2="${base}" stroke="#334155" stroke-width="1.6"/>`
-  const bar = (cx: number, count: number, fill: string, stroke: string): string => {
+  const bar = (cx: number, count: number, fill: string, stroke: string, dx = 0): string => {
     const h = count * scale
     return `<rect x="${cx - 80}" y="${base - h}" width="160" height="${h}" fill="${fill}" fill-opacity="0.75" stroke="${stroke}" stroke-width="1.8"/>` +
-      `<text x="${cx}" y="${base - h + 24}" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">${count}</text>`
+      `<text x="${cx + dx}" y="${base - h + 24}" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">${count}</text>`
   }
   art += bar(180, 112, '#059669', '#059669')
-  art += bar(460, 128, '#2563eb', '#2563eb')
+  art += bar(460, 128, '#2563eb', '#2563eb', -30)
   art += bar(740, 32, '#64748b', '#334155')
   const ex = 180 + 0.705882 * 280
   art += `<line x1="${ex}" y1="${top}" x2="${ex}" y2="${base}" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="7 4"/>`
   art += `<text x="${ex - 8}" y="100" text-anchor="end" font-size="11" font-weight="700" fill="#2563eb">E[pairs] = 12/17 = 0.705882</text>`
   const bx = 180 + 280
   art += `<line x1="${bx}" y1="${top}" x2="${bx}" y2="${base}" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="3 4"/>`
-  art += `<text x="${bx + 8}" y="118" text-anchor="start" font-size="11" font-weight="700" fill="#7c3aed">the universal bound: C(4,2)/m = 1</text>`
+  art += `<text x="${bx + 8}" y="98" text-anchor="start" font-size="11" font-weight="700" fill="#7c3aed">the universal bound: C(4,2)/m = 1</text>`
   art += `<text x="180" y="380" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">0 pairs</text>`
   art += `<text x="460" y="380" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">1 pair</text>`
   art += `<text x="740" y="380" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">2 pairs</text>`
   art += `<text x="60" y="66" font-size="11" font-weight="700" fill="#334155">functions (count)</text>`
   art += `<text x="525" y="404" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">collision pairs per function — linear scale</text>`
   art += `<rect x="120" y="420" width="810" height="36" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>`
-  art += `<text x="525" y="443" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">112 collision-free · 128 one-pair · 32 two-pair · 0 collapses — 192 total pairs = 272 × 12/17, every pair colliding in exactly 32 functions</text>`
+  art += `<text x="525" y="443" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">112 collision-free · 128 one-pair · 32 two-pair · 0 collapses — 192 total pairs = 272 × 12/17</text>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" role="img" aria-label="The universal-family census as a histogram over all 272 functions of the family h a b equals ((a k plus b) mod 17) mod 6 on the witness keys 2, 5, 10 and 14. On a linear count axis, 112 functions produce zero collision pairs, 128 produce exactly one pair, and 32 produce two pairs; a dashed blue marker sits at the expected pairs per function, 12 over 17 equals 0.705882, and a dashed purple marker marks the universal bound C of 4 choose 2 over m equals 1, which the expectation stays under. The strip below totals 192 colliding pairs and records that every one of the six witness pairs collides in exactly 32 functions and that zero functions collapse all four keys." font-family="ui-sans-serif, system-ui, sans-serif">
   <rect x="0" y="0" width="980" height="470" fill="#ffffff"/>
   <text x="490" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE UNIVERSAL-FAMILY CENSUS — ALL 272 FUNCTIONS, p = 17, m = 6, KEYS [2, 5, 10, 14]</text>
@@ -3212,7 +3211,7 @@ function alg54ChainingCensusSvg(): string {
     if (r.empty) {
       art += `<rect x="180" y="${y}" width="90" height="40" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>`
       art += `<text x="225" y="${y + 25}" text-anchor="middle" font-size="11" font-weight="600" fill="#94a3b8">empty</text>`
-      art += `<text x="300" y="${y + 25}" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">an unsuccessful hit here costs 1 probe — the null check</text>`
+      art += `<text x="290" y="${y + 25}" font-size="11" font-weight="600" fill="#64748b">an unsuccessful hit here costs 1 probe — the null check</text>`
     }
   })
   art += `<text x="300" y="352" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">one representative configuration — the multiplicative witness's own placement of six keys (chains 2, 2, 2, 0) — NOT the census average</text>`

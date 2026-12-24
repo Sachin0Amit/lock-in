@@ -76,8 +76,8 @@ function alg53SizeTreeSvg(): string {
     art += `<text x="${n.x}" y="${n.y + 50}" text-anchor="middle" font-size="12" font-weight="700" fill="#2563eb">s = ${n.s}</text>`
   }
   art += `<text x="520" y="56" text-anchor="middle" font-size="11.5" fill="#334155">root size = 1 + 3 (left subtree) + 3 (right subtree) = 7 — the whole tree, counted at the root</text>`
-  art += `<text x="520" y="412" text-anchor="middle" font-size="11.5" fill="#334155">every leaf carries 1 — a subtree of itself alone; 8 and 26 each root three nodes (themselves plus two leaves)</text>`
-  art += `<text x="520" y="440" text-anchor="middle" font-size="11.5" fill="#64748b">shape: root 20; 8 with children 3 and 12; 26 with children 23 and 31 — the plain BST on insert order 20, 8, 26, 3, 12, 23, 31</text>`
+  art += `<text x="520" y="424" text-anchor="middle" font-size="11.5" fill="#334155">every leaf carries 1 — a subtree of itself alone; 8 and 26 each root three nodes (themselves plus two leaves)</text>`
+  art += `<text x="520" y="456" text-anchor="middle" font-size="11.5" fill="#64748b">shape: root 20; 8 with children 3 and 12; 26 with children 23 and 31 — the plain BST on insert order 20, 8, 26, 3, 12, 23, 31</text>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 470" role="img" aria-label="The order-statistic witness tree in its pinned shape. The root is 20 with a size chip of 7, its left child is 8 with size 3 and its right child is 26 with size 3, and the four leaves 3, 12, 23 and 31 each carry a size chip of 1. The annotation above the root reads the root size as 1 plus 3 plus 3 equals 7, and the legend fixes the shape as the plain binary search tree on the insert order 20, 8, 26, 3, 12, 23, 31." font-family="ui-sans-serif, system-ui, sans-serif">
   <text x="520" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE OS WITNESS — SEVEN KEYS, EVERY NODE CARRYING ITS SUBTREE SIZE</text>
   ${art}

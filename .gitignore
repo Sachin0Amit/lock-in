@@ -2438,3 +2438,10 @@ strays-backup*
 !/scripts/e2e-macro4-lesson.page.js
 !/scripts/audit-macro4-one-life.sh
 !/tsconfig.macro-ch04.json
+# exception: CS RUN 74 — the ch.5 close-chain battery (e2e Playwright collector + crops + VLM audits) + the step-0 reconcile verifier
+!/scripts/e2e-cs70.mjs
+!/scripts/alg5-crops.mjs
+!/scripts/audit_vlm_alg5.sh
+!/scripts/audit_vlm_alg5_fixed.sh
+!/scripts/audit_vlm_alg5_fixed2.sh
+!/scripts/verify_reconcile_20261224.py

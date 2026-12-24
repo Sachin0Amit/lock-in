@@ -40,11 +40,11 @@ function alg54MultiplicativeSvg(): string {
   }
   art += `<text x="80" y="150" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">h(k) =</text>`
   art += `<text x="80" y="166" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">⌊8 · frac(A·k)⌋</text>`
-  art += `<rect x="150" y="246" width="710" height="54" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>`
+  art += `<rect x="120" y="246" width="770" height="54" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>`
   art += `<text x="505" y="269" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">A = (√5 − 1)/2 = 0.6180339887498949 — the golden-ratio conjugate, one multiply and one truncate</text>`
   art += `<text x="505" y="290" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">no division, no primality requirement — and no magic: each key advances frac by frac(8A) = 0.944272, a slow glide</text>`
-  art += `<rect x="150" y="318" width="710" height="66" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>`
-  art += `<text x="505" y="343" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">THE HONEST CENSUS — slots [2, 2, 1, 1, 0, 0, 7]: FOUR distinct slots, pairs at slots 2, 1, 0, and 55 alone at slot 7</text>`
+  art += `<rect x="120" y="318" width="770" height="66" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>`
+  art += `<text x="505" y="343" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">THE HONEST CENSUS — slots [2, 2, 1, 1, 0, 0, 7]: FOUR distinct slots, pairs at slots 2, 1, 0, and 55 alone at slot 7</text>`
   art += `<text x="505" y="368" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7c3aed">the golden-ratio constant did not cure this register — the cure was the prime modulus m = 7 of part A</text>`
   art += `<text x="490" y="412" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">seven keys sample seven points of a gentle glide — adjacent progression keys stay adjacent until the wrap, and the pairs are the receipt</text>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" role="img" aria-label="The multiplicative method applied to the register 7, 15, 23, 31, 39, 47, 55 with m equals 8 and the golden-ratio constant A equals 0.6180339887498949, using h of k equals floor of 8 times the fractional part of A times k. The table shows slot 0 holding the pair 39 and 47, slot 1 holding the pair 23 and 31, slot 2 holding the pair 7 and 15, slots 3 through 6 empty, and slot 7 holding 55 alone — the pinned census 2, 2, 1, 1, 0, 0, 7 with four distinct slots. The note box gives the constant and the honest conclusion: the golden-ratio constant did not cure this register; the cure was the prime modulus m equals 7." font-family="ui-sans-serif, system-ui, sans-serif">
@@ -65,30 +65,30 @@ function alg54UniversalFamilySvg(): string {
   for (const t of [0, 35, 70, 105, 140]) {
     const y = base - t * scale
     art += `<line x1="120" y1="${y}" x2="930" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`
-    art += `<text x="112" y="${y + 4}" text-anchor="end" font-size="10.5" fill="#64748b">${t}</text>`
+    art += `<text x="94" y="${y + 4}" text-anchor="end" font-size="10.5" fill="#64748b">${t}</text>`
   }
   art += `<line x1="120" y1="${base}" x2="930" y2="${base}" stroke="#334155" stroke-width="1.6"/>`
-  const bar = (cx: number, count: number, fill: string, stroke: string): string => {
+  const bar = (cx: number, count: number, fill: string, stroke: string, dx = 0): string => {
     const h = count * scale
     return `<rect x="${cx - 80}" y="${base - h}" width="160" height="${h}" fill="${fill}" fill-opacity="0.75" stroke="${stroke}" stroke-width="1.8"/>` +
-      `<text x="${cx}" y="${base - h + 24}" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">${count}</text>`
+      `<text x="${cx + dx}" y="${base - h + 24}" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">${count}</text>`
   }
   art += bar(180, 112, '#059669', '#059669')
-  art += bar(460, 128, '#2563eb', '#2563eb')
+  art += bar(460, 128, '#2563eb', '#2563eb', -30)
   art += bar(740, 32, '#64748b', '#334155')
   const ex = 180 + 0.705882 * 280
   art += `<line x1="${ex}" y1="${top}" x2="${ex}" y2="${base}" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="7 4"/>`
   art += `<text x="${ex - 8}" y="100" text-anchor="end" font-size="11" font-weight="700" fill="#2563eb">E[pairs] = 12/17 = 0.705882</text>`
   const bx = 180 + 280
   art += `<line x1="${bx}" y1="${top}" x2="${bx}" y2="${base}" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="3 4"/>`
-  art += `<text x="${bx + 8}" y="118" text-anchor="start" font-size="11" font-weight="700" fill="#7c3aed">the universal bound: C(4,2)/m = 1</text>`
+  art += `<text x="${bx + 8}" y="98" text-anchor="start" font-size="11" font-weight="700" fill="#7c3aed">the universal bound: C(4,2)/m = 1</text>`
   art += `<text x="180" y="380" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">0 pairs</text>`
   art += `<text x="460" y="380" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">1 pair</text>`
   art += `<text x="740" y="380" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">2 pairs</text>`
   art += `<text x="60" y="66" font-size="11" font-weight="700" fill="#334155">functions (count)</text>`
   art += `<text x="525" y="404" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">collision pairs per function — linear scale</text>`
   art += `<rect x="120" y="420" width="810" height="36" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>`
-  art += `<text x="525" y="443" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">112 collision-free · 128 one-pair · 32 two-pair · 0 collapses — 192 total pairs = 272 × 12/17, every pair colliding in exactly 32 functions</text>`
+  art += `<text x="525" y="443" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">112 collision-free · 128 one-pair · 32 two-pair · 0 collapses — 192 total pairs = 272 × 12/17</text>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" role="img" aria-label="The universal-family census as a histogram over all 272 functions of the family h a b equals ((a k plus b) mod 17) mod 6 on the witness keys 2, 5, 10 and 14. On a linear count axis, 112 functions produce zero collision pairs, 128 produce exactly one pair, and 32 produce two pairs; a dashed blue marker sits at the expected pairs per function, 12 over 17 equals 0.705882, and a dashed purple marker marks the universal bound C of 4 choose 2 over m equals 1, which the expectation stays under. The strip below totals 192 colliding pairs and records that every one of the six witness pairs collides in exactly 32 functions and that zero functions collapse all four keys." font-family="ui-sans-serif, system-ui, sans-serif">
   <rect x="0" y="0" width="980" height="470" fill="#ffffff"/>
   <text x="490" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE UNIVERSAL-FAMILY CENSUS — ALL 272 FUNCTIONS, p = 17, m = 6, KEYS [2, 5, 10, 14]</text>
@@ -121,7 +121,7 @@ function alg54ChainingCensusSvg(): string {
     if (r.empty) {
       art += `<rect x="180" y="${y}" width="90" height="40" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>`
       art += `<text x="225" y="${y + 25}" text-anchor="middle" font-size="11" font-weight="600" fill="#94a3b8">empty</text>`
-      art += `<text x="300" y="${y + 25}" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">an unsuccessful hit here costs 1 probe — the null check</text>`
+      art += `<text x="290" y="${y + 25}" font-size="11" font-weight="600" fill="#64748b">an unsuccessful hit here costs 1 probe — the null check</text>`
     }
   })
   art += `<text x="300" y="352" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">one representative configuration — the multiplicative witness's own placement of six keys (chains 2, 2, 2, 0) — NOT the census average</text>`

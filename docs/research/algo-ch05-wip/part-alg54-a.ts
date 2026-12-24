@@ -58,7 +58,7 @@ function alg54AddressSpectrumSvg(): string {
   art += `<polygon points="410,314 420,319 410,324" fill="#059669"/>`
   art += `<rect x="424" y="304" width="90" height="30" rx="6" fill="#ffffff" stroke="#059669" stroke-width="2"/>`
   art += `<text x="469" y="324" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">slot 6</text>`
-  art += `<text x="424" y="352" font-size="10.5" fill="#64748b">no comparisons spent on the way in — the randomization is the price</text>`
+  art += `<text x="424" y="360" font-size="10.5" fill="#64748b">no comparisons spent on the way in — the randomization is the price</text>`
   art += `<text x="480" y="390" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">three ways to name where a key lives — one buys order, one guarantees depth, one computes the address and prices it in expectation</text>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 400" role="img" aria-label="The addressing spectrum as three lanes with their cost tags. Direct addressing keeps a cell for every possible key, so lookup is constant time but the space is the whole key universe, here shown holding the register keys 7 through 55 in cells labeled by the keys themselves. Comparison search descends a decision tree whose every question is an ordering question, and its depth floor of ceiling lg of n plus 1 comparisons is guaranteed, about 10 comparisons at n equals 1000. Hashing computes the address directly from the key's value, illustrated by 55 entering the function k mod 7 and landing in slot 6 with no comparisons spent, at an expected cost of 1 plus the load factor alpha." font-family="ui-sans-serif, system-ui, sans-serif">
   <rect x="0" y="0" width="980" height="400" fill="#ffffff"/>

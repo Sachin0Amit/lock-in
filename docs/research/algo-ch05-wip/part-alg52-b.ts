@@ -168,7 +168,7 @@ function alg52SingleRotationSvg(): string {
   <rect x="60" y="322" width="13" height="13" fill="#1e293b" stroke="#64748b" stroke-width="0.7"/>
   <rect x="104" y="322" width="13" height="13" fill="#1e293b" stroke="#64748b" stroke-width="0.7"/>
   <text x="190" y="352" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">clause 4 violated: red parent 5R over red child 1R</text>
-  <text x="190" y="370" text-anchor="middle" font-size="11.5" fill="#334155">the uncle is the NIL sentinel — black, so colors alone cannot repair this</text>
+  <text x="250" y="370" text-anchor="middle" font-size="11.5" fill="#334155">the uncle is the NIL sentinel — black, so colors alone cannot repair this</text>
   <path d="M 132 172 Q 185 62 258 104" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4"/>
   <polygon points="266,109 250,108 255,96" fill="#7c3aed"/>
   <text x="490" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c3aed">ONE right rotation at 10</text>
@@ -275,7 +275,7 @@ function alg52DoubleRotationSvg(): string {
   <text x="910" y="313" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">in-order: 1R · 5B · 10R</text>
   <rect x="800" y="330" width="220" height="26" rx="6" fill="#e2e8f0"/>
   <text x="910" y="347" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">bh 2 · 2 levels · bill (1, 2)</text>
-  <text x="910" y="382" text-anchor="middle" font-size="11.5" fill="#334155">same final tree as [10, 5, 1] — the rotations converge</text>
+  <text x="780" y="382" text-anchor="middle" font-size="11.5" fill="#334155">same final tree as [10, 5, 1] — the rotations converge</text>
   <text x="530" y="412" text-anchor="middle" font-size="11.5" fill="#64748b">the cap, priced: no insertion ever needs more than two rotations — one to straighten a zigzag, one to finish</text>
 </svg>`
 }
@@ -356,7 +356,7 @@ export const blocks52b: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'Figure 2. The insert-36 cascade alone: the three-node family (parent 41R, child 36R, uncle 8R, grandparent 23B) before and after the flip, the arrow labeled with the two black flips and the grandparent red, the root re-black coda stamped, bill (3, 0) boxed.',
+    caption: 'The insert-36 cascade alone: the three-node family (parent 41R, child 36R, uncle 8R, grandparent 23B) before and after the flip, the arrow labeled with the two black flips and the grandparent red, the root re-black coda stamped, bill (3, 0) boxed.',
     svg: alg52RecolorCascadeSvg(),
   },
   {
@@ -373,7 +373,7 @@ export const blocks52b: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'Figure 3. The witness tree\'s growth in three frames: after 23, 41, 8 (black root, two red children, the NIL sentinels drawn); after 36 (the cascade\'s flips stamped R→B with the root\'s B→R→B coda); and the final nine-key tree with every node\'s color, the in-order strip 3R 8B 14R 23B 36B 41R 47R 55B 61R printed beneath in each key\'s own color.',
+    caption: 'The witness tree\'s growth in three frames: after 23, 41, 8 (black root, two red children, the NIL sentinels drawn); after 36 (the cascade\'s flips stamped R→B with the root\'s B→R→B coda); and the final nine-key tree with every node\'s color, the in-order strip 3R 8B 14R 23B 36B 41R 47R 55B 61R printed beneath in each key\'s own color.',
     svg: alg52WitnessGrowthSvg(),
   },
   {
@@ -390,7 +390,7 @@ export const blocks52b: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'Figure 4. The [10, 5, 1] straight-line case: before (red parent 5R over red child 1R, black NIL uncle, sentinels drawn), the recolor pair stamped, the single right-rotation arc at 10 drawn as the only structural move, and the after tree 5B with red children 1R and 10R — bill (1, 1).',
+    caption: 'The [10, 5, 1] straight-line case: before (red parent 5R over red child 1R, black NIL uncle, sentinels drawn), the recolor pair stamped, the single right-rotation arc at 10 drawn as the only structural move, and the after tree 5B with red children 1R and 10R — bill (1, 1).',
     svg: alg52SingleRotationSvg(),
   },
   {
@@ -403,7 +403,7 @@ export const blocks52b: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'Figure 5. The [10, 1, 5] zigzag case in three frames: the zigzag violation, the one left rotation at 1 that straightens it, the same two recolors stamped on frame B, and the one right rotation at 10 into the final tree 1R · 5B · 10R — identical to the straight-line witness, bill (1, 2).',
+    caption: 'The [10, 1, 5] zigzag case in three frames: the zigzag violation, the one left rotation at 1 that straightens it, the same two recolors stamped on frame B, and the one right rotation at 10 into the final tree 1R · 5B · 10R — identical to the straight-line witness, bill (1, 2).',
     svg: alg52DoubleRotationSvg(),
   },
   {
@@ -474,7 +474,7 @@ export const blocks52b: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'Figure 6. The ceiling 2 lg(n+1) against the perfect floor ceil lg(n+1) at n = 7, 15, 1023 and 1,000,000: paired bars 6/3, 8/4, 20/10 and 39.86/20 — the ceiling never exceeds double the perfect shape, and the million-key row prices the exact arithmetic.',
+    caption: 'The ceiling 2 lg(n+1) against the perfect floor ceil lg(n+1) at n = 7, 15, 1023 and 1,000,000: paired bars 6/3, 8/4, 20/10 and 39.86/20 — the ceiling never exceeds double the perfect shape, and the million-key row prices the exact arithmetic.',
     svg: alg52GuaranteeChartSvg(),
   },
   {

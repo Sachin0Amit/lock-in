@@ -46,7 +46,7 @@ function alg53SelectSolSvg(): string {
   art += `<text x="540" y="282" font-size="12" fill="#334155">the left subtree carries size 1 (node 23), and the</text>`
   art += `<text x="540" y="304" font-size="12" fill="#334155">carried rank equals the node's local rank: i = 2 = 1 + 1</text>`
   art += `<text x="540" y="332" font-size="13" font-weight="700" fill="#1e293b">stop — select(6) = 26, two nodes visited</text>`
-  art += `<text x="520" y="404" text-anchor="middle" font-size="11.5" fill="#64748b">violet: the walk's single right turn · green ring: the stop node · blue chips: the size carries consulted</text>`
+  art += `<text x="520" y="424" text-anchor="middle" font-size="11.5" fill="#64748b">violet: the walk's single right turn · green ring: the stop node · blue chips: the size carries consulted</text>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 430" role="img" aria-label="The select(6) walk as a solution diagram. At the root 20 the left subtree carries size 3 and the rank 6 exceeds 3 plus 1, so the violet path takes the single right turn and the carry subtracts four: the rank becomes 2. At 26 the left subtree carries size 1 and the carried rank 2 equals 1 plus 1, the stop case, so the walk stops with node 26 ringed green. The verdict reads select(6) equals 26 with two nodes visited, matching the sixth entry of the in-order list 3, 8, 12, 20, 23, 26, 31." font-family="ui-sans-serif, system-ui, sans-serif">
   <text x="520" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">SOLUTION — select(6): ONE RIGHT TURN, ONE STOP CASE</text>
   ${art}

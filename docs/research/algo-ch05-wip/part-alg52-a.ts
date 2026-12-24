@@ -114,7 +114,7 @@ export const blocks52a: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'Figure 1. The color contract as a panel: five chip rows, one clause per row, each stamped with its role in the height proof and a tiny glyph; the footer splits the clauses into the three the proof spends (2, 4, 5) and the two that anchor its endpoints (1, 3).',
+    caption: 'The color contract as a panel: five chip rows, one clause per row, each stamped with its role in the height proof and a tiny glyph; the footer splits the clauses into the three the proof spends (2, 4, 5) and the two that anchor its endpoints (1, 3).',
     svg: alg52ColorContractSvg(),
   },
   {
