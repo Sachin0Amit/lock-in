@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-24 15:13:25 (Asia/Kolkata)",
+  "generated": "2026-12-25 02:46:21 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -61514,7 +61514,7 @@
         "description": "The discipline in one arc. What politics is (power, authority, legitimacy, the state’s definitions) and the approaches; the political theory core — freedom, equality, social justice, rights, citizenship, secularism, nationalism as CONTESTED concepts each with their thinkers; the ideologies — liberalism, conservatism, socialism, nationalism, feminism, ecologism, with political economy and globalisation; democracy’s models and legitimacy, elections, representation, voting behaviour; constitutions, the rule of law, executives, legislatures, judiciaries and the separation of powers; then the Indian spine: the Constitution’s making, salient features, fundamental rights and duties, the federal structure, parliament, the executive and the judiciary, elections and the RPA, constitutional bodies; parties, pressure groups, political culture and identity politics; Indian political thought (Kautilya, Gandhi, Ambedkar, Aurobindo); the comparative glance; and the world-order pointer. Cross-references International Relations (the world-order depth), Public Administration (the governance machinery) and Law and Legal Studies (the constitutional-law depth) and hands off to the Humanities shelf’s Ethics for public-values register.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 5,
+        "chaptersWritten": 6,
         "chapters": [
           {
             "number": 1,
@@ -62880,18 +62880,288 @@
             "number": 6,
             "slug": "the-indian-constitution",
             "title": "The Indian Constitution",
-            "summary": "The Indian text as politics: the historical underpinnings and evolution (the 1858-1947 acts compressed — the analytical register owned by Law and Legal Studies), the making (the Assembly’s craft), the salient features; the preamble’s keywords argued; the fundamental rights and duties with the DPSP’s balance; the basic-structure doctrine earned from Kesavananda; the amendments’ census; and the working of the rights in the courts — the Laxmikanth-Basu arc with the NCERT Constitution-at-Work pedagogy.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Making and the Salient Features",
-              "Rights, Duties and the Directive Principles",
-              "The Basic Structure Earned",
-              "The Amendments’ Census",
-              "Unit 7: Pedagogy, Andragogy and Assessment"
+            "summary": "The Indian text as politics: the historical underpinnings and evolution (the 1858-1947 acts compressed — the analytical register owned by Law and Legal Studies), the making (the Assembly’s craft), the salient features; the preamble’s keywords argued; the fundamental rights and duties with the DPSP’s balance; the basic-structure doctrine earned from Kesavananda; the amendments’ census — 107 acts, the 106th commenced 16 April 2026 and the 107th (December 2026) its delimitation path; and the working of the rights in the courts — the Laxmikanth-Basu arc with the NCERT Constitution-at-Work pedagogy.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pol-constitution-making-features",
+                "number": "6.1",
+                "title": "The Making and the Salient Features",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7779,
+                "readMins": 39,
+                "concepts": [
+                  "the seven acts 1858-1947",
+                  "the Constituent Assembly",
+                  "Objectives Resolution",
+                  "the drafting committee",
+                  "salient features",
+                  "the borrowed frame",
+                  "395 articles 22 parts 8 schedules"
+                ],
+                "objectives": [
+                  "Trace the seven acts from 1858 to 1947 and weigh what each handed to the framers.",
+                  "Reconstruct the Constituent Assembly: composition, calendar, committees and cost.",
+                  "Recite the borrowings census of ten sources and one act, and defend the borrowing method.",
+                  "State the two verdicts on the Preamble and the three words the 42nd Amendment added.",
+                  "Enumerate the twelve salient features and illustrate each with a structural example."
+                ],
+                "prerequisites": [
+                  "pol-constitutions-rule-of-law"
+                ],
+                "sources": [
+                  "source:pol-run48-ground",
+                  "source:laxmikanth-scan",
+                  "source:ncert-caw"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 28,
+                  "figure": 5,
+                  "table": 2,
+                  "callout": 6,
+                  "example": 2,
+                  "equation": 1,
+                  "derivation": 2,
+                  "list": 1,
+                  "formula": 4,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 2,
+                  "historical": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "pol-rights-duties-directives",
+                "number": "6.2",
+                "title": "Rights, Duties and the Directive Principles",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8727,
+                "readMins": 44,
+                "concepts": [
+                  "Part III the fundamental rights",
+                  "the six rights and their articles",
+                  "the writs of Article 32",
+                  "Part IVA the fundamental duties",
+                  "Part IV the directive principles",
+                  "Article 44 the uniform civil code",
+                  "the harmony doctrine"
+                ],
+                "objectives": [
+                  "Recite the six fundamental rights with their article ranges and the guarantee each carries.",
+                  "Run the five writs of Article 32 to fact patterns and say why Ambedkar called the article the heart and soul.",
+                  "Track property out of the freedom list to Article 300A and the emergency exceptions of Articles 358 and 359.",
+                  "Recount the fundamental duties census: the 42nd Amendment ten, the 86th Amendment eleventh, the 1946 inspiration and the 1999 map.",
+                  "Sort the directive clusters, hold Article 37’s double character, and place the uniform civil code debate.",
+                  "Reconstruct the conflict arc from Champakam Dorairajan to Minerva Mills and state the harmony doctrine."
+                ],
+                "prerequisites": [
+                  "pol-rights-and-citizenship",
+                  "pol-constitution-making-features"
+                ],
+                "sources": [
+                  "source:pol-run48-ground",
+                  "source:laxmikanth-scan",
+                  "source:ncert-caw"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 33,
+                  "callout": 9,
+                  "figure": 5,
+                  "equation": 1,
+                  "table": 1,
+                  "list": 1,
+                  "example": 2,
+                  "derivation": 1,
+                  "terms": 1,
+                  "formula": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "insight": 2,
+                  "historical": 2,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              },
+              {
+                "id": "pol-basic-structure-earned",
+                "number": "6.3",
+                "title": "The Basic Structure Earned",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8957,
+                "readMins": 45,
+                "concepts": [
+                  "Shankari Prasad to Golaknath",
+                  "Kesavananda Bharati 1973",
+                  "the basic-structure doctrine",
+                  "Minerva Mills and the balance",
+                  "Waman Rao cut-off",
+                  "the doctrine in the courts",
+                  "the amending power bounded"
+                ],
+                "objectives": [
+                  "Recite the ten-case chain from Shankari Prasad 1951 to the NJAC verdict of 16 October 2015 and state what each decision did to the amending power.",
+                  "Run the word-law argument: how Article 13 read narrow in 1951, absolute in 1967, and bounded in 1973.",
+                  "Place the Parliament response chain — the Twenty-fourth, Twenty-fifth, Twenty-sixth and Forty-second Amendments — against the judicial answers that met them.",
+                  "State the Minerva doubling — the limited amending power and the FR/DPSP harmony as themselves basic — and the strike of sections 4 and 55.",
+                  "Apply the Waman Rao cut-off of 24 April 1973 to Ninth Schedule entries and connect it to IR Coelho’s review.",
+                  "Work with the fifteen-feature census honestly: as a judicial, cumulative map, not a schedule in the text."
+                ],
+                "prerequisites": [
+                  "pol-constitutions-rule-of-law",
+                  "pol-rights-duties-directives"
+                ],
+                "sources": [
+                  "source:pol-run48-ground",
+                  "source:laxmikanth-scan",
+                  "source:indian-kanoon"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 39,
+                  "callout": 6,
+                  "figure": 5,
+                  "table": 2,
+                  "example": 2,
+                  "list": 1,
+                  "equation": 1,
+                  "terms": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "historical": 1,
+                  "definition": 1,
+                  "exam": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "pol-amendments-census",
+                "number": "6.4",
+                "title": "The Amendments’ Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8127,
+                "readMins": 41,
+                "concepts": [
+                  "Article 368 the amendment procedure",
+                  "the three amendment routes",
+                  "the mini-constitution 42nd",
+                  "the 44th correction",
+                  "the landmark amendments",
+                  "the 106th women’s reservation",
+                  "the census stands at 107"
+                ],
+                "objectives": [
+                  "State the Article 368 special majority — the total-membership majority plus two-thirds of those present and voting — and why it differs from a simple majority.",
+                  "Sort any amendment into its route: simple majority outside Article 368, special majority, or special majority plus ratification by half the state legislatures.",
+                  "Recount the 42nd as the mini-constitution and the 44th as its correction, item by item.",
+                  "Walk the landmark census from the 1st of 1951 to the 107th of 2026 and place each act in one line.",
+                  "Trace the 106th women’s reservation through its three September 2023 dates, Articles 330A and 332A, the 334A span and the 16 April 2026 commencement.",
+                  "Connect the 107th delimitation freeze to 2051 and the 2011-census boundaries as the reservation’s operational path."
+                ],
+                "prerequisites": [
+                  "pol-constitution-making-features",
+                  "pol-basic-structure-earned"
+                ],
+                "sources": [
+                  "source:pol-run48-ground",
+                  "source:laxmikanth-scan",
+                  "source:gazette-106th",
+                  "source:amendment-107th"
+                ],
+                "blockCounts": {
+                  "para": 32,
+                  "callout": 10,
+                  "heading": 11,
+                  "equation": 1,
+                  "example": 2,
+                  "figure": 5,
+                  "list": 1,
+                  "terms": 1,
+                  "table": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 1,
+                  "exam": 3,
+                  "warn": 2,
+                  "historical": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 33590
           },
           {
             "number": 7,
@@ -109018,14 +109288,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 724,
-      "totalLines": 877735,
+      "srcFilesTracked": 725,
+      "totalLines": 880261,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 832840,
+        "src/data/library (content model + books)": 835366,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -109261,374 +109531,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -210064,34 +209972,348 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "36ef65b6c282332c6939d6a8486daa806dcc8049",
+      "short": "36ef65b6",
+      "date": "2026-12-24 09:43",
+      "message": "ENG RUN 39 staged bank: theory-of-machines ch.2 'Velocity Analysis' rides the ninth recycle + the degraded-gateway wave honestly — the three seat specs banked+pushed BEFORE prose (09f7103e, now TRACKED as recycle protection after the sandbox rollback to abecc725 wiped the first untracked write; re-pulled clean, all safe on GitHub); wave 1 died empty x3, wave 2 (fast tier) died 2 of 2 but the STAGED-WRITE LAW landed 2 of 3 seat bodies WHOLE: part-tom202.ts 62,712 B / 60 blocks (8 headings, 18 paras, callouts, derivation, the Mehmke figure family, terms, formulas, caret 0) + part-tom203.ts 56,994 B / 45 blocks (6 body figures, formula family, comparison table, terms); part-tom201.ts no bytes (deferred); the 35-minute law bound at ~23 min left — stage 3 (quiz on seated keys [4,4,2,3,1]/[2,4,0,0,1] + exercises 3/3/2/2/1/1) NOT started per the STAGED SEATS amendment; chapter OPEN 0 of 3 assembled; ledgers appended (both WORKLOGs + both DETAILED_LOGs + SOURCE_LOG provenance note + PROGRESS engRun39 + WORK_INVENTORY regenerated) + the pointer -> RUN 40 DEBT-FIRST (stage 3 x2 -> tom201 whole from its spec -> assemble_tm2 + verify-tm-ch02 + gates + SVG audit re-run + chapter close). No token in any file",
+      "filesChanged": 11,
+      "insertions": 1502,
+      "deletions": 11,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 8,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 490,
+          "del": 5
+        },
+        {
+          "path": "docs/research/tm-ch02-wip/part-tom202.ts",
+          "add": 507,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch02-wip/part-tom203.ts",
+          "add": 458,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "8ab5b3e69343a4ac3052b67912cd46d70a49ed73",
+      "short": "8ab5b3e6",
+      "date": "2026-12-24 09:43",
+      "message": "ENG RUN 39 push record: 09f7103e..36ef65b6 synced first try; ls-remote == HEAD == 36ef65b6 verified — no token in any file",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "345130fa44708c71d7ba4e032eaab1a510691d2e",
+      "short": "345130fa",
+      "date": "2026-12-24 21:08",
+      "message": "maths RUN 159 bank-first: ch.5 'The Parabola' pins 96/96 GREEN (pin_check_cg5.py whitelisted) + CG_CH05_MASTER_PLAN (m3-05 Cengage downloaded+OCR'd 27.8k words + OpenStax 8.3 ground) + the e2e-cg4 rider battery written on the e2e-cg3 pattern (5 lessons x light+dark+390, keys 42123/41221/40412/43310/41433) — banked and pushed BEFORE prose per the bank-first law; the ch.5 authoring wave hit the gateway wall (3 empty deaths) and retries per the amendment-5 ladder. No token in any file",
+      "filesChanged": 4,
+      "insertions": 387,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch05-wip/CG_CH05_MASTER_PLAN.md",
+          "add": 58,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cg4.sh",
+          "add": 123,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_cg5.py",
+          "add": 201,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "dd3a9176e0d33ec4da15be573e00e71131881c38",
+      "short": "dd3a9176",
+      "date": "2026-12-24 21:15",
+      "message": "exam-gap RUN 48 close: hindi ch.5 debt PAID (e2e-hin-51..54 + runner 192 PASS/0 FAIL on the pinned keys x 3 modes; the ch.5 SVG audit 1 real defect fixed at source — the 5.3 picker's connector lines re-anchored to the box bottom edge — 23 SVGs 0 issues; the VLM light/dark sweep 10 sampled crops 0 defects) + political-science ch.6 'The Indian Constitution' CLOSED COMPLETE 4 of 4 — pin_check_pol601 95/95 GREEN pre-prose (every act date, assembly stat, bench split, amendment count pinned; keys brute-probed FREE vs the live 773-census: [0,1,0,4,3]/[0,2,3,0,4]/[0,4,1,1,2]/[1,0,4,0,3], the 24 pol keys pairwise distinct); seats A+B green first try, C+D died empty and landed on part-only relaunches (the amendment-5 ladder; the orchestrator built the C/D engines 52/52 + 94/94); 6.1 7,779w 6.2 8,727w 6.3 8,957w 6.4 8,127w = 33,591 chapter words; assemble_pol6.py -> ch-06.ts 321,825 chars + book.ts swapped (the registry-debris planned title 'Unit 7: Pedagogy, Andragogy and Assessment' removed with the entry; 4 planned chapters remain 7-10); verify-pol-ch06 92/92 ALL GREEN (engines re-run + shipped==parts + the Z census); gates: scoped tsc 0 new (the 36-error ch.1-5 baseline untouched), pack v3 verify PASS 1111 written (+4 exactly) / 8,554,176 words, routes 200 x5, the SVG audit's 3 real findings fixed at source (the 6.1 in-fill SMUDGE class x4 halo-free, the title-on-apex raise, the Kesavananda box widen) re-audited 0, e2e-pol-ch6 192 PASS/0 FAIL, coverage 870/870, toc 4023/4023; RESEARCH: the slot-6 flagship rows upgraded add-only from OFFICIAL sources (the CUET(UG)-2026 Pol-Sci 323 syllabus PDF transcribed verbatim — 2 sections/16 units; the UPSC CSE 2026 notice GS-II constitution line verbatim) + THE AMENDMENT CENSUS VERIFIED CURRENT: 107 acts as of 2026-12-25 (the 106th commenced 16 April 2026; the 107th assented 12 December 2026 — the delimitation path, freeze to 2051 on the 2011 census); SOURCE_LOG +5 sources; STEP 0 rode the 607-behind reconcile: 1166 strays classified echo-older, 0 novel lost, quarantined; ledgers appended, pointer -> RUN 49 slot 7 engineering (thermodynamics) + the eng-lane collision check named; no token in any file",
+      "filesChanged": 37,
+      "insertions": 15964,
+      "deletions": 8889,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 41,
+          "del": 39
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 302,
+          "del": 301
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 2444,
+          "del": 2444
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5707,
+          "del": 5684
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 395,
+          "del": 400
+        },
+        {
+          "path": "docs/research/pol-ch06-wip/_check_pol6C.js",
+          "add": 107,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch06-wip/part-pol6A.ts",
+          "add": 580,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch06-wip/part-pol6B.ts",
+          "add": 627,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch06-wip/part-pol6C.ts",
+          "add": 648,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch06-wip/part-pol6D.ts",
+          "add": 659,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch06-wip/pin_check_pol601.py",
+          "add": 177,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch06-wip/v-pol6A.ts",
+          "add": 191,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch06-wip/v-pol6B.ts",
+          "add": 266,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch06-wip/v-pol6C.ts",
+          "add": 62,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch06-wip/v-pol6D.ts",
+          "add": 62,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_pol6.py",
+          "add": 136,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-51.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-52.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-53.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-54.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-ch5.sh",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pol-61.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pol-62.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pol-63.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pol-64.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pol-ch6.sh",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_hin_ch5.sh",
+          "add": 74,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-pol-ch06.ts",
+          "add": 297,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/humanities/political-science/book.ts",
+          "add": 5,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/humanities/political-science/ch-06.ts",
+          "add": 2539,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/languages/hindi/ch-05.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "tsconfig.pol-ch06.json",
+          "add": 21,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 245,
+    "chaptersWritten": 246,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1107,
-    "wordsAuthored": 8520586,
-    "termsDefined": 9901,
-    "quizItems": 5535,
-    "exerciseQuestions": 12657,
+    "lessonsWritten": 1111,
+    "wordsAuthored": 8554176,
+    "termsDefined": 9933,
+    "quizItems": 5555,
+    "exerciseQuestions": 12717,
     "blockTotals": {
-      "para": 25599,
-      "callout": 6922,
-      "heading": 7318,
-      "list": 965,
-      "terms": 1417,
+      "para": 25731,
+      "callout": 6953,
+      "heading": 7355,
+      "list": 969,
+      "terms": 1421,
       "image": 149,
-      "equation": 1254,
-      "figure": 4089,
-      "derivation": 1742,
-      "table": 2289,
-      "example": 3819,
-      "quiz": 1107,
-      "exercises": 1111,
-      "formula": 3085,
+      "equation": 1258,
+      "figure": 4109,
+      "derivation": 1745,
+      "table": 2295,
+      "example": 3827,
+      "quiz": 1111,
+      "exercises": 1115,
+      "formula": 3100,
       "algorithm": 578,
       "definition": 3,
       "theorem": 1,

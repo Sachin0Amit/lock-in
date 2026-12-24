@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node", "bun"]
+  },
+  "include": [
+    "src/data/library/books/humanities/political-science/ch-06.ts",
+    "src/data/library/books/humanities/political-science/book.ts",
+    "src/data/library/types.ts",
+    "docs/research/pol-ch06-wip/part-pol6A.ts",
+    "docs/research/pol-ch06-wip/part-pol6B.ts",
+    "docs/research/pol-ch06-wip/part-pol6C.ts",
+    "docs/research/pol-ch06-wip/part-pol6D.ts",
+    "docs/research/pol-ch06-wip/v-pol6A.ts",
+    "docs/research/pol-ch06-wip/v-pol6B.ts",
+    "docs/research/pol-ch06-wip/v-pol6C.ts",
+    "docs/research/pol-ch06-wip/v-pol6D.ts"
+  ]
+}

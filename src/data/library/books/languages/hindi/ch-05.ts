@@ -829,8 +829,8 @@ function hin5CPickerSvg(): string {
     + `<line x1="280" y1="72" x2="280" y2="92" stroke="${hin5Cc.green}" stroke-width="2"/>`
     + `<rect x="160" y="92" width="240" height="42" fill="${hin5Cc.panel2}" stroke="${hin5Cc.amber}" stroke-width="2" rx="8"/>`
     + `<text x="280" y="118" text-anchor="middle" font-size="13" font-weight="bold" fill="${hin5Cc.amber}" ${hin5Chalo}>phrase inside a sentence, or a whole sentence?</text>`
-    + `<line x1="160" y1="113" x2="110" y2="170" stroke="${hin5Cc.green}" stroke-width="2"/>`
-    + `<line x1="400" y1="113" x2="450" y2="170" stroke="${hin5Cc.green}" stroke-width="2"/>`
+    + `<line x1="170" y1="134" x2="110" y2="170" stroke="${hin5Cc.green}" stroke-width="2"/>`
+    + `<line x1="390" y1="134" x2="450" y2="170" stroke="${hin5Cc.green}" stroke-width="2"/>`
     + `<rect x="20" y="170" width="240" height="52" fill="${hin5Cc.white}" stroke="${hin5Cc.green}" stroke-width="2" rx="8"/>`
     + `<text x="140" y="192" text-anchor="middle" font-size="12" font-weight="bold" fill="${hin5Cc.deep}" ${hin5Chalo}>phrase → मुहावरा (12 rows)</text>`
     + `<text x="140" y="210" text-anchor="middle" font-size="10" fill="${hin5Cc.tealInk}" ${hin5Chalo}>conjugates: नौ-दो ग्यारह होना</text>`
