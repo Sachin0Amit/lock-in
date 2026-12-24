@@ -171,8 +171,10 @@ const tomBF3 = (): string => {
   g.push(tomFHalo(548, 212, 'c', 11))
   g.push(tomFHalo(614, 206, 'o', 11))
   g.push(tomFTxt(600, 250, 'rotated 90° and scaled × 3.8430951 vs the link triangle', 10, c202.mid))
-  g.push(tomFTxt(380, 300, '|bc| / |BC| = 3.8430951     |bo| / |BI13| = 3.8430951     |co| / |CI13| = 3.8430951', 11.5, c202.teal, 'middle', '700'))
-  g.push(tomFTxt(380, 320, 'three reads, one number: the scale factor of the image IS the coupler angular speed ω3', 11, c202.ink))
+  g.push(tomFTxt(600, 272, '|bc| / |BC| = 3.8430951', 11, c202.teal, 'middle', '700'))
+  g.push(tomFTxt(600, 288, '|bo| / |BI13| = 3.8430951', 11, c202.teal))
+  g.push(tomFTxt(600, 304, '|co| / |CI13| = 3.8430951', 11, c202.teal))
+  g.push(tomFTxt(380, 322, 'three reads, one number: the scale factor of the image IS the coupler angular speed ω3', 11, c202.ink))
   return tomFSvg(760, 330, 'The Mehmke velocity image deck: the link triangle B, C, I13 in millimetres on the left with its three sides coloured amber, green and orange, the velocity image triangle b, c, o in metres per second on the right with matching coloured sides rotated ninety degrees, and the three ratio reads all returning 3.8430951.', g)
 }
 
@@ -231,13 +233,13 @@ const tomBF5 = (): string => {
   g.push(tomFDot(90, 350, c202.ink, 3.5))
   g.push(tomFDot(112.5, 311.03, c202.ink, 3.5))
   g.push(tomFDot(288.23, 350, c202.ink, 3.5))
-  g.push(tomFTxt(78, 368, 'O', 10.5))
+  g.push(tomFTxt(76, 376, 'O', 10.5))
   g.push(tomFHalo(100, 300, 'B', 10.5))
   g.push(tomFTxt(288, 382, 'A', 10.5))
   g.push(tomFHalo(40, 300, 'r = 50 mm', 10.5, c202.teal, 'start'))
   g.push(tomFTxt(205, 318, 'l = 200 mm', 10.5, c202.amber))
-  g.push(tomFTxt(170, 398, 'r 50 mm · l 200 mm · λ = r/l = 0.25', 10.5, c202.mid))
-  g.push(tomFTxt(170, 416, 'θ = 60° · ω = 20 rad/s', 10.5, c202.mid))
+  g.push(tomFTxt(250, 398, 'r 50 mm · l 200 mm · λ = r/l = 0.25', 10.5, c202.mid))
+  g.push(tomFTxt(250, 416, 'θ = 60° · ω = 20 rad/s', 10.5, c202.mid))
   // right panel: the polygon, o(600,160), b(426.79,60), a(404.62,160)
   g.push(tomFLine(385, 160, 710, 160, c202.sep, 1.5, '5 4'))
   g.push(tomFLine(432.2, 35.6, 398.13, 189.3, c202.sep, 1.5, '5 4'))
@@ -500,7 +502,123 @@ export const lessonTom202: Lesson = {
     { kind: 'formula', name: 'Mehmke scale reads', latex: '\\frac{|bc|}{|BC|} = \\frac{|bo|}{|BI_{13}|} = \\frac{|co|}{|CI_{13}|} = \\omega', note: 'three reads, one number — the built-in audit of every closed polygon.' },
     { kind: 'formula', name: 'Image division law', latex: '\\frac{ac}{ab} = \\frac{AC}{AB}', note: 'any point of a link divides its image in the same ratio; midpoints are free.' },
     { kind: 'para', text: 'Where next: lesson 2.3 carries this same relative-velocity arithmetic to machines where the frame is not a link but a blade — turbine buckets and pump pistons — and the velocity triangle replaces the velocity polygon, with the blade frame standing where the link frame stood here. The grammar survives the journey whole: one known absolute vector, relatives as guides, closure at the intersection, sense from the turn. A velocity triangle, you will find, is only a polygon that has finished its business early — three sides where the mechanism needed four, the blade\u2019s motion replacing the coupler\u2019s turn. The numbers you learned to trust at seven decimals here are the same numbers the turbine hands you there.' },
-    // stage-3 slot: quiz + exercises
+    { kind: 'exercises', title: 'Exercises — from the five-move recipe to the third road', sets: [
+      { level: 'L1', questions: [
+        { q: 'Walk the polygon recipe on the carried slider-crank at θ = 60° (crank 50 mm at 20 rad s⁻¹, rod 200 mm), naming what each of the five moves fixes.', solution: [
+          'Split the known from the unknown: crank pin B owns the one velocity writable at sight — |vB| = 20 × 0.050 = 1.0 m s⁻¹ EXACT, perpendicular to the crank, anticlockwise-carried.',
+          'Take moves 1 and 2 of the strip: mark the pole o, the zero-velocity origin, and draw ob ∥ vB at scale, carrying the 1.0.',
+          'Now move 3: at b raise the perpendicular to the rod — rigidity\u2019s verdict vA/B ⟂ BA — and at o the stroke-axis line, the piston\u2019s only possible direction.',
+          'So move 4 closes: the guides cross at a, and oa off the scale is the piston velocity — 0.9769086 m s⁻¹, on the IDC side of the pole.',
+          'Check with move 5: image ba copied onto the link turns it clockwise — ω_rod = 2.5607376 rad s⁻¹, and 2.5607376 × 0.200 = 0.5121475 m s⁻¹ is the relative speed ba draws.',
+          'Hence vA = 0.9769086 m s⁻¹ toward IDC and ω_rod = 2.5607376 rad s⁻¹ clockwise — the whole machine from one pole and two lines.',
+        ], figures: [{ caption: 'The five-move recipe on the carried slider-crank: pole o, the crank-pin vector of exactly 1.0 m s⁻¹, the two guides, closure at a, the sense from how ba turns the rod.', svg: tomBS2() }], answer: 'Pole o; ob ∥ vB at scale (1.0 m s⁻¹ EXACT); guides ⟂BA at b, stroke-axis at o; closure fixes a: vA = 0.9769086 m s⁻¹ toward IDC, ω_rod = 2.5607376 rad s⁻¹ CW.' },
+        { q: 'The carried four-bar\u2019s crank turns at 120 rpm, AB = 60 mm. Convert to rad s⁻¹ and compute vB with its direction.', solution: [
+          'Split the conversion: rad s⁻¹ = rpm × 2π/60 — one revolution is 2π radians, one minute 60 seconds.',
+          'Take the product: ω2 = 120 × 2π/60 = 12.5663706 rad s⁻¹ — the register\u2019s own crank speed.',
+          'Now the rigid-link law on the crank: |vB| = ω2 × AB = 12.5663706 × 0.060 = 0.7539822 m s⁻¹.',
+          'So the direction: vB ⟂ AB — rigidity forbids any along-crank component — carried anticlockwise with the crank.',
+          'Check: the pinned vector (−0.6529678, +0.3769911) carries magnitude 0.7539822 — same number both ways, so the opening vector is honest.',
+          'Hence ω2 = 12.5663706 rad s⁻¹, vB = 0.7539822 m s⁻¹ ⟂ AB — the polygon\u2019s opening vector ob.',
+        ], answer: 'ω2 = 120 × 2π/60 = 12.5663706 rad s⁻¹; vB = 12.5663706 × 0.060 = 0.7539822 m s⁻¹, ⟂ AB, anticlockwise-carried.' },
+        { q: 'On the carried four-bar the coupler spins at 3.8430951 rad s⁻¹ (magnitude, clockwise). Find vC/B\u2019s magnitude, direction and polygon role.', solution: [
+          'Split the fact: B and C ride ONE rigid coupler, so vC/B ⟂ BC with |vC/B| = ω3 × BC — rigidity\u2019s whole verdict.',
+          'Take the product: |vC/B| = 3.8430951 × 0.120 = 0.4611714 m s⁻¹ — the register\u2019s pinned relative speed.',
+          'Now the direction: perpendicular to BC at the 60° pose, leaning as the clockwise spin demands.',
+          'So its role: the image segment bc IS this relative vector at scale — ω3 times BC long, the side that closed triangle obc.',
+          'Check by closure: vB + vC/B lands exactly on oc — the polygon\u2019s own guarantee.',
+          'Hence |vC/B| = 0.4611714 m s⁻¹, perpendicular to BC — the relative side every four-bar polygon turns on.',
+        ], answer: '|vC/B| = ω3 × BC = 3.8430951 × 0.120 = 0.4611714 m s⁻¹, perpendicular to BC — the polygon\u2019s side bc.' },
+      ] },
+      { level: 'L2', questions: [
+        { q: 'Re-drive the carried four-bar at 240 rpm, same 60° pose. Find ω2, vB, ω3 and vC, and explain why the polygon\u2019s DIRECTIONS need no re-construction.', solution: [
+          'Split the change: 240 rpm is twice 120, so ω2 = 240 × 2π/60 = 25.1327412 rad s⁻¹, twice the register\u2019s 12.5663706.',
+          'Take the linearity: at a fixed pose every guide keeps its direction; only the polygon\u2019s SCALE doubles.',
+          'Now double the velocities: vB = 2 × 0.7539822 = 1.5079644 m s⁻¹ and vC = 2 × 0.4724967 = 0.9449934 m s⁻¹.',
+          'So double the angular speeds: ω3 = 2 × 3.8430951 = 7.6861902 rad s⁻¹, still clockwise, and ω4 = 2 × 4.7249668 = 9.4499336 rad s⁻¹, still anticlockwise.',
+          'Check: ω3 × BC = 7.6861902 × 0.120 = 0.9223428 = 2 × 0.4611714 m s⁻¹ — the doubled relative velocity, consistent both ways.',
+          'Hence ω2 = 25.1327412 rad s⁻¹, vB = 1.5079644, ω3 = −7.6861902 (CW), vC = 0.9449934 m s⁻¹ — one drawing, doubled scale, unchanged senses.',
+        ], answer: 'ω2 = 25.1327412 rad s⁻¹; vB = 1.5079644 m s⁻¹; ω3 = −7.6861902 rad s⁻¹ (clockwise); vC = 0.9449934 m s⁻¹ — everything doubles linearly at a fixed pose.' },
+        { q: 'For the carried slider-crank at θ = 60°, find the rod midpoint\u2019s velocity from vB = (−0.8660254, +0.5) and vA = (−0.9769086, 0) m s⁻¹, and confirm its image.', solution: [
+          'Split the law: a point that bisects a link bisects its image, so vE is the VECTOR mean of the endpoints, vE = (vB + vA)/2.',
+          'Take the components: vE = ((−0.8660254 − 0.9769086)/2, 0.25) = (−0.9214670, +0.25) m s⁻¹.',
+          'Now the magnitude: √(0.9214670² + 0.25²) = √(0.8491014 + 0.0625) = √0.9116014 = 0.9547782 m s⁻¹, the register\u2019s pinned midpoint speed.',
+          'So the image: e is the exact midpoint of side ba, ratio 0.5 EXACT — one bisection of a line already drawn.',
+          'Check the trap: half of |vB| is 0.5, not 0.9547782 — a midpoint\u2019s SPEED is not half the tip\u2019s, for velocities add as vectors.',
+          'Hence vE = (−0.9214670, +0.25), |vE| = 0.9547782 m s⁻¹, e the exact midpoint of ba.',
+        ], answer: 'vE = (vB + vA)/2 = (−0.9214670, +0.25) m s⁻¹, |vE| = 0.9547782 m s⁻¹; e bisects the image ba (ratio 0.5 EXACT).' },
+        { q: 'From vC = 0.4724967 m s⁻¹ and CD = 100 mm, read ω4 for the carried four-bar, sense from image oc.', solution: [
+          'Split the read: C moves, D is fixed, so ω4 = vC/CD, image over true length, sense from how oc turns the link.',
+          'Take the register\u2019s value, audited by multiplication: 4.7249668 × 0.100 = 0.4724967 m s⁻¹ — exactly the pinned vC.',
+          'Now the sense: copied onto the mechanism, oc leans the way the rocker swings about D — anticlockwise.',
+          'So under the anticlockwise-positive convention ω4 = +4.7249668 rad s⁻¹; lesson 2.1 printed the same magnitude as a named ACW sense.',
+          'Check: the polygon drew oc along the perpendicular to CD, and closure at c guaranteed it.',
+          'Hence ω4 = +4.7249668 rad s⁻¹, anticlockwise — one image segment delivering magnitude, audit and sense together.',
+        ], answer: 'ω4 = vC/CD, audited by 4.7249668 × 0.100 = 0.4724967 — ω4 = +4.7249668 rad s⁻¹, anticlockwise about D.' },
+      ] },
+      { level: 'L3', questions: [
+        { q: 'The carried four-bar\u2019s polygon prints ω3 = 3.8430951 rad s⁻¹. Audit it with all three Mehmke reads, using I13B = 196.1914059 mm, I13C = 122.9469120 mm and BC = 120 mm.', solution: [
+          'Split the theorem: the image triangle bco is similar to the link triangle BCI13 with the same lettering sense, so |bc|/|BC| = |bo|/|BI13| = |co|/|CI13| = ω3 — three reads, one number.',
+          'Take the first read at the pole: ω3 × I13B = 3.8430951 × 0.1961914 = 0.7539822 m s⁻¹ — exactly the pinned vB.',
+          'Now the second: ω3 × I13C = 3.8430951 × 0.1229469 = 0.4724967 m s⁻¹ — exactly the pinned vC.',
+          'So the interior read: ω3 × BC = 3.8430951 × 0.120 = 0.4611714 m s⁻¹ — exactly the pinned |vC/B|.',
+          'Check the meaning: three independent lengths times ONE number return three pinned velocities — the similarity is a measurement.',
+          'Hence the three reads agree at 3.8430951 rad s⁻¹ — the Mehmke audit, passed.',
+        ], answer: 'ω3 × I13B = 0.7539822, ω3 × I13C = 0.4724967, ω3 × BC = 0.4611714 — all three reads return ω3 = 3.8430951 rad s⁻¹.' },
+        { q: 'E is the MIDPOINT of the carried coupler. Place e on bc by the image division law, then defend the register\u2019s vE = 0.5854070 m s⁻¹ against the claim that a midpoint\u2019s speed must average its endpoints\u2019 speeds, 0.7539822 and 0.4724967.', solution: [
+          'Split the law: ac/ab = AC/AB for ANY point; with BE/EC = 1, e is the exact midpoint of bc, ratio 0.5 EXACT.',
+          'Take the register\u2019s read: vE = 0.5854070 m s⁻¹, between the pin speeds as a midpoint\u2019s velocity must.',
+          'Now test the claim: the scalar average is (0.7539822 + 0.4724967)/2 = 1.2264789/2 = 0.61323945 m s⁻¹ — far more than the register\u2019s 0.5854070.',
+          'So name the error: vE = (vB + vC)/2 with vB and vC pointing different ways — the vector mean of two arrows is shorter than the average of their lengths.',
+          'Check: 0.5854070 sits between 0.4724967 and 0.7539822, as a vector mean must.',
+          'Hence e bisects bc exactly and vE = 0.5854070 m s⁻¹ — the division law is exact, and the scalar-average claim dies because velocity is a vector.',
+        ], answer: 'be/ec = BE/EC = 1, so e bisects bc (ratio 0.5 EXACT); vE = 0.5854070 m s⁻¹, not the scalar average 0.61323945 — velocities add as vectors.' },
+      ] },
+      { level: 'L4', questions: [
+        { q: 'Re-drive the carried slider-crank at ω = 10 rad s⁻¹, half speed, same 60° pose. Find |vB|, ω_rod, vA and |vE|, and state what does NOT change.', solution: [
+          'Split what changes: the scale. |vB| = 10 × 0.050 = 0.5 m s⁻¹ EXACT — half the register\u2019s 1.0.',
+          'Take the linearity: the constraints are linear in the velocities at a fixed pose, so everything halves and no direction turns.',
+          'Now the rod: ω_rod = −2.5607376/2 = −1.2803688 rad s⁻¹, still clockwise; its relative speed |vA/B| = 1.2803688 × 0.200 = 0.2560738 m s⁻¹.',
+          'So the piston: vA = −0.9769086/2 = −0.4884543 m s⁻¹ — toward IDC, half the pace.',
+          'And the midpoint: components halve to (−0.4607335, +0.125), giving |vE| = 0.4773891 m s⁻¹, exactly 0.9547782/2.',
+          'Hence |vB| = 0.5, ω_rod = −1.2803688 rad s⁻¹, vA = −0.4884543, |vE| = 0.4773891 m s⁻¹; pole, guides and senses untouched.',
+        ], answer: '|vB| = 0.5 m s⁻¹ (EXACT); ω_rod = −1.2803688 rad s⁻¹ (CW); vA = −0.4884543 m s⁻¹ (toward IDC); |vE| = 0.4773891 m s⁻¹ — a congruent polygon at half scale.' },
+        { q: 'The register carries I24A = 90.3849660 mm and I24D = 240.3849660 mm for the four-bar\u2019s centre I24, where line AB crosses line CD. Show that crank and rocker assign the SAME velocity to I24, and read the number.', solution: [
+          'Split the geometry: I24, common to links 2 and 4, lies on crank line AB and rocker line CD at once — each link owns a radius to it.',
+          'Take the crank\u2019s claim: ω2 × I24A = 12.5663706 × 0.0903849660 = 1.1358110 m s⁻¹, perpendicular to AB.',
+          'Now the rocker\u2019s claim: ω4 × I24D = 4.7249668 × 0.2403849660 = 1.1358110 m s⁻¹, perpendicular to CD.',
+          'So Kennedy\u2019s theorem speaks: two links, two radii, one identical velocity — 1.1358110 m s⁻¹, the pinned v(I24) for both.',
+          'Check the subtlety: the two perpendiculars point DIFFERENT ways (AB and CD are not parallel), yet the magnitudes match to the last digit.',
+          'Hence v(I24) = 1.1358110 m s⁻¹ from either link — centre-hunt and polygon live under one velocity law.',
+        ], answer: 'ω2 × I24A = 12.5663706 × 0.0903849660 = 1.1358110 and ω4 × I24D = 4.7249668 × 0.2403849660 = 1.1358110 m s⁻¹ — the same v(I24) from both links.' },
+      ] },
+      { level: 'L5', questions: [
+        { q: 'Reconcile the two roads on both machines. Lesson 2.1\u2019s instant-centre road printed, as magnitudes with named senses: ω3 = 3.8430951 rad s⁻¹ clockwise, ω4 = 4.7249668 anticlockwise, ω_rod = 2.5607376 clockwise, vA = 0.9769086 m s⁻¹ toward IDC; the polygons returned −3.8430951, +4.7249668, −2.5607376 and −0.9769086. Prove the agreement machine-exact and settle every sign.', solution: [
+          'Split the witness strip: two columns, one per road, and the SAME four numbers land in both — 3.8430951, 4.7249668, 2.5607376, 0.9769086 — magnitudes machine-equal, no redraw owed.',
+          'Take the sign audit: under the anticlockwise-positive convention the polygon\u2019s −3.8430951 IS the IC road\u2019s clockwise, and +4.7249668 IS its anticlockwise — the sign is sense-reporting, not a second fact.',
+          'Now the slider-crank\u2019s witness on the IC road\u2019s own radii: ω_rod = 1.0/0.3905124838 = 2.5607376 rad s⁻¹, and 2.5607376 × 0.3814950017 = 0.9769086 m s⁻¹ — the piston read through a centre at infinity.',
+          'So the piston\u2019s minus: −0.9769086 m s⁻¹ is the named toward-IDC wearing a sign — a travel direction, not a reversal.',
+          'Check the mixed-form trap: a signed number plus an unnamed sense is the error the examiner prices — report sign and sense together on both machines.',
+          'Hence two methods, one answer: ω3 = −3.8430951 (CW), ω4 = +4.7249668 (ACW), ω_rod = −2.5607376 (CW), vA = −0.9769086 m s⁻¹ toward IDC.',
+        ], figures: [{ caption: 'The two-methods witness strip: instant-centre and polygon columns returning the same four numbers — the machine-equality audited here line by line.', svg: tomBS1() }], answer: 'Magnitudes machine-equal at 3.8430951, 4.7249668, 2.5607376, 0.9769086; signs settle as ω3 = −3.8430951 (CW), ω4 = +4.7249668 (ACW), ω_rod = −2.5607376 (CW), vA = −0.9769086 m s⁻¹ toward IDC.' },
+      ] },
+      { level: 'L6', questions: [
+        { q: 'Run the analytic third road on the carried slider-crank (r = 50 mm, l = 200 mm, θ = 60°, ω = 20 rad s⁻¹): from xA = r cosθ + l√(1 − λ² sin²θ) differentiate for vA and reconcile digit-for-digit with the polygon\u2019s −0.9769086 m s⁻¹.', solution: [
+          'Split the setup: λ = r/l = 50/200 = 0.25, sinθ = 0.8660254, cosθ = 0.5, and the radical √(1 − 0.0625 × 0.75) = √0.953125 = 0.9762812095.',
+          'Take the position to certify the pose: xA = 50 × 0.5 + 200 × 0.9762812095 = 25 + 195.2562419 = 220.2562419 mm, the register\u2019s pinned value — the algebra starts honest.',
+          'Now differentiate: vA = dxA/dt = −rω sinθ (1 + λ cosθ/√(1 − λ² sin²θ)) — chain rule on the radical, lλ² folded into rλ.',
+          'So evaluate the bracket: λ cosθ/√(…) = 0.125/0.9762812 = 0.1280369, making the factor 1.1280369, and vA = −20 × 0.050 × 0.8660254 × 1.1280369 = −0.9769086 m s⁻¹.',
+          'Check: the polygon printed −0.9769086, digit for digit; the minus is the toward-IDC direction.',
+          'Check the pose too: sinφ = 50 × 0.8660254/200 = 0.2165064, so φ = 12.5039166°, the pinned inclination. Hence three roads, one answer: the algebra is the polygon\u2019s transcription.',
+        ], answer: 'vA = −rω sinθ (1 + λ cosθ/√(1 − λ² sin²θ)) = −20 × 0.050 × 0.8660254 × 1.1280369 = −0.9769086 m s⁻¹ — the polygon\u2019s number, digit for digit.' },
+      ] },
+    ] },
+    { kind: 'quiz', title: 'Check yourself', items: [
+      { q: 'A rigid link turns at ω while its frame translates freely; A and B are two points fixed to the link. What is the component of vBA along the link line AB?', options: ['Equal to ω·AB — the speed the rigidity formula hands over', 'Half of ω·AB, because the link midpoint moves at half the tip speed', 'Zero only while the angular acceleration is also zero', 'Small but never exactly zero whenever the link also translates', 'Exactly zero at every instant, whatever the translation and the acceleration are doing'], answer: 4, explain: 'Rigidity fixes the distance AB for good, so the along-link projection of vBA is exactly zero; only the perpendicular component of magnitude ω·AB survives. Option 0 misreads the rigidity formula, which prices the perpendicular part; option 3 is the translation myth — a moving frame adds the same velocity to both points and cancels; option 2 lets acceleration leak into a pure position constraint.' },
+      { q: 'In the velocity polygon of the carried four-bar, where do the images of the ground pins A and D plot?', options: ['a midway along the image bc and d just beyond c, both at the polygon scale', 'a at the tip of the crank vector ob and d at the tip of the rocker vector oc', 'a above the pole and d below it, at heights proportional to ω·AB and ω·CD', 'a on the perpendicular raised at b and d on the perpendicular raised at c', 'both coincide exactly with the pole o, because ground pins have zero velocity'], answer: 4, explain: 'The pole is the zero-velocity origin, so every ground pin\u2019s image lands on it — on the four-bar o doubles as a and d. Option 1 misplaces the ground pins at the tips of the moving vectors, which are b and c; option 0 confuses them with coupler images; option 2 invents heights the polygon never draws.' },
+      { q: 'On the carried four-bar, a point E of the coupler satisfies BE : EC = 1 : 2, with BE = 40 mm of the 120 mm coupler. Where does its image e plot along the polygon segment bc?', options: ['At the midpoint of bc — every interior point images to the middle of its segment', 'Two thirds of the way from b to c, because the image turn inverts lengths', 'One third of the way from b to c, since the division law keeps be/ec = BE/EC = 1/2', 'At c, because E sits nearer the slower pin and slow points crowd the image', 'Outside the segment bc on the side of b — the law only holds for midpoints'], answer: 2, explain: 'The image division law ac/ab = AC/AB preserves every division ratio, so be/ec = 1/2 places e one third of the way from b toward c. Option 0 is the midpoint default, true only when the point bisects the link; option 1 invents a length inversion the similarity never performs; option 4 denies the law\u2019s generality.' },
+      { q: 'The polygon road returns ω3 = −3.8430951 rad s⁻¹ for the carried four-bar, while lesson 2.1\u2019s instant-centre road printed 3.8430951 rad s⁻¹ clockwise for the same coupler. What follows?', options: ['One road is wrong — redraw the polygon until the sign comes out positive', 'The coupler reverses its spin between the two constructions at the same pose', 'Sign and sense are independent — carry only magnitudes in every answer', 'Nothing disagrees: under the anticlockwise-positive convention the minus sign IS the named clockwise sense, and the magnitudes are machine-equal', 'The polygon must adopt the instant-centre road\u2019s sign, because signs are fixed by construction'], answer: 3, explain: 'Magnitudes are machine-equal at 3.8430951 and the sign is the sense convention: read minus as the word clockwise and the two roads return one answer. Option 0 orders a redraw that could only corrupt an honest drawing; option 1 invents a reversal no mechanism performs at a fixed pose; option 2 discards the sense, the error the examiner prices; option 4 mistakes convention for construction.' },
+      { q: 'At θ = 60° the carried slider-crank\u2019s polygon gives vA = −0.9769086 m s⁻¹ and ω_rod = −2.5607376 rad s⁻¹. What does the pair of signs actually say?', options: ['The piston recedes toward the outer dead centre while the rod turns anticlockwise', 'The piston travels toward the inner dead centre while the rod turns clockwise', 'The piston reverses direction at this pose, because both signed numbers are negative', 'The rod has no angular velocity at all, since its instant centre lies at infinity', 'The signs are unreadable without first running the analytic loop-closure road'], answer: 1, explain: 'Under the book\u2019s convention each minus is a named sense: the piston\u2019s negative stroke velocity is travel toward the inner dead centre, the rod\u2019s negative sign is clockwise spin. Option 0 flips both readings; option 2 mistakes a steady direction for a reversal; option 3 confuses the centre at infinity with zero spin — the rod spins at 2.5607376 rad s⁻¹ precisely while its centre sits at infinity; option 4 hides behind a road the drawing never needed.' },
+    ] },
   ],
 }
 

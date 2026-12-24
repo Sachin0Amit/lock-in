@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-24 15:13:25 (Asia/Kolkata)",
+  "generated": "2026-12-25 02:55:49 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -52449,7 +52449,7 @@
         "description": "The dynamics of engineered links: kinematic pairs, chains and inversions with degrees of freedom; velocity analysis by the instantaneous-centre and relative-velocity methods; acceleration analysis including the Coriolis engine; cams and followers designed against displacement diagrams; toothed gearing from the law of gearing to tooth interference; gear trains — simple, compound and the epicyclic craft; flywheels against turning-moment diagrams and the governor family; balancing of rotating and reciprocating masses; the gyroscopic couple priced on vehicles; and the vibrations arc — free and forced vibration of single-degree-of-freedom systems, damping and resonance, vibration isolation, whirling and critical speeds of shafts. Cross-references Engineering Mechanics (the kinetics engine), Machine Design (gears and brakes at design level) and hands off to Machine Design and Robotics and Automation.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -52725,15 +52725,206 @@
             "slug": "velocity-analysis",
             "title": "Velocity Analysis",
             "summary": "Velocity of mechanism points by the instantaneous-centre method (the Kennedy-Arnhold theorem locating the centres) and by the relative-velocity method (velocity polygons); the velocity-image principle; and worked engines and quick-return mechanisms as the honest test beds.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Instantaneous-Centre Method",
-              "Velocity Images and Worked Mechanisms",
-              "Turbo Machinery — Reciprocating And Rotary Pumps; Pelton Wheel, Kaplan And"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "tom-instantaneous-centre-method",
+                "number": "2.1",
+                "title": "The Instantaneous-Centre Method",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7670,
+                "readMins": 38,
+                "concepts": [
+                  "instantaneous centre",
+                  "virtual centre",
+                  "Kennedy's three-centres theorem",
+                  "primary and secondary centres",
+                  "circle diagram",
+                  "velocity read v = ω × r",
+                  "location rules",
+                  "angular-velocity ratio theorem"
+                ],
+                "objectives": [
+                  "Explain why every rigid link in plane motion is rotating about some definite point at every instant, and read any point velocity as ω times the distance to that point.",
+                  "Count the instantaneous centres of any planar chain by the pair-counting law N = n(n−1)/2 and classify them as fixed, permanent or neither.",
+                  "Seat a centre directly from a pin, a rolling contact or a sliding contact, including the straight-slide case whose centre sits at infinity.",
+                  "State and prove Kennedy’s three-centres-in-line theorem from the shared-velocity argument.",
+                  "Work the circle diagram to locate every secondary centre of a four-bar from the four pin centres alone.",
+                  "Measure the full velocity field of a four-bar and a slider-crank by instantaneous centres and cross-check the reads by two independent roads."
+                ],
+                "prerequisites": [
+                  "tom-four-bar-family-grashof-law"
+                ],
+                "sources": [
+                  "khurmi-gupta-theory-of-machines-ch06-ch07",
+                  "metu-ocw-me301-velocity"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 21,
+                  "callout": 4,
+                  "derivation": 2,
+                  "figure": 7,
+                  "table": 2,
+                  "example": 2,
+                  "formula": 3,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 1,
+                  "L6": 1
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              },
+              {
+                "id": "tom-velocity-images-worked-mechanisms",
+                "number": "2.2",
+                "title": "Velocity Images and Worked Mechanisms",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8678,
+                "readMins": 43,
+                "concepts": [
+                  "relative velocity",
+                  "velocity polygon",
+                  "pole",
+                  "Mehmke velocity image",
+                  "image division law",
+                  "angular-velocity sense",
+                  "two-methods-one-answer"
+                ],
+                "objectives": [
+                  "Build the velocity polygon of any planar mechanism from the pole, one known absolute vector and two direction lines — and read every velocity off it.",
+                  "Prove from rigidity alone that the relative velocity of two points on one link is always perpendicular to the link, with magnitude ω times the link length.",
+                  "State Mehmke’s velocity image theorem and read a link’s angular speed three different ways from one triangle.",
+                  "Divide velocity images by the image-division law to find the velocity of any intermediate link point without new construction.",
+                  "Read the angular-velocity SENSE from the polygon and reconcile its sign with the instant-centre road under the anticlockwise-positive convention.",
+                  "Cross-check both graphical roads against the analytic loop-closure computation — two methods, one answer, at machine precision."
+                ],
+                "prerequisites": [
+                  "tom-instantaneous-centre-method"
+                ],
+                "sources": [
+                  "khurmi-gupta-theory-of-machines-ch06-ch07",
+                  "metu-ocw-me301-velocity"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 26,
+                  "derivation": 2,
+                  "figure": 6,
+                  "callout": 6,
+                  "equation": 1,
+                  "list": 1,
+                  "example": 2,
+                  "terms": 1,
+                  "formula": 4,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "theorem": 2,
+                  "insight": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 1,
+                  "L6": 1
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              },
+              {
+                "id": "tom-turbo-machinery-pumps-pelton-kaplan",
+                "number": "2.3",
+                "title": "Turbo Machinery — Reciprocating And Rotary Pumps; Pelton Wheel, Kaplan And",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8050,
+                "readMins": 40,
+                "concepts": [
+                  "velocity triangle",
+                  "bucket frame",
+                  "Pelton impulse register",
+                  "Kaplan propeller register",
+                  "specific speed",
+                  "reciprocating pump discharge",
+                  "slip"
+                ],
+                "objectives": [
+                  "Read the velocity triangle at a moving blade as the lesson 2.2 relative-velocity polygon with the blade frame replacing the link frame: V = u + Vr, the same one subtraction",
+                  "Work the Pelton impulse register end to end: jet speed, bucket speed, inlet and outlet relative speeds, the 15 degree deviation, hydraulic efficiency, water power, shaft power and runner geometry",
+                  "Place any turbine on the metric specific-speed census and read why impulse lives at high head and thin flow while the propeller lives at low head and river flow",
+                  "Work the Kaplan propeller register: the census confirmation, the flow demand, the runner diameter, the tip inlet triangle, and the blade-twist story from boss to tip",
+                  "Re-costume the ch.1 slider-crank as a reciprocating pump: theoretical discharge, slip, the piston speed identity, the double-acting correction — then meet the rotary gear pump as the positive-displacement cousin",
+                  "Compare the three registers in one table — the frame each rides, the vector law each uses, the efficiency each reports, the band each lives in — and know what chapter 3 adds to the polygons"
+                ],
+                "prerequisites": [
+                  "tom-velocity-images-worked-mechanisms"
+                ],
+                "sources": [
+                  "khurmi-gupta-theory-of-machines-ch06-ch07",
+                  "wikipedia-specific-speed-pelton",
+                  "thermopedia-hydraulic-turbines",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 18,
+                  "callout": 3,
+                  "derivation": 1,
+                  "formula": 6,
+                  "figure": 6,
+                  "example": 1,
+                  "table": 1,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 1,
+                  "L6": 1
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 24398
           },
           {
             "number": 3,
@@ -109019,13 +109210,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 724,
-      "totalLines": 877735,
+      "totalLines": 877724,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 832840,
+        "src/data/library (content model + books)": 832829,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -210064,34 +210255,121 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "36ef65b6c282332c6939d6a8486daa806dcc8049",
+      "short": "36ef65b6",
+      "date": "2026-12-24 09:43",
+      "message": "ENG RUN 39 staged bank: theory-of-machines ch.2 'Velocity Analysis' rides the ninth recycle + the degraded-gateway wave honestly — the three seat specs banked+pushed BEFORE prose (09f7103e, now TRACKED as recycle protection after the sandbox rollback to abecc725 wiped the first untracked write; re-pulled clean, all safe on GitHub); wave 1 died empty x3, wave 2 (fast tier) died 2 of 2 but the STAGED-WRITE LAW landed 2 of 3 seat bodies WHOLE: part-tom202.ts 62,712 B / 60 blocks (8 headings, 18 paras, callouts, derivation, the Mehmke figure family, terms, formulas, caret 0) + part-tom203.ts 56,994 B / 45 blocks (6 body figures, formula family, comparison table, terms); part-tom201.ts no bytes (deferred); the 35-minute law bound at ~23 min left — stage 3 (quiz on seated keys [4,4,2,3,1]/[2,4,0,0,1] + exercises 3/3/2/2/1/1) NOT started per the STAGED SEATS amendment; chapter OPEN 0 of 3 assembled; ledgers appended (both WORKLOGs + both DETAILED_LOGs + SOURCE_LOG provenance note + PROGRESS engRun39 + WORK_INVENTORY regenerated) + the pointer -> RUN 40 DEBT-FIRST (stage 3 x2 -> tom201 whole from its spec -> assemble_tm2 + verify-tm-ch02 + gates + SVG audit re-run + chapter close). No token in any file",
+      "filesChanged": 11,
+      "insertions": 1502,
+      "deletions": 11,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 8,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 490,
+          "del": 5
+        },
+        {
+          "path": "docs/research/tm-ch02-wip/part-tom202.ts",
+          "add": 507,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch02-wip/part-tom203.ts",
+          "add": 458,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "8ab5b3e69343a4ac3052b67912cd46d70a49ed73",
+      "short": "8ab5b3e6",
+      "date": "2026-12-24 09:43",
+      "message": "ENG RUN 39 push record: 09f7103e..36ef65b6 synced first try; ls-remote == HEAD == 36ef65b6 verified — no token in any file",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 245,
+    "chaptersWritten": 246,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1107,
-    "wordsAuthored": 8520586,
-    "termsDefined": 9901,
-    "quizItems": 5535,
-    "exerciseQuestions": 12657,
+    "lessonsWritten": 1110,
+    "wordsAuthored": 8544984,
+    "termsDefined": 9925,
+    "quizItems": 5550,
+    "exerciseQuestions": 12693,
     "blockTotals": {
-      "para": 25599,
-      "callout": 6922,
-      "heading": 7318,
-      "list": 965,
-      "terms": 1417,
+      "para": 25664,
+      "callout": 6935,
+      "heading": 7348,
+      "list": 966,
+      "terms": 1420,
       "image": 149,
-      "equation": 1254,
-      "figure": 4089,
-      "derivation": 1742,
-      "table": 2289,
-      "example": 3819,
-      "quiz": 1107,
-      "exercises": 1111,
-      "formula": 3085,
+      "equation": 1255,
+      "figure": 4108,
+      "derivation": 1747,
+      "table": 2292,
+      "example": 3824,
+      "quiz": 1110,
+      "exercises": 1114,
+      "formula": 3098,
       "algorithm": 578,
       "definition": 3,
       "theorem": 1,

@@ -2461,3 +2461,8 @@ strays-backup*
 !/scripts/e2e-tm1-lesson.page.js
 !/scripts/pin_check_tm2.py
 !/scripts/probe_tm2_keys.py
+# exception: the eng-lane ch.2 close chain (RUN 40 — the tm1 pattern, committed every close)
+!/scripts/assemble_tm2.py
+!/scripts/verify-tm-ch02.ts
+!/scripts/e2e-tm2.sh
+!/scripts/e2e-tm2-lesson.page.js

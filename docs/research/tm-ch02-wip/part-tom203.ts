@@ -229,8 +229,8 @@ const tomGF5 = (): string => {
   g.push(tomGTxt(127, 106, 'high head, low flow; textbook single-jet sub-range 8.5-30 inside (indicative)', 10.5, c203.mid, 'start'))
   g.push(tomGTxt(291, 158, 'FRANCIS — 60 < Ns < 400', 11, c203.ink, 'start', '700'))
   g.push(tomGTxt(291, 176, 'medium head, medium flow — the runner runs full', 10.5, c203.mid, 'start'))
-  g.push(tomGTxt(452, 236, 'PROPELLER / KAPLAN — 300 < Ns < 1200', 11, c203.white, 'middle', '700'))
-  g.push(tomGTxt(452, 254, 'low head, high flow — the blade swims in a river', 10.5, c203.white))
+  g.push(tomGTxt(366, 236, 'PROPELLER / KAPLAN — 300 < Ns < 1200', 11, c203.white, 'start', '700'))
+  g.push(tomGTxt(366, 254, 'low head, high flow — the blade swims in a river', 10.5, c203.white, 'start'))
   g.push(tomGLine(X(300), 64, X(300), 272, c203.sep, 1, '5 4'))
   g.push(tomGLine(X(400), 64, X(400), 272, c203.sep, 1, '5 4'))
   g.push(tomGHalo(259, 284, 'the honest overlap: 300-400', 10.5, c203.mid, 'middle', '600'))
@@ -267,7 +267,7 @@ const tomGF6 = (): string => {
   g.push(tomGDot(cx, cy, c203.ink, 4.5))
   g.push(tomGDot(cx, cy - rc, c203.red, 4))
   g.push(tomGLine(cx, cy - rc, x90, cy, c203.teal, 3))
-  g.push(tomGHalo(197, 224, 'rod l = 200 mm', 10.5, c203.tealInk, 'middle', '700'))
+  g.push(tomGHalo(172, 196, 'rod l = 200 mm', 10.5, c203.tealInk, 'middle', '700'))
   g.push(tomGRect(226, 224, 108, 52, c203.white, c203.ink, 1.8))
   g.push(tomGLine(240, 218, 240, 282, c203.sep, 1, '4 3'))
   g.push(tomGLine(320, 218, 320, 282, c203.sep, 1, '4 3'))
@@ -451,6 +451,161 @@ export const lessonTom203: Lesson = {
       { term: 'reciprocating pump discharge', def: 'the swept-volume product $Q_{th} = ALN/60$; double-acting $(2A - a)LN/60$; on the register Q_th = 0.5235988 L/s and Q_th(DA) = 1.0419616 L/s.' },
       { term: 'slip', def: 'the theoretical discharge\u2019s lost fraction: slip = 1 − Cd, 3% EXACT on the carried register; the rotary cousin\u2019s analogue is the 5% back-leak through clearances.' },
       { term: 'jet ratio', def: 'm = D/d, the bucket circle\u2019s diameter over the jet\u2019s; 10.9864294 on the register — comfortably inside the efficient band the references quote.' },
+    ] },
+    { kind: 'exercises', title: 'Exercises — run the registers yourself', sets: [
+      { level: 'L1', questions: [
+        { q: 'The Pelton jet arrives at V1 = 47.5517167 m s⁻¹ while the bucket rides at u = 21.8737897 m s⁻¹. State the velocity-triangle law and read the inlet relative speed.', solution: [
+          'Split the law first: V = u + Vr — absolute equals blade point plus relative, lesson 2.2\u2019s subtraction in a blade frame.',
+          'Take the Pelton special case: jet and bucket are collinear at inlet, so the triangle collapses to a line — a plain difference of speeds.',
+          'Now subtract: Vr1 = V1 − u = 47.5517167 − 21.8737897 = 25.6779270 m s⁻¹ — the jet\u2019s speed as the bucket\u2019s crew sees it.',
+          'So name the edges: V1 absolute, u the frame, Vr1 relative — and u belongs to the bucket, never to the water.',
+          'Check the sense: the bucket runs away from the jet, so the read must come out smaller — 25.6779270 < 47.5517167, as physics demands.',
+          'Hence Vr1 = 25.6779270 m s⁻¹ — the inlet read every later Pelton number is built on.',
+        ], answer: 'V = u + Vr; collinear at inlet, so Vr1 = V1 − u = 47.5517167 − 21.8737897 = 25.6779270 m s⁻¹.' },
+        { q: 'State the single-acting discharge law and compute the theoretical delivery of the carried pump: bore 100 mm, stroke 100 mm, N = 40 rpm.', solution: [
+          'Split the law: Q_th = A·L·N/60 — the swept volume per second, one stroke swept per revolution.',
+          'Take the area first: A = (π/4) × 0.1² = 0.0078540 m² for the 100 mm bore.',
+          'Now multiply: Q_th = 0.0078540 × 0.1 × 40/60 = 0.0005236 m³/s.',
+          'So convert: 0.0005236 m³/s = 0.5235988 L/s — litres, the exam\u2019s preferred unit.',
+          'Check the costume: the ch.1 slider-crank re-dressed — same geometry, a fluid question asked of the same ride.',
+          'Hence Q_th = 0.0005236 m³/s = 0.5235988 L/s, before any coefficient is charged.',
+        ], answer: 'Q_th = A·L·N/60 = 0.0078540 × 0.1 × 40/60 = 0.0005236 m³/s = 0.5235988 L/s.' },
+        { q: 'The rotary gear pump displaces 16 cm³ per revolution at 1450 rpm with η_vol = 0.95. Read theoretical and actual delivery, and name the loss\u2019s address.', solution: [
+          'Split the law: displacement × speed — the product law again, the tooth-space volume doing area-times-stroke\u2019s job.',
+          'Take the product: Q_th = 16 × 1450/60 = 386.6667 cm³/s = 23.2 L/min.',
+          'Now charge the volumetric honesty: Q_act = 0.95 × 23.2 = 22.04 L/min.',
+          'So name the address: 5% back-leak through the clearances between teeth, tips and casing — the rotary analogue of slip, at a different address than valve lag.',
+          'Check the character: positive displacement — geometry dictates the flow, the pressure takes care of itself, no tailoring to the load.',
+          'Hence Q_th = 23.2 L/min and Q_act = 22.04 L/min, the 5% loss owned by clearance back-leak.',
+        ], answer: 'Q_th = 16 × 1450/60 = 23.2 L/min; Q_act = 0.95 × 23.2 = 22.04 L/min — a 5% clearance back-leak.' },
+      ] },
+      { level: 'L2', questions: [
+        { q: 'The same nozzle and Cv = 0.98 are moved to a 150 m head. Compute the new jet speed, then the new bucket speed at the same ratio u = 0.46·V1.', solution: [
+          'Split the chain: V1 = Cv·√(2gH) — the head\u2019s ideal speed discounted by the nozzle\u2019s coefficient, with g = 9.81 m s⁻².',
+          'Take the ideal speed at H = 150 m: √(2 × 9.81 × 150) = √2943 = 54.2494240 m s⁻¹ — the square root shown.',
+          'Now discount: V1 = 0.98 × 54.2494240 = 53.1644355 m s⁻¹ — up from 47.5517167 on the 120 m register, in the ratio √(150/120).',
+          'So carry the design ratio: u = 0.46 × 53.1644355 = 24.4556403 m s⁻¹ — the same 0.46 parking, riding faster with the jet.',
+          'Check the scaling: V1 grows as √H and u as V1 — every downstream read rebuilds from these two numbers alone.',
+          'Hence V1 = 53.1644355 m s⁻¹ and u = 24.4556403 m s⁻¹ on the 150 m register.',
+        ], answer: '√(2 × 9.81 × 150) = 54.2494240; V1 = 0.98 × 54.2494240 = 53.1644355 m s⁻¹; u = 0.46 × 53.1644355 = 24.4556403 m s⁻¹.' },
+        { q: 'Walk the carried pump\u2019s slip ladder — Q_th = 0.5235988 L/s, Cd = 0.97 — and read Q_act and the slip, saying what the slip is a fraction OF.', solution: [
+          'Split the ladder\u2019s rungs: theoretical discharge, the × Cd step, actual delivery, the slip read — four stations, one honest loss.',
+          'Take the first rung as given: Q_th = 0.5235988 L/s, the L1 read.',
+          'Now charge the coefficient: Q_act = 0.97 × 0.5235988 = 0.5078908 L/s — the honest delivery once valves lag and leakage seeps.',
+          'So read the last rung: slip = 1 − Cd = 1 − 0.97 = 3% EXACT — a fraction of the THEORETICAL read, never of the actual.',
+          'Check the figure and the sign: the slip-ladder strip draws exactly these rungs — Q_th, the × Cd step, Q_act, the 3% read — and the ladder descends, never climbs, for slip is a loss: −3% or a 103% delivery has the arithmetic inverted.',
+          'Hence Q_act = 0.5078908 L/s and slip = 3% EXACT, taken of Q_th.',
+        ], figures: [{ caption: 'The slip ladder on the carried register: Q_th = 0.5235988 L/s descends the × Cd 0.97 step to Q_act = 0.5078908 L/s and the 3% slip read, with the double-acting box 2 − a/A = 1.99 at the right.', svg: tomGS2() }], answer: 'Q_act = 0.97 × 0.5235988 = 0.5078908 L/s; slip = 1 − Cd = 3% EXACT, a fraction of the theoretical discharge.' },
+        { q: 'Compute the carried Kaplan\u2019s specific speed — N = 120 rpm, P = 10,000 kW, H = 12 m — name its band, then read Ns if the same machine ran at 150 rpm.', solution: [
+          'Split the formula: Ns = N·√P/H¹·²⁵ (N rpm, P kW, H m) — a shape index, not a merit mark.',
+          'Take the head term first: 12¹·²⁵ = 22.3345166.',
+          'Now the numerator: N√P = 120 × √10000 = 120 × 100 = 12000.',
+          'So divide: Ns = 12000/22.3345166 = 537.2849659 — inside the propeller/Kaplan band 300-1200, clear of the honest 300-400 overlap.',
+          'Check the census doing its job: the read CONFIRMS the machine choice before any geometry is drawn — nobody parks a Pelton at 537.',
+          'Take the ratio read last: Ns scales as N with P and H pinned, so at 150 rpm Ns = 537.2849659 × 150/120 = 671.6062074 — deeper in the same band.',
+          'Hence Ns = 537.2849659, propeller band; at 150 rpm it reads 671.6062074.',
+        ], answer: 'Ns = 120 × 100/22.3345166 = 537.2849659 — propeller/Kaplan band; at N = 150 rpm, Ns = 671.6062074.' },
+      ] },
+      { level: 'L3', questions: [
+        { q: 'The ideal u-turn efficiency reads 0.9936 but the banked η_h is 0.9046912. Account for the whole gap, naming each owner and its number.', solution: [
+          'Split the ceiling first: the ideal u-turn bucket — no friction, full reversal — reads η = 4ρ(1−ρ) with ρ = u/V1; the register parks at 0.46.',
+          'Take the parked ceiling: 4 × 0.46 × 0.54 = 0.9936 EXACT — the curve\u2019s promise at ρ = 0.46, a hair below its 0.5 peak.',
+          'Now owner one, friction: inside the bucket Vr shrinks by k = 0.85, so Vr2 = 0.85 × 25.6779270 = 21.8262380 m s⁻¹ — the relative edge leaves weakened.',
+          'Now owner two, deviation: the exit turns 15° short of full reversal, so Vw2 = u − Vr2·cos15° = 21.8737897 − 21.0825269 = 0.7912627 m s⁻¹ — not the zero the ideal u-turn would bank.',
+          'So price the actual: η_h = 2u(V1 − Vw2)/V1² = 2 × 21.8737897 × 46.7604540/2261.1658 = 0.9046912.',
+          'Check the ledger closes: 0.9936 − 0.9046912 = 0.0889, and the strip\u2019s gap arrow labels exactly these two owners — nothing else hides in the gap.',
+          'Hence the 0.0889 gap is owned by friction (k = 0.85, Vr2 = 21.8262380) and the 15° deviation (Vw2 = 0.7912627), landing η_h at 0.9046912.',
+        ], figures: [{ caption: 'The η-honesty strip: the ideal u-turn bar at 0.9936 over the banked bar at 0.9046912, the 0.0889 gap arrow labelled with its two owners — friction (k 0.85) and the 15° deviation.', svg: tomGS1() }], answer: 'Ideal 0.9936 = 4 × 0.46 × 0.54; actual η_h = 0.9046912; gap 0.0889 owned by friction (Vr2 = 21.8262380) and the 15° deviation (Vw2 = 0.7912627).' },
+        { q: 'Make the carried pump double-acting (10 mm rod). Why is the factor 1.99 and not 2, what is Q_th(DA), and what would a 20 mm rod give?', solution: [
+          'Split the bookkeeping: both piston faces pump, so the return stroke adds the rod side — but the rod OCCUPIES area on its own side.',
+          'Take the areas: A = 0.0078540 m² and the rod\u2019s a = (π/4) × 0.01² = 0.0000785 m².',
+          'Now write the law: Q_th(DA) = (2A − a)·L·N/60 = (2 × 0.0078540 − 0.0000785) × 0.1 × 40/60 = 1.0419616 L/s.',
+          'So read the factor: Q_th(DA)/Q_th(SA) = 2 − a/A = 2 − 0.01 = 1.99 EXACT — the rod costs one percent of the doubling, a/A = (10/100)² = 0.01 EXACT.',
+          'Check the ratio: 1.0419616/0.5235988 reads 1.99 at the quoted precision — the doubling, minus exactly the rod\u2019s share.',
+          'Now the 20 mm variant: area ratios go as diameter squared, so a/A = (20/100)² = 0.04, the factor drops to 2 − 0.04 = 1.96, and Q_th(DA) = 1.96 × 0.5235988 = 1.0262536 L/s.',
+          'Hence factor 1.99 EXACT with Q_th(DA) = 1.0419616 L/s on the 10 mm rod; factor 1.96 with 1.0262536 L/s on a 20 mm rod.',
+        ], answer: 'Factor 2 − a/A = 1.99 EXACT (a/A = 0.01), Q_th(DA) = 1.0419616 L/s; a 20 mm rod gives a/A = 0.04, factor 1.96, Q_th(DA) = 1.0262536 L/s.' },
+      ] },
+      { level: 'L4', questions: [
+        { q: 'The Kaplan register must deliver P = 10,000 kW from H = 12 m at η_o = 0.90. Compute Q, then re-read it if η_o fell to 0.80 — which way does each move push the annulus?', solution: [
+          'Split the power register: the water carries, each second, the energy that becomes shaft power after the overall efficiency — Q = P/(ρgH·η_o).',
+          'Take the register\u2019s read: Q = 10⁷/(1000 × 9.81 × 12 × 0.9) = 94.3859252 m³/s — a river, as the propeller band promised.',
+          'Now the honest variant: with η_o = 0.80 the SAME power needs more water — Q = 10⁷/(1000 × 9.81 × 12 × 0.8) = 106.1841658 m³/s.',
+          'So read the ratio law: Q grows by 0.9/0.8 = 1.125, and 94.3859252 × 1.125 = 106.1841658 — 12.5% more river for the lazier machine.',
+          'Check the geometry consequence: the annulus swallows Q at the design Vf = 5 m s⁻¹, so more Q demands more D — the register\u2019s own read stands at D = √(Q/((π/4)(1 − 0.4²)·Vf)) = 5.3491408 m, the diameter the tip triangle is drawn on.',
+          'Hence Q = 94.3859252 m³/s at η_o = 0.90 and 106.1841658 m³/s at 0.80 — efficiency lost is river demanded.',
+        ], answer: 'Q = 10⁷/(1000 × 9.81 × 12 × 0.9) = 94.3859252 m³/s; at η_o = 0.80, Q = 94.3859252 × 1.125 = 106.1841658 m³/s — bigger Q, bigger annulus.' },
+        { q: 'From the carried Pelton register read D, d and the jet ratio m; then re-read D and m at N = 300 rpm with everything else pinned.', solution: [
+          'Split the geometry triplet: all three come from the register\u2019s own numbers — u and N give D, Q and V1 give d, m divides them.',
+          'Take D first: D = 60u/(πN) = 60 × 21.8737897/(π × 600) = 0.6962644 m — the pitch diameter that makes 21.8738 m s⁻¹ at 600 rpm.',
+          'Now d: d = √(4Q/(πV1)) = √(4 × 0.15/(π × 47.5517167)) = 0.0633749 m — a 63.4 mm jet.',
+          'So m = D/d = 0.6962644/0.0633749 = 10.9864294 — the bucket circle skimming just under eleven jet diameters, inside the efficient band.',
+          'Now the speed change: D scales as 1/N with u pinned, so halving N to 300 rpm DOUBLES the diameter — D = 2 × 0.6962644 = 1.3925288 m.',
+          'Check what does not move: d depends only on Q and V1, both pinned — d stays 0.0633749 m, so m, a doubled D over an unmoved d, doubles too: m = 2 × 10.9864294 = 21.9728588.',
+          'Hence D = 0.6962644 m, d = 0.0633749 m, m = 10.9864294; at 300 rpm D = 1.3925288 m and m = 21.9728588, with d unmoved.',
+        ], answer: 'D = 0.6962644 m, d = 0.0633749 m, m = 10.9864294; halving N doubles D to 1.3925288 m and m to 21.9728588 — d feels nothing.' },
+      ] },
+      { level: 'L5', questions: [
+        { q: 'On the carried pump (N = 40 rpm, r = 50 mm, l = 200 mm) read the piston speed at θ = 90°, the mean speed and their ratio; then re-read all three at N = 60 rpm and say what changed.', solution: [
+          'Split the ride: the ch.1 exact law v(θ) = ωr(sinθ + (r/2l)sin2θ) — and at θ = 90° the rod term dies, sin2θ vanishing there.',
+          'Take ω first: ω = 2πN/60 = 2π × 40/60 = 4.1887902 rad s⁻¹.',
+          'Now the peak: v(90°) = ωr = 4.1887902 × 0.05 = 0.2094395 m s⁻¹ — the rod absent at this station, the read EXACT, not approximate.',
+          'So the mean: the stroke per second is 2LN/60 = 2 × 0.1 × 40/60 = 0.1333333 m s⁻¹.',
+          'Check the identity: peak/mean = 0.2094395/0.1333333 = π/2 EXACT — the SHM identity survives the rod-corrected ride, whose 90° displacement (56.35 mm) shifts the peak\u2019s position, never its size.',
+          'Now the 60 rpm re-read: ω = 6.2831853, v_peak = 0.3141593 m s⁻¹, mean = 2 × 0.1 × 60/60 = 0.2 m s⁻¹ — both speeds scale with N.',
+          'Check the ratio again: 0.3141593/0.2 = π/2, unchanged — the ratio is a shape number, blind to the speed.',
+          'Hence at 40 rpm: 0.2094395 and 0.1333333 m s⁻¹ with ratio π/2 EXACT; at 60 rpm: 0.3141593 and 0.2 m s⁻¹ with the ratio still π/2.',
+        ], answer: 'v(90°) = ωr = 0.2094395 m s⁻¹, mean = 0.1333333 m s⁻¹, ratio π/2 EXACT; at 60 rpm: 0.3141593 and 0.2 m s⁻¹, ratio still π/2 — only the sizes moved.' },
+      ] },
+      { level: 'L6', questions: [
+        { q: 'Specify the speed: a double-acting unit on the carried geometry (bore 100 mm, stroke 100 mm, 10 mm rod, Cd = 0.97) must deliver at least 1.5 L/s ACTUAL. Decide between the standard speeds 40 and 60 rpm, and verify the winner.', solution: [
+          'Split the demand: the spec prices the ACTUAL delivery, so the theoretical read must clear 1.5/0.97 — the slip ladder climbed in reverse.',
+          'Take the theoretical target: Q_th needed = 1.5/0.97 = 1.5463918 L/s.',
+          'Now the 40 rpm endowment: Q_th(DA) = 1.0419616 L/s, and after the coefficient Q_act = 0.97 × 1.0419616 = 1.0107028 L/s < 1.5 — 40 rpm is defeated outright.',
+          'So invoke the scaling law: Q_th ∝ N with geometry pinned, N needed = 40 × 1.5463918/1.0419616 = 59.3646 rpm — and speeds are chosen UP, never down: 60 rpm.',
+          'Check the candidate\u2019s theory: at N = 60 the product law reads Q_th(DA) = (2A − a)·L·N/60 with N/60 = 1 — 1.5629423 L/s at full precision.',
+          'Now charge the coefficient: Q_act = 0.97 × 1.5629423 = 1.5160541 L/s ≥ 1.5 — the spec clears, slip honestly priced.',
+          'Check the other road: 40 rpm could only be rescued by a bigger bore or stroke — geometry the question fixed.',
+          'Hence 60 rpm: Q_th(DA) = 1.5629423 L/s and Q_act = 1.5160541 L/s ≥ 1.5 L/s — the least standard speed that meets the spec.',
+        ], answer: '40 rpm fails (Q_act = 1.0107028 L/s); N needed = 59.3646, so take 60 rpm: Q_th(DA) = 1.5629423 L/s, Q_act = 1.5160541 L/s ≥ 1.5 L/s.' },
+      ] },
+    ] },
+    { kind: 'quiz', title: 'Check yourself', items: [
+      { q: 'On the ideal u-turn curve η = 4ρ(1−ρ) with ρ = u/V1, the efficiency peaks at which speed ratio?', options: [
+        '0.46 — the register\u2019s parked ratio, mistaken for the optimum',
+        '0.54 — that parking\u2019s complement, mistaken for the optimum',
+        '0.5 — where 4ρ(1−ρ) peaks EXACT: 4 × 0.5 × 0.5 = 1',
+        '1/π ≈ 0.3183 — a constant borrowed from the pump\u2019s piston-ride identity',
+        '0.25 — half of the half, read off no curve at all',
+      ], answer: 2, explain: 'Differentiate 4ρ(1−ρ) or complete the square: the peak sits at ρ = 0.5, where η reads 1 — option 2. Option 0 confuses the register\u2019s HONEST parking at 0.46 (chosen for bucket clearance, not for the curve\u2019s top) with the optimum. Option 1 quotes 1 − ρ of that parking. Option 3 borrows π from the pump\u2019s piston-ride identity, a different machine\u2019s constant. Option 4 takes a square root no curve asked for. The register banks 0.9936 at 0.46 precisely because it sits near, but honestly below, the optimum.' },
+      { q: 'The carried Kaplan register computes Ns = 537.2849659 (N = 120 rpm, P = 10,000 kW, H = 12 m). The honest placement on the metric census reads…', options: [
+        'the impulse shelf, below 60 — as if the number lost a factor of ten',
+        'the Francis band 60-400 — the head exponent fumbled so H¹·²⁵ read small',
+        'the Pelton sub-band 8.5-30 — the single-jet range quoted as governing',
+        'none of the bands — 537 overshooting a census that must top out lower',
+        'the propeller/Kaplan band 300-1200 — and the read CONFIRMS the machine choice',
+      ], answer: 4, explain: 'Ns = N·√P/H¹·²⁵ = 120 × 100/22.3345166 = 537.2849659, squarely in the propeller/Kaplan band 300-1200 — option 4, the census confirming the machine choice before any geometry. Option 0 misplaces a propeller on the impulse shelf. Option 1 files it as Francis by fumbling the 1.25 head exponent. Option 2 quotes the Pelton sub-band 8.5-30 as if it governed every machine. Option 3 distrusts a correct read — the bands top out at 1200 and 537 sits inside.' },
+      { q: 'The carried single-acting pump reads Q_th = 0.5235988 L/s with Cd = 0.97. Slip and actual delivery read…', options: [
+        'slip = 1 − Cd = 3% EXACT, and Q_act = 0.97 × 0.5235988 = 0.5078908 L/s',
+        'slip = −3% — the pump GAINS 3% on the theoretical read',
+        'slip = 97% — the coefficient of discharge itself read as the loss',
+        'slip = 3% of Q_act, so Q_act = 1.03 × 0.5235988 = 0.5393068 L/s',
+        'slip = 0.03 L/s — a percentage demoted to an absolute volume',
+      ], answer: 0, explain: 'Slip is defined as 1 − Cd, a LOSS always subtracted from the theoretical read: 3% EXACT, Q_act = 0.5078908 L/s — option 0. Option 1 inverts the sign and grants the pump a gain it never earned. Option 2 quotes Cd itself as the loss — 97% would make the pump nearly useless. Option 3 takes the fraction of the WRONG base (the actual, not the theoretical) and inflates the delivery. Option 4 demotes a percentage to an absolute volume. The warn callout made the sign discipline the exam trap.' },
+      { q: 'The carried pump runs double-acting, 10 mm rod on a 100 mm bore. The discharge factor and Q_th(DA) read…', options: [
+        '2 − a/A = 1.99 EXACT, giving Q_th(DA) = 1.0419616 L/s',
+        'exactly 2 — the rod is thin enough to ignore at any precision',
+        '2 − 0.1 = 1.9 — the rod\u2019s DIAMETER ratio read where the AREA ratio belongs',
+        '2 + a/A = 2.01 — the rod\u2019s area ADDED to the swept volume',
+        '1.01 — the rod\u2019s share a/A misquoted as the factor itself',
+      ], answer: 0, explain: 'The return stroke adds the rod side, but the rod occupies area there: Q_th(DA) = (2A − a)·L·N/60, factor 2 − a/A with a/A = (10/100)² = 0.01 EXACT — 1.99, and Q_th(DA) = 1.0419616 L/s — option 0. Option 1 ignores the rod the question named. Option 2 is the classic slip: 10/100 is a diameter ratio, but areas go as the square. Option 3 lets the rod ADD volume it physically blocks. Option 4 quotes the rod\u2019s share as the factor. One percent of the doubling, priced honestly.' },
+      { q: 'At the Kaplan tip station (Vf = 5, Vw1 = 8.6602540, u_tip = 33.6096431 m s⁻¹), the relative velocity\u2019s whirl component reads…', options: [
+        '42.2698971 m s⁻¹ — u_tip and Vw1 added as if they pointed alike',
+        '24.9493891 m s⁻¹ — u_tip − Vw1, the blade tip outrunning the whirl',
+        '8.6602540 m s⁻¹ — the absolute frame\u2019s whirl quoted as the relative component',
+        '5 m s⁻¹ — Vf borrowed into the whirl slot',
+        '25.4454714 m s⁻¹ — the full relative speed quoted as its whirl component',
+      ], answer: 1, explain: 'The triangle\u2019s law V = u + Vr puts the relative whirl leg at u − Vw1 = 33.6096431 − 8.6602540 = 24.9493891 m s⁻¹ — option 1, the tip outrunning the whirl it meets. Option 0 adds components that oppose along the whirl axis. Option 2 quotes the absolute whirl as if the blade stood still. Option 3 swaps the axial component into the whirl slot. Option 4 quotes the hypotenuse 25.4454714 — the whole relative speed — where only its whirl leg was asked.' },
     ] },
   ],
 }

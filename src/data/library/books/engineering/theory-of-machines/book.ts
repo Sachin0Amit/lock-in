@@ -1,12 +1,14 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 
 /**
  * Theory of Machines — the third book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN PROGRESS (ENG RUN 37, 2026-12-24) — ch.1 'Mechanisms and Inversion'
- * COMPLETE (4 of 4, all gates green — 28,125 counted words); ch.2 'Velocity
- * Analysis' through ch.10 'Vibrations' planned (39 planned lessons remaining).
+ * STATUS: IN PROGRESS (ENG RUN 40, 2026-12-25) — ch.1 'Mechanisms and Inversion'
+ * COMPLETE (4 of 4) and ch.2 'Velocity Analysis' COMPLETE (3 of 3, all gates
+ * green — 28,125 + chapter-2 counted words); ch.3 'Acceleration Analysis'
+ * through ch.10 'Vibrations' planned (36 planned lessons remaining).
  * Lesson ids use the `tom-` prefix (verified unused across all existing ids).
  *
  * POSITIONING (no-duplication contract): Theory of Machines owns mechanism kinematics, gearing, governors, balancing, gyroscopics and vibrations. Machine Design grows the element design (gear tooth as a loaded member, brake capacity); Engineering Mechanics owns the bare kinetics theorems; Robotics and Automation inherits the kinematic machinery for manipulators; the vibrations arc serves every branch that spins or oscillates.
@@ -29,20 +31,7 @@ import { chapter1 } from './ch-01'
  */
 const chapters: Chapter[] = [
   chapter1,
-  {
-    number: 2,
-    slug: 'velocity-analysis',
-    title: 'Velocity Analysis',
-    summary:
-      'Velocity of mechanism points by the instantaneous-centre method (the Kennedy-Arnhold theorem locating the centres) and by the relative-velocity method (velocity polygons); the velocity-image principle; and worked engines and quick-return mechanisms as the honest test beds.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Instantaneous-Centre Method',
-      'Velocity Images and Worked Mechanisms',
-      'Turbo Machinery \u2014 Reciprocating And Rotary Pumps; Pelton Wheel, Kaplan And',
-    ],
-  },
+  chapter2,
   {
     number: 3,
     slug: 'acceleration-analysis',
