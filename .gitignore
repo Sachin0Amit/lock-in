@@ -2453,3 +2453,7 @@ strays-backup*
 !/scripts/verify-hindi-ch05.ts
 !/scripts/update_registry_run47.py
 !/tsconfig.hin-ch05.json
+!/scripts/e2e-tm1.sh
+!/scripts/e2e-tm1-lesson.page.js
+!/scripts/pin_check_tm2.py
+!/scripts/probe_tm2_keys.py
