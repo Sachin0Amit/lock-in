@@ -5752,5 +5752,11 @@
   "date": "2026-12-25",
   "fire": "01:35 IST (job 551676, trace cron-agent-loop-202612250405)",
   "summary": "theory-of-machines ch.2 'Velocity Analysis' CLOSED COMPLETE 3 of 3 (the RUN 40 DEBT-FIRST contract executed whole): stage 3 landed for 2.2 (quiz key [4,4,2,3,1] + exercises 3/3/2/2/1/1, tomBS1/tomBS2 solution figures, ~3,198 words) and 2.3 (quiz key [2,4,0,0,1] + exercises 3/3/2/2/1/1, tomGS1/tomGS2 attached, ~3,460 words) via solo relaunches after first-wave deaths; tom201 authored WHOLE by the orchestrator staged-write fallback (the RUN 33/37 precedent — two solo relaunches died empty; 4-pass staged write), 7,670 counted words; assemble_tm2.py byte-pass-through built ch-02.ts (242,719 B), book.ts ch.2 swapped (status complete, plannedLessons [], lessons 2.1->2.2->2.3), STATUS 2/10 refreshed; census 7,670 + 8,678 + 8,050 = 24,398 chapter words; verify-tm-ch02.ts 50/50 GREEN; scoped tsc/eslint clean, lib:pack v132/v133 PASS; BUILD + prod-standalone routes 200 x3; e2e-tm2 battery 117 PASS / 0 FAIL (3 lessons x desktop/mobile/dark); amendment-16 SVG live audit 62 raw flags -> ZERO. Chapter closed COMPLETE; ledgers appended; pointer -> RUN 41 next chapter (ch.3 'Acceleration Analysis')."
+ },
+ "mathsRun159": {
+  "date": "2026-12-25",
+  "lane": "maths",
+  "chapter": "coordinate-geometry ch.5 'The Parabola' OPENED 2 of 3 (staged seats banked at source; the close chain rides RUN 160)",
+  "notes": "ground: m3-05 downloaded+OCR'd (27.8k words) + OpenStax 8.3 + AMSI; pins 96/96 GREEN pre-prose; 5.1 cg-focus-directrix-standard-parabola banked (key 34012) + 5.2 cg-focal-chords-parametric-form banked (key 41203), orchestrator-writes after 6/6 empty agent deaths; RUN 158 rider debt PAID (build EXIT 0 + routes 200 x6 + e2e-cg4 12/12 PASS on keys 42123/41221/40412/43310/41433); deferrals: 5.3 (key 20431 reserved) + assemble/verify/pack + the 40-SVG + 24-SVG audits + the ch.1 VLM sweep"
  }
 }
