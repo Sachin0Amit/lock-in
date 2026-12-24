@@ -5715,5 +5715,12 @@
     "date": "2026-12-24",
     "lesson": "al-special-products-the-identities-proved",
     "verdict": "done — 2 body figures fixed at source (10x blue->teal + 4 VLM/DOM defect sets) + 6 code-verified solution SVGs (3 real catches fixed); DOM 0/8; VLM light+true-dark PASS 8/8; 436/436; E2E PASS; Pass B deferred (cursor stays 4)"
+  },
+  "engRun39": {
+    "run": "engRun39",
+    "lane": "engineering",
+    "date": "2026-12-24",
+    "fire": "13:35 IST (job 551676, trace cron-agent-loop-202612241605)",
+    "summary": "theory-of-machines ch.2 'Velocity Analysis' STAGED BANK: the whole-chapter wave ridden through THE NINTH RECYCLE (sandbox rollback to abecc725 mid-fire; re-pulled clean) + the degraded gateway (5 dead/empty agent returns across 2 waves) — the spec bank (09f7103e) landed BEFORE any prose; the staged-write law banked 2 of 3 seat bodies whole (part-tom202.ts 62,712 B / 60 blocks; part-tom203.ts 56,994 B / 45 blocks incl. 6 body figures); tom201 deferred (no bytes); the 35-minute law bound at ~23 min left: stage 3 (quiz on the seated keys + exercises 3/3/2/2/1/1) NOT started. Chapter OPEN 0 of 3 assembled. RUN 40 rides DEBT-FIRST: stage 3 x2 -> tom201 whole -> assemble_tm2 + verify-tm-ch02 + gates + SVG audit + chapter close."
   }
 }
