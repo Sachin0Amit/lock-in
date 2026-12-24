@@ -554,7 +554,7 @@
  },
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -979,7 +979,12 @@
   "completionReview": "BOOK_FORMAT checklist 7/7; exam corners 3/3; ids unique book-wide 48/48; ch-11 flipped complete + plannedLessons emptied; book.ts status → complete; totals recomputed by scripts/build_work_inventory.ts",
   "citationKeys": "NEW ncert-math7-gp-ch4 (gegp104) + ncert-math6-ch11 (matchstick charter) + ncert-math7-ch4 (Simple Equations, the balance-method charter); zero downloads"
  },
- "lastCompleted": "EXAM-GAP RUN 35: hindi ch.4 whole-chapter swarm closed 4/4 (hin-sov-core-discipline / hin-negation-interrogation / hin-relative-correlative-engine / hin-complex-sentence-craft); keys re-seated [0,1,1,3,4]/[0,1,2,2,4]/[0,1,2,4,4]/[3,0,1,3,4]; the slot-5 flagship verification duty (ielts/toefl) executed add-only; slot 6 humanities rides RUN 36",
+ "lastCompleted": {
+  "lane": "exam-gap",
+  "run": 48,
+  "date": "2026-12-25",
+  "unit": "political-science ch.6 'The Indian Constitution' COMPLETE 4/4 + the RUN 47 hindi debt paid"
+ },
  "run55Extras": {
   "fired": "2026-11-05 23:11 IST from job 504365 (the correct two-lesson job; job 498279 idle this window — no ninth fire logged)",
   "delivered": "ANS ch. 4 opens 2/4: 4.1 The Primes Never End: Euclid's Proof and the Sieve (5,233 words) + 4.2 The Fundamental Theorem of Arithmetic (5,117 words), verify-first with 167 checks (sections A–V)",
@@ -5723,11 +5728,29 @@
   "fire": "13:35 IST (job 551676, trace cron-agent-loop-202612241605)",
   "summary": "theory-of-machines ch.2 'Velocity Analysis' STAGED BANK: the whole-chapter wave ridden through THE NINTH RECYCLE (sandbox rollback to abecc725 mid-fire; re-pulled clean) + the degraded gateway (5 dead/empty agent returns across 2 waves) — the spec bank (09f7103e) landed BEFORE any prose; the staged-write law banked 2 of 3 seat bodies whole (part-tom202.ts 62,712 B / 60 blocks; part-tom203.ts 56,994 B / 45 blocks incl. 6 body figures); tom201 deferred (no bytes); the 35-minute law bound at ~23 min left: stage 3 (quiz on the seated keys + exercises 3/3/2/2/1/1) NOT started. Chapter OPEN 0 of 3 assembled. RUN 40 rides DEBT-FIRST: stage 3 x2 -> tom201 whole -> assemble_tm2 + verify-tm-ch02 + gates + SVG audit + chapter close."
  },
+ "examGapRun48": {
+  "run": 48,
+  "fire": "2026-12-25T03:20:00+08:00",
+  "job": 555249,
+  "lane": "exam-gap",
+  "summary": "STEP 0 reset onto 8ab5b3e6 (607 behind, 0 novel lost; 1166 strays classified echo-older + quarantined); RUN 47 debt paid riders-first: hindi ch.5 e2e-hin-51..54 + runner 192 PASS/0 FAIL x3 modes on the pinned keys, the ch.5 SVG audit 1 real defect fixed at source (23 SVGs 0 issues), the VLM light/dark sweep 10 sampled crops 0 defects; THEN political-science ch.6 'The Indian Constitution' CLOSED COMPLETE 4/4 — pin_check_pol601 95/95 pre-prose, 6.1 7,779w (183/183), 6.2 8,727w (85/85), 6.3 8,957w (52/52), 6.4 8,127w (94/94), 33,591 chapter words, keys library-fresh (24 pol keys distinct), assemble_pol6.py -> ch-06.ts 321,825 chars, book.ts swapped (+4 written = 1111, pack v3 PASS, 8,554,176 words), the debris planned title removed; verify-pol-ch06 92/92; scoped tsc 0 new; routes 200 x5; SVG audit 3 findings fixed at source -> 0; e2e-pol-ch6 192 PASS/0 FAIL; coverage 870/870; toc 4023/4023; RESEARCH: upsc-cse + cuet-ug upgraded add-only from official sources (the CUET 323 syllabus PDF transcribed verbatim; the UPSC 2026 notice GS-II line), the amendment census verified current at 107 acts (the 106th commenced 16 April 2026; the 107th assented 12 December 2026); SOURCE_LOG block appended; the pointer -> RUN 49 slot 7 engineering (thermodynamics); the swarm wall ridden honestly (C+D relaunches; the orchestrator built the C/D engines); no token in any file",
+  "wordsWritten": 33591,
+  "writtenLessons": 4,
+  "packWritten": 1111,
+  "gates": {
+   "verify": "92/92",
+   "pin": "95/95",
+   "e2e": "192/192",
+   "coverage": "870/870",
+   "toc": "4023/4023",
+   "svgAudit": "0 issues"
+  }
+ },
  "engRun40": {
   "run": "engRun40",
   "lane": "engineering",
   "date": "2026-12-25",
   "fire": "01:35 IST (job 551676, trace cron-agent-loop-202612250405)",
-  "summary": "theory-of-machines ch.2 'Velocity Analysis' CLOSED COMPLETE 3 of 3 (the RUN 40 DEBT-FIRST contract executed whole): stage 3 landed for 2.2 (quiz key [4,4,2,3,1] + exercises 3/3/2/2/1/1, tomBS1/tomBS2 solution figures, ~3,198 words) and 2.3 (quiz key [2,4,0,0,1] + exercises 3/3/2/2/1/1, tomGS1/tomGS2 attached, ~3,460 words) via solo relaunches after first-wave deaths; tom201 authored WHOLE by the orchestrator staged-write fallback (the RUN 33/37 precedent — two solo relaunches died empty; 4-pass staged write: helpers+7 body figures / 2 solution figures+identity / body / exercises+quiz), 7,670 counted words; assemble_tm2.py byte-pass-through built ch-02.ts (242,719 B, default-export strip added), book.ts ch.2 swapped (status complete, plannedLessons [], lessons 2.1->2.2->2.3), STATUS 2/10 refreshed; census 7,670 + 8,678 + 8,050 = 24,398 chapter words; verify-tm-ch02.ts 50/50 GREEN; scoped tsc clean (tsconfig.tm-ch02.json), scoped eslint clean, lib:pack v132/v133 PASS; BUILD + prod-standalone routes 200 x3; e2e-tm2 battery 117 PASS / 0 FAIL (3 lessons x desktop/mobile/dark: quiz 5/5 on seated keys, KaTeX 0 errors, SVG hygiene, overflow, console); amendment-16 SVG live audit ridden from 62 raw flags to ZERO (the orchestrator's 50 + the staged seats' 12 all fixed: types-deck captions, rules-deck cells, circle-diagram badges off-ring, EF6 pills, Mehmke reads stacked, polygon captions, census labels, pump rod label). Chapter closed COMPLETE; ledgers appended; pointer -> RUN 41 next chapter."
+  "summary": "theory-of-machines ch.2 'Velocity Analysis' CLOSED COMPLETE 3 of 3 (the RUN 40 DEBT-FIRST contract executed whole): stage 3 landed for 2.2 (quiz key [4,4,2,3,1] + exercises 3/3/2/2/1/1, tomBS1/tomBS2 solution figures, ~3,198 words) and 2.3 (quiz key [2,4,0,0,1] + exercises 3/3/2/2/1/1, tomGS1/tomGS2 attached, ~3,460 words) via solo relaunches after first-wave deaths; tom201 authored WHOLE by the orchestrator staged-write fallback (the RUN 33/37 precedent — two solo relaunches died empty; 4-pass staged write), 7,670 counted words; assemble_tm2.py byte-pass-through built ch-02.ts (242,719 B), book.ts ch.2 swapped (status complete, plannedLessons [], lessons 2.1->2.2->2.3), STATUS 2/10 refreshed; census 7,670 + 8,678 + 8,050 = 24,398 chapter words; verify-tm-ch02.ts 50/50 GREEN; scoped tsc/eslint clean, lib:pack v132/v133 PASS; BUILD + prod-standalone routes 200 x3; e2e-tm2 battery 117 PASS / 0 FAIL (3 lessons x desktop/mobile/dark); amendment-16 SVG live audit 62 raw flags -> ZERO. Chapter closed COMPLETE; ledgers appended; pointer -> RUN 41 next chapter (ch.3 'Acceleration Analysis')."
  }
 }

@@ -80,6 +80,11 @@ server.log
 !/scripts/fix-figure-overlaps.py
 # exception: the maths-lane verify-first pin engines (committed every bank)
 !/scripts/pins_cg2.py
+# exception: maths RUN 159 ch.5 pin engine + rider battery + assembler + verifier
+!/scripts/pin_check_cg5.py
+!/scripts/e2e-cg4.sh
+!/scripts/assemble_cg5.py
+!/scripts/verify-book6-ch05.ts
 # exception: the maths-lane e2e rider battery (the RUN 149 debt, run 150)
 !/scripts/e2e-cg150-rider.sh
 # exception: one-shot migration of exercise solutions to the worked-step format (2026-11-03, historical record)
@@ -2466,3 +2471,20 @@ strays-backup*
 !/scripts/verify-tm-ch02.ts
 !/scripts/e2e-tm2.sh
 !/scripts/e2e-tm2-lesson.page.js
+
+# exception: the exam-gap lane RUN 48 hindi-ch05 debt riders + political-science ch.6 close chain (the per-run pattern)
+!/docs/research/pol-ch06-wip/
+!/scripts/assemble_pol6.py
+!/scripts/verify-pol-ch06.ts
+!/tsconfig.pol-ch06.json
+!/scripts/e2e-pol-61.page.js
+!/scripts/e2e-pol-62.page.js
+!/scripts/e2e-pol-63.page.js
+!/scripts/e2e-pol-64.page.js
+!/scripts/e2e-pol-ch6.sh
+!/scripts/e2e-hin-51.page.js
+!/scripts/e2e-hin-52.page.js
+!/scripts/e2e-hin-53.page.js
+!/scripts/e2e-hin-54.page.js
+!/scripts/e2e-hin-ch5.sh
+!/scripts/sweep_vlm_hin_ch5.sh

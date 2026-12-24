@@ -4,6 +4,7 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
 
 /**
  * Political Science — the first book of the Polity & Governance branch.
@@ -11,9 +12,9 @@ import { chapter5 } from './ch-05'
   * STATUS: IN-PROGRESS (exam-gap lane RUN 36, 2026-12-20) — ch.1 'What Is Politics?'
  * COMPLETE 5/5 (run 6-resume) + ch.2 'The Concepts of Political Theory' COMPLETE
  * 4/4 (RUN 15) + ch.3 'Ideologies and the Political Economy' COMPLETE 4/4 (RUN 20)
- * + ch.4 'Democracy and Representation' COMPLETE 4/4 (RUN 24) + ch.5
- * 'Constitutions and Institutions' COMPLETE 3/3 (RUN 36, the ALL-SUBJECTS
- * rotation slot 6's fifth visit). Chapters 6-10 planned. Lesson ids use the
+ * + ch.4 'Democracy and Representation' COMPLETE 4/4 (RUN 24) + ch.5 'Constitutions and Institutions' COMPLETE 3/3 (RUN 36) and ch.6
+ * 'The Indian Constitution' COMPLETE 4/4 (RUN 48, 2026-12-25, the ALL-SUBJECTS
+ * rotation slot 6's sixth visit). Chapters 7-10 planned. Lesson ids use the
  * `pol-` prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Political Science owns the theory-and-polity register. International Relations owns the inter-state order (Heywood’s world-order chapters are named here, priced there); Public Administration owns the administrative machinery (the Wilson-to-New-Public-Management arc); Law and Legal Studies owns the constitutional-law depth (this book’s constitutional chapters are the political reading of the same text — cross-referenced both ways); Ethics owns the public-values register; the Mathematics shelf’s statistics book owns the psephology’s statistical craft (cross-referenced).
@@ -32,22 +33,7 @@ const chapters: Chapter[] = [
   chapter3,
   chapter4,
   chapter5,
-  {
-    number: 6,
-    slug: 'the-indian-constitution',
-    title: 'The Indian Constitution',
-    summary:
-      'The Indian text as politics: the historical underpinnings and evolution (the 1858-1947 acts compressed — the analytical register owned by Law and Legal Studies), the making (the Assembly\u2019s craft), the salient features; the preamble\u2019s keywords argued; the fundamental rights and duties with the DPSP\u2019s balance; the basic-structure doctrine earned from Kesavananda; the amendments\u2019 census; and the working of the rights in the courts — the Laxmikanth-Basu arc with the NCERT Constitution-at-Work pedagogy.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Making and the Salient Features',
-      'Rights, Duties and the Directive Principles',
-      'The Basic Structure Earned',
-      'The Amendments\u2019 Census',
-      'Unit 7: Pedagogy, Andragogy and Assessment',
-    ],
-  },
+  chapter6,
   {
     number: 7,
     slug: 'the-indian-state-working',

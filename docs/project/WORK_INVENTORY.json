@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-25 02:55:49 (Asia/Kolkata)",
+  "generated": "2026-12-25 02:58:18 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -61705,7 +61705,7 @@
         "description": "The discipline in one arc. What politics is (power, authority, legitimacy, the state’s definitions) and the approaches; the political theory core — freedom, equality, social justice, rights, citizenship, secularism, nationalism as CONTESTED concepts each with their thinkers; the ideologies — liberalism, conservatism, socialism, nationalism, feminism, ecologism, with political economy and globalisation; democracy’s models and legitimacy, elections, representation, voting behaviour; constitutions, the rule of law, executives, legislatures, judiciaries and the separation of powers; then the Indian spine: the Constitution’s making, salient features, fundamental rights and duties, the federal structure, parliament, the executive and the judiciary, elections and the RPA, constitutional bodies; parties, pressure groups, political culture and identity politics; Indian political thought (Kautilya, Gandhi, Ambedkar, Aurobindo); the comparative glance; and the world-order pointer. Cross-references International Relations (the world-order depth), Public Administration (the governance machinery) and Law and Legal Studies (the constitutional-law depth) and hands off to the Humanities shelf’s Ethics for public-values register.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 5,
+        "chaptersWritten": 6,
         "chapters": [
           {
             "number": 1,
@@ -63071,18 +63071,288 @@
             "number": 6,
             "slug": "the-indian-constitution",
             "title": "The Indian Constitution",
-            "summary": "The Indian text as politics: the historical underpinnings and evolution (the 1858-1947 acts compressed — the analytical register owned by Law and Legal Studies), the making (the Assembly’s craft), the salient features; the preamble’s keywords argued; the fundamental rights and duties with the DPSP’s balance; the basic-structure doctrine earned from Kesavananda; the amendments’ census; and the working of the rights in the courts — the Laxmikanth-Basu arc with the NCERT Constitution-at-Work pedagogy.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Making and the Salient Features",
-              "Rights, Duties and the Directive Principles",
-              "The Basic Structure Earned",
-              "The Amendments’ Census",
-              "Unit 7: Pedagogy, Andragogy and Assessment"
+            "summary": "The Indian text as politics: the historical underpinnings and evolution (the 1858-1947 acts compressed — the analytical register owned by Law and Legal Studies), the making (the Assembly’s craft), the salient features; the preamble’s keywords argued; the fundamental rights and duties with the DPSP’s balance; the basic-structure doctrine earned from Kesavananda; the amendments’ census — 107 acts, the 106th commenced 16 April 2026 and the 107th (December 2026) its delimitation path; and the working of the rights in the courts — the Laxmikanth-Basu arc with the NCERT Constitution-at-Work pedagogy.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pol-constitution-making-features",
+                "number": "6.1",
+                "title": "The Making and the Salient Features",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7779,
+                "readMins": 39,
+                "concepts": [
+                  "the seven acts 1858-1947",
+                  "the Constituent Assembly",
+                  "Objectives Resolution",
+                  "the drafting committee",
+                  "salient features",
+                  "the borrowed frame",
+                  "395 articles 22 parts 8 schedules"
+                ],
+                "objectives": [
+                  "Trace the seven acts from 1858 to 1947 and weigh what each handed to the framers.",
+                  "Reconstruct the Constituent Assembly: composition, calendar, committees and cost.",
+                  "Recite the borrowings census of ten sources and one act, and defend the borrowing method.",
+                  "State the two verdicts on the Preamble and the three words the 42nd Amendment added.",
+                  "Enumerate the twelve salient features and illustrate each with a structural example."
+                ],
+                "prerequisites": [
+                  "pol-constitutions-rule-of-law"
+                ],
+                "sources": [
+                  "source:pol-run48-ground",
+                  "source:laxmikanth-scan",
+                  "source:ncert-caw"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 28,
+                  "figure": 5,
+                  "table": 2,
+                  "callout": 6,
+                  "example": 2,
+                  "equation": 1,
+                  "derivation": 2,
+                  "list": 1,
+                  "formula": 4,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 2,
+                  "historical": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "pol-rights-duties-directives",
+                "number": "6.2",
+                "title": "Rights, Duties and the Directive Principles",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8727,
+                "readMins": 44,
+                "concepts": [
+                  "Part III the fundamental rights",
+                  "the six rights and their articles",
+                  "the writs of Article 32",
+                  "Part IVA the fundamental duties",
+                  "Part IV the directive principles",
+                  "Article 44 the uniform civil code",
+                  "the harmony doctrine"
+                ],
+                "objectives": [
+                  "Recite the six fundamental rights with their article ranges and the guarantee each carries.",
+                  "Run the five writs of Article 32 to fact patterns and say why Ambedkar called the article the heart and soul.",
+                  "Track property out of the freedom list to Article 300A and the emergency exceptions of Articles 358 and 359.",
+                  "Recount the fundamental duties census: the 42nd Amendment ten, the 86th Amendment eleventh, the 1946 inspiration and the 1999 map.",
+                  "Sort the directive clusters, hold Article 37’s double character, and place the uniform civil code debate.",
+                  "Reconstruct the conflict arc from Champakam Dorairajan to Minerva Mills and state the harmony doctrine."
+                ],
+                "prerequisites": [
+                  "pol-rights-and-citizenship",
+                  "pol-constitution-making-features"
+                ],
+                "sources": [
+                  "source:pol-run48-ground",
+                  "source:laxmikanth-scan",
+                  "source:ncert-caw"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 33,
+                  "callout": 9,
+                  "figure": 5,
+                  "equation": 1,
+                  "table": 1,
+                  "list": 1,
+                  "example": 2,
+                  "derivation": 1,
+                  "terms": 1,
+                  "formula": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "insight": 2,
+                  "historical": 2,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              },
+              {
+                "id": "pol-basic-structure-earned",
+                "number": "6.3",
+                "title": "The Basic Structure Earned",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8957,
+                "readMins": 45,
+                "concepts": [
+                  "Shankari Prasad to Golaknath",
+                  "Kesavananda Bharati 1973",
+                  "the basic-structure doctrine",
+                  "Minerva Mills and the balance",
+                  "Waman Rao cut-off",
+                  "the doctrine in the courts",
+                  "the amending power bounded"
+                ],
+                "objectives": [
+                  "Recite the ten-case chain from Shankari Prasad 1951 to the NJAC verdict of 16 October 2015 and state what each decision did to the amending power.",
+                  "Run the word-law argument: how Article 13 read narrow in 1951, absolute in 1967, and bounded in 1973.",
+                  "Place the Parliament response chain — the Twenty-fourth, Twenty-fifth, Twenty-sixth and Forty-second Amendments — against the judicial answers that met them.",
+                  "State the Minerva doubling — the limited amending power and the FR/DPSP harmony as themselves basic — and the strike of sections 4 and 55.",
+                  "Apply the Waman Rao cut-off of 24 April 1973 to Ninth Schedule entries and connect it to IR Coelho’s review.",
+                  "Work with the fifteen-feature census honestly: as a judicial, cumulative map, not a schedule in the text."
+                ],
+                "prerequisites": [
+                  "pol-constitutions-rule-of-law",
+                  "pol-rights-duties-directives"
+                ],
+                "sources": [
+                  "source:pol-run48-ground",
+                  "source:laxmikanth-scan",
+                  "source:indian-kanoon"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 39,
+                  "callout": 6,
+                  "figure": 5,
+                  "table": 2,
+                  "example": 2,
+                  "list": 1,
+                  "equation": 1,
+                  "terms": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "historical": 1,
+                  "definition": 1,
+                  "exam": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "pol-amendments-census",
+                "number": "6.4",
+                "title": "The Amendments’ Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8127,
+                "readMins": 41,
+                "concepts": [
+                  "Article 368 the amendment procedure",
+                  "the three amendment routes",
+                  "the mini-constitution 42nd",
+                  "the 44th correction",
+                  "the landmark amendments",
+                  "the 106th women’s reservation",
+                  "the census stands at 107"
+                ],
+                "objectives": [
+                  "State the Article 368 special majority — the total-membership majority plus two-thirds of those present and voting — and why it differs from a simple majority.",
+                  "Sort any amendment into its route: simple majority outside Article 368, special majority, or special majority plus ratification by half the state legislatures.",
+                  "Recount the 42nd as the mini-constitution and the 44th as its correction, item by item.",
+                  "Walk the landmark census from the 1st of 1951 to the 107th of 2026 and place each act in one line.",
+                  "Trace the 106th women’s reservation through its three September 2023 dates, Articles 330A and 332A, the 334A span and the 16 April 2026 commencement.",
+                  "Connect the 107th delimitation freeze to 2051 and the 2011-census boundaries as the reservation’s operational path."
+                ],
+                "prerequisites": [
+                  "pol-constitution-making-features",
+                  "pol-basic-structure-earned"
+                ],
+                "sources": [
+                  "source:pol-run48-ground",
+                  "source:laxmikanth-scan",
+                  "source:gazette-106th",
+                  "source:amendment-107th"
+                ],
+                "blockCounts": {
+                  "para": 32,
+                  "callout": 10,
+                  "heading": 11,
+                  "equation": 1,
+                  "example": 2,
+                  "figure": 5,
+                  "list": 1,
+                  "terms": 1,
+                  "table": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 1,
+                  "exam": 3,
+                  "warn": 2,
+                  "historical": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 33590
           },
           {
             "number": 7,
@@ -109209,14 +109479,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 724,
-      "totalLines": 877724,
+      "srcFilesTracked": 726,
+      "totalLines": 882257,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 832829,
+        "src/data/library (content model + books)": 837362,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -210342,34 +210612,130 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "ab7005d2afb1380d1d14a7af866ef820a6c3a6b7",
+      "short": "ab7005d2",
+      "date": "2026-12-24 21:27",
+      "message": "ENG RUN 40 close: theory-of-machines ch.2 'Velocity Analysis' COMPLETE 3 of 3 — the RUN 39 deferrals paid in full + the RUN 38 SVG-audit debt paid: stage 3 landed on both staged bodies (tom202 quiz [4,4,2,3,1] + exercises 3/3/2/2/1/1 via one solo relaunch after a wave death; tom203 quiz [2,4,0,0,1] + exercises first-wave; both solution figures attached per seat); tom201 authored WHOLE by the orchestrator staged-write fallback (the RUN 33/37 precedent — two dead-empty relaunches, zero bytes; 4-pass write on the banked spec: 7,670 counted words, 7 body + 2 solution figures, key [3,1,4,3,2], the L4-L6 new arithmetic python-verified pre-write); assemble_tm2.py byte-pass-through built ch-02.ts (242,719 B, default-export strip added); book.ts ch.2 swap (status complete, plannedLessons [], 2.1->2.2->2.3) + STATUS 2/10; census 7,670+8,678+8,050 = 24,398 chapter words, floors OK; verify-tm-ch02.ts 50/50 GREEN (engine 110/110 subprocess, keys vs seated_keys.json, shape/census/figures/prereqs/caret/palette/integration); scoped tsc clean (tsconfig.tm-ch02.json, after the tomEF2 helper fix), scoped eslint clean, lib:pack v132->v133 PASS (the packed-DB lesson: the prod site serves pack output, so the SVG fixes needed a re-pack to show live); BUILD + prod-standalone routes 200 x3 (the zombie next-server killed by PID); e2e-tm2 battery 117 PASS / 0 FAIL (3 lessons x desktop/mobile/dark: quiz 5/5 on seated keys, KaTeX 0 errors, SVG hygiene, overflow, console); amendment-16 SVG live audit 62 raw flags -> ZERO in three passes (tom201 types-deck captions + rules-deck cells + circle-diagram badges off-ring + EF6 pills; tom202 Mehmke reads stacked + polygon captions; tom203 census labels + pump rod label) — the honest replacement for the RUN 38 catalogue lost to the ninth recycle; ledgers appended (WORKLOG + DETAILED_LOG + SOURCE_LOG + PROGRESS engRun40 + WORK_INVENTORY regenerated) + pointer -> RUN 41 (ch.3 'Acceleration Analysis' whole-chapter, reference-scan-first, bank-first); tm2 chain scripts whitelisted in .gitignore (the tm1 pattern). No token in any file",
+      "filesChanged": 17,
+      "insertions": 9507,
+      "deletions": 5745,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5691,
+          "del": 5684
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 309,
+          "del": 31
+        },
+        {
+          "path": "docs/research/tm-ch02-wip/part-tom201.ts",
+          "add": 711,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch02-wip/part-tom202.ts",
+          "add": 124,
+          "del": 6
+        },
+        {
+          "path": "docs/research/tm-ch02-wip/part-tom203.ts",
+          "add": 158,
+          "del": 3
+        },
+        {
+          "path": "scripts/assemble_tm2.py",
+          "add": 219,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-tm2-lesson.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-tm2.sh",
+          "add": 93,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-tm-ch02.ts",
+          "add": 101,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/book.ts",
+          "add": 6,
+          "del": 17
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/ch-02.ts",
+          "add": 2006,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.tm-ch02.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 246,
+    "chaptersWritten": 247,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1110,
-    "wordsAuthored": 8544984,
-    "termsDefined": 9925,
-    "quizItems": 5550,
-    "exerciseQuestions": 12693,
+    "lessonsWritten": 1114,
+    "wordsAuthored": 8578574,
+    "termsDefined": 9957,
+    "quizItems": 5570,
+    "exerciseQuestions": 12753,
     "blockTotals": {
-      "para": 25664,
-      "callout": 6935,
-      "heading": 7348,
-      "list": 966,
-      "terms": 1420,
+      "para": 25796,
+      "callout": 6966,
+      "heading": 7385,
+      "list": 970,
+      "terms": 1424,
       "image": 149,
-      "equation": 1255,
-      "figure": 4108,
-      "derivation": 1747,
-      "table": 2292,
-      "example": 3824,
-      "quiz": 1110,
-      "exercises": 1114,
-      "formula": 3098,
+      "equation": 1259,
+      "figure": 4128,
+      "derivation": 1750,
+      "table": 2298,
+      "example": 3832,
+      "quiz": 1114,
+      "exercises": 1118,
+      "formula": 3113,
       "algorithm": 578,
       "definition": 3,
       "theorem": 1,
