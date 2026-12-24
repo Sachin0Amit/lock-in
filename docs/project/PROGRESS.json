@@ -5710,5 +5710,10 @@
     "research": "IELTS/TOEFL live re-verified 2026-12-24; Cambridge B2/C1 + Duolingo rows ADDED; registry 67",
     "deferrals": "ch.5 browser E2E + SVG audit + VLM sweep ride RUN 48 riders-first",
     "pointer": "RUN 47 -> RUN 48: slot 6 humanities (political-science) with the hss collision check named at STATE"
+  },
+  "figuresLaneRun60": {
+    "date": "2026-12-24",
+    "lesson": "al-special-products-the-identities-proved",
+    "verdict": "done — 2 body figures fixed at source (10x blue->teal + 4 VLM/DOM defect sets) + 6 code-verified solution SVGs (3 real catches fixed); DOM 0/8; VLM light+true-dark PASS 8/8; 436/436; E2E PASS; Pass B deferred (cursor stays 4)"
   }
 }

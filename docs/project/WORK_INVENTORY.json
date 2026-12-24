@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-24 06:13:58 (Asia/Kolkata)",
+  "generated": "2026-12-24 10:29:20 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -6697,8 +6697,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4408,
-                "readMins": 22,
+                "words": 4648,
+                "readMins": 23,
                 "concepts": [
                   "identity: true for every value",
                   "reading identities in both directions",
@@ -6828,7 +6828,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 19055
+            "words": 19295
           },
           {
             "number": 4,
@@ -109019,13 +109019,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 724,
-      "totalLines": 877462,
+      "totalLines": 877735,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 832567,
+        "src/data/library (content model + books)": 832840,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -209351,6 +209351,234 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "2f13d3e28479e795b93f2ba8c478ee56926c2ca1",
+      "short": "2f13d3e2",
+      "date": "2026-12-24 00:42",
+      "message": "exam-gap RUN 47: hindi ch.5 'The Vocabulary's Registers' CLOSED COMPLETE 4 of 4 — the slot-5 english standingBook collided with the lang lane (LANG RUN 9 opens english ch.4; english 3/10) -> POSITIVE per the allSubjectsLaw + the slot-5 note + the run-14/35 precedents -> the book re-derived to HINDI; the swarm wall ridden honestly (8 empty seats over two waves -> wave 3 banked seat D green first try + seats A/B/C orchestrator-solo per the amendment-5 ladder): 5.1 hin-three-storey-house (8+6+4=18 rows, key [2,3,1,0,0]), 5.2 hin-modern-citizenship-line (5 citizens + 3 guests, key [2,1,4,0,1]), 5.3 hin-idioms-proverbs-census (12+6=18 attic rows, key [1,4,0,2,2]), 5.4 hin-gender-memory-method (6 rules + 10-word ledger + 3+3 exceptions, key [2,4,0,4,3]); pin_check_hin501 42/42 pre-prose; verify-hindi-ch05 91/91; engines 78/60/70/67; gates: scoped tsc CLEAN, eslint 0, pack 1107 (+4 exactly) 8,520,358 words, coverage 870/870, toc 4023/4023; RESEARCH: IELTS/TOEFL live re-verified (official fetches 2026-12-24) + Cambridge B2 First/C1 Advanced + Duolingo English Test rows ADDED (registry 65->67, the blocked-fetch caveats honest, the re-fetch rides 2027-01); deferrals: the ch.5 browser E2E + SVG audit + VLM sweep ride RUN 48 riders-first (the LANG RUN 7 precedent); ledgers + pointer -> RUN 48 (slot 6 humanities/political-science, the hss collision check named at STATE); no token in any file",
+      "filesChanged": 27,
+      "insertions": 10765,
+      "deletions": 5719,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 9,
+          "del": 4
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 76,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5673,
+          "del": 5660
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 430,
+          "del": 36
+        },
+        {
+          "path": "docs/research/hindi-ch05-wip/SPEC_CORE.md",
+          "add": 167,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch05-wip/part-hin501.ts",
+          "add": 361,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch05-wip/part-hin502.ts",
+          "add": 309,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch05-wip/part-hin503.ts",
+          "add": 318,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch05-wip/part-hin504.ts",
+          "add": 374,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch05-wip/pin_check_hin501.py",
+          "add": 257,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch05-wip/v-hin501.ts",
+          "add": 147,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch05-wip/v-hin502.ts",
+          "add": 147,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch05-wip/v-hin503.ts",
+          "add": 147,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch05-wip/v-hin504.ts",
+          "add": 147,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_hin5.py",
+          "add": 146,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_hin5_engines.py",
+          "add": 213,
+          "del": 0
+        },
+        {
+          "path": "scripts/update_registry_run47.py",
+          "add": 120,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-hindi-ch05.ts",
+          "add": 275,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/languages/hindi/book.ts",
+          "add": 4,
+          "del": 16
+        },
+        {
+          "path": "src/data/library/books/languages/hindi/ch-05.ts",
+          "add": 1386,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.hin-ch05.json",
+          "add": 21,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "3f84118dbde900b1d8977cc8722614accbecab81",
+      "short": "3f84118d",
+      "date": "2026-12-24 00:45",
+      "message": "exam-gap RUN 47 push record: 3d02d0d9..2f13d3e2 synced (the CS RUN 74 non-ff reconcile ridden by the FIRST-SHIPPED-STANDS rebase; five shared-ledger conflicts union-resolved NEVER-FORK; PROGRESS key-merged csRun74 + examGapRun47, JSON VALID; WORK_INVENTORY regenerated on the union tree; re-gated on the merged line: verify-hindi-ch05 91/91, pack 1107 verify PASS, coverage 870/870, toc 4023/4023; ls-remote == HEAD == 2f13d3e2 verified) — no token in any file",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "615147a6218fc559d4c1183522aae6d3e6a0fd4b",
+      "short": "615147a6",
+      "date": "2026-12-24 02:35",
+      "message": "ENG RUN 38 ground bank (the bank-first law, pushed BEFORE any prose): theory-of-machines ch.2 'Velocity Analysis' — pin_check_tm2.py 110/110 ALL GREEN (every witness double-precision: the carried workshop four-bar at the theta=60 velocity station with all six ICs located by the Kennedy circle pipeline, omega3 3.8430951 / omega4 4.7249668 by THREE agreeing roads incl. the I24 ratio road; the carried engine slider-crank I14-at-infinity read vA 0.9769086 m/s machine-equal on the IC and analytic roads; the four-bar + slider-crank polygons with the Mehmke velocity-image witnesses at scale omega3 and the midpoint ratios 0.5 EXACT; the NEW Pelton register eta_h 0.9046912, the Kaplan register Ns 537.2849659 + blade angle beta1 11.3322821 deg, the pump register slip 3 percent + double-acting 1.99 + peak/mean pi/2 identities); probe_tm2_keys.py seated tom201 [3,1,4,3,2] / tom202 [4,4,2,3,1] / tom203 [2,4,0,0,1] FREE vs the FRESH LIVE 773-distinct census (1107 lessons) + the ch.1 bank, pairwise spreads 4/5/3; TM_CH02_MASTER_PLAN.md banked with the full witness ledger + figure plan + seat->spec->part map; REFERENCE_EXTRACT.md banked (the real book Khurmi ch.6+ch.7 read from the downloaded working copy + METU OCW ME301 + Wikipedia specific-speed/Pelton + Thermopedia bands); SOURCE_LOG key eng-tm-ch02-ground; the RUN 37 DEBT riders paid first this fire: prod-standalone routes 200 x5, e2e-tm1 battery RUN TWICE 156 PASS / 0 FAIL both runs, the amendment-16 SVG live audit catalogued (findings ride RUN 39 riders-first). No token in any file",
+      "filesChanged": 10,
+      "insertions": 970,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch02-wip/TM_CH02_MASTER_PLAN.md",
+          "add": 189,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch02-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch02-wip/refs/REFERENCE_EXTRACT.md",
+          "add": 163,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch02-wip/seated_keys.json",
+          "add": 32,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-tm1-lesson.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-tm1.sh",
+          "add": 96,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_tm2.py",
+          "add": 353,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_tm2_keys.py",
+          "add": 75,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -209360,7 +209588,7 @@
     "chaptersWritten": 245,
     "chaptersInProgress": 0,
     "lessonsWritten": 1107,
-    "wordsAuthored": 8520346,
+    "wordsAuthored": 8520586,
     "termsDefined": 9901,
     "quizItems": 5535,
     "exerciseQuestions": 12657,
