@@ -214,6 +214,23 @@ export const lessonCg502: Lesson = {
       caption: 'Figure 6 — the slope-1 focal chord: the line y = x − 3 through the focus (3, 0), ends (9 ± 6√2, 6 ± 6√2) ≈ (17.49, 14.49) and (0.51, −2.49), length 24 = 4a(1 + 1)/1 — twice the latus rectum.',
       svg: cg502SlopeOneSvg('The slope-one focal chord of length twenty-four', 'The parabola y² = 12x with the violet chord y = x − 3 through the focus (3, 0), its ends at (17.49, 14.49) and (0.51, −2.49) marked with coordinates, and labels t = 1 ± √2 and L = 4a(1+1)/1 = 24.'),
     },
+    {
+      kind: 'example',
+      title: 'A full focal-chord workup: slope ½ on the workhorse',
+      steps: [
+        'Split: the line y = ½(x − 3) through the focus (3, 0) — slope m = ½, so by (5.16) the length will be L = 12·(1 + ¼)/(¼) = 12·5 = 60.',
+        'Take: the parameters come from mt² − 2t − m = 0 with m = ½: t² − 4t − 1 = 0, so t = 2 ± √5.',
+        'Now: the ends are P(2 + √5) = (3(2 + √5)², 6(2 + √5)) = (3(9 + 4√5), 12 + 6√5) = (27 + 12√5, 12 + 6√5) ≈ (53.83, 25.42) and P(2 − √5) = (27 − 12√5, 12 − 6√5) ≈ (0.17, −1.42).',
+        'Now: the parameter product is (2 + √5)(2 − √5) = 4 − 5 = −1 — the focal condition holds exactly, as it must for any slope.',
+        'Hence: direct length check: Δx = 24√5 and Δy = 12√5, so the squared distance is (24√5)² + (12√5)² = 2880 + 720 = 3600, and the length is √3600 = 60 — matching (5.16) exactly.',
+        'Check: the segments SP₁ = 3(1 + (2 + √5)²) = 3(10 + 4√5) = 30 + 12√5 ≈ 56.83 and SP₂ = 3(1 + (2 − √5)²) = 3(10 − 4√5) = 30 − 12√5 ≈ 3.17; their sum is 60 — the whole chord, as it must be — and their product is 30² − (12√5)² = 900 − 720 = 180, so the reciprocal sum is 60/180 = 1/3 = 1/a: the harmonic identity (5.15) certified on an irrational chord.',
+      ],
+      answer: 'the slope-½ focal chord has ends (27 ± 12√5, 12 ± 6√5), length 60, segments summing to 60 with product 180 — the harmonic mean 6 = 2a again.',
+    },
+    {
+      kind: 'para',
+      text: 'The worked example is worth a second look because of what it certifies about the WHOLE family at once. The end coordinates carried irrational parts ($\\pm 12\\sqrt5$) yet every aggregate came out rational: the length 60, the segment sum 60, the segment product 180, the reciprocal sum 1/3. That is the deep pattern of this lesson — the parameter algebra packages the irrationality into the coordinates while the chord’s global quantities stay rational functions of the slope. The sum of the two focal segments is $a(2 + t_1^2 + t_2^2)$ with $t_1 + t_2 = 2/m$ and $t_1t_2 = -1$, so $t_1^2 + t_2^2 = 4/m^2 + 2$ and the sum reads $a(4/m^2 + 4) = 4a(1 + m^2)/m^2$ — which is exactly the chord length (5.16). The focal chord’s length IS the sum of its focal segments, a fact so natural it hides in plain sight, The segment product then follows from the two identities together: $SP_1 + SP_2 = L$ and $2SP_1SP_2/(SP_1 + SP_2) = 2a$ together force $SP_1SP_2 = aL$. On the worked example: $aL = 3 \\cdot 60 = 180$ — the product computed directly. Every focal chord is thus priced by two numbers, its slope and its length, and both come from the same quadratic $mt^2 - 2t - m = 0$.',
+    },
     /* -------------------------------------------------------------- */
     {
       kind: 'heading',
