@@ -4,6 +4,7 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
 
 /**
  * Thermodynamics — the fifth book of the Engineering shelf (Mechanical branch).
@@ -41,22 +42,7 @@ const chapters: Chapter[] = [
   chapter3,
   chapter4,
   chapter5,
-  {
-    number: 6,
-    slug: 'entropy',
-    title: 'Entropy',
-    summary:
-      'The Clausius inequality; entropy as a property earned from the cycle integral; the TdS relations; entropy change of ideal gases and pure substances; isentropic processes as the honest ideal; entropy generation priced on real devices; and the entropy balance for control volumes with the steady-state entropy accounting.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Entropy Earned from the Inequality',
-      'The TdS Relations',
-      'Isentropic Processes and Efficiency',
-      'Entropy Generation Priced',
-      'Spontaneous Processes and Entropy',
-    ],
-  },
+  chapter6,
   {
     number: 7,
     slug: 'exergy-and-irreversibility',
