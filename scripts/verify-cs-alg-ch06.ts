@@ -1,7 +1,7 @@
-/* verify-cs-alg-ch06.ts — CS RUN 75 chapter verifier for algorithms ch.6
-'Graph Algorithms' (the verify-cs-alg-ch05 pattern, honest in-progress
-edition): imports the SHIPPED ch-06.ts + book.ts and gates the two completed
-seats + the in-progress census. bun run scripts/verify-cs-alg-ch06.ts */
+/* verify-cs-alg-ch06.ts — CS RUN 76 chapter verifier for algorithms ch.6
+'Graph Algorithms' (the RUN 75 verifier extended): imports the SHIPPED
+ch-06.ts + book.ts and gates ALL FOUR seats + the closed-chapter census.
+bun run scripts/verify-cs-alg-ch06.ts */
 import { chapter6 } from '../src/data/library/books/computer-science/algorithms/ch-06'
 import { algorithms as algBook } from '../src/data/library/books/computer-science/algorithms/book'
 
@@ -43,22 +43,24 @@ const allText = (b: any, acc: string[] = []): string[] => {
   return acc
 }
 
-console.log('== ch.6 in-progress verifier (CS RUN 75) ==')
-P('chapter export honest in-progress 2 of 4', chapter6.status === 'in-progress' && chapter6.lessons.length === 2 && (chapter6.plannedLessons?.length ?? 0) === 2,
+console.log('== ch.6 verifier (CS RUN 76, complete 4 of 4) ==')
+P('chapter export complete 4 of 4', chapter6.status === 'complete' && chapter6.lessons.length === 4 && (chapter6.plannedLessons?.length ?? 0) === 0,
   `status=${chapter6.status} lessons=${chapter6.lessons.length} planned=${chapter6.plannedLessons?.length}`)
-P('planned titles preserved verbatim', JSON.stringify(chapter6.plannedLessons) === JSON.stringify(['Shortest Paths: Dijkstra Derived', 'Maximum Flow, Named']),
-  chapter6.plannedLessons?.join(' | '))
-P('lesson numbers 6.1-6.2', chapter6.lessons.map((l: any) => l.number).join(',') === '6.1,6.2')
-P('lesson ids unique + alg- prefix', new Set(chapter6.lessons.map((l: any) => l.id)).size === 2 && chapter6.lessons.every((l: any) => l.id.startsWith('alg-')),
+P('lesson numbers 6.1-6.4', chapter6.lessons.map((l: any) => l.number).join(',') === '6.1,6.2,6.3,6.4')
+P('lesson ids unique + alg- prefix', new Set(chapter6.lessons.map((l: any) => l.id)).size === 4 && chapter6.lessons.every((l: any) => l.id.startsWith('alg-')),
   chapter6.lessons.map((l: any) => l.id).join(' '))
 
 const EXPECT_KEYS: Record<string, number[]> = {
   'alg-bfs-dfs-discovery-discipline': [4, 2, 0, 3, 2],
   'alg-mst-prim-kruskal': [2, 1, 0, 1, 4],
+  'alg-shortest-paths-dijkstra-derived': [3, 4, 0, 2, 1],
+  'alg-maximum-flow-named': [0, 4, 1, 2, 3],
 }
 const EXPECT_FIGS: Record<string, number> = {
   'alg-bfs-dfs-discovery-discipline': 8,
   'alg-mst-prim-kruskal': 8,
+  'alg-shortest-paths-dijkstra-derived': 8,
+  'alg-maximum-flow-named': 8,
 }
 for (const l of chapter6.lessons as any[]) {
   const words = l.blocks.reduce((n: number, b: any) => n + blockWords(b), 0)
@@ -107,13 +109,13 @@ for (const l of chapter6.lessons as any[]) {
   const prereqOk = Array.isArray(l.prerequisites)
   P(`prereq chain (${l.id})`, prereqOk, (l.prerequisites || []).join(','))
 }
-P('keys pairwise distinct', new Set(Object.values(EXPECT_KEYS).map(k => k.join(','))).size === 2)
+P('keys pairwise distinct', new Set(Object.values(EXPECT_KEYS).map(k => k.join(','))).size === 4)
 
 const algChapters = algBook.chapters
 const ch6 = algChapters.find((c: any) => c.number === 6)
-P('book.ts chapter6 seated in-progress', !!ch6 && ch6.status === 'in-progress' && (ch6.lessons?.length ?? 0) === 2 && (ch6.plannedLessons?.length ?? 0) === 2)
+P('book.ts chapter6 seated complete 4 of 4', !!ch6 && ch6.status === 'complete' && (ch6.lessons?.length ?? 0) === 4 && (ch6.plannedLessons?.length ?? 0) === 0)
 const bookComplete = algChapters.filter((c: any) => c.status === 'complete').length
-P('book census 5 of 10 chapters complete (ch.6 honest in-progress)', bookComplete === 5, `${bookComplete} complete`)
+P('book census 6 of 10 chapters complete (ch.6 CLOSED RUN 76)', bookComplete === 6, `${bookComplete} complete`)
 const ids = (algChapters.flatMap((c: any) => (c.lessons || []).map((l: any) => l.id)))
 P('book lesson ids unique', new Set(ids).size === ids.length, `${ids.length} ids`)
 

@@ -9,7 +9,7 @@ import { chapter6 } from './ch-06'
 /**
  * Algorithms — the sixth book of the Computer Science shelf.
  *
- * STATUS: IN PROGRESS — 5 of 10 chapters complete (CS RUN 71,
+ * STATUS: IN PROGRESS — 6 of 10 chapters complete (CS RUN 76,
  *   2026-12-15: ch.1 'The Algorithm Idea' 6 lessons — the
  *   definition census, the correctness reasoning, the
  *   computational thinking, the modeling, the expression
@@ -27,10 +27,13 @@ import { chapter6 } from './ch-06'
  *   'Searching: Structures as Machinery' 4 lessons — the
  *   symbol-table contract and the BST claims, the red-black
  *   guarantees proved, augmentation (order statistics and
- *   intervals), hashing as a randomized analysis. ch.6
- *   'Graph Algorithms' is next per the owner's
- *   finish-the-book directive (2026-12-12).
- * 27 planned lessons remain. Lesson ids use the `alg-` prefix
+ *   intervals), hashing as a randomized analysis. CS RUN 76,
+ *   2026-12-26: ch.6 'Graph Algorithms' CLOSED COMPLETE
+ *   4 of 4 — 6.3 'Shortest Paths: Dijkstra Derived' and 6.4
+ *   'Maximum Flow, Named' joined 6.1 and 6.2 (orchestrator
+ *   direct-write on the banked specs after the wave died
+ *   empty — 10 launches across RUNS 75-76).
+ * 18 planned lessons remain. Lesson ids use the `alg-` prefix
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Data Structures owns the
