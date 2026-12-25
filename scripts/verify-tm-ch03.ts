@@ -30,24 +30,25 @@ ok('pin engine 119/119', /119\/119 checks, 0 FAIL/.test(engine) && /ALL GREEN/.t
 
 // 2. the seated key contract file
 const seated = JSON.parse(readFileSync('/home/z/my-project/lock-in/docs/research/tm-ch03-wip/seated_keys.json', 'utf8'))
-ok('seated keys file carries tom301', seated.keys?.tom301?.length === 5, JSON.stringify(seated.keys?.tom301))
+ok('seated keys file carries tom301 + tom302', seated.keys?.tom301?.length === 5 && seated.keys?.tom302?.length === 5, JSON.stringify(seated.keys?.tom302))
 
 // 3. the assembled chapter + the shipped seat
 const ch = await import('../src/data/library/books/engineering/theory-of-machines/ch-03.ts')
 const { countLessonWords } = await import('../src/data/library/types.ts')
 const seats = [
-  ['3.1', ch.lessonTom301, seated.keys.tom301 as number[]],
+  ['3.1', ch.lessonTom301, seated.keys.tom301 as number[], ['9.4748202', '1.7723256', '2.2325311', '6.3056089', '9.1269719', '52.5467408', '91.2697195', '9.396053', '8.8489296', '20 EXACT', '1.3114754', '17.4504693', '87.2523467', '7.5022314', '17.4996814', '12.3118652', '0.0022314', '76.7209779', '77.0121239'], 'tom-velocity-images-worked-mechanisms'],
+  ['3.2', ch.lessonTom302, seated.keys.tom302 as number[], ['145.4656456', '12.5663706', '0.6283185', '0.215968', '0.5900356', '4.0561851', '1.7520125', '7.8956835', '2.3932936', '5.0213123', '4.4659466', '30.7010399', '5.066807', '\u22124.810814', '\u22121.5901579', '2v\u03C9 + r\u03B1', 'dv/dt \u2212 \u03C9\u00B2r'], 'tom-acceleration-polygons'],
 ] as const
 
 const ids: string[] = []
-for (const [n, lesson, key] of seats) {
+for (const [n, lesson, key, musts, prereq] of seats) {
   const L = lesson
   ids.push(L.id)
   const w = countLessonWords(L)
   ok(`${n} word floor >= 6000`, w >= 6000, `${w}`)
   ok(`${n} id tom- prefixed`, L.id.startsWith('tom-'), L.id)
-  ok(`${n} prerequisites resolve to ch.2`,
-    L.prerequisites.length === 1 && L.prerequisites[0] === 'tom-velocity-images-worked-mechanisms',
+  ok(`${n} prerequisites resolve to the chapter chain`,
+    L.prerequisites.length === 1 && L.prerequisites[0] === prereq,
     JSON.stringify(L.prerequisites))
   const quiz = L.blocks.find((b) => b.kind === 'quiz') as { items: { q: string; options: string[]; answer: number; explain: string }[] }
   ok(`${n} quiz 5 items x 5 options`, quiz.items.length === 5 && quiz.items.every((i) => i.options.length === 5))
@@ -89,7 +90,6 @@ for (const [n, lesson, key] of seats) {
   const off = hexes.filter((h) => !allowed.has(h.toLowerCase()))
   ok(`${n} palette census clean (c301 hexes only)`, off.length === 0, off.slice(0, 4).join(','))
   // the witness numbers the spec pinned must appear verbatim
-  const musts = ['9.4748202', '1.7723256', '2.2325311', '6.3056089', '9.1269719', '52.5467408', '91.2697195', '9.396053', '8.8489296', '20 EXACT', '1.3114754', '17.4504693', '87.2523467', '7.5022314', '17.4996814', '12.3118652', '0.0022314', '76.7209779', '77.0121239']
   const allText = prose.join(' ')
   const missing = musts.filter((m) => !allText.includes(m))
   ok(`${n} pinned witness numbers carried`, missing.length === 0, missing.join(','))
@@ -103,7 +103,7 @@ ok('book.ts planned ch.3 object folded', !/slug: 'acceleration-analysis',\s*\n\s
 const chRaw = readFileSync('/home/z/my-project/lock-in/src/data/library/books/engineering/theory-of-machines/ch-03.ts', 'utf8')
 ok('ch-03.ts exports chapter3', /export const chapter3: Chapter = \{/.test(chRaw))
 ok('ch-03.ts status in-progress', /status: 'in-progress',/.test(chRaw))
-ok('ch-03.ts carries 1 lesson of the 4 planned', /lessons: \[lessonTom301\],/.test(chRaw) && (chRaw.match(/plannedLessons/g) ?? []).length >= 1)
+ok('ch-03.ts carries 2 lessons of the 4 planned', /lessons: \[lessonTom301, lessonTom302\],/.test(chRaw) && (chRaw.match(/plannedLessons/g) ?? []).length >= 1)
 ok('ids unique across the shipped seat', new Set(ids).size === ids.length, ids.join(', '))
 
 console.log(`\nverify-tm-ch03: ${pass}/${pass + fail} checks, ${fail} FAIL`)

@@ -28,18 +28,25 @@ BOOK = os.path.join(TM, "book.ts")
 READ = lambda p: open(p, encoding="utf-8").read()
 WRITE = lambda p, s: open(p, "w", encoding="utf-8").write(s)
 
-PARTS = ["part-tom301.ts"]
+PARTS = ["part-tom301.ts", "part-tom302.ts"]
 
 CHAPTER_HEAD = """import type { Block, Chapter, Lesson } from '../../../types'
 
 /**
- * Theory of Machines — chapter 3 "Acceleration Analysis" — IN PROGRESS (1 of 4).
+ * Theory of Machines — chapter 3 "Acceleration Analysis" — IN PROGRESS (2 of 4).
  *
  * BANKED IN ENG RUN 41 (2026-12-25, the 07:35 IST fire) under the
  * whole-chapter cadence with the time budget binding: seat 3.1 shipped
  * COMPLETE, seats 3.2-3.4 deferred to the next fire (the RUN 49
  * in-progress precedent — a staged part without its stage 3 never ships,
- * and a shipped seat is always the deepest COMPLETE stage).
+ * and a shipped seat is always the deepest COMPLETE stage). SEAT 3.2
+ * SHIPPED IN ENG RUN 42 (the 13:35 IST fire, same day): the debt-first
+ * front paid first (the e2e-tm3 battery 39/39 over seat 3.1 + the
+ * amendment-16 SVG audit taken 25 issues -> 0 at source), then seat 3.2
+ * authored whole by the orchestrator direct-write (the subagent wave died
+ * empty 4 launches — the RUN 41 law) on the banked spec; the sandbox
+ * recycle #10 rolled the tree to abecc725 mid-run and the state was
+ * rebuilt from origin/main 29de9a10 with the fixes re-applied.
  * The verify-first ground was banked first (the pin engine
  * scripts/pin_check_tm3.py — 119/119 GREEN pre-prose, every witness
  * recomputed from the raw registers at double precision — the C1-C5
@@ -53,10 +60,14 @@ CHAPTER_HEAD = """import type { Block, Chapter, Lesson } from '../../../types'
  * Klein's Construction, read to our paraphrase + METU OCW ME301 ch.4
  * 4-2-2 live-fetched — logged in SOURCE_LOG key eng-tm-ch03-ground and
  * docs/research/tm-ch03-wip/refs/REFERENCE_EXTRACT.md.
- * THE SEAT SHIPPED: 3.1 'Acceleration Polygons' (tom301 — 6,003 counted
+ * THE SEATS SHIPPED: 3.1 'Acceleration Polygons' (tom301 — 6,003 counted
  * words, key [2,4,1,1,0] probed FREE vs the 780-distinct live census,
  * exercises 3/3/2/2/1/1, 6 body + 2 solution figures, all code-computed
- * SVG on the DLD slate, helper family tomH c301/f301).
+ * SVG on the DLD slate, helper family tomH c301/f301) and 3.2 'The
+ * Coriolis Engine' (tom302 — 6,064 counted words, key [1,0,4,2,0] seated,
+ * exercises 3/3/2/2/1/1, 6 body + 2 solution figures incl. the census and
+ * recipe strips, the NEW quick-return register with a_Cor 1.7520125,
+ * helper family tomI c302/f302).
  * THE ARC THE CHAPTER CARRIES: 3.1 earns the acceleration polygon (the
  * radial/tangential anatomy, the four-move pipeline, the acceleration
  * image, the four-bar and slider-crank reads at theta = 60, the
@@ -78,7 +89,7 @@ export const chapter3: Chapter = {
   summary:
     'Acceleration polygons with the total, tangential and centripetal components; the Coriolis engine — when it appears, how it is priced, worked on slotted-link and quick-return mechanisms; Klein\\u2019s construction for the slider-crank; and dynamic analysis of linkages by inertia forces (D\\u2019Alembert) leading into balancing.',
   status: 'in-progress',
-  lessons: [lessonTom301],
+  lessons: [lessonTom301, lessonTom302],
   plannedLessons: [
     'Acceleration Polygons',
     'The Coriolis Engine',
@@ -107,6 +118,8 @@ def main():
         src = READ(os.path.join(WIP, p))
         # strip the part's own import line (the chapter head carries the types import)
         src = re.sub(r"import type \{ Block, Lesson \}[^\n]*\n", "", src, count=1)
+        # strip default exports (the assembled chapter allows only one module default)
+        src = re.sub(r"export default lessonTom\d+\n?", "", src)
         parts_src.append(src)
 
     body = "\n".join(parts_src)
@@ -141,7 +154,7 @@ def main():
     )
     WRITE(BOOK, book_new)
     print("ch-03.ts written:", os.path.getsize(CH03), "bytes")
-    print("book.ts swapped: ch.3 -> in-progress 1 of 4")
+    print("book.ts swapped: ch.3 -> in-progress 2 of 4")
 
 
 if __name__ == "__main__":

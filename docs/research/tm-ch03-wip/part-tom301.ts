@@ -69,7 +69,7 @@ const tomHF1 = (): string => {
   g.push(tomHHalo(A[0] - 12, A[1] - 8, 'A', 12, c301.ink))
   g.push(tomHHalo(Dp[0] + 12, Dp[1] - 8, 'D', 12, c301.ink))
   g.push(tomHHalo(Bp[0] - 10, Bp[1] - 10, 'B', 12, c301.ink))
-  g.push(tomHHalo(Cp[0] + 12, Cp[1] - 10, 'C', 12, c301.ink))
+  g.push(tomHHalo(Cp[0], Cp[1] - 18, 'C', 12, c301.ink))
   // the zoom bubble on C: the two components of a_C/B
   const zx = 400, zy = 128 // zoom centre for the detail
   g.push(tomHLine(Cp[0] + 8, Cp[1] - 8, zx - 78, zy + 34, c301.sep, 1.4, '4 3'))
@@ -79,14 +79,14 @@ const tomHF1 = (): string => {
   const ux = -0.9181259, uy = -0.3962889
   const rLen = 88
   g.push(tomHArrow(zx + 30 - ux * rLen, zy + 60 - uy * rLen, zx + 30, zy + 60, c301.teal, 3.5))
-  g.push(tomHTxt(zx + 30 - ux * rLen / 2 - 10, zy + 60 - uy * rLen / 2 - 8, 'a\u02B3 = v\u1D9B\u1D57\u00B2/BC \u2014 ALONG the link', 10.5, c301.teal, 'middle'))
+  g.push(tomHTxt(295, 216, 'a\u02B3 = v\u1D9B\u1D57\u00B2/BC \u2014 ALONG the link', 10.5, c301.teal, 'start'))
   // tangential: perpendicular (unit p(C->B) = (-uy, ux))
   const px = -uy, py = ux
   const tLen = 76
   g.push(tomHArrow(zx + 30, zy + 60, zx + 30 + px * tLen, zy + 60 + py * tLen, c301.amber, 3.5))
   g.push(tomHTxt(zx + 30 + px * tLen / 2 + 6, zy + 60 + py * tLen / 2 + 12, 'a\u1D57 = \u03B1\u00B7BC \u2014 ACROSS the link', 10.5, c301.amber, 'middle'))
   g.push(tomHDot(zx + 30, zy + 60, c301.red, 4))
-  g.push(tomHTxt(zx - 100, 212, 'radial \u2225 link (points at the reference pin); tangential \u27C2 link', 10.5, c301.mid))
+  g.push(tomHTxt(30, 216, 'radial \u2225 link \u00B7 tangential \u27C2 link', 10.5, c301.mid, 'start'))
   g.push(tomHPill(400, 246, 'uniform \u03C9 kills a\u1D57 \u00B7 straight-line motion kills a\u02B3 \u2014 the two honest scoping notes', 11))
   return tomHSvg(800, 266, 'The two-component anatomy: the four-bar skeleton with a zoom bubble at pin C showing the radial component of the relative acceleration drawn along the link toward B and the tangential component drawn across the link, with pills carrying the two scoping notes.', g)
 }
@@ -120,8 +120,9 @@ const tomHF2 = (): string => {
     tomHDot(60 + 392, 150, c301.ink, 3.5),
     tomHLine(60 + 392, 150, 60 + 392 + 10, 150 - 28, c301.teal, 2.4, '5 3'),
     tomHLine(60 + 392 + 10, 150 - 28, 60 + 392 + 46, 150 - 34, c301.amber, 2.4, '5 3'),
-    tomHHalo(60 + 392 + 34, 96, 'sweep \u27C2 link, length UNKNOWN', 10, c301.amber, 'start'),
-  ], 'the tangential lines are drawn, not yet sized')
+    tomHHalo(60 + 392 + 30, 96, 'sweep \u27C2 link', 10, c301.amber, 'start'),
+    tomHHalo(60 + 392 + 30, 110, 'length UNKNOWN', 10, c301.amber, 'start'),
+  ], 'drawn now, sized at closure')
   // stage 4: the closure on the known path direction
   stage(598, '4 \u00B7 THE CLOSURE', [
     tomHDot(60 + 588, 150, c301.ink, 3.5),
@@ -148,7 +149,7 @@ const tomHF3 = (): string => {
   g.push(tomHLine(40, 40, 40, 320, c301.sep, 1.2))
   g.push(tomHLine(40, 320, 720, 320, c301.sep, 1.2))
   g.push(tomHHalo(34, 44, 'm s\u207B\u00B2', 10, c301.mid, 'end'))
-  g.push(tomHHalo(716, 334, 'the pole o\u2032 = zero acceleration', 10, c301.mid, 'end'))
+  g.push(tomHHalo(716, 292, 'the pole o\u2032 = zero acceleration', 10, c301.mid, 'end'))
   // the two roads drawn separately then the closure
   g.push(tomHArrow(o[0], o[1], b[0], b[1], c301.teal, 3.5))
   g.push(tomHArrow(b[0], b[1], xB[0], xB[1], c301.amber, 3))
@@ -158,12 +159,12 @@ const tomHF3 = (): string => {
   g.push(tomHArrow(o[0], o[1], aC[0], aC[1], c301.red, 2.2))
   for (const p of [o, b, xB, aC, xD]) g.push(tomHDot(p[0], p[1], c301.ink, 4))
   g.push(tomHHalo(o[0] + 10, o[1] - 6, "o'", 11.5, c301.ink, 'start'))
-  g.push(tomHHalo(b[0] - 4, b[1] + 16, "b'  (a\u0299 = 9.4748202)", 10.5, c301.teal))
-  g.push(tomHHalo(xB[0] - 58, xB[1] + 4, 'x  (+a\u02B3\u1D9B\u1D57/BC\u2082 1.7723256)', 10, c301.amber, 'end'))
+  g.push(tomHHalo(b[0] + 10, b[1] + 4, "b'  (a\u0299 = 9.4748202)", 10.5, c301.teal, 'start'))
+  g.push(tomHHalo(xB[0] - 8, xB[1] - 6, 'x  (+a\u02B3\u1D9B\u1D57/BC\u2082 1.7723256)', 10, c301.amber, 'end'))
   g.push(tomHHalo(aC[0] - 8, aC[1] - 10, "a'  (|a\u1D9C| = 9.396053)", 10.5, c301.red, 'end'))
   g.push(tomHHalo(xD[0] + 10, xD[1] - 8, 'the D-road radial 2.2325311', 10, c301.orange, 'start'))
   g.push(tomHHalo((xB[0] + aC[0]) / 2 + 46, (xB[1] + aC[1]) / 2 + 14, 'sweep 6.3056089 \u2014 the 2\u00D72 close', 10, c301.amber))
-  g.push(tomHPill(400, 342, 'both roads land on the same a\u2032 \u2014 the polygon IS the 2\u00D72 solve, drawn', 11.5))
+  g.push(tomHPill(400, 352, 'both roads land on the same a\u2032 \u2014 the polygon IS the 2\u00D72 solve, drawn', 11.5))
   return tomHSvg(800, 364, 'The four-bar acceleration polygon to scale at the sixty-degree pose: the pole, the crank seed of 9.4748202 metres per second squared, the radial and tangential components of the coupler read, the rocker road with its radial 2.2325311 and sweep, both roads closing on the same total point at 9.396053.', g)
 }
 
@@ -196,8 +197,8 @@ const tomHF4 = (): string => {
   for (const p of [bi, ai, ei]) g.push(tomHDot(p[0], p[1], c301.ink, 4.5))
   g.push(tomHHalo(bi[0] - 8, bi[1] + 14, "b'  (a\u0299)", 11, c301.teal))
   g.push(tomHHalo(ai[0] + 26, ai[1] - 6, "a'  (a\u1D9C)", 11, c301.red))
-  g.push(tomHHalo(ei[0] - 8, ei[1] - 10, "e'  (a\u1D31)", 11, c301.orange))
-  g.push(tomHHalo((bi[0] + ai[0]) / 2 + 30, (bi[1] + ai[1]) / 2 + 16, "b'a' IS a\u1D9C/\u0299 \u2014 the image side", 10.5, c301.amber))
+  g.push(tomHHalo(ei[0] - 14, ei[1] - 6, "e'  (a\u1D31)", 11, c301.orange, 'end'))
+  g.push(tomHHalo(530, bi[1] - 3, "b'a' IS a\u1D9C/\u0299 \u2014 the image side", 10.5, c301.amber))
   g.push(tomHPill(400, 232, 'BE/BC = 0.5 \u21D2 b\u2032e\u2032/b\u2032a\u2032 = 0.5 EXACT \u2014 the division law, one derivative above the velocity image', 11))
   return tomHSvg(800, 252, 'The acceleration image: the coupler link with its midpoint E beside its image triangle in the polygon, the image side from b-prime to a-prime carrying the relative acceleration and the midpoint dividing it in the same one-half ratio, at a four-times zoom.', g)
 }
@@ -222,10 +223,11 @@ const tomHF5 = (): string => {
   for (const p of [o, b, x, aA]) g.push(tomHDot(p[0], p[1], c301.ink, 4))
   g.push(tomHHalo(o[0] + 10, o[1] - 8, "o'", 11.5, c301.ink, 'start'))
   g.push(tomHHalo(b[0] - 10, b[1] + 16, "b'  a\u0299 = 20 EXACT", 10.5, c301.teal, 'end'))
-  g.push(tomHHalo(x[0] - 12, x[1] + 14, 'x  +a\u02B3\u1D43/\u0299 1.3114754', 10, c301.amber, 'end'))
+  g.push(tomHHalo(x[0] - 10, x[1] - 12, 'x  +a\u02B3\u1D43/\u0299 1.3114754', 10, c301.amber, 'end'))
   g.push(tomHHalo(aA[0] + 14, aA[1] - 10, "a'  |a\u1D43| = 7.5022314", 10.5, c301.red, 'start'))
   g.push(tomHHalo((x[0] + aA[0]) / 2 + 40, (x[1] + aA[1]) / 2 - 10, 'sweep 17.4504693 \u27C2 rod', 10, c301.amber))
-  g.push(tomHHalo(120, 300, 'the dashed line is the stroke direction \u2014 the closure rides it home', 10.5, c301.mid, 'start'))
+  g.push(tomHHalo(100, 110, 'the dashed line is the stroke direction', 10.5, c301.mid, 'start'))
+  g.push(tomHHalo(100, 124, 'the closure rides it home', 10.5, c301.mid, 'start'))
   g.push(tomHPill(400, 342, 'seed 20 \u2192 radial 1.3114754 \u2192 sweep 17.4504693 \u2192 piston 7.5022314', 11.5))
   return tomHSvg(800, 364, 'The slider-crank acceleration polygon to scale: the seed of exactly twenty toward the crank centre, the rod radial of 1.3114754 laid parallel to the rod, the tangential sweep of 17.4504693 across it, closing on the stroke line at the piston acceleration of 7.5022314 metres per second squared.', g)
 }
@@ -246,7 +248,7 @@ const tomHF6 = (): string => {
   bar(210, 7.5022314, 8, c301.amber, 'exact law', '7.5022314')
   g.push(tomHLine(150, 210 - (7.5 / 8) * 150, 210, 210 - (7.5 / 8) * 150, c301.red, 1.6, '4 3'))
   g.push(tomHHalo(180, 168, 'the miss: 0.0022314', 10, c301.red))
-  g.push(tomHTxt(200, 244, 'at \u03B8 = 60\u00B0, n = l/r = 4 \u2014 0.03 percent apart', 10.5, c301.mid))
+  g.push(tomHTxt(200, 44, 'at \u03B8 = 60\u00B0, n = l/r = 4 \u2014 0.03 percent apart', 10.5, c301.mid))
   // right: the two zero-crossing poses on a theta strip 60..90 deg
   g.push(tomHRect(400, 60, 360, 172, c301.white, c301.sep, 1.5, 8))
   g.push(tomHTxt(580, 80, 'the top-speed pose (a\u1D30 = 0)', 11, c301.tealInk, 'middle', '700'))
