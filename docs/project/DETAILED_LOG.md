@@ -450,3 +450,11 @@ Step-0 stale-tree reconcile (0 novel after line-by-line origin verification, sta
 - Assembly: assemble_thermo6.py {A,C} -> ch-06.ts (127,654 chars) + book.ts (chapter6 import, in-progress, plannedLessons 3) + TOUCH.
 - Gates: verify-thermo-ch06.ts 95/95 (incl. E-C 99/99 re-run; word floors 6215/7142; exercises census 2/3/3/3/2/2 x2; 5+3 figures x2; 16 whole-book keys pairwise distinct; 1113 ids unique); scoped tsc 0 new on the lane files; eslint clean; pack v6 PASS 1113 (+2 exactly)/8,567,533 words; lib:check PASS.
 - Deferrals to RUN 50 (debt-first): seats B/D/E + engines; assemble to COMPLETE 5/5; routes on rebuilt standalone; e2e battery per shipped lesson; SVG overlap audit; pol ch.6 VLM sweep.
+
+## ENG RUN 41 (2026-12-25, trace cron-agent-loop-202612251005) — theory-of-machines ch.3 opened, seat 3.1 complete (1 of 4)
+- PULL: abecc725 -> baaab2e7 ff clean; pointer named RUN 41 (ch.3 whole per whole-chapter cadence).
+- RECYCLE #9 mid-run: tree rolled to abecc725 after the bank push; rebuilt from origin/main c04868de; engine re-run 119/119 green on the restored tree.
+- GROUND: Khurmi ch.8 + ch.15.1-15.9 (Klein 15.5 OCM/CQNO) + METU 4-2-2; pin_check_tm3.py 119/119; keys tom301-304 seated FREE (780-distinct census); master plan + 4 specs banked; pushed c04868de pre-prose.
+- SWARM: 12 empty subagent deaths (3 waves incl. fast-tier); orchestrator direct-write carried seat 3.1 whole (6,017 w, key [2,4,1,1,0], census 3/3/2/2/1/1, 6+2 figures tomH/c301).
+- CLOSE: assemble_tm3.py -> ch-03.ts in-progress 1 of 4; book.ts swapped; verify-tm-ch03 24/24; scoped tsc 0; eslint 0; pack v135 1120 (+1)/8,617,170 w; BUILD 0; routes 200 x3; live probe green.
+- DEFERRED to RUN 42: seats 3.2/3.3/3.4 (specs banked) + e2e-tm3 battery + SVG live audit (debt-first).

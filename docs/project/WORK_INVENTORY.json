@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-25 06:31:19 (Asia/Kolkata)",
+  "generated": "2026-12-25 08:59:15 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -52932,16 +52932,77 @@
             "slug": "acceleration-analysis",
             "title": "Acceleration Analysis",
             "summary": "Acceleration polygons with the total, tangential and centripetal components; the Coriolis engine — when it appears, how it is priced, worked on slotted-link and quick-return mechanisms; Klein’s construction for the slider-crank; and dynamic analysis of linkages by inertia forces (D’Alembert) leading into balancing.",
-            "status": "planned",
-            "lessonsWritten": 0,
+            "status": "in-progress",
+            "lessonsWritten": 1,
             "plannedLessons": [
               "Acceleration Polygons",
               "The Coriolis Engine",
               "Klein’s Construction",
               "Inertia Forces in Linkages: D’Alembert"
             ],
-            "lessons": [],
-            "words": 0
+            "lessons": [
+              {
+                "id": "tom-acceleration-polygons",
+                "number": "3.1",
+                "title": "Acceleration Polygons",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6002,
+                "readMins": 30,
+                "concepts": [
+                  "acceleration polygon",
+                  "radial (centripetal) component",
+                  "tangential component",
+                  "acceleration image",
+                  "angular-acceleration read",
+                  "sense check",
+                  "approximate vs exact piston law"
+                ],
+                "objectives": [
+                  "Split any relative acceleration into its radial piece (along the link) and tangential piece (across the link) and compute each from the velocity field or the spin.",
+                  "Build the acceleration polygon of a planar mechanism from one known seed and the known path directions of the closing points.",
+                  "Read the acceleration image of any link straight off the polygon and extract the acceleration of any point on the link by the division law.",
+                  "Extract each link’s angular acceleration as the tangential component divided by the length, and name its speed-up or slow-down sense honestly by the dot product.",
+                  "Cross-check a polygon read against the exact differentiated piston law and state the approximate law’s miss without embarrassment."
+                ],
+                "prerequisites": [
+                  "tom-velocity-images-worked-mechanisms"
+                ],
+                "sources": [
+                  "khurmi-gupta-theory-of-machines-ch08-ch15",
+                  "metu-ocw-me301-acceleration"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 22,
+                  "callout": 4,
+                  "derivation": 1,
+                  "figure": 6,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 1,
+                  "L6": 1
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              }
+            ],
+            "words": 6002
           },
           {
             "number": 4,
@@ -109812,13 +109873,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 727,
-      "totalLines": 884887,
+      "totalLines": 884874,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 839992,
+        "src/data/library (content model + books)": 839979,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -110054,12 +110115,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -211382,6 +211805,214 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "a03be738b2a786e8a21fc25812d8e7ea7bd9b3a2",
+      "short": "a03be738",
+      "date": "2026-12-25 01:01",
+      "message": "exam-gap RUN 50 close: thermodynamics ch.6 'Entropy' CLOSED COMPLETE 5 of 5 — the swarm wall broken by the amendment-5 staged ladder (wave 1 empty x3 = deaths #10-12; stage-1 relaunch 3/3 landed, stage-2 resume 3/3 landed, stage-3 engines 3/3 green 96/97/98) and the orchestrator built the missing v-therm6A (95/0, the check-48 interpolation-dollar correction note); five engines 485 checks 0 fail, 32,297 counted chapter words (6215/6427/7142/6303/6210), exercises 15x5 in census 2/3/3/3/2/2, quiz keys pairwise distinct book-wide (19-key census); assemble_thermo6.py A..E -> ch-06.ts 315,219 chars COMPLETE + book.ts wired + TOUCH; verify-thermo-ch06 218/218 ALL GREEN; the live gates caught TWO real defects and both were fixed at source: six SVG TEXT/RECT crossings in seats A/B (labels end-anchored inside their bands) and six $-wrapped latex fields in seat D (stripped per the BOOK_FORMAT contract — the 6.4 katex-error/raw-$ e2e finds); e2e-therm6 battery 255 PASS / 0 FAIL (5 lessons x desktop 1280 / mobile 390 / dark, quiz 5/5 LIVE on the pinned keys, KaTeX 0, no overflow at either width, console 0) with the settle loop patched to require a non-zero stable katex count; svg overlap audit 0 issues x5 lessons; scoped tsc 0 lane errors (319 cross-lane baseline untouched), eslint clean, pack v9 PASS 1119 (+3 exactly)/8,611,168 words, lib:check PASS, routes 200 x5; the RUN 48 pol ch.6 VLM rider PAID (24 crops light+dark, 20/24 clean, the 4 flags adjudicated by orchestrator vision: 2 uniform light-panel figure-card design refutations + 1 app-wide callout-theme note); UPSC ESE reachable again (no PDF endpoint surfaced) / SSC still down — honest notes, ride 2026-01; the three RUN 49 junk append lines removed from the shared ledgers; ledgers appended (WORKLOG/DETAILED/SOURCE, PROGRESS examGapRun50, pointer -> RUN 51 slot 8 computer-science dbms ch.6 'Storage and Indexing', registry gate row extended add-only); WORK_INVENTORY regenerated; tsconfig.thermo-ch06.json banked; .gitignore whitelisted; no token in any file",
+      "filesChanged": 22,
+      "insertions": 4289,
+      "deletions": 7317,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 14,
+          "del": 1
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 7,
+          "del": 1
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 17,
+          "del": 1
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 12,
+          "del": 7
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 8,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 320,
+          "del": 7288
+        },
+        {
+          "path": "docs/research/thermodynamics-ch06-wip/part-therm6A.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/thermodynamics-ch06-wip/part-therm6B.ts",
+          "add": 366,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch06-wip/part-therm6D.ts",
+          "add": 577,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch06-wip/part-therm6E.ts",
+          "add": 395,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch06-wip/v-therm6A.ts",
+          "add": 183,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch06-wip/v-therm6B.ts",
+          "add": 211,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch06-wip/v-therm6D.ts",
+          "add": 195,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch06-wip/v-therm6E.ts",
+          "add": 204,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit_vlm_pol_ch6.sh",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-therm6.page.js",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-therm6.sh",
+          "add": 105,
+          "del": 0
+        },
+        {
+          "path": "scripts/ledger_run50.py",
+          "add": 123,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_pol_ch6.sh",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/thermodynamics/ch-06.ts",
+          "add": 1373,
+          "del": 14
+        }
+      ]
+    },
+    {
+      "sha": "baaab2e7ac3c2ebf01430251e7db4027ea7d1519",
+      "short": "baaab2e7",
+      "date": "2026-12-25 01:02",
+      "message": "exam-gap RUN 50 push record: e41d1ad3..a03be738 synced clean first-try; anonymous ls-remote == HEAD == a03be738; no token in any file",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c04868de4ce3d135f33d0b448f96d55f779b61fe",
+      "short": "c04868de",
+      "date": "2026-12-25 02:29",
+      "message": "ENG RUN 41 bank-first: theory-of-machines ch.3 'Acceleration Analysis' — the verify-first ground per the whole-chapter cadence: reference-scan-first banked (SOURCE_LOG key eng-tm-ch03-ground: the real book Khurmi & Gupta ch.8 'Acceleration in Mechanisms' + ch.15 arts 15.1-15.9 incl. 15.5 Klein's Construction read from the re-downloaded working copy — byte-size-identical 17,852,376 B, kept UNTRACKED per the RUN 38 pattern — + METU OCW ME301 4-2-2 live-fetched; refs/REFERENCE_EXTRACT.md), pin_check_tm3.py 119/119 ALL GREEN pre-prose (every witness from raw registers at double precision: the carried four-bar + engine slider-crank at the acceleration station, the NEW quick-return Coriolis register, the full Klein CQNO geometry, the D'Alembert ledger; the machine-precision cross-road pins — polygon == Klein == exact analytic law at 7.5022314 m/s2, Klein vD == ch.2 rod-midpoint velocity at 0.9547782), probe_tm3_keys.py seated 4 keys FREE vs the fresh 780-distinct live census (tom301 [2,4,1,1,0] / tom302 [1,0,4,2,0] / tom303 [4,3,1,0,1] / tom304 [4,1,2,4,0], pairwise spread 4/4/4/5/4/4), TM_CH03_MASTER_PLAN.md (the four-seat arc + witness ledger C1-C5 + figure plan), the four seat specs banked BEFORE prose (the bank-first law); .gitignore whitelisted for the ch.3 close chain. No token in any file",
+      "filesChanged": 12,
+      "insertions": 1512,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch03-wip/TM_CH03_MASTER_PLAN.md",
+          "add": 252,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch03-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch03-wip/refs/REFERENCE_EXTRACT.md",
+          "add": 122,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch03-wip/seated_keys.json",
+          "add": 39,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch03-wip/spec-tom301.md",
+          "add": 147,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch03-wip/spec-tom302.md",
+          "add": 147,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch03-wip/spec-tom303.md",
+          "add": 163,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch03-wip/spec-tom304.md",
+          "add": 150,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_tm3.py",
+          "add": 397,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_tm3_keys.py",
+          "add": 75,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -211389,26 +212020,26 @@
     "booksPlannedBacklog": 277,
     "booksLive": 269,
     "chaptersWritten": 248,
-    "chaptersInProgress": 0,
-    "lessonsWritten": 1119,
-    "wordsAuthored": 8611168,
-    "termsDefined": 10023,
-    "quizItems": 5595,
-    "exerciseQuestions": 12828,
+    "chaptersInProgress": 1,
+    "lessonsWritten": 1120,
+    "wordsAuthored": 8617170,
+    "termsDefined": 10029,
+    "quizItems": 5600,
+    "exerciseQuestions": 12840,
     "blockTotals": {
-      "para": 25934,
-      "callout": 6997,
-      "heading": 7417,
+      "para": 25956,
+      "callout": 7001,
+      "heading": 7424,
       "list": 975,
-      "terms": 1434,
+      "terms": 1435,
       "image": 150,
       "equation": 1276,
-      "figure": 4153,
-      "derivation": 1758,
-      "table": 2303,
+      "figure": 4159,
+      "derivation": 1759,
+      "table": 2304,
       "example": 3850,
-      "quiz": 1119,
-      "exercises": 1123,
+      "quiz": 1120,
+      "exercises": 1124,
       "formula": 3134,
       "algorithm": 578,
       "definition": 3,

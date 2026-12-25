@@ -1,12 +1,13 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 /**
  * Theory of Machines — the third book of the Engineering shelf (Mechanical branch).
  *
  * STATUS: IN PROGRESS (ENG RUN 40, 2026-12-25) — ch.1 'Mechanisms and Inversion'
- * COMPLETE (4 of 4) and ch.2 'Velocity Analysis' COMPLETE (3 of 3, all gates
+ * COMPLETE (4 of 4), ch.2 'Velocity Analysis' COMPLETE (3 of 3) and ch.3
  * green — 28,125 + chapter-2 counted words); ch.3 'Acceleration Analysis'
  * through ch.10 'Vibrations' planned (36 planned lessons remaining).
  * Lesson ids use the `tom-` prefix (verified unused across all existing ids).
@@ -32,21 +33,7 @@ import { chapter2 } from './ch-02'
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
-  {
-    number: 3,
-    slug: 'acceleration-analysis',
-    title: 'Acceleration Analysis',
-    summary:
-      'Acceleration polygons with the total, tangential and centripetal components; the Coriolis engine — when it appears, how it is priced, worked on slotted-link and quick-return mechanisms; Klein\u2019s construction for the slider-crank; and dynamic analysis of linkages by inertia forces (D\u2019Alembert) leading into balancing.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Acceleration Polygons',
-      'The Coriolis Engine',
-      'Klein\u2019s Construction',
-      'Inertia Forces in Linkages: D\u2019Alembert',
-    ],
-  },
+  chapter3,
   {
     number: 4,
     slug: 'cams-and-followers',

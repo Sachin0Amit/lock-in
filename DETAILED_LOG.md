@@ -420,6 +420,12 @@ Step-0 stale-tree reconcile (0 novel after line-by-line origin verification, sta
 - The chapter remains OPEN at 0 of 3 assembled (the wip carries 2 of 3 staged bodies); RUN 40 rides the staged-remainder contract DEBT-FIRST (stage 3 ×2 → tom201 whole → assembly + verifier + gates + audit + chapter close).
 - ENVIRONMENT HONESTY NOTE: two sandbox-level events this fire — the ninth recycle (rollback to abecc725 mid-fire; recovered by re-pull) and the degraded gateway (5 empty/dead agent returns across two waves). All work safe on GitHub; no token in any file.
 
+## 2026-12-25 — ENG RUN 40 — theory-of-machines ch.2 CLOSED COMPLETE (3 of 3)
+- The RUN 40 DEBT-FIRST contract executed to the last item: stage 3 ×2 (tom203 via first-wave survivor; tom202 via one solo relaunch after a death), tom201 whole via the ORCHESTRATOR STAGED-WRITE FALLBACK (two solo relaunches dead-empty, zero bytes — the 4-pass direct authoring on the banked spec; the wave-degradation law holds: on this gateway, big-seat agents fail ~2/3 of launches, staged bytes are the only reliable currency).
+- Seat census: 2.1 tom201 7,670 counted words (7 body figs + 2 sol figs, key [3,1,4,3,2]); 2.2 tom202 8,678 (6 + 2, key [4,4,2,3,1]); 2.3 tom203 8,050 (6 + 2, key [2,4,0,0,1]); chapter total 24,398. Every quiz key re-verified against seated_keys.json by the verifier; exercise census 3/3/2/2/1/1 ×3.
+- Chain: assemble_tm2.py (byte-pass-through + default-export strip) -> ch-02.ts 242,719 B; book.ts swap + STATUS 2/10; verify-tm-ch02.ts 50/50 GREEN; scoped tsc (tsconfig.tm-ch02.json) clean after the tomEF2 helper fix; scoped eslint clean; lib:pack v132 -> v133 (the packed-DB lesson: the prod site serves pack output, so the SVG fixes required a re-pack to show up live); BUILD; prod-standalone routes 200 ×3 (the zombie next-server had to be killed by PID — pkill missed it twice).
+- Gates: e2e-tm2 battery 117 PASS / 0 FAIL (3 lessons × desktop/mobile/dark); amendment-16 SVG live audit 62 raw flags -> 0 (full fix ledger in WORKLOG RUN 40).
+- The RUN 38 SVG-audit debt is PAID (the re-audit replaced the recycle-lost catalogue); the RUN 39 deferrals are PAID in full. Next per registry: ch.3 'Acceleration Analysis' (4 planned lessons: Acceleration Polygons / The Coriolis Engine / Klein's Construction / Inertia Forces in Linkages: D'Alembert).
 ## EXAM-GAP RUN 48 detailed (2026-12-25, job 555249, the 03:20 +08 fire)
 - STEP 0: ls-remote 8ab5b3e6 vs local HEAD c21510be → 0 ahead/607 behind → fetch anonymous → the 1166 strays (133-150 tracked mods + 1034-1072 untracked, status-scanned twice) classified: 137 tracked echo-by-blob + 13 differ-from-origin (ALL verified echo-older via git log --find-object: their exact blobs exist upstream at the same paths), untracked 970 echo-by-blob + 1 novel-by-blob (root SOURCE_LOG.md — verified echo-older at 1 history commit) + 2 superseded anatomy-ch05 pre-close drafts (content-/prelude- names, upstream closed via part- files at RUN 32) → 0 novel lost → backup stray_backup_20261225/ → reset --hard → clean tree (backup/ + the run's own scripts remain untracked by law).
 - Environment repair: db/custom.db + db/ dir wiped by the recycle → mkdir + prisma db push + lib:pack; @next/swc-linux-x64-gnu missing → bun add; the turbopack dev cache corrupted (panic: Failed to restore task data) → rm -rf .next; the dev compile OOM wall (the 4GB box) → the prod-standalone instrument (build OOM at 2560 heap with chrome alive → kill chrome → build landed at 2048).
@@ -435,7 +441,6 @@ Step-0 stale-tree reconcile (0 novel after line-by-line origin verification, sta
 
 2026-12-25 figures lane run 61 — al-dividing-polynomials 3.4 enriched: step-0 reconcile (657 behind, 145+1009 strays all-echo, 0 novel, stash retained, ff->3bfe7546); Pass A 8x blue->teal + subs 10.5 + empty-text removal; Pass C +4 code-verified solution SVGs (S1 four-move tableau, S2 f(2)=14 strip, S3 k-hunt, S4 mirrored x⁴−1); the JS-escape \div leak caught+fixed (new class); viewport per-figure capture instrument (no stitcher); VLM light 6/6 + dark 6/6 (2 claims overturned by crop inspection); Pass B SHIPPED first-try (slot-4 paper-cut, webp 191,698 B, cursor 4->5); gates tsc/eslint 0, pack verify PASS, route 200, KaTeX 0, DOM 0, e2e-al-34 45 PASS / 0 FAIL; ledgers appended; pointer -> 4.1.
 
-
 ## 2026-12-25 — EXAM-GAP RUN 49 detail (thermodynamics ch.6 'Entropy', 2 of 5 shipped)
 - STEP 0: local 1-ahead (sibling backup commit 86dba599 preserved, rides the push; merge-base == remote tip 81ea3a7a). STATE: eng-lane collision NEGATIVE (tm-ch02 in flight; thermodynamics unreached by that lane).
 - Research: GATE 2026 ME organiser PDF fetched (gate2026.iitg.ac.in) — Thermodynamics + Applications lines verbatim; LibreTexts Yan ch.6 sections 6.06/6.07/6.08 fetched whole (Clausius inequality register, S2-S1 = sum Qk/Tk + Sgen, work-never-transfers-entropy, solids/liquids Cp ln(T2/T1), the honest entropy-can-fall nuance); UPSC/SSC unreachable (408/timeout x3) — honest not-fetched note.
@@ -446,16 +451,10 @@ Step-0 stale-tree reconcile (0 novel after line-by-line origin verification, sta
 - Gates: verify-thermo-ch06.ts 95/95 (incl. E-C 99/99 re-run; word floors 6215/7142; exercises census 2/3/3/3/2/2 x2; 5+3 figures x2; 16 whole-book keys pairwise distinct; 1113 ids unique); scoped tsc 0 new on the lane files; eslint clean; pack v6 PASS 1113 (+2 exactly)/8,567,533 words; lib:check PASS.
 - Deferrals to RUN 50 (debt-first): seats B/D/E + engines; assemble to COMPLETE 5/5; routes on rebuilt standalone; e2e battery per shipped lesson; SVG overlap audit; pol ch.6 VLM sweep.
 
-## EXAM-GAP RUN 50 — DETAILED (2026-12-25, the 07:20 +08 fire)
-
-- STEP 0: clean (ls-remote == HEAD == e41d1ad3; tree clean; no strays).
-- SWARM: wave 1 (B/D/E whole-spec) 3 empty deaths -> probe ALIVE -> wave 2 STAGE-1 (fast-first-save, incremental) 3/3 landed -> stage-2 resume 3/3 landed -> stage-3 resume 3/3 engine-green. Wall record for the chapter: 12 empty deaths total (9 at RUN 49 + 3 here); the staged ladder closed it.
-- ENGINES: v-therm6A 95/0 (words 6215, paras 27, figs 5+3, key [2,0,1,4,3]); v-therm6B 96/0 (6427, 37, 5+3, [4,1,0,2,3]); v-therm6C 99/0 (7142, 19, 5+3, [0,3,1,4,2]); v-therm6D 97/0 (6303, 34, 5+3, [3,0,2,1,4]); v-therm6E 98/0 (6210, 20, 5+3, [2,3,0,1,4]). Chapter total 32,297 counted words; exercises 15 x 5 in census 2/3/3/3/2/2; every quiz key pairwise distinct book-wide (19-key census).
-- ASSEMBLY: ch-06.ts 315,219 chars COMPLETE 5/5; book.ts wired; TOUCH.
-- SVG AUDIT: initial run found 6 real crossings (A svg0 x3, A svg4 x2, B svg4 x1) -> fixed at source -> re-audit 0 issues x5 lessons (each lesson audited on the fixed + re-packed build).
-- KATEX: 6.4's six $-wrapped latex fields -> stripped -> 0 katex-error / 0 raw-$ on the full battery.
-- E2E: 255 PASS / 0 FAIL (15 lesson-passes: 5 lessons x desktop 1280 / mobile 390 / dark).
-- SCOPED TSC: tsconfig.thermo-ch06.json banked; 0 errors in the lane's files; the 319-error cross-lane baseline untouched (owning lanes' files, recorded each run since RUN 24).
-- PACK: v9 — 269 books / 1119 written (+3 exactly) / 8,611,168 words; lib:check PASS.
-- VLM RIDER (RUN 48 debt): 24 crops, 20/24 clean, 4 flags adjudicated by orchestrator vision (2 design-refuted, 1 app-theme note, 1 per-lesson clean on re-read) -> PASS with notes.
-- PUSH: recorded in the WORKLOG push block (sha + ls-remote, no token).
+## ENG RUN 41 (2026-12-25, trace cron-agent-loop-202612251005) — theory-of-machines ch.3 opened, seat 3.1 complete (1 of 4)
+- PULL: abecc725 -> baaab2e7 ff clean; pointer named RUN 41 (ch.3 whole per whole-chapter cadence).
+- RECYCLE #9 mid-run: tree rolled to abecc725 after the bank push; rebuilt from origin/main c04868de; engine re-run 119/119 green on the restored tree.
+- GROUND: Khurmi ch.8 + ch.15.1-15.9 (Klein 15.5 OCM/CQNO) + METU 4-2-2; pin_check_tm3.py 119/119; keys tom301-304 seated FREE (780-distinct census); master plan + 4 specs banked; pushed c04868de pre-prose.
+- SWARM: 12 empty subagent deaths (3 waves incl. fast-tier); orchestrator direct-write carried seat 3.1 whole (6,017 w, key [2,4,1,1,0], census 3/3/2/2/1/1, 6+2 figures tomH/c301).
+- CLOSE: assemble_tm3.py -> ch-03.ts in-progress 1 of 4; book.ts swapped; verify-tm-ch03 24/24; scoped tsc 0; eslint 0; pack v135 1120 (+1)/8,617,170 w; BUILD 0; routes 200 x3; live probe green.
+- DEFERRED to RUN 42: seats 3.2/3.3/3.4 (specs banked) + e2e-tm3 battery + SVG live audit (debt-first).
