@@ -47,11 +47,11 @@ function reversibleFilmSvg(): string {
   )
   parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
   // header band
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">multiplication, undone</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">the film runs both ways — the grid builds the sum; the GCF hunt recovers the factors</text>')
   // LEFT panel: forward — the distributive grid
-  parts.push('<rect x="30" y="84" width="330" height="210" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="84" width="330" height="210" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="106" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">forward — 3.2’s grid builds the product</text>')
   parts.push('<rect x="60" y="150" width="130" height="54" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125" y="182" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">3x · 2x = 6x²</text>')
@@ -61,7 +61,7 @@ function reversibleFilmSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="264" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">3x(2x + 5) = 6x² + 15x</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="288" font-size="10.5" fill="#059669" text-anchor="middle">product → sum (expansion)</text>')
   // RIGHT panel: backward — the GCF hunt
-  parts.push('<rect x="400" y="84" width="290" height="210" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="400" y="84" width="290" height="210" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="106" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">backward — this lesson undoes it</text>')
   const notes: [string, string][] = [
     ['hunt the GCF of 6x² and 15x', 'HCF(6, 15) = 3 · the shared letter x → 3x'],
@@ -75,7 +75,7 @@ function reversibleFilmSvg(): string {
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="${y + 40}" font-size="10.5" fill="#059669" text-anchor="middle">${sub}</text>`)
   })
   // collection band
-  parts.push('<rect x="30" y="296" width="660" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="296" width="660" height="40" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<rect x="60" y="300" width="200" height="24" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="316" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">3x(2x + 5)</text>')
   parts.push('<rect x="300" y="300" width="200" height="24" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
@@ -101,11 +101,11 @@ function groupingMachineSvg(): string {
   )
   parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
   // header band
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the grouping machine</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">four terms, two pairs, one matched bracket — the common-factor move applied twice</text>')
   // LEFT panel: the four terms and the two pairings
-  parts.push('<rect x="30" y="84" width="350" height="210" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="84" width="350" height="210" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="106" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">x³ + 3x² + 2x + 6 — pair the terms</text>')
   const terms = ['x³', '3x²', '2x', '6']
   terms.forEach((t, i) => {
@@ -123,7 +123,7 @@ function groupingMachineSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="240" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">pair 2 extracts 2: (x + 3)</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="280" font-size="11" fill="#64748b" text-anchor="middle" font-weight="700">the brackets MATCH — the match is the common factor</text>')
   // RIGHT panel: the three moves
-  parts.push('<rect x="410" y="84" width="280" height="210" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="410" y="84" width="280" height="210" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="106" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">the three moves</text>')
   const moves: [string, string][] = [
     ['split the four terms', 'into two pairs — order is free (addition is commutative)'],
@@ -137,11 +137,235 @@ function groupingMachineSvg(): string {
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="${y + 40}" font-size="10" fill="#059669" text-anchor="middle">${sub}</text>`)
   })
   // result band
-  parts.push('<rect x="30" y="300" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="300" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<rect x="60" y="308" width="260" height="28" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="327" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">x³ + 3x² + 2x + 6 = (x + 3)(x² + 2)</text>')
   parts.push('<rect x="400" y="308" width="260" height="28" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="327" font-size="11.5" fill="#1e293b" text-anchor="middle">check: expand — the four terms return</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* ------------------------------------------------------------------ */
+/* Solution figure (4.1 L2 Q2): the GCF extraction strip. Term boxes   */
+/* 140x48 at (40,100),(190,100); ÷ chip 120x48 at (367,100); leftover  */
+/* chips 82x48/84x48 at (518,100),(606,100); wrap-up band              */
+/* (30,180,660,44) with result 280x32 at (60,186) + check 300x32 at    */
+/* (360,186); footer y=258. Values verified: 10a²b³÷5ab²=2ab,          */
+/* −15ab²÷5ab²=−3, 5ab²(2ab−3) expands back (sympy green).            */
+/* ------------------------------------------------------------------ */
+
+function extractionStripSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The GCF extraction strip for ten a squared b cubed minus fifteen a b squared: both terms are divided by the GCF five a b squared, leaving the leftovers two a b and minus three, so the answer is five a b squared times the bracket two a b minus three, checked by expansion.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="300" fill="transparent"/>')
+  parts.push('<rect x="30" y="14" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="33" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the GCF extraction strip</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="50" font-size="11.5" fill="#78716c" text-anchor="middle">10a²b³ − 15ab² — divide each term by the GCF 5ab²</text>')
+  const arrow = (x1: number, y1: number, x2: number, y2: number) => {
+    parts.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#78716c" stroke-width="1.5"/>`)
+    parts.push(`<polygon points="${x2},${y2} ${x2 - 7},${y2 - 4} ${x2 - 7},${y2 + 4}" fill="#78716c"/>`)
+  }
+  parts.push('<rect x="40" y="100" width="140" height="48" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="129" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">10a²b³</text>')
+  parts.push('<rect x="190" y="100" width="140" height="48" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="129" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">−15ab²</text>')
+  arrow(335, 124, 363, 124)
+  parts.push('<rect x="367" y="100" width="120" height="48" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="427" y="129" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">÷ 5ab²</text>')
+  arrow(492, 124, 514, 124)
+  parts.push('<rect x="518" y="100" width="82" height="48" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="559" y="129" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">2ab</text>')
+  parts.push('<rect x="606" y="100" width="84" height="48" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="648" y="129" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">−3</text>')
+  parts.push('<rect x="30" y="180" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<rect x="60" y="186" width="280" height="32" rx="5" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="207" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">10a²b³ − 15ab² = 5ab²(2ab − 3)</text>')
+  parts.push('<rect x="360" y="186" width="300" height="32" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="510" y="207" font-size="11" fill="#1e293b" text-anchor="middle">check: 5ab²·2ab = 10a²b³ · 5ab²·(−3) = −15ab²</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="258" font-size="11.5" fill="#059669" text-anchor="middle">the bracket 2ab − 3 is relatively prime — the extraction is complete</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* ------------------------------------------------------------------ */
+/* Solution figure (4.1 L3 Q1): the pair-split for x³+x²+3x+3. Four    */
+/* term boxes 150x44 at y=90 (x=40/195/350/505); dashed pair arcs      */
+/* under boxes 1–2 and 3–4; pair panels 300x52/305x52 at y=180; match  */
+/* band (30,252,660,40); result band (30,300,660,44) with result       */
+/* 300x32 at (60,306) + check 280x32 at (380,306). Verified:           */
+/* x²(x+1)=x³+x², 3(x+1)=3x+3, (x+1)(x²+3) expands back (sympy green). */
+/* ------------------------------------------------------------------ */
+
+function pairSplitSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grouping x cubed plus x squared plus three x plus three: the four terms split into the pair x cubed x squared, which extracts x squared leaving x plus 1, and the pair three x three, which extracts 3 leaving x plus 1; the brackets match, so the answer is x plus 1 times x squared plus 3.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
+  parts.push('<rect x="30" y="14" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="33" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">grouping: x³ + x² + 3x + 3</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="50" font-size="11.5" fill="#78716c" text-anchor="middle">split into pairs — extract each pair’s GCF — the brackets match</text>')
+  const terms = ['x³', 'x²', '3x', '3']
+  terms.forEach((t, i) => {
+    const x = 40 + i * 155
+    parts.push(`<rect x="${x}" y="90" width="150" height="44" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 75}" y="117" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">${t}</text>`)
+  })
+  parts.push('<path d="M 115 138 Q 192 160 270 138" fill="none" stroke="#78716c" stroke-width="1.5" stroke-dasharray="4 3"/>')
+  parts.push('<path d="M 425 138 Q 502 160 580 138" fill="none" stroke="#78716c" stroke-width="1.5" stroke-dasharray="4 3"/>')
+  parts.push('<rect x="40" y="180" width="300" height="52" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="211" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">x³ + x² = x²(x + 1)</text>')
+  parts.push('<rect x="350" y="180" width="305" height="52" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="502" y="211" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">3x + 3 = 3(x + 1)</text>')
+  parts.push('<rect x="30" y="252" width="660" height="40" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="277" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">both brackets read (x + 1) — the match is the common factor</text>')
+  parts.push('<rect x="30" y="300" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<rect x="60" y="306" width="300" height="32" rx="5" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="327" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">x³ + x² + 3x + 3 = (x + 1)(x² + 3)</text>')
+  parts.push('<rect x="380" y="306" width="280" height="32" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="327" font-size="11" fill="#1e293b" text-anchor="middle">check: expand — the four terms return</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* ------------------------------------------------------------------ */
+/* Solution figure (4.1 L3 Q3): the reorder, before and after. Top     */
+/* band (30,78,660,72) holds the printed order chips 2x³,3,x²,6x at    */
+/* y=92 with the dead pairing witnessed in red; teal reorder label     */
+/* y=172; bottom band (30,190,660,72) holds the reordered chips        */
+/* 2x³,x²,6x,3 at y=200; extract chips 180x36 at y=270 (below the      */
+/* band, no border crossing) + MATCH label; result band                */
+/* (30,314,660,44) with result 300x32 + check 280x32. Verified:        */
+/* x²(2x+1)=2x³+x², 3(2x+1)=6x+3, (2x+1)(x²+3) expands to the same     */
+/* four terms (sympy green).                                           */
+/* ------------------------------------------------------------------ */
+
+function reorderPanelSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 366" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The regrouping discipline on two x cubed plus three plus x squared plus six x: as printed the pair two x cubed three shares nothing and the pairing dies, so the terms are reordered as two x cubed x squared six x three; then the pairs extract x squared and 3 to matching brackets two x plus 1, giving two x plus 1 times x squared plus 3.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="366" fill="transparent"/>')
+  parts.push('<rect x="30" y="14" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="33" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the regrouping discipline: reorder first</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="50" font-size="11.5" fill="#78716c" text-anchor="middle">2x³ + 3 + x² + 6x — the printed order hides the pairing</text>')
+  parts.push('<rect x="30" y="78" width="660" height="72" rx="8" fill="none" stroke="#78716c" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="50" y="104" font-size="11" fill="#78716c" text-anchor="start" font-weight="700">as printed</text>')
+  const printed = ['2x³', '3', 'x²', '6x']
+  printed.forEach((t, i) => {
+    const w = [70, 50, 60, 60][i]
+    const x = [150, 228, 286, 354][i]
+    parts.push(`<rect x="${x}" y="88" width="${w}" height="36" rx="6" fill="none" stroke="#78716c" stroke-width="1.2"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="111" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">${t}</text>`)
+  })
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="140" font-size="10.5" fill="#dc2626" text-anchor="start">(2x³ + 3) shares nothing — this pairing is a dead end</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="172" font-size="11.5" fill="#0f766e" text-anchor="middle" font-weight="700">reorder — addition is commutative, the polynomial is unchanged ↓</text>')
+  parts.push('<rect x="30" y="190" width="660" height="72" rx="8" fill="none" stroke="#0f766e" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="50" y="216" font-size="11" fill="#0f766e" text-anchor="start" font-weight="700">reordered</text>')
+  const reordered = ['2x³', 'x²', '6x', '3']
+  reordered.forEach((t, i) => {
+    const w = [70, 50, 60, 50][i]
+    const x = [150, 228, 286, 354][i]
+    parts.push(`<rect x="${x}" y="200" width="${w}" height="36" rx="6" fill="none" stroke="#0f766e" stroke-width="1.2"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="223" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">${t}</text>`)
+  })
+  parts.push('<rect x="60" y="270" width="180" height="36" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="293" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">x²(2x + 1)</text>')
+  parts.push('<rect x="280" y="270" width="180" height="36" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="293" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">3(2x + 1)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="293" font-size="11.5" fill="#0f766e" text-anchor="start" font-weight="700">brackets MATCH</text>')
+  parts.push('<rect x="30" y="314" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<rect x="60" y="320" width="300" height="32" rx="5" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="341" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">2x³ + 3 + x² + 6x = (2x + 1)(x² + 3)</text>')
+  parts.push('<rect x="380" y="320" width="280" height="32" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="341" font-size="10.5" fill="#1e293b" text-anchor="middle">check: expands to 2x³ + x² + 6x + 3 — reordered ✓</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* ------------------------------------------------------------------ */
+/* Solution figure (4.1 L4 Q1): the two-move chain. Start box 190x60   */
+/* at (40,100); arrow with move label; grouping box 210x60 at          */
+/* (267,100); arrow; final box 176x60 at (514,100); grouping-detail    */
+/* band (30,180,660,40); identity band (30,228,660,40); footer y=282.  */
+/* Verified: x²(x+1)−4(x+1)=(x+1)(x²−4), (x+2)(x−2)=x²−4, and the       */
+/* full product expands back (sympy green).                            */
+/* ------------------------------------------------------------------ */
+
+function twoMoveChainSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two moves chained on x cubed plus x squared minus four x minus four: grouping gives x plus 1 times x squared minus four, then the difference of squares gives x plus 1 times x plus 2 times x minus 2.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="300" fill="transparent"/>')
+  parts.push('<rect x="30" y="14" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="33" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">two moves chained: grouping, then the identity</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="50" font-size="11.5" fill="#78716c" text-anchor="middle">x³ + x² − 4x − 4 — grouping opens, difference of squares closes</text>')
+  const arrow = (x1: number, y1: number, x2: number, y2: number) => {
+    parts.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#78716c" stroke-width="1.5"/>`)
+    parts.push(`<polygon points="${x2},${y2} ${x2 - 7},${y2 - 4} ${x2 - 7},${y2 + 4}" fill="#78716c"/>`)
+  }
+  parts.push('<rect x="40" y="100" width="190" height="60" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="135" y="135" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">x³ + x² − 4x − 4</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="92" font-size="10.5" fill="#0f766e" text-anchor="middle" font-weight="700">move 1 · grouping</text>')
+  arrow(234, 130, 263, 130)
+  parts.push('<rect x="267" y="100" width="210" height="60" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="372" y="135" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">(x + 1)(x² − 4)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="497" y="92" font-size="10.5" fill="#0f766e" text-anchor="middle" font-weight="700">move 2 · difference of squares</text>')
+  arrow(481, 130, 510, 130)
+  parts.push('<rect x="514" y="100" width="176" height="60" rx="6" fill="none" stroke="#16a34a" stroke-width="2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="602" y="135" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">(x + 1)(x + 2)(x − 2)</text>')
+  parts.push('<rect x="30" y="180" width="660" height="40" rx="8" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="205" font-size="11.5" fill="#1e293b" text-anchor="middle">move 1 in full: x²(x + 1) − 4(x + 1) — the distributed minus carries the sign</text>')
+  parts.push('<rect x="30" y="228" width="660" height="40" rx="8" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="253" font-size="11.5" fill="#1e293b" text-anchor="middle">move 2 in full: x² − 4 = (x + 2)(x − 2) — 3.3’s identity takes over</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="290" font-size="11" fill="#059669" text-anchor="middle">check: (x + 1)(x + 2)(x − 2) expands back to x³ + x² − 4x − 4 ✓</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* ------------------------------------------------------------------ */
+/* Solution figure (4.1 L5 Q1): four-square pairing with the bare 1.   */
+/* Four term boxes 150x44 at y=90 (x=40/195/350/505): x²y², x², y², 1; */
+/* dashed arcs under pairs; pair panels 300x52/305x52 at y=180 (the    */
+/* right one carries the bare-1 witness); match band (30,252,660,36);  */
+/* result band (30,296,660,44) with result 300x32 + check 280x32.      */
+/* Verified: x²(y²+1)=x²y²+x², 1·(y²+1)=y²+1, (y²+1)(x²+1) expands     */
+/* back (sympy green).                                                 */
+/* ------------------------------------------------------------------ */
+
+function bareOnePairingSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grouping x squared y squared plus x squared plus y squared plus 1: the first pair extracts x squared leaving y squared plus 1, the second pair extracts the bare 1 leaving the same y squared plus 1, the brackets match, and the answer is y squared plus 1 times x squared plus 1.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="350" fill="transparent"/>')
+  parts.push('<rect x="30" y="14" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="33" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">grouping with a bare GCF: the 1 still counts</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="50" font-size="11.5" fill="#78716c" text-anchor="middle">x²y² + x² + y² + 1 — the second pair’s GCF is the bare 1</text>')
+  const terms = ['x²y²', 'x²', 'y²', '1']
+  terms.forEach((t, i) => {
+    const x = 40 + i * 155
+    parts.push(`<rect x="${x}" y="90" width="150" height="44" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 75}" y="117" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">${t}</text>`)
+  })
+  parts.push('<path d="M 115 138 Q 192 160 270 138" fill="none" stroke="#78716c" stroke-width="1.5" stroke-dasharray="4 3"/>')
+  parts.push('<path d="M 425 138 Q 502 160 580 138" fill="none" stroke="#78716c" stroke-width="1.5" stroke-dasharray="4 3"/>')
+  parts.push('<rect x="40" y="180" width="300" height="52" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="211" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">x²y² + x² = x²(y² + 1)</text>')
+  parts.push('<rect x="350" y="180" width="305" height="52" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="502" y="204" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">y² + 1 = 1·(y² + 1)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="502" y="222" font-size="10" fill="#0f766e" text-anchor="middle">the bare 1 — still a GCF, still an extraction</text>')
+  parts.push('<rect x="30" y="252" width="660" height="36" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="275" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">both brackets read (y² + 1) — extract the match</text>')
+  parts.push('<rect x="30" y="296" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<rect x="60" y="302" width="300" height="32" rx="5" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="323" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">x²y² + x² + y² + 1 = (y² + 1)(x² + 1)</text>')
+  parts.push('<rect x="380" y="302" width="280" height="32" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="323" font-size="11" fill="#1e293b" text-anchor="middle">check: expand — the four terms return</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -507,6 +731,13 @@ export const chapter04: Chapter = {
           ],
         },
         { kind: 'para', text: 'The third row earns a second look: the coefficients 4 and 7 share nothing, yet the GCF is still $x^{2}$ — the *letter* part can rescue an extraction even when the numeric part is empty. The fourth row is the honest null case: with no shared coefficient and no shared letter, the GCF is $1$ and "extracting" it changes nothing — an expression whose terms share nothing has no common-factor factorization, and other moves (or refusals) take over. Two rows also smuggle in a habit: whatever the GCF, the leftover bracket is written by **dividing** each term — and the check by expansion confirms the division did not lose anything.' },
+        { kind: 'para', text: 'The anatomy has a picture worth keeping in the head. Set two unlike terms on a workshop floor — one a tall stack built of rectangular blocks, one a low stack built of flat slabs — and the GCF question becomes a warehouse question: what single piece does **both** stacks carry? In the print below, exactly one kind of piece is shared: the small amber cube, resting between the two stacks in the light of the lamp. That is the common factor — present in *both* terms, and therefore extractable *once* — while everything else in each stack belongs to that term alone. The hunt the table above runs in numbers is exactly this walk: take inventory of both stacks, find the shared piece, lift it out, and read what remains on each side as the leftover bracket.' },
+        {
+          kind: 'image',
+          caption: 'The common factor, held in the light: two unlike stacks share exactly one kind of piece — the small amber cube between them, the one shape both stacks carry. The GCF hunt asks precisely this warehouse question of any two terms — what does BOTH carry? — extracts the shared piece once, and reads the remains as the leftover bracket. The scene carries the SHARING; the arithmetic lives in the table above.',
+          src: '/figures/elementary-algebra/al-common-factors-and-grouping.webp',
+          alt: 'A retro screen-print poster with grainy halftone texture in warm cream, burnt orange, mustard amber and deep teal: a wooden table holding two different stacks of wooden blocks — a tall stack of rectangular blocks on the left and a low stack of flat slabs on the right — with one identical small amber cube resting on the table between them, lit by a round spotlight cone from an overhead lamp.',
+        },
         {
           kind: 'derivation',
           title: 'The extracted GCF is complete',
@@ -711,6 +942,12 @@ export const chapter04: Chapter = {
                   'Hence $10a^{2}b^{3} - 15ab^{2} = 5ab^{2}(2ab - 3)$ — check: $5ab^{2} \\cdot 2ab = 10a^{2}b^{3}$, $5ab^{2} \\cdot (-3) = -15ab^{2}$ ✓.',
                 ],
                 answer: '$5ab^{2}(2ab - 3)$',
+                figures: [
+                  {
+                    caption: 'This solution’s extraction as a strip: both terms run through the same ÷ 5ab² gate — 10a²b³ comes out 2ab, −15ab² comes out −3 — and the gate itself is the answer’s first factor.',
+                    svg: extractionStripSvg(),
+                  },
+                ],
               },
               {
                 q: 'Factor $14m^{3}n^{2} + 21m^{2}n^{3}$ completely.',
@@ -736,6 +973,12 @@ export const chapter04: Chapter = {
                   'Check: $(x + 1)(x^{2} + 3) = x^{3} + x^{2} + 3x + 3$ ✓, and $x^{2} + 3$ refuses further (the sum-of-squares comparison with $k^{2} = 3$ — no integer bracket).',
                 ],
                 answer: '$(x + 1)(x^{2} + 3)$',
+                figures: [
+                  {
+                    caption: 'This solution’s pair-split drawn: the four terms split into (x³ + x²) and (3x + 3), each pair extracts its GCF — x² and 3 — and both brackets come out (x + 1), so the match itself is the final common factor.',
+                    svg: pairSplitSvg(),
+                  },
+                ],
               },
               {
                 q: 'Factor $6x^{3} - 9x^{2} + 4x - 6$ by grouping.',
@@ -756,6 +999,12 @@ export const chapter04: Chapter = {
                   'Check: $(2x + 1)(x^{2} + 3) = 2x^{3} + x^{2} + 6x + 3$ — the same four terms as printed, reordered ✓.',
                 ],
                 answer: '$(2x + 1)(x^{2} + 3)$',
+                figures: [
+                  {
+                    caption: 'This solution’s reorder, before and after: as printed the pair (2x³ + 3) shares nothing and the pairing dies; reordered as 2x³ + x² + 6x + 3 the pairs extract x² and 3 to matching brackets (2x + 1) — same four terms, working order.',
+                    svg: reorderPanelSvg(),
+                  },
+                ],
               },
             ],
           },
@@ -771,6 +1020,12 @@ export const chapter04: Chapter = {
                   'Check: $(x + 1)(x^{2} - 4) = x^{3} + x^{2} - 4x - 4$ and $(x + 2)(x - 2) = x^{2} - 4$ ✓.',
                 ],
                 answer: '$(x + 1)(x + 2)(x - 2)$',
+                figures: [
+                  {
+                    caption: 'This solution’s two moves chained: grouping opens the cubic into (x + 1)(x² − 4), then 3.3’s difference of squares closes it into three linear factors — the chain drawn end to end with each move priced underneath.',
+                    svg: twoMoveChainSvg(),
+                  },
+                ],
               },
               {
                 q: 'Factor $18x^{3} + 9x^{2} - 2x - 1$ completely.',
@@ -796,6 +1051,12 @@ export const chapter04: Chapter = {
                   'Check: $(y^{2} + 1)(x^{2} + 1) = x^{2}y^{2} + x^{2} + y^{2} + 1$ ✓ — and each bracket is a sum of squares that refuses further.',
                 ],
                 answer: '$(y^{2} + 1)(x^{2} + 1)$',
+                figures: [
+                  {
+                    caption: 'This solution’s pairing drawn: the first pair extracts x², the second extracts the bare 1 — and both brackets come out (y² + 1), the match that becomes the common factor; each surviving bracket is a sum of squares, so the factorization is complete.',
+                    svg: bareOnePairingSvg(),
+                  },
+                ],
               },
               {
                 q: 'Explain why $x^{2} + 9$ cannot be factored over the integers, and factor its twin $x^{2} - 9$.',

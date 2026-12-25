@@ -1,5 +1,5 @@
 // e2e-al-41.page.js — targeted interactivity for Elementary Algebra lesson 4.1
-// (quiz + solutions; intended indices 0,1,0,0,2; prereqs = 3.2 + FM HCF)
+// (quiz + solutions; intended indices 0,1,0,0,2; prereqs = 3.2 + FM 3.4 HCF)
 var r = {};
 var body = document.querySelector('.lesson-body');
 r.hasBody = !!body;
@@ -39,7 +39,7 @@ r.svgCount = Array.prototype.slice.call(document.querySelectorAll('figure svg'))
 r.rawDollarInSvg = Array.prototype.slice.call(document.querySelectorAll('figure svg text')).filter(function (t) { return !t.closest('.katex'); })
   .filter(function (t) { return /\$|\\tfrac|\\times|\\sqrt/.test(t.textContent || ''); }).length;
 r.tables = document.querySelectorAll('.lesson-body table').length;
-r.termHits = (document.body.textContent.match(/common factor|greatest common factor|GCF|grouping|relatively prime|sum of squares|factor completely|extract/gi) || []).length;
+r.termHits = (document.body.textContent.match(/common factor|GCF|grouping|relatively prime|extract|factorization|sum of squares|expansion|distributive/gi) || []).length;
 r.prereqChips = Array.prototype.slice.call(document.querySelectorAll('a'))
   .filter(function (a) { return /al-adding-subtracting-and-multiplying-polynomials|fm-highest-common-factor/.test(a.href || ''); }).length;
 r.docScrollW = document.documentElement.scrollWidth;

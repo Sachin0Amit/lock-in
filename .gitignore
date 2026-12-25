@@ -316,6 +316,7 @@ server.log
 !/scripts/verify-book3-ch04.ts
 !/scripts/e2e-al-41.sh
 !/scripts/e2e-al-41.page.js
+!/scripts/run62-dom-expanded.sh
 !/scripts/e2e-al-42.sh
 !/scripts/e2e-al-42.page.js
 !/scripts/e2e-al-43.sh
