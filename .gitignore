@@ -2471,6 +2471,14 @@ strays-backup*
 !/scripts/verify-tm-ch02.ts
 !/scripts/e2e-tm2.sh
 !/scripts/e2e-tm2-lesson.page.js
+!/scripts/pin_check_tm3.py
+!/scripts/probe_tm3_keys.py
+# exception: the eng-lane ch.3 close chain (RUN 41 — the tm2 pattern, committed every close)
+!/scripts/assemble_tm3.py
+!/scripts/verify-tm-ch03.ts
+!/scripts/e2e-tm3.sh
+!/scripts/e2e-tm3-lesson.page.js
+!/tsconfig.tm-ch03.json
 
 # exception: the exam-gap lane RUN 48 hindi-ch05 debt riders + political-science ch.6 close chain (the per-run pattern)
 !/docs/research/pol-ch06-wip/
@@ -2511,3 +2519,8 @@ strays-backup*
 !/scripts/e2e-therm6.page.js
 !/scripts/audit_vlm_pol_ch6.sh
 !/scripts/ledger_run50.py
+
+# the tm ch.3 working-copy book + extracts stay untracked (the RUN 38 pattern)
+docs/research/tm-ch03-wip/refs/khurmi-tom.pdf
+docs/research/tm-ch03-wip/refs/khurmi-full.txt
+docs/research/tm-ch03-wip/refs/khurmi-ch08-scan.txt
