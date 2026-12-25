@@ -386,11 +386,11 @@ function huntDialsSvg(): string {
   )
   parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
   // header band
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the two dials and the gauge</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">the product dial proposes, the sum dial chooses — the gauge decides whether any pair exists</text>')
   // LEFT panel: the dials
-  parts.push('<rect x="30" y="84" width="330" height="210" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="84" width="330" height="210" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="106" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">hunting the pair for x² + px + q</text>')
   parts.push('<rect x="60" y="130" width="120" height="50" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="160" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">PRODUCT q</text>')
@@ -402,7 +402,7 @@ function huntDialsSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="246" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">the pair (a, b)</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="264" font-size="10.5" fill="#059669" text-anchor="middle">ab = q · a + b = p</text>')
   // RIGHT panel: the three verdicts of the gauge
-  parts.push('<rect x="400" y="84" width="290" height="210" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="400" y="84" width="290" height="210" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="106" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">the gauge decides</text>')
   const verdicts: [string, string][] = [
     ['gauge &lt; 0 — the hunt refuses', 'no real pair at all (x² + x + 1: −3)'],
@@ -416,7 +416,7 @@ function huntDialsSvg(): string {
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="${y + 40}" font-size="10" fill="#059669" text-anchor="middle">${sub}</text>`)
   })
   // collection band
-  parts.push('<rect x="30" y="296" width="660" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="296" width="660" height="40" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<rect x="60" y="300" width="260" height="24" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="316" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">p² − 4q = (a − b)²  — the gauge</text>')
   parts.push('<rect x="400" y="300" width="260" height="24" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
@@ -439,7 +439,7 @@ function acPipelineSvg(): string {
   )
   parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
   // header band
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the AC pipeline — 6x² + 19x + 15</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">multiply · hunt · split and group · collect — with the folding identity absorbing the 1/a</text>')
   // the four stations
@@ -452,7 +452,7 @@ function acPipelineSvg(): string {
   stations.forEach(([title, l1, l2], i) => {
     const x = 40 + i * 170
     const cx = x + 75
-    parts.push(`<rect x="${x}" y="110" width="150" height="70" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>`)
+    parts.push(`<rect x="${x}" y="110" width="150" height="70" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="132" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">${title}</text>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="152" font-size="10.5" fill="#1e293b" text-anchor="middle">${l1}</text>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="168" font-size="10" fill="#059669" text-anchor="middle">${l2}</text>`)
@@ -465,7 +465,7 @@ function acPipelineSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="251" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">the folding: (6x + 9)(6x + 10) = 6(6x² + 19x + 15)</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="267" font-size="9.5" fill="#059669" text-anchor="middle">3 and 2 absorb the 1/6 — grouping did it lawfully</text>')
   // result band
-  parts.push('<rect x="30" y="296" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="296" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<rect x="210" y="304" width="300" height="28" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="322" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">6x² + 19x + 15 = (2x + 3)(3x + 5) — check by expansion</text>')
   parts.push('</svg>')
@@ -480,6 +480,176 @@ function acPipelineSvg(): string {
 /* (30,296,660,40) with 2 result boxes 260x24 at (60,300),(400,300).   */
 /* Pinned in section H, audited in I.                                  */
 /* ------------------------------------------------------------------ */
+
+function dialStripSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 640 306" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The product dial of 20 for this solution: three positive pairs, 1 and 20 with sum 21, 2 and 10 with sum 12, 4 and 5 with sum 9 — only the last survives the sum dial 9; the gauge 81 minus 80 equals 1, a perfect square, certified the pair before the hunt.">'
+  )
+  parts.push('<rect x="0" y="0" width="640" height="306" fill="transparent"/>')
+  // header band
+  parts.push('<rect x="30" y="16" width="580" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="36" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">this solution’s dial — x² + 9x + 20</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="52" font-size="11" fill="#64748b" text-anchor="middle">the product dial of 20 proposes three pairs; the sum dial 9 chooses</text>')
+  // the three pair rows
+  const rows: [string, string, string, boolean][] = [
+    ['(1, 20)', '1 × 20 = 20', '1 + 20 = 21', false],
+    ['(2, 10)', '2 × 10 = 20', '2 + 10 = 12', false],
+    ['(4, 5)', '4 × 5 = 20', '4 + 5 = 9 ✓', true],
+  ]
+  rows.forEach(([pair, prod, sum, win], i) => {
+    const y = 84 + i * 52
+    parts.push(`<rect x="40" y="${y}" width="560" height="42" rx="8" fill="${win ? '#fef3c7' : 'none'}" stroke="${win ? '#16a34a' : '#f59e0b'}" stroke-width="${win ? '1.5' : '1'}"/>`)
+    parts.push(`<rect x="52" y="${y + 8}" width="110" height="26" rx="13" fill="none" stroke="#f59e0b" stroke-width="1"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="107" y="${y + 26}" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">pair ${pair}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="${y + 26}" font-size="11.5" fill="#1e293b" text-anchor="start">${prod}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="365" y="${y + 26}" font-size="11.5" fill="${win ? '#166534' : '#64748b'}" text-anchor="middle" ${win ? 'font-weight="700"' : ''}>sum ${sum}</text>`)
+    if (win) {
+      parts.push(`<circle cx="560" cy="${y + 21}" r="13" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`)
+      parts.push(`<text x="560" y="${y + 26}" font-size="14" fill="#166534" text-anchor="middle" font-weight="700">✓</text>`)
+    }
+  })
+  // gauge footer
+  parts.push('<rect x="30" y="246" width="580" height="40" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="270" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">gauge: 9² − 4·20 = 81 − 80 = 1 = 1² — the pair was certified before the hunt</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function sharedDialTwoSumsSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 680 332" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One dial, two sums: the product dial of 6 proposes the pairs 1 with 6, and 2 with 3, to both trinomials; the sum dial 7 routes the first pair to x squared plus 7 x plus 6, factoring as x plus 1 times x plus 6; the sum dial 5 routes the second pair to x squared plus 5 x plus 6, factoring as x plus 2 times x plus 3.">'
+  )
+  parts.push('<rect x="0" y="0" width="680" height="332" fill="transparent"/>')
+  // header band
+  parts.push('<rect x="30" y="16" width="620" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="36" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">one dial, two sums — this solution’s shared q = 6</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="52" font-size="11" fill="#64748b" text-anchor="middle">the product dial proposes two pairs; each sum dial routes its own pair</text>')
+  // left: the shared product dial
+  parts.push('<rect x="40" y="86" width="250" height="170" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="165" y="112" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">the product dial of 6</text>')
+  parts.push('<rect x="56" y="128" width="218" height="30" rx="6" fill="none" stroke="#f59e0b" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="165" y="148" font-size="11.5" fill="#1e293b" text-anchor="middle">(1, 6):  1 × 6 = 6</text>')
+  parts.push('<rect x="56" y="168" width="218" height="30" rx="6" fill="none" stroke="#f59e0b" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="165" y="188" font-size="11.5" fill="#1e293b" text-anchor="middle">(2, 3):  2 × 3 = 6</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="165" y="222" font-size="10" fill="#64748b" text-anchor="middle">q &gt; 0 with p &gt; 0: both pairs positive</text>')
+  // arrows to the two sum dials
+  parts.push('<path d="M 292 143 Q 335 135 374 128" fill="none" stroke="#64748b" stroke-width="1.5"/>')
+  parts.push('<path d="M 292 183 Q 335 195 374 230" fill="none" stroke="#64748b" stroke-width="1.5"/>')
+  // right: the two sum-dial verdicts
+  parts.push('<rect x="380" y="100" width="260" height="64" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="510" y="124" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">sum dial 7 chooses (1, 6)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="510" y="146" font-size="11" fill="#166534" text-anchor="middle">x² + 7x + 6 = (x + 1)(x + 6)</text>')
+  parts.push('<rect x="380" y="200" width="260" height="64" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="510" y="224" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">sum dial 5 chooses (2, 3)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="510" y="246" font-size="11" fill="#166534" text-anchor="middle">x² + 5x + 6 = (x + 2)(x + 3)</text>')
+  // footer
+  parts.push('<rect x="30" y="288" width="620" height="32" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="308" font-size="11.5" fill="#1e293b" text-anchor="middle">both factorizations check by expansion ✓ — one dial, two different quadratics</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function acSplitFlowSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 322" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="This solution AC split pipeline for 2 x squared plus 7 x plus 3: multiply a and c to get 6; hunt two numbers with sum 7 and product 6, namely 6 and 1; split the middle term 7 x into 6 x plus x and group 2 x times x plus 3 plus 1 times x plus 3; collect the product x plus 3 times 2 x plus 1, checked by expansion.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="322" fill="transparent"/>')
+  // header band
+  parts.push('<rect x="30" y="16" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="36" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">this solution’s AC split — 2x² + 7x + 3</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="52" font-size="11" fill="#64748b" text-anchor="middle">multiply · hunt · split and group · collect — the body’s machine on these numbers</text>')
+  // the four stations
+  const stations: [string, string, string][] = [
+    ['multiply', 'a · c = 2 · 3 = 6', 'the AC dial'],
+    ['hunt', 'sum 7 · product 6', 'the pair: 6 and 1'],
+    ['split + group', '2x² + 6x + x + 3', '2x(x+3) + 1(x+3)'],
+    ['collect', '(2x + 1)(x + 3)', 'check: expand ✓'],
+  ]
+  stations.forEach(([title, l1, l2], i) => {
+    const x = 40 + i * 170
+    const cx = x + 75
+    parts.push(`<rect x="${x}" y="100" width="150" height="70" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="122" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">${title}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="142" font-size="10.5" fill="#1e293b" text-anchor="middle">${l1}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="158" font-size="10" fill="#0f766e" text-anchor="middle">${l2}</text>`)
+    if (i < 3) parts.push(`<path d="M ${x + 150} 135 L ${x + 170} 135" stroke="#64748b" stroke-width="1.5"/>`)
+  })
+  // the split detail band
+  parts.push('<rect x="60" y="220" width="600" height="44" rx="6" fill="none" stroke="#16a34a" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="247" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">2x² + 7x + 3 = 2x² + 6x + x + 3 = 2x(x + 3) + 1(x + 3) = (x + 3)(2x + 1)</text>')
+  // footer
+  parts.push('<rect x="30" y="278" width="660" height="32" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="298" font-size="11.5" fill="#1e293b" text-anchor="middle">the brackets match on the first grouping — the split closed in one pass ✓</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function refusalVsNeighbourSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 680 322" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="This solution verdict panel: 3 x squared plus 7 x plus 3 has gauge 49 minus 36 equals 13, not a perfect square, so it is irreducible over the integers; its neighbour 3 x squared plus 7 x plus 2 has gauge 49 minus 24 equals 25, which is 5 squared, and factors as x plus 2 times 3 x plus 1. Only the constant changed.">'
+  )
+  parts.push('<rect x="0" y="0" width="680" height="322" fill="transparent"/>')
+  // header band
+  parts.push('<rect x="30" y="16" width="620" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="36" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">this solution’s verdict panel — one constant apart</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="52" font-size="11" fill="#64748b" text-anchor="middle">the gauge prices both neighbours before any pair is hunted</text>')
+  // left card: the refusal (red — the failure witness)
+  parts.push('<rect x="40" y="86" width="290" height="158" rx="8" fill="none" stroke="#dc2626" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="185" y="112" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">3x² + 7x + 3</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="185" y="140" font-size="11" fill="#1e293b" text-anchor="middle">gauge: 7² − 4·3·3 = 49 − 36 = 13</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="185" y="162" font-size="11" fill="#1e293b" text-anchor="middle">13 is not a perfect square</text>')
+  parts.push('<rect x="65" y="180" width="240" height="30" rx="6" fill="none" stroke="#dc2626" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="185" y="200" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="700">IRREDUCIBLE over the integers</text>')
+  // right card: the neighbour factors (green)
+  parts.push('<rect x="350" y="86" width="290" height="158" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="495" y="112" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">3x² + 7x + 2</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="495" y="140" font-size="11" fill="#1e293b" text-anchor="middle">gauge: 7² − 4·3·2 = 49 − 24 = 25 = 5²</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="495" y="162" font-size="11" fill="#1e293b" text-anchor="middle">the pair (7 ± 5)/2 = 6 and 1</text>')
+  parts.push('<rect x="375" y="180" width="240" height="30" rx="6" fill="none" stroke="#16a34a" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="495" y="200" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">factors: (x + 2)(3x + 1)</text>')
+  // divider note
+  parts.push('<path d="M 340 250 L 340 268" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="272" font-size="11" fill="#64748b" text-anchor="middle">only c changed: 3 → 2</text>')
+  // footer
+  parts.push('<rect x="30" y="282" width="620" height="32" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="302" font-size="11.5" fill="#1e293b" text-anchor="middle">the gauge refuses one and admits the other — chapter 9 will factor the refused one over the reals</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function chainFactorSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 680 348" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="This solution chain of moves for 6 x to the fourth minus 7 x cubed plus 2 x squared: extract the GCF x squared leaving 6 x squared minus 7 x plus 2; hunt the primitive on ac 12 with sum minus 7, the pair minus 4 and minus 3; split the middle term into minus 4 x minus 3 x and group; collect x squared times 3 x minus 2 times 2 x minus 1.">'
+  )
+  parts.push('<rect x="0" y="0" width="680" height="348" fill="transparent"/>')
+  // header band
+  parts.push('<rect x="30" y="16" width="620" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="36" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">this solution’s chain — 6x⁴ − 7x³ + 2x²</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="52" font-size="11" fill="#64748b" text-anchor="middle">GCF, hunt, split and group, collect — every move of the chapter in one exercise</text>')
+  // the four chained moves
+  const moves: [string, string, string][] = [
+    ['1', 'extract the GCF x²', '6x⁴ − 7x³ + 2x² = x²(6x² − 7x + 2)'],
+    ['2', 'hunt the primitive: ac = 12, sum −7', 'the pair −4 and −3 — both negative'],
+    ['3', 'split the middle term and group', '6x² − 4x − 3x + 2 = 2x(3x − 2) − 1(3x − 2)'],
+    ['4', 'collect the full product', 'x²(3x − 2)(2x − 1) — three factors, all irreducible'],
+  ]
+  moves.forEach(([n, label, result], i) => {
+    const y = 84 + i * 62
+    const cy = y + 22
+    parts.push(`<circle cx="58" cy="${cy}" r="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>`)
+    parts.push(`<text x="58" y="${cy + 4.5}" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">${n}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="${y + 14}" font-size="12" fill="#1e293b" text-anchor="start" font-weight="700">${label}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="${y + 34}" font-size="11.5" fill="#166534" text-anchor="start">${result}</text>`)
+    if (i < 3) parts.push(`<path d="M 58 ${cy + 16} L 58 ${cy + 46}" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4 3"/>`)
+  })
+  parts.push('</svg>')
+  return parts.join('')
+}
 
 function recognitionShelfSvg(): string {
   const parts: string[] = []
@@ -1124,6 +1294,13 @@ export const chapter04: Chapter = {
           note: 'the hunt’s contract — expand the right side and compare parts: the middle coefficient is the SUM of the sought integers, the constant their PRODUCT',
         },
         { kind: 'para', text: 'The two dials divide the labor. The **product dial** $q$ is a finite list: its factor pairs (with signs) are the only candidates. The **sum dial** $p$ is the judge: at most one pair survives it. Take $q = 12$: the positive pairs are $(1, 12)$, $(2, 6)$ and $(3, 4)$, with sums 13, 8 and 7 — so three different quadratics with the same constant term factor differently, and one dial-table reads them all off.' },
+        { kind: 'para', text: 'The dials deserve a picture worth keeping in the head. Set the hunt on a watchmaker’s bench: two round dial gauges mounted side by side on a teal bench mat, the LEFT one reading the constant term — its rim offers only the factor pairs, and its pointer swings to each candidate in turn — and the RIGHT one reading the middle coefficient, its pointer settling at last on the single pair whose sum survives; between them a small brass gear train turns as the hunt runs, carrying every proposed pair from the product dial to the judge. The print below shows the bench. In the arithmetic, the product dial of $q$ is the finite pair list and the sum dial of $p$ is the judge — and the gauge $p^{2} - 4q$, the lesson’s theorem, is the third station of the instrument: it prices the hunt’s chance before the first candidate is named.', },
+        {
+          kind: 'image',
+          caption: 'The hunt as a workshop instrument: two dial gauges side by side on a teal bench mat — the product dial swinging its pointer through the candidate pairs on its rim, the sum dial settling on the one pair whose sum survives — with the brass gear train between them turning as the hunt runs. The scene carries the MECHANISM; the pairs, sums and the gauge $p^{2} - 4q$ live in the table below and the sections around it.',
+          src: '/figures/elementary-algebra/al-factoring-quadratic-trinomials.webp',
+          alt: 'A flat vector textbook illustration in warm amber, burnt orange and deep teal on a cream background: a deep teal work mat on a wooden bench holding two round dial gauges side by side, each with a cream face, small tick marks and a dark pointer needle, an orange brass gear train mounted between and slightly behind them, a closed orange notebook lying flat on the left, and two small brass pieces at the front of the mat.',
+        },
         {
           kind: 'table',
           caption: 'One product dial, four quadratics — the pairs the dial proposes and the sums that choose',
@@ -1293,6 +1470,12 @@ export const chapter04: Chapter = {
                   'Check: $(x + 4)(x + 5) = x^{2} + 9x + 20$ ✓.',
                 ],
                 answer: '$(x + 4)(x + 5)$',
+                figures: [
+                  {
+                    caption: 'This solution’s dial as a strip: the product dial of 20 proposes three positive pairs — (1, 20), (2, 10), (4, 5) — and only the last survives the sum dial 9; the gauge line at the bottom (81 − 80 = 1 = 1²) certified the pair before the hunt began.',
+                    svg: dialStripSvg(),
+                  },
+                ],
               },
               {
                 q: 'Factor $x^{2} - 11x + 24$.',
@@ -1338,6 +1521,12 @@ export const chapter04: Chapter = {
                   'Checks: $(x + 2)(x + 3) = x^{2} + 5x + 6$ ✓ and $(x + 1)(x + 6) = x^{2} + 7x + 6$ ✓ — one dial, two different quadratics.',
                 ],
                 answer: '$(x + 2)(x + 3)$ and $(x + 1)(x + 6)$',
+                figures: [
+                  {
+                    caption: 'This solution’s shared dial: q = 6 proposes (1, 6) and (2, 3) to BOTH trinomials; the sum dial 7 routes the first pair to x² + 7x + 6 and the sum dial 5 routes the second to x² + 5x + 6 — one dial, two different factorizations.',
+                    svg: sharedDialTwoSumsSvg(),
+                  },
+                ],
               },
               {
                 q: 'Use the gauge to show that $x^{2} + x + 1$ and $x^{2} + 4x + 6$ refuse to factor over the integers.',
@@ -1363,6 +1552,12 @@ export const chapter04: Chapter = {
                   'Hence $2x^{2} + 7x + 3 = (2x + 1)(x + 3)$ — check: $2x \\cdot x + 2x \\cdot 3 + 1 \\cdot x + 3 = 2x^{2} + 7x + 3$ ✓.',
                 ],
                 answer: '$(2x + 1)(x + 3)$',
+                figures: [
+                  {
+                    caption: 'This solution’s split as a four-station pipeline: multiply to ac = 6, hunt the pair (6, 1) against sum 7, split the middle term 7x into 6x + x, and let grouping close (x + 3)(2x + 1) — the same machine the body’s example ran on its own numbers.',
+                    svg: acSplitFlowSvg(),
+                  },
+                ],
               },
               {
                 q: 'Factor $4x^{2} + 13x + 9$ by the AC split.',
@@ -1433,6 +1628,12 @@ export const chapter04: Chapter = {
                   'Check: $(x + 2)(3x + 1) = 3x^{2} + 7x + 2$ ✓ — one constant of separation turned a refusal into a factorization.',
                 ],
                 answer: '$3x^{2} + 7x + 3$ irreducible over the integers (gauge 13); $3x^{2} + 7x + 2 = (x + 2)(3x + 1)$',
+                figures: [
+                  {
+                    caption: 'This solution’s verdict panel: the two neighbours differ only in c (3 vs 2), yet their gauges part ways — 13 is not a square (left card refuses, red), 25 = 5² is (right card factors (x + 2)(3x + 1), green).',
+                    svg: refusalVsNeighbourSvg(),
+                  },
+                ],
               },
             ],
           },
@@ -1448,6 +1649,12 @@ export const chapter04: Chapter = {
                   'Hence $6x^{4} - 7x^{3} + 2x^{2} = x^{2}(3x - 2)(2x - 1)$ — check: $x^{2} \\cdot (6x^{2} - 7x + 2) = 6x^{4} - 7x^{3} + 2x^{2}$ ✓; three factors, every one irreducible.',
                 ],
                 answer: '$x^{2}(3x - 2)(2x - 1)$',
+                figures: [
+                  {
+                    caption: 'This solution’s chain of moves: extract x², hunt the primitive 6x² − 7x + 2 on ac = 12 with the pair −4 and −3, split and group, then collect x²(3x − 2)(2x − 1) — every move of the chapter in one exercise.',
+                    svg: chainFactorSvg(),
+                  },
+                ],
               },
             ],
           },

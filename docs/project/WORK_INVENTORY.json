@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-26 04:16:38 (Asia/Kolkata)",
+  "generated": "2026-12-26 04:25:51 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -6919,8 +6919,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4050,
-                "readMins": 20,
+                "words": 4518,
+                "readMins": 23,
                 "concepts": [
                   "the middle-term hunt",
                   "the product dial and the sum dial",
@@ -6950,10 +6950,11 @@
                   "harriot-1631-praxis"
                 ],
                 "blockCounts": {
-                  "para": 15,
+                  "para": 16,
                   "heading": 4,
                   "callout": 6,
                   "equation": 2,
+                  "image": 1,
                   "table": 1,
                   "terms": 1,
                   "derivation": 2,
@@ -7189,7 +7190,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 21204
+            "words": 21672
           },
           {
             "number": 5,
@@ -110486,13 +110487,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 730,
-      "totalLines": 893634,
+      "totalLines": 893841,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 848739,
+        "src/data/library (content model + books)": 848946,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -213069,6 +213070,209 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "9c432b21a2794445d815f32b216dd24ae2ed1867",
+      "short": "9c432b21",
+      "date": "2026-12-25 22:45",
+      "message": "CS RUN 76 ship: algorithms ch.6 'Graph Algorithms' CLOSED COMPLETE 4 of 4 — seats 6.3 'Shortest Paths: Dijkstra Derived' (7170 w, key [3,4,0,2,1]) and 6.4 'Maximum Flow, Named' (7247 w, key [0,4,1,2,3]) orchestrator-direct-written whole on the banked specs after the wave died empty (10 launches across RUNS 75-76); pin engine 104/104; verify-cs-alg-ch06 extended to 4 seats 59/59 ALL GREEN; scoped tsc 0 (3 callout tones remapped to the real union); eslint 0; pack PASS 1127 lessons (+2 exactly); build exit 0; e2e-cs76 ALL PASS (4 seats light quiz 5/5 on intended keys + dark x4 + routes 200 x5, PROD-STANDALONE after the dev-server OOM law); audit rider: new seats' 30 flags fixed at source (rg-verified in the shipped chunks), 6.1/6.2 legacy flags + VLM sweep ride RUN 77 DEBT-FIRST; step-0 reconcile stash-retained 161 echo files + cleaned 1110 strays, ff to 9a8f3047; ledgers + pointer -> RUN 77 (ch.7 DP whole + cache-busted audit rider). No token in any file",
+      "filesChanged": 19,
+      "insertions": 5418,
+      "deletions": 1111,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 990,
+          "del": 985
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 271,
+          "del": 30
+        },
+        {
+          "path": "docs/research/algo-ch06-wip/part-alg63-a.ts",
+          "add": 172,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch06-wip/part-alg63-b.ts",
+          "add": 189,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch06-wip/part-alg63-c.ts",
+          "add": 473,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch06-wip/part-alg64-a.ts",
+          "add": 134,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch06-wip/part-alg64-b.ts",
+          "add": 196,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch06-wip/part-alg64-c.ts",
+          "add": 509,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs76.py",
+          "add": 325,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs76.mjs",
+          "add": 187,
+          "del": 0
+        },
+        {
+          "path": "scripts/run76-dom-expanded.sh",
+          "add": 65,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-alg-ch06.ts",
+          "add": 15,
+          "del": 13
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/book.ts",
+          "add": 8,
+          "del": 5
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/ch-06.ts",
+          "add": 1869,
+          "del": 75
+        }
+      ]
+    },
+    {
+      "sha": "f8b9ae747d118d4f424806751b6e2b3b0dd7b480",
+      "short": "f8b9ae74",
+      "date": "2026-12-25 22:47",
+      "message": "CS RUN 76 push record: attempt 1 rejected by the exam-gap RUN 51 landing -> FIRST-SHIPPED-STANDS rebase (1c99dc0c -> 9c432b21 on fa5d1d8c, WORKLOG unioned theirs-first, WORK_INVENTORY regenerated) -> attempt 2 synced, ls-remote == HEAD == 9c432b21 — no token",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "1932bf0a8502ae2768331925e6bfdc0dbd401f3f",
+      "short": "1932bf0a",
+      "date": "2026-12-25 22:52",
+      "message": "figures lane: run 63 — al-factoring-quadratic-trinomials 4.2 enriched (ch-04 figure pass opens)",
+      "filesChanged": 14,
+      "insertions": 425,
+      "deletions": 89,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 74,
+          "del": 66
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 66,
+          "del": 9
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5,
+          "del": 4
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "public/figures/elementary-algebra/al-factoring-quadratic-trinomials.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-al-42.sh",
+          "add": 14,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-04.ts",
+          "add": 214,
+          "del": 7
+        },
+        {
+          "path": "tsconfig.al-ch04.json",
+          "add": 13,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -213078,17 +213282,17 @@
     "chaptersWritten": 251,
     "chaptersInProgress": 0,
     "lessonsWritten": 1130,
-    "wordsAuthored": 8684889,
+    "wordsAuthored": 8685357,
     "termsDefined": 10098,
     "quizItems": 5650,
     "exerciseQuestions": 12969,
     "blockTotals": {
-      "para": 26171,
+      "para": 26172,
       "callout": 7053,
       "heading": 7492,
       "list": 979,
       "terms": 1445,
-      "image": 151,
+      "image": 152,
       "equation": 1276,
       "figure": 4217,
       "derivation": 1765,

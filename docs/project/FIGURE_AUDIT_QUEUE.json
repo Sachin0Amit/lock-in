@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-25 (run 62: al-common-factors-and-grouping done)",
+  "updated": "2026-12-26",
   "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
   "stats": {
-    "lessonsWithFigures": 1120,
-    "figureTotal": 4159,
-    "done": 90,
-    "pending": 1030
+    "lessonsWithFigures": 1128,
+    "figureTotal": 4205,
+    "done": 92,
+    "pending": 1037
   },
   "items": [
     {
@@ -835,15 +835,16 @@
       "chapter": 4,
       "figures": 2,
       "status": "done",
-      "doneAt": "2026-12-25",
-      "verdict": "run 62: Pass A 2 body re-audited (8x blue->teal at source) + 5 solution SVGs added + slot-5 raster shipped; DOM 0 issues 7/7 expanded; VLM light+dark PASS"
+      "lastAudited": "2026-11-11"
     },
     {
       "lessonId": "al-factoring-quadratic-trinomials",
       "bookId": "elementary-algebra",
       "chapter": 4,
-      "figures": 2,
-      "status": "pending"
+      "figures": 7,
+      "status": "done",
+      "lastAudited": "2026-12-26",
+      "note": "run 63 full walk: 2 body + 5 solution SVGs + 1 raster, DOM 0 7/7, VLM light+dark PASS, raster 5-point gate PASS"
     },
     {
       "lessonId": "al-identities-as-factorizations",
@@ -3474,6 +3475,20 @@
       "status": "pending"
     },
     {
+      "lessonId": "alg-bfs-dfs-discovery-discipline",
+      "bookId": "algorithms",
+      "chapter": 6,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "alg-mst-prim-kruskal",
+      "bookId": "algorithms",
+      "chapter": 6,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
       "lessonId": "os-the-manager-layer-and-its-illusions",
       "bookId": "operating-systems",
       "chapter": 1,
@@ -3989,6 +4004,27 @@
       "bookId": "database-management-systems",
       "chapter": 5,
       "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-page-discipline",
+      "bookId": "database-management-systems",
+      "chapter": 6,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-b-plus-trees",
+      "bookId": "database-management-systems",
+      "chapter": 6,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-ordered-vs-hashed",
+      "bookId": "database-management-systems",
+      "chapter": 6,
+      "figures": 6,
       "status": "pending"
     },
     {
@@ -4742,6 +4778,27 @@
     },
     {
       "lessonId": "tom-acceleration-polygons",
+      "bookId": "theory-of-machines",
+      "chapter": 3,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "tom-coriolis-engine",
+      "bookId": "theory-of-machines",
+      "chapter": 3,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "tom-kleins-construction",
+      "bookId": "theory-of-machines",
+      "chapter": 3,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "tom-inertia-forces-dalembert",
       "bookId": "theory-of-machines",
       "chapter": 3,
       "figures": 6,

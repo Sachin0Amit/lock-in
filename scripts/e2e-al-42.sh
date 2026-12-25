@@ -42,7 +42,7 @@ run_checks () {  # $1 = label
   agent-browser eval "window.__e2eErrors=[];var _ce=console.error;console.error=function(){window.__e2eErrors.push([].slice.call(arguments).join(' '));_ce.apply(console,arguments)};'installed'"
   agent-browser eval "$PAGE_JS" > "$OUT/$1.json" 2>"$OUT/$1.err"
   agent-browser wait 800 >/dev/null 2>&1 || true
-  agent-browser eval "JSON.stringify({scoreText:(document.body.textContent.match(/You scored[^·]*/g)||[]).slice(0,1),solPills:Array.prototype.slice.call(document.querySelectorAll('span')).filter(function(s){return s.textContent.trim()==='Sol.';}).length,consoleErrors:(window.__e2eErrors||[]).length})" > "$OUT/$1.score" 2>"$OUT/$1.score.err"
+  agent-browser eval "JSON.stringify({scoreText:(document.body.textContent.match(/You scored[^·]*/g)||[]).slice(0,1),solPills:Array.prototype.slice.call(document.querySelectorAll('span')).filter(function(s){return s.textContent.trim()==='Sol.';}).length,consoleErrors:(window.__e2eErrors||[]).length,rasterOk:Array.prototype.slice.call(document.querySelectorAll('figure img')).filter(function(i){return (i.naturalWidth||0)>0 && /al-factoring-quadratic-trinomials/.test(i.src||'');}).length,svgAfter:Array.prototype.slice.call(document.querySelectorAll('figure svg')).filter(function(x){return !x.closest('.katex');}).length})" > "$OUT/$1.score" 2>"$OUT/$1.score.err"
   node -e "
     const fs=require('fs');
     const parse=(p)=>{let raw=fs.readFileSync(p,'utf8').trim();let d=JSON.parse(raw);if(typeof d==='string')d=JSON.parse(d);return d};
@@ -55,7 +55,7 @@ run_checks () {  # $1 = label
     pass(d.katexNodes>60,'KaTeX nodes > 60 (got '+d.katexNodes+')');
     pass(d.katexErrors===0,'KaTeX errors 0 (got '+d.katexErrors+')');
     pass(d.dollarInText===0,'raw \$ in text 0 (got '+d.dollarInText+')');
-    pass(d.svgCount===2,'2 figures rendered (got '+d.svgCount+')');
+    pass(d.svgCount>=2,'body figures rendered before expansion (got '+d.svgCount+')');
     pass(d.rawDollarInSvg===0,'no raw LaTeX in SVG text (got '+d.rawDollarInSvg+')');
     pass(d.tables===1,'1 table (got '+d.tables+')');
     pass(d.termHits>=8,'terms present ('+d.termHits+' hits)');
@@ -63,20 +63,31 @@ run_checks () {  # $1 = label
     pass(d.docScrollW<=d.innerWidth+1,'no horizontal overflow ('+d.docScrollW+' vs '+d.innerWidth+')');
     if(sc.scoreText) pass(/5\/5/.test(sc.scoreText[0]),'quiz scored 5/5 live ('+sc.scoreText[0]+')');
     pass(sc.solPills>=14,'Sol. pills >= 14 after expansion (got '+sc.solPills+')');
+    pass(sc.svgAfter===7,'7 figures rendered after expansion: 2 body + 5 solution (got '+sc.svgAfter+')');
     pass((sc.consoleErrors||0)===0,'console errors 0 (got '+sc.consoleErrors+')');
+    pass(sc.rasterOk===1,'hero raster loads naturalWidth>0 (got '+sc.rasterOk+')');
   "
 }
 
+MODE="${1:-all}"
+
+if [ "$MODE" = "all" ] || [ "$MODE" = "desktop" ]; then
 echo "== DESKTOP 1280 =="
 agent-browser set viewport 1280 900 >/dev/null 2>&1 || true
 run_checks desktop
 agent-browser screenshot "$OUT/desktop.png" >/dev/null 2>&1 || true
 
+fi
+
+if [ "$MODE" = "all" ] || [ "$MODE" = "mobile" ]; then
 echo "== MOBILE 390 =="
 agent-browser set viewport 390 844 >/dev/null 2>&1 || true
 run_checks mobile
 agent-browser screenshot "$OUT/mobile.png" >/dev/null 2>&1 || true
 
+fi
+
+if [ "$MODE" = "all" ] || [ "$MODE" = "dark" ]; then
 echo "== DARK MODE (1280) =="
 agent-browser set viewport 1280 900 >/dev/null 2>&1 || true
 run_checks dark
@@ -87,4 +98,5 @@ agent-browser wait 1200 >/dev/null 2>&1 || true
 agent-browser screenshot "$OUT/dark.png" >/dev/null 2>&1 || true
 agent-browser eval "document.documentElement.classList.remove('dark');'dark-off'" >/dev/null 2>&1 || true
 agent-browser set viewport 1280 900 >/dev/null 2>&1 || true
+fi
 echo "DONE e2e-al-42"
