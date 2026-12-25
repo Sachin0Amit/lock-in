@@ -2507,3 +2507,7 @@ strays-backup*
 !/scripts/e2e-therm-65.page.js
 !/scripts/e2e-therm-ch6.sh
 !/scripts/sweep_vlm_pol_ch6.sh
+!/scripts/e2e-therm6.sh
+!/scripts/e2e-therm6.page.js
+!/scripts/audit_vlm_pol_ch6.sh
+!/scripts/ledger_run50.py

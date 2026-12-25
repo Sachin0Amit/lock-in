@@ -554,7 +554,7 @@
  },
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-25T19:45:00Z",
+ "updated": "2026-12-25 (exam-gap RUN 50)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -5764,5 +5764,12 @@
   "what": "thermodynamics ch.6 'Entropy' banked + opened 2 of 5 (6.1 orchestrator-solo 6215w key [2,0,1,4,3]; 6.3 seat-green 7142w key [0,3,1,4,2]; the swarm wall 9 empty deaths ridden per the amendment-5 ladder); pin_check 61/61; verify-thermo-ch06 95/95; pack 1113 (+2); bank-first push 9d668351; deferrals -> RUN 50 debt-first",
   "lastCompleted": "RUN 49",
   "updated": "2026-12-25T19:45:00Z"
+ },
+ "examGapRun50": {
+  "date": "2026-12-25",
+  "job": "555249",
+  "what": "thermodynamics ch.6 'Entropy' CLOSED COMPLETE 5 of 5 (seats B/D/E authored through the staged ladder; the v-therm6A engine built; 485 engine checks + 218 chapter-verifier checks all green; 32,297 counted chapter words; the SVG overlap + KaTeX delimiter defects found by the live gates and fixed at source; e2e 255/0; the pol ch.6 VLM rider paid)",
+  "lastCompleted": "thermodynamics ch.6 complete; the pointer -> RUN 51 (slot 8 computer-science, dbms ch.6 Storage and Indexing)",
+  "updated": "2026-12-25"
  }
 }

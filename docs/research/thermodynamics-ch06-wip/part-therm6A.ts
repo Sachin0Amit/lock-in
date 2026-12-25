@@ -69,7 +69,7 @@ const therm6AFig1 = (): string => {
   p.push(therm6ARect(24, 26, 412, 46, c6A.panelA, c6A.amber, 1.6, 8))
   p.push(therm6ATxt(60, 55, 'HOT RESERVOIR', 12.5, c6A.ink, 'start', '700'))
   p.push(therm6ATxt(200, 55, '600 K', 13, c6A.amber, 'middle', '700'))
-  p.push(therm6AWht(392, 55, '−900 kJ → ΔS = −1.5 kJ/K', 10.5))
+  p.push(therm6ATxt(424, 55, '−900 kJ → ΔS = −1.5 kJ/K', 10.5, c6A.ink, 'end', '700'))
   // engine box
   p.push(therm6ARect(168, 108, 124, 64, c6A.white, c6A.green, 2.2, 10))
   p.push(therm6ATxt(230, 134, 'CARNOT', 12.5, c6A.ink, 'middle', '700'))
@@ -79,7 +79,7 @@ const therm6AFig1 = (): string => {
   p.push(therm6ARect(24, 210, 412, 46, c6A.panelB, c6A.orange, 1.6, 8))
   p.push(therm6ATxt(60, 239, 'COLD RESERVOIR', 12.5, c6A.ink, 'start', '700'))
   p.push(therm6ATxt(200, 239, '300 K', 13, c6A.orange, 'middle', '700'))
-  p.push(therm6AWht(392, 239, '+450 kJ → ΔS = +1.5 kJ/K', 10.5))
+  p.push(therm6ATxt(424, 239, '+450 kJ → ΔS = +1.5 kJ/K', 10.5, c6A.ink, 'end', '700'))
   // heat arrows
   p.push(therm6AArrow(230, 74, 230, 104, c6A.amber, 2.6))
   p.push(therm6ATxt(258, 96, '900 kJ in', 11, c6A.ink, 'start'))
@@ -238,7 +238,7 @@ export const therm6ABlocks: Lesson['blocks'] = [
     p.push(therm6ARect(24, 26, 412, 46, c6A.panelA, c6A.amber, 1.6, 8))
     p.push(therm6ATxt(60, 55, 'SINGLE RESERVOIR', 12.5, c6A.ink, 'start', '700'))
     p.push(therm6ATxt(210, 55, '600 K', 13, c6A.amber, 'middle', '700'))
-    p.push(therm6AWht(400, 55, '−500 kJ → −0.83 kJ/K', 10.5))
+    p.push(therm6ATxt(424, 55, '−500 kJ → −0.83 kJ/K', 10.5, c6A.ink, 'end', '700'))
     p.push(therm6ARect(168, 106, 124, 60, c6A.white, c6A.red, 2.2, 10))
     p.push(therm6ATxt(230, 132, 'CLAIMED', 12.5, c6A.red, 'middle', '700'))
     p.push(therm6ATxt(230, 150, 'ENGINE', 12.5, c6A.red, 'middle', '700'))
