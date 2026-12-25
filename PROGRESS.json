@@ -5806,5 +5806,37 @@
       2
     ],
     "next": "4.2 al-factoring-quadratic-trinomials, styleCursor 0 flat vector"
+  },
+  "csRun75": {
+    "date": "2026-12-26",
+    "fire": "01:05 IST Sat (scheduled)",
+    "run": 75,
+    "book": "algorithms",
+    "chapter": 6,
+    "title": "Graph Algorithms",
+    "status": "in-progress 2 of 4",
+    "shipped": [
+      "alg-bfs-dfs-discovery-discipline",
+      "alg-mst-prim-kruskal"
+    ],
+    "words": {
+      "61": 7041,
+      "62": null
+    },
+    "gates": {
+      "verify-cs-alg-ch06": "34/34 ALL GREEN",
+      "tsc-scoped": 0,
+      "eslint": 0,
+      "lib:pack": "PASS 1123 written (+2 exactly)",
+      "build": "exit 0",
+      "routes": "200 x3 (/book/algorithms + both new lesson routes)"
+    },
+    "pins": "pin_check_alg6.py 104/104 ALL GREEN pre-prose (BFS/DFS D1/D2/D3/U registers, MST W register, Dijkstra/SPN/FW, flow/cut enumeration, 4 keys FREE vs 444-lesson bank)",
+    "wave": "BOTH swarm waves died empty (4 whole-seat + 4 fast-tier launches) — orchestrator direct-write fallback carried both seats",
+    "deferred": [
+      "6.3 Shortest Paths: Dijkstra Derived (spec-alg603.md + key [3,4,0,2,1] banked)",
+      "6.4 Maximum Flow, Named (spec-alg604.md + key [0,4,1,2,3] banked)",
+      "e2e battery (e2e-cs70 pattern) + SVG overlap audit + VLM sweep — DEBT-FIRST RUN 76"
+    ]
   }
 }

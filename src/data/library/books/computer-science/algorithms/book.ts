@@ -4,6 +4,7 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
 
 /**
  * Algorithms — the sixth book of the Computer Science shelf.
@@ -67,21 +68,7 @@ const chapters: Chapter[] = [
   chapter3,
   chapter4,
   chapter5,
-  {
-    number: 6,
-    slug: 'graph-algorithms',
-    title: 'Graph Algorithms',
-    summary:
-      'The graph block on its structures: BFS and DFS with their discovery discipline (topological sort, connectivity, cycles as applications; the deeper census named — biconnectivity with bridges and articulation points, strongly connected components, bipartite matching riding the flow), minimum spanning trees (Prim and Kruskal with the cut property PROVED), shortest paths (Dijkstra derived, Bellman-Ford\u2019s negative-edge honesty, Floyd-Warshall for all pairs) and maximum flow named with its census.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'BFS and DFS: the Discovery Discipline',
-      'Minimum Spanning Trees: Prim and Kruskal',
-      'Shortest Paths: Dijkstra Derived',
-      'Maximum Flow, Named',
-    ],
-  },
+  chapter6,
   {
     number: 7,
     slug: 'dynamic-programming',

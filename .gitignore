@@ -2525,3 +2525,8 @@ strays-backup*
 docs/research/tm-ch03-wip/refs/khurmi-tom.pdf
 docs/research/tm-ch03-wip/refs/khurmi-full.txt
 docs/research/tm-ch03-wip/refs/khurmi-ch08-scan.txt
+
+# the CS RUN 75 ch.6 close chain (the tm-ch03 pattern: whitelisted per chapter)
+!/scripts/assemble_cs71.py
+!/scripts/verify-cs-alg-ch06.ts
+!/tsconfig.cs-alg-ch06.json
