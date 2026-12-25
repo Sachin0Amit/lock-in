@@ -28,56 +28,48 @@ BOOK = os.path.join(TM, "book.ts")
 READ = lambda p: open(p, encoding="utf-8").read()
 WRITE = lambda p, s: open(p, "w", encoding="utf-8").write(s)
 
-PARTS = ["part-tom301.ts", "part-tom302.ts"]
+PARTS = ["part-tom301.ts", "part-tom302.ts", "part-tom303.ts", "part-tom304.ts"]
 
 CHAPTER_HEAD = """import type { Block, Chapter, Lesson } from '../../../types'
 
 /**
- * Theory of Machines — chapter 3 "Acceleration Analysis" — IN PROGRESS (2 of 4).
+ * Theory of Machines — chapter 3 "Acceleration Analysis" — COMPLETE (4 of 4).
  *
- * BANKED IN ENG RUN 41 (2026-12-25, the 07:35 IST fire) under the
- * whole-chapter cadence with the time budget binding: seat 3.1 shipped
- * COMPLETE, seats 3.2-3.4 deferred to the next fire (the RUN 49
- * in-progress precedent — a staged part without its stage 3 never ships,
- * and a shipped seat is always the deepest COMPLETE stage). SEAT 3.2
- * SHIPPED IN ENG RUN 42 (the 13:35 IST fire, same day): the debt-first
- * front paid first (the e2e-tm3 battery 39/39 over seat 3.1 + the
- * amendment-16 SVG audit taken 25 issues -> 0 at source), then seat 3.2
- * authored whole by the orchestrator direct-write (the subagent wave died
- * empty 4 launches — the RUN 41 law) on the banked spec; the sandbox
- * recycle #10 rolled the tree to abecc725 mid-run and the state was
- * rebuilt from origin/main 29de9a10 with the fixes re-applied.
- * The verify-first ground was banked first (the pin engine
+ * CLOSED IN ENG RUN 43 (2026-12-26, the 01:35 IST fire): the whole-chapter
+ * close — seats 3.3 'Klein's Construction' (tom303) and 3.4 'Inertia
+ * Forces in Linkages: D'Alembert' (tom304) authored whole by the
+ * orchestrator direct-write on the banked specs after the subagent wave
+ * died empty again (2 whole-seat + 2 fast-tier staged launches — the RUN
+ * 41/42 degraded-gateway law held a third cycle), then assembled 4 of 4,
+ * the verifier extended to all four seats, the full gate chain run, the
+ * chapter closed COMPLETE with ledgers + push per chapter close.
+ * The verify-first ground was banked in ENG RUN 41 (the pin engine
  * scripts/pin_check_tm3.py — 119/119 GREEN pre-prose, every witness
  * recomputed from the raw registers at double precision — the C1-C5
  * ledger) and the master plan docs/research/tm-ch03-wip/
  * TM_CH03_MASTER_PLAN.md committed + pushed before any prose (the
- * bank-first law; the sandbox recycle rolled the tree mid-run and the
- * state was rebuilt from origin/main c04868de with the engine re-run
- * green on the restored tree).
+ * bank-first law).
  * Reference ground: the real book Khurmi & Gupta, Theory of Machines,
  * ch.8 'Acceleration in Mechanisms' + ch.15 arts 15.1-15.9 incl. 15.5
  * Klein's Construction, read to our paraphrase + METU OCW ME301 ch.4
  * 4-2-2 live-fetched — logged in SOURCE_LOG key eng-tm-ch03-ground and
  * docs/research/tm-ch03-wip/refs/REFERENCE_EXTRACT.md.
- * THE SEATS SHIPPED: 3.1 'Acceleration Polygons' (tom301 — 6,003 counted
- * words, key [2,4,1,1,0] probed FREE vs the 780-distinct live census,
- * exercises 3/3/2/2/1/1, 6 body + 2 solution figures, all code-computed
- * SVG on the DLD slate, helper family tomH c301/f301) and 3.2 'The
- * Coriolis Engine' (tom302 — 6,064 counted words, key [1,0,4,2,0] seated,
- * exercises 3/3/2/2/1/1, 6 body + 2 solution figures incl. the census and
- * recipe strips, the NEW quick-return register with a_Cor 1.7520125,
- * helper family tomI c302/f302).
- * THE ARC THE CHAPTER CARRIES: 3.1 earns the acceleration polygon (the
- * radial/tangential anatomy, the four-move pipeline, the acceleration
- * image, the four-bar and slider-crank reads at theta = 60, the
- * approximate-vs-exact law witness 7.5 vs 7.5022314 with the miss
- * 0.0022314 and the two zero-crossings 76.7209779/77.0121239); 3.2 will
- * earn the Coriolis engine on the NEW quick-return register (a_Cor
- * 1.7520125, the full inverted-slider polygon); 3.3 will fold Klein's
- * velocity triangle OCM and acceleration quadrilateral CQNO onto the
- * engine configuration (three roads, one answer at 7.5022314); 3.4 will
- * spend the field on D'Alembert inertia forces leading into balancing.
+ * THE FOUR SEATS SHIPPED: 3.1 'Acceleration Polygons' (tom301 — 6,003
+ * counted words, key [2,4,1,1,0], helper family tomH c301/f301), 3.2 'The
+ * Coriolis Engine' (tom302 — 6,064 counted words, key [1,0,4,2,0], the
+ * quick-return register, helper family tomI c302/f302), 3.3 'Klein's
+ * Construction' (tom303 — the velocity triangle OCM + the two-circle
+ * heart + the CQNO quadrilateral on the engine register, three roads one
+ * answer at 7.5022314, key [4,3,1,0,1], helper family tomJ c303/f303)
+ * and 3.4 'Inertia Forces in Linkages: D'Alembert' (tom304 — the piston
+ * inertia census 37.5/22.5/zero, the offset construction, T = F_p*OM
+ * 0.5496746, the rod and coupler collapses, key [4,1,2,4,0], helper
+ * family tomK c304/f304).
+ * THE ARC THE CHAPTER CARRIES: 3.1 earns the acceleration polygon; 3.2
+ * earns the Coriolis engine on the quick-return register; 3.3 folds the
+ * velocity and acceleration diagrams onto the engine configuration
+ * (three roads, one answer at 7.5022314); 3.4 spends the field on
+ * D'Alembert inertia forces leading into balancing (ch.10).
  * STUDY-NEVER-REPRODUCE absolute — every construction and drawing is OUR
  * OWN from OUR registers; no book figure or example appears here.
  */
@@ -88,8 +80,8 @@ export const chapter3: Chapter = {
   title: 'Acceleration Analysis',
   summary:
     'Acceleration polygons with the total, tangential and centripetal components; the Coriolis engine — when it appears, how it is priced, worked on slotted-link and quick-return mechanisms; Klein\\u2019s construction for the slider-crank; and dynamic analysis of linkages by inertia forces (D\\u2019Alembert) leading into balancing.',
-  status: 'in-progress',
-  lessons: [lessonTom301, lessonTom302],
+  status: 'complete',
+  lessons: [lessonTom301, lessonTom302, lessonTom303, lessonTom304],
   plannedLessons: [
     'Acceleration Polygons',
     'The Coriolis Engine',
@@ -146,15 +138,21 @@ def main():
             "import { chapter2 } from './ch-02'\nimport { chapter3 } from './ch-03'",
         )
     assert "import { chapter3 } from './ch-03'" in book_new, "import not wired"
-    # refresh the STATUS comment census
+    # refresh the STATUS comment census (idempotent across the RUN 40-43
+    # wording lineage)
     book_new = book_new.replace(
-        "COMPLETE (4 of 4) and ch.2 'Velocity Analysis' COMPLETE (3 of 3, all gates",
-        "COMPLETE (4 of 4), ch.2 'Velocity Analysis' COMPLETE (3 of 3) and ch.3",
+        "STATUS: IN PROGRESS (ENG RUN 40, 2026-12-25) \u2014 ch.1 'Mechanisms and Inversion'",
+        "STATUS: IN PROGRESS (ENG RUN 43, 2026-12-26) \u2014 ch.1 'Mechanisms and Inversion'",
+        1,
+    )
+    book_new = book_new.replace(
+        "COMPLETE (3 of 3) and ch.3\n * green \u2014 28,125 + chapter-2 counted words); ch.3 'Acceleration Analysis'\n * through ch.10 'Vibrations' planned (36 planned lessons remaining).",
+        "COMPLETE (3 of 3) and ch.3 'Acceleration Analysis' COMPLETE (4 of 4 \u2014\n * closed ENG RUN 43); ch.4 'Cam Dynamics' through ch.10 'Vibrations'\n * planned (32 planned lessons remaining).",
         1,
     )
     WRITE(BOOK, book_new)
     print("ch-03.ts written:", os.path.getsize(CH03), "bytes")
-    print("book.ts swapped: ch.3 -> in-progress 2 of 4")
+    print("book.ts swapped: ch.3 -> complete 4 of 4")
 
 
 if __name__ == "__main__":

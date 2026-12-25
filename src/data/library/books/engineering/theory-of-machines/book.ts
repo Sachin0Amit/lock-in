@@ -6,10 +6,10 @@ import { chapter3 } from './ch-03'
 /**
  * Theory of Machines — the third book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN PROGRESS (ENG RUN 40, 2026-12-25) — ch.1 'Mechanisms and Inversion'
- * COMPLETE (4 of 4), ch.2 'Velocity Analysis' COMPLETE (3 of 3) and ch.3
- * green — 28,125 + chapter-2 counted words); ch.3 'Acceleration Analysis'
- * through ch.10 'Vibrations' planned (36 planned lessons remaining).
+ * STATUS: IN PROGRESS (ENG RUN 43, 2026-12-26) — ch.1 'Mechanisms and Inversion'
+ * COMPLETE (4 of 4), ch.2 'Velocity Analysis' COMPLETE (3 of 3) and ch.3 'Acceleration Analysis' COMPLETE (4 of 4 —
+ * closed ENG RUN 43); ch.4 'Cam Dynamics' through ch.10 'Vibrations'
+ * planned (32 planned lessons remaining).
  * Lesson ids use the `tom-` prefix (verified unused across all existing ids).
  *
  * POSITIONING (no-duplication contract): Theory of Machines owns mechanism kinematics, gearing, governors, balancing, gyroscopics and vibrations. Machine Design grows the element design (gear tooth as a loaded member, brake capacity); Engineering Mechanics owns the bare kinetics theorems; Robotics and Automation inherits the kinematic machinery for manipulators; the vibrations arc serves every branch that spins or oscillates.

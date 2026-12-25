@@ -30,7 +30,7 @@ ok('pin engine 119/119', /119\/119 checks, 0 FAIL/.test(engine) && /ALL GREEN/.t
 
 // 2. the seated key contract file
 const seated = JSON.parse(readFileSync('/home/z/my-project/lock-in/docs/research/tm-ch03-wip/seated_keys.json', 'utf8'))
-ok('seated keys file carries tom301 + tom302', seated.keys?.tom301?.length === 5 && seated.keys?.tom302?.length === 5, JSON.stringify(seated.keys?.tom302))
+ok('seated keys file carries tom301..tom304', ['tom301', 'tom302', 'tom303', 'tom304'].every((k) => seated.keys?.[k]?.length === 5), JSON.stringify(seated.keys?.tom304))
 
 // 3. the assembled chapter + the shipped seat
 const ch = await import('../src/data/library/books/engineering/theory-of-machines/ch-03.ts')
@@ -38,6 +38,8 @@ const { countLessonWords } = await import('../src/data/library/types.ts')
 const seats = [
   ['3.1', ch.lessonTom301, seated.keys.tom301 as number[], ['9.4748202', '1.7723256', '2.2325311', '6.3056089', '9.1269719', '52.5467408', '91.2697195', '9.396053', '8.8489296', '20 EXACT', '1.3114754', '17.4504693', '87.2523467', '7.5022314', '17.4996814', '12.3118652', '0.0022314', '76.7209779', '77.0121239'], 'tom-velocity-images-worked-mechanisms'],
   ['3.2', ch.lessonTom302, seated.keys.tom302 as number[], ['145.4656456', '12.5663706', '0.6283185', '0.215968', '0.5900356', '4.0561851', '1.7520125', '7.8956835', '2.3932936', '5.0213123', '4.4659466', '30.7010399', '5.066807', '\u22124.810814', '\u22121.5901579', '2v\u03C9 + r\u03B1', 'dv/dt \u2212 \u03C9\u00B2r'], 'tom-acceleration-polygons'],
+  ['3.3', ch.lessonTom303, seated.keys.tom303 as number[], ['48.8454297', '25.607376', '0.9769086', '0.5121475', '3.2786885', '43.6261734', '18.7555784', '43.7492034', '1.3114754', '17.4504694', '7.5022314', '17.4996814', '47.7389105', '0.9547782', '30.7796631', '12.3118652', '76.7209779', '77.0121239', '0.2911461', '20 EXACT', '67.3856485', '33.6994498', '22.7023942', '28.200922'], 'tom-acceleration-polygons'],
+  ['3.4', ch.lessonTom304, seated.keys.tom304 as number[], ['7.5022314', '11.2533471', '11.25', '37.5', '22.5', '76.7209779', '77.0121239', '0.2911461', '0.0033471', '30.7796631', '0.8725235', '28.3474015', '26.5467888', '0.6305609', '23.7528122', '12.3118652', '8.7511157', '8.660254', '8.8489296', '6.8004404', '5.6619401', '87.2523467', '52.5467408', '0.5496746', '0.0488454297', '25 m s\u207B\u00B2 EXACT'], 'tom-kleins-construction'],
 ] as const
 
 const ids: string[] = []
@@ -102,8 +104,8 @@ ok('book.ts seats chapter3', /  chapter3,\n/.test(bookRaw))
 ok('book.ts planned ch.3 object folded', !/slug: 'acceleration-analysis',\s*\n\s*title: 'Acceleration Analysis',\s*\n\s*summary:/.test(bookRaw.slice(bookRaw.indexOf('chapter3') - 200, bookRaw.indexOf('number: 4'))))
 const chRaw = readFileSync('/home/z/my-project/lock-in/src/data/library/books/engineering/theory-of-machines/ch-03.ts', 'utf8')
 ok('ch-03.ts exports chapter3', /export const chapter3: Chapter = \{/.test(chRaw))
-ok('ch-03.ts status in-progress', /status: 'in-progress',/.test(chRaw))
-ok('ch-03.ts carries 2 lessons of the 4 planned', /lessons: \[lessonTom301, lessonTom302\],/.test(chRaw) && (chRaw.match(/plannedLessons/g) ?? []).length >= 1)
+ok('ch-03.ts status complete', /status: 'complete',/.test(chRaw))
+ok('ch-03.ts carries 4 lessons of the 4 planned', /lessons: \[lessonTom301, lessonTom302, lessonTom303, lessonTom304\],/.test(chRaw) && (chRaw.match(/plannedLessons/g) ?? []).length >= 1)
 ok('ids unique across the shipped seat', new Set(ids).size === ids.length, ids.join(', '))
 
 console.log(`\nverify-tm-ch03: ${pass}/${pass + fail} checks, ${fail} FAIL`)

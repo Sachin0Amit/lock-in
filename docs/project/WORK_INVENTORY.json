@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-25 15:21:59 (Asia/Kolkata)",
+  "generated": "2026-12-26 02:56:41 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -52451,7 +52451,7 @@
         "description": "The dynamics of engineered links: kinematic pairs, chains and inversions with degrees of freedom; velocity analysis by the instantaneous-centre and relative-velocity methods; acceleration analysis including the Coriolis engine; cams and followers designed against displacement diagrams; toothed gearing from the law of gearing to tooth interference; gear trains — simple, compound and the epicyclic craft; flywheels against turning-moment diagrams and the governor family; balancing of rotating and reciprocating masses; the gyroscopic couple priced on vehicles; and the vibrations arc — free and forced vibration of single-degree-of-freedom systems, damping and resonance, vibration isolation, whirling and critical speeds of shafts. Cross-references Engineering Mechanics (the kinetics engine), Machine Design (gears and brakes at design level) and hands off to Machine Design and Robotics and Automation.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -52933,8 +52933,8 @@
             "slug": "acceleration-analysis",
             "title": "Acceleration Analysis",
             "summary": "Acceleration polygons with the total, tangential and centripetal components; the Coriolis engine — when it appears, how it is priced, worked on slotted-link and quick-return mechanisms; Klein’s construction for the slider-crank; and dynamic analysis of linkages by inertia forces (D’Alembert) leading into balancing.",
-            "status": "in-progress",
-            "lessonsWritten": 2,
+            "status": "complete",
+            "lessonsWritten": 4,
             "plannedLessons": [
               "Acceleration Polygons",
               "The Coriolis Engine",
@@ -53059,9 +53059,126 @@
                 },
                 "exerciseQuestions": 12,
                 "termsDefined": 7
+              },
+              {
+                "id": "tom-kleins-construction",
+                "number": "3.3",
+                "title": "Klein’s Construction",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6029,
+                "readMins": 30,
+                "concepts": [
+                  "Klein’s construction",
+                  "velocity triangle OCM",
+                  "acceleration quadrilateral CQNO",
+                  "circle-diameter construction",
+                  "configuration-diagram method",
+                  "Ritterhaus and Bennett cousins",
+                  "turning-moment arm"
+                ],
+                "objectives": [
+                  "Explain why the velocity and acceleration diagrams of a slider-crank can be folded directly onto its configuration drawing, and state the two similarity ratios (ω for velocities, ω² for accelerations) that make the fold legal.",
+                  "Construct the velocity triangle OCM — raise the perpendicular to the stroke line through the crank centre, produce the rod to meet it, and read v_P = ω·OM and v_PC = ω·CM straight off the machine.",
+                  "Construct the two-circle acceleration heart — circle centre C radius CM and circle with PC as diameter — locate K and L, and produce the chord KL to seat N on the stroke line and Q on the rod.",
+                  "Read the full acceleration field from the quadrilateral CQNO: the crank-pin seed, the rod’s radial and tangential components, the piston’s acceleration and the rod’s total relative acceleration, each as a length multiplied by ω².",
+                  "Locate the velocity and acceleration of ANY point on the rod by the image feet D₁ and D₂ without touching a polygon, and verify the reads against the image machinery of lesson 3.1.",
+                  "Read the accelerate-or-retard verdict from which side of O the chord foot N occupies, name the exact top-speed pose 76.7209779°, and state honestly where the perpendicular-crank assumption would mis-seat it."
+                ],
+                "prerequisites": [
+                  "tom-acceleration-polygons"
+                ],
+                "sources": [
+                  "khurmi-gupta-theory-of-machines-ch08-ch15",
+                  "metu-ocw-me301-acceleration"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 12,
+                  "figure": 6,
+                  "callout": 2,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 1,
+                  "L6": 1
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 7
+              },
+              {
+                "id": "tom-inertia-forces-dalembert",
+                "number": "3.4",
+                "title": "Inertia Forces in Linkages: D’Alembert",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6012,
+                "readMins": 30,
+                "concepts": [
+                  "D’Alembert principle",
+                  "inertia force",
+                  "inertia torque",
+                  "reversed effective force",
+                  "offset inertia force",
+                  "piston inertia",
+                  "turning moment",
+                  "dynamic statics"
+                ],
+                "objectives": [
+                  "State D’Alembert’s principle as a restatement of Newton’s second law — declare the inertia force FI = −m·a and the inertia torque TI = −I_G·α, and explain why the dressed machine becomes a problem of statics.",
+                  "Replace a link’s force-plus-couple pair by ONE inertia force applied at the offset h = TI/FI perpendicular to a_G, with the offset side chosen to reproduce the couple’s sense.",
+                  "Price the piston’s inertia over the whole stroke: 37.5 N EXACT at the inner dead centre, 22.5 N reversed at the outer, zero at the exact top-speed pose 76.7209779°, and 11.2533471 N at the worked pose.",
+                  "Turn the kinematic read into a force read with the identity T = F_p·OM — the same OM the Klein fold produced — and verify it by the power road.",
+                  "Collapse any link’s inertia to its single offset force by the three reads (a_G from the image, α from aᵗ/length, h = TI/FI) on the engine’s rod and the four-bar’s coupler.",
+                  "Name the hand-off: the offset forces feed the static free-body cascade, and the unbalanced reciprocating residue is exactly what the balancing chapter will cancel."
+                ],
+                "prerequisites": [
+                  "tom-kleins-construction"
+                ],
+                "sources": [
+                  "khurmi-gupta-theory-of-machines-ch08-ch15",
+                  "metu-ocw-me301-acceleration"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 16,
+                  "figure": 6,
+                  "callout": 1,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 1,
+                  "L6": 1
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 7
               }
             ],
-            "words": 12066
+            "words": 24107
           },
           {
             "number": 4,
@@ -109932,13 +110049,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 728,
-      "totalLines": 886400,
+      "totalLines": 887765,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 841505,
+        "src/data/library (content model + books)": 842870,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -212307,33 +212424,145 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "837ce67cf3d38ddb05b9e08fb5bda064076222b2",
+      "short": "837ce67c",
+      "date": "2026-12-25 09:52",
+      "message": "ENG RUN 42 ship: theory-of-machines ch.3 advanced to 2 of 4 — the DEBT-FIRST front paid in full: rider 1 the e2e-tm3 battery (scripts/e2e-tm3.sh + e2e-tm3-lesson.page.js on the e2e-tm2 pattern) over shipped seat 3.1: 39/39 PASS (desktop 1280 + true 390px mobile + dark, quiz 5/5 LIVE on the seated key [2,4,1,1,0], KaTeX 0, console 0, no overflow); rider 2 the amendment-16 SVG live audit over tom301's 8 figures: 25 real issues fixed AT SOURCE in part-tom301.ts (label relocations out of geometry zones, the F3 pill to cy 352, halo conversions, two-line note splits), re-audit 0; then seat 3.2 'The Coriolis Engine' authored COMPLETE by the orchestrator direct-write (the subagent wave died empty 4 launches — 3 whole-seat parallel + 1 fast-tier staged — the RUN 41 law): 6,064 counted words, quiz key [1,0,4,2,0] seated, exercises 3/3/2/2/1/1, 6 body + 2 solution figures all code-computed SVG on the tomI/c302 family, the NEW quick-return register at theta=60 engine-pinned end to end (O2P 145.4656456, split 0.215968/0.5900356, omegaL 4.0561851, aCor 1.7520125, polygon 5.0213123/4.4659466, alphaL 30.7010399, |aQ| 5.066807); the audit then caught a REAL geometry defect in F5 (the a^r arrow's canvas Y-sign pointed away from O2 — corrected to aim true) plus four label placements; SANDBOX RECYCLE #10 ridden mid-run (tree rolled to abecc725 wiping the uncommitted fixes + e2e files + node_modules — rebuilt from origin/main 29de9a10 per the RUN-12/41 precedent, fixes re-applied verbatim, gates re-run green); assemble_tm3.py -> 2 of 4 (default-export strip added) + book.ts swapped; verify-tm-ch03 extended to two seats 39/39 ALL GREEN; scoped tsc 0; eslint 0 errors; pack v137 1121 written (+1 exactly); BUILD exit 0; final audit 0 issues x 16 figures; e2e-tm3 extended to both seats 78/78; ledgers appended (WORKLOG/DETAILED_LOG root+project, PROGRESS engRun42, SOURCE_LOG run-42, WORK_INVENTORY regenerated); pointer -> RUN 43 (seats 3.3/3.4, specs banked); DEFERRALS per the time budget: 3.3 Klein's Construction + 3.4 D'Alembert. No token in any file",
+      "filesChanged": 16,
+      "insertions": 3051,
+      "deletions": 1054,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 989,
+          "del": 979
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 564,
+          "del": 22
+        },
+        {
+          "path": "docs/research/tm-ch03-wip/part-tom301.ts",
+          "add": 16,
+          "del": 14
+        },
+        {
+          "path": "docs/research/tm-ch03-wip/part-tom302.ts",
+          "add": 619,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_tm3.py",
+          "add": 20,
+          "del": 7
+        },
+        {
+          "path": "scripts/e2e-tm3-lesson.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-tm3.sh",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-tm-ch03.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/ch-03.ts",
+          "add": 650,
+          "del": 20
+        }
+      ]
+    },
+    {
+      "sha": "07f00d2e3b78de41790d23fa12809160903ca08c",
+      "short": "07f00d2e",
+      "date": "2026-12-25 09:52",
+      "message": "ENG RUN 42 push record: 29de9a10..837ce67c synced first-try; ls-remote == HEAD == 837ce67cf3d3; tree clean; ch.3 honest in-progress 2 of 4, seats 3.3/3.4 banked for RUN 43; no token in any file",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 248,
-    "chaptersInProgress": 1,
-    "lessonsWritten": 1121,
-    "wordsAuthored": 8623649,
-    "termsDefined": 10036,
-    "quizItems": 5605,
-    "exerciseQuestions": 12852,
+    "chaptersWritten": 249,
+    "chaptersInProgress": 0,
+    "lessonsWritten": 1123,
+    "wordsAuthored": 8635690,
+    "termsDefined": 10050,
+    "quizItems": 5615,
+    "exerciseQuestions": 12876,
     "blockTotals": {
-      "para": 25976,
-      "callout": 7004,
-      "heading": 7432,
+      "para": 26004,
+      "callout": 7007,
+      "heading": 7449,
       "list": 975,
-      "terms": 1436,
+      "terms": 1438,
       "image": 151,
       "equation": 1276,
-      "figure": 4165,
+      "figure": 4177,
       "derivation": 1759,
-      "table": 2305,
+      "table": 2307,
       "example": 3850,
-      "quiz": 1121,
-      "exercises": 1125,
+      "quiz": 1123,
+      "exercises": 1127,
       "formula": 3134,
       "algorithm": 578,
       "definition": 3,

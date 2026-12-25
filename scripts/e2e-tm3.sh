@@ -1,19 +1,22 @@
 #!/usr/bin/env bash
-# e2e-tm3.sh — the per-lesson ch.3 battery of ENG RUN 42: seats 3.1 + 3.2,
+# e2e-tm3.sh — the per-lesson ch.3 battery of ENG RUN 42/43: seats 3.1-3.4,
 # on the PROD STANDALONE (the dev-server OOM wall precedent). Desktop 1280
 # + TRUE 390px mobile + dark; quiz 5/5 LIVE on the seated keys
 # (docs/research/tm-ch03-wip/seated_keys.json); KaTeX + console errors +
 # solution expansion + overflow checks (the e2e-tm2.sh pattern with the
 # ch.3 vocabulary walker e2e-tm3-lesson.page.js).
-# Keys: 3.1 [2,4,1,1,0], 3.2 [1,0,4,2,0] (seats 3.3-3.4 ride the same
-# battery when shipped).
+# Keys: 3.1 [2,4,1,1,0], 3.2 [1,0,4,2,0], 3.3 [4,3,1,0,1], 3.4 [4,1,2,4,0].
 set -u
 declare -A SLUGS
 SLUGS[31]="tom-acceleration-polygons"
 SLUGS[32]="tom-coriolis-engine"
+SLUGS[33]="tom-kleins-construction"
+SLUGS[34]="tom-inertia-forces-dalembert"
 declare -A KEYS
 KEYS[31]="[2,4,1,1,0]"
 KEYS[32]="[1,0,4,2,0]"
+KEYS[33]="[4,3,1,0,1]"
+KEYS[34]="[4,1,2,4,0]"
 OUT=${OUT:-/tmp/e2e-tm3}
 mkdir -p "$OUT"
 
@@ -27,7 +30,7 @@ fi
 
 PAGE_JS=$(cat scripts/e2e-tm3-lesson.page.js)
 
-for N in 31 32; do
+for N in 31 32 33 34; do
   SLUG="${SLUGS[$N]}"
   BASE="http://localhost:3000/book/theory-of-machines/lesson/$SLUG"
   CODE=$(curl -s -o /dev/null -w '%{http_code}' "$BASE")
