@@ -61,6 +61,12 @@ const db6ALine = (
 ): string =>
   `<line x1="${r6A(x1)}" y1="${r6A(y1)}" x2="${r6A(x2)}" y2="${r6A(y2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 
+const db6AFill = (
+  x: number, y: number, s: string,
+  size = 12.5, color = c6A.white, anchor = 'middle', weight = '700',
+): string =>
+  `<text x="${r6A(x)}" y="${r6A(y)}" font-family="${f6A}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+
 const db6ARect = (
   x: number, y: number, w: number, h: number,
   fill: string, stroke: string, sw = 2, dash = '',
@@ -93,7 +99,7 @@ const db6AFig1 = (): string => {
     let x = 72
     for (const [name, w, col] of fields) {
       p.push(db6ARect(x, y, w - 8, 34, col, c6A.slate, 1.5))
-      p.push(db6ATxt(x + (w - 8) / 2, y + 22, name, 11.5, c6A.white, 'middle', '700'))
+      p.push(db6AFill(x + (w - 8) / 2, y + 22, name, 11.5, c6A.white, 'middle', '700'))
       x += w
     }
     p.push(db6ATxt(790, y + 22, 'slot ' + i, 11.5, c6A.mid, 'end'))
@@ -141,9 +147,9 @@ const db6AFig3 = (): string => {
   const p: string[] = []
   p.push(db6ATxt(430, 26, 'THE SAME 79 PAGES, TWO PRICES', 14, c6A.slate, 'middle', '700'))
   p.push(db6ARect(150, 60, 600, 54, c6A.red, c6A.slate))
-  p.push(db6ATxt(160, 92, '79 random reads: 79 × 8 ms = 632 ms', 13, c6A.white, 'start', '700'))
-  p.push(db6ARect(150, 140, 11, 54, c6A.teal, c6A.slate))
-  p.push(db6ATxt(170, 172, 'one sequential sweep: 8 + 79 × 0.041 = 11.24 ms', 13, c6A.ink, 'start', '700'))
+  p.push(db6ATxt(430, 132, '79 random reads: 79 × 8 ms = 632 ms', 13, c6A.red, 'middle', '700'))
+  p.push(db6ARect(150, 144, 11, 54, c6A.teal, c6A.slate))
+  p.push(db6ATxt(180, 176, 'one sequential sweep: 8 + 79 × 0.041 = 11.24 ms', 13, c6A.ink, 'start', '700'))
   p.push(db6ALine(150, 220, 750, 220, c6A.sep, 1.5))
   p.push(db6ATxt(430, 244, 'ratio 632 / 11.24 = 56.2x', 14, c6A.slate, 'middle', '700'))
   p.push(db6ATxt(430, 280, 'WHERE ONE RANDOM 8 ms GOES', 12.5, c6A.slate, 'middle', '700'))
@@ -153,9 +159,10 @@ const db6AFig3 = (): string => {
   let x = 90
   for (const [name, w, col] of parts) {
     p.push(db6ARect(x, 296, w, 40, col, c6A.slate, 1.5))
-    p.push(db6ATxt(x + w / 2, 321, name, 11.5, c6A.white, 'middle', '700'))
+    p.push(db6ATxt(x + w / 2, 358, name, 11.5, col, 'middle', '700'))
     x += w + 6
   }
+  p.push(db6ATxt(430, 318, 'the moving parts own 7.4 of the 8 ms', 11.5, c6A.ink, 'middle', '700'))
   p.push(db6ATxt(430, 366, 'the transfer is 0.6 ms of an 8 ms read — the disk arm is the price, not the bytes', 12, c6A.mid, 'middle'))
   p.push(db6ATxt(430, 392, 'sequential amortizes the arm: one seek, then 4096 B every 0.041 ms', 12, c6A.mid, 'middle'))
   return db6ASvg(860, 410, 'Cost bars comparing 79 random reads at 632 ms against one sequential sweep at 11.24 ms, 56.2 times faster, with the 8 ms random read decomposed into seek, rotation and transfer', p)
@@ -202,7 +209,7 @@ const db6AFig5 = (): string => {
     p.push(db6ATxt(80, y + 14, name, 12.5, c6A.ink, 'start', '700'))
     const w = (reads / 395) * 560
     p.push(db6ARect(80, y + 24, w, 34, col, c6A.slate))
-    p.push(db6ATxt(90 + w, y + 46, reads + ' reads', 12.5, r === 0 ? c6A.white : c6A.ink, 'start', '700'))
+    p.push(db6ATxt(90 + w + 10, y + 46, reads + ' reads', 12.5, col, 'start', '700'))
   }
   p.push(db6ATxt(430, 232, '5 passes × 79 pages = 395 reads when the table does not fit', 12, c6A.mid, 'middle'))
   p.push(db6ATxt(430, 254, 'with the table resident, passes 2 through 5 are free: 79 reads', 12, c6A.mid, 'middle'))

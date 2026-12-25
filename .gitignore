@@ -2531,3 +2531,20 @@ docs/research/tm-ch03-wip/refs/khurmi-ch08-scan.txt
 !/scripts/assemble_cs71.py
 !/scripts/verify-cs-alg-ch06.ts
 !/tsconfig.cs-alg-ch06.json
+
+# --- exam-gap RUN 51 (dbms ch.6) whitelist ---
+!/docs/research/dbms-ch06-wip/
+!/docs/research/dbms-ch06-wip/pin_check_db6.py
+!/docs/research/dbms-ch06-wip/COMMON_SPEC.md
+!/docs/research/dbms-ch06-wip/spec-db6A.md
+!/docs/research/dbms-ch06-wip/spec-db6B.md
+!/docs/research/dbms-ch06-wip/spec-db6C.md
+!/docs/research/dbms-ch06-wip/part-db6A.ts
+!/docs/research/dbms-ch06-wip/part-db6B.ts
+!/docs/research/dbms-ch06-wip/part-db6C.ts
+!/docs/research/dbms-ch06-wip/v-db6A.ts
+!/docs/research/dbms-ch06-wip/v-db6B.ts
+!/docs/research/dbms-ch06-wip/v-db6C.ts
+!/docs/research/dbms-ch06-wip/tsconfig.dbms-ch06.json
+!/scripts/assemble_db6.py
+!/scripts/verify-dbms-ch06.ts

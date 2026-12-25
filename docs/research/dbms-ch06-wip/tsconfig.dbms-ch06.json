@@ -1,0 +1,19 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node", "bun"]
+  },
+  "include": [
+    "../../src/data/library/books/computer-science/database-management-systems/ch-06.ts",
+    "../../src/data/library/books/computer-science/database-management-systems/book.ts",
+    "../../scripts/verify-dbms-ch06.ts",
+    "./part-db6A.ts",
+    "./part-db6B.ts",
+    "./part-db6C.ts",
+    "./v-db6A.ts",
+    "./v-db6B.ts",
+    "./v-db6C.ts"
+  ]
+}

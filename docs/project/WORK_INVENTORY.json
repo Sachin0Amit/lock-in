@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-26 02:59:39 (Asia/Kolkata)",
+  "generated": "2026-12-26 03:23:32 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -39836,7 +39836,7 @@
         "description": "The Silberschatz-Korth arc on the shelf. The database idea and its engine census; the relational model with the algebra PROVED; SQL from the basic structure through aggregation, subqueries, views and authorization with a query-writing craft census; E-R modeling and the reduction craft; normalization — the anomaly census, FD closure with Armstrong’s axioms, the normal-form ladder and the when-to-stop honesty; storage and indexing with B+ trees traced and the height arithmetic; query processing — join algorithms compared and the optimizer’s transformations; transactions — ACID priced, serializability, two-phase locking PROVED, isolation levels; recovery — the write-ahead log traced through a worked crash, two-phase commit named. Cross-references Set Theory and Mathematical Logic (the algebra’s mathematics); hands off to Big Data Engineering and Backend Engineering.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 5,
+        "chaptersWritten": 6,
         "chapters": [
           {
             "number": 1,
@@ -41561,16 +41561,214 @@
             "number": 6,
             "slug": "storage-and-indexing",
             "title": "Storage and Indexing",
-            "summary": "The disk-scale structures: physical storage media and the page discipline, file and record organization, the B+ tree index PROVED as the structure disk wants (insertion/deletion traced, the height arithmetic), ordered versus hashed indexing, and the write-optimized structures named (the LSM echo).",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Page Discipline",
-              "B+ Trees: the Structure Disk Wants",
-              "Ordered versus Hashed Indexing"
+            "summary": "The disk-scale structures: the page discipline that prices every layout - 4096-byte pages, the 32-byte fee record, 127 rows per page with 8 bytes of slack, the 86-page archive at 344.0 KiB, the arm law 11.24 ms sequential against 632 ms random (56.2x), the binary-search bound of 7 reads and the buffer pool’s 316-read law; the B+ tree PROVED as the structure disk wants - fanout 509 from the byte law 8k + 4 <= 4072, the height ladder 64,643 / 32,903,287 / 16,747,773,083 rows, the federation archive at height 3 and 525x, the teaching-tree insert walk (four leaf splits and the interior split whose middle key moves up) and the delete walk (borrow, merge, interior merge, root contraction), and the fill-factor economics 79 vs 120 leaves; and the ordered-versus-hashed verdict - the 12-byte entry and 339 per page, 64 buckets with zero overflow against the 16-bucket tax, the extendible directory doubling at slips 7 and 13 to g = 3, the range census 3,330 slips in [40,120] priced four ways (the unclustered trap 2370x worse than the scan, the clustered winner 1.23x better, the hash blind to order), the one-clustered-index-per-table law, and the LSM echo named with its m + n - 1 merge bound - every number recomputed by the engines, never transcribed.",
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "db-page-discipline",
+                "number": "6.1",
+                "title": "The Page Discipline",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6320,
+                "readMins": 32,
+                "concepts": [
+                  "the page discipline",
+                  "fixed-width record layout",
+                  "slot directory",
+                  "heap versus sorted file",
+                  "sequential versus random I/O",
+                  "the buffer pool",
+                  "the normalization dividend in I/Os"
+                ],
+                "objectives": [
+                  "explain why a DBMS moves data in fixed-size pages and account for every byte of one page",
+                  "lay out a fixed-width record and compute records per page, slack, and the page cost of a table",
+                  "price a scan versus random reads, and state where the 8 milliseconds of one random read goes",
+                  "find a row by binary search over a sorted file and derive the ceil(log2(n + 1)) read bound",
+                  "predict buffer-pool read counts for a repeated workload from the pool size and the working set",
+                  "price an update on the normalized archive in page I/Os and connect it to chapter 5’s redundancy verdict"
+                ],
+                "prerequisites": [
+                  "db-when-to-stop-normalizing",
+                  "db-relations-tuples-keys"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch9-10",
+                  "cs-db-gate-s9",
+                  "cs-db-ugcnet-u4"
+                ],
+                "blockCounts": {
+                  "para": 21,
+                  "heading": 7,
+                  "callout": 7,
+                  "list": 2,
+                  "figure": 5,
+                  "derivation": 1,
+                  "table": 1,
+                  "example": 3,
+                  "formula": 5,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 2,
+                  "exam": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "db-b-plus-trees",
+                "number": "6.2",
+                "title": "B+ Trees: the Structure Disk Wants",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6396,
+                "readMins": 32,
+                "concepts": [
+                  "B+ tree",
+                  "fanout arithmetic",
+                  "copy-up versus move-up",
+                  "leaf split",
+                  "borrow before merge",
+                  "root contraction",
+                  "bulk loading",
+                  "the height bound"
+                ],
+                "objectives": [
+                  "derive the fanout of a B+ tree interior page from the page size and the key and pointer widths",
+                  "state the height-capacity ladder and price a lookup at one read per level",
+                  "walk the insert sequence 1..10 on the teaching tree, naming every split and the key that copies or moves up",
+                  "walk the delete sequence with borrow, merge, interior merge, and root contraction",
+                  "price bulk loading against row-at-a-time growth through the fill factor",
+                  "bound the rows a height-h tree covers and explain why four reads suffice at any scale"
+                ],
+                "prerequisites": [
+                  "db-page-discipline"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch9-10",
+                  "cs-db-gate-s9",
+                  "cs-db-ugcnet-u4"
+                ],
+                "blockCounts": {
+                  "para": 21,
+                  "callout": 5,
+                  "heading": 7,
+                  "figure": 5,
+                  "derivation": 1,
+                  "table": 1,
+                  "example": 4,
+                  "list": 2,
+                  "formula": 4,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "db-ordered-vs-hashed",
+                "number": "6.3",
+                "title": "Ordered versus Hashed Indexing",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6378,
+                "readMins": 32,
+                "concepts": [
+                  "static hashing",
+                  "bucket arithmetic",
+                  "extendible hashing",
+                  "directory doubling",
+                  "clustered versus unclustered",
+                  "the range-scan trap",
+                  "the verdict matrix",
+                  "the LSM echo"
+                ],
+                "objectives": [
+                  "price a static hash index from entry width and bucket count, and name the overflow tax of choosing too few buckets",
+                  "walk the extendible hashing directory through its doublings and state the local-versus-global depth law",
+                  "price a range query four ways — scan, unclustered tree, clustered tree, hash — and explain the 2370x trap",
+                  "state the one-clustered-index-per-table law and what it costs",
+                  "read the verdict matrix and choose the right index for each predicate family",
+                  "name the LSM trade: writes made cheap by sequential runs, reads amplified by run count"
+                ],
+                "prerequisites": [
+                  "db-page-discipline",
+                  "db-b-plus-trees"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch9-10",
+                  "cs-db-gate-s9",
+                  "cs-db-ugcnet-u4"
+                ],
+                "blockCounts": {
+                  "para": 15,
+                  "figure": 6,
+                  "heading": 6,
+                  "callout": 6,
+                  "example": 4,
+                  "derivation": 1,
+                  "formula": 5,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 2,
+                  "definition": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 19094
           },
           {
             "number": 7,
@@ -110168,14 +110366,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 729,
-      "totalLines": 889675,
+      "srcFilesTracked": 730,
+      "totalLines": 891837,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 844780,
+        "src/data/library (content model + books)": 846942,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -110411,374 +110609,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -212950,34 +212786,76 @@
           "del": 37
         }
       ]
+    },
+    {
+      "sha": "5076c8692f1b00fdcb569b94505ac0dd5dcef5a1",
+      "short": "5076c869",
+      "date": "2026-12-25 21:29",
+      "message": "ENG RUN 43 reconcile: FIRST-SHIPPED-STANDS rebase ridden — origin's CS RUN 75 (algorithms ch.6 2 seats) + exam-gap RUN 51 bank-first landed mid-run; the merged tree re-packed (the registry now carries BOTH lanes' +2: 1121 + 2 alg + 2 tom), WORK_INVENTORY regenerated on the merged tree; the shared ledgers unioned (theirs-first, engRun43 re-applied). No token in any file.",
+      "filesChanged": 1,
+      "insertions": 443,
+      "deletions": 29,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 443,
+          "del": 29
+        }
+      ]
+    },
+    {
+      "sha": "9a8f3047af872edf7f82d8ba94ea14a5c22f3cbe",
+      "short": "9a8f3047",
+      "date": "2026-12-25 21:30",
+      "message": "ENG RUN 43 push record: synced at 5076c869 (the FIRST-SHIPPED-STANDS rebase + the merged-tree reconcile recorded); tree clean, ch.3 CLOSED COMPLETE 4 of 4, pointer at RUN 44. No token in any file.",
+      "filesChanged": 3,
+      "insertions": 6,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 249,
+    "chaptersWritten": 250,
     "chaptersInProgress": 1,
-    "lessonsWritten": 1125,
-    "wordsAuthored": 8650282,
-    "termsDefined": 10062,
-    "quizItems": 5625,
-    "exerciseQuestions": 12900,
+    "lessonsWritten": 1128,
+    "wordsAuthored": 8669376,
+    "termsDefined": 10086,
+    "quizItems": 5640,
+    "exerciseQuestions": 12945,
     "blockTotals": {
-      "para": 26063,
-      "callout": 7024,
-      "heading": 7459,
-      "list": 975,
-      "terms": 1440,
+      "para": 26120,
+      "callout": 7042,
+      "heading": 7479,
+      "list": 979,
+      "terms": 1443,
       "image": 151,
       "equation": 1276,
-      "figure": 4189,
-      "derivation": 1760,
-      "table": 2312,
-      "example": 3856,
-      "quiz": 1125,
-      "exercises": 1129,
-      "formula": 3140,
+      "figure": 4205,
+      "derivation": 1763,
+      "table": 2314,
+      "example": 3867,
+      "quiz": 1128,
+      "exercises": 1132,
+      "formula": 3154,
       "algorithm": 582,
       "definition": 3,
       "theorem": 1,

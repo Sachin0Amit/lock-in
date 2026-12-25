@@ -4,6 +4,7 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
 
 /**
  * Database Management Systems — the tenth book of the Computer Science
@@ -11,14 +12,19 @@ import { chapter5 } from './ch-05'
  *
  * STATUS: IN PROGRESS — ch.1 'The Database Idea', ch.2 'The Relational
  *   Model', ch.3 'SQL: the Standard Voice', ch.4 'Database Design and
- *   E-R Modeling' and ch.5 'Normalization' COMPLETE (ch.1-3: CS RUNs
- *   43-55; ch.4: EXAM-GAP LANE RUN 26, 2026-12-16, whole-chapter 3-of-3;
- *   ch.5: EXAM-GAP LANE RUN 38, 2026-12-20, whole-chapter 4-of-4 on the
- *   season-ledger continuation of the film-club world, pin engine
- *   191/191 pre-prose, engines 46+52+48+45 = 191 checks green, quiz
- *   keys probed FREE vs the LIVE census). Chapters 6-10 planned (storage
- *   and indexing, query processing, transactions and concurrency,
- *   recovery, the synthesis).
+ *   E-R Modeling', ch.5 'Normalization' and ch.6 'Storage and Indexing'
+ *   COMPLETE (ch.1-3: CS RUNs 43-55; ch.4: EXAM-GAP LANE RUN 26,
+ *   2026-12-16, whole-chapter 3-of-3; ch.5: EXAM-GAP LANE RUN 38,
+ *   2026-12-20, whole-chapter 4-of-4 on the season-ledger continuation
+ *   of the film-club world, pin engine 191/191 pre-prose; ch.6:
+ *   EXAM-GAP LANE RUN 51, 2026-12-26, whole-chapter 3-of-3 on the
+ *   archive world (10 seasons, 10,000 fee rows), pin_check_db6.py
+ *   101/101 pre-prose, engines 46+52+53 = 151 checks green, quiz keys
+ *   probed FREE vs the LIVE 782-key census, the swarm wall ridden by
+ *   the orchestrator direct-write after nine empty deaths and one
+ *   mid-run sandbox recycle rebuilt from origin/main).
+ *   Chapters 7-10 planned (query processing, transactions and
+ *   concurrency, recovery, the synthesis).
  *
  * POSITIONING (no-duplication contract): the Mathematics shelf's
  * Relational Algebra and First-Order Logic (Set Theory / Mathematical
@@ -51,20 +57,7 @@ const chapters: Chapter[] = [
   chapter3,
   chapter4,
   chapter5,
-  {
-    number: 6,
-    slug: 'storage-and-indexing',
-    title: 'Storage and Indexing',
-    summary:
-      'The disk-scale structures: physical storage media and the page discipline, file and record organization, the B+ tree index PROVED as the structure disk wants (insertion/deletion traced, the height arithmetic), ordered versus hashed indexing, and the write-optimized structures named (the LSM echo).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Page Discipline',
-      'B+ Trees: the Structure Disk Wants',
-      'Ordered versus Hashed Indexing',
-    ],
-  },
+  chapter6,
   {
     number: 7,
     slug: 'query-processing-and-optimization',
