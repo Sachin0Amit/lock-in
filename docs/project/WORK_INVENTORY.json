@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-26 06:22:37 (Asia/Kolkata)",
+  "generated": "2026-12-26 08:38:30 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -52889,7 +52889,7 @@
         "description": "The dynamics of engineered links: kinematic pairs, chains and inversions with degrees of freedom; velocity analysis by the instantaneous-centre and relative-velocity methods; acceleration analysis including the Coriolis engine; cams and followers designed against displacement diagrams; toothed gearing from the law of gearing to tooth interference; gear trains — simple, compound and the epicyclic craft; flywheels against turning-moment diagrams and the governor family; balancing of rotating and reciprocating masses; the gyroscopic couple priced on vehicles; and the vibrations arc — free and forced vibration of single-degree-of-freedom systems, damping and resonance, vibration isolation, whirling and critical speeds of shafts. Cross-references Engineering Mechanics (the kinetics engine), Machine Design (gears and brakes at design level) and hands off to Machine Design and Robotics and Automation.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -53623,15 +53623,187 @@
             "slug": "cams-and-followers",
             "title": "Cams and Followers",
             "summary": "Cam nomenclature and follower types; displacement diagrams (uniform, SHM, uniform acceleration-retardation, cycloidal) with their velocity/acceleration prices; cam profiles constructed graphically for translating and oscillating followers; pressure angle and undercutting named honestly.",
-            "status": "planned",
-            "lessonsWritten": 0,
+            "status": "complete",
+            "lessonsWritten": 3,
             "plannedLessons": [
               "Displacement Diagrams and Their Prices",
               "Constructing the Cam Profile",
               "Pressure Angle and Undercutting"
             ],
-            "lessons": [],
-            "words": 0
+            "lessons": [
+              {
+                "id": "tom-cam-displacement-diagrams",
+                "number": "4.1",
+                "title": "Displacement Diagrams and Their Prices",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6380,
+                "readMins": 32,
+                "concepts": [
+                  "displacement diagram",
+                  "motion laws",
+                  "simple harmonic motion",
+                  "uniform acceleration-retardation",
+                  "cycloidal motion",
+                  "uniform velocity",
+                  "follower program",
+                  "jerk at the leg ends"
+                ],
+                "objectives": [
+                  "Read a cam as a machine that PROGRAMS motion, and state what the displacement diagram — follower displacement s against cam angle φ — contracts the profile to honour.",
+                  "Name the four follower contact families and the cam nomenclature (base circle, trace point, pitch curve, prime circle, stroke) and say why the roller centre is the trace point.",
+                  "Price the same 120-degree rise leg under all four standard motion laws — uniform velocity, SHM, uniform acceleration-retardation and cycloidal — and quote each law’s peak velocity and peak acceleration from the register.",
+                  "Explain the honest comparison verdict: uarm’s peak acceleration sits below SHM’s on this register while its peak velocity sits above, so the law choice is a duty-matched bargain rather than a ranked list.",
+                  "Assemble a full follower program — SHM rise, dwell, uarm return, dwell — from the priced laws and read its 15-degree station census.",
+                  "Convert the angular-domain prices into time-domain speeds through ω, and state which law is never used raw and why."
+                ],
+                "prerequisites": [
+                  "tom-inertia-forces-dalembert"
+                ],
+                "sources": [
+                  "khurmi-gupta-theory-of-machines-ch20-cams",
+                  "metu-ocw-me301-cam-size"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 17,
+                  "figure": 6,
+                  "callout": 1,
+                  "table": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 1,
+                  "L6": 1
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              },
+              {
+                "id": "tom-cam-profile-construction",
+                "number": "4.2",
+                "title": "Constructing the Cam Profile",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6064,
+                "readMins": 30,
+                "concepts": [
+                  "inversion of the cam train",
+                  "pitch curve",
+                  "working profile",
+                  "roller envelope",
+                  "prime circle",
+                  "base circle",
+                  "trace point",
+                  "knife-edge and flat-face variants"
+                ],
+                "objectives": [
+                  "State the inversion idea — fix the cam, swing the follower axis backwards through the cam angle — and explain why the pitch curve becomes a polar plot of the displacement diagram.",
+                  "Compute the trace point’s radius r(φ) = prime + s(φ) at the register’s 15-degree stations and quote the max 85 and min 55 as exact reads.",
+                  "Construct the working profile as the roller envelope: the polar tangent recipe, the inward normal, and the offset step equal to the roller radius.",
+                  "Prove the dwell-arc identity — on both dwell shelves the profile radius is 40 exactly, so the dwell arcs ARE the base circle — and verify the tangency witness at every station.",
+                  "Contrast the knife-edge, roller and flat-face variants and say precisely where the roller band lives in each.",
+                  "Run the five-move construction recipe as the exam craft, judging a drawn profile on station fidelity rather than beauty."
+                ],
+                "prerequisites": [
+                  "tom-cam-displacement-diagrams"
+                ],
+                "sources": [
+                  "khurmi-gupta-theory-of-machines-ch20-cams",
+                  "metu-ocw-me301-cam-size"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 17,
+                  "figure": 6,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 1,
+                  "L6": 1
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              },
+              {
+                "id": "tom-pressure-angle-undercutting",
+                "number": "4.3",
+                "title": "Pressure Angle and Undercutting",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6100,
+                "readMins": 31,
+                "concepts": [
+                  "pressure angle",
+                  "side thrust",
+                  "force transmission",
+                  "base-circle sizing",
+                  "follower offset",
+                  "radius of curvature",
+                  "undercutting",
+                  "cam profile quality"
+                ],
+                "objectives": [
+                  "Define the pressure angle as the lean between the contact normal and the follower axis, and derive the inline law tan α = |ds/dφ|/r from the polar tangent geometry.",
+                  "Verify the law two roads — analytically and geometrically from the constructed normals — and quote the register’s α census: SHM peak 17.8188889°, uarm peak 22.2571049°, uniform velocity worst at the leg start 14.5975786°.",
+                  "Size the base circle against the 30° practice bar: required prime 49.6196006 mm for the uarm leg, and show the stressed prime-45 variant violating at 32.4816366°.",
+                  "Price the offset lever honestly: e = 15 mm drops the rise α_max to 6.3488562° but lifts the return to 32.7281997° — a trade, not a free lunch.",
+                  "Compute the pitch curvature ρ = (r² + r′²) to the 3/2 power, divided by (r² + 2r′² − r·r″) and state the undercutting condition ρ_pitch < r_roller, with the register’s margin 36.1669797 mm.",
+                  "Diagnose a stressed undercutter — ρ(0) = −22.2727273, the zero crossing at x = 0.1956065, 19.70075 percent of the leg — and quantify the fix (prime ≥ 90.5 mm)."
+                ],
+                "prerequisites": [
+                  "tom-cam-profile-construction"
+                ],
+                "sources": [
+                  "khurmi-gupta-theory-of-machines-ch20-cams",
+                  "metu-ocw-me301-cam-size"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 16,
+                  "figure": 6,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 1,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 8
+              }
+            ],
+            "words": 18544
           },
           {
             "number": 5,
@@ -110889,14 +111061,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 730,
-      "totalLines": 893855,
+      "srcFilesTracked": 731,
+      "totalLines": 898323,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 848960,
+        "src/data/library (content model + books)": 853428,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -111132,12 +111304,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -213707,33 +214241,286 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "7a256540afd15870182f14f88a2b3d374e59a193",
+      "short": "7a256540",
+      "date": "2026-12-26 00:59",
+      "message": "exam-gap RUN 52: modern-physics ch.4 'X-Rays and the Compton Craft' CLOSED COMPLETE 6/6 (47,735 words; pin_check_mod4 157/157 pre-prose; verify-mod-ch04 39/39; pack 1136 +6; e2e-mod4 270/0 live; RUN 51 riders paid: e2e-db6 battery + dbms ch.6 SVG debt fixed at source; research banked: OpenStax UP3 6.3 / hyperphysics Moseley / Duane-Hunt; pointer -> RUN 53 slot 10 chemistry qchem ch.4)",
+      "filesChanged": 32,
+      "insertions": 17286,
+      "deletions": 6196,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 312,
+          "del": 312
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5783,
+          "del": 5773
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 473,
+          "del": 39
+        },
+        {
+          "path": "docs/research/mod-ch04-wip/COMMON_SPEC.md",
+          "add": 47,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch04-wip/check_mod4A.ts",
+          "add": 96,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch04-wip/check_mod4B.ts",
+          "add": 108,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch04-wip/check_mod4C.ts",
+          "add": 108,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch04-wip/check_mod4D.ts",
+          "add": 108,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch04-wip/check_mod4E.ts",
+          "add": 108,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch04-wip/check_mod4F.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch04-wip/part-mod4A.ts",
+          "add": 714,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch04-wip/part-mod4B.ts",
+          "add": 740,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch04-wip/part-mod4C.ts",
+          "add": 746,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch04-wip/part-mod4D.ts",
+          "add": 744,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch04-wip/part-mod4E.ts",
+          "add": 757,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch04-wip/part-mod4F.ts",
+          "add": 719,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch04-wip/pin_check_mod4.py",
+          "add": 295,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_mod4.py",
+          "add": 184,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-db6-lesson.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-db6.sh",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod4-lesson.page.js",
+          "add": 47,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod4.sh",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-mod-ch04.ts",
+          "add": 198,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/ch-06.ts",
+          "add": 75,
+          "del": 55
+        },
+        {
+          "path": "src/data/library/books/physics/modern-physics/book.ts",
+          "add": 11,
+          "del": 17
+        },
+        {
+          "path": "src/data/library/books/physics/modern-physics/ch-04.ts",
+          "add": 4478,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.mod-ch04.json",
+          "add": 40,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "3f9a3ef9b160fda476f1e2801bcc280319850e6b",
+      "short": "3f9a3ef9",
+      "date": "2026-12-26 00:59",
+      "message": "exam-gap RUN 52 push record: 4f6b2ff4..7a256540 synced first-try, ls-remote == HEAD, no token",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "755eb96f7d1bdaf1433e90b8304c8a00920e4872",
+      "short": "755eb96f",
+      "date": "2026-12-26 02:29",
+      "message": "ENG RUN 44 bank: tm ch.4 'Cams and Followers' verify-first ground BEFORE any prose — pin_check_tm4.py 113/113 ALL GREEN (the VALVE-CAM register: omega 20 rad/s carried, roller 15, base 40, prime 55, stroke 30, SHM rise 120 / dwell 30 / uarm return 120 / dwell 90; the C1 four-law price ledger, C2 pitch+profile coordinates with the dwell-arc and tangency witnesses, C3 pressure-angle census + base-circle/offset levers + curvature census + the stressed undercutter with the 90.5 fix), probe_tm4_keys.py FREE-seated tom401/402/403 vs the fresh 794-distinct LIVE census zero-collision, TM_CH04_MASTER_PLAN.md + 3 self-contained specs banked, REFERENCE_EXTRACT (Khurmi ch.20 + METU 8-4a + web corroboration) + SOURCE_LOG eng-tm-ch04-ground, .gitignore RUN 44 whitelist",
+      "filesChanged": 11,
+      "insertions": 1382,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch04-wip/TM_CH04_MASTER_PLAN.md",
+          "add": 221,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch04-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch04-wip/refs/REFERENCE_EXTRACT.md",
+          "add": 100,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch04-wip/seated_keys.json",
+          "add": 32,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch04-wip/spec-tom401.md",
+          "add": 143,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch04-wip/spec-tom402.md",
+          "add": 143,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch04-wip/spec-tom403.md",
+          "add": 156,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_tm4.py",
+          "add": 482,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_tm4_keys.py",
+          "add": 73,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 252,
+    "chaptersWritten": 253,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1136,
-    "wordsAuthored": 8733092,
-    "termsDefined": 10144,
-    "quizItems": 5680,
-    "exerciseQuestions": 13059,
+    "lessonsWritten": 1139,
+    "wordsAuthored": 8751636,
+    "termsDefined": 10168,
+    "quizItems": 5695,
+    "exerciseQuestions": 13096,
     "blockTotals": {
-      "para": 26290,
-      "callout": 7084,
-      "heading": 7530,
+      "para": 26340,
+      "callout": 7085,
+      "heading": 7556,
       "list": 987,
-      "terms": 1454,
+      "terms": 1457,
       "image": 152,
       "equation": 1286,
-      "figure": 4241,
+      "figure": 4259,
       "derivation": 1772,
-      "table": 2324,
+      "table": 2328,
       "example": 3888,
-      "quiz": 1136,
-      "exercises": 1140,
+      "quiz": 1139,
+      "exercises": 1143,
       "formula": 3182,
       "algorithm": 586,
       "definition": 3,

@@ -2,14 +2,16 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
 
 /**
  * Theory of Machines — the third book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN PROGRESS (ENG RUN 43, 2026-12-26) — ch.1 'Mechanisms and Inversion'
- * COMPLETE (4 of 4), ch.2 'Velocity Analysis' COMPLETE (3 of 3) and ch.3 'Acceleration Analysis' COMPLETE (4 of 4 —
- * closed ENG RUN 43); ch.4 'Cam Dynamics' through ch.10 'Vibrations'
- * planned (32 planned lessons remaining).
+ * STATUS: IN PROGRESS (ENG RUN 44, 2026-12-26) — ch.1 'Mechanisms and Inversion'
+ * COMPLETE (4 of 4), ch.2 'Velocity Analysis' COMPLETE (3 of 3) and ch.3 'Acceleration Analysis' COMPLETE (4 of 4) and
+ * ch.4 'Cams and Followers' COMPLETE (3 of 3 — closed ENG RUN 44);
+ * ch.5 'Toothed Gearing' through ch.10 'Vibrations' planned (29 planned
+ * lessons remaining).
  * Lesson ids use the `tom-` prefix (verified unused across all existing ids).
  *
  * POSITIONING (no-duplication contract): Theory of Machines owns mechanism kinematics, gearing, governors, balancing, gyroscopics and vibrations. Machine Design grows the element design (gear tooth as a loaded member, brake capacity); Engineering Mechanics owns the bare kinetics theorems; Robotics and Automation inherits the kinematic machinery for manipulators; the vibrations arc serves every branch that spins or oscillates.
@@ -34,20 +36,7 @@ const chapters: Chapter[] = [
   chapter1,
   chapter2,
   chapter3,
-  {
-    number: 4,
-    slug: 'cams-and-followers',
-    title: 'Cams and Followers',
-    summary:
-      'Cam nomenclature and follower types; displacement diagrams (uniform, SHM, uniform acceleration-retardation, cycloidal) with their velocity/acceleration prices; cam profiles constructed graphically for translating and oscillating followers; pressure angle and undercutting named honestly.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Displacement Diagrams and Their Prices',
-      'Constructing the Cam Profile',
-      'Pressure Angle and Undercutting',
-    ],
-  },
+  chapter4,
   {
     number: 5,
     slug: 'toothed-gearing',
