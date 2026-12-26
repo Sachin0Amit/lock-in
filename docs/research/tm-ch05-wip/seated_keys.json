@@ -1,0 +1,33 @@
+{
+ "seatedAt": "2026-12-26T08:26:00Z",
+ "probe": "probe_tm5_keys.py",
+ "census": {
+  "lessons": 1139,
+  "distinct": 797,
+  "dumpedAt": "2026-12-26T08:21:39.103Z"
+ },
+ "keys": {
+  "tom501": [
+   0,
+   2,
+   4,
+   3,
+   3
+  ],
+  "tom502": [
+   1,
+   1,
+   2,
+   0,
+   4
+  ],
+  "tom503": [
+   4,
+   0,
+   1,
+   4,
+   2
+  ]
+ },
+ "vsLiveMinSpread": 1
+}

@@ -2596,3 +2596,26 @@ docs/research/tm-ch04-wip/refs/khurmi-ch20.txt
 !/scripts/e2e-tm4-lesson.page.js
 !/scripts/run44-dom-expanded.sh
 !/tsconfig.tm-ch04.json
+
+# --- ENG RUN 45 (theory-of-machines ch.5 toothed gearing) whitelist + untracked working copies ---
+!/docs/research/tm-ch05-wip/
+!/docs/research/tm-ch05-wip/TM_CH05_MASTER_PLAN.md
+!/docs/research/tm-ch05-wip/spec-tom501.md
+!/docs/research/tm-ch05-wip/spec-tom502.md
+!/docs/research/tm-ch05-wip/spec-tom503.md
+!/docs/research/tm-ch05-wip/seated_keys.json
+!/docs/research/tm-ch05-wip/quiz_census.json
+!/docs/research/tm-ch05-wip/part-tom501.ts
+!/docs/research/tm-ch05-wip/part-tom502.ts
+!/docs/research/tm-ch05-wip/part-tom503.ts
+!/docs/research/tm-ch05-wip/refs/REFERENCE_EXTRACT.md
+docs/research/tm-ch05-wip/refs/khurmi-tom.pdf
+docs/research/tm-ch05-wip/refs/khurmi-ch11.txt
+docs/research/tm-ch05-wip/*.expanded.json
+!/scripts/pin_check_tm5.py
+!/scripts/probe_tm5_keys.py
+!/scripts/assemble_tm5.py
+!/scripts/verify-tm-ch05.ts
+!/scripts/e2e-tm5.sh
+!/scripts/e2e-tm5-lesson.page.js
+!/tsconfig.tm-ch05.json
