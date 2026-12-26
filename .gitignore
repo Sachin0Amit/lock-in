@@ -2572,3 +2572,27 @@ docs/research/tm-ch03-wip/refs/khurmi-ch08-scan.txt
 !/scripts/e2e-mod4.sh
 !/scripts/e2e-mod4-lesson.page.js
 !/tsconfig.mod-ch04.json
+
+# --- ENG RUN 44 (theory-of-machines ch.4 cams) whitelist + untracked working copies ---
+!/docs/research/tm-ch04-wip/
+!/docs/research/tm-ch04-wip/TM_CH04_MASTER_PLAN.md
+!/docs/research/tm-ch04-wip/spec-tom401.md
+!/docs/research/tm-ch04-wip/spec-tom402.md
+!/docs/research/tm-ch04-wip/spec-tom403.md
+!/docs/research/tm-ch04-wip/seated_keys.json
+!/docs/research/tm-ch04-wip/quiz_census.json
+!/docs/research/tm-ch04-wip/part-tom401.ts
+!/docs/research/tm-ch04-wip/part-tom402.ts
+!/docs/research/tm-ch04-wip/part-tom403.ts
+!/docs/research/tm-ch04-wip/refs/REFERENCE_EXTRACT.md
+docs/research/tm-ch04-wip/refs/khurmi-tom.pdf
+docs/research/tm-ch04-wip/refs/khurmi-full.txt
+docs/research/tm-ch04-wip/refs/khurmi-ch20.txt
+!/scripts/pin_check_tm4.py
+!/scripts/probe_tm4_keys.py
+!/scripts/assemble_tm4.py
+!/scripts/verify-tm-ch04.ts
+!/scripts/e2e-tm4.sh
+!/scripts/e2e-tm4-lesson.page.js
+!/scripts/run44-dom-expanded.sh
+!/tsconfig.tm-ch04.json
