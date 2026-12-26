@@ -132,13 +132,13 @@ const tomLF1 = (): string => {
   const ryy = cy - (55 + progS(60)) * sc * Math.sin(a60)
   g.push(tomLLine(ryx, ryy - 4, ryx, 62, c401.mid, 2))
   g.push(tomLRect(ryx - 12, 48, 24, 12, c401.white, c401.mid, 1.6))
-  g.push(tomLTxt(ryx + 16, 58, 'guide', 10, c401.mid, 'start'))
+  g.push(tomLTxt(ryx + 40, 56, 'guide', 10, c401.mid, 'start'))
   g.push(tomLCirc(ryx, ryy, rr, c401.white, c401.amber, 2.4))
   g.push(tomLDot(ryx, ryy, c401.amber, 3))
-  g.push(tomLHalo(ryx + 26, ryy - 6, 'roller centre = trace point', 10, c401.amber, 'start'))
+  g.push(tomLHalo(ryx + 40, ryy - 34, 'roller centre = trace point', 10, c401.amber, 'start'))
   // the lift arrow along the axis
   g.push(tomLArrow(ryx, ryy + rr + 6, ryx, ryy - 34, c401.red, 2.6))
-  g.push(tomLHalo(ryx + 12, ryy - 14, 'lift S = 30 mm', 10.5, c401.red, 'start'))
+  g.push(tomLHalo(ryx, ryy + 44, 'lift S = 30 mm', 10.5, c401.red))
   g.push(tomLTxt(cx, 330, 'base circle 40 mm — the smallest circle to the working profile', 10.5, c401.teal))
   g.push(tomLTxt(cx, 348, 'prime circle 55 mm — the smallest circle to the PITCH curve', 10.5, c401.orange))
   // the four contact families legend
@@ -149,7 +149,7 @@ const tomLF1 = (): string => {
     g.push(tomLRect(fx - 68, fy - 22, 150, 54, c401.white, c401.sep, 1.4, 6))
     g.push(tomLBadge(fx - 50, fy - 4, String(i + 1)))
     g.push(tomLTxt(fx + 6, fy - 2, fam1[0], 11, c401.tealInk, 'middle', '700'))
-    g.push(tomLTxt(fx + 6, fy + 16, fam1[1], 8.8, c401.mid))
+    g.push(tomLTxt(fx + 6, fy + 20, fam1[1], 8.8, c401.mid))
   })
   g.push(tomLPill(400, 398, 'the cam PROGRAMS motion: the shape of the wheel is the displacement diagram made solid', 11.5))
   return tomLSvg(800, 424, 'The radial plate cam anatomy: a base circle of 40 millimetres carrying a schematic working profile, the vertical roller follower with a roller radius of 15 millimetres whose centre is the trace point, the lift arrow of 30 millimetres, and a legend naming the four follower contact families: knife edge, roller, flat faced and spherical.', g)
@@ -168,7 +168,7 @@ const tomLF2 = (): string => {
   g.push(tomLArrow(x0 - 14, y0 + 4, x0 - 14, y0 - hgt - 14, c401.mid, 1.8))
   g.push(tomLArrow(x0 - 4, y0, x1 + 22, y0, c401.mid, 1.8))
   g.push(tomLTxt(x0 - 24, y0 - hgt - 4, 's mm', 10.5, c401.mid, 'end'))
-  g.push(tomLTxt(x1 + 22, y0 + 16, 'cam angle, deg', 10.5, c401.mid, 'end'))
+  g.push(tomLTxt(x1 + 22, y0 + 30, 'cam angle, deg', 10.5, c401.mid, 'end'))
   for (let d = 15; d <= 120; d += 15) {
     g.push(tomLLine(px(d), y0, px(d), y0 + 4, c401.sep, 1.4))
     g.push(tomLTxt(px(d), y0 + 16, String(d), 9.5, c401.mid))
@@ -220,11 +220,11 @@ const tomLF3 = (): string => {
   g.push(tomLLine(cx, cy, pxx, pyy, c401.amber, 2.4))
   g.push(tomLDot(pxx, pyy, c401.amber, 5))
   g.push(tomLHalo(pxx + 14, pyy - 8, 'P', 11, c401.amber, 'start'))
-  g.push(tomLTxt(cx + 34, cy + 16, 'R = S/2 = 15', 10, c401.teal))
+  g.push(tomLTxt(cx + 34, cy + 16, 'R = S/2 = 15', 11, c401.teal))
   // the projection to the s-axis (the follower read)
   g.push(tomLArrow(pxx + 8, pyy, 392, pyy, c401.orange, 2.2, ))
   g.push(tomLDot(392, pyy, c401.orange, 4))
-  g.push(tomLHalo(396, pyy + 4, 'the projection IS s(phi)', 10, c401.orange, 'start'))
+  g.push(tomLHalo(396, pyy - 14, 'the projection IS s(phi)', 10, c401.orange, 'end'))
   // the projection equals (S/2)(1 - cos(pi*phi/beta)) note
   g.push(tomLRect(430, 66, 330, 176, c401.white, c401.sep, 1.4, 8))
   g.push(tomLTxt(595, 92, 'THE ONE-LINE DERIVATION', 10.5, c401.tealInk, 'middle', '700'))
@@ -272,8 +272,8 @@ const tomLF4 = (): string => {
   })
   g.push(tomLLine(bx - 10, y0, bx + 4 * (bw + gap) - gap + 16, y0, c401.mid, 1.8))
   // the shared-slope note
-  g.push(tomLLine(bx + 2 * (bw + gap) + bw / 2, y0 - 572.9577951 * scale - 12, bx + 3 * (bw + gap) + bw / 2, y0 - 572.9577951 * scale - 12, c401.mid, 1.2, '3 3'))
-  g.push(tomLHalo(bx + 3 * (bw + gap) + 6, y0 - 572.9577951 * scale - 16, 'same peak slope: both laws price 2\u03C9S/\u03B2', 9.5, c401.mid, 'start'))
+  g.push(tomLLine(bx + 2 * (bw + gap) + bw / 2, y0 - 572.9577951 * scale, bx + 3 * (bw + gap) + bw / 2, y0 - 572.9577951 * scale, c401.mid, 1.2, '3 3'))
+  g.push(tomLHalo(bx + 30, 60, 'same peak slope: both laws price 2\u03C9S/\u03B2', 9.5, c401.mid, 'start'))
   g.push(tomLTxt(400, 348, 'uniform velocity runs the slowest peak — and is still the only law never used raw', 10, c401.mid))
   g.push(tomLPill(400, 378, 'v_max: uniform 286.4789 | SHM 450 EXACT | uarm = cycloidal 572.9578 mm s\u207B\u00B9', 11.5))
   return tomLSvg(800, 402, 'The velocity price ledger as four bars on the same 120 degree rise register: uniform velocity 286.4789, simple harmonic motion 450 exactly, uniform acceleration retardation and cycloidal both 572.9578 millimetres per second, the last two sharing the same peak slope of 2 omega S over beta.', g)
@@ -780,7 +780,7 @@ const tomMF1 = (): string => {
     g.push(tomMHalo(lx, ly, `phi = ${P[0]}\u00B0, r = ${r.toFixed(4)}`, 9.5, P[1]))
   })
   g.push(tomMDot(cx, cy, c402.ink, 4))
-  g.push(tomMTxt(cx - 16, cy + 16, 'O (cam centre, fixed)', 10.5, c402.ink, 'start'))
+  g.push(tomMTxt(cx + 20, cy + 32, 'O (fixed)', 10.5, c402.ink))
   g.push(tomMTxt(620, 96, 'the cam never moves in the', 10, c402.mid, 'start'))
   g.push(tomMTxt(620, 112, 'drawing; the follower axis', 10, c402.mid, 'start'))
   g.push(tomMTxt(620, 128, 'swings BACK through phi', 10, c402.mid, 'start'))
@@ -813,9 +813,9 @@ const tomMF2 = (): string => {
     g.push(tomMDot(cx + r * sc * Math.cos(a), cy - r * sc * Math.sin(a), d % 90 === 0 ? c402.red : c402.ink, d % 90 === 0 ? 3.5 : 2.4))
   }
   g.push(tomMDot(cx, cy, c402.ink, 4))
-  g.push(tomMHalo(cx - 6, cy + 172, 'prime circle 55 (dashed orange)', 10, c402.orange, 'start'))
-  g.push(tomMHalo(cx - 6, cy + 190, 'max ring 85 (dotted grey) — the dwell shelf\u2019s radius', 10, c402.mid, 'start'))
-  g.push(tomMHalo(cx - 6, cy + 154, 'base circle 40 (the panel disc)', 10, c402.mid, 'start'))
+  g.push(tomMHalo(cx - 6, cy + 166, 'prime circle 55 (dashed orange)', 10, c402.orange, 'start'))
+  g.push(tomMHalo(cx - 6, cy + 184, 'max ring 85 (dotted grey) — the dwell shelf\u2019s radius', 10, c402.mid, 'start'))
+  g.push(tomMHalo(cx - 6, cy + 148, 'base circle 40 (the panel disc)', 10, c402.mid, 'start'))
   // the radius table strip
   g.push(tomMRect(498, 62, 286, 262, c402.white, c402.sep, 1.5, 8))
   g.push(tomMTxt(641, 84, 'r(\u03C6) = 55 + s(\u03C6) AT 15\u00B0 STATIONS', 10.5, c402.tealInk, 'middle', '700'))
@@ -826,8 +826,8 @@ const tomMF2 = (): string => {
     g.push(tomMTxt(576, y, '\u2192', 9.6, c402.sep))
     g.push(tomMTxt(590, y, row[1], 9.6, c402.ink, 'start'))
   })
-  g.push(tomMPill(400, 388, 'max pitch radius 85 EXACT, min 55 EXACT \u2014 the dwell shelves are the prime-circle arcs', 11.5))
-  return tomMSvg(800, 412, 'The pitch curve drawn to scale from the program: the trace point sweeping from the prime circle of 55 millimetres up to the 85 millimetre shelf across the 120 degree simple-harmonic rise, holding the shelf, unwinding the 120 degree uarm return and riding the bottom shelf, with the full 15 degree radius table listed.', g)
+  g.push(tomMPill(400, 428, 'max pitch radius 85 EXACT, min 55 EXACT \u2014 the dwell shelves are the prime-circle arcs', 11.5))
+  return tomMSvg(800, 448, 'The pitch curve drawn to scale from the program: the trace point sweeping from the prime circle of 55 millimetres up to the 85 millimetre shelf across the 120 degree simple-harmonic rise, holding the shelf, unwinding the 120 degree uarm return and riding the bottom shelf, with the full 15 degree radius table listed.', g)
 }
 
 // ------------------------------------------------------------------
@@ -903,8 +903,8 @@ const tomMF4b = (): string => {
   const nose = RB402 + S402
   g.push(tomMArrow(cx, cy, cx + nose * sc, cy, c402.red, 2))
   g.push(tomMHalo(cx + nose * sc + 6, cy - 6, 'nose 70 = base + stroke', 10, c402.red, 'start'))
-  g.push(tomMHalo(cx - RB402 * sc - 8, cy + 4, '40', 10, c402.mid, 'end'))
-  g.push(tomMHalo(cx + RP402 * sc * Math.cos(Math.PI / 4), cy - RP402 * sc * Math.sin(Math.PI / 4) - 8, 'prime 55', 9.5, c402.orange))
+  g.push(tomMHalo(cx - RB402 * sc - 8, cy + 4, '40', 11, c402.mid, 'end'))
+  g.push(tomMHalo(cx + RP402 * sc * Math.cos(Math.PI / 4), cy - RP402 * sc * Math.sin(Math.PI / 4) - 8, 'prime 55', 10.5, c402.orange))
   // the read panel
   g.push(tomMRect(520, 70, 264, 240, c402.white, c402.sep, 1.5, 8))
   g.push(tomMTxt(652, 92, 'THE PROFILE\u2019S OWN LEDGER', 10.5, c402.tealInk, 'middle', '700'))
@@ -923,9 +923,9 @@ const tomMF4b = (): string => {
 // ------------------------------------------------------------------
 const tomMF5 = (): string => {
   const g: string[] = []
-  g.push(tomMTxt(400, 22, 'THE 15-MILLIMETRE BAND — PITCH CURVE, ROLLER, PROFILE', 11.5, c402.ink))
+  g.push(tomMTxt(400, 13, 'THE 15-MILLIMETRE BAND — PITCH CURVE, ROLLER, PROFILE', 11.5, c402.ink))
   // a magnified nose section
-  const cx = 220, cy = 190, sc = 4.2
+  const cx = 220, cy = 356, sc = 4.2
   const prof: [number, number][] = []
   for (let d = 40; d <= 90; d += 1) {
     const q = profilePt2(d)
@@ -949,10 +949,10 @@ const tomMF5 = (): string => {
   g.push(tomMDot(px, py, c402.amber, 4))
   g.push(tomMDot(qx, qy, c402.red, 4))
   g.push(tomMArrow(qx, qy, px, py, c402.red, 2.2))
-  g.push(tomMHalo((qx + px) / 2 + 10, (qy + py) / 2, 'exactly 15.0000000', 10, c402.red, 'start'))
-  g.push(tomMHalo(px + 20, py - 14, 'roller centre = trace point', 9.5, c402.amber, 'start'))
-  g.push(tomMHalo(qx - 10, qy + 18, 'working profile', 9.5, c402.teal, 'end'))
-  g.push(tomMHalo(px + 26, py + 18, 'pitch curve (dashed)', 9.5, c402.amber, 'start'))
+  g.push(tomMHalo(qx - 14, qy + 24, 'exactly 15.0000000', 10, c402.red, 'end'))
+  g.push(tomMHalo(px - 75, py + 4, 'roller centre = trace point', 9.5, c402.amber, 'end'))
+  g.push(tomMHalo(qx - 10, qy + 38, 'working profile', 9.5, c402.teal, 'end'))
+  g.push(tomMHalo(px - 70, py + 30, 'pitch curve (dashed)', 9.5, c402.amber, 'end'))
   // the recipe deck on the right
   const moves: [string, string][] = [
     ['1', 'draw the base circle 40 and the prime circle 55'],
@@ -1027,7 +1027,7 @@ const tomMS1 = (): string => {
     ['profile cost', 'none (profile = pitch curve)', 'the 15 mm inward offset', 'slope-constrained profile'],
     ['the register\u2019s call', 'rejected', 'SHIPPED', 'the valve-train alternative'],
   ]
-  const tx = 60, ty = 44, cw = [128, 214, 214, 214]
+  const tx = 60, ty = 44, cw = [120, 200, 200, 200]
   let acc = tx
   rows[0].forEach((H, i) => {
     g.push(tomMRect(acc, ty, cw[i], 26, c402.panel, c402.ink, 1.4))
@@ -1428,7 +1428,7 @@ const tomNF1 = (): string => {
     'at the pose drawn: 22.5 / 70',
   ]
   rows.forEach((L, i) => g.push(tomNTxt(446, 196 + i * 17, L, 9.8, c403.ink, 'start')))
-  g.push(tomNPill(400, 300, 'too large \u03B1 and a reciprocating follower JAMS in its bearings \u2014 the force dial of the whole chapter', 11.5))
+  g.push(tomNPill(480, 300, 'too large \u03B1 and a reciprocating follower JAMS \u2014 the force dial', 11.5))
   return tomNSvg(800, 326, 'The pressure angle anatomy at the 60 degree pose: the radial follower axis, the contact normal leaning off it by alpha, the alpha arc reading 17.8188889 degrees, and the cost panel splitting the contact force into the axial lift component proportional to cos alpha and the side thrust proportional to sin alpha, with the inline law tan alpha equals the slope over the radius.', g)
 }
 
@@ -1449,7 +1449,7 @@ const tomNF2 = (): string => {
   g.push(tomNArrow(x0 - 14, y0 + 4, x0 - 14, 62, c403.mid, 1.8))
   g.push(tomNArrow(x0 - 4, y0, x1 + 22, y0, c403.mid, 1.8))
   g.push(tomNTxt(x0 - 24, 74, 'deg', 10, c403.mid, 'end'))
-  g.push(tomNTxt(x1 + 24, y0 + 4, 'cam angle', 10, c403.mid, 'end'))
+  g.push(tomNTxt(x1 + 24, y0 + 22, 'cam angle', 10, c403.mid, 'start'))
   for (let d = 0; d <= 360; d += 60) {
     g.push(tomNLine(px(d), y0, px(d), y0 + 4, c403.sep, 1.4))
     g.push(tomNTxt(px(d), y0 + 16, String(d), 9.5, c403.mid))
@@ -1494,7 +1494,7 @@ const tomNF3 = (): string => {
   g.push(tomNArrow(x0 - 14, y0 + 4, x0 - 14, 66, c403.mid, 1.8))
   g.push(tomNArrow(x0 - 4, y0, x1 + 22, y0, c403.mid, 1.8))
   g.push(tomNTxt(x0 - 24, 78, 'deg', 10, c403.mid, 'end'))
-  g.push(tomNTxt(x1 + 26, y0 + 4, 'prime radius, mm', 10, c403.mid, 'end'))
+  g.push(tomNTxt(x1 + 26, y0 + 22, 'prime radius, mm', 10, c403.mid, 'end'))
   for (const rp of [40, 50, 60, 70, 80, 90, 100]) {
     g.push(tomNLine(px(rp), y0, px(rp), y0 + 4, c403.sep, 1.3))
     g.push(tomNTxt(px(rp), y0 + 16, String(rp), 9.5, c403.mid))
@@ -1517,7 +1517,7 @@ const tomNF3 = (): string => {
   g.push(tomNHalo(px(49.6196006) + 6, py(30) + 16, 'the requirement: prime 49.6196006 mm', 9.8, c403.red, 'start'))
   // the stressed point
   tomLDotN(g, px(45), py(32.4816366), c403.red)
-  g.push(tomNHalo(px(45) - 4, py(32.4816366) - 8, 'prime 45: 32.4816366\u00B0 \u2014 VIOLATES', 9.8, c403.red, 'end'))
+  g.push(tomNHalo(px(45) + 10, py(32.4816366) - 16, 'prime 45: 32.4816366\u00B0 \u2014 VIOLATES', 9.8, c403.red, 'start'))
   g.push(tomNPill(400, 314, 'base \u2265 49.6196006 \u2212 15 = 34.6196006 mm seats the uarm leg under the bar \u2014 our 40 mm passes with margin', 11.5))
   return tomNSvg(800, 340, 'The sizing lever: the uarm leg peak pressure angle falling as the prime radius grows, the 30 degree practice bar, our register point at prime 55 seating 22.2571049 degrees, the exact requirement prime 49.6196006 millimetres, and the stressed prime 45 violating at 32.4816366 degrees.', g)
 }
@@ -1548,8 +1548,8 @@ const tomNF4 = (): string => {
     g.push(tomNTxt(x + (3 * bw) / 4, y0 + 34, 'offset e = 15', 9, c403.orange))
   })
   g.push(tomNLine(bx - 12, y0, bx + 2 * (bw + gap) - gap + bw + 20, y0, c403.mid, 1.8))
-  g.push(tomNHalo(bx + bw + gap / 2 + 8, 108, 'the trade: \u221211.47\u00B0 on the rise,', 9.8, c403.orange, 'start'))
-  g.push(tomNHalo(bx + bw + gap / 2 + 8, 126, '+10.47\u00B1 on the return \u2014 never free', 9.8, c403.orange, 'start'))
+  g.push(tomNHalo(bx + bw + gap / 2 + 8, 94, 'the trade: \u221211.47\u00B0 on the rise,', 9.8, c403.orange, 'start'))
+  g.push(tomNHalo(bx + bw + gap / 2 + 8, 112, '+10.47\u00B1 on the return \u2014 never free', 9.8, c403.orange, 'start'))
   g.push(tomNTxt(400, 316, 'd\u2080 = \u221A(55\u00B2 \u2212 15\u00B2) = 52.9150262 mm; the numerator gains or loses the e term by leg direction', 10, c403.mid))
   g.push(tomNPill(400, 344, 'rise \u03B1_max 17.8188889 \u2192 6.3488562\u00B0 | return \u03B1_max 22.2571049 \u2192 32.7281997\u00B0 \u2014 the honest bill', 11.5))
   return tomNSvg(800, 370, 'The offset trade strip: two bar pairs comparing inline and offset pressure-angle maxima, the SHM rise falling from 17.8188889 to 6.3488562 degrees while the uarm return rises from 22.2571049 to 32.7281997 degrees, with the axis-distance note d0 equals the square root of 55 squared minus 15 squared.', g)
@@ -1583,9 +1583,9 @@ const tomNF5 = (): string => {
   }
   g.push(tomNPoly(curve, c403.teal, 2.6))
   tomLDotN(g, px(0), py(142.3529412), c403.orange)
-  g.push(tomNHalo(px(0) + 10, py(142.3529412) - 4, '\u03C1(0\u00B0) = 142.3529412', 9.5, c403.orange, 'start'))
+  g.push(tomNHalo(px(0) + 26, py(142.3529412) - 4, '\u03C1(0\u00B0) = 142.3529412', 9.5, c403.orange, 'start'))
   tomLDotN(g, px(210), py(51.1669797), c403.red)
-  g.push(tomNHalo(px(210) + 6, py(51.1669797) - 10, '\u03C1_min 51.1669797 at 210\u00B0', 9.5, c403.red, 'start'))
+  g.push(tomNHalo(px(210) - 8, py(51.1669797) - 10, '\u03C1_min 51.1669797 at 210\u00B0', 9.5, c403.red, 'end'))
   g.push(tomNHalo(px(300), py(55) - 10, 'dwell arcs: \u03C1 = the radius itself (55)', 9.5, c403.mid))
   g.push(tomNPill(400, 312, 'the margin: 51.1669797 \u2212 15 = 36.1669797 mm of safety \u2014 the register rides the nose without gouging', 11.5))
   return tomNSvg(800, 338, 'The pitch curvature census across the program: rho starting at 142.3529412 at the rise start, dipping to the program minimum 51.1669797 at the 210 degree return mid-leg, holding 55 on the dwell arcs, all far above the roller radius bar of 15 that marks the undercutting condition.', g)
@@ -1614,7 +1614,7 @@ const tomNF6 = (): string => {
   const py = (rho: number): number => y0 - ((rho / 260) * 150)
   g.push(tomNArrow(x0 - 14, y0 + 4, x0 - 14, 66, c403.mid, 1.8))
   g.push(tomNArrow(x0 - 4, y0, x1 + 20, y0, c403.mid, 1.8))
-  g.push(tomNTxt(x1 + 24, y0 + 4, 'x = \u03C6/\u03B2', 10, c403.mid, 'end'))
+  g.push(tomNTxt(x1 + 8, y0 + 22, 'x = \u03C6/\u03B2', 10, c403.mid, 'end'))
   for (const rl of [-50, 0, 100, 200]) {
     g.push(tomNLine(x0 - 4, py(rl), x1, py(rl), c403.sep, 1, '3 4'))
     g.push(tomNHalo(x0 + 4, py(rl) - 3, String(rl), 9.5, c403.mid, 'start'))
@@ -1625,10 +1625,10 @@ const tomNF6 = (): string => {
   for (let i = 0; i <= 400; i++) {
     const x = i / 400
     const rho = rhoAt(x)
-    if (Number.isNaN(rho)) {
+    if (Number.isNaN(rho) || Math.abs(rho) > 120) {
       if (seg.length > 1) g.push(tomNPoly(seg, c403.amber, 2.6))
       seg = []
-      broken = true
+      if (Number.isNaN(rho)) broken = true
     } else {
       seg.push([px(x), py(rho)])
     }
@@ -1647,7 +1647,7 @@ const tomNF6 = (): string => {
   g.push(tomNTxt(685, 86, 'THE STRESSED LEDGER', 10.5, c403.tealInk, 'middle', '700'))
   const rows: string[] = ['prime 35 (base 20)', 'lift 45, leg 90\u00B0', 'r\u2033(0) = 90 EXACT', '\u03C1(0) = \u221222.2727273', 'zero crossing x = 0.1956065', 'undercut: 19.70075 % of the leg', 'fix: prime \u2265 90.5 mm']
   rows.forEach((L, i) => g.push(tomNTxt(600, 110 + i * 22, L, 9.4, i >= 4 ? c403.red : c403.ink, 'start')))
-  g.push(tomNPill(400, 288, 'the undercutting condition: \u03C1_pitch < r_roller \u2014 the roller cannot ride the curve without gouging the profile', 11.5))
+  g.push(tomNPill(400, 296, 'the undercutting condition: \u03C1_pitch < r_roller \u2014 the roller cannot ride the curve without gouging the profile', 11.5))
   return tomNSvg(800, 314, 'The stressed variant failure: the pitch curvature of a prime 35 lift 45 90 degree SHM leg starting negative at minus 22.2727273, running through infinity at the x equals 0.1956065 sign flip, undercutting 19.7 percent of the leg against the roller bar of 15, with the fix prime 90.5 millimetres in the ledger panel.', g)
 }
 

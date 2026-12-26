@@ -1,0 +1,1480 @@
+[
+ {
+  "file": "ch5 L5.1 #118",
+  "cap": "The law of gearing geometry",
+  "issues": [
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "THE LAW OF GEARING: THE COMMON NORMAL AT CONTACT MUST PASS THROUGH THE PITCH POINT",
+    "g": "circle#1",
+    "aAt": [
+     112,
+     13,
+     576,
+     13
+    ],
+    "at": [
+     428,
+     17
+    ]
+   },
+   {
+    "type": "TEXT/LINE",
+    "a": "P (pitch point)",
+    "g": "line#1",
+    "aAt": [
+     231,
+     167,
+     74,
+     12
+    ],
+    "at": [
+     242,
+     168
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "fig 5.1.2 \u2014 the ratio stays constant only when every contact normal crosses the line of centres at the same fixed P",
+    "g": "circle#1",
+    "aAt": [
+     102,
+     287,
+     596,
+     12
+    ],
+    "at": [
+     672,
+     287
+    ]
+   },
+   {
+    "type": "CLIP/circle",
+    "g": "circle#1",
+    "at": [
+     647,
+     312
+    ],
+    "vb": [
+     0,
+     0,
+     800,
+     310
+    ]
+   }
+  ]
+ },
+ {
+  "file": "ch5 L5.1 #119",
+  "cap": "Involute construction",
+  "issues": [
+   {
+    "type": "TEXT/LINE",
+    "a": "THE INVOLUTE: A TAUT STRING UNWINDING FROM THE BASE CIRCLE (rb = 46.985 mm)",
+    "g": "line#2",
+    "aAt": [
+     156,
+     13,
+     488,
+     13
+    ],
+    "at": [
+     288,
+     27
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "THE INVOLUTE: A TAUT STRING UNWINDING FROM THE BASE CIRCLE (rb = 46.985 mm)",
+    "g": "circle#6",
+    "aAt": [
+     156,
+     13,
+     488,
+     13
+    ],
+    "at": [
+     292,
+     17
+    ]
+   },
+   {
+    "type": "TEXT/POLYLINE",
+    "a": "THE INVOLUTE: A TAUT STRING UNWINDING FROM THE BASE CIRCLE (rb = 46.985 mm)",
+    "g": "polyline#11",
+    "aAt": [
+     156,
+     13,
+     488,
+     13
+    ],
+    "at": [
+     271,
+     27
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "base circle",
+    "g": "circle#7",
+    "aAt": [
+     213,
+     173,
+     55,
+     12
+    ],
+    "at": [
+     244,
+     178
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "fig 5.1.3 \u2014 the involute of our register: unwind length rb\u00b7\u03b8, trace point at (x, y) computed exactly",
+    "g": "circle#0",
+    "aAt": [
+     149,
+     287,
+     502,
+     12
+    ],
+    "at": [
+     262,
+     286
+    ]
+   }
+  ]
+ },
+ {
+  "file": "ch5 L5.1 #121",
+  "cap": "The line of action",
+  "issues": [
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "THE LINE OF ACTION \u2014 COMMON TANGENT TO BOTH BASE CIRCLES, THROUGH THE PITCH POINT",
+    "g": "circle#1",
+    "aAt": [
+     121,
+     13,
+     558,
+     13
+    ],
+    "at": [
+     522,
+     25
+    ]
+   },
+   {
+    "type": "TEXT/LINE",
+    "a": "fig 5.1.4 \u2014 one fixed line carries every contact: the involute signature, with \u03c6 = 20\u00b0 set by the pair",
+    "g": "line#0",
+    "aAt": [
+     146,
+     285,
+     508,
+     12
+    ],
+    "at": [
+     242,
+     292
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "fig 5.1.4 \u2014 one fixed line carries every contact: the involute signature, with \u03c6 = 20\u00b0 set by the pair",
+    "g": "circle#1",
+    "aAt": [
+     146,
+     285,
+     508,
+     12
+    ],
+    "at": [
+     631,
+     289
+    ]
+   },
+   {
+    "type": "CLIP/circle",
+    "g": "circle#1",
+    "at": [
+     578,
+     311
+    ],
+    "vb": [
+     0,
+     0,
+     800,
+     306
+    ]
+   }
+  ]
+ },
+ {
+  "file": "ch5 L5.1 #122",
+  "cap": "Centre-distance insensitivity",
+  "issues": [
+   {
+    "type": "TEXT/TEXT",
+    "a": "STRETCH THE CENTRE DISTANCE 6 PERCENT \u2014 THE RATIO STILL READS 2.000",
+    "b": "Rb unchanged",
+    "aAt": [
+     176,
+     13,
+     448,
+     13
+    ],
+    "bAt": [
+     174,
+     7,
+     70,
+     12
+    ],
+    "ov": [
+     67.4,
+     5.2
+    ]
+   },
+   {
+    "type": "TEXT/TEXT",
+    "a": "STRETCH THE CENTRE DISTANCE 6 PERCENT \u2014 THE RATIO STILL READS 2.000",
+    "b": "a = 159 \u2192 ratio still 2.000",
+    "aAt": [
+     176,
+     13,
+     448,
+     13
+    ],
+    "bAt": [
+     198,
+     7,
+     131,
+     12
+    ],
+    "ov": [
+     130.6,
+     5.2
+    ]
+   },
+   {
+    "type": "TEXT/TEXT",
+    "a": "a = 150 \u2192 ratio 2.000",
+    "b": "rb unchanged",
+    "aAt": [
+     175,
+     224,
+     109,
+     12
+    ],
+    "bAt": [
+     117,
+     231,
+     66,
+     12
+    ],
+    "ov": [
+     8.7,
+     4.2
+    ]
+   },
+   {
+    "type": "TEXT/TEXT",
+    "a": "Rb unchanged",
+    "b": "a = 159 \u2192 ratio still 2.000",
+    "aAt": [
+     174,
+     7,
+     70,
+     12
+    ],
+    "bAt": [
+     198,
+     7,
+     131,
+     12
+    ],
+    "ov": [
+     45.5,
+     11.6
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "STRETCH THE CENTRE DISTANCE 6 PERCENT \u2014 THE RATIO STILL READS 2.000",
+    "g": "circle#3",
+    "aAt": [
+     176,
+     13,
+     448,
+     13
+    ],
+    "at": [
+     363,
+     25
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "rb 46.985",
+    "g": "circle#2",
+    "aAt": [
+     128,
+     91,
+     44,
+     12
+    ],
+    "at": [
+     131,
+     94
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "a = 150 \u2192 ratio 2.000",
+    "g": "circle#3",
+    "aAt": [
+     175,
+     224,
+     109,
+     12
+    ],
+    "at": [
+     265,
+     232
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "fig 5.1.6 \u2014 the ratio rides the BASE radii: rb/Rb = 0.5 at every centre distance; only \u03c6 and the pressure line move",
+    "g": "circle#3",
+    "aAt": [
+     106,
+     285,
+     587,
+     12
+    ],
+    "at": [
+     415,
+     286
+    ]
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "Rb 93.969",
+    "aAt": [
+     284,
+     42,
+     47,
+     12
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   }
+  ]
+ },
+ {
+  "file": "ch5 L5.1 sol #123",
+  "cap": "Sliding velocity law",
+  "issues": [
+   {
+    "type": "TEXT/POLYLINE",
+    "a": "fig s1 \u2014 the V-law: zero at the pitch point, linear both legs, the approach tip sliding faster (0.379 > 0.344)",
+    "g": "polyline#4",
+    "aAt": [
+     129,
+     285,
+     542,
+     12
+    ],
+    "at": [
+     338,
+     297
+    ]
+   },
+   {
+    "type": "CLIP/polyline",
+    "g": "polyline#4",
+    "at": [
+     140,
+     424
+    ],
+    "vb": [
+     0,
+     0,
+     800,
+     306
+    ]
+   }
+  ]
+ },
+ {
+  "file": "ch5 L5.2 #125",
+  "cap": "Tooth anatomy",
+  "issues": [
+   {
+    "type": "TEXT/TEXT",
+    "a": "THE ANATOMY OF OUR PINION TOOTH \u2014 EVERY MILLIMETRE NAMED",
+    "b": "the mating tip stops 1.25 mm",
+    "aAt": [
+     205,
+     13,
+     391,
+     13
+    ],
+    "bAt": [
+     500,
+     11,
+     145,
+     12
+    ],
+    "ov": [
+     95.9,
+     9.2
+    ]
+   },
+   {
+    "type": "TEXT/TEXT",
+    "a": "pitch 50",
+    "b": "tip 55",
+    "aAt": [
+     397,
+     175,
+     38,
+     12
+    ],
+    "bAt": [
+     416,
+     175,
+     27,
+     12
+    ],
+    "ov": [
+     19,
+     11.6
+    ]
+   },
+   {
+    "type": "TEXT/PATH",
+    "a": "THE ANATOMY OF OUR PINION TOOTH \u2014 EVERY MILLIMETRE NAMED",
+    "g": "path#0",
+    "aAt": [
+     205,
+     13,
+     391,
+     13
+    ],
+    "at": [
+     277,
+     14
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "THE ANATOMY OF OUR PINION TOOTH \u2014 EVERY MILLIMETRE NAMED",
+    "g": "circle#0",
+    "aAt": [
+     205,
+     13,
+     391,
+     13
+    ],
+    "at": [
+     207,
+     26
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "THE ANATOMY OF OUR PINION TOOTH \u2014 EVERY MILLIMETRE NAMED",
+    "g": "circle#1",
+    "aAt": [
+     205,
+     13,
+     391,
+     13
+    ],
+    "at": [
+     330,
+     18
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "THE ANATOMY OF OUR PINION TOOTH \u2014 EVERY MILLIMETRE NAMED",
+    "g": "circle#2",
+    "aAt": [
+     205,
+     13,
+     391,
+     13
+    ],
+    "at": [
+     354,
+     13
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "pitch 50",
+    "g": "circle#5",
+    "aAt": [
+     397,
+     175,
+     38,
+     12
+    ],
+    "at": [
+     421,
+     182
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "tip 55",
+    "g": "circle#4",
+    "aAt": [
+     416,
+     175,
+     27,
+     12
+    ],
+    "at": [
+     439,
+     180
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "tip 55",
+    "g": "circle#5",
+    "aAt": [
+     416,
+     175,
+     27,
+     12
+    ],
+    "at": [
+     421,
+     182
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "dedendum = 1.25m = 6.25 mm",
+    "g": "circle#5",
+    "aAt": [
+     308,
+     91,
+     149,
+     12
+    ],
+    "at": [
+     437,
+     102
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "thickness 7.854 mm = p/2",
+    "g": "circle#5",
+    "aAt": [
+     319,
+     107,
+     127,
+     12
+    ],
+    "at": [
+     431,
+     115
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "whole depth 11.25 mm",
+    "g": "circle#5",
+    "aAt": [
+     325,
+     123,
+     113,
+     12
+    ],
+    "at": [
+     427,
+     128
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "face above pitch \u00b7 flank below",
+    "g": "circle#4",
+    "aAt": [
+     308,
+     139,
+     149,
+     12
+    ],
+    "at": [
+     440,
+     144
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "face above pitch \u00b7 flank below",
+    "g": "circle#5",
+    "aAt": [
+     308,
+     139,
+     149,
+     12
+    ],
+    "at": [
+     423,
+     141
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "fig 5.2.1 \u2014 the tooth anatomy and the breathing room: addendum, dedendum, clearance, working and whole depth",
+    "g": "circle#0",
+    "aAt": [
+     101,
+     287,
+     598,
+     12
+    ],
+    "at": [
+     333,
+     292
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "fig 5.2.1 \u2014 the tooth anatomy and the breathing room: addendum, dedendum, clearance, working and whole depth",
+    "g": "circle#1",
+    "aAt": [
+     101,
+     287,
+     598,
+     12
+    ],
+    "at": [
+     370,
+     288
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "fig 5.2.1 \u2014 the tooth anatomy and the breathing room: addendum, dedendum, clearance, working and whole depth",
+    "g": "circle#2",
+    "aAt": [
+     101,
+     287,
+     598,
+     12
+    ],
+    "at": [
+     395,
+     287
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "fig 5.2.1 \u2014 the tooth anatomy and the breathing room: addendum, dedendum, clearance, working and whole depth",
+    "g": "circle#4",
+    "aAt": [
+     101,
+     287,
+     598,
+     12
+    ],
+    "at": [
+     584,
+     288
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "fig 5.2.1 \u2014 the tooth anatomy and the breathing room: addendum, dedendum, clearance, working and whole depth",
+    "g": "circle#5",
+    "aAt": [
+     101,
+     287,
+     598,
+     12
+    ],
+    "at": [
+     626,
+     291
+    ]
+   },
+   {
+    "type": "CLIP/text",
+    "a": "top land",
+    "aAt": [
+     225,
+     -36,
+     39,
+     12
+    ],
+    "vb": [
+     0,
+     0,
+     800,
+     310
+    ]
+   },
+   {
+    "type": "CLIP/text",
+    "a": "short of this root \u2014 the clearance",
+    "aAt": [
+     488,
+     -5,
+     168,
+     12
+    ],
+    "vb": [
+     0,
+     0,
+     800,
+     310
+    ]
+   },
+   {
+    "type": "CLIP/path",
+    "g": "path#0",
+    "at": [
+     235,
+     -18
+    ],
+    "vb": [
+     0,
+     0,
+     800,
+     310
+    ]
+   },
+   {
+    "type": "CLIP/circle",
+    "g": "circle#0",
+    "at": [
+     279,
+     314
+    ],
+    "vb": [
+     0,
+     0,
+     800,
+     310
+    ]
+   },
+   {
+    "type": "CLIP/circle",
+    "g": "circle#1",
+    "at": [
+     330,
+     318
+    ],
+    "vb": [
+     0,
+     0,
+     800,
+     310
+    ]
+   },
+   {
+    "type": "CLIP/circle",
+    "g": "circle#2",
+    "at": [
+     369,
+     313
+    ],
+    "vb": [
+     0,
+     0,
+     800,
+     310
+    ]
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "root 43.75",
+    "aAt": [
+     230,
+     175,
+     48,
+     12
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "root 43.75",
+    "aAt": [
+     230,
+     175,
+     48,
+     12
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "root 43.75",
+    "aAt": [
+     230,
+     175,
+     48,
+     12
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "pitch 50",
+    "aAt": [
+     397,
+     175,
+     38,
+     12
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   }
+  ]
+ },
+ {
+  "file": "ch5 L5.2 #126",
+  "cap": "Systems comparison",
+  "issues": [
+   {
+    "type": "TEXT/TEXT",
+    "a": "20\u00b0 full-depth: add 5, ded 6.25",
+    "b": "fig 5.2.2 \u2014 the systems compared: stub teeth are shorter (rA 54 vs 55), the 14\u00bd\u00b0 flank carries a thinner obliquity",
+    "aAt": [
+     76,
+     294,
+     149,
+     12
+    ],
+    "bAt": [
+     109,
+     287,
+     582,
+     12
+    ],
+    "ov": [
+     115.7,
+     3.8
+    ]
+   },
+   {
+    "type": "TEXT/TEXT",
+    "a": "14\u00bd\u00b0 full-depth: same depth, flatter flank",
+    "b": "fig 5.2.2 \u2014 the systems compared: stub teeth are shorter (rA 54 vs 55), the 14\u00bd\u00b0 flank carries a thinner obliquity",
+    "aAt": [
+     549,
+     294,
+     203,
+     12
+    ],
+    "bAt": [
+     109,
+     287,
+     582,
+     12
+    ],
+    "ov": [
+     142.5,
+     3.8
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "fig 5.2.2 \u2014 the systems compared: stub teeth are shorter (rA 54 vs 55), the 14\u00bd\u00b0 flank carries a thinner obliquity",
+    "g": "circle#1",
+    "aAt": [
+     109,
+     287,
+     582,
+     12
+    ],
+    "at": [
+     200,
+     290
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "fig 5.2.2 \u2014 the systems compared: stub teeth are shorter (rA 54 vs 55), the 14\u00bd\u00b0 flank carries a thinner obliquity",
+    "g": "circle#2",
+    "aAt": [
+     109,
+     287,
+     582,
+     12
+    ],
+    "at": [
+     229,
+     289
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "fig 5.2.2 \u2014 the systems compared: stub teeth are shorter (rA 54 vs 55), the 14\u00bd\u00b0 flank carries a thinner obliquity",
+    "g": "circle#3",
+    "aAt": [
+     109,
+     287,
+     582,
+     12
+    ],
+    "at": [
+     411,
+     286
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "fig 5.2.2 \u2014 the systems compared: stub teeth are shorter (rA 54 vs 55), the 14\u00bd\u00b0 flank carries a thinner obliquity",
+    "g": "circle#4",
+    "aAt": [
+     109,
+     287,
+     582,
+     12
+    ],
+    "at": [
+     450,
+     290
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "fig 5.2.2 \u2014 the systems compared: stub teeth are shorter (rA 54 vs 55), the 14\u00bd\u00b0 flank carries a thinner obliquity",
+    "g": "circle#5",
+    "aAt": [
+     109,
+     287,
+     582,
+     12
+    ],
+    "at": [
+     478,
+     287
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "fig 5.2.2 \u2014 the systems compared: stub teeth are shorter (rA 54 vs 55), the 14\u00bd\u00b0 flank carries a thinner obliquity",
+    "g": "circle#7",
+    "aAt": [
+     109,
+     287,
+     582,
+     12
+    ],
+    "at": [
+     688,
+     294
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "fig 5.2.2 \u2014 the systems compared: stub teeth are shorter (rA 54 vs 55), the 14\u00bd\u00b0 flank carries a thinner obliquity",
+    "g": "circle#8",
+    "aAt": [
+     109,
+     287,
+     582,
+     12
+    ],
+    "at": [
+     583,
+     296
+    ]
+   },
+   {
+    "type": "CLIP/circle",
+    "g": "circle#2",
+    "at": [
+     164,
+     312
+    ],
+    "vb": [
+     0,
+     0,
+     800,
+     310
+    ]
+   },
+   {
+    "type": "CLIP/circle",
+    "g": "circle#8",
+    "at": [
+     664,
+     312
+    ],
+    "vb": [
+     0,
+     0,
+     800,
+     310
+    ]
+   }
+  ]
+ },
+ {
+  "file": "ch5 L5.2 #128",
+  "cap": "Interference geometry",
+  "issues": [
+   {
+    "type": "TEXT/TEXT",
+    "a": "P",
+    "b": "L 11.490",
+    "aAt": [
+     243,
+     161,
+     7,
+     12
+    ],
+    "bAt": [
+     228,
+     167,
+     39,
+     12
+    ],
+    "ov": [
+     7.4,
+     5.5
+    ]
+   },
+   {
+    "type": "TEXT/TEXT",
+    "a": "M (17.101)",
+    "b": "K 12.646",
+    "aAt": [
+     207,
+     145,
+     48,
+     12
+    ],
+    "bAt": [
+     225,
+     145,
+     41,
+     12
+    ],
+    "ov": [
+     31,
+     11.6
+    ]
+   },
+   {
+    "type": "TEXT/LINE",
+    "a": "THE CONTACT WINDOW: TIP CROSSINGS MUST STAY INSIDE THE TANGENT-POINT SPAN",
+    "g": "line#0",
+    "aAt": [
+     152,
+     13,
+     497,
+     13
+    ],
+    "at": [
+     290,
+     26
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "THE CONTACT WINDOW: TIP CROSSINGS MUST STAY INSIDE THE TANGENT-POINT SPAN",
+    "g": "circle#1",
+    "aAt": [
+     152,
+     13,
+     497,
+     13
+    ],
+    "at": [
+     329,
+     26
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "P",
+    "g": "circle#4",
+    "aAt": [
+     243,
+     161,
+     7,
+     12
+    ],
+    "at": [
+     244,
+     165
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "P",
+    "g": "circle#6",
+    "aAt": [
+     243,
+     161,
+     7,
+     12
+    ],
+    "at": [
+     245,
+     160
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "M (17.101)",
+    "g": "circle#6",
+    "aAt": [
+     207,
+     145,
+     48,
+     12
+    ],
+    "at": [
+     238,
+     158
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "K 12.646",
+    "g": "circle#6",
+    "aAt": [
+     225,
+     145,
+     41,
+     12
+    ],
+    "at": [
+     238,
+     158
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "fig 5.2.4 \u2014 the interference check, priced: the wheel side carries the thin margin (5.611 mm)",
+    "g": "circle#1",
+    "aAt": [
+     162,
+     287,
+     477,
+     12
+    ],
+    "at": [
+     422,
+     288
+    ]
+   }
+  ]
+ },
+ {
+  "file": "ch5 L5.2 sol #131",
+  "cap": "Undercut tooth",
+  "issues": [
+   {
+    "type": "TEXT/TEXT",
+    "a": "18 teeth: the flank clears its own base circle",
+    "b": "fig s1 \u2014 undercutting is the cutter removing root material the involute needed: 12 < 18 undercuts at 20\u00b0 full depth",
+    "aAt": [
+     451,
+     283,
+     219,
+     12
+    ],
+    "bAt": [
+     104,
+     287,
+     591,
+     12
+    ],
+    "ov": [
+     219.2,
+     7.6
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "12 teeth: pitch 30 mm \u2014 BELOW the 18-tooth floor",
+    "g": "circle#3",
+    "aAt": [
+     124,
+     246,
+     252,
+     12
+    ],
+    "at": [
+     282,
+     246
+    ]
+   },
+   {
+    "type": "TINY/BADGE",
+    "a": "base circle (dashed teal)",
+    "aAt": [
+     192,
+     66,
+     116,
+     12
+    ],
+    "fs": 10,
+    "note": "number badge text below 10.5 \u2014 the digit must read at a glance"
+   }
+  ]
+ },
+ {
+  "file": "ch5 L5.2 sol #132",
+  "cap": "Clearance ledger",
+  "issues": [
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "SOL. \u2014 THE MATING TIP'S CLOSEST PASS: 45 mm FROM THE PINION CENTRE vs A 43.75 mm ROOT",
+    "g": "circle#3",
+    "aAt": [
+     122,
+     13,
+     556,
+     13
+    ],
+    "at": [
+     410,
+     20
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "SOL. \u2014 THE MATING TIP'S CLOSEST PASS: 45 mm FROM THE PINION CENTRE vs A 43.75 mm ROOT",
+    "g": "circle#4",
+    "aAt": [
+     122,
+     13,
+     556,
+     13
+    ],
+    "at": [
+     401,
+     13
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "fig s2 \u2014 clearance is structural: a \u2212 RA = 150 \u2212 105 = 45 > 43.75 by the 0.25m the systems table guarantees",
+    "g": "circle#4",
+    "aAt": [
+     122,
+     287,
+     556,
+     12
+    ],
+    "at": [
+     388,
+     288
+    ]
+   },
+   {
+    "type": "CLIP/text",
+    "a": "wheel addendum circle 105",
+    "aAt": [
+     511,
+     -90,
+     137,
+     12
+    ],
+    "vb": [
+     0,
+     0,
+     800,
+     310
+    ]
+   },
+   {
+    "type": "CLIP/circle",
+    "g": "circle#3",
+    "at": [
+     736,
+     316
+    ],
+    "vb": [
+     0,
+     0,
+     800,
+     310
+    ]
+   },
+   {
+    "type": "CLIP/circle",
+    "g": "circle#4",
+    "at": [
+     811,
+     160
+    ],
+    "vb": [
+     0,
+     0,
+     800,
+     310
+    ]
+   }
+  ]
+ },
+ {
+  "file": "ch5 L5.3 #134",
+  "cap": "No-slip at the pitch point",
+  "issues": [
+   {
+    "type": "TEXT/TEXT",
+    "a": "R 100",
+    "b": "fig 5.3.2 \u2014 the no-slip instant: solid pitch circles carry 1.0 m s\u207b\u00b9 at P; dashed base circles carry the law",
+    "aAt": [
+     344,
+     272,
+     27,
+     12
+    ],
+    "bAt": [
+     132,
+     279,
+     537,
+     12
+    ],
+    "ov": [
+     26.7,
+     4.6
+    ]
+   }
+  ]
+ },
+ {
+  "file": "ch5 L5.3 #136",
+  "cap": "Sliding profile",
+  "issues": [
+   {
+    "type": "TEXT/POLYLINE",
+    "a": "fig 5.3.4 \u2014 the friction fee's shape: the approach tip slides 0.035 m s\u207b\u00b9 faster than the recess tip",
+    "g": "polyline#4",
+    "aAt": [
+     151,
+     279,
+     499,
+     12
+    ],
+    "at": [
+     328,
+     291
+    ]
+   },
+   {
+    "type": "CLIP/polyline",
+    "g": "polyline#4",
+    "at": [
+     140,
+     404
+    ],
+    "vb": [
+     0,
+     0,
+     800,
+     300
+    ]
+   }
+  ]
+ },
+ {
+  "file": "ch5 L5.3 #138",
+  "cap": "Ratio ladder",
+  "issues": [
+   {
+    "type": "TEXT/TEXT",
+    "a": "compound: 2 \u00d7 3 = 6:1",
+    "b": "the stage-count decision \u2014 few big steps vs many small ones \u2014 opens ch.6",
+    "aAt": [
+     347,
+     246,
+     106,
+     12
+    ],
+    "bAt": [
+     201,
+     243,
+     398,
+     12
+    ],
+    "ov": [
+     106.3,
+     8.6
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "compound: 2 \u00d7 2 = 4:1",
+    "g": "circle#4",
+    "aAt": [
+     347,
+     166,
+     106,
+     12
+    ],
+    "at": [
+     355,
+     176
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "compound: 2 \u00d7 2 = 4:1",
+    "g": "circle#5",
+    "aAt": [
+     347,
+     166,
+     106,
+     12
+    ],
+    "at": [
+     449,
+     169
+    ]
+   },
+   {
+    "type": "TEXT/CIRCLE",
+    "a": "fig 5.3.6 \u2014 the bookkeeping beyond the pair: multiply entries, flip directions with idlers",
+    "g": "circle#5",
+    "aAt": [
+     173,
+     279,
+     454,
+     12
+    ],
+    "at": [
+     617,
+     281
+    ]
+   },
+   {
+    "type": "CLIP/circle",
+    "g": "circle#7",
+    "at": [
+     853,
+     150
+    ],
+    "vb": [
+     0,
+     0,
+     800,
+     300
+    ]
+   }
+  ]
+ }
+]

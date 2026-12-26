@@ -2625,3 +2625,22 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/scripts/complete_qchem_f.py
 !/scripts/verify-qchem-ch04.ts
 !/tsconfig.qchem-ch04.json
+# --- ENG RUN 46 (theory-of-machines ch.6 gear trains) whitelist + untracked working copies ---
+!/docs/research/tm-ch06-wip/
+!/docs/research/tm-ch06-wip/TM_CH06_MASTER_PLAN.md
+!/docs/research/tm-ch06-wip/spec-tom601.md
+!/docs/research/tm-ch06-wip/spec-tom602.md
+!/docs/research/tm-ch06-wip/seated_keys.json
+!/docs/research/tm-ch06-wip/quiz_census.json
+!/docs/research/tm-ch06-wip/part-tom601.ts
+!/docs/research/tm-ch06-wip/part-tom602.ts
+!/docs/research/tm-ch06-wip/refs/REFERENCE_EXTRACT.md
+!/docs/research/tm-ch05-wip/ch05-audit-bank-run46.json
+!/scripts/pin_check_tm6.py
+!/scripts/probe_tm6_keys.py
+!/scripts/assemble_tm6.py
+!/scripts/verify-tm-ch06.ts
+!/scripts/e2e-tm6.sh
+!/scripts/e2e-tm6-lesson.page.js
+!/tsconfig.tm-ch06.json
+
