@@ -651,6 +651,221 @@ function chainFactorSvg(): string {
   return parts.join('')
 }
 
+/* Pass C (run 64): six solution-figure builders for lesson 4.3.
+   Every drawn value is computed from the solution's own numbers and
+   code-verified (scripts run before authoring: see WORKLOG run 64). */
+
+function sqGapReadSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The square-gap read of x squared minus 64: an x by x square with an 8 by 8 corner square cut away; the L-shaped remainder rebuilds into an (x plus 8) by (x minus 8) strip, so x squared minus 64 equals (x plus 8)(x minus 8).">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="400" fill="transparent"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the square-gap read: x² − 64</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">cut an 8 × 8 corner from an x × x square — the L-shaped rest rebuilds into the (x + 8) × (x − 8) strip</text>')
+  // LEFT panel: the square with the gap
+  parts.push('<rect x="30" y="84" width="330" height="250" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="106" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">the square with the gap cut</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="121" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">x</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="76" y="242" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">x</text>')
+  parts.push('<rect x="90" y="130" width="200" height="200" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<rect x="234" y="130" width="56" height="56" rx="4" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 3"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="262" y="153" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">8 × 8</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="262" y="169" font-size="10.5" fill="#f59e0b" text-anchor="middle" font-weight="700">= 64</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="316" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">x² − 8² = x² − 64</text>')
+  // RIGHT panel: the same area rebuilt as a strip
+  parts.push('<rect x="400" y="84" width="290" height="250" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="106" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">the same area, rebuilt</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="134" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">(x + 8)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="422" y="210" font-size="12" fill="#0f766e" text-anchor="end" font-weight="700">(x − 8)</text>')
+  parts.push('<rect x="435" y="146" width="220" height="128" rx="4" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="215" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">area = x² − 64</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="304" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">x² − 64 = (x + 8)(x − 8)</text>')
+  // bottom band
+  parts.push('<rect x="30" y="346" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="364" font-size="11.5" fill="#1e293b" text-anchor="middle">the cut leaves an L; its top-left arm (8 tall, x − 8 wide) turns and docks on the bottom rectangle’s right edge</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="382" font-size="11.5" fill="#166534" text-anchor="middle">giving width x + 8 and height x − 8 — every difference of squares is this one cut and one turn</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function perfectSquareGridSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The four-region grid of the perfect square x squared plus 12 x plus 36: the regions x squared, 6x, 6x and 36 rebuild into the square of x plus 6, and the middle test 2 times 1 times 6 equals 12 certifies it.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the four-region grid of (x + 6)²</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">the forward build of 3.3, read backwards: the collected form x² + 12x + 36 carries the square that built it</text>')
+  // LEFT panel: the grid
+  parts.push('<rect x="30" y="84" width="360" height="220" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="106" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">the build, region by region</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="122" font-size="11.5" fill="#0f766e" text-anchor="middle" font-weight="700">x</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="122" font-size="11.5" fill="#0f766e" text-anchor="middle" font-weight="700">6</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="88" y="169" font-size="11.5" fill="#0f766e" text-anchor="end" font-weight="700">x</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="88" y="231" font-size="11.5" fill="#0f766e" text-anchor="end" font-weight="700">6</text>')
+  parts.push('<rect x="100" y="128" width="190" height="82" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>')
+  parts.push('<rect x="280" y="128" width="100" height="82" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2"/>')
+  parts.push('<rect x="100" y="210" width="190" height="50" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2"/>')
+  parts.push('<rect x="280" y="210" width="100" height="50" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="176" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">x²</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="176" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">6x</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="242" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">6x</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="242" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">36 = 6²</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="290" font-size="12" fill="#166534" text-anchor="middle">the collected read: x² + 6x + 6x + 36 = x² + 12x + 36</text>')
+  // RIGHT panel: the middle test
+  parts.push('<rect x="410" y="84" width="280" height="220" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="106" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">the middle test</text>')
+  parts.push('<rect x="430" y="120" width="240" height="50" rx="6" fill="none" stroke="#f59e0b" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="142" font-size="12" fill="#1e293b" text-anchor="middle">ends: x² and 6² — roots x and 6</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="160" font-size="11" fill="#64748b" text-anchor="middle">a perfect square needs both ends square</text>')
+  parts.push('<rect x="430" y="180" width="240" height="50" rx="6" fill="none" stroke="#16a34a" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="202" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">2 · 1 · 6 = 12 ✓</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="220" font-size="11" fill="#1e293b" text-anchor="middle">the middle is exactly twice the product</text>')
+  parts.push('<rect x="430" y="240" width="240" height="50" rx="6" fill="none" stroke="#0f766e" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="262" font-size="12.5" fill="#0f766e" text-anchor="middle" font-weight="700">(x + 6)²</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="280" font-size="11" fill="#1e293b" text-anchor="middle">the + carried by BOTH brackets</text>')
+  // bottom band
+  parts.push('<rect x="30" y="316" width="660" height="36" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="338" font-size="12" fill="#1e293b" text-anchor="middle">recognition is the grid run backwards: the 36 corner names the square, the two 6x arms price the middle, (x + 6)² rebuilds the build</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function cubeRootRouterSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The cube read of 64 x cubed plus 1: whose cubes these are — (4x) cubed and 1 cubed; the first bracket 4x plus 1 carries the plus sign, the second bracket 16 x squared minus 4 x plus 1 flips the middle, and its gauge 16 minus 64 equals minus 48 proves irreducibility.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="400" fill="transparent"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the cube read of 64x³ + 1</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">whose cubes are these? (4x)³ and 1³ — the composite roots route both brackets</text>')
+  parts.push('<rect x="210" y="90" width="300" height="44" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="118" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">64x³ + 1 = (4x)³ + 1³</text>')
+  parts.push('<path d="M 350 134 L 205 160" stroke="#64748b" stroke-width="1.5"/>')
+  parts.push('<path d="M 370 134 L 515 160" stroke="#64748b" stroke-width="1.5"/>')
+  parts.push('<rect x="60" y="164" width="280" height="84" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="192" font-size="14" fill="#0f766e" text-anchor="middle" font-weight="700">(4x + 1)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="214" font-size="11.5" fill="#1e293b" text-anchor="middle">the FIRST bracket carries the +</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="232" font-size="10.5" fill="#64748b" text-anchor="middle">the sign of the original sum</text>')
+  parts.push('<rect x="380" y="164" width="280" height="84" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="192" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">16x² − 4x + 1</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="214" font-size="11.5" fill="#1e293b" text-anchor="middle">squares (4x)² and 1² — middle OPPOSITE</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="232" font-size="10.5" fill="#64748b" text-anchor="middle">2 · (4x) · 1 = 8x, sign flipped → −4x</text>')
+  parts.push('<path d="M 200 248 L 280 272" stroke="#64748b" stroke-width="1.5"/>')
+  parts.push('<path d="M 520 248 L 440 272" stroke="#64748b" stroke-width="1.5"/>')
+  parts.push('<rect x="200" y="276" width="320" height="50" rx="6" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="296" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">gauge b² − 4ac = (−4)² − 4 · 16 · 1 = 16 − 64 = −48 &lt; 0</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="314" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">→ irreducible: the factorization is complete</text>')
+  parts.push('<rect x="30" y="342" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="360" font-size="11.5" fill="#1e293b" text-anchor="middle">check by expansion: 64x³ − 16x² + 4x + 16x² − 4x + 1 = 64x³ + 1 ✓ — the middles cancel in pairs</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="378" font-size="11.5" fill="#166534" text-anchor="middle">the composite-root read is the whole skill: the names change, the routing never does</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function chainRefuseSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The two-step chain of x to the fourth minus 81: the first read gives x squared plus 9 and x squared minus 9; the sum of squares refuses by the 4.1 theorem while the difference of squares chains into x plus 3 and x minus 3, leaving three irreducible factors.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="400" fill="transparent"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the two-step chain of x⁴ − 81</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">look again after every bracket: one factor chains, its twin refuses — and the refusal is part of the answer</text>')
+  parts.push('<rect x="210" y="90" width="300" height="44" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="118" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">x⁴ − 81 = (x²)² − 9²</text>')
+  parts.push('<path d="M 300 134 L 185 164" stroke="#64748b" stroke-width="1.5"/>')
+  parts.push('<path d="M 420 134 L 535 164" stroke="#64748b" stroke-width="1.5"/>')
+  parts.push('<rect x="40" y="168" width="290" height="84" rx="6" fill="none" stroke="#dc2626" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="185" y="192" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">x² + 9</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="185" y="214" font-size="11.5" fill="#dc2626" text-anchor="middle">a SUM of squares — 4.1’s theorem refuses it</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="185" y="232" font-size="10.5" fill="#64748b" text-anchor="middle">irreducible over the integers</text>')
+  parts.push('<rect x="390" y="168" width="290" height="84" rx="6" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="192" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">x² − 9</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="214" font-size="11.5" fill="#166534" text-anchor="middle">still a difference of squares — it CHAINS</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="232" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">→ (x + 3)(x − 3)</text>')
+  parts.push('<path d="M 535 252 L 400 276" stroke="#64748b" stroke-width="1.5"/>')
+  parts.push('<path d="M 185 252 L 320 276" stroke="#64748b" stroke-width="1.5"/>')
+  parts.push('<rect x="110" y="280" width="500" height="56" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="304" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">x⁴ − 81 = (x² + 9)(x + 3)(x − 3)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="324" font-size="11.5" fill="#166534" text-anchor="middle">three irreducible factors — the factorization is complete</text>')
+  parts.push('<rect x="30" y="352" width="660" height="40" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="369" font-size="11.5" fill="#1e293b" text-anchor="middle">the chain discipline: after EVERY move, look at what you are holding — (x² + 4)(x² − 4) was TRUE but INCOMPLETE</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="386" font-size="11.5" fill="#166534" text-anchor="middle">the surviving sum of squares is not unfinished business — it is 4.1’s theorem working as the chain’s stop sign</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function germainDisguiseSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Germain disguise for x to the fourth plus 4: add and subtract the cross term 4 x squared to rewrite the sum as the difference of squares (x squared plus 2) squared minus (2x) squared, which opens into (x squared plus 2x plus 2)(x squared minus 2x plus 2), each companion irreducible by its gauge minus 4.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="400" fill="transparent"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the Germain disguise: x⁴ + 4</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">the recognition order says refuse — the disguise reopens the file as a difference of squares</text>')
+  parts.push('<rect x="170" y="88" width="380" height="44" rx="6" fill="none" stroke="#64748b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="116" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">x⁴ + 4 — two fourth powers, PLUS between</text>')
+  parts.push('<path d="M 360 132 L 360 154" stroke="#64748b" stroke-width="1.5"/>')
+  parts.push('<rect x="150" y="158" width="420" height="56" rx="6" fill="none" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="178" font-size="11.5" fill="#1e293b" text-anchor="middle">the disguise — add and subtract the cross term 4x²:</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="202" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">(x² + 2)² − (2x)²</text>')
+  parts.push('<path d="M 360 214 L 360 234" stroke="#64748b" stroke-width="1.5"/>')
+  parts.push('<rect x="130" y="238" width="460" height="44" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="266" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">difference of squares: (x² + 2 + 2x)(x² + 2 − 2x)</text>')
+  parts.push('<path d="M 360 282 L 360 300" stroke="#64748b" stroke-width="1.5"/>')
+  parts.push('<rect x="130" y="304" width="460" height="44" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="332" font-size="12.5" fill="#0f766e" text-anchor="middle" font-weight="700">x⁴ + 4 = (x² + 2x + 2)(x² − 2x + 2) — Germain with b = 1</text>')
+  parts.push('<rect x="30" y="362" width="660" height="30" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="382" font-size="11" fill="#166534" text-anchor="middle">both companions: gauge 2² − 4 · 2 = −4 &lt; 0, each refuses — the sum-of-squares refusal covers SECOND powers, not fourth</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function grandChainTreeSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The grand chain of x to the sixth minus 1: the difference of squares opens x cubed plus 1 and x cubed minus 1; each cube opens again into a linear bracket and an irreducible quadratic companion, giving four factors whose companion gauges are minus 3.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="400" fill="transparent"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the grand chain: x⁶ − 1</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">difference of squares first, then each cube opens — the chain ends only when every bracket refuses</text>')
+  parts.push('<rect x="230" y="88" width="260" height="44" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="116" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">x⁶ − 1 = (x³)² − 1²</text>')
+  parts.push('<path d="M 320 132 L 220 164" stroke="#64748b" stroke-width="1.5"/>')
+  parts.push('<path d="M 400 132 L 500 164" stroke="#64748b" stroke-width="1.5"/>')
+  parts.push('<rect x="110" y="168" width="220" height="44" rx="6" fill="none" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="190" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">x³ + 1</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="205" font-size="10" fill="#64748b" text-anchor="middle">(sum of cubes)</text>')
+  parts.push('<rect x="390" y="168" width="220" height="44" rx="6" fill="none" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="190" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">x³ − 1</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="205" font-size="10" fill="#64748b" text-anchor="middle">(difference of cubes)</text>')
+  parts.push('<path d="M 220 212 L 125 256" stroke="#64748b" stroke-width="1.5"/>')
+  parts.push('<path d="M 220 212 L 290 256" stroke="#64748b" stroke-width="1.5"/>')
+  parts.push('<path d="M 500 212 L 450 256" stroke="#64748b" stroke-width="1.5"/>')
+  parts.push('<path d="M 500 212 L 615 256" stroke="#64748b" stroke-width="1.5"/>')
+  parts.push('<rect x="50" y="260" width="150" height="44" rx="6" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125" y="288" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">(x + 1)</text>')
+  parts.push('<rect x="215" y="260" width="150" height="44" rx="6" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="290" y="280" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">(x² − x + 1)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="290" y="296" font-size="9.5" fill="#166534" text-anchor="middle">gauge 1 − 4 = −3 &lt; 0</text>')
+  parts.push('<rect x="375" y="260" width="150" height="44" rx="6" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="288" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">(x − 1)</text>')
+  parts.push('<rect x="540" y="260" width="150" height="44" rx="6" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="615" y="280" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">(x² + x + 1)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="615" y="296" font-size="9.5" fill="#166534" text-anchor="middle">gauge 1 − 4 = −3 &lt; 0</text>')
+  parts.push('<rect x="30" y="326" width="660" height="60" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="350" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">x⁶ − 1 = (x + 1)(x − 1)(x² − x + 1)(x² + x + 1) — four factors</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="372" font-size="11.5" fill="#166534" text-anchor="middle">the linear brackets are done; each companion’s gauge closes the file — the chain terminates honestly</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
 function recognitionShelfSvg(): string {
   const parts: string[] = []
   parts.push(
@@ -658,11 +873,11 @@ function recognitionShelfSvg(): string {
   )
   parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
   // header band
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the recognition shelf — 3.3 read backwards</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">every identity is a factorization; the collected form carries the question that names its product</text>')
   // LEFT panel: the shelf
-  parts.push('<rect x="30" y="84" width="330" height="210" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="84" width="330" height="210" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="102" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">the shelf, backwards</text>')
   const shelf: string[] = ['a² − b² = (a + b)(a − b)', 'a² ± 2ab + b² = (a ± b)²', 'a³ ± b³ = (a ± b)(a² ∓ ab + b²)']
   shelf.forEach((s, i) => {
@@ -671,7 +886,7 @@ function recognitionShelfSvg(): string {
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="${y + 27}" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">${s}</text>`)
   })
   // RIGHT panel: the three questions
-  parts.push('<rect x="400" y="84" width="290" height="210" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="400" y="84" width="290" height="210" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="106" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">the three questions</text>')
   const qs: [string, string][] = [
     ['both squares + minus?', 'the difference of squares read backwards'],
@@ -685,7 +900,7 @@ function recognitionShelfSvg(): string {
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="${y + 40}" font-size="10" fill="#059669" text-anchor="middle">${s}</text>`)
   })
   // collection band
-  parts.push('<rect x="30" y="296" width="660" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="296" width="660" height="40" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<rect x="60" y="300" width="260" height="24" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="316" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">recognition = the identity in reverse</text>')
   parts.push('<rect x="400" y="300" width="260" height="24" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
@@ -709,7 +924,7 @@ function decisionTreeSvg(): string {
   )
   parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
   // header band
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the recognition order — the decision tree</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">the order that never wastes work — GCF, term count, the tests, then honesty</text>')
   // the six steps
@@ -724,7 +939,7 @@ function decisionTreeSvg(): string {
   const pos: [number, number][] = [[45, 100], [45, 170], [285, 100], [285, 170], [285, 240], [45, 240]]
   steps.forEach(([t, l1, l2], i) => {
     const [x, y] = pos[i]
-    parts.push(`<rect x="${x}" y="${y}" width="200" height="44" rx="6" fill="none" stroke="#2563eb" stroke-width="1.5"/>`)
+    parts.push(`<rect x="${x}" y="${y}" width="200" height="44" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 100}" y="${y + 17}" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">${t}</text>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 100}" y="${y + 33}" font-size="9.5" fill="#059669" text-anchor="middle">${l1} · ${l2}</text>`)
   })
@@ -734,14 +949,14 @@ function decisionTreeSvg(): string {
   parts.push('<path d="M 485 122 L 520 122" stroke="#64748b" stroke-width="1.5"/>')
   parts.push('<path d="M 485 262 L 520 262" stroke="#64748b" stroke-width="1.5"/>')
   // the two verdicts
-  parts.push('<rect x="520" y="100" width="200" height="44" rx="6" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="520" y="100" width="200" height="44" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="625" y="117" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">the chains open again</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="625" y="133" font-size="9.5" fill="#059669" text-anchor="middle">x⁴ − 16 opens twice</text>')
   parts.push('<rect x="520" y="240" width="200" height="44" rx="6" fill="none" stroke="#dc2626" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="625" y="257" font-size="11.5" fill="#dc2626" text-anchor="middle" font-weight="700">nothing works: refuse</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="625" y="273" font-size="9.5" fill="#059669" text-anchor="middle">name it — the refusal is an answer</text>')
   // result band
-  parts.push('<rect x="30" y="300" width="660" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="300" width="660" height="40" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<rect x="210" y="308" width="300" height="28" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="327" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">GCF → term count → tests → look again → honest refusal</text>')
   parts.push('</svg>')
@@ -1688,6 +1903,13 @@ export const chapter04: Chapter = {
       blocks: [
         { kind: 'para', text: 'Lesson 3.3 proved the special products left-to-right: the grid expands $(a + b)^{2}$, $(a + b)(a - b)$ and the cube identities into their collected forms. Lesson 4.2 ran the hunt on the trinomials the shelf produces. This lesson completes the triangle: the identity shelf read **backwards** — every special product is a factorization, and factoring by recognition is the fastest move in all of examination algebra. The skill is not new computation; it is seeing, in the collected form, which identity manufactured it. $x^{2} - 49$ is not "a quadratic to hunt" — it is the difference-of-squares identity wearing the values $a = x$, $b = 7$, and it collapses to $(x + 7)(x - 7)$ without a single line of work.' },
         { kind: 'para', text: 'The plan: read the shelf backwards identity by identity — the difference of squares, the perfect squares (the zero gauge of 4.2 in its finished form), the sum and difference of cubes (with the second bracket proved irreducible); then the two-step chains, where one factorization reveals another; then the recognition **order** — the checklist that decides which move to try first; and finally the surprise that keeps the subject honest: the sum of two fourth powers, which "everyone knows" refuses, factors after all — Sophie Germain’s identity, the tool of her attack on Fermat’s last theorem.' },
+        { kind: 'para', text: 'The shelf deserves a picture worth keeping in the head. Walk into a stonemason’s yard and look at the rack where the prefabricated carved profiles wait — each block cut to a different curve, none carved for a particular wall. When the wall’s coursing arrives at an arched gap, the mason does not carve a new stone: he looks at the gap’s curve, turns to the rack, and lifts down the one piece whose profile answers it. Recognition factoring is exactly this trade — the collected polynomial is the gap in the wall, the identity shelf of 3.3 is the rack of prefabricated curves, and the skill this lesson drills is the glance that matches one to the other. The print below shows the rack; the identities and their recognition tests live in the figure and sections around it.' },
+        {
+          kind: 'image',
+          caption: 'The identity rack, held in the light: a workshop shelf of prefabricated carved profiles, each block a different curve, no two alike — and none carved for a particular wall. Recognition factoring is the mason’s trade: read the gap’s curve in the wall (the collected polynomial), turn to the rack (the identities of 3.3), and lift down the one profile that answers it. The scene carries the RACK; the identities, their tests and their factorizations live in the figure and sections around it.',
+          src: '/figures/elementary-algebra/al-identities-as-factorizations.webp',
+          alt: 'A hand-drawn ink sketch with warm watercolor wash on cream paper: a sturdy wooden workshop shelf holding a neat row of carved wooden corbel blocks, each with a clearly different curved profile — a small S-scroll, an ornate double spiral, a stepped square bracket, and a large sweeping spiral curl — with a small folded metal carpenter’s square resting at the right end of the shelf and soft warm watercolor washes in amber and olive pooling around it.',
+        },
         { kind: 'heading', text: 'The Shelf Read Backwards' },
         { kind: 'para', text: 'The identity charter of 3.3 said every identity is true in **both** directions, because it was built by the laws rather than solved for. Read forward, $(a + b)(a - b)$ expands to $a^{2} - b^{2}$ — computation. Read backward, $a^{2} - b^{2}$ factors into $(a + b)(a - b)$ — **recognition**. The three shelf pieces carry three recognition tests, and each test is a question about the collected form: (i) are both terms perfect squares with a minus between? (ii) is the middle term twice the product of the square roots of the ends? (iii) are both terms perfect cubes? The rest of this lesson runs the three questions in order.' },
         { kind: 'terms', items: [
@@ -1829,6 +2051,12 @@ export const chapter04: Chapter = {
                   'Check: $(x + 8)(x - 8) = x^{2} - 64$ ✓.',
                 ],
                 answer: '$(x + 8)(x - 8)$',
+                figures: [
+                  {
+                    caption: 'The square-gap read behind THIS solution: cutting the 8 × 8 corner (64) from the x × x square leaves an L that rebuilds into the (x + 8) × (x − 8) strip — the expansion check is the strip’s area matching the cut square exactly.',
+                    svg: sqGapReadSvg(),
+                  },
+                ],
               },
               {
                 q: 'Factor $x^{2} + 12x + 36$.',
@@ -1838,6 +2066,12 @@ export const chapter04: Chapter = {
                   'Check: $(x + 6)^{2} = x^{2} + 12x + 36$ ✓.',
                 ],
                 answer: '$(x + 6)^{2}$',
+                figures: [
+                  {
+                    caption: 'The four-region grid THIS solution rebuilt backwards: x², the two 6x arms and the 36 corner collect to x² + 12x + 36, and the middle test 2 · 1 · 6 = 12 certifies the square before any hunt runs.',
+                    svg: perfectSquareGridSvg(),
+                  },
+                ],
               },
               {
                 q: 'Factor $x^{3} - 1$.',
@@ -1879,6 +2113,12 @@ export const chapter04: Chapter = {
                   'Hence $64x^{3} + 1 = (4x + 1)(16x^{2} - 4x + 1)$ — check by expansion ✓.',
                 ],
                 answer: '$(4x + 1)(16x^{2} - 4x + 1)$',
+                figures: [
+                  {
+                    caption: 'The composite-root routing THIS solution ran: 64x³ reads as (4x)³, the + rides the first bracket (4x + 1), the second bracket flips the middle to −4x — and the gauge 16 − 64 = −48 < 0 proves 16x² − 4x + 1 is already done.',
+                    svg: cubeRootRouterSvg(),
+                  },
+                ],
               },
             ],
           },
@@ -1893,6 +2133,12 @@ export const chapter04: Chapter = {
                   'Hence $x^{4} - 81 = (x^{2} + 9)(x + 3)(x - 3)$ — check: $(x^{2} + 9)(x^{2} - 9) = x^{4} - 81$ ✓.',
                 ],
                 answer: '$(x^{2} + 9)(x + 3)(x - 3)$',
+                figures: [
+                  {
+                    caption: 'The chain THIS solution walked: x⁴ − 81 opens to (x² + 9)(x² − 9); the sum of squares refuses by 4.1’s theorem while the difference of squares chains to (x + 3)(x − 3) — the refusal is part of the complete answer.',
+                    svg: chainRefuseSvg(),
+                  },
+                ],
               },
               {
                 q: 'Factor $x^{3} + 216$.',
@@ -1960,6 +2206,12 @@ export const chapter04: Chapter = {
                   'Check: $(x^{2} + 2)^{2} - 4x^{2} = x^{4} + 4x^{2} + 4 - 4x^{2} = x^{4} + 4$ ✓.',
                 ],
                 answer: '$(x^{2} + 2x + 2)(x^{2} - 2x + 2)$',
+                figures: [
+                  {
+                    caption: 'The Germain disguise THIS solution deployed: x⁴ + 4 becomes (x² + 2)² − (2x)² once the cross term 4x² is added and subtracted, and the difference of squares opens the two companions — each irreducible, gauge −4 < 0.',
+                    svg: germainDisguiseSvg(),
+                  },
+                ],
               },
             ],
           },
@@ -1976,6 +2228,12 @@ export const chapter04: Chapter = {
                   'Check: $(x^{3} + 1)(x^{3} - 1) = x^{6} - 1$ ✓ — and 4.4 will re-derive this factorization from the roots themselves.',
                 ],
                 answer: '$(x + 1)(x - 1)(x^{2} - x + 1)(x^{2} + x + 1)$',
+                figures: [
+                  {
+                    caption: 'The grand chain THIS solution traced: x⁶ − 1 opens by squares into the two cubes, each cube opens again, and the four-factor answer closes with both companions’ gauges at −3 < 0.',
+                    svg: grandChainTreeSvg(),
+                  },
+                ],
               },
             ],
           },
