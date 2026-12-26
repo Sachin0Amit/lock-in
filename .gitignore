@@ -2548,3 +2548,27 @@ docs/research/tm-ch03-wip/refs/khurmi-ch08-scan.txt
 !/docs/research/dbms-ch06-wip/tsconfig.dbms-ch06.json
 !/scripts/assemble_db6.py
 !/scripts/verify-dbms-ch06.ts
+
+# --- exam-gap RUN 52 (modern-physics ch.4) whitelist ---
+!/docs/research/mod-ch04-wip/
+!/docs/research/mod-ch04-wip/pin_check_mod4.py
+!/docs/research/mod-ch04-wip/COMMON_SPEC.md
+!/docs/research/mod-ch04-wip/part-mod4A.ts
+!/docs/research/mod-ch04-wip/part-mod4B.ts
+!/docs/research/mod-ch04-wip/part-mod4C.ts
+!/docs/research/mod-ch04-wip/part-mod4D.ts
+!/docs/research/mod-ch04-wip/part-mod4E.ts
+!/docs/research/mod-ch04-wip/part-mod4F.ts
+!/docs/research/mod-ch04-wip/check_mod4A.ts
+!/docs/research/mod-ch04-wip/check_mod4B.ts
+!/docs/research/mod-ch04-wip/check_mod4C.ts
+!/docs/research/mod-ch04-wip/check_mod4D.ts
+!/docs/research/mod-ch04-wip/check_mod4E.ts
+!/docs/research/mod-ch04-wip/check_mod4F.ts
+!/scripts/assemble_mod4.py
+!/scripts/verify-mod-ch04.ts
+!/scripts/e2e-db6.sh
+!/scripts/e2e-db6-lesson.page.js
+!/scripts/e2e-mod4.sh
+!/scripts/e2e-mod4-lesson.page.js
+!/tsconfig.mod-ch04.json

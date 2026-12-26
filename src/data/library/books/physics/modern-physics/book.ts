@@ -3,18 +3,20 @@ import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { lessonMod2A, lessonMod2B, lessonMod2C, lessonMod2D } from './ch-02'
 import { lessonMod3A, lessonMod3B, lessonMod3C, lessonMod3D } from './ch-03'
+import { lessonMod4A, lessonMod4B, lessonMod4C, lessonMod4D, lessonMod4E, lessonMod4F } from './ch-04'
 
 /**
  * Modern Physics — the ninth book of the Physics shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane RUN 39, 2026-12-21) — ch.1 'The Quantum
+ * STATUS: IN-PROGRESS (exam-gap lane RUN 52, 2026-12-26) — ch.1 'The Quantum
  * Crisis' COMPLETE (4/4, RUN 8), ch.2 'Photons and the Photoelectric Effect'
- * COMPLETE (4/4, RUN 27, the slot-9 physics visit) and ch.3 'Atomic Models
- * and Hydrogen's Spectra' COMPLETE (4/4, RUN 39 — the slot-9 continuation:
- * Bohr's rescue, the energy-level arithmetic, the series census and the
- * model's limits, 26,335 chapter words on the pinned register). Chapters
- * 4-8 planned. Lesson ids use the `mod-` prefix (verified unused across
- * all existing lesson ids).
+ * COMPLETE (4/4, RUN 27), ch.3 'Atomic Models and Hydrogen's Spectra'
+ * COMPLETE (4/4, RUN 39) and ch.4 'X-Rays and the Compton Craft' COMPLETE
+ * (6/6, RUN 52 — the slot-9 physics visit: the production register, the
+ * Duane-Hunt limit, the characteristic-line craft, the Compton kinematics,
+ * the Coolidge tube and the Moseley ordering, 47,735 chapter words on the
+ * pinned register). Chapters 5-8 planned. Lesson ids use the `mod-` prefix
+ * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Modern Physics owns the modern survey register (JEE/NEET Dual Nature, Atoms and Nuclei, Electronic Devices units). The quantum-mechanics book owns the formalism; atomic-physics owns the spectra craft deep; nuclear-physics owns the nucleus deep; solid-state-physics owns the band theory — each cross-referenced as the next rung the survey names.
  *
@@ -49,16 +51,8 @@ const chapters: Chapter[] = [
     title: 'X-Rays and the Compton Craft',
     summary:
       'X-ray production by electron deceleration; the continuous spectrum\u2019s Duane-Hunt limit derived from the photon energy ledger; characteristic lines named from the shell register; and the Compton effect\u2019s kinematics worked as the photon\u2019s particle-side proof.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Production Register',
-      'The Continuous Limit',
-      'Characteristic Lines',
-      'Compton Kinematics',
-      'Production of X-Rays (Coolidge\'s Tube)',
-      'X Rays and the Ordering of the Elements',
-    ],
+    status: 'complete',
+    lessons: [lessonMod4A, lessonMod4B, lessonMod4C, lessonMod4D, lessonMod4E, lessonMod4F],
   },
   {
     number: 5,

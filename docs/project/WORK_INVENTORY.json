@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-26 04:25:51 (Asia/Kolkata)",
+  "generated": "2026-12-26 06:22:37 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -78103,7 +78103,7 @@
         "description": "The survey book of the modern register: the classical crisis from blackbody radiation, the photon and photoelectric craft, atomic models and hydrogen’s spectra, X-rays, matter waves and the uncertainty discipline, the nucleus at first pass, and the semiconductor device register. Cross-references quantum-mechanics (the duality register), atomic-physics and nuclear-physics — this book hands off to each honestly.",
         "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -78959,18 +78959,421 @@
             "slug": "x-rays-and-compton",
             "title": "X-Rays and the Compton Craft",
             "summary": "X-ray production by electron deceleration; the continuous spectrum’s Duane-Hunt limit derived from the photon energy ledger; characteristic lines named from the shell register; and the Compton effect’s kinematics worked as the photon’s particle-side proof.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Production Register",
-              "The Continuous Limit",
-              "Characteristic Lines",
-              "Compton Kinematics",
-              "Production of X-Rays (Coolidge's Tube)",
-              "X Rays and the Ordering of the Elements"
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "mod-production-register",
+                "number": "4.1",
+                "title": "Production Register",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8042,
+                "readMins": 40,
+                "concepts": [
+                  "bremsstrahlung continuum",
+                  "characteristic lines Kα and Kβ",
+                  "the Coolidge tube anatomy",
+                  "efficiency law f = 10⁻⁹·Z·V",
+                  "the rotating anode",
+                  "the photon-split cascade",
+                  "the Duane-Hunt cutoff λ_min",
+                  "the power ledger V·i"
+                ],
+                "objectives": [
+                  "name the two production mechanisms — bremsstrahlung continuum and characteristic lines — and point to each on a real 50 kV molybdenum spectrum",
+                  "label every part of a Coolidge tube — filament, focusing cup, evacuated envelope, anode, focal spot — and state the job of each in one clause",
+                  "run the intensity law I ∝ Z·i·V² and the efficiency law f = 10⁻⁹·Z·V to split any beam power into X-rays and heat (8700 W → 56 W + 8643.99 W)",
+                  "explain the rotating anode: compute the 23.56 m/s track speed at 3000 rpm on a 15 cm track and say why spreading the heat beats conducting it",
+                  "follow one 50 keV electron through its stopping cascade and convert each fraction-photon to a wavelength (61.99, 82.66, 123.98 pm)",
+                  "read a full spectrum: the 24.80 pm cutoff at 50 kV, the 70.93 pm Kα spike riding the continuum, and the unbounded soft end"
+                ],
+                "prerequisites": [
+                  "mod-einsteins-equation",
+                  "mod-the-series-census"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "coolidge-1913",
+                  "jee-main-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 21,
+                  "heading": 6,
+                  "figure": 4,
+                  "callout": 4,
+                  "list": 2,
+                  "terms": 2,
+                  "equation": 1,
+                  "derivation": 1,
+                  "example": 4,
+                  "table": 2,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mod-the-continuous-limit",
+                "number": "4.2",
+                "title": "The Continuous Limit",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7575,
+                "readMins": 38,
+                "concepts": [
+                  "the bremsstrahlung continuum",
+                  "the Duane-Hunt law",
+                  "the short-wavelength limit λₘᵢₙ = hc/eV",
+                  "the frequency cliff f_max = eV/h",
+                  "the cutoff cliff at E = eV",
+                  "the photon-split ledger",
+                  "the h-measurement craft",
+                  "the soft end and filtration"
+                ],
+                "objectives": [
+                  "explain why one stopped electron can emit photons of any energy up to eV — and why many electrons make the continuum",
+                  "derive the Duane-Hunt limit λₘᵢₙ = hc/eV from energy conservation and evaluate it at any tube voltage",
+                  "convert between the two faces of the limit — λₘᵢₙ = hc/eV and f_max = eV/h — using f_max·λₘᵢₙ = c",
+                  "read the register: λₘᵢₙ at 25, 30, 40, 50, 60, 87, 100 and 150 kV, and the doubling law (double V, halve λₘᵢₙ)",
+                  "run the photon-split ledger: from a split of one electron's energy to the wavelength of each piece",
+                  "recover h from a measured (V, λₘᵢₙ) pair and state the honest deviation from the CODATA value"
+                ],
+                "prerequisites": [
+                  "mod-production-register",
+                  "mod-einsteins-equation"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "duane-hunt-law",
+                  "openstax-up3-compton"
+                ],
+                "blockCounts": {
+                  "para": 23,
+                  "heading": 7,
+                  "callout": 6,
+                  "list": 1,
+                  "figure": 4,
+                  "terms": 1,
+                  "derivation": 1,
+                  "equation": 2,
+                  "table": 1,
+                  "example": 3,
+                  "formula": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "mod-characteristic-lines",
+                "number": "4.3",
+                "title": "Characteristic Lines",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8742,
+                "readMins": 44,
+                "concepts": [
+                  "the K-vacancy cascade",
+                  "the characteristic lines Kα and Kβ",
+                  "the hydrogenic model E_Kα ≈ (3/4)·13.6·(Z−1)² eV",
+                  "Moseley's law √ν = a(Z−σ)",
+                  "the screening constants σ_K and σ_L",
+                  "the K-edge excitation threshold",
+                  "the element fingerprint table"
+                ],
+                "objectives": [
+                  "tell the vacancy story: how a knocked-out K electron and the falling L and M electrons manufacture the Kα and Kβ photons",
+                  "derive the hydrogenic model E_Kα ≈ (3/4)·13.6·(Z−1)² eV, apply it at any Z, and quote its honest deviations from measurement",
+                  "use Moseley's law √ν = a(Z−σ) with a = 4.96727×10⁷ Hz½ and back-solve the screening constant σ from a measured wavelength",
+                  "run the Kβ register (W Kβ1 = 67.244 keV, Kβ/Kα = 1.1336) and the L-series model with σ_L = 7.4",
+                  "state the excitation-threshold rule and compute the gate voltage that admits a given K line into the beam",
+                  "read the Cu/Mo/Ag/W fingerprint table in both currencies — wavelength and photon energy — and convert between them"
+                ],
+                "prerequisites": [
+                  "mod-production-register",
+                  "mod-energy-level-arithmetic"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "hyperphysics-moseley",
+                  "neet-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 18,
+                  "heading": 6,
+                  "figure": 4,
+                  "callout": 4,
+                  "terms": 1,
+                  "derivation": 1,
+                  "equation": 3,
+                  "table": 2,
+                  "example": 2,
+                  "list": 1,
+                  "formula": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mod-compton-kinematics",
+                "number": "4.4",
+                "title": "Compton Kinematics",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7118,
+                "readMins": 36,
+                "concepts": [
+                  "the Compton effect (1923)",
+                  "the two-peak scattered spectrum",
+                  "the Compton wavelength λ_C = h/(mₑ·c) = 2.42631 pm",
+                  "the shift law Δλ = λ_C(1−cosθ)",
+                  "the energy ledger E′ = E/(1 + ε(1−cosθ))",
+                  "the backscatter peak at 180°",
+                  "the bound-electron witness (the unshifted line)",
+                  "the photon momentum p = h/λ"
+                ],
+                "objectives": [
+                  "recount the 1923 Compton experiment and explain why classical wave theory cannot move the scattered wavelength",
+                  "derive Δλ = λ_C(1−cosθ) from energy and both momentum components for a photon–free-electron collision",
+                  "read the angle register: Δλ at 0, 30, 60, 90, 120 and 180°, from 0 to the ceiling 2λ_C = 4.85262 pm",
+                  "run the energy ledger: λ′, E′ and the recoil energy Tₑ = E − E′ for any photon and any angle",
+                  "explain why visible light hides the shift (500 nm carries the fraction 9.7e-6 at 180°) while 662 keV γ-rays wear it openly",
+                  "explain the unshifted peak as the bound-electron witness and quote the photon momentum p = h/λ = 9.33e-24 kg·m/s for a 71 pm photon"
+                ],
+                "prerequisites": [
+                  "mod-the-continuous-limit",
+                  "mod-photons-have-momentum"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "compton-1923",
+                  "openstax-up3-compton"
+                ],
+                "blockCounts": {
+                  "para": 15,
+                  "callout": 6,
+                  "heading": 5,
+                  "figure": 4,
+                  "derivation": 1,
+                  "equation": 2,
+                  "terms": 1,
+                  "table": 2,
+                  "example": 3,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "definition": 1,
+                  "exam": 1,
+                  "warn": 2,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "mod-coolidge-tube",
+                "number": "4.5",
+                "title": "Production of X-Rays (Coolidge's Tube)",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7908,
+                "readMins": 40,
+                "concepts": [
+                  "the hot-cathode Coolidge tube",
+                  "thermionic emission from a tungsten filament",
+                  "the two dials — current sets intensity, voltage sets hardness",
+                  "the power ledger and the heat problem",
+                  "the rotating anode and its track speeds",
+                  "filtration and the soft end of the spectrum",
+                  "Bragg's law 2d·sinθ = nλ"
+                ],
+                "objectives": [
+                  "explain why the 1913 hot-cathode design replaced the gas tube and name the parts of a Coolidge tube and their jobs — filament, focusing cup, rotating anode, beryllium window",
+                  "operate the two dials: predict what the filament current and the anode voltage each do to the spectrum, and compute the hardness floor (87 kV → λₘᵢₙ = 14.25 pm)",
+                  "run the power ledger: from tube current and voltage to beam power, X-ray power (through the efficiency f = 10⁻⁹·Z·V) and heat power, at real tube scales",
+                  "explain the rotating anode as the answer to the heat wall and compute its focal-track speeds (3000 rpm → 23.56 m s⁻¹; 9000 rpm → 70.69 m s⁻¹)",
+                  "explain why an aluminium filter hardens the beam and cuts dose, and place a 15 keV soft photon at 82.66 pm on the spectrum",
+                  "set up Bragg's law 2d·sinθ = nλ and compute the diffraction angles of Cu Kα on a NaCl crystal (first order 15.85°, second order 33.12°)"
+                ],
+                "prerequisites": [
+                  "mod-production-register",
+                  "mod-the-continuous-limit"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "coolidge-1913",
+                  "jee-main-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 18,
+                  "heading": 7,
+                  "callout": 4,
+                  "terms": 2,
+                  "figure": 4,
+                  "derivation": 2,
+                  "equation": 1,
+                  "table": 1,
+                  "example": 3,
+                  "list": 1,
+                  "formula": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "warn": 2,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "mod-ordering-elements",
+                "number": "4.6",
+                "title": "X Rays and the Ordering of the Elements",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8350,
+                "readMins": 42,
+                "concepts": [
+                  "Moseley's law",
+                  "the Moseley plot",
+                  "atomic number",
+                  "the screening constant σ",
+                  "the K-alpha fingerprint",
+                  "the predicted elements",
+                  "X-ray fluorescence"
+                ],
+                "objectives": [
+                  "state Moseley's law √ν = a(Z−σ) with a = 4.96727×10⁷ √Hz and explain how a measured K-alpha wavelength becomes a √ν read",
+                  "derive the law from the hydrogenic K-alpha model and verify the slope a against the engine register",
+                  "explain why atomic number, not atomic weight, orders the elements, and apply the correction to the argon–potassium and cobalt–nickel pairs",
+                  "read the line's gaps at Z = 43, 61, 72 and 75 and connect each hole to its predicted K-alpha wavelength and its eventual discovery",
+                  "back-solve the screening constant σ from a measured K-alpha wavelength for copper and molybdenum",
+                  "identify elements from XRF fingerprint energies (Cu 8.05, Mo 17.48, Ag 22.16, W 59.32 keV) and name where the σ = 1 model honestly drifts"
+                ],
+                "prerequisites": [
+                  "mod-characteristic-lines",
+                  "mod-the-series-census"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "moseley-1913",
+                  "hyperphysics-moseley"
+                ],
+                "blockCounts": {
+                  "para": 23,
+                  "heading": 7,
+                  "figure": 4,
+                  "callout": 7,
+                  "terms": 2,
+                  "list": 3,
+                  "derivation": 1,
+                  "equation": 1,
+                  "example": 2,
+                  "table": 2,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 2,
+                  "insight": 2,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 47735
           },
           {
             "number": 5,
@@ -110487,13 +110890,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 730,
-      "totalLines": 893841,
+      "totalLines": 893855,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 848946,
+        "src/data/library (content model + books)": 848960,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -213194,18 +213597,23 @@
       ]
     },
     {
-      "sha": "1932bf0a8502ae2768331925e6bfdc0dbd401f3f",
-      "short": "1932bf0a",
+      "sha": "d1d4e00b7bc1383a141d70bf7f51d3b018a9a094",
+      "short": "d1d4e00b",
       "date": "2026-12-25 22:52",
       "message": "figures lane: run 63 — al-factoring-quadratic-trinomials 4.2 enriched (ch-04 figure pass opens)",
-      "filesChanged": 14,
-      "insertions": 425,
-      "deletions": 89,
+      "filesChanged": 16,
+      "insertions": 6453,
+      "deletions": 5912,
       "files": [
         {
           "path": "DETAILED_LOG.md",
           "add": 1,
           "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 5814,
+          "del": 5813
         },
         {
           "path": "SOURCE_LOG.md",
@@ -213253,6 +213661,11 @@
           "del": 0
         },
         {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 214,
+          "del": 10
+        },
+        {
           "path": "public/figures/elementary-algebra/al-factoring-quadratic-trinomials.webp",
           "add": 0,
           "del": 0
@@ -213273,34 +213686,55 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "4f6b2ff40311ba6d4650eddfc184d4a833e843d3",
+      "short": "4f6b2ff4",
+      "date": "2026-12-25 22:56",
+      "message": "figures lane: run 63 push record — f8b9ae74..d1d4e00b synced (attempt 1 rejected by CS RUN 76 landing -> FIRST-SHIPPED-STANDS rebase, ledgers unioned theirs-first + the orphan stray marker line deleted, JSONs rebuilt from origin + the merged-pack counts re-applied 1130 written; ls-remote == HEAD == d1d4e00b; no token)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 251,
+    "chaptersWritten": 252,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1130,
-    "wordsAuthored": 8685357,
-    "termsDefined": 10098,
-    "quizItems": 5650,
-    "exerciseQuestions": 12969,
+    "lessonsWritten": 1136,
+    "wordsAuthored": 8733092,
+    "termsDefined": 10144,
+    "quizItems": 5680,
+    "exerciseQuestions": 13059,
     "blockTotals": {
-      "para": 26172,
-      "callout": 7053,
-      "heading": 7492,
-      "list": 979,
-      "terms": 1445,
+      "para": 26290,
+      "callout": 7084,
+      "heading": 7530,
+      "list": 987,
+      "terms": 1454,
       "image": 152,
-      "equation": 1276,
-      "figure": 4217,
-      "derivation": 1765,
-      "table": 2314,
-      "example": 3871,
-      "quiz": 1130,
-      "exercises": 1134,
-      "formula": 3160,
+      "equation": 1286,
+      "figure": 4241,
+      "derivation": 1772,
+      "table": 2324,
+      "example": 3888,
+      "quiz": 1136,
+      "exercises": 1140,
+      "formula": 3182,
       "algorithm": 586,
       "definition": 3,
       "theorem": 1,

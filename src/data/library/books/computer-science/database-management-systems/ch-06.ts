@@ -105,8 +105,11 @@ const r6A = (v: number): number => Math.round(v * 10) / 10
 const db6ATxt = (
   x: number, y: number, s: string,
   size = 12.5, color = c6A.ink, anchor = 'middle', weight = '600',
+  halo = true,
 ): string =>
-  `<text stroke="${c6A.white}" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r6A(x)}" y="${r6A(y)}" font-family="${f6A}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  halo
+    ? `<text stroke="${c6A.white}" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r6A(x)}" y="${r6A(y)}" font-family="${f6A}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+    : `<text x="${r6A(x)}" y="${r6A(y)}" font-family="${f6A}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const db6ALine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -210,14 +213,17 @@ const db6AFig3 = (): string => {
     ['seek 5 ms', 300, c6A.amber], ['rotation 2.4 ms', 144, c6A.violet], ['transfer 0.6 ms', 36, c6A.teal],
   ]
   let x = 90
-  for (const [name, w, col] of parts) {
+  for (let i = 0; i < parts.length; i++) {
+    const [name, w, col] = parts[i]
     p.push(db6ARect(x, 296, w, 40, col, c6A.slate, 1.5))
-    p.push(db6ATxt(x + w / 2, 358, name, 11.5, col, 'middle', '700'))
+    /* the 36 px transfer bar cannot host a centered ~100 px label — anchor it at the bar's left edge so it never touches its neighbour */
+    if (i < 2) p.push(db6ATxt(x + w / 2, 358, name, 11.5, col, 'middle', '700'))
+    else p.push(db6ATxt(x + 2, 358, name, 11.5, col, 'start', '700'))
     x += w + 6
   }
   p.push(db6ATxt(430, 318, 'the moving parts own 7.4 of the 8 ms', 11.5, c6A.ink, 'middle', '700'))
-  p.push(db6ATxt(430, 366, 'the transfer is 0.6 ms of an 8 ms read — the disk arm is the price, not the bytes', 12, c6A.mid, 'middle'))
-  p.push(db6ATxt(430, 392, 'sequential amortizes the arm: one seek, then 4096 B every 0.041 ms', 12, c6A.mid, 'middle'))
+  p.push(db6ATxt(430, 378, 'the transfer is 0.6 ms of an 8 ms read — the disk arm is the price, not the bytes', 12, c6A.mid, 'middle'))
+  p.push(db6ATxt(430, 398, 'sequential amortizes the arm: one seek, then 4096 B every 0.041 ms', 12, c6A.mid, 'middle'))
   return db6ASvg(860, 410, 'Cost bars comparing 79 random reads at 632 ms against one sequential sweep at 11.24 ms, 56.2 times faster, with the 8 ms random read decomposed into seek, rotation and transfer', p)
 }
 
@@ -323,7 +329,7 @@ const db6AS3 = (): string => {
     const [name, note, col] = rows[i]
     const y = 40 + i * 34
     p.push(db6ARect(40, y, 60, 26, col, c6A.slate, 1.5))
-    p.push(db6ATxt(70, y + 18, name, 11.5, i === 5 ? c6A.white : c6A.ink, 'middle', '700'))
+    p.push(db6ATxt(70, y + 18, name, 11.5, i === 5 ? c6A.white : c6A.ink, 'middle', '700', i !== 5))
     p.push(db6ATxt(112, y + 18, note, 11.5, c6A.ink, 'start', '600'))
   }
   p.push(db6ATxt(300, 260, 'with pool ≥ 79: pass 1 = 79 reads, passes 2 to 5 = 0 → total 79', 11.5, c6A.teal, 'middle', '700'))
@@ -811,8 +817,11 @@ const r6B = (v: number): number => Math.round(v * 10) / 10
 const db6BTxt = (
   x: number, y: number, s: string,
   size = 12.5, color = c6B.ink, anchor = 'middle', weight = '600',
+  halo = true,
 ): string =>
-  `<text stroke="${c6B.white}" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r6B(x)}" y="${r6B(y)}" font-family="${f6B}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  halo
+    ? `<text stroke="${c6B.white}" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r6B(x)}" y="${r6B(y)}" font-family="${f6B}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+    : `<text x="${r6B(x)}" y="${r6B(y)}" font-family="${f6B}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const db6BLine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -854,18 +863,18 @@ const db6BFig1 = (): string => {
   p.push(db6BLine(360, 88, 120, 150, c6B.sep, 1.5))
   p.push(db6BLine(430, 88, 430, 150, c6B.sep, 1.5))
   p.push(db6BLine(500, 88, 740, 150, c6B.sep, 1.5))
-  /* the leaf band: 9 drawn pages + dots + last */
-  for (let i = 0; i < 9; i++) {
-    const x = 60 + i * 78
-    p.push(db6BRect(x, 150, 66, 56, i === 4 ? c6B.teal : c6B.panel, c6B.slate, 1.5))
-    p.push(db6BTxt(x + 33, 172, 'page', 10.5, c6B.ink, 'middle', '700'))
-    p.push(db6BTxt(x + 33, 188, String(i * 1133 + 1), 10, c6B.mid, 'middle'))
-    p.push(db6BTxt(x + 33, 200, '127 rows', 10, c6B.mid, 'middle'))
-    if (i < 8) p.push(db6BLine(x + 66, 178, x + 78, 178, c6B.violet, 1.5))
+  /* the leaf band: 7 drawn pages + dots + last (spacing widened so no label collides) */
+  for (let i = 0; i < 7; i++) {
+    const x = 60 + i * 80
+    p.push(db6BRect(x, 150, 64, 56, i === 4 ? c6B.teal : c6B.panel, c6B.slate, 1.5))
+    p.push(db6BTxt(x + 32, 172, 'pg', 10.5, c6B.ink, 'middle', '700'))
+    p.push(db6BTxt(x + 32, 188, String(i * 1133 + 1), 10, c6B.mid, 'middle'))
+    p.push(db6BTxt(x + 32, 200, '127 rows', 10, c6B.mid, 'middle'))
+    if (i < 6) p.push(db6BLine(x + 64, 178, x + 80, 178, c6B.violet, 1.5))
   }
-  p.push(db6BTxt(560, 178, '· · ·', 12, c6B.mid, 'middle', '700'))
+  p.push(db6BTxt(652, 178, '· · ·', 12, c6B.mid, 'middle', '700'))
   p.push(db6BRect(700, 150, 66, 56, c6B.panel, c6B.slate, 1.5))
-  p.push(db6BTxt(733, 172, 'page', 10.5, c6B.ink, 'middle', '700'))
+  p.push(db6BTxt(733, 172, 'pg', 10.5, c6B.ink, 'middle', '700'))
   p.push(db6BTxt(733, 188, '9999', 10, c6B.mid, 'middle'))
   p.push(db6BTxt(733, 200, '17 rows', 10, c6B.mid, 'middle'))
   p.push(db6BTxt(430, 236, '79 leaves total = ceil(10000 / 127) — every leaf IS a fee data page (clustered)', 12, c6B.ink, 'middle', '700'))
@@ -888,9 +897,10 @@ const db6BFig2 = (): string => {
     const w = 90 + i * 230
     const y = 70 + i * 84
     p.push(db6BRect(90, y, w, 56, i === 2 ? c6B.teal : c6B.panel, c6B.slate))
-    p.push(db6BTxt(100, y + 24, h, 12.5, i === 2 ? c6B.white : c6B.ink, 'start', '700'))
-    p.push(db6BTxt(100, y + 44, label + ' rows', 11.5, i === 2 ? c6B.white : c6B.slate, 'start', '700'))
-    p.push(db6BTxt(100 + w + 14, y + 34, formula + ' = ' + label, 11.5, c6B.mid, 'start'))
+    p.push(db6BTxt(100, y + 24, h, 12.5, i === 2 ? c6B.white : c6B.ink, 'start', '700', i !== 2))
+    p.push(db6BTxt(100, y + 44, label, 11.5, i === 2 ? c6B.white : c6B.slate, 'start', '700', i !== 2))
+    /* formula sits under its own bar row: the height-4 formula is ~380 px wide and ran off the 860 canvas when placed right of the widest bar */
+    p.push(db6BTxt(100, y + 72, formula + ' = ' + label, 11.5, c6B.mid, 'start'))
   }
   p.push(db6BTxt(430, 330, 'the federation archive (200,000 slips) lives at height 3; a billion-row archive still needs only 4', 12, c6B.ink, 'middle', '700'))
   p.push(db6BTxt(430, 352, 'every lookup costs ONE read per level: 3 reads at planetary scale', 12, c6B.teal, 'middle', '700'))
@@ -910,7 +920,8 @@ const db6BFig3 = (): string => {
   p.push(...db6BNode(118, 170, 64, 30, ['3'], c6B.amber))
   p.push(db6BLine(90, 124, 135, 170, c6B.sep, 1.5))
   p.push(db6BLine(210, 124, 165, 170, c6B.sep, 1.5))
-  p.push(db6BTxt(150, 216, 'COPY-UP: 3 rides to the parent; the leaf keeps its copy', 10.5, c6B.mid, 'middle'))
+  p.push(db6BTxt(150, 216, 'COPY-UP: 3 rides to the parent;', 10.5, c6B.mid, 'middle'))
+  p.push(db6BTxt(150, 230, 'the leaf keeps its copy', 10.5, c6B.mid, 'middle'))
   /* panel 2: the full parent at insert 8 */
   p.push(db6BTxt(430, 54, 'insert 8 — the parent fills', 12, c6B.ink, 'middle', '700'))
   p.push(...db6BNode(350, 66, 160, 34, ['3', '5', '7'], c6B.amber))
@@ -920,20 +931,21 @@ const db6BFig3 = (): string => {
     p.push(db6BLine(370 + i * 40, 100, lx[i] + 33, 140, c6B.sep, 1.5))
     p.push(...db6BNode(lx[i], 140, 66, 32, lk[i], c6B.panel))
   }
-  p.push(...db6BNode(575, 140, 66, 32, ['7', '8'], c6B.teal))
-  p.push(db6BLine(500, 100, 608, 140, c6B.sep, 1.5))
-  p.push(db6BTxt(430, 216, '4 pointers = FULL: the next leaf split must rise again', 10.5, c6B.mid, 'middle'))
+  p.push(...db6BNode(566, 140, 66, 32, ['7', '8'], c6B.teal))
+  p.push(db6BLine(500, 100, 599, 140, c6B.sep, 1.5))
+  p.push(db6BTxt(430, 216, '4 pointers = FULL:', 10.5, c6B.mid, 'middle'))
+  p.push(db6BTxt(430, 230, 'the next leaf split must rise again', 10.5, c6B.mid, 'middle'))
   /* panel 3: the interior split at insert 10 */
   p.push(db6BTxt(710, 54, 'insert 10 — the tree grows', 12, c6B.ink, 'middle', '700'))
   p.push(...db6BNode(660, 66, 100, 30, ['7'], c6B.violet))
-  p.push(db6BLine(695, 96, 640, 126, c6B.sep, 1.5))
-  p.push(db6BLine(725, 96, 780, 126, c6B.sep, 1.5))
-  p.push(...db6BNode(590, 126, 100, 30, ['3', '5'], c6B.amber))
-  p.push(...db6BNode(730, 126, 100, 30, ['9'], c6B.amber))
+  p.push(db6BLine(695, 96, 685, 126, c6B.sep, 1.5))
+  p.push(db6BLine(725, 96, 795, 126, c6B.sep, 1.5))
+  p.push(...db6BNode(640, 126, 100, 30, ['3', '5'], c6B.amber))
+  p.push(...db6BNode(750, 126, 100, 30, ['9'], c6B.amber))
   p.push(db6BTxt(710, 176, 'MOVE-UP: the middle key 7 leaves the interior', 10.5, c6B.mid, 'middle'))
   p.push(db6BTxt(710, 192, 'the root is replaced — height 3', 10.5, c6B.mid, 'middle'))
-  p.push(db6BTxt(430, 240, 'after inserts 1..10: root [7] · interiors [3,5] and [9] · leaves [1,2][3,4][5,6][7,8][9,10]', 12, c6B.ink, 'middle', '700'))
-  p.push(db6BTxt(430, 262, '4 leaf splits + 1 interior split; the root structure moved twice (created at 4, replaced at 10)', 11.5, c6B.mid, 'middle'))
+  p.push(db6BTxt(430, 246, 'after inserts 1..10: root [7] · interiors [3,5] and [9] · leaves [1,2][3,4][5,6][7,8][9,10]', 12, c6B.ink, 'middle', '700'))
+  p.push(db6BTxt(430, 268, '4 leaf splits + 1 interior split; the root structure moved twice (created at 4, replaced at 10)', 11.5, c6B.mid, 'middle'))
   return db6BSvg(860, 280, 'The insert walk in three panels: the leaf split with copy-up, the filling parent, and the interior split with move-up that grows the tree to height three', p)
 }
 
@@ -949,7 +961,8 @@ const db6BFig4 = (): string => {
   p.push(db6BLine(85, 66, 125, 130, c6B.sep, 1.5, '4 3'))
   p.push(db6BLine(195, 66, 155, 130, c6B.sep, 1.5))
   p.push(...db6BNode(60, 170, 150, 32, ['0', '3', '4'], c6B.teal))
-  p.push(db6BTxt(150, 218, 'sibling at min-fill: MERGE — the leaf chain splices, IL drops to [5]', 10.5, c6B.mid, 'middle'))
+  p.push(db6BTxt(150, 218, 'sibling at min-fill: MERGE —', 10.5, c6B.mid, 'middle'))
+  p.push(db6BTxt(150, 232, 'the leaf chain splices, IL drops to [5]', 10.5, c6B.mid, 'middle'))
   /* panel 2: the borrow at delete 5 */
   p.push(db6BTxt(430, 54, 'delete 5 — underflow, borrow', 12, c6B.ink, 'middle', '700'))
   p.push(...db6BNode(320, 66, 100, 32, ['0', '3', '4'], c6B.panel))
@@ -957,7 +970,8 @@ const db6BFig4 = (): string => {
   p.push(...db6BNode(385, 130, 90, 30, ['4'], c6B.violet))
   p.push(db6BLine(400, 98, 420, 130, c6B.sep, 1.5))
   p.push(db6BTxt(430, 176, '4 crosses the separator; the separator becomes 3', 10.5, c6B.mid, 'middle'))
-  p.push(db6BTxt(430, 218, 'a sibling HOLDING MORE THAN MIN lends a key — no merge needed', 10.5, c6B.mid, 'middle'))
+  p.push(db6BTxt(430, 218, 'a sibling HOLDING MORE THAN MIN', 10.5, c6B.mid, 'middle'))
+  p.push(db6BTxt(430, 232, 'lends a key — no merge needed', 10.5, c6B.mid, 'middle'))
   /* panel 3: the contraction at delete 6 */
   p.push(db6BTxt(710, 54, 'delete 6 — the tree shrinks', 12, c6B.ink, 'middle', '700'))
   p.push(...db6BNode(660, 66, 100, 30, ['7'], c6B.red))
@@ -966,8 +980,9 @@ const db6BFig4 = (): string => {
   p.push(...db6BNode(660, 186, 100, 30, ['7', '9'], c6B.teal))
   p.push(db6BLine(695, 96, 650, 126, c6B.sep, 1.5, '4 3'))
   p.push(db6BLine(725, 96, 770, 126, c6B.sep, 1.5, '4 3'))
-  p.push(db6BTxt(710, 232, 'leaf merge → interior merge (7 comes DOWN) → root contracted: height 2', 10.5, c6B.mid, 'middle'))
-  p.push(db6BTxt(430, 260, 'final: root [7,9] · leaves [0,3,4][7,8][9,10,11] — the walk taught borrow-before-merge at every level', 12, c6B.ink, 'middle', '700'))
+  p.push(db6BTxt(710, 232, 'leaf merge → interior merge', 10.5, c6B.mid, 'middle'))
+  p.push(db6BTxt(710, 246, '(7 comes DOWN) → root contracted: height 2', 10.5, c6B.mid, 'middle'))
+  p.push(db6BTxt(430, 264, 'final: root [7,9] · leaves [0,3,4][7,8][9,10,11] — the walk taught borrow-before-merge at every level', 12, c6B.ink, 'middle', '700'))
   return db6BSvg(860, 278, 'The delete walk in three panels: the leaf merge, the leaf borrow with its separator update, and the contraction that lowers the tree to height two', p)
 }
 
@@ -975,9 +990,9 @@ const db6BFig4 = (): string => {
 const db6BFig5 = (): string => {
   const p: string[] = []
   p.push(db6BTxt(430, 26, 'THE SAME 10,000 ROWS, TWO LEAF SPANS', 14, c6B.slate, 'middle', '700'))
-  p.push(db6BRect(110, 56, 553, 44, c6B.teal, c6B.slate))
-  p.push(db6BTxt(120, 84, 'bulk load, 100% fill: ceil(10000 / 127) = 79 leaves', 12.5, c6B.white, 'start', '700'))
-  p.push(db6BRect(110, 120, 840, 44, c6B.amber, c6B.slate))
+  p.push(db6BRect(90, 56, 500, 44, c6B.teal, c6B.slate))
+  p.push(db6BTxt(120, 84, 'bulk load, 100% fill: ceil(10000 / 127) = 79 leaves', 12.5, c6B.white, 'start', '700', false))
+  p.push(db6BRect(90, 120, 760, 44, c6B.amber, c6B.slate))
   p.push(db6BTxt(120, 148, 'row-at-a-time at 2/3 fill: ceil(10000 / 84) = 120 leaves — +41 pages, +51.9%', 12.5, c6B.ink, 'start', '700'))
   p.push(db6BTxt(430, 196, 'the fill factor is a REAL knob: load bulk, then leave room to grow', 12.5, c6B.ink, 'middle', '700'))
   p.push(db6BTxt(430, 222, 'at 90% bulk fill: floor(127 × 0.9) = 114 rows/leaf → 88 leaves — the middle road', 11.5, c6B.mid, 'middle'))
@@ -1521,8 +1536,11 @@ const r6C = (v: number): number => Math.round(v * 10) / 10
 const db6CTxt = (
   x: number, y: number, s: string,
   size = 12.5, color = c6C.ink, anchor = 'middle', weight = '600',
+  halo = true,
 ): string =>
-  `<text stroke="${c6C.white}" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r6C(x)}" y="${r6C(y)}" font-family="${f6C}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  halo
+    ? `<text stroke="${c6C.white}" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r6C(x)}" y="${r6C(y)}" font-family="${f6C}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+    : `<text x="${r6C(x)}" y="${r6C(y)}" font-family="${f6C}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const db6CLine = (
   x1: number, y1: number, x2: number, y2: number,
@@ -1615,7 +1633,7 @@ const db6CFig3 = (): string => {
     p.push(db6CRect(x, 66, 64, 40, i === 3 ? c6C.amber : c6C.panel, c6C.slate, 1.5))
     p.push(db6CTxt(x + 32, 90, '[' + g2keys[i].join(',') + ']', 11, c6C.ink, 'middle', '700'))
   }
-  p.push(db6CTxt(430, 124, 'the split bucket grew its local depth; the directory copied itself', 10.5, c6C.mid, 'middle'))
+  p.push(db6CTxt(430, 132, 'the split bucket grew its local depth; the directory copied itself', 10.5, c6C.mid, 'middle'))
   /* g=3 */
   p.push(db6CTxt(430, 156, 'g = 3 (8 slots, after slip 13) — FINAL', 12, c6C.ink, 'middle', '700'))
   const g3keys = [['8', '16'], ['1', '9'], ['2', '10'], ['3', '11'], ['4', '12'], ['5', '13'], ['6', '14'], ['7', '15']]
@@ -1648,7 +1666,8 @@ const db6CFig4 = (): string => {
     const w = Math.max(6, Math.log10(ms + 1) * 120)
     p.push(db6CRect(80, y + 22, w, 26, col, c6C.slate))
     p.push(db6CTxt(90 + w, y + 40, (ms >= 100 ? Math.round(ms) + ' ms' : ms.toFixed(2) + ' ms'), 11.5, c6C.ink, 'start', '700'))
-    p.push(db6CTxt(700, y + 40, note, 10, c6C.mid, 'start'))
+    /* note rides the name row: at x=700 the longest note (392 px) ran past the 860 canvas edge */
+    p.push(db6CTxt(300, y + 14, note, 10, c6C.mid, 'start'))
   }
   p.push(db6CTxt(430, 296, 'bar widths are logarithmic — the 2370x trap would otherwise be two metres of red', 11, c6C.mid, 'middle'))
   p.push(db6CTxt(430, 320, 'the trap: an unclustered index finds 3,330 POINTERS fast, then fetches 3,330 rows randomly', 12, c6C.ink, 'middle', '700'))
@@ -1695,18 +1714,19 @@ const db6CS1 = (): string => {
   p.push(db6CTxt(300, 24, 'THE EXTENDIBLE SPLIT ANATOMY (g 2 → 3 at slip 13)', 13, c6C.slate, 'middle', '700'))
   p.push(db6CTxt(150, 50, 'BEFORE: g = 2, bucket [1,5,9,13] overflows', 11, c6C.ink, 'middle', '700'))
   p.push(db6CRect(60, 60, 180, 34, c6C.red, c6C.slate, 1.5))
-  p.push(db6CTxt(150, 82, '[1, 5, 9, 13] — 4 > cap 3', 11, c6C.white, 'middle', '700'))
-  p.push(db6CTxt(450, 50, 'the bucket’s local depth (2) equals g (2) → DOUBLE THE DIRECTORY FIRST', 11, c6C.ink, 'middle', '700'))
-  p.push(db6CRect(360, 60, 40, 26, c6C.panel, c6C.slate, 1.5))
-  p.push(db6CRect(410, 60, 40, 26, c6C.panel, c6C.slate, 1.5))
-  p.push(db6CRect(460, 60, 40, 26, c6C.red, c6C.slate, 1.5))
-  p.push(db6CRect(510, 60, 40, 26, c6C.panel, c6C.slate, 1.5))
-  p.push(db6CTxt(585, 78, '→ 8 slots', 11, c6C.ink, 'middle', '700'))
+  p.push(db6CTxt(150, 82, '[1, 5, 9, 13] — 4 > cap 3', 11, c6C.white, 'middle', '700', false))
+  p.push(db6CTxt(450, 40, 'the bucket’s local depth (2) equals g (2)', 11, c6C.ink, 'middle', '700'))
+  p.push(db6CTxt(450, 54, '→ DOUBLE THE DIRECTORY FIRST', 11, c6C.ink, 'middle', '700'))
+  p.push(db6CRect(340, 60, 40, 26, c6C.panel, c6C.slate, 1.5))
+  p.push(db6CRect(390, 60, 40, 26, c6C.panel, c6C.slate, 1.5))
+  p.push(db6CRect(440, 60, 40, 26, c6C.red, c6C.slate, 1.5))
+  p.push(db6CRect(490, 60, 40, 26, c6C.panel, c6C.slate, 1.5))
+  p.push(db6CTxt(596, 78, '→ 8 slots', 11, c6C.ink, 'end', '700'))
   p.push(db6CTxt(300, 112, 'local depth 2 → 3; split on bit 2 (value 4): 1,9 keep bit 0; 5,13 carry bit 1', 11.5, c6C.ink, 'middle', '600'))
   p.push(db6CRect(120, 124, 150, 34, c6C.teal, c6C.slate, 1.5))
-  p.push(db6CTxt(195, 146, '[1, 9]', 11.5, c6C.white, 'middle', '700'))
+  p.push(db6CTxt(195, 146, '[1, 9]', 11.5, c6C.white, 'middle', '700', false))
   p.push(db6CRect(330, 124, 150, 34, c6C.teal, c6C.slate, 1.5))
-  p.push(db6CTxt(405, 146, '[5, 13]', 11.5, c6C.white, 'middle', '700'))
+  p.push(db6CTxt(405, 146, '[5, 13]', 11.5, c6C.white, 'middle', '700', false))
   p.push(db6CTxt(300, 180, 'slots 1 and 5 repoint to the two halves (their low 3 bits share the old prefix)', 10.5, c6C.mid, 'middle'))
   p.push(db6CTxt(300, 202, 'clean 2/2 split — the directory doubled, the data barely moved', 11.5, c6C.teal, 'middle', '700'))
   return db6CSvg(600, 220, 'The extendible split anatomy: the overflowing bucket doubles the directory, deepens its local depth and divides on the new bit', p)
@@ -1716,20 +1736,20 @@ const db6CS2 = (): string => {
   const p: string[] = []
   p.push(db6CTxt(300, 24, 'THE UNCLUSTERED RANGE WALK: 12 READS THEN 3,330 FANS', 13, c6C.slate, 'middle', '700'))
   p.push(db6CRect(30, 44, 120, 28, c6C.slate, c6C.slate, 1.5))
-  p.push(db6CTxt(90, 62, 'root', 11, c6C.white, 'middle', '700'))
+  p.push(db6CTxt(90, 62, 'root', 11, c6C.white, 'middle', '700', false))
   p.push(db6CLine(150, 58, 190, 58, c6C.sep, 1.5))
   p.push(db6CRect(190, 44, 120, 28, c6C.slate, c6C.slate, 1.5))
-  p.push(db6CTxt(250, 62, 'level 1', 11, c6C.white, 'middle', '700'))
+  p.push(db6CTxt(250, 62, 'level 1', 11, c6C.white, 'middle', '700', false))
   p.push(db6CLine(310, 58, 350, 58, c6C.sep, 1.5))
   p.push(db6CRect(350, 44, 140, 28, c6C.amber, c6C.slate, 1.5))
-  p.push(db6CTxt(420, 62, '10 range leaves', 11, c6C.white, 'middle', '700'))
+  p.push(db6CTxt(420, 62, '10 range leaves', 11, c6C.white, 'middle', '700', false))
   p.push(db6CTxt(300, 92, '12 index reads: 2 to descend + 10 leaves (each holds 339 amount-ranges)', 11, c6C.ink, 'middle', '600'))
   /* the fan */
   for (let i = 0; i < 7; i++) {
     const x = 90 + i * 70
     p.push(db6CLine(420, 72, x, 130, c6C.red, 1.2))
     p.push(db6CRect(x - 22, 130, 44, 24, c6C.red, c6C.slate, 1.2))
-    p.push(db6CTxt(x, 146, 'row', 10, c6C.white, 'middle', '700'))
+    p.push(db6CTxt(x, 146, 'row', 10, c6C.white, 'middle', '700', false))
   }
   p.push(db6CTxt(300, 176, '· · · the fan repeats 3,330 times: one 8 ms random read PER ROW = 26,640 ms · · ·', 11, c6C.red, 'middle', '700'))
   p.push(db6CTxt(300, 200, 'the scan it should have been: 79 pages in one sweep = 11.24 ms — 2370x cheaper', 12, c6C.teal, 'middle', '700'))
@@ -1750,8 +1770,8 @@ const db6CS3 = (): string => {
   p.push(db6CTxt(460, 66, 'run B: 2 · 3 · 9 · 12', 11.5, c6C.ink, 'middle', '700'))
   p.push(db6CLine(240, 61, 280, 100, c6C.teal, 2))
   p.push(db6CLine(360, 61, 320, 100, c6C.violet, 2))
-  p.push(db6CRect(220, 100, 160, 34, c6C.teal, c6C.slate, 1.5))
-  p.push(db6CTxt(300, 122, '1 · 2 · 3 · 4 · 7 · 9 · 10 · 12', 11, c6C.white, 'middle', '700'))
+  p.push(db6CRect(185, 100, 230, 34, c6C.teal, c6C.slate, 1.5))
+  p.push(db6CTxt(300, 122, '1 · 2 · 3 · 4 · 7 · 9 · 10 · 12', 11, c6C.white, 'middle', '700', false))
   p.push(db6CTxt(300, 156, 'the merge front advances one comparison at a time: 7 worst case for 4 + 4', 11.5, c6C.ink, 'middle', '600'))
   p.push(db6CTxt(300, 180, 'm + n − 1 comparisons is the bound: one list must empty before the last element settles', 11, c6C.mid, 'middle'))
   p.push(db6CTxt(300, 204, 'the counter writes the memtable; the flush and the merge are SEQUENTIAL sweeps', 11.5, c6C.teal, 'middle', '700'))
