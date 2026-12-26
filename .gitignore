@@ -2644,3 +2644,9 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/scripts/e2e-tm6-lesson.page.js
 !/tsconfig.tm-ch06.json
 
+
+# figures lane run 65 instruments
+!/scripts/fig65-viewport-capture.sh
+!/scripts/reconcile_step0_run65.py
+!/scripts/reconcile_step0_run65_deep.py
+!/scripts/reconcile_step0_run65_hist.py

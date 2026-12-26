@@ -977,10 +977,10 @@ function rootFactorBridgeSvg(): string {
     '<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The root-to-factor bridge: the remainder theorem at remainder zero — a zero of the polynomial is exactly a linear factor, each implying the other.">'
   )
   parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the root-to-factor bridge</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">the remainder theorem with the remainder pinned to zero — 3.4’s rule becomes 4.4’s engine</text>')
-  parts.push('<rect x="30" y="84" width="330" height="210" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="84" width="330" height="210" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="102" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">the division identity, at r = 0</text>')
   parts.push('<rect x="60" y="110" width="260" height="56" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="132" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">f(x) = (x − a)·q(x) + r</text>')
@@ -988,7 +988,7 @@ function rootFactorBridgeSvg(): string {
   parts.push('<rect x="60" y="196" width="260" height="56" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="218" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">r = 0 ⇒ f(x) = (x − a)·q(x)</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="236" font-size="10.5" fill="#059669" text-anchor="middle">the clean division — the factor appears</text>')
-  parts.push('<rect x="400" y="84" width="290" height="210" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="400" y="84" width="290" height="210" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="106" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">the theorem, both ways</text>')
   const notes: [string, string][] = [
     ['f(a) = 0 — the zero', 'an input whose output lands exactly on zero'],
@@ -1001,7 +1001,7 @@ function rootFactorBridgeSvg(): string {
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="${y + 22}" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">${t}</text>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="${y + 40}" font-size="10" fill="#059669" text-anchor="middle">${s}</text>`)
   })
-  parts.push('<rect x="30" y="296" width="660" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="296" width="660" height="40" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<rect x="60" y="300" width="260" height="24" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="316" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">f(a) = 0 ⟺ (x − a) divides f(x)</text>')
   parts.push('<rect x="400" y="300" width="260" height="24" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
@@ -1023,7 +1023,7 @@ function cubicMachineSvg(): string {
     '<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The cubic hunting machine: list candidates from the constant, evaluate each, divide out the found root, finish the quotient — and the irreducibility verdict when no candidate works.">'
   )
   parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the cubic hunting machine</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">candidates → evaluate → divide → finish — with the verdict when the list comes up empty</text>')
   const stations: [string, string, string][] = [
@@ -1035,7 +1035,7 @@ function cubicMachineSvg(): string {
   stations.forEach(([t, l1, l2], i) => {
     const x = 40 + i * 170
     const cx = x + 75
-    parts.push(`<rect x="${x}" y="110" width="150" height="70" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>`)
+    parts.push(`<rect x="${x}" y="110" width="150" height="70" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="132" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">${t}</text>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="151" font-size="10" fill="#1e293b" text-anchor="middle">${l1}</text>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="167" font-size="9.5" fill="#059669" text-anchor="middle">${l2}</text>`)
@@ -1047,9 +1047,241 @@ function cubicMachineSvg(): string {
   parts.push('<rect x="400" y="230" width="260" height="44" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="248" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">the two roads agree</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="264" font-size="9.5" fill="#059669" text-anchor="middle">shelf, hunt and theorem land on the same irreducibles</text>')
-  parts.push('<rect x="30" y="296" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="296" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<rect x="210" y="304" width="300" height="28" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="322" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">x³ − 6x² + 11x − 6 = (x − 1)(x − 2)(x − 3)</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* ------------------------------------------------------------------ */
+/* Solution figures (4.4). All values verified by sympy pre-draw:      */
+/* S1 scan: f(1)=−16 f(−1)=0 f(3)=0 f(−3)=0 f(9)=720 f(−9)=−576,       */
+/*    x³+x²−9x−9 = (x+1)(x+3)(x−3); S2 row 1,−5,6 | r 0,               */
+/*    q = x²−5x+6; S3 seat 1,0,−7,6 row 1,1,−6 | 0, q = x²+x−6;        */
+/* S4 x³−3x+2 = (x−1)(x²+x−2), x²+x−2 = (x+2)(x−1), (x−1)²(x+2);       */
+/* S5 f(1)=4 f(−1)=6 f(5)=120 f(−5)=−110 all ≠ 0; S6 quartic ÷(x−1)    */
+/*    = x³−4x²+x+6 ÷(x+1) = x²−5x+6 = (x−2)(x−3).                      */
+/* ------------------------------------------------------------------ */
+
+function candidateScanSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The full candidate scan for x cubed plus x squared minus nine x minus nine: all six signed divisors of minus nine evaluated — f(1) = −16, f(−1) = 0, f(3) = 0, f(−3) = 0, f(9) = 720, f(−9) = −576 — three zeros announce three linear factors: (x + 1)(x + 3)(x − 3).">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="300" fill="transparent"/>')
+  parts.push('<rect x="30" y="14" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="33" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the candidate scan, priced in full</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="50" font-size="11.5" fill="#78716c" text-anchor="middle">x³ + x² − 9x − 9 — every signed divisor of −9 evaluated once</text>')
+  const cells: [string, string, boolean][] = [
+    ['f(1) = −16', 'miss', false],
+    ['f(−1) = 0', 'root', true],
+    ['f(3) = 0', 'root', true],
+    ['f(−3) = 0', 'root', true],
+    ['f(9) = 720', 'miss', false],
+    ['f(−9) = −576', 'miss', false],
+  ]
+  cells.forEach(([val, tag, isRoot], i) => {
+    const cx = 40 + i * 110
+    parts.push(`<rect x="${cx}" y="96" width="100" height="84" rx="6" fill="${isRoot ? '#fef3c7' : 'none'}" stroke="${isRoot ? '#f59e0b' : '#059669'}" stroke-width="${isRoot ? 1.5 : 1}"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 50}" y="122" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">${val}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 50}" y="142" font-size="10.5" fill="${isRoot ? '#b45309' : '#059669'}" text-anchor="middle">${isRoot ? 'a root — a factor' : 'no zero'}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 50}" y="164" font-size="9.5" fill="#78716c" text-anchor="middle">${isRoot ? 'lift it out' : 'the value is honest'}</text>`)
+  })
+  parts.push('<rect x="30" y="212" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<rect x="50" y="220" width="300" height="28" rx="5" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="239" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">x³ + x² − 9x − 9 = (x + 1)(x + 3)(x − 3)</text>')
+  parts.push('<rect x="370" y="220" width="290" height="28" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="515" y="239" font-size="11" fill="#1e293b" text-anchor="middle">three zeros — three linear factors, no division spent</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="282" font-size="11" fill="#059669" text-anchor="middle">the misses are the scan working: no candidate is skipped, and every value comes from one substitution</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function syntheticTableauSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The synthetic-division tableau for x cubed minus six x squared plus eleven x minus six divided by x minus one: root one on the left, coefficients one, minus six, eleven, minus six on top, the brought-down row one, minus five, six and remainder zero below — quotient x squared minus five x plus six.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="330" fill="transparent"/>')
+  parts.push('<rect x="30" y="14" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="33" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the synthetic tableau, one clean pass</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="50" font-size="11.5" fill="#78716c" text-anchor="middle">x³ − 6x² + 11x − 6 ÷ (x − 1) — the root 1 carries the column work</text>')
+  parts.push('<circle cx="70" cy="150" r="26" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="155" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">1</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="196" font-size="10" fill="#b45309" text-anchor="middle">the root</text>')
+  const cols = [180, 290, 400, 510]
+  const top = ['1', '−6', '11', '−6']
+  const bot = ['1', '−5', '6', '0']
+  const labels = ['x³', 'x²', 'x', 'const']
+  cols.forEach((cx, i) => {
+    parts.push(`<rect x="${cx}" y="110" width="90" height="46" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 45}" y="139" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">${top[i]}</text>`)
+    parts.push(`<rect x="${cx}" y="216" width="90" height="46" rx="6" fill="${i === 3 ? '#fef3c7' : 'none'}" stroke="${i === 3 ? '#f59e0b' : '#059669'}" stroke-width="${i === 3 ? 1.5 : 1}"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 45}" y="245" font-size="13" fill="${i === 3 ? '#b45309' : '#166534'}" text-anchor="middle" font-weight="700">${bot[i]}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 45}" y="103" font-size="10" fill="#78716c" text-anchor="middle">${labels[i]}</text>`)
+    if (i < 3) {
+      parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 100}" y="195" font-size="10.5" fill="#78716c" text-anchor="middle">× 1 → add</text>`)
+    }
+  })
+  parts.push('<line x1="96" y1="150" x2="176" y2="150" stroke="#78716c" stroke-width="1.5"/>')
+  parts.push('<polygon points="176,150 169,146 169,154" fill="#78716c"/>')
+  parts.push('<line x1="160" y1="188" x2="160" y2="212" stroke="#78716c" stroke-width="1.5" stroke-dasharray="3 3"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="128" y="208" font-size="10" fill="#78716c" text-anchor="middle">bring down</text>')
+  parts.push('<rect x="30" y="286" width="660" height="36" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<rect x="50" y="292" width="320" height="24" rx="5" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="309" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">quotient x² − 5x + 6, remainder 0</text>')
+  parts.push('<rect x="390" y="292" width="280" height="24" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="309" font-size="10.5" fill="#1e293b" text-anchor="middle">f(1) = 1 − 6 + 11 − 6 = 0 — the theorem agreed</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function missingSeatTableauSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The zero-seat tableau for x cubed minus seven x plus six: the coefficients written one, zero, minus seven, six with the missing x squared seat shown in amber, division by x minus one running to the brought-down row one, one, minus six and remainder zero — quotient x squared plus x minus six.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="330" fill="transparent"/>')
+  parts.push('<rect x="30" y="14" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="33" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the zero seat, seated before the work starts</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="50" font-size="11.5" fill="#78716c" text-anchor="middle">x³ − 7x + 6 written 1, 0, −7, 6 — the amber zero holds the x² column</text>')
+  parts.push('<circle cx="70" cy="150" r="26" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="155" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">1</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="196" font-size="10" fill="#b45309" text-anchor="middle">f(1) = 0</text>')
+  const cols = [180, 290, 400, 510]
+  const top = ['1', '0', '−7', '6']
+  const bot = ['1', '1', '−6', '0']
+  const labels = ['x³', 'x²', 'x', 'const']
+  const topFill = ['none', '#fef3c7', 'none', 'none']
+  const topStroke = ['#0f766e', '#f59e0b', '#0f766e', '#0f766e']
+  cols.forEach((cx, i) => {
+    parts.push(`<rect x="${cx}" y="110" width="90" height="46" rx="6" fill="${topFill[i]}" stroke="${topStroke[i]}" stroke-width="${i === 1 ? 1.8 : 1.5}"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 45}" y="139" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">${top[i]}</text>`)
+    parts.push(`<rect x="${cx}" y="216" width="90" height="46" rx="6" fill="none" stroke="#059669" stroke-width="1"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 45}" y="245" font-size="13" fill="#166534" text-anchor="middle" font-weight="700">${bot[i]}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 45}" y="103" font-size="10" fill="#78716c" text-anchor="middle">${labels[i]}</text>`)
+    if (i < 3) {
+      parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 100}" y="195" font-size="10.5" fill="#78716c" text-anchor="middle">× 1 → add</text>`)
+    }
+  })
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="335" y="176" font-size="9.5" fill="#b45309" text-anchor="middle">the missing seat</text>')
+  parts.push('<line x1="96" y1="150" x2="176" y2="150" stroke="#78716c" stroke-width="1.5"/>')
+  parts.push('<polygon points="176,150 169,146 169,154" fill="#78716c"/>')
+  parts.push('<line x1="160" y1="188" x2="160" y2="212" stroke="#78716c" stroke-width="1.5" stroke-dasharray="3 3"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="128" y="208" font-size="10" fill="#78716c" text-anchor="middle">bring down</text>')
+  parts.push('<rect x="30" y="286" width="660" height="36" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<rect x="50" y="292" width="320" height="24" rx="5" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="309" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">quotient x² + x − 6 → (x + 3)(x − 2)</text>')
+  parts.push('<rect x="390" y="292" width="280" height="24" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="309" font-size="10.5" fill="#1e293b" text-anchor="middle">x³ − 7x + 6 = (x − 1)(x + 3)(x − 2)</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function repeatedRootFlowSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The look-again flow for x cubed minus three x plus two: dividing out x minus one leaves x squared plus x minus two, whose hunt returns x plus two and x minus one — the factor x minus one appears a second time, so the root one is double: (x − 1) squared times (x + 2).">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="320" fill="transparent"/>')
+  parts.push('<rect x="30" y="14" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="33" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the look-again catch — one factor, twice</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="50" font-size="11.5" fill="#78716c" text-anchor="middle">x³ − 3x + 2 — the quotient hides the same root it came from</text>')
+  parts.push('<rect x="40" y="92" width="220" height="52" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="124" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">x³ − 3x + 2</text>')
+  const arrow = (x1: number, y1: number, x2: number, y2: number) => {
+    parts.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#78716c" stroke-width="1.5"/>`)
+    parts.push(`<polygon points="${x2},${y2} ${x2 - 7},${y2 - 4} ${x2 - 7},${y2 + 4}" fill="#78716c"/>`)
+  }
+  arrow(264, 118, 322, 118)
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="293" y="106" font-size="10" fill="#78716c" text-anchor="middle">f(1) = 0</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="293" y="136" font-size="10" fill="#059669" text-anchor="middle">÷ (x − 1)</text>')
+  parts.push('<rect x="326" y="92" width="220" height="52" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="436" y="124" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">x² + x − 2</text>')
+  arrow(550, 118, 608, 118)
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="579" y="106" font-size="10" fill="#78716c" text-anchor="middle">product −2</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="579" y="136" font-size="10" fill="#78716c" text-anchor="middle">sum 1</text>')
+  parts.push('<rect x="612" y="92" width="78" height="52" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="651" y="124" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">x + 2</text>')
+  parts.push('<rect x="120" y="176" width="220" height="52" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="208" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">(x − 1) — AGAIN</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="248" font-size="10.5" fill="#b45309" text-anchor="middle">the same factor returns inside the quotient — a double root at 1</text>')
+  arrow(344, 202, 402, 202)
+  parts.push('<rect x="406" y="176" width="220" height="52" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="516" y="208" font-size="13.5" fill="#166534" text-anchor="middle" font-weight="700">(x − 1)²(x + 2)</text>')
+  parts.push('<rect x="30" y="266" width="660" height="40" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="291" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">look again after every bracket — repeated roots live in the quotient, not in the scan</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function irreducibleVerdictSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The irreducibility verdict panel for x cubed minus two x plus five: all four candidates evaluated — f(1) = 4, f(−1) = 6, f(5) = 120, f(−5) = −110 — none zero, so a cubic with no integer root is irreducible over the integers.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="300" fill="transparent"/>')
+  parts.push('<rect x="30" y="14" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="33" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">the verdict, priced candidate by candidate</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="50" font-size="11.5" fill="#78716c" text-anchor="middle">x³ − 2x + 5 — candidates ±1, ±5 (the divisors of 5)</text>')
+  const cells: [string, string][] = [
+    ['f(1)', '4'],
+    ['f(−1)', '6'],
+    ['f(5)', '120'],
+    ['f(−5)', '−110'],
+  ]
+  cells.forEach(([label, val], i) => {
+    const cx = 40 + i * 165
+    parts.push(`<rect x="${cx}" y="96" width="150" height="84" rx="6" fill="none" stroke="#059669" stroke-width="1"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 75}" y="122" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">${label} = ${val}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 75}" y="146" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="700">≠ 0 — refused</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 75}" y="166" font-size="9.5" fill="#78716c" text-anchor="middle">one substitution each</text>`)
+  })
+  parts.push('<rect x="30" y="212" width="660" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="239" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">no zero in the list ⇒ irreducible over the integers — proved, not guessed</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="282" font-size="11" fill="#059669" text-anchor="middle">a cubic factorization would force a linear factor, hence an integer root — and the scan shows none exists</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function twoRoundMachineSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two rounds of the cubic hunting machine on x to the fourth minus five x cubed plus five x squared plus five x minus six: dividing by x minus one at f(1) = 0 leaves x cubed minus four x squared plus x plus six; dividing that by x plus one at f(−1) = 0 leaves x squared minus five x plus six; the hunt closes (x − 2)(x − 3) — four linear factors.">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
+  parts.push('<rect x="30" y="14" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="33" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="700">two rounds of the machine, chained</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="50" font-size="11.5" fill="#78716c" text-anchor="middle">x⁴ − 5x³ + 5x² + 5x − 6 — the degree drops twice before the hunt finishes</text>')
+  const arrow = (x1: number, y1: number, x2: number, y2: number) => {
+    parts.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#78716c" stroke-width="1.5"/>`)
+    parts.push(`<polygon points="${x2},${y2} ${x2 - 7},${y2 - 4} ${x2 - 7},${y2 + 4}" fill="#78716c"/>`)
+  }
+  parts.push('<rect x="40" y="96" width="280" height="52" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="128" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">x⁴ − 5x³ + 5x² + 5x − 6</text>')
+  arrow(324, 122, 382, 122)
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="353" y="110" font-size="10" fill="#059669" text-anchor="middle">f(1) = 0</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="353" y="140" font-size="10" fill="#78716c" text-anchor="middle">÷ (x − 1)</text>')
+  parts.push('<rect x="386" y="96" width="290" height="52" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="531" y="128" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">x³ − 4x² + x + 6</text>')
+  parts.push('<line x1="531" y1="148" x2="531" y2="176" stroke="#78716c" stroke-width="1.5"/>')
+  parts.push('<polygon points="531,180 527,173 535,173" fill="#78716c"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="523" y="160" font-size="10" fill="#059669" text-anchor="end">f(−1) = 0</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="523" y="175" font-size="10" fill="#78716c" text-anchor="end">÷ (x + 1)</text>')
+  parts.push('<rect x="386" y="184" width="290" height="52" rx="6" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="531" y="216" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">x² − 5x + 6</text>')
+  arrow(382, 210, 324, 210)
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="353" y="198" font-size="10" fill="#78716c" text-anchor="middle">product 6</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="353" y="228" font-size="10" fill="#78716c" text-anchor="middle">sum −5</text>')
+  parts.push('<rect x="40" y="184" width="280" height="52" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="216" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">(x − 2)(x − 3)</text>')
+  parts.push('<rect x="30" y="268" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<rect x="50" y="276" width="340" height="28" rx="5" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="295" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">= (x − 1)(x + 1)(x − 2)(x − 3)</text>')
+  parts.push('<rect x="410" y="276" width="250" height="28" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="295" font-size="10.5" fill="#1e293b" text-anchor="middle">four linear factors — the machine ran twice</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="338" font-size="11" fill="#059669" text-anchor="middle">each round: evaluate a candidate, divide the confirmed factor, hand the quotient to the next round</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -2267,6 +2499,13 @@ export const chapter04: Chapter = {
       blocks: [
         { kind: 'para', text: 'Every road of this chapter converges here. Lesson 3.1 planted a seed: the polynomial $p(x) = x^{3} - 2x + 1$ returned $0$ at $x = 1$, and the seed carried a promise — chapter 4 would turn hunting zeros into factoring. Lesson 3.4 proved the remainder theorem ($r = f(a)$, evaluate never divide) and glimpsed what a zero remainder would mean. Lessons 4.1–4.3 built the factorization toolkit — GCF, grouping, the hunt, the identity shelf — and 4.3 closed by admitting what it cannot touch: $x^{3} - 6x^{2} + 11x - 6$ has three terms, no dials, no square shape. This lesson keeps the chapter’s oldest promise: stop staring at the EXPRESSION and start EVALUATING it — the values of a polynomial reveal its factors.' },
         { kind: 'para', text: 'The plan: state the factor theorem and prove it both directions from the remainder theorem; justify the candidate scan (every integer root of a monic cubic divides the constant — proved); run the cubic hunting machine end to end, with the missing-seat caution and the repeated-root case; prove the irreducibility verdict — a cubic with no integer root is irreducible over the integers, a degree-three miracle that makes refusals cheap; watch the two roads agree when the identity shelf and the theorem factor the same cubic; and meet, honestly, the machinery that waits beyond the school scale — Cardano’s formula for exactly the cubics this lesson refuses.' },
+        { kind: 'para', text: 'The machine deserves a picture worth keeping in the head. Picture an old locksmith’s bench under a warm window: a wooden rack on the wall holds a neat row of candidate keys — brass, iron, bone-white — cut for no particular lock, each known only by its place on the rack. On the bench lies the customer: a cubic, three tumblers deep. The trade is this lesson’s trade. Lift a key from the rack (a candidate root), try it in the lock (evaluate the polynomial at it), and listen — most keys merely sit (the remainder runs non-zero), but when one key TURNS, the lock opens along its seam, and behind the first plate waits a simpler lock (the quotient) for the next keys to try. The wash below shows the bench; the rack, the lock and the verdict live in the figures and sections around it.' },
+        {
+          kind: 'image',
+          caption: 'The locksmith’s bench, held in the light: a rack of candidate keys cut for no particular lock, and on the bench a cubic — three tumblers deep — with one key lifted down and tried. The factor theorem is the trade: evaluate the key, listen for the turn (the zero), and follow the seam to the simpler lock behind it (the quotient). The scene carries the RACK and the TRYING; the candidates, the evaluations and the verdict live in the figure and sections around it.',
+          src: '/figures/elementary-algebra/al-factor-theorem-and-cubics.webp',
+          alt: 'A soft storybook watercolor on cream paper: a quaint old locksmith’s wooden workbench beneath a warm arched window, a wall-mounted rack holding a neat row of antique brass and iron keys of many different shapes, one key lifted down and resting on the bench beside an open brass padlock lying on its side showing its pin tumblers, warm amber and honey light pooling on the wood grain, soft olive and teal shadows, gentle paint blooms at the edges.',
+        },
         { kind: 'heading', text: 'The Factor Theorem' },
         { kind: 'para', text: 'The vocabulary first, carried over from 3.1: a number $a$ is a **zero** (or a root) of the polynomial $f$ when $f(a) = 0$ — an input whose output lands exactly on zero, the fingerprint moment of 3.1’s value tables. The factor theorem is the algebraic twin of that idea, and it is the remainder theorem with the remainder pinned to zero.' },
         { kind: 'callout', tone: 'definition', title: 'Definition — zero of a polynomial', text: 'A number $a$ is a **zero** (or root) of the polynomial $f(x)$ when $f(a) = 0$. Zeros are read from the SUBSTITUTION machine of 1.3 and 3.1 — feed the input, collect the output — and 3.4 proved they are also read from division: $f(a)$ is exactly the remainder left when $f(x)$ is divided by $(x - a)$.' },
@@ -2450,6 +2689,12 @@ export const chapter04: Chapter = {
                   'Hence $x = -1$ is a root (and $(x + 3)(x - 3)$ hide in the quotient: the full read is $(x + 1)(x + 3)(x - 3)$).',
                 ],
                 answer: 'candidates $\\pm 1, \\pm 3, \\pm 9$; $x = -1$ is a root',
+                figures: [
+                  {
+                    caption: 'This solution’s scan priced in full: all six signed divisors of −9 evaluated — f(−1), f(3) and f(−3) land on zero and the three linear factors fall out: (x + 1)(x + 3)(x − 3). The two misses the prose skipped, f(1) = −16 and f(9) = 720, are priced too.',
+                    svg: candidateScanSvg(),
+                  },
+                ],
               },
             ],
           },
@@ -2474,6 +2719,12 @@ export const chapter04: Chapter = {
                   'Hence $x^{3} - 6x^{2} + 11x - 6 = (x - 1)(x^{2} - 5x + 6)$ — and the quadratic hunts to $(x - 2)(x - 3)$.',
                 ],
                 answer: 'quotient $x^{2} - 5x + 6$, remainder $0$',
+                figures: [
+                  {
+                    caption: 'This solution’s division as the synthetic tableau: root 1 on the left, coefficients 1, −6, 11, −6 on top, the brought-down row 1, −5, 6 with the remainder 0 boxed below — quotient x² − 5x + 6, and the theorem’s f(1) = 0 agreeing in advance.',
+                    svg: syntheticTableauSvg(),
+                  },
+                ],
               },
               {
                 q: 'Factor $x^{3} + 2x^{2} - 5x - 6$ completely.',
@@ -2499,6 +2750,12 @@ export const chapter04: Chapter = {
                   'The hunt: $(x + 3)(x - 2)$. Hence $x^{3} - 7x + 6 = (x - 1)(x + 3)(x - 2)$ — check ✓.',
                 ],
                 answer: '$(x - 1)(x + 3)(x - 2)$',
+                figures: [
+                  {
+                    caption: 'This solution’s missing seat made visible: x³ − 7x + 6 seated as 1, 0, −7, 6 with the amber zero holding the x² column, the division by (x − 1) running clean to the row 1, 1, −6 — quotient x² + x − 6, no column misalignment.',
+                    svg: missingSeatTableauSvg(),
+                  },
+                ],
               },
               {
                 q: 'Factor $2x^{3} - 3x^{2} - 3x + 2$ completely.',
@@ -2534,6 +2791,12 @@ export const chapter04: Chapter = {
                   'Hence $x^{3} - 3x + 2 = (x - 1)^{2}(x + 2)$ — a double root at $1$; check: $(x - 1)(x^{2} + x - 2) = x^{3} - 3x + 2$ ✓.',
                 ],
                 answer: '$(x - 1)^{2}(x + 2)$',
+                figures: [
+                  {
+                    caption: 'This solution’s look-again catch drawn as a flow: dividing out (x − 1) leaves x² + x − 2, whose hunt returns (x + 2) and — boxed in amber — the factor (x − 1) a SECOND time, so the root 1 is double: (x − 1)²(x + 2).',
+                    svg: repeatedRootFlowSvg(),
+                  },
+                ],
               },
               {
                 q: 'Show that $x^{3} - 2x + 5$ is irreducible over the integers.',
@@ -2544,6 +2807,12 @@ export const chapter04: Chapter = {
                   'The irreducibility verdict: a cubic factorization would force a linear factor, hence an integer root — none exists. Hence $x^{3} - 2x + 5$ is irreducible over the integers (its real roots wait for chapter 8–9’s machinery).',
                 ],
                 answer: 'irreducible over the integers — all four candidates priced, none zero',
+                figures: [
+                  {
+                    caption: 'This solution’s verdict panel: all four candidates priced — 4, 6, 120, −110, none zero — so the degree-three verdict lands: no integer root means no integer factorization at all.',
+                    svg: irreducibleVerdictSvg(),
+                  },
+                ],
               },
             ],
           },
@@ -2585,6 +2854,12 @@ export const chapter04: Chapter = {
                   'Hence $x^{4} - 5x^{3} + 5x^{2} + 5x - 6 = (x - 1)(x + 1)(x - 2)(x - 3)$ — four linear factors; check: $(x - 1)(x^{3} - 4x^{2} + x + 6) = x^{4} - 5x^{3} + 5x^{2} + 5x - 6$ ✓.',
                 ],
                 answer: '$(x - 1)(x + 1)(x - 2)(x - 3)$',
+                figures: [
+                  {
+                    caption: 'This solution’s two rounds chained: (x − 1) divides at f(1) = 0, then (x + 1) divides the cubic quotient at f(−1) = 0, and the quadratic hunt closes (x − 2)(x − 3) — four linear factors from two rounds and one hunt.',
+                    svg: twoRoundMachineSvg(),
+                  },
+                ],
               },
             ],
           },

@@ -554,7 +554,7 @@
  },
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing \u2014 validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first \u2014 ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -5940,5 +5940,11 @@
   "gates": "scoped tsc 0; pack v147 1148 written (+2 exactly); lib:check PASS",
   "riders": "ch.4 audit fixes 55 -> 0 (harness-verified); ch.5 audit 90 issues banked to tm-ch06-wip/ch05-audit-bank-run46.json",
   "deferred": "the ch.6 SVG audit + e2e-tm6 + BUILD/routes ride RUN 47 DEBT-FIRST (the time budget closed)"
+ },
+ "figuresLaneRun65": {
+  "date": "2026-12-27",
+  "fire": "scheduled 03:35 IST slot (job 557902, fired 06:05 +08:00, trace cron-agent-loop-202612270605)",
+  "lesson": "elementary-algebra 4.4 al-factor-theorem-and-cubics",
+  "verdict": "done \u2014 step-0 reconcile 698 behind (0 novel, ff e9e08356->36376c0c); Pass A 7x #2563eb->teal + 2 real DOM catches fixed at source (seat tag recomputed, machine label re-anchored) -> expanded DOM 0 issues x 8; Pass C +6 sympy-verified solution SVGs (candidate scan, synthetic tableau, zero-seat tableau, repeated-root flow, irreducible verdict, two-round chain); Pass B slot-2 watercolor gen-3 SHIPPED (gens 1-2 rejected) webp 168,272 B unnumbered hero, styleCursor 2->3; riders PAID (4.3 site re-audit DOM 0 x8 + e2e-al-43 ALL PASS x3 modes); sweep quota PAID (4 ans items); e2e-al-44 ALL PASS x3 modes; scoped tsc 0, lint 0, pack verify PASS 1148"
  }
 }
