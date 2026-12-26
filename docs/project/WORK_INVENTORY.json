@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-26 14:49:17 (Asia/Kolkata)",
+  "generated": "2026-12-27 02:26:28 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -99170,18 +99170,289 @@
             "slug": "hydrogen-orbitals",
             "title": "The Hydrogen Atom’s Orbitals",
             "summary": "The spherical separation solved for the atom; the radial-and-angular parts read as the orbital census — the shapes, the nodes computed; the orbital-energy register with the degeneracy ledger; and the spin register added honestly for the many-electron chapter ahead.",
-            "status": "planned",
-            "lessonsWritten": 0,
+            "status": "in-progress",
+            "lessonsWritten": 4,
             "plannedLessons": [
-              "The Spherical Separation",
               "The Orbital Census",
-              "The Node Arithmetic",
-              "The Spin Added",
-              "Variations of Radial Wave Function R",
-              "Plots of Angular Wave Function 'ΘΦ'"
+              "The Node Arithmetic"
             ],
-            "lessons": [],
-            "words": 0
+            "lessons": [
+              {
+                "id": "qchem-spherical-separation",
+                "number": "4.1",
+                "title": "The Spherical Separation",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7512,
+                "readMins": 38,
+                "concepts": [
+                  "spherical polar coordinates",
+                  "separated wavefunction",
+                  "reduced mass",
+                  "radial equation",
+                  "angular equation",
+                  "spherical harmonic",
+                  "orbital angular momentum",
+                  "magnetic quantum number"
+                ],
+                "objectives": [
+                  "Write the hydrogen time-independent Schrodinger equation in spherical polar coordinates and justify the product ansatz from the symmetry of the Coulomb potential.",
+                  "Separate the equation into the Phi, Theta and R ordinary differential equations and name the two separation constants that chain them.",
+                  "State and use the quantized eigenvalues of L squared and L z, including the square-root length law and the magnetic ladder.",
+                  "Correct the Bohr energy for the reduced mass and recompute hydrogenic ladders for exotic two-body atoms such as positronium and muonic hydrogen.",
+                  "Draw the angular-momentum vector geometry with the magic angles, honoring the rule that m never reaches the full length of L."
+                ],
+                "prerequisites": [
+                  "qchem-the-box-solved",
+                  "qchem-oscillator-and-rotor"
+                ],
+                "sources": [
+                  "gate-cy-2026",
+                  "csir-net-chem",
+                  "nist-codata",
+                  "openstax-university-physics"
+                ],
+                "blockCounts": {
+                  "para": 27,
+                  "heading": 6,
+                  "equation": 5,
+                  "figure": 4,
+                  "callout": 6,
+                  "derivation": 2,
+                  "terms": 1,
+                  "example": 3,
+                  "list": 1,
+                  "table": 2,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "theorem": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 4
+              },
+              {
+                "id": "qchem-spin-added",
+                "number": "4.4",
+                "title": "The Spin Added",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7351,
+                "readMins": 37,
+                "concepts": [
+                  "electron spin",
+                  "spin quantum number",
+                  "magnetic moment",
+                  "Stern-Gerlach experiment",
+                  "Zeeman effect",
+                  "fine structure",
+                  "Pauli preview",
+                  "spin doubling"
+                ],
+                "objectives": [
+                  "State the spin postulate — a fourth quantum number s = 1/2 with m_s = ±1/2 — and compute |S| = (√3/2)ħ = 0.86602540 ħ",
+                  "Explain why the Stern-Gerlach beam splits into exactly two spots, and why that verdict cannot be an orbital story",
+                  "Compute the Zeeman splitting of the n = 2 level at 1 tesla (5.788382e-05 eV per m_l step) and the Larmor frequency 28.024951 GHz",
+                  "Price the fine-structure doublet of the 2p level: shifts −56.603 and −11.321 µeV, a 45.283 µeV = 10.949 GHz split against the measured 10.97 GHz",
+                  "State the spin-doubling census 2n² = 2, 8, 18, 32 and the Pauli preview that opens chapter 5"
+                ],
+                "prerequisites": [
+                  "qchem-commutator-pair"
+                ],
+                "sources": [
+                  "gate-cy-2026",
+                  "csir-net-chem",
+                  "nist-codata",
+                  "openstax-university-physics"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 33,
+                  "callout": 8,
+                  "list": 1,
+                  "terms": 1,
+                  "equation": 2,
+                  "figure": 4,
+                  "derivation": 2,
+                  "example": 2,
+                  "table": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 2,
+                  "definition": 1,
+                  "warn": 2,
+                  "insight": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "qchem-radial-variations",
+                "number": "4.5",
+                "title": "Variations of Radial Wave Function R",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8403,
+                "readMins": 42,
+                "concepts": [
+                  "radial wavefunction",
+                  "normalization",
+                  "amplitude at the nucleus",
+                  "radial distribution peak",
+                  "exponential decay scale",
+                  "penetration",
+                  "shielding preview"
+                ],
+                "objectives": [
+                  "Write the six explicit radial functions R₁₀ through R₃₂ in the x = r/a register and verify each normalizes to 1 at the 10⁻⁶ Simpson census.",
+                  "Compute the nucleus amplitudes 2, 0.70710678 and 0.38490018 with ratios 0.35355339 and 0.19245009, and state why only s functions reach r = 0.",
+                  "Locate the radial-distribution peaks exactly: the 2s twins 3 − √5 = 0.763932a and 3 + √5 = 5.236068a, the circular law 4/9/16 for 2p/3d/4f, and the 3s numeric triple 0.74, 4.1859, 13.074.",
+                  "Read the exponential decay law off the functions — each amplitude falls by a factor e for every a-units of x = r/a divided by n — and price the 1s witnesses 0.36787944 at a and 0.13533528 at 2a.",
+                  "Contrast 2s and 2p penetration (mean radii 6a against 5a, yet an s-tail that reaches the nucleus) and name the shielding doorway this opens into chapter 5."
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "gate-cy-2026",
+                  "csir-net-chem",
+                  "nist-codata",
+                  "openstax-university-physics"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 25,
+                  "equation": 9,
+                  "callout": 5,
+                  "terms": 1,
+                  "table": 1,
+                  "example": 2,
+                  "derivation": 3,
+                  "figure": 4,
+                  "formula": 7,
+                  "algorithm": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 2,
+                  "insight": 1,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 5
+              },
+              {
+                "id": "qchem-angular-plots",
+                "number": "4.6",
+                "title": "Plots of Angular Wave Function 'ΘΦ'",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6984,
+                "readMins": 35,
+                "concepts": [
+                  "angular wavefunction",
+                  "spherical harmonic",
+                  "polar plot",
+                  "nodal surfaces",
+                  "orbital shape",
+                  "phase",
+                  "real orbital",
+                  "hybridization preview"
+                ],
+                "objectives": [
+                  "Write the explicit Y₀₀, Y₁₀, Y₁±1, Y₂₀ and the real d forms with their prefactors.",
+                  "Draw and interpret the polar plots of |Y|² for s, p and d orbitals.",
+                  "Locate every nodal plane and cone, including the d_z² cones at 54.7356°.",
+                  "Compute the angular-momentum vector angles for the l = 2 family.",
+                  "Connect the shapes to bonding directions and the hybridization preview."
+                ],
+                "prerequisites": [
+                  "qchem-spherical-separation"
+                ],
+                "sources": [
+                  "gate-cy-2026",
+                  "csir-net-chem",
+                  "nist-codata",
+                  "openstax-university-physics"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 28,
+                  "callout": 8,
+                  "terms": 1,
+                  "derivation": 4,
+                  "figure": 5,
+                  "list": 1,
+                  "table": 1,
+                  "equation": 2,
+                  "example": 2,
+                  "formula": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 4,
+                  "warn": 1,
+                  "theorem": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              }
+            ],
+            "words": 30250
           },
           {
             "number": 5,
@@ -111245,14 +111516,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 732,
-      "totalLines": 900571,
+      "srcFilesTracked": 733,
+      "totalLines": 902268,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 855676,
+        "src/data/library (content model + books)": 857373,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -111488,374 +111759,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -214922,6 +214831,103 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "3c8faa331128b2020979747c9a62cf6e15a324aa",
+      "short": "3c8faa33",
+      "date": "2026-12-26 09:24",
+      "message": "ENG RUN 45 ship: theory-of-machines ch.5 'Toothed Gearing' CLOSED COMPLETE 3 of 3 — the wave died empty (3 launches, the RUN 41-44 degraded-gateway law's fifth cycle) and the orchestrator direct-write carried all three seats on the banked specs; the NINTH RECYCLE ridden mid-seat (tree rolled back to abecc725, restored ff onto 823ff516, engine re-run 77/77 green, authoring resumed); 5.1 tom-gearing-law-involute (~6,300 counted words, 6 body + 2 solution figures, key [0,2,4,3,3]: the law of gearing, the involute construction with computed parametric coordinates, the line of action NM 51.303 = PN 34.202 + PM 17.101, inv α 0.014904/0.005545, the centre-distance insensitivity at the 6% stretch, the sliding law 30*QP with the 0.379/0.344 tips); 5.2 tom-tooth-terms-interference (~6,150 words, 6+2, key [1,1,2,0,4]: the terminology register, the three-systems proportions table identity-checked, the interference geometry with our pair's margins 21.556/5.611 mm, the rack floor 2A/sin²φ DERIVED flooring 18/32/14 with the KHK 17-floor honestly reconciled, the remedy ladder priced); 5.3 tom-velocity-ratio-bookkeeping (~6,200 words, 6+2, key [4,0,1,4,2]: the four ratio readings, the no-slip identity v 1.0 m/s both wheels, the contact ledger KL 24.136 / arc 25.685 / eps 1.635, the sliding ledger, the torque-power balance 250→500 N·m at 5 kW, the ratio ladder to ch.6); assemble_tm5.py -> ch-05.ts 166,804 bytes + book.ts swap (status complete 3 of 3, 26 planned lessons remaining); verify-tm-ch05 56/56 ALL GREEN (word floors, keys vs the seated contract, quiz shape, exercise censuses 3/3/3/3/2/1, figure floors 6+2, prereqs, caret law with the formula-field exemption, raw-$ law, aria-labels, witness numbers pinned, assembly integration); scoped tsc (tsconfig.tm-ch05.json) 0 (the derivation statement/result + new-call fixes); lib:pack PASS pack v146 1142 written (+3 exactly); lib:check PASS; BUILD 0 (the OOM wall ridden with the capped retry after one exit-137); routes 200 x3 on the prod standalone; DEBT-FIRST RIDERS from RUN 44 PAID (e2e-tm4 117/117 on desktop/mobile/dark with the cam vocabulary walker; the ch.4 expanded-solution audit RUN, 42 issues banked, fixes ride RUN 46); the ch.5 SVG audit + e2e-tm5 deferred to RUN 46 DEBT-FIRST; PROGRESS engRun45 + WORKLOG + DETAILED_LOG + SOURCE_LOG + WORK_INVENTORY + pointer -> RUN 46 (ch.6 'Gear Trains' whole-chapter). No token in any file",
+      "filesChanged": 14,
+      "insertions": 5362,
+      "deletions": 1031,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 995,
+          "del": 980
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 710,
+          "del": 28
+        },
+        {
+          "path": "docs/research/tm-ch05-wip/part-tom501.ts",
+          "add": 561,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch05-wip/part-tom502.ts",
+          "add": 556,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch05-wip/part-tom503.ts",
+          "add": 531,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_tm5.py",
+          "add": 147,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_tm5.py",
+          "add": 6,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-tm-ch05.ts",
+          "add": 104,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/book.ts",
+          "add": 6,
+          "del": 17
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/ch-05.ts",
+          "add": 1702,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.tm-ch05.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "be8b0a013beba874d6b3bbbdf0cb5f4e0eb33d79",
+      "short": "be8b0a01",
+      "date": "2026-12-26 09:24",
+      "message": "ENG RUN 45 push record: 823ff516..3c8faa33 main -> main first-try; ls-remote confirms refs/heads/main == 3c8faa33 == local HEAD — SYNCED; tree ships clean, ch.5 CLOSED COMPLETE 3 of 3, pointer at RUN 46 (ch.4 audit fixes + ch.5 audit/e2e riders, then ch.6 'Gear Trains' whole-chapter). No token in any file",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -214929,28 +214935,28 @@
     "booksPlannedBacklog": 277,
     "booksLive": 269,
     "chaptersWritten": 254,
-    "chaptersInProgress": 0,
-    "lessonsWritten": 1142,
-    "wordsAuthored": 8770311,
-    "termsDefined": 10194,
-    "quizItems": 5710,
-    "exerciseQuestions": 13141,
+    "chaptersInProgress": 1,
+    "lessonsWritten": 1146,
+    "wordsAuthored": 8800561,
+    "termsDefined": 10215,
+    "quizItems": 5730,
+    "exerciseQuestions": 13201,
     "blockTotals": {
-      "para": 26406,
-      "callout": 7093,
-      "heading": 7571,
-      "list": 987,
-      "terms": 1460,
+      "para": 26519,
+      "callout": 7120,
+      "heading": 7596,
+      "list": 991,
+      "terms": 1464,
       "image": 153,
-      "equation": 1286,
-      "figure": 4277,
-      "derivation": 1775,
-      "table": 2329,
-      "example": 3890,
-      "quiz": 1142,
-      "exercises": 1146,
-      "formula": 3182,
-      "algorithm": 586,
+      "equation": 1304,
+      "figure": 4294,
+      "derivation": 1786,
+      "table": 2334,
+      "example": 3899,
+      "quiz": 1146,
+      "exercises": 1150,
+      "formula": 3204,
+      "algorithm": 587,
       "definition": 3,
       "theorem": 1,
       "glossary": 2

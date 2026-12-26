@@ -2,6 +2,7 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
 
 /**
  * Quantum Chemistry — the eighth book of the Chemistry shelf.
@@ -47,17 +48,10 @@ const chapters: Chapter[] = [
     slug: 'hydrogen-orbitals',
     title: 'The Hydrogen Atom\u2019s Orbitals',
     summary:
-      'The spherical separation solved for the atom; the radial-and-angular parts read as the orbital census — the shapes, the nodes computed; the orbital-energy register with the degeneracy ledger; and the spin register added honestly for the many-electron chapter ahead.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Spherical Separation',
-      'The Orbital Census',
-      'The Node Arithmetic',
-      'The Spin Added',
-      'Variations of Radial Wave Function R',
-      'Plots of Angular Wave Function \'\u0398\u03a6\'',
-    ],
+      'The spherical separation solved for the atom; the radial-and-angular parts read as the orbital census \u2014 the shapes, the nodes computed; the orbital-energy register with the degeneracy ledger; and the spin register added honestly for the many-electron chapter ahead.',
+    status: 'in-progress',
+    lessons: chapter4.lessons,
+    plannedLessons: ['The Orbital Census', 'The Node Arithmetic'],
   },
   {
     number: 5,

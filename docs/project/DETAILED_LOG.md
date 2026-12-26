@@ -492,3 +492,14 @@ Step-0 stale-tree reconcile (0 novel after line-by-line origin verification, sta
 - GATES: verify-tm-ch05 56/56; scoped tsc 0 (after the derivation statement/result + new-call fixes); eslint rode the verifier checks; lib:pack v146 1142 (+3 exactly); lib:check PASS; BUILD 2 + route probes at close.
 - RIDERS PAID: e2e-tm4 117/117 (the RUN 44 deferral); the ch.4 expanded audit run, 42 issues banked, fixes → RUN 46.
 - DEFERRED: ch.5 SVG audit + e2e-tm5 → RUN 46 DEBT-FIRST.
+
+## 2026-12-27 EXAM-GAP RUN 53 detail (qchem ch.4 staged 4-of-6, job 555249)
+- STEP 0: local behind (be8b0a01); 1,302 strays stashed; reset --hard; collision NEGATIVE (chemistry lane on fphys ch.9).
+- RIDERS PAID: e2e-mod4 270/0 (18 blocks); mod SVG audit re-run — 14 TEXT/POLYLINE flags ride RUN 54 (cosmetic-only under the green e2e).
+- GROUND: pin_check_qchem4.py 273/273 pre-prose; keys probed FREE vs the 800-key bank (6 keys, Hamming >= 3); REFERENCE_EXTRACT banked (OpenStax UP3 8.1 live + GATE CY 2026 PDF live + CSIR-NET PDF live).
+- SWARM: wave 1 A+D green; B/C/E/F died empty; relaunch E green (8,403w); F staged blocks 1-6 then died -> ORCHESTRATOR COMPLETED (quiz re-ordered to [0,2,4,3,2], 15 exercises + 3 solution figures appended, svgs to template literals; engine 79/0); B/C died empty x3 -> RUN 54 DEBT-FIRST.
+- ASSEMBLY: assemble_qchem4.py -> ch-04.ts 327,564 chars, in-progress 4-of-6, plannedLessons honest, prereq prune documented (restore rides RUN 54); book.ts swap.
+- VERIFIER: verify-qchem-ch04.ts 59/59 (the two staged-honesty checks B02/B03 assert the 2 planned slots).
+- GATES: scoped tsc 0 (ch-04); eslint 0 scoped; pack PASS 1146 (+4 exactly) + lib:check PASS after killing a 1.7 GB stale next-server (the OOM law); rebuild/routes/e2e/SVG for the new lessons ride RUN 54.
+- RESEARCH: gate-cy + csir-net-chem rows re-verified add-only from the OFFICIAL PDFs (fetched live this fire); OpenStax UP3 8.1 banked.
+- Ledgers + pointer -> RUN 54 (finish qchem ch.4 debt-first, then slot 1 maths/statistics ch.5 per book.ts). No token in any file.

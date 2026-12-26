@@ -2619,3 +2619,9 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/scripts/e2e-tm5.sh
 !/scripts/e2e-tm5-lesson.page.js
 !/tsconfig.tm-ch05.json
+
+# RUN 53 (exam-gap, qchem ch.4 staged) whitelist
+!/scripts/assemble_qchem4.py
+!/scripts/complete_qchem_f.py
+!/scripts/verify-qchem-ch04.ts
+!/tsconfig.qchem-ch04.json
