@@ -14,13 +14,18 @@ Run:  cd /home/z/my-project/lock-in && python3 scripts/pin_check_tm5.py
 import json, math, os
 
 FAILS = []
+OKS = [0]
 def chk(name, got, want, tol=1e-9):
     ok = abs(got - want) <= tol * max(1.0, abs(want))
+    if ok:
+        OKS[0] += 1
     if not ok:
         FAILS.append(f"{name}: got {got!r} want {want!r}")
     print(("  OK  " if ok else "  FAIL") + f" {name}: {got:.6f}" + ("" if ok else f"  (want {want:.6f})"))
 
 def chk_true(name, cond):
+    if cond:
+        OKS[0] += 1
     if not cond:
         FAILS.append(f"{name}: condition false")
     print(("  OK  " if cond else "  FAIL") + f" {name}")
@@ -214,7 +219,7 @@ else:
     print("  (seated_keys.json not yet written — C5 rides after the probe)")
 
 # ------------------------------------------------------------------
-print(f"\nRESULT: {len(FAILS)} FAILURES")
+print(f"\nRESULT: {OKS[0]}/{OKS[0] + len(FAILS)} checks, {len(FAILS)} FAIL — " + ('ALL GREEN' if not FAILS else 'BROKEN'))
 for f in FAILS:
     print("  -", f)
 raise SystemExit(1 if FAILS else 0)

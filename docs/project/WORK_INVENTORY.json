@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-26 10:49:21 (Asia/Kolkata)",
+  "generated": "2026-12-26 14:49:17 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -52890,7 +52890,7 @@
         "description": "The dynamics of engineered links: kinematic pairs, chains and inversions with degrees of freedom; velocity analysis by the instantaneous-centre and relative-velocity methods; acceleration analysis including the Coriolis engine; cams and followers designed against displacement diagrams; toothed gearing from the law of gearing to tooth interference; gear trains — simple, compound and the epicyclic craft; flywheels against turning-moment diagrams and the governor family; balancing of rotating and reciprocating masses; the gyroscopic couple priced on vehicles; and the vibrations arc — free and forced vibration of single-degree-of-freedom systems, damping and resonance, vibration isolation, whirling and critical speeds of shafts. Cross-references Engineering Mechanics (the kinetics engine), Machine Design (gears and brakes at design level) and hands off to Machine Design and Robotics and Automation.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 4,
+        "chaptersWritten": 5,
         "chapters": [
           {
             "number": 1,
@@ -53811,15 +53811,198 @@
             "slug": "toothed-gearing",
             "title": "Toothed Gearing",
             "summary": "The law of gearing; gear tooth terminology (module, circular pitch, addendum circle); involute versus cycloidal profiles with the involute’s honest victory; velocity ratio and slip; tooth interference and undercutting; arc of contact; and the efficiency-and-friction glance GATE prices.",
-            "status": "planned",
-            "lessonsWritten": 0,
+            "status": "complete",
+            "lessonsWritten": 3,
             "plannedLessons": [
               "The Law of Gearing and the Involute",
               "Tooth Terminology and Interference",
               "Velocity Ratio Bookkeeping"
             ],
-            "lessons": [],
-            "words": 0
+            "lessons": [
+              {
+                "id": "tom-gearing-law-involute",
+                "number": "5.1",
+                "title": "The Law of Gearing and the Involute",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6056,
+                "readMins": 30,
+                "concepts": [
+                  "law of gearing",
+                  "pitch point and conjugate profiles",
+                  "involute of a circle",
+                  "base circle",
+                  "line of action",
+                  "pressure angle",
+                  "involute function",
+                  "centre-distance insensitivity"
+                ],
+                "objectives": [
+                  "state the law of gearing in both its kinematic and its geometric form",
+                  "construct the involute of a circle and price the involute function at working angles",
+                  "read the line of action as the common tangent of two base circles",
+                  "prove the velocity ratio is centre-distance-proof from the base-circle radii"
+                ],
+                "prerequisites": [
+                  "tom-cam-pressure-angle-undercutting"
+                ],
+                "sources": [
+                  "khurmi-gupta-theory-of-machines-ch12",
+                  "khk-involute-gear-reference",
+                  "wikipedia-involute-gear",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 17,
+                  "figure": 6,
+                  "heading": 5,
+                  "callout": 4,
+                  "derivation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "theorem": 1,
+                  "insight": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              },
+              {
+                "id": "tom-tooth-terms-interference",
+                "number": "5.2",
+                "title": "Tooth Terminology and Interference",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6039,
+                "readMins": 30,
+                "concepts": [
+                  "module and circular pitch",
+                  "addendum and dedendum",
+                  "clearance and working depth",
+                  "systems of gear teeth",
+                  "interference",
+                  "undercutting",
+                  "minimum teeth floor",
+                  "profile shift remedy"
+                ],
+                "objectives": [
+                  "name every circle and depth of a gear tooth and compute them from the module",
+                  "compare the 20° full-depth, 20° stub and 14½° systems from their proportions tables",
+                  "derive the rack minimum-teeth floor from pure triangle geometry",
+                  "audit a real pair for interference using the tangent-point window and the pair's margins"
+                ],
+                "prerequisites": [
+                  "tom-gearing-law-involute"
+                ],
+                "sources": [
+                  "khurmi-gupta-theory-of-machines-ch12",
+                  "khk-involute-gear-reference",
+                  "wikipedia-involute-gear",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 22,
+                  "figure": 6,
+                  "heading": 4,
+                  "table": 1,
+                  "callout": 2,
+                  "derivation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              },
+              {
+                "id": "tom-velocity-ratio-bookkeeping",
+                "number": "5.3",
+                "title": "Velocity Ratio Bookkeeping",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6106,
+                "readMins": 31,
+                "concepts": [
+                  "velocity ratio laws",
+                  "pitch-line velocity",
+                  "path of contact",
+                  "arc of contact",
+                  "contact ratio",
+                  "sliding velocity ledger",
+                  "torque and power balance",
+                  "compound train preview"
+                ],
+                "objectives": [
+                  "read the velocity ratio four ways — teeth, diameters, rpm and rates — and know they agree",
+                  "price the contact window: path of approach, recess, arc of contact and the contact ratio",
+                  "run the sliding-velocity ledger across the whole mesh and find where friction feeds",
+                  "close the torque-power ledger of the lossless mesh and see where ch.6 picks it up"
+                ],
+                "prerequisites": [
+                  "tom-tooth-terms-interference"
+                ],
+                "sources": [
+                  "khurmi-gupta-theory-of-machines-ch12",
+                  "khk-involute-gear-reference",
+                  "wikipedia-involute-gear",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 26,
+                  "figure": 6,
+                  "heading": 6,
+                  "callout": 2,
+                  "derivation": 1,
+                  "example": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
+            ],
+            "words": 18201
           },
           {
             "number": 6,
@@ -111063,13 +111246,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 732,
-      "totalLines": 900582,
+      "totalLines": 900571,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 855687,
+        "src/data/library (content model + books)": 855676,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -111305,12 +111488,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -214240,33 +214785,170 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "5161f9b7f4324a26a31140260180a2348690d6be",
+      "short": "5161f9b7",
+      "date": "2026-12-26 05:20",
+      "message": "figures lane: run 64 — elementary-algebra 4.3 al-identities-as-factorizations enriched (Pass A 8x blue->teal + site DOM 0 + VLM PASS; Pass C 6 code-verified solution SVGs with 2 audit catches fixed at source; Pass B slot-1 ink-wash raster gen-4 SHIPPED + provenance; file:// natural-scale DOM 0 x8; ledgers + pointer -> 4.4, styleCursor 2)",
+      "filesChanged": 10,
+      "insertions": 9155,
+      "deletions": 9035,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 579,
+          "del": 572
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 8154,
+          "del": 8075
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 4,
+          "del": 3
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 123,
+          "del": 377
+        },
+        {
+          "path": "public/figures/elementary-algebra/al-identities-as-factorizations.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-04.ts",
+          "add": 266,
+          "del": 8
+        }
+      ]
+    },
+    {
+      "sha": "823ff51688a0ebeb8199427aeb2ba1e5e17280ea",
+      "short": "823ff516",
+      "date": "2026-12-26 08:26",
+      "message": "ENG RUN 45 bank: theory-of-machines ch.5 'Toothed Gearing' — the verify-first ground BEFORE any prose — reference-scan-first pass banked (SOURCE_LOG eng-tm-ch05-ground: the real book Khurmi & Gupta 14e ch.12 'Toothed Gearing' pp. 382+ read to our paraphrase from the byte-identical working copy; KHK Gear Technical Reference involute page; Wikipedia Involute gear; METU OCW probed negative logged) — REFERENCE_EXTRACT.md banked; TM_CH05_MASTER_PLAN.md (3 seats per book.ts plannedLessons); the SPUR-PAIR register designed (20T pinion @ 20 rad/s, 40T wheel, m=5, phi=20deg — the engine-line continuity omega carried); pin_check_tm5.py grown and run GREEN 77 checks 0 FAILURES pre-prose (geometry ledger, contact ledger KP 12.646/PL 11.490/KL 24.136/arc 25.685/eps 1.635 + stub 1.347, sliding ledger 30*QP with the 0.379/0.344 tips, the rack min-teeth law derived from raw triangle geometry flooring the three systems rows 18/32/14, our pair's interference margins 21.556/5.611 mm, systems proportions identities, seated keys); probe_tm5_keys.py — 3 keys seated FREE vs the FRESH LIVE census (1139 lessons / 797 distinct, grown +3 by ch.4's own seats): tom501 [0,2,4,3,3] tom502 [1,1,2,0,4] tom503 [4,0,1,4,2] pairwise 5/5/5 zero collisions vs LIVE + tm bank; DEBT-FIRST RIDERS PAID: the e2e-tm4 battery 117/117 ALL GREEN (desktop 1280 + true 390 mobile + dark, quiz 5/5 on all three ch.4 seated keys, KaTeX 0 errors, console 0, no overflow; cam vocabulary walker e2e-tm4-lesson.page.js banked) + the ch.4 expanded-solution SVG audit RUN (42 issues banked to the wip dir, fixes ride RUN 46 debt-first per the RUN 52 precedent); .gitignore RUN 45 whitelist; specs self-contained per seat",
+      "filesChanged": 13,
+      "insertions": 1021,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch05-wip/TM_CH05_MASTER_PLAN.md",
+          "add": 94,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch05-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch05-wip/refs/REFERENCE_EXTRACT.md",
+          "add": 112,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch05-wip/seated_keys.json",
+          "add": 33,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch05-wip/spec-tom501.md",
+          "add": 108,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch05-wip/spec-tom502.md",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch05-wip/spec-tom503.md",
+          "add": 96,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-tm4-lesson.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-tm4.sh",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_tm5.py",
+          "add": 220,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_tm5_keys.py",
+          "add": 67,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 253,
+    "chaptersWritten": 254,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1139,
-    "wordsAuthored": 8752110,
-    "termsDefined": 10168,
-    "quizItems": 5695,
-    "exerciseQuestions": 13096,
+    "lessonsWritten": 1142,
+    "wordsAuthored": 8770311,
+    "termsDefined": 10194,
+    "quizItems": 5710,
+    "exerciseQuestions": 13141,
     "blockTotals": {
-      "para": 26341,
-      "callout": 7085,
-      "heading": 7556,
+      "para": 26406,
+      "callout": 7093,
+      "heading": 7571,
       "list": 987,
-      "terms": 1457,
+      "terms": 1460,
       "image": 153,
       "equation": 1286,
-      "figure": 4259,
-      "derivation": 1772,
-      "table": 2328,
-      "example": 3888,
-      "quiz": 1139,
-      "exercises": 1143,
+      "figure": 4277,
+      "derivation": 1775,
+      "table": 2329,
+      "example": 3890,
+      "quiz": 1142,
+      "exercises": 1146,
       "formula": 3182,
       "algorithm": 586,
       "definition": 3,

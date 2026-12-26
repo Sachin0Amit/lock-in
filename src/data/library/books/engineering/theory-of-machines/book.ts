@@ -3,14 +3,16 @@ import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
 
 /**
  * Theory of Machines — the third book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN PROGRESS (ENG RUN 44, 2026-12-26) — ch.1 'Mechanisms and Inversion'
+ * STATUS: IN PROGRESS (ENG RUN 45, 2026-12-26) — ch.1 'Mechanisms and Inversion'
  * COMPLETE (4 of 4), ch.2 'Velocity Analysis' COMPLETE (3 of 3) and ch.3 'Acceleration Analysis' COMPLETE (4 of 4) and
- * ch.4 'Cams and Followers' COMPLETE (3 of 3 — closed ENG RUN 44);
- * ch.5 'Toothed Gearing' through ch.10 'Vibrations' planned (29 planned
+ * ch.4 'Cams and Followers' COMPLETE (3 of 3) and
+ * ch.5 'Toothed Gearing' COMPLETE (3 of 3 — closed ENG RUN 45);
+ * ch.6 'Gear Trains' through ch.10 'Vibrations' planned (26 planned
  * lessons remaining).
  * Lesson ids use the `tom-` prefix (verified unused across all existing ids).
  *
@@ -37,20 +39,7 @@ const chapters: Chapter[] = [
   chapter2,
   chapter3,
   chapter4,
-  {
-    number: 5,
-    slug: 'toothed-gearing',
-    title: 'Toothed Gearing',
-    summary:
-      'The law of gearing; gear tooth terminology (module, circular pitch, addendum circle); involute versus cycloidal profiles with the involute\u2019s honest victory; velocity ratio and slip; tooth interference and undercutting; arc of contact; and the efficiency-and-friction glance GATE prices.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Law of Gearing and the Involute',
-      'Tooth Terminology and Interference',
-      'Velocity Ratio Bookkeeping',
-    ],
-  },
+  chapter5,
   {
     number: 6,
     slug: 'gear-trains',
