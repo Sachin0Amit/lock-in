@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "composite": false,
+    "noUnusedLocals": false
+  },
+  "include": [
+    "src/data/library/books/engineering/theory-of-machines/ch-06.ts",
+    "src/data/library/books/engineering/theory-of-machines/book.ts"
+  ]
+}

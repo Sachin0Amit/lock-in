@@ -149,6 +149,45 @@ def spread(a, b):
 chk_true("pairwise spread >= 3", spread(k1, k2) >= 3)
 print(f"seated: tom601 {k1} | tom602 {k2}")
 
+
+print("== C6: the SECOND REGISTER (S 36, P 24, R 84) — the seats' worked-example numbers ==")
+TS2, TP2, TR2 = 36, 24, 84
+chk_exact("second register assembly law", TR2, TS2 + 2 * TP2)
+ratio2 = 1.0 + TR2 / TS2
+chk("second register reduction = 10/3", ratio2, 10.0 / 3.0, 1e-12)
+chk("second register 1+84/36", 1.0 + 84.0 / 36.0, 10.0 / 3.0, 1e-12)
+row1_p2 = -TS2 / TP2
+row1_r2 = -TS2 / TR2
+chk("row1 planet = -3/2", row1_p2, -1.5)
+chk("row1 ring = -3/7", row1_r2, -3.0 / 7.0)
+y2 = -row1_r2
+chk("y2 = 3/7", y2, 3.0 / 7.0)
+sun2 = y2 + 1.0
+chk("sun2 = 10/7", sun2, 10.0 / 7.0)
+chk("carrier/sun2 = 3/10", y2 / sun2, 3.0 / 10.0, 1e-12)
+W_S2 = 20.0
+W_C2 = W_S2 / ratio2
+chk("omega_C2 = 6 rad/s EXACT", W_C2, 6.0, 1e-12)
+W_P2 = W_C2 + row1_p2 * (W_S2 - W_C2)
+chk("omega_P2 = -15 rad/s EXACT", W_P2, -15.0, 1e-12)
+# centre distances at module 4
+chk("sun-planet distance 2 = 120 mm", (MOD * TS2 / 2) + (MOD * TP2 / 2), 120.0)
+chk("planet-ring distance 2 = 120 mm", (MOD * TR2 / 2) - (MOD * TP2 / 2), 120.0)
+# torque ledger for the second register (seat 6.2's S1): T_S = 100
+T_S2 = 100.0
+T_C2 = -T_S2 * W_S2 / W_C2
+chk("T_C2 = -1000/3 N m", T_C2, -1000.0 / 3.0, 1e-9)
+chk("T_C2 decimal", T_C2, -333.333333333, 1e-9)
+T_R2 = -(T_S2 + T_C2)
+chk("T_R2 = 700/3 N m", T_R2, 700.0 / 3.0, 1e-9)
+chk("T_R2 decimal", T_R2, 233.333333333, 1e-9)
+chk("T_R2 = (TR2/TS2) T_S2", T_R2, (TR2 / TS2) * T_S2, 1e-9)
+P_in2 = T_S2 * W_S2
+chk("P_in2 = 2000 W EXACT", P_in2, 2000.0, 1e-9)
+P_out2 = -T_C2 * W_C2
+chk("P_out2 = 2000 W EXACT", P_out2, 2000.0, 1e-9)
+
+
 print()
 print(f"{OKS[0]}/{OKS[0] + len(FAILS)} checks, {len(FAILS)} FAILURES")
 if FAILS:

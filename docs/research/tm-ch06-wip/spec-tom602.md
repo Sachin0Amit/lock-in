@@ -20,7 +20,7 @@ P_out = 2400 W EXACT; housing reaction power T_R·ω_R = 0. Reaction share |T_R|
 120 N m at ω_C): T_S = −600/19 = −31.5789474 N m; T_R = −1680/19 = −88.4210526 N m;
 P_in = P_out = 12000/19 = 631.578947 W — the overdrive torque economy (output torque 600/19
 per 120 in). Second register for the solution figure: S 36, P 24, R 84, T_S = 100 N m →
-ratio 13/3; T_C = −1300/3 = −433.333333 N m; T_R = 1000/3 = 333.333333 N m; P = 2000 W EXACT.
+ratio 10/3; T_C = −1000/3 = −333.333333 N m; T_R = 700/3 = 233.333333 N m; P = 2000 W EXACT.
 
 ## The arc (write ~6,300 words; floor ≥ 6,000)
 1. Opening para: 6.1 priced the speeds; the user of a planetary wants the FORCES — the
@@ -60,15 +60,15 @@ ratio 13/3; T_C = −1300/3 = −433.333333 N m; T_R = 1000/3 = 333.333333 N m; 
    its torques are the shelf's bridge from kinematics to the turning-moment world.
 8. terms block, quiz (5×5, key [4,2,2,1,3]), exercises census 3/3/3/3/2/1 (13 questions;
    solution step-arrays; solution figures: S1 the second register's torque ledger
-   (S 36/P 24/R 84, T_S 100 → T_C = −1300/3, T_R = 1000/3, P = 2000 W) on the L2 question;
+   (S 36/P 24/R 84, T_S 100 → T_C = −1000/3, T_R = 700/3, P = 2000 W) on the L2 question;
    S2 the power-split verification panel on the L4 question).
 
 ## Figure bar
 Same law as spec-tom601 (SVG default, zero-overlap absolute, pinned numbers only, badges
 ≥ 10.5, labels ≥ 9.5, no caret powers, aria-labels, dark-safe). All torque/power numbers
 from THIS spec's pinned ledger; the second register's numbers derived exactly
-(13/3 = 1 + 84/36; T_C = −(13/3)·100 = −1300/3; T_R = (84/36)·100 = 1000/3;
-P = 100·20 = 2000 W; output speed ω_C = 60/13 = 4.615384615).
+(10/3 = 1 + 84/36; T_C = −(10/3)·100 = −1000/3; T_R = (84/36)·100 = 700/3;
+P = 100·20 = 2000 W; output speed ω_C = 6 rad s⁻¹; planet −15 rad s⁻¹).
 
 ## Output contract
 Write early, enrich often. Return: file path + word count + seated key + figure census

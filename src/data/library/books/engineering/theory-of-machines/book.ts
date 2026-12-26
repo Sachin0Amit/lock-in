@@ -4,16 +4,18 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
 
 /**
  * Theory of Machines — the third book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN PROGRESS (ENG RUN 45, 2026-12-26) — ch.1 'Mechanisms and Inversion'
+ * STATUS: IN PROGRESS (ENG RUN 46, 2026-12-27) — ch.1 'Mechanisms and Inversion'
  * COMPLETE (4 of 4), ch.2 'Velocity Analysis' COMPLETE (3 of 3) and ch.3 'Acceleration Analysis' COMPLETE (4 of 4) and
  * ch.4 'Cams and Followers' COMPLETE (3 of 3) and
- * ch.5 'Toothed Gearing' COMPLETE (3 of 3 — closed ENG RUN 45);
- * ch.6 'Gear Trains' through ch.10 'Vibrations' planned (26 planned
- * lessons remaining).
+ * ch.5 'Toothed Gearing' COMPLETE (3 of 3) and
+ * ch.6 'Gear Trains' COMPLETE (2 of 2 — closed ENG RUN 46);
+ * ch.7 'Flywheels, Turning Moments and Governors' through ch.10
+ * 'Vibrations' planned (24 planned lessons remaining).
  * Lesson ids use the `tom-` prefix (verified unused across all existing ids).
  *
  * POSITIONING (no-duplication contract): Theory of Machines owns mechanism kinematics, gearing, governors, balancing, gyroscopics and vibrations. Machine Design grows the element design (gear tooth as a loaded member, brake capacity); Engineering Mechanics owns the bare kinetics theorems; Robotics and Automation inherits the kinematic machinery for manipulators; the vibrations arc serves every branch that spins or oscillates.
@@ -40,19 +42,7 @@ const chapters: Chapter[] = [
   chapter3,
   chapter4,
   chapter5,
-  {
-    number: 6,
-    slug: 'gear-trains',
-    title: 'Gear Trains',
-    summary:
-      'Simple, compound and reverted trains with train-value arithmetic; the epicyclic craft — tabular and algebraic methods worked on planetary drives; torque relations in epicyclic trains; and the applications census (automotive gearboxes, differentials) that makes the arithmetic worth learning.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Epicyclic Craft',
-      'Torque in Planetary Drives',
-    ],
-  },
+  chapter6,
   {
     number: 7,
     slug: 'flywheels-and-governers',

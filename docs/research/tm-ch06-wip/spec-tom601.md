@@ -62,7 +62,7 @@ Arrangement B (sun fixed, ring input 20): ring→carrier 14/19; ω_C = 280/19 =
 10. terms block (6-8 items), quiz (5×5, key [3,0,3,2,1] — the seated contract), exercises
     census 3/3/3/3/2/1 (L1 3, L2 3, L3 3, L4 3, L5 2, L6 1 — 13 questions; solutions as
     step arrays; 2 solution figures: S1 a second planetary solved by tabular (S 36, P 24,
-    R 84 → ratio 1 + 84/36 = 13/3 EXACT, ω_C = 60/13 rad s⁻¹ at sun 20) wired on the L2
+    R 84 → ratio 1 + 84/36 = 10/3 EXACT, ω_C = 6 rad s⁻¹, ω_P = −15 rad s⁻¹ at sun 20) wired on the L2
     question; S2 the star-arrangement panel on the L4 question).
 
 ## Figure bar (amendments 10-12: three instruments, SVG default)
@@ -71,7 +71,7 @@ diagrams territory (amendment-12a always-instrument). Rules: viewBox ~800×H; ti
 y 13-24; every label ≥ 9.5, badges ≥ 10.5 dark-on-light; halo = paint-order stroke white,
 dark fill; NO caret powers (true Unicode superscripts or $...$ KaTeX only); aria-label on
 every svg; every drawn number from THIS spec's pinned ledger (S1's second register numbers
-derive: TS 36, TP 24, TR 84 EXACT, ratio 13/3, ω_C = 60/13 = 4.615384615 rad s⁻¹); no text
+derive: TS 36, TP 24, TR 84 EXACT, ratio 10/3, ω_C = 6 rad s⁻¹, ω_P = −15 rad s⁻¹); no text
 overlap (labels ≥ 3px clear of curves/circles); dark-mode safe (light fills, mid-stroke
 text). Zero-overlap law absolute.
 

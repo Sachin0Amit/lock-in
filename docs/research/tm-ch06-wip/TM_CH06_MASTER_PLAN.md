@@ -92,7 +92,7 @@ F3 the three arrangements compared (sun/ring/carrier roles swapped, ratios 19/5,
 14/19); F4 the planet-spin graph (ω_P vs TP/TS at fixed ω_S, ω_C — showing −100/9);
 F5 the assembly-law geometry (TR = TS + 2TP from the pitch-circle tangency identity);
 F6 the Willis-equation derivation strip (the arm-frame subtraction, three panels);
-S1 a second planetary solved by tabular (S = 36, P = 24, R = 84 → ratio 13/3) as a
+S1 a second planetary solved by tabular (S = 36, P = 24, R = 84 → ratio 10/3) as a
 solution figure; S2 the star-arrangement ratio panel.
 Quiz key [3,0,3,2,1]; exercises census 3/3/3/3/2/1 (13 questions, never thinner).
 
@@ -113,7 +113,7 @@ vs TR/TS); F4 the flip ledger panel (carrier-input overdrive with the torque eco
 1680/19); F5 the applications census strip (gearbox / differential / power-split, three
 panels, no text garbling); F6 the housing-reaction bars (120/336/456 with the 14/19 read);
 S1 the torque-balance worked panel for a second register (S = 36, P = 24, R = 84,
-T_S = 100 → T_C = −1300/3, T_R = 1000/3); S2 the power-split verification panel.
+T_S = 100 → T_C = −1000/3, T_R = 700/3); S2 the power-split verification panel.
 Quiz key [4,2,2,1,3]; exercises census 3/3/3/3/2/1.
 
 ## Gates (the RUN-46 chain)
