@@ -2673,3 +2673,16 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/scripts/eli5_cf03.py
 # exception: ELI5 RETROFIT RUN 3 — the cf ch.3 e2e battery (the smol boot attempts)
 !/scripts/e2e-eli5-cf3.sh
+
+# --- exam-gap RUN 55 (statistics ch.6 staged ground + the mod ch.4 SVG close-out) whitelist ---
+!/scripts/probe_stat6_keys.py
+!/docs/research/stat-ch06-wip/
+!/docs/research/stat-ch06-wip/STAT_CH06_MASTER_PLAN.md
+!/docs/research/stat-ch06-wip/pin_check_stat6.py
+!/docs/research/stat-ch06-wip/spec-stat601.md
+!/docs/research/stat-ch06-wip/spec-stat602.md
+!/docs/research/stat-ch06-wip/spec-stat603.md
+!/docs/research/stat-ch06-wip/spec-stat604.md
+!/docs/research/stat-ch06-wip/check_stat6_all.ts
+!/docs/research/stat-ch06-wip/seated_keys.json
+!/docs/research/stat-ch06-wip/quiz_census.json

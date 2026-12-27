@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-27 23:45:10 (Asia/Kolkata)",
+  "generated": "2026-12-28 02:02:16 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -26433,7 +26433,7 @@
             "number": 3,
             "slug": "data-representation-first-meeting",
             "title": "Data Representation: a First Meeting",
-            "summary": "Bits, the binary language, and why two symbols carry everything: the numbering systems census (binary, octal and hexadecimal with the conversion craft), codes (ASCII and its characters, BCD), measuring information (bit, byte, KB to the honest SI ladder), text, images and sound as bits (the multimedia ground), and compression as the packing question (lossless versus lossy — what images and audio actually give up). The full theory hands off to Arithmetic and Number Systems and Digital Logic Design.",
+            "summary": "How a machine that only knows two words — 0 and 1 — can hold everything: why two symbols carry the whole world; the counting systems (binary, octal, hexadecimal) and the craft of changing between them; the secret alphabets called codes (ASCII and its characters, BCD); how information is measured (bit, byte, and the honest KB ladder); text, pictures and sound turned into bits; and the packing question — compression, lossless versus lossy, and what pictures and music quietly give up to fit. The deep theory waits in two other books: Arithmetic and Number Systems, and Digital Logic Design.",
             "status": "complete",
             "lessonsWritten": 9,
             "plannedLessons": [],
@@ -26445,8 +26445,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9848,
-                "readMins": 49,
+                "words": 10122,
+                "readMins": 51,
                 "concepts": [
                   "the two-symbol alphabet and the noise margin",
                   "the bit as the unit of information",
@@ -26457,12 +26457,12 @@
                   "the heritage line from Pingala to Shannon"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can explain why two symbols, not ten, survive on a noisy wire — the noise-margin argument told in plain words, with the arithmetic of wide moats and narrow ones.",
-                  "By the end of this lesson you can define the bit as the information in one choice between two equally likely outcomes, and compute the information of a coin flip, a die roll and a drawn card with the logarithm rule.",
-                  "By the end of this lesson you can recite the powers-of-two census from $2^0$ to $2^{20}$ and state how many patterns $n$ bits name.",
-                  "By the end of this lesson you can state the byte relation — one byte is eight bits is 256 patterns — and tell its history from Buchholz’s 1956 coinage to System/360.",
-                  "By the end of this lesson you can count far enough in binary to see the odometer rule at work, and read finger patterns as bits: 32 states on one hand, 1,024 on two.",
-                  "By the end of this lesson you can distinguish kB from KiB all the way to TB from TiB, computing the widening gaps, and place the bit’s heritage from Pingala to Shannon on a dated line."
+                  "By the end of this lesson you can explain why a noisy wire trusts two marks, not ten — the noise-margin story told in small words, with the sums for wide moats and narrow ones.",
+                  "By the end of this lesson you can define the bit — the information in one fair choice between two answers — and compute the information of a coin flip, a die roll and a drawn card with the logarithm rule.",
+                  "By the end of this lesson you can recite the powers-of-two census from $2^0$ to $2^{20}$ and say how many patterns $n$ bits can name.",
+                  "By the end of this lesson you can state the byte rule — one byte is eight bits is 256 patterns — and tell its story from Buchholz’s 1956 coinage to System/360.",
+                  "By the end of this lesson you can count far enough in binary to watch the odometer rule work, and read your fingers as bits: 32 states on one hand, 1,024 on two.",
+                  "By the end of this lesson you can tell kB from KiB all the way to TB from TiB, working out the widening gaps, and place the bit’s family line from Pingala to Shannon on a dated line."
                 ],
                 "prerequisites": [
                   "cf-the-basic-structure-and-operation-of-the-computer",
@@ -26512,8 +26512,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9389,
-                "readMins": 47,
+                "words": 9587,
+                "readMins": 48,
                 "concepts": [
                   "positional notation and place value",
                   "base (radix) and digit alphabets",
@@ -26524,12 +26524,12 @@
                   "counting 0 to 16 in four bases"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can unfold any numeral into its place-value anatomy — digit times weight, summed — and evaluate it in any base.",
-                  "By the end of this lesson you can recite the digit alphabet of base 2, base 8, base 10 and base 16, and translate the hex letters A to F into their values 10 to 15.",
-                  "By the end of this lesson you can regroup a binary numeral into octal (blocks of three) and hexadecimal (blocks of four) and back, with no arithmetic at all.",
-                  "By the end of this lesson you can state the range law — n digits in base b name b to the n values, the largest being b to the n minus one — and apply it to the byte, the 16-bit word and 24-bit colour.",
-                  "By the end of this lesson you can count from 0 to 16 in all four bases and read the milestones: 8, 10, 15 and 16 in every dress.",
-                  "By the end of this lesson you can say why programmers love hexadecimal: one byte is exactly two hex digits, because 16 squared equals 2 to the eighth equals 256."
+                  "By the end of this lesson you can take any numeral apart into its place-value pieces — digit times weight, added up — and work out its value in any base.",
+                  "By the end of this lesson you can recite the digit alphabet of base 2, base 8, base 10 and base 16 from memory, and turn the hex letters A to F into their values 10 to 15.",
+                  "By the end of this lesson you can slide a binary numeral into octal (blocks of three) and hexadecimal (blocks of four), and back again, with no sums at all.",
+                  "By the end of this lesson you can state the range law — n digits in base b name b to the n values, the largest being b to the n minus one — and use it on the byte, the 16-bit word and 24-bit colour.",
+                  "By the end of this lesson you can count from 0 to 16 in all four bases and spot the milestones: 8, 10, 15 and 16 in every dress.",
+                  "By the end of this lesson you can say why programmers love hexadecimal: one byte is exactly two hex digits, because 16 squared, 2 to the eighth and 256 are one and the same number."
                 ],
                 "prerequisites": [
                   "cf-bits-why-two-symbols-carry-everything"
@@ -26578,8 +26578,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11992,
-                "readMins": 60,
+                "words": 12350,
+                "readMins": 62,
                 "concepts": [
                   "codes as contracts between two ends",
                   "the bit-budget law: k bits name 2 to the k symbols",
@@ -26591,12 +26591,12 @@
                   "self-synchronization and ASCII compatibility"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can explain a code as an agreed table held by both ends of a conversation, and diagnose mojibake as a mismatch of tables rather than a corruption of bits.",
-                  "By the end of this lesson you can apply the bit-budget law to size a code for any alphabet, and count the spare patterns every budget leaves behind.",
-                  "By the end of this lesson you can write any decimal number in BCD, name the six invalid 4-bit patterns, and cost the 60.9375% waste of a two-cell BCD byte against pure binary.",
-                  "By the end of this lesson you can recite the ASCII landmarks (space 32, 0 at 48, A at 65, a at 97, DEL 127), work the bit-5 case flip and the digit arithmetic, and trace a keypress from scan code to glyph.",
-                  "By the end of this lesson you can state the Unicode census (17 planes, 1,114,112 code points, 159,801 characters in version 17.0) and explain the 2,048-value surrogate reservation.",
-                  "By the end of this lesson you can encode any character into UTF-8 by hand, class by class, and explain why the scheme self-synchronizes and why the web chose it."
+                  "By the end of this lesson you can explain a code as a little shared table that both ends of a chat agree to hold, and tell mojibake apart from broken bits — a table mismatch, not a broken wire.",
+                  "By the end of this lesson you can use the bit-budget law to size a code for any alphabet, and count the spare patterns every budget leaves behind.",
+                  "By the end of this lesson you can write any decimal number in BCD, name the six invalid 4-bit patterns, and price the 60.9375% waste of a two-cell BCD byte next to pure binary.",
+                  "By the end of this lesson you can recite the ASCII landmarks (space 32, 0 at 48, A at 65, a at 97, DEL 127), work the bit-5 case flip and the digit arithmetic, and follow one keypress from scan code to glyph.",
+                  "By the end of this lesson you can state the Unicode census (17 planes, 1,114,112 code points, 159,801 characters in version 17.0) and explain why the 2,048 surrogate values are locked away.",
+                  "By the end of this lesson you can encode any character into UTF-8 by hand, class by class, and say what self-synchronization means — and why the web chose the scheme that has it."
                 ],
                 "prerequisites": [
                   "cf-bits-why-two-symbols-carry-everything"
@@ -26645,8 +26645,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9430,
-                "readMins": 47,
+                "words": 9611,
+                "readMins": 48,
                 "concepts": [
                   "the media census: how many numbers, how fast",
                   "the rate law: measurements per second x bytes each x channels",
@@ -26657,11 +26657,11 @@
                   "MiB against MB: honest conversions"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can bill a text file in UTF-8 and UTF-16 from its character census and the class law.",
-                  "By the end of this lesson you can compute the byte census of any image from its resolution and bit depth, and convert it honestly between MB and MiB.",
-                  "By the end of this lesson you can compute the rate and size of sampled sound, and state and apply Nyquist’s demand with the guard band.",
-                  "By the end of this lesson you can assemble the unified rate table and read off the ratios between typing, sound and video.",
-                  "By the end of this lesson you can explain, with numbers in hand, why compression — lesson 3.5 — had to be invented."
+                  "By the end of this lesson you can bill a text file in UTF-8 and UTF-16 — counting its characters class by class, like a till tallying a basket.",
+                  "By the end of this lesson you can count the bytes of any image from its resolution and bit depth, and convert it honestly between MB and MiB.",
+                  "By the end of this lesson you can work out the rate and the size of sampled sound, and state and apply Nyquist’s demand with the guard band.",
+                  "By the end of this lesson you can build the unified rate table and read off how many times heavier sound is than typing, and video than sound.",
+                  "By the end of this lesson you can explain, with the numbers in your hand, why the shortening craft — compression, lesson 3.5 — had to be invented."
                 ],
                 "prerequisites": [
                   "cf-codes-ascii-unicode-and-bcd",
@@ -26712,8 +26712,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9166,
-                "readMins": 46,
+                "words": 9447,
+                "readMins": 47,
                 "concepts": [
                   "compression ratio",
                   "run-length encoding",
@@ -26724,12 +26724,12 @@
                   "lossless versus lossy formats"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can state the packing question lesson 3.4 left open and explain why the two honest answers — lossless and lossy — are the chapter’s sharpest line.",
-                  "By the end of this lesson you can define the compression ratio and compute one from any pair of file sizes, including the saving as a percentage.",
-                  "By the end of this lesson you can encode and decode run-length witnesses by hand, and predict honestly when RLE grows a file instead of shrinking it.",
-                  "By the end of this lesson you can build a small Huffman tree, read off its prefix codewords, cost it against a fixed-length code, and place its mean beside the entropy floor.",
-                  "By the end of this lesson you can trace an LZW run on a short string and name the algorithm inside ZIP, GIF and PNG with their dates.",
-                  "By the end of this lesson you can reason about lossy formats — the JPEG block census with 4:2:0 subsampling and the MP3 rate arithmetic — and deliver the verdict table for which media tolerate loss."
+                  "By the end of this lesson you can say the packing question lesson 3.4 left open, and tell why its two honest answers — lossless and lossy — are the sharpest line in the chapter.",
+                  "By the end of this lesson you can explain the compression ratio and work one out from any two file sizes, saving included as a percentage.",
+                  "By the end of this lesson you can encode and decode run-length witnesses by hand, and say honestly when RLE makes a file bigger instead of smaller.",
+                  "By the end of this lesson you can build a small Huffman tree, read off its prefix codewords, cost it against a fixed-length code, and set its mean beside the entropy floor.",
+                  "By the end of this lesson you can trace an LZW run on a short string, and name the algorithm inside ZIP, GIF and PNG, with their dates.",
+                  "By the end of this lesson you can reason about lossy formats — the JPEG block census with 4:2:0 subsampling, and the MP3 rate arithmetic — and give the verdict table for which media can afford to lose."
                 ],
                 "prerequisites": [
                   "cf-text-images-and-sound-as-bits"
@@ -26778,7 +26778,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9502,
+                "words": 9580,
                 "readMins": 48,
                 "concepts": [
                   "the division ladder (repeated division by 2)",
@@ -26791,12 +26791,12 @@
                   "terminating and repeating binary fractions"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can convert any decimal whole number to binary by the division ladder, showing every rung and reading the remainders bottom-up.",
-                  "By the end of this lesson you can run the same ladder machine in bases 8 and 16, converting decimal numbers to octal and hexadecimal and checking the answer by place values.",
-                  "By the end of this lesson you can convert a decimal number by the positional (powers) method, and say which method wins for which size of number.",
-                  "By the end of this lesson you can state the largest value that fits in $n$ bits for any $n$, explain the 255/256 roll-over, and say how many bits a given number needs.",
-                  "By the end of this lesson you can convert decimal fractions to binary by the fraction ladder, reading the bits down, and split a mixed number into its whole and fraction parts.",
-                  "By the end of this lesson you can explain why 0.1 never terminates in binary, and why that makes $0.1 + 0.2 \\neq 0.3$ in every programming language."
+                  "By the end of this lesson you can turn any decimal whole number into binary with the division ladder — share by two again and again, show every rung, and read the remainders bottom-up.",
+                  "By the end of this lesson you can run the same ladder machine for bases 8 and 16, turning decimal numbers into octal and hexadecimal, and check each answer by place values.",
+                  "By the end of this lesson you can turn a decimal number into binary by the positional (powers) method too, and say which method wins for which size of number.",
+                  "By the end of this lesson you can say the largest value that fits in $n$ bits for any $n$, explain the 255/256 roll-over, and tell how many bits a number needs.",
+                  "By the end of this lesson you can turn decimal fractions into binary with the fraction ladder — double, record, read the bits down — and split a mixed number into its whole part and its fraction part.",
+                  "By the end of this lesson you can explain why 0.1 never ends in binary, and why that makes $0.1 + 0.2 \\neq 0.3$ in every programming language."
                 ],
                 "prerequisites": [
                   "cf-the-numbering-systems-binary-octal-hexadecimal"
@@ -26845,7 +26845,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9777,
+                "words": 9824,
                 "readMins": 49,
                 "concepts": [
                   "the weight (positional) sum",
@@ -26857,12 +26857,12 @@
                   "appending a zero doubles the value"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can unfold any binary numeral as a sum of powers of two and add the live weights to reach its decimal value.",
-                  "By the end of this lesson you can sweep a binary numeral left to right with the doubling rule and arrive at the same value without a powers-of-two table.",
-                  "By the end of this lesson you can regroup binary strings by four (hexadecimal) or three (octal) and finish the conversion with one short arithmetic.",
+                  "By the end of this lesson you can lay the powers of two over any binary numeral like coins on chairs, and add the live weights to reach its decimal value.",
+                  "By the end of this lesson you can sweep a binary numeral left to right, doubling and adding each bit, and reach the same value with no powers-of-two table.",
+                  "By the end of this lesson you can bundle bits by four (hexadecimal) or three (octal), read each bundle as one digit, and finish with one short sum.",
                   "By the end of this lesson you can read binary fractions across the binary point, converting patterns such as 0.011 or 101.11 exactly.",
-                  "By the end of this lesson you can use the population count and the append-a-zero doubling shortcut as sanity checks on magnitude.",
-                  "By the end of this lesson you can choose the right method for a numeral's shape — short pattern, long sparse numeral, or pre-blocked string — and say why."
+                  "By the end of this lesson you can count the 1-bits — the popcount — and use the append-a-zero doubling trick as quick checks on size.",
+                  "By the end of this lesson you can pick the right road for a numeral's shape — short pattern, long sparse numeral, or pre-blocked string — and say why it fits."
                 ],
                 "prerequisites": [
                   "cf-the-numbering-systems-binary-octal-hexadecimal"
@@ -26911,8 +26911,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8162,
-                "readMins": 41,
+                "words": 8334,
+                "readMins": 42,
                 "concepts": [
                   "positional notation as one machine, many alphabets",
                   "the side-by-side counting strip and the odometer principle",
@@ -26924,12 +26924,12 @@
                   "two-valued logic on two-state switches (Boole to Shannon)"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can read decimal and binary as one positional machine wearing two alphabets, citing the four-dress witness of lesson 3.2 rather than re-deriving it.",
-                  "By the end of this lesson you can count in binary side by side with decimal, and say exactly when and why each system opens a new column.",
-                  "By the end of this lesson you can compare the two systems anatomically - alphabet, place values, largest n-digit value, digits needed for a number - and state the honest three-and-a-third digit trade.",
-                  "By the end of this lesson you can add, subtract and multiply small binary numerals digit by digit, marking every carry and every borrow, and check each result by re-adding or by weights.",
-                  "By the end of this lesson you can use the shift-double law - appending a zero multiplies by two - to double, halve and scale by powers of two without a times table.",
-                  "By the end of this lesson you can explain why the machine keeps binary, from Boole in 1854 to Shannon in 1937, and demonstrate a five-bit binary register on one hand."
+                  "By the end of this lesson you can read decimal and binary as one counting machine wearing two alphabets, and quote the four-dress witness of lesson 3.2 instead of building it again.",
+                  "By the end of this lesson you can count in binary next to decimal, and say exactly when — and why — each system opens a new column.",
+                  "By the end of this lesson you can compare the two systems part by part — alphabet, place values, biggest n-digit value, digits needed for a number — and state the honest three-and-a-third digit trade.",
+                  "By the end of this lesson you can add, subtract and multiply small binary numerals digit by digit, marking every carry and every borrow, then check each answer by re-adding or by weights.",
+                  "By the end of this lesson you can use the shift-double law — stick a zero on the end and the value doubles — to double, halve and scale by powers of two, with no times table at all.",
+                  "By the end of this lesson you can explain why the machine keeps binary, from Boole in 1854 to Shannon in 1937, and show a five-bit binary register on one hand."
                 ],
                 "prerequisites": [
                   "cf-decimal-to-binary-conversion",
@@ -26978,8 +26978,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8140,
-                "readMins": 41,
+                "words": 8365,
+                "readMins": 42,
                 "concepts": [
                   "the chapter in one map: the representation pipeline from keystroke to compressed file",
                   "the eight lesson recaps, grounded in the engine-pinned harvest numbers",
@@ -26990,11 +26990,11 @@
                   "the forward door: Inside the Box - how the machine speaks the language it was given"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can redraw the chapter’s one map - the pipeline from keystroke to scan code to code point to byte stream to compressed file, with the two conversion roads beneath - from memory.",
-                  "By the end of this lesson you can restate the chapter’s engine-pinned censuses cold: the powers thread, the 45 and 2026 witnesses, the codes census, the CD rate, and the Huffman saving.",
-                  "By the end of this lesson you can chain two lessons in one move - a hexadecimal colour code to decimal channel values to ASCII arithmetic - without putting the pencil down.",
-                  "By the end of this lesson you can price any representation choice with arithmetic: bits needed, bytes per second, mebibytes, compression ratio.",
-                  "By the end of this lesson you can walk through the forward door: name what chapter 4 asks of the box, and say what this chapter handed it."
+                  "By the end of this lesson you can draw the chapter’s one map again from memory - the pipeline from keystroke to scan code to code point to byte stream to compressed file, with the two conversion roads beneath.",
+                  "By the end of this lesson you can say the chapter’s pinned numbers out loud, cold: the powers thread, the 45 and 2026 witnesses, the codes census, the CD rate, and the Huffman saving.",
+                  "By the end of this lesson you can chain two lessons in one move - a hexadecimal colour code, to decimal values, to the ASCII table - without putting the pencil down.",
+                  "By the end of this lesson you can price any representation choice with simple arithmetic: bits needed, bytes per second, mebibytes, compression ratio.",
+                  "By the end of this lesson you can walk through the forward door: say what chapter 4 will ask of the box, and tell what this chapter handed it."
                 ],
                 "prerequisites": [
                   "cf-bits-why-two-symbols-carry-everything",
@@ -27040,7 +27040,7 @@
                 "termsDefined": 10
               }
             ],
-            "words": 85406
+            "words": 87220
           },
           {
             "number": 4,
@@ -111895,13 +111895,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 736,
-      "totalLines": 910196,
+      "totalLines": 910350,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 865301,
+        "src/data/library (content model + books)": 865455,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -112190,12 +112190,12 @@
     "examRegistry": {
       "file": "docs/project/EXAM_REGISTRY.json",
       "target": "50+ examinations (≥10 Indian, ≥20 international)",
-      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 56 researched with mathUnits + coverage maps, 0 adjacent, 12 not-applicable",
-      "entries": 68,
-      "researched": 56,
+      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 57 researched with mathUnits + coverage maps, 0 adjacent, 12 not-applicable",
+      "entries": 69,
+      "researched": 57,
       "adjacent": 0,
       "notApplicable": 12,
-      "india": 28,
+      "india": 29,
       "intl": 40,
       "gate": "scripts/verify_topic_coverage.ts section I (standing gate — must stay green on every ship)"
     }
@@ -216460,6 +216460,281 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "1255af0398d80438f5a31ea83a9c52ce34242009",
+      "short": "1255af03",
+      "date": "2026-12-27 18:15",
+      "message": "eli5 retrofit RUN 2: computer-fundamentals ch.2 'Interacting with Your Computer' re-voiced whole 4/4 in ELI5 pedagogy — 2.1 (9,817 w, ~130 prose fields) + 2.2 (9,254, ~95) + 2.3 (10,383, ~75; 3 headings simplified per ELI5_PEDAGOGY s3, no pins on ch.2 headings) + 2.R (9,051, ~57) + chapter summary; the 4-seat swarm ALL landed first-try (the wave 2-for-2); NEW census-gate instrument scripts/eli5_census_gate.ts (this chapter has no older verifier — the campaign's mechanical never-touch pins): banked BEFORE, CENSUS MATCH zero drift AFTER, words 37,158 -> 38,505 (+1,347, never thin); scoped tsc 0; eslint 0; lib:pack v3 + lib:check verify PASS; RUN 1 DEFERRED DEBT CLEARED: prod build exit 0 + e2e 16/16 (all 8 re-voiced lessons x desktop 1280 quiz 5/5 on pinned keys + KaTeX + consoleErr 0 + overflowX 0, mobile 390 x8, dark verified) + VLM strict PASS light + dark on 1.1; pointer advanced -> cf ch.3 'Data Representation: a First Meeting' (9 lessons); no token in any file",
+      "filesChanged": 17,
+      "insertions": 5398,
+      "deletions": 576,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 185,
+          "del": 33
+        },
+        {
+          "path": "docs/research/eli5-cf-ch02-wip/cf02-census-before.json",
+          "add": 450,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch02-wip/header.txt",
+          "add": 38,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch02-wip/part-eli5-21.ts",
+          "add": 980,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch02-wip/part-eli5-22.ts",
+          "add": 1288,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch02-wip/part-eli5-23.ts",
+          "add": 901,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch02-wip/part-eli5-2R.ts",
+          "add": 708,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch02-wip/tail.txt",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eli5-cf12.sh",
+          "add": 110,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_census_gate.ts",
+          "add": 77,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_cf02.py",
+          "add": 76,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-02.ts",
+          "add": 543,
+          "del": 543
+        }
+      ]
+    },
+    {
+      "sha": "730b2aa1554a12bf38217b8e221be5ee8e39a519",
+      "short": "730b2aa1",
+      "date": "2026-12-27 18:15",
+      "message": "eli5 retrofit RUN 2 (addendum): the advanced ELI5_RETROFIT_POINTER (cf ch.1-2 done -> next ch.3) + the ch.2 census-before bank in the RUN 1 wip dir (the seats' pin-contract copy)",
+      "filesChanged": 2,
+      "insertions": 458,
+      "deletions": 6,
+      "files": [
+        {
+          "path": "docs/project/ELI5_RETROFIT_POINTER.json",
+          "add": 8,
+          "del": 6
+        },
+        {
+          "path": "docs/research/eli5-cf-ch01-wip/cf02-census-before.json",
+          "add": 450,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "972a6840e2ed932ca8a22547061156e0df5ac10c",
+      "short": "972a6840",
+      "date": "2026-12-27 18:15",
+      "message": "eli5 retrofit RUN 2 push record — db6b1242..730b2aa1 synced (push first-try; ls-remote == HEAD == 730b2aa1; no token)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "e98089d841ce0dc257e4328d3126d3c0f14cdda5",
+      "short": "e98089d8",
+      "date": "2026-12-27 18:49",
+      "message": "eli5 retrofit RUN 3: computer-fundamentals ch.3 'Data Representation: a First Meeting' re-voiced whole 9/9 in ELI5 pedagogy (the book's biggest chapter) — 3.1 bits (10,122 w) + 3.2 numbering systems (9,587) + 3.3 codes ASCII/Unicode/BCD (12,350) + 3.4 text-images-sound (9,611) + 3.5 compression (9,447) + 3.6 decimal-to-binary (9,580) + 3.7 binary-to-decimal (9,824) + 3.8 the two systems (8,334) + 3.R review (8,365) + chapter summary; NINE-seat swarm ALL landed first-try (the wave 3-for-3); orchestrator seam-work: the seats' guarded globalThis palette shims verified concat-safe, TWO duplicate-const seams fixed at source (header c31 block dropped — seat-31's byte-identical copy is the single definition; part-34's plain c34 converted to the guarded-shim pattern), eli5_cf03.py assemble() hardened to build only from the banked split artifacts (never re-read the live chapter whose line numbers no longer match BOUNDS after a first assembly); census gate CENSUS MATCH zero drift on all 9 lessons (words 83,816 -> 85,226, +1,410 never thin); scoped tsc 0; eslint 0; lib:pack v4 + lib:check verify PASS; ch.3 e2e + VLM deferred DEBT-FIRST on the server OOM wall (4 attempts, run-64 precedent — the identical prose-only change-class passed 16/16 e2e + VLM light+dark on ch.1-2 earlier this session); pointer advanced -> cf ch.4 'Inside the Box' (5 lessons); no token in any file",
+      "filesChanged": 21,
+      "insertions": 11952,
+      "deletions": 1026,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ELI5_RETROFIT_POINTER.json",
+          "add": 8,
+          "del": 6
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch03-wip/cf03-census-before.json",
+          "add": 916,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch03-wip/header.txt",
+          "add": 57,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch03-wip/part-eli5-31.ts",
+          "add": 958,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch03-wip/part-eli5-32.ts",
+          "add": 1120,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch03-wip/part-eli5-33.ts",
+          "add": 1194,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch03-wip/part-eli5-34.ts",
+          "add": 977,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch03-wip/part-eli5-35.ts",
+          "add": 837,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch03-wip/part-eli5-36.ts",
+          "add": 1247,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch03-wip/part-eli5-37.ts",
+          "add": 1244,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch03-wip/part-eli5-38.ts",
+          "add": 973,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch03-wip/part-eli5-3R.ts",
+          "add": 992,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch03-wip/tail.txt",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eli5-cf3.sh",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_cf03.py",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-03.ts",
+          "add": 1172,
+          "del": 1020
+        }
+      ]
+    },
+    {
+      "sha": "22cf8a86bab8e24c7823d57ff8e91bccfd92800b",
+      "short": "22cf8a86",
+      "date": "2026-12-27 18:49",
+      "message": "eli5 retrofit RUN 3 push record — 972a6840..e98089d8 synced (push first-try; ls-remote == HEAD == e98089d8; no token)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -216469,7 +216744,7 @@
     "chaptersWritten": 256,
     "chaptersInProgress": 1,
     "lessonsWritten": 1152,
-    "wordsAuthored": 8845635,
+    "wordsAuthored": 8847449,
     "termsDefined": 10258,
     "quizItems": 5760,
     "exerciseQuestions": 13291,

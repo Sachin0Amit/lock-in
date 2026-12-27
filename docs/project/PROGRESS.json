@@ -554,7 +554,7 @@
  },
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-27",
+ "updated": "2026-12-28 (exam-gap RUN 55)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -6066,5 +6066,21 @@
   "gates": "census gate CENSUS MATCH zero drift (words 83,816 -> 85,226, +1,410 never thin); scoped tsc 0; eslint 0; lib:pack v4 + lib:check verify PASS",
   "deferrals": "ch.3 e2e + VLM ride the next run DEBT-FIRST (the server first-render peak 2.65GB no longer fits the 4GB box — 4 OOM kills, run-64 precedent); the identical prose-only change-class passed 16/16 e2e + VLM light+dark on ch.1+ch.2 earlier this session",
   "next": "cf ch.4 'Inside the Box' (5 lessons) DEBT-FIRST with the e2e battery, then ch.5-8, then the remaining 33 queue books"
+ },
+ "examGapRun55": {
+  "run": 55,
+  "date": "2026-12-28",
+  "unit": "RIDERS-FIRST: the modern-physics ch.4 SVG debt CLOSED (0 issues; the 14 ridden flags + 12 secondary metric-surface flags all fixed at source); statistics ch.6 'Estimation and Confidence' STAGED GROUND banked (the run-41 shape: verify-first + specs before prose; seats ride RUN 56 per the time-budget law)",
+  "riders": {
+   "mod-ch04-svg-closeout": "audit-svg-overlaps 24 figures 0 issues after: the 14 banked TEXT/POLYLINE/LINE/POLYGON/PATH/RECT+CLIP flags fixed by the fixer seat in part-mod4A..F (engines 6/6 green), then the fresh build's font-metric surface (CLIP x3+self-halo pair+TEXT/TEXT x4+CLIP axis titles) fixed by the orchestrator; 3x part->engine->assemble_mod4.py->verify 39/39->lib:pack->wipe-rebuild->standalone->audit cycles"
+  },
+  "stagedGround": {
+   "pinCheck": "pin_check_stat6.py 131/131 ALL GREEN pre-prose (closed forms df 1-2 + symmetric Simpson df>=3, scipy cross-checked 12/12; the engine caught 4 pin slips + the Simpson infinite-tail bug)",
+   "keys": "probe_stat6_keys.py: 4 keys seated FREE vs the LIVE 810-distinct census + the 18-key statistics bank (pairwise spread >= 4)",
+   "specs": "STAT_CH06_MASTER_PLAN.md + spec-stat601..604.md banked (ELI5-voiced contract, pinned registers, figure plans, 15-exercise censuses 2/3/3/3/2/2)",
+   "aggregator": "check_stat6_all.ts banked (the ch.5 pattern)"
+  },
+  "research": "IIT JAM Mathematical Statistics (MS) row ADDED add-only from the official jam2026.iitb.ac.in syllabus_MS.pdf fetched live (registry 68->69, 50 researched; SOURCE_LOG jam-ms-2026-syllabus + openstax-intro-stats-ci)",
+  "next": "RUN 56: DEBT-FIRST statistics ch.6 seats on the banked specs (assemble_stat6.py + verify-stat-ch06.ts + the full gate battery), then slot 2 biology (cell-biology, chapter re-derived from book.ts at STATE time)"
  }
 }

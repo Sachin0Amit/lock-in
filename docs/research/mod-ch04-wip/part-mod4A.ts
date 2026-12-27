@@ -68,9 +68,11 @@ const m4Asvg = (w: number, h: number, label: string, body: string | string[]): s
 
 const m4Atxt = (
   x: number, y: number, s: string,
-  size = 12.5, color = m4Apal.ink, anchor = 'middle', weight = '600',
+  size = 12.5, color = m4Apal.ink, anchor = 'middle', weight = '600', halo = true,
 ): string =>
-  `<text stroke="${m4Apal.white}" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${m4Ar(x)}" y="${m4Ar(y)}" font-family="${m4Afont}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  halo
+    ? `<text stroke="${m4Apal.white}" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${m4Ar(x)}" y="${m4Ar(y)}" font-family="${m4Afont}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+    : `<text x="${m4Ar(x)}" y="${m4Ar(y)}" font-family="${m4Afont}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const m4Aline = (
   x1: number, y1: number, x2: number, y2: number,
@@ -139,7 +141,7 @@ const m4AFigSpec = (): string => {
   p.push(m4Atxt(229, 360, '(λ_min, the cutoff)', 10, m4Apal.teal, 'middle'))
   // the bremsstrahlung continuum
   p.push(m4Apoly(['229,318', '252,178', '300,104', '360,90', '430,106', '520,134', '620,166', '720,198', '830,230'], m4Apal.greenInk, 2.6))
-  p.push(m4Atxt(352, 66, 'bremsstrahlung — the braking continuum', 11, m4Apal.tealInk, 'middle', '700'))
+  p.push(m4Atxt(324, 66, 'bremsstrahlung — the braking continuum', 11, m4Apal.tealInk, 'middle', '700'))
   // Kβ needle (unnumbered — its register is lesson 4.3's)
   p.push(m4Apoly(['449,110', '455,50', '461,112'], m4Apal.amber, 2.2))
   p.push(m4Atxt(455, 40, 'Kβ', 11, m4Apal.amber, 'middle', '700'))
@@ -187,7 +189,7 @@ const m4AFigTube = (): string => {
   p.push(m4Aarrow(650, 206, 800, 252, m4Apal.amber, 2.2))
   p.push(m4Aarrow(652, 212, 812, 286, m4Apal.amber, 2.2))
   p.push(m4Aarrow(648, 200, 778, 228, m4Apal.amber, 2.2))
-  p.push(m4Atxt(806, 312, 'X-rays out', 11.5, m4Apal.amber, 'start', '700'))
+  p.push(m4Atxt(796, 312, 'X-rays out', 11.5, m4Apal.amber, 'start', '700'))
   // cooling + high tension
   p.push(m4Aline(668, 340, 700, 368, m4Apal.red, 1.8))
   p.push(m4Aline(660, 348, 686, 376, m4Apal.red, 1.8))
@@ -203,14 +205,14 @@ const m4AFigHeat = (): string => {
   p.push(m4Atxt(430, 26, 'THE 87 kV × 100 mA POWER LEDGER (TUNGSTEN TARGET, Z = 74)', 12.5, m4Apal.tealInk, 'middle', '700'))
   // beam bar: 8700 W → 700 px
   p.push(m4Abar(80, 54, 700, 48, m4Apal.amber))
-  p.push(m4Atxt(430, 84, 'beam power: 8700 W — 87 kV × 100 mA', 13, m4Apal.white, 'middle', '700'))
+  p.push(m4Atxt(430, 84, 'beam power: 8700 W — 87 kV × 100 mA', 13, m4Apal.white, 'middle', '700', false))
   // X-ray sliver: 56 W → 4.5 px
   p.push(m4Abar(80, 132, 5, 48, m4Apal.orange))
   p.push(m4Aline(85, 156, 150, 156, m4Apal.amber, 1.4))
   p.push(m4Atxt(158, 160, 'X-rays: 56 W — 0.64% of the beam (f = 0.006438)', 11.5, m4Apal.orange, 'start', '700'))
   // heat bar: 8643.99 W → 695 px
   p.push(m4Abar(80, 210, 695, 48, m4Apal.red))
-  p.push(m4Atxt(427, 240, 'heat: 8643.99 W — the rest of the beam', 13, m4Apal.white, 'middle', '700'))
+  p.push(m4Atxt(427, 240, 'heat: 8643.99 W — the rest of the beam', 13, m4Apal.white, 'middle', '700', false))
   p.push(m4Atxt(430, 288, 'f = 10⁻⁹·Z·V = 10⁻⁹ × 74 × 87 000 = 0.006438 — the tube is a heater that leaks light', 11, m4Apal.mid, 'middle'))
   return m4Asvg(860, 300, 'The 87 kV 100 mA power ledger drawn to one scale: the 8700 W beam bar, a 56 W X-ray sliver of 0.64 percent, and the 8643.99 W heat bar that is the rest of the beam', p)
 }
@@ -220,7 +222,7 @@ const m4AFigCascade = (): string => {
   const p: string[] = []
   // the electron in
   p.push(m4Aarrow(30, 190, 110, 190, m4Apal.green, 2.6))
-  p.push(m4Atxt(105, 166, 'one 50 keV electron in', 11.5, m4Apal.greenInk, 'start', '700'))
+  p.push(m4Atxt(105, 210, 'one 50 keV electron in', 11.5, m4Apal.greenInk, 'start', '700'))
   // the stopping zig-zag
   p.push(m4Apoly(['110,190', '210,148', '300,224', '390,158', '480,214', '570,168', '660,204', '745,188'], m4Apal.teal, 2.2))
   p.push(m4Adot(745, 188, m4Apal.teal, 4.5))

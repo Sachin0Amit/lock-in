@@ -126,13 +126,13 @@ const m4DFigGeometry = (): string => {
   p.push(m4Dtxt(796, 266, 'the old direction — λ unchanged there', 11, m4Dpal.teal, 'end'))
   // the incident photon (horizontal zigzag, arrowhead at the electron)
   p.push(m4Dzig(60, 250, 416, 250, m4Dpal.orange, 2.6, 7))
-  p.push(m4Dtxt(150, 226, 'incident photon — wavelength λ, energy E = hc/λ, momentum h/λ', 12, m4Dpal.orange, 'start', '700'))
+  p.push(m4Dtxt(45, 226, 'incident photon — wavelength λ, energy E = hc/λ, momentum h/λ', 12, m4Dpal.orange, 'start', '700'))
   // the scattered photon at θ = 40° (drawing angle; the physics angle is θ)
   const ex = 430 + 330 * Math.cos(rad(40))
   const ey = 250 - 330 * Math.sin(rad(40))
   p.push(m4Dzig(436, 246, ex, ey, m4Dpal.teal, 2.6, 7))
   p.push(m4Dtxt(695, 40, 'scattered photon', 12, m4Dpal.tealInk, 'start', '700'))
-  p.push(m4Dtxt(695, 57, 'λ′ = λ + Δλ — energy E′ = hc/λ′', 12, m4Dpal.tealInk, 'start'))
+  p.push(m4Dtxt(682, 57, 'λ′ = λ + Δλ — energy E′ = hc/λ′', 12, m4Dpal.tealInk, 'start'))
   // the angle arc between the incident direction and the scattered ray
   const ax = 430 + 62 * Math.cos(rad(40))
   const ay = 250 - 62 * Math.sin(rad(40))
@@ -170,7 +170,7 @@ const m4DFigShiftCurve = (): string => {
   p.push(m4Darrow(X(0), Y(0), X(183), Y(0), m4Dpal.green, 2.2))
   p.push(m4Darrow(X(0), Y(0), X(0), Y(5.2), m4Dpal.green, 2.2))
   p.push(m4Dtxt(X(90), Y(0) + 42, 'scattering angle θ (degrees)', 13, m4Dpal.greenInk, 'middle', '700'))
-  p.push(m4Dtxt(X(0) - 6, Y(5.05), 'Δλ = λ′ − λ (pm)', 13, m4Dpal.greenInk, 'end', '700'))
+  p.push(m4Dtxt(X(0) - 6, Y(5.05), 'Δλ = λ′ − λ (pm)', 11.5, m4Dpal.greenInk, 'end', '700'))
   // the λ_C level and the 2λ_C ceiling
   p.push(m4Dline(X(0), Y(2.42631), X(180), Y(2.42631), m4Dpal.amber, 1.6, '6 5'))
   p.push(m4Dtxt(X(118), Y(2.42631) - 8, 'one λ_C at 90°', 11.5, m4Dpal.amber, 'middle', '700'))
@@ -208,7 +208,7 @@ const m4DFigTwoPeaks = (): string => {
   }
   p.push(m4Darrow(X(66), Y(0), X(80.6), Y(0), m4Dpal.green, 2.2))
   p.push(m4Darrow(X(66), Y(0), X(66), Y(276), m4Dpal.green, 2.2))
-  p.push(m4Dtxt(X(73), Y(0) + 40, 'wavelength (pm) — the scattered beam from a 71 pm primary', 13, m4Dpal.greenInk, 'middle', '700'))
+  p.push(m4Dtxt(X(73), Y(0) + 78, 'wavelength (pm) — the scattered beam from a 71 pm primary', 13, m4Dpal.greenInk, 'middle', '700'))
   p.push(m4Dtxt(X(66) - 6, Y(268), 'intensity', 13, m4Dpal.greenInk, 'end', '700'))
   // the two peaks
   const peak1: string[] = []

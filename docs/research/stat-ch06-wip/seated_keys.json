@@ -1,0 +1,30 @@
+{
+ "stat-point-estimates-and-their-properties": [
+  1,
+  2,
+  3,
+  1,
+  4
+ ],
+ "stat-confidence-intervals-for-means": [
+  1,
+  3,
+  3,
+  4,
+  2
+ ],
+ "stat-proportions-and-sample-size": [
+  3,
+  0,
+  0,
+  4,
+  1
+ ],
+ "stat-what-confidence-does-and-does-not-mean": [
+  1,
+  4,
+  4,
+  3,
+  0
+ ]
+}

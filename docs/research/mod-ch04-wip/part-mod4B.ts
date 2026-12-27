@@ -149,15 +149,15 @@ const m4BFigHyperbola = (): string => {
   p.push(m4Bdot(X(25), Y(49.59), m4Bpal.red, 4.5))
   p.push(m4Btxt(X(25) + 8, Y(49.59) - 10, '25 kV → 49.59 pm', 11.5, m4Bpal.tealInk, 'start', '700'))
   p.push(m4Btxt(X(50) + 14, Y(24.80) - 22, '50 kV → 24.80 pm', 11.5, m4Bpal.tealInk, 'start', '700'))
-  p.push(m4Btxt(X(100) + 14, Y(12.40) - 10, '100 kV → 12.40 pm', 11.5, m4Bpal.tealInk, 'start', '700'))
+  p.push(m4Btxt(X(100) - 8, Y(12.40) + 14, '100 kV → 12.40 pm', 11.5, m4Bpal.tealInk, 'end', '700'))
   p.push(m4Btxt(X(150) - 60, Y(0) - 14, '150 kV → 8.27 pm', 11.5, m4Bpal.tealInk, 'end', '700'))
   p.push(m4Barrow(X(150) - 56, Y(0) - 18, X(150) - 4, Y(8.27) + 6, m4Bpal.tealInk, 1.6))
   // the 1/V reading guide
   p.push(m4Barrow(X(128), Y(30), X(117), Y(13.5), m4Bpal.amber, 2))
   p.push(m4Btxt(X(132), Y(33), 'the wall falls as 1/V:', 12, m4Bpal.amber, 'start', '700'))
   p.push(m4Btxt(X(132), Y(49), 'double V and the floor halves', 11.5, m4Bpal.amber, 'start'))
-  p.push(m4Btxt(X(160), 90, 'no tube can push a photon', 11.5, m4Bpal.red, 'end', '700'))
-  p.push(m4Btxt(X(160), 106, 'above this wall', 11.5, m4Bpal.red, 'end', '700'))
+  p.push(m4Btxt(X(160), 96, 'no tube can push a photon', 11.5, m4Bpal.red, 'end', '700'))
+  p.push(m4Btxt(X(160), 112, 'above this wall', 11.5, m4Bpal.red, 'end', '700'))
   return m4BsvgWrap(860, 430, 'The Duane-Hunt hyperbola: the minimum wavelength lambda_min in picometres falls as one over the tube voltage, with the register points marked at 25, 30, 40, 50, 60, 100 and 150 kilovolts', p)
 }
 
@@ -177,7 +177,7 @@ const m4BFigInverseline = (): string => {
   p.push(m4Barrow(X(0), Y(0), X(163), Y(0), m4Bpal.green, 2.2))
   p.push(m4Barrow(X(0), Y(0), X(0), Y(0.145), m4Bpal.green, 2.2))
   p.push(m4Btxt(X(80), Y(0) + 40, 'tube voltage V (kV)', 13, m4Bpal.greenInk, 'middle', '700'))
-  p.push(m4Btxt(X(0) - 6, Y(0.143), '1/λₘᵢₙ (per pm)', 13, m4Bpal.greenInk, 'end', '700'))
+  p.push(m4Btxt(X(0) - 6, Y(0.148), '1/λₘᵢₙ (per pm)', 11.5, m4Bpal.greenInk, 'end', '700'))
   // the straight line through the origin: u = V/1239.842
   p.push(m4Bline(X(0), Y(0), X(160), Y(160 / 1239.842), m4Bpal.orange, 2.6))
   // register points

@@ -173,7 +173,7 @@ const m4FFig1 = (): string => {
   p.push(m4Ftxt(376, 22, 'THE MOSELEY PLOT: √ν AGAINST Z', 13, m4Fpal.greenInk, 'middle', '700'))
   p.push(m4Ftxt(376, 39, 'one straight line through the K-alpha frequencies of ~40 elements — √ν = a(Z−1)', 11, m4Fpal.teal, 'middle'))
   p.push(m4Ftxt(376, yBase + 44, 'atomic number Z →', 11.5, m4Fpal.tealInk, 'middle', '700'))
-  p.push(`<text transform="rotate(-90 24 216)" x="24" y="216" font-family="${m4Ffont}" font-size="11.5" fill="${m4Fpal.tealInk}" text-anchor="middle" font-weight="700">√ν (10⁹ √Hz) →</text>`)
+  p.push(`<text transform="rotate(-90 44 216)" x="44" y="216" font-family="${m4Ffont}" font-size="11.5" fill="${m4Fpal.tealInk}" text-anchor="middle" font-weight="700">√ν (10⁹ √Hz) →</text>`)
   return m4Fsvg(860, 430, 'The Moseley plot: the square root of the K-alpha frequency rises as one straight line with atomic number Z from 18 to 80, with measured points for copper, molybdenum, silver and tungsten on the line and dashed rings at the four gaps Z = 43, 61, 72 and 75', p)
 }
 
@@ -259,8 +259,8 @@ const m4FFig4 = (): string => {
   p.push(m4Ftxt(xe(17.48), 80, 'Mo Kα — 17.48 keV', 10.5, m4Fpal.greenInk, 'middle', '700'))
   p.push(m4Ftxt(xe(22.16), 116, 'Ag Kα — 22.16 keV', 10.5, m4Fpal.greenInk, 'middle', '700'))
   p.push(m4Ftxt(xe(59.32), 140, 'W Kα — 59.32 keV', 10.5, m4Fpal.greenInk, 'middle', '700'))
-  p.push(m4Ftxt(430, baseY + 44, 'photon energy (keV) →', 11.5, m4Fpal.tealInk, 'middle', '700'))
-  p.push(`<text transform="rotate(-90 26 170)" x="26" y="170" font-family="${m4Ffont}" font-size="11.5" fill="${m4Fpal.tealInk}" text-anchor="middle" font-weight="700">intensity →</text>`)
+  p.push(m4Ftxt(780, baseY + 36, 'photon energy (keV) →', 11.5, m4Fpal.tealInk, 'middle', '700'))
+  p.push(`<text transform="rotate(-90 36 170)" x="36" y="170" font-family="${m4Ffont}" font-size="11.5" fill="${m4Fpal.tealInk}" text-anchor="middle" font-weight="700">intensity →</text>`)
   p.push(m4Ftxt(430, 322, 'the energies name the elements — the fingerprint reads out of the same straight line Moseley drew', 10.5, m4Fpal.mid, 'middle'))
   return m4Fsvg(860, 330, 'The X-ray fluorescence fingerprint: four K-alpha spikes at 8.05 kilo-electron-volts for copper, 17.48 for molybdenum, 22.16 for silver and 59.32 for tungsten on an energy axis from 0 to 70 kilo-electron-volts', p)
 }

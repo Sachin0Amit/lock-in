@@ -128,7 +128,7 @@ const m4EFigTube = (): string => {
   // filament supply leads
   p.push(m4Eline(10, 175, 98, 175, m4Epal.ink, 2))
   p.push(m4Eline(10, 235, 98, 235, m4Epal.ink, 2))
-  p.push(m4Etxt(12, 152, 'filament supply (sets the tube current i)', 11.5, m4Epal.tealInk, 'start'))
+  p.push(m4Etxt(12, 170, 'filament supply (sets the tube current i)', 11.5, m4Epal.tealInk, 'start'))
   // focusing cup (open to the right)
   p.push(m4Eline(95, 135, 95, 255, m4Epal.amber, 3.5))
   p.push(m4Eline(95, 135, 140, 155, m4Epal.amber, 3.5))
@@ -216,7 +216,7 @@ const m4EFigDials = (): string => {
   }
   p.push(m4Eline(XR(60), 340, XR(60), 115, m4Epal.amber, 2.2, '6 4'))
   p.push(m4Eline(XR(87), 340, XR(87), 110, m4Epal.red, 2.2, '6 4'))
-  p.push(m4Etxt(668, 128, '60 kV — λₘᵢₙ = 20.66 pm', 11.5, m4Epal.amber, 'end', '700'))
+  p.push(m4Etxt(668, 117, '60 kV — λₘᵢₙ = 20.66 pm', 11.5, m4Epal.amber, 'end', '700'))
   p.push(m4Etxt(760, 146, '87 kV — λₘᵢₙ = 14.25 pm', 11.5, m4Epal.red, 'end', '700'))
   p.push(curve(180, 60, XR, m4Epal.amber))
   p.push(curve(215, 87, XR, m4Epal.orange))

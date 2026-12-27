@@ -118,9 +118,11 @@ const m4Asvg = (w: number, h: number, label: string, body: string | string[]): s
 
 const m4Atxt = (
   x: number, y: number, s: string,
-  size = 12.5, color = m4Apal.ink, anchor = 'middle', weight = '600',
+  size = 12.5, color = m4Apal.ink, anchor = 'middle', weight = '600', halo = true,
 ): string =>
-  `<text stroke="${m4Apal.white}" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${m4Ar(x)}" y="${m4Ar(y)}" font-family="${m4Afont}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  halo
+    ? `<text stroke="${m4Apal.white}" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${m4Ar(x)}" y="${m4Ar(y)}" font-family="${m4Afont}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+    : `<text x="${m4Ar(x)}" y="${m4Ar(y)}" font-family="${m4Afont}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 
 const m4Aline = (
   x1: number, y1: number, x2: number, y2: number,
@@ -189,7 +191,7 @@ const m4AFigSpec = (): string => {
   p.push(m4Atxt(229, 360, '(λ_min, the cutoff)', 10, m4Apal.teal, 'middle'))
   // the bremsstrahlung continuum
   p.push(m4Apoly(['229,318', '252,178', '300,104', '360,90', '430,106', '520,134', '620,166', '720,198', '830,230'], m4Apal.greenInk, 2.6))
-  p.push(m4Atxt(352, 66, 'bremsstrahlung — the braking continuum', 11, m4Apal.tealInk, 'middle', '700'))
+  p.push(m4Atxt(324, 66, 'bremsstrahlung — the braking continuum', 11, m4Apal.tealInk, 'middle', '700'))
   // Kβ needle (unnumbered — its register is lesson 4.3's)
   p.push(m4Apoly(['449,110', '455,50', '461,112'], m4Apal.amber, 2.2))
   p.push(m4Atxt(455, 40, 'Kβ', 11, m4Apal.amber, 'middle', '700'))
@@ -237,7 +239,7 @@ const m4AFigTube = (): string => {
   p.push(m4Aarrow(650, 206, 800, 252, m4Apal.amber, 2.2))
   p.push(m4Aarrow(652, 212, 812, 286, m4Apal.amber, 2.2))
   p.push(m4Aarrow(648, 200, 778, 228, m4Apal.amber, 2.2))
-  p.push(m4Atxt(806, 312, 'X-rays', 11.5, m4Apal.amber, 'start', '700'))
+  p.push(m4Atxt(796, 312, 'X-rays out', 11.5, m4Apal.amber, 'start', '700'))
   // cooling + high tension
   p.push(m4Aline(668, 340, 700, 368, m4Apal.red, 1.8))
   p.push(m4Aline(660, 348, 686, 376, m4Apal.red, 1.8))
@@ -253,14 +255,14 @@ const m4AFigHeat = (): string => {
   p.push(m4Atxt(430, 26, 'THE 87 kV × 100 mA POWER LEDGER (TUNGSTEN TARGET, Z = 74)', 12.5, m4Apal.tealInk, 'middle', '700'))
   // beam bar: 8700 W → 700 px
   p.push(m4Abar(80, 54, 700, 48, m4Apal.amber))
-  p.push(`<text x="430" y="84" font-family="${m4Afont}" font-size="13" fill="${m4Apal.ink}" text-anchor="middle" font-weight="700">beam power: 8700 W — 87 kV × 100 mA</text>`)
+  p.push(m4Atxt(430, 84, 'beam power: 8700 W — 87 kV × 100 mA', 13, m4Apal.white, 'middle', '700', false))
   // X-ray sliver: 56 W → 4.5 px
   p.push(m4Abar(80, 132, 5, 48, m4Apal.orange))
   p.push(m4Aline(85, 156, 150, 156, m4Apal.amber, 1.4))
   p.push(m4Atxt(158, 160, 'X-rays: 56 W — 0.64% of the beam (f = 0.006438)', 11.5, m4Apal.orange, 'start', '700'))
   // heat bar: 8643.99 W → 695 px
   p.push(m4Abar(80, 210, 695, 48, m4Apal.red))
-  p.push(`<text x="427" y="240" font-family="${m4Afont}" font-size="13" fill="${m4Apal.ink}" text-anchor="middle" font-weight="700">heat: 8643.99 W — the rest of the beam</text>`)
+  p.push(m4Atxt(427, 240, 'heat: 8643.99 W — the rest of the beam', 13, m4Apal.white, 'middle', '700', false))
   p.push(m4Atxt(430, 288, 'f = 10⁻⁹·Z·V = 10⁻⁹ × 74 × 87 000 = 0.006438 — the tube is a heater that leaks light', 11, m4Apal.mid, 'middle'))
   return m4Asvg(860, 300, 'The 87 kV 100 mA power ledger drawn to one scale: the 8700 W beam bar, a 56 W X-ray sliver of 0.64 percent, and the 8643.99 W heat bar that is the rest of the beam', p)
 }
@@ -270,7 +272,7 @@ const m4AFigCascade = (): string => {
   const p: string[] = []
   // the electron in
   p.push(m4Aarrow(30, 190, 110, 190, m4Apal.green, 2.6))
-  p.push(m4Atxt(105, 166, 'one 50 keV electron in', 11.5, m4Apal.greenInk, 'start', '700'))
+  p.push(m4Atxt(105, 210, 'one 50 keV electron in', 11.5, m4Apal.greenInk, 'start', '700'))
   // the stopping zig-zag
   p.push(m4Apoly(['110,190', '210,148', '300,224', '390,158', '480,214', '570,168', '660,204', '745,188'], m4Apal.teal, 2.2))
   p.push(m4Adot(745, 188, m4Apal.teal, 4.5))
@@ -913,15 +915,15 @@ const m4BFigHyperbola = (): string => {
   p.push(m4Bdot(X(25), Y(49.59), m4Bpal.red, 4.5))
   p.push(m4Btxt(X(25) + 8, Y(49.59) - 10, '25 kV → 49.59 pm', 11.5, m4Bpal.tealInk, 'start', '700'))
   p.push(m4Btxt(X(50) + 14, Y(24.80) - 22, '50 kV → 24.80 pm', 11.5, m4Bpal.tealInk, 'start', '700'))
-  p.push(m4Btxt(X(100) + 14, Y(12.40) - 10, '100 kV → 12.40 pm', 11.5, m4Bpal.tealInk, 'start', '700'))
+  p.push(m4Btxt(X(100) - 8, Y(12.40) + 14, '100 kV → 12.40 pm', 11.5, m4Bpal.tealInk, 'end', '700'))
   p.push(m4Btxt(X(150) - 60, Y(0) - 14, '150 kV → 8.27 pm', 11.5, m4Bpal.tealInk, 'end', '700'))
   p.push(m4Barrow(X(150) - 56, Y(0) - 18, X(150) - 4, Y(8.27) + 6, m4Bpal.tealInk, 1.6))
   // the 1/V reading guide
   p.push(m4Barrow(X(128), Y(30), X(117), Y(13.5), m4Bpal.amber, 2))
   p.push(m4Btxt(X(132), Y(33), 'the wall falls as 1/V:', 12, m4Bpal.amber, 'start', '700'))
-  p.push(m4Btxt(X(132), Y(49) - 9, 'double V halves the floor', 11.5, m4Bpal.amber, 'start'))
-  p.push(m4Btxt(X(160), 90, 'no tube can push a photon', 11.5, m4Bpal.red, 'end', '700'))
-  p.push(m4Btxt(X(160), 106, 'above this wall', 11.5, m4Bpal.red, 'end', '700'))
+  p.push(m4Btxt(X(132), Y(49), 'double V and the floor halves', 11.5, m4Bpal.amber, 'start'))
+  p.push(m4Btxt(X(160), 96, 'no tube can push a photon', 11.5, m4Bpal.red, 'end', '700'))
+  p.push(m4Btxt(X(160), 112, 'above this wall', 11.5, m4Bpal.red, 'end', '700'))
   return m4BsvgWrap(860, 430, 'The Duane-Hunt hyperbola: the minimum wavelength lambda_min in picometres falls as one over the tube voltage, with the register points marked at 25, 30, 40, 50, 60, 100 and 150 kilovolts', p)
 }
 
@@ -941,7 +943,7 @@ const m4BFigInverseline = (): string => {
   p.push(m4Barrow(X(0), Y(0), X(163), Y(0), m4Bpal.green, 2.2))
   p.push(m4Barrow(X(0), Y(0), X(0), Y(0.145), m4Bpal.green, 2.2))
   p.push(m4Btxt(X(80), Y(0) + 40, 'tube voltage V (kV)', 13, m4Bpal.greenInk, 'middle', '700'))
-  p.push(m4Btxt(8, 36, '1/λₘᵢₙ (per pm)', 13, m4Bpal.greenInk, 'start', '700'))
+  p.push(m4Btxt(X(0) - 6, Y(0.148), '1/λₘᵢₙ (per pm)', 11.5, m4Bpal.greenInk, 'end', '700'))
   // the straight line through the origin: u = V/1239.842
   p.push(m4Bline(X(0), Y(0), X(160), Y(160 / 1239.842), m4Bpal.orange, 2.6))
   // register points
@@ -1074,7 +1076,7 @@ const m4BSolFaces = (): string => {
   p.push(m4Barrow(30, 120, 30, 40, m4Bpal.green, 1.8))
   p.push(m4Bline(30, 120, 196, 46, m4Bpal.orange, 2.4))
   p.push(m4Btxt(118, 136, 'V (kV)', 11, m4Bpal.teal, 'middle'))
-  p.push(m4Btxt(10, 40, 'f_max', 11, m4Bpal.orange, 'start', '700'))
+  p.push(m4Btxt(22, 40, 'f_max', 11, m4Bpal.orange, 'end', '700'))
   p.push(m4Btxt(120, 158, 'f_max = eV/h — rises linearly with V', 11, m4Bpal.amber, 'middle', '700'))
   // right panel: the wavelength floor falls as 1/V
   p.push(m4Btxt(400, 24, 'THE WAVELENGTH FACE', 11.5, m4Bpal.tealInk, 'middle', '700'))
@@ -1645,7 +1647,7 @@ const m4CFigShells = (): string => {
   p.push(m4Carrow(34, 396, 128, 338, m4Cpal.ink, 2.4))
   p.push(m4Ctxt(36, 412, 'incoming electron', 11.5, m4Cpal.ink, 'start', '700'))
   p.push(m4Carrow(146, 322, 84, 250, m4Cpal.red, 2.4))
-  p.push(m4Ctxt(88, 236, 'K electron knocked out', 11.5, m4Cpal.red, 'start', '700'))
+  p.push(m4Ctxt(4, 236, 'K electron knocked out', 11.5, m4Cpal.red, 'start', '700'))
   p.push(m4Ccircle(146, 330, 7, m4Cpal.red, 2.2, m4Cpal.panel2))
   p.push(m4Ctxt(146, 356, 'the vacancy', 11, m4Cpal.red, 'middle', '700'))
   // the falls: L→K (Kα) and M→K (Kβ), plus the dashed M→L (Lα)
@@ -1654,12 +1656,12 @@ const m4CFigShells = (): string => {
   p.push(m4Carrow(330, 89, 330, 322, m4Cpal.amber, 2.6))
   p.push(m4Ctxt(338, 210, 'Kβ: M→K', 12.5, m4Cpal.amber, 'start', '700'))
   p.push(m4Carrow(386, 89, 386, 192, m4Cpal.tealInk, 1.8, '5 4'))
-  p.push(m4Ctxt(394, 142, 'Lα: M→L', 11.5, m4Cpal.tealInk, 'start', '700'))
+  p.push(m4Ctxt(394, 172, 'Lα: M→L', 11.5, m4Cpal.tealInk, 'start', '700'))
   // the photons each fall pays out
   p.push(m4Cphoton(262, 286, 415, m4Cpal.orange, 2.2, 6))
   p.push(m4Ctxt(410, 306, 'Kα photon — the L→K gap', 11.5, m4Cpal.orange, 'middle', '700'))
   p.push(m4Cphoton(342, 150, 500, m4Cpal.amber, 2.2, 6))
-  p.push(m4Ctxt(494, 128, 'Kβ photon — the M→K gap', 11.5, m4Cpal.amber, 'middle', '700'))
+  p.push(m4Ctxt(480, 128, 'Kβ photon — the M→K gap', 11.5, m4Cpal.amber, 'middle', '700'))
   // the tungsten example panel
   p.push(m4Crect(560, 60, 272, 132, m4Cpal.panel, m4Cpal.sep, 1.6, 6))
   p.push(m4Ctxt(696, 88, 'a tungsten read (Z = 74)', 12.5, m4Cpal.greenInk, 'middle', '700'))
@@ -1745,9 +1747,9 @@ const m4CFigLamVsZ = (): string => {
   p.push(m4Ctxt(X(62), 100, 'the (Z−1)⁻² collapse: one step up Z', 12, m4Cpal.amber, 'start', '700'))
   p.push(m4Ctxt(X(62), 116, 'hardens the line fast — the curve', 11.5, m4Cpal.amber, 'start'))
   p.push(m4Ctxt(X(62), 132, 'plunges by more than a factor of 7', 11.5, m4Cpal.amber, 'start'))
-  p.push(m4Ctxt(X(32), 210, 'model curve: the hydrogenic', 11.5, m4Cpal.orange, 'end', '700'))
-  p.push(m4Ctxt(X(32), 226, '(Z−1)² prediction; the dots', 11.5, m4Cpal.orange, 'end'))
-  p.push(m4Ctxt(X(32), 242, 'are the measured lines', 11.5, m4Cpal.orange, 'end'))
+  p.push(m4Ctxt(150, 30, 'model curve: the hydrogenic', 11.5, m4Cpal.orange, 'start', '700'))
+  p.push(m4Ctxt(150, 46, '(Z−1)² prediction; the dots', 11.5, m4Cpal.orange, 'start'))
+  p.push(m4Ctxt(150, 62, 'are the measured lines', 11.5, m4Cpal.orange, 'start'))
   return m4CsvgWrap(860, 430, 'The K-alpha wavelength against atomic number: the hydrogenic model curve falls as one over Z minus one squared, with the measured copper, molybdenum, silver and tungsten lines marked on and just above it', p)
 }
 
@@ -1833,7 +1835,7 @@ const m4CSolGate = (): string => {
   p.push(m4Crect(X(70.6), 66, X(70.85) - X(70.6), 26, m4Cpal.panel2, '', 0, 3))
   p.push(m4Ctxt(X(70.72), 84, 'forbidden: λ < λₘᵢₙ', 10.5, m4Cpal.red, 'middle', '700'))
   // the axis
-  p.push(m4Carrow(X(70.6), 96, X(71.45), 96, m4Cpal.green, 2))
+  p.push(m4Carrow(X(70.6), 96, X(71.6), 96, m4Cpal.green, 2))
   for (const lam of [70.6, 70.8, 71.0, 71.2, 71.4]) {
     p.push(m4Cline(X(lam), 92, X(lam), 100, m4Cpal.teal, 1.4))
     p.push(m4Ctxt(X(lam), 114, `${lam.toFixed(1)}`, 10.5, m4Cpal.teal, 'middle'))
@@ -1859,7 +1861,7 @@ const m4CSolKbeta = (): string => {
   p.push(m4Cline(90, 126, 90 + 67.244 * scale, 126, m4Cpal.tealInk, 1.6, '4 4'))
   p.push(m4Ctxt(90 + 33.6 * scale, 146, 'Kβ/Kα = 67.244/59.318 = 1.1336', 12, m4Cpal.tealInk, 'middle', '700'))
   p.push(m4Ctxt(90, 20, 'the tungsten K register, to scale', 11.5, m4Cpal.greenInk, 'start', '700'))
-  return m4Csvg(575, 165, 'The tungsten K register for this solution: the K-beta bar at 67.244 kiloelectronvolts is 1.1336 times the K-alpha bar at 59.318', p)
+  return m4Csvg(560, 165, 'The tungsten K register for this solution: the K-beta bar at 67.244 kiloelectronvolts is 1.1336 times the K-alpha bar at 59.318', p)
 }
 
 /* ------------------------------------------------------------------ */
@@ -2376,18 +2378,18 @@ const m4DFigGeometry = (): string => {
   p.push(m4Dtxt(796, 266, 'the old direction — λ unchanged there', 11, m4Dpal.teal, 'end'))
   // the incident photon (horizontal zigzag, arrowhead at the electron)
   p.push(m4Dzig(60, 250, 416, 250, m4Dpal.orange, 2.6, 7))
-  p.push(m4Dtxt(150, 226, 'incident photon — wavelength λ, energy E = hc/λ, momentum h/λ', 12, m4Dpal.orange, 'start', '700'))
+  p.push(m4Dtxt(45, 226, 'incident photon — wavelength λ, energy E = hc/λ, momentum h/λ', 12, m4Dpal.orange, 'start', '700'))
   // the scattered photon at θ = 40° (drawing angle; the physics angle is θ)
   const ex = 430 + 330 * Math.cos(rad(40))
   const ey = 250 - 330 * Math.sin(rad(40))
   p.push(m4Dzig(436, 246, ex, ey, m4Dpal.teal, 2.6, 7))
   p.push(m4Dtxt(695, 40, 'scattered photon', 12, m4Dpal.tealInk, 'start', '700'))
-  p.push(m4Dtxt(695, 57, 'λ′ = λ + Δλ', 12, m4Dpal.tealInk, 'start'))
+  p.push(m4Dtxt(682, 57, 'λ′ = λ + Δλ — energy E′ = hc/λ′', 12, m4Dpal.tealInk, 'start'))
   // the angle arc between the incident direction and the scattered ray
   const ax = 430 + 62 * Math.cos(rad(40))
   const ay = 250 - 62 * Math.sin(rad(40))
   p.push(`<path d="M 492 250 A 62 62 0 0 0 ${m4Dr(ax)} ${m4Dr(ay)}" fill="none" stroke="${m4Dpal.amber}" stroke-width="2.2"/>`)
-  p.push(m4Dtxt(430 + 112 * Math.cos(rad(20)), 250 - 112 * Math.sin(rad(20)) + 5, 'θ', 15, m4Dpal.amber, 'middle', '700'))
+  p.push(m4Dtxt(430 + 86 * Math.cos(rad(20)), 250 - 86 * Math.sin(rad(20)) + 5, 'θ', 15, m4Dpal.amber, 'middle', '700'))
   // the recoil electron
   p.push(m4Darrow(438, 258, 566, 352, m4Dpal.amber, 2.6))
   p.push(m4Dtxt(420, 294, 'the electron: free, at rest before the collision', 12, m4Dpal.ink, 'end', '700'))
@@ -2420,7 +2422,7 @@ const m4DFigShiftCurve = (): string => {
   p.push(m4Darrow(X(0), Y(0), X(183), Y(0), m4Dpal.green, 2.2))
   p.push(m4Darrow(X(0), Y(0), X(0), Y(5.2), m4Dpal.green, 2.2))
   p.push(m4Dtxt(X(90), Y(0) + 42, 'scattering angle θ (degrees)', 13, m4Dpal.greenInk, 'middle', '700'))
-  p.push(m4Dtxt(8, 36, 'Δλ = λ′ − λ (pm)', 13, m4Dpal.greenInk, 'start', '700'))
+  p.push(m4Dtxt(X(0) - 6, Y(5.05), 'Δλ = λ′ − λ (pm)', 11.5, m4Dpal.greenInk, 'end', '700'))
   // the λ_C level and the 2λ_C ceiling
   p.push(m4Dline(X(0), Y(2.42631), X(180), Y(2.42631), m4Dpal.amber, 1.6, '6 5'))
   p.push(m4Dtxt(X(118), Y(2.42631) - 8, 'one λ_C at 90°', 11.5, m4Dpal.amber, 'middle', '700'))
@@ -2458,7 +2460,7 @@ const m4DFigTwoPeaks = (): string => {
   }
   p.push(m4Darrow(X(66), Y(0), X(80.6), Y(0), m4Dpal.green, 2.2))
   p.push(m4Darrow(X(66), Y(0), X(66), Y(276), m4Dpal.green, 2.2))
-  p.push(m4Dtxt(X(73), Y(0) + 40, 'wavelength (pm) — the scattered beam from a 71 pm primary', 13, m4Dpal.greenInk, 'middle', '700'))
+  p.push(m4Dtxt(X(73), Y(0) + 78, 'wavelength (pm) — the scattered beam from a 71 pm primary', 13, m4Dpal.greenInk, 'middle', '700'))
   p.push(m4Dtxt(X(66) - 6, Y(268), 'intensity', 13, m4Dpal.greenInk, 'end', '700'))
   // the two peaks
   const peak1: string[] = []
@@ -2480,11 +2482,11 @@ const m4DFigTwoPeaks = (): string => {
   p.push(m4Dline(X(71), Y(0) + 34, X(73.4263), Y(0) + 34, m4Dpal.amber, 2))
   p.push(m4Dline(X(71), Y(0) + 28, X(71), Y(0) + 40, m4Dpal.amber, 2))
   p.push(m4Dline(X(73.4263), Y(0) + 28, X(73.4263), Y(0) + 40, m4Dpal.amber, 2))
-  p.push(m4Dtxt(X(72.2), Y(0) + 69, 'λ′ − λ = Δλ = 2.42631 pm (one λ_C at 90°)', 12, m4Dpal.amber, 'middle', '700'))
+  p.push(m4Dtxt(X(72.2), Y(0) + 62, 'λ′ − λ = Δλ = 2.42631 pm (one λ_C at 90°)', 12, m4Dpal.amber, 'middle', '700'))
   // the peak names
-  p.push(m4Dtxt(X(71), Y(250) - 22, 'the unshifted line: λ = 71 pm', 12, m4Dpal.orange, 'middle', '700'))
+  p.push(m4Dtxt(X(71), Y(250) - 14, 'the unshifted line: λ = 71 pm', 12, m4Dpal.orange, 'middle', '700'))
   p.push(m4Dtxt(X(70.6), Y(250) + 4, 'the bound-electron witness — the whole atom took the recoil', 11, m4Dpal.tealInk, 'middle'))
-  p.push(m4Dtxt(X(76.2), Y(170) - 34, 'the shifted line: λ′ = 73.4263 pm', 12, m4Dpal.tealInk, 'middle', '700'))
+  p.push(m4Dtxt(X(76.2), Y(170) - 26, 'the shifted line: λ′ = 73.4263 pm', 12, m4Dpal.tealInk, 'middle', '700'))
   p.push(m4Dtxt(X(76.2), Y(170) - 8, 'the free-electron Compton line', 11, m4Dpal.tealInk, 'middle'))
   return m4Dsvg(860, 430, 'The two-peak scattered spectrum: a 71 picometre primary line scatters off graphite and the detector sees the unshifted bound-electron witness at 71 picometres beside the shifted free-electron Compton line at 73.4263 picometres, separated by exactly one Compton wavelength at 90 degrees', p)
 }
@@ -2542,7 +2544,7 @@ const m4DSolGeometry = (): string => {
   p.push(m4Darrow(154, 116, 236, 178, m4Dpal.amber, 2.2))
   p.push(m4Dtxt(244, 186, 'recoil electron: Tₑ = 0.5770 keV', 11.5, m4Dpal.ink, 'start', '700'))
   p.push(m4Ddot(150, 110, m4Dpal.red, 6))
-  p.push(m4Dtxt(230, 208, 'one λ_C of shift at right angles — the geometry carries the arithmetic', 11.5, m4Dpal.greenInk, 'middle', '700'))
+  p.push(m4Dtxt(150, 208, 'one λ_C of shift at right angles — the geometry carries the arithmetic', 11.5, m4Dpal.greenInk, 'middle', '700'))
   return m4Dsvg(460, 225, 'The 71 picometre collision at 90 degrees: the scattered photon leaves with 73.4263 picometres of wavelength and the electron recoils with 0.5770 kiloelectronvolts', p)
 }
 
@@ -2567,7 +2569,7 @@ const m4DSolCurve = (): string => {
   const dl = (th: number) => 2.42631 * (1 - Math.cos((th * Math.PI) / 180))
   const p: string[] = []
   p.push(m4Darrow(X(0), Y(0), X(188), Y(0), m4Dpal.green, 1.8))
-  p.push(m4Darrow(X(0), Y(0), X(0), Y(5.15), m4Dpal.green, 1.8))
+  p.push(m4Darrow(X(0), Y(0), X(0), Y(5.15 * 28), m4Dpal.green, 1.8))
   const pts: string[] = []
   for (let th = 0; th <= 180.01; th += 3) pts.push(`${m4Dr(X(th))},${m4Dr(Y(dl(th)))}`)
   p.push(m4Dpoly(pts, m4Dpal.orange, 2.4))
@@ -3121,7 +3123,7 @@ const m4EFigTube = (): string => {
   // filament supply leads
   p.push(m4Eline(10, 175, 98, 175, m4Epal.ink, 2))
   p.push(m4Eline(10, 235, 98, 235, m4Epal.ink, 2))
-  p.push(m4Etxt(12, 152, 'filament supply (sets the tube current i)', 11.5, m4Epal.tealInk, 'start'))
+  p.push(m4Etxt(12, 170, 'filament supply (sets the tube current i)', 11.5, m4Epal.tealInk, 'start'))
   // focusing cup (open to the right)
   p.push(m4Eline(95, 135, 95, 255, m4Epal.amber, 3.5))
   p.push(m4Eline(95, 135, 140, 155, m4Epal.amber, 3.5))
@@ -3141,8 +3143,8 @@ const m4EFigTube = (): string => {
   // rotating tungsten anode with slanted target face
   p.push(`<polygon points="655,110 700,290 790,290 790,110" fill="${m4Epal.panel2}" stroke="${m4Epal.ink}" stroke-width="2"/>`)
   p.push(m4Eline(655, 110, 700, 290, m4Epal.ink, 2.5))
-  p.push(m4Etxt(745, 252, 'tungsten', 11.5, m4Epal.greenInk, 'middle', '700'))
-  p.push(m4Etxt(745, 280, 'rotating anode', 11.5, m4Epal.greenInk, 'middle', '700'))
+  p.push(m4Etxt(745, 258, 'tungsten', 11.5, m4Epal.greenInk, 'middle', '700'))
+  p.push(m4Etxt(745, 274, 'rotating anode', 11.5, m4Epal.greenInk, 'middle', '700'))
   // rotation arrow above the anode
   p.push(m4Epoly(['705,100', '730,82', '760,78', '788,88'], m4Epal.teal, 2, '5 4'))
   p.push(m4Earrow(762, 79, 788, 88, m4Epal.teal, 2))
@@ -3209,14 +3211,14 @@ const m4EFigDials = (): string => {
   }
   p.push(m4Eline(XR(60), 340, XR(60), 115, m4Epal.amber, 2.2, '6 4'))
   p.push(m4Eline(XR(87), 340, XR(87), 110, m4Epal.red, 2.2, '6 4'))
-  p.push(m4Etxt(668, 122, '60 kV — λₘᵢₙ = 20.66 pm', 11.5, m4Epal.amber, 'end', '700'))
-  p.push(m4Etxt(760, 150, '87 kV — λₘᵢₙ = 14.25 pm', 11.5, m4Epal.red, 'end', '700'))
+  p.push(m4Etxt(668, 117, '60 kV — λₘᵢₙ = 20.66 pm', 11.5, m4Epal.amber, 'end', '700'))
+  p.push(m4Etxt(760, 146, '87 kV — λₘᵢₙ = 14.25 pm', 11.5, m4Epal.red, 'end', '700'))
   p.push(curve(180, 60, XR, m4Epal.amber))
   p.push(curve(215, 87, XR, m4Epal.orange))
   p.push(m4Etxt(545, 150, '60 kV beam', 11.5, m4Epal.amber, 'start', '700'))
   p.push(m4Etxt(600, 100, '87 kV beam', 11.5, m4Epal.orange, 'start', '700'))
-  p.push(m4Etxt(690, 84, 'the hardness dial —', 11.5, m4Epal.amber, 'start', '700'))
-  p.push(m4Etxt(690, 110, 'wall right + curve up', 11.5, m4Epal.amber, 'start'))
+  p.push(m4Etxt(690, 88, 'the hardness dial —', 11.5, m4Epal.amber, 'start', '700'))
+  p.push(m4Etxt(690, 106, 'wall right + curve up', 11.5, m4Epal.amber, 'start'))
   return m4EsvgWrap(860, 430, 'The two dials of a Coolidge tube: raising the filament current grows the whole spectrum under an unchanged wall, while raising the anode voltage moves the Duane-Hunt wall from 20.66 pm at 60 kilovolts to 14.25 pm at 87 kilovolts and lifts the curve', p)
 }
 
@@ -3921,7 +3923,7 @@ const m4FFig1 = (): string => {
   p.push(m4Ftxt(376, 22, 'THE MOSELEY PLOT: √ν AGAINST Z', 13, m4Fpal.greenInk, 'middle', '700'))
   p.push(m4Ftxt(376, 39, 'one straight line through the K-alpha frequencies of ~40 elements — √ν = a(Z−1)', 11, m4Fpal.teal, 'middle'))
   p.push(m4Ftxt(376, yBase + 44, 'atomic number Z →', 11.5, m4Fpal.tealInk, 'middle', '700'))
-  p.push(`<text x="12" y="32" font-family="${m4Ffont}" font-size="11.5" fill="${m4Fpal.tealInk}" text-anchor="start" font-weight="700">√ν (10⁹ √Hz) →</text>`)
+  p.push(`<text transform="rotate(-90 44 216)" x="44" y="216" font-family="${m4Ffont}" font-size="11.5" fill="${m4Fpal.tealInk}" text-anchor="middle" font-weight="700">√ν (10⁹ √Hz) →</text>`)
   return m4Fsvg(860, 430, 'The Moseley plot: the square root of the K-alpha frequency rises as one straight line with atomic number Z from 18 to 80, with measured points for copper, molybdenum, silver and tungsten on the line and dashed rings at the four gaps Z = 43, 61, 72 and 75', p)
 }
 
@@ -4007,10 +4009,10 @@ const m4FFig4 = (): string => {
   p.push(m4Ftxt(xe(17.48), 80, 'Mo Kα — 17.48 keV', 10.5, m4Fpal.greenInk, 'middle', '700'))
   p.push(m4Ftxt(xe(22.16), 116, 'Ag Kα — 22.16 keV', 10.5, m4Fpal.greenInk, 'middle', '700'))
   p.push(m4Ftxt(xe(59.32), 140, 'W Kα — 59.32 keV', 10.5, m4Fpal.greenInk, 'middle', '700'))
-  p.push(m4Ftxt(430, baseY + 44, 'photon energy (keV) →', 11.5, m4Fpal.tealInk, 'middle', '700'))
-  p.push(`<text transform="rotate(-90 26 170)" x="26" y="170" font-family="${m4Ffont}" font-size="11.5" fill="${m4Fpal.tealInk}" text-anchor="middle" font-weight="700">intensity →</text>`)
-  p.push(m4Ftxt(430, 344, 'the energies name the elements — the fingerprint reads out of the same straight line Moseley drew', 10.5, m4Fpal.mid, 'middle'))
-  return m4Fsvg(860, 348, 'The X-ray fluorescence fingerprint: four K-alpha spikes at 8.05 kilo-electron-volts for copper, 17.48 for molybdenum, 22.16 for silver and 59.32 for tungsten on an energy axis from 0 to 70 kilo-electron-volts', p)
+  p.push(m4Ftxt(780, baseY + 36, 'photon energy (keV) →', 11.5, m4Fpal.tealInk, 'middle', '700'))
+  p.push(`<text transform="rotate(-90 36 170)" x="36" y="170" font-family="${m4Ffont}" font-size="11.5" fill="${m4Fpal.tealInk}" text-anchor="middle" font-weight="700">intensity →</text>`)
+  p.push(m4Ftxt(430, 322, 'the energies name the elements — the fingerprint reads out of the same straight line Moseley drew', 10.5, m4Fpal.mid, 'middle'))
+  return m4Fsvg(860, 330, 'The X-ray fluorescence fingerprint: four K-alpha spikes at 8.05 kilo-electron-volts for copper, 17.48 for molybdenum, 22.16 for silver and 59.32 for tungsten on an energy axis from 0 to 70 kilo-electron-volts', p)
 }
 
 /* ------------------------------------------------------------------ */
