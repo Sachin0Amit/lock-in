@@ -2660,3 +2660,10 @@ docs/research/tm-ch05-wip/*.expanded.json
 # exception: ELI5 RETROFIT RUN 1 — the cf ch.1 swarm parts + pin specs (docs/project/ELI5_PEDAGOGY.md)
 !/docs/research/eli5-cf-ch01-wip/
 !/scripts/eli5_cf01.py
+
+# exception: ELI5 RETROFIT RUN 2 — the cf ch.2 swarm parts + census gate evidence
+!/docs/research/eli5-cf-ch02-wip/
+!/scripts/eli5_cf02.py
+!/scripts/eli5_census_gate.ts
+# exception: ELI5 RETROFIT RUN 2 — the cf ch.1+ch.2 e2e rider battery
+!/scripts/e2e-eli5-cf12.sh

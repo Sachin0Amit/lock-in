@@ -6046,5 +6046,15 @@
   "words": "1.1=8,354 1.2=8,956 1.3=8,888 1.R=8,036 (floors/caps green; chapter 34,234 counted words, +1,757 — never thinned)",
   "deferrals": "e2e reader smoke + VLM sweep on re-voiced ch.1 ride the next ELI5 run DEBT-FIRST (the prod/server OOM wall, run-64/76 precedent); no new sources drawn (SOURCE_LOG unchanged)",
   "next": "cf ch.2 'Interacting with Your Computer' (4 lessons), then ch.3-8, then the remaining 33 queue books"
+ },
+ "eli5Run2": {
+  "run": "eli5Run2",
+  "date": "2026-12-28",
+  "lane": "ELI5 RETROFIT CAMPAIGN (RUN_PROTOCOL amendment 17)",
+  "chapter": "computer-fundamentals ch.2 'Interacting with Your Computer' RE-VOICED WHOLE 4 of 4 + the RUN 1 deferred e2e/VLM debt CLEARED",
+  "swarm": "4 seats on split part files, ALL landed first-try: 2.1 (~130 prose fields, 9,401->9,817 w), 2.2 (~95, 8,746->9,254), 2.3 (~75, 10,280->10,383; 3 headings renamed to simpler words, legal per ELI5_PEDAGOGY s3), 2.R (~57, 8,731->9,051) + the chapter summary",
+  "gates": "NEW census-gate instrument scripts/eli5_census_gate.ts (this chapter has no older verifier): CENSUS MATCH zero drift, words all grew (37,158->38,505, +1,347); scoped tsc 0; eslint 0; lib:pack v3 + lib:check PASS; e2e 16/16 (8 lessons x desktop 1280 quiz 5/5 on pinned keys + KaTeX + consoleErr 0 + overflowX 0, mobile 390 x8, dark verified); VLM strict PASS light + dark on 1.1",
+  "debt": "RUN 1's deferred e2e + VLM sweep CLEARED this run (prod build exit 0, self-contained battery boots the server inside the invocation — the sandbox recycles processes between tool calls)",
+  "next": "cf ch.3 'Data Representation: a First Meeting' (9 lessons), then ch.4-8, then the remaining 33 queue books (1,152-lesson campaign)"
  }
 }

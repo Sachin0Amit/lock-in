@@ -1,0 +1,10 @@
+export const chapter02: Chapter = {
+  number: 2,
+  slug: 'interacting-with-your-computer',
+  title: 'Interacting with Your Computer',
+  summary:
+    'The human side of the machine: input devices (keyboards, pointing devices, scanners, cameras, microphones) and output devices (monitors and their panels, printers, speakers) with how each actually works, plus the first usability instincts — the chapter hands off to Human-Computer Interaction later on the shelf.',
+  status: 'complete',
+  lessons: [lesson21, lesson22, lesson23, lesson2R],
+  plannedLessons: [],
+}

@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-27 23:13:16 (Asia/Kolkata)",
+  "generated": "2026-12-27 23:45:10 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -26155,7 +26155,7 @@
             "number": 2,
             "slug": "interacting-with-your-computer",
             "title": "Interacting with Your Computer",
-            "summary": "The human side of the machine: input devices (keyboards, pointing devices, scanners, cameras, microphones) and output devices (monitors and their panels, printers, speakers) with how each actually works, plus the first usability instincts — the chapter hands off to Human-Computer Interaction later on the shelf.",
+            "summary": "How you and the machine talk to each other, told simply: the input side — keyboards, pointing devices, scanners, cameras, microphones — and the output side — screens and their panels, printers, speakers — each opened up to see how it really works; then the first kindness rules of design, the usability instincts, which the Human-Computer Interaction book takes up later on the shelf.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -26167,8 +26167,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9401,
-                "readMins": 47,
+                "words": 9817,
+                "readMins": 49,
                 "concepts": [
                   "input devices and the input unit",
                   "scan code and the keypress chain",
@@ -26180,12 +26180,12 @@
                   "the transducer view of input"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can classify any device as an input device or an output device, and name the physical act it converts.",
-                  "By the end of this lesson you can trace a keypress from switch to scan code to character, and explain why the keyboard sends positions rather than letters.",
-                  "By the end of this lesson you can compute pixel censuses — a scanned page at 300 or 600 DPI, a 720p or 1080p frame — and prove the ×4 law for doubled DPI.",
-                  "By the end of this lesson you can explain resistive and capacitive touchscreens in one sentence each, and say which physical act each one answers.",
-                  "By the end of this lesson you can compute input data rates: typing speed in characters per second, mouse counts from CPI, and CD-quality stereo samples per second.",
-                  "By the end of this lesson you can state the transducer view of input: every input device turns a physical act into numbers the machine can chew."
+                  "By the end of this lesson you can say of any device whether it is an input device or an output device, and name the physical act it turns into numbers.",
+                  "By the end of this lesson you can follow one keypress all the way — from switch to scan code to character — and say why the keyboard sends positions, not letters.",
+                  "By the end of this lesson you can count pixels — a scanned page at 300 or 600 DPI, a 720p or 1080p frame — and prove the ×4 law for doubled DPI.",
+                  "By the end of this lesson you can explain the resistive screen and the capacitive screen in one sentence each, and name the touch each one answers.",
+                  "By the end of this lesson you can work out input speeds: typing in characters per second, mouse counts from CPI, and CD-quality stereo samples per second.",
+                  "By the end of this lesson you can say the transducer idea in one line: every input device turns a physical act into numbers the machine can chew."
                 ],
                 "prerequisites": [
                   "cf-the-basic-structure-and-operation-of-the-computer",
@@ -26237,8 +26237,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8746,
-                "readMins": 44,
+                "words": 9254,
+                "readMins": 46,
                 "concepts": [
                   "output devices",
                   "pixels, resolution and PPI",
@@ -26248,11 +26248,11 @@
                   "digital sound and the DAC"
                 ],
                 "objectives": [
-                  "explain how the output unit turns the machine’s finished numbers into light, ink and pressure waves",
-                  "count the pixels of a screen, and check a “16:9” label with arithmetic",
-                  "distinguish impact from non-impact printers, and walk the laser printer’s six-beat cycle",
-                  "compute dots per square inch, pixel density and the frame budget",
-                  "compute the CD’s bitrate, and argue via Nyquist why 44.1 kHz covers human hearing"
+                  "By the end of this lesson you can tell how the output unit turns the machine’s finished numbers into light, ink and pressure waves.",
+                  "By the end of this lesson you can count a screen’s pixels, and check a “16:9” label with a little sum.",
+                  "By the end of this lesson you can tell impact printers apart from non-impact ones, and walk the laser printer’s six beats in order.",
+                  "By the end of this lesson you can work out dots per square inch, pixel density and the frame budget.",
+                  "By the end of this lesson you can work out the CD’s bitrate, and argue via Nyquist why 44.1 kHz covers every sound the human ear can catch."
                 ],
                 "prerequisites": [
                   "cf-the-basic-structure-and-operation-of-the-computer",
@@ -26304,8 +26304,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10280,
-                "readMins": 51,
+                "words": 10383,
+                "readMins": 52,
                 "concepts": [
                   "usability: the quality question of the human–machine conversation",
                   "the GUI lineage: Memex, Sketchpad, the Mother of All Demos, Alto, Star, Lisa, Macintosh, Windows",
@@ -26317,11 +26317,11 @@
                   "the doorstep: Human-Computer Interaction"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can define usability and judge any machine against the four instinct-census axes: learnability, efficiency, error-tolerance and satisfaction.",
-                  "By the end of this lesson you can recite the GUI lineage from Bush’s Memex to Windows 1.0 with its pinned dates and prices, and say which instinct each witness taught.",
-                  "By the end of this lesson you can price a target in bits with Fitts’s index of difficulty, prove the one-bit law, and apply it to real button sizes and distances.",
-                  "By the end of this lesson you can test any interface against Norman’s design instincts and Nielsen’s heuristics, and name the failure when a machine fights its human.",
-                  "By the end of this lesson you can open the widest door — the WCAG chain and its dated links — and keep your own body part of the interface with the 20-20-20 rule."
+                  "By the end of this lesson you can say what usability means and judge any machine on the four census questions: learnability, efficiency, error-tolerance and satisfaction.",
+                  "By the end of this lesson you can tell the story of the easy machine — from Bush’s Memex to Windows 1.0, with its pinned dates and prices — and say which instinct each witness taught.",
+                  "By the end of this lesson you can price a target in bits with Fitts’s index of difficulty, prove the one-bit law, and use it on real button sizes and distances.",
+                  "By the end of this lesson you can hold any interface up against Norman’s design instincts and Nielsen’s heuristics, and name the failure when a machine fights its human.",
+                  "By the end of this lesson you can open the widest door of all — the WCAG chain and its dated links — and keep your own body part of the interface with the 20-20-20 rule."
                 ],
                 "prerequisites": [
                   "cf-input-devices-the-human-handshake",
@@ -26371,8 +26371,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8731,
-                "readMins": 44,
+                "words": 9051,
+                "readMins": 45,
                 "concepts": [
                   "the chapter in one map: the interaction loop and its quality instincts",
                   "input devices recap: the human handshake and its number streams",
@@ -26383,11 +26383,11 @@
                   "the forward door: data representation as a first meeting"
                 ],
                 "objectives": [
-                  "by the end you can redraw the chapter’s one map — the human, the six input acts, the machine, the three output families and the quality band — from memory",
-                  "by the end you can restate the chapter’s engine-pinned censuses cold: the pixel counts, the ×4 law, the CD bitrate, the Fitts indexes and the price ladder",
-                  "by the end you can classify any device you meet by the boundary question — which physical act it converts, and into what number stream or human sense",
-                  "by the end you can price a usability claim with arithmetic — a Fitts index, a price ratio, a WCAG date — instead of an opinion",
-                  "by the end you can argue the chapter’s essay honestly: why the best interface is the one you stop noticing, and what that thesis costs"
+                  "by the end you can draw the chapter’s one map again from memory — the human, the six input acts, the machine, the three output families, and the quality band wrapped around them all",
+                  "by the end you can say the chapter’s engine-pinned censuses out loud, cold: the pixel counts, the ×4 law, the CD bitrate, the Fitts indexes and the price ladder",
+                  "by the end you can sort any device you meet with the boundary question — which physical act it turns into numbers, and which number stream or human sense it serves",
+                  "by the end you can price a usability claim with honest arithmetic — a Fitts index, a price ratio, a WCAG date — instead of just an opinion",
+                  "by the end you can argue the chapter’s essay honestly: why the best interface is the one you stop noticing — and what that thesis costs"
                 ],
                 "prerequisites": [
                   "cf-input-devices-the-human-handshake",
@@ -26427,7 +26427,7 @@
                 "termsDefined": 12
               }
             ],
-            "words": 37158
+            "words": 38505
           },
           {
             "number": 3,
@@ -216308,6 +216308,158 @@
           "del": 1
         }
       ]
+    },
+    {
+      "sha": "a43d51a5bec358a3b0348e68bfd4dafbfe8d3e43",
+      "short": "a43d51a5",
+      "date": "2026-12-27 17:43",
+      "message": "eli5 retrofit RUN 1: the campaign OPENED — computer-fundamentals ch.1 re-voiced whole 4/4 in ELI5 pedagogy (owner directive 2026-12-28, RUN_PROTOCOL amendment 17 + ELI5_PEDAGOGY.md + the 34-book/1,152-lesson ELI5_RETROFIT_POINTER): 1.1 (8,354 w, ~110 prose fields) + 1.2 (8,956 w, ~90) + 1.3 (8,888 w, ~140) + 1.R (8,036 w, ~191) + the chapter summary, the 4-seat swarm ALL landed first-try; every definition callout keeps its formal 'is said to be' anchor + gains an 'In five-year-old words' gloss; zero SVG bytes / block structure / lesson ids / quiz keys / answer values changed; verify-cs-book1-ch01 363/365 (the only 2 fails are the PRE-EXISTING blue-hex class B52/F56/H49 — byte-identical on the untouched git baseline, figures-lane debt riding its own queue); scoped tsc 0 (new tsconfig.eli5-cf01.json); eslint 0; lib:pack v2 + lib:check verify PASS (the sandbox recycle wiped the SQLite DB — recreated fresh via prisma db push); e2e reader smoke + VLM sweep deferred DEBT-FIRST per the OOM-wall precedent; the pointer advanced -> cf ch.2 'Interacting with Your Computer' (4 lessons); no token in any file",
+      "filesChanged": 24,
+      "insertions": 5172,
+      "deletions": 1036,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/BOOK_FORMAT.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ELI5_PEDAGOGY.md",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ELI5_RETROFIT_POINTER.json",
+          "add": 254,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/RUN_PROTOCOL.md",
+          "add": 5,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 138,
+          "del": 398
+        },
+        {
+          "path": "docs/research/eli5-cf-ch01-wip/header.txt",
+          "add": 27,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch01-wip/part-eli5-11.ts",
+          "add": 712,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch01-wip/part-eli5-12.ts",
+          "add": 1143,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch01-wip/part-eli5-13.ts",
+          "add": 1014,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch01-wip/part-eli5-1R.ts",
+          "add": 340,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch01-wip/pins-11.txt",
+          "add": 142,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch01-wip/pins-12.txt",
+          "add": 112,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch01-wip/pins-13.txt",
+          "add": 149,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch01-wip/pins-1R.txt",
+          "add": 140,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch01-wip/pins-census.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch01-wip/tail.txt",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_cf01.py",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-01.ts",
+          "add": 637,
+          "del": 637
+        },
+        {
+          "path": "tsconfig.eli5-cf01.json",
+          "add": 13,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "db6b124211ae1611e14a3dfe960f3f6c1f70257b",
+      "short": "db6b1242",
+      "date": "2026-12-27 17:44",
+      "message": "eli5 retrofit RUN 1 push record — 4621d00b..a43d51a5 synced (push first-try; ls-remote == HEAD == a43d51a5; no token)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -216317,7 +216469,7 @@
     "chaptersWritten": 256,
     "chaptersInProgress": 1,
     "lessonsWritten": 1152,
-    "wordsAuthored": 8844288,
+    "wordsAuthored": 8845635,
     "termsDefined": 10258,
     "quizItems": 5760,
     "exerciseQuestions": 13291,

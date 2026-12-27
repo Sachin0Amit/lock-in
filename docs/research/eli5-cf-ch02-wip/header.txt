@@ -1,0 +1,38 @@
+import type { Chapter, Lesson } from '../../../types'
+
+/**
+ * Computer Fundamentals — chapter 2 "Interacting with Your Computer"
+ * (opened by the CS RUN 3 SWARM, 2026-11-23, and CLOSED COMPLETE by the
+ * CS RUN 4 SWARM, 2026-11-24 — the whole-chapter cadence, owner
+ * directive 2026-11-24): 2.1 'Input Devices: the Human Handshake' (the
+ * cf21 agent) + 2.2 'Output Devices: Screens, Printers and Sound' (the
+ * cf22 agent) by CS RUN 3's two parallel agents; the closing pair by
+ * CS RUN 4's two parallel agents — 2.3 'Interacting Well: the First
+ * Usability Instincts' (the cf23 agent) and the 2.R 'Unit 2 Completion
+ * Review' (the cf2R agent) — each with its verify-first engine section
+ * grown green BEFORE its prose (the part verifiers 52 + 58 + 70 + 75
+ * checks); the orchestrator assembled, gated and shipped this file. The
+ * chapter stands COMPLETE at four lessons; CS RUN 5 opens chapter 3.
+ *
+ * PROVENANCE: the Drive holds NO Computer Fundamentals source (the honest
+ * note in docs/research/CS_TOC_SURVEY.md) — ground = the sanctioned
+ * internet fallback: the web-checked canonical arcs banked at planning
+ * (citation key `cs-cf-web-ground`, docs/project/SOURCE_LOG.md: the
+ * Norton 'Introduction to Computers' ch.2 arc + this run's 2026-11-23
+ * web verification of every pinned date/number) + the book's research
+ * comment. STUDY-NEVER-REPRODUCE absolute: every roster, family, figure,
+ * Illustration, quiz item and exercise is OUR OWN, engine-pinned in
+ * scripts/verify-cs-book2-ch02.ts.
+ */
+
+// ------------------------------------------------------------------
+// lesson 2.1 — authored by the CS RUN 3 swarm (the cf21 agent), integrated verbatim
+// ------------------------------------------------------------------
+// Input Devices: the Human Handshake — the INPUT half of the human-machine
+// handshake: how a press, a flick, a photon and a pressure wave become
+// numbers a machine can chew. All pinned numbers are verified green by
+// temporary-references/v-cf21.ts (52/52) before this prose was written.
+
+// ------------------------------------------------------------------
+// BODY FIGURE 1 — the handshake map (human acts -> input unit -> numbers)
+// ------------------------------------------------------------------

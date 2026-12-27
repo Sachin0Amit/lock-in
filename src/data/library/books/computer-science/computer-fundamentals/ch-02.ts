@@ -467,12 +467,12 @@ const lesson21: Lesson = {
     'the transducer view of input',
   ],
   objectives: [
-    'By the end of this lesson you can classify any device as an input device or an output device, and name the physical act it converts.',
-    'By the end of this lesson you can trace a keypress from switch to scan code to character, and explain why the keyboard sends positions rather than letters.',
-    'By the end of this lesson you can compute pixel censuses — a scanned page at 300 or 600 DPI, a 720p or 1080p frame — and prove the ×4 law for doubled DPI.',
-    'By the end of this lesson you can explain resistive and capacitive touchscreens in one sentence each, and say which physical act each one answers.',
-    'By the end of this lesson you can compute input data rates: typing speed in characters per second, mouse counts from CPI, and CD-quality stereo samples per second.',
-    'By the end of this lesson you can state the transducer view of input: every input device turns a physical act into numbers the machine can chew.',
+    'By the end of this lesson you can say of any device whether it is an input device or an output device, and name the physical act it turns into numbers.',
+    'By the end of this lesson you can follow one keypress all the way — from switch to scan code to character — and say why the keyboard sends positions, not letters.',
+    'By the end of this lesson you can count pixels — a scanned page at 300 or 600 DPI, a 720p or 1080p frame — and prove the ×4 law for doubled DPI.',
+    'By the end of this lesson you can explain the resistive screen and the capacitive screen in one sentence each, and name the touch each one answers.',
+    'By the end of this lesson you can work out input speeds: typing in characters per second, mouse counts from CPI, and CD-quality stereo samples per second.',
+    'By the end of this lesson you can say the transducer idea in one line: every input device turns a physical act into numbers the machine can chew.',
   ],
   prerequisites: ['cf-the-basic-structure-and-operation-of-the-computer', 'cf-a-census-of-hardware-desktops-to-embedded-chips'],
   sources: ['cs-cf-web-ground'],
@@ -480,206 +480,206 @@ const lesson21: Lesson = {
     // ================================================================
     // 1. THE HANDSHAKE AT THE BOUNDARY
     // ================================================================
-    { kind: 'heading', text: 'The Handshake at the Boundary' },
-    { kind: 'para', text: 'Chapter 1 drew the machine’s map — the five units, the stored program, the census of hardware from desktop cabinets down to chips inside a kettle. This chapter walks you up to the machine’s front door and asks you to stand exactly where the human meets the machine: the boundary. Every useful thing a computer ever does begins with an act of yours — a press, a slide, a tap, a page laid on glass, a photon arriving at a lens, a sound wave pressing on a diaphragm. Input is the first beat of the cycle you met in chapter 1 — I, then P, then O, then S — and this lesson is its census.' },
-    { kind: 'image', src: '/figures/computer-fundamentals/cf-2-1-input.webp', alt: 'Hands typing on a mechanical keyboard with blank keycaps.', caption: 'The handshake begins: a press of a key is a physical act, and what crosses the boundary into the machine is a number. This lesson walks every device that makes that crossing.' },
-    { kind: 'para', text: 'The census we shall walk, in order: keyboards and their kin; pointing devices; touchscreens; scanners; cameras and webcams; microphones; and the sensors hiding inside embedded chips. Each section asks the same three questions. What physical act does the device accept? What numbers does the machine receive in return? And what arithmetic connects the two? By the end, one honest question will have been answered in full: how does a press, a flick, a photon or a pressure wave become numbers a machine can chew?' },
-    { kind: 'callout', tone: 'definition', title: 'Definition — input device', text: 'An `input device` is said to be any unit that carries data from the world outside the machine across the boundary and into the machine’s own electrical domain, where the processor can chew it. Thus a keyboard, a mouse, a touchscreen, a scanner, a camera and a microphone are all input devices: each accepts a physical act on one side of the boundary and delivers numbers on the other.' },
-    { kind: 'figure', caption: 'Figure 1. The human handshake: six physical acts cross the input-unit rail and arrive as numbers the machine can chew — a press becomes a scan code, a move becomes counts, a flick becomes a coordinate, a page becomes a pixel grid, a photon becomes pixel values, and a pressure wave becomes samples.', svg: in21HandshakeSvg() },
-    { kind: 'para', text: 'Figure 1 is the map of everything this lesson does, and it is worth a slow look before any device gets its own section. On the left stand the human acts — a press, a move, a flick, a scanned page, a photon, a pressure wave. The vertical rail is the input unit, the cycle’s first beat, standing exactly where chapter 1 placed it in the machine’s five-unit structure. Six arrows cross the rail, and every arrow carries the same cargo: numbers. Keep this map in view throughout the lesson; each section below is one arrow walked slowly.' },
+    { kind: 'heading', text: 'The Handshake: Where You Meet the Machine' },
+    { kind: 'para', text: 'Chapter 1 drew the machine’s map. The five units? Still there. The stored program? Still there. The census of hardware, from desktop cabinets down to a chip inside a kettle? Still there. This chapter walks you to the machine’s front door and asks you to stand right where the human meets the machine. That spot has a name: the **boundary** — the line where your world ends and the machine’s world begins. Every useful thing a computer ever does begins with something you do — a physical act, a thing your body does to the device. It can be a press, a slide, a tap. It can be a page laid on glass, a photon arriving at a lens, or a sound wave pressing on a diaphragm. Input is the first beat of the cycle you met in chapter 1 — I, then P, then O, then S — and this lesson is that beat’s census, device by device.' },
+    { kind: 'image', src: '/figures/computer-fundamentals/cf-2-1-input.webp', alt: 'Two hands typing on a mechanical keyboard whose round keycaps are blank.', caption: 'Here the handshake begins. A finger presses a key. That press is a physical act — and what crosses the boundary into the machine is a number. This lesson walks every device that makes that crossing.' },
+    { kind: 'para', text: 'Here is the path we shall walk, in order. Keyboards and their kin. Pointing devices. Touchscreens. Scanners. Cameras and webcams. Microphones. And the sensors hiding inside embedded chips. Each section asks the same three questions. What physical act does the device take in? What numbers does the machine get back? And what little sum connects the two? By the end, one big honest question will have its full answer: how does a press, a flick, a photon or a pressure wave become numbers a machine can chew?' },
+    { kind: 'callout', tone: 'definition', title: 'Definition — input device', text: 'An `input device` is said to be any unit that carries data from the world outside the machine across the boundary and into the machine’s own electrical domain, where the processor can chew it. In five-year-old words: an input device is the machine’s front door for facts. A hand does something on one side, and numbers come out on the other. Thus a keyboard, a mouse, a touchscreen, a scanner, a camera and a microphone are all input devices. Each takes a physical act on one side of the boundary and hands over numbers on the other.' },
+    { kind: 'figure', caption: 'Figure 1. The human handshake, drawn as a map. Six human acts stand on the left: a press, a move, a flick, a scanned page, a photon, a pressure wave. Each crosses the input-unit rail and arrives as numbers the machine can chew — the press becomes a scan code, the move becomes counts, the flick becomes a coordinate, the page becomes a pixel grid, the photon becomes pixel values, and the pressure wave becomes samples. One act in, one number stream out.', svg: in21HandshakeSvg() },
+    { kind: 'para', text: 'Figure 1 is the map of everything this lesson does — so give it a slow look before any device gets its own section. On the left stand the human acts: a press, a move, a flick, a scanned page, a photon, a pressure wave. The vertical rail is the input unit — the cycle’s first beat, standing exactly where chapter 1 put it in the machine’s five-unit structure. Six arrows cross the rail. Can you guess what every arrow carries? The same cargo: numbers. Keep this map in view all through the lesson. Each section below is one arrow, walked slowly.' },
     { kind: 'terms', items: [
-      { term: 'Input device', def: 'any unit that carries data from outside the machine across the boundary into the machine’s electrical domain — a physical act in, numbers out.' },
-      { term: 'Input unit', def: 'the unit of the machine that owns the boundary and first receives the numbers — the I of the I→P→O→S cycle, the cycle’s first beat.' },
+      { term: 'Input device', def: 'a unit that takes data from outside the machine and carries it across the boundary, inside — a physical act in, numbers out.' },
+      { term: 'Input unit', def: 'the machine part that owns the front door and takes the numbers in first — the I of the I→P→O→S cycle, the cycle’s first beat.' },
     ] },
 
     // ================================================================
     // 2. THE KEYBOARD
     // ================================================================
-    { kind: 'heading', text: 'The Keyboard: the Dominant Input Device' },
-    { kind: 'para', text: 'Begin with the device under your fingers right now. The keyboard is, by any honest census, the dominant input device of the desktop era: most of the world’s text still enters machines through keyswitches, and even the newest tablet offers an on-screen imitation of the same layout. Yet the mechanism is almost embarrassingly simple. Under each key sits a switch — a small mechanical or membrane contact. Press the key and the switch closes; release it and the switch opens. That closing is a purely physical event; nothing numerical has happened yet, anywhere in the machine.' },
-    { kind: 'para', text: 'The numbers arrive one beat later, and that beat deserves a name. When a switch closes, the keyboard’s own small controller reports not a letter but a scan code — a number that names this key, at this position, on this keyboard. The scan code travels down the cable to the keyboard driver, the piece of software that owns the translation; the driver consults the layout in force (QWERTY, Dvorak or any other) and hands a character to the operating system; the operating system delivers it to the window in focus; and the window’s output side — the screen — shows it back to you. The character you see is the last link of a chain that began as a mechanical contact. The algorithm block below walks the whole chain in five lines.' },
-    { kind: 'callout', tone: 'definition', title: 'Definition — scan code', text: 'A `scan code` is said to be the number a keyboard’s controller issues when a key is pressed or released — a code that names the key’s position, not the letter printed on it. Thus the same physical press yields the same scan code whatever layout the software later applies; turning the code into a character is software’s business, never the switch’s.' },
+    { kind: 'heading', text: 'The Keyboard: the Busiest Input Device' },
+    { kind: 'para', text: 'Begin with the device under your fingers right now. By any honest count, the keyboard is the dominant — the boss — input device of the desktop era. Most of the world’s text still enters machines through keyswitches. Even the newest tablet offers an on-screen copy of the same layout. Yet the mechanism is almost embarrassingly simple. Under each key sits a tiny **switch** — a small mechanical or membrane contact. Press the key: the switch closes. Let go: the switch opens. That closing is a purely physical event. Nothing numerical has happened yet, anywhere in the machine.' },
+    { kind: 'para', text: 'The numbers arrive one beat later — and that beat deserves a name. When a switch closes, the keyboard’s own small controller reports not a letter but a **scan code** — a number that names this key, at this position, on this keyboard. The scan code runs down the cable to the keyboard **driver** — the piece of software that owns the translation. The driver looks up the layout in force (QWERTY, Dvorak or any other) and hands a character to the operating system. The operating system delivers it to the window in focus. And the window’s output side — the screen — shows it back to you. The character you see is the last link of a chain that began as a mechanical touch. The algorithm block below walks the whole chain in five lines.' },
+    { kind: 'callout', tone: 'definition', title: 'Definition — scan code', text: 'A `scan code` is said to be the number a keyboard’s controller issues when a key is pressed or released — a code that names the key’s position, not the letter printed on it. In five-year-old words: the keyboard never says ‘A’. It says ‘this key here’ — as a number. Which letter that key means is decided later, by software. Thus the same physical press yields the same scan code whatever layout the software later applies. Turning the code into a character is software’s business, never the switch’s.' },
     { kind: 'algorithm', title: 'How a keypress becomes a character', lines: [
       { code: 'PRESS    the finger closes the switch under the key', note: 'a mechanical contact — still no numbers anywhere' },
       { code: 'CODE     the keyboard controller issues a scan code', note: 'a number naming THIS key at THIS position — not a letter' },
       { code: 'DRIVER   the keyboard driver looks the code up in the layout', note: 'QWERTY, Dvorak or any other layout is applied here, in software' },
       { code: 'OS       the character is posted to the window in focus', note: 'now it is data the machine can chew' },
       { code: 'ECHO     the screen shows the character back to you', note: 'the output side answers — the handshake closes' },
-    ], note: 'The keyboard is a position sensor; the character is software’s verdict on the position.' },
-    { kind: 'callout', tone: 'insight', title: 'Note — the keyboard is a position sensor', text: 'The keyboard has no idea what language you are typing. It reports scan codes — positions — and lets software decide what each position means: QWERTY today, Dvorak tomorrow, another layout the day after. Dumb sensor, clever software: that division of labour recurs across the whole input census, and it is worth meeting here first.' },
-    { kind: 'callout', tone: 'historical', title: 'QWERTY’s paper trail', text: 'The QWERTY layout was devised in the early 1870s by Christopher Latham Sholes; the patent application was filed in October 1867. The layout won the market with the Remington No. 2 of 1878 — the first typewriter to carry a Shift key, and with it upper and lower case on one set of keys. Every keyboard you have touched since inherits that 1878 arrangement, including the on-screen glass you tap now.' },
-    { kind: 'para', text: 'Lay the QWERTY letter rows out on the table and count them — the census is small enough to hold in your head. The top row carries ten letters, Q W E R T Y U I O P; the middle row carries nine, A S D F G H J K L; the bottom row carries seven, Z X C V B N M. Add them: $10 + 9 + 7 = 26$ — the whole English alphabet, once each. Illustration 1 does the counting honestly, and Table 1 files it.' },
-    { kind: 'example', title: 'Illustration 1. Count the QWERTY census: three rows, twenty-six letters.', steps: [
-      'Take the three letter rows of a QWERTY keyboard as printed: QWERTYUIOP, ASDFGHJKL and ZXCVBNM.',
-      'Count each row: the top row carries $10$ letters, the middle row $9$, and the bottom row $7$.',
+    ], note: 'The keyboard is a position sensor — it says which key, never which letter. The character is software’s verdict on the position.' },
+    { kind: 'callout', tone: 'insight', title: 'Note — the keyboard is a position sensor', text: 'The keyboard has no idea what language you are typing. Really — none. It reports scan codes — positions — and lets software decide what each position means. QWERTY today. Dvorak tomorrow. Another layout the day after. Dumb sensor, clever software: that division of labour comes back again and again across the whole input census, and it is worth meeting here, first.' },
+    { kind: 'callout', tone: 'historical', title: 'QWERTY’s paper trail', text: 'A man named Christopher Latham Sholes devised the QWERTY layout in the early 1870s; the patent application was filed in October 1867. The layout won the market with the Remington No. 2 of 1878 — the first typewriter to carry a Shift key, and with it upper and lower case on one set of keys. Every keyboard you have touched since inherits that 1878 arrangement. Yes — even the on-screen glass you tap now.' },
+    { kind: 'para', text: 'Now lay the QWERTY letter rows on the table and count them — the census is small enough to hold in your head. The top row carries ten letters: Q W E R T Y U I O P. The middle row carries nine: A S D F G H J K L. The bottom row carries seven: Z X C V B N M. Add them: $10 + 9 + 7 = 26$ — the whole English alphabet, once each. Illustration 1 does the counting honestly, and Table 1 files it.' },
+    { kind: 'example', title: 'Illustration 1. Count the QWERTY rows: three rows, twenty-six letters.', steps: [
+      'Take the three letter rows of a QWERTY keyboard, exactly as printed: QWERTYUIOP, ASDFGHJKL and ZXCVBNM.',
+      'Count each row: the top row carries $10$ letters, the middle row $9$, the bottom row $7$.',
       'Add them: $10 + 9 + 7 = 26$ letters.',
-      'Check: the English alphabet has exactly $26$ letters, and no letter appears twice across the three rows — the census closes.',
-      'Hence a full QWERTY letter census is $10 + 9 + 7 = 26$ letters, with the middle row holding the home keys.',
+      'Check: the English alphabet has exactly $26$ letters, and no letter shows up twice across the three rows — the census closes.',
+      'Hence a full QWERTY letter census is $10 + 9 + 7 = 26$ letters — and the middle row holds the home keys.',
     ] },
-    { kind: 'table', caption: 'Table 1. The QWERTY letter census — three rows, twenty-six letters, once each.', head: ['Row', 'Letters as printed', 'Census'], rows: [
+    { kind: 'table', caption: 'Table 1. The QWERTY letter census: three rows, twenty-six letters, each letter exactly once.', head: ['Row', 'Letters as printed', 'Census'], rows: [
       ['Top', 'Q W E R T Y U I O P', '10 letters'],
       ['Middle (the home row)', 'A S D F G H J K L', '9 letters (the ; key sits at the row’s end)'],
       ['Bottom', 'Z X C V B N M', '7 letters'],
       ['All three rows', '10 + 9 + 7', '26 letters — the alphabet, once each'],
     ] },
-    { kind: 'para', text: 'Now the row that matters to your hands. The middle row is the home row, and eight of its keys — A S D F for the left hand and J K L ; for the right, with G and H sitting between them, unhomed — are the resting position of trained fingers. Eight home keys: the touch-typist returns to them the way a pianist returns to middle C, and every other key on the board is a reach from one of them. Figure 2 draws the full map with the home keys highlighted and the resting arrows of both hands shown.' },
-    { kind: 'figure', caption: 'Figure 2. The QWERTY map: ten, nine and seven letters in the three rows — 26 in all — with the eight home keys A S D F … J K L ; highlighted, and the hands’ resting arrows shown.', svg: in21KeyboardMapSvg() },
-    { kind: 'para', text: 'A keyboard is also a data rate, and this is where input becomes arithmetic. Typing speed is quoted in words per minute (WPM), and the convention rounds one word to five characters — a convention of typing tests, honest as a ballpark rather than a law. Take a steady typist at $60$ WPM. Sixty words at five characters each is $60 \\times 5 = 300$ characters per minute; divide by the sixty seconds in a minute and the rate is $300 \\div 60 = 5$ characters per second. Five characters every second is the honest size of a typing data rate — slow, by the machine’s standards, but continuous and entirely yours. Illustration 2 works it as a chain, and equation (1) files the law.' },
-    { kind: 'example', title: 'Illustration 2. A typing rate becomes a data rate.', steps: [
-      'Take a steady typist at $60$ words per minute, with the standard convention of $5$ characters per word.',
+    { kind: 'para', text: 'Now the row your hands care about. The middle row is the home row, and eight of its keys are the home keys. A S D F serve the left hand. J K L ; serve the right. G and H sit between them, unhomed. Those eight are the resting position of trained fingers. The touch-typist returns to them the way a pianist returns to middle C. Every other key on the board is a reach from one of them. Figure 2 draws the full map, home keys highlighted, with the resting arrows of both hands shown.' },
+    { kind: 'figure', caption: 'Figure 2. The QWERTY map drawn out: ten, nine and seven letters in the three rows — 26 in all. The eight home keys A S D F … J K L ; stand highlighted, and the arrows below show where the left hand and the right hand come to rest.', svg: in21KeyboardMapSvg() },
+    { kind: 'para', text: 'A keyboard is also a speed, and this is where input becomes arithmetic. Typing speed is quoted in **words per minute (WPM)**. The convention rounds one word to five characters — a typing-test convention, honest as a ballpark, not a law. Take a steady typist at $60$ WPM. Sixty words at five characters each is $60 \\times 5 = 300$ characters per minute. Now divide by the sixty seconds in a minute, and the rate is $300 \\div 60 = 5$ characters per second. Five characters every second — that is the honest size of a typing data rate. Slow, by the machine’s standards. But continuous, and entirely yours. Illustration 2 works it as a chain, and equation (1) files the law.' },
+    { kind: 'example', title: 'Illustration 2. Turning a typing speed into a number stream.', steps: [
+      'Take a steady typist at $60$ words per minute, using the standard convention of $5$ characters per word.',
       'Multiply first: $60 \\times 5 = 300$ characters per minute.',
       'Now, divide by the $60$ seconds in a minute: $300 \\div 60 = 5$ characters per second.',
-      'Check the scale: one character arrives roughly every time you blink slowly — a human pace, not a machine one.',
+      'Check the scale: one character arrives about every slow blink you make — a human pace, not a machine one.',
       'Hence $60$ WPM $= 300$ characters per minute $= 5$ characters per second.',
     ] },
-    { kind: 'equation', latex: 'R = \\frac{\\mathrm{WPM} \\times 5}{60} \\; \\text{characters per second} \\tag{1}', note: 'The typing-rate law: words per minute at the 5-character convention give characters per second — 60 WPM gives 300 per minute and 5 per second.' },
-    { kind: 'formula', name: 'The typing-rate law', latex: 'R = \\dfrac{\\mathrm{WPM} \\times 5}{60}', note: 'Characters per second from words per minute: 60 WPM is 300 characters per minute and 5 per second.' },
-    { kind: 'para', text: 'Two keyboards deserve a closing word. First, the physical keyswitch keyboard and the on-screen keyboard — the touchscreen imitation drawn in software — are the same device in two bodies: both send scan codes to the same driver, and both are laid out by the same software. Second, QWERTY is not the only layout: Dvorak and other alternative layouts have existed since the 1930s, rearranging the same 26 letters around different home rows. The machine never notices the change — as the algorithm above showed, layout is software’s business, and the scan code stays loyal to position alone.' },
+    { kind: 'equation', latex: 'R = \\frac{\\mathrm{WPM} \\times 5}{60} \\; \\text{characters per second} \\tag{1}', note: 'The typing-rate law: words per minute, at the 5-character convention, become characters per second — 60 WPM gives 300 per minute and 5 per second.' },
+    { kind: 'formula', name: 'The typing-rate law', latex: 'R = \\dfrac{\\mathrm{WPM} \\times 5}{60}', note: 'Characters per second from words per minute: multiply by 5, divide by 60 — 60 WPM is 300 characters per minute and 5 per second.' },
+    { kind: 'para', text: 'Two closing words about keyboards. First: the physical keyswitch keyboard and the on-screen keyboard — the touchscreen copy drawn in software — are the same device in two bodies. Both send scan codes to the same driver. Both are laid out by the same software. Second: QWERTY is not the only layout. Dvorak and other alternative layouts have existed since the 1930s — the same 26 letters, rearranged around different home rows. The machine never notices the change. As the algorithm above showed, layout is software’s business, and the scan code stays loyal to position alone.' },
     { kind: 'terms', items: [
-      { term: 'Scan code', def: 'the number a keyboard’s controller issues for a key press — it names the key’s position; the letter is decided later, in software.' },
-      { term: 'QWERTY', def: 'the dominant Latin-key layout, devised by Christopher Latham Sholes in the early 1870s; its three letter rows carry 10, 9 and 7 letters — 26 in all.' },
-      { term: 'Home row', def: 'the middle keyboard row where trained fingers rest: A S D F … J K L ; — eight home keys, with G and H sitting between them.' },
-      { term: 'Words per minute (WPM)', def: 'the standard quotation of typing speed; at the 5-characters-per-word convention, 60 WPM is 300 characters per minute — 5 per second.' },
+      { term: 'Scan code', def: 'the number a keyboard sends for a key press — it names the key’s position, and the letter is decided later, in software.' },
+      { term: 'QWERTY', def: 'the boss of Latin-key layouts, devised by Christopher Latham Sholes in the early 1870s; its three letter rows carry 10, 9 and 7 letters — 26 in all.' },
+      { term: 'Home row', def: 'the middle keyboard row where trained fingers rest: A S D F … J K L ; — eight home keys, with G and H waiting between them.' },
+      { term: 'Words per minute (WPM)', def: 'the standard way to quote typing speed; at the 5-characters-per-word convention, 60 WPM is 300 characters per minute — 5 per second.' },
     ] },
 
     // ================================================================
     // 3. POINTING DEVICES
     // ================================================================
-    { kind: 'heading', text: 'Pointing Devices: the Mouse and Its Kin' },
-    { kind: 'para', text: 'The mouse has the best origin story in computing, and every date in it is pinned to real paper. The device was born at SRI — the Stanford Research Institute — inside Douglas Engelbart’s team, whose whole programme was augmenting the human intellect with machines. Bill English built the first prototype from Engelbart’s sketches. The patent, US 3,541,541, was applied for in 1967 and received in 1970. And the world met the mouse in public on 9 December 1968, at the ACM/IEEE Fall Joint Computer Conference in San Francisco — the session now remembered as the ‘Mother of All Demos’, where a seated audience watched a hand-sized device steer a cursor across a projected screen for the first time.' },
-    { kind: 'callout', tone: 'historical', title: 'The mouse’s paper trail', text: 'The mouse was invented at SRI (the Stanford Research Institute) in Douglas Engelbart’s team; Bill English built the first prototype from Engelbart’s sketches. The patent, US 3,541,541, was applied for in 1967 and received in 1970. The first public demonstration came on 9 December 1968, at the ACM/IEEE Fall Joint Computer Conference in San Francisco — the ‘Mother of All Demos’.' },
-    { kind: 'para', text: 'The mouse’s body has evolved through three honest stages, and the evolution is entirely about how motion becomes numbers. The mechanical mouse rolled a ball against two small internal wheels; count each wheel’s turns and you have motion in two directions. The optical mouse threw away the ball and read the desk’s surface with light — a tiny camera watching texture slide by. The laser mouse refined the light source for finer surfaces. The stages are qualitative, not a strict timeline: each replaces a mechanical counting trick with a cleaner optical one, but every stage still ends in the same cargo — counts.' },
-    { kind: 'para', text: 'That word counts deserves its formal moment, because it is the whole secret of the device. A modern mouse is a counting device: its resolution is quoted in CPI — counts per inch — the number of distinct motion reports it can issue per inch of travel. Take a typical optical mouse rated at $800$ CPI and slide it two inches to the right. The machine receives not ‘two inches’ but $800 \\times 2 = 1600$ counts — pure numbers, added into the pointer’s position by software. The inch is a human idea; the count is the machine’s. Illustration 3 does the arithmetic.' },
-    { kind: 'callout', tone: 'definition', title: 'Definition — counts per inch (CPI)', text: '`Counts per inch` (CPI) is said to be the number of distinct motion reports a pointing device issues for each inch of travel across a surface. Thus an 800-CPI mouse slid through 2 inches reports $800 \\times 2 = 1600$ counts: the machine receives counts to add, never inches to measure.' },
-    { kind: 'example', title: 'Illustration 3. The mouse counts its way across the desk.', steps: [
-      'Take an $800$-CPI mouse: its sensor reports $800$ counts for every inch of travel.',
-      'Move it $2$ inches to the right: the count delivered is $800 \\times 2 = 1600$ counts.',
+    { kind: 'heading', text: 'Pointing Devices: the Mouse and Its Cousins' },
+    { kind: 'para', text: 'The mouse has the best origin story in computing — and every date in it is pinned to real paper. The device was born at SRI, the Stanford Research Institute, inside Douglas Engelbart’s team. Their whole programme was one big dream: augmenting the human intellect with machines. Bill English built the first prototype from Engelbart’s sketches. The patent, US 3,541,541, was applied for in 1967 and received in 1970. And the world met the mouse in public on 9 December 1968. The place: the ACM/IEEE Fall Joint Computer Conference in San Francisco. The session is now remembered as the ‘Mother of All Demos’. There, a seated audience watched a hand-sized device steer a cursor across a projected screen — for the very first time.' },
+    { kind: 'callout', tone: 'historical', title: 'The mouse’s paper trail', text: 'The paper trail in one box. The mouse was invented at SRI (the Stanford Research Institute) in Douglas Engelbart’s team, with Bill English building the first prototype from Engelbart’s sketches. The patent, US 3,541,541, was applied for in 1967 and received in 1970. The first public demonstration came on 9 December 1968, at the ACM/IEEE Fall Joint Computer Conference in San Francisco. That is the one now remembered as the ‘Mother of All Demos’.' },
+    { kind: 'para', text: 'The mouse’s body has grown through three honest stages, and every stage is about one thing: how motion becomes numbers. The **mechanical mouse** rolled a ball against two small wheels inside. Count each wheel’s turns, and you have motion in two directions. The **optical mouse** threw the ball away and read the desk’s surface with light — a tiny camera watching texture slide by. The **laser mouse** refined the light source, to read finer surfaces. The stages are qualitative, not a strict timeline: each replaces a mechanical counting trick with a cleaner optical one. And every stage still ends in the same cargo — counts.' },
+    { kind: 'para', text: 'That word counts deserves its formal moment, because it is the whole secret of the device. A modern mouse is a counting device. Its resolution is quoted in **CPI — counts per inch**: the number of distinct motion reports it can issue per inch of travel. Take a typical optical mouse rated at $800$ CPI and slide it two inches to the right. The machine receives not ‘two inches’ but $800 \\times 2 = 1600$ counts — pure numbers, added into the pointer’s position by software. The inch is a human idea. The count is the machine’s. Illustration 3 does the arithmetic.' },
+    { kind: 'callout', tone: 'definition', title: 'Definition — counts per inch (CPI)', text: '`Counts per inch` (CPI) is said to be the number of distinct motion reports a pointing device issues for each inch of travel across a surface. In five-year-old words: the mouse counts its tiny steps, and CPI says how many steps make an inch. Thus an 800-CPI mouse slid through 2 inches reports $800 \\times 2 = 1600$ counts: the machine receives counts to add, never inches to measure.' },
+    { kind: 'example', title: 'Illustration 3. The mouse counts its little steps across the desk.', steps: [
+      'Take an $800$-CPI mouse: its sensor reports $800$ counts for every inch it travels.',
+      'Move it $2$ inches to the right: the count it delivers is $800 \\times 2 = 1600$ counts.',
       'Check the units: counts per inch times inches leaves plain counts — a pure number the machine can add to its pointer position.',
-      'So, a $2$-inch slide delivers $1600$ counts, and the machine never sees inches at all — only the count.',
+      'So, a $2$-inch slide delivers $1600$ counts — and the machine never sees inches at all, only the count.',
       'Hence motion has become arithmetic: $800 \\text{ CPI} \\times 2 \\text{ inches} = 1600$ counts.',
     ] },
-    { kind: 'formula', name: 'The CPI counting law', latex: 'C = \\mathrm{CPI} \\times \\text{inches}', note: 'The mouse reports counts, not motion: an 800-CPI mouse slid 2 inches delivers 1600 counts.' },
-    { kind: 'para', text: 'The mouse’s cousins share the one idea, and the census is worth walking. The touchpad — the flat rectangle under your thumbs on a laptop — is a sensing grid whose readings change as the finger slides; the change is counted into motion. The trackball is a mouse turned upside down: the hand rolls the ball and the device counts the roll. The stylus and pen input report a position — and typically pressure too — to a digitizer grid under the glass. Every one of them translates motion into numbers; the census differs only in what the hand moves.' },
-    { kind: 'callout', tone: 'insight', title: 'Note — a quiet distinction: relative and absolute', text: 'The mouse and the trackball are relative devices: their counts tell the machine how far you moved, not where you are — lift the mouse and the pointer stays. The touchscreen and the stylus grid are absolute: they name a position on the grid itself. Watch for the change in the next section: a touch is a coordinate, not a count.' },
+    { kind: 'formula', name: 'The CPI counting law', latex: 'C = \\mathrm{CPI} \\times \\text{inches}', note: 'The mouse reports counts, not motion: an 800-CPI mouse slid 2 inches counts out 1600 — tiny steps, added up.' },
+    { kind: 'para', text: 'The mouse’s cousins all share the one idea, and the census is worth a walk. The **touchpad** — the flat rectangle under your thumbs on a laptop — is a sensing grid. Its readings change as the finger slides, and the change is counted into motion. The **trackball** is a mouse turned upside down: the hand rolls the ball, and the device counts the roll. The **stylus**, and pen input generally, reports a position — and typically pressure too — to a **digitizer** grid under the glass. Every one of them turns motion into numbers. The census differs only in what the hand moves.' },
+    { kind: 'callout', tone: 'insight', title: 'Note — two ways to point: how far, or where', text: 'The mouse and the trackball are **relative** devices: their counts tell the machine how far you moved, not where you are. Lift the mouse — the pointer stays put. The touchscreen and the stylus grid are **absolute**: they name a position on the grid itself. Watch for the change in the next section. A touch is a coordinate, not a count.' },
     { kind: 'terms', items: [
-      { term: 'Counts per inch (CPI)', def: 'the number of motion reports a pointing device issues per inch of travel; counts per inch times inches gives counts.' },
-      { term: 'Touchpad', def: 'a flat sensing rectangle, typical of laptops, whose grid readings are counted into pointer motion — the mouse’s idea without the mouse.' },
-      { term: 'Trackball', def: 'a mouse turned upside down: the hand rolls the ball and the device counts the roll.' },
-      { term: 'Stylus', def: 'a pen-shaped pointer that reports position — and typically pressure — to a digitizer grid under the glass.' },
+      { term: 'Counts per inch (CPI)', def: 'the number of tiny motion reports a pointing device issues per inch of travel; counts per inch times inches gives counts.' },
+      { term: 'Touchpad', def: 'a flat sensing rectangle, the laptop kind, whose grid readings are counted into pointer motion — the mouse’s idea without the mouse.' },
+      { term: 'Trackball', def: 'a mouse turned upside down: your hand rolls the ball, and the device counts the roll.' },
+      { term: 'Stylus', def: 'a pen-shaped pointer that reports its position — and usually how hard you press — to a digitizer grid under the glass.' },
     ] },
 
     // ================================================================
     // 4. TOUCHSCREENS
     // ================================================================
-    { kind: 'heading', text: 'Touchscreens: the Screen Joins the Input Side' },
-    { kind: 'para', text: 'The touchscreen collapses the boundary into the glass itself: the same surface is both an input device and an output device, which is why it deserves a slow walk. Two physics families rule the market, and they differ exactly in what physical act they accept. A resistive screen is a sandwich — two thin flexible layers separated by a tiny gap; press, and the layers touch, closing a circuit at that spot. The screen reads pressure, and pressure can come from a fingertip, a stylus, a gloved hand or a fingernail. A capacitive screen carries a transparent field of electrical charge across its face; a bare fingertip — conductive, as you are — disturbs the field, and the glass reads the disturbance. Pressure versus field: that is the whole physics, at concept level.' },
-    { kind: 'callout', tone: 'definition', title: 'Definition — capacitive touchscreen', text: 'A `capacitive touchscreen` is said to be a screen whose face carries a transparent electrical field and reports the position where a conductive object — typically a bare fingertip — disturbs it. Thus it answers to the finger’s electrical field rather than to pressure; a gloved hand typically goes unnoticed, while a resistive screen, which closes two layers under pressure, typically answers the glove.' },
-    { kind: 'para', text: 'History, pinned. The IBM Simon was released on August 16, 1994, carrying a 4.5-inch resistive touchscreen, and is widely considered the first touchscreen phone — a one-finger, stylus-and-fingertip machine, resistive by the physics above. The modern era belongs to capacitive multi-touch: the capacitive multi-touch era opened in 2007, when a phone you could touch with several fingers at once changed what a phone was. The dates are the witness; the physics is the lesson, and Illustration 4 tests the physics against a single gloved hand.' },
-    { kind: 'callout', tone: 'historical', title: 'The Simon: first of its kind', text: 'The IBM Simon was released on August 16, 1994, with a 4.5-inch resistive touchscreen, and is widely considered the first touchscreen phone. The capacitive multi-touch era opened in 2007 — and the touchscreen has been the pocket’s primary input device since.' },
-    { kind: 'example', title: 'Illustration 4. Two screens, two physics, one gloved hand.', steps: [
-      'Take a resistive screen: it closes when two flexible layers are pressed together, so a gloved fingertip — any firm pressure — works.',
+    { kind: 'heading', text: 'Touchscreens: the Screen Listens Too' },
+    { kind: 'para', text: 'The touchscreen folds the boundary right into the glass. The same surface is both an input device and an output device — and that is why it deserves a slow walk. Two physics families rule the market, and they differ in exactly one thing: the physical act they accept. A **resistive screen** is a sandwich — two thin, flexible layers with a tiny gap between. Press, and the layers touch, closing a circuit at that spot. This screen reads pressure — and pressure can come from a fingertip, a stylus, a gloved hand, even a fingernail. A **capacitive screen** carries a transparent field of electrical charge across its face. A bare fingertip — conductive, as you are — disturbs the field, and the glass reads the disturbance. Pressure versus field: that is the whole physics, at concept level.' },
+    { kind: 'callout', tone: 'definition', title: 'Definition — capacitive touchscreen', text: 'A `capacitive touchscreen` is said to be a screen whose face carries a transparent electrical field and reports the position where a conductive object — typically a bare fingertip — disturbs it. In five-year-old words: the glass feels your finger’s tiny electric tickle, not your push. Thus it answers to the finger’s electrical field rather than to pressure. A gloved hand typically goes unnoticed, while a resistive screen, which closes two layers under pressure, typically answers the glove.' },
+    { kind: 'para', text: 'Now the history, pinned. The IBM Simon was released on August 16, 1994, carrying a 4.5-inch resistive touchscreen — and it is widely considered the first touchscreen phone. A one-finger, stylus-and-fingertip machine, resistive by the physics above. The modern era belongs to capacitive **multi-touch**: that era opened in 2007, when a phone you could touch with several fingers at once changed what a phone was. The dates are the witness. The physics is the lesson — and Illustration 4 tests the physics against a single gloved hand.' },
+    { kind: 'callout', tone: 'historical', title: 'The Simon: first of its kind', text: 'The IBM Simon was released on August 16, 1994, with a 4.5-inch resistive touchscreen — and it is widely considered the first touchscreen phone. The capacitive multi-touch era opened in 2007. Since then, the touchscreen has been the pocket’s primary input device.' },
+    { kind: 'example', title: 'Illustration 4. Two screens, two kinds of physics — and one gloved hand.', steps: [
+      'Take a resistive screen: it closes when two bendy layers are pressed together — so a gloved fingertip, any firm push, works.',
       'Take a capacitive screen next: it reads the fingertip’s electrical field, and an ordinary glove typically blocks that field.',
-      'So, the same glove succeeds on one screen and typically fails on the other — pressure versus field, not old versus new.',
-      'Hence the two touchscreen families are distinguished by the physical act they convert, and the honest test is a glove.',
+      'So, the same glove works on one screen and typically fails on the other — pressure versus field, not old versus new.',
+      'Hence the two touchscreen families are told apart by the physical act they convert, and the honest test is a glove.',
     ] },
-    { kind: 'callout', tone: 'warn', title: 'Caution — do not grade screens by era', text: 'It is tempting to grade resistive as ‘old’ and capacitive as ‘new’, as though quality were a timeline. The honest test is physical: resistive reads pressure, capacitive reads the fingertip’s field. A gloved hand typically works on the first and typically fails on the second — a conversion choice, not a merit badge.' },
-    { kind: 'para', text: 'The grid idea is the touchscreen’s arithmetic. Whatever the physics, the report is the same: a coordinate — a pair of numbers naming a position on the screen’s grid. The screen is itself a grid of picture elements (you will meet the pixel formally in the scanner section below, and the whole grid from the output side in lesson 2.2, ‘Output Devices: Screens, Printers and Sound’), and a touch is located as a position on that grid. The boundary moment deserves its own sentence: the same glass is an output device when it shows and an input device when it is touched — one surface, two directions, the handshake folded flat.' },
+    { kind: 'callout', tone: 'warn', title: 'Caution — do not grade screens by era', text: 'It is tempting to call resistive ‘old’ and capacitive ‘new’, as though quality were a timeline. Do not grade screens by their birthday. The honest test is physical: resistive reads pressure; capacitive reads the fingertip’s field. A gloved hand typically works on the first and typically fails on the second — a conversion choice, not a merit badge.' },
+    { kind: 'para', text: 'The grid is the touchscreen’s arithmetic. Whatever the physics, the report is the same: a **coordinate** — a pair of numbers naming a position on the screen’s grid. The screen is itself a grid of picture elements (you will meet the **pixel** formally in the scanner section below, and the whole grid from the output side in lesson 2.2, ‘Output Devices: Screens, Printers and Sound’). A touch is located as a position on that grid. The boundary moment deserves its own sentence: the same glass is an output device when it shows, and an input device when it is touched. One surface, two directions — the handshake folded flat.' },
     { kind: 'terms', items: [
-      { term: 'Resistive touchscreen', def: 'a screen of two flexible layers separated by a gap; pressure closes them and the touch position is read from the contact.' },
-      { term: 'Capacitive touchscreen', def: 'a screen whose face carries an electrical field; a bare fingertip disturbs the field and the disturbance is located.' },
-      { term: 'Multi-touch', def: 'a touchscreen’s ability to report several simultaneous touches — the capacitive era’s signature, opened in 2007.' },
+      { term: 'Resistive touchscreen', def: 'a screen of two bendy layers with a gap between; pressure closes them, and the touch position is read from the contact.' },
+      { term: 'Capacitive touchscreen', def: 'a screen whose face carries an electrical field; a bare fingertip disturbs it, and the spot of disturbance is located.' },
+      { term: 'Multi-touch', def: 'a touchscreen’s ability to report several touches at once — the capacitive era’s signature, opened in 2007.' },
     ] },
 
     // ================================================================
     // 5. SCANNERS
     // ================================================================
-    { kind: 'heading', text: 'Scanners: Reading a Page Line by Line' },
-    { kind: 'para', text: 'A scanner is the machine reading a page the way your eye does: light in, numbers out. Take the flatbed apart at concept level and it has four working parts. A lamp — a bright, usually cold, light strip — illuminates one line of the page. A mirror bounces the reflected light. A lens focuses it. And a CCD line sensor — a slim strip of light-sensitive cells — measures the brightness of that one line, cell by cell. The CCD is the heart of the device: the charge-coupled device was invented in 1969 at Bell Labs by Willard Boyle and George E. Smith, and the two shared the 2009 Nobel Prize in Physics for it — a machine part with a Nobel on its shelf.' },
-    { kind: 'callout', tone: 'historical', title: 'The CCD and its Nobel', text: 'The charge-coupled device — the CCD — was invented in 1969 at Bell Labs by Willard Boyle and George E. Smith. The two shared the 2009 Nobel Prize in Physics for the invention. Every scanner line-sensor and camera chip in this lesson stands on that one 1969 strip of silicon.' },
-    { kind: 'para', text: 'The sweep is the geometry. The whole optical head — lamp, mirror, lens, CCD strip — slides down the page, top to bottom, one line at a time: a raster sweep, the same line-by-line idea you will meet again from the output side in lesson 2.2, ‘Output Devices: Screens, Printers and Sound’. Figure 3 draws it: the head mid-sweep, the strip it has already passed filled with a measured pixel grid, the strip below still waiting, and the dashed arrow showing the direction of travel. Each pass across the page yields one row of measurements; the rows stack into the full grid. Scanning is not one photograph — it is many one-line measurements, stacked.' },
-    { kind: 'figure', caption: 'Figure 3. The flatbed raster: the lamp–mirror–lens–CCD head sweeps the page top to bottom, one line per pass; the strip already measured fills with a pixel grid, zoomed at right to eight-by-six measured squares.', svg: in21ScannerRasterSvg() },
-    { kind: 'para', text: 'Resolution is where the arithmetic lives, quoted in DPI — dots per inch, the ‘dot’ on a scanner being one measured sample (you will meet it everywhere below as the pixel). Take a US Letter page, $8.5$ inches by $11$ inches, scanned at $300$ DPI — an ordinary setting. The width becomes $8.5 \\times 300 = 2550$ measured columns; the height becomes $11 \\times 300 = 3300$ measured rows; the census is $2550 \\times 3300 = 8{,}415{,}000$ pixels. One page, one ordinary setting: more than eight million measured squares. Now rescan the same page at $600$ DPI: $8.5 \\times 600 = 5100$ and $11 \\times 600 = 6600$, so the census is $5100 \\times 6600 = 33{,}660{,}000$ pixels — four times as many, exactly. Hold that ‘exactly’: it is this section’s law, and the derivation proves it.' },
-    { kind: 'callout', tone: 'definition', title: 'Definition — resolution (DPI)', text: '`Resolution`, quoted as `DPI` (dots per inch), is said to be the number of separate samples a scanner measures along each inch of the page. Thus a 300-DPI scan of an $8.5$-inch-by-$11$-inch page measures $8.5 \\times 300 = 2550$ columns and $11 \\times 300 = 3300$ rows, and the census of measured squares follows by multiplication.' },
-    { kind: 'example', title: 'Illustration 5. The pixel census of a scanned page.', steps: [
-      'Take a US Letter page, $8.5$ inches wide and $11$ inches tall, scanned at $300$ DPI.',
+    { kind: 'heading', text: 'Scanners: Reading a Page One Line at a Time' },
+    { kind: 'para', text: 'A scanner is the machine reading a page the way your eye does: light in, numbers out. Take the flatbed apart at concept level. It has four working parts. A **lamp** — a bright, usually cold, strip of light — lights up one line of the page. A **mirror** bounces the reflected light. A **lens** focuses it. And a **CCD line sensor** — a slim strip of light-sensitive cells — measures the brightness of that one line, cell by cell. The CCD is the heart of the device: the charge-coupled device was invented in 1969 at Bell Labs by Willard Boyle and George E. Smith, and the two shared the 2009 Nobel Prize in Physics for it. A machine part — with a Nobel on its shelf.' },
+    { kind: 'callout', tone: 'historical', title: 'The CCD and its Nobel', text: 'The charge-coupled device — the CCD — was invented in 1969 at Bell Labs by Willard Boyle and George E. Smith. The two shared the 2009 Nobel Prize in Physics for it. Every scanner line-sensor and every camera chip in this lesson stands on that one 1969 strip of silicon.' },
+    { kind: 'para', text: 'The sweep is the geometry. The whole optical head — lamp, mirror, lens, CCD strip — slides down the page, top to bottom, one line at a time. That is the **raster sweep** — the same line-by-line idea you will meet again from the output side in lesson 2.2, ‘Output Devices: Screens, Printers and Sound’. Figure 3 draws it. The head is mid-sweep; the strip it has already passed is filled with a measured pixel grid; the strip below is still waiting; the dashed arrow shows the direction of travel. Each pass yields one row of measurements. The rows stack into the full grid. So scanning is not one photograph — it is many one-line measurements, stacked.' },
+    { kind: 'figure', caption: 'Figure 3. The flatbed raster at work: the lamp–mirror–lens–CCD head sweeps the page top to bottom, one line per pass. The strip already measured fills with a pixel grid — and the zoom at right shows eight-by-six measured squares, one measured number each.', svg: in21ScannerRasterSvg() },
+    { kind: 'para', text: 'Resolution is where the arithmetic lives. It is quoted in **DPI — dots per inch**, and on a scanner the ‘dot’ is one measured sample (you will meet it everywhere below as the pixel). Take a US Letter page, $8.5$ inches by $11$ inches, scanned at $300$ DPI — an ordinary setting. The width becomes $8.5 \\times 300 = 2550$ measured columns. The height becomes $11 \\times 300 = 3300$ measured rows. The census is $2550 \\times 3300 = 8{,}415{,}000$ pixels. One page, one ordinary setting: more than eight million measured squares. Now rescan the same page at $600$ DPI: $8.5 \\times 600 = 5100$ and $11 \\times 600 = 6600$, so the census is $5100 \\times 6600 = 33{,}660{,}000$ pixels — four times as many, exactly. Hold that word ‘exactly’. It is this section’s law, and the derivation proves it.' },
+    { kind: 'callout', tone: 'definition', title: 'Definition — resolution (DPI)', text: '`Resolution`, quoted as `DPI` (dots per inch), is said to be the number of separate samples a scanner measures along each inch of the page. In five-year-old words: DPI is how finely the ruler is marked — more marks per inch means more little squares, and more numbers. Thus a 300-DPI scan of an $8.5$-inch-by-$11$-inch page measures $8.5 \\times 300 = 2550$ columns and $11 \\times 300 = 3300$ rows, and the census of measured squares follows by multiplication.' },
+    { kind: 'example', title: 'Illustration 5. Counting the pixels of one scanned page.', steps: [
+      'Take a US Letter page: $8.5$ inches wide, $11$ inches tall, scanned at $300$ DPI.',
       'Multiply the width by the DPI: $8.5 \\times 300 = 2550$ pixels across.',
       'Multiply the height by the DPI: $11 \\times 300 = 3300$ pixels down.',
       'Now, take the area: $2550 \\times 3300 = 8{,}415{,}000$ pixels.',
       'Hence one ordinary page at one ordinary setting carries $8{,}415{,}000$ measured squares — and the same page at $600$ DPI carries $5100 \\times 6600 = 33{,}660{,}000$.',
     ] },
-    { kind: 'derivation', title: 'The DPI ×4 law: why doubling resolution quadruples the census', statement: 'When a page of any size is scanned at $D$ DPI and again at $2D$ DPI, the second scan holds exactly four times as many pixels as the first — whatever the page’s dimensions.', steps: [
-      { label: 'Set up the census at D', formula: 'N(D) = (W \\cdot D)\\,(H \\cdot D)', explanation: 'A page $W$ inches wide and $H$ inches tall becomes $W \\cdot D$ measured columns and $H \\cdot D$ measured rows; the census is columns times rows.' },
-      { label: 'Double the resolution', formula: 'N(2D) = (W \\cdot 2D)\\,(H \\cdot 2D)', explanation: 'The same page at double the DPI: every linear count — width and height alike — is measured twice as finely.' },
-      { label: 'Regroup the factors', formula: 'N(2D) = (2 \\cdot WD)\\,(2 \\cdot HD) = 4\\,(WD)(HD)', explanation: 'Pull the twos out front: one factor of two from the width, one from the height, and $2 \\times 2 = 4$.' },
-      { label: 'Read the geometry', formula: 'N(2D) = 4\\,N(D)', explanation: 'The pixel census is an area, and an area scales with the square of its linear scale — tiles on a floor learn the same law when the tiles shrink.' },
+    { kind: 'derivation', title: 'The DPI ×4 law: why doubling resolution quadruples the census', statement: 'Take a page of any size. Scan it at $D$ DPI, and again at $2D$ DPI. The second scan holds exactly four times as many pixels as the first — whatever the page’s dimensions.', steps: [
+      { label: 'Set up the census at D', formula: 'N(D) = (W \\cdot D)\\,(H \\cdot D)', explanation: 'A page $W$ inches wide and $H$ inches tall becomes $W \\cdot D$ measured columns and $H \\cdot D$ measured rows — columns times rows gives the census.' },
+      { label: 'Double the resolution', formula: 'N(2D) = (W \\cdot 2D)\\,(H \\cdot 2D)', explanation: 'The same page at double the DPI: every linear count — width and height alike — is now measured twice as finely.' },
+      { label: 'Regroup the factors', formula: 'N(2D) = (2 \\cdot WD)\\,(2 \\cdot HD) = 4\\,(WD)(HD)', explanation: 'Pull the twos out front: one two from the width, one from the height, and $2 \\times 2 = 4$.' },
+      { label: 'Read the geometry', formula: 'N(2D) = 4\\,N(D)', explanation: 'The pixel census is an area, and area grows with the square of its length — tiles on a floor learn the same law when the tiles shrink.' },
     ], result: 'N(2D) = 4\\,N(D): doubling the DPI exactly quadruples the pixel count, for every page size — the ×4 law.' },
-    { kind: 'example', title: 'Illustration 6. Double the DPI, quadruple the census.', steps: [
+    { kind: 'example', title: 'Illustration 6. Double the DPI — and the census quadruples.', steps: [
       'Take a $1$-inch square scanned at $300$ DPI: it holds $300 \\times 300 = 90{,}000$ pixels.',
       'Now, rescan the same square at $600$ DPI: $600 \\times 600 = 360{,}000$ pixels.',
-      'Compare: $360{,}000 \\div 90{,}000 = 4$ — exactly four times.',
+      'Compare: $360{,}000 \\div 90{,}000 = 4$ — exactly four times as many.',
       'Check the sides: the width in pixels doubled ($300 \\to 600$), the height doubled too, and $2 \\times 2 = 4$.',
       'Hence doubling DPI doubles each linear count and quadruples the pixel census — the ×4 law at work on the smallest page there is.',
     ] },
-    { kind: 'equation', latex: 'N(2D) = 4\\,N(D) \\tag{2}', note: 'The ×4 law: doubling the DPI of any scan exactly quadruples its pixel census — area scales with the square of the linear scale.' },
-    { kind: 'formula', name: 'The pixel census law', latex: 'N = W \\times H', note: 'Pixels in a scan or frame: width times height, each already multiplied by the DPI when scanning — 2550 x 3300 gives 8,415,000.' },
-    { kind: 'formula', name: 'The DPI ×4 law', latex: 'N(2D) = 4\\,N(D)', note: 'Doubling the DPI doubles each linear count and quadruples the pixel census — 8,415,000 at 300 DPI becomes 33,660,000 at 600 DPI.' },
-    { kind: 'callout', tone: 'warn', title: 'Caution — pixels are not detail', text: 'The ×4 law is honest arithmetic about sampling, not a promise about information. Double the DPI and you quadruple the pixels — of the page as it is, fuzz and all. A blurry original rescanned at 600 DPI holds four times the pixels of blur. Pixels measure the sampling; the page supplies the detail. (The same caution returns in lesson 2.2 from the screen’s side of the boundary.)' },
-    { kind: 'para', text: 'Colour deserves its own small census. A scanner measures brightness; to see colour it typically splits the light into three filtered passes — or uses a tri-linear sensor, three CCD strips side by side, one pass and three measurements. Either way, each pixel ends up with three numbers, typically eight bits each: $2^8 = 256$ levels per channel, and three channels give $256 \\times 256 \\times 256 = 2^{24} = 16{,}777{,}216$ distinguishable values per pixel. If chapter 1 taught you the powers of two, this is where they return to work: the machine’s census of colour is a powers-of-two census. Illustration 7 climbs it.' },
-    { kind: 'example', title: 'Illustration 7. Three channels, twenty-four bits, one census.', steps: [
+    { kind: 'equation', latex: 'N(2D) = 4\\,N(D) \\tag{2}', note: 'The ×4 law: double the DPI of any scan, and the pixel census exactly quadruples — area grows with the square of the length.' },
+    { kind: 'formula', name: 'The pixel census law', latex: 'N = W \\times H', note: 'Pixels in a scan or frame: width times height, each already multiplied by the DPI when scanning — 2550 x 3300 gives 8,415,000 little squares.' },
+    { kind: 'formula', name: 'The DPI ×4 law', latex: 'N(2D) = 4\\,N(D)', note: 'Double the DPI, and each linear count doubles while the census quadruples — 8,415,000 at 300 DPI becomes 33,660,000 at 600 DPI.' },
+    { kind: 'callout', tone: 'warn', title: 'Caution — pixels are not detail', text: 'The ×4 law is honest arithmetic about sampling — never a promise about information. Double the DPI, and you quadruple the pixels of the page as it is, fuzz and all. A blurry original, rescanned at 600 DPI, holds four times the pixels of blur. More pixels do not make a blurry page smarter. Pixels measure the sampling; the page supplies the detail. (The same caution returns in lesson 2.2, from the screen’s side of the boundary.)' },
+    { kind: 'para', text: 'Colour deserves its own small census. A scanner measures brightness. To see colour, it typically splits the light into three filtered passes — or uses a **tri-linear sensor**: three CCD strips side by side. One pass, three measurements. Either way, each pixel ends up with three numbers, typically eight bits each: $2^8 = 256$ levels per channel, and three channels give $256 \\times 256 \\times 256 = 2^{24} = 16{,}777{,}216$ distinguishable values per pixel. Did chapter 1 teach you the powers of two? Good — this is where they clock in for work. The machine’s census of colour is a powers-of-two census. Illustration 7 climbs it.' },
+    { kind: 'example', title: 'Illustration 7. Three colour channels, twenty-four bits — one census.', steps: [
       'Take a scanner that stores colour at $24$ bits per pixel — typically $8$ bits for each of three colour channels.',
       'One $8$-bit channel distinguishes $2^8 = 256$ levels.',
       'Combine three channels: $256 \\times 256 \\times 256 = 2^{24} = 16{,}777{,}216$ distinguishable values.',
-      'So, every pixel names one value out of $16{,}777{,}216$ — chapter 1’s powers-of-two census returning at the boundary.',
+      'So, every pixel names one value out of $16{,}777{,}216$ — chapter 1’s powers-of-two census, returning at the boundary.',
       'Hence $24$-bit colour means $16{,}777{,}216$ values per pixel, $256$ levels per channel.',
     ] },
-    { kind: 'formula', name: 'The colour depth law', latex: 'C = 2^{24} = 16{,}777{,}216', note: '24-bit colour: 256 levels per channel across three channels — the powers-of-two census of colour.' },
-    { kind: 'para', text: 'Two honest names before we leave the glass. First, resolution is not the same as detail — the caution above holds that line. Second, OCR — optical character recognition — is software, not a device: it turns pictures of characters into characters themselves, and it is the doorstep of chapter 3’s codes, where a ‘character’ becomes a number by agreement. The scanner’s business ends at faithful numbers; interpretation is downstream software’s business, and the next section’s camera shares exactly that division of labour.' },
+    { kind: 'formula', name: 'The colour depth law', latex: 'C = 2^{24} = 16{,}777{,}216', note: '24-bit colour: 256 levels per channel, across three channels — the powers-of-two census of colour.' },
+    { kind: 'para', text: 'Two honest names before we leave the glass. First: resolution is not the same as detail — the caution above holds that line. Second: **OCR — optical character recognition** — is software, not a device. It turns pictures of characters back into characters themselves. And it is the doorstep of chapter 3’s codes, where a ‘character’ becomes a number by agreement. The scanner’s business ends at faithful numbers. Interpretation is downstream software’s business — and the next section’s camera shares exactly that division of labour.' },
     { kind: 'terms', items: [
-      { term: 'CCD (charge-coupled device)', def: 'the light-measuring strip invented at Bell Labs in 1969 by Willard Boyle and George E. Smith; its inventors shared the 2009 Nobel Prize in Physics.' },
-      { term: 'Raster sweep', def: 'the line-by-line reading of a page — one measured line per pass, the rows stacking into the full grid.' },
-      { term: 'DPI (dots per inch)', def: 'the resolution of a scan — samples measured along each inch; 300 DPI on US Letter gives 2550 x 3300 = 8,415,000 pixels.' },
-      { term: 'OCR (optical character recognition)', def: 'software that turns pictures of characters into characters — the doorstep of chapter 3’s codes.' },
-      { term: 'Tri-linear sensor', def: 'three CCD strips side by side, measuring three colour channels in one pass instead of three filtered passes.' },
+      { term: 'CCD (charge-coupled device)', def: 'the light-measuring strip invented at Bell Labs in 1969 by Willard Boyle and George E. Smith — two inventors who shared the 2009 Nobel Prize in Physics.' },
+      { term: 'Raster sweep', def: 'the line-by-line reading of a page — one measured line per pass, rows stacking into the full grid.' },
+      { term: 'DPI (dots per inch)', def: 'the fineness of a scan — samples measured along each inch; 300 DPI on US Letter gives 2550 x 3300 = 8,415,000 pixels.' },
+      { term: 'OCR (optical character recognition)', def: 'software that turns pictures of characters back into characters — the doorstep of chapter 3’s codes.' },
+      { term: 'Tri-linear sensor', def: 'three CCD strips lying side by side — three colour channels measured in one pass, instead of three filtered passes.' },
     ] },
 
     // ================================================================
     // 6. CAMERAS AND WEBCAMS
     // ================================================================
-    { kind: 'heading', text: 'Cameras and Webcams: a Grid of Light Measurements' },
-    { kind: 'para', text: 'A camera is an input device — the sentence surprises nobody until you test it against the definition above: light arrives from the world, and numbers cross the boundary into the machine. The anatomy is one line of optics and one grid. A lens focuses the scene onto a sensor grid, and each cell of that grid — whether the CCD you just met or its cousin CMOS — measures the light landing on it. One cell, one number; a whole grid of cells, a whole grid of numbers. A digital photograph is exactly that — a grid of measured values — and it is the doorstep on which chapter 3’s representation of images will stand.' },
-    { kind: 'para', text: 'The census runs in pixels, and three rungs cover the honest ladder. A VGA frame — the old webcam standard — is $640 \\times 480 = 307{,}200$ pixels. A 720p frame is $1280 \\times 720 = 921{,}600$ pixels. A 1080p frame is $1920 \\times 1080 = 2{,}073{,}600$ pixels — the same census that lesson 2.2, ‘Output Devices: Screens, Printers and Sound’, will meet from the screen’s side of the boundary. Table 2 lays the ladder out; every rung is the same width-times-height law you used on the scanner, which is why the camera inherits the scanner’s arithmetic wholesale.' },
-    { kind: 'table', caption: 'Table 2. The resolution ladder — the pixel census a webcam meets, and lesson 2.2 meets again from the screen’s side.', head: ['Frame', 'Grid (width x height)', 'Pixel census'], rows: [
+    { kind: 'heading', text: 'Cameras and Webcams: a Grid of Light Counters' },
+    { kind: 'para', text: 'A camera is an input device. Does that sentence surprise you? Test it against the definition above: light arrives from the world, and numbers cross the boundary into the machine. The anatomy is one line of optics and one grid. A **lens** focuses the scene onto a sensor grid. Each cell of that grid — the CCD you just met, or its cousin **CMOS** — measures the light landing on it. One cell, one number. A whole grid of cells, a whole grid of numbers. A digital photograph is exactly that: a grid of measured values. And it is the doorstep on which chapter 3’s representation of images will stand.' },
+    { kind: 'para', text: 'The census runs in pixels, and three rungs cover the honest ladder. A **VGA** frame — the old webcam standard — is $640 \\times 480 = 307{,}200$ pixels. A 720p frame is $1280 \\times 720 = 921{,}600$ pixels. A 1080p frame is $1920 \\times 1080 = 2{,}073{,}600$ pixels — the same census that lesson 2.2, ‘Output Devices: Screens, Printers and Sound’, will meet from the screen’s side of the boundary. Table 2 lays the ladder out. Every rung is the same width-times-height law you used on the scanner — which is why the camera inherits the scanner’s arithmetic wholesale.' },
+    { kind: 'table', caption: 'Table 2. The resolution ladder — the pixel census a webcam meets, rung by rung; lesson 2.2 meets the same ladder again from the screen’s side.', head: ['Frame', 'Grid (width x height)', 'Pixel census'], rows: [
       ['VGA', '640 x 480', '307,200 pixels'],
       ['720p', '1280 x 720', '921,600 pixels'],
       ['1080p', '1920 x 1080', '2,073,600 pixels'],
     ] },
-    { kind: 'example', title: 'Illustration 8. The census of a high-definition frame.', steps: [
+    { kind: 'example', title: 'Illustration 8. Counting the pixels of a high-definition frame.', steps: [
       'Take a 1080p frame: $1920$ pixels wide and $1080$ pixels tall.',
       'Multiply: $1920 \\times 1080 = 2{,}073{,}600$ pixels.',
       'Compare with 720p: $1280 \\times 720 = 921{,}600$ pixels.',
-      'So, moving up from 720p to 1080p more than doubles the census — $2{,}073{,}600$ against $921{,}600$.',
+      'So, climbing from 720p to 1080p more than doubles the census — $2{,}073{,}600$ against $921{,}600$.',
       'Hence one 1080p frame carries $2{,}073{,}600$ pixel values — the same census lesson 2.2 meets from the screen’s side.',
     ] },
-    { kind: 'para', text: 'And the webcam’s first witness is a delight, pinned and true: the world’s first webcam watched a coffee pot. The Trojan Room coffee pot, at the University of Cambridge, was watched from 1991 so that colleagues elsewhere in the building could see whether the pot was full before walking to it; the camera was switched off on 22 August 2001. The lesson inside the anecdote is the lesson of the whole section: a camera is a sensor pointed at the world, and even the world’s most trivial light — a half-empty pot — arrives as numbers.' },
-    { kind: 'callout', tone: 'historical', title: 'The first webcam watched a coffee pot', text: 'The world’s first webcam was pointed at the Trojan Room coffee pot at the University of Cambridge, online from 1991, so that colleagues could see whether the pot was worth the walk. The camera was switched off on 22 August 2001. Input devices begin in practicality, not grandeur: the genre’s founding witness is a half-empty pot.' },
-    { kind: 'callout', tone: 'insight', title: 'Note — a scanner is a slow camera', text: 'A scanner is a camera that measures one line at a time; a camera is a scanner that grabs the whole grid at once. Both end in exactly the same cargo — a grid of measured values, one number per cell. Only the sweep differs.' },
+    { kind: 'para', text: 'And the webcam’s first witness is a delight — pinned and true. The world’s first webcam watched a coffee pot. The Trojan Room coffee pot, at the University of Cambridge, was watched from 1991. Colleagues elsewhere in the building could see whether the pot was full before walking to it. The camera was switched off on 22 August 2001. The lesson inside the story is the lesson of the whole section. A camera is a sensor pointed at the world — and even the world’s most trivial light, a half-empty pot, arrives as numbers.' },
+    { kind: 'callout', tone: 'historical', title: 'The first webcam watched a coffee pot', text: 'The world’s first webcam was pointed at the Trojan Room coffee pot at the University of Cambridge. It was online from 1991, so that colleagues could see whether the pot was worth the walk. The camera was switched off on 22 August 2001. Input devices begin in practicality, not grandeur: the genre’s founding witness is a half-empty pot.' },
+    { kind: 'callout', tone: 'insight', title: 'Note — a scanner is a slow camera', text: 'A scanner is a slow camera: it measures one line at a time. A camera is a fast scanner: it grabs the whole grid at once. Both end in exactly the same cargo — a grid of measured values, one number per cell. Only the sweep differs.' },
 
     // ================================================================
     // 7. MICROPHONES
     // ================================================================
-    { kind: 'heading', text: 'Microphones: Pressure Becomes Numbers' },
-    { kind: 'para', text: 'Sound is the last physical act on our map, and it is a wave: air pressure rising and falling, thousands of times each second, wherever there is something to hear. The microphone’s job is to turn that pressure into numbers, and two families of mechanism do it. The dynamic microphone is coil-and-magnet: the wave pushes a diaphragm, the diaphragm drags a coil through a magnet’s field, and the moving coil induces a voltage — pressure becomes an electrical signal. The condenser microphone is a charged plate: the wave pushes one plate of a charged capacitor, the capacitance changes, and the change is read as a voltage. Coil-and-magnet versus charged plate — both end in a voltage that mirrors the pressure.' },
-    { kind: 'para', text: 'Then comes sampling, the digitizing beat. The machine cannot chew a smooth wave; it measures it — thousands of times each second — and keeps each measurement as a number. The CD-quality standard runs at $44{,}100$ measurements per second per channel, and stereo runs two channels, so a CD-quality stereo stream feeds the machine $44{,}100 \\times 2 = 88{,}200$ samples every second. Say the number slowly: eighty-eight thousand two hundred samples, per second, from two channels of one room. The full theory of sampling — why $44{,}100$, and what a sample can faithfully carry — belongs to lesson 2.2’s output side, where sound returns through speakers; this section needs only the conversion.' },
-    { kind: 'callout', tone: 'definition', title: 'Definition — sampling', text: '`Sampling` is said to be the act of measuring a continuous wave at regular, tiny intervals and keeping each measurement as a number. Thus a microphone plus sampling turns a pressure wave into a stream of numbers — $44{,}100$ per second per channel at CD quality, $88{,}200$ for the two channels of stereo.' },
-    { kind: 'example', title: 'Illustration 9. Pressure becomes a stereo census.', steps: [
-      'Take CD-quality stereo: $44{,}100$ samples per second for each channel.',
+    { kind: 'heading', text: 'Microphones: Sound Becomes Numbers' },
+    { kind: 'para', text: 'Sound is the last physical act on our map — and it is a wave. Air pressure rises and falls, thousands of times each second, wherever there is something to hear. The microphone’s job is to turn that pressure into numbers, and two families of mechanism do it. The **dynamic microphone** is coil-and-magnet: the wave pushes a **diaphragm** — a little drum-skin — and the drum-skin drags a coil through a magnet’s field. The moving coil induces a voltage: pressure has become an electrical signal. The **condenser microphone** is a charged plate: the wave pushes one plate of a charged capacitor, the capacitance changes, and the change is read as a voltage. Coil-and-magnet versus charged plate — both end in a voltage that mirrors the pressure.' },
+    { kind: 'para', text: 'Then comes **sampling** — the digitizing beat. The machine cannot chew a smooth wave. So it measures the wave — thousands of times each second — and keeps each measurement as a number. The CD-quality standard runs at $44{,}100$ measurements per second, per channel. Stereo runs two channels — so a CD-quality stereo stream feeds the machine $44{,}100 \\times 2 = 88{,}200$ samples every second. Say the number slowly: eighty-eight thousand two hundred samples, every second, from two channels of one room. The full theory of sampling — why $44{,}100$, and what a sample can faithfully carry — belongs to lesson 2.2’s output side, where sound returns through speakers. This section needs only the conversion.' },
+    { kind: 'callout', tone: 'definition', title: 'Definition — sampling', text: '`Sampling` is said to be the act of measuring a continuous wave at regular, tiny intervals and keeping each measurement as a number. In five-year-old words: the wave is a long wiggly line, and sampling takes tiny bites of it. One bite, one number — tens of thousands of bites every second. Thus a microphone plus sampling turns a pressure wave into a stream of numbers — $44{,}100$ per second per channel at CD quality, $88{,}200$ for the two channels of stereo.' },
+    { kind: 'example', title: 'Illustration 9. Sound pressure becomes a stereo census.', steps: [
+      'Take CD-quality stereo: $44{,}100$ samples each second, for each channel.',
       'Count the channels: stereo means two — a left channel and a right channel.',
       'Multiply: $44{,}100 \\times 2 = 88{,}200$ samples per second in total.',
       'So, the microphone’s pressure wave has become a stream of numbers — $88{,}200$ of them every second.',
       'Hence CD-quality stereo feeds the machine $88{,}200$ samples each second.',
     ] },
-    { kind: 'formula', name: 'The stereo samples law', latex: 'S = 2 \\times 44{,}100 = 88{,}200', note: 'CD-quality stereo: 44,100 samples per second per channel, two channels — 88,200 samples every second.' },
-    { kind: 'para', text: 'Depth is the census’s second half. Each sample is stored in a fixed number of bits, and the depth sets how finely the loudness can be named. An $8$-bit sample distinguishes $2^8 = 256$ levels; a $16$-bit sample distinguishes $2^{16} = 65{,}536$ — two hundred fifty-six times as many. The powers-of-two census from chapter 1 returns here too: audio depth is the same ladder as scanner colour depth, climbed in a different unit. Illustration 10 climbs it once, slowly.' },
+    { kind: 'formula', name: 'The stereo samples law', latex: 'S = 2 \\times 44{,}100 = 88{,}200', note: 'CD-quality stereo: 44,100 samples per second per channel, times two channels — 88,200 samples every second.' },
+    { kind: 'para', text: 'Depth is the census’s second half. Each sample is stored in a fixed number of bits, and the depth sets how finely the loudness can be named. An $8$-bit sample distinguishes $2^8 = 256$ levels. A $16$-bit sample distinguishes $2^{16} = 65{,}536$ — two hundred fifty-six times as many. The powers-of-two census from chapter 1 returns here too: audio depth is the same ladder as scanner colour depth, climbed in a different unit. Illustration 10 climbs it once, slowly.' },
     { kind: 'example', title: 'Illustration 10. How many loudnesses can a number name?', steps: [
       'Take a $16$-bit audio sample: each measurement is stored in $16$ bits.',
       'Count the levels: $2^{16} = 65{,}536$ distinguishable values.',
@@ -687,28 +687,28 @@ const lesson21: Lesson = {
       'Divide: $65{,}536 \\div 256 = 256$ — a $16$-bit sample distinguishes $256$ times as many levels as an $8$-bit one.',
       'Hence $16$-bit audio names each loudness out of $65{,}536$ possible values — $256$ times the $256$ of $8$-bit.',
     ] },
-    { kind: 'para', text: 'One honest naming closes the section. Speech recognition is software, not a microphone: the microphone’s business ends at samples, and the software that turns those numbers back into words is another discipline’s door. The usability questions around speaking to machines belong to lesson 2.3, ‘Interacting Well: the First Usability Instincts’, and beyond it to the shelf’s book ‘Human-Computer Interaction’ — both of which pick up exactly where this census stops.' },
+    { kind: 'para', text: 'One honest naming closes the section. **Speech recognition** is software, not a microphone. The microphone’s business ends at samples; the software that turns those numbers back into words is another discipline’s door. The usability questions around speaking to machines belong to lesson 2.3, ‘Interacting Well: the First Usability Instincts’ — and beyond it to the shelf’s book ‘Human-Computer Interaction’. Both pick up exactly where this census stops.' },
     { kind: 'terms', items: [
-      { term: 'Dynamic microphone', def: 'coil-and-magnet: the wave pushes a diaphragm, the moving coil induces a voltage — pressure becomes signal.' },
-      { term: 'Condenser microphone', def: 'charged plate: the wave changes the capacitance of a charged plate pair, read as a voltage.' },
-      { term: 'Sampling', def: 'measuring a continuous wave at regular, tiny intervals, keeping each measurement as a number.' },
+      { term: 'Dynamic microphone', def: 'coil-and-magnet: the wave pushes a diaphragm (a little drum-skin), the moving coil induces a voltage — pressure becomes signal.' },
+      { term: 'Condenser microphone', def: 'charged plate: the wave pushes on a charged plate pair, the capacitance changes, and the change is read as a voltage.' },
+      { term: 'Sampling', def: 'taking tiny, regular bites of a smooth wave — each bite kept as a number.' },
       { term: 'Speech recognition', def: 'software that turns a microphone’s samples back into words — named here, taught elsewhere.' },
     ] },
 
     // ================================================================
     // 8. SENSORS AND THE WIDER CENSUS
     // ================================================================
-    { kind: 'heading', text: 'Sensors and the Wider Census' },
-    { kind: 'para', text: 'Step off the desk and the census widens, but the boundary does not change. The barcode reader is a laser sweep over stripes: dark stripes absorb the light, light stripes reflect it, and the pattern of dark and light is read as a code — a number naming a product. The biometric reader is the same idea pointed at you: a fingerprint reader images the ridge pattern of a fingertip and turns it into a template of numbers. And inside the embedded chips that chapter 1’s census met — the ones inside kettles, cars and watches — sit sensors: temperature sensors, motion sensors, accelerometers, each a whole input unit scaled down to a chip’s size. A sensor is an input device the way a keyswitch is one: physical act in, number out.' },
-    { kind: 'callout', tone: 'insight', title: 'Note — scale is the only difference', text: 'Chapter 1’s census met embedded chips — whole computers the size of a coin. A temperature sensor beside such a chip is the same unit as the keyboard on your desk, differing only in scale: one physical act in, one number out. The census table’s three columns — device, physical act, numbers — never change width.' },
-    { kind: 'para', text: 'The census is honest about its own edges. We have walked keyboards, pointing devices, touchscreens, scanners, cameras, microphones, barcode readers, biometric readers and chip-scale sensors — the working census of the desktop-and-device world, deliberately a first meeting. Deeper doors — digitizer tablets, game controllers, VR gloves, instrument sensors — open elsewhere on the shelf, and each opens onto the same boundary. What never changes, door to door, is the conversion itself: every device on the list accepts a physical act and delivers numbers.' },
+    { kind: 'heading', text: 'Sensors: the Census Widens' },
+    { kind: 'para', text: 'Step off the desk, and the census widens — but the boundary does not change. The **barcode reader** is a laser sweep over stripes. Dark stripes drink the light; light stripes bounce it back. The pattern of dark and light is read as a code — a number naming a product. The **biometric reader** is the same idea pointed at you. A fingerprint reader images the ridge pattern of a fingertip and turns it into a template of numbers. And inside the embedded chips that chapter 1’s census met — the ones inside kettles, cars and watches — sit **sensors**: temperature sensors, motion sensors, accelerometers. Each is a whole input unit scaled down to a chip’s size. A sensor is an input device the way a keyswitch is one: physical act in, number out.' },
+    { kind: 'callout', tone: 'insight', title: 'Note — scale is the only difference', text: 'Chapter 1’s census met embedded chips — whole computers the size of a coin. A temperature sensor beside such a chip is the same unit as the keyboard on your desk. Only the size differs. One physical act in, one number out. The census table’s three columns — device, physical act, numbers — never change width.' },
+    { kind: 'para', text: 'The census is honest about its own edges. We have walked keyboards, pointing devices, touchscreens, scanners, cameras, microphones, barcode readers, biometric readers and chip-scale sensors. That is the working census of the desktop-and-device world — deliberately a first meeting. Deeper doors — digitizer tablets, game controllers, VR gloves, instrument sensors — open elsewhere on the shelf. And every door opens onto the same boundary. What never changes, door to door, is the conversion itself: every device on the list accepts a physical act and delivers numbers.' },
 
     // ================================================================
     // 9. THE INPUT CENSUS (SYNTHESIS)
     // ================================================================
     { kind: 'heading', text: 'The Input Census: Every Device Is a Transducer' },
-    { kind: 'para', text: 'From the above discussion, it follows that every input device is at root one machine: a transducer stood at the boundary, converting a physical act — a press, a slide, a touch, a sweep, a photon, a pressure — into numbers the machine can chew. The device’s name tells you the physical act; the number stream’s name — scan code, count, coordinate, pixel, sample, reading — tells you the machine’s side of the handshake. Table 3 files the whole lesson in ten rows, and the roman list beneath it is the take-away list to carry forward.' },
-    { kind: 'callout', tone: 'definition', title: 'Definition — transducer', text: 'A `transducer` is said to be any device that converts a physical quantity into another form — in this lesson’s census, into numbers a machine can chew. Thus every input device is a transducer stood at the boundary: the keyboard transduces a press into a scan code, the mouse a slide into counts, the scanner a page into a pixel grid, the microphone a pressure wave into samples.' },
+    { kind: 'para', text: 'From the above discussion, one thing follows. Every input device is, at root, one machine — a transducer stood at the boundary. It converts a physical act (a press, a slide, a touch, a sweep, a photon, a pressure) into numbers the machine can chew. The device’s name tells you the physical act. The number stream’s name — scan code, count, coordinate, pixel, sample, reading — tells you the machine’s side of the handshake. Table 3 files the whole lesson in ten rows, and the roman list beneath it is the take-away list to carry forward.' },
+    { kind: 'callout', tone: 'definition', title: 'Definition — transducer', text: 'A `transducer` is said to be any device that converts a physical quantity into another form — in this lesson’s census, into numbers a machine can chew. In five-year-old words: a transducer is a turning-into-numbers machine — whatever you do, out comes a number. Thus every input device is a transducer stood at the boundary. The keyboard transduces a press into a scan code, the mouse a slide into counts, the scanner a page into a pixel grid, the microphone a pressure wave into samples.' },
     { kind: 'list', marker: 'roman', items: [
       '(i) Input is the cycle’s first beat: every input device carries a physical act across the boundary as numbers — the I of I→P→O→S.',
       '(ii) The keyboard reports scan codes — positions — and software, never the switch, decides the letter.',
@@ -719,7 +719,7 @@ const lesson21: Lesson = {
       '(vii) Every input device is a transducer: physical act in, numbers out — the whole lesson in one line.',
       '(viii) The output half of the handshake — screens, printers, sound — is lesson 2.2’s walk, begun from the other side of the same boundary.',
     ] },
-    { kind: 'table', caption: 'Table 3. The input census — every device converts a physical act into numbers the machine can chew.', head: ['Device', 'Physical act it converts', 'Numbers the machine receives'], rows: [
+    { kind: 'table', caption: 'Table 3. The input census: every device takes a physical act and turns it into numbers the machine can chew — ten rows, one law.', head: ['Device', 'Physical act it converts', 'Numbers the machine receives'], rows: [
       ['Keyboard', 'a press on a key', 'a scan code, then a character'],
       ['Mouse or touchpad', 'a slide across a surface', 'counts of motion'],
       ['Trackball', 'a roll of the ball', 'counts of motion'],
@@ -731,13 +731,13 @@ const lesson21: Lesson = {
       ['Biometric reader', 'a fingertip’s ridge pattern', 'a numeric template'],
       ['Embedded sensor', 'temperature, motion, acceleration', 'a reading — a number'],
     ] },
-    { kind: 'para', text: 'The handshake now stands half-complete: you know how the human’s acts become the machine’s numbers. The other half — how the machine’s numbers become human experience again, through screens, printers and speakers — is the very next lesson, 2.2, ‘Output Devices: Screens, Printers and Sound’, which meets the same censuses (pixels, samples) from the other side. Between the two halves sits a question neither can answer alone: how should the handshake be designed so that humans stay comfortable? That is lesson 2.3, ‘Interacting Well: the First Usability Instincts’, and beyond it the shelf’s book ‘Human-Computer Interaction’. For now, one sentence carries the whole lesson: input is a conversion — physical act in, numbers out — performed by a transducer at the boundary, one press, one count, one coordinate, one pixel, one sample at a time.' },
+    { kind: 'para', text: 'The handshake now stands half-complete. You know how the human’s acts become the machine’s numbers. The other half — how the machine’s numbers become human experience again, through screens, printers and speakers — is the very next lesson, 2.2, ‘Output Devices: Screens, Printers and Sound’. It meets the same censuses (pixels, samples) from the other side. And between the two halves sits a question neither can answer alone: how should the handshake be designed, so humans stay comfortable? That is lesson 2.3, ‘Interacting Well: the First Usability Instincts’, and beyond it the shelf’s book ‘Human-Computer Interaction’. For now, one sentence carries the whole lesson. Input is a conversion — physical act in, numbers out — performed by a transducer at the boundary, one press, one count, one coordinate, one pixel, one sample at a time.' },
 
     // ================================================================
     // 10. EXAM CORNER
     // ================================================================
     { kind: 'heading', text: 'Exam Corner: What the Papers Ask' },
-    { kind: 'callout', tone: 'exam', title: 'Exam corner — what the papers ask', text: 'Banking and SSC-style computer-awareness papers, and school and board examinations, keep a small and stable set of asks here (all exam-style — original items in the examination idiom, not real past-paper questions): (i) classify-the-device questions — ‘which of the following is an input device?’; (ii) the QWERTY history chain — devised by Sholes in the early 1870s, patent application October 1867, Remington No. 2 of 1878; (iii) the mouse’s inventor-history chain — Engelbart’s team at SRI, patent applied 1967 and received 1970, first public demo 9 December 1968; (iv) resistive versus capacitive — pressure versus field; (v) scanner DPI arithmetic — the ×4 census. Master the input census table above and each of the five asks reduces to a lookup.' },
+    { kind: 'callout', tone: 'exam', title: 'Exam corner — what the papers ask', text: 'What do the papers ask here? A small, stable list. Banking and SSC-style computer-awareness papers, and school and board examinations, keep five asks (all exam-style — original items in the examination idiom, not real past-paper questions). Count them on your fingers. (i) Classify-the-device questions — ‘which of the following is an input device?’. (ii) The QWERTY history chain — devised by Sholes in the early 1870s, patent application October 1867, Remington No. 2 of 1878. (iii) The mouse’s inventor-history chain — Engelbart’s team at SRI, patent applied 1967 and received 1970, first public demo 9 December 1968. (iv) Resistive versus capacitive — pressure versus field. (v) Scanner DPI arithmetic — the ×4 census. Master the input census table above, and each of the five asks shrinks to a lookup.' },
 
     // ================================================================
     // 11. CHECK YOUR UNDERSTANDING (QUIZ)
@@ -748,31 +748,31 @@ const lesson21: Lesson = {
         q: 'Which one of the following is an input device?',
         options: ['A monitor', 'A speaker', 'A keyboard', 'A laser printer'],
         answer: 2,
-        explain: 'A keyboard carries data INTO the machine: each press sends a scan code across the boundary, which is the definition of an input device. A monitor and a laser printer only display or print results coming out of the machine, and a speaker turns numbers into sound going out — all three are output devices, the subject of lesson 2.2. Hence only the keyboard qualifies.',
+        explain: 'A keyboard carries data INTO the machine: every press sends a scan code across the boundary — the very definition of an input device. A monitor and a laser printer only show or print results coming out. A speaker turns numbers into sound going out. All three are output devices — the subject of lesson 2.2. Hence only the keyboard qualifies.',
       },
       {
         q: 'You press the A key. What crosses from the keyboard into the operating system first?',
         options: ['A scan code naming the key', 'A pixel of the letter A', 'An audio sample', 'A print job'],
         answer: 0,
-        explain: 'The keyboard’s controller issues a scan code — a number naming the key’s position — and the driver translates it into a character afterwards. A pixel is a picture element on the output side, not something a keyboard sends. An audio sample belongs to a microphone’s stream, and a print job belongs to printers. Hence the first crossing is the scan code.',
+        explain: 'The keyboard’s controller issues a scan code — a number naming the key’s position. Only afterwards does the driver translate it into a character. A pixel is a picture element on the screen side — keyboards never send those. An audio sample belongs to a microphone’s stream, and a print job belongs to printers. Hence the first crossing is the scan code.',
       },
       {
         q: 'A page is scanned at 300 DPI and rescanned at 600 DPI. The pixel census becomes —',
         options: ['exactly 2 times larger', 'exactly 4 times larger', 'exactly 8 times larger', 'unchanged'],
         answer: 1,
-        explain: 'Doubling the DPI doubles the linear count in both directions — width and height — and 2 × 2 = 4, the ×4 law derived in this lesson ($8{,}415{,}000$ pixels become $33{,}660{,}000$). Two times would ignore the second dimension; eight or sixteen times has no source in the geometry; and ‘unchanged’ contradicts the arithmetic outright. Hence the census is exactly four times larger.',
+        explain: 'Doubling the DPI doubles the linear count both ways — width and height — and 2 × 2 = 4, the ×4 law derived in this lesson ($8{,}415{,}000$ pixels become $33{,}660{,}000$). Two times would forget the second dimension. Eight or sixteen times has no source in the geometry. And ‘unchanged’ contradicts the arithmetic outright. Hence the census is exactly four times larger.',
       },
       {
         q: 'The IBM Simon, released on August 16, 1994, carried which kind of touchscreen?',
         options: ['A capacitive multi-touch screen', 'A resistive touchscreen', 'A laser-projected keyboard', 'A CCD line sensor'],
         answer: 1,
-        explain: 'The Simon carried a 4.5-inch resistive touchscreen — the pressure-reading sandwich — and is widely considered the first touchscreen phone. The capacitive multi-touch era opened later, in 2007, so option (a) names the wrong era. A laser-projected keyboard is an input gadget rather than a screen technology, and a CCD line sensor is a scanner’s measuring strip, not a touchscreen. Hence the Simon was resistive.',
+        explain: 'The Simon carried a 4.5-inch resistive touchscreen — the pressure-reading sandwich — and it is widely considered the first touchscreen phone. The capacitive multi-touch era opened later, in 2007, so option (a) names the wrong era. A laser-projected keyboard is an input gadget, not a screen technology. A CCD line sensor is a scanner’s measuring strip, not a touchscreen. Hence the Simon was resistive.',
       },
       {
         q: 'How many pixels does one 1920 × 1080 frame carry?',
         options: ['307,200', '921,600', '16,777,216', '2,073,600'],
         answer: 3,
-        explain: 'The census is width times height: $1920 \\times 1080 = 2{,}073{,}600$ pixels. The distractors are censuses borrowed from elsewhere in the lesson: $307{,}200$ is a VGA frame ($640 \\times 480$), $921{,}600$ is 720p ($1280 \\times 720$), and $16{,}777{,}216$ is the 24-bit colour count, not a pixel census. Hence one 1080p frame carries $2{,}073{,}600$ pixels.',
+        explain: 'The census is width times height: $1920 \\times 1080 = 2{,}073{,}600$ pixels. The wrong options are censuses borrowed from elsewhere in the lesson. $307{,}200$ is a VGA frame ($640 \\times 480$). $921{,}600$ is 720p ($1280 \\times 720$). $16{,}777{,}216$ is the 24-bit colour count — not a pixel census at all. Hence one 1080p frame carries $2{,}073{,}600$ pixels.',
       },
     ] },
 
@@ -780,15 +780,15 @@ const lesson21: Lesson = {
     // 12. PRACTICE SETS (15 exercises: L1x2, L2x2, L3x3, L4x3, L5x3, L6x2)
     // ================================================================
     { kind: 'heading', text: 'Practice Sets' },
-    { kind: 'para', text: 'The sets below climb the shelf’s six rungs, L1 to L6: L1 begins, L2 consolidates, L3 advances, L4 trains the examination idiom (every L4 item is exam-style — an original item in the examination idiom, not a real past-paper question), L5 works at professional depth, and L6 argues and proves. Work every solution chain with a pencil; the connectives are the method, and the figures inside the solutions are the arithmetic drawn.' },
+    { kind: 'para', text: 'The sets below climb the shelf’s six rungs, L1 to L6. L1 begins. L2 consolidates. L3 advances. L4 trains the examination idiom — and every L4 item is exam-style, an original item in the examination idiom, not a real past-paper question. L5 works at professional depth. L6 argues and proves. Work every solution chain with a pencil. The connectives are the method, and the figures inside the solutions are the arithmetic, drawn.' },
     { kind: 'exercises', sets: [
       {
         level: 'L1',
         questions: [
           {
-            q: 'A US Letter page measures $8.5$ inches by $11$ inches. It is scanned once at $300$ DPI and once at $600$ DPI. Find the pixel census of each scan, and state how the two censuses compare.',
+            q: 'A US Letter page measures $8.5$ inches by $11$ inches. It is scanned once at $300$ DPI and once at $600$ DPI. Count the pixels of each scan, and say how the two censuses compare.',
             solution: [
-              'Take the page: $8.5$ inches wide, $11$ inches tall, scanned first at $300$ DPI.',
+              'Take the page: $8.5$ inches wide, $11$ inches tall, and scan it first at $300$ DPI.',
               'Multiply the width: $8.5 \\times 300 = 2550$ pixels across.',
               'Multiply the height: $11 \\times 300 = 3300$ pixels down.',
               'Now, take the area: $2550 \\times 3300 = 8{,}415{,}000$ pixels — the 300-DPI census.',
@@ -798,11 +798,11 @@ const lesson21: Lesson = {
             ],
             answer: '300 DPI: 2550 × 3300 = 8,415,000 px; 600 DPI: 5100 × 6600 = 33,660,000 px — exactly 4×.',
             figures: [
-              { caption: 'The ×4 ladder for one US Letter page: each doubling of DPI doubles the linear counts and quadruples the census — 8,415,000 at the 300-DPI rung, 33,660,000 at the 600-DPI rung.', svg: in21DpiLadderSvg() },
+              { caption: 'The ×4 ladder for one US Letter page: every doubling of DPI doubles the linear counts and quadruples the census — 8,415,000 at the 300-DPI rung, 33,660,000 at the 600-DPI rung.', svg: in21DpiLadderSvg() },
             ],
           },
           {
-            q: 'A typist sustains $60$ words per minute at the standard $5$ characters per word. Express this as a character rate per minute and per second.',
+            q: 'A typist keeps up $60$ words per minute at the standard $5$ characters per word. Say the rate in characters per minute, and then in characters per second.',
             solution: [
               'Take the given rate: $60$ words per minute, at the convention of $5$ characters per word.',
               'Multiply: $60 \\times 5 = 300$ characters per minute.',
@@ -812,7 +812,7 @@ const lesson21: Lesson = {
             ],
             answer: '60 WPM × 5 = 300 characters per minute = 5 characters per second.',
             figures: [
-              { caption: 'The typing-rate strip: 60 words per minute, times 5 characters per word, gives 300 characters per minute — and 5 every second.', svg: in21TypingRateSvg() },
+              { caption: 'The typing-rate strip: 60 words per minute, times 5 characters per word, gives 300 characters per minute — which is 5 characters every second.', svg: in21TypingRateSvg() },
             ],
           },
         ],
@@ -821,31 +821,31 @@ const lesson21: Lesson = {
         level: 'L2',
         questions: [
           {
-            q: 'An $800$-CPI mouse is slid $2$ inches to the right. How many counts does it report? If the same mouse were slid twice as far, what would happen to the count?',
+            q: 'An $800$-CPI mouse slides $2$ inches to the right. How many counts does it report? And if the same mouse slid twice as far, what would happen to the count?',
             solution: [
               'Take the mouse: its sensor reports $800$ counts for every inch of travel.',
               'Multiply by the distance: $800 \\times 2 = 1600$ counts for the $2$-inch slide.',
-              'Now, consider twice the distance: twice the inches at the same CPI gives twice the counts — the count tracks the distance.',
+              'Now, think about twice the distance: twice the inches at the same CPI gives twice the counts — the count follows the distance.',
               'Check the units: counts per inch times inches leaves plain counts, a pure number the machine adds to the pointer position.',
               'Hence the $2$-inch slide reports $1600$ counts, and a slide twice as far would report twice as many. (The ruler figure shows the two inches as two 800-count segments.)',
             ],
             answer: '800 CPI × 2 inches = 1600 counts; twice the distance would give twice the counts.',
             figures: [
-              { caption: 'The counting mouse: an 800-CPI sensor reports 800 counts per inch, so the 2-inch slide reports 1600 counts in all.', svg: in21MouseCountsSvg() },
+              { caption: 'The counting mouse: an 800-CPI sensor reports 800 counts for every inch, so the 2-inch slide reports 1600 counts in all.', svg: in21MouseCountsSvg() },
             ],
           },
           {
-            q: 'Count the letters on the three QWERTY letter rows, verify the total, and name the eight home keys.',
+            q: 'Count the letters on the three QWERTY letter rows, check the total, and name the eight home keys.',
             solution: [
               'Take the three rows as printed: QWERTYUIOP, ASDFGHJKL, ZXCVBNM.',
               'Count each row: $10$, $9$ and $7$ letters.',
               'Add them: $10 + 9 + 7 = 26$ letters.',
-              'Check: the English alphabet has exactly $26$ letters and none repeats across the rows, so the census closes at $26$.',
+              'Check: the English alphabet has exactly $26$ letters, none repeats across the rows, and the census closes at $26$.',
               'Hence the rows carry $26$ letters, and the home keys are A S D F … J K L ; — eight of them, with G and H between. (The strip figure shows the eight highlighted.)',
             ],
             answer: '10 + 9 + 7 = 26 letters; home keys: A S D F … J K L ; (8 keys).',
             figures: [
-              { caption: 'The home row at a glance: eight highlighted home keys — A S D F … J K L ; — with G and H unhighlighted between them.', svg: in21HomeRowSvg() },
+              { caption: 'The home row at a glance: eight highlighted home keys — A S D F … J K L ; — and G and H plain between them.', svg: in21HomeRowSvg() },
             ],
           },
         ],
@@ -854,7 +854,7 @@ const lesson21: Lesson = {
         level: 'L3',
         questions: [
           {
-            q: 'Compute the pixel census of a 1080p frame ($1920 \\times 1080$) and of a 720p frame ($1280 \\times 720$), and compare them.',
+            q: 'Count the pixels of a 1080p frame ($1920 \\times 1080$) and of a 720p frame ($1280 \\times 720$), then compare the two.',
             solution: [
               'Take 1080p first: $1920$ pixels wide and $1080$ pixels tall.',
               'Multiply: $1920 \\times 1080 = 2{,}073{,}600$ pixels.',
@@ -864,11 +864,11 @@ const lesson21: Lesson = {
             ],
             answer: '1080p: 2,073,600 px; 720p: 921,600 px — 1080p carries a little over twice as many.',
             figures: [
-              { caption: 'The pixel-census ladder drawn to scale: VGA (307,200 pixels) inside 720p (921,600) inside 1080p (2,073,600).', svg: in21ResolutionLadderSvg() },
+              { caption: 'The pixel-census ladder drawn to scale: VGA (307,200 pixels) nests inside 720p (921,600), which nests inside 1080p (2,073,600).', svg: in21ResolutionLadderSvg() },
             ],
           },
           {
-            q: 'Classify each of the following as an input device or an output device: (i) a keyboard, (ii) a monitor, (iii) a barcode reader, (iv) a speaker.',
+            q: 'Sort each of these into input device or output device: (i) a keyboard, (ii) a monitor, (iii) a barcode reader, (iv) a speaker.',
             solution: [
               'Take each device in turn and ask only one question: does data cross INTO the machine, or OUT of it?',
               '(i) A keyboard: each press sends a scan code in — an input device.',
@@ -880,7 +880,7 @@ const lesson21: Lesson = {
             answer: 'Input devices: the keyboard and the barcode reader; output devices: the monitor and the speaker.',
           },
           {
-            q: 'A scanner stores each pixel’s colour in $24$ bits. How many distinguishable colour values can one pixel take, and how many levels does each colour channel carry?',
+            q: 'A scanner stores each pixel’s colour in $24$ bits. How many colour values can one pixel tell apart, and how many levels does each colour channel carry?',
             solution: [
               'Take the $24$ bits as three $8$-bit colour channels.',
               'One channel: $2^8 = 256$ levels.',
@@ -898,7 +898,7 @@ const lesson21: Lesson = {
           {
             q: 'Exam-style (an original item in the examination idiom, not a real past-paper question): Which of the following is an input device? (a) a plotter (b) a trackball (c) a line printer (d) a visual display unit.',
             solution: [
-              'Test each option against the one question that matters: does it carry data into the machine?',
+              'Test each option with the one question that matters: does it carry data into the machine?',
               '(a) A plotter draws on paper — output. So, (a) fails.',
               '(b) A trackball is a mouse turned upside down: rolling the ball sends counts in — input. So, (b) passes.',
               '(c) A line printer prints lines of output. So, (c) fails.',
@@ -910,7 +910,7 @@ const lesson21: Lesson = {
           {
             q: 'Exam-style (an original item in the examination idiom, not a real past-paper question): The first public demonstration of the computer mouse took place — (a) at SRI in 1970, when the patent was granted (b) on 9 December 1968, at the ACM/IEEE Fall Joint Computer Conference in San Francisco (c) in October 1867, with the QWERTY patent application (d) in 1878, with the Remington No. 2.',
             solution: [
-              'Recall the mouse’s paper trail: Engelbart’s team at SRI applied for the patent in 1967 and received it in 1970 — so (a) confuses the grant with the demo.',
+              'Recall the mouse’s paper trail: Engelbart’s team at SRI applied for the patent in 1967 and received it in 1970 — so (a) mixes up the grant with the demo.',
               'The demonstration itself: 9 December 1968, at the ACM/IEEE Fall Joint Computer Conference in San Francisco — the ‘Mother of All Demos’. So, (b) matches.',
               'October 1867 belongs to Sholes’s QWERTY patent application, decades before the electronic mouse. So, (c) fails.',
               '1878 belongs to the Remington No. 2 typewriter. So, (d) fails.',
@@ -936,7 +936,7 @@ const lesson21: Lesson = {
         level: 'L5',
         questions: [
           {
-            q: 'CD-quality stereo audio is sampled at $44{,}100$ samples per second per channel. Find the total number of samples the machine receives each second, and explain why the count doubles.',
+            q: 'CD-quality stereo audio is sampled at $44{,}100$ samples per second per channel. Count the total samples the machine receives each second, and explain why the count doubles.',
             solution: [
               'Take the per-channel rate: $44{,}100$ samples every second, for one channel.',
               'Count the channels: stereo means two — a left channel and a right channel.',
@@ -946,11 +946,11 @@ const lesson21: Lesson = {
             ],
             answer: '44,100 × 2 = 88,200 samples per second.',
             figures: [
-              { caption: 'One second of CD-quality stereo, schematically: two channels of 44,100 ticks each — 88,200 samples in all (not to scale).', svg: in21SamplingRulerSvg() },
+              { caption: 'One second of CD-quality stereo, drawn schematically: two channels of 44,100 ticks each — 88,200 samples in all (not to scale).', svg: in21SamplingRulerSvg() },
             ],
           },
           {
-            q: 'An audio sample stored in $16$ bits can distinguish how many loudness levels? How many times more than an $8$-bit sample?',
+            q: 'An audio sample stored in $16$ bits can tell apart how many loudness levels? And how many times more than an $8$-bit sample?',
             solution: [
               'Take the sample depth: $16$ bits per measurement.',
               'Count the levels: $2^{16} = 65{,}536$.',
@@ -961,7 +961,7 @@ const lesson21: Lesson = {
             answer: '65,536 levels; 256 times the 256 levels of 8-bit.',
           },
           {
-            q: 'A VGA webcam frame is $640 \\times 480$ pixels. Find its pixel census, and determine how many VGA censuses make up one 720p frame’s census.',
+            q: 'A VGA webcam frame is $640 \\times 480$ pixels. Count its pixels, and work out how many VGA censuses fit inside one 720p frame’s census.',
             solution: [
               'Take the VGA frame: $640$ wide and $480$ tall.',
               'Multiply: $640 \\times 480 = 307{,}200$ pixels.',
@@ -989,7 +989,7 @@ const lesson21: Lesson = {
             answer: 'N(2D) = 4 N(D): doubling the DPI exactly quadruples the pixel count, for any page.',
           },
           {
-            q: 'Argue that every input device met in this lesson — keyboard, mouse, touchscreen, scanner, camera, microphone, sensor — is at heart a transducer: a physical act become numbers. Support the claim with the census.',
+            q: 'Argue that every input device met in this lesson — keyboard, mouse, touchscreen, scanner, camera, microphone, sensor — is at heart a transducer: a physical act turned into numbers. Back the claim with the census.',
             solution: [
               'Take the definition: a transducer converts a physical quantity into another form — here, into numbers a machine can chew.',
               'The keyboard converts a press into a scan code — a number naming a key.',
@@ -1411,11 +1411,11 @@ const lesson22: Lesson = {
     'digital sound and the DAC'
   ],
   objectives: [
-    'explain how the output unit turns the machine’s finished numbers into light, ink and pressure waves',
-    'count the pixels of a screen, and check a “16:9” label with arithmetic',
-    'distinguish impact from non-impact printers, and walk the laser printer’s six-beat cycle',
-    'compute dots per square inch, pixel density and the frame budget',
-    'compute the CD’s bitrate, and argue via Nyquist why 44.1 kHz covers human hearing'
+    'By the end of this lesson you can tell how the output unit turns the machine’s finished numbers into light, ink and pressure waves.',
+    'By the end of this lesson you can count a screen’s pixels, and check a “16:9” label with a little sum.',
+    'By the end of this lesson you can tell impact printers apart from non-impact ones, and walk the laser printer’s six beats in order.',
+    'By the end of this lesson you can work out dots per square inch, pixel density and the frame budget.',
+    'By the end of this lesson you can work out the CD’s bitrate, and argue via Nyquist why 44.1 kHz covers every sound the human ear can catch.'
   ],
   prerequisites: ['cf-the-basic-structure-and-operation-of-the-computer', 'cf-input-devices-the-human-handshake'],
   sources: ['cs-cf-web-ground'],
@@ -1423,101 +1423,101 @@ const lesson22: Lesson = {
     // ---------------- the output half of the handshake ----------------
     {
       kind: 'para',
-      text: 'Lesson 2.1 “Input Devices: the Human Handshake” walked the human’s acts across the boundary and into the machine: keypresses, clicks, photographs, spoken words — everything the machine needed to know arrived as numbers. This lesson walks the same boundary in the opposite direction. The machine has finished its processing, and the result — still just numbers — must cross back out and become something a human can perceive. That crossing is the third beat of the cycle you met in chapter 1: Input, Processing, Output, Storage. This lesson is the O of I→P→O→S — the output half of the handshake.'
+      text: 'In lesson 2.1 you watched the human’s acts walk INTO the machine. Keypresses. Clicks. Photographs. Spoken words. Every one of them arrived as numbers. Now walk the same road the other way. The machine has finished its work. The result is still just numbers. Those numbers must cross back out of the machine. And they must become something a human can see, touch or hear. Remember the four beats of chapter 1? Input, Processing, Output, Storage. This crossing is beat three — Output. This lesson is the O of I→P→O→S — the output half of the handshake.'
     },
-    { kind: 'image', src: '/figures/computer-fundamentals/cf-2-2-output.webp', alt: 'A printer ejecting a glossy printed page.', caption: 'The handshake returns: numbers become light for the eye, ink for the hand and pressure for the ear. The output half of the boundary begins where the processing ends.' },
+    { kind: 'image', src: '/figures/computer-fundamentals/cf-2-2-output.webp', alt: 'A printer pushing out a glossy printed page.', caption: 'The handshake comes back. Numbers become light for the eye, ink for the hand, and pressure for the ear. The output half of the boundary starts right where the processing ends.' },
     {
       kind: 'para',
-      text: 'The census of output devices is short enough to carry in your head, because every member serves one of the three human senses that can receive a machine’s result. The screen turns numbers into light for the eye. The printer turns numbers into ink on paper for the hand. The speaker turns numbers into pressure waves in the air for the ear. That is the whole census — and the honest question of this lesson is the mirror of lesson 2.1’s: how do numbers become light, ink and pressure? The figure below shows the crossing, from the machine’s side to the human’s senses.'
+      text: 'The census of **output devices** is short. You can carry it in your head. Why so short? Because every member serves one of the three human senses that can catch a machine’s result. The screen turns numbers into light — and the eye receives. The printer turns numbers into ink on paper — and the hand receives the page. The speaker turns numbers into pressure waves in the air — and the ear receives. That is the whole census. And the honest question of this lesson is the mirror of lesson 2.1’s. There we asked: how do human acts become numbers? Here we ask: how do numbers become light, ink and pressure? The figure below shows the crossing, from the machine’s side to the human’s senses.'
     },
     {
       kind: 'figure',
-      caption: 'The output half of the handshake: the machine’s finished numbers cross the output unit — the cycle’s third beat — and become light for the eye, ink for the paper in your hand, and pressure for the ear.',
+      caption: 'The output half of the handshake: the machine’s finished numbers cross the output unit — beat three of the cycle — and turn into light for the eye, ink for the paper in your hand, and pressure for the ear.',
       svg: out22HandshakeSvg()
     },
     {
       kind: 'callout',
       tone: 'definition',
       title: 'Definition — output device',
-      text: 'An output device is said to be any unit of the computer that carries the machine’s finished numbers across the output boundary and re-presents them to a human sense. Thus a screen, a printer and a speaker are output devices: each turns numbers into something a human can perceive — light, ink, or pressure waves — and each is a transducer running in reverse, the mirror of lesson 2.1’s input devices.'
+      text: 'An output device is said to be any unit of the computer that carries the machine’s finished numbers across the output boundary and re-presents them to a human sense. In five-year-old words: an output device is the machine’s back door for finished work — the work walks out as light, ink, or pressure waves. Thus a screen, a printer and a speaker are output devices: each turns numbers into something a human can perceive. And each is a **transducer** — a turner of one kind of signal into another — running in reverse, the mirror of lesson 2.1’s input devices.'
     },
     {
       kind: 'para',
-      text: 'For example, the census falls into three households, one per receiving sense:'
+      text: 'Here is the census again, sorted into three households — one for each receiving sense:'
     },
     {
       kind: 'list',
       marker: 'roman',
       items: [
-        'the screen — the machine’s numbers become light on a grid of pixels, and the eye receives them;',
-        'the printer — the machine’s numbers become ink or toner on paper, and the hand receives the page;',
-        'the speaker — the machine’s numbers become pressure waves in the air, and the ear receives them.'
+        'the screen — the numbers become light on a grid of pixels, and your eye receives them;',
+        'the printer — the numbers become ink or toner on paper, and your hand receives the page;',
+        'the speaker — the numbers become pressure waves in the air, and your ear receives them.'
       ]
     },
 
     // ---------------- the pixel ----------------
     {
       kind: 'heading',
-      text: 'The Pixel: the Atom of Every Screen'
+      text: 'The Pixel: the Tiny Lamp of Every Screen'
     },
     {
       kind: 'para',
-      text: 'Begin with the screen, and begin at the bottom, with the atom of every display: the pixel. A display is a grid of tiny lamps — millions of them — laid out in neat rows and columns, and each lamp is told, many times a second, exactly one colour to show. Whatever appears on your screen this moment — a letter, a face, a graph — is not painted as one smooth picture. It is assembled from these lamps the way a mosaic is assembled from tiles: stand close and you can see the grid; step back and the tiles merge into an image.'
+      text: 'Start with the screen. And start at the very bottom, with the tiniest piece of every display: the **pixel**. A pixel is one tiny lamp on the screen. The whole screen is a grid of these lamps — millions of them — set out in neat rows and columns. And each lamp is told, many times a second, exactly one colour to show. Think of a colouring book. Fill every tiny square with a colour. Stand back, and the squares blend into one picture. A screen works the same way. Whatever you see this moment — a letter, a face, a graph — is not painted as one smooth picture. It is assembled from these lamps, tile by tile, like a mosaic. Stand close and you can see the grid. Step back and the tiles merge into an image.'
     },
     {
       kind: 'callout',
       tone: 'definition',
       title: 'Definition — pixel',
-      text: 'A pixel is said to be the smallest independently controlled patch of light on a display — one cell of the screen’s grid, showing one colour at a time. Thus a 1080p screen is a grid of $2{,}073{,}600$ such patches, each commanded separately, many times a second.'
+      text: 'A **pixel** is said to be the smallest independently controlled patch of light on a display — one cell of the screen’s grid, showing one colour at a time. In five-year-old words: a pixel is one tiny lamp in the big lamp grid, and the machine can tell just that one lamp what to show. Thus a 1080p screen is a grid of $2{,}073{,}600$ such patches, each commanded separately, many times a second.'
     },
     {
       kind: 'para',
-      text: 'The census of a grid is plain multiplication. A full-HD panel — “1080p” — is a grid 1920 pixels across and 1080 pixels down, so its census is $1920 \\times 1080 = 2{,}073{,}600$ pixels. Pause on that number, because you have met it before: in lesson 2.1, a 1080p camera handed its photographs across the input boundary as a grid of 1920 × 1080 samples — the same census, counted from the far side. One census, both directions of the handshake: what the camera gathered, the screen re-presents. The figure below draws the census, and the equation beneath it states the law once.'
+      text: 'Counting a grid is plain multiplication — width times height. A full-HD panel — the one shops call “1080p” — is a grid 1920 pixels across and 1080 pixels down. So its census is $1920 \\times 1080 = 2{,}073{,}600$ pixels. Pause on that number. You have met it before! In lesson 2.1, a 1080p camera handed its photographs across the input boundary as a grid of 1920 × 1080 samples — the same census, counted from the far side. One census, both directions of the handshake: what the camera gathered, the screen re-presents. The figure below draws the census. The equation beneath it states the law once.'
     },
     {
       kind: 'figure',
-      caption: 'The pixel census: a schematic 16 × 9 macro-grid stands for the real 1920 × 1080 lattice; one cell is magnified into its three sub-lamps, and the census strip does the arithmetic.',
+      caption: 'The pixel census: the small 16 × 9 macro-grid stands in for the real 1920 × 1080 lattice; one cell is zoomed up into its three sub-lamps, and the census strip does the multiplication.',
       svg: out22PixelGridSvg()
     },
     {
       kind: 'equation',
       latex: 'N = W \\times H \\quad\\Longrightarrow\\quad N = 1920 \\times 1080 = 2{,}073{,}600 \\text{ pixels} \\tag{1}',
-      note: 'The pixel census law: multiply the grid’s width by its height.'
+      note: 'The pixel census law: multiply how many pixels are across by how many are down.'
     },
     {
       kind: 'example',
-      title: 'Count the pixels on a 1080p panel.',
+      title: 'Count the tiny lamps on a 1080p panel.',
       steps: [
-        'A full-HD (“1080p”) panel is a grid 1920 pixels across and 1080 pixels down.',
-        'Take the census law $N = W \\times H$ and substitute: $N = 1920 \\times 1080$.',
+        'A full-HD panel — “1080p” — is a grid 1920 pixels across and 1080 pixels down.',
+        'Take the census law $N = W \\times H$ and fill it in: $N = 1920 \\times 1080$.',
         'Now, multiply: $1920 \\times 1080 = 2{,}073{,}600$.',
-        'Hence a 1080p screen lights $2{,}073{,}600$ pixels — the same census a 1080p camera met from the input side in lesson 2.1.'
+        'Hence a 1080p screen lights $2{,}073{,}600$ pixels — the very census a 1080p camera met from the input side in lesson 2.1.'
       ]
     },
     {
       kind: 'formula',
       name: 'Pixel census',
       latex: 'N = W \\times H',
-      note: 'the pixel census of any grid: width times height — 1920 × 1080 gives 2,073,600 pixels.'
+      note: 'the pixel census of any grid: count across, count down, then multiply — 1920 × 1080 gives 2,073,600 pixels.'
     },
     {
       kind: 'para',
-      text: 'Every grid has a shape as well as a size, and the shape is quoted as an aspect ratio — width to height, written w:h. The 1080p grid is 1920 across and 1080 down, and the shop label says 16:9. Is that exact, or only approximately true? For 1080p it is exact, and you can check it in one line of arithmetic: sixteen times the height must equal nine times the width. The check is worth learning cold, because — as the next paragraph shows — not every “16:9” label survives it.'
+      text: 'A grid has a size. It also has a shape. The shape is called the **aspect ratio** — width to height, written w:h. Think of a birthday card. Is it tall and thin, or short and wide? That is its shape. The 1080p grid is 1920 across and 1080 down, and the shop label says 16:9. Is that exactly true? Or only nearly true? For 1080p it is exact. And you can check it in one line of arithmetic: sixteen times the height must equal nine times the width. Learn that check by heart. Why? Because — as the next paragraph shows — not every “16:9” label survives it.'
     },
     {
       kind: 'callout',
       tone: 'definition',
       title: 'Definition — aspect ratio',
-      text: 'The aspect ratio of a screen (or any rectangle) is said to be the ratio of its width to its height, written w:h. Thus a 1080p grid has aspect ratio 16:9, and the check is exact: $16 \\times 1080 = 9 \\times 1920 = 17{,}280$.'
+      text: 'The aspect ratio of a screen (or any rectangle) is said to be the ratio of its width to its height, written w:h. In five-year-old words: the aspect ratio is the card’s shape — how wide it stands next to how tall. Thus a 1080p grid has aspect ratio 16:9, and the check is exact: $16 \\times 1080 = 9 \\times 1920 = 17{,}280$. Sixteen times the height matches nine times the width, to the pixel.'
     },
     {
       kind: 'example',
-      title: 'Check that 1080p is exactly 16:9.',
+      title: 'The one-line check: is 1080p exactly 16:9?',
       steps: [
-        'A grid is exactly 16:9 when sixteen times its height equals nine times its width: $16h = 9w$.',
-        'Take the 1080p grid and compute both sides: $16 \\times 1080$ on the left, $9 \\times 1920$ on the right.',
-        'Now, multiply each out: $16 \\times 1080 = 17{,}280$ and $9 \\times 1920 = 17{,}280$.',
-        'Check: the two products agree, so the proportion is exact, not approximate.',
+        'A grid is exactly 16:9 when sixteen times its height equals nine times its width: $16h = 9w$. That is the whole check.',
+        'Take the 1080p grid and work out both sides: $16 \\times 1080$ on the left, $9 \\times 1920$ on the right.',
+        'Now, multiply each one out: $16 \\times 1080 = 17{,}280$ and $9 \\times 1920 = 17{,}280$.',
+        'Check: the two answers agree, so the shape is exact, not approximate.',
         'Hence 1080p is exactly 16:9 — $17{,}280$ both ways.'
       ]
     },
@@ -1525,77 +1525,77 @@ const lesson22: Lesson = {
       kind: 'formula',
       name: 'Aspect check (16:9)',
       latex: '16h = 9w',
-      note: 'a w × h grid is exactly 16:9 when 16h equals 9w — 1080p passes: 17,280 both ways.'
+      note: 'a w × h grid is exactly 16:9 when 16h equals 9w — 1080p passes the check: 17,280 both ways.'
     },
     {
       kind: 'para',
-      text: 'Now meet the honest cousin. A widely sold laptop grid is 1366 × 768, and it carries a “16:9” label too. Its census is $1366 \\times 768 = 1{,}049{,}088$ pixels — roughly half the 1080p census. But run the exactness check: for a height of 768, the ideal 16:9 width is $768 \\times 16/9 = 1365\\tfrac{1}{3}$ pixels, and the panel is 1366 wide — one pixel more than the ideal. The label is honest only after rounding up. That single stray pixel is invisible to the eye, but it teaches the lesson this book keeps repeating: check the arithmetic before trusting the label.'
+      text: 'Now meet the honest cousin. A very common laptop grid is 1366 × 768, and it wears a “16:9” label too. Its census is $1366 \\times 768 = 1{,}049{,}088$ pixels — roughly half the 1080p census. But run the exactness check. For a height of 768, the ideal 16:9 width is $768 \\times 16/9 = 1365\\tfrac{1}{3}$ pixels. And the panel is 1366 wide — one pixel more than the ideal. So the label is honest only after rounding up. Can your eye see that single stray pixel? No. But it teaches the lesson this book keeps repeating: check the arithmetic before trusting the label.'
     },
     {
       kind: 'callout',
       tone: 'warn',
-      title: 'A Caution — manufacturers round',
-      text: 'The 1366 × 768 panel is “16:9” only after its width is rounded up from the ideal $1365\\tfrac{1}{3}$ pixels. The rounding is harmless to the eye and honest in intent, but “near enough” is not “exact”: before you trust an aspect-ratio label on a specification sheet, run the check $16h = 9w$ yourself. A label that survives the arithmetic deserves your trust; one that does not deserves a rounded quotation mark.'
+      title: 'A Caution — screen makers round up',
+      text: 'The 1366 × 768 panel is “16:9” only after its width is rounded up from the ideal $1365\\tfrac{1}{3}$ pixels. The rounding is harmless to the eye. It is honest in intent, too. But “near enough” is not “exact”. So before you trust an aspect-ratio label on a specification sheet, run the check $16h = 9w$ yourself. A label that survives the arithmetic deserves your trust. One that does not deserves a rounded quotation mark.'
     },
     {
       kind: 'example',
-      title: 'The honest cousin: the census of 1366 × 768.',
+      title: 'The honest cousin: count a 1366 × 768 grid.',
       steps: [
-        'A common laptop grid is 1366 pixels across and 768 pixels down, labelled “16:9”.',
+        'A common laptop grid is 1366 pixels across and 768 pixels down, and it is labelled “16:9”.',
         'Take the census law: $N = 1366 \\times 768$.',
         'Now, multiply: $1366 \\times 768 = 1{,}049{,}088$ pixels — roughly half the 1080p census.',
         'So, test the label: the ideal width for a height of 768 is $768 \\times 16/9 = 1365\\tfrac{1}{3}$ pixels.',
-        'Hence 1366 is the ideal $1365\\tfrac{1}{3}$ rounded up — the grid is nearly, not exactly, 16:9.'
+        'Hence 1366 is the ideal $1365\\tfrac{1}{3}$ rounded up — the grid is nearly 16:9, not exactly 16:9.'
       ]
     },
     {
       kind: 'para',
-      text: 'A pixel shows one colour at a time — chosen from a palette whose size is set by so many bits per pixel. Today’s screens typically set aside 24 bits per pixel, and the powers ladder of chapter 1 counts the census: $2^{24} = 16{,}777{,}216$ possible colours per pixel. Why 24 bits give exactly that census is a question of data representation — chapter 3’s doorstep — and we borrow the result here without re-proving it. The census itself is worth one honest visit, because it is the pixel’s own arithmetic, twin to the grid census above it.'
+      text: 'A pixel shows one colour at a time. Which colour? It is picked from a palette, and the palette’s size is set by the bits per pixel. Today’s screens typically set aside 24 bits per pixel. Let chapter 1’s powers ladder count the census: $2^{24} = 16{,}777{,}216$ possible colours per pixel. Why do 24 bits give exactly that census? That is a question of data representation — chapter 3’s doorstep — and we borrow the result here without re-proving it. The census itself is worth one honest visit. It is the pixel’s own arithmetic, twin to the grid census above it.'
     },
     {
       kind: 'example',
-      title: 'The colour census of one pixel.',
+      title: 'The colour census of one little pixel.',
       steps: [
-        'A pixel shows one colour at a time, chosen from a palette sized in bits per pixel.',
-        'Take the typical 24-bit colour pixel of today’s screens: the palette holds $2^{24}$ colours.',
+        'A pixel shows one colour at a time, picked from a palette sized in bits per pixel.',
+        'Take the typical 24-bit pixel of today’s screens: the palette holds $2^{24}$ colours.',
         'Now, climb the powers ladder of chapter 1: $2^{24} = 16{,}777{,}216$ colours.',
-        'Hence one 24-bit pixel can show any of $16{,}777{,}216$ colours — and the full 1080p grid holds $2{,}073{,}600$ such pixels, each re-choosing its colour many times a second.'
+        'Hence one 24-bit pixel can show any of $16{,}777{,}216$ colours — and a full 1080p grid holds $2{,}073{,}600$ such pixels, each re-choosing its colour many times a second.'
       ]
     },
     {
       kind: 'terms',
       items: [
-        { term: 'pixel', def: 'the smallest independently controlled patch of light on a display; one cell of the screen’s grid, showing one colour at a time.' },
-        { term: 'resolution', def: 'the count of pixels along a display’s width and height, quoted as width × height, such as 1920 × 1080.' },
-        { term: 'aspect ratio', def: 'the ratio of a rectangle’s width to its height, written w:h; a 1080p grid is exactly 16:9.' },
-        { term: 'colour depth', def: 'the bits set aside per pixel for its colour; 24 bits typically give a palette of 16,777,216 colours.' }
+        { term: 'pixel', def: 'the smallest patch of light a screen can control on its own; one cell of the screen’s grid, showing one colour at a time — one tiny lamp.' },
+        { term: 'resolution', def: 'how many pixels a display has, counted across and down, written width × height — such as 1920 × 1080.' },
+        { term: 'aspect ratio', def: 'the shape of a rectangle — its width to its height, written w:h; a 1080p grid is exactly 16:9.' },
+        { term: 'colour depth', def: 'the bits set aside for each pixel’s colour; 24 bits typically give a palette of 16,777,216 colours.' }
       ]
     },
 
     // ---------------- monitors and their panels ----------------
     {
       kind: 'heading',
-      text: 'Monitors and Their Panels'
+      text: 'Monitors and the Panels Inside Them'
     },
     {
       kind: 'para',
-      text: 'The lamps themselves come in families, and the differences matter at first meeting more than the marketing suggests. An LCD (liquid-crystal display) panel is a sandwich: a uniform backlight behind, and in front of it a liquid-crystal shutter for every pixel — a tiny window that opens, closes, or sits anywhere between, letting more or less of the backlight through. What shops call an “LED monitor” is an LCD whose backlight is made of light-emitting diodes — the label names the lamps behind the shutters, not a different grid. An OLED panel goes further and abolishes the backlight: every pixel is its own lamp, switching fully off for black — typically the crisper, more contrasty family, and the one your phone most likely carries.'
+      text: 'The tiny lamps come in families too. And the differences matter more than the marketing suggests. An **LCD panel** — a liquid-crystal display — is a sandwich. Behind it sits one uniform backlight, always shining. In front of it, for every pixel, stands a liquid-crystal shutter. The shutter is a tiny window. It opens, it closes, or it sits anywhere between, letting more or less of the light through. What shops call an “LED monitor” is just an LCD whose backlight is made of light-emitting diodes. The label names the lamps behind the shutters — it is not a different grid. An **OLED panel** goes further: it abolishes the backlight. Every pixel is its own lamp, and a black pixel can switch fully off. That is typically the crisper, more contrasty family — the one your phone most likely carries.'
     },
     {
       kind: 'para',
-      text: 'The desks of an older generation held a different beast entirely: the CRT (cathode-ray tube), a deep, heavy glass bottle that painted its screen by sweeping a glowing beam across it. CRTs were typically deeper and heavier than the flat panels that replaced them, and they have faded from desks almost everywhere — a shift this book dates only qualitatively, which is the honest level for our needs. The modern touchscreen, meanwhile, closes the loop this chapter opened: the capacitive multi-touch era opened in 2007, and the glass you tap is both halves of the handshake at once — an output grid showing, and an input layer listening. The input side of that glass was lesson 2.1’s story; the output side is this one.'
+      text: 'The desks of an older generation held a very different beast: the **CRT** — the cathode-ray tube. A deep, heavy glass bottle, it painted its screen by sweeping a glowing beam across it, like a torch beam drawing lines. CRTs were deeper and heavier than the flat panels that replaced them. They have faded from desks almost everywhere. This book dates that shift only roughly — no year is pinned — which is the honest level for our needs. Meanwhile, the modern touchscreen closes the loop this chapter opened. The capacitive multi-touch era opened in 2007. And the glass you tap is both halves of the handshake at once — an output grid showing, and an input layer listening. The input side of that glass was lesson 2.1’s story. The output side is this one.'
     },
     {
       kind: 'para',
-      text: 'Two numbers describe a panel’s workload: its resolution — the pixel census of its grid — and its refresh rate, the number of complete frames it draws each second. Three grids and three refresh rates cover most of the panels you will meet, and the honest habits are the same for all of them: count the census by multiplication, and check the label by arithmetic. The table below gathers the censuses met so far, plus one more — the same 1080p grid rotated into a phone’s portrait shape, whose census is unchanged by the rotation.'
+      text: 'Two numbers describe a panel’s workload. One is its **resolution** — the pixel census of its grid. The other is its **refresh rate** — how many complete frames it draws each second. Three grids and three refresh rates cover most of the panels you will meet. And the honest habits are the same for all of them: count the census by multiplication, and check the label by arithmetic. The table below gathers the censuses met so far, plus one more — the same 1080p grid turned sideways into a phone’s portrait shape. Turning it does not change the census.'
     },
     {
       kind: 'table',
-      caption: 'The screen census: three common grids and their honest labels.',
+      caption: 'The screen census: three common grids, each with its honest note.',
       head: ['Pixel grid', 'Pixel census', 'Honest note'],
       rows: [
         ['1920 × 1080 (1080p, landscape)', '2,073,600', 'exactly 16:9 — 17,280 both ways'],
-        ['1080 × 1920 (the same grid, held portrait)', '2,073,600', 'the same census, rotated'],
+        ['1080 × 1920 (the same grid, stood up tall)', '2,073,600', 'the same census, just turned'],
         ['1366 × 768 (the honest cousin)', '1,049,088', '“16:9” only after rounding up from 1365⅓']
       ]
     },
@@ -1603,29 +1603,29 @@ const lesson22: Lesson = {
       kind: 'callout',
       tone: 'definition',
       title: 'Definition — resolution',
-      text: 'The resolution of a display is said to be the count of pixels along its width and height, quoted as width × height. Thus “1920 × 1080”, the 1080p grid, names a panel 1920 pixels across and 1080 down — a census of $2{,}073{,}600$ pixels, exactly 16:9.'
+      text: 'The resolution of a display is said to be the count of pixels along its width and height, quoted as width × height. In five-year-old words: the resolution is the size of the lamp crowd — how many lamps across, how many down. Thus “1920 × 1080”, the 1080p grid, names a panel 1920 pixels across and 1080 down — a census of $2{,}073{,}600$ pixels, exactly 16:9.'
     },
     {
       kind: 'para',
-      text: 'The refresh rate sets a deadline, and the deadline is where the arithmetic lives. A 60 Hz panel must finish a complete frame every $1000/60 = 16.7$ milliseconds — that is its frame budget. A 30 Hz panel gets a lazier $33.3$ ms; a fast 144 Hz panel must polish off each frame in just $6.9$ ms. The budget is the millisecond pie sliced by the frame count: divide 1000 by the rate in hertz and you have the budget in milliseconds. Faster panels mean tighter budgets, and a frame that misses its budget shows as a visible stutter — one honest reason the number is quoted at all.'
+      text: 'The refresh rate sets a deadline. And the deadline is where the arithmetic lives. A 60 Hz panel must finish a complete frame every $1000/60 = 16.7$ milliseconds. That is its **frame budget**. Picture a pie: one second is a 1000-millisecond pie, sliced between the frames. A 30 Hz panel gets a lazier $33.3$ ms. A fast 144 Hz panel must polish off each frame in just $6.9$ ms. Divide 1000 by the rate in hertz, and you have the budget in milliseconds. Faster panels mean tighter budgets. And a frame that misses its budget shows up as a visible stutter — one honest reason the number is quoted at all.'
     },
     {
       kind: 'callout',
       tone: 'definition',
       title: 'Definition — refresh rate',
-      text: 'The refresh rate of a display is said to be the number of complete frames it draws each second, measured in hertz (Hz). Thus a 60 Hz panel draws 60 frames per second, and each frame carries a budget of $1000/60 = 16.7$ milliseconds.'
+      text: 'The refresh rate of a display is said to be the number of complete frames it draws each second, measured in hertz (Hz). In five-year-old words: the refresh rate is how many fresh pictures the screen paints every second — like flipping the pages of a flip book. Thus a 60 Hz panel draws 60 frames per second, and each frame carries a budget of $1000/60 = 16.7$ milliseconds.'
     },
     {
       kind: 'formula',
       name: 'Frame budget',
       latex: 'T = \\frac{1000}{f}\\ \\text{ms}',
-      note: 'the time one frame may take at refresh rate f in hertz — 16.7 ms at 60 Hz, 33.3 ms at 30 Hz, 6.9 ms at 144 Hz.'
+      note: 'the time one frame may take at refresh rate f — the pie-slice rule: 16.7 ms at 60 Hz, 33.3 ms at 30 Hz, 6.9 ms at 144 Hz.'
     },
     {
       kind: 'example',
-      title: 'The frame budget at 60 Hz.',
+      title: 'Slice the pie: the frame budget at 60 Hz.',
       steps: [
-        'The refresh rate counts how many complete frames a panel draws each second; the frame budget is the time one frame may take.',
+        'The refresh rate counts the frames drawn each second. The frame budget is the time one frame may take.',
         'Take a 60 Hz panel: it must draw 60 frames inside 1000 milliseconds.',
         'Now, divide: $1000/60 = 16.7$ ms per frame — the typical desktop budget.',
         'So, compare a 30 Hz panel: $1000/30 = 33.3$ ms — twice the wait per frame.',
@@ -1634,42 +1634,42 @@ const lesson22: Lesson = {
     },
     {
       kind: 'table',
-      caption: 'The frame-budget census at three common refresh rates.',
+      caption: 'The frame-budget census: three refresh rates, three pie slices.',
       head: ['Refresh rate', 'Frame budget', 'What it means'],
       rows: [
-        ['30 Hz', '33.3 ms', 'each frame may take a full thirty-third of a second'],
+        ['30 Hz', '33.3 ms', 'each frame may take a whole thirty-third of a second'],
         ['60 Hz', '16.7 ms', 'the typical desktop budget'],
         ['144 Hz', '6.9 ms', 'the fast-panel budget — several frames fit inside one 30 Hz frame']
       ]
     },
     {
       kind: 'para',
-      text: 'One more piece of screen arithmetic, and it is the one buyers actually feel: pixel density. Two screens can carry the same 1080p census and look wildly different — a 24-inch monitor looks coarse, a 5.5-inch phone looks gem-sharp — because the same pixels are spread over different inches. Density is counted in pixels per inch (PPI), and it is a division, not a property of the pixels. The derivation below finds the law once, by Pythagoras, and then slices the same answer across two screen sizes.'
+      text: 'One more piece of screen arithmetic — and it is the one buyers actually feel: **pixel density**. Two screens can carry the same 1080p census and look wildly different. A 24-inch monitor looks coarse. A 5.5-inch phone looks gem-sharp. Why? Same pixels, different inches to spread them over. Think of butter: the same pat spreads thickly on a small slice of toast and thinly on a big one. Density is counted in pixels per inch — **PPI**. And it is a division, not a property of the pixels. The derivation below finds the law once, by Pythagoras, and then slices the same answer across two screen sizes.'
     },
     {
       kind: 'derivation',
       title: 'The PPI law: density is a division',
-      statement: 'A 24-inch, 16:9 panel showing a 1920 × 1080 grid: how many pixels per inch sit on its diagonal? And why does the same grid on a 5.5-inch phone reach about 400?',
+      statement: 'A 24-inch, 16:9 panel shows a 1920 × 1080 grid. How many pixels per inch sit on its diagonal? And why does the same grid on a 5.5-inch phone reach about 400?',
       steps: [
         {
           label: 'Pythagoras on the grid',
           formula: '\\sqrt{1920^{2} + 1080^{2}}',
-          explanation: 'the pixel grid is a right-angled lattice, so its diagonal — counted in pixels — is the hypotenuse of a right triangle with legs 1920 and 1080.'
+          explanation: 'the pixel grid is a rectangle of lamps, so its diagonal is the longest side of a right triangle. The two legs are 1920 and 1080 — let Pythagoras find the diagonal.'
         },
         {
           label: 'Take the square root',
           formula: '\\sqrt{1920^{2} + 1080^{2}} \\approx 2202.9\\ \\text{pixels}',
-          explanation: 'the diagonal carries about $2{,}202.9$ pixels — and this count is the same on every 1080p panel, large or small, because it belongs to the grid, not the cabinet.'
+          explanation: 'the diagonal carries about $2{,}202.9$ pixels. This count is the same on every 1080p panel, large or small. It belongs to the grid, not the cabinet.'
         },
         {
           label: 'Divide by the diagonal inches',
           formula: '\\frac{2202.9}{24} \\approx 91.79\\ \\text{PPI}',
-          explanation: 'a 24-inch monitor spreads the diagonal over 24 inches, giving about 92 pixels per inch — “about”, because panel inches are a physical measurement.'
+          explanation: 'a 24-inch monitor spreads that diagonal over 24 inches: about 92 pixels per inch. Say “about” — panel inches are a physical measurement.'
         },
         {
           label: 'Same census, smaller cabinet',
           formula: '\\frac{2202.9}{5.5} \\approx 400.5\\ \\text{PPI}',
-          explanation: 'the same $2{,}202.9$-pixel diagonal squeezed onto a 5.5-inch phone screen gives about 400 pixels per inch — density is a division, not a property of the pixels.'
+          explanation: 'the same $2{,}202.9$-pixel diagonal squeezed onto a 5.5-inch phone screen gives about 400 pixels per inch. Density is a division, not a property of the pixels.'
         }
       ],
       result: 'Hence the pixel density of a screen is P = √(W² + H²) / d pixels per inch — about 92 PPI for a 24-inch 1080p monitor, and about 400 PPI for a 5.5-inch phone showing the very same grid.'
@@ -1678,20 +1678,20 @@ const lesson22: Lesson = {
       kind: 'formula',
       name: 'Pixel density (PPI)',
       latex: 'P = \\frac{\\sqrt{W^{2} + H^{2}}}{d}',
-      note: 'the diagonal pixel count over the diagonal inches — 2,202.9 pixels over 24 inches gives about 92 PPI, over 5.5 inches about 400.'
+      note: 'the diagonal pixel count divided by the diagonal inches — 2,202.9 pixels over 24 inches gives about 92 PPI; over 5.5 inches, about 400.'
     },
     {
       kind: 'para',
-      text: 'Read the last two steps of the derivation together, because they carry the whole point. The same 2,202.9-pixel diagonal gives about 92 PPI on a 24-inch monitor and about 400 PPI on a 5.5-inch phone — same census, same diagonal count, different inches. The pixels did not shrink; the cabinet did. And where the arithmetic of this section stops, a whole discipline begins: how those pixels are painted — the rendering pipeline of geometry, lighting and motion — is the province of Computer Graphics, another book on this shelf. This lesson hands you the grid and the census, and sends the painting there.'
+      text: 'Read the last two steps of the derivation together. They carry the whole point. The same 2,202.9-pixel diagonal gives about 92 PPI on a 24-inch monitor and about 400 PPI on a 5.5-inch phone. Same census. Same diagonal count. Different inches. The pixels did not shrink — the cabinet did. And here the arithmetic of this section stops, and a whole discipline begins. How those pixels are painted — the rendering pipeline of geometry, lighting and motion — is the province of Computer Graphics, another book on this shelf. This lesson hands you the grid and the census. It sends the painting there.'
     },
     {
       kind: 'terms',
       items: [
-        { term: 'LCD panel', def: 'a liquid-crystal display: each pixel is a shutter in front of a uniform backlight, opened or closed to pass more or less light.' },
-        { term: 'OLED panel', def: 'a display in which every pixel is its own lamp — no backlight — so a black pixel can switch fully off.' },
-        { term: 'refresh rate', def: 'the number of complete frames a display draws each second, in hertz (Hz).' },
-        { term: 'frame budget', def: 'the time one frame may take: 1000 divided by the refresh rate, in milliseconds.' },
-        { term: 'PPI (pixels per inch)', def: 'pixel density: the diagonal pixel count divided by the diagonal inches — a division, not a property of the pixels.' }
+        { term: 'LCD panel', def: 'a liquid-crystal display: one light behind, and for every pixel a tiny shutter that passes more or less of it.' },
+        { term: 'OLED panel', def: 'a display where every pixel is its own lamp — no backlight — so a black pixel can switch fully off.' },
+        { term: 'refresh rate', def: 'how many complete pictures a display draws each second, in hertz (Hz).' },
+        { term: 'frame budget', def: 'the time one frame may take: 1000 milliseconds divided by the refresh rate.' },
+        { term: 'PPI (pixels per inch)', def: 'pixel density: the diagonal pixel count divided by the diagonal inches — a division, not a trick of the pixels.' }
       ]
     },
 
@@ -1702,35 +1702,35 @@ const lesson22: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Turn now to paper, and begin — as with screens — with a census. The printer family tree has exactly two great branches, and the split is mechanical, not electronic: how does the machine get its mark onto the page? The impact branch strikes: some part of the printer physically hits an inked ribbon against the paper. The non-impact branch never strikes at all: it flings ink in droplets, or fuses dry powder with heat. Every printer you will ever classify falls into one of these two branches, and examinations love the split precisely because it is this clean.'
+      text: 'Turn now to paper. And begin, as with screens, with a census. The printer family tree has exactly two great branches. The split is mechanical, not electronic. The question is simple: how does the machine get its mark onto the page? The **impact** branch strikes. Some part of the printer physically hits an inked ribbon against the paper — like a stamp thumping down. The **non-impact** branch never strikes at all. It flings ink in droplets, or it fuses dry powder with heat. Every printer you will ever classify falls into one of these two branches. And examinations love the split, precisely because it is this clean.'
     },
     {
       kind: 'callout',
       tone: 'definition',
       title: 'Definition — impact printer',
-      text: 'An impact printer is said to be a printer that forms its marks by physical striking — a hammer, pin or wheel pressing ink onto the paper through a ribbon. Thus the dot matrix printer (pins striking) and the daisy wheel printer (a spinning character wheel striking) are impact printers.'
+      text: 'An impact printer is said to be a printer that forms its marks by physical striking — a hammer, pin or wheel pressing ink onto the paper through a ribbon. In five-year-old words: an impact printer hits. Like a rubber stamp thumping onto paper, something must physically strike. Thus the dot matrix printer (pins striking) and the daisy wheel printer (a spinning character wheel striking) are impact printers.'
     },
     {
       kind: 'para',
-      text: 'For example, the two branches sort the classic members like this:'
+      text: 'Here is how the two branches sort the classic members:'
     },
     {
       kind: 'list',
       marker: 'roman',
       items: [
         'the impact family: the dot matrix printer, whose pins strike an inked ribbon, and the daisy wheel printer, whose wheel hammers whole characters;',
-        'the non-impact family: the inkjet printer, which flings micro-droplets of ink, and the laser printer, which fuses toner with heat.'
+        'the non-impact family: the inkjet printer, which flings tiny droplets of ink, and the laser printer, which melts toner on with heat.'
       ]
     },
     {
       kind: 'callout',
       tone: 'definition',
       title: 'Definition — non-impact printer',
-      text: 'A non-impact printer is said to be a printer that forms its marks without striking anything — ink flung from nozzles, or toner fused by heat. Thus the inkjet printer and the laser printer are the two great non-impact families, and neither one ever touches a ribbon.'
+      text: 'A non-impact printer is said to be a printer that forms its marks without striking anything — ink flung from nozzles, or toner fused by heat. In five-year-old words: a non-impact printer never thumps. The ink arrives by flick, or by melt — nothing strikes. Thus the inkjet printer and the laser printer are the two great non-impact families, and neither one ever touches a ribbon.'
     },
     {
       kind: 'table',
-      caption: 'The printer family tree: impact versus non-impact.',
+      caption: 'The printer family tree: the impact branch versus the non-impact branch.',
       head: ['Family', 'Marking method', 'Members you will meet'],
       rows: [
         ['Impact', 'physical striking — pins or hammers press ink through a ribbon', 'dot matrix printer, daisy wheel printer'],
@@ -1739,25 +1739,25 @@ const lesson22: Lesson = {
     },
     {
       kind: 'para',
-      text: 'The impact branch is the older and the noisier, and it has one working property the quiet branch cannot copy: physical pressure passes through. A dot matrix printer hammers its pins through a ribbon, and the strike carries to the layers beneath — carbon-copy and multi-part forms, the kind typically still found at tills, dispatch counters and warehouses, print legibly on every ply at once. No inkjet or laser can press through a stack of forms. That single property, not nostalgia, is why impact printers survive in those corners of working life, long after the branch lost the desk.'
+      text: 'The impact branch is the older one and the noisier one. And it has one working trick the quiet branch cannot copy: physical pressure passes through. A dot matrix printer hammers its pins through a ribbon. The strike carries to the layers beneath. So carbon-copy and multi-part forms — the kind typically still found at tills, dispatch counters and warehouses — print legibly on every ply at once. Think of writing on a pad of paper, pressing hard: every sheet underneath gets the mark too. No inkjet or laser can press through a stack of forms. That single property, not nostalgia, is why impact printers survive in those corners of working life — long after the branch lost the desk.'
     },
 
     // ---------------- inkjet ----------------
     {
       kind: 'heading',
-      text: 'The Inkjet Printer: Flinging Micro-Droplets'
+      text: 'The Inkjet Printer: Flinging Tiny Ink Drops'
     },
     {
       kind: 'para',
-      text: 'The inkjet is the non-impact printer of the home desk, and its mechanism is exactly what the name says: a jet of ink. A print head sweeps across the paper carrying a bank of tiny nozzles, and each nozzle flicks out micro-droplets of ink — many of them per page, placed by the machine’s numbers onto the paper’s grid of positions. There is no striking and no pressing: the mark is made by a droplet landing. The mechanism is simple to state and demanding to build, which is why the droplet-flinging head is the heart — and typically the cost — of every home inkjet.'
+      text: 'The inkjet is the non-impact printer of the home desk. Its mechanism is exactly what the name says: a jet of ink. A print head sweeps across the paper. It carries a bank of tiny **nozzles** — little ink-flickers. Each nozzle flicks out droplets of ink, many per page, and the machine’s numbers place every droplet onto the paper’s grid of positions. No striking. No pressing. The mark is made by a droplet landing, like a tiny raindrop. The idea is simple to say and hard to build. That is why the droplet-flinging head is the heart — and typically the cost — of every home inkjet.'
     },
     {
       kind: 'para',
-      text: 'How does a nozzle fling a droplet small enough to be invisible? Two families of answers exist, and both are worth naming at concept level. In a thermal nozzle, a tiny heater boils a micro-bubble of vapour inside the ink chamber, and the expanding bubble kicks the droplet out of the opening — a small steam-powered flick, though the printer still counts as non-impact because nothing strikes the paper. In a piezoelectric nozzle, a small crystal flexes when electrically tickled and physically pushes the droplet out — a crystal muscle doing the kicking. The two families coexist on the market, and both deliver droplets far finer than a hair.'
+      text: 'How does a nozzle fling a droplet small enough to be invisible? There are two families of answers, and both deserve a name at concept level. In a thermal nozzle, a tiny heater boils a micro-bubble of vapour inside the ink chamber. The growing bubble kicks the droplet out of the opening — a small steam-powered flick. The printer still counts as non-impact, because nothing strikes the paper. In a piezoelectric nozzle, a small crystal flexes when electricity tickles it, and the flexing crystal pushes the droplet out — a crystal muscle doing the kicking. The two families coexist on the market. Both deliver droplets far finer than a hair.'
     },
     {
       kind: 'para',
-      text: 'The ink itself comes in two households, dye and pigment. Dye inks dissolve their colour into the liquid and typically give the brighter, smoother page; pigment inks hold tiny solid particles in suspension and typically give the more durable, water-resistant one — the usual choice where a page must survive weather or decades. Both households were rarities until home inkjets arrived in the mid-1980s, and the family has owned the home desk ever since. This book dates that arrival no more precisely than “the mid-1980s”, which is the honest level for our needs — no brand dates belong here.'
+      text: 'The ink itself comes in two households: dye and pigment. Dye inks dissolve their colour right through the liquid — like a fruit drink’s colour mixed into the water. They typically give the brighter, smoother page. Pigment inks hold tiny solid particles in suspension. They typically give the more durable, water-resistant page — the usual choice where a page must survive weather or decades. Both households were rarities until home inkjets arrived in the mid-1980s. The family has owned the home desk ever since. This book dates that arrival no more precisely than “the mid-1980s”. That is the honest level for our needs — no brand dates belong here.'
     },
 
     // ---------------- laser ----------------
@@ -1767,89 +1767,89 @@ const lesson22: Lesson = {
     },
     {
       kind: 'para',
-      text: 'The laser printer begins with a researcher looking at a photocopier and asking what a beam of light could do to it. In 1969, at Xerox, Gary Starkweather had the idea of using a laser beam to draw onto the copier drum — the same drum a photocopier already used, but written by light instead of by a projected image. The idea became a laboratory machine, EARS, developed at Xerox PARC in 1972; the first commercial implementation was the IBM 3800 in 1976; and the Xerox 9700 brought the family to market in 1977. Those early machines were big, institutional beasts — the mass market had to wait, and the wait ended in the 1980s.'
+      text: 'The laser printer begins with a researcher staring at a photocopier. He asks: what could a beam of light do to this machine? In 1969, at Xerox, Gary Starkweather had the idea of using a laser beam to draw onto the copier drum — the same drum a photocopier already used, but written by light instead of by a projected image. The idea became a laboratory machine: EARS, developed at Xerox PARC in 1972. The first commercial implementation was the IBM 3800 in 1976. And the Xerox 9700 brought the family to market in 1977. Those early machines were big, institutional beasts. The mass market had to wait — and the wait ended in the 1980s.'
     },
     {
       kind: 'callout',
       tone: 'historical',
       title: 'The laser printer’s dated witnesses',
-      text: 'The chain, in order: the idea — a laser beam drawing onto the copier drum — at Xerox in 1969, credited to Gary Starkweather; EARS, developed at Xerox PARC in 1972; the first commercial implementation, the IBM 3800, in 1976; the Xerox 9700, brought to market in 1977; the HP LaserJet, released in 1984 — the first laser printer intended for mass-market sales; and the Apple LaserWriter, introduced in 1985, carrying the PostScript page-description language. Dates beyond these the reader does not need, and this book invents none.'
+      text: 'The chain, in order: the idea — a laser beam drawing onto the copier drum — at Xerox in 1969, credited to Gary Starkweather; EARS, developed at Xerox PARC in 1972; the first commercial implementation, the IBM 3800, in 1976; the Xerox 9700, brought to market in 1977; the HP LaserJet, released in 1984 — the first laser printer meant for the mass market; and the Apple LaserWriter, introduced in 1985, carrying the PostScript page-description language. Dates beyond these you do not need, and this book invents none.'
     },
     {
       kind: 'para',
-      text: 'Stripped to its mechanism, the laser printer is a drum, a laser, a powder and a hot roller. The drum is a cylinder whose surface can hold an electrostatic charge; the laser writes the page onto that charged surface as a pattern of light; the powder — toner, a dry ink in particle form — clings wherever the light wrote; the paper then carries the powder away, and the hot roller melts it permanently into the fibres. Notice, too, what the laser never does: it never traces letters as strokes, the way a pen would — it writes in dots, and the page it produces is a mosaic, like the screen’s. The whole page walks a six-beat cycle, one beat per transformation, and the machine repeats it for every page it prints. Learn it as the algorithm below — and as the ring drawn beneath it, because the drum returns to beat 1 after every page.'
+      text: 'Stripped to its bones, the laser printer is a drum, a laser, a powder and a hot roller. The drum is a cylinder. Its surface can hold an electrostatic charge — a sticky kind of electricity. The laser writes the page onto that charged surface as a pattern of light. The powder — **toner**, a dry ink in particle form — clings wherever the light wrote. The paper carries the powder away. And the hot roller melts it permanently into the fibres. Notice what the laser never does. It never traces letters as strokes, the way a pen would. It writes in dots, and the page it produces is a mosaic, like the screen’s. The whole page walks a six-beat cycle — one beat per transformation — and the machine repeats it for every page it prints. Learn it as the algorithm below, and as the ring drawn beneath it. The drum returns to beat 1 after every page.'
     },
     {
       kind: 'algorithm',
       title: 'The laser printer’s six-beat print cycle',
       lines: [
-        { code: 'CHARGE — give the drum a uniform electrostatic charge', note: 'the drum starts every page blank and evenly charged.' },
-        { code: 'WRITE — the laser draws the page on the drum with light', note: 'wherever the beam strikes, the charge is lifted — the image is now an invisible pattern of charge.' },
-        { code: 'DEVELOP — toner clings where the laser wrote', note: 'the dry toner powder is attracted only to the written regions.' },
-        { code: 'TRANSFER — the toner moves onto the paper', note: 'the paper rolls against the drum and the pattern crosses over.' },
-        { code: 'FUSE — heat melts the toner into the page', note: 'a heated roller bonds the powder permanently — this is why laser pages come out warm.' },
-        { code: 'CLEAN — clear the drum for the next page', note: 'leftover toner is swept away and the drum returns to beat 1.' }
+        { code: 'CHARGE — give the drum a uniform electrostatic charge', note: 'the drum starts every page blank, with the same charge everywhere.' },
+        { code: 'WRITE — the laser draws the page on the drum with light', note: 'wherever the beam strikes, the charge is lifted. The image is now invisible — just a pattern of charge.' },
+        { code: 'DEVELOP — toner clings where the laser wrote', note: 'the dry powder sticks only where the light wrote.' },
+        { code: 'TRANSFER — the toner moves onto the paper', note: 'the paper rolls against the drum, and the pattern hops across.' },
+        { code: 'FUSE — heat melts the toner into the page', note: 'a hot roller melts the powder on for good — that is why laser pages come out warm.' },
+        { code: 'CLEAN — clear the drum for the next page', note: 'leftover powder is swept away, and the drum goes back to beat 1.' }
       ],
-      note: 'six beats, one page: the drum cycles once per printed page, and the beat names are the vocabulary examinations ask for.'
+      note: 'six beats, one page: the drum goes round once per printed page, and the beat names are the words examinations ask for.'
     },
     {
       kind: 'figure',
-      caption: 'The laser printer’s six beats on a ring: charge, write, develop, transfer, fuse, clean — the drum at the centre, paper entering at transfer and the warm page exiting at fuse.',
+      caption: 'The laser printer’s six beats on a ring: charge, write, develop, transfer, fuse, clean. The drum sits at the centre. Paper enters at transfer, and the warm page exits at fuse.',
       svg: out22PrinterLaserSvg()
     },
     {
       kind: 'callout',
       tone: 'insight',
       title: 'A Note — why laser pages come out warm',
-      text: 'Toner is a dry powder, and powder does not soak into paper — it must be melted on. The fuse beat presses the page through a heated roller, and the toner fuses into the fibres as it cools. The page you lift from the tray has, seconds earlier, been through a hot press; that gentle warmth is the fingerprint of the fuse beat, and an honest way to tell a laser page from an inkjet one by touch alone.'
+      text: 'Toner is a dry powder. And powder does not soak into paper — it must be melted on. The fuse beat presses the page through a heated roller. The toner fuses into the fibres as it cools, like cheese melting onto toast. The page you lift from the tray was through a hot press seconds earlier. That gentle warmth is the fingerprint of the fuse beat. And it is an honest way to tell a laser page from an inkjet one by touch alone.'
     },
     {
       kind: 'terms',
       items: [
-        { term: 'impact printer', def: 'a printer that marks by physical striking through a ribbon — dot matrix and daisy wheel.' },
-        { term: 'non-impact printer', def: 'a printer that marks without striking — inkjet (flung droplets) and laser (fused toner).' },
+        { term: 'impact printer', def: 'a printer that marks by physically striking through a ribbon — dot matrix and daisy wheel.' },
+        { term: 'non-impact printer', def: 'a printer that marks without any striking — inkjet (flung droplets) and laser (toner melted on).' },
         { term: 'nozzle (thermal / piezoelectric)', def: 'the inkjet’s droplet-flinger: a vapour bubble kicks the drop out (thermal), or a flexing crystal pushes it out (piezoelectric).' },
-        { term: 'toner', def: 'the laser printer’s dry ink: a powder that clings to the written drum and is fused onto the page by heat.' },
-        { term: 'DPI (dots per inch)', def: 'the printer’s density habit: dots per linear inch — squared for dots per square inch.' }
+        { term: 'toner', def: 'the laser printer’s dry ink: a powder that clings where the light wrote, then melts onto the page for good.' },
+        { term: 'DPI (dots per inch)', def: 'the printer’s density habit: dots per linear inch — square it for dots per square inch.' }
       ]
     },
 
     // ---------------- the printer’s mathematics ----------------
     {
       kind: 'heading',
-      text: 'The Printer’s Mathematics'
+      text: 'The Printer’s Arithmetic'
     },
     {
       kind: 'para',
-      text: 'A printer’s quality, like a screen’s, is a census — and the counting unit is the dot. Printer quality is quoted in dots per inch (dpi): a 300 dpi printer lays 300 dots on every linear inch of paper. The linear number is easy; the honest census is the square one, because a square inch of paper carries dots in both directions at once. One square inch at 300 dpi is a lattice 300 dots wide and 300 dots tall — $300^{2} = 90{,}000$ dots. Note the naming habit while you are here: screens say PPI, printers say dpi, and it is the same arithmetic in different work clothes.'
+      text: 'A printer’s quality, like a screen’s, is a census — and the counting unit is the dot. Printer quality is quoted in dots per inch — **dpi**. A 300 dpi printer lays 300 dots on every linear inch of paper, like 300 seeds along one row of a garden bed. The linear number is easy. The honest census is the square one. Why? Because a square inch of paper carries dots in both directions at once. One square inch at 300 dpi is a lattice 300 dots wide and 300 dots tall — $300^{2} = 90{,}000$ dots. Note the naming habit while you are here. Screens say PPI. Printers say dpi. It is the same arithmetic in different work clothes.'
     },
     {
       kind: 'example',
-      title: 'One square inch at 300 dpi.',
+      title: 'Count one square inch at 300 dpi.',
       steps: [
-        'A printer’s dpi counts dots per linear inch; the areal census is a square law.',
+        'A printer’s dpi counts dots along one linear inch. The area census is a square law.',
         'Take 300 dpi: one linear inch of paper carries 300 dots.',
         'Now, square it for the square inch: $300^{2} = 90{,}000$ dots.',
-        'Hence one square inch at 300 dpi carries $90{,}000$ dots — and at 600 dpi it carries $360{,}000$, exactly four times more.'
+        'Hence one square inch at 300 dpi carries $90{,}000$ dots — and at 600 dpi it carries $360{,}000$: exactly four times more.'
       ]
     },
     {
       kind: 'formula',
       name: 'Dots per square inch',
       latex: 'D = d^{2}',
-      note: 'd dots per linear inch give d² dots per square inch — 300 dpi gives 90,000; 600 dpi gives 360,000.'
+      note: 'd dots per linear inch give d² dots per square inch — the garden-bed rule: 300 dpi gives 90,000; 600 dpi gives 360,000.'
     },
     {
       kind: 'para',
-      text: 'Now double the quality to 600 dpi, and watch the square law bite: $600^{2} = 360{,}000$ dots per square inch — four times the census, from twice the linear density. You met this exact ×4 law in lesson 2.1, from the scanner’s side of the boundary: doubling the samples per inch quadruples the census per square inch, whichever direction the numbers cross. The law’s derivation belongs to 2.1, and we do not re-prove it here — this lesson uses it, and uses it honestly: twice the dpi is four times the dots, never “twice as many”. That is the kinship of the whole chapter: one arithmetic, both halves of the handshake.'
+      text: 'Now double the quality to 600 dpi, and watch the square law bite: $600^{2} = 360{,}000$ dots per square inch. Four times the census, from twice the linear density. You met this exact ×4 law in lesson 2.1, from the scanner’s side of the boundary. Doubling the samples per inch quadruples the census per square inch — whichever direction the numbers cross. The law’s derivation belongs to 2.1, and we do not re-prove it here. This lesson uses it, and uses it honestly: twice the dpi is four times the dots, never “twice as many”. That is the kinship of the whole chapter. One arithmetic, both halves of the handshake.'
     },
     {
       kind: 'para',
-      text: 'Put the census to work on the most familiar printed object there is: the snapshot photograph. A 4 × 6-inch print at 300 dpi carries $4 \\times 300 = 1200$ dots along its short side and $6 \\times 300 = 1800$ along its long one, for a census of $1200 \\times 1800 = 2{,}160{,}000$ dots — pleasingly close to the 1080p screen census, which is one quiet reason a 300 dpi snapshot feels “screen-sharp” in the hand. The worked illustration below runs the arithmetic; note how the page census and the square-inch census give the same answer by two different routes, a check worth making a habit.'
+      text: 'Now put the census to work on the most familiar printed object there is: the snapshot photograph. A 4 × 6-inch print at 300 dpi carries $4 \\times 300 = 1200$ dots along its short side and $6 \\times 300 = 1800$ along its long one. That makes a census of $1200 \\times 1800 = 2{,}160{,}000$ dots — pleasingly close to the 1080p screen census. And that is one quiet reason a 300 dpi snapshot feels “screen-sharp” in the hand. The worked illustration below runs the arithmetic. Notice how the page census and the square-inch census give the same answer by two different routes — a check worth making a habit.'
     },
     {
       kind: 'example',
-      title: 'A 4 × 6-inch photo at 300 dpi.',
+      title: 'The snapshot: a 4 × 6-inch photo at 300 dpi.',
       steps: [
         'A snapshot print measures 4 inches by 6 inches, printed at 300 dots per inch.',
         'Take each side: $4 \\times 300 = 1200$ dots along the short side, and $6 \\times 300 = 1800$ dots along the long side.',
@@ -1859,13 +1859,13 @@ const lesson22: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Quality has a twin: speed, quoted in pages per minute (ppm). And speed, like pixel density and like the frame budget, is a division. A 20 ppm printer must complete a page every $60/20 = 3$ seconds; a 30 ppm printer every $60/30 = 2$ seconds. The numbers arrive by division, not by stopwatch — you can carry them in your head the way you carry the frame budget, and for the same reason: both are a pie of time sliced by a count per unit time. The worked illustration below does the slicing for both speeds.'
+      text: 'Quality has a twin: speed, quoted in pages per minute — **ppm**. And speed, like pixel density and like the frame budget, is a division. A 20 ppm printer must finish a page every $60/20 = 3$ seconds. A 30 ppm printer finishes one every $60/30 = 2$ seconds. The numbers arrive by division, not by stopwatch. You can carry them in your head the way you carry the frame budget, and for the same reason: both are a pie of time, sliced by a count. The worked illustration below does the slicing for both speeds.'
     },
     {
       kind: 'example',
-      title: 'The page budget: pages per minute.',
+      title: 'The page budget: slicing a minute by pages.',
       steps: [
-        'A printer’s speed is quoted in pages per minute; the page budget is the time one page may take.',
+        'A printer’s speed is quoted in pages per minute. The page budget is the time one page may take.',
         'Take a 20 ppm printer: it must finish 20 pages inside 60 seconds.',
         'Now, divide: $60/20 = 3$ seconds per page.',
         'So, a 30 ppm printer: $60/30 = 2$ seconds per page.',
@@ -1876,25 +1876,25 @@ const lesson22: Lesson = {
     // ---------------- sound output ----------------
     {
       kind: 'heading',
-      text: 'Sound Output: the Pipeline from Numbers to Pressure'
+      text: 'Sound Output: from Numbers to Pressure Waves'
     },
     {
       kind: 'para',
-      text: 'The third household turns numbers into sound, and its pipeline is short enough to say in one breath. The machine’s finished numbers — a long stream of samples, each one a number — flow into a digital-to-analogue converter (DAC), which turns each number into a voltage level. The voltage, still far too feeble to move anything, flows into an amplifier, which enlarges it. The enlarged voltage drives a speaker, whose cone pushes the air, and the ear catches the pressure wave. Numbers to voltage to motion to pressure: four steps, one direction, outwards — the pipeline is the input pipeline of lesson 2.1’s microphone, run backwards.'
+      text: 'The third household turns numbers into sound. Its pipeline is short enough to say in one breath. The machine’s finished numbers — a long stream of samples, each one a number — flow into a **DAC**, a digital-to-analogue converter. The DAC turns each number into a voltage level. That voltage is still far too feeble to move anything. So it flows into an **amplifier**, which enlarges it — a megaphone for electricity. The enlarged voltage drives a speaker. The speaker’s cone pushes the air. And the ear catches the pressure wave. Numbers to voltage to motion to pressure: four steps, one direction, outwards. It is the input pipeline of lesson 2.1’s microphone, run backwards.'
     },
     {
       kind: 'callout',
       tone: 'definition',
       title: 'Definition — DAC (digital-to-analogue converter)',
-      text: 'A digital-to-analogue converter is said to be the unit that converts the machine’s finished numbers into a continuously varying voltage. Thus the DAC is the first beat of the sound pipeline: numbers in, voltage out — and the amplifier and speaker carry the wave the rest of the way to the ear.'
+      text: 'A digital-to-analogue converter is said to be the unit that converts the machine’s finished numbers into a continuously varying voltage. In five-year-old words: the DAC is the number-un-picker — it reads a number and makes a matching level of electricity. Thus the DAC is the first beat of the sound pipeline: numbers in, voltage out — and the amplifier and speaker carry the wave the rest of the way to the ear.'
     },
     {
       kind: 'para',
-      text: 'The speaker itself, stated at concept level, is a magnet and a coil of wire — the voice coil — attached to a cone. Current through the coil makes it an electromagnet, which pushes towards or pulls away from the permanent magnet; the reversing current of the signal pushes and pulls the coil, and the cone rides with it. The cone’s to-and-fro pushes the air in front of it, and the push travels outward as a pressure wave. That is the whole mechanism at this level — current pushes the coil, the cone pushes the air, and the ear catches the wave. The finer acoustics of cabinets and resonance are a deeper study than this first census needs.'
+      text: 'The speaker itself, said at concept level, is a magnet and a coil of wire — the **voice coil** — glued to a cone. Send current through the coil and it becomes an electromagnet. It pushes towards the permanent magnet, or pulls away. The signal’s current keeps reversing, so the coil is pushed and pulled — and the cone rides along with it. The cone’s to-and-fro pushes the air in front of it, like a hand fan making wind. And the push travels outward as a pressure wave. That is the whole mechanism at this level. Current pushes the coil. The cone pushes the air. The ear catches the wave. The finer acoustics of cabinets and resonance are a deeper study than this first census needs.'
     },
     {
       kind: 'para',
-      text: 'The census of loudspeakers is a census of cabinets, because a speaker is always a box working on the air around it. Full-size loudspeakers are cabinets tuned to their drivers; headphones are the cabinet shrunk to cup your ear; earbuds shrink it again to a seal in the canal; and a phone’s built-in speaker is the whole cabinet collapsed into a slit of the case — a small room, working on a small amount of air. The physics does not change across the census — magnet, coil, cone, air — only the cabinet and the air it can honestly move. Big cabinets move big air; a phone’s slit moves less, and typically thins out at the bass end.'
+      text: 'The census of loudspeakers is a census of boxes. A speaker is always a box working on the air around it. Full-size loudspeakers are cabinets tuned to their drivers. Headphones are the same cabinet shrunk to cup your ear. Earbuds shrink it again, down to a seal in the canal. And a phone’s built-in speaker is the whole cabinet collapsed into a slit of the case — a small room, working on a small amount of air. The physics does not change across the census: magnet, coil, cone, air. Only the box changes, and the amount of air it can honestly move. Big boxes move big air. A phone’s slit moves less — and typically thins out at the bass end.'
     },
 
     // ---------------- the CD’s arithmetic ----------------
@@ -1904,22 +1904,22 @@ const lesson22: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Sound output has one worked arithmetic every computer-literate reader should own, and it is the output twin of the microphone arithmetic from lesson 2.1. CD-quality audio samples the wave 44,100 times per second, keeps 16 bits per sample, and carries two channels for stereo. One second’s cost is the product of the three: $44{,}100 \\times 16 \\times 2 = 1{,}411{,}200$ bits per second, or 1411.2 kbps. The multiplication is stated below as an equation — learn it as a chain of three honest numbers rather than as one big result, and you will be able to rebuild it whenever you need it.'
+      text: 'Sound output has one worked arithmetic every computer-literate reader should own. It is the output twin of the microphone arithmetic from lesson 2.1. CD-quality audio samples the wave 44,100 times per second. It keeps 16 bits per sample. And it carries two channels for stereo. One second’s cost is the product of the three: $44{,}100 \\times 16 \\times 2 = 1{,}411{,}200$ bits per second, or 1411.2 kbps. The multiplication sits below as an equation. Learn it as a chain of three honest numbers, not as one big result. Then you can rebuild it whenever you need it.'
     },
     {
       kind: 'equation',
       latex: 'B = 44{,}100 \\times 16 \\times 2 = 1{,}411{,}200\\ \\text{bits per second} = 1411.2\\ \\text{kbps} \\tag{2}',
-      note: 'The CD bitrate law: samples per second, times bits per sample, times channels.'
+      note: 'The CD bitrate law: samples per second, times bits per sample, times channels — a chain of three little counts.'
     },
     {
       kind: 'formula',
       name: 'CD bitrate',
       latex: 'B = 44{,}100 \\times 16 \\times 2',
-      note: '1,411,200 bits per second — 1411.2 kbps of 16-bit, 44.1 kHz stereo audio.'
+      note: '1,411,200 bits per second — 1411.2 kbps of 16-bit, 44.1 kHz stereo sound.'
     },
     {
       kind: 'para',
-      text: 'Why 44,100, and not some rounder number? The honest answer is a ceiling named after Nyquist: a sampling rate of $f$ samples per second can only carry tones below $f/2$ hertz — above that ceiling, tones fold down into false lower ones. Halve the CD’s rate and the ceiling is $44{,}100/2 = 22{,}050$ Hz. The human ear, at its young best, tops out at about 20,000 Hz — a ballpark, honestly labelled. So 44,100 was chosen to overtop hearing with room to spare, and the Red Book standard that fixed 44.1 kHz and 16 bits was published in 1980. The margin, not the mystique, is the reason for the number.'
+      text: 'Why 44,100, and not some rounder number? The honest answer is a ceiling named after **Nyquist**: a **sampling rate** of $f$ samples per second can only carry tones below $f/2$ hertz. Above that ceiling, tones fold down into false, lower ones. Halve the CD’s rate and the ceiling is $44{,}100/2 = 22{,}050$ Hz. The human ear, at its young best, tops out at about 20,000 Hz — a ballpark, honestly labelled. So 44,100 was chosen to overtop hearing with room to spare. And the **Red Book** standard that fixed 44.1 kHz and 16 bits was published in 1980. The margin, not the mystique, is the reason for the number.'
     },
     {
       kind: 'example',
@@ -1928,7 +1928,7 @@ const lesson22: Lesson = {
         'A sampling rate of $f$ samples per second can only carry tones below $f/2$ — the Nyquist ceiling.',
         'Take the CD’s rate: $f = 44{,}100$ samples per second.',
         'Now, halve it: $44{,}100/2 = 22{,}050$ Hz.',
-        'So, compare with hearing: the ear’s ceiling is about $20{,}000$ Hz — a ballpark, honestly labelled.',
+        'So, compare with hearing: the ear tops out at about $20{,}000$ Hz — a ballpark, honestly labelled.',
         'Hence the CD’s Nyquist ceiling of 22,050 Hz sits comfortably above the roughly 20,000 Hz ceiling of human hearing.'
       ]
     },
@@ -1936,35 +1936,35 @@ const lesson22: Lesson = {
       kind: 'callout',
       tone: 'insight',
       title: 'A Note — why 44.1 kHz, and not “40-something”',
-      text: 'The Nyquist ceiling halves the sampling rate: 44,100 samples per second carry tones only below 22,050 Hz, which comfortably overtops the roughly 20,000 Hz ceiling of human hearing — the margin is the whole point. The Red Book standard that fixed 44.1 kHz and 16 bits for the compact disc was published in 1980, and every CD arithmetic in this lesson descends from that pair of numbers.'
+      text: 'The Nyquist ceiling halves the sampling rate: 44,100 samples per second carry tones only below 22,050 Hz. And that comfortably overtops the roughly 20,000 Hz ceiling of human hearing — the margin is the whole point. The Red Book standard that fixed 44.1 kHz and 16 bits for the compact disc was published in 1980. Every CD arithmetic in this lesson descends from that pair of numbers.'
     },
     {
       kind: 'para',
-      text: 'The 16 bits per sample have their own census, and it is chapter 1’s powers ladder again: $2^{16} = 65{,}536$ possible levels per sample. Compare 8-bit audio’s $2^{8} = 256$ levels, and the gap is a factor of exactly 256 — each 16-bit sample distinguishes 256 times more levels than an 8-bit one, which is why 8-bit audio sounds stepped where CD audio sounds smooth. The pixel family keeps the same ladder: a 24-bit colour pixel reaches $2^{24} = 16{,}777{,}216$ colours, as counted earlier. One ladder, pixel and sample alike — bits are bits, whichever side of the output boundary carries them.'
+      text: 'The 16 bits per sample — the **bit depth** — have their own census. And it is chapter 1’s powers ladder again: $2^{16} = 65{,}536$ possible levels per sample. Compare 8-bit audio’s $2^{8} = 256$ levels. The gap is a factor of exactly 256. Each 16-bit sample distinguishes 256 times more levels than an 8-bit one. That is why 8-bit audio sounds stepped, like a staircase, where CD audio sounds smooth, like a slide. The pixel family keeps the same ladder: a 24-bit colour pixel reaches $2^{24} = 16{,}777{,}216$ colours, as counted earlier. One ladder, pixel and sample alike. Bits are bits, whichever side of the output boundary carries them.'
     },
     {
       kind: 'terms',
       items: [
-        { term: 'DAC (digital-to-analogue converter)', def: 'the unit that turns each finished number into a voltage level — the first beat of the sound pipeline.' },
-        { term: 'amplifier', def: 'the unit that enlarges the DAC’s feeble voltage enough to drive a speaker cone.' },
-        { term: 'voice coil', def: 'the coil of wire attached to a speaker’s cone; current in the coil pushes it towards or away from the magnet.' },
-        { term: 'sampling rate', def: 'how many samples are taken per second; the CD’s is 44,100, whose Nyquist ceiling is 22,050 Hz.' },
-        { term: 'bit depth', def: 'the bits kept per sample; 16 bits give 65,536 possible levels, 256 times the 256 of 8-bit audio.' }
+        { term: 'DAC (digital-to-analogue converter)', def: 'the number-un-picker: it turns each finished number into a voltage level — the first beat of the sound pipeline.' },
+        { term: 'amplifier', def: 'the unit that makes the DAC’s feeble voltage strong enough to push a speaker cone.' },
+        { term: 'voice coil', def: 'the coil of wire on the speaker’s cone; current in it pushes the coil towards or away from the magnet.' },
+        { term: 'sampling rate', def: 'how many samples are taken each second; the CD’s is 44,100, whose Nyquist ceiling is 22,050 Hz.' },
+        { term: 'bit depth', def: 'the bits kept per sample; 16 bits give 65,536 possible levels — 256 times the 256 of 8-bit audio.' }
       ]
     },
 
     // ---------------- the output census: a synthesis ----------------
     {
       kind: 'heading',
-      text: 'The Output Census: a Synthesis'
+      text: 'The Output Census: Putting It All Together'
     },
     {
       kind: 'para',
-      text: 'From the census of one pixel to the payload of a 74-minute disc, this lesson has done nothing but count — and the counting deserves one honest gathering. Every output device met here is a transducer in reverse, turning the machine’s finished numbers into something a human sense can catch; the microphone, camera and keyboard of lesson 2.1 point in, these point out. The table below is the whole lesson in three rows: what each household turns numbers into, and which sense receives. How well each device serves its human — glare, flicker, unreadable fonts, blasting volume — is a question of usability, and it belongs to lesson 2.3 “Interacting Well: the First Usability Instincts”, and at full depth to the book Human-Computer Interaction; this lesson built the census, and the next lesson asks what the census is for.'
+      text: 'From the census of one pixel to the payload of a 74-minute disc, this lesson has done nothing but count. And the counting deserves one honest gathering. Every output device met here is a transducer in reverse: it turns the machine’s finished numbers into something a human sense can catch. The microphone, camera and keyboard of lesson 2.1 point in. These point out. The table below is the whole lesson in three rows: what each household turns numbers into, and which sense receives. How well each device serves its human — glare, flicker, unreadable fonts, blasting volume — is a question of usability. That belongs to lesson 2.3 “Interacting Well: the First Usability Instincts”, and at full depth to the book Human-Computer Interaction. This lesson built the census. The next lesson asks what the census is for.'
     },
     {
       kind: 'table',
-      caption: 'The output census: every output device is a transducer in reverse.',
+      caption: 'The output census: every output device is a transducer running in reverse.',
       head: ['Output device household', 'What the numbers become', 'Which human sense receives'],
       rows: [
         ['the screen', 'light — a grid of pixels', 'the eye'],
@@ -1974,14 +1974,14 @@ const lesson22: Lesson = {
     },
     {
       kind: 'para',
-      text: 'From the above discussion, it follows that output is the mirror of input: the same boundary, the same censuses, the same arithmetic — crossed in the opposite direction, ending in light, ink and pressure instead of beginning with keystrokes, photographs and sound.'
+      text: 'From the above discussion, one thing follows: output is the mirror of input. Same boundary. Same censuses. Same arithmetic — crossed in the opposite direction. The trip ends in light, ink and pressure, instead of beginning with keystrokes, photographs and sound.'
     },
     {
       kind: 'list',
       marker: 'roman',
       items: [
-        'an output device is a transducer in reverse: it turns the machine’s finished numbers into light, ink or pressure waves for a human sense;',
-        'the pixel is the atom of every screen, and the 1080p census is $1920 \\times 1080 = 2{,}073{,}600$ pixels — exactly 16:9, since $17{,}280$ comes out both ways;',
+        'an output device is a transducer running in reverse — it turns the machine’s finished numbers into light, ink or pressure waves for a human sense;',
+        'the pixel is the tiny lamp of every screen, and the 1080p census is $1920 \\times 1080 = 2{,}073{,}600$ pixels — exactly 16:9, since $17{,}280$ comes out both ways;',
         'the honest cousin $1366 \\times 768$ holds $1{,}049{,}088$ pixels and is “16:9” only after rounding up from $1365\\tfrac{1}{3}$ — so check labels with arithmetic;',
         'the frame budget is $1000/f$ milliseconds — 33.3 ms at 30 Hz, 16.7 ms at 60 Hz, 6.9 ms at 144 Hz;',
         'pixel density is a division: the same 2,202.9-pixel diagonal gives about 92 PPI on a 24-inch monitor and about 400 PPI on a 5.5-inch phone;',
@@ -2000,7 +2000,7 @@ const lesson22: Lesson = {
       kind: 'callout',
       tone: 'exam',
       title: 'Exam Corner — what examinations ask of output devices',
-      text: 'Banking, SSC and school/board computer-awareness papers keep five habits around output devices: (i) classify-the-device — which of a listed set is an output device; (ii) the impact-versus-non-impact split — dot matrix and daisy wheel on one side, inkjet and laser on the other; (iii) the laser-printer history chain — 1969 idea, 1972 EARS, 1976 IBM 3800, 1977 Xerox 9700, 1984 HP LaserJet, 1985 Apple LaserWriter; (iv) the panel families — LCD, LED and OLED, and the CRT that faded; (v) DPI arithmetic — dots per square inch and the ×4 law. The exercises below drill all five. These are exam-style — original items written in the examination idiom, not real past-paper questions.'
+      text: 'Banking, SSC and school/board computer-awareness papers keep five habits around output devices: (i) classify-the-device — which of a listed set is an output device; (ii) the impact-versus-non-impact split — dot matrix and daisy wheel on one side, inkjet and laser on the other; (iii) the laser-printer history chain — 1969 idea, 1972 EARS, 1976 IBM 3800, 1977 Xerox 9700, 1984 HP LaserJet, 1985 Apple LaserWriter; (iv) the panel families — LCD, LED and OLED, and the CRT that faded; (v) DPI arithmetic — dots per square inch and the ×4 law. The exercises below drill all five habits. These are exam-style — original items written in the examination idiom, not real past-paper questions.'
     },
 
     // ---------------- quiz ----------------
@@ -2012,16 +2012,16 @@ const lesson22: Lesson = {
       kind: 'quiz',
       items: [
         {
-          q: 'Which of the following is an output device?',
+          q: 'Which one of these is an output device?',
           options: ['A trackball', 'A computer monitor', 'A flatbed scanner', 'A webcam'],
           answer: 1,
-          explain: 'A monitor turns the machine’s finished numbers into light on a grid of pixels, and the eye receives it — so it is an output device. A trackball, a flatbed scanner and a webcam all hand information across the boundary in the other direction, from the human to the machine — they are input devices, the material of lesson 2.1.'
+          explain: 'A monitor turns the machine’s finished numbers into light on a grid of pixels, and the eye receives it — so it is an output device. A trackball, a flatbed scanner and a webcam all carry information the other way: from the human to the machine. They are input devices — the material of lesson 2.1.'
         },
         {
           q: 'A screen grid of $1920 \\times 1080$ pixels holds how many pixels?',
           options: ['1,049,088', '1,411,200', '2,073,600', '16,777,216'],
           answer: 2,
-          explain: 'The census multiplies width by height: 1920 × 1080 = 2,073,600 pixels. 1,049,088 is the census of the honest cousin 1366 × 768; 1,411,200 is the CD’s bitrate in bits per second, a sound quantity, not a screen one; and 16,777,216 is the colour census of a single 24-bit pixel — a different census altogether.'
+          explain: 'The census multiplies width by height: 1920 × 1080 = 2,073,600 pixels. 1,049,088 is the census of the honest cousin, 1366 × 768. 1,411,200 is the CD’s bitrate in bits per second — a sound number, not a screen one. And 16,777,216 is the colour census of a single 24-bit pixel — a different census altogether.'
         },
         {
           q: 'A dot matrix printer belongs to which family?',
@@ -2032,13 +2032,13 @@ const lesson22: Lesson = {
             'neither family — it is an input device'
           ],
           answer: 0,
-          explain: 'A dot matrix printer marks paper physically: pins strike through an inked ribbon, so it is an impact printer — the family that survives where carbon-copy forms matter. Flung droplets describe the inkjet and fused toner the laser, both non-impact; and a printer of any family hands results out of the machine, so “input device” is simply the wrong side of the boundary.'
+          explain: 'A dot matrix printer marks paper physically. Its pins strike through an inked ribbon, so it is an impact printer — the family that survives where carbon-copy forms matter. Flung droplets describe the inkjet. Fused toner describes the laser. Both are non-impact. And a printer of any family hands results out of the machine, so “input device” is simply the wrong side of the boundary.'
         },
         {
           q: 'At a refresh rate of $60$ Hz, what is the frame budget?',
           options: ['33.3 ms', '16.7 ms', '6.9 ms', '60 ms'],
           answer: 1,
-          explain: 'The budget is 1000/f milliseconds: 1000/60 ≈ 16.7 ms per frame. 33.3 ms belongs to a 30 Hz panel and 6.9 ms to a 144 Hz one; 60 ms confuses the rate in hertz with a duration — hertz counts frames per second, not milliseconds.'
+          explain: 'The budget is 1000/f milliseconds: 1000/60 ≈ 16.7 ms per frame. 33.3 ms belongs to a 30 Hz panel. 6.9 ms belongs to a 144 Hz one. And 60 ms confuses the rate in hertz with a duration — hertz counts frames per second, not milliseconds.'
         },
         {
           q: 'Which printer was the first laser printer intended for the mass market?',
@@ -2049,7 +2049,7 @@ const lesson22: Lesson = {
             'the HP LaserJet, released in 1984'
           ],
           answer: 3,
-          explain: 'The HP LaserJet, released in 1984, was the first laser printer intended for mass-market sales. The Xerox 9700 of 1977 and the IBM 3800 of 1976 were big commercial machines, not mass-market ones; the Apple LaserWriter followed in 1985 and is remembered for carrying the PostScript page-description language, not for being first to the mass market.'
+          explain: 'The HP LaserJet, released in 1984, was the first laser printer intended for mass-market sales. The Xerox 9700 of 1977 and the IBM 3800 of 1976 were big commercial machines, not mass-market ones. The Apple LaserWriter followed in 1985. It is remembered for carrying the PostScript page-description language, not for being first to the mass market.'
         }
       ]
     },
@@ -2067,27 +2067,27 @@ const lesson22: Lesson = {
           level: 'L1',
           questions: [
             {
-              q: 'From this list — keyboard, screen, mouse, printer, scanner, speaker — name the output devices, and state what the machine’s finished numbers become in each case.',
+              q: 'Here is a list — keyboard, screen, mouse, printer, scanner, speaker. Which of them are output devices? And what do the machine’s finished numbers become in each case?',
               solution: [
                 'The lesson’s census names three output households: the screen, the printer and the speaker.',
-                'Check each listed device against the boundary: an output device carries the machine’s finished numbers out across the output unit to a human sense.',
-                'So, the screen, the printer and the speaker stand on the output side; the keyboard, the mouse and the scanner are input devices, the material of lesson 2.1.',
+                'Check each listed device against the boundary. An output device carries the machine’s finished numbers out across the output unit, to a human sense.',
+                'So, the screen, the printer and the speaker stand on the output side. The keyboard, the mouse and the scanner are input devices — the material of lesson 2.1.',
                 'Hence the output devices are the screen (numbers become light for the eye), the printer (numbers become ink on paper for the hand) and the speaker (numbers become pressure waves for the ear).'
               ],
               answer: 'the screen, the printer and the speaker — light, ink and pressure waves; the keyboard, mouse and scanner are input devices'
             },
             {
-              q: 'A commonly sold laptop grid is $1366 \\times 768$. Count its pixels.',
+              q: 'A commonly sold laptop grid is $1366 \\times 768$. Count its little lamps — how many pixels does it hold?',
               solution: [
                 'A pixel census multiplies the grid’s width by its height — the census law of this lesson.',
                 'Take the width 1366 and the height 768, and multiply: $1366 \\times 768 = 1{,}049{,}088$.',
-                'Check the size of the answer: a million-odd pixels, roughly half the 1080p census of $2{,}073{,}600$.',
+                'Check the size of the answer: a million-odd pixels — roughly half the 1080p census of $2{,}073{,}600$.',
                 'Hence the $1366 \\times 768$ grid holds $1{,}049{,}088$ pixels — the honest 16:9 cousin counted above, as the census strip below shows.'
               ],
               answer: '1,049,088 pixels',
               figures: [
                 {
-                  caption: 'The census strip: 1366 across times 768 down equals 1,049,088 pixels.',
+                  caption: 'The census strip: 1366 across, times 768 down, gives 1,049,088 pixels.',
                   svg: out22CensusStripSvg()
                 }
               ]
@@ -2103,12 +2103,12 @@ const lesson22: Lesson = {
                 'A grid is exactly 16:9 only when sixteen times its height equals nine times its width — the aspect check.',
                 'Take the ideal width for a height of 768: $768 \\times 16/9 = 1365\\tfrac{1}{3}$ pixels.',
                 'Now, compare: the ideal width is $1365\\tfrac{1}{3}$ pixels, but the panel is 1366 wide — one pixel more than the ideal.',
-                'Hence the label is honest only after rounding up: the grid is nearly 16:9, not exactly 16:9 — check a manufacturer’s arithmetic before trusting it.'
+                'Hence the label is honest only after rounding up: the grid is nearly 16:9, not exactly 16:9. Check the maker’s arithmetic before trusting the label.'
               ],
               answer: 'not exact — the ideal width is 1365⅓ pixels, and 1366 rounds it up'
             },
             {
-              q: 'Compute the frame budget at 30 Hz, 60 Hz and 144 Hz, and arrange the three budgets in order.',
+              q: 'Work out the frame budget at 30 Hz, 60 Hz and 144 Hz. Then arrange the three budgets in order.',
               solution: [
                 'The frame budget is the time one frame may take: $T = 1000/f$ milliseconds for a refresh rate $f$ in hertz.',
                 'Take 30 Hz: $1000/30 = 33.3$ ms per frame.',
@@ -2119,7 +2119,7 @@ const lesson22: Lesson = {
               answer: '33.3 ms at 30 Hz; 16.7 ms at 60 Hz; 6.9 ms at 144 Hz — decreasing',
               figures: [
                 {
-                  caption: 'The frame-budget ladder: bar length is the frame budget in milliseconds.',
+                  caption: 'The frame-budget ladder: each bar’s length is that rate’s frame budget, in milliseconds.',
                   svg: out22FrameLadderSvg()
                 }
               ]
@@ -2130,9 +2130,9 @@ const lesson22: Lesson = {
           level: 'L3',
           questions: [
             {
-              q: 'A phone shows the same 1080p grid — held portrait, $1080 \\times 1920$ — on a 5.5-inch diagonal. Compute its pixel density.',
+              q: 'A phone shows the same 1080p grid — held portrait, $1080 \\times 1920$ — on a 5.5-inch diagonal. Work out its pixel density.',
               solution: [
-                'The grid is the 1080p census rotated portrait, so the diagonal pixel count is unchanged: about $2202.9$ pixels, the same hypotenuse from the PPI derivation.',
+                'The grid is the 1080p census turned portrait. So the diagonal pixel count is unchanged: about $2202.9$ pixels — the same hypotenuse from the PPI derivation.',
                 'Take that diagonal count: $2202.9$ pixels on the diagonal, however the grid is held.',
                 'Now, divide by the phone’s diagonal, 5.5 inches: $2202.9/5.5 \\approx 400.5$ PPI.',
                 'Check it honestly: $400.5$ is “about 400 PPI” — the same census the 24-inch monitor spreads to about 92 PPI.',
@@ -2141,13 +2141,13 @@ const lesson22: Lesson = {
               answer: 'about 400.5 PPI — “about 400 pixels per inch”',
               figures: [
                 {
-                  caption: 'The PPI triangle: legs 1080 px and 1920 px, hypotenuse 2,202.9 px, divided by the 5.5-inch diagonal.',
+                  caption: 'The PPI triangle: legs of 1080 px and 1920 px, hypotenuse 2,202.9 px — divided by the 5.5-inch diagonal.',
                   svg: out22PpiTriangleSvg()
                 }
               ]
             },
             {
-              q: 'Compare one square inch printed at 300 dpi and at 600 dpi. By what factor does the dot census grow?',
+              q: 'Compare one square inch printed at 300 dpi with one printed at 600 dpi. By what factor does the dot census grow?',
               solution: [
                 'Dots per square inch is a square law: $d$ dots per linear inch give $d^{2}$ dots per square inch.',
                 'Take 300 dpi: $300^{2} = 90{,}000$ dots per square inch.',
@@ -2158,13 +2158,13 @@ const lesson22: Lesson = {
               answer: 'from 90,000 to 360,000 dots per square inch — a factor of exactly 4',
               figures: [
                 {
-                  caption: 'One square inch at 300 dpi versus 600 dpi: twice the dpi, four times the dots.',
+                  caption: 'One square inch at 300 dpi beside one at 600 dpi: twice the dpi, four times the dots.',
                   svg: out22DpiGridsSvg()
                 }
               ]
             },
             {
-              q: 'A 4 × 6-inch photo is printed at 300 dpi. Count its dots two ways, and check that the two routes agree.',
+              q: 'A 4 × 6-inch photo is printed at 300 dpi. Count its dots two different ways, and check that both routes agree.',
               solution: [
                 'The photo is 4 inches by 6 inches, printed at 300 dots per linear inch.',
                 'Take each side: $6 \\times 300 = 1800$ dots along the long side, and $4 \\times 300 = 1200$ dots along the short side.',
@@ -2180,7 +2180,7 @@ const lesson22: Lesson = {
           level: 'L4',
           questions: [
             {
-              q: 'Compute the bitrate of one second of CD-quality stereo: 44,100 samples per second, 16 bits per sample, two channels.',
+              q: 'Work out the bitrate of one second of CD-quality stereo: 44,100 samples per second, 16 bits per sample, two channels.',
               solution: [
                 'The bitrate multiplies the three quantities: samples per second, bits per sample, and channels.',
                 'Take the samples: $44{,}100$ every second, each carrying $16$ bits, on $2$ channels.',
@@ -2191,13 +2191,13 @@ const lesson22: Lesson = {
               answer: '1,411,200 bits per second = 1411.2 kbps',
               figures: [
                 {
-                  caption: 'One second of CD stereo as a labelled ruler: 44,100 samples, 16 bits each, two channels — not to scale.',
+                  caption: 'One second of CD stereo drawn as a labelled ruler: 44,100 samples, 16 bits each, two channels — not to scale.',
                   svg: out22CdStripSvg()
                 }
               ]
             },
             {
-              q: 'Exam-style (an original item in the examination idiom, not a real past-paper question): arrange the laser printer’s witnesses in correct chronological order — (A) the HP LaserJet, released 1984; (B) the laser idea at Xerox, 1969; (C) the IBM 3800, the first commercial implementation, 1976; (D) EARS at Xerox PARC, 1972; (E) the Xerox 9700, brought to market 1977; (F) the Apple LaserWriter, 1985.',
+              q: 'Exam-style (an original item in the examination idiom, not a real past-paper question): put the laser printer’s witnesses in chronological order — (A) the HP LaserJet, released 1984; (B) the laser idea at Xerox, 1969; (C) the IBM 3800, the first commercial implementation, 1976; (D) EARS at Xerox PARC, 1972; (E) the Xerox 9700, brought to market 1977; (F) the Apple LaserWriter, 1985.',
               solution: [
                 'The chain runs by year, so check each dated witness in turn.',
                 'Take the earliest: the idea itself, at Xerox in 1969 — Gary Starkweather’s laser beam drawing onto the copier drum — so B leads.',
@@ -2207,11 +2207,11 @@ const lesson22: Lesson = {
               answer: 'B → D → C → E → A → F — 1969, 1972, 1976, 1977, 1984, 1985'
             },
             {
-              q: 'Exam-style pair (original items in the examination idiom, not real past-paper questions): (i) which of the following is an output device — a barcode reader, a monitor, a light pen, a microphone? (ii) classify the laser printer and the dot matrix printer as impact or non-impact.',
+              q: 'Exam-style pair (original items in the examination idiom, not real past-paper questions): (i) which of these is an output device — a barcode reader, a monitor, a light pen, a microphone? (ii) sort the laser printer and the dot matrix printer into impact or non-impact.',
               solution: [
                 'Part (i): check each device against the boundary — which one carries the machine’s finished numbers out to a human sense?',
                 'So, the monitor is the output device; a barcode reader, a light pen and a microphone all hand information in — input devices of lesson 2.1.',
-                'Part (ii): take the marking method — the laser printer fuses toner with heat and strikes nothing, so it is non-impact; the dot matrix pins strike an inked ribbon, so it is impact.',
+                'Part (ii): take the marking method. The laser printer melts toner on with heat and strikes nothing, so it is non-impact. The dot matrix pins strike an inked ribbon, so it is impact.',
                 'Hence (i) the monitor; (ii) the laser printer is non-impact, the dot matrix printer is impact.'
               ],
               answer: '(i) the monitor; (ii) laser printer — non-impact; dot matrix printer — impact'
@@ -2222,18 +2222,18 @@ const lesson22: Lesson = {
           level: 'L5',
           questions: [
             {
-              q: 'A US Letter page (8.5 inches by 11 inches) is printed at 300 dpi. Count the dots in one colour layer, and state honestly why the full census of a colour page is larger.',
+              q: 'A US Letter page (8.5 inches by 11 inches) is printed at 300 dpi. Count the dots in one colour layer. Then say honestly why a full colour page’s census is larger.',
               solution: [
                 'The page is 8.5 inches by 11 inches, printed at 300 dots per linear inch.',
                 'Take each side: $8.5 \\times 300 = 2550$ dots across, and $11 \\times 300 = 3300$ dots down.',
                 'Now, multiply: $2550 \\times 3300 = 8{,}415{,}000$ dots in one colour layer.',
-                'So, state it honestly: this is the census of one colour layer — a colour page layers several such censuses, one per ink, exactly as 2.1’s scanner arithmetic counted a layer at a time.',
+                'So, state it honestly: this is the census of one colour layer. A colour page layers several such censuses, one per ink — exactly as 2.1’s scanner arithmetic counted a layer at a time.',
                 'Hence one US Letter layer at 300 dpi carries $8{,}415{,}000$ dots.'
               ],
               answer: '2550 × 3300 = 8,415,000 dots per colour layer'
             },
             {
-              q: 'A full CD holds 74 minutes of this stereo stream. How many bytes is that, and roughly how many mebibytes?',
+              q: 'A full CD holds 74 minutes of this stereo stream. How many bytes is that? And roughly how many mebibytes?',
               solution: [
                 'The stream runs at $1{,}411{,}200$ bits per second, as computed above.',
                 'Take the seconds: 74 minutes is $74 \\times 60 = 4440$ seconds.',
@@ -2244,7 +2244,7 @@ const lesson22: Lesson = {
               answer: '783,216,000 bytes ≈ 747 MiB — roughly three-quarters of a billion bytes'
             },
             {
-              q: 'A 16-bit audio sample distinguishes how many possible levels? Compare it with 8-bit audio, and state the factor between them.',
+              q: 'How many possible levels can a 16-bit audio sample tell apart? Compare it with 8-bit audio, and state the factor between them.',
               solution: [
                 'A sample of $b$ bits distinguishes $2^{b}$ levels — the powers ladder of chapter 1.',
                 'Take 16-bit audio: $2^{16} = 65{,}536$ possible levels per sample.',
@@ -2260,7 +2260,7 @@ const lesson22: Lesson = {
           level: 'L6',
           questions: [
             {
-              q: 'Argue, via Nyquist, why a sampling rate of 44,100 per second suffices for music aimed at the human ear.',
+              q: 'Argue, via Nyquist, why 44,100 samples per second are enough for music aimed at the human ear.',
               solution: [
                 'The claim to argue: 44,100 samples per second is enough to carry any tone the human ear can catch.',
                 'Take the Nyquist ceiling: a sampling rate of $f$ samples per second carries only tones below $f/2$ hertz — the ceiling of the rate.',
@@ -2651,11 +2651,11 @@ const lesson23: Lesson = {
     'the doorstep: Human-Computer Interaction',
   ],
   objectives: [
-    'By the end of this lesson you can define usability and judge any machine against the four instinct-census axes: learnability, efficiency, error-tolerance and satisfaction.',
-    'By the end of this lesson you can recite the GUI lineage from Bush’s Memex to Windows 1.0 with its pinned dates and prices, and say which instinct each witness taught.',
-    'By the end of this lesson you can price a target in bits with Fitts’s index of difficulty, prove the one-bit law, and apply it to real button sizes and distances.',
-    'By the end of this lesson you can test any interface against Norman’s design instincts and Nielsen’s heuristics, and name the failure when a machine fights its human.',
-    'By the end of this lesson you can open the widest door — the WCAG chain and its dated links — and keep your own body part of the interface with the 20-20-20 rule.',
+    'By the end of this lesson you can say what usability means and judge any machine on the four census questions: learnability, efficiency, error-tolerance and satisfaction.',
+    'By the end of this lesson you can tell the story of the easy machine — from Bush’s Memex to Windows 1.0, with its pinned dates and prices — and say which instinct each witness taught.',
+    'By the end of this lesson you can price a target in bits with Fitts’s index of difficulty, prove the one-bit law, and use it on real button sizes and distances.',
+    'By the end of this lesson you can hold any interface up against Norman’s design instincts and Nielsen’s heuristics, and name the failure when a machine fights its human.',
+    'By the end of this lesson you can open the widest door of all — the WCAG chain and its dated links — and keep your own body part of the interface with the 20-20-20 rule.',
   ],
   prerequisites: ['cf-input-devices-the-human-handshake', 'cf-output-devices-screens-printers-and-sound'],
   sources: ['cs-cf-web-ground'],
@@ -2663,131 +2663,131 @@ const lesson23: Lesson = {
     // ================================================================
     // 1. THE OPENING — the quality question
     // ================================================================
-    { kind: 'para', text: 'Lesson 2.1 walked the human’s acts across the boundary in one direction: the press, the flick, the photon and the pressure wave, each becoming numbers the machine could chew. Lesson 2.2 walked the same boundary the other way: numbers becoming light on a grid, ink on a page, pressure waves in the air. Between them the two lessons completed the census of the handshake — every device on both sides has been named, and every census counted. This lesson asks a different question altogether, and it is the quieter of the two: not WHICH devices carry the conversation, but how WELL it goes. A machine can hold the finest input units and the finest output units ever built and still leave its human tired, lost and quietly defeated; the devices are not the conversation. The name of the quality question is usability, and this lesson is its first meeting: what the word honestly means, where the easy machine came from, why big and close beats small and far, which design instincts separate the usable from the unusable, how the widest door of all is opened, and what the whole craft owes to the human body sitting in the chair. This is also the chapter’s close — by the end, the handshake you have studied from both sides will be judged, honestly, from the human’s side of the desk.' },
-    { kind: 'image', src: '/figures/computer-fundamentals/cf-2-3-usability.webp', alt: 'A traveller reaching for a touchscreen check-in kiosk.', caption: 'The quality question: not which devices carry the conversation but how well it goes. A machine can hold the finest devices ever built and still leave its human quietly defeated.' },
+    { kind: 'para', text: 'Think back to lesson 2.1. Your press, your flick, your voice — each act crossed into the machine as numbers. Now think back to lesson 2.2. Numbers crossed back out the other way: light on a grid, ink on a page, pressure waves in the air. Between them, the two lessons finished the census of the handshake. Every device on both sides has a name now. Every census is counted. This lesson asks a different question — the quieter one. Not WHICH devices carry the talk. How WELL does the talk go? Can you guess the question’s name? It is **usability** — how kindly a machine treats the person using it. Here is the surprise. A machine can hold the finest input units and the finest output units ever built. It can still leave its human tired, lost and quietly beaten. The parts are not the talk. This lesson is usability’s first meeting. You will learn what the word honestly means. You will see where the easy machine came from. You will learn why big and close beats small and far, which design instincts sort the usable from the unusable, how the widest door of all gets opened, and what the whole craft owes to the human body in the chair. This is also the chapter’s close. You have studied the handshake from both sides. Now it gets judged — honestly — from the human’s side of the desk.' },
+    { kind: 'image', src: '/figures/computer-fundamentals/cf-2-3-usability.webp', alt: 'A traveller at an airport reaching out to tap a touchscreen check-in kiosk.', caption: 'The quality question. Not which devices carry the talk — how well it goes. A machine can hold the finest devices ever built and still leave its human quietly beaten.' },
 
     // ================================================================
     // 2. WHAT "EASY TO USE" ACTUALLY MEANS
     // ================================================================
-    { kind: 'heading', text: 'What “Easy to Use” Actually Means' },
-    { kind: 'para', text: 'Begin with the phrase itself, because “easy to use” is spoken by everyone and defined by almost no one. In this book a machine earns the phrase only under a strict condition: the human can do the job without fighting the machine. Notice where the burden sits — on the machine, never on the human. The machine is the artefact, freshly made and freely changeable; the human arrives with millions of years of eye, hand and habit already installed. When the two disagree, it is the machine that must move. That single condition hides a census of four questions, and the census is worth learning by name, because every usability judgement you will ever make is one of these four questions in disguise. How fast can a stranger get useful work done? How much work flows per minute once the stranger is trained? How gracefully are mistakes caught, forgiven and undone? And how does the whole conversation feel — would the human choose this machine again tomorrow?' },
-    { kind: 'callout', tone: 'definition', title: 'Definition — usability', text: 'A machine is said to be `usable` when the human can do the job without fighting the machine — when the interface carries the task across the boundary with learnability, efficiency, error-tolerance and satisfaction. Thus usability is a property of the whole conversation, never of any one device: a fast keyboard and a fine screen can still hold a conversation nobody can win.' },
-    { kind: 'para', text: 'The four axes just named are the instinct census of this lesson, and each deserves its one-line question, held the way you would hold a surveyor’s four questions of a bridge. For example, the census asks of any machine:' },
+    { kind: 'heading', text: 'What “Easy to Use” Really Means' },
+    { kind: 'para', text: 'Start with the words themselves. Everyone says “easy to use”. Almost nobody says what it means. In this book, a machine earns the phrase under one strict rule. The human can do the job without fighting the machine. Look where the job of moving sits. It sits on the machine. Never on the human. Why? The machine is new-made and freely changeable. The human arrives with millions of years of eye, hand and habit already installed. You cannot send a person back to the shop for a redesign. So when the two disagree, the machine must move. That one rule hides four small questions. Learn them by name. Every usability judgement you ever make is one of these four in disguise. How fast can a stranger get useful work done? Once trained, how much work flows each minute? When a mistake happens, is it caught, forgiven and undone? And how does the whole talk feel — would the human choose this machine again tomorrow?' },
+    { kind: 'callout', tone: 'definition', title: 'Definition — usability', text: 'A machine is said to be `usable` when the human can do the job without fighting the machine — when the interface carries the task across the boundary with learnability, efficiency, error-tolerance and satisfaction. In five-year-old words: a usable machine is a kind machine. You press, it helps. You slip, it forgives. You walk away, you want to come back. Thus usability is a property of the whole conversation, never of any one device: a fast keyboard and a fine screen can still hold a conversation nobody can win.' },
+    { kind: 'para', text: 'The four axes just named are this lesson’s census. Each axis is one small question. Hold them up the way you would check a new toy before trusting it. The census asks of any machine:' },
     { kind: 'list', marker: 'roman', items: [
-      '(i) learnability — can a stranger reach useful work quickly, without a manual? The “how fast can I start?” question;',
-      '(ii) efficiency — once the human is trained, how much work flows per unit of effort? The “was the training worth it?” question;',
-      '(iii) error-tolerance — when the human errs, and the human will err, does the machine forgive? The “is the mistake survivable?” question;',
-      '(iv) satisfaction — how does the conversation feel, and would the human return tomorrow? The “would you choose it again?” question.',
+      '(i) **learnability** — can a stranger reach useful work quickly, with no manual? The “how fast can I start?” question;',
+      '(ii) **efficiency** — once the human is trained, how much work flows for each bit of effort? The “was the training worth it?” question;',
+      '(iii) **error-tolerance** — when the human errs (and the human will), does the machine forgive? The “is the mistake survivable?” question;',
+      '(iv) **satisfaction** — how does the talk feel? Would the human come back tomorrow? The “would you choose it again?” question.',
     ] },
-    { kind: 'para', text: 'Two honest notes before the census is used anywhere. First, all four axes are qualitative: this lesson hands you no usability score, no index from zero to a hundred, and you should distrust anyone who sells you one without showing exactly what was counted. Second, the axes judge the machine against a human pace that is itself worth one honest number. Lesson 2.1 met the typing-test convention — one word rounded to five characters — and a qualitative average typist sustains about $40$ words per minute. At five characters a word that is $40 \\times 5 = 200$ characters per minute: the human side of the conversation offers two hundred characters a minute, while the machine side chews millions of characters a second. A usable design is one that never asks the human side to pretend to be the machine side — and that asymmetry, honestly priced, is where every instinct in this lesson begins. Illustration 1 does the pricing.' },
-    { kind: 'example', title: 'Illustration 1. Price the human side of the conversation: 40 words per minute, in characters.', steps: [
-      'Take the qualitative average typist: about $40$ words per minute, a ballpark honestly labelled.',
-      'Apply the typing-test convention: one word is $5$ characters.',
+    { kind: 'para', text: 'Two honest notes before the census gets used anywhere. First: all four axes are qualitative. This lesson hands you no usability score. No number from zero to a hundred. If someone sells you one, ask to see exactly what they counted. Second: the axes judge the machine against a human pace. That pace deserves one honest number. Lesson 2.1 met the typing-test trick — one word is counted as five characters. A rough average typist keeps up about $40$ words per minute. At five characters a word, that is $40 \\times 5 = 200$ characters per minute. So the human side of the talk offers two hundred characters a minute. The machine side chews millions of characters a second. Feel the gap. A usable design never asks the human side to pretend to be the machine side. That lopsidedness, honestly priced, is where every instinct in this lesson begins. Illustration 1 does the pricing.' },
+    { kind: 'example', title: 'Illustration 1. Price the human side of the talk: 40 words per minute, counted in characters.', steps: [
+      'Take the rough average typist: about $40$ words per minute — a ballpark, honestly labelled.',
+      'Apply the typing-test trick: one word counts as $5$ characters.',
       'Multiply: $40 \\times 5 = 200$ characters per minute.',
-      'Check the scale: the machine side chews millions of characters each second; the human side offers $200$ per minute — an honest asymmetry of pace.',
-      'Hence the human side of the conversation runs at about $200$ characters per minute, and a usable design never demands more.',
+      'Check the scale: the machine side chews millions of characters each second. The human side offers $200$ per minute. That is an honest gap of pace.',
+      'Hence the human side of the talk runs at about $200$ characters per minute — and a usable design never demands more.',
     ] },
     { kind: 'terms', items: [
-      { term: 'Usability', def: 'the quality of the human–machine conversation: the human does the job without fighting the machine, judged on learnability, efficiency, error-tolerance and satisfaction.' },
-      { term: 'Learnability', def: 'the first census axis: how quickly a stranger can reach useful work — the “how fast can I start?” question.' },
-      { term: 'Efficiency', def: 'the second census axis: once the human is trained, how much work flows per unit of effort.' },
-      { term: 'Error-tolerance', def: 'the third census axis: how gracefully the machine absorbs the mistakes the human will inevitably make.' },
-      { term: 'Satisfaction', def: 'the fourth census axis: how the conversation feels — whether the human would choose the machine again tomorrow.' },
-      { term: 'GUI (graphical user interface)', def: 'an interface whose conversation is carried by pictures — windows, icons, menus and a pointer — rather than by typed commands alone.' },
-      { term: 'WIMP', def: 'the GUI’s classic census: windows, icons, menus, pointer — the four furniture pieces of the desktop metaphor.' },
-      { term: 'Affordance', def: 'what an object shows of its own use — the handle that says “pull”, the plate that says “push”; the word is borrowed from the psychologist James J. Gibson.' },
+      { term: 'Usability', def: 'how kindly the human–machine talk goes: the human does the job without fighting the machine — judged on learnability, efficiency, error-tolerance and satisfaction.' },
+      { term: 'Learnability', def: 'the first census question: how quickly a stranger reaches useful work — the “how fast can I start?” question.' },
+      { term: 'Efficiency', def: 'the second census question: once the human is trained, how much work flows for each bit of effort.' },
+      { term: 'Error-tolerance', def: 'the third census question: how gracefully the machine absorbs the mistakes the human is sure to make.' },
+      { term: 'Satisfaction', def: 'the fourth census question: how the talk feels — would the human choose this machine again tomorrow?' },
+      { term: 'GUI (graphical user interface)', def: 'a machine you talk to with pictures — windows, icons, menus and a pointer — not by typed commands alone.' },
+      { term: 'WIMP', def: 'the GUI’s four furniture pieces: windows, icons, menus, pointer — the classic set of the desktop metaphor.' },
+      { term: 'Affordance', def: 'what a thing shows about its own use — the handle that says “pull”, the plate that says “push”; the word was borrowed from the psychologist James J. Gibson.' },
     ] },
-    { kind: 'callout', tone: 'insight', title: 'Note — the user is never wrong', text: 'When a human cannot use a machine, the verdict of this whole lesson is that the machine is at fault — not the human. The human cannot be recalled and redesigned; the machine can. The machine is the one being asked to adapt, and every instinct taught below is one direction of that adaptation. The instinct has a name and an owner — Don Norman — and he arrives in full later in this lesson; hold the verdict until then.' },
+    { kind: 'callout', tone: 'insight', title: 'Note — the user is never wrong', text: 'When a human cannot use a machine, the verdict of this whole lesson is that the machine is at fault — not the human. In five-year-old words: if nobody in the house can open the toy box, you do not blame every child — you fix the box. The human cannot be recalled and redesigned; the machine can. The machine is the one being asked to adapt, and every instinct taught below is one direction of that adapting. The instincts have a name and an owner — Don Norman — and he arrives in full later in this lesson; hold the verdict until then.' },
 
     // ================================================================
     // 3. THE LINEAGE OF "EASY"
     // ================================================================
-    { kind: 'heading', text: 'The Lineage of “Easy”' },
-    { kind: 'para', text: 'Usability has a history, and the history is worth walking slowly, because every instinct in the rest of this lesson was invented by someone with a name and a date. The strange truth of that history: the “easy” machine took roughly forty years to travel from a written vision to a mass-market box — an overnight success four decades long. The walk runs from Vannevar Bush to Windows 1.0 through eight witnesses, and every date in this section is a fact of record, pinned and checked; anything the section does not pin, it says qualitatively or not at all.' },
-    { kind: 'para', text: 'The vision came first, and it came on paper. In July 1945 — in The Atlantic Monthly — Vannevar Bush published the essay that imagined the Memex: a desk-sized machine in which a reader would build trails through knowledge, linking one page to the next by association and walking those trails again later, exactly as the mind wanders. No such machine existed — no screen, no pointer, nothing to touch. But the instinct was already whole: knowledge should be arranged the way the human arranges it, not the way a library stacks it. The pointing arrived nearly two decades later. In 1963, Ivan Sutherland’s Sketchpad ran on the TX-2 computer at MIT Lincoln Laboratory, and for the first time a human held a light pen and pointed directly at objects on the screen — at a line, at a vertex — while the machine answered the pointing. Between Bush and Sutherland the two halves of the graphical interface were both on the table: associative linking, and reaching out to touch the picture.' },
-    { kind: 'para', text: 'Then came the demonstration lesson 2.1 already showed you, and it earns its reprise here because it belongs to this lineage even more than to the input census. On 9 December 1968 — the “Mother of All Demos” — Douglas Engelbart stood before an audience and steered a cursor with the hand-sized device you met as the mouse. Lesson 2.1 catalogued what the mouse IS: a counting device reporting motion as numbers. This lesson asks what the audience SAW: for the first time in public, a human conversing with a machine by pointing, clicking and watching the machine answer — the whole shape of the modern handshake, on one stage, in one sitting.' },
-    { kind: 'callout', tone: 'historical', title: 'Historical note — the lineage of “easy”, pinned', text: 'The vision: Bush’s Memex, The Atlantic Monthly, July 1945 — trails through knowledge. The pointing: Sutherland’s Sketchpad, 1963, the TX-2’s light pen at MIT Lincoln Laboratory. The demonstration: Engelbart’s, 9 December 1968 — the mouse, reprised from lesson 2.1. The desktop metaphor: the Xerox Alto, first machines 1 March 1973 — a 606 × 808-pixel black-and-white display, never sold commercially. The first commercial GUI personal computer: the Xerox Star 8010, 27 April 1981, at 16,595 US dollars for one workstation. The approach: the Apple Lisa, unveiled 19 January 1983, at 9,995 US dollars; then the Macintosh 128K, 24 January 1984, at 2,495 US dollars, introduced with the “1984” commercial during Super Bowl XVIII on 22 January 1984. The default era: Windows 1.0, 20 November 1985.' },
-    { kind: 'para', text: 'Inside Xerox’s research laboratory the metaphor found its furniture. The Alto — first machines on 1 March 1973 — carried a black-and-white bitmap display of $606 \\times 808$ pixels: a census of $606 \\times 808 = 489{,}648$ picture elements, each one commanded either light or dark, and on that modest grid the desktop metaphor was first drawn whole. The screen became a desk top; documents sat on it as icons; the pointer moved them about. The Alto was never sold commercially — a laboratory witness, seen by few. Its commercial heir, the Xerox Star 8010, reached the market on 27 April 1981 at $16{,}595$ US dollars for one workstation, and it earns its line in every history for one reason: it was the first commercial GUI personal computer — the first time the graphical conversation could be bought. The instinct it taught was sobering: easy costs. Sixteen thousand five hundred ninety-five dollars for ONE workstation priced the conversation in pictures beyond nearly every desk it might have served.' },
-    { kind: 'para', text: 'The ladder then fell, rung by rung, and the falling is the story. The Apple Lisa — unveiled 19 January 1983 — asked $9{,}995$ US dollars: a lower rung, still far above the household desk. The Macintosh 128K followed on 24 January 1984 at $2{,}495$ US dollars — introduced with the “1984” commercial during Super Bowl XVIII, broadcast on 22 January 1984, two days before the machine itself — and at that rung the graphical conversation finally reached the many. The arithmetic of the ladder belongs to this lesson and is kept honestly: the Macintosh asked $2495 \\div 16595 = 0.1503465$ of the Star’s price — about $15.03$ per cent, roughly fifteen cents on the Star’s dollar. And when Windows 1.0 arrived on 20 November 1985, the graphical conversation stopped being one maker’s idea and became the default way a human meets a machine. Table 1 files the eight witnesses; Figure 1 draws the rail they hang from.' },
-    { kind: 'table', caption: 'Table 1. The lineage of “easy” — eight witnesses, each teaching one instinct.', head: ['Witness', 'Date', 'Price (US dollars)', 'The instinct it taught'], rows: [
+    { kind: 'heading', text: 'The Family Tree of “Easy”' },
+    { kind: 'para', text: 'Usability has a story. Walk it slowly, because every instinct in the rest of this lesson was invented by someone with a name and a date. Here is the strange truth of that story. The “easy” machine took roughly forty years to travel from a page of writing to a box in the shops — an overnight success, four decades long. The walk runs from Vannevar Bush to Windows 1.0, through eight witnesses. Every date in this section is a fact of record, pinned and checked. Anything the section cannot pin, it says “roughly” — or says nothing at all.' },
+    { kind: 'para', text: 'The dream came first, and it came on paper. In July 1945 — in The Atlantic Monthly — Vannevar Bush published the essay that imagined the **Memex**: a machine the size of a desk. A reader would build little trails through knowledge, linking one page to the next the way the mind wanders — and walk those trails again later. No such machine existed. No screen. No pointer. Nothing to touch. But the instinct was already whole: knowledge should be arranged the way a human arranges it, not the way a library stacks it. The pointing arrived nearly two decades later. In 1963, Ivan Sutherland’s **Sketchpad** ran on the TX-2 computer at MIT Lincoln Laboratory. For the first time, a human held a light pen and pointed straight at objects on the screen — at a line, at a vertex (a corner) — and the machine answered the pointing. Between Bush and Sutherland, both halves of the graphical interface were on the table: linking pages by association, and reaching out to touch the picture.' },
+    { kind: 'para', text: 'Then came the show lesson 2.1 already gave you — and it earns its encore here, because it belongs to this family tree even more than to the input census. On 9 December 1968 — the “Mother of All Demos” — Douglas Engelbart stood before an audience and steered a cursor with the hand-sized device you met as the mouse. Lesson 2.1 catalogued what the mouse IS: a counting device, reporting its motion as numbers. This lesson asks what the audience SAW. For the first time in public, a human talked with a machine by pointing and clicking — and the machine answered back. The whole shape of the modern handshake. On one stage. In one sitting.' },
+    { kind: 'callout', tone: 'historical', title: 'Historical note — the family tree of “easy”, pinned', text: 'The dream: Bush’s Memex, The Atlantic Monthly, July 1945 — trails through knowledge. The pointing: Sutherland’s Sketchpad, 1963 — the TX-2’s light pen at MIT Lincoln Laboratory. The show: Engelbart’s, 9 December 1968 — the mouse, back again from lesson 2.1. The desk game — the desktop metaphor: the Xerox Alto, first machines 1 March 1973 — a 606 × 808-pixel black-and-white display, never sold in shops. The first GUI computer you could buy: the Xerox Star 8010, 27 April 1981, at 16,595 US dollars for one workstation. The next rung down: the Apple Lisa, unveiled 19 January 1983, at 9,995 US dollars; then the Macintosh 128K, 24 January 1984, at 2,495 US dollars — introduced with the “1984” commercial during Super Bowl XVIII on 22 January 1984. The era when it became normal: Windows 1.0, 20 November 1985.' },
+    { kind: 'para', text: 'Inside Xerox’s research laboratory, the desk game found its furniture. The Alto — first machines on 1 March 1973 — carried a black-and-white bitmap screen of $606 \\times 808$ pixels. Count the census: $606 \\times 808 = 489{,}648$ picture elements, each one told to be light or dark. On that modest grid, the desktop metaphor was first drawn whole. The screen became a desk top. Documents sat on it as icons. The pointer moved them about. The Alto was never sold in shops — a laboratory witness, seen by few. Its commercial heir, the Xerox Star 8010, reached the market on 27 April 1981 at $16{,}595$ US dollars for one workstation. It earns its line in every history for one reason: it was the first commercial GUI personal computer — the first time the picture-talk could be bought. The instinct it taught was sobering. Easy costs. Sixteen thousand five hundred ninety-five dollars for ONE workstation put picture-talk beyond nearly every desk it might have served.' },
+    { kind: 'para', text: 'Then the price ladder fell, rung by rung — and the falling is the story. The Apple Lisa — unveiled 19 January 1983 — asked $9{,}995$ US dollars. A lower rung, still far above the family desk. The Macintosh 128K followed on 24 January 1984 at $2{,}495$ US dollars. It was introduced with the “1984” commercial during Super Bowl XVIII, broadcast on 22 January 1984 — two days before the machine itself. At that rung, picture-talk finally reached the many. The ladder’s arithmetic belongs to this lesson, and it is kept honest: the Macintosh asked $2495 \\div 16595 = 0.1503465$ of the Star’s price — about $15.03$ per cent, roughly fifteen cents on the Star’s dollar. And when Windows 1.0 arrived on 20 November 1985, picture-talk stopped being one maker’s idea. It became the normal way a human meets a machine. Table 1 files the eight witnesses. Figure 1 draws the rail they hang from.' },
+    { kind: 'table', caption: 'Table 1. The family tree of “easy” — eight witnesses, each teaching one instinct.', head: ['Witness', 'Date', 'Price (US dollars)', 'The instinct it taught'], rows: [
       ['Bush’s Memex (a vision)', 'July 1945', '— (never built)', 'knowledge can wear trails the human chooses'],
       ['Sutherland’s Sketchpad', '1963', '— (laboratory)', 'you can point AT objects on the screen'],
-      ['Engelbart’s demonstration', '9 December 1968', '— (a demonstration)', 'the mouse and the whole ensemble, live'],
+      ['Engelbart’s demonstration', '9 December 1968', '— (a demonstration)', 'the mouse and the whole show, live'],
       ['Xerox Alto', '1 March 1973', 'never sold commercially', 'the desktop metaphor on a 606 × 808 screen'],
       ['Xerox Star 8010', '27 April 1981', '16,595 (one workstation)', 'the first commercial GUI personal computer'],
       ['Apple Lisa', 'unveiled 19 January 1983', '9,995', 'the GUI at a lower rung of the ladder'],
       ['Macintosh 128K', '24 January 1984', '2,495', 'the GUI priced for the many'],
       ['Windows 1.0', '20 November 1985', '—', 'the graphical conversation becomes the default'],
     ] },
-    { kind: 'figure', caption: 'Figure 1. The timeline cascade 1945 to 1985: eight witnesses on one rail — Memex, Sketchpad, the demo, the Alto, the Star, the Lisa, the Macintosh, Windows 1.0 — with the 39-year bracket from Bush’s vision to the Macintosh, the short spans beneath, and the price ladder visible at bottom: 16,595 falling to 9,995 falling to 2,495 US dollars.', svg: in23TimelineSvg() },
-    { kind: 'para', text: 'Read Figure 1 slowly, because it carries the whole section in one drawing. The rail runs left to right, forty years of it, and the eight milestones sit closer together as they go — the cascade accelerates as it nears the market. The bracket above spans from Bush’s 1945 essay to the 1984 Macintosh: $1984 - 1945 = 39$ years from the written vision to the machine on the many desks. The brackets beneath date the shorter spans: Sketchpad to the demonstration, $1968 - 1963 = 5$ years; the Alto to the Star, $1981 - 1973 = 8$ years; the Star to Windows 1.0, $1985 - 1981 = 4$ years. And at the bottom the price ladder stands in three bars drawn to scale: $16{,}595$ dollars for the Star, falling $39.77$ per cent to the Lisa’s $9{,}995$, falling a further $75.04$ per cent to the Macintosh’s $2{,}495$ — the Star asked $6.65$ times the Macintosh’s price, the Lisa $4.01$ times it. Illustrations 2 and 3 work the two censuses, prices and spans, as chains.' },
-    { kind: 'example', title: 'Illustration 2. The Macintosh’s 2,495 dollars against the Star’s 16,595: what percentage?', steps: [
+    { kind: 'figure', caption: 'Figure 1. The timeline cascade, 1945 to 1985. Eight witnesses ride one rail: Memex, Sketchpad, the demo, the Alto, the Star, the Lisa, the Macintosh, Windows 1.0. The bracket above spans 39 years, from Bush’s dream to the Macintosh. The short brackets beneath mark the smaller gaps. And at the bottom stands the price ladder, drawn to scale: 16,595 US dollars falling to 9,995, falling again to 2,495.', svg: in23TimelineSvg() },
+    { kind: 'para', text: 'Read Figure 1 slowly. It holds the whole section in one drawing. The rail runs left to right — forty years of it. The eight milestones crowd closer as they go. The cascade speeds up as it nears the shops. The bracket above spans Bush’s 1945 essay to the 1984 Macintosh: $1984 - 1945 = 39$ years, from the written dream to the machine on the many desks. The brackets beneath date the shorter gaps. Sketchpad to the demonstration: $1968 - 1963 = 5$ years. The Alto to the Star: $1981 - 1973 = 8$ years. The Star to Windows 1.0: $1985 - 1981 = 4$ years. And at the bottom the price ladder stands in three bars, drawn to scale. $16{,}595$ dollars for the Star. Falling $39.77$ per cent to the Lisa’s $9{,}995$. Falling a further $75.04$ per cent to the Macintosh’s $2{,}495$. The Star asked $6.65$ times the Macintosh’s price; the Lisa, $4.01$ times it. Illustrations 2 and 3 work the two censuses — prices and spans — as chains.' },
+    { kind: 'example', title: 'Illustration 2. The Macintosh’s 2,495 dollars next to the Star’s 16,595: what percentage?', steps: [
       'Take the two pinned prices: the Star 8010 at $16{,}595$ US dollars, the Macintosh 128K at $2{,}495$ US dollars.',
       'Divide the later by the earlier: $2495 \\div 16595 = 0.1503465$.',
       'Express as a percentage: $0.1503465 \\times 100 \\approx 15.03$ per cent.',
-      'Check the scale: about fifteen cents on the Star’s dollar — the ladder’s steepest single step by far.',
-      'Hence the Macintosh asked about $15.03$ per cent of the Star’s price, and the graphical conversation became affordable.',
+      'Check the scale: about fifteen cents on the Star’s dollar — by far the steepest step of the ladder.',
+      'Hence the Macintosh asked about $15.03$ per cent of the Star’s price — and picture-talk became affordable.',
     ] },
-    { kind: 'example', title: 'Illustration 3. Date the cascade: four spans of the lineage.', steps: [
+    { kind: 'example', title: 'Illustration 3. Date the cascade: four gaps in the family tree.', steps: [
       'Take the pinned dates and subtract, pair by pair.',
       'Sketchpad (1963) to the demonstration (9 December 1968): $5$ years.',
       'The Alto (1 March 1973) to the Star (27 April 1981): $8$ years.',
       'Now, the Star (1981) to Windows 1.0 (20 November 1985): $4$ years.',
       'And Bush’s vision (July 1945) to the Macintosh (24 January 1984): $39$ years.',
-      'Hence the spans run $5$, $8$, $4$ and $39$ years — the last the whole walk from the written vision to the machine for the many.',
+      'Hence the gaps run $5$, $8$, $4$ and $39$ years — the last one the whole walk, from the written dream to the machine for the many.',
     ] },
 
     // ================================================================
     // 4. WIMP AND THE DESKTOP METAPHOR
     // ================================================================
-    { kind: 'heading', text: 'WIMP and the Desktop Metaphor' },
-    { kind: 'para', text: 'What exactly did the lineage buy? By the time the cascade reached the market, the graphical interface had settled into a census of four furniture pieces, and the census goes by an honest acronym: WIMP — windows, icons, menus, pointer. A window is a rectangular region of the screen devoted to one running conversation, resizable and movable, so that several conversations can share one desk. An icon is a small picture standing for a thing — a document, a folder, a wastebasket, a program — compact, recognisable at a glance. A menu is a list of commands shown on demand, so that the machine offers its choices instead of waiting to be told a secret word. And the pointer is the arrow you steer — with the mouse of lesson 2.1, or the touch of the same lesson — so that the human can indicate rather than describe. Four pieces; every desktop you have ever used is some dialect of them.' },
+    { kind: 'heading', text: 'WIMP and the Make-Believe Desk' },
+    { kind: 'para', text: 'What did the family tree buy? By the time the cascade reached the shops, the graphical interface had settled on four pieces of furniture. The four go by an honest acronym: **WIMP** — windows, icons, menus, pointer. A **window** is a rectangle of the screen given to one running talk. It can grow, shrink and move, so several talks can share one desk. An **icon** is a small picture standing for a thing — a document, a folder, a wastebasket, a program. Compact, and known at a glance. A **menu** is a list of choices, shown when you ask for it. The machine holds out its choices instead of waiting to be told a secret word. And the **pointer** is the arrow you steer — with lesson 2.1’s mouse, or with a touch — so the human can point at things instead of describing them. Four pieces. Every desktop you have ever used is some dialect of them.' },
     { kind: 'terms', items: [
-      { term: 'Window', def: 'a rectangular region of the screen devoted to one running conversation — resizable, movable, one of several sharing the desk.' },
-      { term: 'Icon', def: 'a small picture standing for a thing — a document, a folder, a program — compact and recognisable at a glance.' },
-      { term: 'Menu', def: 'a list of commands shown on demand, so the machine offers its choices instead of waiting for a secret word.' },
-      { term: 'Pointer', def: 'the steerable indication of the human’s point of attention — the arrow of the mouse, the finger’s touch.' },
-      { term: 'Desktop metaphor', def: 'the interface’s grand pretence: the screen as a desk top, documents as paper icons, storage as folders — drawn first on the Xerox Alto’s 606 × 808 screen.' },
-      { term: 'Recognition over recall', def: 'the metaphor’s power: it is easier to recognise a pictured thing than to recall a typed command — the difference between pointing at a menu and remembering a word.' },
+      { term: 'Window', def: 'a rectangle of the screen given to one running talk — it grows, shrinks and moves, and several share the desk.' },
+      { term: 'Icon', def: 'a small picture standing for a thing — a document, a folder, a program — compact and known at a glance.' },
+      { term: 'Menu', def: 'a list of choices shown when you ask, so the machine offers its options instead of waiting for a secret word.' },
+      { term: 'Pointer', def: 'the steerable mark of where the human is pointing — the mouse’s arrow, or the finger’s touch.' },
+      { term: 'Desktop metaphor', def: 'the interface’s big game of make-believe: the screen plays a desk top, documents play paper, storage plays folders — first drawn on the Xerox Alto’s 606 × 808 screen.' },
+      { term: 'Recognition over recall', def: 'the make-believe’s power: it is easier to know a pictured thing when you see it than to remember a typed command — pointing at a menu instead of recalling a word.' },
     ] },
-    { kind: 'para', text: 'The four pieces ride on one grand pretence, and the pretence deserves its formal name: the desktop metaphor. The screen pretends to be the top of a desk. Documents pretend to be sheets of paper. Storage pretends to be folders that hold them. Deleting pretends to be dropping a paper in a wastebasket. Why pretend at all? Because of the single most valuable trade in interface design, the one the lineage had been buying since 1945: recognition over recall. A human shown a picture of a folder needs no training, no manual, no memorised vocabulary — the years of desk-life already installed do the work. The typed command demands recall — the human must hold the word in the head and produce it exactly; the pictured object demands only recognition — the human must merely know it when shown. Learnability, the first census axis, is what the metaphor buys, and it buys it wholesale.' },
-    { kind: 'para', text: 'But the pretence has honest limits, and a book that teaches the metaphor without teaching its lies would be teaching advertising. The machine underneath is not a desk, and the metaphor trains habits that are — precisely — lies about the machine. This lesson flags its own three:' },
+    { kind: 'para', text: 'The four pieces ride on one big game of make-believe. The game has a formal name: the **desktop metaphor**. The screen pretends to be the top of a desk. Documents pretend to be sheets of paper. Storage pretends to be folders that hold them. Deleting pretends to be dropping a paper in a wastebasket. Why pretend at all? Because of the best trade in interface design — the one the family tree had been buying since 1945. Its name: **recognition over recall**. Show a human a picture of a folder. No training needed. No manual. No word-list to learn by heart. The years of desk-life already installed do the work. A typed command demands recall — the human must hold the word in the head and produce it exactly. A pictured thing demands only recognition — the human just has to know it when shown. Learnability, the first census question, is what the make-believe buys. And it buys it wholesale.' },
+    { kind: 'para', text: 'But the make-believe has honest limits. A book that teaches the game without teaching its lies would be teaching advertising. Underneath, the machine is not a desk. And the game trains habits that are — precisely — lies about the machine. This lesson flags three of its own:' },
     { kind: 'list', marker: 'roman', items: [
-      '(i) the wastebasket that quietly empties. A paper basket waits to be emptied by the hand that owns it; the on-screen basket may empty itself on a schedule the human never set. The habit it trains — “the bin holds my deleted things” — is a lie the machine tells for tidiness;',
-      '(ii) the folder that “contains”. The machine stores a list of names and a note of where each file’s bytes live; “moving” a file into a folder edits the list and moves nothing. The habit it trains — “the file is IN the folder” — is a lie about a catalogue entry;',
-      '(iii) the file icon that seems to BE the document. The icon is a label, a picture standing for an entry in the list; dragging it to the wastebasket removes the entry, and need not at once destroy the bytes it named. The habit it trains — “the picture is the thing” — is the deepest lie of the three.',
+      '(i) the wastebasket that quietly empties itself. A paper basket waits for the hand that owns it. The on-screen basket may empty itself on a timetable the human never set. The habit it trains — “the bin holds my deleted things” — is a lie the machine tells for tidiness;',
+      '(ii) the folder that “contains”. The machine really stores a list of names, plus a note of where each file’s bytes live. “Moving” a file into a folder only edits the list. Nothing moves. The habit it trains — “the file is IN the folder” — is a lie about a list entry;',
+      '(iii) the file icon that seems to BE the document. The icon is only a label — a picture standing for one entry in the list. Dragging it to the wastebasket removes the entry. It need not at once destroy the bytes it named. The habit it trains — “the picture is the thing” — is the deepest lie of the three.',
     ] },
-    { kind: 'para', text: 'None of this condemns the metaphor — a usable lie that admits itself is a fine tool. The census below files what the machine really does underneath each pictured object, and it is worth reading twice: once as a table of translations, and once as a lesson in how far the interface’s everyday poetry sits from the machine’s actual prose. From the above discussion, it follows that the desktop metaphor is the first great act of usability engineering in this book’s story: it bought learnability at the price of honesty about the machine, and the whole trade has held for four decades because recognition is worth that price.' },
-    { kind: 'table', caption: 'Table 2. The desktop metaphor, translated — what each pictured object really is underneath.', head: ['Desktop object', 'What the machine really does'], rows: [
-      ['the file icon', 'a name plus a location in a catalogue; the picture is a label, not the data'],
-      ['the folder', 'a list of names; opening it means asking software to read the list'],
-      ['the wastebasket', 'a holding list; emptying it is a scheduled rewrite, not a bin carried away'],
-      ['the window', 'a rectangle the software repaints; “stacking” is an order of painting, not paper piling'],
-      ['the menu', 'a list of commands shown on demand; choosing one runs a piece of code'],
-      ['the desktop itself', 'the screen’s root drawing; there is no surface beneath the icons'],
+    { kind: 'para', text: 'None of this condemns the make-believe. A usable lie that admits it is a lie is a fine tool. The census below files what the machine really does under each picture. Read it twice. Once, as a table of translations. Twice, as a lesson in how far the screen’s pretty poetry sits from the machine’s plain prose. From the above discussion, it follows that the desktop metaphor is the first great act of usability engineering in this book’s story. It bought learnability at the price of honesty about the machine. And the trade has held for four decades — because recognition is worth that price.' },
+    { kind: 'table', caption: 'Table 2. The make-believe desk, translated — what each picture really is underneath.', head: ['Desktop object', 'What the machine really does'], rows: [
+      ['the file icon', 'a name plus a place in a list; the picture is a label, not the data'],
+      ['the folder', 'a list of names; opening it asks software to read the list'],
+      ['the wastebasket', 'a holding list; emptying it is a scheduled rewrite, not a bin carried out'],
+      ['the window', 'a rectangle the software repaints; “stacking” is a painting order, not paper piling'],
+      ['the menu', 'a list of choices shown when asked; choosing one runs a piece of code'],
+      ['the desktop itself', 'the screen’s root drawing; there is no desk under the icons'],
     ] },
 
     // ================================================================
     // 5. WHY BIG AND CLOSE WINS: FITTS'S LAW
     // ================================================================
     { kind: 'heading', text: 'Why Big and Close Wins: Fitts’s Law' },
-    { kind: 'para', text: 'The lineage gave the conversation its furniture; one researcher gave it a law of aiming. In 1954 — years before any of it shipped — Paul M. Fitts published a paper in the Journal of Experimental Psychology, “The information capacity of the human motor system in controlling the amplitude of movement”, asking a question so plain it sounds childish: how hard is it to hit a target? Hold a pointer some distance from a button and move to tap it. Everyone knows the folk answer — a big button is easier to hit than a small one, and a near button easier than a far one. Fitts’s contribution was to PRICE the folk answer: to show that the difficulty of a movement could be measured in the same currency the whole book trades in — bits.' },
-    { kind: 'para', text: 'Meet the law at first-meeting level, honestly. Two measurements describe any aiming task: $D$, the distance from the pointer’s starting point to the target’s centre; and $W$, the target’s width — how much room the human has to land in. Everything the law says lives in those two letters. Double the width, and the target is easier to hit; halve the distance, and it is easier again; and — this is the beautiful part — each such move buys back exactly the same amount of difficulty, one bit’s worth. The derivation below prices the pick-up in bits, and a first-meeting honesty note rides with it: the law is empirical, grown from experiments rather than proved from axioms, and this lesson prices the index without teaching the full theory behind it. The full theory waits behind the doorstep named at this lesson’s end.' },
+    { kind: 'para', text: 'The family tree gave the talk its furniture. One researcher gave it a law of aiming. In 1954 — years before any of it shipped — Paul M. Fitts published a paper in the Journal of Experimental Psychology, named “The information capacity of the human motor system in controlling the amplitude of movement”. Its question was so plain it sounds like a child asking: how hard is it to hit a target? Hold a pointer a little way from a button. Now move, and tap. Everyone knows the playground answer. A big button is easier to hit than a small one. A near button is easier than a far one. Fitts’s gift was to PRICE the folk answer. He showed that a movement’s difficulty can be measured in the very money this whole book trades in — bits.' },
+    { kind: 'para', text: 'Meet the law gently, at first-meeting level. Two numbers describe any aiming job. $D$: the distance from where the pointer starts to the target’s middle. $W$: the target’s width — how much room you have to land in. Everything the law says lives in those two letters. Double the width? Easier to hit. Halve the distance? Easier again. And here is the beautiful part: each of those moves buys back exactly the same amount — one bit’s worth. The derivation below prices the landing in bits. One honesty note rides along. The law is empirical: it grew out of experiments, not out of proofs. This lesson prices the index without teaching the full theory behind it. The full theory waits behind the doorstep named at this lesson’s end.' },
     { kind: 'derivation', title: 'Pricing a target in bits', statement: 'Given a target of width W whose centre lies a distance D from the pointer, price the difficulty of the aiming movement as an index in bits.', steps: [
-      { label: 'Name the two measurements', formula: 'D = \\text{distance to the target’s centre}, \\quad W = \\text{target width}', explanation: 'Everything the law needs is in these two letters: how far, and how much room to land in. The 1954 form doubles the distance inside the ratio.' },
-      { label: 'Form the ratio', formula: '\\frac{2D}{W}', explanation: 'The ratio compares the journey’s length with the landing zone’s size. A far target and a narrow target both make the ratio large — both are hard, in the same currency.' },
-      { label: 'Take the binary logarithm', formula: 'ID = \\log_{2}\\!\\left(\\frac{2D}{W}\\right)', explanation: 'The logarithm converts the ratio into bits — the information-theoretic index of difficulty. Doubling the ratio adds exactly one bit; halving it removes exactly one.' },
-      { label: 'Check the one-bit law', formula: 'ID = \\log_{2}(2D) - \\log_{2}(W)', explanation: 'Split the logarithm and the law falls out: double $W$ and the subtracted term grows by exactly one bit; halve $D$ and the first term shrinks by exactly one bit. Either move saves one bit, always.' },
+      { label: 'Name the two measurements', formula: 'D = \\text{distance to the target’s centre}, \\quad W = \\text{target width}', explanation: 'Everything the law needs lives in these two letters: how far to go, and how much room to land in. The 1954 form doubles the distance inside the ratio.' },
+      { label: 'Form the ratio', formula: '\\frac{2D}{W}', explanation: 'The ratio weighs the length of the journey against the size of the landing zone. A far target makes it large. A narrow target makes it large too. Both are hard, priced in the same money.' },
+      { label: 'Take the binary logarithm', formula: 'ID = \\log_{2}\\!\\left(\\frac{2D}{W}\\right)', explanation: 'The logarithm turns the ratio into bits — the **index of difficulty**, the price tag of the aim. Double the ratio and the price rises by exactly one bit. Halve it and the price falls by exactly one.' },
+      { label: 'Check the one-bit law', formula: 'ID = \\log_{2}(2D) - \\log_{2}(W)', explanation: 'Split the logarithm and the law falls out by itself. Double $W$ and the subtracted part grows by exactly one bit. Halve $D$ and the first part shrinks by exactly one bit. Either move saves one bit. Always.' },
     ], result: 'Thus, the index of difficulty is $ID = \\log_{2}(2D/W)$ bits — bigger or nearer is cheaper, and doubling $W$ or halving $D$ saves exactly one bit, always.' },
-    { kind: 'equation', latex: 'ID = \\log_{2}\\!\\left(\\frac{2D}{W}\\right) \\tag{1}', note: 'Fitts’s index of difficulty (the 1954 form): D is the distance to the target’s centre, W the target’s width, and the price is in bits.' },
-    { kind: 'formula', name: 'Fitts’s index of difficulty', latex: 'ID = \\log_{2}\\!\\left(\\frac{2D}{W}\\right)', note: 'The 1954 form: a target 20 mm wide at 200 mm costs log2(20) = 4.3219281 bits; 10 mm at 400 mm costs log2(80) = 6.3219281 bits.' },
-    { kind: 'para', text: 'Now watch the law price two honest targets, drawn in Figure 2. The first is wide and near: $W = 20$ millimetres, $D = 200$ millimetres — roughly a menu-bar button at the top of a handheld screen. The second is narrow and far: $W = 10$ millimetres, $D = 400$ millimetres — a shrunken button exiled to a corner. The index does the sorting: the first target costs $\\log_{2}(2 \\times 200/20) = \\log_{2}(20) = 4.3219281$ bits, the second $\\log_{2}(2 \\times 400/10) = \\log_{2}(80) = 6.3219281$ bits. Read the two prices as this lesson reads every price: the narrow, far target is two full bits dearer than the wide, near one — half the width cost a bit, twice the distance cost a bit, and the costs stack. Illustrations 4 and 5 work each target as a chain.' },
-    { kind: 'figure', caption: 'Figure 2. The target diagram: a wide, near target (W = 20 mm at D = 200 mm) priced at 4.3219281 bits, beside a narrow, far target (W = 10 mm at D = 400 mm) priced at 6.3219281 bits — D and W labelled on both, and the two-bit difference visible at a glance.', svg: in23FittsTargetsSvg() },
+    { kind: 'equation', latex: 'ID = \\log_{2}\\!\\left(\\frac{2D}{W}\\right) \\tag{1}', note: 'Fitts’s index of difficulty, in its 1954 form. D is the distance to the target’s middle. W is the target’s width. The price is in bits.' },
+    { kind: 'formula', name: 'Fitts’s index of difficulty', latex: 'ID = \\log_{2}\\!\\left(\\frac{2D}{W}\\right)', note: 'The 1954 form. A target 20 mm wide at 200 mm costs log2(20) = 4.3219281 bits. A target 10 mm wide at 400 mm costs log2(80) = 6.3219281 bits.' },
+    { kind: 'para', text: 'Now watch the law price two honest targets. Figure 2 draws them. The first is wide and near: $W = 20$ millimetres, $D = 200$ millimetres — about a menu-bar button at the top of a handheld screen. The second is narrow and far: $W = 10$ millimetres, $D = 400$ millimetres — a shrunken button sent to a corner. The index does the sorting. The first target costs $\\log_{2}(2 \\times 200/20) = \\log_{2}(20) = 4.3219281$ bits. The second costs $\\log_{2}(2 \\times 400/10) = \\log_{2}(80) = 6.3219281$ bits. Read the prices the way this lesson reads every price. The narrow, far target is two full bits dearer than the wide, near one. Half the width cost one bit. Twice the distance cost one bit. And the costs stack. Illustrations 4 and 5 work each target as a chain.' },
+    { kind: 'figure', caption: 'Figure 2. Two targets, priced. The wide, near one (W = 20 mm at D = 200 mm) costs 4.3219281 bits. The narrow, far one (W = 10 mm at D = 400 mm) costs 6.3219281 bits. D and W are labelled on both — and the two-bit gap shows at a glance.', svg: in23FittsTargetsSvg() },
     { kind: 'example', title: 'Illustration 4. Price the wide, near target: W = 20 mm at D = 200 mm.', steps: [
       'Take the two measurements: width $W = 20$ mm, distance $D = 200$ mm.',
       'Substitute into the index: $ID = \\log_{2}(2 \\times 200/20) = \\log_{2}(20)$.',
       'Now, take the logarithm: $\\log_{2}(20) = 4.3219281$ bits.',
-      'Check the folk answer: big and near, and the price is indeed this lesson’s cheaper target.',
+      'Check the folk answer: big and near — and the price is indeed this lesson’s cheaper target.',
       'Hence the wide, near target costs $4.3219281$ bits.',
     ] },
     { kind: 'example', title: 'Illustration 5. Price the narrow, far target: W = 10 mm at D = 400 mm.', steps: [
@@ -2797,8 +2797,8 @@ const lesson23: Lesson = {
       'Compare with Illustration 4: $6.3219281 - 4.3219281 = 2$ bits dearer — half the width and twice the distance, one bit each.',
       'Hence the narrow, far target costs $6.3219281$ bits, a full two bits more than the wide, near one.',
     ] },
-    { kind: 'callout', tone: 'theorem', title: 'Theorem — the one-bit law', text: 'Doubling a target’s width, or halving the distance to it, drops the index of difficulty by exactly one bit. For at fixed $D$, doubling $W$ halves the ratio $2D/W$, and $\\log_{2}$ of half a quantity is one bit less; at fixed $W$, halving $D$ halves the ratio likewise. Thus $5.3219281 \\to 4.3219281$ bits ($W$ doubled from 10 to 20 mm at $D = 200$ mm) and $4.3219281 \\to 3.3219281$ bits ($D$ halved from 200 to 100 mm at $W = 20$ mm) — each move worth exactly one bit, whatever the target.' },
-    { kind: 'para', text: 'The one-bit law is the designer’s exchange rate, and it deserves one worked walk before it is trusted. Take the width doubling first: at $D = 200$ mm a $10$-mm-wide target costs $\\log_{2}(40) = 5.3219281$ bits; double the width to $20$ mm and the cost falls to $\\log_{2}(20) = 4.3219281$ bits — one bit saved, exactly. Take the distance halving next: at $W = 20$ mm a target $200$ mm away costs $4.3219281$ bits; halve the distance to $100$ mm and the cost falls to $\\log_{2}(10) = 3.3219281$ bits — one bit again, exactly. Because the saving is a difference of logarithms, it does not matter how big or far the target started: one doubling, one halving, one bit. Illustration 6 works both moves as chains, and Illustration 7 spends them on a redesign you have met on every phone.' },
+    { kind: 'callout', tone: 'theorem', title: 'Theorem — the one-bit law', text: 'Doubling a target’s width, or halving the distance to it, drops the index of difficulty by exactly one bit. In five-year-old words: make the button twice as wide, or bring it half as near — either way you save one whole bit, every time. For at fixed $D$, doubling $W$ halves the ratio $2D/W$, and $\\log_{2}$ of half a thing is one bit less; at fixed $W$, halving $D$ halves the ratio the same way. Thus $5.3219281 \\to 4.3219281$ bits ($W$ doubled from 10 to 20 mm at $D = 200$ mm) and $4.3219281 \\to 3.3219281$ bits ($D$ halved from 200 to 100 mm at $W = 20$ mm) — each move worth exactly one bit, whatever the target.' },
+    { kind: 'para', text: 'The one-bit law is the designer’s exchange rate. It deserves one worked walk before you trust it. Take the width doubling first. At $D = 200$ mm, a $10$-mm-wide target costs $\\log_{2}(40) = 5.3219281$ bits. Double the width to $20$ mm. The cost falls to $\\log_{2}(20) = 4.3219281$ bits. One bit saved — exactly. Take the distance halving next. At $W = 20$ mm, a target $200$ mm away costs $4.3219281$ bits. Halve the distance to $100$ mm. The cost falls to $\\log_{2}(10) = 3.3219281$ bits. One bit again — exactly. Why does the starting size not matter? Because the saving is a difference of logarithms. One doubling, one halving, one bit. Illustration 6 works both moves as chains. Illustration 7 spends them on a redesign you have met on every phone.' },
     { kind: 'example', title: 'Illustration 6. Prove the one-bit law with the pinned arithmetic: both moves.', steps: [
       'Take the width move: $W = 10$ mm at $D = 200$ mm costs $\\log_{2}(40) = 5.3219281$ bits.',
       'Double the width: $W = 20$ mm at the same distance costs $\\log_{2}(20) = 4.3219281$ bits.',
@@ -2813,32 +2813,32 @@ const lesson23: Lesson = {
       'Now, take the redesign: double the icons to $W = 12$ mm and move them nearer, to $D = 120$ mm.',
       'Price the redesign: $ID = \\log_{2}(2 \\times 120/12) = \\log_{2}(20) = 4.3219281$ bits.',
       'Subtract: $6.3219281 - 4.3219281 = 2$ bits saved — one for the doubled width, one for the halved distance, by the one-bit law.',
-      'Hence the redesign saves exactly $2$ bits, and the saving is why phone icons grow and migrate toward the thumb as designs mature.',
+      'Hence the redesign saves exactly $2$ bits — and the saving is why phone icons grow bigger and creep nearer to the thumb as designs grow up.',
     ] },
-    { kind: 'callout', tone: 'insight', title: 'Note — the screen’s edge is infinitely deep', text: 'A target that sits at the very edge of the screen behaves as if it were infinitely deep in that direction: the pointer cannot overshoot past the edge, so however far the hand travels, it lands. In Fitts’s currency the edge target is priced as if a fraction of its width — the depth beyond the screen costs nothing. This is the qualitative reason menu bars live at the TOP edge of desktop screens and thumb controls at the BOTTOM edge of phones: the bezel does half the aiming. No number is needed for the observation; the edge itself is the affordance.' },
-    { kind: 'para', text: 'One more honesty note, and this section closes. The index above is Fitts’s 1954 form, and a later variant — the Shannon form — prices the same task as $\\log_{2}(D/W + 1)$, always a shade lower: the wide, near target at $\\log_{2}(11) = 3.4594316$ bits, the narrow, far one at $\\log_{2}(41) = 5.3575520$ bits. The two forms rank every pair of targets the same way — wider and nearer always wins — and which form a study uses is a matter of the study’s own bookkeeping. This lesson prices with the 1954 form and says so; a first meeting owes you the shape of the law and its honest edges, not its scholarly feuds. Those belong to the book behind the doorstep.' },
+    { kind: 'callout', tone: 'insight', title: 'Note — the screen’s edge is infinitely deep', text: 'A target parked at the very edge of the screen acts as if it were endlessly deep in that direction. The pointer cannot slide past the edge. However far the hand travels, it lands. In Fitts’s money, the edge target is priced as if only a fraction of its width — the room beyond the screen costs nothing. That is why menu bars live at the TOP edge of desktop screens, and thumb controls at the BOTTOM edge of phones: the frame does half the aiming. No number is needed for the observation. The edge itself is the affordance.' },
+    { kind: 'para', text: 'One more honesty note, and this section closes. The index above is Fitts’s 1954 form. A later cousin — the Shannon form — prices the same job as $\\log_{2}(D/W + 1)$, always a shade lower: the wide, near target at $\\log_{2}(11) = 3.4594316$ bits, the narrow, far one at $\\log_{2}(41) = 5.3575520$ bits. The two forms rank every pair of targets the same way. Wider and nearer always wins. Which form a study uses is just that study’s own bookkeeping. This lesson prices with the 1954 form and says so. A first meeting owes you the shape of the law and its honest edges — not its scholarly squabbles. Those belong to the book behind the doorstep.' },
     { kind: 'terms', items: [
-      { term: 'Fitts’s law', def: 'the empirical law of aiming (Paul M. Fitts, 1954): movement difficulty grows with the logarithm of distance over width — bigger and closer is faster.' },
-      { term: 'Index of difficulty (ID)', def: 'Fitts’s price of an aiming movement, in bits: the 1954 form $\\log_{2}(2D/W)$, with D the distance to the target’s centre and W the target’s width.' },
-      { term: 'The one-bit law', def: 'the exchange rate inside Fitts’s index: doubling the width or halving the distance drops the index by exactly one bit, whatever the target.' },
+      { term: 'Fitts’s law', def: 'the experimenter’s law of aiming (Paul M. Fitts, 1954): aim difficulty grows with the logarithm of distance over width — bigger and closer is faster.' },
+      { term: 'Index of difficulty (ID)', def: 'Fitts’s price of an aim, in bits: the 1954 form $\\log_{2}(2D/W)$, with D the distance to the target’s middle and W the target’s width.' },
+      { term: 'The one-bit law', def: 'the trade-in price inside Fitts’s index: double the width or halve the distance, and the index drops by exactly one bit, whatever the target.' },
     ] },
 
     // ================================================================
     // 6. THE DESIGN INSTINCTS
     // ================================================================
     { kind: 'heading', text: 'The Design Instincts' },
-    { kind: 'para', text: 'Fitts priced the aiming; the instincts price everything else. The vocabulary belongs to Don Norman, who gathered it in The Design of Everyday Things (1988) — a book about doors, kettles and light switches that happened to redesign the way software is judged. One of Norman’s words is borrowed: affordance, taken from the psychologist James J. Gibson, names what an object SHOWS of its own use — the handle that says “pull”, the plate that says “push”, the button-shaped thing that asks to be pressed. Around that borrowed word Norman built a first-aid kit of instincts, each one a question you can hold up to any interface — kettle or computer — and each answerable at a glance. This lesson walks six of them, first-meeting level:' },
+    { kind: 'para', text: 'Fitts priced the aiming. The instincts price everything else. The words belong to Don Norman. He gathered them in The Design of Everyday Things (1988) — a book about doors, kettles and light switches that happened to change how software is judged. One of Norman’s words is borrowed. **Affordance** — taken from the psychologist James J. Gibson — names what a thing SHOWS about its own use. The handle that says “pull”. The plate that says “push”. The button-shaped thing that begs to be pressed. Around that borrowed word, Norman built a first-aid kit of instincts. Each is one question you can hold up to any machine, kettle or computer. Each can be answered at a glance. This lesson walks six of them, first-meeting level:' },
     { kind: 'list', items: [
-      'visibility — can the human SEE what the machine is doing, and what can be done next? A print job that shows its own progress bar answers; one that vanishes into silence does not.',
-      'feedback — does the machine ANSWER every move, at once? The keypress that echoes on screen (lesson 2.1’s chain) is feedback in its purest form.',
-      'mapping — does the control RESEMBLE its effect? Burner knobs laid out in the same shape as the burners map; a row of identical switches for four distant lamps does not.',
-      'affordance — does the object SHOW its own use? The scrollbar’s thumb says “drag me”; the underlined word says “press me”. Gibson’s word, Norman’s use.',
-      'consistency — do the same words and the same moves mean the same things everywhere? One window’s “Close” and another’s “Quit”, both discarding work, break it.',
-      'constraints — does the machine make the wrong move impossible, or at least difficult? The greyed-out button that waits for the last required field is a constraint being polite.',
+      '**visibility** — can the human SEE what the machine is doing, and what can be done next? A print job that shows its own progress bar answers. One that vanishes into silence does not.',
+      '**feedback** — does the machine ANSWER every move, at once? The keypress that echoes on screen (lesson 2.1’s chain) is feedback in its purest form.',
+      '**mapping** — does the control RESEMBLE its effect? Stove knobs laid out in the same shape as the burners map well. A row of identical switches for four far-away lamps does not.',
+      '**affordance** — does the object SHOW its own use? The scrollbar’s thumb says “drag me”. The underlined word says “press me”. Gibson’s word, Norman’s use.',
+      '**consistency** — do the same words and the same moves mean the same things everywhere? One window’s “Close” and another’s “Quit” — both throwing away your work — break it.',
+      '**constraints** — does the machine make the wrong move impossible, or at least hard? The greyed-out button that waits for the last required box is a constraint being polite.',
     ] },
-    { kind: 'para', text: 'Hold the six against the census of section 2 and you will see they are the census’s instruments: learnability is mostly visibility plus affordance; efficiency is feedback plus mapping; error-tolerance is constraints plus forgiveness; satisfaction is the sum of all six, felt. Norman later carried the kit into the computer industry itself: he joined Apple in 1993, and his first title there — so the story of the coinage goes, and it is his own — was User Experience Architect, the first time the phrase “user experience” appeared on a job title. The title matters for this lesson’s census: “experience” names the whole conversation again, the very thing “usability” names — felt from the human’s chair.' },
-    { kind: 'para', text: 'A kit of instincts wants a checklist to run it, and the industry’s most-quoted checklist is Jakob Nielsen’s. Growing out of the heuristic-evaluation work Nielsen began with Rolf Molich in 1990, Nielsen published his ten usability heuristics in 1994: ten questions, sharp enough to ask of any interface in an afternoon, general enough to outlive any one machine’s fashion. They are instincts of the same family as Norman’s — visibility walks in both — and Table 3 files them as a checklist with the one-line ask each one makes. Treat the table as a surveyor’s card: walk any screen down the ten rows and mark where it fails; the marks are your redesign list.' },
-    { kind: 'table', caption: 'Table 3. Nielsen’s ten usability heuristics (1994), as a checklist — the one-line ask each heuristic makes.', head: ['Heuristic', 'What it asks'], rows: [
+    { kind: 'para', text: 'Hold the six against the census of section 2. You will see they are its instruments. Learnability is mostly visibility plus affordance. Efficiency is feedback plus mapping. Error-tolerance is constraints plus forgiveness. Satisfaction is all six added up, felt. Norman later carried the kit into the computer world itself. He joined Apple in 1993. His first title there — so the story of the naming goes, and it is his own — was **User Experience Architect**. That was the first time “user experience” appeared on a job title. The title matters for this lesson’s census. “Experience” names the whole talk again — the very thing “usability” names — felt from the human’s chair.' },
+    { kind: 'para', text: 'A kit of instincts wants a checklist to run with. The industry’s most-quoted checklist is Jakob Nielsen’s. It grew out of the **heuristic-evaluation** work Nielsen began with Rolf Molich in 1990. In 1994 he published his ten usability heuristics: ten questions, sharp enough to ask of any machine in one afternoon, general enough to outlive any fashion. They are cousins of Norman’s instincts — visibility walks in both. Table 3 files them as a checklist, with the one-line question each asks. Treat the table as an inspector’s card. Walk any screen down the ten rows. Mark where it fails. The marks are your to-fix list.' },
+    { kind: 'table', caption: 'Table 3. Nielsen’s ten usability heuristics (1994) as a checklist — the one-line question each one asks.', head: ['Heuristic', 'What it asks'], rows: [
       ['visibility of system status', 'can I see, right now, what the machine is doing?'],
       ['match between system and real world', 'does it speak the human’s language, not the machine’s?'],
       ['user control and freedom', 'can I back out of a wrong turn — undo, cancel, escape?'],
@@ -2850,24 +2850,24 @@ const lesson23: Lesson = {
       ['help users recognise, diagnose, recover from errors', 'are errors plain-spoken, and is the way out shown?'],
       ['help and documentation', 'when help is needed, can it be found and used?'],
     ] },
-    { kind: 'para', text: 'Notice how much of the table this lesson has already met in the wild: recognition rather than recall is the desktop metaphor’s whole trade (section 4); visibility of system status is lesson 2.1’s keypress echo scaled up; error prevention is the greyed-out button; consistency is the WIMP dialect holding steady across every window. The heuristics are not new laws — they are the same instincts, arranged as a checklist a busy team can actually run. And because a checklist is only as good as its sharpest failure, one classic failure deserves its own caution box.' },
-    { kind: 'callout', tone: 'warn', title: 'Caution — the silent button', text: 'The classic instinct failure is the button that gives no answer: pressed, it changes nothing the human can perceive — no motion, no message, no mark — while work quietly begins behind the glass. The human presses it again, and again; the machine, already three requests deep, may duly obey all three. One instinct, one failure: feedback missing, and every other instinct pays for it — the double-submit is not impatience, it is the machine’s silence charged to the human. Cure: answer EVERY move within a blink, even if the honest answer is only “working…”.' },
+    { kind: 'para', text: 'Notice how much of the table you have already met in the wild. Recognition rather than recall is the desktop make-believe’s whole trade (section 4). Visibility of system status is lesson 2.1’s keypress echo, grown up. Error prevention is the greyed-out button. Consistency is the WIMP dialect holding steady across every window. The heuristics are not new laws. They are the same instincts, arranged as a checklist a busy team can really run. And a checklist is only as good as its sharpest failure. So one classic failure gets its own caution box.' },
+    { kind: 'callout', tone: 'warn', title: 'Caution — the silent button', text: 'The classic failure is the button that gives no answer. You press it. Nothing you can see or hear changes — no motion, no message, no mark — while the work quietly begins behind the glass. So you press it again. And again. The machine, already three requests deep, may politely obey all three. One instinct failed: feedback. And every other instinct pays the bill. The double-submit is not impatience. It is the machine’s silence, charged to the human. Cure: answer EVERY move inside a blink — even if the honest answer is only “working…”.' },
     { kind: 'terms', items: [
-      { term: 'Visibility', def: 'the instinct that asks whether the human can see what the machine is doing, and what can be done next.' },
-      { term: 'Feedback', def: 'the instinct that asks whether every human move receives an immediate, perceivable answer from the machine.' },
-      { term: 'Mapping', def: 'the instinct that asks whether the controls resemble their effects — layout against layout, motion against motion.' },
-      { term: 'Consistency', def: 'the instinct that asks whether the same words and the same moves mean the same things everywhere in the interface.' },
-      { term: 'Constraints', def: 'the instinct that asks whether the wrong move has been made impossible, or at least difficult.' },
-      { term: 'User experience', def: 'the whole conversation, felt from the human’s chair — the phrase first appeared as a job title, User Experience Architect, at Apple in 1993.' },
-      { term: 'Heuristic evaluation', def: 'inspecting an interface against a checklist of instincts — Nielsen’s ten heuristics of 1994, grown from the 1990 Molich–Nielsen work.' },
+      { term: 'Visibility', def: 'the instinct that asks: can the human see what the machine is doing, and what can be done next?' },
+      { term: 'Feedback', def: 'the instinct that asks: does every human move get a prompt answer the human can notice?' },
+      { term: 'Mapping', def: 'the instinct that asks: do the controls look like their effects — shape against shape, move against move?' },
+      { term: 'Consistency', def: 'the instinct that asks: do the same words and the same moves mean the same things everywhere?' },
+      { term: 'Constraints', def: 'the instinct that asks: has the wrong move been made impossible, or at least hard?' },
+      { term: 'User experience', def: 'the whole talk, felt from the human’s chair — the phrase first appeared as a job title, User Experience Architect, at Apple in 1993.' },
+      { term: 'Heuristic evaluation', def: 'checking a machine against a checklist of instincts — Nielsen’s ten heuristics of 1994, grown from the 1990 Molich–Nielsen work.' },
     ] },
 
     // ================================================================
     // 7. THE WIDEST DOOR: ACCESSIBILITY
     // ================================================================
     { kind: 'heading', text: 'The Widest Door: Accessibility' },
-    { kind: 'para', text: 'Every instinct so far serves the human in the chair — one human, this human, whoever is assumed to be sitting there. This section widens the chair. Accessibility is usability applied without assumptions about the human: the interface must carry the conversation for a reader who cannot see the screen, a viewer who cannot hear the sound, a user who cannot hold a pointer or press more than one key at a time. In this book’s terms it is not a kindness added after the design is done — it is a first-class usability instinct, tested with the same census as every other: can the stranger reach useful work? The practical census is short and worth naming: captions, so the sound carries a written twin; sufficient contrast, so light against dark survives every eye; screen readers, so the picture carries a spoken description; and keyboard-only operation, so every conversation can be held without a mouse at all.' },
-    { kind: 'para', text: 'The accessibility conversation has a shared rulebook, and its chain of versions is pinned fact. The Web Content Accessibility Guidelines — WCAG — are published by the W3C, the web’s standards house, and the chain runs: version 1.0 on 5 May 1999; version 2.0 on 11 December 2008; version 2.1 on 5 June 2018; version 2.2 on 5 October 2023. The gaps between the links are themselves a small arithmetic worth doing once, because they measure how slowly shared honesty improves: $2008 - 1999 = 9$ years between 1.0 and 2.0; $2018 - 2008 = 10$ years between 2.0 and 2.1; $2023 - 2018 = 5$ years between 2.1 and 2.2; and $2023 - 1999 = 24$ years from the first link to the latest. Table 4 files the chain.' },
+    { kind: 'para', text: 'Every instinct so far serves the human in the chair. One human. This human. Whoever is guessed to be sitting there. This section widens the chair. **Accessibility** is usability with no guesses about the human. The machine must carry the talk for a reader who cannot see the screen. For a viewer who cannot hear the sound. For a user who cannot hold a pointer, or press two keys at once. In this book’s terms it is not a kindness bolted on after the design is finished. It is a first-class usability instinct, tested with the same census as all the others: can the stranger reach useful work? The practical census is short, and worth naming. **Captions**, so the sound carries a written twin. **Sufficient contrast**, so light against dark survives every eye. **Screen readers**, so the picture carries a spoken description. And **keyboard-only operation**, so every talk can be held with no mouse at all.' },
+    { kind: 'para', text: 'Accessibility has a shared rulebook. Its chain of versions is pinned fact. The **Web Content Accessibility Guidelines — WCAG** — are published by the W3C, the web’s standards house. The chain runs like this. Version 1.0 on 5 May 1999. Version 2.0 on 11 December 2008. Version 2.1 on 5 June 2018. Version 2.2 on 5 October 2023. The gaps between the links are a small sum worth doing once. They measure how slowly shared honesty improves. $2008 - 1999 = 9$ years between 1.0 and 2.0. $2018 - 2008 = 10$ years between 2.0 and 2.1. $2023 - 2018 = 5$ years between 2.1 and 2.2. And $2023 - 1999 = 24$ years from the first link to the latest. Table 4 files the chain.' },
     { kind: 'table', caption: 'Table 4. The WCAG chain — four links in twenty-four years.', head: ['Version', 'Dated', 'Gap since the previous link'], rows: [
       ['WCAG 1.0', '5 May 1999', '— (the first link)'],
       ['WCAG 2.0', '11 December 2008', '9 years'],
@@ -2875,21 +2875,21 @@ const lesson23: Lesson = {
       ['WCAG 2.2', '5 October 2023', '5 years'],
       ['the whole chain', '1999 to 2023', '24 years'],
     ] },
-    { kind: 'para', text: 'Why does the census of this section deserve equal billing with Fitts’s bits? Because of an observation the built world proved long before the screen existed — the curb-cut instinct, as this lesson will call it. Curb cuts — the sloped ramps where a pavement meets a road — were cut for wheelchair users, and are today used most by parents with prams, travellers with suitcases, workers with trolleys: designs made for the few routinely serve everyone. The screen’s curb cuts behave the same way. Captions serve a deaf viewer in a noisy kitchen; keyboard-only operation serves a power user who never touches the mouse; contrast that survives a weak eye also survives bright sunlight on a phone. The widest door is the one everyone walks through — and an interface unusable without eyes, ears and a mouse is unusable in a noisy street at noon, whoever is holding it.' },
-    { kind: 'callout', tone: 'exam', title: 'Exam corner — what the papers ask', text: 'School and board “computer awareness” papers, and competitive examinations of the banking and SSC families, keep a small, stable set of asks on this lesson’s ground (all exam-style — original items in the examination idiom, not real past-paper questions): (i) define usability and name its axes — learnability, efficiency, error-tolerance, satisfaction; (ii) expand WIMP and name the desktop metaphor’s pieces; (iii) the GUI lineage’s dated chain — Memex July 1945, Sketchpad 1963, the demo 9 December 1968, Alto 1 March 1973, Star 27 April 1981, Lisa 19 January 1983, Macintosh 24 January 1984, Windows 1.0 20 November 1985 — often as an “arrange in chronological order” item; (iv) Fitts’s law stated qualitatively — bigger and closer is faster; (v) the 20-20-20 rule and one-line ergonomic advice. Master this lesson’s tables and each ask reduces to a lookup.' },
+    { kind: 'para', text: 'Why does this section’s census deserve a seat beside Fitts’s bits? Because of something the built world proved long before screens existed. This lesson calls it the **curb-cut instinct**. Curb cuts — the little sloped ramps where a pavement meets a road — were cut for wheelchair riders. Who uses them most today? Parents with prams. Travellers with suitcases. Workers with trolleys. Designs made for the few end up serving everyone. The screen’s curb cuts behave the same way. Captions serve a deaf viewer in a noisy kitchen. Keyboard-only operation serves a power user who never touches the mouse. Contrast that survives a weak eye also survives bright sunlight on a phone. The widest door is the one everyone walks through. And a machine unusable without eyes, ears and a mouse is unusable in a noisy street at noon — whoever is holding it.' },
+    { kind: 'callout', tone: 'exam', title: 'Exam corner — what the papers ask', text: 'School and board “computer awareness” papers — and the banking and SSC families of competitive exams — keep a small, steady set of asks on this lesson’s ground. All exam-style: original items in the examination idiom, not real past-paper questions. (i) Define usability and name its axes — learnability, efficiency, error-tolerance, satisfaction. (ii) Expand WIMP and name the desktop metaphor’s pieces. (iii) The GUI lineage’s dated chain — Memex July 1945, Sketchpad 1963, the demo 9 December 1968, Alto 1 March 1973, Star 27 April 1981, Lisa 19 January 1983, Macintosh 24 January 1984, Windows 1.0 20 November 1985 — often as an “arrange in chronological order” item. (iv) Fitts’s law stated qualitatively — bigger and closer is faster. (v) The 20-20-20 rule and one line of ergonomic advice. Master this lesson’s tables, and each ask shrinks to a lookup.' },
     { kind: 'terms', items: [
-      { term: 'Accessibility', def: 'usability without assumptions about the human: the conversation must carry for readers who cannot see, viewers who cannot hear, and users who cannot hold a pointer.' },
+      { term: 'Accessibility', def: 'usability with no guesses about the human: the talk must carry for readers who cannot see, viewers who cannot hear, and users who cannot hold a pointer.' },
       { term: 'WCAG', def: 'the Web Content Accessibility Guidelines, published by the W3C — version 1.0 on 5 May 1999, 2.0 on 11 December 2008, 2.1 on 5 June 2018, 2.2 on 5 October 2023.' },
-      { term: 'Screen reader', def: 'software that speaks the screen’s content aloud — the picture’s spoken twin, and the reason a page must make sense as words.' },
-      { term: 'The curb-cut instinct', def: 'designs made for the few often serve everyone: the ramp cut for wheelchair users is walked by prams, suitcases and trolleys — and captions, contrast and keyboard-only operation behave the same way.' },
+      { term: 'Screen reader', def: 'software that reads the screen aloud — the picture’s spoken twin, and the reason a page must make sense as plain words.' },
+      { term: 'The curb-cut instinct', def: 'designs made for the few end up serving everyone: the ramp cut for wheelchair riders is walked by prams, suitcases and trolleys — and captions, contrast and keyboard-only operation behave the same way.' },
     ] },
 
     // ================================================================
     // 8. YOUR BODY IS PART OF THE INTERFACE
     // ================================================================
     { kind: 'heading', text: 'Your Body Is Part of the Interface' },
-    { kind: 'para', text: 'One component of the interface has so far gone uncatalogued, and it is the one you cannot return to the shop: your body. Ergonomics is the study — and the honest habit — of fitting the work to the body rather than the body to the work; it is the usability instinct turned inward, onto the human in the chair. Lesson 2.1 catalogued the input devices of the handshake; this section catalogues the animal that operates them, and asks what that animal needs to survive a working day at the screen.' },
-    { kind: 'para', text: 'The best-known rule answers the screen itself, because the eye is the interface’s busiest boundary. The 20-20-20 rule — proposed by Dr Jeffrey Anshel in the late 1990s and recommended by the American Optometric Association — asks very little: every 20 minutes of screen work, look at something 20 feet — about 6 metres — away, for 20 seconds. The three twenties are one habit: the eye’s far-focus muscles, held tense at screen distance, get their stretch; the blink rate, forgotten at the glass, remembers itself. Price the habit over an honest working day and it costs almost nothing, as Illustration 8 counts: an 8-hour day holds $8 \\times 60 = 480$ minutes; one break every 20 minutes gives $480 \\div 20 = 24$ breaks; at 20 seconds each, $24 \\times 20 = 480$ seconds — which is $480 \\div 60 = 8$ minutes. Twenty-four breaks, eight minutes: the whole day’s far-focus costs the price of one coffee.' },
+    { kind: 'para', text: 'One part of the interface has not been catalogued yet. It is the one part you cannot take back to the shop: your body. **Ergonomics** is the study — and the honest habit — of fitting the work to the body, not the body to the work. It is the usability instinct turned inward, onto the human in the chair. Lesson 2.1 catalogued the input devices of the handshake. This section catalogues the animal that works them. And it asks: what does that animal need, to survive a working day at the screen?' },
+    { kind: 'para', text: 'The best-known rule answers the screen itself, because the eye is the interface’s busiest border. It is the **20-20-20 rule** — proposed by Dr Jeffrey Anshel in the late 1990s, and recommended by the American Optometric Association. It asks very little. Every 20 minutes of screen work, look at something 20 feet — about 6 metres — away. Hold it for 20 seconds. The three twenties are one small habit. The eye’s far-focus muscles, held tight at screen distance, get their stretch. The blink rate, forgotten at the glass, remembers itself. Now price the habit over an honest working day. It costs almost nothing — Illustration 8 counts it. An 8-hour day holds $8 \\times 60 = 480$ minutes. One break every 20 minutes gives $480 \\div 20 = 24$ breaks. At 20 seconds each, that is $24 \\times 20 = 480$ seconds — which is $480 \\div 60 = 8$ minutes. Twenty-four breaks, eight minutes. The whole day’s far focus costs one slow sip of juice.' },
     { kind: 'example', title: 'Illustration 8. Count the 20-20-20 census of an 8-hour day.', steps: [
       'Take the working day: $8$ hours is $8 \\times 60 = 480$ minutes.',
       'Divide by the rule’s period: $480 \\div 20 = 24$ breaks.',
@@ -2897,24 +2897,24 @@ const lesson23: Lesson = {
       'Convert: $480 \\div 60 = 8$ minutes.',
       'Hence an 8-hour day buys $24$ breaks totalling $8$ minutes of far focus — a cheap habit, honestly priced.',
     ] },
-    { kind: 'para', text: 'The rest of the ergonomic census is drawn in Figure 3, and its headline settings are qualitative — distances your own arm and eye should check, not numbers a book should invent. The monitor sits roughly an arm’s length away, with its top near eye level: high enough that the neck neither cranes up nor folds down, far enough that the eye is not pressed against the pixels it reads. The chair supports the back; the feet rest flat; the keyboard sits low enough that the shoulders do not shrug to reach it. None of this is furniture snobbery — each setting is a constraint in Norman’s sense, arranged so that the wrong posture is the difficult one.' },
-    { kind: 'figure', caption: 'Figure 3. The ergonomic desk scene: the top of the screen sits near eye level, the viewing distance is about an arm’s length, the seated figure works with feet flat and back supported, and the 20-20-20 clock marks the habit — every 20 minutes, 20 seconds of far focus at 20 feet (about 6 metres).', svg: in23ErgonomicDeskSvg() },
-    { kind: 'para', text: 'Read the figure against its two honest cautions. First, repetition: the hands of lesson 2.1’s typist repeat the same small motions, about $200$ characters’ worth every minute at the average pace, and repeated small motions under strain can injure — the family of injuries once lumped together as repetitive strain. The honest note is that this lesson offers no statistics and invents none; the practical instinct is the one every clinic gives: take the breaks, vary the tasks, and let pain be the verdict it is — a signal to stop, not to push through. Second, sitting: the posture drawn is a good default, not a law of nature; the body is allowed to move, and the 24 breaks of the 20-20-20 census are 24 excuses to take one.' },
+    { kind: 'para', text: 'The rest of the ergonomic census is drawn in Figure 3. Its headline settings are deliberately rough — distances your own arm and eye should check, not numbers a book should invent. The screen sits about an arm’s length away. Its top sits near eye level: high enough that the neck does not crane up, low enough that it does not fold down. Far enough that the eye is not pressed against the pixels it reads. The chair holds the back. The feet rest flat. The keyboard sits low enough that the shoulders need not shrug to reach it. None of this is furniture snobbery. Each setting is a constraint in Norman’s sense — arranged so the wrong posture is the awkward one.' },
+    { kind: 'figure', caption: 'Figure 3. The comfortable desk scene. The top of the screen sits near eye level. The viewing distance is about an arm’s length. The seated figure works with feet flat and back held. And the 20-20-20 clock marks the habit: every 20 minutes, 20 seconds of far focus at 20 feet (about 6 metres).', svg: in23ErgonomicDeskSvg() },
+    { kind: 'para', text: 'Read the figure against its two honest cautions. First: repetition. The hands of lesson 2.1’s typist make the same tiny moves again and again — about $200$ characters’ worth every minute at the average pace. Repeated tiny moves under strain can injure. This family of injuries was once lumped together as **repetitive strain**. The honest note: this lesson offers no statistics and invents none. The practical instinct is the one every clinic gives. Take the breaks. Vary the tasks. And let pain be the verdict it is: a signal to stop, not to push through. Second: sitting. The posture drawn is a good default, not a law of nature. The body is allowed to move. And the 24 breaks of the 20-20-20 census are 24 excuses to take one.' },
     { kind: 'terms', items: [
-      { term: 'Ergonomics', def: 'fitting the work to the body rather than the body to the work — the usability instinct turned inward, onto the human in the chair.' },
+      { term: 'Ergonomics', def: 'fitting the work to the body, not the body to the work — the usability instinct turned inward, onto the human in the chair.' },
       { term: 'The 20-20-20 rule', def: 'every 20 minutes of screen work, look at something 20 feet — about 6 metres — away for 20 seconds; proposed by Dr Jeffrey Anshel in the late 1990s and recommended by the American Optometric Association.' },
-      { term: 'Repetitive strain', def: 'the family of injuries from repeated small motions under strain — the typist’s and the mouser’s occupational risk; no statistics offered here, only the instinct to take the breaks.' },
+      { term: 'Repetitive strain', def: 'the family of injuries from repeated tiny moves under strain — the typist’s and the mouser’s work risk; no statistics offered here, only the instinct to take the breaks.' },
     ] },
 
     // ================================================================
     // 9. THE DOORSTEP
     // ================================================================
     { kind: 'heading', text: 'The Doorstep' },
-    { kind: 'para', text: 'One door remains to be named, and lesson 2.2 showed you how to name it: when that lesson reached the edge of its own arithmetic, it handed the painting of pixels to Computer Graphics, another book on this shelf, and stopped honestly. This lesson stands at the same kind of door. Everything above is practice — a definition, a lineage, a law of aiming, a kit of instincts, a rulebook chain, a set of habits for the body. The THEORY of the whole conversation — how humans and machines are studied together, measured together, evaluated and designed together — is a discipline of its own with its own methods, its own experiments and its own literature: Human-Computer Interaction, the later book on this shelf. This lesson is its doorstep, no further; step across when the shelf sends you. From the above discussion, the chapter’s work is complete:' },
+    { kind: 'para', text: 'One door still needs naming — and lesson 2.2 showed you how to name one. When that lesson hit the edge of its own arithmetic, it handed the painting of pixels to Computer Graphics, another book on this shelf, and stopped honestly. This lesson stands at the same kind of door. Everything above is practice. A definition. A family tree. A law of aiming. A kit of instincts. A rulebook chain. A set of habits for the body. The THEORY of the whole talk — how humans and machines are studied together, measured together, judged and designed together — is a discipline of its own. It has its own methods, its own experiments and its own literature: **Human-Computer Interaction**, the later book on this shelf. This lesson is its doorstep, no further. Step across when the shelf sends you. From the above discussion, the chapter’s work is complete:' },
     { kind: 'list', marker: 'roman', items: [
-      '(i) the handshake is whole: lesson 2.1 carried the human’s acts in, lesson 2.2 carried the machine’s answers out, and this lesson asked how well the whole conversation goes — usability;',
+      '(i) the handshake is whole: lesson 2.1 carried the human’s acts in, lesson 2.2 carried the machine’s answers out, and this lesson asked how well the whole talk goes — usability;',
       '(ii) usability is judged on four qualitative axes — learnability, efficiency, error-tolerance, satisfaction — and the user is never wrong;',
-      '(iii) the easy machine has a dated lineage — Memex (July 1945) to Windows 1.0 (20 November 1985) — and a price ladder that fell from $16{,}595$ to $2{,}495$ US dollars before the graphical conversation became the default;',
+      '(iii) the easy machine has a dated family tree — Memex (July 1945) to Windows 1.0 (20 November 1985) — and a price ladder that fell from $16{,}595$ to $2{,}495$ US dollars before picture-talk became the normal way;',
       '(iv) WIMP — windows, icons, menus, pointer — rides the desktop metaphor, which buys recognition over recall and trains a few honest lies;',
       '(v) Fitts’s index prices a target in bits, $ID = \\log_{2}(2D/W)$, and the one-bit law makes doubling width and halving distance the designer’s exchange rate;',
       '(vi) Norman’s instincts — visibility, feedback, mapping, affordance, consistency, constraints — and Nielsen’s ten heuristics (1994) turn the census into a checklist;',
@@ -2927,27 +2927,27 @@ const lesson23: Lesson = {
     // 10. EXERCISES + QUIZ (the graded close)
     // ================================================================
     { kind: 'heading', text: 'Practice Sets' },
-    { kind: 'para', text: 'The sets below climb four rungs, L1 to L4: L1 begins, L2 consolidates, L3 advances, and L4 trains the examination idiom (every L4 item is exam-style — an original item in the examination idiom, not a real past-paper question). Work every solution chain with a pencil; the connectives are the method, and the figures inside the solutions are the arithmetic drawn.' },
+    { kind: 'para', text: 'The sets below climb four rungs, L1 to L4. L1 begins. L2 consolidates. L3 advances. L4 trains the examination idiom — every L4 item is exam-style: an original item in the examination idiom, not a real past-paper question. Work every solution chain with a pencil. The connectives ARE the method. And the figures inside the solutions are the arithmetic, drawn.' },
     { kind: 'exercises', sets: [
       {
         level: 'L1',
         questions: [
           {
-            q: 'The Xerox Star 8010 went on sale on 27 April 1981 at 16,595 US dollars for one workstation; the Macintosh 128K was introduced on 24 January 1984 at 2,495 US dollars. Express the Macintosh’s price as a percentage of the Star’s.',
+            q: 'The Xerox Star 8010 went on sale on 27 April 1981, at 16,595 US dollars for one workstation. The Macintosh 128K was introduced on 24 January 1984, at 2,495 US dollars. Express the Macintosh’s price as a percentage of the Star’s.',
             solution: [
               'Take the two pinned prices: the Star at $16{,}595$ dollars, the Macintosh at $2{,}495$ dollars.',
               'Divide the later by the earlier: $2495 \\div 16595 = 0.1503465$.',
               'Now, express as a percentage: $0.1503465 \\times 100 \\approx 15.03$ per cent.',
-              'Check the scale: about fifteen cents on the Star’s dollar — the ladder’s steepest single step.',
+              'Check the scale: about fifteen cents on the Star’s dollar — the steepest step of the whole ladder.',
               'Hence the Macintosh asked about $15.03$ per cent of the Star’s price. (The ladder figure draws the three rungs.)',
             ],
             answer: '2495 ÷ 16595 = 0.1503465 ≈ 15.03 per cent of the Star’s price',
             figures: [
-              { caption: 'The price ladder with both drops marked: 16,595 dollars falling 39.77 per cent to 9,995, then 75.04 per cent to 2,495 — with the ratios Star/Mac = 6.65× and Lisa/Mac = 4.01×.', svg: in23SolPriceLadderSvg() },
+              { caption: 'The price ladder, both drops marked: 16,595 dollars falls 39.77 per cent to 9,995, then 75.04 per cent to 2,495. The ratios stand at Star/Mac = 6.65× and Lisa/Mac = 4.01×.', svg: in23SolPriceLadderSvg() },
             ],
           },
           {
-            q: 'A button on a screen is 20 mm wide, and the pointer rests 200 mm from its centre. Compute the index of difficulty by Fitts’s 1954 form.',
+            q: 'A button on a screen is 20 mm wide. The pointer rests 200 mm from its centre. Compute the index of difficulty by Fitts’s 1954 form.',
             solution: [
               'Take the two measurements: width $W = 20$ mm, distance $D = 200$ mm.',
               'Substitute into the index: $ID = \\log_{2}(2 \\times 200/20) = \\log_{2}(20)$.',
@@ -2958,7 +2958,7 @@ const lesson23: Lesson = {
             answer: 'ID = log2(20) = 4.3219281 bits',
           },
           {
-            q: 'The 20-20-20 rule asks twenty seconds of far focus every twenty minutes. Across an 8-hour working day, how many breaks does that buy, and how many minutes of far focus in all?',
+            q: 'The 20-20-20 rule asks for twenty seconds of far focus every twenty minutes. Across an 8-hour working day, how many breaks does that buy? And how many minutes of far focus in all?',
             solution: [
               'Take the working day: $8$ hours is $8 \\times 60 = 480$ minutes.',
               'Divide by the rule’s period: $480 \\div 20 = 24$ breaks.',
@@ -2968,18 +2968,18 @@ const lesson23: Lesson = {
             ],
             answer: '24 breaks totalling 480 seconds = 8 minutes of far focus',
             figures: [
-              { caption: 'The 20-20-20 census strip: 480 minutes become 24 breaks, each of 20 seconds, totalling 480 seconds — 8 minutes in all.', svg: in23SolClockSvg() },
+              { caption: 'The 20-20-20 census strip: 480 minutes become 24 breaks, each 20 seconds long, totalling 480 seconds — 8 minutes in all.', svg: in23SolClockSvg() },
             ],
           },
           {
-            q: 'Name the four instinct-census axes by which this lesson judges usability, and give the one-line question each axis asks.',
+            q: 'Name the four census questions by which this lesson judges usability, and give the one-line question each asks.',
             solution: [
               'Take the census as defined in this lesson: learnability, efficiency, error-tolerance and satisfaction.',
               'Learnability asks: how fast can a stranger reach useful work?',
-              'Efficiency asks: once trained, how much work flows per unit of effort?',
+              'Efficiency asks: once trained, how much work flows for each bit of effort?',
               'Error-tolerance asks: when the human errs, does the machine forgive?',
               'Satisfaction asks: would the human choose this machine again tomorrow?',
-              'Hence the four axes are learnability, efficiency, error-tolerance and satisfaction — all qualitative, none honestly a single number.',
+              'Hence the four axes are learnability, efficiency, error-tolerance and satisfaction — all qualitative, none honestly squeezed into one number.',
             ],
             answer: 'learnability, efficiency, error-tolerance, satisfaction',
           },
@@ -2989,7 +2989,7 @@ const lesson23: Lesson = {
         level: 'L2',
         questions: [
           {
-            q: 'A second target is 10 mm wide and 400 mm from the pointer. Compute its index of difficulty, and say how it compares with the 20 mm, 200 mm target.',
+            q: 'A second target is 10 mm wide and 400 mm from the pointer. Compute its index of difficulty. How does it compare with the 20 mm, 200 mm target?',
             solution: [
               'Take the measurements: $W = 10$ mm, $D = 400$ mm.',
               'Substitute into the index: $ID = \\log_{2}(2 \\times 400/10) = \\log_{2}(80)$.',
@@ -3000,7 +3000,7 @@ const lesson23: Lesson = {
             answer: 'ID = log2(80) = 6.3219281 bits — 2 bits more than the wide near target',
           },
           {
-            q: 'Using the pinned prices — Star 16,595 dollars, Lisa 9,995 dollars, Macintosh 2,495 dollars — compute (i) the Star-to-Macintosh ratio, (ii) the Lisa-to-Macintosh ratio, and (iii) the two step drops as percentages.',
+            q: 'Here are the pinned prices: Star 16,595 dollars, Lisa 9,995 dollars, Macintosh 2,495 dollars. Compute (i) the Star-to-Macintosh ratio, (ii) the Lisa-to-Macintosh ratio, and (iii) the two step drops as percentages.',
             solution: [
               'Take the ladder: $16{,}595 \\to 9{,}995 \\to 2{,}495$ dollars.',
               '(i) Star over Mac: $16595 \\div 2495 = 6.6513026 \\approx 6.65$ times.',
@@ -3012,7 +3012,7 @@ const lesson23: Lesson = {
             answer: 'Star/Mac = 6.65×; Lisa/Mac = 4.01×; drops 39.77% then 75.04%',
           },
           {
-            q: 'Date the cascade’s spans: (i) Sketchpad to the demonstration, (ii) the Alto to the Star, (iii) the Star to Windows 1.0, (iv) Bush’s vision to the Macintosh.',
+            q: 'Date the cascade’s gaps: (i) Sketchpad to the demonstration, (ii) the Alto to the Star, (iii) the Star to Windows 1.0, (iv) Bush’s dream to the Macintosh.',
             solution: [
               'Take the pinned dates and subtract, pair by pair.',
               '(i) Sketchpad 1963 to the demonstration 9 December 1968: $5$ years.',
@@ -3023,14 +3023,14 @@ const lesson23: Lesson = {
             ],
             answer: '5 years; 8 years; 4 years; 39 years',
             figures: [
-              { caption: 'The cascade braced by its spans: the 39-year bracket from Bush to the Macintosh above the rail, and the 5-, 8- and 4-year brackets beneath it.', svg: in23SolTimelineSvg() },
+              { caption: 'The cascade braced by its spans: the 39-year bracket from Bush to the Macintosh rides above the rail; the 5-, 8- and 4-year brackets sit beneath it.', svg: in23SolTimelineSvg() },
             ],
           },
           {
-            q: 'Spell out the WIMP census, and flag two honest lies the desktop metaphor trains in its users.',
+            q: 'Spell out the WIMP census, and flag two honest lies the desktop make-believe teaches its users.',
             solution: [
               'Take the census: windows, icons, menus and the pointer — the four furniture pieces of the graphical interface.',
-              'Now, the first lie: the wastebasket that quietly empties. A paper basket waits for its owner; the on-screen one may empty itself on a schedule the human never set.',
+              'Now, the first lie: the wastebasket that quietly empties itself. A paper basket waits for its owner. The on-screen one may empty itself on a timetable the human never set.',
               'The second lie: the folder that “contains”. The machine keeps a list of names and where each file’s bytes live; moving a file edits the list and moves nothing.',
               'So, for good measure: the file icon is a label standing for a catalogue entry, not the data itself.',
               'Hence WIMP is windows, icons, menus, pointer — and the metaphor, for all its power, trains habits that are lies about the machine.',
@@ -3054,7 +3054,7 @@ const lesson23: Lesson = {
             ],
             answer: '5.3219281 → 4.3219281 (double W) and 4.3219281 → 3.3219281 (halve D): exactly −1 bit each',
             figures: [
-              { caption: 'The one-bit law, both moves drawn: doubling W from 10 to 20 mm saves one bit, and halving D from 200 to 100 mm saves one bit.', svg: in23SolOneBitSvg() },
+              { caption: 'The one-bit law, both moves drawn: doubling W from 10 to 20 mm saves one bit; halving D from 200 to 100 mm saves one bit.', svg: in23SolOneBitSvg() },
             ],
           },
           {
@@ -3070,7 +3070,7 @@ const lesson23: Lesson = {
             answer: '6.3219281 bits → 4.3219281 bits: exactly 2 bits saved',
           },
           {
-            q: 'The Lisa was unveiled on 19 January 1983 and the Macintosh 128K on 24 January 1984. How many days separate the two introductions? The “1984” commercial ran during Super Bowl XVIII on 22 January 1984 — how long after it did the Macintosh itself arrive?',
+            q: 'The Lisa was unveiled on 19 January 1983. The Macintosh 128K followed on 24 January 1984. How many days separate the two introductions? The “1984” commercial ran during Super Bowl XVIII on 22 January 1984 — how long after it did the Macintosh itself arrive?',
             solution: [
               'Take the two dates: 19 January 1983 and 24 January 1984.',
               'Count the first stretch: 19 January 1983 to 19 January 1984 is one full year, and 1983 is not a leap year — $365$ days.',
@@ -3082,7 +3082,7 @@ const lesson23: Lesson = {
             answer: '370 days between the introductions; the Macintosh followed its commercial by 2 days',
           },
           {
-            q: 'The Shannon form of Fitts’s index is log2(D/W + 1). Price the two pinned targets — 20 mm at 200 mm, and 10 mm at 400 mm — under both forms, and compare.',
+            q: 'The Shannon form of Fitts’s index is log2(D/W + 1). Price the two pinned targets — 20 mm at 200 mm, and 10 mm at 400 mm — under both forms, then compare.',
             solution: [
               'Take the first target: $W = 20$ mm, $D = 200$ mm.',
               'The 1954 form: $\\log_{2}(2 \\times 200/20) = \\log_{2}(20) = 4.3219281$ bits.',
@@ -3132,7 +3132,7 @@ const lesson23: Lesson = {
             ],
             answer: '(i) feedback; (ii) affordance; (iii) mapping; (iv) constraints',
             figures: [
-              { caption: 'The instinct mapping sketch: visibility, feedback, mapping and affordance as four boxes, each carrying its one-line ask.', svg: in23SolInstinctSvg() },
+              { caption: 'The instinct-mapping sketch: visibility, feedback, mapping and affordance as four boxes, each carrying its one-line question.', svg: in23SolInstinctSvg() },
             ],
           },
         ],
@@ -3142,7 +3142,7 @@ const lesson23: Lesson = {
     { kind: 'heading', text: 'Check Your Understanding' },
     { kind: 'quiz', items: [
       {
-        q: 'The question this lesson adds to the chapter’s handshake is best named —',
+        q: 'The new question this lesson adds to the chapter’s handshake is best named —',
         options: [
           'which devices stand on each side of the boundary',
           'usability — how well the human–machine conversation goes',
@@ -3150,16 +3150,16 @@ const lesson23: Lesson = {
           'how fast the processor chews its numbers',
         ],
         answer: 1,
-        explain: 'Lessons 2.1 and 2.2 catalogued the devices on both sides of the boundary and counted their censuses; this lesson asks how well the conversation between them goes — the quality question whose name is usability. The pixel census belongs to 2.2’s screens and the processor’s pace to chapter 1’s units; neither is the quality of the conversation.',
+        explain: 'Lessons 2.1 and 2.2 catalogued the devices on both sides of the boundary and counted their censuses. This lesson asks a different thing: how well does the talk between them go? That quality question is named usability. The pixel census belongs to 2.2’s screens. The processor’s pace belongs to chapter 1’s units. Neither is the quality of the talk.',
       },
       {
-        q: 'A target is 20 mm wide and its centre is 200 mm from the pointer. By Fitts’s 1954 form its index of difficulty is about —',
+        q: 'A target is 20 mm wide. Its centre sits 200 mm from the pointer. By Fitts’s 1954 form, its index of difficulty is about —',
         options: ['4.32 bits', '6.32 bits', '3.46 bits', '5.32 bits'],
         answer: 0,
-        explain: 'The index is $\\log_{2}(2 \\times 200/20) = \\log_{2}(20) = 4.3219281$ bits, so about 4.32 bits. 6.32 bits is the narrow, far target (10 mm at 400 mm); 3.46 bits is the Shannon form $\\log_{2}(11)$ of the SAME target; and 5.32 bits is what a 10-mm width at the same 200-mm distance would cost before doubling.',
+        explain: 'The index is $\\log_{2}(2 \\times 200/20) = \\log_{2}(20) = 4.3219281$ bits — about 4.32. 6.32 bits is the narrow, far target (10 mm at 400 mm). 3.46 bits is the Shannon form $\\log_{2}(11)$ of the SAME target. And 5.32 bits is what a 10-mm width at the same 200-mm distance would cost before any doubling.',
       },
       {
-        q: 'The Macintosh 128K, introduced on 24 January 1984, was priced at —',
+        q: 'The Macintosh 128K, introduced on 24 January 1984, asked —',
         options: [
           '16,595 US dollars, like the Star',
           '9,995 US dollars, like the Lisa',
@@ -3167,13 +3167,13 @@ const lesson23: Lesson = {
           '2,495 US dollars',
         ],
         answer: 3,
-        explain: 'The Macintosh 128K asked 2,495 US dollars — the ladder’s low rung, about 15.03 per cent of the Star’s 16,595. 16,595 was the Star 8010’s price for one workstation (27 April 1981) and 9,995 the Lisa’s (unveiled 19 January 1983); 995 matches no rung of the pinned ladder at all.',
+        explain: 'The Macintosh 128K asked 2,495 US dollars — the ladder’s low rung, about 15.03 per cent of the Star’s 16,595. 16,595 was the Star 8010’s price for one workstation (27 April 1981). 9,995 was the Lisa’s (unveiled 19 January 1983). And 995 matches no rung of the pinned ladder at all.',
       },
       {
         q: 'WCAG 2.2, the latest link of the W3C accessibility chain met in this lesson, is dated —',
         options: ['5 May 1999', '11 December 2008', '5 October 2023', '5 June 2018'],
         answer: 2,
-        explain: 'The chain runs 1.0 on 5 May 1999, 2.0 on 11 December 2008, 2.1 on 5 June 2018 and 2.2 on 5 October 2023 — so 5 October 2023 is the 2.2 link, five years after 2.1 and twenty-four years after 1.0. The other three dates are the earlier links, not the latest.',
+        explain: 'The chain runs: 1.0 on 5 May 1999, 2.0 on 11 December 2008, 2.1 on 5 June 2018, 2.2 on 5 October 2023. So 5 October 2023 is the 2.2 link — five years after 2.1, twenty-four years after 1.0. The other three dates are earlier links, not the latest.',
       },
       {
         q: 'By the 20-20-20 rule, a full 8-hour screen day buys —',
@@ -3184,7 +3184,7 @@ const lesson23: Lesson = {
           '480 breaks totalling 24 minutes',
         ],
         answer: 1,
-        explain: 'Eight hours is 480 minutes, and one break per 20 minutes gives $480 \\div 20 = 24$ breaks; at 20 seconds each that is $480$ seconds — 8 minutes of far focus in all. 8 breaks of 24 minutes swaps the two numbers, 20-and-20 reads the rule’s name as if it were a census, and 480 breaks would need one every minute — the rule asks one every twenty.',
+        explain: 'Eight hours is 480 minutes. One break per 20 minutes gives $480 \\div 20 = 24$ breaks. At 20 seconds each, that is $480$ seconds — 8 minutes of far focus in all. 8 breaks of 24 minutes just swaps the two numbers. 20-and-20 reads the rule’s name as if it were a census. And 480 breaks would need one every minute — the rule asks for one every twenty.',
       },
     ] },
   ],
@@ -3582,11 +3582,11 @@ const lesson2R: Lesson = {
     'the forward door: data representation as a first meeting',
   ],
   objectives: [
-    'by the end you can redraw the chapter’s one map — the human, the six input acts, the machine, the three output families and the quality band — from memory',
-    'by the end you can restate the chapter’s engine-pinned censuses cold: the pixel counts, the ×4 law, the CD bitrate, the Fitts indexes and the price ladder',
-    'by the end you can classify any device you meet by the boundary question — which physical act it converts, and into what number stream or human sense',
-    'by the end you can price a usability claim with arithmetic — a Fitts index, a price ratio, a WCAG date — instead of an opinion',
-    'by the end you can argue the chapter’s essay honestly: why the best interface is the one you stop noticing, and what that thesis costs',
+    'by the end you can draw the chapter’s one map again from memory — the human, the six input acts, the machine, the three output families, and the quality band wrapped around them all',
+    'by the end you can say the chapter’s engine-pinned censuses out loud, cold: the pixel counts, the ×4 law, the CD bitrate, the Fitts indexes and the price ladder',
+    'by the end you can sort any device you meet with the boundary question — which physical act it turns into numbers, and which number stream or human sense it serves',
+    'by the end you can price a usability claim with honest arithmetic — a Fitts index, a price ratio, a WCAG date — instead of just an opinion',
+    'by the end you can argue the chapter’s essay honestly: why the best interface is the one you stop noticing — and what that thesis costs',
   ],
   prerequisites: [
     'cf-input-devices-the-human-handshake',
@@ -3596,18 +3596,18 @@ const lesson2R: Lesson = {
   sources: ['cs-cf-web-ground'],
   blocks: [
     // ---------- the opening ----------
-    { kind: 'para', text: 'Two lessons ago, this chapter owned only halves. Lesson 2.1, ‘Input Devices: the Human Handshake’, stood on the human’s side of the boundary and watched physical acts cross in as numbers — a press, a move, a flick, a page, a photon, a pressure wave. Lesson 2.2, ‘Output Devices: Screens, Printers and Sound’, stood on the machine’s side and watched finished numbers cross back out as light, ink and pressure. Two halves, one boundary — and between them a question neither half could answer alone: how should the handshake *feel*? Lesson 2.3, ‘Interacting Well: the First Usability Instincts’, shipping beside this review, asked exactly that — the QUALITY question — and answered it with the GUI lineage, Fitts’s law and a set of design instincts old enough to be classics. So the chapter now owns three things: an input half, an output half, and a quality band wrapped around both. This review’s job is twofold: to put the whole chapter back together in ONE map you can redraw from memory, and then to make you USE it — because a chapter’s content that cannot be used was never learned. Every number below was engine-pinned before this prose was written; the recap is the chapter, restated at bench speed.' },
+    { kind: 'para', text: 'Two lessons ago, this chapter owned only halves. Lesson 2.1, ‘Input Devices: the Human Handshake’, stood on your side of the boundary — the fence between you and the machine — and watched your physical acts cross in as numbers. A press. A move. A flick. A page. A photon. A pressure wave. Lesson 2.2, ‘Output Devices: Screens, Printers and Sound’, stood on the machine’s side. It watched the finished numbers cross back out to you as light, ink and pressure. Two halves, one fence between them. And one question sat in the middle that neither half could answer alone: how should the handshake *feel*? Lesson 2.3, ‘Interacting Well: the First Usability Instincts’, shipping beside this review, asked exactly that — the QUALITY question. And it answered with the GUI lineage, Fitts’s law, and a set of design instincts old enough to be classics. So the chapter now owns three things. An input half. An output half. And a quality band wrapped around both. This review has two jobs. First, put the whole chapter back together into ONE map you can redraw from memory. Second, make you USE it — because a chapter’s content that cannot be used was never learned. Can you name the six input acts out loud already? Try it. Then read on. Every number below was engine-pinned before this prose was written; the recap is the chapter, restated at bench speed.' },
 
     // ---------- the one map ----------
     { kind: 'heading', text: 'The Chapter in One Map' },
-    { kind: 'figure', caption: 'The chapter in one map: the interaction loop — the human at the centre-left, the six input acts of lesson 2.1 crossing the input rail as number streams (a press → a scan code, a move → counts, a flick → a coordinate, a scanned page → a pixel grid, a photon → pixel values, a pressure wave → samples), the machine processing under the stored program, the three output families of lesson 2.2 crossing back out (screens — light, printers — ink, sound — pressure), the loop closing along the bottom, and the usability instincts of lesson 2.3 wrapped as a labelled band around the whole loop — visibility, feedback, mapping, affordance, consistency.', svg: interactionLoopSvg() },
-    { kind: 'para', text: 'Read the map the way it is drawn, outside in. The dashed band around everything is lesson 2.3’s contribution: the *usability instincts* — **visibility** (the machine shows its state), **feedback** (every act gets a prompt answer), **mapping** (the controls look like their effects), **affordance** (the device suggests its own use), **consistency** (the same act works the same way everywhere) — quality wrapped around the whole loop, not bolted on after it. Inside the band, at the centre-left, stands *the human*, acting first and judging last. Six arrows carry lesson 2.1’s acts across the input rail: a press becomes a *scan code*, a move becomes *counts*, a flick on glass becomes a *coordinate*, a scanned page becomes a *pixel grid*, a photon becomes *pixel values*, a pressure wave becomes *samples* — six physical acts, six number streams, one conversion. The rail itself is the input unit, the I beat of chapter 1’s cycle; the machine’s box is the P beat, the stored program chewing numbers; and out through the output rail — the O beat — flow lesson 2.2’s three families: **screens**, turning numbers into light ($2{,}073{,}600$ lamps on a 1080p panel), **printers**, turning numbers into ink (the laser’s six beats, pages warm from the fuse), and **sound**, turning numbers into pressure ($44{,}100 \\times 16 \\times 2 = 1{,}411{,}200$ bits every second). And the loop closes along the bottom: what the machine shows becomes the human’s next act — which is exactly why the quality band cannot sit anywhere else but around the whole loop.' },
-    { kind: 'callout', tone: 'definition', title: 'The interaction loop, defined once', text: 'The interaction loop is said to be the repeated crossing of the boundary between the human and the machine: the human’s physical acts cross in as numbers through the input unit, the machine processes them under the stored program, and the finished numbers cross back out through the output unit as light, ink or pressure — with the human’s judgement of that output becoming the next input act. Thus input, processing and output are not three devices but one loop, and its quality is a property of the whole loop, never of any single device on it.' },
+    { kind: 'figure', caption: 'The chapter in one map: the interaction loop. The human stands centre-left. The six input acts of lesson 2.1 cross the input rail as number streams — a press → a scan code, a move → counts, a flick → a coordinate, a scanned page → a pixel grid, a photon → pixel values, a pressure wave → samples. The machine processes them under the stored program. The three output families of lesson 2.2 cross back out — screens give light, printers give ink, sound gives pressure. The loop closes along the bottom. And the usability instincts of lesson 2.3 wrap the whole loop as a labelled band — visibility, feedback, mapping, affordance, consistency.', svg: interactionLoopSvg() },
+    { kind: 'para', text: 'Read the map the way it is drawn, outside in. The dashed band around everything is lesson 2.3’s gift: the *usability instincts*. Say them slowly, one by one. **Visibility** — the machine shows its state. **Feedback** — every act gets a prompt answer. **Mapping** — the controls look like their effects. **Affordance** — the device suggests its own use. **Consistency** — the same act works the same way everywhere. That is quality wrapped around the whole loop, not bolted on after it. Inside the band, at the centre-left, stands *the human* — acting first, judging last. Now watch the six arrows carry lesson 2.1’s acts across the input rail. A press becomes a *scan code*. A move becomes *counts*. A flick on glass becomes a *coordinate*. A scanned page becomes a *pixel grid*. A photon becomes *pixel values*. A pressure wave becomes *samples*. Six physical acts, six number streams, one conversion. The rail itself is the input unit, the I beat of chapter 1’s cycle. The machine’s box is the P beat, the stored program chewing numbers. And out through the output rail — the O beat — flow lesson 2.2’s three families: **screens**, turning numbers into light ($2{,}073{,}600$ lamps on a 1080p panel); **printers**, turning numbers into ink (the laser’s six beats, pages warm from the fuse); and **sound**, turning numbers into pressure ($44{,}100 \\times 16 \\times 2 = 1{,}411{,}200$ bits every second). And the loop closes along the bottom: what the machine shows becomes the human’s next act. That is exactly why the quality band cannot sit anywhere else but around the whole loop.' },
+    { kind: 'callout', tone: 'definition', title: 'The interaction loop, defined once', text: 'The interaction loop is said to be the repeated crossing of the boundary between the human and the machine: the human’s physical acts cross in as numbers through the input unit, the machine processes them under the stored program, and the finished numbers cross back out through the output unit as light, ink or pressure — with the human’s judgement of that output becoming the next input act. In five-year-old words: you do something. The machine turns it into numbers and thinks about it. Then it shows you, prints you, or plays you the answer. And your judgement of that answer becomes your next move. Input, processing and output are not three separate devices. They are one circle. And the circle feels good or bad as ONE circle — never because of a single device sitting on it.' },
 
     // ---------- lesson 2.1 recap ----------
     { kind: 'heading', text: 'Lesson 2.1 Recap: the Input Handshake' },
-    { kind: 'para', text: 'The first lesson asked how a press, a flick, a photon or a pressure wave becomes numbers a machine can chew, and answered it with a census: five input families, one conversion. The *keyboard* is a position sensor — the switch closes, the controller issues a *scan code* naming the key’s position, and software (driver, layout, operating system) decides the letter. The layout in force is QWERTY, devised by Christopher Latham Sholes, its patent application filed in October 1867 and the arrangement popularized by the Remington No. 2 of 1878 — the first typewriter to carry a Shift key. The QWERTY letter census is small enough to own cold: $10 + 9 + 7 = 26$ letters on three rows, with eight home keys (A S D F … J K L ;) and G and H sitting between them; and a typing rate prices the human side — 60 WPM at the five-character convention is $60 \\times 5 = 300$ characters per minute, a mere $5$ per second. The *pointing devices* are counters: an 800-CPI mouse slid two inches delivers $800 \\times 2 = 1600$ counts, and the mouse’s own paper trail is pinned — patent US 3,541,541 applied for in 1967, received in 1970, and the first public demonstration on 9 December 1968, the ‘Mother of All Demos’. The *touchscreen* folds the boundary flat: resistive screens read pressure, capacitive screens read the fingertip’s field, and the IBM Simon — released August 16, 1994, a 4.5-inch resistive touchscreen — is widely considered the first touchscreen phone. The *scanner* measures a page line by line at a DPI you choose: a US Letter page at 300 DPI becomes $2550 \\times 3300 = 8{,}415{,}000$ pixels, and at 600 DPI exactly four times more, $33{,}660{,}000$ — the ×4 law, derived once from $(2d)^{2} = 4d^{2}$. The *camera* grabs the whole grid at once — VGA $307{,}200$, 720p $921{,}600$, 1080p $2{,}073{,}600$ pixels — with the Trojan Room coffee-pot webcam, online from 1991 and switched off 22 August 2001, as the genre’s founding witness; its light-measuring heart, the CCD, was invented in 1969 at Bell Labs by Willard Boyle and George E. Smith and earned the 2009 Nobel Prize in Physics. And the *microphone* samples pressure $44{,}100$ times a second per channel — $88{,}200$ samples per second in stereo. Every row of the census says the same thing: physical act in, numbers out — a transducer at the boundary.' },
-    { kind: 'table', caption: 'The lesson 2.1 harvest, one line each: the concept, its one-line essence, and the engine-pinned witness that proves it.', head: ['Concept', 'One-line essence', 'The engine-pinned witness'], rows: [
+    { kind: 'para', text: 'The first lesson asked how a press, a flick, a photon or a pressure wave becomes numbers a machine can chew. Its answer was a census: five input families, one conversion. Ready to walk it again? The *keyboard* is a position sensor. A switch closes under your finger. The controller sends out a *scan code* — a number naming the key’s position, never a letter. Then software (driver, layout, operating system) decides the letter. The layout in force is QWERTY, devised by Christopher Latham Sholes: its patent application was filed in October 1867, and the arrangement was popularized by the Remington No. 2 of 1878 — the first typewriter to carry a Shift key. The QWERTY letter census is small enough to own cold: $10 + 9 + 7 = 26$ letters on three rows, eight home keys (A S D F … J K L ;) with G and H sitting between them. And a typing rate prices the human side: 60 WPM at the five-character convention is $60 \\times 5 = 300$ characters per minute — a mere $5$ per second. The *pointing devices* are counters. An 800-CPI mouse slid two inches delivers $800 \\times 2 = 1600$ counts. The mouse’s own paper trail is pinned: patent US 3,541,541 applied for in 1967, received in 1970 — and first shown to the public on 9 December 1968, the ‘Mother of All Demos’. The *touchscreen* folds the boundary flat. Resistive screens read pressure; capacitive screens read the fingertip’s field. And the IBM Simon — released August 16, 1994, a 4.5-inch resistive touchscreen — is widely considered the first touchscreen phone. The *scanner* measures a page line by line, at a DPI you choose. A US Letter page at 300 DPI becomes $2550 \\times 3300 = 8{,}415{,}000$ pixels; at 600 DPI exactly four times more, $33{,}660{,}000$ — the ×4 law, derived once from $(2d)^{2} = 4d^{2}$. The *camera* grabs the whole grid at once: VGA $307{,}200$, 720p $921{,}600$, 1080p $2{,}073{,}600$ pixels. The genre’s founding witness is the Trojan Room coffee-pot webcam, online from 1991 and switched off 22 August 2001. Its light-measuring heart, the CCD, was invented in 1969 at Bell Labs by Willard Boyle and George E. Smith, and earned the 2009 Nobel Prize in Physics. And the *microphone* samples pressure $44{,}100$ times a second per channel — $88{,}200$ samples per second in stereo. Every row of the census sings the same one-line song: physical act in, numbers out. That is a *transducer* — the chapter’s name for the boundary worker that turns a physical act into numbers.' },
+    { kind: 'table', caption: 'The lesson 2.1 harvest, one row per idea: the concept, its one-line essence, and the engine-pinned witness that proves it.', head: ['Concept', 'One-line essence', 'The engine-pinned witness'], rows: [
       ['Input device', 'Physical act in, numbers out across the boundary', 'Six acts → six number streams'],
       ['Scan code', 'The keyboard names a position, never a letter', 'PRESS → CODE → DRIVER → OS → ECHO'],
       ['QWERTY', 'Sholes’s layout; software decides the letters', 'Patent filed October 1867; Remington No. 2, 1878'],
@@ -3620,30 +3620,30 @@ const lesson2R: Lesson = {
       ['Camera grids', 'The same census law, grabbed all at once', '307,200 / 921,600 / 2,073,600 px'],
       ['Sampling', 'Pressure measured at regular tiny intervals', '44,100 per second per channel; 88,200 stereo'],
     ] },
-    { kind: 'para', text: 'Three worked recaps keep the input half honest — the same rates, the same censuses, the same law the lesson’s engines pinned before any prose was declared done.' },
+    { kind: 'para', text: 'Here come three worked recaps, to keep the input half honest. Same rates. Same censuses. Same law. These are the very numbers the lesson’s engines pinned before any prose was declared done. Think of them as your warm-up laps.' },
     { kind: 'example', title: 'Recap Illustration: two input rates — the typing hand and the counting mouse.', steps: [
       'Take the typing law first: $R = \\mathrm{WPM} \\times 5 \\div 60$, with a steady typist at $60$ WPM.',
-      'So, $60 \\times 5 = 300$ characters per minute, and $300 \\div 60 = 5$ characters per second — a human pace, one character every fifth of a second.',
-      'Now, the mouse: an $800$-CPI sensor slid $2$ inches reports $800 \\times 2 = 1600$ counts.',
-      'Hence both rates are honest arithmetic — five characters a second in, sixteen hundred counts a slide — and neither ever crosses the boundary in human units.',
+      'So, $60 \\times 5 = 300$ characters per minute, and $300 \\div 60 = 5$ characters per second. A human pace — one tiny letter every fifth of a second.',
+      'Now, the mouse: an $800$-CPI sensor slid $2$ inches reports $800 \\times 2 = 1600$ counts. Counts to add — never inches to measure.',
+      'Hence both rates are honest arithmetic: five characters a second going in, sixteen hundred counts a slide — and neither ever crosses the boundary in human units. Numbers only. That is the whole trick.',
     ] },
     { kind: 'example', title: 'Recap Illustration: the scanner’s census at two settings — the ×4 law on a US Letter page.', steps: [
       'Take the page: $8.5$ inches by $11$ inches, scanned at $300$ DPI.',
       'So, the linear counts: $8.5 \\times 300 = 2550$ columns and $11 \\times 300 = 3300$ rows, a census of $2550 \\times 3300 = 8{,}415{,}000$ pixels.',
       'Now, rescan at $600$ DPI: $5100 \\times 6600 = 33{,}660{,}000$ pixels.',
-      'Hence $33{,}660{,}000 \\div 8{,}415{,}000 = 4$ exactly — the ×4 law, because doubling the DPI doubles each linear count and $2 \\times 2 = 4$.',
+      'Hence $33{,}660{,}000 \\div 8{,}415{,}000 = 4$ exactly. That is the ×4 law: double the DPI, and each linear count doubles — and $2 \\times 2 = 4$.',
     ] },
     { kind: 'example', title: 'Recap Illustration: the camera ladder and the stereo stream — the input side’s two censuses.', steps: [
-      'Take the resolution ladder: VGA $640 \\times 480 = 307{,}200$ pixels, 720p $1280 \\times 720 = 921{,}600$, 1080p $1920 \\times 1080 = 2{,}073{,}600$ — and note $921{,}600 \\div 307{,}200 = 3$: exactly three VGA censuses per 720p frame.',
+      'Take the resolution ladder: VGA $640 \\times 480 = 307{,}200$ pixels, 720p $1280 \\times 720 = 921{,}600$, 1080p $1920 \\times 1080 = 2{,}073{,}600$. And note: $921{,}600 \\div 307{,}200 = 3$ — exactly three VGA censuses per 720p frame.',
       'So, the microphone’s census: $44{,}100$ samples per second per channel at CD quality.',
       'Now, stereo runs two channels: $44{,}100 \\times 2 = 88{,}200$ samples every second.',
-      'Hence the input half’s two great censuses — grids of pixels for light, streams of samples for sound — both priced by multiplication before the machine sees them.',
+      'Hence the input half’s two great censuses: grids of pixels for light, streams of samples for sound — both priced by multiplication before the machine ever sees them.',
     ] },
-    { kind: 'callout', tone: 'warn', title: 'The two cautions that carried 2.1', text: 'First, pixels are not detail: the ×4 law is honest arithmetic about sampling, never a promise about information — a blurry original rescanned at 600 DPI holds four times the pixels of blur. Second, the division of labour is the census’s quiet law: the keyboard has no idea what language you type (scan codes in, letters decided in software), and OCR and speech recognition are software, not devices — dumb sensor, clever software, all the way down. Both cautions travel forward: the first returns in chapter 3 as the representation question, the second every time a device seems to “understand”.' },
+    { kind: 'callout', tone: 'warn', title: 'The two cautions that carried 2.1', text: 'Two cautions travel with you from lesson 2.1. First: pixels are not detail. The ×4 law is honest arithmetic about sampling — never a promise about information. A blurry original rescanned at 600 DPI holds four times the pixels of blur. Just blur, four times over. Second: the division of labour is the census’s quiet law. The keyboard has no idea what language you type — scan codes in, letters decided in software. And OCR and speech recognition are software, not devices. Dumb sensor, clever software, all the way down. Both cautions travel forward. The first returns in chapter 3 as the representation question. The second returns every time a device seems to “understand”.' },
     // ---------- lesson 2.2 recap ----------
     { kind: 'heading', text: 'Lesson 2.2 Recap: the Output Half' },
-    { kind: 'para', text: 'The second lesson crossed the boundary in the other direction and found three households, one per receiving sense. The *screen* turns numbers into light: the pixel is the atom — one cell, one colour at a time, out of a 24-bit palette of $2^{24} = 16{,}777{,}216$ — and the census is multiplication, $1920 \\times 1080 = 2{,}073{,}600$ lamps on a 1080p panel, exactly 16:9 because $16 \\times 1080 = 9 \\times 1920 = 17{,}280$; the honest cousin $1366 \\times 768$ holds $1{,}049{,}088$ pixels and is “16:9” only after rounding the ideal $1365\\tfrac{1}{3}$ up. The panels come in families — LCD shutters over a backlight (a “LED monitor” names the lamps behind the shutters), OLED with every pixel its own lamp, and the CRT faded from desks, dated only qualitatively — and two numbers price a panel’s workload: the refresh rate, whose frame budget $T = 1000/f$ ms gives $33.3$, $16.7$ and $6.9$ ms at 30, 60 and 144 Hz; and the pixel density, which is a division — the same $2{,}202.9$-pixel diagonal spreads to about 92 PPI on a 24-inch monitor and about 400 PPI on a 5.5-inch phone. The *printer* turns numbers into ink, and its census splits on mechanics: impact (the dot matrix’s striking pins, the daisy wheel) versus non-impact (the inkjet’s flung droplets, the laser’s fused toner) — the impact branch surviving wherever carbon-copy forms must print on every ply. The laser’s chain is pinned: Starkweather’s idea at Xerox in 1969, EARS at Xerox PARC in 1972, the IBM 3800 of 1976, the Xerox 9700 of 1977, the HP LaserJet of 1984 — the first laser printer intended for the mass market — and the Apple LaserWriter of 1985 carrying PostScript; and its page walks six beats, charge, write, develop, transfer, fuse, clean, which is why laser pages come out warm. Dot density is a square law: $300^{2} = 90{,}000$ dots per square inch and $600^{2} = 360{,}000$ — the ×4 law again, met from the output side; a 4 × 6-inch snapshot at 300 dpi carries $2{,}160{,}000$ dots, pleasingly close to the 1080p census; and speed is a division too, $60/20 = 3$ seconds per page at 20 ppm. And *sound* turns numbers into pressure through the DAC–amplifier–speaker pipeline, at the CD arithmetic the Red Book standard fixed in 1980: $44{,}100 \\times 16 \\times 2 = 1{,}411{,}200$ bits per second, or 1411.2 kbps, its Nyquist ceiling of $22{,}050$ Hz overtopping the ear’s roughly $20{,}000$ Hz with room to spare.' },
-    { kind: 'table', caption: 'The lesson 2.2 harvest, one line each: the concept, its one-line essence, and the engine-pinned witness that proves it.', head: ['Concept', 'One-line essence', 'The engine-pinned witness'], rows: [
+    { kind: 'para', text: 'The second lesson crossed the boundary the other way — from the machine out to you — and found three households, one for each receiving sense. The *screen* turns numbers into light. The pixel is the atom: one cell, one colour at a time, out of a 24-bit palette of $2^{24} = 16{,}777{,}216$. The census is multiplication: $1920 \\times 1080 = 2{,}073{,}600$ lamps on a 1080p panel, exactly 16:9 because $16 \\times 1080 = 9 \\times 1920 = 17{,}280$. The honest cousin $1366 \\times 768$ holds $1{,}049{,}088$ pixels — and is “16:9” only after rounding the ideal $1365\\tfrac{1}{3}$ up. The panels come in families. LCD: shutters over a backlight (a “LED monitor” names the lamps behind the shutters). OLED: every pixel its own lamp. And the CRT, faded from desks and dated only qualitatively. Two numbers price a panel’s workload. The refresh rate: its frame budget $T = 1000/f$ ms gives $33.3$, $16.7$ and $6.9$ ms at 30, 60 and 144 Hz. And the pixel density, which is a division — the same $2{,}202.9$-pixel diagonal spreads to about 92 PPI on a 24-inch monitor and about 400 PPI on a 5.5-inch phone. The *printer* turns numbers into ink, and its census splits on mechanics. Impact: the dot matrix’s striking pins, the daisy wheel. Non-impact: the inkjet’s flung droplets, the laser’s fused toner. The impact branch survives wherever carbon-copy forms must print on every ply. The laser’s chain is pinned: Starkweather’s idea at Xerox in 1969, EARS at Xerox PARC in 1972, the IBM 3800 of 1976, the Xerox 9700 of 1977, the HP LaserJet of 1984 — the first laser printer intended for the mass market — and the Apple LaserWriter of 1985 carrying PostScript. And its page walks six beats — charge, write, develop, transfer, fuse, clean — which is why laser pages come out warm. Dot density is a square law: $300^{2} = 90{,}000$ dots per square inch and $600^{2} = 360{,}000$ — the ×4 law again, met from the output side. A 4 × 6-inch snapshot at 300 dpi carries $2{,}160{,}000$ dots, pleasingly close to the 1080p census. And speed is a division too: $60/20 = 3$ seconds per page at 20 ppm. And *sound* turns numbers into pressure through the DAC–amplifier–speaker pipeline, at the CD arithmetic the Red Book standard fixed in 1980: $44{,}100 \\times 16 \\times 2 = 1{,}411{,}200$ bits per second, or 1411.2 kbps — its Nyquist ceiling of $22{,}050$ Hz overtopping the ear’s roughly $20{,}000$ Hz with room to spare.' },
+    { kind: 'table', caption: 'The lesson 2.2 harvest, one row per idea: the concept, its one-line essence, and the engine-pinned witness that proves it.', head: ['Concept', 'One-line essence', 'The engine-pinned witness'], rows: [
       ['Output device', 'Finished numbers out, re-presented to a sense', 'Light for the eye, ink for the hand, pressure for the ear'],
       ['Pixel census', 'Width times height, always by multiplication', '1920 × 1080 = 2,073,600; 1366 × 768 = 1,049,088'],
       ['Aspect check', '16h = 9w for an exact 16:9', '17,280 both ways; the cousin rounds up from 1365⅓'],
@@ -3655,7 +3655,7 @@ const lesson2R: Lesson = {
       ['Six beats', 'One page, one drum revolution', 'charge, write, develop, transfer, fuse, clean'],
       ['CD bitrate', 'Samples × bits × channels', '44,100 × 16 × 2 = 1,411,200 b/s; Red Book 1980'],
     ] },
-    { kind: 'para', text: 'Three worked recaps keep the output half honest — the census and its label, the two divisions, and the CD chain rebuilt from its factors.' },
+    { kind: 'para', text: 'Three more worked recaps keep the output half honest. The census and its label. The two divisions. And the CD chain, rebuilt from its factors. Same warm-up laps — now from the other side of the fence.' },
     { kind: 'example', title: 'Recap Illustration: count the 1080p panel, then check its label — and its cousin’s.', steps: [
       'Take the census law: $N = W \\times H$ with $W = 1920$ and $H = 1080$.',
       'So, $1920 \\times 1080 = 2{,}073{,}600$ pixels — the same census the 1080p camera met from the input side.',
@@ -3672,14 +3672,14 @@ const lesson2R: Lesson = {
       'Take the three factors: $44{,}100$ samples per second, $16$ bits per sample, $2$ channels.',
       'So, the product: $44{,}100 \\times 16 \\times 2 = 1{,}411{,}200$ bits per second — 1411.2 kbps, the Red Book pair of 1980 at work.',
       'Now, the print side: one square inch at 300 dpi carries $300^{2} = 90{,}000$ dots, and at 600 dpi $360{,}000$.',
-      'Hence both censuses close on the same law — multiplication of factors, squared for area — one arithmetic, both halves of the handshake.',
+      'Hence both censuses close on the same law: multiply the factors, square them for area. One arithmetic, both halves of the handshake.',
     ] },
-    { kind: 'callout', tone: 'insight', title: 'One arithmetic, both halves', text: 'The chapter’s quietest discovery is that the boundary is symmetric. The scanner of 2.1 and the printer of 2.2 share the ×4 law, because both count samples per inch and both square it for area; the camera and the screen share the 1080p census of 2,073,600, because what one gathers the other re-presents; the microphone and the speaker share 44,100 and 16, because one digitizes what the other re-builds. And the discipline the symmetry teaches is the chapter’s own: check the label with arithmetic — the 1366 × 768 “16:9” survives only a rounded quotation mark, and “twice the dpi” is four times the dots, never twice as many.' },
+    { kind: 'callout', tone: 'insight', title: 'One arithmetic, both halves', text: 'The chapter’s quietest discovery: the boundary is symmetric. The two sides share their arithmetic. The scanner of 2.1 and the printer of 2.2 share the ×4 law, because both count samples per inch — and both square it for area. The camera and the screen share the 1080p census of 2,073,600, because what one gathers, the other re-presents. The microphone and the speaker share 44,100 and 16, because one digitizes what the other re-builds. And the discipline the symmetry teaches is the chapter’s own: check the label with arithmetic. The 1366 × 768 “16:9” survives only a rounded quotation mark. And “twice the dpi” is four times the dots — never twice as many.' },
 
     // ---------- lesson 2.3 recap ----------
     { kind: 'heading', text: 'Lesson 2.3 Recap: the First Usability Instincts' },
-    { kind: 'para', text: 'The third lesson — shipping beside this review — asked the question the census could not: not what the devices ARE, but how the handshake should FEEL. Its answer has a lineage with pinned dates. The idea of a machine a human could leaf through is Bush’s Memex, in The Atlantic Monthly of July 1945; Sketchpad put direct manipulation on a screen in 1963; and the public proof was Engelbart’s session of 9 December 1968 — the same ‘Mother of All Demos’ that carried the mouse. The Xerox Alto, first machines 1 March 1973, ran a bitmap of $606 \\times 808 = 489{,}648$ pixels and WIMP — windows, icons, menus, pointer — but was never sold commercially; the Xerox Star 8010 (27 April 1981) put the GUI on sale at $16{,}595$; the Apple Lisa (unveiled 19 January 1983) asked $9{,}995$; and the Macintosh 128K (24 January 1984, $2{,}495$, launched with the ‘1984’ Super Bowl XVIII commercial of 22 January 1984) brought the GUI to a family’s budget — with Windows 1.0 following on 20 November 1985. The lesson’s theory is just as dated. Fitts’s law of 1954 prices a pointing task as $\\mathrm{ID} = \\log_{2}(2D/W)$ bits — $4.3219281$ bits for a 20 mm target at 200 mm, $6.3219281$ for a 10 mm target at 400 mm — and its one-bit law (doubling $W$ or halving $D$ subtracts exactly one bit) makes the arithmetic honest: the icon redesign from $W = 6$ mm at $D = 240$ mm to $W = 12$ mm at $D = 120$ mm saves exactly $2$ bits. Norman’s design instincts of 1988 named the band — visibility, feedback, mapping, affordance, consistency; the phrase ‘user experience’ was coined at Apple in 1993; Nielsen’s ten heuristics arrived in 1994; the WCAG accessibility chain runs 1.0 on 5 May 1999, 2.0 on 11 December 2008, 2.1 on 5 June 2018, 2.2 on 5 October 2023 — gaps of 9, 10 and 5 years over a 24-year span; and the 20-20-20 rule of Dr Jeffrey Anshel (late 1990s) asks 20 seconds at 20 feet every 20 minutes — 24 breaks, 8 minutes, per 8-hour day. The chapter’s quality question thus has numbers of its own: a price ladder to compute, an index in bits, a standard with dates. Usability is not decoration; it is measurable — and the review’s last arithmetic proves it.' },
-    { kind: 'table', caption: 'The lesson 2.3 harvest — the instinct or witness, who pinned it, and the dated witness.', head: ['The instinct or witness', 'Who pinned it', 'The dated witness'], rows: [
+    { kind: 'para', text: 'The third lesson — shipping beside this review — asked the question the census could not ask. Not what the devices ARE. How the handshake should FEEL. Its answer has a lineage, and the lineage has pinned dates. The idea of a machine a human could leaf through is Bush’s Memex, in The Atlantic Monthly of July 1945. Sketchpad put direct manipulation on a screen in 1963. And the public proof was Engelbart’s session of 9 December 1968 — the same ‘Mother of All Demos’ that carried the mouse. The Xerox Alto, first machines 1 March 1973, ran a bitmap of $606 \\times 808 = 489{,}648$ pixels and WIMP — windows, icons, menus, pointer — but was never sold commercially. The Xerox Star 8010 (27 April 1981) put the GUI on sale at $16{,}595$. The Apple Lisa (unveiled 19 January 1983) asked $9{,}995$. And the Macintosh 128K (24 January 1984, $2{,}495$, launched with the ‘1984’ Super Bowl XVIII commercial of 22 January 1984) brought the GUI to a family’s budget — with Windows 1.0 following on 20 November 1985. The lesson’s theory is just as dated. Fitts’s law of 1954 prices a pointing task as $\\mathrm{ID} = \\log_{2}(2D/W)$ bits — $4.3219281$ bits for a 20 mm target at 200 mm, $6.3219281$ for a 10 mm target at 400 mm. And its one-bit law (doubling $W$ or halving $D$ subtracts exactly one bit) keeps the arithmetic honest: the icon redesign from $W = 6$ mm at $D = 240$ mm to $W = 12$ mm at $D = 120$ mm saves exactly $2$ bits. Norman’s design instincts of 1988 named the band — visibility, feedback, mapping, affordance, consistency. The phrase ‘user experience’ was coined at Apple in 1993. Nielsen’s ten heuristics arrived in 1994. The WCAG accessibility chain runs 1.0 on 5 May 1999, 2.0 on 11 December 2008, 2.1 on 5 June 2018, 2.2 on 5 October 2023 — gaps of 9, 10 and 5 years over a 24-year span. And the 20-20-20 rule of Dr Jeffrey Anshel (late 1990s) asks 20 seconds at 20 feet every 20 minutes — 24 breaks, 8 minutes, per 8-hour day. So the chapter’s quality question has numbers of its own: a price ladder to compute, an index in bits, a standard with dates. Usability is not decoration. It is measurable — and the review’s last arithmetic proves it.' },
+    { kind: 'table', caption: 'The lesson 2.3 harvest, one row per idea — the instinct or witness, who pinned it, and the dated witness that proves it.', head: ['The instinct or witness', 'Who pinned it', 'The dated witness'], rows: [
       ['The idea of the personal machine', 'Bush’s Memex', 'The Atlantic Monthly, July 1945'],
       ['Direct manipulation on a screen', 'Sutherland’s Sketchpad', '1963'],
       ['The public proof', 'Engelbart’s session', '9 December 1968 — the Mother of All Demos'],
@@ -3692,7 +3692,7 @@ const lesson2R: Lesson = {
       ['Access as a standard', 'The WCAG chain', '1.0 in 1999 → 2.0 in 2008 → 2.1 in 2018 → 2.2 in 2023'],
       ['Rested eyes', 'Dr Jeffrey Anshel’s 20-20-20 rule', 'late 1990s; 24 breaks = 8 minutes a day'],
     ] },
-    { kind: 'para', text: 'Three worked recaps keep the quality half honest — the ladder, the index, and the cadence, each recomputed from its own factors.' },
+    { kind: 'para', text: 'Three last worked recaps keep the quality half honest. The ladder. The index. The cadence. Each one recomputed from its own factors — because even feelings get arithmetic here.' },
     { kind: 'example', title: 'Recap Illustration: price the GUI ladder — Star to Lisa to Mac.', steps: [
       'Take the three pinned prices: $16{,}595$, $9{,}995$ and $2{,}495$ dollars.',
       'So, the Mac as a share of the Star: $2495 \\div 16{,}595 = 0.1503465$, that is $15.03\\%$ — about a seventh.',
@@ -3711,18 +3711,18 @@ const lesson2R: Lesson = {
       'Now, the cadence: an 8-hour day is $480$ minutes, so a break every $20$ minutes gives $480 \\div 20 = 24$ breaks.',
       'Hence the cost: $24 \\times 20 = 480$ seconds $= 8$ minutes — the rule prices rested eyes at eight minutes a day.',
     ] },
-    { kind: 'callout', tone: 'warn', title: 'Do not grade by era — grade by evidence', text: 'Two cautions close the quality recap. First, dates are witnesses, not merit badges: the resistive Simon of 1994 is not “worse” than a capacitive screen of 2007 — one reads pressure, the other reads a field, and the honest test is a gloved hand. Second, a usability claim without arithmetic is an opinion: “this button feels too small” becomes science only when you price it — $\\log_{2}(2D/W)$ bits, before and after the redesign — and accessibility becomes engineering only when it carries a standard and a date. The lesson’s whole method is that move: instinct, then measurement.' },
+    { kind: 'callout', tone: 'warn', title: 'Do not grade by era — grade by evidence', text: 'Two cautions close the quality recap. First: dates are witnesses, not merit badges. The resistive Simon of 1994 is not “worse” than a capacitive screen of 2007. One reads pressure, the other reads a field — and the honest test is a gloved hand. Second: a usability claim without arithmetic is only an opinion. “This button feels too small” becomes science only when you price it — $\\log_{2}(2D/W)$ bits, before and after the redesign. And accessibility becomes engineering only when it carries a standard and a date. The lesson’s whole method is that one move: instinct first, then measurement.' },
     // ---------- the synthesis ----------
     { kind: 'heading', text: 'The Synthesis: a Good Interface Disappears' },
-    { kind: 'para', text: 'Put the three lessons side by side and the chapter’s argument assembles itself. A device census alone — keyboard, mouse, scanner, camera, microphone; screen, printer, speaker — is a museum: labels, dates, mechanisms, nothing happening. The census matters, because you cannot reason about what you cannot name, and the chapter has made you fluent in the naming: the six acts, the three families, the censuses that price them. But no list of devices ever told anyone why one machine felt good and another felt like work. The quality question is what turns the devices into a conversation: visibility and feedback make the loop answer; mapping and affordance make the controls guessable; consistency makes the whole thing learnable once instead of forever; Fitts’s law prices the pointing in bits; the WCAG chain widens the circle of who is allowed into the conversation at all. Figure 2 re-seats the chapter that way — the input seat and the output seat facing each other, the quality band over both, and the thesis at the centre.' },
-    { kind: 'figure', caption: 'The chapter’s three seats as one drawing: the input seat of lesson 2.1 (physical act in, numbers out — six acts, six number streams, every device a transducer) and the output seat of lesson 2.2 (numbers out as light, ink and pressure — screens, printers, sound, a transducer in reverse) facing each other, the quality seat of lesson 2.3 banding both from above (visibility, feedback, mapping, affordance, consistency), and the thesis visible at the centre — the best interface is the one you stop noticing.', svg: threeSeatsSvg() },
-    { kind: 'para', text: 'And the thesis deserves its honest close. The best interface is the one you stop noticing — not because it is beautiful, though it may be, but because noticeability is the tax a bad design charges on every act. You notice the keyboard when the layout surprises you; you notice the screen when the frame budget is missed and the image stutters; you notice the printer only when it jams or when a page arrives cold from a machine that should have fused it warm. The chapter’s whole census, read backwards, is a list of ways a device can disappear: the scan code so fast the letter seems to appear as you think it, the counts so fine the pointer seems to follow intention, the PPI so dense the mosaic merges, the sample rate so wide no audible tone escapes. Even the 20-20-20 rule is the body’s version of the same law — a rest cadence for a loop the eye was never built to run all day. The honest note that keeps the thesis true: this chapter has only opened the question. The full study of the conversation — its methods, its measures, its experiments — belongs to the shelf’s book ‘Human-Computer Interaction’, exactly as the painting of pixels belongs to ‘Computer Graphics’; what the chapter owns is the census, the instincts, and the arithmetic to price a claim.' },
-    { kind: 'callout', tone: 'insight', title: 'What the three seats share', text: 'Every seat on the loop is a conversion: the input seat converts acts to numbers, the output seat converts numbers to senses, and the quality seat converts opinions into measurements — a Fitts index in bits, a price ratio, a dated standard. That is the chapter’s method in one line: name the device, count the census, then price the claim. Carry the method forward: chapter 3 asks what the number streams themselves are made of, and the method will hold there too.' },
+    { kind: 'para', text: 'Put the three lessons side by side, and the chapter’s argument assembles itself. A device census alone — keyboard, mouse, scanner, camera, microphone; screen, printer, speaker — is a museum. Labels. Dates. Mechanisms. Nothing happening. The census still matters, because you cannot reason about what you cannot name — and the chapter has made you fluent in the naming: the six acts, the three families, the censuses that price them. But no list of devices ever told anyone why one machine felt good and another felt like work. The quality question is what turns the devices into a conversation. Visibility and feedback make the loop answer. Mapping and affordance make the controls guessable. Consistency makes the whole thing learnable once, instead of forever. Fitts’s law prices the pointing in bits. And the WCAG chain widens the circle of who is allowed into the conversation at all. Figure 2 re-seats the chapter that way: the input seat and the output seat facing each other, the quality band over both, and the thesis at the centre.' },
+    { kind: 'figure', caption: 'The chapter’s three seats as one drawing. The input seat of lesson 2.1 — physical act in, numbers out: six acts, six number streams, every device a transducer. The output seat of lesson 2.2 — numbers out as light, ink and pressure: screens, printers, sound, a transducer in reverse. The two face each other, with the quality seat of lesson 2.3 banding both from above — visibility, feedback, mapping, affordance, consistency. And the thesis sits visible at the centre: the best interface is the one you stop noticing.', svg: threeSeatsSvg() },
+    { kind: 'para', text: 'And the thesis deserves its honest close. The best interface is the one you stop noticing. Not because it is beautiful — though it may be. Because noticeability is the tax a bad design charges on every act. You notice the keyboard when the layout surprises you. You notice the screen when the frame budget is missed and the image stutters. You notice the printer only when it jams, or when a page arrives cold from a machine that should have fused it warm. Read the chapter’s whole census backwards, and it becomes a list of ways a device can disappear. The scan code so fast the letter seems to appear as you think it. The counts so fine the pointer seems to follow intention. The PPI so dense the mosaic merges. The sample rate so wide no audible tone escapes. Even the 20-20-20 rule is the body’s version of the same law — a rest cadence for a loop the eye was never built to run all day. And the honest note that keeps the thesis true: this chapter has only opened the question. The full study of the conversation — its methods, its measures, its experiments — belongs to the shelf’s book ‘Human-Computer Interaction’, exactly as the painting of pixels belongs to ‘Computer Graphics’. What the chapter owns is the census, the instincts, and the arithmetic to price a claim.' },
+    { kind: 'callout', tone: 'insight', title: 'What the three seats share', text: 'Every seat on the loop is a conversion. The input seat converts acts to numbers. The output seat converts numbers to senses. And the quality seat converts opinions into measurements — a Fitts index in bits, a price ratio, a dated standard. That is the chapter’s method in one line: name the device, count the census, then price the claim. Carry the method forward. Chapter 3 asks what the number streams themselves are made of — and the method will hold there too.' },
 
     // ---------- the formula and vocabulary harvest ----------
     { kind: 'heading', text: 'The Formula and Vocabulary Harvest' },
-    { kind: 'para', text: 'A chapter ends by collecting what must travel forward cold. The table below harvests the chapter’s formulas and dated facts in one place — restated once, each with its engine-pinned witness — and the vocabulary list beneath it names the ten words a reader must own after unit 2.' },
-    { kind: 'table', caption: 'The chapter’s formula and fact harvest — the law, its statement, and the witness that proves it.', head: ['The law or fact', 'Its statement', 'The engine-pinned witness'], rows: [
+    { kind: 'para', text: 'A chapter ends by packing the bag for the next trip. What goes in? The things you must know cold. The table below harvests the chapter’s formulas and dated facts into one place, restated once, each with its engine-pinned witness. And the vocabulary list beneath it names the ten words a reader must own after unit 2. Pick each row up. Say it out loud. Then put it in the bag.' },
+    { kind: 'table', caption: 'The chapter’s formula and fact harvest, one row per law: the law or fact, its statement, and the engine-pinned witness that proves it.', head: ['The law or fact', 'Its statement', 'The engine-pinned witness'], rows: [
       ['The pixel census law', '$N = W \\times H$', '1920 × 1080 = 2,073,600; 1366 × 768 = 1,049,088'],
       ['The aspect check', '16h = 9w for an exact 16:9', '17,280 both ways; the cousin rounds up from 1365⅓'],
       ['The ×4 areal law', '$(2d)^{2} = 4d^{2}$', '8,415,000 → 33,660,000 px; 90,000 → 360,000 dots'],
@@ -3738,7 +3738,7 @@ const lesson2R: Lesson = {
       ['The WIMP census', 'windows, icons, menus, pointer', 'the Alto’s furniture, 1 March 1973'],
       ['The WCAG chain', '1.0 → 2.0 → 2.1 → 2.2', '1999 → 2008 → 2018 → 2023; gaps 9, 10, 5; span 24'],
     ] },
-    { kind: 'para', text: 'And the ten vocabulary words a reader must own after unit 2, one line each:' },
+    { kind: 'para', text: 'And here are the ten vocabulary words a reader must own after unit 2 — one line each. Tick each one off as you read: do you own it yet?' },
     { kind: 'list', marker: 'roman', items: [
       'transducer — every device on the loop is one: a physical act in, numbers out, or the same conversion run in reverse;',
       'scan code — the keyboard’s position report; software, never the switch, decides the letter;',
@@ -3752,52 +3752,52 @@ const lesson2R: Lesson = {
       'affordance — what a control suggests you can do with it, the instinct that makes a device guessable.',
     ] },
     { kind: 'terms', items: [
-      { term: 'Interaction loop', def: 'The interaction loop is the repeated crossing of the human–machine boundary — acts in as numbers through the input unit, finished numbers out as light, ink or pressure, and the human’s judgement of that output becoming the next input act.' },
-      { term: 'Transducer', def: 'A transducer is a device that converts a physical quantity into another form — an input device turns a physical act into numbers, and an output device runs the same conversion in reverse.' },
-      { term: 'Scan code', def: 'A scan code is the number a keyboard’s controller issues for a key press, naming the key’s position; the letter is decided later, in software.' },
-      { term: 'Counts per inch (CPI)', def: 'Counts per inch is a pointing device’s resolution — the number of motion reports it issues per inch of travel, so counts per inch times inches gives plain counts.' },
-      { term: 'Pixel', def: 'A pixel is the smallest independently controlled patch of light on a display — one cell of the grid, showing one colour at a time out of a 24-bit palette of 16,777,216.' },
-      { term: 'Aspect ratio', def: 'The aspect ratio of a rectangle is its width-to-height ratio, written w:h — and exactness is checked by arithmetic, 16h = 9w, never by the label on the box.' },
-      { term: 'Frame budget', def: 'The frame budget is the time one frame may take — 1000 divided by the refresh rate in hertz, measured in milliseconds.' },
-      { term: 'Toner', def: 'Toner is the laser printer’s dry ink — a powder that clings to the written drum and is fused permanently into the page by the heated roller of the fuse beat.' },
-      { term: 'WIMP', def: 'WIMP names the graphical interface’s census — windows, icons, menus, pointer — the four furniture pieces the Xerox Alto carried and every desktop since inherits.' },
-      { term: 'Fitts’s law', def: 'Fitts’s law (1954) prices a pointing task in bits as ID = log2(2D/W), the distance over the target width — and its one-bit corollary makes size and nearness exactly countable.' },
+      { term: 'Interaction loop', def: 'The interaction loop is the circle you and the machine run together: your acts cross in as numbers through the input unit, the finished numbers cross back out as light, ink or pressure, and your judgement of what came out becomes your next input act.' },
+      { term: 'Transducer', def: 'A transducer is a device that converts a physical quantity into another form. An input device turns your physical act into numbers; an output device runs the same conversion in reverse.' },
+      { term: 'Scan code', def: 'A scan code is the number a keyboard sends out when you press a key: it names the key’s position, and the letter is decided later, in software.' },
+      { term: 'Counts per inch (CPI)', def: 'Counts per inch is a pointing device’s resolution — the number of motion reports it gives per inch of travel. Counts per inch times inches gives plain counts.' },
+      { term: 'Pixel', def: 'A pixel is the smallest patch of light a screen can steer on its own — one cell of the grid, showing one colour at a time out of a 24-bit palette of 16,777,216.' },
+      { term: 'Aspect ratio', def: 'The aspect ratio of a rectangle is its shape — width to height, written w:h. And you check exactness with arithmetic, 16h = 9w, never by trusting the label on the box.' },
+      { term: 'Frame budget', def: 'The frame budget is the time one frame is allowed to take: 1000 divided by the refresh rate in hertz, measured in milliseconds.' },
+      { term: 'Toner', def: 'Toner is the laser printer’s dry ink — a powder that clings to the written drum and is fused warm and permanent into the page by the heated roller of the fuse beat.' },
+      { term: 'WIMP', def: 'WIMP names the graphical interface’s four furniture pieces — windows, icons, menus, pointer — carried by the Xerox Alto and inherited by every desktop since.' },
+      { term: 'Fitts’s law', def: 'Fitts’s law (1954) prices a pointing task in bits: ID = log2(2D/W), the distance over the target width. Its one-bit corollary makes size and nearness exactly countable — double the width, save one bit.' },
       { term: 'Affordance', def: 'An affordance is what a control suggests you can do with it — the handle asks to be pulled, the button asks to be pressed — the instinct that makes a device guessable.' },
-      { term: 'WCAG', def: 'The Web Content Accessibility Guidelines are the accessibility chain this chapter dates — 1.0 in 1999, 2.0 in 2008, 2.1 in 2018, 2.2 in October 2023 — widening who the conversation includes.' },
+      { term: 'WCAG', def: 'The Web Content Accessibility Guidelines are the accessibility chain this chapter dates — 1.0 in 1999, 2.0 in 2008, 2.1 in 2018, 2.2 in October 2023 — and each step widens who the conversation includes.' },
     ] },
-    { kind: 'figure', caption: 'The chapter’s timeline: a 156-year rail from the QWERTY patent application of October 1867 to WCAG 2.2 of 5 October 2023, x positions computed linearly from the years — thirteen pinned witnesses from all three lessons riding the rail, the GUI-decade span (Alto 1973 → Mac 1984 = 11 years) and the WCAG chain (1999 → 2023 = 24 years, gaps 9 · 10 · 5) drawn as bars beneath.', svg: chapterRailSvg() },
-    { kind: 'para', text: 'The timeline puts the chapter’s witnesses on one line, left to right. At the far left sits the typewriter era: Sholes’s QWERTY patent application of October 1867, then the Remington No. 2 of 1878 that popularized it — input’s oldest witnesses, older than every electronic machine on the rail. The middle belongs to the GUI decade and its approaches: Bush’s Memex of July 1945, Sketchpad 1963, the Mother of All Demos on 9 December 1968, the Alto of 1 March 1973 (never sold, 489,648 pixels), the Star of 27 April 1981 at 16,595 dollars, and the Macintosh of 24 January 1984 at 2,495 — eleven years from Alto to Mac, thirty-nine from Memex to Mac. The laser chain rides the same stretch: Starkweather’s 1969 idea, and the HP LaserJet sharing the Mac’s year, 1984, with the LaserWriter following in 1985. At the right sits the access era: the Simon of 1994, the capacitive multi-touch era of 2007, and the WCAG chain from 1999 to 2023 — twenty-four years in four steps. Every date on the rail was banked in the lesson that earned it; the review only re-arranges the witnesses, and draws the two spans as bars so the chapter’s reach is visible in one glance: one hundred fifty-six years from a patent application for arranging letters to a standard for including people.' },
-    { kind: 'callout', tone: 'historical', title: 'The arc in one breath', text: 'From Sholes’s October 1867 patent application to WCAG 2.2’s 5 October 2023 is 156 years — and the chapter’s whole argument fits inside that span: first the acts were mechanized (the typewriter, the mouse), then the outputs were electrified (the CCD’s 1969 strip, the laser’s 1969 idea), then the conversation itself was designed (the GUI decade, 1973 to 1984) and finally opened to everyone (the WCAG chain, 1999 to 2023). The honest note that keeps the rail true: it is the chapter’s own witness list, nothing more — the review invents no dates, and that restraint is exactly what a review is for.' },
+    { kind: 'figure', caption: 'The chapter’s timeline: a 156-year rail, running from the QWERTY patent application of October 1867 to WCAG 2.2 of 5 October 2023, with x positions computed linearly from the years. Thirteen pinned witnesses from all three lessons ride the rail. And two spans sit as bars beneath: the GUI decade (Alto 1973 → Mac 1984 = 11 years) and the WCAG chain (1999 → 2023 = 24 years, gaps 9 · 10 · 5).', svg: chapterRailSvg() },
+    { kind: 'para', text: 'The timeline puts the chapter’s witnesses on one line, left to right — walk it like a picture on a wall. At the far left sits the typewriter era: Sholes’s QWERTY patent application of October 1867, then the Remington No. 2 of 1878 that popularized it. Input’s oldest witnesses — older than every electronic machine on the rail. The middle belongs to the GUI decade and its approaches: Bush’s Memex of July 1945, Sketchpad 1963, the Mother of All Demos on 9 December 1968, the Alto of 1 March 1973 (never sold, 489,648 pixels), the Star of 27 April 1981 at 16,595 dollars, and the Macintosh of 24 January 1984 at 2,495 — eleven years from Alto to Mac, thirty-nine from Memex to Mac. The laser chain rides the same stretch: Starkweather’s 1969 idea, and the HP LaserJet sharing the Mac’s year, 1984, with the LaserWriter following in 1985. And at the right sits the access era: the Simon of 1994, the capacitive multi-touch era of 2007, and the WCAG chain from 1999 to 2023 — twenty-four years in four steps. Every date on the rail was banked in the lesson that earned it. The review only re-arranges the witnesses, and draws the two spans as bars so the chapter’s reach is visible in one glance: one hundred fifty-six years from a patent application for arranging letters to a standard for including people.' },
+    { kind: 'callout', tone: 'historical', title: 'The arc in one breath', text: 'Say it in one breath. From Sholes’s October 1867 patent application to WCAG 2.2’s 5 October 2023 is 156 years — and the chapter’s whole argument fits inside that span. First the acts were mechanized: the typewriter, the mouse. Then the outputs were electrified: the CCD’s 1969 strip, the laser’s 1969 idea. Then the conversation itself was designed: the GUI decade, 1973 to 1984. And finally it was opened to everyone: the WCAG chain, 1999 to 2023. The honest note that keeps the rail true: it is the chapter’s own witness list, nothing more. The review invents no dates — and that restraint is exactly what a review is for.' },
 
     // ---------- exam-style practice across the chapter ----------
     { kind: 'heading', text: 'Exam-Style Practice Across the Chapter' },
-    { kind: 'callout', tone: 'exam', title: 'Exam corner — the chapter’s typology, honestly labelled', text: 'Banking and SSC computer-awareness papers, and school and board computer-science papers, draw on this chapter with a stable typology across all three lessons: (i) classify-the-device — which of a listed set is an input or an output device; (ii) the history chains — QWERTY (Sholes, October 1867, the Remington No. 2 of 1878), the mouse (1967 applied, 1970 received, demonstrated 9 December 1968), the laser printer (1969, 1972, 1976, 1977, 1984, 1985) and the GUI lineage (Memex 1945 to Windows 1.0 1985); (iii) census arithmetic — pixel counts, the ×4 law, the CD bitrate, frame budgets; (iv) the impact-versus-non-impact split and the six beats; (v) the touchscreen physics — pressure versus field. The mixed sets below include items in exactly this style, labelled exam-style — original items in the examination idiom, not real past-paper questions.' },
-    { kind: 'para', text: 'The sets below climb four rungs — L1 begins, L2 consolidates, L3 advances, and L4 trains the examination idiom (every L4 item is exam-style, an original item in the examination idiom, not a real past-paper question). Every question spans at least one of the three lessons, and every solution is a worked chain; the figures inside the solutions are the arithmetic drawn.' },
+    { kind: 'callout', tone: 'exam', title: 'Exam corner — the chapter’s typology, honestly labelled', text: 'This corner is honest about what exams ask. Banking and SSC computer-awareness papers, and school and board computer-science papers, draw on this chapter with a stable typology across all three lessons. Count the five shapes on your fingers. (i) Classify-the-device — which of a listed set is an input or an output device. (ii) The history chains — QWERTY (Sholes, October 1867, the Remington No. 2 of 1878), the mouse (1967 applied, 1970 received, demonstrated 9 December 1968), the laser printer (1969, 1972, 1976, 1977, 1984, 1985) and the GUI lineage (Memex 1945 to Windows 1.0 1985). (iii) Census arithmetic — pixel counts, the ×4 law, the CD bitrate, frame budgets. (iv) The impact-versus-non-impact split and the six beats. (v) The touchscreen physics — pressure versus field. The mixed sets below include items in exactly this style, labelled exam-style — original items in the examination idiom, not real past-paper questions.' },
+    { kind: 'para', text: 'The sets below climb four rungs of a ladder. L1 begins. L2 consolidates. L3 advances. And L4 trains the examination idiom — every L4 item is exam-style, an original item in the examination idiom, not a real past-paper question. Every question spans at least one of the three lessons. Every solution is a worked chain. And the figures inside the solutions are the arithmetic, drawn.' },
     { kind: 'exercises', title: 'Exercises 2.R — the mixed bench across the chapter', sets: [
       { level: 'L1', questions: [
-        { q: 'Classify each device by the boundary question, and name the number stream or the human sense it serves: (a) a keyboard; (b) a monitor; (c) a microphone; (d) an inkjet printer; (e) a trackball; (f) a speaker.', solution: [
+        { q: 'Sort each device with the boundary question, and name the number stream or the human sense it serves: (a) a keyboard; (b) a monitor; (c) a microphone; (d) an inkjet printer; (e) a trackball; (f) a speaker.', solution: [
           'Take the one question that sorts the whole census: does the device carry data INTO the machine, or carry finished numbers OUT to a human sense?',
           'So, (a) the keyboard sends scan codes in — input; (c) the microphone feeds samples in — input; (e) the trackball rolls counts in — input.',
           'Now, (b) the monitor shows light out — output; (d) the inkjet flings droplets of ink out — output; (f) the speaker pushes pressure waves out — output.',
           'Hence (a), (c) and (e) are input devices — scan codes, samples and counts crossing in; (b), (d) and (f) are output devices — light, ink and pressure crossing out.',
         ], answer: 'input: the keyboard (scan codes), the microphone (samples), the trackball (counts); output: the monitor (light for the eye), the inkjet printer (ink for the hand), the speaker (pressure for the ear).' },
-        { q: 'Recite the QWERTY census and the home row: count the three letter rows, name the eight home keys, and price a steady typist at 60 WPM as a character rate.', solution: [
+        { q: 'Say the QWERTY census and the home row out loud: count the three letter rows, name the eight home keys, and price a steady typist at 60 WPM as a character rate.', solution: [
           'Take the three letter rows as printed: QWERTYUIOP, ASDFGHJKL and ZXCVBNM — $10$, $9$ and $7$ letters.',
           'Add them: $10 + 9 + 7 = 26$ letters, the whole English alphabet once each.',
           'Now, the home row: A S D F … J K L ; — eight home keys, with G and H sitting between them, unhomed.',
           'So, the rate: $60 \\text{ WPM} \\times 5 = 300$ characters per minute, and $300 \\div 60 = 5$ per second.',
           'Hence 26 letters, eight home keys, and a human pace of 5 characters every second — the honest size of a typing data rate.',
         ], answer: '10 + 9 + 7 = 26 letters; home keys A S D F … J K L ; (eight); 60 WPM = 300 characters per minute = 5 per second.' },
-        { q: 'Count the pixels of a 1080p panel, check its 16:9 label with the aspect arithmetic, and state the census of the honest 1366 × 768 cousin.', solution: [
+        { q: 'Count the pixels of a 1080p panel, check its 16:9 label with the aspect arithmetic, and give the census of the honest 1366 × 768 cousin.', solution: [
           'Take the census law: $N = W \\times H$, with $W = 1920$ and $H = 1080$.',
           'Multiply: $1920 \\times 1080 = 2{,}073{,}600$ pixels.',
           'Now, the exactness check: a grid is exactly 16:9 when $16h = 9w$ — here $16 \\times 1080 = 17{,}280$ and $9 \\times 1920 = 17{,}280$, so the label is exact.',
           'So, the honest cousin: $1366 \\times 768 = 1{,}049{,}088$ pixels — roughly half the 1080p census.',
-          'Hence 1080p carries $2{,}073{,}600$ pixels, exactly 16:9, and the cousin carries $1{,}049{,}088$ — its label honest only after rounding the ideal width $1365\\tfrac{1}{3}$ up to 1366, as the strip below shows.',
+          'Hence 1080p carries $2{,}073{,}600$ pixels, exactly 16:9, and the cousin carries $1{,}049{,}088$. Its label is honest only after rounding the ideal width $1365\\tfrac{1}{3}$ up to 1366 — as the strip below shows.',
         ], answer: '2,073,600 pixels, exactly 16:9 (17,280 both ways); the 1366 × 768 cousin holds 1,049,088 pixels.', figures: [
-          { caption: 'The census strip: 1920 across times 1080 down equals 2,073,600 pixels — the multiplication the whole chapter keeps meeting.', svg: censusStripSvg() },
+          { caption: 'The census strip: 1920 across times 1080 down equals 2,073,600 pixels — the one multiplication the whole chapter keeps meeting.', svg: censusStripSvg() },
         ] },
-        { q: 'Name the five usability instincts wrapped around the interaction loop, and state in one line each what visibility and feedback demand of a machine.', solution: [
+        { q: 'Name the five usability instincts wrapped around the interaction loop, and say in one line each what visibility and feedback ask of a machine.', solution: [
           'Take the band around the loop as lesson 2.3 drew it: visibility, feedback, mapping, affordance, consistency.',
           'So, visibility: the machine shows its state — you can see what it is doing and what it knows.',
           'Now, feedback: every act of yours gets a prompt, visible answer — the handshake answers as fast as it is crossed.',
@@ -3815,7 +3815,7 @@ const lesson2R: Lesson = {
           'Take the frame-budget law: $T = 1000/f$ milliseconds for a refresh rate $f$ in hertz.',
           'So, at 30 Hz: $1000/30 = 33.3$ ms per frame.',
           'Now, at 60 Hz: $1000/60 = 16.7$ ms; and at 144 Hz: $1000/144 = 6.9$ ms.',
-          'Hence the budgets fall in order 33.3 ms, 16.7 ms, 6.9 ms — the same pie of 1000 milliseconds sliced by more frames, so a frame that misses its budget shows as a visible stutter.',
+          'Hence the budgets fall in order 33.3 ms, 16.7 ms, 6.9 ms — the same pie of 1000 milliseconds, sliced by more frames. And a frame that misses its budget shows up as a visible stutter.',
         ], answer: '33.3 ms at 30 Hz; 16.7 ms at 60 Hz; 6.9 ms at 144 Hz — decreasing, because more frames per second leave fewer milliseconds each.' },
         { q: 'One square inch of paper is printed at 300 dpi and again at 600 dpi. Count the dots in each, prove the factor between them, and state the law.', solution: [
           'Take the areal census law: $d$ dots per linear inch give $d^{2}$ dots per square inch.',
@@ -3857,7 +3857,7 @@ const lesson2R: Lesson = {
           { caption: 'Two Fitts indexes as bars, 40 pixels per bit: log2(20) = 4.3219281 bits against log2(80) = 6.3219281 bits — and the red bracket of exactly 2 bits the icon redesign closes.', svg: fittsBarsSvg() },
         ] },
         { q: 'A 24-inch monitor and a 5.5-inch phone show the same 1920 × 1080 grid. Compute the diagonal pixel count once, then the PPI of each screen, and state the law the pair illustrates.', solution: [
-          'Take the diagonal in pixels: Pythagoras on the grid, $\\sqrt{1920^{2} + 1080^{2}} \\approx 2202.9$ pixels — the same count on every 1080p panel, however it is held.',
+          'Take the diagonal in pixels: Pythagoras on the grid, $\\sqrt{1920^{2} + 1080^{2}} \\approx 2202.9$ pixels. The same count on every 1080p panel, however it is held.',
           'So, the monitor: $2202.9 \\div 24 \\approx 91.79$, about 92 pixels per inch.',
           'Now, the phone: $2202.9 \\div 5.5 \\approx 400.5$, about 400 pixels per inch — the same census in a different cabinet.',
           'Hence pixel density is a division, not a property of the pixels: the pixels did not shrink, the inches did.',
@@ -3891,8 +3891,8 @@ const lesson2R: Lesson = {
     ] },
     // ---------- the quiz ----------
     { kind: 'quiz', title: 'Check yourself — the chapter in five questions', items: [
-      { q: 'A keypress, a mouse slide and a spoken word all cross the input boundary. What does the machine actually receive?', options: ['light, ink and pressure waves', 'characters, inches and decibels', 'a scan code, counts and samples — numbers', 'pixels on the output grid'], answer: 2, explain: 'Option 3 carries the handshake’s cargo: the press becomes a scan code, the slide becomes counts ($800 \\times 2 = 1600$ of them at 800 CPI), and the word becomes samples — $44{,}100$ per second per channel. Option 1 lists the OUTPUT families — light, ink and pressure are what crosses back out, the wrong direction of the boundary. Option 2 names human units; the machine receives none of them — the driver turns scan codes into characters afterwards, and inches and decibels never cross at all. Option 4 confuses input with the screen’s output grid — a pixel census like $1920 \\times 1080 = 2{,}073{,}600$ belongs to the display.' },
-      { q: 'A widely sold laptop grid of 1366 × 768 pixels holds —', options: ['2,073,600 pixels', '1,049,088 pixels', '1,411,200 pixels', '16,777,216 pixels'], answer: 1, explain: 'Option 2 is the census: $1366 \\times 768 = 1{,}049{,}088$ pixels, roughly half the 1080p census — and “16:9” only after rounding the ideal width $1365\\tfrac{1}{3}$ up. Option 1’s 2,073,600 is the 1080p census ($1920 \\times 1080$), the cousin’s exact neighbour on the ladder. Option 3’s 1,411,200 is the CD’s bitrate in bits per second — a sound quantity, not a screen one. Option 4’s 16,777,216 is the 24-bit colour census of ONE pixel — the powers-of-two ladder climbed in the wrong unit.' },
+      { q: 'A keypress, a mouse slide and a spoken word all cross the input boundary. What does the machine actually receive?', options: ['light, ink and pressure waves', 'characters, inches and decibels', 'a scan code, counts and samples — numbers', 'pixels on the output grid'], answer: 2, explain: 'Option 3 carries the handshake’s cargo. The press becomes a scan code. The slide becomes counts — $800 \\times 2 = 1600$ of them at 800 CPI. And the word becomes samples, $44{,}100$ per second per channel. Option 1 lists the OUTPUT families — light, ink and pressure cross back out, the wrong way across the boundary. Option 2 names human units, and the machine receives none of them: the driver turns scan codes into characters afterwards, and inches and decibels never cross at all. Option 4 confuses input with the screen’s output grid — a pixel census like $1920 \\times 1080 = 2{,}073{,}600$ belongs to the display.' },
+      { q: 'A widely sold laptop grid of 1366 × 768 pixels holds —', options: ['2,073,600 pixels', '1,049,088 pixels', '1,411,200 pixels', '16,777,216 pixels'], answer: 1, explain: 'Option 2 is the census: $1366 \\times 768 = 1{,}049{,}088$ pixels, roughly half the 1080p census — and “16:9” only after rounding the ideal width $1365\\tfrac{1}{3}$ up. Option 1’s 2,073,600 is the 1080p census ($1920 \\times 1080$) — the cousin’s exact neighbour on the ladder. Option 3’s 1,411,200 is the CD’s bitrate in bits per second — a sound quantity, not a screen one. And Option 4’s 16,777,216 is the 24-bit colour census of ONE pixel — the powers-of-two ladder, climbed in the wrong unit.' },
       { q: 'One second of CD-quality stereo audio costs —', options: ['44,100 bits', '88,200 bits', '16,777,216 bits', '1,411,200 bits'], answer: 3, explain: 'Option 4 is the bitrate law: $44{,}100 \\times 16 \\times 2 = 1{,}411{,}200$ bits per second (1411.2 kbps), the pair of numbers the Red Book standard fixed in 1980. Option 1’s 44,100 counts only the samples of ONE channel — the rate, not the cost, and without the 16 bits each. Option 2’s 88,200 counts the stereo SAMPLES per second ($44{,}100 \\times 2$) but forgets that each sample carries 16 bits. Option 3’s 16,777,216 is the 24-bit colour census — the scanner’s and screen’s ladder, not sound’s.' },
       { q: 'The laser printer’s six beats, in their true order, are —', options: ['charge, write, develop, transfer, fuse, clean', 'write, charge, develop, fuse, transfer, clean', 'charge, develop, write, transfer, clean, fuse', 'clean, charge, write, develop, transfer, fuse'], answer: 0, explain: 'Option 1 walks the ring: the drum is CHARGED, the laser WRITES the page as lifted charge, toner DEVELOPS where the light wrote, the pattern TRANSFERS to the paper, heat FUSES it (why laser pages come out warm), and the drum is CLEANED for the next page. Option 2 writes before the drum is charged — there is no charge pattern to lift yet. Option 3 develops before the laser has written — the toner would have no pattern to cling to. Option 4 begins with cleaning, the beat that ENDS a page; the cycle is a ring, but its named start is the charge.' },
       { q: 'In Fitts’s law ID = log2(2D/W), doubling the target’s width W —', options: ['doubles the index', 'adds exactly 2 bits', 'subtracts exactly 1 bit — the one-bit law', 'leaves the index unchanged'], answer: 2, explain: 'Option 3 is the one-bit law: doubling $W$ halves the ratio $2D/W$, and the logarithm of a halved number drops by exactly $1$ — so the task gets exactly one bit cheaper ($\\log_{2}20 = 4.3219281$ against $\\log_{2}10 = 3.3219281$). Option 1 confuses the logarithm with its argument — the index moves by bits, never by factors. Option 2 overstates: two bits come off only when $W$ doubles AND $D$ halves together, which is the icon redesign’s trick. Option 4 forgets that $W$ sits inside the logarithm — target size is precisely what the law prices.' },
@@ -3900,7 +3900,7 @@ const lesson2R: Lesson = {
 
     // ---------- the forward door ----------
     { kind: 'heading', text: 'The Forward Door' },
-    { kind: 'para', text: 'Which door opens next. Chapter 3, ‘Data Representation: a First Meeting’, asks the question this chapter has been circling without naming: what IS a number stream, that a press can become one and a lamp can obey one? Bits — why two symbols carry everything — the binary language, the numbering systems census (binary, octal and hexadecimal, with the conversion craft), codes (ASCII, Unicode and BCD), the honest SI ladder from the bit upward, and text, images and sound as bits, with compression as the packing question — lossless versus lossy, what images and audio actually give up. The doorstep has already been met from both sides of the boundary: the scanner’s 24-bit colour census ($2^{24} = 16{,}777{,}216$ values), the 16-bit sample’s $65{,}536$ levels, the $2^{n}$ ladder of chapter 1 that priced them all — chapter 3 builds the theory those censuses stand on, before handing the full number-systems depth to ‘Arithmetic and Number Systems’ and the gate-level view to ‘Digital Logic Design’. The handshake is mapped, its censuses are counted, its quality has instincts, dates and arithmetic; the word *interact* has earned its width. Carry the loop whole into chapter 3, where the numbers themselves finally get introduced.' },
+    { kind: 'para', text: 'Which door opens next? Chapter 3, ‘Data Representation: a First Meeting’, asks the question this chapter has been circling without naming. What IS a number stream — that a press can become one and a lamp can obey one? The answer starts with bits: why two little symbols can carry everything. Then the binary language. The numbering systems census — binary, octal and hexadecimal, with the conversion craft. Codes — ASCII, Unicode and BCD. The honest SI ladder from the bit upward. And text, images and sound as bits, with compression as the packing question — lossless versus lossy, and what images and audio actually give up. And look: you have already met the doorstep from both sides of the boundary. The scanner’s 24-bit colour census ($2^{24} = 16{,}777{,}216$ values). The 16-bit sample’s $65{,}536$ levels. The $2^{n}$ ladder of chapter 1 that priced them all. Chapter 3 builds the theory those censuses stand on — before handing the full number-systems depth to ‘Arithmetic and Number Systems’ and the gate-level view to ‘Digital Logic Design’. So look at what you now hold. The handshake is mapped. Its censuses are counted. Its quality has instincts, dates and arithmetic. The word *interact* has earned its width. Carry the loop whole into chapter 3, where the numbers themselves finally get introduced.' },
   ],
 }
 
@@ -3910,7 +3910,7 @@ export const chapter02: Chapter = {
   slug: 'interacting-with-your-computer',
   title: 'Interacting with Your Computer',
   summary:
-    'The human side of the machine: input devices (keyboards, pointing devices, scanners, cameras, microphones) and output devices (monitors and their panels, printers, speakers) with how each actually works, plus the first usability instincts — the chapter hands off to Human-Computer Interaction later on the shelf.',
+    'How you and the machine talk to each other, told simply: the input side — keyboards, pointing devices, scanners, cameras, microphones — and the output side — screens and their panels, printers, speakers — each opened up to see how it really works; then the first kindness rules of design, the usability instincts, which the Human-Computer Interaction book takes up later on the shelf.',
   status: 'complete',
   lessons: [lesson21, lesson22, lesson23, lesson2R],
   plannedLessons: [],
