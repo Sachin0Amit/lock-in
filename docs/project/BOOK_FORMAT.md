@@ -115,6 +115,20 @@ joins so prose breaks carry the line.
 ## House style (from the master instruction §5–7)
 
 - **Depth**: explain from zero; intuitive → formal; no unexplained symbols.
+- **ELI5 pedagogy law (owner directive 2026-12-28: "BOOKS WHICH ARE
+  ALREADY AUTHORED MAKE SURE ALL ARE WRITTEN IN ELI5 PEDAGOGY…")**:
+  every lesson — new from 2026-12-28, and every already-authored lesson
+  via the retrofit campaign (`docs/project/ELI5_RETROFIT_POINTER.json`) —
+  carries the ELI5 voice of `docs/project/ELI5_PEDAGOGY.md`: tiny
+  sentences (aim ≤ 15 words, hard cap ~25), home-first analogies from a
+  child's world, name-and-gloss on every technical term, warm coach
+  voice, show-then-tell. The Cengage anchors (formal definitions,
+  solution-chain connectives, no step numbers) stay as the grown-up
+  spine; the never-touch list (ids, block structure, SVGs, quiz keys,
+  answers, pinned numbers, algorithm lines, formula latex) is absolute.
+  "Depth: explain from zero; intuitive → formal" now READS as ELI5:
+  the intuition is a five-year-old's home scene, the formality is the
+  Cengage anchor — both in every lesson.
 - **Superscript notation law (owner directive 2026-12-03: "here in svg the
   power is shown using ^ symbol i want it to be shown up without symbol ^
   like in superscript or subscript do this change everywhere")**: a power

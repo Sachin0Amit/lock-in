@@ -2656,3 +2656,7 @@ docs/research/tm-ch05-wip/*.expanded.json
 # RUN 54 (exam-gap, qchem ch.4 6/6 close) whitelist
 !/scripts/e2e-qchem4.sh
 !/scripts/research_upgrade_run54.py
+
+# exception: ELI5 RETROFIT RUN 1 — the cf ch.1 swarm parts + pin specs (docs/project/ELI5_PEDAGOGY.md)
+!/docs/research/eli5-cf-ch01-wip/
+!/scripts/eli5_cf01.py

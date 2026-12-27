@@ -1,0 +1,31 @@
+function sectionZ(chapter: { lessons: Lesson[]; plannedLessons: string[]; status: string; number: number; slug: string; title: string }): SectionCheck[] {
+  const c: SectionCheck[] = []
+  c.push(check('Z1 chapter number 1', chapter.number === 1))
+  c.push(check('Z2 slug pinned', chapter.slug === 'the-computing-machine'))
+  c.push(check('Z3 status complete (CS RUN 2 closed the chapter)', chapter.status === 'complete'))
+  c.push(check('Z4 four lessons shipped (1.1 + 1.2 + 1.3 + the 1.R review)', chapter.lessons.length === 4, `got ${chapter.lessons.length}`))
+  c.push(check('Z5 zero planned remain', chapter.plannedLessons.length === 0, `got ${chapter.plannedLessons.length}`))
+  const ids = chapter.lessons.map((l) => l.id)
+  c.push(check('Z6 ids pinned + unique in chapter', new Set(ids).size === ids.length && ids.join('|') === 'cf-the-basic-structure-and-operation-of-the-computer|cf-a-census-of-hardware-desktops-to-embedded-chips|cf-software-the-invisible-half-of-the-machine|cf-unit-1-completion-review', `got ${ids.join('|')}`))
+  c.push(check('Z7 lesson numbers pinned', chapter.lessons.map((l) => l.number).join(',') === '1.1,1.2,1.3,1.R'))
+  c.push(check('Z7b the review is the last lesson', chapter.lessons[chapter.lessons.length - 1].number === '1.R'))
+  const totalWords = chapter.lessons.reduce((s, l) => s + countLessonWords(l), 0)
+  c.push(check('Z8 honest depth: total >= 26,000 (4 lessons)', totalWords >= 26000, `got ${totalWords}`))
+  c.push(check('Z8b every lesson >= 5,200 words (the review bar); content lessons >= 6,000', chapter.lessons.every((l) => countLessonWords(l) >= 5200) && chapter.lessons.slice(0, 3).every((l) => countLessonWords(l) >= 6000), `got ${chapter.lessons.map((l) => countLessonWords(l)).join(', ')}`))
+  c.push(check('Z9 every lesson carries sources (cs-cf-web-ground)', chapter.lessons.every((l) => (l.sources ?? []).includes('cs-cf-web-ground'))))
+  c.push(check('Z10 every lesson carries an exercises block + quiz', chapter.lessons.every((l) => l.blocks.some((b) => b.kind === 'exercises') && l.blocks.some((b) => b.kind === 'quiz'))))
+  c.push(check('Z11 every lesson carries >= 2 figures (vivid-palette law)', chapter.lessons.every((l) => l.blocks.filter((b) => b.kind === 'figure').length >= 2)))
+  c.push(check('Z12 v9.0 solution figures present in all four lessons', chapter.lessons.every((l) => l.blocks.some((b) => b.kind === 'exercises' && (b as { sets?: { questions?: { figures?: unknown[] }[] }[] }).sets?.some((s) => s.questions?.some((q) => (q as { figures?: unknown[] }).figures?.length))))))
+  c.push(check('Z13 the review names the chapter forward door (ch.2)', chapter.lessons[3].blocks.some((b) => JSON.stringify(b).includes('Interacting with Your Computer'))))
+  c.push(check('Z14 prereq chain: 1.R lists all three lessons', JSON.stringify(chapter.lessons[3].prerequisites) === JSON.stringify(['cf-the-basic-structure-and-operation-of-the-computer', 'cf-a-census-of-hardware-desktops-to-embedded-chips', 'cf-software-the-invisible-half-of-the-machine']), JSON.stringify(chapter.lessons[3].prerequisites)))
+  return c
+}
+
+// ------------------------------------------------------------------
+// the runner — engines first, then pins against the shipped chapter
+// ------------------------------------------------------------------
+
+const chapterPath = path.join(__dirname, '..', 'src', 'data', 'library', 'books', 'computer-science', 'computer-fundamentals', 'ch-01.ts')
+const chapterExists = fs.existsSync(chapterPath)
+
+const sections: ReturnType<typeof tally>[] = [

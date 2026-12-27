@@ -1,0 +1,112 @@
+function sectionD(L: Lesson): SectionCheck[] {
+  const c: SectionCheck[] = []
+  c.push(check('D0 lesson 1.2 present', !!L))
+  if (!L) return c
+  const collectStrings = (LL: Lesson): { raw: string; full: string } => {
+    const rawParts: string[] = []
+    const walk = (v: unknown) => {
+      if (typeof v === 'string') rawParts.push(v)
+      else if (Array.isArray(v)) v.forEach(walk)
+      else if (v && typeof v === 'object') Object.values(v).forEach(walk)
+    }
+    LL.blocks.forEach((b) => walk(b))
+    return { raw: rawParts.join('\n'), full: JSON.stringify(LL) }
+  }
+  const { raw, full } = collectStrings(L)
+  const either = (needle: string) => raw.includes(needle) || full.includes(needle)
+  const countOf = (re: RegExp) => (raw.match(re) || []).length
+  const kinds = (k: string) => L.blocks.filter((b) => b.kind === k).length
+
+  // ---- identity + metadata pins ----
+  c.push(check('D1 id exact', L.id === 'cf-a-census-of-hardware-desktops-to-embedded-chips', L.id))
+  c.push(check('D2 number exact', L.number === '1.2', L.number))
+  c.push(check('D3 title exact', L.title === 'A Census of Hardware: Desktops to Embedded Chips', L.title))
+  c.push(check('D4 prerequisites stay EMPTY (the zero-rung census)', (L.prerequisites ?? []).length === 0, JSON.stringify(L.prerequisites)))
+  c.push(check('D5 sources exact [cs-cf-web-ground]', JSON.stringify(L.sources) === JSON.stringify(['cs-cf-web-ground']), JSON.stringify(L.sources)))
+  c.push(check('D6 concepts: 5–8 entries', (L.concepts ?? []).length >= 5 && (L.concepts ?? []).length <= 8, `got ${(L.concepts ?? []).length}`))
+  c.push(check('D7 objectives: 4–6 "by the end" entries', (L.objectives ?? []).length >= 4 && (L.objectives ?? []).length <= 6 && (L.objectives ?? []).every((o) => /by the end/i.test(o)), `got ${(L.objectives ?? []).length}`))
+  const w = countLessonWords(L)
+  c.push(check('D8 word depth ≥ 6,000 (orchestrator-relaxed: the AA ch.5-8 depth bar governs — never thinned; 12,000 sanity cap)', w >= 6000 && w <= 12000, `got ${w}`))
+
+  // ---- figure pins ----
+  const figBlocks = L.blocks.filter((b) => b.kind === 'figure') as { kind: 'figure'; svg: string }[]
+  c.push(check('D9 exactly 3 body figures, each with viewBox + role="img" + aria-label', figBlocks.length === 3 && figBlocks.every((f) => f.svg.includes('viewBox') && f.svg.includes('role="img"') && f.svg.includes('aria-label')), `got ${figBlocks.length}`))
+
+  // ---- quiz pins (keys [1,2,2,0,3]) ----
+  const quizBlocks = L.blocks.filter((b) => b.kind === 'quiz') as { kind: 'quiz'; items: { q: string; options: string[]; answer: number; explain: string }[] }[]
+  const quiz = quizBlocks[0]
+  c.push(check('D10 quiz present with exactly 5 items of 4 options each', !!quiz && quiz.items.length === 5 && quiz.items.every((it) => it.options.length === 4), quiz ? `got ${quiz.items.length}` : 'no quiz'))
+  if (quiz) {
+    c.push(check('D11 quiz answer keys exactly [1,2,2,0,3]', JSON.stringify(quiz.items.map((it) => it.answer)) === '[1,2,2,0,3]', JSON.stringify(quiz.items.map((it) => it.answer))))
+    c.push(check('D12 every quiz explain takes down every wrong option (≥ 3 "Option N" references each)', quiz.items.every((it) => (it.explain.match(/Option \d/g) || []).length >= 3)))
+    c.push(check('D13 quiz coverage pinned: Q1 mainframe (bank batch), Q2 the 4004 (1971), Q3 two years, Q4 the power-budget axis, Q5 the 50–100 / 150 ECU census', quiz.items[0].options.some((o) => /mainframe/i.test(o)) && quiz.items[1].options.some((o) => /4004/.test(o)) && quiz.items[2].options.some((o) => /two years/.test(o)) && quiz.items[3].options.some((o) => /power budget/i.test(o)) && quiz.items[4].options.some((o) => /50–100/.test(o) && /150/.test(o))))
+  }
+
+  // ---- exercises pins ----
+  const exBlocks = L.blocks.filter((b) => b.kind === 'exercises') as { kind: 'exercises'; sets: { level: string; questions: { q: string; solution: string | string[]; answer?: string; figures?: { caption: string; svg: string }[] }[] }[] }[]
+  const ex = exBlocks[0]
+  c.push(check('D14 exercises present: 6 sets L1..L6 with the 2/2/3/3/3/2 distribution', !!ex && ex.sets.length === 6 && ex.sets.map((s) => s.level).join(',') === 'L1,L2,L3,L4,L5,L6' && ex.sets.map((s) => s.questions.length).join(',') === '2,2,3,3,3,2', ex ? ex.sets.map((s) => `${s.level}:${s.questions.length}`).join(' ') : 'no exercises'))
+  if (ex) {
+    const qs = ex.sets.flatMap((s) => s.questions)
+    c.push(check('D15 exactly 15 exercise questions, every solution a steps array, every answer present', qs.length === 15 && qs.every((q) => Array.isArray(q.solution)) && qs.every((q) => typeof q.answer === 'string' && (q.answer ?? '').length > 0), `got ${qs.length}`))
+    const solFigs = qs.flatMap((q) => q.figures ?? [])
+    c.push(check('D16 ≥ 3 solution figures (v9.0), each with viewBox + aria-label', solFigs.length >= 3 && solFigs.every((f) => f.svg.includes('viewBox') && f.svg.includes('aria-label')), `got ${solFigs.length}`))
+    c.push(check('D17 solution-figure census: the generations strip, the Moore staircase, the battery strip', solFigs.some((f) => /generation/i.test(f.caption)) && solFigs.some((f) => /1,048,576|2\^20|doubl/i.test(f.caption)) && solFigs.some((f) => /40 Wh|battery/i.test(f.caption))))
+    c.push(check('D18 exercise seed answers pinned: the 20-doubling drill, the growth computation (2.4 billion), the ECU arithmetic (60 W), the battery (40 Wh)', ansText(qs[3]).includes('20') && /1,048,576/.test(ansText(qs[3]) + solText(qs[3])) && (ansText(qs[9]) + solText(qs[9])).includes('2,411,724,800') && (ansText(qs[5]) + solText(qs[5])).includes('60 W') && (ansText(qs[10]) + solText(qs[10])).includes('40 Wh')))
+  }
+
+  // ---- terms + formula + derivation + table + example pins ----
+  const termBlocks = L.blocks.filter((b) => b.kind === 'terms') as { kind: 'terms'; items: { term: string; def: string }[] }[]
+  const allTerms = termBlocks.flatMap((t) => t.items)
+  c.push(check('D19 ≥ 12 glossary terms, each used at least twice in the lesson raw text', allTerms.length >= 12 && allTerms.every((t) => countOf(new RegExp(t.term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi')) >= 2), `got ${allTerms.length}`))
+  c.push(check('D20 the mandated term roster present (Form factor, Power budget, Embedded system, Microcontroller, Microprocessor, System on a chip, Server, Workstation, Mainframe, Supercomputer, Moore\'s law, Electronic control unit)', ['Form factor', 'Power budget', 'Embedded system', 'Microcontroller', 'Microprocessor', 'System on a chip', 'Server', 'Workstation', 'Mainframe', 'Supercomputer', "Moore's law", 'Electronic control unit'].every((name) => allTerms.some((t) => t.term === name))))
+  c.push(check('D21 ≥ 4 formula cards (the Moore headcount, battery life, growth factor, census-axes recap)', kinds('formula') >= 4, `got ${kinds('formula')}`))
+  const derivations = L.blocks.filter((b) => b.kind === 'derivation') as { kind: 'derivation'; title: string; steps: { label: string; formula?: string; explanation: string }[]; result: string }[]
+  c.push(check('D22 ≥ 1 derivation: the doubling arithmetic with 2^{20}, 1,048,576 and 2,411,724,800', derivations.length >= 1 && derivations.some((d) => /doubling arithmetic/i.test(d.title) && JSON.stringify(d).includes('2^{20}') && either('1,048,576') && either('2,411,724,800')), `got ${derivations.map((d) => d.title).join(' | ')}`))
+  const tables = L.blocks.filter((b) => b.kind === 'table') as { kind: 'table'; head: string[]; rows: string[][] }[]
+  c.push(check('D23 the families census table: ≥ 1 table with 11 rows and the family / form factor columns', tables.some((t) => t.rows.length === 11 && t.head.some((h) => /family/i.test(h)) && t.head.some((h) => /form factor/i.test(h))), `got ${tables.map((t) => t.rows.length).join(', ')}`))
+  c.push(check('D24 ≥ 8 Illustrations (example blocks)', kinds('example') >= 8, `got ${kinds('example')}`))
+
+  // ---- callout pins ----
+  const callouts = L.blocks.filter((b) => b.kind === 'callout') as { kind: 'callout'; tone: string; title: string; text: string }[]
+  c.push(check('D25 definition callouts ≥ 8 (the four axes + server, workstation, mainframe, supercomputer, embedded system, microcontroller, microprocessor, SoC)', callouts.filter((b) => b.tone === 'definition').length >= 8, `got ${callouts.filter((b) => b.tone === 'definition').length}`))
+  c.push(check('D26 callout tones present: historical (Moore), warn (the honest fifth / ballparks), insight (the triangle compromise / the console), exam (the exam corner) — exactly 1 exam', callouts.some((b) => b.tone === 'historical') && callouts.some((b) => b.tone === 'warn') && callouts.some((b) => b.tone === 'insight') && callouts.filter((b) => b.tone === 'exam').length === 1))
+
+  // ---- the pinned witness strings ----
+  const needles1 = ['15 November 1971', '2,300 transistors', '14 February 1946', '31 March 1951', '7 April 1964', '12 August 1981', '29 February 2012', '2005', '50–100', '150', '$60', '$1,565', '$35', '$1,298']
+  c.push(check('D27 the fourteen mandated pinned strings all present', needles1.every((n) => either(n)), `missing: ${needles1.filter((n) => !either(n)).join(' ; ')}`))
+  const needles2 = ['10 June 1977', '9 January 2007', '12 September 1958', 'December 1947', '17,468', '16,000 pounds', '1.023 MHz', '4.77 MHz', '4 KB', '16 KB', 'Ivrea', 'every two years', '41%', '2,411,724,800', '1,048,576', 'fuzzy edges', 'estimates vary', 'January 1975', 'Popular Electronics', '6502', '8088', 'Macintosh', 'Moore', '1965', '1975', 'not a law of nature', '5,000 additions per second', 'Arduino', 'Raspberry Pi', 'ULSI', '1982', 'Fifth Generation Computer Systems']
+  c.push(check('D28 the second witness wave (≥ 30 of 32 pinned strings)', needles2.filter((n) => either(n)).length >= 30, `missing: ${needles2.filter((n) => !either(n)).join(' ; ')}`))
+  c.push(check('D29 word-form prices ride the prose (the DOM never shows a raw dollar glyph): 60 US dollars, 1,298 US dollars, 1,565 US dollars, 35 US dollars', ['60 US dollars', '1,298 US dollars', '1,565 US dollars', '35 US dollars'].every((n) => either(n))))
+  c.push(check('D30 cross-references present: Inside the Box (chapter 4), the Internet of Things book, Digital Logic Design', ['Inside the Box', 'Internet of Things', 'Digital Logic Design'].every((n) => either(n))))
+  c.push(check('D31 the honesty passages: ballparks (≥ 3 hits), bands not promises, estimates vary', countOf(/ballpark/g) >= 3 && either('bands, not promises') && either('estimates vary'), `ballpark hits ${countOf(/ballpark/g)}`))
+  c.push(check('D32 the ballpark watt bands in prose: 65–125, 15–45, 3–8, mW–1 W', ['65–125', '15–45', '3–8'].every((n) => either(n)) && either('mW')))
+  c.push(check('D33 the census vocabulary is rich: ≥ 25 hits of "census" and ≥ 60 family-name hits', countOf(/census/gi) >= 25 && countOf(/desktop|laptop|smartphone|tablet|server|mainframe|supercomputer|embedded|microcontroller|workstation|console|form factor|power budget/gi) >= 60, `census ${countOf(/census/gi)}, families ${countOf(/desktop|laptop|smartphone|tablet|server|mainframe|supercomputer|embedded|microcontroller|workstation|console|form factor|power budget/gi)}`))
+  c.push(check('D34 the Cengage summary line present: "From the above discussion"', either('From the above discussion')))
+  c.push(check('D35 no placeholder text anywhere (TODO / TBD / lorem / XXX)', !/TODO|TBD|lorem|XXX/i.test(raw)))
+
+  // ---- svg hygiene pins ----
+  const retired = ['#3f6212', '#365314', '#6b7a72', '#b45309', '#9a6b2f', '#4d7c0f', '#1f5c4d', '#123f35', '#7c2d12', '#9a3412', '#fdf8ef', '#f5eddd', '#d8d2c2', '#b9c6bd', '#b9c4bd', '#7c5a2e']
+  const allSvgs = [...figBlocks.map((f) => f.svg), ...(ex ? ex.sets.flatMap((s) => s.questions).flatMap((q) => (q.figures ?? []).map((f) => f.svg)) : [])]
+  c.push(check('D36 no retired muted palette hex in any SVG (16 banned)', allSvgs.every((s) => !retired.some((hex) => s.includes(hex)))))
+  const svgTextDollars = allSvgs.map((s) => (s.match(/<text[^>]*>[^<]*\$[^<]*</g) || []).length).reduce((a, b) => a + b, 0)
+  c.push(check('D37 no raw "$" glyph inside any SVG text element (prices ride aria-labels only)', svgTextDollars === 0, `got ${svgTextDollars}`))
+  c.push(check('D38 the exact pinned price strings live in the figure aria-labels ($60, $1,298, $1,565, $35)', allSvgs.some((s) => /aria-label="[^"]*\$60/.test(s)) && allSvgs.some((s) => /aria-label="[^"]*\$1,298/.test(s)) && allSvgs.some((s) => /aria-label="[^"]*\$1,565/.test(s)) && allSvgs.some((s) => /aria-label="[^"]*\$35/.test(s))))
+
+  // ---- structure pins ----
+  const headings = L.blocks.filter((b) => b.kind === 'heading') as { kind: 'heading'; text: string }[]
+  const mandatedHeads = ['The Census Axes', 'The Families Census', "Moore's Law: The Growth Census", 'The Five Generations', 'The Personal-Computing Arc', 'The Embedded Census', 'Choosing Honestly']
+  c.push(check('D39 the seven mandated headings, exact', mandatedHeads.every((h) => headings.some((x) => x.text === h)), headings.map((h) => h.text).join(' | ')))
+  const romanLists = (L.blocks.filter((b) => b.kind === 'list') as { kind: 'list'; marker?: string; items: string[] }[]).filter((b) => b.marker === 'roman')
+  c.push(check('D40 ≥ 3 roman lists (the personal-computing arc, the household census, the take-aways)', romanLists.length >= 3, `got ${romanLists.length}`))
+  c.push(check('D41 ≥ 1 algorithm block (the family-choosing procedure)', kinds('algorithm') >= 1, `got ${kinds('algorithm')}`))
+  c.push(check('D42 the opening block is a para with no heading before it (the motivation opens cold)', L.blocks[0]?.kind === 'para'))
+  c.push(check('D43 the four census axes each carry a definition callout (form factor, performance, power budget, general-purpose vs dedicated)', ['Form factor', 'Performance', 'Power budget', 'General-purpose'].every((t) => callouts.some((b) => b.tone === 'definition' && b.title.toLowerCase().startsWith(t.toLowerCase())))))
+  c.push(check('D44 the mainframe and supercomputer prose carries the honest roles (banks / airline reservation / weather)', either('airline reservation') && either('weather') && either('bank')))
+  c.push(check('D45 the ECU prose carries the organ census (engine, brakes, doors) and the household census (washing machine, microwave, remote, keyboard)', ['engine', 'brakes', 'doors', 'washing machine', 'microwave', 'remote', 'keyboard'].every((n) => either(n))))
+  return c
+}
+
+// ---- E (1.3 engines) / F (1.3 pins) (from v-cf13.ts) ----
+
+function sectionE(): SectionCheck[] {

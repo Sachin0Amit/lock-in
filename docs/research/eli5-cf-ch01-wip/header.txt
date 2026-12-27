@@ -1,0 +1,27 @@
+import type { Chapter, Lesson } from '../../../types'
+
+/**
+ * Computer Fundamentals — chapter 1 "The Computing Machine"
+ * (opened by the CS RUN 1 SWARM, 2026-11-21 — the cs cron job's first
+ * honored fire, the owner directive 'every thing same but do authoring
+ * for computer science book': two parallel authoring agents, one lesson
+ * each — 1.1 'The Basic Structure and Operation of the Computer' and
+ * 1.2 'A Census of Hardware: Desktops to Embedded Chips' — each with its
+ * verify-first engine section grown green BEFORE its prose (the
+ * v-cf11/v-cf12 part verifiers); the orchestrator assembled, gated and
+ * shipped this file. Lesson 1.3 + the unit review ride the next fires.
+ *
+ * PROVENANCE: the Drive holds NO Computer Fundamentals source (the honest
+ * note in docs/research/CS_TOC_SURVEY.md) — ground = the sanctioned
+ * internet fallback: the web-checked canonical arcs banked at planning
+ * (citation key `cs-cf-web-ground`, docs/project/SOURCE_LOG.md: the
+ * Norton 'Introduction to Computers' ch.1 arc + this run's 2026-11-21
+ * web verification of every pinned date/number) + the book's research
+ * comment. STUDY-NEVER-REPRODUCE absolute: every roster, family, figure,
+ * Illustration, quiz item and exercise is OUR OWN, engine-pinned in
+ * scripts/verify-cs-book1-ch01.ts.
+ */
+// ------------------------------------------------------------------
+// lesson 1.1 — authored by the CS RUN 1 swarm (the cf11 agent), integrated verbatim
+// ------------------------------------------------------------------
+

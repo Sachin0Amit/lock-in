@@ -1,0 +1,140 @@
+function sectionH(L: Lesson): SectionCheck[] {
+  // PINS — re-read the SHIPPED lesson
+  const c: SectionCheck[] = []
+  const collectStrings = (LL: Lesson): { raw: string; full: string } => {
+    const rawParts: string[] = []
+    const walk = (v: unknown) => {
+      if (typeof v === 'string') rawParts.push(v)
+      else if (Array.isArray(v)) v.forEach(walk)
+      else if (v && typeof v === 'object') Object.values(v).forEach(walk)
+    }
+    LL.blocks.forEach((b) => walk(b))
+    return { raw: rawParts.join('\n'), full: JSON.stringify(LL) }
+  }
+  const { raw, full } = collectStrings(L)
+  const either = (needle: string) => raw.includes(needle) || full.includes(needle)
+
+  // ---- identity + metadata pins ----
+  c.push(check('H0 lesson present with a blocks array', Array.isArray(L.blocks) && L.blocks.length > 0, `got ${L.blocks.length} blocks`))
+  c.push(check('H1 id exact', L.id === 'cf-unit-1-completion-review', L.id))
+  c.push(check('H2 number exact', L.number === '1.R', L.number))
+  c.push(check('H3 title exact', L.title === 'Unit 1 Completion Review', L.title))
+  const needPrereq = ['cf-the-basic-structure-and-operation-of-the-computer', 'cf-a-census-of-hardware-desktops-to-embedded-chips', 'cf-software-the-invisible-half-of-the-machine']
+  c.push(check('H4 prerequisites exactly the three chapter lessons, in order', JSON.stringify(L.prerequisites) === JSON.stringify(needPrereq), JSON.stringify(L.prerequisites)))
+  c.push(check('H5 sources exact [cs-cf-web-ground]', JSON.stringify(L.sources) === JSON.stringify(['cs-cf-web-ground']), JSON.stringify(L.sources)))
+  c.push(check('H6 concepts: 5-8 key phrases', (L.concepts ?? []).length >= 5 && (L.concepts ?? []).length <= 8, `got ${(L.concepts ?? []).length}`))
+  c.push(check('H7 objectives: 4-6, each a you-can', (L.objectives ?? []).length >= 4 && (L.objectives ?? []).length <= 6 && (L.objectives ?? []).every((o) => o.includes('you can')), `got ${(L.objectives ?? []).length}`))
+  const W = countLessonWords(L)
+  c.push(check('H8 words >= 5,200 (countLessonWords, the depth floor)', W >= 5200, `got ${W}`))
+  c.push(check('H8b words <= 12,000 sanity cap', W <= 12000, `got ${W}`))
+
+  // ---- figures ----
+  const figBlocks = L.blocks.filter((b) => b.kind === 'figure') as { kind: 'figure'; caption: string; svg: string }[]
+  c.push(check('H9 exactly 2 body figures (the whole-machine map + the chapter timeline), each with viewBox + role + aria-label', figBlocks.length === 2 && figBlocks.every((f) => f.svg.includes('viewBox') && f.svg.includes('role="img"') && f.svg.includes('aria-label')), `got ${figBlocks.length}`))
+  c.push(check('H9b every body figure caption teaches (>= 12 words) and names its parts', figBlocks.every((f) => f.caption.trim().split(/\s+/).length >= 12), figBlocks.map((f) => f.caption.split(/\s+/).length).join(',')))
+
+  // ---- quiz pins (keys [1,3,0,2,1]) ----
+  const quizBlocks = L.blocks.filter((b) => b.kind === 'quiz') as { kind: 'quiz'; items: { q: string; options: string[]; answer: number; explain: string }[] }[]
+  const quiz = quizBlocks[0]
+  c.push(check('H10 quiz present, exactly 5 items, 4 options each', !!quiz && quiz.items.length === 5 && quiz.items.every((it) => it.options.length === 4), quiz ? `got ${quiz.items.length}` : 'no quiz'))
+  if (quiz) {
+    c.push(check('H11 quiz keys exactly [1,3,0,2,1]', JSON.stringify(quiz.items.map((it) => it.answer)) === '[1,3,0,2,1]', JSON.stringify(quiz.items.map((it) => it.answer))))
+    c.push(check('H12 quiz item 1 is the cycle order with I->P->O->S at index 1; item 2 the 20-line drill with 1,048,576 at index 3; item 3 the 4004 at index 0; item 4 device management at index 2; item 5 the OS at index 1', quiz.items[0].options[1].includes('processing') && quiz.items[1].options[3].includes('1,048,576') && quiz.items[2].options[0].includes('4004') && quiz.items[4].options[1].toLowerCase().includes('operating system'), 'the five pinned seats'))
+    c.push(check('H13 every quiz explain takes down >= 3 wrong options (Option refs)', quiz.items.every((it) => (it.explain.match(/Option \d/g) || []).length >= 3), quiz.items.map((it) => (it.explain.match(/Option \d/g) || []).length).join(',')))
+  }
+
+  // ---- exercises ----
+  const exBlocks = L.blocks.filter((b) => b.kind === 'exercises') as { kind: 'exercises'; sets: { level: string; questions: { q: string; solution: string | string[]; answer?: string; figures?: { caption: string; svg: string }[] }[] }[] }[]
+  const ex = exBlocks[0]
+  c.push(check('H14 exercises present, six sets L1..L6 with counts 2/2/3/3/3/2', !!ex && ex.sets.length === 6 && ex.sets.map((s) => s.level).join(',') === 'L1,L2,L3,L4,L5,L6' && ex.sets.map((s) => s.questions.length).join(',') === '2,2,3,3,3,2', ex ? ex.sets.map((s) => `${s.level}:${s.questions.length}`).join(' ') : 'no exercises'))
+  if (ex) {
+    const qs = ex.sets.flatMap((s) => s.questions)
+    c.push(check('H15 exactly 15 exercise questions (the mixed synthesis bench)', qs.length === 15, `got ${qs.length}`))
+    c.push(check('H16 every solution is a steps array + every answer present', qs.every((q) => Array.isArray(q.solution) && q.solution.length >= 3) && qs.every((q) => typeof q.answer === 'string' && (q.answer ?? '').length > 0), 'Cengage chains'))
+    const solFigs = qs.flatMap((q) => q.figures ?? [])
+    c.push(check('H17 >= 2 solution figures (v9.0), each viewBox + aria-label', solFigs.length >= 2 && solFigs.every((f) => f.svg.includes('viewBox') && f.svg.includes('aria-label')), `got ${solFigs.length}`))
+    c.push(check('H18 the solution figures named: the generations strip (ENIAC), the program-life strip (100), the ladder strip (4,096)', solFigs.some((f) => f.caption.includes('ENIAC')) && solFigs.some((f) => f.caption.includes('100')) && solFigs.some((f) => f.caption.includes('4,096')), solFigs.map((f) => f.caption.slice(0, 42)).join(' | ')))
+    c.push(check('H19 spot answers: L3-1 65,536 + 16,777,216; L3-2 20 doublings + 1,048,576; L3-3 0.5 ns + 200 ns; L4-3 firmware -> login', ansText(qs[4]).includes('65,536') && ansText(qs[4]).includes('16,777,216') && ansText(qs[5]).includes('1,048,576') && ansText(qs[6]).includes('0.5 ns') && ansText(qs[6]).includes('200 ns') && ansText(qs[9]).includes('firmware'), qs.map((q, i) => `${i}:${ansText(q).slice(0, 14)}`).join(' ')))
+    const examStyle = qs.filter((q) => q.q.includes('Exam-style'))
+    c.push(check('H20 the exam-style items are labelled honestly (>= 2: the MCQ chain + the boot-order item, each saying not a real past paper)', examStyle.length >= 2 && examStyle.every((q) => q.q.includes('not a real past paper')), `got ${examStyle.length}`))
+    c.push(check('H21 L6 carries the two essays: the chapter essay (seem thoughtful) + the honest-label essay (fuzzy edges)', qs[13].q.includes('seem thoughtful') && ansText(qs[13]).includes('re-taskable') && qs[14].q.includes('fuzzy edges'), 'both L6 items'))
+    c.push(check('H22 the L5 trace names the five stages + the OS arbitrating + the PC walk 100/101/102', ansText(qs[10]).includes('input unit') && ansText(qs[10]).includes('ALU') && ansText(qs[10]).includes('100') && /arbitrat/i.test(solText(qs[10])), 'the whole-machine trace'))
+  }
+
+  // ---- terms ----
+  const termBlocks = L.blocks.filter((b) => b.kind === 'terms') as { kind: 'terms'; items: { term: string; def: string }[] }[]
+  const allTerms = termBlocks.flatMap((t) => t.items)
+  const term = (name: string) => allTerms.find((t) => t.term === name)
+  c.push(check('H23 terms: >= 12 entries in the vocabulary harvest', allTerms.length >= 12, `got ${allTerms.length}`))
+  const needTerms = ['Information processing cycle', 'Stored-program concept', 'Arithmetic and logic unit', 'Control unit', 'Bus', 'Address space', 'Clock rate', 'Word', 'Moore\u2019s law', 'Embedded system', 'Electronic control unit', 'System software', 'Operating system', 'Device driver', 'Software license']
+  c.push(check('H24 the 15 mandated recap terms present by name', needTerms.every((t) => !!term(t)), needTerms.filter((t) => !term(t)).join(' ; ')))
+  c.push(check('H25 every term def is one self-contained sentence ending in a period', allTerms.every((t) => t.def.trim().endsWith('.') && (t.def.match(/\./g) || []).length === 1), allTerms.filter((t) => (t.def.match(/\./g) || []).length !== 1).map((t) => t.term).join(' ; ')))
+
+  // ---- formula cards ----
+  const formulas = L.blocks.filter((b) => b.kind === 'formula') as { kind: 'formula'; name: string; latex: string; note?: string }[]
+  c.push(check('H26 >= 4 formula cards in the harvest: the address-space law, the cycle-time law, the Moore growth law, the boot order', formulas.length >= 4 && formulas.some((f) => f.name.toLowerCase().includes('address-space')) && formulas.some((f) => f.name.toLowerCase().includes('cycle-time')) && formulas.some((f) => f.name.toLowerCase().includes('moore')) && formulas.some((f) => f.name.toLowerCase().includes('boot order')), `got ${formulas.length}: ${formulas.map((f) => f.name).join(' | ')}`))
+
+  // ---- derivation ----
+  const derivations = L.blocks.filter((b) => b.kind === 'derivation') as { kind: 'derivation'; title: string; steps: { label: string; formula?: string; explanation: string }[]; result: string }[]
+  c.push(check('H27 >= 1 derivation: the Moore growth recalled in one chain', derivations.length >= 1 && derivations.some((d) => d.title.toLowerCase().includes('moore')), derivations.map((d) => d.title).join(' | ')))
+  if (derivations.length) {
+    c.push(check('H28 derivation labels are plain words, results carry the math clause-wise', derivations.every((d) => d.steps.every((s) => !s.label.includes('$'))) && derivations.every((d) => /\$[^$]+\$/.test(d.result)), 'the Cengage derivation shape'))
+  }
+
+  // ---- tables ----
+  const tables = L.blocks.filter((b) => b.kind === 'table') as { kind: 'table'; caption?: string; head: string[]; rows: string[][] }[]
+  c.push(check('H29 >= 2 recap tables, cells kept short (< 60 chars)', tables.length >= 2 && tables.every((t) => t.rows.every((r) => r.every((cell) => cell.length < 60))), `${tables.length} tables: ${tables.map((t) => `${t.rows.length} rows`).join(' + ')}`))
+
+  // ---- examples (Illustrations) ----
+  const examples = L.blocks.filter((b) => b.kind === 'example') as { kind: 'example'; title: string; steps: string[] }[]
+  c.push(check('H30 >= 6 Illustrations (the recap worked blocks), each with >= 4 worked lines', examples.length >= 6 && examples.every((e) => e.steps.length >= 4), `got ${examples.length}`))
+  c.push(check('H31 the recap Illustrations compute the family: 66.4 / 91 / 4,096 / 65,536 / 2,411,724,800 across the worked blocks', examples.some((e) => e.steps.join(' ').includes('66.4') && e.steps.join(' ').includes('91')) && examples.some((e) => e.steps.join(' ').includes('4,096') && e.steps.join(' ').includes('65,536')) && examples.some((e) => e.steps.join(' ').includes('2,411,724,800')), 'the engine-pinned recaps'))
+
+  // ---- callout tones ----
+  const callouts = L.blocks.filter((b) => b.kind === 'callout') as { kind: 'callout'; tone: string; title: string; text: string }[]
+  const tones = (t: string) => callouts.filter((b) => b.tone === t).length
+  c.push(check('H32 callout census: insight >= 1, definition >= 1, exam exactly >= 1, historical >= 1, warn >= 1', tones('insight') >= 1 && tones('definition') >= 1 && tones('exam') >= 1 && tones('historical') >= 1 && tones('warn') >= 1, `ins ${tones('insight')} def ${tones('definition')} exam ${tones('exam')} hist ${tones('historical')} warn ${tones('warn')}`))
+
+  // ---- headings ----
+  const headings = L.blocks.filter((b) => b.kind === 'heading') as { kind: 'heading'; text: string }[]
+  const mandatedHeads = ['The Chapter in One Map', 'Lesson 1.1 Recap: the Structure and Operation', 'Lesson 1.2 Recap: the Hardware Census', 'Lesson 1.3 Recap: the Invisible Half', 'The Formula Harvest', 'The Chapter Timeline', 'The Vocabulary Harvest', 'Mixed Synthesis']
+  c.push(check('H33 the mandated review headings present (the recap arc)', mandatedHeads.every((h) => headings.some((x) => x.text === h)), headings.map((h) => h.text).join(' | ')))
+
+  // ---- the recap vocabulary ----
+  c.push(check('H34 the recap vocabulary present: information processing cycle / stored-program / Moore / embedded / operating system', ['information processing cycle', 'stored-program', 'Moore', 'embedded', 'operating system'].every((s) => either(s)), 'the chapter\u2019s five load-bearing words'))
+
+  // ---- the pinned facts as strings ----
+  c.push(check('H35 the pinned dates: 14 February 1946 / 31 March 1951 / 12 August 1981 / 15 November 1971 / 29 February 2012', ['14 February 1946', '31 March 1951', '12 August 1981', '15 November 1971', '29 February 2012'].every((s) => either(s)), 'the five dated witnesses'))
+  c.push(check('H36 the pinned computed constants: 65,536 / 1,048,576 / 66.4 / 209.6 / 0.5 ns / 200 ns', ['65,536', '1,048,576', '66.4', '209.6', '0.5 ns', '200 ns'].every((s) => either(s)), 'the engine numbers'))
+  c.push(check('H37 the ENIAC census strings: 17,468 / ~30 tons / ~150 kW / 5,000 additions per second', ['17,468', '~30 tons', '~150 kW', '5,000 additions per second'].every((s) => either(s)), 'the room-sized witness'))
+  c.push(check('H38 the IBM PC strings: 4.77 MHz / 16 KB; the Moore dates 1965 + 1975; the ECU census 50-100 + 150', ['4.77 MHz', '16 KB', '1965', '1975', '50\u2013100', '150'].every((s) => either(s)), 'the census witnesses'))
+  c.push(check('H39 the Moore product string + the honest form: 2,411,724,800 + 2.4 x 10^9', either('2,411,724,800') && (either('2.4 \\times 10^{9}') || either('2.4 billion') || either('2.4\u00d710')), 'the engine-computed product'))
+  c.push(check('H40 the software-era strings: 40,000,000 or 40 million lines / August 1991 / 23 September 2008', ((either('40,000,000') || either('40 million'))) && either('August 1991') && either('23 September 2008'), 'the invisible half\u2019s witnesses'))
+
+  // ---- forward references + honesty ----
+  c.push(check('H41 the chapter-2 forward reference present: Interacting with Your Computer', either('Interacting with Your Computer'), 'the next door'))
+  c.push(check('H42 the shelf doorsteps named: Operating Systems + Computer Organization and Architecture', either('Operating Systems') && either('Computer Organization and Architecture'), 'the two doorsteps'))
+  c.push(check('H43 the parallel lesson referenced by title: Software: the Invisible Half of the Machine', either('Software: the Invisible Half of the Machine'), 'lesson 1.3 by title'))
+  c.push(check('H44 the honesty language present: honest + label + fuzzy edges', /honest/i.test(raw) && /label/i.test(raw) && /fuzzy edges/i.test(raw), 'the honest-label discipline'))
+  c.push(check('H45 the Cengage summary line: From the above discussion', /From the above discussion/.test(raw), 'the summary formula'))
+
+  // ---- roman lists ----
+  const romanLists = L.blocks.filter((b) => b.kind === 'list' && b.marker === 'roman') as { kind: 'list'; items: string[] }[]
+  c.push(check('H46 >= 1 roman-marker run (the take-aways), >= 4 items', romanLists.length >= 1 && romanLists.every((l) => l.items.length >= 4), `got ${romanLists.length}`))
+
+  // ---- SVG hygiene ----
+  const retired = ['#3f6212', '#365314', '#6b7a72', '#b45309', '#9a6b2f', '#4d7c0f', '#1f5c4d', '#123f35', '#7c2d12', '#9a3412', '#fdf8ef', '#f5eddd', '#d8d2c2', '#b9c6bd', '#b9c4bd', '#7c5a2e']
+  const everySvg = [...figBlocks.map((f) => f.svg), ...(ex ? ex.sets.flatMap((s) => s.questions).flatMap((q) => (q.figures ?? []).map((f) => f.svg)) : [])]
+  c.push(check('H47 no retired muted hexes in any SVG (16 banned)', everySvg.length >= 4 && everySvg.every((s) => !retired.some((hex) => s.includes(hex))), `${everySvg.length} svgs checked`))
+  c.push(check('H48 every SVG has aria-label + viewBox, and no raw $ in any SVG text', everySvg.every((s) => s.includes('aria-label') && s.includes('viewBox') && !s.includes('$')), 'house SVG law'))
+  c.push(check('H49 the palette stays vivid: no blue/indigo hexes in any SVG', everySvg.every((s) => !/#2563eb|#3b82f6|#1d4ed8|#4f46e5|#6366f1/i.test(s)), 'no blue'))
+  c.push(check('H50 the text sizes stay legible: no font-size below 9px in any SVG', everySvg.every((s) => !/font-size="[0-8](\.\d+)?"/.test(s)), 'the 9px floor'))
+  c.push(check('H51 the strokes stay visible: no stroke-width below 1.2 in any SVG', everySvg.every((s) => !/stroke-width="(0|1|1\.[0-1][0-9]*)"/.test(s)), 'the 1.2px floor'))
+  return c
+}
+
+// ------------------------------------------------------------------
+// (Z) the census — the chapter as a CLOSED object (CS RUN 2 closed it complete)
+// ------------------------------------------------------------------
+
+function sectionZ(chapter: { lessons: Lesson[]; plannedLessons: string[]; status: string; number: number; slug: string; title: string }): SectionCheck[] {

@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-27 14:51:51 (Asia/Kolkata)",
+  "generated": "2026-12-27 23:13:16 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -25878,7 +25878,7 @@
             "number": 1,
             "slug": "the-computing-machine",
             "title": "The Computing Machine",
-            "summary": "The machine met whole: the information processing cycle priced on the mark-list run; data versus information; the five functional units of the von Neumann machine, the stored-program concept that made machines general-purpose, and the fetch–decode–execute loop that is the machine’s life; the measurable machine — clock rate and cycle time, word size, buses and the address-space law; a census of hardware from desktops to embedded chips across the generations; and the software half — the families, the manager layer and licensing honestly — closed by the unit completion review.",
+            "summary": "The machine, met slowly and whole: what data and information really are; the four stages of the information processing cycle; the five working parts of the von Neumann machine and the stored-program idea that lets one fixed box become any machine overnight; the fetch–decode–execute loop — the machine’s heartbeat; the measurable machine — clock rate and cycle time, word size, buses and the address-space law; a friendly census of hardware, from desktops on desks to chips hidden in doors, across the five generations; and the invisible half — the software families, the manager layer and licensing told honestly — all walked once more by the unit completion review.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -25890,8 +25890,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7905,
-                "readMins": 40,
+                "words": 8354,
+                "readMins": 42,
                 "concepts": [
                   "the information processing cycle: input, processing, output, storage",
                   "the five functional units of the von Neumann machine",
@@ -25902,12 +25902,12 @@
                   "address space: two to the power of the address lines"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can draw the information processing cycle and name its four stages in order.",
-                  "By the end of this lesson you can tell data from information, with the mark-list run as your witness.",
-                  "By the end of this lesson you can name the five functional units of the von Neumann machine and say what each unit does.",
-                  "By the end of this lesson you can explain the stored-program concept and why it turned the machine general-purpose.",
-                  "By the end of this lesson you can trace a three-instruction program through the fetch–decode–execute cycle, reading the program counter at every lap.",
-                  "By the end of this lesson you can convert a clock rate into a cycle time and an address-bus width into an address space."
+                  "By the end of this lesson you can draw the information processing cycle and say its four stages in order, like naming the four beats of a song.",
+                  "By the end of this lesson you can tell data from information — and show a mark list to prove it.",
+                  "By the end of this lesson you can name the five parts of the von Neumann machine and say what each part does.",
+                  "By the end of this lesson you can explain the stored-program concept — the one idea that lets one box become a new machine overnight.",
+                  "By the end of this lesson you can walk a three-instruction program around the fetch–decode–execute loop, reading the program counter at every lap.",
+                  "By the end of this lesson you can turn a clock rate into a cycle time, and a count of address lines into an address space."
                 ],
                 "prerequisites": [],
                 "sources": [
@@ -25956,8 +25956,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8280,
-                "readMins": 41,
+                "words": 8956,
+                "readMins": 45,
                 "concepts": [
                   "the hardware families census",
                   "the four census axes: form factor, performance, power budget, dedication",
@@ -25968,11 +25968,11 @@
                   "choosing a family honestly"
                 ],
                 "objectives": [
-                  "by the end you can classify any computing machine you meet into one of the eleven hardware families, and say WHY axis by axis",
-                  "by the end you can read the four census axes — form factor, performance, power budget and dedication — as a taxonomist’s checklist",
-                  "by the end you can compute Moore’s-law growth with $2^k$ and the battery-life arithmetic of a power budget",
-                  "by the end you can date the five generations and the personal-computing arc from ENIAC to the Raspberry Pi",
-                  "by the end you can tell an embedded microcontroller from a general-purpose machine, and count the ECUs hiding in a modern car"
+                  "by the end you can sort any machine you meet into one of the eleven hardware families, and say WHY, one axis at a time",
+                  "by the end you can ask the four census axes — form factor, performance, power budget and dedication — like a little four-question checklist",
+                  "by the end you can work out Moore’s-law growth with $2^k$, and do the battery-life sums of a power budget",
+                  "by the end you can date the five generations and the personal-computing arc, all the way from ENIAC to the Raspberry Pi",
+                  "by the end you can tell an embedded microcontroller apart from a general-purpose machine, and count the ECUs hiding in a modern car"
                 ],
                 "prerequisites": [],
                 "sources": [
@@ -26021,8 +26021,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8692,
-                "readMins": 43,
+                "words": 8888,
+                "readMins": 44,
                 "concepts": [
                   "software: the instructions, their data and their documentation",
                   "system software versus application software",
@@ -26033,12 +26033,12 @@
                   "the licensing families: proprietary to public domain"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can define software and say why the stored-program concept of lesson 1.1 makes it loadable at all.",
-                  "By the end of this lesson you can classify any program you meet as system software or application software, with a reason.",
-                  "By the end of this lesson you can name the operating system’s five visible duties and say what the user sees of each.",
-                  "By the end of this lesson you can walk the boot sequence from power on to login screen and justify each hop in order.",
-                  "By the end of this lesson you can explain why a program compiled for one operating system does not run on another, and what an API is in that story.",
-                  "By the end of this lesson you can state the honest scale of the Linux kernel and read a software license by family."
+                  "By the end of this lesson you can say what software is, and why the stored-program trick of lesson 1.1 makes it loadable at all.",
+                  "By the end of this lesson you can sort any program you meet into system software or application software, and give a reason.",
+                  "By the end of this lesson you can name the operating system’s five big duties and tell what the user sees of each one.",
+                  "By the end of this lesson you can walk the boot sequence from the power button to the login screen, and say why each hop comes next.",
+                  "By the end of this lesson you can explain why a program built for one operating system will not run on another, and say what an API is.",
+                  "By the end of this lesson you can state the honest size of the Linux kernel and read a software license by its family."
                 ],
                 "prerequisites": [
                   "cf-the-basic-structure-and-operation-of-the-computer",
@@ -26089,8 +26089,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7600,
-                "readMins": 38,
+                "words": 8036,
+                "readMins": 40,
                 "concepts": [
                   "the whole-machine map: hardware, census and the invisible half in one view",
                   "the information processing cycle and the five von Neumann units, revisited",
@@ -26100,9 +26100,9 @@
                   "the chapter’s formula and vocabulary harvest"
                 ],
                 "objectives": [
-                  "by the end you can redraw the whole-machine map — the IPOS spine, the five von Neumann units, the software half layered above — from memory",
-                  "by the end you can restate the chapter’s engine-pinned numbers cold: the $2^{n}$ ladder, the cycle-time law, the Moore arithmetic",
-                  "by the end you can file any machine you meet into one of the eleven families and the five generations, axis by axis",
+                  "by the end you can draw the whole-machine map again from memory — the IPOS spine, the five von Neumann units, the software half riding above",
+                  "by the end you can say the chapter’s engine-pinned numbers cold: the $2^{n}$ ladder, the cycle-time law, the Moore arithmetic",
+                  "by the end you can file any machine you meet into the eleven families and the five generations, axis by axis",
                   "by the end you can name the software families and walk the boot sequence from power to login",
                   "by the end you can trace one program’s life across hardware and software in one breath, and argue the chapter’s essay honestly"
                 ],
@@ -26149,7 +26149,7 @@
                 "termsDefined": 15
               }
             ],
-            "words": 32477
+            "words": 34234
           },
           {
             "number": 2,
@@ -112137,374 +112137,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -216568,6 +216206,108 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "08c5d70c815ae135c20241f0fc84791233ce4a03",
+      "short": "08c5d70c",
+      "date": "2026-12-27 09:22",
+      "message": "ENG RUN 48: tm ch.7 staged 2 of 3 — seat 7.2 'The Governor Family' authored whole FIRST-TRY BY THE SWARM (tom702: 7,554 words, key [0,0,1,0,3], census 3/3/3/3/2/1, 6 body + 2 solution figures, 22/22 pinned witnesses at pin_check_tm7 C3-C4 truth); 7.3's wave died empty x2 -> banked for RUN 49 on spec-tom703; the thrice-ridden ch.5 90-issue SVG audit bank PAID at source (re-audit 0 issues x 24 via the run-48 file:// harness: clip-groups for edge-grazing true-scale circles, labels reordered after geometry + halos, badge floors 10.5, S1/F4 V-polylines redrawn on their three pinned readings 0.344/0/0.379, off-canvas labels re-seated, F1-502 sc 3.4->2.1, S2-502 sc 2.2->1.35, F6-503 sc 0.62->0.45); assemble_tm7 PARTS x2 -> ch-07.ts 153,122 B (2 of 3 honest, plannedLessons one title); verify-tm-ch07 grown to two seats 34/34 GREEN; the 7.2 figure audit 4 caught and fixed at source (badge floor, two hyperbola loops clamped to the 0.27 m scale, one 835-wide caption split) -> ch.7 re-audit 0 issues x 16; scoped tsc 0; eslint 0; lib:pack v150 1152 written (+1 exactly) + lib:check PASS; VLM sweep + e2e-tm5/6/7 + BUILD ride RUN 49 debt-first; ledgers + pointer -> RUN 49; no token in any file",
+      "filesChanged": 14,
+      "insertions": 2285,
+      "deletions": 143,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 538,
+          "del": 22
+        },
+        {
+          "path": "docs/research/tm-ch07-wip/part-tom702.ts",
+          "add": 772,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_tm7.py",
+          "add": 28,
+          "del": 13
+        },
+        {
+          "path": "scripts/verify-tm-ch07.ts",
+          "add": 17,
+          "del": 12
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/book.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/ch-05.ts",
+          "add": 92,
+          "del": 74
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/ch-07.ts",
+          "add": 787,
+          "del": 11
+        },
+        {
+          "path": "tsconfig.tm-ch07.json",
+          "add": 3,
+          "del": 2
+        }
+      ]
+    },
+    {
+      "sha": "4621d00b006e4df36a338cf317b52b6a3768e22d",
+      "short": "4621d00b",
+      "date": "2026-12-27 09:23",
+      "message": "ENG RUN 48 push record — 6bff7d1b..08c5d70c synced (push first-try; ls-remote == HEAD == 08c5d70c; no token)",
+      "filesChanged": 2,
+      "insertions": 3,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 1
+        }
+      ]
     }
   ],
   "totals": {
@@ -216577,7 +216317,7 @@
     "chaptersWritten": 256,
     "chaptersInProgress": 1,
     "lessonsWritten": 1152,
-    "wordsAuthored": 8842531,
+    "wordsAuthored": 8844288,
     "termsDefined": 10258,
     "quizItems": 5760,
     "exerciseQuestions": 13291,

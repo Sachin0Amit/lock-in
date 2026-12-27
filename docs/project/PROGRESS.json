@@ -6034,5 +6034,17 @@
   "passC": "6 code-verified solution SVGs wired (L1q3/L2q3/L3q3/L4q2/L5q1/L6q1), 2 audit catches fixed at source, hero image para added",
   "sweep": "4 ANS queue items layer-1 (7 figs 0 issues); ans-tallies done; ans-place-value FAIL-OPEN (3,027 coils error, rides next fire first)",
   "gates": "scoped tsc 0 / eslint 0 / lib:pack verify PASS 1151 / route 200 / DOM 0 / KaTeX 0 console / E2E DEFERRED next fire (server OOM wall, run-64 precedent)"
+ },
+ "eli5Run1": {
+  "run": "eli5Run1",
+  "date": "2026-12-28",
+  "lane": "ELI5 RETROFIT CAMPAIGN (RUN_PROTOCOL amendment 17; the 2026-12-28 owner directive: every already-authored book re-authored in ELI5 pedagogy from start till the end)",
+  "chapter": "computer-fundamentals ch.1 'The Computing Machine' RE-VOICED WHOLE 4 of 4 (the campaign's first chapter — the first authored book, CS shelf)",
+  "law": "RUN_PROTOCOL.md amendment 17 + docs/project/ELI5_PEDAGOGY.md + docs/project/ELI5_RETROFIT_POINTER.json (34 books / 1,152 lessons queue) + BOOK_FORMAT.md house-style clause",
+  "swarm": "4 seats on split part files (docs/research/eli5-cf-ch01-wip/), ALL LANDED FIRST-TRY: 1.1 ~110 prose fields, 1.2 ~90, 1.3 ~140, 1.R ~191; formal anchors kept + 'In five-year-old words' glosses; zero SVG bytes / block counts / ids / keys / answers changed",
+  "gates": "verify-cs-book1-ch01 363/365 (only the 2 pre-existing blue-hex fails B52/F56/H49, identical on the untouched git baseline); scoped tsc 0 (tsconfig.eli5-cf01.json); eslint 0; lib:pack PASS pack v2 + lib:check verify PASS (DB recreated fresh after the sandbox recycle wiped it)",
+  "words": "1.1=8,354 1.2=8,956 1.3=8,888 1.R=8,036 (floors/caps green; chapter 34,234 counted words, +1,757 — never thinned)",
+  "deferrals": "e2e reader smoke + VLM sweep on re-voiced ch.1 ride the next ELI5 run DEBT-FIRST (the prod/server OOM wall, run-64/76 precedent); no new sources drawn (SOURCE_LOG unchanged)",
+  "next": "cf ch.2 'Interacting with Your Computer' (4 lessons), then ch.3-8, then the remaining 33 queue books"
  }
 }

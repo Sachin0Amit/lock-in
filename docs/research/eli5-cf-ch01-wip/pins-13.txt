@@ -1,0 +1,149 @@
+function sectionF(L: Lesson): SectionCheck[] {
+  // PINS — re-read the SHIPPED lesson
+  const c: SectionCheck[] = []
+  /** assembly-time strict-null-safety shims (the run-119 precedent) */
+  const solText = (q: { solution?: string | string[] } | undefined): string => {
+    if (!q) return ''
+    return Array.isArray(q.solution) ? q.solution.join(' ') : (q.solution ?? '')
+  }
+  const ansText = (q: { answer?: string } | undefined): string => (q?.answer ?? '')
+  const collectStrings = (LL: Lesson): { raw: string; full: string } => {
+    const rawParts: string[] = []
+    const walk = (v: unknown) => {
+      if (typeof v === 'string') rawParts.push(v)
+      else if (Array.isArray(v)) v.forEach(walk)
+      else if (v && typeof v === 'object') Object.values(v).forEach(walk)
+    }
+    LL.blocks.forEach((b) => walk(b))
+    return { raw: rawParts.join('\n'), full: JSON.stringify(LL) }
+  }
+  const { raw, full } = collectStrings(L)
+  const either = (needle: string) => raw.includes(needle) || full.includes(needle)
+
+  // ---- identity + metadata pins ----
+  c.push(check('F0 lesson present with a blocks array', Array.isArray(L.blocks) && L.blocks.length > 0, `got ${L.blocks.length} blocks`))
+  c.push(check('F1 id exact', L.id === 'cf-software-the-invisible-half-of-the-machine', L.id))
+  c.push(check('F2 number exact', L.number === '1.3', L.number))
+  c.push(check('F3 title exact', L.title === 'Software: the Invisible Half of the Machine', L.title))
+  c.push(check('F4 prerequisites exactly the two 1.1 + 1.2 ids', JSON.stringify(L.prerequisites) === JSON.stringify(['cf-the-basic-structure-and-operation-of-the-computer', 'cf-a-census-of-hardware-desktops-to-embedded-chips']), JSON.stringify(L.prerequisites)))
+  c.push(check('F5 sources exact [cs-cf-web-ground]', JSON.stringify(L.sources) === JSON.stringify(['cs-cf-web-ground']), JSON.stringify(L.sources)))
+  c.push(check('F6 concepts: 5-8 key phrases', L.concepts.length >= 5 && L.concepts.length <= 8, `got ${L.concepts.length}`))
+  c.push(check('F7 objectives: 4-6, each a you-can', (L.objectives ?? []).length >= 4 && (L.objectives ?? []).length <= 6 && (L.objectives ?? []).every((o) => o.includes('you can')), `got ${(L.objectives ?? []).length}`))
+  const W = countLessonWords(L)
+  c.push(check('F8 words >= 6,000 (countLessonWords)', W >= 6000, `got ${W}`))
+  c.push(check('F9 words <= 12,000 sanity cap', W <= 12000, `got ${W}`))
+
+  // ---- figures ----
+  const figBlocks = L.blocks.filter((b) => b.kind === 'figure') as { kind: 'figure'; caption: string; svg: string }[]
+  c.push(check('F10 exactly 3 body figures, each with viewBox + role + aria-label', figBlocks.length === 3 && figBlocks.every((f) => f.svg.includes('viewBox') && f.svg.includes('role="img"') && f.svg.includes('aria-label')), `got ${figBlocks.length}`))
+  c.push(check('F11 every body figure caption teaches (>= 12 words)', figBlocks.every((f) => f.caption.trim().split(/\s+/).length >= 12), figBlocks.map((f) => f.caption.split(/\s+/).length).join(',')))
+
+  // ---- quiz pins (keys [2,1,0,3,2]) ----
+  const quizBlocks = L.blocks.filter((b) => b.kind === 'quiz') as { kind: 'quiz'; items: { q: string; options: string[]; answer: number; explain: string }[] }[]
+  const quiz = quizBlocks[0]
+  c.push(check('F12 quiz present, exactly 5 items, 4 options each', !!quiz && quiz.items.length === 5 && quiz.items.every((it) => it.options.length === 4), quiz ? `got ${quiz.items.length}` : 'no quiz'))
+  if (quiz) {
+    c.push(check('F13 quiz keys exactly [2,1,0,3,2]', JSON.stringify(quiz.items.map((it) => it.answer)) === '[2,1,0,3,2]', JSON.stringify(quiz.items.map((it) => it.answer))))
+    c.push(check('F14 quiz coverage: system-vs-application / process management / driver / license / open source', /system software/i.test(quiz.items[0].q) && /process management/i.test(quiz.items[1].q) && /device driver/i.test(quiz.items[2].q) && /buy/i.test(quiz.items[3].q) && /redistribut/i.test(quiz.items[4].q), quiz.items.map((it) => it.q.slice(0, 30)).join(' | ')))
+    c.push(check('F15 every quiz explain takes down >= 3 wrong options (Option refs)', quiz.items.every((it) => (it.explain.match(/Option \d/g) || []).length >= 3), quiz.items.map((it) => (it.explain.match(/Option \d/g) || []).length).join(',')))
+  }
+
+  // ---- exercises ----
+  const exBlocks = L.blocks.filter((b) => b.kind === 'exercises') as { kind: 'exercises'; sets: { level: string; questions: { q: string; solution: string | string[]; answer?: string; figures?: { caption: string; svg: string }[] }[] }[] }[]
+  const ex = exBlocks[0]
+  c.push(check('F16 exercises present, six sets L1..L6 with counts 2/2/3/3/3/2', !!ex && ex.sets.length === 6 && ex.sets.map((s) => s.level).join(',') === 'L1,L2,L3,L4,L5,L6' && ex.sets.map((s) => s.questions.length).join(',') === '2,2,3,3,3,2', ex ? ex.sets.map((s) => `${s.level}:${s.questions.length}`).join(' ') : 'no exercises'))
+  if (ex) {
+    const qs = ex.sets.flatMap((s) => s.questions)
+    c.push(check('F17 exactly 15 exercise questions', qs.length === 15, `got ${qs.length}`))
+    c.push(check('F18 every solution is a steps array (>= 3 lines) + every answer present', qs.every((q) => Array.isArray(q.solution) && q.solution.length >= 3) && qs.every((q) => typeof q.answer === 'string' && (q.answer ?? '').length > 0), 'Cengage chains'))
+    const solFigs = qs.flatMap((q) => q.figures ?? [])
+    c.push(check('F19 >= 3 solution figures (v9.0), each viewBox + aria-label', solFigs.length >= 3 && solFigs.every((f) => f.svg.includes('viewBox') && f.svg.includes('aria-label')), `got ${solFigs.length}`))
+    c.push(check('F20 the solution figures: the family tree / the boot strip / the driver translator / the library wall', solFigs.length >= 3 && solFigs.some((f) => /famil/i.test(f.caption)) && solFigs.some((f) => /boot/i.test(f.caption)) && solFigs.some((f) => /driver|translat/i.test(f.caption)) && solFigs.some((f) => /1,600|library wall/i.test(f.caption)), solFigs.map((f) => f.caption.slice(0, 36)).join(' | ')))
+    c.push(check('F21 spot answers: L4-2 the library wall 800,000 + 1,600; L5-3 the manager 20 vs 5', ansText(qs[8]).includes('800,000') && ansText(qs[8]).includes('1,600') && ansText(qs[12]).includes('20') && ansText(qs[12]).includes('5'), `L4-2 ${ansText(qs[8]).slice(0, 40)} | L5-3 ${ansText(qs[12]).slice(0, 40)}`))
+    c.push(check('F22 the exam-style item is labelled honestly (L4-1)', qs[7].q.includes('Exam-style') && qs[7].q.includes('not a real past paper'), qs[7].q.slice(0, 60)))
+    c.push(check('F23 L6 reasoning: the manager theorem priced ($n \\times d$ vs $d$) + the stored-program industry argument', solText(qs[13]).includes('\\times') && solText(qs[14]).includes('stored-program'), 'both L6 items'))
+  }
+
+  // ---- terms ----
+  const termBlocks = L.blocks.filter((b) => b.kind === 'terms') as { kind: 'terms'; items: { term: string; def: string }[] }[]
+  const allTerms = termBlocks.flatMap((t) => t.items)
+  const term = (name: string) => allTerms.find((t) => t.term === name)
+  c.push(check('F24 terms: >= 12 entries feeding the glossary', allTerms.length >= 12, `got ${allTerms.length}`))
+  const needTerms = ['Software', 'Program', 'System software', 'Application software', 'Operating system', 'Utility program', 'Device driver', 'Kernel', 'Firmware', 'Platform', 'Application programming interface (API)', 'Software license', 'Open-source software', 'Freeware', 'Shareware', 'Public-domain software']
+  c.push(check('F25 the 16 pinned terms present by name', needTerms.every((t) => !!term(t)), needTerms.filter((t) => !term(t)).join(' ; ')))
+  c.push(check('F26 every term def is one sentence ending in a period', allTerms.every((t) => t.def.trim().endsWith('.') && (t.def.match(/\./g) || []).length === 1), allTerms.filter((t) => (t.def.match(/\./g) || []).length !== 1).map((t) => t.term).join(' ; ')))
+
+  // ---- formula cards ----
+  const formulas = L.blocks.filter((b) => b.kind === 'formula') as { kind: 'formula'; name: string; latex: string; note?: string }[]
+  c.push(check('F27 >= 4 formula cards: the boot order / the two families / the library wall / the license families', formulas.length >= 4 && formulas.some((f) => f.name.toLowerCase().includes('boot')) && formulas.some((f) => f.name.toLowerCase().includes('famil')) && formulas.some((f) => f.name.toLowerCase().includes('library')) && formulas.some((f) => /boot|families|library|license|manager/i.test(f.name)), `got ${formulas.length}`))
+  c.push(check('F28 the library-wall card carries 800,000 and 1,600', formulas.some((f) => f.latex.includes('800{,}000') && f.latex.includes('1{,}600')), 'the estimate card'))
+  c.push(check('F29 every formula name is plain (no $ inside)', formulas.every((f) => !f.name.includes('$')), 'plain names'))
+
+  // ---- derivations ----
+  const derivations = L.blocks.filter((b) => b.kind === 'derivation') as { kind: 'derivation'; title: string; steps: { label: string; formula?: string; explanation: string }[]; result: string }[]
+  c.push(check('F30 exactly 2 derivations: the manager theorem + the library wall', derivations.length === 2 && derivations.some((d) => /manager/i.test(d.title)) && derivations.some((d) => /library wall/i.test(d.title)), derivations.map((d) => d.title).join(' | ')))
+  c.push(check('F31 derivation labels are plain words (no $ inside labels)', derivations.every((d) => d.steps.every((s) => !s.label.includes('$'))), 'plain-word labels'))
+  c.push(check('F32 derivation results carry the math clause-wise ($...$ present in each result)', derivations.every((d) => /\$[^$]+\$/.test(d.result)), derivations.map((d) => d.result.slice(0, 40)).join(' | ')))
+
+  // ---- algorithm ----
+  const algos = L.blocks.filter((b) => b.kind === 'algorithm') as { kind: 'algorithm'; title: string; lines: { code: string; note?: string }[]; note?: string }[]
+  const algo = algos[0]
+  c.push(check('F33 exactly 1 algorithm block: the boot sequence, >= 6 lines', algos.length === 1 && !!algo && algo.title === 'The Boot Sequence' && algo.lines.length >= 6, algos.map((a) => a.title).join(' | ')))
+  if (algo) {
+    const codes = algo.lines.map((l) => l.code)
+    c.push(check('F34 the algorithm pins: power on / POST / bootloader / kernel / drivers + services / login', codes.some((k) => /power on/i.test(k)) && codes.some((k) => /POST/.test(k)) && codes.some((k) => /bootloader/.test(k)) && codes.some((k) => /kernel/.test(k)) && codes.some((k) => /drivers/.test(k)) && codes.some((k) => /login/i.test(k)), codes.join(' | ')))
+    c.push(check('F35 the algorithm note answers why firmware lives on the motherboard (before any disk exists)', !!algo.note && /motherboard/i.test(algo.note) && /disk/i.test(algo.note), algo.note ? algo.note.slice(0, 60) : 'no note'))
+    c.push(check('F36 every algorithm line carries a one-line note', algo.lines.every((l) => typeof l.note === 'string' && (l.note ?? '').length > 8), 'per-line notes'))
+  }
+
+  // ---- tables ----
+  const tables = L.blocks.filter((b) => b.kind === 'table') as { kind: 'table'; caption?: string; head: string[]; rows: string[][] }[]
+  c.push(check('F37 >= 2 tables: the families census (7 rows) + the OS duty map (5 rows) + the license families (5 rows)', tables.length >= 2 && tables.some((t) => t.rows.length === 7) && tables.some((t) => t.rows.length === 5 && /duty|what the user sees/i.test(t.head.join(' '))) && tables.some((t) => t.rows.length === 5 && /licens/i.test(t.head.join(' ') + (t.caption ?? ''))), tables.map((t) => `${(t.caption ?? t.head[0]).slice(0, 24)}:${t.rows.length}`).join(' | ')))
+  c.push(check('F38 every table cell stays short (< 60 chars, renders <= ~960 px at 1280)', tables.every((t) => t.rows.every((r) => r.every((cell) => cell.length < 60))), 'short cells'))
+
+  // ---- examples (Illustrations) ----
+  const examples = L.blocks.filter((b) => b.kind === 'example') as { kind: 'example'; title: string; steps: string[] }[]
+  c.push(check('F39 >= 8 Illustrations (example blocks), each with >= 4 worked lines', examples.length >= 8 && examples.every((e) => e.steps.length >= 4), `got ${examples.length}`))
+  c.push(check('F40 the classification Illustration + the boot-trace Illustration present', examples.some((e) => /classif/i.test(e.title)) && examples.some((e) => /boot/i.test(e.title)), examples.map((e) => e.title.slice(0, 28)).join(' | ')))
+
+  // ---- callout tones ----
+  const callouts = L.blocks.filter((b) => b.kind === 'callout') as { kind: 'callout'; tone: string; title: string; text: string }[]
+  const tones = (t: string) => callouts.filter((b) => b.tone === t).length
+  c.push(check('F41 callout census: definition >= 8, historical >= 1, warn >= 1, insight >= 2, exam exactly 1', tones('definition') >= 8 && tones('historical') >= 1 && tones('warn') >= 1 && tones('insight') >= 2 && tones('exam') === 1, `def ${tones('definition')} hist ${tones('historical')} warn ${tones('warn')} ins ${tones('insight')} exam ${tones('exam')}`))
+
+  // ---- headings ----
+  const headings = L.blocks.filter((b) => b.kind === 'heading') as { kind: 'heading'; text: string }[]
+  const mandatedHeads = ['What Software Is', 'The Two Great Families', 'The Operating System: the Manager', 'Utilities and Device Drivers', 'Application Software and the Platform Question', 'How Big Is Software', 'Licensing: the Honest First Meeting', 'Exam Corner']
+  c.push(check('F42 the mandated headings present (8 sections)', mandatedHeads.every((h) => headings.some((x) => x.text === h)), headings.map((h) => h.text).join(' | ')))
+
+  // ---- the pinned facts as strings ----
+  c.push(check('F43 UNIX strings: 1969 / Bell Labs / Ken Thompson / Dennis Ritchie / 1973', ['1969', 'Bell Labs', 'Ken Thompson', 'Dennis Ritchie', '1973'].every((s) => either(s)), 'the UNIX witness'))
+  c.push(check('F44 the DOS arc strings: 86-DOS / Quick and Dirty Operating System / Seattle Computer Products / July 1981 / PC DOS 1.0 / August 1981', ['86-DOS', 'Quick and Dirty Operating System', 'Seattle Computer Products', 'July 1981', 'PC DOS 1.0', 'August 1981'].every((s) => either(s)), 'the DOS lineage'))
+  c.push(check('F45 Windows 1.0: November 1985; the Linux kernel: Linus Torvalds / August 1991 / GPL', ['Windows 1.0', 'November 1985', 'Linus Torvalds', 'August 1991', 'GPL'].every((s) => either(s)), 'the desktop + Linux witnesses'))
+  c.push(check('F46 the mobile era: iPhone OS 1 / 2007 / Android 1.0 / 23 September 2008', ['iPhone OS 1', '2007', 'Android 1.0', '23 September 2008'].every((s) => either(s)), 'the mobile witnesses'))
+  c.push(check('F47 the kernel scale strings: 40,000,000 / early 2025', ['40,000,000', 'early 2025'].every((s) => either(s)), 'the scale witness'))
+  c.push(check('F48 the computed constants as strings: 800,000 / 1,600', ['800,000', '1,600'].every((s) => either(s)), 'the library-wall arithmetic'))
+
+  // ---- cross-references + honesty ----
+  const crossRefs = ['Installing, Updating and Licensing Honestly', 'Operating Systems', 'Inside the Box']
+  c.push(check('F49 the cross-references present (chapter 5 hands-off + the deeper courses)', crossRefs.every((s) => either(s)), crossRefs.filter((s) => !either(s)).join(' ; ')))
+  c.push(check('F50 honesty pins: honest + ballpark + estimate', /honest/i.test(raw) && /ballpark/i.test(raw) && /estimate/i.test(raw), 'the honest-first-meeting language'))
+  c.push(check('F51 vocabulary census: >= 40 uses of software/program words', (raw.match(/software|program/gi) || []).length >= 40, `got ${(raw.match(/software|program/gi) || []).length}`))
+  c.push(check('F52 the Cengage summary line: From the above discussion', /From the above discussion/.test(raw), 'the summary formula'))
+
+  // ---- roman lists ----
+  const romanLists = L.blocks.filter((b) => b.kind === 'list' && b.marker === 'roman') as { kind: 'list'; items: string[] }[]
+  c.push(check('F53 >= 3 roman-marker runs (For example + take-aways)', romanLists.length >= 3 && romanLists.every((l) => l.items.length >= 4), `got ${romanLists.length}`))
+
+  // ---- SVG hygiene ----
+  const retired = ['#3f6212', '#365314', '#6b7a72', '#b45309', '#9a6b2f', '#4d7c0f', '#1f5c4d', '#123f35', '#7c2d12', '#9a3412', '#fdf8ef', '#f5eddd', '#d8d2c2', '#b9c6bd', '#b9c4bd', '#7c5a2e']
+  const everySvg = [...figBlocks.map((f) => f.svg), ...(ex ? ex.sets.flatMap((s) => s.questions).flatMap((q) => (q.figures ?? []).map((f) => f.svg)) : [])]
+  c.push(check('F54 no retired muted hexes in any SVG (16 banned)', everySvg.length >= 6 && everySvg.every((s) => !retired.some((hex) => s.includes(hex))), `${everySvg.length} svgs checked`))
+  c.push(check('F55 every SVG has aria-label + viewBox, and no raw $ in any SVG text', everySvg.every((s) => s.includes('aria-label') && s.includes('viewBox') && !s.includes('$')), 'house SVG law'))
+  c.push(check('F56 the palette stays vivid: no blue/indigo hexes in any SVG', everySvg.every((s) => !/#2563eb|#3b82f6|#1d4ed8|#4f46e5|#6366f1/i.test(s)), 'no blue'))
+  return c
+}
+
+// ---- G (1.R engines) / H (1.R pins) (from v-cf1R.ts) ----
+
+function sectionG(): SectionCheck[] {
