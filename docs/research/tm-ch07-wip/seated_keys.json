@@ -1,0 +1,28 @@
+{
+ "book": "theory-of-machines",
+ "chapter": 7,
+ "note": "ENG RUN 47 seated quiz keys, probed FREE vs the live census (tm-ch06-wip/quiz_census.json, 1142 lessons / 800 distinct, probed 2026-12-27); pairwise Hamming >= 3, spread >= 3 distinct options, disjoint from the ch.6 seated keys by the same rule",
+ "keys": {
+  "tom701": [
+   0,
+   0,
+   0,
+   2,
+   4
+  ],
+  "tom702": [
+   0,
+   0,
+   1,
+   0,
+   3
+  ],
+  "tom703": [
+   0,
+   0,
+   2,
+   3,
+   2
+  ]
+ }
+}

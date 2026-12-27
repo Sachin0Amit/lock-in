@@ -2637,6 +2637,7 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/docs/research/tm-ch06-wip/refs/REFERENCE_EXTRACT.md
 !/docs/research/tm-ch05-wip/ch05-audit-bank-run46.json
 !/scripts/pin_check_tm6.py
+!/scripts/pin_check_tm7.py
 !/scripts/probe_tm6_keys.py
 !/scripts/assemble_tm6.py
 !/scripts/verify-tm-ch06.ts

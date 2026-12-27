@@ -83,7 +83,7 @@ const tomVRect = (x: number, y: number, w: number, h: number, fill = 'none', str
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}${rx ? ` rx="${rx}"` : ''}/>`
 const tomVPill = (cx: number, cy: number, s: string, size = 11.5, color = c404.ink): string => {
   const w = s.length * size * 0.52 + 28
-  return `<rect x="${cx - w / 2}" y="${cy - size * 1.15}" width="${w}" height="${size * 2.3}" rx="${size * 1.15}" fill="#eef4f2" stroke="${c404.teal}" stroke-width="1.4"/><text x="${cx}" y="${cy + size * 0.42}" font-family="${f404}" font-size="${size}" fill="${color}" text-anchor="middle" font-weight="600">${s}</text>`
+  return `<rect x="${cx - w / 2}" y="${cy - size * 1.15}" width="${w}" height="${size * 2.3}" rx="${size * 1.15}" fill="#eef4f2" stroke="${c404.teal}" stroke-width="1.4"/><text x="${cx}" y="${cy + size * 0.42}" font-family="${f404}" font-size="${size}" fill="${color}" text-anchor="middle" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">${s}</text>`
 }
 const tomVBadge = (cx: number, cy: number, s: string): string =>
   `<circle cx="${cx}" cy="${cy}" r="11" fill="#eef4f2" stroke="${c404.teal}" stroke-width="1.8"/><text x="${cx}" y="${cy + 4}" font-family="${f404}" font-size="11" fill="${c404.ink}" text-anchor="middle" font-weight="700">${s}</text>`
@@ -128,9 +128,9 @@ const tomVF1 = (): string => {
   g.push(tomVHalo(ppx, ppy - RP * sc - 9, 'planet 27T', 10.5, c404.amber))
   g.push(tomVHalo(cx, cy - RR * sc - 8, 'ring 84T (fixed here)', 10.5, c404.ink))
   g.push(tomVHalo(cx + (RS + RP) * sc / 2 + 14, cy - 16, 'the carrier', 10.5, c404.orange, 'start'))
-  g.push(tomVHalo(cx + RS * sc - 6, cy + 22, '60', 10, c404.mid))
-  g.push(tomVHalo(ppx - RP * sc - 14, ppy + 14, '54', 10, c404.mid, 'end'))
-  g.push(tomVHalo(cx + RR * sc + 2, cy - 40, '168', 10, c404.mid, 'start'))
+  g.push(tomVHalo(cx + RS * sc - 6, cy + 22, '60', 10.5, c404.mid))
+  g.push(tomVHalo(ppx - RP * sc - 14, ppy + 14, '54', 10.5, c404.mid, 'end'))
+  g.push(tomVHalo(cx + RR * sc + 2, cy - 40, '168', 10.5, c404.mid, 'start'))
   g.push(tomVTxt(400, 372, 'both centre distances read 114 mm — the tangency identity TR = TS + 2·TP is drawn, not asserted', 10, c404.mid))
   g.push(tomVPill(400, 400, 'one planet rides between sun and ring; the carrier holds its axis and carries the output', 11.5))
   return tomVSvg(800, 424, 'The planetary set anatomy to scale: the internal ring of 84 teeth at 168 millimetres pitch radius shown fixed, the sun of 30 teeth at 60 millimetres, two planets of 27 teeth at 54 millimetres riding between them, and the carrier arm holding the planet axes; both centre distances read 114 millimetres, proving the assembly law.', g)
@@ -198,9 +198,9 @@ const tomVF3 = (): string => {
     const pa = (2 * Math.PI) / 3
     g.push(tomVCirc(mcx + 22 * Math.cos(pa), mcy + 22 * Math.sin(pa), 10, c404.white, c404.amber, 1.8))
     g.push(tomVLine(mcx, mcy, mcx + 22 * Math.cos(pa), mcy + 22 * Math.sin(pa), c404.orange, 2))
-    if (i === 0) g.push(tomVHalo(mcx, mcy + 42, 'ring fixed', 9.5, c404.ink))
-    if (i === 1) g.push(tomVHalo(mcx, mcy - 16, 'sun fixed', 9.5, c404.teal))
-    if (i === 2) g.push(tomVHalo(mcx, mcy - 20, 'carrier fixed', 9.5, c404.orange))
+    if (i === 0) g.push(tomVHalo(mcx, mcy + 42, 'ring fixed', 10.5, c404.ink))
+    if (i === 1) g.push(tomVHalo(mcx, mcy - 16, 'sun fixed', 10.5, c404.teal))
+    if (i === 2) g.push(tomVHalo(mcx, mcy - 20, 'carrier fixed', 10.5, c404.orange))
     g.push(tomVTxt(x + 114, 200, P[2], 10, c404.ink, 'middle', '700'))
     g.push(tomVTxt(x + 114, 222, P[3], 10.5, i === 2 ? c404.amber : c404.teal, 'middle', '700'))
   })
@@ -218,13 +218,13 @@ const tomVF4 = (): string => {
   const g: string[] = []
   g.push(tomVTxt(400, 20, 'THE PLANET\u2019S OWN SPIN — ωP AGAINST THE TOOTH LEDGER', 11.5, c404.ink))
   const x0 = 110, x1 = 690, y0 = 250
-  const px = (v: number): number => x0 + ((x1 - x0) * (v - 1)) / 2.5
+  const px = (v: number): number => x0 + ((x1 - x0) * (v - 0.75)) / 2.75
   const py = (w: number): number => y0 - ((w + 30) * 176) / 60
   g.push(tomVArrow(x0 - 16, y0 + 4, x0 - 16, 56, c404.mid, 1.8))
   g.push(tomVArrow(x0 - 6, y0, x1 + 22, y0, c404.mid, 1.8))
   g.push(tomVTxt(x0 - 26, 68, 'ωP, rad s⁻¹', 10, c404.mid, 'end'))
   g.push(tomVTxt(x1 + 24, y0 + 22, 'TP/TS', 10, c404.mid, 'start'))
-  for (const v of [1, 1.5, 2, 2.5, 3.5]) {
+  for (const v of [0.9, 1, 1.5, 2, 2.5, 3, 3.5]) {
     g.push(tomVLine(px(v), y0, px(v), y0 + 4, c404.sep, 1.3))
     g.push(tomVTxt(px(v), y0 + 16, String(v), 9.5, c404.mid))
   }
@@ -232,28 +232,29 @@ const tomVF4 = (): string => {
     g.push(tomVLine(x0 - 6, py(w), x1, py(w), c404.sep, 1, '3 4'))
     g.push(tomVHalo(x0 + 4, py(w) - 4, String(w), 9.5, c404.mid, 'start'))
   }
-  // omega_P = w_C - (TS/TP)(w_S - w_C); at w_S = 20, ring fixed, ratio depends on TR/TS
-  // with TR = TS + 2TP: ratio = 1 + TR/TS; w_C = 20/ratio; w_P = w_C - (TS/TP)(20 - w_C)
+  // omega_P = w_C - (TS/TP)(w_S - w_C); at w_S = 20, ring fixed, TP/TS = r:
+  // w_C = 20/(2 + 2r) and the ledger collapses to w_P = -10/r — the curve
+  // rises toward zero as the planet grows and dives as it shrinks; zero
+  // spin itself is the unattained boundary (TR = TP is impossible).
   const pts: [number, number][] = []
-  for (let r = 1.0; r <= 3.5; r += 0.05) {
+  for (let r = 0.75; r <= 3.5; r += 0.05) {
     const TSv = 30
     const TPv = TSv * r
     const TRv = TSv + 2 * TPv
     const ratio = 1 + TRv / TSv
     const wC = 20 / ratio
     const wP = wC - (TSv / TPv) * (20 - wC)
-    pts.push([px(TSv / TPv), py(wP)])
+    pts.push([px(r), py(wP)])
   }
   g.push(tomVPoly(pts, c404.teal, 2.8))
-  const ourX = px(TS / TP), ourY = py(-100 / 9)
+  const ourX = px(TP / TS), ourY = py(-100 / 9)
   g.push(tomVDot(ourX, ourY, c404.amber, 5))
-  g.push(tomVHalo(ourX + 12, ourY - 12, 'our set: 27/30 → ωP = −100/9 = −11.111111', 9.8, c404.amber, 'start'))
-  g.push(tomVDot(px(0.9), py(0), c404.orange, 4))
-  g.push(tomVHalo(px(0.9) + 10, py(0) - 14, 'the zero-spin ratio (planets roll without spinning)', 9.5, c404.orange, 'start'))
+  g.push(tomVHalo(ourX + 12, 220, 'our set: 27/30 → ωP = −100/9 = −11.111111', 9.8, c404.amber, 'start'))
+  g.push(tomVHalo(400, 150, 'the curve rises toward zero spin as the planet grows — zero is the unattained boundary (TR = TP is impossible)', 9.5, c404.orange, 'middle'))
   g.push(tomVHalo(360, py(-30) - 12, 'the spin deepens as the planet shrinks against the sun — the smallest member spins fastest', 9.5, c404.mid, 'start'))
   g.push(tomVTxt(400, 300, 'every point at ring-fixed, sun-driven 20 rad s⁻¹; the curve is the ledger\u2019s planet row drawn whole', 10, c404.mid))
   g.push(tomVPill(400, 340, 'the planet is a reversed overdrive idler: it holds the fastest internal speed and the fatigue bill', 11.5))
-  return tomVSvg(800, 364, 'The planet spin against the tooth ratio: the curve of planet speed sweeping from positive through zero to minus 100 over 9 radians per second at our tooth ratio of 27 over 30, computed at ring-fixed sun-driven 20 radians per second, with the zero-spin point marked.', g)
+  return tomVSvg(800, 364, 'The planet spin against the tooth ratio: the curve of planet speed from minus 13.3 radians per second at TP over TS 0.75 rising toward zero as the planet grows, computed at ring-fixed sun-driven 20 radians per second, with our set 27 over 30 marked at minus 100 over 9 and zero spin named as the unattained boundary.', g)
 }
 
 // ------------------------------------------------------------------
@@ -273,11 +274,11 @@ const tomVF5 = (): string => {
   g.push(tomVDot(px1, cy, c404.amber, 3.5))
   // the two centre-distance witnesses
   g.push(tomVArrow(cx + 8, cy + 34, px1 - 8, cy + 34, c404.teal, 2))
-  g.push(tomVHalo(cx + (RS + RP) * sc / 2, cy + 50, 'sun→planet = RS + RP = 114 mm', 9.8, c404.teal))
+  g.push(tomVHalo(cx + (RS + RP) * sc / 2, cy + 50, 'sun→planet = 114 mm', 10.5, c404.teal))
   g.push(tomVArrow(px1 + 8, cy + 34, cx + RR * sc - 8, cy + 34, c404.amber, 2))
-  g.push(tomVHalo(cx + ((RS + RP) * sc + RR * sc) / 2 + 6, cy + 50, 'planet→ring = RR − RP = 114 mm', 9.8, c404.amber))
+  g.push(tomVHalo(cx + ((RS + RP) * sc + RR * sc) / 2 + 6, cy + 66, 'planet→ring = 114 mm', 10.5, c404.amber))
   g.push(tomVHalo(cx, cy + 4, 'S', 11, c404.teal, 'end'))
-  g.push(tomVHalo(px1, cy - RP * sc - 9, 'planet 27T', 10, c404.amber))
+  g.push(tomVHalo(px1, cy - RP * sc - 9, 'planet 27T', 10.5, c404.amber))
   // the identity strip
   g.push(tomVRect(430, 66, 344, 210, c404.white, c404.sep, 1.5, 8))
   g.push(tomVTxt(602, 90, 'THE TANGENCY IDENTITY', 10.5, c404.tealInk, 'middle', '700'))
@@ -292,7 +293,7 @@ const tomVF5 = (): string => {
     'and at one module both read 114 mm.',
   ]
   lines.forEach((L, i) => g.push(tomVTxt(448, 118 + i * 19, L, 10.2, i >= 5 ? c404.teal : c404.ink, 'start', i >= 5 ? '700' : '400')))
-  g.push(tomVTxt(400, 306, 'same module for all three members — the pitch radii 60/54/168 ride one cutter family', 10, c404.mid))
+  g.push(tomVHalo(400, 306, 'same module for all three members — the pitch radii 60/54/168 ride one cutter family', 10, c404.mid))
   g.push(tomVPill(400, 344, 'the assembly law is not a convention — it is the tangency identity written in teeth', 11.5))
   return tomVSvg(800, 368, 'The assembly law drawn from tangency: the sun and planet centre distance equal to 114 millimetres and the planet-to-ring distance equal to the same 114 millimetres, forcing the identity ring teeth equals sun teeth plus twice the planet teeth, 84 equals 30 plus twice 27.', g)
 }
@@ -357,7 +358,7 @@ const tomVS2b = (): string => {
   g.push(tomVCirc(cx, cy, 20, c404.panel, c404.teal, 2))
   const pa = (2 * Math.PI) / 3
   g.push(tomVCirc(cx + 38 * Math.cos(pa), cy + 38 * Math.sin(pa), 18, c404.white, c404.amber, 2))
-  g.push(tomVHalo(cx, cy + 32, 'ring in: 20 rad s⁻¹', 9.8, c404.ink))
+  g.push(tomVHalo(cx, cy + 32, 'ring in: 20 rad s⁻¹', 10.5, c404.ink))
   g.push(tomVHalo(cx, cy - 26, 'planets idle-spin on a still arm', 9.5, c404.amber))
   g.push(tomVHalo(cx - 64, cy - 44, 'carrier fixed (the star)', 9.8, c404.orange, 'start'))
   g.push(tomVRect(300, 44, 470, 170, c404.white, c404.sep, 1.5, 8))
@@ -427,8 +428,8 @@ export const lessonTom601: Lesson = {
     { kind: 'para', text: 'The star arrangement deserves one extra line because its planet behaves unusually. With the carrier fixed, the planets are true idlers on still axes — no revolution to mix with their spin — and their spin reads directly from the meshes: the ring drives them at an internal mesh, no flip, so each planet turns (27/84) × 20 = 45/7 = 6.428571 rad s⁻¹. In the star the planets are the calmest they ever get; in the ring-fixed planetary they are the wildest, as the −100/9 reading showed. The same physical wheels hold both jobs; the duty decides the fatigue.' },
     { kind: 'para', text: 'Arrange the three duties side by side and the engineering personality of each emerges. The planetary arrangement is the workhorse: its 19:5 reduction is stiff, its output rides the carrier where big slow torque wants to live, and its housing reaction flows through the ring — the arrangement seat 6.2 prices in full. The solar arrangement is the quiet overdrive: the carrier outruns the input at 280/19, the sun stands still and merely anchors the mesh geometry, and the whole train runs one external flip calmer than its cousin. The star arrangement is the honest reverse: direction flips, magnitude 2.8, planets idling on still axes — the arrangement of choice wherever a compact reverser is worth more than a big ratio. Real automatic gearboxes chain several sets precisely so these personalities can be sequenced: one set\u2019s carrier driving the next set\u2019s sun, clutches selecting the fixed member at each stage, and the whole cascade reading as one product of ledger solves.' },
     { kind: 'heading', text: 'The planet\u2019s own spin' },
-    { kind: 'para', text: 'Plot the planet\u2019s absolute speed against the tooth ledger and the whole behaviour appears at once. With the sun driven at 20 and the ring fixed, the planet\u2019s speed is ωP = ωC − (TS/TP)(ωS − ωC), and every term of it depends on the tooth ratios. At TP/TS near 0.9 the curve crosses zero — there is a tooth census whose planets roll around the carrier without spinning at all, pure revolution. Past that point the curve dives negative and steepens: our census at TP/TS = 27/30 = 0.9 sits just past the zero, spinning at −100/9 = −11.111111 rad s⁻¹. Shrink the planet further and the spin deepens toward the sun\u2019s own rate, because a tiny planet must turn many times per sun revolution to keep both meshes honest. The planet is a reversed overdrive idler: it holds the fastest internal speed in the set and, with it, the fatigue bill — bearing life and tooth wear are planet problems before they are sun problems, which is why real gearboxes carry three or four planets to share the load and why the planet\u2019s bearing is the set\u2019s serviced part.' },
-    { kind: 'figure', caption: 'fig 6.1.5 — the planet-spin curve: zero spin near TP/TS = 0.9, our set just past it at −100/9, the spin deepening as the planet shrinks against the sun.', svg: tomVF4() },
+    { kind: 'para', text: 'Plot the planet\u2019s absolute speed against the tooth ledger and the whole behaviour appears at once. With the sun driven at 20 and the ring fixed, the planet\u2019s speed is ωP = ωC − (TS/TP)(ωS − ωC), and the ledger collapses the curve to one line: ωP = −ωS/(2·TP/TS) — at our sun speed, ωP = −10/r. Zero spin never arrives: setting ωP = 0 forces TR = TP, which the assembly law forbids for positive teeth, so zero is a boundary the curve rises toward and never touches. Our census at TP/TS = 27/30 = 0.9 spins at −100/9 = −11.111111 rad s⁻¹, and every legal census spins negative, the curve rising gently as the planet grows. Shrink the planet instead and the spin deepens fast — past TP/TS = 0.5 the planet even outruns the sun\u2019s own 20 rad s⁻¹ — because a tiny planet must turn many times per sun revolution to keep both meshes honest. The planet is a reversed overdrive idler: it holds the fastest internal speed in the set and, with it, the fatigue bill — bearing life and tooth wear are planet problems before they are sun problems, which is why real gearboxes carry three or four planets to share the load and why the planet\u2019s bearing is the set\u2019s serviced part.' },
+    { kind: 'figure', caption: 'fig 6.1.5 — the planet-spin curve: ωP = −10/r drawn whole, our set at TP/TS = 0.9 marked at −100/9, zero spin the unattained boundary the curve rises toward, the spin deepening as the planet shrinks against the sun.', svg: tomVF4() },
     { kind: 'heading', text: 'The assembly law' },
     { kind: 'para', text: 'One planet, two meshes, one axis. The axis sits at RS + RP = 114 mm from the centre, and the ring\u2019s teeth face it at RR − RP = 114 mm — the equality is forced, not chosen, and dividing both sides by the module m turns it into teeth: TR = TS + 2TP. Our census satisfies it exactly: 84 = 30 + 2 × 27. The law is the first constraint every planetary design must clear, and it ties the three tooth counts together so tightly that choosing two fixes the third. It also explains the even spacing: with three planets at 120° each, assembly demands the counts divide suitably so all three planets can drop into mesh simultaneously — our set, at 30, 27 and 84, assembles cleanly at that spacing, which is why the drawing could show two planets without cheating the geometry.' },
     { kind: 'figure', caption: 'fig 6.1.6 — the assembly law as geometry: the tangency identity RS + RP = RR − RP drawn to scale and rewritten in teeth as TR = TS + 2TP, our census 84 = 30 + 54.', svg: tomVF5() },
@@ -664,7 +665,7 @@ const tomWRect = (x: number, y: number, w: number, h: number, fill = 'none', str
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}${rx ? ` rx="${rx}"` : ''}/>`
 const tomWPill = (cx: number, cy: number, s: string, size = 11.5, color = c405.ink): string => {
   const w = s.length * size * 0.52 + 28
-  return `<rect x="${cx - w / 2}" y="${cy - size * 1.15}" width="${w}" height="${size * 2.3}" rx="${size * 1.15}" fill="#eef4f2" stroke="${c405.teal}" stroke-width="1.4"/><text x="${cx}" y="${cy + size * 0.42}" font-family="${f405}" font-size="${size}" fill="${color}" text-anchor="middle" font-weight="600">${s}</text>`
+  return `<rect x="${cx - w / 2}" y="${cy - size * 1.15}" width="${w}" height="${size * 2.3}" rx="${size * 1.15}" fill="#eef4f2" stroke="${c405.teal}" stroke-width="1.4"/><text x="${cx}" y="${cy + size * 0.42}" font-family="${f405}" font-size="${size}" fill="${color}" text-anchor="middle" font-weight="600" paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">${s}</text>`
 }
 const tomWPoly = (pts: [number, number][], color = c405.ink, w = 2.5, fill = 'none', dash = ''): string =>
   `<polyline points="${pts.map((p) => `${p[0]},${p[1]}`).join(' ')}" fill="${fill}" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
@@ -697,9 +698,9 @@ const tomWF1 = (): string => {
   g.push(tomWArrow(cx, cy - 24, cx, cy - 96, c405.teal, 3))
   g.push(tomWHalo(cx + 10, cy - 88, 'T_S = +120 N·m in', 10.5, c405.teal, 'start'))
   g.push(tomWArrow(cx - 49 - 21, cy, cx - 130, cy, c405.amber, 3))
-  g.push(tomWHalo(cx - 138, cy - 10, 'T_C = −456 N·m out', 10.5, c405.amber, 'end'))
+  g.push(tomWHalo(10, cy - 10, 'T_C = −456 N·m out', 10.5, c405.amber, 'start'))
   g.push(tomWArrow(cx + 74, cy + 40, cx + 132, cy + 74, c405.red, 3))
-  g.push(tomWHalo(cx + 138, cy + 84, 'T_R = +336 N·m into the housing', 10.5, c405.red, 'start'))
+  g.push(tomWHalo(cx + 138, cy + 58, 'T_R = +336 N·m into the housing', 10.5, c405.red, 'start'))
   g.push(tomWHalo(cx, cy + 4, 'S', 11, c405.teal, 'end'))
   g.push(tomWHalo(cx - 60, cy - 30, 'ring (fixed)', 9.5, c405.mid))
   // the balance strip
@@ -709,7 +710,7 @@ const tomWF1 = (): string => {
   g.push(tomWTxt(620, 138, 'T_S + T_R + T_C = 0', 10.5, c405.teal, 'middle', '700'))
   g.push(tomWTxt(620, 164, 'no couple: the meshes are internal,', 9.6, c405.mid, 'middle'))
   g.push(tomWTxt(620, 184, 'all three axes carry the centre', 9.6, c405.mid, 'middle'))
-  g.push(tomWTxt(400, 246, 'the ring holds its torque without turning — a reaction, not a loss', 10, c405.mid))
+  g.push(tomWTxt(480, 246, 'the ring holds 336 N·m without turning — a reaction, not a loss', 10, c405.mid))
   g.push(tomWPill(400, 284, 'three torques, one line, closed exactly — the balance is the whole machine\u2019s statics', 11.5))
   return tomWSvg(800, 308, 'The torque free-body of the planetary set: the sun input torque of 120 newton metres, the carrier output torque of minus 456 newton metres and the ring reaction of 336 newton metres drawn on the set, closing the balance exactly to zero with no couple because the meshes are internal.', g)
 }
@@ -754,7 +755,7 @@ const tomWF3 = (): string => {
   g.push(tomWTxt(400, 20, 'THE TORQUE RATIOS — OUTPUT AND HOUSING AGAINST THE TOOTH LEDGER', 11.5, c405.ink))
   const x0 = 110, x1 = 690, y0 = 250
   const px = (v: number): number => x0 + ((x1 - x0) * (v - 1)) / 4
-  const py = (w: number): number => y0 - ((w + 1) * 170) / 7
+  const py = (w: number): number => y0 - ((w + 6) * 170) / 11
   g.push(tomWArrow(x0 - 16, y0 + 4, x0 - 16, 56, c405.mid, 1.8))
   g.push(tomWArrow(x0 - 6, y0, x1 + 22, y0, c405.mid, 1.8))
   g.push(tomWTxt(x0 - 26, 68, 'T/T_S', 10, c405.mid, 'end'))
@@ -763,9 +764,9 @@ const tomWF3 = (): string => {
     g.push(tomWLine(px(v), y0, px(v), y0 + 4, c405.sep, 1.3))
     g.push(tomWTxt(px(v), y0 + 16, String(v), 9.5, c405.mid))
   }
-  for (const w of [0, 2, 4, 6]) {
+  for (const w of [-4, -2, 0, 2, 4]) {
     g.push(tomWLine(x0 - 6, py(w), x1, py(w), c405.sep, 1, '3 4'))
-    g.push(tomWHalo(x0 + 4, py(w) - 4, String(w), 9.5, c405.mid, 'start'))
+    g.push(tomWHalo(x0 + 4, py(w) - 6, String(w), 9.5, c405.mid, 'start'))
   }
   // T_C/T_S = -(1 + TR/TS); T_R/T_S = TR/TS
   const out: [number, number][] = []
@@ -781,8 +782,8 @@ const tomWF3 = (): string => {
   g.push(tomWHalo(ourX + 14, py(-3.8) - 10, 'our output: −19/5 = −3.8', 9.8, c405.amber, 'start'))
   g.push(tomWDot(ourX, py(2.8), c405.red, 5))
   g.push(tomWHalo(ourX + 14, py(2.8) + 18, 'our housing: +2.8', 9.8, c405.red, 'start'))
-  g.push(tomWHalo(300, py(-1) - 12, 'output torque = −(1 + TR/TS)·T_S — the reduction written in torque', 9.5, c405.mid, 'start'))
-  g.push(tomWHalo(470, py(1) + 20, 'housing torque = +(TR/TS)·T_S — the reaction share', 9.5, c405.mid, 'start'))
+  g.push(tomWHalo(170, 174, 'output torque = −(1 + TR/TS)·T_S — the reduction written in torque', 9.5, c405.mid, 'start'))
+  g.push(tomWHalo(500, 66, 'housing torque = +(TR/TS)·T_S — the reaction share', 9.5, c405.mid, 'start'))
   g.push(tomVTxtFix())
   return tomWSvg(800, 340, 'The torque-ratio graph: the output torque ratio sweeping as minus one plus the tooth ratio and the housing reaction as plus the tooth ratio, with our register marked at output minus 3.8 and housing plus 2.8.', g)
 }
@@ -829,7 +830,7 @@ const tomWF5 = (): string => {
     const x = bx + i * (bw + gap)
     const bh = B[1] * scale
     g.push(tomWRect(x, y0 - bh, bw, bh, B[2], '', 0, 4))
-    g.push(tomWTxt(x + bw / 2, y0 - bh - 8, String(B[1]), 11, c405.ink, 'middle', '700'))
+    g.push(tomWTxt(x + bw / 2, y0 - bh + 18, String(B[1]), 11, '#ffffff', 'middle', '700'))
     g.push(tomWTxt(x + bw / 2, y0 + 18, B[0], 10.5, c405.tealInk, 'middle', '700'))
   })
   g.push(tomWLine(bx - 12, y0, bx + 3 * (bw + gap) - 30, y0, c405.mid, 1.8))
