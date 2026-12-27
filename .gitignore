@@ -83,6 +83,8 @@ server.log
 # exception: maths RUN 159 ch.5 pin engine + rider battery + assembler + verifier
 !/scripts/pin_check_cg5.py
 !/scripts/e2e-cg4.sh
+# exception: the maths-lane ch.5 e2e battery (the RUN 160 ship)
+!/scripts/e2e-cg5.sh
 !/scripts/assemble_cg5.py
 !/scripts/verify-book6-ch05.ts
 # exception: the maths-lane e2e rider battery (the RUN 149 debt, run 150)

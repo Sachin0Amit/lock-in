@@ -323,14 +323,14 @@ export const lessonCg501: Lesson = {
       items: [
         {
           q: 'For every point P(x₁, y₁) on the parabola y² = 4ax, the focal distance SP equals',
-          options: ['y₁ + 2a', 'x₁ − a', '2x₁', 'x₁ + a', '√(x₁² + y₁²)'],
-          answer: 3,
+          options: ['y₁ + 2a', 'x₁ + a', 'x₁ − a', '2x₁', '√(x₁² + y₁²)'],
+          answer: 1,
           explain: 'Squaring SP and substituting y₁² = 4ax₁ gives SP² = (x₁ − a)² + 4ax₁ = (x₁ + a)², so SP = x₁ + a — the focal distance identity (5.2), certified at (12, 12) on the workhorse where 12 + 3 = 15. x₁ − a is the gap to the focus measured along x but with the wrong sign (it would vanish at the vertex, where SP = a); 2x₁ doubles nothing real; √(x₁² + y₁²) is the distance to the VERTEX, not the focus — at (12, 12) it reads √288 ≈ 16.97, not 15; and y₁ + 2a is a coordinate mash with no geometric meaning.',
         },
         {
           q: 'The parabola with focus (0, −a) and directrix y = a has standard equation',
-          options: ['y² = 4ax', 'y² = −4ax', 'x² = 4ay', 'y² = 4ay', 'x² = −4ay'],
-          answer: 4,
+          options: ['x² = −4ay', 'y² = 4ax', 'y² = −4ax', 'x² = 4ay', 'y² = 4ay'],
+          answer: 0,
           explain: 'The axis is the y-axis (focus and directrix both sit on it) and the focus lies BELOW the directrix, so the curve opens downward — the x² = −4ay row of Table 1. The pinned construction ran exactly this recipe with a = 3: focus (0, −3), directrix y = 3, equation x² = −12y, witness (−6, −3) with SP = PM = 6. y² = 4ax and y² = −4ax have their axes along x (the directrix would be vertical, not horizontal); x² = 4ay opens UP with focus (0, a) — the sign steers; y² = 4ay is not a standard form at all (both variables squared on the wrong sides).',
         },
         {
@@ -341,14 +341,14 @@ export const lessonCg501: Lesson = {
         },
         {
           q: 'On y² = 12x the position value S₁ = y₁² − 4ax₁ at the point (10, 4) reads',
-          options: ['+104, so the point is outside', '−104, so the point is inside', '−104, so the point is outside', '+104, so the point is inside', '0, so the point is on the curve'],
-          answer: 1,
+          options: ['+104, so the point is outside', '−104, so the point is outside', '−104, so the point is inside', '+104, so the point is inside', '0, so the point is on the curve'],
+          answer: 2,
           explain: 'S₁ = 4² − 12·10 = 16 − 120 = −104. The sign is negative, which places (10, 4) on the concave side WITH the focus — inside (Figure 6). This is the pinned trap: x = 10 looks far along the axis, but at height y = 4 the curve has only reached x = 16/12 ≈ 1.33, so the point is deep in the interior. +104 gets the arithmetic backwards (120 − 16); either sign paired with the wrong region reverses the rule of (5.4); and 0 would mean the point sits exactly ON the curve — but 16 ≠ 120.',
         },
         {
           q: 'The chord of y² = 12x bisected at (2, 4) has equation',
-          options: ['y = x', '3y − 2x = 4', '2y − 3x = 2', 'y = 2x − 4', 'x = 2'],
-          answer: 2,
+          options: ['y = x', '3y − 2x = 4', 'y = 2x − 4', 'x = 2', '2y − 3x = 2'],
+          answer: 4,
           explain: 'T = S₁: the position value is S₁ = 16 − 24 = −8, the tangent expression is 4y − 6(x + 2), and the chord reads 4y − 6(x + 2) = −8, which simplifies to 2y − 3x = 2 (Figure 7). Its ends (2 ± 4√2/3, 4 ± 2√2) average to exactly (2, 4). y = x is the chord bisected at (6, 6) — its ends (0, 0) and (12, 12) average to (6, 6), not (2, 4); 3y − 2x = 4 and y = 2x − 4 pass near (2, 4) but their intersection chords do not bisect there (run the T = S₁ machine and the constants disagree); x = 2 is the vertical line through the midpoint, which cuts the curve at (2, ±√24) averaging to (2, 0).',
         },
       ],

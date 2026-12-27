@@ -40,7 +40,7 @@ solution figs ≥ 3 / caret law 0 + no raw $ / aria+viewBox all / pins from pin_
 shipped strings).
 
 ## Seated quiz keys (probed FREE vs the live library census at assembly)
-cg501 34012 · cg502 41203 · cg503 20431 (each pairwise-distinct, disjoint vs 1,077 live keys checked in verify).
+cg501 10024 · cg502 13212 · cg503 10043 (re-seated at RUN 160 assembly vs the LIVE 1,152-key census — the RUN 159 planned 34012/41203/20431 had been taken by dld-map-method-two-three-vars and the-linux-practice-pole; FIRST-SHIPPED-STANDS, pure option reorders).
 
 ## Staged seats (write-early-often; the amendment-5 ladder)
 Per seat: `docs/research/cg-ch05-wip/part-cg5NN-helpers.ts` (pure SVG builders, slate family, caret-free,

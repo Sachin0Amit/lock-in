@@ -3,15 +3,17 @@ import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
 
 /**
  * Coordinate Geometry — the sixth book of the Mathematics shelf.
  *
- * STATUS: IN-PROGRESS (maths lane RUNS 148-158, 2026-12-08/12-23) — ch.1 'The
+ * STATUS: IN-PROGRESS (maths lane RUNS 148-160, 2026-12-08/12-28) — ch.1 'The
  * Coordinate System and the Locus Idea' COMPLETE (6/6), ch.2 'Straight Lines'
  * COMPLETE (5/5, RUNS 150-152), ch.3 'Pair of Straight Lines' COMPLETE (3/3,
- * RUNS 155-156) and ch.4 'The Circle' COMPLETE (5/5, RUNS 157-158).
- * Chapters 5-13 planned. Lesson ids use the `cg-` prefix (verified
+ * RUNS 155-156), ch.4 'The Circle' COMPLETE (5/5, RUNS 157-158) and ch.5 'The
+ * Parabola' COMPLETE (3/3, RUNS 159-160 — seat 5.3 ELI5-voiced per amendment 17).
+ * Chapters 6-13 planned. Lesson ids use the `cg-` prefix (verified
  * unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Elementary Algebra chapter 10
@@ -59,20 +61,7 @@ const chapters: Chapter[] = [
   chapter2,
   chapter3,
   chapter4,
-  {
-    number: 5,
-    slug: 'the-parabola',
-    title: 'The Parabola',
-    summary:
-      'The first conic, met as the locus of a point equidistant from focus and directrix: the standard equation and its four forms, shifted axes, focus\u2013directrix constructions, the focal chord and its properties, position of a point, the parametric form, tangents (all forms), the pair of tangents, properties of tangents, normals from an external point, and conormal points. Advanced Algebra\u2019s vertex-form optimization cross-referenced — the parabola is the same object both books claim.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Focus, Directrix and the Standard Parabola',
-      'Focal Chords and the Parametric Form',
-      'Tangents and Normals to the Parabola',
-    ],
-  },
+  chapter5,
   {
     number: 6,
     slug: 'the-ellipse',

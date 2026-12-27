@@ -106,14 +106,14 @@ export const cg501ConeCutsSvg = (ariaLabel: string, description: string): string
 
 /* ---------- figure 2: the focus–directrix construction on y² = 12x ---------- */
 export const cg501ConstructionSvg = (ariaLabel: string, description: string): string => {
-  const X = (x: number) => 200 + 14 * x
-  const Y = (y: number) => 280 - 14 * y
+  const X = (x: number) => 200 + 12 * x
+  const Y = (y: number) => 240 - 12 * y
   const body =
     cg501Rect(0, 0, 560, 420, cg501C.white) +
     cg501Axes(X(0), Y(0), 180, 150) +
     cg501Line(X(-3), 60, X(-3), 400, cg501C.red, 2.5, '7 5') +
     cg501Txt(X(-3), 48, 'directrix x = −3', 12, cg501C.red) +
-    cg501Parab(X(0) - 14 * 0, Y(0), 14, 19.5) +
+    cg501Parab(X(0) - 12 * 0, Y(0), 12, 16) +
     cg501Dot(X(3), Y(0), cg501C.teal, 5) +
     cg501Halo(X(3) + 4, Y(0) - 12, 'focus S(3, 0)', 12, cg501C.teal, 'start') +
     /* witness (3,6): SP vertical = 6, PM horizontal = 6 */
@@ -141,7 +141,12 @@ export const cg501FourFormsSvg = (ariaLabel: string, description: string): strin
     if (dir === 'l') d = `<path d="M ${cx} ${cy} Q ${cx - s * 1.2} ${cy - s * 1.7} ${cx - s * 2.4} ${cy - s * 3.2} M ${cx} ${cy} Q ${cx - s * 1.2} ${cy + s * 1.7} ${cx - s * 2.4} ${cy + s * 3.2}" stroke="${color}" stroke-width="3" fill="none"/>` + cg501Dot(cx - s, cy, color, 4)
     if (dir === 'u') d = `<path d="M ${cx} ${cy} Q ${cx - s * 1.7} ${cy - s * 1.2} ${cx - s * 3.2} ${cy - s * 2.4} M ${cx} ${cy} Q ${cx + s * 1.7} ${cy - s * 1.2} ${cx + s * 3.2} ${cy - s * 2.4}" stroke="${color}" stroke-width="3" fill="none"/>` + cg501Dot(cx, cy - s, color, 4)
     if (dir === 'd') d = `<path d="M ${cx} ${cy} Q ${cx - s * 1.7} ${cy + s * 1.2} ${cx - s * 3.2} ${cy + s * 2.4} M ${cx} ${cy} Q ${cx + s * 1.7} ${cy + s * 1.2} ${cx + s * 3.2} ${cy + s * 2.4}" stroke="${color}" stroke-width="3" fill="none"/>` + cg501Dot(cx, cy + s, color, 4)
-    return d + cg501Txt(cx, cy + 26, lab, 12.5, color, 'middle', '700') + cg501Txt(cx, cy + 42, focusLab, 10.5, cg501C.sec)
+    let lx = cx, ly = cy + 26, anch = 'middle'
+    if (dir === 'r') { lx = cx + s * 2.4 + 12; ly = cy + 2; anch = 'start' }
+    if (dir === 'l') { lx = cx - s * 2.4 - 12; ly = cy + 2; anch = 'end' }
+    if (dir === 'u') { lx = cx; ly = cy - s * 2.4 - 26; anch = 'middle' }
+    if (dir === 'd') { lx = cx; ly = cy + s * 2.4 + 18; anch = 'middle' }
+    return d + cg501Txt(lx, ly, lab, 12.5, color, anch, '700') + cg501Txt(lx, ly + 16, focusLab, 10.5, cg501C.sec, anch)
   }
   const body = cg501Rect(0, 0, 480, 380, cg501C.white) +
     cg501Line(240, 24, 240, 356, cg501C.light, 1.6, '6 5') +

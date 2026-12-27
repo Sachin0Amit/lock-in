@@ -231,6 +231,36 @@ export const lessonCg502: Lesson = {
       kind: 'para',
       text: 'The worked example is worth a second look because of what it certifies about the WHOLE family at once. The end coordinates carried irrational parts ($\\pm 12\\sqrt5$) yet every aggregate came out rational: the length 60, the segment sum 60, the segment product 180, the reciprocal sum 1/3. That is the deep pattern of this lesson — the parameter algebra packages the irrationality into the coordinates while the chord’s global quantities stay rational functions of the slope. The sum of the two focal segments is $a(2 + t_1^2 + t_2^2)$ with $t_1 + t_2 = 2/m$ and $t_1t_2 = -1$, so $t_1^2 + t_2^2 = 4/m^2 + 2$ and the sum reads $a(4/m^2 + 4) = 4a(1 + m^2)/m^2$ — which is exactly the chord length (5.16). The focal chord’s length IS the sum of its focal segments, a fact so natural it hides in plain sight, The segment product then follows from the two identities together: $SP_1 + SP_2 = L$ and $2SP_1SP_2/(SP_1 + SP_2) = 2a$ together force $SP_1SP_2 = aL$. On the worked example: $aL = 3 \\cdot 60 = 180$ — the product computed directly. Every focal chord is thus priced by two numbers, its slope and its length, and both come from the same quadratic $mt^2 - 2t - m = 0$.',
     },
+    {
+      kind: 'para',
+      text: 'The two pinned lengths deserve one more walk, because their SUM and PRODUCT are worth pricing too. The perpendicular pair ran $L = 75/4$ and $L\prime = 100/3$: the sum is $75/4 + 100/3 = 225/12 + 400/12 = 625/12$, and the product is $75/4 \cdot 100/3 = 7500/12 = 625$ — a perfect square, and no accident: $L L\prime = 16 a^2 (1 + m^2)^2 / m^2$ for partners $m$ and $-1/m$, so on the pinned pair $16 \cdot 9 \cdot (25/9)^2 / (16/9) = 144 \cdot 625/144 = 625$. The reciprocal identity (5.17) then reads $1/L + 1/L\prime = L + L\prime$ over the product: $(625/12)/625 = 1/12$ — the same $1/(4a)$, recovered from two aggregates the formula never mentioned. Every road through the pinned pair lands on the same twelve.',
+    },
+    {
+      kind: 'callout',
+      tone: 'insight',
+      title: 'Why the parameter beats the coordinates',
+      text: 'Try pricing the slope-4/3 focal chord in raw coordinates: solve the line against the curve, extract two square-root-bearing points, subtract, simplify. The parameter road: $t_1 = 2$, $t_2 = -1/2$, done in one line. That is the whole argument of this lesson in miniature — a good parametrization turns chord geometry into polynomial algebra, and polynomial algebra never surprises you. Keep both skills: coordinates for pictures, parameters for pricing.',
+    },
+    {
+      kind: 'para',
+      text: 'The slope-1 focal chord\'s focal segments carry the harmonic identity into irrational territory, exactly as the worked example promised. The ends are $t = 1 \pm \sqrt2$, so $SP_1 = 3(1 + (1 + \sqrt2)^2) = 3(4 + 2\sqrt2) = 12 + 6\sqrt2 \approx 20.49$ and $SP_2 = 3(1 + (1 - \sqrt2)^2) = 3(4 - 2\sqrt2) = 12 - 6\sqrt2 \approx 3.51$. Their sum: $24$ — the whole chord, as the worked example certified. Their product: $(12 + 6\sqrt2)(12 - 6\sqrt2) = 144 - 72 = 72$, the irrationality annihilated. The harmonic mean: $2 \cdot 72 / 24 = 6 = 2a$ — the semi-latus rectum, reached through a chord whose ends carry $\sqrt2$ in every coordinate. The reciprocal identity also holds: $1/(12 + 6\sqrt2) + 1/(12 - 6\sqrt2) = 24/72 = 1/3 = 1/a$. Every aggregate of this chord is rational even though the chord is not.',
+    },
+    {
+      kind: 'para',
+      text: 'One more honest reading, of the LADDER the family climbs. As the slope $m$ grows from 0 toward infinity, $L(m) = 4a(1 + m^2)/m^2$ falls from infinity toward the floor $4a = 12$: a shallow grazing chord is enormous, a steep chord approaches the latus rectum, and NO focal chord is ever shorter than $4a$. The pinned pair sits on the ladder at $18.75$ and $33.33$, the slope-1 chord at $24$, the latus rectum at the floor itself. The perpendicular-pair identity (5.17) is the ladder\'s bookkeeping law: two rungs whose slopes multiply to $-1$ must together satisfy $1/L + 1/L\prime = 1/12$, so a short rung forces its perpendicular partner to be long — $18.75$ pairs with $33.33$, never two short rungs at once. Figure 5 shows the pair; the formula shows the law.',
+    },
+    {
+      kind: 'para',
+      text: 'A caution the exercises will make you earn: the focal chord condition $t_1 t_2 = -1$ is a TEST, not a construction. Given two parameters, multiply them — if the product is $-1$ the chord passes through the focus, and if not it misses, and the miss can be expensive. The pinned non-focal chord joined $P(2) = (12, 12)$ to $P(3) = (27, 18)$: the product is $6$, so the chord $5y = 2x + 36$ misses the focus by a wide margin (at $(3, 0)$ the line reads $0$ on the left and $42$ on the right). The lesson\'s exercises ran this test in both directions — the chord through $P(2)$ and $P(3)$ fails, the chord through $P(3)$ and $P(-1/3)$ passes with product $-1$ and lands exactly on $4y = 3x - 9$ through the focus. One multiplication, one verdict.',
+    },
+    {
+      kind: 'para',
+      text: 'The pinned slope-4/3 chord hides one more identity worth naming: its length EQUALS the sum of its focal segments. The segments are $SP_1 = 15$ and $SP_2 = 15/4$, and their sum is $15 + 15/4 = 75/4 = 18.75$ — exactly the length (5.16) delivered, and exactly the direct distance the body certified. That is no coincidence: the two ends of a focal chord lie on OPPOSITE sides of the focus, so walking the chord from end to end walks $SP_1$ and then $SP_2$, and the length formula $4a(1 + m^2)/m^2$ is just that walk algebraized — $a(2 + t_1^2 + t_2^2)$ with $t_1 + t_2 = 2/m$, $t_1 t_2 = -1$. The same walk runs on the perpendicular partner: its parameters are $t = 1/3$ and $t = -3$, so its segments are $SP(1/3) = 3(1 + 1/9) = 10/3$ and $SP(-3) = 3(1 + 9) = 30$, summing to $100/3$ — the partner\'s length again. Every focal chord is two focal segments laid nose to tail, and (5.16) prices the walk.',
+    },
+    {
+      kind: 'para',
+      text: 'The midpoint formula earns a final promotion. On the pinned focal chord the midpoint read $(51/8, 9/2)$, and its y-coordinate $a(t_1 + t_2) = 3 \cdot 3/2 = 9/2$ needed only the PARAMETER SUM — no square roots, no coordinate averaging. On the slope-1 chord the parameters are $1 \pm \sqrt2$, so the midpoint arrives instantly: $a(t_1 + t_2) = 3 \cdot 2 = 6$ and $a(t_1^2 + t_2^2)/2 = 3 \cdot 6 / 2 = 9$ — the point $(9, 6)$, sitting on the line $y = x - 3$ as it must ($6 = 9 - 3$). For the general focal chord the midpoint lives at $\left(a(t_1^2 + t_2^2)/2,\, a(t_1 + t_2)\right) = \left(a(4/m^2 + 2)/2,\, 2a/m\right)$ — the y-coordinate reads the slope directly, $2a/m$, and the whole family of midpoints traces the curve $y^2 = 2a x$ … the DIGRESSION the next chapter\'s ellipse will polish. For now, keep the habit: midpoints from parameter sums, lengths from (5.16), verdicts from the product $t_1 t_2$.',
+    },
     /* -------------------------------------------------------------- */
     {
       kind: 'heading',
@@ -376,6 +406,17 @@ export const lessonCg502: Lesson = {
               ],
               answer: 'midpoint (51/8, 9/2) = (6.375, 4.5) by both routes.',
             },
+            {
+              q: 'For the focal chord of y² = 12x with slope m = 3/4, find its length by (5.16) and the length of its perpendicular partner, then verify 1/L + 1/L′ = 1/12.',
+              solution: [
+                'Split: (5.16) with a = 3, m = 3/4: L = 12(1 + 9/16)/(9/16) = 12·(25/16)·(16/9) = 100/3.',
+                'Take: the partner has m′ = −4/3, so L′ = 12(1 + 16/9)/(16/9) = 12·(25/9)·(9/16) = 75/4.',
+                'Now: verify the pinned chord directly: the parameters solve (3/4)t² − 2t − 3/4 = 0, i.e. 3t² − 8t − 3 = 0, so t = 3 and t = −1/3 — ends (27, 18) and (1/3, −2), the pinned focal chord 4y = 3x − 9.',
+                'Now: direct length: √((27 − 1/3)² + (18 + 2)²) = √(6400/9 + 400) = √(10000/9) = 100/3 — the formula certified.',
+                'Hence: 1/L + 1/L′ = 3/100 + 4/75 = 9/300 + 16/300 = 25/300 = 1/12 = 1/(4a) — the identity (5.17) holds.',
+              ],
+              answer: 'L = 100/3, L′ = 75/4; 3/100 + 4/75 = 1/12 = 1/(4a).',
+            },
           ],
         },
         {
@@ -400,6 +441,16 @@ export const lessonCg502: Lesson = {
                 'Hence: √(2025/16 + 225) = √(5625/16) = 75/4 — both roads give 18.75 exactly.',
               ],
               answer: 'L = 75/4 = 18.75 by formula and by direct distance.',
+            },
+            {
+              q: 'Compute the two focal segments of the slope-1 focal chord of y² = 12x and verify their harmonic mean is the semi-latus rectum.',
+              solution: [
+                'Split: the ends are t = 1 ± √2, so SP(t) = 3(1 + t²) with t² = 3 ± 2√2.',
+                'Take: SP₁ = 3(4 + 2√2) = 12 + 6√2 ≈ 20.49 and SP₂ = 3(4 − 2√2) = 12 − 6√2 ≈ 3.51.',
+                'Now: the sum 24 is the whole chord (5.16 at m = 1); the product (12 + 6√2)(12 − 6√2) = 144 − 72 = 72.',
+                'Hence: harmonic mean 2·72/24 = 6 = 2a; and 1/SP₁ + 1/SP₂ = 24/72 = 1/3 = 1/a — rational aggregates from an irrational chord.',
+              ],
+              answer: 'segments 12 ± 6√2; harmonic mean 2·72/24 = 6 = 2a.',
             },
           ],
         },

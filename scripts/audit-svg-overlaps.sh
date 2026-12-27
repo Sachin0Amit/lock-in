@@ -52,6 +52,7 @@ for L in "${LESSONS[@]}"; do
     qchem-*) BOOK_BASE="http://localhost:3000/book/quantum-chemistry/lesson" ;;
     db-*) BOOK_BASE="${LESSON_DB_BASE:-http://localhost:3100}/book/database-management-systems/lesson" ;;
     alg-*) BOOK_BASE="http://localhost:3000/book/algorithms/lesson" ;;
+    cg-*) BOOK_BASE="${LESSON_CG_BASE:-http://localhost:3000}/book/coordinate-geometry/lesson" ;;
     *) BOOK_BASE="$BASE" ;;
   esac
   agent-browser open "$BOOK_BASE/$L" >/dev/null 2>&1

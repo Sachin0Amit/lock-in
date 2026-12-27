@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-28 02:38:57 (Asia/Kolkata)",
+  "generated": "2026-12-28 02:58:57 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -17746,7 +17746,7 @@
         "description": "The book where geometry and algebra fuse completely. The coordinate system and the locus idea; straight lines in every form; the pair of lines; the circle with its radical-axis theory; the three conics — parabola, ellipse, hyperbola — each with tangents, normals, parametric forms and famous properties; then the unified conic family with eccentricity as the dial. The third dimension follows: points, spheres and direction cosines, vector algebra with its three products, and lines and planes in space including skew lines. Every formula derived; Geometry’s theorems cross-referenced where the algebra leans on them; Advanced Algebra’s quadratic work cashed as the second-degree family. Cross-references Elementary Algebra, Geometry, Advanced Algebra and Trigonometry; hands off to Differential Calculus, with Multivariable Calculus named as the sequel.",
         "status": "in-progress",
         "chaptersPlanned": 13,
-        "chaptersWritten": 4,
+        "chaptersWritten": 5,
         "chapters": [
           {
             "number": 1,
@@ -19050,16 +19050,199 @@
             "number": 5,
             "slug": "the-parabola",
             "title": "The Parabola",
-            "summary": "The first conic, met as the locus of a point equidistant from focus and directrix: the standard equation and its four forms, shifted axes, focus–directrix constructions, the focal chord and its properties, position of a point, the parametric form, tangents (all forms), the pair of tangents, properties of tangents, normals from an external point, and conormal points. Advanced Algebra’s vertex-form optimization cross-referenced — the parabola is the same object both books claim.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Focus, Directrix and the Standard Parabola",
-              "Focal Chords and the Parametric Form",
-              "Tangents and Normals to the Parabola"
+            "summary": "The first conic, met as the locus of a point equidistant from focus and directrix: the standard equation and its four forms, the latus rectum and shifted axes, the parametric point (at², 2at) and the focal chord condition t₁t₂ = −1, the harmonic mean of focal segments, the tangent in point, slope and parametric forms, the pair of tangents T² = SS₁ and the chord of contact, tangents meeting on the directrix, the normal in all three dresses with its constant subnormal 2a, the three-normals cubic with conormal points summing to zero, and the reflection property that powers every headlight.",
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "cg-focus-directrix-standard-parabola",
+                "number": "5.1",
+                "title": "Focus, Directrix and the Standard Parabola",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6178,
+                "readMins": 31,
+                "concepts": [
+                  "the equidistance definition",
+                  "the derivation of y² = 4ax",
+                  "the four standard forms",
+                  "the latus rectum",
+                  "shifted-axis forms",
+                  "position of a point S₁",
+                  "the bisected chord T = S₁"
+                ],
+                "objectives": [
+                  "State the conic definition — the locus of points whose distance to a fixed focus equals their distance to a fixed directrix — and explain why e = 1 picks out the parabola from the four plane cuts of the double cone",
+                  "Derive y² = 4ax from SP = PM with focus (a, 0) and directrix x = −a, and certify the identity SP = x + a on the chapter workhorse y² = 12x with the pinned witnesses P(3, 6) and Q(12, 12), whose focal distances are 6 and 15",
+                  "Read focus, directrix and latus-rectum ends straight off each of the four standard forms — y² = 4ax, y² = −4ax, x² = 4ay, x² = −4ay — and rebuild the equation from a given focus and directrix, as in the pinned constructions x² = −12y, y² = 20x and x² = 8y",
+                  "Shift the vertex anywhere on the plane: convert vertex (2, 1) with focus (5, 1) into (y − 1)² = 12(x − 2) with directrix x = −1, and certify the witness point (5, 7) by SP = PM = 6",
+                  "Locate any point relative to the parabola by one evaluation of S₁ = y₁² − 4ax₁ — the pinned probes (1, 3), (0, 5) and (10, 4) on y² = 12x land inside, outside and inside again",
+                  "Write down the chord of y² = 4ax bisected at a given midpoint via T = S₁, and verify the pinned chord 2y − 3x = 2 through the symmetric ends (2 ± 4√2/3, 4 ± 2√2) whose midpoint is exactly (2, 4)"
+                ],
+                "prerequisites": [
+                  "cg-homogenization-curves-through-origin",
+                  "cg-orthogonal-coaxal-systems"
+                ],
+                "sources": [
+                  "cg-ch05-cengage-m3-05",
+                  "cg-ch05-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 19,
+                  "callout": 4,
+                  "heading": 10,
+                  "figure": 7,
+                  "derivation": 2,
+                  "equation": 4,
+                  "table": 1,
+                  "example": 3,
+                  "terms": 1,
+                  "formula": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 1,
+                  "L5": 1
+                },
+                "exerciseQuestions": 10,
+                "termsDefined": 9
+              },
+              {
+                "id": "cg-focal-chords-parametric-form",
+                "number": "5.2",
+                "title": "Focal Chords and the Parametric Form",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6028,
+                "readMins": 30,
+                "concepts": [
+                  "the parametric point (at², 2at)",
+                  "the focal chord condition t₁t₂ = −1",
+                  "focal segments and the harmonic mean",
+                  "the focal chord length formula",
+                  "perpendicular focal chords",
+                  "the chord through two parameters"
+                ],
+                "objectives": [
+                  "Parametrize the parabola y² = 4ax as P(t) = (at², 2at), read the workhorse parametrization P(t) = (3t², 6t) on y² = 12x, and certify the pinned point P(2) = (12, 12) whose focal distance is SP = a(1 + t²) = 15",
+                  "Write the chord through P(t₁) and P(t₂) as (t₁ + t₂)y = 2x + 2at₁t₂, verify it on the pinned pair t₁ = 1, t₂ = 2 of the workhorse — (1 + 2)·6 = 2·3 + 6·2 and (1 + 2)·12 = 2·12 + 6·2 — and locate its midpoint at (a(t₁² + t₂²)/2, a(t₁ + t₂))",
+                  "Prove and apply the focal chord condition t₁t₂ = −1 on the pinned chord joining P(2) = (12, 12) to P(−½) = (0.75, −3): slope 4/3, line y = (4/3)(x − 3) through the focus (3, 0), chord equation (3/2)y = 2x − 6",
+                  "Read the focal segments SP(t) = a(1 + t²) off any focal chord and price them by the harmonic mean: the pinned 15 and 15/4 give 1/15 + 4/15 = 1/3 = 1/a, so the semi-latus rectum 6 = 2a is the harmonic mean",
+                  "Compute focal chord lengths two ways — directly and by L = 4a(1 + m²)/m² — with the pinned slope m = 4/3 giving L = 75/4 = 18.75 both ways, and the perpendicular pair m = 4/3, m′ = −3/4 giving 1/L + 1/L′ = 4/75 + 3/100 = 1/12 = 1/(4a)",
+                  "Handle the slope-1 focal chord exactly: parameters t = 1 ± √2, ends (9 ± 6√2, 6 ± 6√2), length 24 = 4a(1 + 1)/1 — every coordinate verified on y² = 12x"
+                ],
+                "prerequisites": [
+                  "cg-focus-directrix-standard-parabola",
+                  "cg-orthogonal-coaxal-systems"
+                ],
+                "sources": [
+                  "cg-ch05-cengage-m3-05",
+                  "cg-ch05-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 25,
+                  "callout": 4,
+                  "heading": 8,
+                  "equation": 7,
+                  "figure": 7,
+                  "derivation": 1,
+                  "example": 1,
+                  "terms": 1,
+                  "formula": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 4,
+                  "L3": 3,
+                  "L4": 1,
+                  "L5": 1
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              },
+              {
+                "id": "cg-tangents-normals-parabola",
+                "number": "5.3",
+                "title": "Tangents and Normals to the Parabola",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6146,
+                "readMins": 31,
+                "concepts": [
+                  "the tangent point form yy₁ = 2a(x + x₁)",
+                  "the slope form y = mx + a/m",
+                  "the pair of tangents T² = SS₁",
+                  "the chord of contact T = 0",
+                  "the normal and its slope form",
+                  "three normals and conormal points"
+                ],
+                "objectives": [
+                  "Write the tangent at any point (x₁, y₁) of y² = 4ax as yy₁ = 2a(x + x₁), certify it on the pinned (3, 6) of the workhorse — 6y = 6(x + 3), the line y = x + 3 of slope 1 — and read the parametric tangent ty = x + at² at t = 2 as 2y = x + 12 with slope 1/t = 1/2",
+                  "Use the slope form y = mx + a/m with contact (a/m², 2a/m): the pinned m = 4/3 gives y = (4/3)x + 9/4 touching at (27/16, 9/2), and the double-root check 256x² − 864x + 729 = 0 proves the touch honestly",
+                  "Locate the meeting point of the tangents at parameters t₁ and t₂ as (at₁t₂, a(t₁ + t₂)) — the pinned focal chord t₁ = 2, t₂ = −½ meets at (−3, 9/2), ON the directrix x = −3, and the same product t₁t₂ = −1 makes the two tangents perpendicular",
+                  "Build the pair of tangents from an outside point by T² = SS₁: from (−1, 2) with S₁ = 16 and T = 2y − 6x + 6 the machine yields y² + 2xy − 3x² − 2y − 10x − 3 = 0, factors (y − x − 3)(y + 3x + 1), and the chord of contact T = 0 reads y = 3x − 3",
+                  "Write the normal in point, parametric and slope forms — at (3, 6) the line y + x = 9 with axis foot (9, 0); the parametric y + tx = 2at + at³; the slope form y = mx − 2am − am³ with contact (am², −2am), the pinned m = √2 normal from (12, 0) touching (6, −6√2)",
+                  "Solve the normal cubic from an outside point — from (12, 0) it is 3m(m² − 2) = 0 with roots m = 0, ±√2, contacts (0, 0) and (6, ±6√2), conormal parameters summing to 0 — and carry home the two constants: subtangent 2x₁ and subnormal 2a"
+                ],
+                "prerequisites": [
+                  "cg-focal-chords-parametric-form"
+                ],
+                "sources": [
+                  "cg-ch05-cengage-m3-05",
+                  "cg-ch05-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 18,
+                  "callout": 2,
+                  "heading": 7,
+                  "equation": 10,
+                  "figure": 7,
+                  "derivation": 1,
+                  "example": 1,
+                  "terms": 1,
+                  "formula": 8,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 1,
+                  "L5": 1
+                },
+                "exerciseQuestions": 10,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 18352
           },
           {
             "number": 6,
@@ -111950,14 +112133,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 736,
-      "totalLines": 910970,
+      "srcFilesTracked": 737,
+      "totalLines": 913355,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 866075,
+        "src/data/library (content model + books)": 868460,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -112193,374 +112376,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -217315,34 +217136,152 @@
           "del": 1
         }
       ]
+    },
+    {
+      "sha": "b0978a82351cfab81db3eec5d05ce3b434dbb059",
+      "short": "b0978a82",
+      "date": "2026-12-27 21:07",
+      "message": "eng run 49: theory-of-machines ch.7 'Flywheels, Turning Moments and Governors' CLOSED COMPLETE 3 of 3 — seat 7.3 'Sensitiveness, Stability, Hunting' (tom703) shipped whole + BORN ELI5 (amendment 17: ELI5_PEDAGOGY voice with formal anchors + Cengage staircases kept; 8,670 counted words, key [0,0,2,3,2] seated free, census 3/3/3/3/2/1 = 15 exercises, 6 body + 2 solution figures); orchestrator direct-write on the banked spec after the swarm died empty 4x across RUNS 48-49 (the RUN 47/41-48 law); pin engine grown C1-C8 75/75 (C8: S1 N3=360 slope 2842.446068 crossing r3=0.221794; S2 F=20N band 0.169895/0.084947 the x20/12=1.667 law); verify-tm-ch07 grown to three seats 48/48; assemble_tm7 close (chapter7 COMPLETE, plannedLessons folded, book.ts census closed); scoped tsc 0; eslint 0; lib:pack v152 1153 (+1 exactly) + lib:check PASS; BUILD 0 x2; the DEBT-FIRST e2e-tm567 battery: all 8 lessons of tm ch.5+6+7 quiz 5/5 on seated keys, KaTeX/console/overflow(1280+390)/dark clean, amendment-16 SVG audit 0 issues x 64 figures after 10 real 7.3 issues fixed at source + re-audited on a verified-fresh pack (v152 re-sync; the stale-serve check recorded); VLM sample on 7.3 PASS light+dark; ledgers + pointer -> RUN 50 (ch.8 'Balancing of Rotating and Reciprocating Masses' WHOLE, 3 planned lessons, the ch.5-7 VLM sweep rides DEBT-FIRST); no token in any file",
+      "filesChanged": 13,
+      "insertions": 3127,
+      "deletions": 1154,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1001,
+          "del": 1005
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 608,
+          "del": 28
+        },
+        {
+          "path": "docs/research/tm-ch07-wip/part-tom703.ts",
+          "add": 605,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_tm7.py",
+          "add": 64,
+          "del": 75
+        },
+        {
+          "path": "scripts/audit-tm73-rerun.sh",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-tm567.sh",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_tm7.py",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-tm-ch07.ts",
+          "add": 21,
+          "del": 17
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/book.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/ch-07.ts",
+          "add": 641,
+          "del": 21
+        }
+      ]
+    },
+    {
+      "sha": "56abe46462d189ffeee1442b0fabbee7f2c7a7d2",
+      "short": "56abe464",
+      "date": "2026-12-27 21:09",
+      "message": "eng run 49 ledger sync: the root DETAILED_LOG/SOURCE_LOG copies carry the same RUN 49 appends as their docs/project twins (the commit had staged the docs/project twins only)",
+      "filesChanged": 2,
+      "insertions": 12,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5fcca77d69c9f64f6cae74957d0cbe615b2702a8",
+      "short": "5fcca77d",
+      "date": "2026-12-27 21:10",
+      "message": "eng run 49 push record — rebased over exam-gap RUN 55 (99e31333..56abe464 synced after the FIRST-SHIPPED-STANDS integration; ls-remote == HEAD == 56abe464; no token)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 257,
+    "chaptersWritten": 258,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1153,
-    "wordsAuthored": 8856190,
-    "termsDefined": 10266,
-    "quizItems": 5765,
-    "exerciseQuestions": 13306,
+    "lessonsWritten": 1156,
+    "wordsAuthored": 8874542,
+    "termsDefined": 10291,
+    "quizItems": 5780,
+    "exerciseQuestions": 13338,
     "blockTotals": {
-      "para": 26670,
-      "callout": 7151,
-      "heading": 7642,
+      "para": 26732,
+      "callout": 7161,
+      "heading": 7667,
       "list": 993,
-      "terms": 1471,
+      "terms": 1474,
       "image": 155,
-      "equation": 1308,
-      "figure": 4332,
-      "derivation": 1797,
-      "table": 2340,
-      "example": 3902,
-      "quiz": 1153,
-      "exercises": 1157,
-      "formula": 3214,
+      "equation": 1329,
+      "figure": 4353,
+      "derivation": 1801,
+      "table": 2341,
+      "example": 3907,
+      "quiz": 1156,
+      "exercises": 1160,
+      "formula": 3234,
       "algorithm": 587,
       "definition": 3,
       "theorem": 1,

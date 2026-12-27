@@ -503,3 +503,8 @@ Seats: tom601 tom-epicyclic-craft 6,054w key [3,0,3,2,1]; tom602 tom-torque-plan
 - Pin engine grown to C8 (75 checks). verify-tm-ch07 grown to three seats (48 checks). Quiz keys re-seated to the contract [0,0,2,3,2] at source (initial write had all answers at index 0 — caught by the verifier, fixed before any ship). SolutionFigure shape fixed ({caption, svg} wrappers) — caught by scoped tsc.
 - Gates: tsc 0; eslint 0; pack v152 (+1); BUILD 0 ×2; e2e-tm567 (8 lessons, keys 5/5, overflow 0, console 0, dark); SVG audit 10 → 0 × 8 on 7.3 (all sibling lessons 0 × 8 each); VLM sample PASS light+dark.
 - Stale-build lesson recorded: after content fixes, re-pack (lib:pack v152) AND re-sync public into standalone AND restart the server, then verify the served page carries the new string before trusting any audit.
+## 2026-12-28 — MATHS RUN 160 detailed record
+- Chapter close: coordinate-geometry ch.5 'The Parabola' 3/3 (cg501 6,178 w / cg502 6,023 w / cg503 6,146 w = 18,347 chapter words; keys 10024/13212/10043).
+- Instruments: pin_check_cg5.py 96/96; verify-book6-ch05.ts 78/78 (NEW); assemble_cg5.py (NEW, the assemble_cg3 pattern consuming staged helpers+body parts); tsconfig.cg-ch05.json (NEW); e2e-cg5.sh (NEW, 8/8); audit-svg-overlaps.sh extended with the cg-* book case.
+- Fixes at source this run: 5.1 quiz re-seat + four-forms arm-label de-pile + construction re-lay (Y0 240, scale 12, xmax 16); 5.2 +1,067 w enrichment (5 paras, 1 callout, 2 exercises) + apostrophe escapes; 5.3 authored whole (ELI5), quiz re-seat, five figure-geometry fixes + the svg4 one-sided-axis rewrite.
+- Environment: the echo-quarantine stash (161 mods + 1,115 strays, 0 work destroyed); two build OOMs (137) ridden by the chrome-kill law; the prod-standalone instrument on :3000.
