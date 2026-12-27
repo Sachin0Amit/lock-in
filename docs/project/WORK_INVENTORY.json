@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-28 02:02:16 (Asia/Kolkata)",
+  "generated": "2026-12-28 02:38:57 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -52892,7 +52892,7 @@
         "description": "The dynamics of engineered links: kinematic pairs, chains and inversions with degrees of freedom; velocity analysis by the instantaneous-centre and relative-velocity methods; acceleration analysis including the Coriolis engine; cams and followers designed against displacement diagrams; toothed gearing from the law of gearing to tooth interference; gear trains — simple, compound and the epicyclic craft; flywheels against turning-moment diagrams and the governor family; balancing of rotating and reciprocating masses; the gyroscopic couple priced on vehicles; and the vibrations arc — free and forced vibration of single-degree-of-freedom systems, damping and resonance, vibration isolation, whirling and critical speeds of shafts. Cross-references Engineering Mechanics (the kinetics engine), Machine Design (gears and brakes at design level) and hands off to Machine Design and Robotics and Automation.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 6,
+        "chaptersWritten": 7,
         "chapters": [
           {
             "number": 1,
@@ -54146,11 +54146,9 @@
             "slug": "flywheels-and-governers",
             "title": "Flywheels, Turning Moments and Governors",
             "summary": "Turning-moment diagrams against crank angle; coefficient of fluctuation of speed and energy; flywheel rim and spoke sizing for engines and presses; then the governor family — Porter, Proell, Hartnell and Wilson-Hartnell with sensitiveness, stability, isochronism and hunting priced; governor effort and power.",
-            "status": "in-progress",
-            "lessonsWritten": 2,
-            "plannedLessons": [
-              "Sensitiveness, Stability, Hunting"
-            ],
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
             "lessons": [
               {
                 "id": "tom-turning-moment-flywheel",
@@ -54267,9 +54265,67 @@
                 },
                 "exerciseQuestions": 15,
                 "termsDefined": 8
+              },
+              {
+                "id": "tom-sensitiveness-stability-hunting",
+                "number": "7.3",
+                "title": "Sensitiveness, Stability, Hunting",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8741,
+                "readMins": 44,
+                "concepts": [
+                  "the sensitiveness ratio",
+                  "isochronism",
+                  "the controlling force",
+                  "the stability intercept",
+                  "hunting",
+                  "the friction dead-band",
+                  "the design tension",
+                  "the chapter close"
+                ],
+                "objectives": [
+                  "price a governor’s sensitiveness as the range-over-mean ratio",
+                  "draw the controlling-force diagram and read stability from the intercept sign",
+                  "explain isochronism and hunting as the two faces of infinite sensitiveness",
+                  "price the friction dead-band and close the chapter’s division of labor"
+                ],
+                "prerequisites": [
+                  "tom-governor-family"
+                ],
+                "sources": [
+                  "eng-tm-ch07-governor-chapter",
+                  "testbook-flywheel-governors-formulas",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 21,
+                  "figure": 6,
+                  "heading": 7,
+                  "callout": 4,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
               }
             ],
-            "words": 13648
+            "words": 22389
           },
           {
             "number": 8,
@@ -111895,13 +111951,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 736,
-      "totalLines": 910350,
+      "totalLines": 910970,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 865455,
+        "src/data/library (content model + books)": 866075,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -112137,12 +112193,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -216735,33 +217153,195 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "201d79755e14ef4c9035c14ec4799e3da31fcb59",
+      "short": "201d7975",
+      "date": "2026-12-27 20:32",
+      "message": "exam-gap RUN 55: the modern-physics ch.4 SVG debt CLOSED COMPLETE (the 14 ridden TEXT/POLYLINE-class flags + 12 secondary metric-surface flags all fixed at source in part-mod4A..F; 3 full part->engine->assemble_mod4.py->verify 39/39->lib:pack->wipe-rebuild->standalone->audit cycles; FINAL AUDIT 24 figures 0 issues; 2 build-OOM rides) — statistics ch.6 'Estimation and Confidence' STAGED GROUND banked pre-prose (the run-41 shape): STATE-time re-derivation corrected the pointer's stale ch.5 text (ch.6 is book.ts's planned chapter); pin_check_stat6.py 131/131 ALL GREEN (closed forms df 1-2 + symmetric Simpson df>=3 — the engine caught the Simpson infinite-tail bug and 4 pin slips; scipy cross-checked 12/12; the 36-pair enumeration, the 216-triple efficiency census, the z*/t* tables, the sugar-bag/brewing/seedling/Wilson/plus-four/size-ladder/binomial registers); 4 keys seated FREE vs the LIVE 810-distinct census ([1,2,3,1,4]/[1,3,3,4,2]/[3,0,0,4,1]/[1,4,4,3,0], pairwise >= 4); STAT_CH06_MASTER_PLAN + spec-stat601..604 (the ELI5-voiced contract per the owner's 2026-12-28 law) + check_stat6_all.ts banked; the TIME BUDGET law held at ~30 min -> no seats launched, book.ts untouched, no lesson in flight, seats ride RUN 56 DEBT-FIRST; RESEARCH DUTY the IIT JAM Mathematical Statistics (MS) row ADDED add-only from the OFFICIAL jam2026.iitb.ac.in syllabus_MS.pdf fetched live (Section 9 'Estimation' verbatim; registry 68->69, 50 researched); coverage 814->green, toc 4023/4023, lib:check PASS; ledgers WORKLOG+DETAILED_LOG+SOURCE_LOG+PROGRESS examGapRun55+pointer -> RUN 56 (DEBT-FIRST the ch.6 seats, then slot 2 biology)+WORK_INVENTORY regenerated; no lesson left in flight; no token in any file",
+      "filesChanged": 26,
+      "insertions": 3933,
+      "deletions": 2622,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 10,
+          "del": 5
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 2503,
+          "del": 2469
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 17,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 352,
+          "del": 77
+        },
+        {
+          "path": "docs/research/mod-ch04-wip/part-mod4A.ts",
+          "add": 9,
+          "del": 7
+        },
+        {
+          "path": "docs/research/mod-ch04-wip/part-mod4B.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/mod-ch04-wip/part-mod4C.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "docs/research/mod-ch04-wip/part-mod4D.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/mod-ch04-wip/part-mod4E.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/mod-ch04-wip/part-mod4F.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/stat-ch06-wip/STAT_CH06_MASTER_PLAN.md",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch06-wip/check_stat6_all.ts",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch06-wip/pin_check_stat6.py",
+          "add": 358,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch06-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch06-wip/seated_keys.json",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch06-wip/spec-stat601.md",
+          "add": 100,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch06-wip/spec-stat602.md",
+          "add": 100,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch06-wip/spec-stat603.md",
+          "add": 101,
+          "del": 0
+        },
+        {
+          "path": "docs/research/stat-ch06-wip/spec-stat604.md",
+          "add": 98,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_stat6_keys.py",
+          "add": 68,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/modern-physics/ch-04.ts",
+          "add": 45,
+          "del": 43
+        }
+      ]
+    },
+    {
+      "sha": "99e313333d159b9d58367fd6abc750216579ad40",
+      "short": "99e31333",
+      "date": "2026-12-27 20:34",
+      "message": "exam-gap RUN 55 push record — 22cf8a86..201d7975 synced (push first-try; ls-remote == HEAD == 201d7975; no token)",
+      "filesChanged": 2,
+      "insertions": 2,
+      "deletions": 2,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 1
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 256,
-    "chaptersInProgress": 1,
-    "lessonsWritten": 1152,
-    "wordsAuthored": 8847449,
-    "termsDefined": 10258,
-    "quizItems": 5760,
-    "exerciseQuestions": 13291,
+    "chaptersWritten": 257,
+    "chaptersInProgress": 0,
+    "lessonsWritten": 1153,
+    "wordsAuthored": 8856190,
+    "termsDefined": 10266,
+    "quizItems": 5765,
+    "exerciseQuestions": 13306,
     "blockTotals": {
-      "para": 26649,
-      "callout": 7147,
-      "heading": 7635,
+      "para": 26670,
+      "callout": 7151,
+      "heading": 7642,
       "list": 993,
-      "terms": 1470,
+      "terms": 1471,
       "image": 155,
       "equation": 1308,
-      "figure": 4326,
+      "figure": 4332,
       "derivation": 1797,
       "table": 2340,
       "example": 3902,
-      "quiz": 1152,
-      "exercises": 1156,
+      "quiz": 1153,
+      "exercises": 1157,
       "formula": 3214,
       "algorithm": 587,
       "definition": 3,

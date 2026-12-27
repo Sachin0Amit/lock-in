@@ -10,14 +10,14 @@ import { chapter7 } from './ch-07'
 /**
  * Theory of Machines — the third book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN PROGRESS (ENG RUN 48, 2026-12-27) — ch.1 'Mechanisms and Inversion'
+ * STATUS: IN PROGRESS (ENG RUN 49, 2026-12-28) — ch.1 'Mechanisms and Inversion'
  * COMPLETE (4 of 4), ch.2 'Velocity Analysis' COMPLETE (3 of 3) and ch.3 'Acceleration Analysis' COMPLETE (4 of 4) and
  * ch.4 'Cams and Followers' COMPLETE (3 of 3) and
  * ch.5 'Toothed Gearing' COMPLETE (3 of 3) and
  * ch.6 'Gear Trains' COMPLETE (2 of 2 — closed ENG RUN 46) and
- * ch.7 'Flywheels, Turning Moments and Governors' OPEN (2 of 3 —
- * staged ENG RUN 48: 7.1-7.2 shipped, 7.3 banked for RUN 49);
- * ch.8 'Balancing' through ch.10 'Vibrations' planned (21 planned
+ * ch.7 'Flywheels, Turning Moments and Governors' COMPLETE
+ * (3 of 3 — closed ENG RUN 49, seat 7.3 BORN ELI5);
+ * ch.8 'Balancing' through ch.10 'Vibrations' planned (20 planned
  * lessons remaining).
  * Lesson ids use the `tom-` prefix (verified unused across all existing ids).
  *

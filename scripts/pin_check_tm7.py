@@ -181,6 +181,23 @@ for r in [0.75, 0.9, 1.0, 2.0, 3.5]:
     wP = wC - (TSv / TPv) * (wS - wC)
     chk_true(f"omega_P = -10/r at r={r}", abs(wP - (-10.0 / r)) < 1e-9)
 
+print("== C8: seat 7.3 solution-figure sub-registers (spec-tom703 S1/S2) ==")
+# S1: the controlling-force line re-read by a THIRD speed's parabola, N3 = 360 rpm
+w3 = 2 * math.pi * 360 / 60
+near("omega3 = 12pi", w3, 37.69911184307752, 1e-9)
+grad3 = mb * w3**2
+near("N3 parabola slope m*omega3^2 = 2842.446067", grad3, 2842.4460675137352, 1e-6)
+r3x = B_line / (A_line - grad3)
+near("N3 parabola crosses the line at r = 0.22179409", r3x, 0.22179408986821897, 1e-6)
+chk_true("r3 ordering r1 < r2 < r3", r1 < r2 < r3x)
+# S2: the dead-band re-priced at F = 20 N (m+M = 24 kg carried)
+Ffr2 = 20.0
+band2 = 2 * Ffr2 / ((m + M) * g)
+near("F=20: (N2^2-N1^2)/N^2 = 0.16989467", band2, 0.1698946653075427, 1e-9)
+approx2 = Ffr2 / ((m + M) * g)
+near("F=20: (N2-N1)/N approx = 0.08494733", approx2, 0.08494733265377134, 1e-9)
+chk_true("F=20 band doubles vs F=12", abs(band2 / ratio_band - Ffr2 / Ffr) < 1e-12)
+
 print()
 print(f"TOTAL {count[0]} checks, {len(fails)} FAILURES")
 if fails:
