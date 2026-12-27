@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-27 06:08:39 (Asia/Kolkata)",
+  "generated": "2026-12-27 08:54:54 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -54024,7 +54024,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6054,
+                "words": 6092,
                 "readMins": 30,
                 "concepts": [
                   "simple and compound trains recapped",
@@ -54138,22 +54138,80 @@
                 "termsDefined": 9
               }
             ],
-            "words": 12200
+            "words": 12238
           },
           {
             "number": 7,
             "slug": "flywheels-and-governers",
             "title": "Flywheels, Turning Moments and Governors",
             "summary": "Turning-moment diagrams against crank angle; coefficient of fluctuation of speed and energy; flywheel rim and spoke sizing for engines and presses; then the governor family — Porter, Proell, Hartnell and Wilson-Hartnell with sensitiveness, stability, isochronism and hunting priced; governor effort and power.",
-            "status": "planned",
-            "lessonsWritten": 0,
+            "status": "in-progress",
+            "lessonsWritten": 1,
             "plannedLessons": [
-              "Turning-Moment Diagrams and the Flywheel",
               "The Governor Family",
               "Sensitiveness, Stability, Hunting"
             ],
-            "lessons": [],
-            "words": 0
+            "lessons": [
+              {
+                "id": "tom-turning-moment-flywheel",
+                "number": "7.1",
+                "title": "Turning-Moment Diagrams and the Flywheel",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6094,
+                "readMins": 30,
+                "concepts": [
+                  "the crank-effort diagram",
+                  "the mean-torque line",
+                  "the energy walk",
+                  "the maximum fluctuation",
+                  "the two coefficients",
+                  "the flywheel sizing law",
+                  "the rim geometry",
+                  "the press duty"
+                ],
+                "objectives": [
+                  "read a turning-moment diagram as an energy ledger against crank angle",
+                  "walk the energy level under and over the mean-torque line to price the maximum fluctuation",
+                  "size the flywheel inertia from the two fluctuation coefficients",
+                  "convert rim inertia into mass and cross-section for an engine and a press"
+                ],
+                "prerequisites": [
+                  "tom-torque-planetary-drives"
+                ],
+                "sources": [
+                  "roymech-flywheel",
+                  "testbook-flywheel-governors-formulas",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 18,
+                  "figure": 6,
+                  "callout": 2,
+                  "heading": 6,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "theorem": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
+            ],
+            "words": 6094
           },
           {
             "number": 8,
@@ -111779,13 +111837,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 735,
-      "totalLines": 908553,
+      "totalLines": 908544,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 863658,
+        "src/data/library (content model + books)": 863649,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -112021,12 +112079,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -215798,6 +216218,104 @@
           "del": 6
         }
       ]
+    },
+    {
+      "sha": "490128bd5c5e3c62583bf4c2c39bcd5d586565d9",
+      "short": "490128bd",
+      "date": "2026-12-27 00:39",
+      "message": "exam-gap RUN 54: WORK_INVENTORY regenerated on the post-rebase merged tree (1150 written incl. the siblings' lands)",
+      "filesChanged": 1,
+      "insertions": 570,
+      "deletions": 27,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 570,
+          "del": 27
+        }
+      ]
+    },
+    {
+      "sha": "6b825202df0201ae9665995a29c0bea61a5347de",
+      "short": "6b825202",
+      "date": "2026-12-27 00:39",
+      "message": "exam-gap RUN 54 push record — 9c4c47e2..490128bd synced (the figures-lane run-65 mid-fire collision ridden by the never-fork rebase: three text ledgers union-resolved, PROGRESS re-unioned from the remote base, WORK_INVENTORY regenerated + re-gated 87/87 and lib:check PASS on the merged tree; ls-remote == HEAD == 490128bd; no token)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "ddc9fdd48095cac227b03d199eeef9d0af20d6a1",
+      "short": "ddc9fdd4",
+      "date": "2026-12-27 03:10",
+      "message": "ENG RUN 47 bank (pre-prose): tm ch.7 'Flywheels, Turning Moments and Governors' — REFERENCE-SCAN-FIRST ground banked (the Governors chapter PDF 18pp live-fetched + Roy Mech flywheel + the exam-register formula sheet, REFERENCE_EXTRACT + SOURCE_LOG eng-tm-ch07-ground); pin_check_tm7.py grown C1-C7 and run 68/68 ALL GREEN BEFORE any prose (the engine TMD register W_cyc 4000 J / T_mean 2000-pi / dE 2000 / CE 0.5 / Cs 0.02 / I 1000-pi^2 101.321184 / rim 500.351439 kg; the press register dE 1400 / I 35 / 140 kg EXACT; the Watt-Porter ledger h-N^2 894.565 vs the 895 convention; the Hartnell register Fc1 197.392088 / S1 592.176264 / s 16000 / r2 0.135517 / effort 189.424214 / power 4.485192; the controlling-force line F = 3555.556 r - 158.163 with the stability slope race 3555.556 > 2388.444; the friction dead-band 0.101937/0.050968; the carried omega_P = -10/r law re-pinned); 3 seat specs + TM_CH07_MASTER_PLAN + seated_keys probed FREE vs the LIVE census (tom701 [0,0,0,2,4] tom702 [0,0,1,0,3] tom703 [0,0,2,3,2], pairwise Hamming 5/5/5, disjoint from the ch.6 seated keys); RIDER PART-PAID: the ch.6 SVG fix pass — all 23 banked issues fixed AT SOURCE in ch-06.ts (F4's curve was drawn against the INVERTED x-axis and off-window — redrawn on the honest law omega_P = -10/r over r 0.75-3.5, the bogus zero-spin dot REMOVED per the exercise's own boundary resolution, the zero-crossing PROSE paragraph corrected, the torque-ratio graph remapped so the output curve stays on-canvas, the F5 witness labels deconflicted, the bar values moved inside their bars, badge floors raised, pill texts haloed) — re-audit ch6 = 0 issues; the sandbox recycle mid-run erased the STEP-0 pull + the first fix pass (the HSS RUN 12 precedent) — state rebuilt from origin/main 6b825202 and ALL fixes replayed + re-audited green; the ch.5 90-issue bank RIDES RUN 48 DEBT-FIRST (the wave died empty twice — the orchestrator owns the chapter per the RUN 41-46 law); no token in any file",
+      "filesChanged": 10,
+      "insertions": 630,
+      "deletions": 35,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch07-wip/TM_CH07_MASTER_PLAN.md",
+          "add": 93,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch07-wip/refs/REFERENCE_EXTRACT.md",
+          "add": 47,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch07-wip/seated_keys.json",
+          "add": 28,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch07-wip/spec-tom701.md",
+          "add": 75,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch07-wip/spec-tom702.md",
+          "add": 76,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch07-wip/spec-tom703.md",
+          "add": 77,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_tm7.py",
+          "add": 189,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/ch-06.ts",
+          "add": 36,
+          "del": 35
+        }
+      ]
     }
   ],
   "totals": {
@@ -215805,26 +216323,26 @@
     "booksPlannedBacklog": 277,
     "booksLive": 269,
     "chaptersWritten": 256,
-    "chaptersInProgress": 0,
-    "lessonsWritten": 1150,
-    "wordsAuthored": 8828261,
-    "termsDefined": 10242,
-    "quizItems": 5750,
-    "exerciseQuestions": 13261,
+    "chaptersInProgress": 1,
+    "lessonsWritten": 1151,
+    "wordsAuthored": 8834393,
+    "termsDefined": 10250,
+    "quizItems": 5755,
+    "exerciseQuestions": 13276,
     "blockTotals": {
-      "para": 26612,
-      "callout": 7143,
-      "heading": 7622,
+      "para": 26630,
+      "callout": 7145,
+      "heading": 7628,
       "list": 993,
-      "terms": 1468,
+      "terms": 1469,
       "image": 154,
       "equation": 1308,
-      "figure": 4314,
+      "figure": 4320,
       "derivation": 1797,
       "table": 2340,
       "example": 3902,
-      "quiz": 1150,
-      "exercises": 1154,
+      "quiz": 1151,
+      "exercises": 1155,
       "formula": 3214,
       "algorithm": 587,
       "definition": 3,

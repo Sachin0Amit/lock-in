@@ -2641,6 +2641,8 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/scripts/probe_tm6_keys.py
 !/scripts/assemble_tm6.py
 !/scripts/verify-tm-ch06.ts
+!/scripts/assemble_tm7.py
+!/scripts/verify-tm-ch07.ts
 !/scripts/e2e-tm6.sh
 !/scripts/e2e-tm6-lesson.page.js
 !/tsconfig.tm-ch06.json
