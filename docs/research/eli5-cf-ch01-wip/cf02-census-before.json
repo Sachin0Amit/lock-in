@@ -1,0 +1,450 @@
+{
+ "chapter": {
+  "number": 2,
+  "slug": "interacting-with-your-computer",
+  "title": "Interacting with Your Computer",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_2.1": {
+  "number": "2.1",
+  "title": "Input Devices: the Human Handshake",
+  "id": "cf-input-devices-the-human-handshake",
+  "prereq": [
+   "cf-the-basic-structure-and-operation-of-the-computer",
+   "cf-a-census-of-hardware-desktops-to-embedded-chips"
+  ],
+  "sources": [
+   "cs-cf-web-ground"
+  ],
+  "concepts": [
+   "input devices and the input unit",
+   "scan code and the keypress chain",
+   "QWERTY and the home row",
+   "counts per inch (CPI)",
+   "resistive and capacitive touchscreens",
+   "scanner resolution, DPI and the ×4 law",
+   "cameras, microphones and sampling",
+   "the transducer view of input"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>image>para>callout>figure>para>terms>heading>para>para>callout>algorithm>callout>callout>para>example>table>para>figure>para>example>equation>formula>para>terms>heading>para>callout>para>para>callout>example>formula>para>callout>terms>heading>para>callout>para>callout>example>callout>para>terms>heading>para>callout>para>figure>para>callout>example>derivation>example>equation>formula>formula>callout>para>example>formula>para>terms>heading>para>para>table>example>para>callout>callout>heading>para>para>callout>example>formula>para>example>para>terms>heading>para>callout>para>heading>para>callout>list>table>para>heading>callout>heading>quiz>heading>para>exercises",
+  "blockCounts": {
+   "heading": 12,
+   "para": 33,
+   "image": 1,
+   "callout": 19,
+   "figure": 3,
+   "terms": 6,
+   "algorithm": 1,
+   "example": 10,
+   "table": 3,
+   "equation": 2,
+   "formula": 6,
+   "derivation": 1,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "c29ff52297250f8f",
+   "84fdbefe1ab8aa69",
+   "8cbe9e4b84960137",
+   "0a1e43a370eae8cf"
+  ],
+  "quizKeys": [
+   2,
+   0,
+   1,
+   1,
+   3
+  ],
+  "exerciseAnswers": [
+   "300 DPI: 2550 × 3300 = 8,415,000 px; 600 DPI: 5100 × 6600 = 33,660,000 px — exactly 4×.",
+   "60 WPM × 5 = 300 characters per minute = 5 characters per second.",
+   "800 CPI × 2 inches = 1600 counts; twice the distance would give twice the counts.",
+   "10 + 9 + 7 = 26 letters; home keys: A S D F … J K L ; (8 keys).",
+   "1080p: 2,073,600 px; 720p: 921,600 px — 1080p carries a little over twice as many.",
+   "Input devices: the keyboard and the barcode reader; output devices: the monitor and the speaker.",
+   "16,777,216 distinguishable values per pixel; 256 levels per channel.",
+   "(b) the trackball.",
+   "(b) 9 December 1968, at the ACM/IEEE Fall Joint Computer Conference in San Francisco.",
+   "(a) 8,415,000 pixels.",
+   "44,100 × 2 = 88,200 samples per second.",
+   "65,536 levels; 256 times the 256 levels of 8-bit.",
+   "VGA: 307,200 pixels; 921,600 ÷ 307,200 = 3 — three VGA censuses per 720p frame.",
+   "N(2D) = 4 N(D): doubling the DPI exactly quadruples the pixel count, for any page.",
+   "Every input device converts a physical act into numbers — the definition of a transducer; the census table confirms it row by row."
+  ],
+  "termNames": [
+   "Input device",
+   "Input unit",
+   "Scan code",
+   "QWERTY",
+   "Home row",
+   "Words per minute (WPM)",
+   "Counts per inch (CPI)",
+   "Touchpad",
+   "Trackball",
+   "Stylus",
+   "Resistive touchscreen",
+   "Capacitive touchscreen",
+   "Multi-touch",
+   "CCD (charge-coupled device)",
+   "Raster sweep",
+   "DPI (dots per inch)",
+   "OCR (optical character recognition)",
+   "Tri-linear sensor",
+   "Dynamic microphone",
+   "Condenser microphone",
+   "Sampling",
+   "Speech recognition"
+  ],
+  "tableShapes": [
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    10
+   ]
+  ]
+ },
+ "lesson_2.2": {
+  "number": "2.2",
+  "title": "Output Devices: Screens, Printers and Sound",
+  "id": "cf-output-devices-screens-printers-and-sound",
+  "prereq": [
+   "cf-the-basic-structure-and-operation-of-the-computer",
+   "cf-input-devices-the-human-handshake"
+  ],
+  "sources": [
+   "cs-cf-web-ground"
+  ],
+  "concepts": [
+   "output devices",
+   "pixels, resolution and PPI",
+   "impact and non-impact printers",
+   "the laser printer’s six-beat cycle",
+   "dots per inch and the ×4 law",
+   "digital sound and the DAC"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "para>image>para>figure>callout>para>list>heading>para>callout>para>figure>equation>example>formula>para>callout>example>formula>para>callout>example>para>example>terms>heading>para>para>para>table>callout>para>callout>formula>example>table>para>derivation>formula>para>terms>heading>para>callout>para>list>callout>table>para>heading>para>para>para>heading>para>callout>para>algorithm>figure>callout>terms>heading>para>example>formula>para>para>example>para>example>heading>para>callout>para>para>heading>para>equation>formula>para>example>callout>para>terms>heading>para>table>para>list>heading>callout>heading>quiz>heading>exercises",
+  "blockCounts": {
+   "para": 34,
+   "image": 1,
+   "figure": 3,
+   "callout": 13,
+   "list": 3,
+   "heading": 12,
+   "equation": 2,
+   "example": 9,
+   "formula": 6,
+   "terms": 4,
+   "table": 4,
+   "derivation": 1,
+   "algorithm": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "44745c3a3a685000",
+   "9d89847d1fc3140b",
+   "a61b924336051f62",
+   "421cb6b0f7249cdd"
+  ],
+  "quizKeys": [
+   1,
+   2,
+   0,
+   1,
+   3
+  ],
+  "exerciseAnswers": [
+   "the screen, the printer and the speaker — light, ink and pressure waves; the keyboard, mouse and scanner are input devices",
+   "1,049,088 pixels",
+   "not exact — the ideal width is 1365⅓ pixels, and 1366 rounds it up",
+   "33.3 ms at 30 Hz; 16.7 ms at 60 Hz; 6.9 ms at 144 Hz — decreasing",
+   "about 400.5 PPI — “about 400 pixels per inch”",
+   "from 90,000 to 360,000 dots per square inch — a factor of exactly 4",
+   "1200 × 1800 = 2,160,000 dots — confirmed by 24 square inches × 90,000 dots per square inch",
+   "1,411,200 bits per second = 1411.2 kbps",
+   "B → D → C → E → A → F — 1969, 1972, 1976, 1977, 1984, 1985",
+   "(i) the monitor; (ii) laser printer — non-impact; dot matrix printer — impact",
+   "2550 × 3300 = 8,415,000 dots per colour layer",
+   "783,216,000 bytes ≈ 747 MiB — roughly three-quarters of a billion bytes",
+   "65,536 levels; 256 levels at 8 bits; the factor is exactly 256",
+   "44,100/2 = 22,050 Hz > about 20,000 Hz — the Nyquist ceiling overtops human hearing",
+   "(2d)² = 4d² — the areal census grows by exactly 4, whatever d may be"
+  ],
+  "termNames": [
+   "pixel",
+   "resolution",
+   "aspect ratio",
+   "colour depth",
+   "LCD panel",
+   "OLED panel",
+   "refresh rate",
+   "frame budget",
+   "PPI (pixels per inch)",
+   "impact printer",
+   "non-impact printer",
+   "nozzle (thermal / piezoelectric)",
+   "toner",
+   "DPI (dots per inch)",
+   "DAC (digital-to-analogue converter)",
+   "amplifier",
+   "voice coil",
+   "sampling rate",
+   "bit depth"
+  ],
+  "tableShapes": [
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    3
+   ]
+  ]
+ },
+ "lesson_2.3": {
+  "number": "2.3",
+  "title": "Interacting Well: the First Usability Instincts",
+  "id": "cf-interacting-well-the-first-usability-instincts",
+  "prereq": [
+   "cf-input-devices-the-human-handshake",
+   "cf-output-devices-screens-printers-and-sound"
+  ],
+  "sources": [
+   "cs-cf-web-ground"
+  ],
+  "concepts": [
+   "usability: the quality question of the human–machine conversation",
+   "the GUI lineage: Memex, Sketchpad, the Mother of All Demos, Alto, Star, Lisa, Macintosh, Windows",
+   "WIMP: windows, icons, menus and the pointer",
+   "Fitts’s law: bigger and closer is faster, priced in bits",
+   "the design instincts: visibility, feedback, mapping, affordance, consistency",
+   "accessibility: the widest door and the WCAG chain",
+   "the 20-20-20 rule and the ergonomics of screen time",
+   "the doorstep: Human-Computer Interaction"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "para>image>heading>para>callout>para>list>para>example>terms>callout>heading>para>para>para>callout>para>para>table>figure>para>example>example>heading>para>terms>para>para>list>para>table>heading>para>para>derivation>equation>formula>para>figure>example>example>callout>para>example>example>callout>para>terms>heading>para>list>para>para>table>para>callout>terms>heading>para>para>table>para>callout>terms>heading>para>para>example>para>figure>para>terms>heading>para>list>heading>para>exercises>heading>quiz",
+  "blockCounts": {
+   "para": 32,
+   "image": 1,
+   "heading": 10,
+   "callout": 7,
+   "list": 4,
+   "example": 8,
+   "terms": 6,
+   "table": 4,
+   "figure": 3,
+   "derivation": 1,
+   "equation": 1,
+   "formula": 1,
+   "exercises": 1,
+   "quiz": 1
+  },
+  "svgAndImageHashes": [
+   "36156811a88e14dc",
+   "fd1d145b3f06553f",
+   "7503f5457bbad567",
+   "a78a54c80a6cd318"
+  ],
+  "quizKeys": [
+   1,
+   0,
+   3,
+   2,
+   1
+  ],
+  "exerciseAnswers": [
+   "2495 ÷ 16595 = 0.1503465 ≈ 15.03 per cent of the Star’s price",
+   "ID = log2(20) = 4.3219281 bits",
+   "24 breaks totalling 480 seconds = 8 minutes of far focus",
+   "learnability, efficiency, error-tolerance, satisfaction",
+   "ID = log2(80) = 6.3219281 bits — 2 bits more than the wide near target",
+   "Star/Mac = 6.65×; Lisa/Mac = 4.01×; drops 39.77% then 75.04%",
+   "5 years; 8 years; 4 years; 39 years",
+   "windows, icons, menus, pointer; e.g. the self-emptying wastebasket and the folder that only seems to contain",
+   "5.3219281 → 4.3219281 (double W) and 4.3219281 → 3.3219281 (halve D): exactly −1 bit each",
+   "6.3219281 bits → 4.3219281 bits: exactly 2 bits saved",
+   "370 days between the introductions; the Macintosh followed its commercial by 2 days",
+   "1954 form: 4.3219281 and 6.3219281 bits; Shannon form: 3.4594316 and 5.3575520 bits — same ranking, slightly lower prices",
+   "B → D → G → E → H → C → F → A (1945, 1963, 1968, 1973, 1981, 1983, 1984, 1985)",
+   "1.0: 5 May 1999; 2.0: 11 December 2008; 2.1: 5 June 2018; 2.2: 5 October 2023 — gaps 9, 10, 5 years; span 24 years",
+   "(i) feedback; (ii) affordance; (iii) mapping; (iv) constraints"
+  ],
+  "termNames": [
+   "Usability",
+   "Learnability",
+   "Efficiency",
+   "Error-tolerance",
+   "Satisfaction",
+   "GUI (graphical user interface)",
+   "WIMP",
+   "Affordance",
+   "Window",
+   "Icon",
+   "Menu",
+   "Pointer",
+   "Desktop metaphor",
+   "Recognition over recall",
+   "Fitts’s law",
+   "Index of difficulty (ID)",
+   "The one-bit law",
+   "Visibility",
+   "Feedback",
+   "Mapping",
+   "Consistency",
+   "Constraints",
+   "User experience",
+   "Heuristic evaluation",
+   "Accessibility",
+   "WCAG",
+   "Screen reader",
+   "The curb-cut instinct",
+   "Ergonomics",
+   "The 20-20-20 rule",
+   "Repetitive strain"
+  ],
+  "tableShapes": [
+   [
+    4,
+    8
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "lesson_2.R": {
+  "number": "2.R",
+  "title": "Unit 2 Completion Review",
+  "id": "cf-unit-2-completion-review",
+  "prereq": [
+   "cf-input-devices-the-human-handshake",
+   "cf-output-devices-screens-printers-and-sound",
+   "cf-interacting-well-the-first-usability-instincts"
+  ],
+  "sources": [
+   "cs-cf-web-ground"
+  ],
+  "concepts": [
+   "the chapter in one map: the interaction loop and its quality instincts",
+   "input devices recap: the human handshake and its number streams",
+   "output devices recap: screens, printers and sound, by their censuses",
+   "usability recap: the GUI lineage, Fitts’s law and the design instincts",
+   "the price ladder and the one-bit law, recomputed",
+   "the chapter’s formula and vocabulary harvest",
+   "the forward door: data representation as a first meeting"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "para>heading>figure>para>callout>heading>para>table>para>example>example>example>callout>heading>para>table>para>example>example>example>callout>heading>para>table>para>example>example>example>callout>heading>para>figure>para>callout>heading>para>table>para>list>terms>figure>para>callout>heading>callout>para>exercises>quiz>heading>para",
+  "blockCounts": {
+   "para": 15,
+   "heading": 8,
+   "figure": 3,
+   "callout": 7,
+   "table": 4,
+   "example": 9,
+   "list": 1,
+   "terms": 1,
+   "exercises": 1,
+   "quiz": 1
+  },
+  "svgAndImageHashes": [
+   "67c1b09cb22919df",
+   "d7afa368c57cd484",
+   "515bf665301cff73"
+  ],
+  "quizKeys": [
+   2,
+   1,
+   3,
+   0,
+   2
+  ],
+  "exerciseAnswers": [
+   "input: the keyboard (scan codes), the microphone (samples), the trackball (counts); output: the monitor (light for the eye), the inkjet printer (ink for the hand), the speaker (pressure for the ear).",
+   "10 + 9 + 7 = 26 letters; home keys A S D F … J K L ; (eight); 60 WPM = 300 characters per minute = 5 per second.",
+   "2,073,600 pixels, exactly 16:9 (17,280 both ways); the 1366 × 768 cousin holds 1,049,088 pixels.",
+   "visibility, feedback, mapping, affordance, consistency; visibility — the machine shows its state; feedback — every act gets a prompt answer.",
+   "(i) 1600 counts; (ii) 3200 counts — doubling the CPI doubles the counts for the very same slide.",
+   "33.3 ms at 30 Hz; 16.7 ms at 60 Hz; 6.9 ms at 144 Hz — decreasing, because more frames per second leave fewer milliseconds each.",
+   "90,000 dots at 300 dpi; 360,000 at 600 dpi — exactly 4×, since (2d)² = 4d².",
+   "24 breaks, costing 8 minutes of the 480-minute day.",
+   "8,415,000 pixels at 300 DPI; 33,660,000 at 600 DPI — exactly four times.",
+   "1,411,200 bits per second = 1411.2 kbps; the Nyquist ceiling is 22,050 Hz, above hearing’s roughly 20,000 Hz.",
+   "(i) 4.3219281 bits; (ii) 6.3219281 bits; (iii) exactly 2 bits saved.",
+   "diagonal ≈ 2,202.9 px; about 92 PPI on the 24-inch monitor and about 400 PPI on the 5.5-inch phone — density is a division.",
+   "(i) the trackball; (ii) the impact family; (iii) 9 December 1968; (iv) the HP LaserJet, 1984.",
+   "15.03%; Star/Mac 6.65× and Lisa/Mac 4.01×; drops 39.77% (Star→Lisa) and 75.04% (Lisa→Mac).",
+   "Memex 1945 → Sketchpad 1963 → the 1968 demo → the Alto 1973 → the Star 1981 → the Lisa 1983 → the Mac 1984 → Windows 1.0 1985; Bush→Mac 39 years, Alto→Mac 11 years, Lisa→Mac 370 days."
+  ],
+  "termNames": [
+   "Interaction loop",
+   "Transducer",
+   "Scan code",
+   "Counts per inch (CPI)",
+   "Pixel",
+   "Aspect ratio",
+   "Frame budget",
+   "Toner",
+   "WIMP",
+   "Fitts’s law",
+   "Affordance",
+   "WCAG"
+  ],
+  "tableShapes": [
+   [
+    3,
+    11
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    3,
+    11
+   ],
+   [
+    3,
+    14
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "2.1": 9401,
+  "2.2": 8746,
+  "2.3": 10280,
+  "2.R": 8731
+ }
+}
