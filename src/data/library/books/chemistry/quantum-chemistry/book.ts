@@ -7,13 +7,14 @@ import { chapter4 } from './ch-04'
 /**
  * Quantum Chemistry — the eighth book of the Chemistry shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane RUN 40, 2026-12-21) — ch.1 'The Chemical
- * Origins of Quantum' COMPLETE (5/5, RUN 9), ch.2 'Postulates and
- * Operators' COMPLETE (4/4, RUN 28) and ch.3 'The Schrodinger Craft and
- * the Model Systems' COMPLETE (6/6 lessons, the ALL-SUBJECTS rotation
- * slot 10's chemistry visit; the chemistry-lane collision check NEGATIVE
- * at STATE time — the chemistry lane rides physical-chemistry ch.9 per
- * its RUN 26 pointer). Chapters 4-8 planned. Lesson ids use the `qchem-`
+ * STATUS: ch.1 'The Chemical Origins of Quantum' COMPLETE (5/5,
+ * RUN 9), ch.2 'Postulates and Operators' COMPLETE (4/4, RUN 28),
+ * ch.3 'The Schrodinger Craft and the Model Systems' COMPLETE (6/6,
+ * RUN 40) and ch.4 'The Hydrogen Atom\u2019s Orbitals' COMPLETE (6/6,
+ * RUN 54 — the RUN 53 staged 4-of-6 debt paid in full: seats B
+ * 'The Orbital Census' 6,901 words and C 'The Node Arithmetic'
+ * 8,091 words landed green, engines 1324/0 and 79/0, prereqs
+ * restored). Chapters 5-8 planned. Lesson ids use the `qchem-`
  * prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Quantum Chemistry owns the chemist’s quantum register (the GATE CY Physical Chemistry section’s structure-and-quantum half, read this pass — postulates, operators, the Schrodinger equations). The physics shelf’s quantum-mechanics book owns the formalism deep side; the computational book owns the applied machinery — cross-referenced honestly both ways.
@@ -46,12 +47,11 @@ const chapters: Chapter[] = [
   {
     number: 4,
     slug: 'hydrogen-orbitals',
-    title: 'The Hydrogen Atom\u2019s Orbitals',
+    title: 'The Hydrogen Atom’s Orbitals',
     summary:
-      'The spherical separation solved for the atom; the radial-and-angular parts read as the orbital census \u2014 the shapes, the nodes computed; the orbital-energy register with the degeneracy ledger; and the spin register added honestly for the many-electron chapter ahead.',
-    status: 'in-progress',
+      'The spherical separation solved for the atom and read whole: the orbital census (the three quantum numbers, the n\u00b2 and 2n\u00b2 state counts, the reduced ladder, the photon lines, the Z\u00b2 hydrogen-like scaling, the selection rule priced); the node arithmetic (the ten-row census, the 3s roots, the \u27e8r\u27e9 ladder, the virial split, the spherical-cap witnesses); the spin register; the radial functions; and the angular plots.',
+    status: 'complete',
     lessons: chapter4.lessons,
-    plannedLessons: ['The Orbital Census', 'The Node Arithmetic'],
   },
   {
     number: 5,

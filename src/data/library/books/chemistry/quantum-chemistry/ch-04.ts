@@ -1,18 +1,20 @@
 import type { Chapter, Lesson } from '../../../types'
 
 /**
- * Quantum Chemistry — chapter 4 "The Hydrogen Atom's Orbitals" — STAGED
- * SHIP 4-of-6 (EXAM-GAP LANE RUN 53, 2026-12-27 — the ALL-SUBJECTS
- * rotation slot 10's chemistry visit, the third qchem visit; the STATE-time
- * chemistry-lane collision check was NEGATIVE — the chemistry lane rides
- * physical-chemistry ch.9 per its RUN 26 pointer). Seats A/D/E/F landed
- * green this fire (engines v-qchem401 1040/0, v-qchem404 80/0, v-qchem405
- * 66/0, v-qchem406 79/0); seats B 'The Orbital Census' and C 'The Node
- * Arithmetic' ride RUN 54 DEBT-FIRST (the 35-minute honest-deferral law;
- * their staged specs + the pin register are banked in
- * docs/research/qchem-ch04-wip/). The assembler pruned the two unwritten
- * prereq ids from the shipped lessons (integration-only; restored when
- * B/C land). Helpers are letter-disjoint per seat (cA..., qchemD...,
+ * Quantum Chemistry — chapter 4 "The Hydrogen Atom's Orbitals" — COMPLETE
+ * 6-of-6 (EXAM-GAP LANE RUN 54, 2026-12-27 — the RUN 53 debt paid in full;
+ * the ALL-SUBJECTS rotation slot 10's chemistry visit closes whole; the
+ * STATE-time chemistry-lane collision check was NEGATIVE — the chemistry
+ * lane rides physical-chemistry ch.9 per its RUN 26 pointer). Seats
+ * A/D/E/F landed green in RUN 53 (engines v-qchem401 1040/0, v-qchem404
+ * 80/0, v-qchem405 66/0, v-qchem406 79/0); seats B 'The Orbital Census'
+ * (6,901 words, engine 1324/0) and C 'The Node Arithmetic' (8,091 words,
+ * engine 79/0) landed green in RUN 54 — B first-try, C via the run-2
+ * relaunch (part-only agent + orchestrator-built engine v-qchem403). The
+ * RUN 53 prereq prunes are restored: 4.4 -> [qchem-orbital-census,
+ * qchem-commutator-pair]; 4.5 -> [qchem-node-arithmetic]; 4.6 ->
+ * [qchem-node-arithmetic, qchem-spherical-separation]. Helpers are
+ * letter-disjoint per seat (cA..., qchemB..., qchemC..., qchemD...,
  * qchemE..., qchemF...).
  *
  * THE PIN REGISTER: docs/research/qchem-ch04-wip/pin_check_qchem4.py
@@ -27,24 +29,25 @@ import type { Chapter, Lesson } from '../../../types'
  * 122.4512 eV, the Boltzmann 4.037e-173 at 298.15 K, the selection
  * witnesses 1/sqrt(3) = 0.57735027 vs 0); the node arithmetic (the
  * ten-row node census, the 3s roots (9 -/+ 3 sqrt(3))/2 = 1.901924a and
- * 7.098076a, the <r> ladder, the virial split -27.211386/+13.605693 eV,
- * the spherical-cap probabilities 0.32332358/0.23810331/0.43857311/
- * 0.08030140, the 2p sphere integral 0.371163); the spin register
- * (|S| = 0.86602540 hbar at 54.7356 deg, mu_B = 5.788382e-05 eV/T, the
- * Larmor 28.024951 GHz, the Boltzmann 0.995499 at 1 T, the normal Zeeman
- * spacing 5.788382e-05 eV, the 2p fine-structure split 45.283 ueV =
- * 10.949 GHz against the measured 10.97); the radial-function census
- * (six explicit R_nl functions Simpson-normalized to 1, nucleus
- * amplitudes 2/0.70710678/0.38490018 with ratios 0.35355339/0.19245009,
- * the 2s twin peaks 3 -/+ sqrt(5) = 0.763932/5.236068, the circular law
- * 4/9/16, the 3s triple 0.74/4.1859/13.074, the decay witnesses
- * e^-1/e^-2, the penetration contrast 6a/5a); the angular shelf (the
- * prefactors 0.28209479/0.48860251/0.34549415/0.31539157/0.54627422,
- * the d_z2 cones 54.7356/125.2644 deg, the lobe 0.63078313 and belt
- * -0.31539157 with the ratio -0.5, the Simpson orthonormality census,
- * the l = 2 vector fan 35.2644/65.9052/90 deg, the l = 3 echo 54.7356 at
- * m = ±2 with the ceiling 3/sqrt(12) = 0.866025, the methane shortfall
- * 109.4712 - 90 = 19.4712 deg priced to ch.6's hybridization door).
+ * 7.098076a, the <r> ladder 1.5..24a, the virial split
+ * -27.211386/+13.605693 eV, the spherical-cap probabilities
+ * 0.32332358/0.23810331/0.43857311/0.08030140, the 2p sphere integral
+ * 0.371163, the rms 1.732051a/5.477226a); the spin register (|S| =
+ * 0.86602540 hbar at 54.7356 deg, mu_B = 5.788382e-05 eV/T, the Larmor
+ * 28.024951 GHz, the Boltzmann 0.995499 at 1 T, the normal Zeeman spacing
+ * 5.788382e-05 eV, the 2p fine-structure split 45.283 ueV = 10.949 GHz
+ * against the measured 10.97); the radial-function census (six explicit
+ * R_nl functions Simpson-normalized to 1, nucleus amplitudes
+ * 2/0.70710678/0.38490018 with ratios 0.35355339/0.19245009, the 2s twin
+ * peaks 3 -/+ sqrt(5) = 0.763932/5.236068, the circular law 4/9/16, the
+ * 3s triple 0.74/4.1859/13.074, the decay witnesses e^-1/e^-2, the
+ * penetration contrast 6a/5a); the angular shelf (the prefactors
+ * 0.28209479/0.48860251/0.34549415/0.31539157/0.54627422, the d_z2 cones
+ * 54.7356/125.2644 deg, the lobe 0.63078313 and belt -0.31539157 with the
+ * ratio -0.5, the Simpson orthonormality census, the l = 2 vector fan
+ * 35.2644/65.9052/90 deg, the l = 3 echo 54.7356 at m = ±2 with the
+ * ceiling 3/sqrt(12) = 0.866025, the methane shortfall 109.4712 - 90 =
+ * 19.4712 deg priced to ch.6's hybridization door).
  * Quiz keys pairwise distinct across the whole book and library-fresh
  * (probed FREE vs the LIVE 800-key bank). STUDY-NEVER-REPRODUCE:
  * everything below is OUR OWN arithmetic on the pinned registers.
@@ -981,6 +984,1241 @@ export const lessonQchemA: Lesson = {
 }
 
 /* ==================================================================
+ * seat B — lesson 4.2 "The Orbital Census"
+ * Quantum Chemistry ch.4 'The Hydrogen Atom's Orbitals'
+ * (EXAM-GAP LANE RUN 53, rotation slot 10). Prereqs: lesson 4.1
+ * 'qchem-spherical-separation' (the separated R/Theta/Phi equations)
+ * and the lane's Bohr seed 'qchem-bohrs-chemical-seed'. The GATE CY
+ * 2026 syllabus prices this seat's lines verbatim — 'Hydrogen and
+ * hydrogen-like atoms: atomic orbitals; radial distribution function'
+ * — and CSIR-NET prices 'including shapes of atomic orbitals'. This
+ * lesson is the chapter's census seat: the three quantum numbers read
+ * off the separated solution, the n-squared orbital census, the
+ * reduced energy ladder, the photon lines and the four series limits,
+ * the Z-squared hydrogenic-ion law, the delta-l selection rule priced
+ * from the cos-theta matrix elements, and the thermal honesty of the
+ * Boltzmann population at room temperature.
+ *
+ * Every arithmetic fact below is pinned in
+ * docs/research/qchem-ch04-wip/pin_check_qchem4.py (the SEAT-B R42
+ * register) and is recomputed by the engine
+ * docs/research/qchem-ch04-wip/v-qchem402.ts. Official ground that
+ * fires the register: the GATE CY 2026 syllabus 'Structure' lines
+ * (re-verified verbatim), the CSIR-NET chemical-sciences syllabus, the
+ * NIST CODATA-2018 constants spine, and OpenStax University Physics
+ * vol. 3 sec. 8.2/8.3. LAW: ENGINE WINS OVER PROSE — no number outside
+ * the register and the engine's own recomputed witnesses.
+ * STUDY-NEVER-REPRODUCE absolute: every figure, Illustration, quiz item
+ * and exercise below is OUR OWN.
+ *
+ * STAGED SAVES: identity + section 1 -> figures -> sections 2-4 ->
+ * sections 5-7 -> quiz -> exercises, engine re-run after each stage.
+ * ================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* seat B palette (the vivid 13 — spec law: these hexes ONLY, never    */
+/* the forbidden hues, never the retired set) + font                   */
+/* ------------------------------------------------------------------ */
+const qchemBC = {
+  ink: '#166534', // deep green ink — primary text
+  tealInk: '#0f766e', // deep teal ink — secondary text
+  mid: '#65a30d', // lime — tertiary labels, axes, ghost lines
+  green: '#16a34a', // green — structure strokes, shell rows
+  teal: '#0d9488', // teal — secondary accents, ion columns
+  amber: '#d97706', // amber — connectors, ticks, markers
+  orange: '#ea580c', // orange — highlights, key values
+  red: '#dc2626', // red — forbidden channels, dead lines
+  amberPanel: '#fef3c7', // pale amber fill
+  orangePanel: '#ffedd5', // pale orange fill
+  gold: '#fcd34d', // gold — separators, glow fills
+  mint: '#5eead4', // mint — faint grids, guide lines
+  white: '#ffffff',
+}
+const qchemBF = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+const qchemBR = (v: number): number => Math.round(v * 10) / 10
+
+/* ------------------------------------------------------------------ */
+/* qchemB SVG helpers (plain text only — no dollar signs, no TeX,      */
+/* minus is U+2212, superscripts are Unicode, no carets, no backslash) */
+/* ------------------------------------------------------------------ */
+const qchemBTxt = (
+  x: number, y: number, s: string,
+  size = 12.5, color = qchemBC.ink, anchor = 'middle', weight = '600',
+): string =>
+  `<text stroke="${qchemBC.white}" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${qchemBR(x)}" y="${qchemBR(y)}" font-family="${qchemBF}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+
+const qchemBLine = (
+  x1: number, y1: number, x2: number, y2: number,
+  color = qchemBC.ink, w = 2.2, dash = '',
+): string =>
+  `<line x1="${qchemBR(x1)}" y1="${qchemBR(y1)}" x2="${qchemBR(x2)}" y2="${qchemBR(y2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
+
+const qchemBDot = (x: number, y: number, color = qchemBC.ink, r = 3.5): string =>
+  `<circle cx="${qchemBR(x)}" cy="${qchemBR(y)}" r="${r}" fill="${color}"/>`
+
+const qchemBRect = (x: number, y: number, w: number, h: number, fill: string, stroke: string, sw = 1.8): string =>
+  `<rect x="${qchemBR(x)}" y="${qchemBR(y)}" width="${qchemBR(w)}" height="${qchemBR(h)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`
+
+const qchemBEll = (cx: number, cy: number, rx: number, ry: number, fill: string, stroke: string, sw = 1.8, dash = ''): string =>
+  `<ellipse cx="${qchemBR(cx)}" cy="${qchemBR(cy)}" rx="${qchemBR(rx)}" ry="${qchemBR(ry)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
+
+const qchemBArrow = (x1: number, y1: number, x2: number, y2: number, color = qchemBC.ink, w = 2.4, dash = ''): string => {
+  const dx = x2 - x1, dy = y2 - y1
+  const len = Math.sqrt(dx * dx + dy * dy) || 1
+  const ux = dx / len, uy = dy / len
+  const bx = x2 - ux * 11, by = y2 - uy * 11
+  const px = -uy, py = ux
+  return qchemBLine(x1, y1, bx, by, color, w, dash) +
+    `<polygon points="${qchemBR(x2)},${qchemBR(y2)} ${qchemBR(bx + px * 4.5)},${qchemBR(by + py * 4.5)} ${qchemBR(bx - px * 4.5)},${qchemBR(by - py * 4.5)}" fill="${color}"/>`
+}
+
+const qchemBPoly = (pts: [number, number][], color = qchemBC.ink, w = 2.4, fill = 'none', dash = ''): string =>
+  `<polyline points="${pts.map((p) => `${qchemBR(p[0])},${qchemBR(p[1])}`).join(' ')}" fill="${fill}" stroke="${color}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
+
+const qchemBSvg = (w: number, h: number, label: string, body: string | string[]): string =>
+  `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${Array.isArray(body) ? body.join('') : body}</svg>`
+
+const qchemBPill = (cx: number, cy: number, s: string, size = 12): string => {
+  const wpx = Math.ceil(s.length * size * 0.62 + 24)
+  const x = cx - wpx / 2
+  const y = cy - size - 5
+  return `<rect x="${qchemBR(x)}" y="${qchemBR(y)}" width="${wpx}" height="${size * 2 + 6}" rx="6" fill="${qchemBC.amberPanel}" stroke="${qchemBC.ink}" stroke-width="1.5"/>` + qchemBTxt(cx, y + size + 4, s, size, qchemBC.ink, 'middle', '700')
+}
+
+/* ------------------------------------------------------------------ */
+/* body figures                                                        */
+/* ------------------------------------------------------------------ */
+
+/* Fig F1 — the orbital census tree: n rows, subshell chips, counts */
+const qchemBFig1 = (): string => {
+  const p: string[] = []
+  const rows: { n: number; y: number; chips: { label: string; mult: number }[] }[] = [
+    { n: 1, y: 104, chips: [{ label: '1s', mult: 1 }] },
+    { n: 2, y: 190, chips: [{ label: '2s', mult: 1 }, { label: '2p', mult: 3 }] },
+    { n: 3, y: 276, chips: [{ label: '3s', mult: 1 }, { label: '3p', mult: 3 }, { label: '3d', mult: 5 }] },
+    { n: 4, y: 362, chips: [{ label: '4s', mult: 1 }, { label: '4p', mult: 3 }, { label: '4d', mult: 5 }, { label: '4f', mult: 7 }] },
+  ]
+  for (const row of rows) {
+    // faint row separator
+    p.push(qchemBLine(30, row.y + 42, 650, row.y + 42, qchemBC.mint, 1.2, '4 5'))
+    // the shell chip
+    p.push(qchemBRect(40, row.y - 20, 78, 40, qchemBC.orangePanel, qchemBC.amber, 2))
+    p.push(qchemBTxt(79, row.y + 5, `n = ${row.n}`, 14, qchemBC.ink, 'middle', '700'))
+    // spine to the subshell chips
+    p.push(qchemBLine(118, row.y, 138, row.y, qchemBC.mid, 1.8))
+    // subshell chips
+    let cx = 146
+    for (const chip of row.chips) {
+      const w = 76
+      p.push(qchemBRect(cx, row.y - 19, w, 38, qchemBC.amberPanel, qchemBC.ink, 1.8))
+      p.push(qchemBTxt(cx + w / 2, row.y - 2, chip.label, 14, qchemBC.ink, 'middle', '700'))
+      p.push(qchemBTxt(cx + w / 2, row.y + 14, `${chip.mult} orbital${chip.mult > 1 ? 's' : ''}`, 9.5, qchemBC.tealInk, 'middle', '600'))
+      cx += w + 14
+    }
+    // the shell census at the right
+    const orb = row.chips.reduce((a, b) => a + b.mult, 0)
+    p.push(qchemBLine(cx + 4, row.y, 556, row.y, qchemBC.mid, 1.4, '3 4'))
+    p.push(qchemBTxt(560, row.y - 4, `n² = ${orb} orbitals`, 12.5, qchemBC.orange, 'start', '700'))
+    p.push(qchemBTxt(560, row.y + 14, `2n² = ${2 * orb} with spin`, 11, qchemBC.tealInk, 'start', '700'))
+  }
+  p.push(qchemBTxt(79, 58, 'shell', 11, qchemBC.mid, 'middle', '700'))
+  p.push(qchemBTxt(300, 58, 'the subshells, named by the letters s p d f', 11, qchemBC.mid, 'middle', '700'))
+  p.push(qchemBTxt(598, 58, 'the census', 11, qchemBC.mid, 'middle', '700'))
+  p.push(qchemBPill(340, 420, 'the census: n² orbitals per shell — 1, 4, 9, 16 — and 2n² electron states with spin', 12))
+  return qchemBSvg(680, 444, 'The orbital census tree: four shell rows for n equal to 1, 2, 3 and 4, each listing its subshell chips 1s; 2s and 2p; 3s, 3p and 3d; 4s, 4p, 4d and 4f, with per-subshell orbital counts 1, 3, 5 and 7 and the shell totals n-squared equal to 1, 4, 9 and 16 orbitals, doubled to 2, 8, 18 and 32 electron states when spin is counted.', p)
+}
+
+/* Fig F2 — the energy ladder with the four rungs and the two lines */
+const qchemBFig2 = (): string => {
+  const p: string[] = []
+  const y0 = 56 // E = 0
+  const depth1 = 320 // px for 13.598287 eV of binding
+  const yE = (ev: number): number => y0 + (depth1 * ev) / 13.598287
+  const y1 = yE(13.598287), y2 = yE(3.399572), y3 = yE(1.510921), y4 = yE(0.849893)
+  // continuum
+  p.push(qchemBLine(56, y0, 640, y0, qchemBC.mid, 1.8, '7 5'))
+  p.push(qchemBTxt(640, y0 - 10, 'E = 0 — the continuum (n → ∞)', 11.5, qchemBC.mid, 'end', '700'))
+  // rungs
+  const rung = (y: number, w: number, color: string): string =>
+    qchemBLine(80, y, 80 + w, y, color, 3.2)
+  p.push(rung(y1, 250, qchemBC.green))
+  p.push(rung(y2, 250, qchemBC.green))
+  p.push(rung(y3, 250, qchemBC.green))
+  p.push(rung(y4, 250, qchemBC.green))
+  // shell tags at the left of each rung
+  p.push(qchemBTxt(72, y1 + 4, 'n = 1', 12.5, qchemBC.ink, 'end', '700'))
+  p.push(qchemBTxt(72, y2 + 4, 'n = 2', 12.5, qchemBC.ink, 'end', '700'))
+  p.push(qchemBTxt(72, y3 + 4, 'n = 3', 12.5, qchemBC.ink, 'end', '700'))
+  p.push(qchemBTxt(72, y4 + 4, 'n = 4', 12.5, qchemBC.ink, 'end', '700'))
+  // energy labels at the right of each rung (staggered for the crowded top)
+  p.push(qchemBTxt(342, y1 + 4, 'E_1 = −13.598287 eV', 12.5, qchemBC.orange, 'start', '700'))
+  p.push(qchemBTxt(342, y1 + 20, 'the ground state', 10.5, qchemBC.mid, 'start'))
+  p.push(qchemBTxt(342, y2 - 8, 'E_2 = −3.399572 eV', 12.5, qchemBC.orange, 'start', '700'))
+  p.push(qchemBTxt(342, y4 - 2, 'E_4 = −0.849893 eV', 12, qchemBC.orange, 'start', '700'))
+  p.push(qchemBTxt(342, y3 + 16, 'E_3 = −1.510921 eV', 12, qchemBC.orange, 'start', '700'))
+  // transition arrows
+  p.push(qchemBArrow(486, y2, 486, y1 - 4, qchemBC.teal, 2.6))
+  p.push(qchemBTxt(500, (y1 + y2) / 2 - 6, 'Lyman-α', 12.5, qchemBC.tealInk, 'start', '700'))
+  p.push(qchemBTxt(500, (y1 + y2) / 2 + 12, '121.5684 nm', 12, qchemBC.teal, 'start', '700'))
+  p.push(qchemBArrow(520, y3, 520, y2 - 4, qchemBC.amber, 2.6))
+  p.push(qchemBTxt(534, (y2 + y3) / 2 - 8, 'H-α', 12.5, qchemBC.amber, 'start', '700'))
+  p.push(qchemBTxt(534, (y2 + y3) / 2 + 10, '656.4696 nm', 12, qchemBC.amber, 'start', '700'))
+  p.push(qchemBTxt(360, 422, 'the ladder: E_n = −13.598287/n² eV on the reduced register', 11.5, qchemBC.tealInk, 'middle'))
+  p.push(qchemBPill(340, 446, 'every rung of hydrogen is n²-fold degenerate — a luxury chapter 5 will revoke', 12))
+  return qchemBSvg(680, 470, 'The hydrogen energy ladder: the continuum at E = 0 and four bound rungs at n = 1, 2, 3, 4 with binding energies 13.598287, 3.399572, 1.510921 and 0.849893 electron-volts, with the Lyman-alpha transition from n = 2 to n = 1 at 121.5684 nanometers and the H-alpha transition from n = 3 to n = 2 at 656.4696 nanometers drawn as downward arrows.', p)
+}
+
+/* Fig F3 — the series-limit map on a log-wavelength ruler */
+const qchemBFig3 = (): string => {
+  const p: string[] = []
+  const xOf = (lam: number): number => 80 + (Math.log10(lam) - 1.85) * 385.7
+  const ry = 170
+  // the visible band first (background)
+  p.push(qchemBRect(xOf(380), ry - 12, xOf(760) - xOf(380), 24, qchemBC.amberPanel, qchemBC.gold, 1.4))
+  p.push(qchemBTxt((xOf(380) + xOf(760)) / 2, ry + 30, 'visible band', 11, qchemBC.amber, 'middle', '700'))
+  // the ruler
+  p.push(qchemBArrow(70, ry, 636, ry, qchemBC.ink, 2.2))
+  p.push(qchemBTxt(660, ry - 12, 'λ (nm, log)', 11, qchemBC.ink, 'end', '700'))
+  // region labels
+  p.push(qchemBTxt(240, 120, 'ultraviolet', 12, qchemBC.tealInk, 'middle', '700'))
+  p.push(qchemBTxt(500, 120, 'infrared', 12, qchemBC.tealInk, 'middle', '700'))
+  // the four series limits (diamonds)
+  const diamond = (x: number, y: number, color: string): string =>
+    `<polygon points="${qchemBR(x)},${qchemBR(y - 7)} ${qchemBR(x + 7)},${qchemBR(y)} ${qchemBR(x)},${qchemBR(y + 7)} ${qchemBR(x - 7)},${qchemBR(y)}" fill="${color}"/>`
+  const lim = (n1: number): number => (n1 * n1 * 1e9) / 10967758.34
+  const marks: { lam: number; above: boolean; l1: string; l2: string; color: string }[] = [
+    { lam: lim(1), above: true, l1: 'Lyman limit', l2: '91.176 nm', color: qchemBC.red },
+    { lam: lim(2), above: true, l1: 'Balmer limit', l2: '364.705 nm', color: qchemBC.orange },
+    { lam: lim(3), above: false, l1: 'Paschen limit', l2: '820.6 nm', color: qchemBC.amber },
+    { lam: lim(4), above: true, l1: 'Brackett limit', l2: '1458.8 nm', color: qchemBC.green },
+  ]
+  for (const m of marks) {
+    const x = xOf(m.lam)
+    p.push(qchemBLine(x, ry, x, m.above ? ry - 26 : ry + 26, m.color, 1.6, '3 3'))
+    p.push(diamond(x, ry, m.color))
+    if (m.above) {
+      p.push(qchemBTxt(x, ry - 44, m.l1, 11.5, m.color, 'middle', '700'))
+      p.push(qchemBTxt(x, ry - 30, m.l2, 11.5, qchemBC.ink, 'middle', '700'))
+    } else {
+      p.push(qchemBTxt(x, ry + 46, m.l1, 11.5, m.color, 'middle', '700'))
+      p.push(qchemBTxt(x, ry + 60, m.l2, 11.5, qchemBC.ink, 'middle', '700'))
+    }
+  }
+  // the two bright lines (dots)
+  p.push(qchemBDot(xOf(121.5684), ry, qchemBC.teal, 4.5))
+  p.push(qchemBTxt(xOf(121.5684), ry + 46, 'Lyman-α 121.5684 nm', 11, qchemBC.teal, 'middle', '700'))
+  p.push(qchemBDot(xOf(656.4696), ry, qchemBC.orange, 4.5))
+  p.push(qchemBTxt(xOf(656.4696), ry - 14, 'H-α 656.4696 nm', 11, qchemBC.orange, 'middle', '700'))
+  p.push(qchemBTxt(340, 248, 'each series crowds toward its own limit n1²/R_H as the upper level climbs', 11.5, qchemBC.tealInk, 'middle'))
+  p.push(qchemBPill(340, 274, 'one ruler, four astronomers — Lyman, Balmer, Paschen, Brackett', 12))
+  return qchemBSvg(680, 298, 'The series-limit map: a logarithmic wavelength ruler in nanometers carrying the four series limits as diamonds — Lyman at 91.176, Balmer at 364.705, Paschen at 820.6 and Brackett at 1458.8 nanometers — with the bright lines Lyman-alpha at 121.5684 nanometers in the ultraviolet and H-alpha at 656.4696 nanometers inside the shaded visible band, and the limit wavelength equal to n1-squared over the Rydberg constant.', p)
+}
+
+/* Fig F4 — the Z-squared scaling: H, He+ and Li2+ ladders side by side */
+const qchemBFig4 = (): string => {
+  const p: string[] = []
+  const y0 = 66 // continuum
+  const depth1 = 280 // px depth of E1 on every column (same shape, deeper labels)
+  const yE = (ev: number): number => y0 + (depth1 * ev) / 13.605693
+  const cols: { x: number; Z: number; label: string; color: string; E1: number; lam: string }[] = [
+    { x: 150, Z: 1, label: 'H (Z = 1)', color: qchemBC.green, E1: 13.605693, lam: '121.5023 nm' },
+    { x: 340, Z: 2, label: 'He+ (Z = 2)', color: qchemBC.teal, E1: 54.422772, lam: '30.376 nm' },
+    { x: 530, Z: 3, label: 'Li2+ (Z = 3)', color: qchemBC.orange, E1: 122.4512, lam: '13.5003 nm' },
+  ]
+  for (const col of cols) {
+    // continuum stub
+    p.push(qchemBLine(col.x - 70, y0, col.x + 70, y0, qchemBC.mid, 1.6, '6 4'))
+    // rungs n = 1, 2, 3
+    const y1 = y0 + depth1, y2 = yE(13.605693 / 4), y3 = yE(13.605693 / 9)
+    p.push(qchemBLine(col.x - 62, y1, col.x + 62, y1, col.color, 3.4))
+    p.push(qchemBLine(col.x - 62, y2, col.x + 62, y2, col.color, 2.6))
+    p.push(qchemBLine(col.x - 62, y3, col.x + 62, y3, col.color, 2.6))
+    p.push(qchemBTxt(col.x, y1 + 20, col.label, 12.5, col.color, 'middle', '700'))
+    p.push(qchemBTxt(col.x, y1 + 36, `E_1 = ${col.E1} eV`, 11.5, qchemBC.ink, 'middle', '700'))
+    // the 2->1 arrow
+    p.push(qchemBArrow(col.x + 84, y2, col.x + 84, y1 - 4, col.color, 2.4))
+    p.push(qchemBTxt(col.x + 84, (y1 + y2) / 2 - 4, '2→1', 10.5, col.color, 'middle', '700'))
+    p.push(qchemBTxt(col.x + 84, y1 + 52, col.lam, 10.5, col.color, 'middle', '700'))
+    // n = 2 energy tag
+    p.push(qchemBTxt(col.x, y2 - 8, `E_2 = ${qchemBCF4Tag(col.Z)} eV`, 10.5, qchemBC.mid, 'middle'))
+  }
+  p.push(qchemBTxt(340, 36, 'same shape — the Z² law multiplies every energy by Z²', 12.5, qchemBC.ink, 'middle', '700'))
+  p.push(qchemBTxt(340, 424, 'and divides every wavelength by Z²: one electron, any nucleus', 11.5, qchemBC.tealInk, 'middle'))
+  p.push(qchemBPill(340, 450, 'the isoelectronic ladder: E_1 = Z² × 13.605693 eV for Z = 1, 2, 3', 12))
+  return qchemBSvg(680, 472, 'The Z-squared scaling of hydrogen-like ions: three ladders for H, He+ and Li2+ with identical shapes and continuum at E = 0, ground-state depths labeled 13.605693, 54.422772 and 122.4512 electron-volts, and the 2 to 1 lines at 121.5023, 30.376 and 13.5003 nanometers, showing that every energy scales as Z squared and every wavelength as one over Z squared.', p)
+}
+/* helper tag for the F4 n = 2 labels: E_2 = Z-squared x 13.605693/4 eV */
+const qchemBCF4Tag = (Z: number): string => {
+  const v = (Z * Z * 13.605693) / 4
+  return v.toFixed(6)
+}
+
+/* ------------------------------------------------------------------ */
+/* solution figures                                                    */
+/* ------------------------------------------------------------------ */
+
+/* Sol S1 — the 2→1 arrow on the ladder: Lyman-alpha arithmetic */
+const qchemBSolFig1 = (): string => {
+  const p: string[] = []
+  p.push(qchemBLine(70, 70, 320, 70, qchemBC.green, 3))
+  p.push(qchemBTxt(60, 74, 'n = 2', 12, qchemBC.ink, 'end', '700'))
+  p.push(qchemBLine(70, 200, 320, 200, qchemBC.green, 3))
+  p.push(qchemBTxt(60, 204, 'n = 1', 12, qchemBC.ink, 'end', '700'))
+  p.push(qchemBArrow(370, 70, 370, 196, qchemBC.teal, 2.6))
+  p.push(qchemBTxt(384, 130, 'ΔE = 13.598287 × 0.75', 11.5, qchemBC.tealInk, 'start', '700'))
+  p.push(qchemBTxt(384, 148, 'ΔE = 10.198715 eV', 12, qchemBC.teal, 'start', '700'))
+  p.push(qchemBRect(510, 78, 150, 84, qchemBC.amberPanel, qchemBC.ink, 1.8))
+  p.push(qchemBTxt(585, 106, 'λ = h c / ΔE', 11.5, qchemBC.ink, 'middle', '700'))
+  p.push(qchemBTxt(585, 128, '1239.841984 / 10.198715', 10.5, qchemBC.tealInk, 'middle'))
+  p.push(qchemBTxt(585, 148, '= 121.5684 nm', 12.5, qchemBC.orange, 'middle', '700'))
+  p.push(qchemBTxt(340, 226, 'the ladder route and the Rydberg route price the same photon', 11, qchemBC.tealInk, 'middle'))
+  return qchemBSvg(680, 248, 'The Lyman-alpha arithmetic strip: the n = 2 and n = 1 rungs of the hydrogen ladder with the transition arrow carrying the gap 13.598287 times 0.75 equal to 10.198715 electron-volts, and the conversion box dividing 1239.841984 by 10.198715 to give the wavelength 121.5684 nanometers.', p)
+}
+
+/* Sol S2 — the series-limit zoom: lambda_limit = n1-squared over R_H */
+const qchemBSolFig2 = (): string => {
+  const p: string[] = []
+  const xOf2 = (lam: number): number => 300 + (Math.log10(lam) - 1.9) * (320 / 0.7)
+  p.push(qchemBRect(40, 60, 210, 76, qchemBC.amberPanel, qchemBC.ink, 1.8))
+  p.push(qchemBTxt(145, 90, 'set n2 → ∞ in', 10.5, qchemBC.tealInk, 'middle'))
+  p.push(qchemBTxt(145, 112, '1/λ = R_H(1/n1² − 1/n2²)', 11, qchemBC.ink, 'middle', '700'))
+  p.push(qchemBArrow(262, 98, 292, 98, qchemBC.amber, 2.4))
+  p.push(qchemBArrow(300, 130, 640, 130, qchemBC.ink, 2))
+  p.push(qchemBTxt(650, 134, 'λ, nm', 10.5, qchemBC.ink, 'start', '700'))
+  p.push(qchemBLine(xOf2(91.176), 130, xOf2(91.176), 92, qchemBC.red, 1.6, '3 3'))
+  p.push(qchemBDot(xOf2(91.176), 130, qchemBC.red, 5))
+  p.push(qchemBTxt(xOf2(91.176), 80, 'Lyman limit (n1 = 1)', 10.5, qchemBC.red, 'middle', '700'))
+  p.push(qchemBTxt(xOf2(91.176), 150, '91.176 nm', 11, qchemBC.ink, 'middle', '700'))
+  p.push(qchemBLine(xOf2(364.705), 130, xOf2(364.705), 92, qchemBC.orange, 1.6, '3 3'))
+  p.push(qchemBDot(xOf2(364.705), 130, qchemBC.orange, 5))
+  p.push(qchemBTxt(xOf2(364.705), 80, 'Balmer limit (n1 = 2)', 10.5, qchemBC.orange, 'middle', '700'))
+  p.push(qchemBTxt(xOf2(364.705), 150, '364.705 nm', 11, qchemBC.ink, 'middle', '700'))
+  p.push(qchemBTxt(340, 196, 'the limit of each series is n1²/R_H — exactly 4× between the first two', 11, qchemBC.tealInk, 'middle'))
+  p.push(qchemBTxt(340, 222, 'lines pile up on the short-wavelength side of their own limit', 10.5, qchemBC.mid, 'middle'))
+  return qchemBSvg(680, 246, 'The series-limit zoom: sending the upper level to infinity in the Rydberg formula leaves the limit wavelength n1-squared over the Rydberg constant, shown on a mini ruler with the Lyman limit at 91.176 nanometers and the Balmer limit at 364.705 nanometers, exactly a factor of four apart.', p)
+}
+
+/* Sol S3 — the isoelectronic comparison: H vs He+ under the Z-squared law */
+const qchemBSolFig3 = (): string => {
+  const p: string[] = []
+  // H column
+  p.push(qchemBLine(140, 60, 260, 60, qchemBC.mid, 1.6, '6 4'))
+  p.push(qchemBLine(150, 110, 250, 110, qchemBC.green, 2.6))
+  p.push(qchemBLine(150, 190, 250, 190, qchemBC.green, 3.2))
+  p.push(qchemBTxt(200, 214, 'H (Z = 1)', 12, qchemBC.green, 'middle', '700'))
+  p.push(qchemBTxt(200, 230, 'E_1 = 13.605693 eV', 10.5, qchemBC.ink, 'middle', '700'))
+  p.push(qchemBArrow(288, 110, 288, 186, qchemBC.teal, 2.2))
+  p.push(qchemBTxt(300, 144, '121.5023 nm', 10.5, qchemBC.teal, 'start', '700'))
+  // the Z-squared arrow
+  p.push(qchemBArrow(352, 130, 416, 130, qchemBC.amber, 2.6))
+  p.push(qchemBTxt(384, 118, '× Z²', 12.5, qchemBC.amber, 'middle', '700'))
+  p.push(qchemBTxt(384, 148, '× 4 for He+', 10.5, qchemBC.mid, 'middle'))
+  // He+ column
+  p.push(qchemBLine(456, 60, 576, 60, qchemBC.mid, 1.6, '6 4'))
+  p.push(qchemBLine(466, 110, 566, 110, qchemBC.teal, 2.6))
+  p.push(qchemBLine(466, 190, 566, 190, qchemBC.teal, 3.2))
+  p.push(qchemBTxt(516, 214, 'He+ (Z = 2)', 12, qchemBC.teal, 'middle', '700'))
+  p.push(qchemBTxt(516, 230, 'E_1 = 54.422772 eV', 10.5, qchemBC.ink, 'middle', '700'))
+  p.push(qchemBArrow(604, 110, 604, 186, qchemBC.orange, 2.2))
+  p.push(qchemBTxt(614, 144, '30.376 nm', 10.5, qchemBC.orange, 'start', '700'))
+  p.push(qchemBTxt(340, 36, 'one electron, any nucleus: same shape, Z²-deeper rungs, 1/Z²-shorter lines', 11.5, qchemBC.ink, 'middle', '700'))
+  return qchemBSvg(680, 250, 'The isoelectronic comparison: the hydrogen ladder and the He+ ladder drawn with identical shapes, joined by a times Z-squared arrow labeled times four for helium, with ground energies 13.605693 and 54.422772 electron-volts and the 2 to 1 lines at 121.5023 and 30.376 nanometers.', p)
+}
+
+/* ------------------------------------------------------------------ */
+/* the lesson                                                          */
+/* ------------------------------------------------------------------ */
+
+export const lessonQchemB: Lesson = {
+  id: 'qchem-orbital-census',
+  number: '4.2',
+  title: 'The Orbital Census',
+  concepts: ['principal quantum number', 'azimuthal quantum number', 'magnetic quantum number', 'degeneracy', 'subshell', 'selection rule', 'hydrogenic ion', 'Bohr ladder'],
+  objectives: [
+    'Read the three quantum numbers off the separated solution of lesson 4.1 and state their allowed ranges — n = 1, 2, 3, …, l = 0 … n − 1, m_l = −l … +l',
+    'Name the orbitals 1s through 4f and count the census: n² orbitals per shell (1, 4, 9, 16) and 2n² electron states with spin (2, 8, 18, 32)',
+    'Compute the hydrogen energy ladder E_n = −13.598287/n² eV and its photon lines — Lyman-alpha at 121.5684 nm and H-alpha at 656.4696 nm — from the reduced Rydberg constant',
+    'Price the hydrogen-like ion ladder by the Z² law: He+ bound at 54.422772 eV with its 30.376 nm line, Li2+ at 122.4512 eV',
+    'Verify the Δl = ±1 selection rule from the cos θ matrix elements — 0.57735027 for the 0→1 channel and exactly zero for the 0→2 channel',
+  ],
+  prerequisites: ['qchem-spherical-separation', 'qchem-bohrs-chemical-seed'],
+  sources: ['gate-cy-2026', 'csir-net-chem', 'nist-codata', 'openstax-university-physics'],
+  blocks: [
+    { kind: 'heading', text: 'Three Numbers Name Everything' },
+    { kind: 'para', text: 'Lesson 4.1 separated the hydrogen wavefunction into three ordinary equations — the R-equation for the radius, the Theta-equation for the colatitude, and the Phi-equation for the azimuth — and solved each one in turn. The separation was never merely a computational trick; it was a census in disguise. Each ordinary equation refused whole families of solutions unless a parameter inside it took one value from a discrete list, and those three lists are the three quantum numbers of the hydrogen atom. This lesson reads the numbers off the solutions, counts the structures they build, and prices the energy the structures carry.' },
+    { kind: 'para', text: 'The order of minting matters, because each number is born from a different boundary condition. The Phi-equation, the easiest of the three, demands that the azimuthal factor return to itself after one full turn; single-valuedness admits only integer indices, and the integer it admits is the magnetic quantum number m. The Theta-equation demands regularity of the polar factor at the poles, where the coordinates pinch; that demand quantizes the angular momentum and its index l, and locks l to whole steps. The R-equation, last and hardest, demands that the radial factor fade to zero at infinity instead of exploding, and only a negative energy from a geometric ladder permits it; the ladder index is the principal quantum number n.' },
+    { kind: 'callout', tone: 'definition', title: 'The principal quantum number n', text: 'A bound stationary state of the hydrogen atom is said to be labeled by the principal quantum number n if its energy is one of the ladder values $E_n = -\\tfrac{\\mu e^4}{2(4\\pi\\varepsilon_0)^2\\hbar^2}\\cdot\\tfrac{1}{n^2}$, where μ is the electron–nucleus reduced mass and n is a positive integer. In symbols: $n = 1,\\, 2,\\, 3,\\, \\ldots$, and the state is bound for every such n.' },
+    { kind: 'para', text: 'The principal quantum number prices the state. Everything energetic about a hydrogen orbital — its binding energy, and through the energy every spectral line it can produce — is fixed by n alone; the other two numbers steer the electron inside the shell without touching that energy. This energy-only governance is why the hydrogen spectrum collapses into one tidy ladder, and it is also, as chapter 5 will show, a luxury unique to one-electron atoms. For the moment it is the fact that makes the census worth taking: count the orbitals, and you have counted the whole energy bookkeeping of the atom.' },
+    { kind: 'callout', tone: 'definition', title: 'The azimuthal quantum number l', text: 'The azimuthal (orbital angular momentum) quantum number is said to be associated with a state if the state’s angular momentum magnitude is fixed by it through $|\\mathbf{L}| = \\sqrt{l(l+1)}\\,\\hbar$, with l a non-negative integer bounded by the shell. In symbols: $l = 0,\\, 1,\\, \\ldots,\\, n-1$ — exactly n allowed values in the n-th shell.' },
+    { kind: 'callout', tone: 'definition', title: 'The magnetic quantum number m', text: 'The magnetic quantum number is said to be associated with a state if the state’s angular momentum projection on a chosen axis is $L_z = m\\,\\hbar$, with m an integer between −l and +l. In symbols: $m = -l,\\, -l+1,\\, \\ldots,\\, +l$ — exactly $2l+1$ projections for each l. The name is a relic of the Zeeman experiment that first sorted them: a field lifts the projection degeneracy and the lines split along m.' },
+    { kind: 'para', text: 'Together the three numbers write a complete address. A hydrogen orbital is a triple $(n, l, m)$, and the range rules of the three definitions are not three independent postulates — they are three audits of the same separated solution, each boundary condition pruning the one below it. For example, walk the audit up the first three shells and watch the census assemble itself.' },
+    { kind: 'list', marker: 'roman', items: [
+      '(i) the first shell: $n = 1$ allows $l = 0$ alone, and $l = 0$ allows $m = 0$ alone — one address, the 1s orbital, the ground state with 13.598287 eV of binding energy;',
+      '(ii) the second shell: $n = 2$ allows $l = 0$ or $l = 1$; the s choice carries one projection, the p choice three — four addresses, 2s and the three 2p orbitals;',
+      '(iii) the third shell: $n = 3$ allows $l = 0, 1, 2$, carrying 1, 3 and 5 projections respectively — nine addresses, the pattern $n^2$ already visible.',
+    ] },
+    { kind: 'para', text: 'The counts 1, 4, 9 are the opening of a census the next section takes in full. Notice what the range rules did on the way: the shell width in l was set from above by n, and the projection count from below by l. Neither rule consults the energy. The ladder of energies and the comb of orientations are independent pieces of structure, joined only through the shared index n — and that independence is precisely what lets the census factor into clean closed counts.' },
+    { kind: 'equation', latex: 'n = 1,\\, 2,\\, 3,\\, \\ldots; \\qquad l = 0,\\, 1,\\, \\ldots,\\, n-1; \\qquad m = -l,\\, \\ldots,\\, +l', note: 'the complete range rule — three boundary-condition audits reading n off the R-equation, l off the Theta-equation and m off the Phi-equation of lesson 4.1.' },
+    { kind: 'terms', items: [
+      { term: 'principal quantum number (n)', def: 'the energy ladder index of the hydrogen atom: n = 1, 2, 3, …; it fixes the binding energy E_n = 13.598287/n² eV on the reduced register and caps the azimuthal quantum number at l = n − 1.' },
+      { term: 'azimuthal quantum number (l)', def: 'the orbital angular momentum index: l = 0, 1, …, n − 1, fixing |L| = √(l(l+1)) ℏ. The spectroscopic letters s, p, d, f attach to l = 0, 1, 2, 3.' },
+      { term: 'magnetic quantum number (m)', def: 'the projection index: m = −l, …, +l, fixing L_z = m ℏ. It counts 2l + 1 projections per subshell and is the quantum number the Zeeman effect sorts.' },
+      { term: 'subshell', def: 'the set of orbitals sharing one (n, l) pair — for example the five 3d orbitals. A subshell holds 2l + 1 orbitals, one per projection m.' },
+      { term: 'orbital', def: 'one complete (n, l, m) address: a single stationary state of the one-electron atom, drawn as the region where the wavefunction has its amplitude.' },
+      { term: 'degeneracy', def: 'the number of distinct states sharing one energy. The hydrogen shell n carries n² orbital states (times two with spin); any energy that depends on n alone makes the whole shell degenerate.' },
+    ] },
+    { kind: 'callout', tone: 'insight', title: 'Three verdicts, not three postulates', text: 'Nothing in this section was assumed. The integer m came from demanding one wavefunction, one value of φ; the capped ladder of l came from demanding finiteness at the poles; the ladder of n came from demanding decay at infinity. Every quantum number is a boundary condition wearing a name — which is why the same numbers reappear, unchanged, in every exactly-solvable problem the syllabus lists, from the particle in a box to the rotor to the hydrogen atom.' },
+    { kind: 'para', text: 'With the numbers named and ranged, the census question writes itself: how many orbitals does each shell hold, what are their names, and how does the count grow with n? The answer is one short table — and one historical accident of alphabet.' },
+    { kind: 'heading', text: 'The Orbital Census' },
+    { kind: 'para', text: 'Take the census formally. For a given shell n, the azimuthal range rule admits l = 0 through l = n − 1, and each admitted l admits 2l + 1 projections m. The count is therefore a sum over subshells, and the sum closes exactly: $1 + 3 + 5 + \\cdots + (2n-1) = n^2$. Each integer l carries a spectroscopic letter — s for l = 0, p for l = 1, d for l = 2, f for l = 3 — so the census has names as well as numbers, and the names are the vocabulary every later chapter will use.' },
+    { kind: 'callout', tone: 'historical', title: 'Where the letters s, p, d, f came from', text: 'The letters are fossils of pre-quantum spectroscopy. Observers of the alkali atoms sorted their many emission lines into series they described as sharp, principal, diffuse and fundamental, and the initials survived into the quantum theory that explained the sorting: each alkali series was built on transitions to or from orbitals of one fixed l. The letters outlived the theory that coined them, which is why a twenty-first-century spectroscopist still writes 3d and means l = 2.' },
+    { kind: 'para', text: 'The census table assembles the whole structure for the first four shells. Read each row twice: once across the subshells, where the letters grow one per shell, and once down the last column, where the with-spin counts 2, 8, 18, 32 will become the shell capacities of the periodic table in chapter 5.' },
+    { kind: 'table', caption: 'The orbital census for the first four shells', head: ['shell n', 'subshells present', 'orbitals (n²)', 'states with spin (2n²)'], rows: [
+      ['n = 1', '1s', '1', '2'],
+      ['n = 2', '2s, 2p', '4', '8'],
+      ['n = 3', '3s, 3p, 3d', '9', '18'],
+      ['n = 4', '4s, 4p, 4d, 4f', '16', '32'],
+    ] },
+    { kind: 'figure', caption: 'Figure F1 — the orbital census tree: each shell row lists its subshell chips with their 2l + 1 orbital counts, and the shell totals close on n² = 1, 4, 9, 16 orbitals — 2, 8, 18, 32 states once spin is counted.', svg: qchemBFig1() },
+    { kind: 'para', text: 'Figure F1 draws the census as a tree, and the tree carries two lessons the table hides. First, the letters arrive one per shell: d appears for the first time at n = 3 and f at n = 4, because the range rule caps l at n − 1. Second, the branching is exactly the 2l + 1 comb, so the totals 1, 4, 9, 16 are not numerology — they are the closed sum of odd integers. A shell of n holds n² orbitals because n² is what the comb sums to, and nothing more mysterious than that.' },
+    { kind: 'callout', tone: 'warn', title: 'There is no 2d orbital', text: 'The most common census error is inventing subshells the range rule forbids. A 2d orbital would demand l = 2 inside the n = 2 shell, where l can only be 0 or 1 — it does not exist, and any count that includes it overshoots the census. Check every list against the cap l = n − 1 before counting: d first appears at n = 3, f at n = 4, and the next letter (g, for l = 4) would first appear at n = 5.' },
+    { kind: 'para', text: 'The census also fixes the degeneracy of the ladder before any energy is computed. Because the hydrogen energy will turn out to depend on n alone, all n² orbital states of a shell share one energy, and the degeneracy of the n-th rung is exactly the census count. That degeneracy is the hinge between this section and the next: the ladder is not a ladder of single states but a ladder of shells, and the multiplicity of each rung is n² — or 2n² once the electron’s spin is folded in.' },
+    { kind: 'formula', name: 'Subshell size', latex: 'N_{\\text{orb}}(l) = 2l + 1', note: 'each subshell l carries 2l + 1 orbitals, one per projection m = −l … +l: 1, 3, 5, 7 for s, p, d, f.' },
+    { kind: 'formula', name: 'Shell census', latex: '\\sum_{l=0}^{n-1} (2l+1) = n^2', note: 'the closed sum of the first n odd integers: the shell holds exactly n² orbitals — 1, 4, 9, 16 for n = 1 … 4.' },
+    { kind: 'formula', name: 'Shell census with spin', latex: 'N = 2n^2', note: 'two spin projections per orbital double the census: 2, 8, 18, 32 — the periodic table’s shell capacities.' },
+    { kind: 'heading', text: 'The Energy Ladder' },
+    { kind: 'para', text: 'The census counted the states; now price them. Lesson 4.1 assembled the machinery — the reduced mass μ for the electron–proton pair, the Coulomb potential, and the boundary condition at infinity. Applied to the R-equation, that machinery produces the ladder in one closed form, and every number the ladder quotes follows from two measured constants: the Rydberg wave number R_H and the product h c.' },
+    { kind: 'derivation', title: 'The ladder from the reduced Coulomb problem', statement: 'Derive the bound-state energy ladder of hydrogen and price its first four rungs in electron-volts.', steps: [
+      { label: 'The reduced Coulomb potential', formula: 'V(r) = -\\frac{e^2}{4\\pi\\varepsilon_0\\, r}', explanation: 'the electron and the proton orbit their common center of mass, so the electron mass is replaced by the reduced mass μ = 0.999456 m_e — lesson 4.1’s correction, a shift of 544 parts per million.' },
+      { label: 'The ladder energies', formula: 'E_n = -\\frac{\\mu e^4}{2(4\\pi\\varepsilon_0)^2\\hbar^2}\\cdot\\frac{1}{n^2}', explanation: 'the boundary condition at infinity (decay, not explosion) admits exactly one negative energy per positive integer n; the n² in the denominator is the whole ladder law.' },
+      { label: 'Read through the Rydberg constant', formula: 'E_n = -\\,h c R_H \\cdot \\frac{1}{n^2}, \\qquad R_H = 10967758.34\\ \\text{m}^{-1}', explanation: 'the prefactor is exactly h c times the reduced Rydberg constant — the wave number of the series limits, pinned by lesson 4.1’s register to extraordinary precision.' },
+      { label: 'Convert to electron-volts', formula: 'E_1 = -\\frac{h c R_H}{e} = -13.598287\\ \\text{eV}', explanation: 'h c = 1.239841984e-6 eV·m times R_H gives the ionization energy: 13.598287 eV on the reduced register, a hair below the bare 13.605693 eV an infinitely heavy nucleus would give.' },
+    ], result: 'The ladder reads $E_n = -\\tfrac{13.598287\\ \\text{eV}}{n^2}$: the four lowest rungs bind at 13.598287, 3.399572, 1.510921 and 0.849893 eV, and every gap in the spectrum is a difference of two such rungs.' },
+    { kind: 'para', text: 'Read the ladder’s shape before its numbers. Because the energy goes as 1/n², the second rung sits at exactly one quarter of the ground-state depth, the third at one ninth, the fourth at one sixteenth — and the rungs crowd together as they rise, piling toward zero from below. The spacing between adjacent rungs collapses geometrically, which is why the spectrum’s lines crowd toward series limits and why the upper ladder is effectively a continuum for any real instrument. A ladder built this way is called a Bohr ladder, after the model that first wrote the 1/n² law down.' },
+    { kind: 'table', caption: 'The reduced-mass ladder of hydrogen', head: ['rung', 'binding energy (eV)', 'fraction of E_1', 'orbital degeneracy n²'], rows: [
+      ['n = 1', '13.598287', '1', '1'],
+      ['n = 2', '3.399572', '1/4', '4'],
+      ['n = 3', '1.510921', '1/9', '9'],
+      ['n = 4', '0.849893', '1/16', '16'],
+    ] },
+    { kind: 'figure', caption: 'Figure F2 — the energy ladder: four rungs at 13.598287, 3.399572, 1.510921 and 0.849893 eV below the continuum, with the Lyman-alpha (2→1) and H-alpha (3→2) photon arrows drawn to scale against the rung depths.', svg: qchemBFig2() },
+    { kind: 'para', text: 'Figure F2 shows the ladder to scale, and the scale is the teaching: the n = 3 and n = 4 rungs are already within a hair of the continuum, while the ground state lies more than ten times deeper than the fourth rung. The two arrows price the first photon lines — the 2→1 drop at 121.5684 nm and the 3→2 drop at 656.4696 nm — and the next section derives both from the ladder arithmetic rather than quoting them.' },
+    { kind: 'para', text: 'One honesty note belongs on the ladder itself. The n²-fold degeneracy just counted is a property of the pure Coulomb problem, and hydrogen is the only neutral atom that solves it exactly: every other atom’s inner electrons screen the nucleus, the energy stops depending on n alone, and the shell splits. The census of section 2 and the ladder of this section therefore describe one electron and one nucleus — the exact hydrogenic register. What multi-electron atoms do to this tidy structure is chapter 5’s opening door, and the tidy structure is what makes that chapter intelligible.' },
+    { kind: 'callout', tone: 'warn', title: 'Degeneracy is a hydrogen luxury', text: 'It is tempting to quote “the n = 2 level holds 4 states” as if it were a general truth about atoms. It is not: it is true of hydrogen and the hydrogen-like ions of section 5, where one electron sees an unscreened nucleus. In sodium the 3s and 3p levels already sit at visibly different energies, because the inner electrons screen the nucleus. Quote the n² degeneracy only where the Coulomb problem is exact — exams reward the honesty.' },
+    { kind: 'formula', name: 'Bohr ladder (hydrogen)', latex: 'E_n = -\\frac{h c R_H}{n^2} = -\\frac{13.598287\\ \\text{eV}}{n^2}', note: 'the reduced-mass ladder: rungs at 13.598287, 3.399572, 1.510921, 0.849893 eV — exact 1/n² fractions of the ground state.' },
+    { kind: 'formula', name: 'Bare ladder (infinite nucleus)', latex: 'E_n = -\\frac{h c R_\\infty}{n^2} = -\\frac{13.605693\\ \\text{eV}}{n^2}', note: 'the same ladder with the nuclear mass taken infinite: 13.605693 and 3.401423 eV for n = 1, 2 — the register the hydrogen-like ions are priced on.' },
+    { kind: 'heading', text: 'The Photon Lines' },
+    { kind: 'para', text: 'A bound electron that drops from rung n₂ to a lower rung n₁ must dispose of the energy difference, and in an isolated atom the currency is one photon: h ν = E_{n₂} − E_{n₁}. Every line of the hydrogen spectrum is therefore a subtraction between two ladder entries, and the whole visible and ultraviolet spectrum compresses into one compact formula — the Rydberg formula — that Balmer fitted empirically a generation before anyone knew why it worked.' },
+    { kind: 'derivation', title: 'From the ladder to the Rydberg formula', statement: 'Convert the ladder law into a formula for the wavelength of the photon emitted in a transition n₂ → n₁.', steps: [
+      { label: 'The photon carries the gap', formula: 'h\\nu = E_{n_2} - E_{n_1} = h c R_H\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)', explanation: 'both rungs are negative; the difference is positive and factors cleanly because both share the same 1/n² shape — this is where the ladder law pays for its tidiness.' },
+      { label: 'Convert frequency to wavelength', formula: '\\nu = c/\\lambda \\;\\Rightarrow\\; \\frac{1}{\\lambda} = R_H\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)', explanation: 'divide through by h c: the wave number of any hydrogen line is the Rydberg constant times a difference of two inverse squares — Balmer’s 1885 fit, now derived.' },
+      { label: 'Fix a series by its lower rung', formula: 'n_1 = 1,\\, 2,\\, 3,\\, 4 \\;\\Rightarrow\\; \\text{Lyman, Balmer, Paschen, Brackett}', explanation: 'holding n₁ fixed and running n₂ upward generates one series per lower rung; each series is named for the astronomer who mapped it.' },
+    ], result: 'Every hydrogen line obeys $\\tfrac{1}{\\lambda} = R_H\\left(\\tfrac{1}{n_1^2} - \\tfrac{1}{n_2^2}\\right)$ with $R_H = 10967758.34\\ \\text{m}^{-1}$ — one constant, two integers, the whole spectrum.' },
+    { kind: 'example', title: 'Illustration: Lyman-alpha recomputed from the ladder', steps: [
+      'Sol. Split: the gap from the ladder, then the wavelength from the gap.',
+      'The 2→1 gap: ΔE = 13.598287 × (1 − 1/4) = 13.598287 × 0.75 = 10.198715 eV.',
+      'Convert with h c = 1239.841984 eV·nm: λ = 1239.841984/10.198715 = 121.5684 nm.',
+      'Check by the Rydberg route: 1/λ = R_H(1/1² − 1/2²) = R_H × 3/4 gives the same 121.5684 nm — the ladder route and the wave-number route are one arithmetic wearing two coats.',
+    ], answer: 'λ(Lyman-α) = 121.5684 nm — the far-ultraviolet photon that empties the n = 2 room.' },
+    { kind: 'para', text: 'The same arithmetic prices every other line. The 3→2 drop releases 13.598287 × 5/36 = 1.888651 eV, which converts to 656.4696 nm — H-alpha, the deep red line that dominates emission nebulae and gave Balmer’s series its name. The two Illustrations bracket the register: one line in the far ultraviolet, one in the visible, both from the same two constants. When an exam asks for a hydrogen wavelength, it is asking for exactly this subtraction.' },
+    { kind: 'para', text: 'Each series crowds toward a limit because the upper rungs crowd toward zero. As n₂ grows, the gap E_{n₂} − E_{n₁} rises toward the full binding energy of the lower rung, and never past it: the limiting wavelength is exactly λ_limit = n₁²/R_H. Four series matter by name — Lyman (n₁ = 1, ultraviolet), Balmer (n₁ = 2, visible and near ultraviolet), Paschen (n₁ = 3) and Brackett (n₁ = 4) in the infrared — and their four limits are four direct readings of the same constant.' },
+    { kind: 'figure', caption: 'Figure F3 — the series-limit map: the four series limits 91.176, 364.705, 820.6 and 1458.8 nm placed on a logarithmic wavelength ruler, with Lyman-alpha and H-alpha marked as the brightest members of the first two series and the visible band shaded.', svg: qchemBFig3() },
+    { kind: 'para', text: 'Figure F3 lays the four limits on one logarithmic ruler, and the log scale earns its keep: on it, each series occupies a comfortable span, the limits sit at exact factors of 4, 9 and 16 of the Lyman limit, and the visible band catches H-alpha like a fly in amber. The map is also a reading guide for real spectra — lines from one series pile up on the short-wavelength side of their limit, which is how astronomers assign an unmarked line to its family.' },
+    { kind: 'table', caption: 'The four named series of hydrogen', head: ['series', 'lower rung n₁', 'series limit (nm)', 'region'], rows: [
+      ['Lyman', '1', '91.176', 'far ultraviolet'],
+      ['Balmer', '2', '364.705', 'near ultraviolet / visible'],
+      ['Paschen', '3', '820.6', 'infrared'],
+      ['Brackett', '4', '1458.8', 'infrared'],
+    ] },
+    { kind: 'para', text: 'The limits close the ladder’s story: the same Rydberg constant that prices every rung prices every limit, and the four astronomers’ names label four windows into one arithmetic. Everything so far has described one proton and one electron. The next section keeps the electron and swaps the nucleus — and the entire structure survives, priced by one new integer.' },
+    { kind: 'heading', text: 'Hydrogen-Like Ions' },
+    { kind: 'para', text: 'Strip the atom down to one electron and any nucleus — He+ with charge Z = 2, Li2+ with Z = 3, all the way up the periodic table — and the lesson’s whole machinery survives intact. These hydrogen-like ions solve the same Schrödinger equation with one symbol changed: the Coulomb potential carries the nuclear charge Z, so the prefactor of the ladder squares it. The isoelectronic honesty is the section’s spine: one electron, any nucleus, one law — and the law is the simplest scaling in atomic physics.' },
+    { kind: 'derivation', title: 'The Z-squared scaling law', statement: 'Show how the hydrogen ladder rescales when the proton is replaced by a nucleus of charge Z, and price He+ and Li2+.', steps: [
+      { label: 'The potential gains Z', formula: 'V(r) = -\\frac{Z e^2}{4\\pi\\varepsilon_0\\, r}', explanation: 'every derivation of section 3 goes through unchanged except that e² is replaced by Z e² wherever the nucleus appears — one substitution, nothing else moves.' },
+      { label: 'The ladder gains Z squared', formula: 'E_n(Z) = -\\frac{\\mu e^4}{2(4\\pi\\varepsilon_0)^2\\hbar^2}\\cdot\\frac{Z^2}{n^2}', explanation: 'the Z enters the prefactor squared, because the prefactor carries e⁴: the ladder law E_n = −Z² × 13.605693/n² eV holds on the bare register.' },
+      { label: 'Price the ions', formula: 'E_1(\\text{He}^{+}) = 4 \\times 13.605693 = 54.422772\\ \\text{eV}, \\quad E_1(\\text{Li}^{2+}) = 9 \\times 13.605693 = 122.4512\\ \\text{eV}', explanation: 'helium’s remaining electron binds four times harder than hydrogen’s, lithium’s once-ionized electron nine times harder — the electron is the same, the well is Z² deeper.' },
+      { label: 'The wavelengths shrink by Z squared', formula: '\\lambda \\propto \\frac{1}{Z^2} \\;\\Rightarrow\\; \\lambda(\\text{He}^{+},\\, 2 \\to 1) = 30.376\\ \\text{nm}', explanation: 'each photon energy is Z² times the hydrogen gap, and λ = h c/ΔE divides by Z² — the He+ 2→1 line sits at one quarter of hydrogen’s bare Lyman-alpha wavelength, 121.5023 nm.' },
+    ], result: 'The isoelectronic ladder reads $E_1 = Z^2 \\times 13.605693\\ \\text{eV}$ — 13.605693, 54.422772, 122.4512 eV for Z = 1, 2, 3 — and every line shortens by $1/Z^2$.' },
+    { kind: 'figure', caption: 'Figure F4 — the Z² scaling: the H, He+ and Li2+ ladders drawn with identical shapes and Z²-deeper labels, E1 = 13.605693, 54.422772 and 122.4512 eV, with the 2→1 lines at 121.5023, 30.376 and 13.5003 nm.', svg: qchemBFig4() },
+    { kind: 'para', text: 'Figure F4 draws the three ladders side by side, and the drawing’s trick is the teaching: the shapes are identical, because Z² multiplies every energy by the same factor and the ladder’s 1/n² skeleton never changes. What the eye reads as three copies of one ladder, the labels price as three different atoms — and the 2→1 arrows show the photon families marching into the ultraviolet as Z grows: 121.5023, 30.376, 13.5003 nm, each a clean division by Z².' },
+    { kind: 'table', caption: 'The isoelectronic register: one electron, any nucleus', head: ['ion', 'Z', 'E_1 (eV)', '2→1 line (nm)'], rows: [
+      ['H', '1', '13.605693', '121.5023'],
+      ['He+', '2', '54.422772', '30.376'],
+      ['Li2+', '3', '122.4512', '13.5003'],
+    ] },
+    { kind: 'para', text: 'The He+ line in the table has an astronomer’s name. Stellar spectra show a strong ultraviolet recombination feature near 30.38 nm, quoted in the literature as the HeII 303.8 Å line: ionized helium capturing an electron, then cascading down the same ladder this lesson prices. The register’s 30.376 nm is that line computed from first principles — one more proof that the hydrogen-like machinery is not a classroom abstraction but the working tool of stellar spectroscopy.' },
+    { kind: 'para', text: 'The Z² law also contracts the geometry. The Bohr radius of a hydrogen-like ion scales as a_n(Z) = a₀ n²/Z, so the He+ ground orbit has radius a₀/2 = 0.2645886 Å and the Li2+ ground orbit a₀/3 = 0.1763924 Å — the Z²-deeper well is also a 1/Z-tighter well, the same Coulomb mathematics read through length instead of energy. Deep and tight are two views of one fact: the electron is held closer, so it takes more energy to free it.' },
+    { kind: 'callout', tone: 'insight', title: 'Why the same ladder survives', text: 'Nothing about the Z² law is new machinery. The separation of lesson 4.1 never used the value of the nuclear charge; the quantum numbers of section 1 mint unchanged; the census of section 2 counts identically; and the ladder of section 3 rescales by one squared factor. One electron, any nucleus — the exactly-solvable family is one family, and the syllabus lines that list the hydrogen atom alongside the box and the oscillator are listing its membership card.' },
+    { kind: 'heading', text: 'The Selection Rule, Priced' },
+    { kind: 'para', text: 'Not every downward drop radiates. The full quantum story says a transition emits light in proportion to its dipole matrix element — the overlap of the initial state, the dipole operator, and the final state. If that integral vanishes, the line is forbidden, whatever the energy ladder would like: selection rules are the ladder’s traffic laws, and this section prices the most important one from scratch rather than postulating it.' },
+    { kind: 'para', text: 'The angular part of the story is surprisingly small. For the dipole operator’s angular factor cos θ, the whole question reduces to integrals of the form ⟨Y_lm|cos θ|Y_l′m′⟩ over the sphere — how strongly the spherical harmonic of the final state couples to the initial one. Two witnesses decide the rule: one channel that lives, one that dies, both computed exactly.' },
+    { kind: 'derivation', title: 'Pricing the cos-theta matrix elements', statement: 'Compute ⟨Y00|cos θ|Y10⟩ and ⟨Y00|cos θ|Y20⟩ over the full sphere, and read off the fate of the s→p and s→d channels.', steps: [
+      { label: 'The living channel', formula: '\\langle Y_{00} | \\cos\\theta | Y_{10} \\rangle = \\tfrac{1}{\\sqrt{3}} = 0.57735027', explanation: 'Y00 is isotropic and Y10 carries cos θ, so the integrand is cos²θ; its polar integral is 2/3 and the azimuthal loop gives 2π, leaving exactly 1/√3 — the 0→1 channel lives with strength 0.57735027.' },
+      { label: 'The dead channel', formula: '\\langle Y_{00} | \\cos\\theta | Y_{20} \\rangle = 0', explanation: 'Y20 carries (3cos²θ − 1), so the integrand is an odd function of u = cos θ: positive and negative lobes cancel in exact symmetry, and the integral is zero — not small, zero.' },
+      { label: 'The rule, priced', formula: '\\Delta l = \\pm 1', explanation: 'cos θ couples l to l ± 1 and nothing else: the s→p line (Δl = +1) carries the 0.57735027 witness, the s→d line (Δl = +2) carries the zero witness. The selection rule is the matrix element, computed.' },
+    ], result: 'The dipole rule $\\Delta l = \\pm 1$ is not a decree: it is $\\langle Y_{00}|\\cos\\theta|Y_{10}\\rangle = 0.57735027$ against $\\langle Y_{00}|\\cos\\theta|Y_{20}\\rangle = 0$ — one live channel, one dead channel, both priced.' },
+    { kind: 'para', text: 'The dead channel deserves a second look, because exam questions love it. Why does the s→d line die? Because cos θ can turn a spherical harmonic over by exactly one rung of l and no more: the three-powers integrand (3cos²θ − 1)·cos²θ is odd about the equator, its lobes cancel pairwise, and no numerical fuzz can revive it. One matrix element, honestly computed, forbids a whole family of spectral lines — the 1s→3d jump is energetically available and optically silent.' },
+    { kind: 'callout', tone: 'insight', title: 'Selection rules are symmetry wearing arithmetic', text: 'The zero in the dead channel comes from parity — the integrand changes sign under reflection about the equatorial plane, so the integral cancels itself. Every selection rule in quantum mechanics works this way: an operator with definite symmetry cannot connect states of the wrong symmetry, and the matrix element does the bookkeeping. When a rule seems arbitrary, ask which symmetry produces it — the answer is always an integral like this one, waiting to be computed.' },
+    { kind: 'para', text: 'Exam-style, this lesson is priced at exactly two syllabus altitudes. The GATE 2026 CY syllabus lists, under hydrogen and hydrogen-like atoms, “atomic orbitals; radial distribution function” — the census vocabulary of sections 1 and 2 plus the radial bookkeeping lesson 4.3 will develop. The CSIR-NET chemical-sciences syllabus lists the “exactly-solvable systems: particle-in-a-box, harmonic oscillator and the hydrogen atom, including shapes of atomic orbitals” — the census, the shapes, and the ladder of this lesson inside one family. Both lines reward the same three skills: range rules recited cold, the census counted without inventing subshells, and one ladder arithmetic done from constants rather than memory.' },
+    { kind: 'callout', tone: 'exam', title: 'Exam corner: the verbatim lines', text: 'GATE 2026 CY (official syllabus, Section “Structure”): “Hydrogen and hydrogen-like atoms: atomic orbitals; radial distribution function.” CSIR-NET Chemical Sciences (official syllabus): “exactly-solvable systems: particle-in-a-box, harmonic oscillator and the hydrogen atom, including shapes of atomic orbitals; orbital and spin angular momenta.” This lesson delivers the orbital census and the shapes’ quantum-number scaffold; lesson 4.3 adds the radial distribution function; lesson 4.4 adds the spin angular momenta. Exam-style questions here ask for counts, ladder prices and the Δl = ±1 verdict — all three are arithmetic, not memory.' },
+    { kind: 'formula', name: 'Dipole selection rule', latex: '\\Delta l = \\pm 1, \\qquad \\Delta m = 0, \\, \\pm 1', note: 'priced by ⟨Y00|cos θ|Y10⟩ = 0.57735027 (lives) and ⟨Y00|cos θ|Y20⟩ = 0 (dies); Δm comes from the azimuthal factor of the dipole operator.' },
+    { kind: 'heading', text: 'The Thermal Honesty' },
+    { kind: 'para', text: 'One register number remains, and it is the strangest: at room temperature, how many hydrogen atoms sit in the n = 2 room, ready to absorb or emit Lyman light? The Boltzmann distribution answers for any thermal bath: the population of a state of energy E above the ground state carries the factor exp(−E/kT), with kT the thermal energy scale. Everything in this lesson — the 10.198715 eV gap, the 0.025693 eV thermal scale — meets in one exponent.' },
+    { kind: 'derivation', title: 'The Boltzmann population of the n = 2 room', statement: 'Compute the equilibrium population ratio N₂/N₁ for hydrogen at 298.15 K, and convert it to an order of magnitude.', steps: [
+      { label: 'The thermal scale', formula: 'kT = \\frac{1.380649 \\times 10^{-23} \\times 298.15}{1.602176634 \\times 10^{-19}} = 0.025693\\ \\text{eV}', explanation: 'Boltzmann’s constant times room temperature, converted to electron-volts: the whole thermal budget of a 298.15 K bath is one fortieth of an electron-volt.' },
+      { label: 'The gap in thermal units', formula: '\\frac{\\Delta E}{kT} = \\frac{10.198715}{0.025693} = 396.95', explanation: 'the 2→1 gap is nearly four hundred thermal units deep — the exponent that will decide everything.' },
+      { label: 'The Boltzmann factor', formula: '\\frac{N_2}{N_1} = e^{-396.95} = 4.037 \\times 10^{-173}', explanation: 'exp of minus 396.95: the population of the n = 2 room is 4.037e-173 of the ground-state population — a number with 172 zeros after its decimal point.' },
+      { label: 'In base ten', formula: '\\log_{10}\\left(\\frac{N_2}{N_1}\\right) = -172.39', explanation: 'the honest way to quote such a number: its logarithm. Minus 172.39 means not one atom in 10¹⁷² sits in the n = 2 room at 298.15 K.' },
+    ], result: 'At 298.15 K, $N_2/N_1 = 4.037 \\times 10^{-173}$ (log₁₀ = −172.39): the ladder is astronomically steep at room temperature, and the atom’s excited rooms are empty.' },
+    { kind: 'para', text: 'Read that number slowly, because no other register entry teaches scale the way it does. A laboratory flask holds perhaps 10²³ hydrogen atoms; the Boltzmann census says its n = 2 population is 4.037 × 10⁻¹⁷³ of the ground population — not one excited atom, not in the age of the universe. Room-temperature hydrogen is ground-state hydrogen, full stop. Any absorption experiment at the Lyman wavelengths must first pump the atoms by other means, because the thermal bath will never do it.' },
+    { kind: 'para', text: 'The stellar honesty completes the picture. A stellar atmosphere at 10⁴ K carries a thermal scale of about 0.861733 eV — about thirty-three times the room-temperature budget — and its Boltzmann census for the same 10.198715 eV gap is about seven excited atoms per million: a factor of roughly 10¹⁶⁷ richer than the laboratory. Those few per-million atoms are exactly the audience the Lyman lines need, which is why stellar ultraviolet spectra blaze with hydrogen while the laboratory bottle stays dark. Same ladder, same arithmetic, different thermal bath.' },
+    { kind: 'callout', tone: 'insight', title: 'Why the ladder’s steepness is a gift', text: 'The 4.037e-173 emptiness looks like bad news for spectroscopy, and in the laboratory it is. But it is also the reason the ground state is a reliable starting point: every atom a measurement meets is in the same known state, and every laser transition begins from a population that the thermal bath cannot scramble. The steepness that starves laboratory spectroscopy feeds atomic certainty — and stellar atmospheres, running hotter, reopen the ladder room by room.' },
+    { kind: 'para', text: 'The lesson’s register is now complete. Three quantum numbers name every orbital; the census counts 1, 4, 9, 16 orbitals and 2, 8, 18, 32 states; the ladder prices 13.598287, 3.399572, 1.510921, 0.849893 eV; the lines fall at 121.5684 and 656.4696 nm, crowding into limits at 91.176, 364.705, 820.6 and 1458.8 nm; the ions rescale everything by Z² — 54.422772 and 122.4512 eV for He+ and Li2+; the Δl = ±1 rule prices at 0.57735027 against an exact zero; and the thermal bath empties the ladder with 4.037 × 10⁻¹⁷³. Every number is one arithmetic, from one constants spine — and the exercises that follow run the arithmetic until it is yours.' },
+    { kind: 'quiz', title: 'Checkpoint: the census, the ladder, the lines', items: [
+      { q: 'How many orbitals does the n = 3 shell contain, and how many electron states once spin is counted?', options: ['9 orbitals and 18 states', '3 orbitals and 6 states', '6 orbitals and 12 states', '9 orbitals and 9 states', '18 orbitals and 36 states'], answer: 0, explain: 'The census is n² = 9 orbitals — one 3s, three 3p, five 3d — and each orbital doubles under the two spin projections, giving 2n² = 18 states. Counting only subshells (3) or only m projections (6) misses the multiplication; 18 orbitals doubles the wrong quantity.' },
+      { q: 'Which list names every orbital of the n = 2 shell?', options: ['2s only', '2s and 2p', '2s, 2p and 2d', '2p only', '1s and 2s'], answer: 1, explain: 'The azimuthal range l = 0 … n − 1 gives l = 0 (the 2s orbital) and l = 1 (the three 2p orbitals) and nothing else. The letter d belongs to l = 2, which the cap l = n − 1 = 1 forbids in this shell — a 2d orbital does not exist.' },
+      { q: 'The binding energy of the n = 4 level of hydrogen (reduced register) is', options: ['13.598287 eV', '3.399572 eV', '1.510921 eV', '0.849893 eV', '13.605693 eV'], answer: 3, explain: 'The ladder divides the reduced ground-state binding by n²: 13.598287/16 = 0.849893 eV. The 13.598287 value is the n = 1 rung, 3.399572 is n = 2 and 1.510921 is n = 3; 13.605693 eV is the bare infinite-mass ground energy, not any rung of the reduced ladder.' },
+      { q: 'A hydrogen-like ion of nuclear charge Z: how do its energies and wavelengths compare with the bare Z = 1 ladder?', options: ['energies scale as Z and wavelengths as Z', 'energies scale as Z² and wavelengths as Z²', 'energies scale as Z and wavelengths as 1/Z', 'energies scale as Z² and wavelengths as 1/Z²', 'neither changes — only the nuclear mass shifts'], answer: 3, explain: 'The Coulomb prefactor carries Z², so E_1 = Z² × 13.605693 eV — He+ binds at 54.422772 eV. Wavelengths are h c divided by the gap, so they shrink as 1/Z²: the He+ 2→1 line sits at 30.376 nm, one quarter of the bare Lyman-alpha wavelength.' },
+      { q: 'The dipole matrix element ⟨Y00|cos θ|Ylm⟩ couples l only to l ± 1. Which line therefore dies?', options: ['2p → 1s (Δl = −1)', '3p → 1s (Δl = −1)', '3s → 2p (Δl = +1)', '2p → 2s (Δl = −1, Δn = 0)', '1s → 3d (Δl = +2)'], answer: 4, explain: 'The s→d channel asks cos θ to cross two rungs of l; the witness integral ⟨Y00|cos θ|Y20⟩ = 0 exactly — odd symmetry cancels it. The p→s channels carry Δl = −1 and live (witness 0.57735027), and Δn = 0 is not an angular-momentum crime: 2p → 2s fails only if the energies forbid it, not the dipole rule.' },
+    ] },
+    { kind: 'exercises', title: 'Exercises: run the census arithmetic', sets: [
+      { level: 'L1', questions: [
+        { q: 'List every subshell of the n = 3 shell, give the orbital count of each, and show that the total equals n².',
+          solution: [
+            'Sol. Split: the l range, the per-subshell counts, then the total.',
+            'The azimuthal range rule gives l = 0, 1, 2 for n = 3 — the 3s, 3p and 3d subshells.',
+            'Each subshell holds 2l + 1 orbitals: 1 for 3s, 3 for 3p, 5 for 3d.',
+            'Sum: 1 + 3 + 5 = 9 = 3² — the shell census of section 2, closed exactly.',
+          ],
+          answer: 'n = 3 carries 3s, 3p and 3d with 1 + 3 + 5 = 9 orbitals — the n² = 9 census (18 states with spin).' },
+        { q: 'How many magnetic projections m does an l = 2 (d) orbital admit, and what are their values?',
+          solution: [
+            'Sol. Read the projection range rule directly.',
+            'The magnetic range is m = −l, …, +l, so l = 2 admits five integers.',
+            'They are m = −2, −1, 0, +1, +2 — the count 2l + 1 = 5 that the census sums.',
+          ],
+          answer: 'Five projections: m = −2, −1, 0, +1, +2 (2l + 1 = 5 for the d subshell).' },
+      ] },
+      { level: 'L2', questions: [
+        { q: 'Compute the binding energy of the n = 2 rung of hydrogen from the reduced ground-state energy.',
+          solution: [
+            'Sol. Divide the ground binding by n².',
+            'The ladder law: E_n = E_1/n² with E_1 = 13.598287 eV on the reduced register.',
+            'E_2 = 13.598287/4 = 3.399572 eV — exactly one quarter of the ground depth.',
+          ],
+          answer: 'E_2 = 3.399572 eV, one quarter of the 13.598287 eV ground-state binding.' },
+        { q: 'Compute the binding energy of the n = 3 rung of hydrogen and its ratio to the ground state.',
+          solution: [
+            'Sol. Apply the 1/n² law and form the ratio.',
+            'E_3 = 13.598287/9 = 1.510921 eV.',
+            'The ratio to the ground state is 1/9: the ladder compresses as n grows.',
+          ],
+          answer: 'E_3 = 1.510921 eV — one ninth of the ground-state binding.' },
+        { q: 'Give the with-spin census of the first four shells and name the shell capacities it produces.',
+          solution: [
+            'Sol. Double the n² census, shell by shell.',
+            'The orbital census is n² = 1, 4, 9, 16; each orbital carries two spin projections.',
+            'With spin: 2n² = 2, 8, 18, 32 — the periodic table’s shell capacities.',
+          ],
+          answer: '2n² = 2, 8, 18, 32 for n = 1, 2, 3, 4 — the electron capacities of the first four shells.' },
+      ] },
+      { level: 'L3', questions: [
+        { q: 'Recompute the Lyman-alpha wavelength of hydrogen from the energy ladder, using h c = 1239.841984 eV·nm.',
+          solution: [
+            'Sol. Split: the gap from the ladder, then the wavelength from the gap.',
+            'The 2→1 gap: ΔE = 13.598287 × (1 − 1/4) = 10.198715 eV.',
+            'Convert: λ = h c/ΔE = 1239.841984/10.198715 = 121.5684 nm.',
+            'Check: the Rydberg route 1/λ = R_H × 3/4 returns the same 121.5684 nm.',
+          ],
+          answer: 'λ(Lyman-α) = 121.5684 nm from ΔE = 10.198715 eV.',
+          figures: [{ caption: 'the 2→1 arrow on the ladder with the gap and conversion that price Lyman-alpha', svg: qchemBSolFig1() }] },
+        { q: 'Recompute the H-alpha wavelength of hydrogen (the 3→2 Balmer-alpha line) from the ladder.',
+          solution: [
+            'Sol. Take the 3→2 gap and convert.',
+            'ΔE = 13.598287 × (1/4 − 1/9) = 13.598287 × 5/36 = 1.888651 eV.',
+            'λ = 1239.841984/1.888651 = 656.4696 nm — the red line that named the Balmer series.',
+          ],
+          answer: 'λ(H-α) = 656.4696 nm from ΔE = 1.888651 eV.' },
+        { q: 'Compute the thermal energy kT at 298.15 K in electron-volts.',
+          solution: [
+            'Sol. Multiply Boltzmann’s constant by the temperature, then convert.',
+            'kT = 1.380649e-23 × 298.15 = 4.116405e-21 J.',
+            'Divide by the electron charge: 4.116405e-21/1.602176634e-19 = 0.025693 eV.',
+          ],
+          answer: 'kT(298.15 K) = 0.025693 eV — one fortieth of an electron-volt.' },
+      ] },
+      { level: 'L4', questions: [
+        { q: 'Compute the Boltzmann population ratio N₂/N₁ for hydrogen at 298.15 K and quote it in base ten.',
+          solution: [
+            'Sol. Split: the gap in thermal units, then the exponential.',
+            'ΔE/kT = 10.198715/0.025693 = 396.95 thermal units deep.',
+            'N₂/N₁ = exp(−396.95) = 4.037 × 10⁻¹⁷³.',
+            'In base ten: log₁₀(N₂/N₁) = −172.39 — the honest quotation of a number this small.',
+          ],
+          answer: 'N₂/N₁ = 4.037 × 10⁻¹⁷³, log₁₀ = −172.39: the n = 2 room is empty at 298.15 K.' },
+        { q: 'Compute the Lyman and Balmer series limits of hydrogen and explain why every series converges to one.',
+          solution: [
+            'Sol. Send the upper level to infinity in the Rydberg formula.',
+            'The limit wavelength is λ_limit = n1²/R_H with R_H = 10967758.34 m⁻¹.',
+            'Lyman (n1 = 1): 1/R_H = 91.176 nm; Balmer (n1 = 2): 4/R_H = 364.705 nm — exactly four times.',
+            'Each series converges because the upper rungs crowd toward zero energy: the photon energy approaches the lower rung’s full binding and cannot exceed it.',
+          ],
+          answer: 'Lyman limit 91.176 nm; Balmer limit 364.705 nm — each series piles up against n1²/R_H.',
+          figures: [{ caption: 'the series-limit zoom: n1²/R_H with the first two limits marked on the ruler', svg: qchemBSolFig2() }] },
+        { q: 'Compute ⟨Y00|cos θ|Y10⟩ and ⟨Y00|cos θ|Y20⟩ and decide which dipole channel survives.',
+          solution: [
+            'Sol. Split: the living integral, then the dead one.',
+            '⟨Y00|cos θ|Y10⟩: the integrand is cos²θ, whose polar integral is 2/3 and azimuthal loop 2π, leaving 1/√3 = 0.57735027 — the 0→1 channel lives.',
+            '⟨Y00|cos θ|Y20⟩: the integrand is odd in u = cos θ, so the lobes cancel exactly and the integral is 0 — the 0→2 channel dies.',
+            'Verdict: s→p lines carry Δl = +1 and radiate; s→d lines are forbidden by an exact zero, not a small number.',
+          ],
+          answer: '⟨Y00|cos θ|Y10⟩ = 0.57735027 (lives); ⟨Y00|cos θ|Y20⟩ = 0 (dies) — the Δl = ±1 rule, priced.' },
+      ] },
+      { level: 'L5', questions: [
+        { q: 'Price the He+ ladder: the ground-state binding energy and the 2→1 photon wavelength, on the bare register.',
+          solution: [
+            'Sol. Apply the Z² law with Z = 2.',
+            'E_1(He+) = 4 × 13.605693 = 54.422772 eV.',
+            'The 2→1 gap: 54.422772 × 0.75 = 40.817079 eV, so λ = 1239.841984/40.817079 = 30.376 nm.',
+            'This is the line astronomers quote as HeII 303.8 Å — the register’s recombination honesty.',
+          ],
+          answer: 'E_1(He+) = 54.422772 eV; λ(2→1) = 30.376 nm (the HeII 303.8 Å line).',
+          figures: [{ caption: 'the isoelectronic comparison: H beside He+ under the × Z² arrow', svg: qchemBSolFig3() }] },
+        { q: 'Compute the Paschen and Brackett series limits of hydrogen.',
+          solution: [
+            'Sol. Continue the n1²/R_H pattern into the infrared.',
+            'Paschen (n1 = 3): 9/R_H = 820.6 nm — rounding to one decimal per the register.',
+            'Brackett (n1 = 4): 16/R_H = 1458.8 nm.',
+            'Both limits sit far red of Balmer’s 364.705 nm: the ladder’s upper rungs price infrared photons.',
+          ],
+          answer: 'Paschen limit 820.6 nm; Brackett limit 1458.8 nm.' },
+      ] },
+      { level: 'L6', questions: [
+        { q: 'Price the Li2+ ladder: ground-state binding, the 2→1 wavelength, and the compression factor relative to the bare hydrogen line.',
+          solution: [
+            'Sol. Apply the Z² law with Z = 3.',
+            'E_1(Li2+) = 9 × 13.605693 = 122.4512 eV.',
+            'The 2→1 gap: 122.4512 × 0.75 = 91.838429 eV, so λ = 1239.841984/91.838429 = 13.5003 nm.',
+            'Compression: the bare hydrogen 2→1 line is 121.5023 nm, and 121.5023/9 = 13.5003 nm — every wavelength divides by Z² exactly.',
+          ],
+          answer: 'E_1(Li2+) = 122.4512 eV; λ(2→1) = 13.5003 nm — one ninth of the bare Lyman-alpha 121.5023 nm.' },
+        { q: 'Assemble the isoelectronic register: E_1 and the 2→1 wavelength for Z = 1, 2, 3, then name the one correction the bare register ignores.',
+          solution: [
+            'Sol. Build the Z-table from the bare spine, one row per nucleus.',
+            'Z = 1: E_1 = 13.605693 eV, line 121.5023 nm; Z = 2: 54.422772 eV, line 30.376 nm; Z = 3: 122.4512 eV, line 13.5003 nm.',
+            'The pattern is E_1 ∝ Z² and λ ∝ 1/Z² — the Coulomb prefactor carries Z² and nothing else in the equation knows the nucleus exists.',
+            'The ignored correction: the finite nuclear mass (the reduced-mass replacement μ for m_e of lesson 4.1) — it shifts each ion’s ladder by a few parts in ten thousand, largest for the lightest nucleus, and lesson 4.1’s register prices it for hydrogen.',
+          ],
+          answer: 'E_1 = 13.605693, 54.422772, 122.4512 eV and λ(2→1) = 121.5023, 30.376, 13.5003 nm for Z = 1, 2, 3; the bare register ignores the finite-mass (reduced-mass) correction.' },
+      ] },
+    ] },
+  ],
+}
+
+/* ==================================================================
+ * seat C — lesson 4.3 "The Node Arithmetic"
+ * Quantum Chemistry ch.4 'The Hydrogen Atom's Orbitals'
+ * (EXAM-GAP LANE, rotation slot 10 chemistry). Prereqs: lesson 4.2
+ * 'qchem-spherical-separation' (the radial/angular factorization)
+ * and lesson 4.1's 'qchem-orbital-census' (the quantum numbers).
+ * The GATE CY 2026 syllabus prices this seat's lines verbatim —
+ * 'Hydrogen and hydrogen-like atoms: atomic orbitals; radial
+ * distribution function' — and CSIR-NET prices 'the hydrogen atom,
+ * including shapes of atomic orbitals'. This lesson is the chapter's
+ * node seat: the node families, the ten-row census, the exact node
+ * radii of 2s and 3s, the mean-radius ladder, the virial split, the
+ * spherical-cap witnesses and the rms spread.
+ *
+ * Every arithmetic fact below is pinned in
+ * docs/research/qchem-ch04-wip/pin_check_qchem4.py (GREEN across the
+ * six seats; the seat-C register lives in its SEAT 3 block). LAW:
+ * ENGINE WINS OVER PROSE — no number outside the register.
+ * STUDY-NEVER-REPRODUCE absolute: every figure, Illustration, quiz
+ * item and exercise below is OUR OWN.
+ *
+ * STAGED SAVES: skeleton -> sections 1-3 + quiz + exercises ->
+ * sections 4-7, self-check re-run after each stage.
+ * ================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* seat C palette (the vivid 13 — spec law: these hexes ONLY, never    */
+/* blue/indigo, never the retired set) + font                          */
+/* ------------------------------------------------------------------ */
+const qchemCPal = {
+  ink: '#166534', // deep green ink — primary text
+  tealInk: '#0f766e', // deep teal ink — secondary text
+  mid: '#65a30d', // lime — axes, ghost lines, dashes
+  green: '#16a34a', // green — structure, s-family, main curves
+  teal: '#0d9488', // teal — p-family, potential ledger
+  amber: '#d97706', // amber — node markers, connectors
+  orange: '#ea580c', // orange — totals, key values
+  red: '#dc2626', // red — refusal accents (unused reserve)
+  amberPanel: '#fef3c7', // pale amber fill
+  orangePanel: '#ffedd5', // pale orange fill
+  gold: '#fcd34d', // gold — separators
+  mint: '#5eead4', // mint — faint grids
+  white: '#ffffff',
+}
+const qchemCFont = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+const qchemCR = (v: number): number => Math.round(v * 10) / 10
+
+/* ------------------------------------------------------------------ */
+/* qchemC SVG helpers (plain text only — no $, minus is U+2212,        */
+/* superscripts are Unicode, no carets, no backslashes)                */
+/* ------------------------------------------------------------------ */
+const qchemCTxt = (
+  x: number, y: number, s: string,
+  size = 12.5, color = qchemCPal.ink, anchor = 'middle', weight = '600',
+): string =>
+  `<text stroke="${qchemCPal.white}" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${qchemCR(x)}" y="${qchemCR(y)}" font-family="${qchemCFont}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+
+const qchemCLine = (
+  x1: number, y1: number, x2: number, y2: number,
+  color = qchemCPal.ink, w = 2.2, dash = '',
+): string =>
+  `<line x1="${qchemCR(x1)}" y1="${qchemCR(y1)}" x2="${qchemCR(x2)}" y2="${qchemCR(y2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
+
+const qchemCDot = (x: number, y: number, color = qchemCPal.ink, r = 3.5): string =>
+  `<circle cx="${qchemCR(x)}" cy="${qchemCR(y)}" r="${r}" fill="${color}"/>`
+
+const qchemCRect = (x: number, y: number, w: number, h: number, fill: string, stroke: string, sw = 1.8): string =>
+  `<rect x="${qchemCR(x)}" y="${qchemCR(y)}" width="${qchemCR(w)}" height="${qchemCR(h)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`
+
+const qchemCPoly = (pts: [number, number][], color = qchemCPal.ink, w = 2.4, fill = 'none', dash = ''): string =>
+  `<polyline points="${pts.map((p) => `${qchemCR(p[0])},${qchemCR(p[1])}`).join(' ')}" fill="${fill}" stroke="${color}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
+
+const qchemCSvg = (w: number, h: number, label: string, body: string | string[]): string =>
+  `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${Array.isArray(body) ? body.join('') : body}</svg>`
+
+/* ------------------------------------------------------------------ */
+/* body figures                                                        */
+/* ------------------------------------------------------------------ */
+
+/* Fig F1 — the node census grid: ten orbitals, stacked node squares */
+const qchemCFig1 = (): string => {
+  const p: string[] = []
+  const rows: [string, number, number][] = [
+    ['1s', 0, 0], ['2s', 1, 0], ['2p', 0, 1], ['3s', 2, 0], ['3p', 1, 1],
+    ['3d', 0, 2], ['4s', 3, 0], ['4p', 2, 1], ['4d', 1, 2], ['4f', 0, 3],
+  ]
+  p.push(qchemCTxt(340, 30, 'the node census: radial + angular = n − 1', 14, qchemCPal.ink, 'middle', '700'))
+  p.push(qchemCTxt(97, 58, 'radial', 11, qchemCPal.green, 'middle', '700'))
+  p.push(qchemCTxt(181, 58, 'angular', 11, qchemCPal.teal, 'middle', '700'))
+  p.push(qchemCTxt(262, 58, 'total', 11, qchemCPal.orange, 'middle', '700'))
+  rows.forEach(([name, rad, ang], i) => {
+    const y = 84 + i * 36
+    p.push(qchemCTxt(58, y + 6, name, 13, qchemCPal.ink, 'middle', '700'))
+    if (rad === 0) {
+      p.push(qchemCLine(86, y, 104, y, qchemCPal.mid, 1.6, '3 3'))
+    } else {
+      for (let k = 0; k < rad; k++) p.push(qchemCRect(84 + k * 26, y - 11, 22, 22, qchemCPal.green, qchemCPal.ink, 1.4))
+    }
+    if (ang === 0) {
+      p.push(qchemCLine(86 + rad * 26, y, 104 + rad * 26, y, qchemCPal.mid, 1.6, '3 3'))
+    } else {
+      for (let k = 0; k < ang; k++) p.push(qchemCRect(84 + rad * 26 + k * 26, y - 11, 22, 22, qchemCPal.teal, qchemCPal.ink, 1.4))
+    }
+    p.push(qchemCTxt(262, y + 6, `= ${rad + ang}`, 13.5, qchemCPal.orange, 'middle', '700'))
+  })
+  p.push(qchemCRect(96, 452, 16, 16, qchemCPal.green, qchemCPal.ink, 1.2))
+  p.push(qchemCTxt(120, 465, 'radial node — a sphere r = const about the nucleus', 11, qchemCPal.ink, 'start'))
+  p.push(qchemCRect(400, 452, 16, 16, qchemCPal.teal, qchemCPal.ink, 1.2))
+  p.push(qchemCTxt(424, 465, 'angular node — a plane or cone', 11, qchemCPal.ink, 'start'))
+  return qchemCSvg(680, 484, 'The node census grid: ten hydrogen orbitals from 1s to 4f, each row stacking green squares for radial nodes and teal squares for angular nodes, totals 0, 1, 1, 2, 2, 2, 3, 3, 3, 3 — always n minus 1.', p)
+}
+
+/* Fig F2 — the 2s and 3s radial wavefunctions to scale with nodes */
+const qchemCFig2 = (): string => {
+  const p: string[] = []
+  const X0 = 70
+  const XS = 570 / 22 // px per unit of rho = r/a
+  const xx = (rho: number): number => X0 + rho * XS
+  // panel A: 2s, f = (2 - rho) exp(-rho/2), zero line y=130, 30 px per unit
+  const yA = 130
+  p.push(qchemCTxt(355, 44, '2s: R₂₀ ∝ (2 − ρ) exp(−ρ/2) — one radial node', 12.5, qchemCPal.ink, 'middle', '700'))
+  p.push(qchemCLine(X0, yA, 640, yA, qchemCPal.mid, 1.6, '5 4'))
+  const ptsA: [number, number][] = []
+  for (let i = 0; i <= 220; i++) {
+    const rho = (i * 22) / 220
+    ptsA.push([xx(rho), yA - (2 - rho) * Math.exp(-rho / 2) * 30])
+  }
+  p.push(qchemCPoly(ptsA, qchemCPal.green, 2.4))
+  p.push(qchemCLine(xx(2), yA - 54, xx(2), yA + 24, qchemCPal.amber, 1.8, '4 3'))
+  p.push(qchemCDot(xx(2), yA, qchemCPal.amber, 4))
+  p.push(qchemCTxt(xx(2), yA + 40, 'node at 2a', 11, qchemCPal.amber, 'middle', '700'))
+  p.push(qchemCTxt(600, 78, 'inner lobe', 11, qchemCPal.green, 'middle', '700'))
+  p.push(qchemCTxt(600, 94, 'then sign flip', 11, qchemCPal.green, 'middle'))
+  // panel B: 3s, g = (27 - 18 rho + 2 rho²) exp(-rho/3), zero line y=350, 4 px per unit
+  const yB = 350
+  p.push(qchemCTxt(355, 214, '3s: R₃₀ ∝ (27 − 18ρ + 2ρ²) exp(−ρ/3) — two radial nodes', 12.5, qchemCPal.ink, 'middle', '700'))
+  p.push(qchemCLine(X0, yB, 640, yB, qchemCPal.mid, 1.6, '5 4'))
+  const ptsB: [number, number][] = []
+  for (let i = 0; i <= 220; i++) {
+    const rho = (i * 22) / 220
+    ptsB.push([xx(rho), yB - (27 - 18 * rho + 2 * rho * rho) * Math.exp(-rho / 3) * 4])
+  }
+  p.push(qchemCPoly(ptsB, qchemCPal.orange, 2.4))
+  for (const [rho, lab] of [[1.901924, 'node 1.901924a'], [7.098076, 'node 7.098076a']] as [number, string][]) {
+    p.push(qchemCLine(xx(rho), yB - 96, xx(rho), yB + 26, qchemCPal.amber, 1.8, '4 3'))
+    p.push(qchemCDot(xx(rho), yB, qchemCPal.amber, 4))
+    p.push(qchemCTxt(xx(rho), yB + 42, lab, 11, qchemCPal.amber, 'middle', '700'))
+  }
+  p.push(qchemCTxt(100, 250, 'core peak 27', 11, qchemCPal.orange, 'middle', '700'))
+  p.push(qchemCTxt((xx(1.901924) + xx(7.098076)) / 2, 410, 'middle lobe dips negative', 11, qchemCPal.orange, 'middle'))
+  p.push(qchemCTxt(480, 330, 'outer lobe: small, positive, long', 11, qchemCPal.orange, 'middle'))
+  // shared axis
+  p.push(qchemCLine(X0, 420, 640, 420, qchemCPal.ink, 1.8))
+  for (const [rho, lab] of [[0, '0'], [5, '5a'], [10, '10a'], [15, '15a'], [20, '20a']] as [number, string][]) {
+    p.push(qchemCLine(xx(rho), 420, xx(rho), 426, qchemCPal.ink, 1.6))
+    p.push(qchemCTxt(xx(rho), 440, lab, 11, qchemCPal.ink, 'middle'))
+  }
+  p.push(qchemCTxt(638, 408, 'r in units of a (ρ = r/a)', 11, qchemCPal.tealInk, 'end'))
+  return qchemCSvg(680, 470, 'Radial wavefunctions to scale: the 2s curve dies once at r = 2a; the 3s curve dies twice, at 1.901924a and 7.098076a, with a tall core peak, a negative middle lobe and a small positive outer lobe.', p)
+}
+
+/* Fig F3 — the mean-radius ladder: ten bars 1.5a .. 24a */
+const qchemCFig3 = (): string => {
+  const p: string[] = []
+  const vals = [1.5, 6, 5, 13.5, 12.5, 10.5, 24, 23, 21, 18]
+  const names = ['1s', '2s', '2p', '3s', '3p', '3d', '4s', '4p', '4d', '4f']
+  const cols = [qchemCPal.green, qchemCPal.green, qchemCPal.teal, qchemCPal.green, qchemCPal.teal, qchemCPal.amber, qchemCPal.green, qchemCPal.teal, qchemCPal.amber, qchemCPal.orange]
+  const base = 370
+  const S = 13 // px per a
+  p.push(qchemCTxt(340, 30, 'the mean-radius ladder: ⟨r⟩ = (a/2)(3n² − l(l+1))', 14, qchemCPal.ink, 'middle', '700'))
+  p.push(qchemCLine(60, base, 640, base, qchemCPal.ink, 1.8))
+  vals.forEach((v, i) => {
+    const x = 84 + i * 56
+    const h = v * S
+    p.push(qchemCRect(x, base - h, 34, h, cols[i], qchemCPal.ink, 1.4))
+    p.push(qchemCTxt(x + 17, base - h - 8, `${v}a`, 12, qchemCPal.ink, 'middle', '700'))
+    p.push(qchemCTxt(x + 17, base + 18, names[i], 12.5, qchemCPal.ink, 'middle', '700'))
+  })
+  p.push(qchemCTxt(340, 414, 'same shell: s above p above d above f — the larger l, the less the electron penetrates, the smaller its mean radius', 11.5, qchemCPal.tealInk, 'middle'))
+  return qchemCSvg(680, 430, 'Bar chart of the mean-radius ladder: 1.5a for 1s, 6a for 2s, 5a for 2p, 13.5a for 3s, 12.5a for 3p, 10.5a for 3d, 24a for 4s, 23a for 4p, 21a for 4d and 18a for 4f.', p)
+}
+
+/* Fig F4 — the 1s cumulative probability with the witnesses marked */
+const qchemCFig4 = (): string => {
+  const p: string[] = []
+  const X0 = 90, XS = 180, Y0 = 380, YS = 320
+  const xx = (rho: number): number => X0 + rho * XS
+  const yy = (P: number): number => Y0 - P * YS
+  const cap = (rho: number): number => 1 - Math.exp(-2 * rho) * (1 + 2 * rho + 2 * rho * rho)
+  p.push(qchemCTxt(370, 26, 'the 1s cumulative probability P(r ≤ ρa)', 14, qchemCPal.ink, 'middle', '700'))
+  p.push(qchemCTxt(370, 45, 'P = 1 − exp(−2ρ)(1 + 2ρ + 2ρ²)', 11, qchemCPal.tealInk, 'middle'))
+  for (const g of [0, 0.25, 0.5, 0.75, 1]) {
+    p.push(qchemCLine(X0, yy(g), 650, yy(g), g === 0 ? qchemCPal.ink : qchemCPal.mint, g === 0 ? 1.8 : 1.2, g === 0 ? '' : '4 4'))
+    p.push(qchemCTxt(80, yy(g) + 4, `${g}`, 10.5, qchemCPal.tealInk, 'end'))
+  }
+  for (const [rho, lab] of [[1, 'a'], [2, '2a']] as [number, string][]) {
+    p.push(qchemCLine(xx(rho), Y0, xx(rho), 60, qchemCPal.mid, 1.4, '5 4'))
+    p.push(qchemCTxt(xx(rho), 398, lab, 11.5, qchemCPal.ink, 'middle', '700'))
+  }
+  p.push(`<rect x="${qchemCR(xx(1))}" y="${qchemCR(yy(cap(2)))}" width="${qchemCR(xx(2) - xx(1))}" height="${qchemCR(yy(cap(1)) - yy(cap(2)))}" fill="${qchemCPal.amberPanel}" fill-opacity="0.6" stroke="none"/>`)
+  const pts: [number, number][] = []
+  for (let i = 0; i <= 180; i++) {
+    const rho = (i * 3) / 180
+    pts.push([xx(rho), yy(cap(rho))])
+  }
+  p.push(qchemCPoly(pts, qchemCPal.green, 2.6))
+  p.push(qchemCLine(xx(1), yy(cap(1)), 310, 318, qchemCPal.mid, 1.4, '3 3'))
+  p.push(qchemCDot(xx(1), yy(cap(1)), qchemCPal.amber, 4.5))
+  p.push(qchemCTxt(314, 323, 'inside a: 0.32332358', 11.5, qchemCPal.amber, 'start', '700'))
+  p.push(qchemCTxt(360, 216, 'annulus a → 2a: 0.43857311', 11.5, qchemCPal.amber, 'middle', '700'))
+  p.push(qchemCLine(xx(2), yy(cap(2)), 500, 162, qchemCPal.mid, 1.4, '3 3'))
+  p.push(qchemCDot(xx(2), yy(cap(2)), qchemCPal.orange, 4.5))
+  p.push(qchemCTxt(504, 168, 'beyond 2a: 0.23810331', 11, qchemCPal.orange, 'start', '700'))
+  p.push(qchemCDot(xx(0.5), yy(cap(0.5)), qchemCPal.teal, 4.5))
+  p.push(qchemCTxt(190, 374, 'inside a/2: 0.08030140', 11, qchemCPal.teal, 'start', '700'))
+  p.push(qchemCLine(X0, Y0, 650, Y0, qchemCPal.ink, 1.8))
+  p.push(qchemCTxt(370, 424, 'r in units of a (ρ = r/a)', 11.5, qchemCPal.tealInk, 'middle'))
+  return qchemCSvg(680, 440, 'The 1s cumulative probability curve rising from 0 to 1: 0.32332358 has accumulated inside one Bohr radius, 0.43857311 more arrives in the annulus to 2a, 0.23810331 remains beyond, 0.08030140 inside half a Bohr radius.', p)
+}
+
+/* ------------------------------------------------------------------ */
+/* solution figures                                                    */
+/* ------------------------------------------------------------------ */
+
+/* Sol 1 — the 3s node quadratic factored, roots marked */
+const qchemCSol1 = (): string => {
+  const p: string[] = []
+  const X0 = 60, XS = 51, Z = 120, S = 3.0
+  const xx = (rho: number): number => X0 + rho * XS
+  const yy = (q: number): number => Z - q * S
+  const q = (rho: number): number => 27 - 18 * rho + 2 * rho * rho
+  p.push(qchemCTxt(280, 26, 'the 3s node quadratic q(ρ) = 27 − 18ρ + 2ρ²', 13, qchemCPal.ink, 'middle', '700'))
+  p.push(qchemCLine(40, Z, 530, Z, qchemCPal.mid, 1.6, '5 4'))
+  const pts: [number, number][] = []
+  for (let i = 0; i <= 180; i++) {
+    const rho = (i * 9) / 180
+    pts.push([xx(rho), yy(q(rho))])
+  }
+  p.push(qchemCPoly(pts, qchemCPal.orange, 2.4))
+  for (const [rho, lab] of [[1.901924, '1.901924a'], [7.098076, '7.098076a']] as [number, string][]) {
+    p.push(qchemCLine(xx(rho), Z - 10, xx(rho), Z + 26, qchemCPal.amber, 1.8, '4 3'))
+    p.push(qchemCDot(xx(rho), Z, qchemCPal.amber, 4))
+    p.push(qchemCTxt(xx(rho), Z + 42, lab, 11.5, qchemCPal.amber, 'middle', '700'))
+  }
+  p.push(qchemCLine(40, 210, 530, 210, qchemCPal.ink, 1.6))
+  for (const [rho, lab] of [[0, '0'], [3, '3a'], [6, '6a'], [9, '9a']] as [number, string][]) {
+    p.push(qchemCLine(xx(rho), 210, xx(rho), 215, qchemCPal.ink, 1.5))
+    p.push(qchemCTxt(xx(rho), 230, lab, 10.5, qchemCPal.ink, 'middle'))
+  }
+  p.push(qchemCTxt(280, 250, 'R₃₀ flips sign at each root: +, −, + across the three lobes — two radial nodes', 10.5, qchemCPal.tealInk, 'middle'))
+  return qchemCSvg(560, 260, 'The 3s node quadratic drawn to scale, crossing zero at 1.901924 and 7.098076 Bohr radii, the two node radii of the 3s orbital.', p)
+}
+
+/* Sol 2 — the virial ledger bar of the 1s ground state */
+const qchemCSol2 = (): string => {
+  const p: string[] = []
+  const Z = 100, S = 4.3 // px per eV
+  const tH = 13.605693 * S, vH = 27.211386 * S
+  p.push(qchemCTxt(280, 24, 'the virial ledger of the 1s ground state', 13, qchemCPal.ink, 'middle', '700'))
+  p.push(qchemCLine(50, Z + 13.605693 * 4.3, 510, Z + 13.605693 * 4.3, qchemCPal.mid, 1.6, '6 4'))
+  p.push(qchemCTxt(510, Z + 13.605693 * 4.3 - 8, 'E₁ = −13.605693 eV', 11.5, qchemCPal.tealInk, 'end', '700'))
+  p.push(qchemCLine(50, Z, 510, Z, qchemCPal.ink, 1.8))
+  p.push(qchemCTxt(46, Z + 4, '0', 10.5, qchemCPal.ink, 'end'))
+  p.push(qchemCRect(110, Z - tH, 64, tH, qchemCPal.green, qchemCPal.ink, 1.6))
+  p.push(qchemCTxt(184, Z - tH / 2 + 4, '⟨T⟩ = +13.605693 eV', 12, qchemCPal.green, 'start', '700'))
+  p.push(qchemCRect(110, Z, 64, vH, qchemCPal.teal, qchemCPal.ink, 1.6))
+  p.push(qchemCTxt(184, Z + 92, '⟨V⟩ = −27.211386 eV', 12, qchemCPal.teal, 'start', '700'))
+  p.push(qchemCTxt(280, 236, 'twice as deep as high: ⟨V⟩ = 2E₁, ⟨T⟩ = −E₁, and the two bars sum to E₁', 11, qchemCPal.tealInk, 'middle'))
+  return qchemCSvg(560, 250, 'The virial ledger: the kinetic bar rises 13.605693 electronvolts above zero, the potential bar falls 27.211386 below it at exactly twice the height, and their sum is the dashed energy line.', p)
+}
+
+/* Sol 3 — the 2p probability budget at its most-probable sphere 4a */
+const qchemCSol3 = (): string => {
+  const p: string[] = []
+  const CX = 165, CY = 135, R = 92
+  const Ri = R * Math.sqrt(0.371163)
+  p.push(qchemCTxt(280, 24, 'the 2p probability budget at its most-probable sphere r = 4a', 13, qchemCPal.ink, 'middle', '700'))
+  p.push(`<circle cx="${CX}" cy="${CY}" r="${R}" fill="${qchemCPal.white}" stroke="${qchemCPal.ink}" stroke-width="2"/>`)
+  p.push(`<circle cx="${CX}" cy="${CY}" r="${qchemCR(Ri)}" fill="${qchemCPal.amberPanel}" stroke="${qchemCPal.amber}" stroke-width="2"/>`)
+  p.push(qchemCDot(CX, CY, qchemCPal.ink, 3))
+  p.push(qchemCTxt(CX, CY - 10, 'inside 4a', 11.5, qchemCPal.amber, 'middle', '700'))
+  p.push(qchemCTxt(CX, CY + 10, '0.371163', 12.5, qchemCPal.amber, 'middle', '700'))
+  p.push(qchemCLine(CX + R, CY - 20, 330, CY - 22, qchemCPal.mid, 1.5, '3 3'))
+  p.push(qchemCTxt(338, CY - 25, 'beyond 4a:', 12, qchemCPal.ink, 'start', '700'))
+  p.push(qchemCTxt(338, CY - 6, '0.628837', 13, qchemCPal.orange, 'start', '700'))
+  p.push(qchemCTxt(338, CY + 18, 'the mean ⟨r⟩ = 5a', 11, qchemCPal.tealInk, 'start'))
+  p.push(qchemCTxt(338, CY + 36, 'lives out here', 11, qchemCPal.tealInk, 'start'))
+  p.push(qchemCTxt(280, 248, '0.371163 inside the peak sphere, 0.628837 beyond — the tail owns the majority', 11, qchemCPal.tealInk, 'middle'))
+  return qchemCSvg(560, 260, 'The 2p probability budget: an inner disc holding 0.371163 of the probability inside the most-probable sphere of radius 4a, the remaining 0.628837 in the outer region where the mean radius 5a sits.', p)
+}
+
+/* ------------------------------------------------------------------ */
+/* the lesson                                                          */
+/* ------------------------------------------------------------------ */
+
+export const lessonQchemC: Lesson = {
+  id: 'qchem-node-arithmetic',
+  number: '4.3',
+  title: 'The Node Arithmetic',
+  concepts: ['radial node', 'angular node', 'radial distribution function', 'expectation value', 'virial theorem', 'most probable radius', 'penetration'],
+  objectives: [
+    'Count radial nodes as n − l − 1, angular nodes as l, total nodes as n − 1, and fill the whole census table for the n = 1 through n = 4 shells',
+    'Locate the radial nodes exactly: the 2s node at 2a and the 3s nodes at 1.901924a and 7.098076a',
+    'Compute the mean-radius ladder from ⟨r⟩ = (a/2)(3n² − l(l+1)) — 1.5a through 24a — and contrast it with the most-probable radii',
+    'Verify the virial split ⟨V⟩ = 2E, ⟨T⟩ = −E on the ground state: −27.211386 eV and +13.605693 eV against the hartree 27.211386 eV',
+    'Compute spherical-cap probabilities for the 1s state — including the famous 0.32332358 inside one Bohr radius — and the rms spread 1.732051a',
+  ],
+  prerequisites: ['qchem-spherical-separation', 'qchem-orbital-census'],
+  sources: ['gate-cy-2026', 'csir-net-chem', 'nist-codata', 'openstax-university-physics'],
+  blocks: [
+    /* ================= section 1 ================= */
+    { kind: 'heading', text: 'Nodes: Where the Wave Dies' },
+    { kind: 'para', text: 'Lesson 4.2 split every hydrogen wavefunction into a radial factor and an angular factor, and the census lesson handed each orbital its quantum numbers $n$, $l$, $m_l$. This lesson watches what those factors do with their ZEROS. A wavefunction that dies on a surface is as informative as one that lives: the surfaces where $\\psi = 0$ exactly carve the orbital into lobes, fix its symmetry, and decide how closely the electron may press toward the nucleus. The GATE 2026 CY syllabus asks for atomic orbitals and the radial distribution function in one breath — and the node arithmetic is the grammar of both.' },
+    { kind: 'para', text: 'A zero of the wavefunction is not merely a small value. On a node the probability density is exactly zero: the electron is never found there — not rarely, NEVER. Between two adjacent nodes the wavefunction changes sign, and that sign structure is what later decides which orbital combinations bond and which cancel. Node counting is therefore not bookkeeping trivia; it is the first thing a chemist should ask of any new orbital. Get the nodes right and the shape, the peaks and the chemistry follow.' },
+    { kind: 'callout', tone: 'definition', title: 'Node — the surface of exactly zero probability density', text: 'An orbital is said to possess a node if the wavefunction vanishes identically on a surface — $\\psi = 0$ at every point of the surface — so that the probability density is exactly zero there and the electron is never detected on it. A node that is a sphere of radius $r_0$ about the nucleus is radial; a node that is a plane or a cone through the nucleus is angular. In symbols: radial nodes satisfy $R_{nl}(r_0) = 0$, angular nodes satisfy $Y_l^{m_l} = 0$ on the surface.' },
+    { kind: 'para', text: 'The two families partition the node budget, and the partition is exact. The radial family lives in the factor $R_{nl}$: each member is a sphere $r = r_0$, invisible from any single direction but fatal on its shell. The angular family lives in the spherical harmonic $Y_l^{m_l}$: each member is a plane or cone of directions, present at every radius but only along certain angles. One family owns the radii, the other owns the directions, and neither can borrow from the other.' },
+    { kind: 'para', text: 'For example, the n = 3 shell already shows the partition at work in all three of its shapes. The 3s orbital, with l = 0, hides both its nodes in the radial factor — two spheres, no angular surfaces at all. The 3p orbital, with l = 1, splits the budget: one angular plane through the nucleus plus one radial sphere. The 3d orbital, with l = 2, spends everything on shape — two angular surfaces, no radial sphere anywhere. Three orbitals, three splits, one constant total: two nodes each.' },
+    { kind: 'terms', items: [
+      { term: 'radial node', def: 'A radial node is said to be a sphere of radius r₀ on which the radial factor R_nl vanishes identically, so the whole wavefunction dies there. The count is n − l − 1; the 2s node at 2a and the 3s pair at 1.901924a and 7.098076a are the canonical examples.' },
+      { term: 'angular node', def: 'An angular node is said to be a surface through the nucleus — a plane or a cone — on which the angular factor Y vanishes identically. The count equals l, and an angular node never costs a radius: planes and cones are direction-blind to distance.' },
+      { term: 'radial distribution function', def: 'The radial distribution function is said to be the probability of finding the electron between r and r + dr regardless of direction: P(r) dr = r²|R_nl(r)|² dr. Nodes of R_nl are zeros of P(r); peaks of P(r) are the most-probable radii of the lesson’s second half.' },
+      { term: 'annulus probability', def: 'An annulus probability is said to be the probability of lying between two radii, P(r₁ ≤ r ≤ r₂) — the difference of two cumulative cap probabilities, and the natural budget unit for shells of space in this lesson’s sixth section.' },
+    ] },
+    { kind: 'para', text: 'Every row of the n = 3 reading obeys one law, and the law is worth deriving before any table confirms it. The radial factor of a hydrogen orbital contains the associated Laguerre polynomial of order n − l − 1, a polynomial with exactly n − l − 1 real positive roots; each root is a sphere where the function dies. The angular factor contains l nodal surfaces — l cones when m_l = ±l, planes otherwise. Add the counts and the l cancels: (n − l − 1) + l = n − 1. Every hydrogen orbital of shell n carries exactly n − 1 nodes, whatever its shape, whatever its orientation, whatever the nuclear charge.' },
+    { kind: 'equation', latex: 'N_{\\text{radial}} + N_{\\text{angular}} = (n - l - 1) + l = n - 1', note: 'the total-node law: add the two families and l cancels — every orbital of shell n carries exactly n − 1 nodes, independent of shape and of Z. The law is the audit key for the whole census table of section 2.' },
+
+    /* ================= section 2 ================= */
+    { kind: 'heading', text: 'The Census Table' },
+    { kind: 'para', text: 'Arithmetic you can carry into an exam hall should be arranged so the eye can audit it. The table below lists all ten orbitals of the n = 1 through n = 4 shells with their radial, angular and total node counts. No entry is independent: every row re-derives itself from n and l in two subtractions and one addition. What the table buys is not information but confidence — ten rows, one law, zero exceptions.' },
+    { kind: 'table', caption: 'The full node census of the n = 1 through n = 4 shells — ten orbitals, one law: radial (n − l − 1) + angular (l) = total (n − 1).', head: ['orbital', 'radial nodes (n − l − 1)', 'angular nodes (l)', 'total nodes (n − 1)'], rows: [
+      ['1s', '0', '0', '0'],
+      ['2s', '1', '0', '1'],
+      ['2p', '0', '1', '1'],
+      ['3s', '2', '0', '2'],
+      ['3p', '1', '1', '2'],
+      ['3d', '0', '2', '2'],
+      ['4s', '3', '0', '3'],
+      ['4p', '2', '1', '3'],
+      ['4d', '1', '2', '3'],
+      ['4f', '0', '3', '3'],
+    ] },
+    { kind: 'para', text: 'Figure F1 lays the same census out as a grid, because eyes audit pictures faster than tables. Each orbital is a row: green squares count radial nodes, teal squares count angular nodes, and the orange total at the right never budges from n − 1. Read the picture twice, once down and once across, and the law becomes muscle memory.' },
+    { kind: 'figure', caption: 'Figure F1 — the census as a grid: every orbital of the n = 1 to n = 4 shells stacks its radial nodes (green squares) and angular nodes (teal squares) into the same total n − 1 (orange). Down the s column the radial count climbs 0, 1, 2, 3; across each shell the total never moves.', svg: qchemCFig1() },
+    { kind: 'para', text: 'Now the reading drill, which is the actual exam skill. Down the s column the radial count climbs 0, 1, 2, 3: an s orbital of shell n owns n − 1 concentric spheres, nested like the layers of an onion with the nucleus at the core. Across any row the total is frozen — 1s at zero, the n = 2 pair at one, the n = 3 trio at two, the n = 4 quartet at three. And within a shell, radial and angular counts trade places exactly: whatever the angular family gains, the radial family surrenders.' },
+    { kind: 'callout', tone: 'warn', title: 'm_l never multiplies nodes', text: 'The magnetic number m_l rotates nodes but never creates them: the 2p orbital has one angular node whether m_l = 0 (the xy plane) or m_l = ±1 (a cone). Counting nodes per m_l is the classic census slip — the node budget is set by n and l alone. Orientation is free; count is not.' },
+    { kind: 'example', title: 'Illustration: reading one census row', steps: [
+      'Sol. The problem: audit the 4p row of the census against the total-node law — radial n − l − 1, angular l, total n − 1.',
+      'For example, take n = 4, l = 1: the radial count reads 4 − 1 − 1 = 2 spheres; the angular count is l = 1, a single plane; the total is 3.',
+      'Cross-check against the table: the 4p row reads 2, 1, 3 — audit passed.',
+      'The same audit on 4f: 4 − 3 − 1 = 0 radial, l = 3 angular, total 3 — the f orbital spends its entire budget on shape and keeps no radial sphere at all.',
+    ], answer: '4p: 2 radial + 1 angular = 3 total nodes = n − 1; the law audits every row in two subtractions.' },
+
+    /* ================= section 3 ================= */
+    { kind: 'heading', text: 'Locating the Radial Nodes' },
+    { kind: 'para', text: 'Counting nodes is bookkeeping; locating them is physics. The census grants the 2s orbital one radial sphere and the 3s two, but it is silent about where those spheres sit — and the radii are examinable to six decimals. The strategy is uniform for every case: write the radial factor, discard every factor that cannot vanish, and solve what remains. For hydrogen the polynomial factor does all the dying; the exponential does none.' },
+    { kind: 'para', text: 'Work in the dimensionless radius ρ = r/a throughout this section, with a = a₀ = 5.2917721e-11 m = 0.5291772 Å, the Bohr radius of the NIST CODATA constants spine. In this variable the 1s exponential reads exp(−ρ), the 2s reads exp(−ρ/2), and the 3s reads exp(−ρ/3) — the decay slows as n climbs, and that slowing is precisely the tail that later inflates every mean radius in the ladder of section 4.' },
+    { kind: 'derivation', title: 'The node of the 2s radial factor', statement: 'Show that the 2s orbital dies on exactly one sphere and locate that sphere exactly.', steps: [
+      { label: 'Assemble the radial factor', formula: 'R_{20}(r) = \\frac{1}{2\\sqrt{2}\\,a^{3/2}}\\,(2 - \\rho)\\,e^{-\\rho/2}, \\quad \\rho = r/a', explanation: 'The 2s solution of the radial equation carries a normalization constant, a linear polynomial and an exponential — the three pieces the associated Laguerre machinery produces at n = 2, l = 0.' },
+      { label: 'Kill the harmless factors', explanation: 'The normalization constant, 1 over 2√2 times a to the minus 3/2, never vanishes, and the exponential exp(−ρ/2) is positive for every finite radius — neither can kill the function. A node can only come from the polynomial factor.' },
+      { label: 'Solve and convert', formula: '2 - \\rho = 0 \\;\\Rightarrow\\; \\rho = 2 \\;\\Rightarrow\\; r = 2a', explanation: 'One root, one sphere: the single radial node of the 2s orbital is the surface r = 2a — inside it the radial factor is positive, outside it negative, and the sign flip is exactly what a radial node means.' },
+    ], result: 'the 2s node is the sphere $r = 2a$ — one sign flip, one lobe inside, one lobe outside, exactly as the census promised.' },
+    { kind: 'para', text: 'The node at 2a is worth a pause, because it is chemistry, not decoration. An inner lobe hugs the nucleus inside 2a; an outer lobe carries the wavefunction’s sign out into bonding territory. Two s orbitals on neighboring atoms can add constructively or destructively depending on how their lobes meet — the whole vocabulary of sigma bonding and antibonding is the node arithmetic of this section wearing chemist’s clothes. And the node itself is forbidden ground: a 2s electron is never detected ON the sphere r = 2a, though it passes through it in every radial story told about it.' },
+    { kind: 'derivation', title: 'The two nodes of the 3s radial factor', statement: 'Solve the 3s radial factor for its zeros and locate both spheres to six decimal places.', steps: [
+      { label: 'Write the radial factor', formula: 'R_{30}(r) \\propto \\left(27 - 18\\rho + 2\\rho^2\\right)e^{-\\rho/3}, \\quad \\rho = r/a', explanation: 'At n = 3, l = 0 the Laguerre polynomial is quadratic — the census promised two radial nodes, and a quadratic carries exactly two roots.' },
+      { label: 'Kill the exponential', explanation: 'exp(−ρ/3) never vanishes for finite r, so the nodes are the roots of the quadratic alone: 27 − 18ρ + 2ρ² = 0.' },
+      { label: 'Solve the quadratic', formula: '\\rho = \\frac{18 \\pm \\sqrt{324 - 216}}{4} = \\frac{18 \\pm \\sqrt{108}}{4} = \\frac{9 \\pm 3\\sqrt{3}}{2}', explanation: 'The discriminant 324 − 216 = 108 = 36 × 3 keeps √3 in the answer — the exact form survives, irrational and proud.' },
+      { label: 'Convert both roots to radii', formula: '\\sqrt{3} = 1.732051: \\quad r_1 = 1.901924\\,a, \\quad r_2 = 7.098076\\,a', explanation: 'The minus root is the inner node, the plus root the outer; both spheres sit exactly where the 3s curve crosses zero in Figure F2 below.' },
+    ], result: 'the 3s orbital dies twice: $r = 1.901924\\,a$ and $r = 7.098076\\,a$ — two sign-flip spheres, +, −, + across the three lobes.' },
+    { kind: 'para', text: 'The pair of roots is not symmetric, and the asymmetry is physics again. The inner node sits close to the core at 1.901924a, where the density is enormous; the outer node floats at 7.098076a, out where the distribution is thin. Between them the middle lobe runs negative — its deepest excursion barely a seventh of the core peak’s height — and beyond the outer node a small positive lobe stretches the tail past 15a. Figure F2 shows both s curves to scale, and the scale is the honest teacher: the 3s core towers, the lobes whisper.' },
+    { kind: 'figure', caption: 'Figure F2 — the 2s and 3s radial wavefunctions drawn to scale against r in units of a: the 2s dies once, at r = 2a; the 3s dies twice, at r = 1.901924a and r = 7.098076a, with a tall core peak, a negative middle lobe and a small positive outer lobe. The exponential factor never reaches zero — every node is a zero of the polynomial factor.', svg: qchemCFig2() },
+    { kind: 'para', text: 'The census hides one more structural fact: why 2p, 3d and 4f carry no radial nodes at all. Every radial factor opens with $\\rho^l$ — the wavefunction is pinned to zero at the nucleus for any l above zero, pinned so hard that the polynomial that follows starts from that pin. For the circular states, l = n − 1, the Laguerre polynomial degenerates to a constant: nothing is left to change sign, so the radial factor never dies at any finite radius. The radial distribution of a circular state rises once from zero, peaks once at n²a, and decays once to infinity — one clean hump. That is precisely why 2p at 4a, 3d at 9a and 4f at 16a are the cleanest peaks in the chapter and lesson 4.5’s favorite witnesses.' },
+
+    /* ================= section 4 ================= */
+    { kind: 'heading', text: 'Where the Electron Lives: Mean versus Most Probable' },
+    { kind: 'para', text: 'Two radii compete for the title of where the electron lives, and they are not the same number. The most probable radius is where the radial distribution P(r) peaks — the likeliest single shell for one detection. The mean radius ⟨r⟩ is the centroid — the average distance over every possible detection, each weighted by its probability. The two coincide only for symmetric distributions, and hydrogen’s exponential tail is pure asymmetry: every mean in this lesson sits beyond its peak.' },
+    { kind: 'derivation', title: 'The mean-radius ladder', statement: 'Carry out the expectation-value integral of r for a general hydrogen orbital, and price the whole ten-orbital ladder from the result.', steps: [
+      { label: 'State the integral', formula: '\\langle r \\rangle_{nl} = \\int_0^{\\infty} r\\,|R_{nl}(r)|^2\\,r^2\\,dr', explanation: 'The spherical separation of lesson 4.2 contributes the measure r²; the extra factor r is what an average of distance demands. The angular part integrates to one — the mean is blind to m_l and to orientation.' },
+      { label: 'Insert the Laguerre machinery', formula: '\\langle r \\rangle_{nl} = \\frac{a}{2}\\left(3n^2 - l(l+1)\\right)', explanation: 'Three standard Laguerre integrals collapse into one line: the mean depends on n and l and on nothing else — not on m_l, not on the orientation, not separately on Z (the Bohr radius a already carries the Z scaling).' },
+      { label: 'Run the ladder', explanation: '1s 1.5a; 2s 6a; 2p 5a; 3s 13.5a; 3p 12.5a; 3d 10.5a; 4s 24a; 4p 23a; 4d 21a; 4f 18a. Ten orbitals, two rules visible at once: down the s column the mean runs as 1.5n²a, and within each shell it falls as l(l+1) grows.' },
+    ], result: '$\\langle r \\rangle = \\frac{a}{2}(3n^2 - l(l+1))$ — at fixed n the mean shrinks as l climbs: the 4s electron averages 24a, its 4f partner only 18a.' },
+    { kind: 'equation', latex: '\\langle r \\rangle = \\frac{a}{2}\\left(3n^2 - l(l+1)\\right)', note: 'the mean-radius rule: 2s 6a against 2p 5a, 3s 13.5a against 3d 10.5a — at fixed n, the larger the l(l+1) subtracted, the smaller the centroid. Penetration is this subtraction made physical.' },
+    { kind: 'para', text: 'The ladder rewards a slow read. Climb the shells at l = 0 and the means run 1.5a, 6a, 13.5a, 24a — near enough to 1.5n²a that the eye can extrapolate any s orbital without the formula. Hold the shell fixed and raise l instead: each step subtracts l(l+1) from 3n² and pulls the mean inward, because the centrifugal barrier of lesson 4.2 pushes amplitude away from the nucleus as angular momentum grows. The s electron penetrates to the very core; the f electron barely gets past the fence. The centroid remembers both tendencies in one number.' },
+    { kind: 'para', text: 'For example, the circular states — the l = n − 1 orbitals — make the mean-versus-peak contrast crisp, because their radial distributions have a single clean hump and no node to blur the story. Three of them anchor the bridge to lesson 4.5, where the peaks become the star of the show:' },
+    { kind: 'list', marker: 'roman', items: [
+      'the 2p electron (n = 2, l = 1): mean 5a, most-probable radius 4a — the peak of its r⁴ exp(−r/a) distribution, and the sphere whose interior holds only 0.371163 of its probability;',
+      'the 3d electron (n = 3, l = 2): mean 10.5a against a peak at 9a = n²a — no radial node anywhere, one clean hump, and still a full 1.5a of tail tax;',
+      'the 4f electron (n = 4, l = 3): mean 18a against a peak at 16a = n²a — the least penetrating orbital of its shell, yet two whole Bohr radii of skirt beyond its crest.',
+    ] },
+    { kind: 'para', text: 'Figure F3 draws the whole ladder as ten bars — s states in green, p in teal, d in amber, f in orange. The staircase rises across each shell and drops within it, and the drop is the penetration effect drawn to scale: the 4f bar stands a full six Bohr radii shorter than the 4s bar of its own shell. No diagram in this chapter compresses more examinable arithmetic into one frame.' },
+    { kind: 'figure', caption: 'Figure F3 — the mean-radius ladder ⟨r⟩ = (a/2)(3n² − l(l+1)) for all ten orbitals: 1.5a, 6a, 5a, 13.5a, 12.5a, 10.5a, 24a, 23a, 21a, 18a. Within one shell the bars fall as l climbs — penetration in one picture.', svg: qchemCFig3() },
+    { kind: 'callout', tone: 'insight', title: 'One formula, two physics lessons', text: 'The ladder’s two behaviors are one physics: the nuclear pull writes the n² growth into every mean (the 1.5n²a climb of the s column), and the centrifugal barrier writes the l(l+1) subtraction (the fall within each shell). Penetration is not a vague metaphor — it is the term l(l+1), priced in Bohr radii. When an exam asks why 4s dwarfs 4f, the answer is one subtraction: 48a/2 against 36a/2.' },
+    { kind: 'para', text: 'For the ground state the contrast is starkest of all: mean 1.5a, most probable radius a. The 1s electron is more likely to be detected at r = a than at any other single radius, yet its average distance is half a Bohr radius farther out. Nothing is contradictory in the pair: the crest is where the population is densest, the centroid is where it balances, and the exponential skirt — nearly a quarter of the probability beyond 2a, as section 6 will price — tips the balance outward. Every entry of the ladder carries the same tail tax, which is why mean stands above peak throughout.' },
+
+    /* ================= section 5 ================= */
+    { kind: 'heading', text: 'The Virial Split' },
+    { kind: 'para', text: 'The energy ledger of a bound electron carries two entries — kinetic and potential — and most of quantum mechanics prices them by separate, painful integrals. For the Coulomb field it never has to: the virial theorem welds the two entries together, so one computed energy prices both. The weld is exact, it is stationary-state, and it is one of the few places where a quantum answer can be audited with nothing more than arithmetic.' },
+    { kind: 'equation', latex: '\\langle 1/r \\rangle = \\frac{1}{n^2 a}', note: 'the Coulomb ledger: the mean inverse radius depends on n alone. Combined with ⟨V⟩ = −(e²/4πε₀)⟨1/r⟩ it rebuilds the ladder E_n = −13.605693/n² eV without ever pricing ⟨T⟩ separately — on the ground state ⟨1/r⟩ = 1/a and the potential debt is exactly one hartree.' },
+    { kind: 'derivation', title: 'The virial split of the Coulomb energy', statement: 'Derive ⟨V⟩ = 2E_n and ⟨T⟩ = −E_n for any stationary state of the hydrogen atom, then price the ground-state ledger.', steps: [
+      { label: 'State the theorem for the 1/r field', formula: '2\\langle T \\rangle + \\langle V \\rangle = 0', explanation: 'For a potential that grows as r to the power k, the virial relation reads 2⟨T⟩ = k⟨V⟩. The Coulomb field has k = −1, so 2⟨T⟩ = −⟨V⟩ — the kinetic and potential entries are locked in a fixed 2 : 1 opposition.' },
+      { label: 'Add the definition of total energy', formula: '\\langle T \\rangle + \\langle V \\rangle = E_n', explanation: 'The total energy is the sum of its two stationary-state entries, and the spectrum already prices it: E_n = −13.605693/n² eV from the measured ladder of lesson 4.1.' },
+      { label: 'Solve the pair', formula: '\\langle V \\rangle = 2E_n, \\qquad \\langle T \\rangle = -E_n', explanation: 'Two linear equations, two entries: the potential carries twice the total, negatively; the kinetic carries the total, positively. No wavefunction integral was harmed in the making of this result.' },
+      { label: 'Price the ground state', formula: '\\langle V \\rangle = -27.211386\\ \\text{eV}, \\qquad \\langle T \\rangle = +13.605693\\ \\text{eV}', explanation: 'E₁ = −13.605693 eV, so the potential debt is −27.211386 eV and the kinetic credit +13.605693 eV. The debt’s size, 27.211386 eV, is the hartree — the atomic unit in which the rest of this book’s energies are quoted.' },
+    ], result: '$\\langle V \\rangle = 2E_n$ and $\\langle T \\rangle = -E_n$: the ground state runs −27.211386 eV of potential against +13.605693 eV of kinetic, net −13.605693 eV — a 2 : 1 split, exact.' },
+    { kind: 'para', text: 'The hartree deserves a sentence of dignity. One hartree is 27.211386 eV — twice the ground-state binding energy, the natural energy unit of the NIST CODATA atomic scale, the bracket in which ionizations and bond energies are denominated. On the ground state of hydrogen the books read cleanly: ⟨V⟩ = −1 hartree exactly, ⟨T⟩ = +0.5 hartree, E₁ = −0.5 hartree. Any table of atomic energies you will ever consult is written in this split’s currency.' },
+    { kind: 'callout', tone: 'theorem', title: 'The virial theorem holds for every stationary Coulomb state', text: 'The split ⟨V⟩ = 2E_n, ⟨T⟩ = −E_n is not a ground-state accident. It holds for every stationary state of a 1/r potential — every n, every l, every m_l — and equally for every hydrogen-like ion, where rescaling by Z² moves the energies but never the ratio. What it refuses is anything non-stationary or non-Coulomb: a superposition of two shells keeps no such ledger, and a harmonic-oscillator field, with k = +2, splits 1 : 1 instead. The 2 : 1 ratio is the fingerprint of the inverse-square force itself.' },
+    { kind: 'callout', tone: 'warn', title: 'The classic slip: doubling the wrong entry', text: 'The split is 2 : 1 with signs attached: ⟨V⟩ = 2E_n is negative, ⟨T⟩ = −E_n is positive. The common exam error prices the kinetic share as +27.211386 eV by doubling the magnitude on the wrong side — the kinetic entry is the SMALLER one, always. And the theorem audits stationary states only: a wave packet mid-collapse owes no virial ledger until it settles into an eigenstate.' },
+    /* ================= section 6 ================= */
+    { kind: 'heading', text: 'Spherical Cap Probabilities' },
+    { kind: 'para', text: 'Nodes counted, averages priced — one ancient question remains. Draw a sphere of radius R about the nucleus: what is the chance of catching a ground-state electron inside it? The answer is a spherical cap probability, a single integral with a closed form, and its witnesses are among the most-quoted numbers in atomic physics. This section derives the form and then audits every witness against it.' },
+    { kind: 'derivation', title: 'The spherical cap probability of the 1s state', statement: 'Integrate the 1s probability density over the ball r ≤ R and obtain the cumulative closed form behind every witness of this lesson.', steps: [
+      { label: 'Set up the ball integral', formula: 'P(r \\le R) = \\int_0^R \\frac{1}{\\pi a^3}\\,e^{-2r/a}\\,4\\pi r^2\\,dr', explanation: 'The normalized 1s density is 1/(πa³) times the exponential of −2r/a; the 4πr² dr is the shell volume of the radial distribution, direction already averaged away by the spherical symmetry.' },
+      { label: 'Swap to the dimensionless variable', formula: '\\rho = r/a: \\quad P = 4\\int_0^{\\rho_0} \\rho^2 e^{-2\\rho}\\,d\\rho', explanation: 'With ρ = r/a and ρ₀ = R/a the a³ factors cancel and the integral is pure dimensionless mathematics — the Bohr radius never appears inside the working, only in the final translation back to radii.' },
+      { label: 'Integrate by parts, twice', formula: '\\int \\rho^2 e^{-2\\rho}\\,d\\rho = -\\tfrac{1}{2}\\rho^2 e^{-2\\rho} - \\tfrac{1}{2}\\rho e^{-2\\rho} - \\tfrac{1}{4}e^{-2\\rho}', explanation: 'Each integration by parts peels one power of ρ into the exponential; the boundary term at infinity dies because the exponential out-decays any polynomial.' },
+      { label: 'Assemble and normalize', formula: 'P(r \\le \\rho_0 a) = 1 - e^{-2\\rho_0}\\left(1 + 2\\rho_0 + 2\\rho_0^2\\right)', explanation: 'As ρ₀ runs to infinity the bracket vanishes under the exponential and P runs to 1 — the normalization check; at ρ₀ = 0 the probability is 0. The cumulative curve is the one drawn in Figure F4 below.' },
+      { label: 'Run the witnesses', explanation: 'ρ₀ = 1: 1 − 5e⁻² = 0.32332358. ρ₀ = 2: 1 − 13e⁻⁴ = 0.76189669. ρ₀ = 1/2: 1 − 2.5e⁻¹ = 0.08030140. Three radii, three closed-form decimals, zero numerics needed.' },
+    ], result: '$P(r \\le \\rho a) = 1 - e^{-2\\rho}(1 + 2\\rho + 2\\rho^2)$ — the famous 0.32332358 inside one Bohr radius, 0.76189669 inside two, 0.08030140 inside half of one.' },
+    { kind: 'para', text: 'Figure F4 plots the cumulative curve from 0 to 3 Bohr radii and marks its witnesses on the climb. Every decimal the lesson quotes about the 1s electron is one height on this curve, and the three marked heights — a third of the way up at a, three-quarters at 2a, a tenth at a/2 — are worth memorizing as a shape, not just as strings of digits.' },
+    { kind: 'figure', caption: 'Figure F4 — the 1s cumulative probability P(r ≤ ρa) = 1 − exp(−2ρ)(1 + 2ρ + 2ρ²): 0.32332358 has accumulated inside one Bohr radius, 0.43857311 more arrives in the annulus out to 2a, 0.23810331 remains beyond, and only 0.08030140 lives inside a/2.', svg: qchemCFig4() },
+    { kind: 'para', text: 'Read the witnesses off Figure F4 one at a time, because each teaches a different lesson about volume versus density. Inside one Bohr radius the answer is 0.32332358: the density is largest exactly at the nucleus, yet only 32.33 percent of the probability fits inside the first Bohr shell — the sphere is too small a stage for its own star. Push the boundary to 2a and the cumulative climbs to 0.76189669; the annulus between a and 2a contributed 0.43857311 all by itself, the single richest shell of space the ground state owns.' },
+    { kind: 'para', text: 'At the other extreme, shrink the boundary to a/2: the inner core holds only 0.08030140. The paradox is instructive — the density near the nucleus dwarfs everything farther out, but a sphere of radius a/2 carries one-eighth the volume of the a-sphere, and volume is the multiplier that turns density into probability. Probability is a census of space, not a census of density; every mispriced cap answer on every exam is a casualty of forgetting which one integrates.' },
+    { kind: 'para', text: 'Aim the same spherical question at the 2p electron and the point sharpens. Its radial distribution climbs as r⁴ and peaks at 4a, yet the sphere r ≤ 4a holds only 0.371163 of its probability — the closed form 1 − (103/3)e⁻⁴, confirmed by direct numeric summation of the dimensionless integral. Nearly 63 percent of the 2p electron lives beyond its own most-probable sphere, out where its mean radius of 5a sits. Peaks advertise; tails decide.' },
+    { kind: 'example', title: 'Illustration: the annulus arithmetic', steps: [
+      'Sol. The problem: using the two cap witnesses alone, build the full probability budget of the ground state over the three regions — inside a, the annulus a to 2a, and beyond 2a.',
+      'For example, start from the caps: P(r ≤ a) = 0.32332358 and P(r ≤ 2a) = 0.76189669, both closed forms of the cumulative law.',
+      'The annulus is a subtraction: 0.76189669 − 0.32332358 = 0.43857311 — no new integral needed, budgets inherit.',
+      'The tail closes the books: 1 − 0.76189669 = 0.23810331, and indeed 0.32332358 + 0.43857311 + 0.23810331 = 1.00000000.',
+      'The ranking — annulus first, core second, tail third — is the volume-versus-density contest of this section in its purest form.',
+    ], answer: 'core 0.32332358 + annulus 0.43857311 + tail 0.23810331 = 1.00000000 — the annulus owns the largest share.' },
+
+    /* ================= section 7 ================= */
+    { kind: 'heading', text: 'The rms Radii and the Spread' },
+    { kind: 'para', text: 'A centroid without a spread describes a crowd poorly, and a mean radius without a second moment describes an orbital just as poorly. The mean square ⟨r²⟩ is the natural next rung: it weights the far tail even more brutally than the mean does, and its square root — the rms radius — is the single number that measures how far the electron’s probability mass truly reaches.' },
+    { kind: 'derivation', title: 'The rms radius and the spread', statement: 'Compute the second moment ⟨r²⟩ for a general hydrogen orbital, run its ten-row ladder, and set the rms radii against the means of section 4.', steps: [
+      { label: 'Define the second moment', formula: '\\langle r^2 \\rangle_{nl} = \\int_0^{\\infty} r^2\\,|R_{nl}(r)|^2\\,r^2\\,dr = \\frac{a^2 n^2}{2}\\left(5n^2 + 1 - 3l(l+1)\\right)', explanation: 'The same measure as before with one more power of r, and the Laguerre machinery again collapses the integral into a polynomial rule in n and l — no m_l, no orientation.' },
+      { label: 'Run the ladder', explanation: '1s 3a²; 2s 42a²; 2p 30a²; 3s 207a²; 3p 180a²; 3d 126a²; 4s 648a²; 4p 600a²; 4d 504a²; 4f 360a². The mean squares run as n⁴ — the tail’s leverage grows fast with size.' },
+      { label: 'Take the root and compare', formula: '\\text{rms}_{1s} = \\sqrt{3}\\,a = 1.732051\\,a, \\qquad \\text{rms}_{2p} = \\sqrt{30}\\,a = 5.477226\\,a', explanation: 'The 1s rms of 1.732051a stands against a mean of 1.5a; the 2p rms of 5.477226a against a mean of 5a. In both cases the rms beats the mean, and the gap is the variance made visible.' },
+    ], result: '$\\sqrt{\\langle r^2 \\rangle}$ exceeds $\\langle r \\rangle$ on every rung — 1.732051a against 1.5a for 1s, 5.477226a against 5a for 2p — because the exponential tail skews every hydrogen radial distribution outward.' },
+    { kind: 'table', caption: 'The second moment ⟨r²⟩ and the mean radius ⟨r⟩ for the ten orbitals of the census — the raw material of the rms comparison.', head: ['orbital', '⟨r²⟩', 'mean radius ⟨r⟩'], rows: [
+      ['1s', '3a²', '1.5a'],
+      ['2s', '42a²', '6a'],
+      ['2p', '30a²', '5a'],
+      ['3s', '207a²', '13.5a'],
+      ['3p', '180a²', '12.5a'],
+      ['3d', '126a²', '10.5a'],
+      ['4s', '648a²', '24a'],
+      ['4p', '600a²', '23a'],
+      ['4d', '504a²', '21a'],
+      ['4f', '360a²', '18a'],
+    ] },
+    { kind: 'para', text: 'The rms-versus-mean honesty first: the rms always wins, on every rung of the ladder. A mean is a centroid; the rms, built from squares, hands the far tail a louder vote — and hydrogen’s tail always votes. The two pinned witnesses fix the pattern: 1.732051a against 1.5a for the ground state, 5.477226a against 5a for the 2p. Read the ratio instead of the gap and a subtler fact surfaces: the relative spread rms/mean actually falls along the ladder, from about 1.155 on 1s to about 1.054 on 4f. Absolute wobble grows with size; relative wobble shrinks — big orbitals are loose in Bohr radii but disciplined in percent.' },
+    { kind: 'formula', name: 'Node census', latex: 'N_{\\text{radial}} = n - l - 1, \\quad N_{\\text{angular}} = l, \\quad N_{\\text{total}} = n - 1', note: 'the audit key of the whole lesson — fill any census row from two subtractions and one addition.' },
+    { kind: 'formula', name: 'Mean radius', latex: '\\langle r \\rangle = \\frac{a}{2}\\left(3n^2 - l(l+1)\\right)', note: 'the centroid ladder 1.5a through 24a; at fixed n it falls as l(l+1) grows — penetration priced.' },
+    { kind: 'formula', name: '1s cap probability', latex: 'P(r \\le \\rho a) = 1 - e^{-2\\rho}\\left(1 + 2\\rho + 2\\rho^2\\right)', note: 'witnesses 0.32332358 at ρ = 1, 0.76189669 at ρ = 2, 0.08030140 at ρ = 1/2; the annulus 0.43857311 and the tail 0.23810331 follow by subtraction.' },
+    { kind: 'formula', name: 'Second moment', latex: '\\langle r^2 \\rangle = \\frac{a^2 n^2}{2}\\left(5n^2 + 1 - 3l(l+1)\\right)', note: 'rms 1.732051a for 1s and 5.477226a for 2p — the rms always exceeds the mean.' },
+    { kind: 'callout', tone: 'exam', title: 'Priced here, verbatim', text: 'GATE CY 2026, Section-1 Structure, lists: ‘Hydrogen and hydrogen-like atoms: atomic orbitals; radial distribution function.’ — this lesson is where that line is paid: the census table, the node radii, the mean-radius ladder and the radial-distribution witnesses all live above. CSIR-NET chemical sciences lists: ‘exactly-solvable systems: particle-in-a-box, harmonic oscillator and the hydrogen atom, including shapes of atomic orbitals; orbital and spin angular momenta.’ — the hydrogen-atom clause is this chapter’s ground and the shapes clause is the census itself. NEET-UG and JEE Main drill the node counts n − l − 1, l and n − 1 as one-liners; CUET has asked the 32.33 percent witness directly. Exam-style: know 1.901924a, 7.098076a, the ladder 1.5a through 24a, and 0.32332358 cold.' },
+    { kind: 'para', text: 'One bridge closes the lesson. The node arithmetic, the ladders and the ledger above are properties of the orbital alone — the wavefunction knows nothing yet of the electron’s private spin. Lesson 4.4 adds that spin and doubles every census this lesson built; lesson 4.5 will revisit the peaks first met here at 4a, 9a and 16a. The numbers will survive both additions — that is what makes them arithmetic.' },
+
+    /* ================= quiz ================= */
+    { kind: 'quiz', title: 'Self-check', items: [
+      { q: 'A hydrogen orbital has quantum numbers n and l. Its TOTAL number of nodes (radial plus angular) is:',
+        options: ['n − 1, independent of l', 'n − l − 1', 'l', 'n² − 1', '2n²'],
+        answer: 0,
+        explain: 'Radial nodes contribute n − l − 1 and angular nodes contribute l; added, the l cancels and the total is n − 1 for every orbital of shell n. The distractors are the radial count alone, the angular count alone, and shell-capacity formulas — none is the node total. Z never enters: the node arithmetic is pure hydrogen topology.' },
+      { q: 'The two radial nodes of the 3s orbital sit at radii:',
+        options: ['a and 2a', '1.901924a and 7.098076a', '1.5a and 13.5a', '3a and 6a', 'nowhere — 3s has no radial nodes'],
+        answer: 1,
+        explain: 'The 3s radial factor is proportional to (27 − 18ρ + 2ρ²) exp(−ρ/3); the exponential never vanishes, and the quadratic’s roots are (9 ± 3√3)/2, giving 1.901924a and 7.098076a. The 1.5a and 13.5a pair quotes mean radii, not nodes, and the census guarantees 3s exactly two radial spheres (n − l − 1 = 2).' },
+      { q: 'Within the n = 4 shell, which orbital has the SMALLEST mean radius?',
+        options: ['4s, at 24a', '4p, at 23a', '4d, at 21a', 'they all share one mean radius', '4f, at 18a'],
+        answer: 4,
+        explain: '⟨r⟩ = (a/2)(3n² − l(l+1)) falls as l(l+1) grows: 4s subtracts 0, 4p subtracts 2, 4d subtracts 6, 4f subtracts 12, so the ladder runs 24a, 23a, 21a, 18a and 4f sits lowest. The equal-radius option confuses the shell with its orbitals — penetration, not n alone, separates the means within one shell.' },
+      { q: 'For the hydrogen ground state, the virial theorem splits the total energy E₁ = −13.605693 eV as:',
+        options: ['⟨V⟩ = −27.211386 eV and ⟨T⟩ = +13.605693 eV', '⟨V⟩ = −13.605693 eV and ⟨T⟩ = −13.605693 eV', '⟨V⟩ = +13.605693 eV and ⟨T⟩ = −27.211386 eV', '⟨V⟩ = 0 and ⟨T⟩ = E₁', 'the split cannot be fixed without numerics'],
+        answer: 0,
+        explain: 'For the Coulomb field 2⟨T⟩ + ⟨V⟩ = 0, and with ⟨T⟩ + ⟨V⟩ = E₁ the pair solves to ⟨V⟩ = 2E₁ = −27.211386 eV and ⟨T⟩ = −E₁ = +13.605693 eV. Kinetic energy is positive by construction — a negative-kinetic option betrays the uncertainty principle — and the split follows from the theorem, not from numerics.' },
+      { q: 'The probability that a ground-state hydrogen electron lies within ONE Bohr radius of the nucleus is:',
+        options: ['exactly 0.5', '0.67667642', '0.91969860', '0.32332358', '0.08030140'],
+        answer: 3,
+        explain: 'P(r ≤ a) = 1 − 5e⁻² = 0.32332358 — the famous witness of the cap formula. 0.67667642 is the complement 5e⁻², the probability OUTSIDE a; 0.91969860 is 2.5e⁻¹, the complement of the inner core; 0.08030140 is the probability inside a/2. With continuous densities, volume — not density alone — is the arbiter.' },
+    ] },
+
+    /* ================= exercises ================= */
+    { kind: 'exercises', title: 'Exercises', sets: [
+      { level: 'L1', questions: [
+        { q: 'Compute the mean radius ⟨r⟩ of the 2p orbital from the ladder formula, then explain in one sentence why the answer exceeds the 2p most-probable radius of 4a.', solution: [
+          'Sol. Split: the formula, the plug-in, the tail that pulls.',
+          'The formula from the lesson: ⟨r⟩ = (a/2)(3n² − l(l+1)) — the centroid of the radial distribution.',
+          'Plug in n = 2, l = 1: 3n² = 12 and l(l+1) = 2, so ⟨r⟩ = (a/2)(12 − 2) = (a/2)(10) = 5a.',
+          'The contrast: the 2p radial distribution peaks at r = 4a, yet the mean sits at 5a — the exponential tail beyond the peak drags the average outward, and a mean is a centroid, never a crest.',
+        ], answer: '⟨r⟩(2p) = 5a — larger than the 4a peak because the radial tail outweighs the inner deficit: the mean is a centroid, not a crest.' },
+        { q: 'Compute the mean radius of the 3d orbital and state both its node count and its most-probable radius. Which of the three numbers would you quote for how far away the 3d electron lives, and why is the question honestly ambiguous?', solution: [
+          'Sol. Split: the plug-in, the census, the honesty.',
+          'Plug in n = 3, l = 2: 3n² = 27 and l(l+1) = 6, so ⟨r⟩ = (a/2)(27 − 6) = (a/2)(21) = 10.5a.',
+          'The census: radial nodes n − l − 1 = 0 and angular nodes l = 2 — the 3d spends its whole node budget on shape, two cones, and keeps no radial sphere.',
+          'Most probable: the circular-state rule puts the 3d radial peak at n²a = 9a.',
+          'The honesty: mean 10.5a and peak 9a answer different questions — the mean is the centroid of the whole distribution, the peak is where a single detection is most likely, and neither is the distance.',
+        ], answer: '⟨r⟩(3d) = 10.5a; nodes 0 radial + 2 angular; most-probable radius 9a — mean and peak differ, so how far needs a convention.' },
+      ] },
+      { level: 'L2', questions: [
+        { q: 'Compute ⟨r⟩ for the 3s orbital and for the 3d orbital, and use the two node counts to explain why the s electron’s mean radius is the largest in the n = 3 shell.', solution: [
+          'Sol. Split: two plug-ins, then the census as the why.',
+          'For 3s: n = 3, l = 0 gives ⟨r⟩ = (a/2)(27 − 0) = 13.5a.',
+          'For 3d: the same shell with l = 2 gives (a/2)(27 − 6) = 10.5a — the ladder falls as l climbs.',
+          'The census why: the 3s orbital carries two radial nodes at 1.901924a and 7.098076a, and beyond the outer node sits a live outer lobe whose tail reaches past 15a; the 3d has no radial nodes and no such far skirt.',
+          'So the s electron both penetrates the core and haunts the outskirts — and both ends of that reach inflate its centroid to 13.5a, the shell maximum.',
+        ], answer: '⟨r⟩(3s) = 13.5a against ⟨r⟩(3d) = 10.5a — the s orbital’s two radial nodes open an outer lobe whose tail inflates the mean.' },
+        { q: 'The 4f electron is a circular-state electron. Compute its mean radius and its most-probable radius from the two rules of this lesson, and verify that the gap between them is exactly 2a.', solution: [
+          'Sol. Split: the mean rule, the peak rule, the gap.',
+          'Mean: ⟨r⟩ = (a/2)(3n² − l(l+1)) with n = 4, l = 3 — 3n² = 48, l(l+1) = 12, so ⟨r⟩ = (a/2)(48 − 12) = (a/2)(36) = 18a.',
+          'Peak: the circular rule puts the radial maximum of any l = n − 1 state at n²a = 16a — the same rule that parked 2p at 4a and 3d at 9a.',
+          'The gap: 18a − 16a = 2a, and it is the familiar tail tax — even the least-penetrating orbital of the shell carries an exponential skirt that lifts its centroid two Bohr radii beyond its crest.',
+        ], answer: '⟨r⟩(4f) = 18a and peak 16a = n²a — the circular-state gap is exactly 2a, pure tail.' },
+        { q: 'For the ground state of hydrogen, derive the probability that the electron lies within one Bohr radius of the nucleus, and interpret the result against the half-and-half intuition a classical shell model would suggest.', solution: [
+          'Sol. Split: the cap formula, the witness, the interpretation.',
+          'The cap formula of the lesson: P(r ≤ ρa) = 1 − exp(−2ρ)(1 + 2ρ + 2ρ²); at ρ = 1 it reads P(r ≤ a) = 1 − exp(−2)(1 + 2 + 2) = 1 − 5e⁻².',
+          'Evaluate: e⁻² = 0.13533528, so 5e⁻² = 0.67667642 and P = 1 − 0.67667642 = 0.32332358.',
+          'The interpretation: barely 32.33 percent inside a — the classical picture of a compact electron shell half-in and half-out is refuted; the density concentrates near the nucleus, but the volume of the outer shells of space wins the census.',
+        ], answer: 'P(r ≤ a) = 1 − 5e⁻² = 0.32332358 — under one-third, not one-half: a nucleus-hugger with a long skirt.' },
+      ] },
+      { level: 'L3', questions: [
+        { q: 'Derive the INNER radial node of the 3s orbital: write the radial factor, discard the harmless terms, solve the quadratic, and quote the radius to six decimal places.', solution: [
+          'Sol. Split: the factor, the exponential, the quadratic, the number.',
+          'The 3s radial factor: R₃₀ ∝ (27 − 18ρ + 2ρ²) exp(−ρ/3) with ρ = r/a — a quadratic times an exponential.',
+          'Discard the harmless: exp(−ρ/3) is positive for every finite r, so nodes come only from the quadratic.',
+          'Solve 2ρ² − 18ρ + 27 = 0: ρ = (18 ± √(324 − 216))/4 = (18 ± √108)/4 = (9 ± 3√3)/2.',
+          'The inner root: (9 − 3√3)/2 = (9 − 5.196152)/2 = 1.901924, and since ρ = r/a the inner node is the sphere r = 1.901924a.',
+        ], answer: 'inner 3s node: r = 1.901924a — the smaller root of 27 − 18ρ + 2ρ² = 0.',
+        figures: [{ caption: 'the 3s node quadratic q(ρ) = 27 − 18ρ + 2ρ² drawn to scale, its two roots crossing zero at ρ = 1.901924 and ρ = 7.098076 — the inner and outer node radii in units of a.', svg: qchemCSol1() }] },
+        { q: 'Continue the same quadratic to the OUTER 3s node, then map the sign of R₃₀ in the three regions it cuts: inside the inner node, between the nodes, and beyond the outer node.', solution: [
+          'Sol. Split: the outer root, then the sign map.',
+          'The outer root: (9 + 3√3)/2 = (9 + 5.196152)/2 = 7.098076, so the outer node is the sphere r = 7.098076a.',
+          'The sign map: at ρ = 0 the quadratic reads 27, positive — so R₃₀ is positive inside 1.901924a.',
+          'Between the nodes the quadratic dips negative (its vertex sits at ρ = 4.5 with value −13.5), so R₃₀ is negative on 1.901924a below r below 7.098076a.',
+          'Beyond 7.098076a the quadratic is positive again and only the exponential tames it: R₃₀ positive — the far outer lobe where the 3s tail lives and where the mean radius gathers its excess.',
+        ], answer: 'outer 3s node: r = 7.098076a; sign pattern +, −, + across the three regions — the two sign flips ARE the two radial nodes.' },
+        { q: 'How likely is a ground-state electron to be found beyond TWO Bohr radii? Derive the tail probability from the cap formula and quote it to eight decimal places.', solution: [
+          'Sol. Split: the cap at ρ = 2, then the tail.',
+          'Cap formula at ρ = 2: P(r ≤ 2a) = 1 − exp(−4)(1 + 4 + 8) = 1 − 13e⁻⁴.',
+          'Evaluate: e⁻⁴ = 0.01831564, so 13e⁻⁴ = 0.23810331 and P(r ≤ 2a) = 0.76189669.',
+          'The tail: P(r above 2a) = 1 − 0.76189669 = 0.23810331 — nearly a quarter of the ground-state probability lives beyond two Bohr radii.',
+          'Check: the same 13e⁻⁴ is the lesson’s pinned witness, and the annulus exercise turns the two caps into a full budget of space.',
+        ], answer: 'P(r above 2a) = 13e⁻⁴ = 0.23810331 — 23.81 percent of the 1s probability lies beyond 2a.' },
+      ] },
+      { level: 'L4', questions: [
+        { q: 'Build the probability budget of the ground state for the annulus a to 2a: combine the two cap witnesses of this lesson, quote the annulus probability, and say which of the three regions — core, annulus, tail — owns the largest share.', solution: [
+          'Sol. Split: cap minus cap, then the budget.',
+          'Inside a: P(r ≤ a) = 1 − 5e⁻² = 0.32332358. Within 2a: P(r ≤ 2a) = 1 − 13e⁻⁴ = 0.76189669.',
+          'The annulus is the difference: P(a ≤ r ≤ 2a) = 0.76189669 − 0.32332358 = 0.43857311.',
+          'The budget: core 0.32332358, annulus 0.43857311, tail 0.23810331 — they sum to 1.00000000, as any honest budget must.',
+          'The verdict: the annulus owns the largest share, 43.86 percent, even though the density is largest at the center — volume beats density in the middle shells of space.',
+        ], answer: 'P(a ≤ r ≤ 2a) = 0.43857311 — the annulus is the richest region, ahead of the core 0.32332358 and the tail 0.23810331.' },
+        { q: 'Apply the virial theorem to the hydrogen ground state: price the mean potential energy ⟨V⟩ through the mean inverse radius ⟨1/r⟩ = 1/(n²a), and reconcile the result with 2E₁.', solution: [
+          'Sol. Split: the ledger identity, the price, the reconciliation.',
+          'The identity: ⟨V⟩ = −(e²/4πε₀)⟨1/r⟩, and the lesson’s ledger gives ⟨1/r⟩ = 1/(n²a) — on the ground state, ⟨1/r⟩ = 1/a.',
+          'Price it: ⟨V⟩ = −(e²/4πε₀a) = −27.211386 eV — exactly one hartree of Coulomb debt.',
+          'The reconciliation: E₁ = −13.605693 eV, and the virial theorem for the Coulomb field demands ⟨V⟩ = 2E₁ = −27.211386 eV — the two routes agree to every quoted digit.',
+        ], answer: '⟨V⟩ = −27.211386 eV = 2E₁ — the full ground-state potential debt, one hartree.',
+        figures: [{ caption: 'the virial ledger of the 1s ground state: the kinetic bar +13.605693 eV above the zero line, the potential bar −27.211386 eV below it at exactly twice the height, and the dashed energy line E₁ = −13.605693 eV where the two balance.', svg: qchemCSol2() }] },
+        { q: 'Price the mean kinetic energy ⟨T⟩ of the hydrogen ground state from the virial split, verify the ledger ⟨T⟩ + ⟨V⟩ = E₁, and explain why the kinetic energy of a bound Coulomb system is POSITIVE even though the total energy is negative.', solution: [
+          'Sol. Split: the split, the ledger, the sign honesty.',
+          'The virial split: ⟨T⟩ = −E_n for the Coulomb field, so on the ground state ⟨T⟩ = −E₁ = +13.605693 eV.',
+          'The ledger: ⟨T⟩ + ⟨V⟩ = 13.605693 − 27.211386 = −13.605693 eV, which is E₁ exactly — the books close.',
+          'The sign honesty: kinetic energy is a sum of squared contributions, positive by construction; zero kinetic energy would put the electron at rest at the bottom of the well, and the uncertainty principle forbids exactly that.',
+          'The balance: binding is the bookkeeping of signs — the potential debt, 2⟨T⟩ in magnitude, outweighs the kinetic credit ⟨T⟩, and the net −⟨T⟩ = −13.605693 eV is what holds the atom together.',
+        ], answer: '⟨T⟩ = +13.605693 eV = −E₁; the ledger closes (⟨T⟩ + ⟨V⟩ = E₁) and the positivity is the uncertainty principle at work.' },
+      ] },
+      { level: 'L5', questions: [
+        { q: 'Compute the mean square radius ⟨r²⟩ and the rms radius of the 1s orbital, then quantify the spread: how many Bohr radii separate the rms radius from the mean radius of 1.5a, and what does the excess measure?', solution: [
+          'Sol. Split: the second-moment formula, the root, the spread.',
+          'The formula: ⟨r²⟩ = (a²n²/2)(5n² + 1 − 3l(l+1)); for 1s, n = 1 and l = 0 give ⟨r²⟩ = (a²/2)(5 + 1) = 3a².',
+          'The root: rms = √(3a²) = √3 a = 1.732051a.',
+          'The spread: the mean is 1.5a, so the rms exceeds it by 0.232051a — about 15 percent.',
+          'What the excess measures: the variance ⟨r²⟩ − ⟨r⟩² = 3a² − 2.25a² = 0.75a² — the radial distribution is not a spike at 1.5a but a skew shape with a long exponential tail, and the rms, being tail-sensitive, sits above the centroid.',
+        ], answer: '⟨r²⟩ = 3a², rms = 1.732051a against ⟨r⟩ = 1.5a — the 0.232051a excess is the tail-skew of the 1s distribution.' },
+        { q: 'Compute ⟨r²⟩ and the rms radius of the 2p orbital, and compare with its mean radius of 5a. Then compare the ratio rms/mean for 2p against the ratio for 1s and say which orbital is relatively more spread.', solution: [
+          'Sol. Split: the plug-in, the root, the ratio.',
+          'Plug in n = 2, l = 1: ⟨r²⟩ = (a²·4/2)(5·4 + 1 − 3·2) = 2a²(20 + 1 − 6) = 2a²(15) = 30a².',
+          'The root: rms = √30 a = 5.477226a.',
+          'The ratios: for 2p, rms/mean = 5.477226/5 = 1.0954; for 1s, 1.732051/1.5 = 1.1547.',
+          'The verdict: 1s is the relatively wider orbital — its 15.5 percent rms excess over the mean beats 2p’s 9.5 percent, because the 1s shape is stretched by BOTH the inner penetration lobe and the far tail.',
+        ], answer: '⟨r²⟩(2p) = 30a², rms = 5.477226a vs mean 5a (ratio 1.0954); 1s’s ratio 1.1547 wins — the 1s distribution is relatively more spread.' },
+      ] },
+      { level: 'L6', questions: [
+        { q: 'Translate, then integrate: find the probability that a ground-state electron lies within HALF a Bohr radius, r below a/2. Be explicit about the change of variable before you apply the cap formula.', solution: [
+          'Sol. Split: the variable change, the cap, the number.',
+          'The cap formula is written in ρ = r/a, so the bound r below a/2 becomes ρ below 1/2 — halve the radius, halve the dimensionless variable.',
+          'Apply the formula at ρ₀ = 1/2: P = 1 − exp(−1)(1 + 1 + 2 × 1/4) = 1 − 2.5e⁻¹.',
+          'Evaluate: e⁻¹ = 0.36787944, so 2.5e⁻¹ = 0.91969860 and P = 0.08030140.',
+          'The reading: only 8.03 percent inside half a Bohr radius — the density is enormous there, but a sphere of radius a/2 carries only one-eighth the volume of the a-sphere, and volume wins.',
+        ], answer: 'P(r ≤ a/2) = 1 − 2.5e⁻¹ = 0.08030140 — 8.03 percent: tiny volume beats huge density.' },
+        { q: 'The 2p electron’s radial distribution peaks at 4a. Set up the dimensionless integral for the probability of finding the 2p electron inside its own most-probable sphere, quote the numerically integrated value, and reconcile it with the mean radius ⟨r⟩ = 5a.', solution: [
+          'Sol. Split: the density, the integral, the reconciliation.',
+          'The 2p radial density: from R₂₁ ∝ (r/a) exp(−r/2a), the radial probability density is proportional to r⁴ exp(−r/a) — a ρ⁴ rise against an exponential fall, peaking exactly at r = 4a.',
+          'The integral: with x = r/a, the wanted probability is the ratio of the integral of x⁴ exp(−x) from 0 to 4 to the same integral from 0 to infinity.',
+          'Carried out: the closed form is 1 − (103/3)e⁻⁴, and direct numeric summation gives 0.371163 — barely 37 percent inside the peak sphere.',
+          'The reconciliation: the mean ⟨r⟩ = 5a lies OUTSIDE the 4a sphere — the region beyond 4a carries 62.88 percent of the probability and drags the centroid outward, the mean-versus-peak honesty of the whole lesson in one number.',
+        ], answer: 'P(2p inside 4a) = 0.371163 — the peak sphere owns only 37 percent; the mean 5a lives in the outer region.',
+        figures: [{ caption: 'the 2p probability budget at its most-probable sphere: 0.371163 of the probability inside r = 4a (shaded core) against 0.628837 beyond it — the mean radius 5a falls in the outer region.', svg: qchemCSol3() }] },
+      ] },
+    ] },
+  ],
+}
+
+/* ==================================================================
  * seat D — lesson 4.4 "The Spin Added"
  * Quantum Chemistry ch.4 'The Hydrogen Atom's Orbitals'
  * (EXAM-GAP LANE RUN 53, rotation slot 10). Prereqs: lesson 4.3
@@ -1348,7 +2586,7 @@ export const lessonQchemD: Lesson = {
     'Price the fine-structure doublet of the 2p level: shifts −56.603 and −11.321 µeV, a 45.283 µeV = 10.949 GHz split against the measured 10.97 GHz',
     'State the spin-doubling census 2n² = 2, 8, 18, 32 and the Pauli preview that opens chapter 5',
   ],
-  prerequisites: ['qchem-commutator-pair'],
+  prerequisites: ['qchem-orbital-census', 'qchem-commutator-pair'],
   sources: ['gate-cy-2026', 'csir-net-chem', 'nist-codata', 'openstax-university-physics'],
   blocks: [
     { kind: 'heading', text: 'The Quantum Number That Nothing Orbital Predicts' },
@@ -2006,7 +3244,7 @@ export const lessonQchemE: Lesson = {
     'Read the exponential decay law off the functions — each amplitude falls by a factor e for every a-units of x = r/a divided by n — and price the 1s witnesses 0.36787944 at a and 0.13533528 at 2a.',
     'Contrast 2s and 2p penetration (mean radii 6a against 5a, yet an s-tail that reaches the nucleus) and name the shielding doorway this opens into chapter 5.',
   ],
-  prerequisites: [],
+  prerequisites: ['qchem-node-arithmetic'],
   sources: ['gate-cy-2026', 'csir-net-chem', 'nist-codata', 'openstax-university-physics'],
   blocks: [
     /* ---------- section 1: Six Functions Carry the Story ---------- */
@@ -2862,7 +4100,7 @@ export const lessonQchemF: Lesson = {
   id: 'qchem-angular-plots',
   number: '4.6',
   title: "Plots of Angular Wave Function 'ΘΦ'",
-  prerequisites: ['qchem-spherical-separation'],
+  prerequisites: ['qchem-node-arithmetic', 'qchem-spherical-separation'],
   concepts: [
     'angular wavefunction',
     'spherical harmonic',
@@ -3578,7 +4816,7 @@ export const lessonQchemF: Lesson = {
 }
 
 /* ==================================================================
- * the chapter export — quantum-chemistry ch.4, STAGED 4-of-6
+ * the chapter export — quantum-chemistry ch.4, COMPLETE 6-of-6
  * ================================================================== */
 
 export const chapter4: Chapter = {
@@ -3586,8 +4824,7 @@ export const chapter4: Chapter = {
   slug: 'hydrogen-orbitals',
   title: 'The Hydrogen Atom\u2019s Orbitals',
   summary:
-    'The spherical separation solved for the atom, staged four of six: the reduced-mass craft with the exotic two-body ladders (positronium 6.802847 eV, the H\u2013D doublet at 1.786 \u00c5, the muonic atom at 2528.5 eV); the spin register added honestly \u2014 Stern-Gerlach\u2019s two spots, the Larmor 28.024951 GHz, the Zeeman triplet and the fine-structure 45.283 \u00b5eV doublet; the radial functions normalized and read \u2014 nucleus amplitudes, the 2s twin peaks 0.763932a/5.236068a, the circular law 4/9/16, the penetration doorway to many electrons; and the angular plots \u2014 the s/p/d shapes with their exact prefactors, the d_z\u00b2 cones at 54.7356\u00b0, the vector fans, the selection witnesses, and the 19.4712\u00b0 methane shortfall priced to the hybridization door. Two seats (The Orbital Census, The Node Arithmetic) ride RUN 54. STUDY-NEVER-REPRODUCE: everything below is OUR OWN arithmetic on the pinned registers.',
-  status: 'in-progress',
-  lessons: [lessonQchemA, lessonQchemD, lessonQchemE, lessonQchemF],
-  plannedLessons: ['The Orbital Census', 'The Node Arithmetic'],
+    'The spherical separation solved for the atom, complete in six seats: the reduced-mass craft with the exotic two-body ladders (positronium 6.802847 eV, the H\u2013D doublet at 1.786 \u00c5, the muonic atom at 2528.5 eV); the orbital census \u2014 the three quantum numbers, the n\u00b2/2n\u00b2 state counts, the reduced energy ladder 13.598287/3.399572/1.510921/0.849893 eV, the photon lines Lyman-\u03b1 121.5684 nm and H-\u03b1 656.4696 nm, the Z\u00b2 hydrogen-like ladder (He\u207a 54.422772 eV at 30.376 nm), the \u0394l = \u00b1 selection rule priced at 0.57735027 versus 0, and the Boltzmann honesty 4.037\u00d710\u207b\u00b9\u2077\u00b3; the node arithmetic \u2014 the ten-row census, the 3s roots 1.901924a/7.098076a, the \u27e8r\u27e9 ladder, the virial split \u221227.211386/+13.605693 eV, and the spherical-cap witnesses 0.32332358/0.43857311/0.23810331; the spin register \u2014 Stern-Gerlach\u2019s two spots, the Larmor 28.024951 GHz, the Zeeman triplet and the fine-structure 45.283 \u00b5eV doublet; the radial functions normalized and read; and the angular plots \u2014 the s/p/d shapes with their exact prefactors, the d_z\u00b2 cones at 54.7356\u00b0, and the 19.4712\u00b0 methane shortfall priced to the hybridization door. STUDY-NEVER-REPRODUCE: everything below is OUR OWN arithmetic on the pinned registers.',
+  status: 'complete',
+  lessons: [lessonQchemA, lessonQchemB, lessonQchemC, lessonQchemD, lessonQchemE, lessonQchemF],
 }

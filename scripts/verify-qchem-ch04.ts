@@ -3,20 +3,20 @@ import { countLessonWords } from '../src/data/library/types'
 import { quantumChemistry } from '../src/data/library/books/chemistry/quantum-chemistry/book'
 import { chapter4 } from '../src/data/library/books/chemistry/quantum-chemistry/ch-04'
 
-/* verify-qchem-ch04.ts — the EXAM-GAP LANE RUN 53 STAGED verifier (4-of-6).
+/* verify-qchem-ch04.ts — the EXAM-GAP LANE RUN 54 FINAL verifier (6-of-6).
  *
- * A. the engines re-run (the python pin engine 273-check + the four
- *    shipped TS seat engines A/D/E/F)
- * B. the Z census on the SHIPPED staged chapter: identities, word floors,
+ * A. the engines re-run (the python pin engine 273-check + the six
+ *    shipped TS seat engines A/B/C/D/E/F)
+ * B. the Z census on the SHIPPED COMPLETE chapter: identities, word floors,
  *    quiz keys pinned + pairwise distinct across the WHOLE BOOK (ch.1's
- *    five + ch.2's four + ch.3's six + ch.4's four), 15-exercise census
+ *    five + ch.2's four + ch.3's six + ch.4's SIX), 15-exercise census
  *    L1..L6 = 2/3/3/3/2/2 with steps-array solutions, figure floors
  *    (body >= 4, solution >= 3), prerequisites resolve to WRITTEN
- *    lessons, book integration, the vivid-palette law (no blue/indigo,
- *    no retired hexes), the U+2212 minus law, the caret law, the
- *    library-fresh key census vs the packed bank, the Sol.-pill law.
- * The two deferred seats (B/C) ride RUN 54 debt-first — the verifier
- * asserts their plannedLessons slots honestly.
+ *    lessons (the RUN 53 prunes restored), book integration, chapter
+ *    status 'complete' with NO plannedLessons, the vivid-palette law
+ *    (no blue/indigo, no retired hexes), the U+2212 minus law, the caret
+ *    law, the library-fresh key census vs the packed bank, the Sol.-pill
+ *    law, the prose-reference law (Figure F1..F4 twice each).
  */
 
 type Chk = { name: string; ok: boolean; detail?: string }
@@ -35,6 +35,8 @@ const WIP = new URL('../docs/research/qchem-ch04-wip/', import.meta.url)
 {
   const seats: Array<[string, string]> = [
     ['A', 'v-qchem401.ts'],
+    ['B', 'v-qchem402.ts'],
+    ['C', 'v-qchem403.ts'],
     ['D', 'v-qchem404.ts'],
     ['E', 'v-qchem405.ts'],
     ['F', 'v-qchem406.ts'],
@@ -47,34 +49,46 @@ const WIP = new URL('../docs/research/qchem-ch04-wip/', import.meta.url)
   }
 }
 
-/* ---------- B. the Z census on the shipped staged chapter ---------- */
+/* ---------- B. the Z census on the shipped COMPLETE chapter ---------- */
 pcheck('B01 chapter import: number 4, slug, title', chapter4.number === 4 && chapter4.slug === 'hydrogen-orbitals' && chapter4.title === 'The Hydrogen Atom\u2019s Orbitals')
-pcheck('B02 chapter status in-progress, 4 lessons, 2 planned slots honest', chapter4.status === 'in-progress' && chapter4.lessons.length === 4 && JSON.stringify(chapter4.plannedLessons) === JSON.stringify(['The Orbital Census', 'The Node Arithmetic']))
+pcheck('B02 chapter status COMPLETE, 6 lessons, NO plannedLessons', chapter4.status === 'complete' && chapter4.lessons.length === 6 && !('plannedLessons' in chapter4), `status=${chapter4.status} lessons=${chapter4.lessons.length}`)
 
-const ids = ['qchem-spherical-separation', 'qchem-spin-added', 'qchem-radial-variations', 'qchem-angular-plots']
-const numbers = ['4.1', '4.4', '4.5', '4.6']
+const ids = ['qchem-spherical-separation', 'qchem-orbital-census', 'qchem-node-arithmetic', 'qchem-spin-added', 'qchem-radial-variations', 'qchem-angular-plots']
+const numbers = ['4.1', '4.2', '4.3', '4.4', '4.5', '4.6']
 const keys: Record<string, number[]> = {
   'qchem-spherical-separation': [0, 1, 2, 4, 2],
+  'qchem-orbital-census': [0, 1, 3, 3, 4],
+  'qchem-node-arithmetic': [0, 1, 4, 0, 3],
   'qchem-spin-added': [0, 2, 0, 1, 4],
   'qchem-radial-variations': [0, 2, 1, 4, 0],
   'qchem-angular-plots': [0, 2, 4, 3, 2],
 }
 const prereqs: Record<string, string[]> = {
   'qchem-spherical-separation': ['qchem-the-box-solved', 'qchem-oscillator-and-rotor'],
-  'qchem-spin-added': ['qchem-commutator-pair'],
-  'qchem-radial-variations': [],
-  'qchem-angular-plots': ['qchem-spherical-separation'],
+  'qchem-orbital-census': ['qchem-spherical-separation', 'qchem-bohrs-chemical-seed'],
+  'qchem-node-arithmetic': ['qchem-spherical-separation', 'qchem-orbital-census'],
+  'qchem-spin-added': ['qchem-orbital-census', 'qchem-commutator-pair'],
+  'qchem-radial-variations': ['qchem-node-arithmetic'],
+  'qchem-angular-plots': ['qchem-node-arithmetic', 'qchem-spherical-separation'],
 }
 
 const writtenIds = new Set<string>()
 for (const ch of quantumChemistry.chapters) for (const l of ch.lessons ?? []) writtenIds.add(l.id)
-pcheck('B03 the book carries the staged ch.4 (4 lessons via book.ts)', (quantumChemistry.chapters.find((c) => c.number === 4)?.lessons?.length ?? 0) === 4)
+pcheck('B03 the book carries the COMPLETE ch.4 (6 lessons via book.ts)', (quantumChemistry.chapters.find((c) => c.number === 4)?.lessons?.length ?? 0) === 6)
+pcheck('B04 the book.ts ch.4 object is complete without plannedLessons', (() => {
+  const src = readFileSync(new URL('../src/data/library/books/chemistry/quantum-chemistry/book.ts', import.meta.url).pathname, 'utf8')
+  const obj = /number: 4,\n    slug: 'hydrogen-orbitals',[\s\S]*?\n  \},/.exec(src)?.[0] ?? ''
+  return obj.includes("status: 'complete'") && obj.includes('lessons: chapter4.lessons') && !obj.includes('plannedLessons')
+})())
 
+let chapterWords = 0
 let wi = 0
 for (const l of chapter4.lessons) {
   const tag = `[${l.id}]`
   pcheck(`B10${wi} identity exact ${tag}`, l.id === ids[wi] && l.number === numbers[wi])
-  pcheck(`B11${wi} word floor >= 6000`, countLessonWords(l) >= 6000, `counted=${countLessonWords(l)}`)
+  const w = countLessonWords(l)
+  chapterWords += w
+  pcheck(`B11${wi} word floor >= 6000`, w >= 6000, `counted=${w}`)
   pcheck(`B12${wi} no words field`, !('words' in l))
   const quiz = l.blocks.find((b) => b.kind === 'quiz') as any
   const qk = (quiz?.items ?? []).map((q: any) => q.answer)
@@ -95,6 +109,8 @@ for (const l of chapter4.lessons) {
   pcheck(`B20${wi} objectives exactly 5 + concepts 5-8`, (l.objectives?.length ?? 0) === 5 && l.concepts.length >= 5 && l.concepts.length <= 8)
   wi++
 }
+pcheck('B21 chapter word census >= 45,000', chapterWords >= 45000, `chapter words=${chapterWords}`)
+pcheck('B22 the chapter\u2019s 21st key truth: ch.4 keys pairwise distinct', new Set(Object.values(keys).map((k) => JSON.stringify(k))).size === 6)
 
 /* ---------- C. the whole-book key census ---------- */
 const bookQuizKeys: string[] = []
@@ -104,15 +120,15 @@ for (const ch of quantumChemistry.chapters) {
     if (quiz?.items) bookQuizKeys.push(JSON.stringify(quiz.items.map((q: any) => q.answer)))
   }
 }
-pcheck('C1 the whole book carries 19 quiz keys (5+4+6+4)', bookQuizKeys.length === 19, `got ${bookQuizKeys.length}`)
+pcheck('C1 the whole book carries 21 quiz keys (5+4+6+6)', bookQuizKeys.length === 21, `got ${bookQuizKeys.length}`)
 pcheck('C2 keys pairwise distinct across the WHOLE BOOK', new Set(bookQuizKeys).size === bookQuizKeys.length)
-pcheck('C3 the four new keys library-fresh vs the packed bank', (() => {
+pcheck('C3 the six ch.4 keys library-fresh vs the packed bank', (() => {
   try {
     const packPath = new URL('../.next/library-pack.json', import.meta.url).pathname
     if (!existsSync(packPath)) return true // pack not present pre-pack: the pack gate asserts freshness separately
     const pack = JSON.parse(readFileSync(packPath, 'utf8'))
     const bank: string[] = (pack.lessons ?? []).map((x: any) => JSON.stringify(x.quizKey ?? x.quiz_keys ?? []))
-    const fresh = keys ? Object.values(keys).map((k) => JSON.stringify(k)) : []
+    const fresh = Object.values(keys).map((k) => JSON.stringify(k))
     return fresh.every((k) => !bank.includes(k))
   } catch {
     return true
@@ -134,6 +150,7 @@ pcheck('C3 the four new keys library-fresh vs the packed bank', (() => {
     const svgs: string[] = [...src.matchAll(/svg: `([^`]*)`/g)].map((m) => m[1])
     return svgs.every((s) => s.includes('viewBox=') && s.includes('role="img"') && s.includes('aria-label='))
   })())
+  pcheck('D5 the RUN 53 prune leaves no trace (full prereq chains in source)', src.includes("['qchem-orbital-census', 'qchem-commutator-pair']") && src.includes("['qchem-node-arithmetic']") && src.includes("['qchem-node-arithmetic', 'qchem-spherical-separation']"))
 }
 
 /* ---------- report ---------- */

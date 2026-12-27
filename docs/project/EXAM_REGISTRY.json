@@ -1,7 +1,7 @@
 {
   "target": "50+ major examinations: >=10 Indian, >=20 international; incl. government recruitment, university entrance, professional licensing, olympiads",
   "status": "research pass complete (2026-11-10, owner directive: cover the top exams of the world to maximum level, from basic engineering to the world's competitive exams)",
-  "updated": "2026-12-24 (exam-gap RUN 47: the slot-5 languages flagship verification rider — IELTS + TOEFL live re-verified from the official sites; Cambridge B2 First/C1 Advanced and the Duolingo English Test rows ADDED; details in coverageDetail + SOURCE_LOG)",
+  "updated": "2026-12-27 (exam-gap RUN 54: the slot-10 chemistry debt paid in full — quantum-chemistry ch.4 closed 6/6; research duty: the IIT JAM Chemistry (CY) row ADDED from the official jam2026.iitb.ac.in syllabus PDF fetched live (2.1 'Atomic and Molecular Structure' transcribed verbatim; the hydrogen-atom lines are exactly the chapter this fire completed); details in SOURCE_LOG)",
   "howToUse": "One entry per examination. mathUnits carry the mathematics scope researched from official/authoritative sources (research date + source in the 'researched' field). coverageMap lists the shelf books (ids as registered in src/data/library/index.ts) whose planned layouts carry that scope. 'not-applicable' = no mathematics section; 'adjacent' = the shelf serves it as tools or the scope mirrors a researched sibling. PRESET COVERAGE (2026-11-15, owner directive: \"make sure different exams topics are also covered\"): 26 of the 30 researched-maths ids below are served by the Practice hub's 27 registry-backed presets (src/data/exams/presets.ts); the four whose mathematics is entirely unwritten (iit-jam-math, ap, putnam, fe-ncees) sit in the NOT_YET_SERVED ledger of scripts/verify-exam-coverage.ts with reasons and ship presets as soon as their units land in writing; not-applicable and adjacent entries are accounted for as such. The completeness check re-runs on every pass. CS COVERAGE (2026-11-15, owner directive: \"make sure those exams topics are to be covered in the books see if any topics is missing in cs books\"): the seven entries whose computer-science sections are researched (gate, ugc-net, ioi, cuet-ug, ib, a-levels, ap) carry csUnits + CS-extended coverageMaps; the 251-topic ledger and its zero-gap guarantee live in docs/research/CS_EXAM_TOPIC_LEDGER.md, pinned by scripts/verify-cs-exam-coverage.ts (re-runs on every pass).",
   "verification": "scripts/verify_topic_coverage.ts section I re-checks this file: every coverageMap book id exists on the shelf, every math-researched exam carries a coverage map, and the 50+/10-Indian/20-international targets hold.",
   "exams": [
@@ -628,6 +628,29 @@
         "differential-equations",
         "linear-algebra",
         "abstract-algebra"
+      ]
+    },
+    {
+      "id": "iit-jam-chemistry",
+      "name": "IIT JAM (Chemistry CY)",
+      "region": "India",
+      "category": "pg-entrance-chemistry",
+      "conductor": "IITs (rotating; JAM 2026 organized by IIT Bombay)",
+      "status": "researched",
+      "researched": "2026-12-27 — exam-gap RUN 54 research duty, added adjacent->researched from the OFFICIAL source fetched live this fire: jam2026.iitb.ac.in (IIT Bombay, Organizing Institute JAM 2026) and the official /files/syllabus_CY.pdf (downloaded, parsed with pdftotext). VERBATIM ground, syllabus Section 2.1 'Atomic and Molecular Structure': \"Planck's black body radiation, Photoelectric effect, Bohr's theory, de Broglie postulate, Heisenberg's Uncertainty Principle; Schrodinger's wave equation (including mathematical treatment), postulates of quantum mechanics, normalized and orthogonal wave functions, its complex conjugate (idea of complex numbers) and significance of Psi2 ; Operators; Particle in one-dimension box, radial and angular wave functions for hydrogen atom, radial probability distribution; Finding maxima of distribution functions (idea of maxima and minima), energy spectrum of hydrogen atom; Shapes of s, p, and f orbitals; Pauli's Exclusion Principle; Hund's rule of maximum multiplicity.\" Also on the official paper: Section 1 Basic Mathematical Concepts (10+2 level) opens the CY syllabus.",
+      "chemUnits": [
+        "basic mathematical concepts (10+2 level)",
+        "atomic and molecular structure (2.1)",
+        "gaseous state (2.2)",
+        "chemical thermodynamics and kinetics (2.x)",
+        "organic chemistry sections",
+        "inorganic chemistry sections"
+      ],
+      "coverageMap": [
+        "quantum-chemistry ch.1 'The Chemical Origins of Quantum' — the Planck/photoelectric/Bohr lines of 2.1 (WRITTEN, 5/5)",
+        "quantum-chemistry ch.2 'Postulates and Operators' — the postulates/operators/psi2 lines of 2.1 (WRITTEN, 4/4)",
+        "quantum-chemistry ch.3 'The Schrodinger Craft and the Model Systems' — the Schrodinger equation and the particle-in-a-box lines of 2.1 (WRITTEN, 6/6)",
+        "quantum-chemistry ch.4 'The Hydrogen Atom's Orbitals' — the radial and angular wave functions, the radial probability distribution, the maxima of distribution functions, the energy spectrum of the hydrogen atom and the shapes of s/p/f orbitals, exactly the 2.1 lines (WRITTEN this fire, 6/6; Pauli's exclusion principle priced to ch.5 per the book plan)"
       ]
     },
     {

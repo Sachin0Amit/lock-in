@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-27 04:15:49 (Asia/Kolkata)",
+  "generated": "2026-12-27 06:06:25 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -7059,8 +7059,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4530,
-                "readMins": 23,
+                "words": 4026,
+                "readMins": 20,
                 "concepts": [
                   "the factor theorem",
                   "evaluate, never divide",
@@ -7090,8 +7090,7 @@
                   "ncert-math9-ch2-polynomials"
                 ],
                 "blockCounts": {
-                  "para": 15,
-                  "image": 1,
+                  "para": 14,
                   "heading": 4,
                   "callout": 4,
                   "equation": 1,
@@ -7192,7 +7191,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 22650
+            "words": 22146
           },
           {
             "number": 5,
@@ -52891,7 +52890,7 @@
         "description": "The dynamics of engineered links: kinematic pairs, chains and inversions with degrees of freedom; velocity analysis by the instantaneous-centre and relative-velocity methods; acceleration analysis including the Coriolis engine; cams and followers designed against displacement diagrams; toothed gearing from the law of gearing to tooth interference; gear trains — simple, compound and the epicyclic craft; flywheels against turning-moment diagrams and the governor family; balancing of rotating and reciprocating masses; the gyroscopic couple priced on vehicles; and the vibrations arc — free and forced vibration of single-degree-of-freedom systems, damping and resonance, vibration isolation, whirling and critical speeds of shafts. Cross-references Engineering Mechanics (the kinetics engine), Machine Design (gears and brakes at design level) and hands off to Machine Design and Robotics and Automation.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 6,
+        "chaptersWritten": 5,
         "chapters": [
           {
             "number": 1,
@@ -54010,135 +54009,14 @@
             "slug": "gear-trains",
             "title": "Gear Trains",
             "summary": "Simple, compound and reverted trains with train-value arithmetic; the epicyclic craft — tabular and algebraic methods worked on planetary drives; torque relations in epicyclic trains; and the applications census (automotive gearboxes, differentials) that makes the arithmetic worth learning.",
-            "status": "complete",
-            "lessonsWritten": 2,
+            "status": "planned",
+            "lessonsWritten": 0,
             "plannedLessons": [
               "The Epicyclic Craft",
               "Torque in Planetary Drives"
             ],
-            "lessons": [
-              {
-                "id": "tom-epicyclic-craft",
-                "number": "6.1",
-                "title": "The Epicyclic Craft",
-                "authoredOn": "unknown",
-                "authoredInCommit": "unknown",
-                "unit": "unknown",
-                "words": 6054,
-                "readMins": 30,
-                "concepts": [
-                  "simple and compound trains recapped",
-                  "the epicyclic difference",
-                  "the tabular method",
-                  "the ring-fixed solve",
-                  "the Willis equation",
-                  "the three fixed-member arrangements",
-                  "the planet spin",
-                  "the assembly law"
-                ],
-                "objectives": [
-                  "run the tabular ledger on a planetary set and read the ring-fixed solve",
-                  "derive the Willis equation and cross-check it against the tabular rows",
-                  "price the planetary, star and solar arrangements from one arm-fixed row",
-                  "read the planet spin and the assembly law from the same ledger"
-                ],
-                "prerequisites": [
-                  "tom-velocity-ratio-bookkeeping"
-                ],
-                "sources": [
-                  "khurmi-gupta-theory-of-machines-ch13",
-                  "roymech-epicyclic-gears",
-                  "wikipedia-epicyclic-gearing",
-                  "gate-2026-me-syllabus"
-                ],
-                "blockCounts": {
-                  "para": 16,
-                  "figure": 6,
-                  "heading": 6,
-                  "callout": 3,
-                  "terms": 1,
-                  "quiz": 1,
-                  "exercises": 1
-                },
-                "calloutTones": {
-                  "theorem": 1,
-                  "insight": 1,
-                  "warn": 1
-                },
-                "quizItems": 5,
-                "exercisesByLevel": {
-                  "L1": 3,
-                  "L2": 3,
-                  "L3": 3,
-                  "L4": 3,
-                  "L5": 2,
-                  "L6": 1
-                },
-                "exerciseQuestions": 15,
-                "termsDefined": 8
-              },
-              {
-                "id": "tom-torque-planetary-drives",
-                "number": "6.2",
-                "title": "Torque in Planetary Drives",
-                "authoredOn": "unknown",
-                "authoredInCommit": "unknown",
-                "unit": "unknown",
-                "words": 6146,
-                "readMins": 31,
-                "concepts": [
-                  "the torque balance",
-                  "the power ledger",
-                  "the housing reaction",
-                  "the reaction share",
-                  "the carrier-input flip",
-                  "torque economy of overdrives",
-                  "the applications census",
-                  "the chapter hand-off"
-                ],
-                "objectives": [
-                  "assemble the three-torque balance on a planetary set from the mesh geometry",
-                  "price the output and housing torques from the no-loss power ledger",
-                  "flip the drive and read the torque economy of the overdrive",
-                  "place the register arithmetic in the automotive applications census"
-                ],
-                "prerequisites": [
-                  "tom-epicyclic-craft"
-                ],
-                "sources": [
-                  "khurmi-gupta-theory-of-machines-ch13",
-                  "roymech-epicyclic-gears",
-                  "wikipedia-epicyclic-gearing",
-                  "gate-2026-me-syllabus"
-                ],
-                "blockCounts": {
-                  "para": 17,
-                  "figure": 6,
-                  "heading": 6,
-                  "callout": 3,
-                  "terms": 1,
-                  "quiz": 1,
-                  "exercises": 1
-                },
-                "calloutTones": {
-                  "theorem": 1,
-                  "warn": 1,
-                  "insight": 1
-                },
-                "quizItems": 5,
-                "exercisesByLevel": {
-                  "L1": 3,
-                  "L2": 3,
-                  "L3": 3,
-                  "L4": 3,
-                  "L5": 2,
-                  "L6": 1
-                },
-                "exerciseQuestions": 15,
-                "termsDefined": 9
-              }
-            ],
-            "words": 12200
+            "lessons": [],
+            "words": 0
           },
           {
             "number": 7,
@@ -98226,7 +98104,7 @@
         "description": "The quantum register priced for chemistry: the postulates-and-operators craft, the model systems solved — the box applied to conjugation and the rotor to rotation, the hydrogen atom’s orbital census, the many-electron approximation register, the molecular-orbital machinery with the LCAO craft, and the spectroscopy-and-DFT doorway.",
         "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -99291,13 +99169,10 @@
             "number": 4,
             "slug": "hydrogen-orbitals",
             "title": "The Hydrogen Atom’s Orbitals",
-            "summary": "The spherical separation solved for the atom; the radial-and-angular parts read as the orbital census — the shapes, the nodes computed; the orbital-energy register with the degeneracy ledger; and the spin register added honestly for the many-electron chapter ahead.",
-            "status": "in-progress",
-            "lessonsWritten": 4,
-            "plannedLessons": [
-              "The Orbital Census",
-              "The Node Arithmetic"
-            ],
+            "summary": "The spherical separation solved for the atom and read whole: the orbital census (the three quantum numbers, the n² and 2n² state counts, the reduced ladder, the photon lines, the Z² hydrogen-like scaling, the selection rule priced); the node arithmetic (the ten-row census, the 3s roots, the ⟨r⟩ ladder, the virial split, the spherical-cap witnesses); the spin register; the radial functions; and the angular plots.",
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
             "lessons": [
               {
                 "id": "qchem-spherical-separation",
@@ -99371,6 +99246,145 @@
                 "termsDefined": 4
               },
               {
+                "id": "qchem-orbital-census",
+                "number": "4.2",
+                "title": "The Orbital Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6901,
+                "readMins": 35,
+                "concepts": [
+                  "principal quantum number",
+                  "azimuthal quantum number",
+                  "magnetic quantum number",
+                  "degeneracy",
+                  "subshell",
+                  "selection rule",
+                  "hydrogenic ion",
+                  "Bohr ladder"
+                ],
+                "objectives": [
+                  "Read the three quantum numbers off the separated solution of lesson 4.1 and state their allowed ranges — n = 1, 2, 3, …, l = 0 … n − 1, m_l = −l … +l",
+                  "Name the orbitals 1s through 4f and count the census: n² orbitals per shell (1, 4, 9, 16) and 2n² electron states with spin (2, 8, 18, 32)",
+                  "Compute the hydrogen energy ladder E_n = −13.598287/n² eV and its photon lines — Lyman-alpha at 121.5684 nm and H-alpha at 656.4696 nm — from the reduced Rydberg constant",
+                  "Price the hydrogen-like ion ladder by the Z² law: He+ bound at 54.422772 eV with its 30.376 nm line, Li2+ at 122.4512 eV",
+                  "Verify the Δl = ±1 selection rule from the cos θ matrix elements — 0.57735027 for the 0→1 channel and exactly zero for the 0→2 channel"
+                ],
+                "prerequisites": [
+                  "qchem-spherical-separation",
+                  "qchem-bohrs-chemical-seed"
+                ],
+                "sources": [
+                  "gate-cy-2026",
+                  "csir-net-chem",
+                  "nist-codata",
+                  "openstax-university-physics"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 31,
+                  "callout": 11,
+                  "list": 1,
+                  "equation": 1,
+                  "terms": 1,
+                  "table": 4,
+                  "figure": 4,
+                  "formula": 6,
+                  "derivation": 5,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "insight": 4,
+                  "historical": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "qchem-node-arithmetic",
+                "number": "4.3",
+                "title": "The Node Arithmetic",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8095,
+                "readMins": 40,
+                "concepts": [
+                  "radial node",
+                  "angular node",
+                  "radial distribution function",
+                  "expectation value",
+                  "virial theorem",
+                  "most probable radius",
+                  "penetration"
+                ],
+                "objectives": [
+                  "Count radial nodes as n − l − 1, angular nodes as l, total nodes as n − 1, and fill the whole census table for the n = 1 through n = 4 shells",
+                  "Locate the radial nodes exactly: the 2s node at 2a and the 3s nodes at 1.901924a and 7.098076a",
+                  "Compute the mean-radius ladder from ⟨r⟩ = (a/2)(3n² − l(l+1)) — 1.5a through 24a — and contrast it with the most-probable radii",
+                  "Verify the virial split ⟨V⟩ = 2E, ⟨T⟩ = −E on the ground state: −27.211386 eV and +13.605693 eV against the hartree 27.211386 eV",
+                  "Compute spherical-cap probabilities for the 1s state — including the famous 0.32332358 inside one Bohr radius — and the rms spread 1.732051a"
+                ],
+                "prerequisites": [
+                  "qchem-spherical-separation",
+                  "qchem-orbital-census"
+                ],
+                "sources": [
+                  "gate-cy-2026",
+                  "csir-net-chem",
+                  "nist-codata",
+                  "openstax-university-physics"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 28,
+                  "callout": 6,
+                  "terms": 1,
+                  "equation": 3,
+                  "table": 2,
+                  "figure": 4,
+                  "example": 2,
+                  "derivation": 6,
+                  "list": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "insight": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 4
+              },
+              {
                 "id": "qchem-spin-added",
                 "number": "4.4",
                 "title": "The Spin Added",
@@ -99397,6 +99411,7 @@
                   "State the spin-doubling census 2n² = 2, 8, 18, 32 and the Pauli preview that opens chapter 5"
                 ],
                 "prerequisites": [
+                  "qchem-orbital-census",
                   "qchem-commutator-pair"
                 ],
                 "sources": [
@@ -99464,7 +99479,9 @@
                   "Read the exponential decay law off the functions — each amplitude falls by a factor e for every a-units of x = r/a divided by n — and price the 1s witnesses 0.36787944 at a and 0.13533528 at 2a.",
                   "Contrast 2s and 2p penetration (mean radii 6a against 5a, yet an s-tail that reaches the nucleus) and name the shielding doorway this opens into chapter 5."
                 ],
-                "prerequisites": [],
+                "prerequisites": [
+                  "qchem-node-arithmetic"
+                ],
                 "sources": [
                   "gate-cy-2026",
                   "csir-net-chem",
@@ -99531,6 +99548,7 @@
                   "Connect the shapes to bonding directions and the hybridization preview."
                 ],
                 "prerequisites": [
+                  "qchem-node-arithmetic",
                   "qchem-spherical-separation"
                 ],
                 "sources": [
@@ -99574,7 +99592,7 @@
                 "termsDefined": 6
               }
             ],
-            "words": 30250
+            "words": 45246
           },
           {
             "number": 5,
@@ -111638,14 +111656,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 735,
-      "totalLines": 907316,
+      "srcFilesTracked": 734,
+      "totalLines": 907099,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 862421,
+        "src/data/library (content model + books)": 862204,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -111934,12 +111952,12 @@
     "examRegistry": {
       "file": "docs/project/EXAM_REGISTRY.json",
       "target": "50+ examinations (≥10 Indian, ≥20 international)",
-      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 55 researched with mathUnits + coverage maps, 0 adjacent, 12 not-applicable",
-      "entries": 67,
-      "researched": 55,
+      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 56 researched with mathUnits + coverage maps, 0 adjacent, 12 not-applicable",
+      "entries": 68,
+      "researched": 56,
       "adjacent": 0,
       "notApplicable": 12,
-      "india": 27,
+      "india": 28,
       "intl": 40,
       "gate": "scripts/verify_topic_coverage.ts section I (standing gate — must stay green on every ship)"
     }
@@ -215237,199 +215255,6 @@
           "del": 0
         }
       ]
-    },
-    {
-      "sha": "1ce3d57f13d98201efd98c778be428e9ee334d16",
-      "short": "1ce3d57f",
-      "date": "2026-12-26 21:26",
-      "message": "ENG RUN 46 bank-first: TM_CH06_MASTER_PLAN + specs tom601/tom602 + pin engine 50/50 + keys probed FREE + ch.6 reference ground + the ch.4 SVG fix pass (55 issues -> 0, harness-verified) + the ch.5 audit bank (90 issues banked for RUN 47)",
-      "filesChanged": 12,
-      "insertions": 2096,
-      "deletions": 36,
-      "files": [
-        {
-          "path": ".gitignore",
-          "add": 19,
-          "del": 0
-        },
-        {
-          "path": "docs/project/SOURCE_LOG.md",
-          "add": 6,
-          "del": 0
-        },
-        {
-          "path": "docs/research/tm-ch06-wip/TM_CH06_MASTER_PLAN.md",
-          "add": 125,
-          "del": 0
-        },
-        {
-          "path": "docs/research/tm-ch06-wip/ch05-audit-bank-run46.json",
-          "add": 1480,
-          "del": 0
-        },
-        {
-          "path": "docs/research/tm-ch06-wip/quiz_census.json",
-          "add": 1,
-          "del": 0
-        },
-        {
-          "path": "docs/research/tm-ch06-wip/refs/REFERENCE_EXTRACT.md",
-          "add": 27,
-          "del": 0
-        },
-        {
-          "path": "docs/research/tm-ch06-wip/seated_keys.json",
-          "add": 25,
-          "del": 0
-        },
-        {
-          "path": "docs/research/tm-ch06-wip/spec-tom601.md",
-          "add": 81,
-          "del": 0
-        },
-        {
-          "path": "docs/research/tm-ch06-wip/spec-tom602.md",
-          "add": 75,
-          "del": 0
-        },
-        {
-          "path": "scripts/pin_check_tm6.py",
-          "add": 158,
-          "del": 0
-        },
-        {
-          "path": "scripts/probe_tm6_keys.py",
-          "add": 63,
-          "del": 0
-        },
-        {
-          "path": "src/data/library/books/engineering/theory-of-machines/ch-04.ts",
-          "add": 36,
-          "del": 36
-        }
-      ]
-    },
-    {
-      "sha": "20b61d3f2c6f146a0a81e6a7abfa8713c99bb3c2",
-      "short": "20b61d3f",
-      "date": "2026-12-26 22:00",
-      "message": "ENG RUN 46: theory-of-machines ch.6 'Gear Trains' CLOSED COMPLETE 2 of 2 — seats 6.1 tom-epicyclic-craft (6,054w, key [3,0,3,2,1]) + 6.2 tom-torque-planetary-drives (6,146w, key [4,2,2,1,3]) direct-written on the banked specs (wave died empty, eighth cycle); assemble_tm6 -> 2 of 2; verify-tm-ch06 33/33; pin_check_tm6 69/69 (C6 second register, caught the 13/3 slip); scoped tsc 0; pack v147 1148 (+2 exactly); lib:check PASS; ch.6 SVG audit + e2e-tm5/tm6 + BUILD deferred to RUN 47 DEBT-FIRST",
-      "filesChanged": 18,
-      "insertions": 4454,
-      "deletions": 1041,
-      "files": [
-        {
-          "path": "DETAILED_LOG.md",
-          "add": 6,
-          "del": 0
-        },
-        {
-          "path": "WORKLOG.md",
-          "add": 13,
-          "del": 0
-        },
-        {
-          "path": "docs/project/DETAILED_LOG.md",
-          "add": 6,
-          "del": 0
-        },
-        {
-          "path": "docs/project/ENG_AUTHORING_POINTER.json",
-          "add": 9,
-          "del": 5
-        },
-        {
-          "path": "docs/project/PROGRESS.json",
-          "add": 1024,
-          "del": 984
-        },
-        {
-          "path": "docs/project/WORKLOG.md",
-          "add": 13,
-          "del": 0
-        },
-        {
-          "path": "docs/project/WORK_INVENTORY.json",
-          "add": 767,
-          "del": 26
-        },
-        {
-          "path": "docs/research/tm-ch06-wip/TM_CH06_MASTER_PLAN.md",
-          "add": 2,
-          "del": 2
-        },
-        {
-          "path": "docs/research/tm-ch06-wip/part-tom601.ts",
-          "add": 584,
-          "del": 0
-        },
-        {
-          "path": "docs/research/tm-ch06-wip/part-tom602.ts",
-          "add": 546,
-          "del": 0
-        },
-        {
-          "path": "docs/research/tm-ch06-wip/spec-tom601.md",
-          "add": 2,
-          "del": 2
-        },
-        {
-          "path": "docs/research/tm-ch06-wip/spec-tom602.md",
-          "add": 4,
-          "del": 4
-        },
-        {
-          "path": "scripts/assemble_tm6.py",
-          "add": 146,
-          "del": 0
-        },
-        {
-          "path": "scripts/pin_check_tm6.py",
-          "add": 40,
-          "del": 1
-        },
-        {
-          "path": "scripts/verify-tm-ch06.ts",
-          "add": 85,
-          "del": 0
-        },
-        {
-          "path": "src/data/library/books/engineering/theory-of-machines/book.ts",
-          "add": 7,
-          "del": 17
-        },
-        {
-          "path": "src/data/library/books/engineering/theory-of-machines/ch-06.ts",
-          "add": 1188,
-          "del": 0
-        },
-        {
-          "path": "tsconfig.tm-ch06.json",
-          "add": 12,
-          "del": 0
-        }
-      ]
-    },
-    {
-      "sha": "36376c0c9bb94cbb38cecb0a50552fa81aa7cce9",
-      "short": "36376c0c",
-      "date": "2026-12-26 22:00",
-      "message": "ENG RUN 46 push record — synced 20b61d3f, tree clean, pointer at RUN 47",
-      "filesChanged": 2,
-      "insertions": 4,
-      "deletions": 0,
-      "files": [
-        {
-          "path": "WORKLOG.md",
-          "add": 2,
-          "del": 0
-        },
-        {
-          "path": "docs/project/WORKLOG.md",
-          "add": 2,
-          "del": 0
-        }
-      ]
     }
   ],
   "totals": {
@@ -215437,27 +215262,27 @@
     "booksPlannedBacklog": 277,
     "booksLive": 269,
     "chaptersWritten": 255,
-    "chaptersInProgress": 1,
+    "chaptersInProgress": 0,
     "lessonsWritten": 1148,
-    "wordsAuthored": 8813265,
-    "termsDefined": 10232,
+    "wordsAuthored": 8815557,
+    "termsDefined": 10225,
     "quizItems": 5740,
     "exerciseQuestions": 13231,
     "blockTotals": {
-      "para": 26553,
-      "callout": 7126,
-      "heading": 7608,
-      "list": 991,
+      "para": 26578,
+      "callout": 7137,
+      "heading": 7610,
+      "list": 993,
       "terms": 1466,
-      "image": 154,
-      "equation": 1304,
-      "figure": 4306,
-      "derivation": 1786,
-      "table": 2334,
-      "example": 3899,
+      "image": 153,
+      "equation": 1308,
+      "figure": 4302,
+      "derivation": 1797,
+      "table": 2340,
+      "example": 3902,
       "quiz": 1148,
       "exercises": 1152,
-      "formula": 3204,
+      "formula": 3214,
       "algorithm": 587,
       "definition": 3,
       "theorem": 1,
