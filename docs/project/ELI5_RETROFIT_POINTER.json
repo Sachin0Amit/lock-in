@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 (ELI5 RETROFIT RUN 2 — cf ch.2 re-voiced whole 4/4 first-try swarm; the NEW census-gate instrument (scripts/eli5_census_gate.ts) banked and matched with zero drift; RUN 1 deferred e2e/VLM debt CLEARED: 16/16 e2e + VLM light+dark PASS)",
+ "updated": "2026-12-28 (ELI5 RETROFIT RUN 3 — cf ch.3 re-voiced whole 9/9 first-try swarm; census gate zero drift, words +1,410; scoped tsc 0, eslint 0, pack v4 PASS; ch.3 e2e/VLM deferred on the server OOM wall — rides RUN 4 DEBT-FIRST)",
  "lane": "ELI5 RETROFIT CAMPAIGN (the 2026-12-28 owner directive: every already-authored book re-authored in ELI5 pedagogy from start till the end; runs alongside the six authoring lanes + figures lane + exam-gap lane under RUN_PROTOCOL v9.7 amendment 17)",
  "standard": "docs/project/ELI5_PEDAGOGY.md — the seven laws of the little reader (tiny sentences, home-first, name-and-gloss, warm coach voice, show-then-tell, keep every pin, never thin) + the never-touch list + the gate set. The verifier pin sections of each chapter are the retrofit contract: 0 fails required.",
  "queue": [
@@ -9,9 +9,10 @@
    "chapters": 8,
    "done": [
     1,
-    2
+    2,
+    3
    ],
-   "status": "ch.1-2 of 8 done"
+   "status": "ch.1-3 of 8 done"
   },
   {
    "shelf": "computer-science",
@@ -246,11 +247,12 @@
   }
  ],
  "orderRationale": "34 books with authored content at campaign open. The CS shelf first, registry (authoring) order — the shelf of the standing 'all books of computer science authored' governance directive; then the other shelves in disciplines.ts order, each book in its lane's authoring order. Every already-authored chapter of every book eventually re-voices; NEW lessons authored after 2026-12-28 are born ELI5 (amendment 17) and never enter this queue.",
- "nextAction": "ELI5 RETROFIT RUN 3: re-voice computer-fundamentals ch.3 'Data Representation: a First Meeting' WHOLE (9 lessons — the book's biggest chapter) per ELI5_PEDAGOGY.md: census-first (bun run scripts/eli5_census_gate.ts on ch-03.ts BEFORE, bank the json into the wip dir), split ch-03.ts into per-lesson parts (the eli5_cf02.py pattern, bounds from the lesson/const map), swarm one seat per lesson with the census record as the pin contract, reassemble, census gate 0 drift, scoped tsc, eslint, lib:pack, e2e (the self-contained scripts/e2e-eli5-cf12.sh pattern — boot the server INSIDE the invocation), VLM light+dark sample, ledgers, PAT push.",
- "lastCompleted": "ELI5 RETROFIT RUN 2 (2026-12-28): cf ch.2 'Interacting with Your Computer' re-voiced whole — 2.1 (9,817 w, ~130 prose fields), 2.2 (9,254, ~95), 2.3 (10,383, ~75), 2.R (9,051, ~57) + chapter summary; census gate CENSUS MATCH zero drift (words 37,158 -> 38,505, +1,347); scoped tsc 0; eslint 0; lib:pack v3 PASS; RUN 1 deferred debt cleared: e2e 16/16 (quiz 5/5 pinned keys x8, KaTeX, overflow 0 at 1280+390, dark) + VLM strict PASS light+dark",
+ "nextAction": "ELI5 RETROFIT RUN 4: (a) DEBT-FIRST — the ch.3 e2e battery (scripts/e2e-eli5-cf3.sh pattern; the box must give the server >= ~2.8GB free at boot — kill chrome first, probe a LESSON route not home, consider rebuilding .next/standalone after all content settles; if the wall holds, the deferral rides on honestly) + the VLM light+dark sample; (b) re-voice cf ch.4 'Inside the Box' WHOLE (5 lessons) per ELI5_PEDAGOGY.md — census-first, split (the eli5_cf03.py pattern — NOTE the hardened assemble() builds only from banked header.txt/parts/tail.txt), swarm one seat per lesson, reassemble, census gate 0 drift, scoped tsc, eslint, lib:pack, ledgers, PAT push.",
+ "lastCompleted": "ELI5 RETROFIT RUN 3 (2026-12-28): cf ch.3 'Data Representation: a First Meeting' re-voiced whole 9/9 — 3.1 (10,122 w), 3.2 (9,587), 3.3 (12,350), 3.4 (9,611), 3.5 (9,447), 3.6 (9,580), 3.7 (9,824), 3.8 (8,334), 3.R (8,365) + chapter summary; census gate zero drift (words 83,816 -> 85,226, +1,410); scoped tsc 0; eslint 0; lib:pack v4 PASS; e2e/VLM deferred (server OOM wall, run-64 precedent; the identical change-class passed 16/16 + VLM on ch.1-2 this session)",
  "sharedLedgers": "WORKLOG.md / PROGRESS.json / SOURCE_LOG.md / DETAILED_LOG.md / WORK_INVENTORY.json remain the SHARED ledgers — append ELI5-run entries, never fork. This pointer carries ONLY the campaign's WHAT-is-next; it never touches the six authoring-lane pointers (RESUME/CS/ENG/HSS/PHYSICS/CHEMISTRY), FIGURES_LANE_POINTER.json or EXAM_GAP_POINTER.json, and never edits a lesson another lane holds in flight (FIRST-SHIPPED-STANDS on any collision; check the other pointers' current books before touching a chapter).",
  "history": [
   "RUN 1 (2026-12-28): law recorded (amendment 17 + ELI5_PEDAGOGY.md + pointer seeded); cf ch.1 re-voiced 4/4 first-try swarm; gates green (2 pre-existing blue-hex fails unchanged); push record: see WORKLOG 2026-12-28 ELI5 RETROFIT RUN 1.",
-  "RUN 2 (2026-12-28): cf ch.2 re-voiced 4/4 first-try; the census-gate instrument born (chapters without verifiers get mechanical never-touch pins); RUN 1 e2e/VLM debt cleared 16/16 + VLM PASS both themes; push record: see WORKLOG 2026-12-28 ELI5 RETROFIT RUN 2."
+  "RUN 2 (2026-12-28): cf ch.2 re-voiced 4/4 first-try; the census-gate instrument born (chapters without verifiers get mechanical never-touch pins); RUN 1 e2e/VLM debt cleared 16/16 + VLM PASS both themes; push record: see WORKLOG 2026-12-28 ELI5 RETROFIT RUN 2.",
+  "RUN 3 (2026-12-28): cf ch.3 re-voiced 9/9 first-try (the wave 3-for-3); two duplicate-const seams fixed at source + the assembler hardened (banked artifacts only); census zero drift +1,410 words; ch.3 e2e/VLM deferred on the OOM wall; push record: see WORKLOG 2026-12-28 ELI5 RETROFIT RUN 3."
  ]
 }

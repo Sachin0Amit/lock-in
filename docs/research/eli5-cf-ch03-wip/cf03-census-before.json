@@ -1,0 +1,916 @@
+{
+ "chapter": {
+  "number": 3,
+  "slug": "data-representation-first-meeting",
+  "title": "Data Representation: a First Meeting",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_3.1": {
+  "number": "3.1",
+  "title": "Bits: Why Two Symbols Carry Everything",
+  "id": "cf-bits-why-two-symbols-carry-everything",
+  "prereq": [
+   "cf-the-basic-structure-and-operation-of-the-computer",
+   "cf-input-devices-the-human-handshake"
+  ],
+  "sources": [
+   "cs-cf-web-ground"
+  ],
+  "concepts": [
+   "the two-symbol alphabet and the noise margin",
+   "the bit as the unit of information",
+   "the powers-of-two census 2⁰ to 2²⁰",
+   "the byte: eight bits, 256 patterns",
+   "counting in binary - a first taste",
+   "SI decimal versus IEC binary prefixes",
+   "the heritage line from Pingala to Shannon"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>image>para>para>callout>heading>para>para>figure>para>para>terms>callout>heading>para>callout>para>equation>example>para>list>example>example>example>callout>para>derivation>example>formula>terms>callout>formula>heading>para>callout>derivation>equation>para>table>figure>example>para>terms>heading>para>callout>equation>callout>para>terms>example>formula>formula>heading>terms>para>algorithm>para>table>example>para>callout>heading>para>example>para>heading>para>para>callout>para>table>figure>para>derivation>equation>example>para>example>callout>terms>heading>para>para>callout>para>figure>para>heading>para>callout>heading>callout>para>para>quiz>para>exercises",
+  "blockCounts": {
+   "heading": 11,
+   "para": 34,
+   "image": 1,
+   "callout": 14,
+   "figure": 4,
+   "terms": 6,
+   "equation": 4,
+   "example": 11,
+   "list": 1,
+   "derivation": 3,
+   "formula": 4,
+   "table": 3,
+   "algorithm": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "50557a9ba3f2fa0d",
+   "b256edc84e27b7d6",
+   "f90071de69bf51d3",
+   "9231977bbcab022a",
+   "fb326ad021efccde"
+  ],
+  "quizKeys": [
+   1,
+   2,
+   0,
+   3,
+   1
+  ],
+  "exerciseAnswers": [
+   "8 sequences, carrying 3 bits",
+   "4 bits, with 4 spare patterns",
+   "16,384 bits",
+   "101, 110, 111, 1000, 1001; the great roll is 8",
+   "6 = 00110 and 9 = 01001",
+   "the card, by 3.1154772 bits (5.7004397 vs 2.5849625)",
+   "256 patterns; the largest value is 255",
+   "24 bytes more, a gap of +2.4%",
+   "4,294,967,296 patterns; 294,967,296 beyond four SI billions",
+   "1,024 possibilities; twenty questions sort 1,048,576",
+   "0.3125 V zones, 15 boundaries, 0.15625 V margin vs 1.25 V",
+   "30 questions for a billion; 40 for a trillion",
+   "1 KiB = 1,024 B; 1 MiB = 1,048,576 B; 1 GiB = 1,073,741,824 B; 1 TiB = 1,099,511,627,776 B; 1 GiB exceeds 1 GB by 73,741,824 B",
+   "about 931.32 GiB, short by 68.68 GiB",
+   "20 questions, because 2¹⁹ = 524,288 < 1,000,000 <= 2²⁰ = 1,048,576"
+  ],
+  "termNames": [
+   "noise margin",
+   "decision boundary",
+   "bit",
+   "information content",
+   "power of two",
+   "bit pattern",
+   "byte",
+   "nibble",
+   "word",
+   "binary",
+   "odometer rule",
+   "SI prefix",
+   "IEC binary prefix"
+  ],
+  "tableShapes": [
+   [
+    4,
+    21
+   ],
+   [
+    3,
+    11
+   ],
+   [
+    5,
+    4
+   ]
+  ]
+ },
+ "lesson_3.2": {
+  "number": "3.2",
+  "title": "The Numbering Systems: Binary, Octal, Hexadecimal",
+  "id": "cf-the-numbering-systems-binary-octal-hexadecimal",
+  "prereq": [
+   "cf-bits-why-two-symbols-carry-everything"
+  ],
+  "sources": [
+   "cs-cf-web-ground"
+  ],
+  "concepts": [
+   "positional notation and place value",
+   "base (radix) and digit alphabets",
+   "the binary, octal and hexadecimal systems",
+   "hexadecimal letters A to F",
+   "the grouping laws: 3 bits per octal digit, 4 per hex digit",
+   "the range law and the byte census",
+   "counting 0 to 16 in four bases"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>callout>heading>para>callout>para>list>derivation>equation>example>para>para>example>callout>terms>heading>para>table>figure>para>callout>callout>callout>para>callout>terms>heading>para>figure>para>example>example>table>para>callout>terms>heading>para>table>para>example>example>callout>para>terms>heading>para>derivation>callout>figure>example>example>algorithm>callout>para>table>formula>formula>callout>terms>heading>para>derivation>example>table>example>formula>callout>terms>heading>para>figure>para>para>callout>heading>para>callout>para>para>heading>para>equation>equation>para>formula>formula>para>list>heading>callout>para>heading>para>quiz>heading>para>para>exercises",
+  "blockCounts": {
+   "heading": 13,
+   "para": 31,
+   "callout": 16,
+   "list": 2,
+   "derivation": 3,
+   "equation": 3,
+   "example": 10,
+   "terms": 6,
+   "table": 5,
+   "figure": 4,
+   "algorithm": 1,
+   "formula": 5,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "0e98356a0f794ce4",
+   "893b340ae5565d52",
+   "a9128274268a0212",
+   "3d27043e76fdeb99"
+  ],
+  "quizKeys": [
+   2,
+   0,
+   3,
+   1,
+   2
+  ],
+  "exerciseAnswers": [
+   "101101 base 2 = 55 base 8 = 45, grouped in threes with no arithmetic.",
+   "Base 8 — the octal system: eight symbols 0 through 7, largest digit 7.",
+   "3E8 in base 16 = 768 + 224 + 8 = 1,000.",
+   "11010110 = 326 in base 8 = D6 in base 16 = 214 in decimal.",
+   "2D expands to 0010 1101, which strips to 101101; regrouped in fours it returns to 2D.",
+   "One byte = 8 bits = exactly 2 hex digits (here 2D); the two digits span 16 x 16 = 256 = 2⁸ values.",
+   "Largest n-bit numbers: 4 bits = 15, 8 bits = 255, 12 bits = 4,095, 16 bits = 65,535 — all worn by all-ones numerals.",
+   "2 hex digits = 256 values (max FF); 4 = 65,536 (max FFFF); 6 = 16,777,216 (max FFFFFF) — the 24-bit colour census.",
+   "100110 in base 2 = 46 in base 8 = 38 in decimal.",
+   "200 = C8 in base 16 (= 12 x 16 + 8); two hex digits, since 256 exceeds 200.",
+   "01001000 = 72 in decimal = 48 in base 16 (4 x 16 + 8).",
+   "Pad one leading zero, regroup as 000 101 101, read 055 in base 8, which is 55 = 45.",
+   "One byte = 8 bits = exactly 2 hex digits; 16² = 2⁸ = 256 values; octal needs a borrowed zero because 8 is not a multiple of 3.",
+   "Five hex digits name 16⁵ = 1,048,576 values; largest FFFFF = 1,048,575; 999,999 fits inside.",
+   "8 = 1000 = 10 octal = 8 hex; 15 = 1111 = 17 octal = F; 16 = 10000 = 20 octal = 10 hex; first letter A at 10."
+  ],
+  "termNames": [
+   "Positional numeral system",
+   "Base (radix)",
+   "Digit",
+   "Place value",
+   "Numeral versus number",
+   "Binary system",
+   "Octal system",
+   "Hexadecimal system",
+   "Numeral",
+   "Witness (this lesson’s thread)",
+   "Hex digit",
+   "0x prefix",
+   "Regrouping",
+   "Nibble",
+   "Range law",
+   "All-ones numeral"
+  ],
+  "tableShapes": [
+   [
+    5,
+    4
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    5
+   ]
+  ]
+ },
+ "lesson_3.3": {
+  "number": "3.3",
+  "title": "Codes: ASCII, Unicode and BCD",
+  "id": "cf-codes-ascii-unicode-and-bcd",
+  "prereq": [
+   "cf-bits-why-two-symbols-carry-everything"
+  ],
+  "sources": [
+   "cs-cf-web-ground"
+  ],
+  "concepts": [
+   "codes as contracts between two ends",
+   "the bit-budget law: k bits name 2 to the k symbols",
+   "BCD: one decimal digit per 4-bit cell",
+   "ASCII: 7 bits, 33 control and 95 printable codes",
+   "code pages and the 8-bit fragmentation",
+   "Unicode: 17 planes, 1,114,112 code points",
+   "UTF-8: variable-length encoding, 1 to 4 bytes",
+   "self-synchronization and ASCII compatibility"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>callout>callout>para>para>list>para>callout>para>callout>equation>example>para>figure>para>terms>formula>heading>para>callout>table>para>example>callout>example>para>callout>derivation>equation>example>table>para>para>example>para>callout>terms>formula>heading>para>callout>para>para>table>figure>para>example>example>example>para>para>para>table>para>algorithm>callout>terms>formula>formula>heading>para>para>table>para>callout>para>heading>para>callout>callout>derivation>equation>para>table>para>callout>terms>heading>para>callout>figure>para>table>figure>derivation>equation>para>example>example>example>example>para>callout>terms>formula>heading>para>callout>para>callout>heading>para>para>heading>callout>para>heading>para>quiz>heading>para>para>exercises",
+  "blockCounts": {
+   "heading": 11,
+   "para": 41,
+   "callout": 19,
+   "list": 1,
+   "equation": 4,
+   "example": 12,
+   "figure": 4,
+   "terms": 5,
+   "formula": 5,
+   "table": 7,
+   "derivation": 3,
+   "algorithm": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "9e2709747d2a1429",
+   "bcb059c3d6ef08f7",
+   "37c881b05ab61a81",
+   "343d64880c4db776"
+  ],
+  "quizKeys": [
+   0,
+   3,
+   1,
+   2,
+   3
+  ],
+  "exerciseAnswers": [
+   "BCD(78) = 0111 1000: two cells, eight bits; pure binary needs seven bits.",
+   "6 bits per symbol, with 64 - 50 = 14 spare patterns.",
+   "C = 67, c = 99, and the digit 8 is 56.",
+   "The six invalid patterns are 1010, 1011, 1100, 1101, 1110 and 1111 — 6 of 16, which is 37.5% of each cell.",
+   "BCD 45: the cells 0100 0101, and 27 + 18 = 45 confirms it.",
+   "e-acute encodes as the two bytes C3 A9.",
+   "1,000 legal values of 4,096 patterns; 3,096 wasted = 75.5859375%.",
+   "The 2,048 surrogates, U+D800 to U+DFFF: 65,536 - 2,048 = 63,488 legal code points.",
+   "Q = 1010001 = 81 and q = 1110001 = 113; the difference is bit 5, weight 32.",
+   "7 bytes: 41 20 3D 20 E2 82 B9, for five characters.",
+   "The smiley encodes as the four bytes F0 9F 99 82.",
+   "10 bytes for 5 characters: 3 ASCII + 3 rupee + 4 smiley.",
+   "(a) 97; (b) 0100 0101; (c) 6; (d) 1,114,112; (e) 3 bytes.",
+   "U+1F600 = 128,512, plane 1, the 4-byte class: F0 9F 98 80, with 3 continuation bytes.",
+   "(a) a continuation byte; (b) its 10 head names it alone; (c) at most 4 bytes; (d) overlong, so banned."
+  ],
+  "termNames": [
+   "Code",
+   "Bit budget",
+   "Mojibake",
+   "BCD (binary-coded decimal)",
+   "Invalid BCD patterns",
+   "Add-six fix",
+   "ASCII",
+   "Control character",
+   "Case flip",
+   "Digit arithmetic",
+   "Code point",
+   "Plane",
+   "BMP (Basic Multilingual Plane)",
+   "Surrogate",
+   "UTF-8",
+   "Leading byte",
+   "Continuation byte",
+   "Overlong encoding"
+  ],
+  "tableShapes": [
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    6,
+    5
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    6,
+    4
+   ]
+  ]
+ },
+ "lesson_3.4": {
+  "number": "3.4",
+  "title": "Text, Images and Sound as Bits",
+  "id": "cf-text-images-and-sound-as-bits",
+  "prereq": [
+   "cf-codes-ascii-unicode-and-bcd",
+   "cf-output-devices-screens-printers-and-sound"
+  ],
+  "sources": [
+   "cs-cf-web-ground"
+  ],
+  "concepts": [
+   "the media census: how many numbers, how fast",
+   "the rate law: measurements per second x bytes each x channels",
+   "UTF-8 and UTF-16 text bills",
+   "resolution and bit depth for images",
+   "sampling rate and the Nyquist limit for sound",
+   "CD audio arithmetic: 44,100 samples per second",
+   "MiB against MB: honest conversions"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>image>para>para>callout>para>list>equation>derivation>callout>formula>heading>para>para>example>para>para>table>para>example>para>example>para>algorithm>para>example>example>callout>callout>para>heading>para>callout>para>equation>example>figure>para>callout>para>derivation>example>callout>para>example>para>example>callout>formula>para>heading>para>callout>para>callout>para>figure>example>equation>para>example>callout>callout>figure>example>formula>para>heading>para>table>para>figure>callout>heading>para>para>para>heading>callout>para>heading>terms>heading>para>quiz>heading>para>para>exercises",
+  "blockCounts": {
+   "heading": 10,
+   "para": 34,
+   "image": 1,
+   "callout": 14,
+   "list": 1,
+   "equation": 3,
+   "derivation": 2,
+   "formula": 3,
+   "example": 12,
+   "table": 2,
+   "algorithm": 1,
+   "figure": 4,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "0fe66addbe160186",
+   "e2774359b91d6992",
+   "3440149467238f3c",
+   "b1ad7726e9903814",
+   "38b8b12426329917"
+  ],
+  "quizKeys": [
+   3,
+   1,
+   2,
+   0,
+   1
+  ],
+  "exerciseAnswers": [
+   "16 bits name 65,536 levels - 256 times the 8-bit ladder of 256.",
+   "307,200 B = 300 KiB = 0.29296875 MiB; gray rides one channel, so c = 1.",
+   "88,200 B/s; one minute bills 5,292,000 B.",
+   "Up to 4,000 Hz - half the sampling rate; speech survives because its intelligible energy sits below the line.",
+   "2,359,296 B = 2.25 MiB exactly - two whole MiB and a quarter of one.",
+   "8,294,400 cells; 24,883,200 B = 23.73046875 MiB; exactly 4 x a 1080p frame - both sides doubled.",
+   "192,000 B/s; 11,520,000 B per minute; about 8.8 per cent above the CD rate.",
+   "UTF-8: 9 bytes (five 1-byte cells plus one 3-byte cell); UTF-16: 12 bytes.",
+   "846,720,000 B = 807.4951171875 MiB; excess 63,504,000 B - exactly six minutes of sound.",
+   "11,197,440,000 B = about 10.4 GiB; the link needs 895.7952 s - about 14.93 minutes - to deliver it.",
+   "The alias is 21,100 Hz - audible, inside the 20,000 to 22,050 Hz guard band.",
+   "Halvings: 518,400 cells (1/4) then 129,600 (1/16); 1366 x 768 = 1,049,088 cells - just over half of 1080p.",
+   "(i) 176,400 B/s (ii) 1,411,200 bit/s (iii) 783,216,000 B (iv) 746.9329833984375 MiB exactly.",
+   "111,974,400,000 B = about 104.3 GiB, at 1.492992 Gbit/s.",
+   "59 photos; 2,124,000,000 B = 98.9 per cent of the card; 23,483,648 B left over."
+  ],
+  "termNames": [
+   "measurement",
+   "rate of a medium",
+   "census",
+   "resolution",
+   "bit depth",
+   "sampling",
+   "sampling rate",
+   "Nyquist limit",
+   "guard band",
+   "aliasing"
+  ],
+  "tableShapes": [
+   [
+    4,
+    4
+   ],
+   [
+    5,
+    7
+   ]
+  ]
+ },
+ "lesson_3.5": {
+  "number": "3.5",
+  "title": "Compression: Lossless and Lossy",
+  "id": "cf-compression-lossless-and-lossy",
+  "prereq": [
+   "cf-text-images-and-sound-as-bits"
+  ],
+  "sources": [
+   "cs-cf-web-ground"
+  ],
+  "concepts": [
+   "compression ratio",
+   "run-length encoding",
+   "prefix codes and Huffman coding",
+   "dictionary compression and LZW",
+   "chroma subsampling",
+   "perceptual coding",
+   "lossless versus lossy formats"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>callout>figure>para>heading>para>para>equation>derivation>example>callout>formula>para>heading>para>heading>callout>para>list>example>algorithm>example>callout>para>heading>para>callout>callout>para>example>figure>example>para>example>para>equation>derivation>callout>para>formula>heading>para>callout>algorithm>example>para>heading>para>table>callout>heading>para>callout>heading>para>callout>example>figure>para>para>callout>heading>callout>para>example>example>figure>para>heading>para>table>callout>para>heading>para>callout>callout>heading>terms>heading>quiz>heading>para>exercises",
+  "blockCounts": {
+   "heading": 15,
+   "para": 27,
+   "callout": 16,
+   "figure": 4,
+   "equation": 2,
+   "derivation": 2,
+   "example": 10,
+   "formula": 2,
+   "list": 1,
+   "algorithm": 2,
+   "table": 2,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "6aad9540cf429933",
+   "386b266664042a89",
+   "4fa4871ec03c3eed",
+   "1769e20139b9547a"
+  ],
+  "quizKeys": [
+   2,
+   3,
+   0,
+   1,
+   0
+  ],
+  "exerciseAnswers": [
+   "MMMOOOOOOT becomes 3M6O1T: 10 characters to 6, ratio 1.67.",
+   "XXYYYZZZZZ becomes 2X3Y5Z (10 to 6); twelve P’s become 12P (12 to 3, ratio 4).",
+   "AABBCC gives 2A2B2C (6 to 6, no gain); ABCD gives 1A1B1C1D (4 to 8, doubled).",
+   "11110000 becomes 4140, and the naive decoder cannot rebuild it — digits as symbols break the code.",
+   "Ladder 1+3 to 4, then 4+5 to 9; A = 0, B = 10, C = 11; cost 13 bits against 18 — 27.78 per cent saved.",
+   "Ladder 1+2 to 3, 3+3 to 6, 6+6 to 12; A = 0, B = 10, C = 110, D = 111; cost 21 bits against 24 — 12.5 per cent saved.",
+   "LZW emits A, AA, AAA (three codes for six characters); the dictionary gains AA and AAA.",
+   "ZIP: DEFLATE (LZ77 + Huffman); GIF: LZW, CompuServe 1987, Bob Berry, 256 colours; PNG: DEFLATE, W3C Recommendation 1 October 1996.",
+   "B = 1, A = 00, C = 010, D = 011; cost 27 bits against 28 — one bit (3.57 per cent) saved; a near-uniform alphabet starves Huffman.",
+   "001 decodes as AAC or as AB, because A = 0 is a prefix of B = 01 — the code is not prefix-free.",
+   "LZW emits X, Y, Z, XY, ZX, YZ (six codes for nine characters); the dictionary gains XY, YZ, ZX, XYZ, ZXY.",
+   "The MP3 is 4,320,000 B; the CD bill is 31,752,000 B; the ratio is 7.35.",
+   "Lossy: JPEG and MP3. Lossless: PNG, ZIP and GIF. Never apply JPEG or MP3 to a spreadsheet — a spreadsheet is data, and data must return bit for bit.",
+   "WAV: 31,752,000 B; MP3: 2,880,000 B; the ratio is exactly 11.025 (a saving of about 90.9 per cent).",
+   "(a) 15 per pair; (b) AABBCCCCCD costs 4 bytes against 10 (ratio 2.5), AAAAAAAAAA costs 1 byte against 10 (ratio 10); (c) a run of 40 splits as 15 + 15 + 10, three pairs."
+  ],
+  "termNames": [
+   "compression",
+   "lossless compression",
+   "lossy compression",
+   "compression ratio",
+   "run-length encoding (RLE)",
+   "prefix code",
+   "Huffman coding",
+   "entropy (H)",
+   "dictionary compression",
+   "LZW",
+   "DEFLATE",
+   "chroma subsampling (4:2:0)",
+   "perceptual coding"
+  ],
+  "tableShapes": [
+   [
+    4,
+    3
+   ],
+   [
+    3,
+    6
+   ]
+  ]
+ },
+ "lesson_3.6": {
+  "number": "3.6",
+  "title": "Decimal to Binary Conversion",
+  "id": "cf-decimal-to-binary-conversion",
+  "prereq": [
+   "cf-the-numbering-systems-binary-octal-hexadecimal"
+  ],
+  "sources": [
+   "cs-cf-web-ground"
+  ],
+  "concepts": [
+   "the division ladder (repeated division by 2)",
+   "reading the remainders bottom-up",
+   "the positional (powers) method",
+   "decimal to octal and hexadecimal",
+   "bit length and the largest n-bit value",
+   "the 255/256 roll-over",
+   "the fraction ladder (multiply by 2)",
+   "terminating and repeating binary fractions"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>callout>heading>para>para>para>callout>para>heading>para>callout>para>list>para>algorithm>figure>example>para>example>example>callout>example>derivation>para>example>para>example>example>figure>table>para>para>heading>para>para>example>figure>para>table>para>heading>para>para>equation>callout>figure>para>example>table>para>heading>para>para>callout>algorithm>example>figure>para>para>callout>para>list>para>example>heading>para>equation>example>para>callout>heading>para>terms>formula>formula>formula>formula>callout>heading>para>quiz>heading>para>exercises",
+  "blockCounts": {
+   "para": 33,
+   "callout": 9,
+   "heading": 9,
+   "list": 2,
+   "algorithm": 2,
+   "figure": 5,
+   "example": 12,
+   "derivation": 1,
+   "table": 3,
+   "equation": 2,
+   "terms": 1,
+   "formula": 4,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "c9082de17266dabb",
+   "8e661333efc05d49",
+   "44f81cfae1c1bcef",
+   "414ef103c957dfcc",
+   "9f28548405549375"
+  ],
+  "quizKeys": [
+   1,
+   0,
+   3,
+   2,
+   2
+  ],
+  "exerciseAnswers": [
+   "$23 = 10111_2$",
+   "$14 = 1110_2$ (four rungs)",
+   "$39 = 100111_2$",
+   "$72 = 1001000_2$ (seven bits)",
+   "$200 = 11001000_2$",
+   "$999 = 1111100111_2$ by both roads",
+   "$180 = 10110100_2$; $513 = 1000000001_2$",
+   "$77 = 115_8 = 4D_{16}$; $156 = 234_8 = 9C_{16}$",
+   "$1000 = 1111101000_2$ (ten bits)",
+   "$0.4375 = 0.0111_2$",
+   "$0.59375 = 0.10011_2$; $0.6875 = 0.1011_2$",
+   "$3.625 = 11.101_2$",
+   "$0.1 = 0.0\\overline{0011}_2 = 0.0001100110011\\ldots$, never terminating",
+   "255, 4095 and 65,535; and 9, 13 and 17 bits respectively",
+   "$255 = 11111111_2$; $256 = 100000000_2$ — the roll-over"
+  ],
+  "termNames": [
+   "division ladder",
+   "positional (powers) method",
+   "bit length",
+   "byte",
+   "all-ones ceiling",
+   "fraction ladder",
+   "terminating binary fraction",
+   "repeating binary fraction"
+  ],
+  "tableShapes": [
+   [
+    4,
+    7
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    6
+   ]
+  ]
+ },
+ "lesson_3.7": {
+  "number": "3.7",
+  "title": "Binary to Decimal Conversion",
+  "id": "cf-binary-to-decimal-conversion",
+  "prereq": [
+   "cf-the-numbering-systems-binary-octal-hexadecimal"
+  ],
+  "sources": [
+   "cs-cf-web-ground"
+  ],
+  "concepts": [
+   "the weight (positional) sum",
+   "the doubling (Horner) ladder",
+   "the grouped read through octal and hexadecimal",
+   "the binary point and negative powers",
+   "population count (popcount)",
+   "most and least significant bits",
+   "appending a zero doubles the value"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>callout>para>heading>para>callout>para>list>para>table>para>terms>heading>para>algorithm>example>para>figure>para>example>para>example>equation>callout>callout>derivation>callout>formula>heading>para>table>para>algorithm>para>example>figure>para>example>para>equation>callout>example>formula>terms>heading>para>para>table>para>example>figure>para>example>para>example>callout>algorithm>formula>terms>heading>para>para>example>figure>example>para>callout>formula>terms>heading>para>callout>example>para>list>callout>terms>heading>para>table>para>heading>para>para>figure>heading>para>callout>para>heading>para>quiz>heading>para>exercises>heading>para>list",
+  "blockCounts": {
+   "heading": 13,
+   "para": 36,
+   "callout": 11,
+   "list": 3,
+   "table": 4,
+   "terms": 5,
+   "algorithm": 3,
+   "example": 12,
+   "figure": 5,
+   "equation": 2,
+   "derivation": 1,
+   "formula": 4,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "31e22a73cdebf28a",
+   "d26d1eeefb1299c0",
+   "8c105353e3188693",
+   "7c2037a79e0992ba",
+   "462a2b9ffcaadd47"
+  ],
+  "quizKeys": [
+   3,
+   2,
+   1,
+   0,
+   3
+  ],
+  "exerciseAnswers": [
+   "1011 (base 2) = 11 = 8 + 2 + 1; the silent weight is 4.",
+   "01010101 (base 2) = 85 = 64 + 16 + 4 + 1.",
+   "10011 (base 2) = 19 = 16 + 2 + 1; the student reversed the weights (1 + 8 + 16 = 25).",
+   "110110 (base 2) = 54; the ladder runs 1, 3, 6, 13, 27, 54.",
+   "101101 (base 2) = 45 by both roads (weights 32 + 8 + 4 + 1; ladder 1, 2, 5, 11, 22, 45).",
+   "10011001 (base 2) = 153; the ladder runs 1, 2, 4, 9, 19, 38, 76, 153.",
+   "13, then 26, then 52; appending a 1 first would have given 27 = 2 x 13 + 1.",
+   "11011010 (base 2) = DA in hex = 218.",
+   "1111 0101 0010 (base 2) = F52 in hex = 3,922.",
+   "10011101 (base 2) = 235 in octal = 157.",
+   "0.101 (base 2) = 0.625 = 0.5 + 0.125; the leading 0 contributes nothing.",
+   "11.101 (base 2) = 3.625 (= 3 + 0.5 + 0.125).",
+   "#2D = 0010 1101 in binary = 45.",
+   "11111101010 (base 2) = 2026; the ladder runs 1, 3, 7, 15, 31, 63, 126, 253, 506, 1013, 2026.",
+   "(a) 45 by the weight sum; (b) 2026 by the doubling ladder; (c) D9 in hex = 217 by the grouped read."
+  ],
+  "termNames": [
+   "Weight",
+   "Expanded form",
+   "Most significant bit (MSB)",
+   "Least significant bit (LSB)",
+   "Doubling (Horner) ladder",
+   "Prefix value",
+   "Grouped read",
+   "Blocking",
+   "Binary point",
+   "Negative power (fraction weight)",
+   "Population count (popcount)",
+   "Left shift (doubling shortcut)"
+  ],
+  "tableShapes": [
+   [
+    4,
+    9
+   ],
+   [
+    4,
+    12
+   ],
+   [
+    3,
+    16
+   ],
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "lesson_3.8": {
+  "number": "3.8",
+  "title": "Decimal and Binary Number System",
+  "id": "cf-decimal-and-binary-number-system",
+  "prereq": [
+   "cf-decimal-to-binary-conversion",
+   "cf-binary-to-decimal-conversion"
+  ],
+  "sources": [
+   "cs-cf-web-ground"
+  ],
+  "concepts": [
+   "positional notation as one machine, many alphabets",
+   "the side-by-side counting strip and the odometer principle",
+   "the anatomy trade: digit count against digit cost",
+   "binary addition and the carry rule 1 + 1 = 10",
+   "binary subtraction and the borrow chain",
+   "multiplication as shifts and adds",
+   "the shift-double law: x 2ᵏ appends k zeros",
+   "two-valued logic on two-state switches (Boole to Shannon)"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>para>para>heading>para>equation>callout>para>list>callout>para>figure>para>callout>heading>para>figure>para>callout>example>callout>para>heading>para>table>para>para>example>para>para>callout>heading>para>table>para>example>para>figure>example>para>example>para>algorithm>heading>para>example>para>example>para>callout>heading>para>list>para>example>para>figure>callout>derivation>example>para>callout>para>heading>para>callout>para>para>example>heading>para>callout>terms>formula>formula>formula>formula>quiz>exercises",
+  "blockCounts": {
+   "para": 32,
+   "heading": 8,
+   "equation": 1,
+   "callout": 11,
+   "list": 2,
+   "figure": 4,
+   "example": 10,
+   "table": 2,
+   "algorithm": 1,
+   "derivation": 1,
+   "terms": 1,
+   "formula": 4,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "147a152dfee53177",
+   "8db232df35bf230c",
+   "9b2ef532ef017483",
+   "e215919a5b186144"
+  ],
+  "quizKeys": [
+   0,
+   2,
+   1,
+   3,
+   0
+  ],
+  "exerciseAnswers": [
+   "0, 1, 10, 11, 100, 101, 110, 111, 1000; new columns open at 2, 4 and 8.",
+   "1110, 1111, then the all-ones roll to 10000.",
+   "21.",
+   "1100 (= 12).",
+   "10000 — the all-ones roll, four carries.",
+   "9999 (worth 9,999) and 1111 in base 2 (worth 15); both are b to the fourth minus 1.",
+   "10010 (= 18).",
+   "11000 (= 24), four carries.",
+   "11 (= 3), two borrows.",
+   "11111 (= 31), one five-column borrow chain.",
+   "10011; one hand spans 0 to 31, two hands span 0 to 1,023.",
+   "11110 (= 30).",
+   "110111 (= 55).",
+   "1011000 (= 88).",
+   "million: 7 digits vs 20 bits; billion: 10 digits vs 30 bits; the trade is log2 10, about 3.32 bits per decimal digit."
+  ],
+  "termNames": [
+   "positional notation",
+   "base (radix)",
+   "odometer principle",
+   "carry",
+   "borrow",
+   "ripple-carry addition",
+   "left shift",
+   "half-adder",
+   "two’s complement"
+  ],
+  "tableShapes": [
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    4
+   ]
+  ]
+ },
+ "lesson_3.R": {
+  "number": "3.R",
+  "title": "Unit 3 Completion Review",
+  "id": "cf-unit-3-completion-review",
+  "prereq": [
+   "cf-bits-why-two-symbols-carry-everything",
+   "cf-the-numbering-systems-binary-octal-hexadecimal",
+   "cf-codes-ascii-unicode-and-bcd",
+   "cf-text-images-and-sound-as-bits",
+   "cf-compression-lossless-and-lossy",
+   "cf-decimal-to-binary-conversion",
+   "cf-binary-to-decimal-conversion",
+   "cf-decimal-and-binary-number-system"
+  ],
+  "sources": [
+   "cs-cf-web-ground"
+  ],
+  "concepts": [
+   "the chapter in one map: the representation pipeline from keystroke to compressed file",
+   "the eight lesson recaps, grounded in the engine-pinned harvest numbers",
+   "representation as a choice with a price: alphabet, code, sampling rate, compression knob",
+   "the two souvenirs: the 45 witness and the 2026 witness",
+   "the formula and vocabulary harvest of the chapter",
+   "the mixed bench: fifteen exam-style questions across all eight lessons",
+   "the forward door: Inside the Box - how the machine speaks the language it was given"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "para>heading>figure>para>callout>heading>para>figure>table>example>callout>heading>para>figure>example>callout>heading>para>table>example>callout>heading>para>figure>example>callout>heading>para>example>callout>heading>para>example>callout>heading>para>example>callout>heading>para>example>callout>heading>para>para>heading>para>formula>formula>formula>formula>formula>terms>heading>callout>table>heading>para>quiz>heading>para>exercises>heading>para>callout",
+  "blockCounts": {
+   "para": 16,
+   "heading": 15,
+   "figure": 4,
+   "callout": 11,
+   "table": 3,
+   "example": 8,
+   "formula": 5,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "c085fb74dabe879f",
+   "8dc98a2734e22285",
+   "37a86e998c469ef7",
+   "088f7f9c9e06f772"
+  ],
+  "quizKeys": [
+   2,
+   1,
+   0,
+   3,
+   1
+  ],
+  "exerciseAnswers": [
+   "20 wheels hold 1,048,576 combinations - enough for a million, with 48,576 spare",
+   "101101 in base 2 = 55 in base 8 = 2D in base 16 (the 45 witness)",
+   "D = 68, d = 100; the case flip is bit 5 (the gap 32)",
+   "110110 in base 2 = 54 (the ladder runs 1, 3, 6, 13, 27, 54)",
+   "45 = 101101 in base 2",
+   "café ₹250 rides 12 bytes in UTF-8 (7 one-byters + é at 2 + ₹ at 3)",
+   "6,220,800 B = 5.9326 MiB (exactly 5.9326171875)",
+   "111 + 1 = 1000 - the all-ones ceiling rolls over, one bit wider",
+   "AABBCCCCCD becomes 2A2B5C1D (10 to 8); AB becomes 1A1B (2 to 4 - it grows)",
+   "A = 0, B = 10, C = 110, D = 111; AAAAABBCD = 15 bits against 18 fixed, entropy floor 1.6577427",
+   "90 s of CD stereo = 15,876,000 B = 15.1405 MiB (exactly 15.140533447265625)",
+   "2026 = 11111101010 in base 2 = 3752 in base 8 = 7EA in base 16",
+   "41 = 65 = the letter A; 20 = 32 = the space; and 32 is exactly the case gap (bit 5)",
+   "CD 37,044,000 B = 35.3279 MiB; MP3 3,360,000 B = 3.2043 MiB; the ratio is 11.025x",
+   "1 MiB = 1,048,576 B; the decoys are 10⁶ and 1000 × 1024; the KiB gap is +2.40%, widening to +9.95% at TiB"
+  ],
+  "termNames": [
+   "Bit",
+   "Byte",
+   "Positional notation",
+   "BCD",
+   "ASCII",
+   "Unicode",
+   "UTF-8",
+   "Sampling",
+   "Lossless",
+   "Lossy"
+  ],
+  "tableShapes": [
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    7
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "3.1": 9848,
+  "3.2": 9389,
+  "3.3": 11992,
+  "3.4": 9430,
+  "3.5": 9166,
+  "3.6": 9502,
+  "3.7": 9777,
+  "3.8": 8162,
+  "3.R": 8140
+ }
+}

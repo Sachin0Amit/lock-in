@@ -1,0 +1,57 @@
+import type { Chapter, Lesson } from '../../../types'
+
+/**
+ * Computer Fundamentals — chapter 3 "Data Representation: a First
+ * Meeting" (CLOSED COMPLETE by the CS RUN 6 whole-chapter swarm,
+ * 2026-11-25). The two-fire story, honestly: CS RUN 5 opened the
+ * chapter (3.2 'The Numbering Systems: Binary, Octal, Hexadecimal',
+ * 3.6 'Decimal to Binary Conversion' and 3.7 'Binary to Decimal
+ * Conversion' shipped whole at 134/121/131 engine green) and, hitting
+ * the run cap against the platform's subagent-deadline wall, preserved
+ * the six remaining seats TRACKED in docs/research/cf-ch03-wip/ per
+ * the time-budget law. CS RUN 6 resumed from that kit: one authoring
+ * agent per remaining seat — 3.1 'Bits: Why Two Symbols Carry
+ * Everything' (116/116), 3.3 'Codes: ASCII, Unicode and BCD'
+ * (149/149), 3.4 'Text, Images and Sound as Bits' (112/112), 3.5
+ * 'Compression: Lossless and Lossy' (105/105), 3.8 'Decimal and
+ * Binary Number System' (107/107) and the 3.R 'Unit 3 Completion
+ * Review' (88/88) — every engine GREEN before its prose was declared
+ * done, the chapter closed COMPLETE in the single run per the owner's
+ * whole-chapter directive (2026-11-24).
+ *
+ * PROVENANCE: ground = the sanctioned internet fallback (the Drive
+ * holds no Computer Fundamentals source — the standing honest note in
+ * docs/research/CS_TOC_SURVEY.md): the web-verified canonical arcs
+ * banked at planning and the 2026-11-25 verification of every pinned
+ * date/number (citation key `cs-cf-web-ground`,
+ * docs/project/SOURCE_LOG.md). STUDY-NEVER-REPRODUCE absolute: every
+ * roster, witness, figure, Illustration, quiz item and exercise below
+ * is OUR OWN, engine-pinned in scripts/verify-cs-book2-ch03.ts (which
+ * re-runs the nine verify-first harnesses against THIS file and
+ * closes with the closed-chapter census).
+ */
+/**
+ * part-cf31.ts — CS RUN 6 seat cf31 (the WHY lesson).
+ *
+ * Lesson 3.1 'Bits: Why Two Symbols Carry Everything' of Computer
+ * Fundamentals chapter 3 'Data Representation: a First Meeting'. The
+ * physical + information ground of the two-symbol alphabet: the
+ * two-zone wire and reliability, the bit defined (Shannon 1948 BSTJ,
+ * Tukey credited), the powers census 2^0..2^20, counting in two symbols
+ * (a first taste only — 3.2/3.6 own the craft), the SI-vs-IEC honest
+ * ladder, and the heritage line from Pingala to Shannon. The full
+ * number-systems theory rides 'Arithmetic and Number Systems'; the
+ * gate-level circuit view rides 'Digital Logic Design'.
+ *
+ * Every number printed here is pinned green by v-cf31.ts (64 engine
+ * checks ran GREEN before this prose was written; the pin block closes
+ * the ring). All figures are self-contained computed SVGs in the house
+ * palette; every geometry constant is derived, never eyeballed.
+ * Study-never-reproduce: every roster, witness, figure, Illustration,
+ * quiz item and exercise is OUR OWN.
+ */
+
+/* palette c31/f31 rides part-eli5-31.ts (the seat's byte-identical copy is the single definition) */
+
+/* text helper — one canonical attribute order (x, y, weight, size,
+   fill, anchor) so the engine's clip audit can parse every label */

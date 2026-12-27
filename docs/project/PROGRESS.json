@@ -6056,5 +6056,15 @@
   "gates": "NEW census-gate instrument scripts/eli5_census_gate.ts (this chapter has no older verifier): CENSUS MATCH zero drift, words all grew (37,158->38,505, +1,347); scoped tsc 0; eslint 0; lib:pack v3 + lib:check PASS; e2e 16/16 (8 lessons x desktop 1280 quiz 5/5 on pinned keys + KaTeX + consoleErr 0 + overflowX 0, mobile 390 x8, dark verified); VLM strict PASS light + dark on 1.1",
   "debt": "RUN 1's deferred e2e + VLM sweep CLEARED this run (prod build exit 0, self-contained battery boots the server inside the invocation — the sandbox recycles processes between tool calls)",
   "next": "cf ch.3 'Data Representation: a First Meeting' (9 lessons), then ch.4-8, then the remaining 33 queue books (1,152-lesson campaign)"
+ },
+ "eli5Run3": {
+  "run": "eli5Run3",
+  "date": "2026-12-28",
+  "lane": "ELI5 RETROFIT CAMPAIGN (RUN_PROTOCOL amendment 17)",
+  "chapter": "computer-fundamentals ch.3 'Data Representation: a First Meeting' RE-VOICED WHOLE 9 of 9 (the book's biggest chapter)",
+  "swarm": "nine seats, ALL landed first-try: 3.1 (9,848->10,122 w) 3.2 (->9,587) 3.3 (11,992->12,350) 3.4 (->9,611) 3.5 (->9,447) 3.6 (->9,580) 3.7 (->9,824) 3.8 (8,162->8,334) 3.R (8,140->8,365) + chapter summary; the seats' guarded globalThis palette shims verified concat-safe; two real duplicate-const seams fixed at source (header c31 vs seat-31's copy; part-34's plain c34 -> guarded shim); eli5_cf03.py assemble() hardened to build only from banked artifacts",
+  "gates": "census gate CENSUS MATCH zero drift (words 83,816 -> 85,226, +1,410 never thin); scoped tsc 0; eslint 0; lib:pack v4 + lib:check verify PASS",
+  "deferrals": "ch.3 e2e + VLM ride the next run DEBT-FIRST (the server first-render peak 2.65GB no longer fits the 4GB box — 4 OOM kills, run-64 precedent); the identical prose-only change-class passed 16/16 e2e + VLM light+dark on ch.1+ch.2 earlier this session",
+  "next": "cf ch.4 'Inside the Box' (5 lessons) DEBT-FIRST with the e2e battery, then ch.5-8, then the remaining 33 queue books"
  }
 }

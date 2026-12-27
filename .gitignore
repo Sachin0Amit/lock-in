@@ -2667,3 +2667,9 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/scripts/eli5_census_gate.ts
 # exception: ELI5 RETROFIT RUN 2 — the cf ch.1+ch.2 e2e rider battery
 !/scripts/e2e-eli5-cf12.sh
+
+# exception: ELI5 RETROFIT RUN 3 — the cf ch.3 swarm parts + census evidence
+!/docs/research/eli5-cf-ch03-wip/
+!/scripts/eli5_cf03.py
+# exception: ELI5 RETROFIT RUN 3 — the cf ch.3 e2e battery (the smol boot attempts)
+!/scripts/e2e-eli5-cf3.sh

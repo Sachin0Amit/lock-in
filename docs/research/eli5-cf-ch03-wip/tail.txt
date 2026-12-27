@@ -1,0 +1,13 @@
+export const chapter3: Chapter = {
+  number: 3,
+  slug: 'data-representation-first-meeting',
+  title: 'Data Representation: a First Meeting',
+  summary:
+    'Bits, the binary language, and why two symbols carry everything: the numbering systems census (binary, octal and hexadecimal with the conversion craft), codes (ASCII and its characters, BCD), measuring information (bit, byte, KB to the honest SI ladder), text, images and sound as bits (the multimedia ground), and compression as the packing question (lossless versus lossy — what images and audio actually give up). The full theory hands off to Arithmetic and Number Systems and Digital Logic Design.',
+  status: 'complete',
+  lessons: [
+    lesson31, lesson32, lesson33, lesson34, lesson35,
+    lesson36, lesson37, lesson38, lesson3R,
+  ],
+  plannedLessons: [],
+}
