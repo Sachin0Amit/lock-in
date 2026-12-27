@@ -132,11 +132,15 @@ const tomPF1 = (): string => {
 // ------------------------------------------------------------------
 const tomPF2 = (): string => {
   const g: string[] = []
-  g.push(tomPTxt(400, 24, 'THE LAW OF GEARING: THE COMMON NORMAL AT CONTACT MUST PASS THROUGH THE PITCH POINT', 11.5, c501.ink))
   const o1x = 150, o2x = 530, cy = 170, rp = 92, rwp = 184
   const px = o1x + rp
+  // the true-scale construction circles ride a viewBox clip group: the wheel
+  // circle grazes the canvas edge by design (detector-honest, run-48 law)
+  g.push(`<defs><clipPath id="tm51f2c"><rect x="0" y="0" width="800" height="310"/></clipPath></defs>`)
+  g.push(`<g clip-path="url(#tm51f2c)">`)
   g.push(tomPCirc(o1x, cy, rp, 'none', c501.ink, 2.2))
   g.push(tomPCirc(o2x, cy, rwp, 'none', c501.ink, 2.2))
+  g.push(`</g>`)
   g.push(tomPLine(o1x, cy, o2x, cy, c501.sep, 1.4, '4 4'))
   g.push(tomPDot(o1x, cy, c501.ink, 3.5))
   g.push(tomPDot(o2x, cy, c501.ink, 3.5))
@@ -145,10 +149,10 @@ const tomPF2 = (): string => {
   const qy = cy - 58
   const qx = px
   g.push(tomPDot(px, cy, c501.teal, 5))
-  g.push(tomPHalo(px + 26, cy + 6, 'P (pitch point)', 11, c501.tealInk))
   g.push(tomPDot(qx, qy, c501.teal, 4.5))
-  g.push(tomPHalo(qx - 44, qy - 10, 'contact Q', 10.5, c501.tealInk))
   g.push(tomPLine(qx, qy, px, cy, c501.teal, 2.6))
+  g.push(tomPHalo(px + 26, cy + 6, 'P (pitch point)', 11, c501.tealInk))
+  g.push(tomPHalo(qx - 44, qy - 10, 'contact Q', 10.5, c501.tealInk))
   g.push(tomPHalo(qx - 70, (qy + cy) / 2 + 8, 'normal through P — ratio honest', 10.5, c501.tealInk))
   g.push(tomPTxt(330, 42, 'A — the law obeyed', 11.5, c501.tealInk, 'middle', '700'))
   const q2y = cy - 64, q2x = px + 46
@@ -160,7 +164,10 @@ const tomPF2 = (): string => {
   g.push(tomPHalo(nEndX - 52, nEndY + 8, 'normal misses P', 10.5, c501.red))
   g.push(tomPHalo(px, cy + 30, 'P', 11, c501.ink))
   g.push(tomPTxt(560, 42, 'B — the law broken', 11.5, c501.red, 'middle', '700'))
-  g.push(tomPTxt(400, 296, 'fig 5.1.2 — the ratio stays constant only when every contact normal crosses the line of centres at the same fixed P', 11, c501.mid))
+  // title + caption haloed LAST: every geometry element precedes them, so
+  // the paint-order knockout keeps the bands readable over the big circles
+  g.push(tomPHalo(400, 24, 'THE LAW OF GEARING: THE COMMON NORMAL AT CONTACT MUST PASS THROUGH THE PITCH POINT', 11.5, c501.ink))
+  g.push(tomPHalo(400, 296, 'fig 5.1.2 — the ratio stays constant only when every contact normal crosses the line of centres at the same fixed P', 11, c501.mid))
   return tomPSvg(800, 310, 'The law of gearing geometry', g.join(''))
 }
 
@@ -169,7 +176,6 @@ const tomPF2 = (): string => {
 // ------------------------------------------------------------------
 const tomPF3 = (): string => {
   const g: string[] = []
-  g.push(tomPTxt(400, 24, 'THE INVOLUTE: A TAUT STRING UNWINDING FROM THE BASE CIRCLE (rb = 46.985 mm)', 11.5, c501.ink))
   const cx = 240, cy = 178, sc = 2.35, rb = RB501
   const P = (th: number): [number, number] => {
     const x = rb * (Math.sin(th) - th * Math.cos(th))
@@ -177,6 +183,7 @@ const tomPF3 = (): string => {
     return [cx + x * sc, cy - y * sc]
   }
   g.push(tomPCirc(cx, cy, rb * sc, c501.panel, c501.ink, 2.2))
+  g.push(tomPDot(cx, cy, c501.ink, 3.5))
   g.push(tomPHalo(cx, cy + 4, 'base circle', 10.5, c501.ink))
   const pts: string[] = []
   for (let th = 0; th <= 1.25; th += 0.025) {
@@ -197,8 +204,9 @@ const tomPF3 = (): string => {
   g.push(tomPHalo(520, 128, 'and perpendicular to the', 11.5, c501.tealInk, 'middle'))
   g.push(tomPHalo(520, 146, 'curve at every point', 11.5, c501.tealInk, 'middle'))
   g.push(tomPHalo(520, 184, 'traced curve = the tooth flank', 11, c501.ink, 'middle'))
-  g.push(tomPDot(cx, cy, c501.ink, 3.5))
-  g.push(tomPTxt(400, 296, 'fig 5.1.3 — the involute of our register: unwind length rb·θ, trace point at (x, y) computed exactly', 11, c501.mid))
+  // title + caption haloed last (all geometry precedes)
+  g.push(tomPHalo(400, 24, 'THE INVOLUTE: A TAUT STRING UNWINDING FROM THE BASE CIRCLE (rb = 46.985 mm)', 11.5, c501.ink))
+  g.push(tomPHalo(400, 296, 'fig 5.1.3 — the involute of our register: unwind length rb·θ, trace point at (x, y) computed exactly', 11, c501.mid))
   return tomPSvg(800, 310, 'Involute construction', g.join(''))
 }
 
@@ -207,12 +215,15 @@ const tomPF3 = (): string => {
 // ------------------------------------------------------------------
 const tomPF4 = (): string => {
   const g: string[] = []
-  g.push(tomPTxt(400, 24, 'THE LINE OF ACTION — COMMON TANGENT TO BOTH BASE CIRCLES, THROUGH THE PITCH POINT', 11.5, c501.ink))
   const cy = 168, o1x = 210, o2x = 550, sc = 1.55
   const r1 = RB501 * sc, r2 = RBW501 * sc
   const aPx = o1x + R501 * sc, aPy = cy
+  // true-scale base circles graze the canvas edge by design — clip group
+  g.push(`<defs><clipPath id="tm51f4c"><rect x="0" y="0" width="800" height="306"/></clipPath></defs>`)
+  g.push(`<g clip-path="url(#tm51f4c)">`)
   g.push(tomPCirc(o1x, cy, r1, 'none', c501.ink, 2.2))
   g.push(tomPCirc(o2x, cy, r2, 'none', c501.ink, 2.2))
+  g.push(`</g>`)
   g.push(tomPHalo(o1x, cy - r1 - 10, 'pinion base 46.985', 10.5, c501.ink, 'middle'))
   g.push(tomPHalo(o2x, cy - r2 - 10, 'wheel base 93.969', 10.5, c501.ink, 'middle'))
   const dx = Math.sin(PHI501), dy = -Math.cos(PHI501)
@@ -225,7 +236,8 @@ const tomPF4 = (): string => {
   g.push(tomPHalo(150, 262, 'PM = 17.101 mm', 10.5, c501.amber, 'middle'))
   g.push(tomPHalo(646, 96, 'PN = 34.202 mm', 10.5, c501.amber, 'middle'))
   g.push(tomPHalo(400, 264, 'NM = PN + PM = 51.303 mm — the full pressure line', 11, c501.tealInk, 'middle'))
-  g.push(tomPTxt(400, 294, 'fig 5.1.4 — one fixed line carries every contact: the involute signature, with φ = 20° set by the pair', 11, c501.mid))
+  g.push(tomPHalo(400, 24, 'THE LINE OF ACTION — COMMON TANGENT TO BOTH BASE CIRCLES, THROUGH THE PITCH POINT', 11.5, c501.ink))
+  g.push(tomPHalo(400, 294, 'fig 5.1.4 — one fixed line carries every contact: the involute signature, with φ = 20° set by the pair', 11, c501.mid))
   return tomPSvg(800, 306, 'The line of action', g.join(''))
 }
 
@@ -264,23 +276,24 @@ const tomPF5 = (): string => {
 // ------------------------------------------------------------------
 const tomPF6 = (): string => {
   const g: string[] = []
-  g.push(tomPTxt(400, 24, 'STRETCH THE CENTRE DISTANCE 6 PERCENT — THE RATIO STILL READS 2.000', 11.5, c501.ink))
   const cy = 158
   const sc = 1.05
   const o1 = 150, o2 = 150 + 150 * sc
+  // all four true-scale circles first, then every label (halo + order law)
   g.push(tomPCirc(o1, cy, RB501 * sc, 'none', c501.ink, 2))
   g.push(tomPCirc(o2, cy, RBW501 * sc, 'none', c501.ink, 2))
-  g.push(tomPHalo(o1, cy - RB501 * sc - 8, 'rb 46.985', 10, c501.ink, 'middle'))
-  g.push(tomPHalo(o2, cy - RBW501 * sc - 8, 'Rb 93.969', 10, c501.ink, 'middle'))
-  g.push(tomPHalo((o1 + o2) / 2, cy + RB501 * sc + 26, 'a = 150 → ratio 2.000', 11, c501.tealInk, 'middle'))
   const s2 = 1.42
   const u1 = 150, u2 = 150 + 159 * s2
   g.push(tomPCirc(u1, cy, RB501 * s2, 'none', c501.orange, 2))
   g.push(tomPCirc(u2, cy, RBW501 * s2, 'none', c501.orange, 2))
-  g.push(tomPHalo(u1, cy + RB501 * s2 + 16, 'rb unchanged', 10, c501.orange, 'middle'))
-  g.push(tomPHalo(u2 - RBW501 * s2 - 34, cy - RBW501 * s2 - 8, 'Rb unchanged', 10, c501.orange, 'middle'))
-  g.push(tomPHalo((u1 + u2) / 2, cy - RBW501 * s2 - 8, 'a = 159 → ratio still 2.000', 11, c501.orange, 'middle'))
-  g.push(tomPTxt(400, 294, 'fig 5.1.6 — the ratio rides the BASE radii: rb/Rb = 0.5 at every centre distance; only φ and the pressure line move', 11, c501.mid))
+  g.push(tomPHalo(o1, cy - RB501 * sc - 8, 'rb 46.985', 10.5, c501.ink, 'middle'))
+  g.push(tomPHalo(250, cy - RBW501 * sc - 8, 'Rb 93.969', 10.5, c501.ink, 'middle'))
+  g.push(tomPHalo(u1, cy + RB501 * s2 + 16, 'rb unchanged', 10.5, c501.orange, 'middle'))
+  g.push(tomPHalo(u1, cy + RB501 * s2 + 34, 'a = 150 → ratio 2.000', 10.5, c501.tealInk, 'middle'))
+  g.push(tomPHalo(445, 105, 'Rb unchanged', 10.5, c501.orange, 'middle'))
+  g.push(tomPHalo(450, 125, 'a = 159 → 2.000', 10.5, c501.orange, 'middle'))
+  g.push(tomPHalo(400, 24, 'STRETCH THE CENTRE DISTANCE 6 PERCENT — THE RATIO STILL READS 2.000', 11.5, c501.ink))
+  g.push(tomPHalo(400, 294, 'fig 5.1.6 — the ratio rides the BASE radii: rb/Rb = 0.5 at every centre distance; only φ and the pressure line move', 11, c501.mid))
   return tomPSvg(800, 306, 'Centre-distance insensitivity', g.join(''))
 }
 
@@ -297,17 +310,15 @@ const tomPS1 = (): string => {
   g.push(tomPLine(x0, y0, x0 + w, y0, c501.ink, 2))
   g.push(tomPLine(fx(0), y0, fx(0), y0 - h - 16, c501.sep, 1.6, '5 4'))
   g.push(tomPHalo(fx(0), y0 - h - 24, 'P: vs = 0 — pure roll', 10.5, c501.tealInk, 'middle'))
-  const pts: string[] = []
-  for (let q = qMin; q <= qMax; q += 0.5) {
-    pts.push(`${fx(q).toFixed(1)},${fy(30 * q / 1000).toFixed(1)}`)
-  }
-  g.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c501.teal}" stroke-width="3"/>`)
+  // the V drawn from its three PINNED readings: L 0.344 at the approach tip,
+  // zero at P, K 0.379 at the recess tip (the pinned values, no invented slope)
+  g.push(`<polyline points="${fx(qMin).toFixed(1)},${fy(0.344).toFixed(1)} ${fx(0).toFixed(1)},${y0.toFixed(1)} ${fx(qMax).toFixed(1)},${fy(0.379).toFixed(1)}" fill="none" stroke="${c501.teal}" stroke-width="3"/>`)
   g.push(tomPDot(fx(qMax), fy(0.379), c501.amber, 4.5))
   g.push(tomPHalo(fx(qMax) - 10, fy(0.379) - 10, 'K: 0.379 m s⁻¹', 10.5, c501.amber, 'middle'))
   g.push(tomPDot(fx(qMin), fy(0.344), c501.orange, 4.5))
   g.push(tomPHalo(fx(qMin) + 62, fy(0.344) + 18, 'L: 0.344 m s⁻¹', 10.5, c501.orange, 'middle'))
   g.push(tomPHalo(x0 + w / 2, y0 + 20, 'QP, mm  (wheel side ← → pinion side)', 10.5, c501.mid, 'middle'))
-  g.push(tomPTxt(400, 294, 'fig s1 — the V-law: zero at the pitch point, linear both legs, the approach tip sliding faster (0.379 > 0.344)', 11, c501.mid))
+  g.push(tomPHalo(400, 294, 'fig s1 — the V-law: zero at the pitch point, linear both legs, the approach tip sliding faster (0.379 > 0.344)', 11, c501.mid))
   return tomPSvg(800, 306, 'Sliding velocity law', g.join(''))
 }
 
@@ -645,15 +656,15 @@ const RB502 = R502 * Math.cos(PH502), RBW502 = RW502 * Math.cos(PH502)
 const tomQF1 = (): string => {
   const g: string[] = []
   g.push(tomQTxt(400, 24, 'THE ANATOMY OF OUR PINION TOOTH — EVERY MILLIMETRE NAMED', 11.5, c502.ink))
-  const cx = 250, cy = 168, sc = 3.4
+  const cx = 250, cy = 165, sc = 2.1
   const rr = R502 * sc, ra = (R502 + 5) * sc, rt = (R502 - 6.25) * sc
   g.push(tomQCirc(cx, cy, rt, '#eef2f6', c502.mid, 1.6))
   g.push(tomQCirc(cx, cy, rr, 'none', c502.ink, 2.2))
   g.push(tomQCirc(cx, cy, ra, 'none', c502.teal, 2))
   g.push(tomQDot(cx, cy, c502.ink, 3.5))
-  g.push(tomQHalo(cx + 4, cy + 16, 'root 43.75', 10, c502.mid))
-  g.push(tomQHalo(cx + rr - 4, cy + 16, 'pitch 50', 10, c502.ink))
-  g.push(tomQHalo(cx + ra - 8, cy + 16, 'tip 55', 10, c502.teal))
+  g.push(tomQHalo(cx + 4, cy + 16, 'root 43.75', 10.5, c502.mid))
+  g.push(tomQHalo(cx + 60, cy + 16, 'pitch 50', 10.5, c502.ink))
+  g.push(tomQHalo(cx + 50, cy + 34, 'tip 55', 10.5, c502.teal))
   // one tooth: thickness 7.854 mm at pitch circle => half-angle arcsin(3.927/50)
   const half = Math.asin(3.927 / R502)
   const a0 = -Math.PI / 2 - half, a1 = -Math.PI / 2 + half
@@ -662,7 +673,7 @@ const tomQF1 = (): string => {
   const [px0, py0] = arc(rr, a0, a1), [px1, py1] = arc(rr, a1, a1)
   const [rx0, ry0] = arc(rt, a0 - 0.16, a1), [rx1, ry1] = arc(rt, a1 + 0.16, a1)
   g.push(`<path d="M ${tx0.toFixed(1)} ${ty0.toFixed(1)} A ${(ra).toFixed(1)} ${(ra).toFixed(1)} 0 0 1 ${tx1.toFixed(1)} ${ty1.toFixed(1)} L ${px1.toFixed(1)} ${py1.toFixed(1)} L ${rx1.toFixed(1)} ${ry1.toFixed(1)} A ${(rt + 8).toFixed(1)} ${(rt + 8).toFixed(1)} 0 0 0 ${rx0.toFixed(1)} ${ry0.toFixed(1)} L ${px0.toFixed(1)} ${py0.toFixed(1)} Z" fill="${c502.panel}" stroke="${c502.ink}" stroke-width="2"/>`)
-  g.push(tomQHalo(cx + ra * Math.cos(-Math.PI / 2) - 6, cy + ra * Math.sin(-Math.PI / 2) - 8, 'top land', 10, c502.tealInk))
+  g.push(tomQHalo(cx + ra * Math.cos(-Math.PI / 2) - 6, cy + ra * Math.sin(-Math.PI / 2) + 22, 'top land', 10.5, c502.tealInk))
   g.push(tomQHalo(cx + 132, 84, 'addendum = 1m = 5 mm', 10.5, c502.tealInk, 'middle'))
   g.push(tomQHalo(cx + 132, 100, 'dedendum = 1.25m = 6.25 mm', 10.5, c502.amber, 'middle'))
   g.push(tomQHalo(cx + 132, 116, 'thickness 7.854 mm = p/2', 10.5, c502.ink, 'middle'))
@@ -675,7 +686,7 @@ const tomQF1 = (): string => {
   g.push(tomQHalo(bx + 12, by - rr * 0.82 - 8, 'the mating tip stops 1.25 mm', 10.5, c502.tealInk, 'middle'))
   g.push(tomQHalo(bx + 12, by - rr * 0.82 - 24, 'short of this root — the clearance', 10.5, c502.tealInk, 'middle'))
   g.push(tomQHalo(bx, by + rt * 0.82 + 18, 'clearance = dedendum − addendum = 0.25m', 10.5, c502.ink, 'middle'))
-  g.push(tomQTxt(400, 296, 'fig 5.2.1 — the tooth anatomy and the breathing room: addendum, dedendum, clearance, working and whole depth', 11, c502.mid))
+  g.push(tomQHalo(400, 296, 'fig 5.2.1 — the tooth anatomy and the breathing room: addendum, dedendum, clearance, working and whole depth', 11, c502.mid))
   return tomQSvg(800, 310, 'Tooth anatomy', g.join(''))
 }
 
@@ -684,9 +695,10 @@ const tomQF1 = (): string => {
 // ------------------------------------------------------------------
 const tomQF2 = (): string => {
   const g: string[] = []
-  g.push(tomQTxt(400, 24, 'THE THREE SYSTEMS ON THE SAME 20-TOOTH PINION (m = 5 mm)', 11.5, c502.ink))
+  g.push(tomQTxt(400, 18, 'THE THREE SYSTEMS ON THE SAME 20-TOOTH PINION (m = 5 mm)', 11.5, c502.ink))
+  const labels: [number, string, string][] = []
   const draw = (cx: number, add: number, ded: number, phiDeg: number, label: string, col: string): void => {
-    const cy = 170, sc = 2.6
+    const cy = 170, sc = 2.35
     const rr = R502 * sc, ra = (R502 + add) * sc, rt = (R502 - ded) * sc
     g.push(tomQCirc(cx, cy, rt, 'none', c502.mid, 1.3))
     g.push(tomQCirc(cx, cy, rr, 'none', c502.ink, 1.8))
@@ -698,13 +710,15 @@ const tomQF2 = (): string => {
     const [tx0, ty0] = pt(ra, a0), [tx1, ty1] = pt(ra, a1)
     const [rx0, ry0] = pt(rt, a0 - 0.14), [rx1, ry1] = pt(rt, a1 + 0.14)
     g.push(`<path d="M ${tx0.toFixed(1)} ${ty0.toFixed(1)} A ${ra.toFixed(1)} ${ra.toFixed(1)} 0 0 1 ${tx1.toFixed(1)} ${ty1.toFixed(1)} L ${rx1.toFixed(1)} ${ry1.toFixed(1)} A ${(rt + 6).toFixed(1)} ${(rt + 6).toFixed(1)} 0 0 0 ${rx0.toFixed(1)} ${ry0.toFixed(1)} Z" fill="none" stroke="${col}" stroke-width="2.2"/>`)
-    g.push(tomQHalo(cx, cy + rt + 20, label, 10.5, col, 'middle'))
+    labels.push([cx, label, col])
   }
   draw(150, 5, 6.25, 20, '20° full-depth: add 5, ded 6.25', c502.teal)
   draw(400, 4, 5, 20, '20° stub: add 4, ded 5', c502.amber)
   draw(650, 5, 6.25, 14.5, '14½° full-depth: same depth, flatter flank', c502.orange)
-  g.push(tomQHalo(400, 60, 'the stub trades 1 mm of tip for undercut insurance; the 14½° flank leans', 11, c502.ink, 'middle'))
-  g.push(tomQTxt(400, 296, 'fig 5.2.2 — the systems compared: stub teeth are shorter (rA 54 vs 55), the 14½° flank carries a thinner obliquity', 11, c502.mid))
+  // every wheel's label rides ABOVE its addendum circle, pushed after all geometry
+  for (const [cx, label, col] of labels) g.push(tomQHalo(cx, 34, label, 10.5, col, 'middle'))
+  g.push(tomQHalo(400, 66, 'the stub trades 1 mm of tip for undercut insurance; the 14½° flank leans', 11, c502.ink, 'middle'))
+  g.push(tomQHalo(400, 296, 'fig 5.2.2 — the systems compared: stub teeth are shorter (rA 54 vs 55), the 14½° flank carries a thinner obliquity', 11, c502.mid))
   return tomQSvg(800, 310, 'Systems comparison', g.join(''))
 }
 
@@ -735,7 +749,6 @@ const tomQF3 = (): string => {
 // ------------------------------------------------------------------
 const tomQF4 = (): string => {
   const g: string[] = []
-  g.push(tomQTxt(400, 24, 'THE CONTACT WINDOW: TIP CROSSINGS MUST STAY INSIDE THE TANGENT-POINT SPAN', 11.5, c502.ink))
   const cy = 150, o1 = 170, sc = 1.5
   const o2 = o1 + 150 * sc
   g.push(tomQCirc(o1, cy, RB502 * sc, 'none', c502.teal, 1.8))
@@ -746,22 +759,23 @@ const tomQF4 = (): string => {
   const pt = (s: number): [number, number] => [px + dx * s * sc * 0.62, cy + dy * s * sc * 0.62]
   g.push(tomQLine(px - dx * L, cy - dy * L, px + dx * L, cy + dy * L, c502.ink, 2.4))
   g.push(tomQDot(px, cy, c502.ink, 4.5))
-  g.push(tomQHalo(px + 2, cy + 20, 'P', 11, c502.ink))
+  g.push(tomQHalo(px + 25, cy + 22, 'P', 11, c502.ink))
   // tangent points N (wheel side, 34.202) and M (pinion side, 17.101)
   const [nx, ny] = pt(34.202), [mx, my] = pt(-17.101)
-  g.push(tomQDot(nx, ny, c502.teal, 4))
-  g.push(tomQHalo(nx + 6, ny - 10, 'N (34.202)', 10, c502.tealInk))
-  g.push(tomQDot(mx, my, c502.teal, 4))
-  g.push(tomQHalo(mx - 8, my - 10, 'M (17.101)', 10, c502.tealInk))
   // tip crossings K (12.646 wheel side) and L (11.490 pinion side)
   const [kx, ky] = pt(12.646), [lx, ly] = pt(-11.490)
+  g.push(tomQDot(nx, ny, c502.teal, 4))
+  g.push(tomQDot(mx, my, c502.teal, 4))
   g.push(tomQDot(kx, ky, c502.amber, 4))
-  g.push(tomQHalo(kx - 4, ky + 16, 'K 12.646', 10, c502.amber))
   g.push(tomQDot(lx, ly, c502.amber, 4))
-  g.push(tomQHalo(lx + 6, ly + 16, 'L 11.490', 10, c502.amber))
+  g.push(tomQHalo(nx + 6, ny - 10, 'N (34.202)', 10.5, c502.tealInk))
+  g.push(tomQHalo(mx - 8, my - 10, 'M (17.101)', 10.5, c502.tealInk))
+  g.push(tomQHalo(kx + 8, ky - 6, 'K 12.646', 10.5, c502.amber))
+  g.push(tomQHalo(lx - 26, ly + 22, 'L 11.490', 10.5, c502.amber))
   g.push(tomQHalo(400, 236, 'margins: K stops 21.556 mm short of N; L stops 5.611 mm short of M —', 11, c502.tealInk, 'middle'))
   g.push(tomQHalo(400, 254, 'both crossings inside the window: our 20/40 pair does NOT interfere', 11, c502.tealInk, 'middle'))
-  g.push(tomQTxt(400, 296, 'fig 5.2.4 — the interference check, priced: the wheel side carries the thin margin (5.611 mm)', 11, c502.mid))
+  g.push(tomQHalo(400, 24, 'THE CONTACT WINDOW: TIP CROSSINGS MUST STAY INSIDE THE TANGENT-POINT SPAN', 11.5, c502.ink))
+  g.push(tomQHalo(400, 296, 'fig 5.2.4 — the interference check, priced: the wheel side carries the thin margin (5.611 mm)', 11, c502.mid))
   return tomQSvg(800, 310, 'Interference geometry', g.join(''))
 }
 
@@ -835,22 +849,23 @@ const tomQS1 = (): string => {
   g.push(tomQCirc(cx, cy, rt, '#eef2f6', c502.mid, 1.4))
   g.push(tomQCirc(cx, cy, rr, 'none', c502.ink, 2))
   g.push(tomQCirc(cx, cy, ra, 'none', c502.teal, 1.8))
-  g.push(tomQHalo(cx, cy + rt + 16, '12 teeth: pitch 30 mm — BELOW the 18-tooth floor', 10.5, c502.red, 'middle'))
   // gouge arc: the cutter path dips below the base circle
   const rb = 30 * Math.cos(PH502) * sc
   g.push(tomQCirc(cx, cy, rb, 'none', c502.teal, 1.6, '5 4'))
   g.push(`<path d="M ${cx - 34} ${cy - 40} A ${ra.toFixed(1)} ${ra.toFixed(1)} 0 0 1 ${cx + 34} ${cy - 40}" fill="none" stroke="${c502.red}" stroke-width="3"/>`)
   g.push(`<path d="M ${cx - 30} ${cy - 52} A ${(rb + 12).toFixed(1)} ${(rb + 12).toFixed(1)} 0 0 1 ${cx + 30} ${cy - 52}" fill="none" stroke="${c502.red}" stroke-width="1.6" stroke-dasharray="4 4"/>`)
-  g.push(tomQHalo(cx + 96, cy - 58, 'the cutter path (red)', 10, c502.red, 'middle'))
-  g.push(tomQHalo(cx + 96, cy - 42, 'gouges below the base circle', 10, c502.red, 'middle'))
-  g.push(tomQHalo(cx + 96, cy - 26, 'the root is undercut — thinned', 10, c502.red, 'middle'))
-  g.push(tomQHalo(cx, cy - rb - 8, 'base circle (dashed teal)', 10, c502.tealInk, 'middle'))
   // right: the sound tooth for contrast
   const bx = 560, by = 168
   g.push(tomQCirc(bx, by, rr * 1.2, 'none', c502.ink, 2))
   g.push(tomQCirc(bx, by, rb * 1.2, 'none', c502.teal, 1.4, '5 4'))
-  g.push(tomQHalo(bx, by + rr * 1.2 + 16, '18 teeth: the flank clears its own base circle', 10.5, c502.tealInk, 'middle'))
-  g.push(tomQTxt(400, 296, 'fig s1 — undercutting is the cutter removing root material the involute needed: 12 < 18 undercuts at 20° full depth', 11, c502.mid))
+  // every label pushed AFTER all geometry (halo + order law, run-48)
+  g.push(tomQHalo(cx, cy + rt + 16, '12 teeth: pitch 30 mm — BELOW the 18-tooth floor', 10.5, c502.red, 'middle'))
+  g.push(tomQHalo(cx + 96, cy - 58, 'the cutter path (red)', 10.5, c502.red, 'middle'))
+  g.push(tomQHalo(cx + 96, cy - 42, 'gouges below the base circle', 10.5, c502.red, 'middle'))
+  g.push(tomQHalo(cx + 96, cy - 26, 'the root is undercut — thinned', 10.5, c502.red, 'middle'))
+  g.push(tomQHalo(cx, cy - rb - 8, 'base circle (dashed teal)', 10.5, c502.tealInk, 'middle'))
+  g.push(tomQHalo(bx, 50, '18 teeth: the flank clears its own base circle', 10.5, c502.tealInk, 'middle'))
+  g.push(tomQHalo(400, 296, 'fig s1 — undercutting is the cutter removing root material the involute needed: 12 < 18 undercuts at 20° full depth', 11, c502.mid))
   return tomQSvg(800, 310, 'Undercut tooth', g.join(''))
 }
 
@@ -859,8 +874,7 @@ const tomQS1 = (): string => {
 // ------------------------------------------------------------------
 const tomQS2 = (): string => {
   const g: string[] = []
-  g.push(tomQTxt(400, 24, "SOL. — THE MATING TIP'S CLOSEST PASS: 45 mm FROM THE PINION CENTRE vs A 43.75 mm ROOT", 11.5, c502.ink))
-  const cy = 160, cx = 250, sc = 2.2
+  const cy = 160, cx = 250, sc = 1.35
   const root = 43.75 * sc
   g.push(tomQCirc(cx, cy, root, '#eef2f6', c502.mid, 1.6))
   g.push(tomQCirc(cx, cy, 50 * sc, 'none', c502.ink, 2))
@@ -873,8 +887,9 @@ const tomQS2 = (): string => {
   g.push(tomQDot(tip.x, tip.y, c502.red, 5))
   g.push(tomQHalo(tip.x + 10, tip.y - 12, 'the wheel tip passes here', 10.5, c502.red, 'middle'))
   g.push(tomQHalo(cx, cy + root + 18, 'pinion root 43.75 — the tip never reaches: 1.25 mm of daylight', 10.5, c502.tealInk, 'middle'))
-  g.push(tomQHalo(wx, cy - 105 * sc - 10, 'wheel addendum circle 105', 10.5, c502.amber, 'middle'))
-  g.push(tomQTxt(400, 296, 'fig s2 — clearance is structural: a − RA = 150 − 105 = 45 > 43.75 by the 0.25m the systems table guarantees', 11, c502.mid))
+  g.push(tomQHalo(wx, 130, 'wheel addendum circle 105', 10.5, c502.amber, 'middle'))
+  g.push(tomQHalo(400, 24, "SOL. — THE MATING TIP'S CLOSEST PASS: 45 mm FROM THE PINION CENTRE vs A 43.75 mm ROOT", 11.5, c502.ink))
+  g.push(tomQHalo(400, 296, 'fig s2 — clearance is structural: a − RA = 150 − 105 = 45 > 43.75 by the 0.25m the systems table guarantees', 11, c502.mid))
   return tomQSvg(800, 310, 'Clearance ledger', g.join(''))
 }
 // local helper for s2: the pinion base circle at scale
@@ -1241,10 +1256,10 @@ const tomRF2 = (): string => {
   g.push(tomRDot(px, cy, c503.amber, 5))
   g.push(tomRHalo(px + 4, cy + 20, 'P', 12, c503.amber))
   g.push(tomRHalo(px - 6, cy - 26, 'v = 1.0 m s⁻¹', 10.5, c503.amber, 'middle'))
-  g.push(tomRHalo(o1, cy - 50 * sc - 10, 'rb 46.985 (dashed)', 10, c503.tealInk, 'middle'))
-  g.push(tomRHalo(o2, cy - 100 * sc - 10, 'Rb 93.969 (dashed)', 10, c503.tealInk, 'middle'))
-  g.push(tomRHalo(o1, cy + 50 * sc + 16, 'r 50', 10, c503.ink, 'middle'))
-  g.push(tomRHalo(o2, cy + 100 * sc + 16, 'R 100', 10, c503.ink, 'middle'))
+  g.push(tomRHalo(o1, cy - 50 * sc - 10, 'rb 46.985 (dashed)', 10.5, c503.tealInk, 'middle'))
+  g.push(tomRHalo(o2, cy - 100 * sc - 10, 'Rb 93.969 (dashed)', 10.5, c503.tealInk, 'middle'))
+  g.push(tomRHalo(o1, cy + 50 * sc - 14, 'r 50', 10.5, c503.ink, 'middle'))
+  g.push(tomRHalo(o2, cy + 100 * sc - 14, 'R 100', 10.5, c503.ink, 'middle'))
   g.push(tomRTxt(400, 288, 'fig 5.3.2 — the no-slip instant: solid pitch circles carry 1.0 m s⁻¹ at P; dashed base circles carry the law', 11, c503.mid))
   return tomRSvg(800, 300, 'No-slip at the pitch point', g.join(''))
 }
@@ -1295,15 +1310,14 @@ const tomRF4 = (): string => {
   g.push(tomRLine(x0, y0, x0 + w, y0, c503.ink, 2))
   g.push(tomRLine(fx(0), y0, fx(0), y0 - h - 14, c503.sep, 1.6, '5 4'))
   g.push(tomRHalo(fx(0), y0 - h - 22, 'P: 0 — pure roll', 10.5, c503.tealInk, 'middle'))
-  const pts: string[] = []
-  for (let q = qMin; q <= qMax; q += 0.5) pts.push(`${fx(q).toFixed(1)},${fy(30 * q / 1000).toFixed(1)}`)
-  g.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c503.teal}" stroke-width="3"/>`)
+  // the V drawn from its three PINNED readings: L 0.344, zero at P, K 0.379
+  g.push(`<polyline points="${fx(qMin).toFixed(1)},${fy(0.344).toFixed(1)} ${fx(0).toFixed(1)},${y0.toFixed(1)} ${fx(qMax).toFixed(1)},${fy(0.379).toFixed(1)}" fill="none" stroke="${c503.teal}" stroke-width="3"/>`)
   g.push(tomRDot(fx(qMax), fy(0.379), c503.amber, 4.5))
   g.push(tomRHalo(fx(qMax) - 10, fy(0.379) - 10, 'K 0.379', 10.5, c503.amber, 'middle'))
   g.push(tomRDot(fx(qMin), fy(0.344), c503.orange, 4.5))
   g.push(tomRHalo(fx(qMin) + 58, fy(0.344) + 16, 'L 0.344', 10.5, c503.orange, 'middle'))
   g.push(tomRHalo(x0 + w / 2, y0 + 20, 'QP, mm  (wheel side ← → pinion side)', 10.5, c503.mid, 'middle'))
-  g.push(tomRTxt(400, 288, 'fig 5.3.4 — the friction fee\'s shape: the approach tip slides 0.035 m s⁻¹ faster than the recess tip', 11, c503.mid))
+  g.push(tomRHalo(400, 288, 'fig 5.3.4 — the friction fee\'s shape: the approach tip slides 0.035 m s⁻¹ faster than the recess tip', 11, c503.mid))
   return tomRSvg(800, 300, 'Sliding profile', g.join(''))
 }
 
@@ -1338,18 +1352,22 @@ const tomRF5 = (): string => {
 const tomRF6 = (): string => {
   const g: string[] = []
   g.push(tomRTxt(400, 24, 'THE RATIO LADDER: ONE 2:1 PAIR AS THE UNIT, COMPOUND TRAINS MULTIPLY', 11.5, c503.ink))
-  const unit = (x: number, y: number, t1: number, t2: number, label: string, col: string): void => {
-    const sc = 0.62
-    g.push(tomRCirc(x, y, (t1 / 2) * 10 * sc * 0.5 + 16, 'none', col, 2))
-    g.push(tomRCirc(x + ((t1 / 2) * 10 * sc * 0.5 + 16) + (t2 / 2) * 10 * sc * 0.5 + 16, y, (t2 / 2) * 10 * sc * 0.5 + 16, 'none', col, 2))
-    g.push(tomRHalo(x, y + (t1 / 2) * 5 * sc + 34, label, 10, col, 'middle'))
-  }
-  unit(130, 110, 20, 40, 'one pair: 2:1', c503.teal)
-  unit(400, 110, 20, 40, 'compound: 2 × 2 = 4:1', c503.amber)
-  unit(400, 190, 20, 60, 'compound: 2 × 3 = 6:1', c503.orange)
-  unit(650, 150, 20, 40, 'idler between: 2:1, direction flipped', c503.mid)
-  g.push(tomRHalo(400, 252, 'the stage-count decision — few big steps vs many small ones — opens ch.6', 11, c503.ink, 'middle'))
-  g.push(tomRTxt(400, 288, 'fig 5.3.6 — the bookkeeping beyond the pair: multiply entries, flip directions with idlers', 11, c503.mid))
+  // circles first, labels after — the halo + order law
+  const r1 = 10 * 10 * 0.45 * 0.5 + 16, r40 = 20 * 10 * 0.45 * 0.5 + 16, r60 = 30 * 10 * 0.45 * 0.5 + 16
+  g.push(tomRCirc(130, 105, r1, 'none', c503.teal, 2))
+  g.push(tomRCirc(130 + r1 + r40, 105, r40, 'none', c503.teal, 2))
+  g.push(tomRCirc(400, 105, r1, 'none', c503.amber, 2))
+  g.push(tomRCirc(400 + r1 + r40, 105, r40, 'none', c503.amber, 2))
+  g.push(tomRCirc(400, 195, r1, 'none', c503.orange, 2))
+  g.push(tomRCirc(400 + r1 + r60, 195, r60, 'none', c503.orange, 2))
+  g.push(tomRCirc(635, 150, r1, 'none', c503.mid, 2))
+  g.push(tomRCirc(635 + r1 + r40, 150, r40, 'none', c503.mid, 2))
+  g.push(tomRHalo(130, 105 + 56.5, 'one pair: 2:1', 10, c503.teal, 'middle'))
+  g.push(tomRHalo(400, 105 + 56.5, 'compound: 2 × 2 = 4:1', 10, c503.amber, 'middle'))
+  g.push(tomRHalo(400, 195 + 56.5, 'compound: 2 × 3 = 6:1', 10, c503.orange, 'middle'))
+  g.push(tomRHalo(635, 150 + 56.5, 'idler between: 2:1, direction flipped', 10, c503.mid, 'middle'))
+  g.push(tomRHalo(400, 272, 'the stage-count decision — few big steps vs many small ones — opens ch.6', 11, c503.ink, 'middle'))
+  g.push(tomRHalo(400, 290, 'fig 5.3.6 — the bookkeeping beyond the pair: multiply entries, flip directions with idlers', 11, c503.mid))
   return tomRSvg(800, 300, 'Ratio ladder', g.join(''))
 }
 

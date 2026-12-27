@@ -5879,5 +5879,15 @@
   "job": "551676",
   "fire": "07:35 IST scheduled (trace cron-agent-loop-202612271005)",
   "summary": "theory-of-machines ch.7 'Flywheels, Turning Moments and Governors' STAGED OPEN 1 of 3 — seat 7.1 'Turning-Moment Diagrams and the Flywheel' authored whole by the orchestrator direct-write on the banked spec (the wave died empty twice this fire, cycles nine-ten), assembled 1 of 3 with the chapter OPEN honest; seats 7.2-7.3 ride RUN 48 DEBT-FIRST on their banked specs (bank always-parse). REFERENCE-SCAN-FIRST ground: the Governors chapter PDF (18pp live-fetched) + Roy Mech flywheel + the exam-register formula sheet, SOURCE_LOG eng-tm-ch07-ground. pin_check_tm7.py 68/68 GREEN pre-prose; bank pushed ddc9fdd4 pre-prose. RIDER PART-PAID: the RUN 46 ch.6 SVG fix pass — all 23 issues fixed at source, re-audit 0; the sandbox recycle mid-run erased the STEP-0 pull + the first fix pass (the HSS RUN 12 precedent), state rebuilt from origin/main and ALL fixes replayed + re-audited green. verify-tm-ch07 21/21 (staged-close pattern: plannedLessons asserted honest); scoped tsc 0; eslint touched-files clean; lib:pack v148 1151 written (+1 exactly) + lib:check PASS; the ch.7 SVG audit 0 issues x8 figures; ch.5's 90-issue bank + e2e-tm5/6/7 + BUILD/routes ride RUN 48 DEBT-FIRST."
+ },
+ "engRun48": {
+  "run": "engRun48",
+  "lane": "engineering",
+  "date": "2026-12-27",
+  "job": "551676",
+  "fire": "13:35 IST scheduled (trace cron-agent-loop-202612271605)",
+  "summary": "theory-of-machines ch.7 STAGED OPEN 2 of 3: the thrice-ridden ch.5 90-issue SVG audit bank PAID at source (ch-05.ts re-audit 0 issues x 24 figures via the run-48 file:// harness; systematic fixes: clip-groups for true-scale edge-grazing circles, labels reordered after geometry with paint-order halos, badge floors to 10.5, the S1/S2 V-law polylines redrawn on their three PINNED readings 0.344/0/0.379, real off-canvas labels re-seated, F1 sc 3.4->2.1 + F2/F6 rescales); seat 7.2 'The Governor Family' (tom702) authored whole FIRST-TRY BY THE SWARM (7,554 counted words, key [0,0,1,0,3], census 3/3/3/3/2/1, 6 body + 2 solution figures, programmatic bbox audit clean); seat 7.3 agent died empty twice — 7.3 rides RUN 49 on its banked spec; ch.7 assembled 2 of 3 (ch-07.ts 153,122 B, status in-progress, plannedLessons honest); the 7.2 figure audit 4 issues caught and fixed at source (badge floor, two hyperbola loops clamped to the y-scale, one over-wide caption split) -> re-audit 0 issues x 16; verify-tm-ch07 grown to two seats 34/34 ALL GREEN; scoped tsc 0; eslint 0; lib:pack v150 1152 written (+1 exactly) + lib:check PASS; the VLM sweep (ch.5/6/7 lessons) + e2e-tm5/6/7 + BUILD/routes ride RUN 49 DEBT-FIRST.",
+  "figures": "ch.5 0 issues x 24 (was 90); ch.7 0 issues x 16",
+  "pack": "v150, 1152 written (+1 exactly)"
  }
 }

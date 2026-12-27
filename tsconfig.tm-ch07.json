@@ -5,6 +5,7 @@
   },
   "include": [
     "src/data/library/books/engineering/theory-of-machines/ch-07.ts",
-    "src/data/library/books/engineering/theory-of-machines/book.ts"
+    "src/data/library/books/engineering/theory-of-machines/book.ts",
+    "src/data/library/books/engineering/theory-of-machines/ch-05.ts"
   ]
 }
