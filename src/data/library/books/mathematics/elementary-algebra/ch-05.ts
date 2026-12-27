@@ -56,11 +56,11 @@ function balanceMovesSvg(): string {
   )
   parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
   // header band
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the balance principle</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">an equation is a scale in balance — every lawful move touches BOTH members the same way</text>')
   // LEFT panel: the scale
-  parts.push('<rect x="30" y="84" width="330" height="200" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="84" width="330" height="200" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="106" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">the claim as a scale: x + 3 = 8</text>')
   // beam + fulcrum
   parts.push('<rect x="60" y="136" width="270" height="8" rx="3" fill="none" stroke="#059669" stroke-width="1"/>')
@@ -81,7 +81,7 @@ function balanceMovesSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="285" y="215" font-size="10.5" fill="#1e293b" text-anchor="middle">right member: 8</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="262" font-size="11" fill="#64748b" text-anchor="middle" font-weight="700">level pans — the claim is TRUE at that x</text>')
   // RIGHT panel: the four lawful moves
-  parts.push('<rect x="400" y="84" width="290" height="200" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="400" y="84" width="290" height="200" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="106" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">the four lawful moves</text>')
   const moves: [string, string][] = [
     ['add the SAME quantity', 'to both members'],
@@ -96,7 +96,7 @@ function balanceMovesSvg(): string {
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="${y + 29}" font-size="10" fill="#059669" text-anchor="middle">${sub}</text>`)
   })
   // collection band
-  parts.push('<rect x="30" y="300" width="660" height="32" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="300" width="660" height="32" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<rect x="60" y="305" width="200" height="22" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="320" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">lawful moves keep the balance</text>')
   parts.push('<rect x="300" y="305" width="200" height="22" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
@@ -120,11 +120,11 @@ function verdictStripSvg(): string {
   )
   parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
   // header band
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">three kinds of assertion — one census</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">test the claim at a spread of values; the PATTERN of the verdicts sorts the assertion</text>')
   // row 1: identity
-  parts.push('<rect x="30" y="84" width="660" height="64" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="84" width="660" height="64" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<rect x="45" y="96" width="170" height="40" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="113" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">an identity</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="128" font-size="9.5" fill="#059669" text-anchor="middle">true at EVERY value</text>')
@@ -132,7 +132,7 @@ function verdictStripSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="113" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">(x + 1)² = x² + 2x + 1 — census: 6 of 6 true</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="128" font-size="10" fill="#059669" text-anchor="middle">3.3’s charter read forward — the solution set is EVERY number (5.3’s third verdict)</text>')
   // row 2: conditional equation
-  parts.push('<rect x="30" y="156" width="660" height="64" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="156" width="660" height="64" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<rect x="45" y="168" width="170" height="40" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="185" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">a conditional equation</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="200" font-size="9.5" fill="#059669" text-anchor="middle">true at SOME values</text>')
@@ -140,7 +140,7 @@ function verdictStripSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="185" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">x + 3 = 8 — census: 1 of 6 true (only x = 5)</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="200" font-size="10" fill="#059669" text-anchor="middle">the solving chapters’ home ground — the solution set is {5}</text>')
   // row 3: contradiction
-  parts.push('<rect x="30" y="228" width="660" height="64" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="228" width="660" height="64" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<rect x="45" y="240" width="170" height="40" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="257" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">a contradiction</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="272" font-size="9.5" fill="#059669" text-anchor="middle">true at NO value</text>')
@@ -148,7 +148,7 @@ function verdictStripSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="257" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">x + 1 = x + 2 — census: 0 of 6 true</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="272" font-size="10" fill="#059669" text-anchor="middle">subtract x lawfully and 1 = 2 remains — a false claim with no x in it (5.3’s second verdict)</text>')
   // collection band
-  parts.push('<rect x="30" y="300" width="660" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="300" width="660" height="40" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<rect x="60" y="308" width="240" height="24" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="324" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">the census is a preview instrument</text>')
   parts.push('<rect x="360" y="308" width="240" height="24" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
@@ -389,6 +389,86 @@ function verdictLinesSvg(): string {
   return parts.join('')
 }
 
+/* RUN 67 Pass C solution figures (lesson 5.1) — every drawn value computed
+ * from the solution's OWN numbers and code-verified before drawing:
+ * probes x+1=4 at x ∈ {0..5} → only x=3 true; after ×0 → 0=0 all six pass;
+ * the walk 5x−4=12−x → 6x−4=12 → 6x=16 → x=16/6=8/3 → check 28/3=28/3. */
+function x0FlattenCensusSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two probe censuses: the honest claim x plus 1 equals 4 passes exactly one probe of six (x equals 3); after multiplying both members by 0 the flattened line 0 equals 0 passes all six — the infinity was manufactured by an unlawful move">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="300" fill="transparent"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" font-size="13" font-weight="700" fill="#0f766e" text-anchor="middle">six probes, two claims — one unlawful move manufactured the infinity</text>')
+  // left panel — the honest claim
+  parts.push('<rect x="20" y="48" width="330" height="228" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="185" y="76" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle">x + 1 = 4</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="185" y="96" font-size="11" fill="#64748b" text-anchor="middle">probe x = 0 … 5 — exactly one true</text>')
+  const passL = [false, false, false, true, false, false]
+  passL.forEach((ok, i) => {
+    const cx = 52 + i * 48
+    parts.push(`<rect x="${cx}" y="118" width="36" height="30" rx="6" fill="${ok ? '#0f766e' : 'none'}" stroke="${ok ? '#0f766e' : '#dc2626'}" stroke-width="1.5"/>`)
+    parts.push(`<text x="${cx + 18}" y="139" font-size="13" font-weight="700" fill="${ok ? '#ffffff' : '#dc2626'}" text-anchor="middle"${ok ? '' : ' stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"'}>${i}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 18}" y="166" font-size="10.5" fill="${ok ? '#166534' : '#b91c1c'}" text-anchor="middle" font-weight="700">${ok ? 'true' : 'false'}</text>`)
+  })
+  parts.push('<rect x="88" y="186" width="194" height="34" rx="17" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="185" y="208" font-size="12.5" font-weight="700" fill="#92400e" text-anchor="middle">solution set {3}</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="185" y="244" font-size="11" fill="#166534" text-anchor="middle">1 of 6 probes passes — a real claim</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="185" y="264" font-size="11" fill="#64748b" text-anchor="middle">substitution confirms: 3 + 1 = 4 ✓</text>')
+  // right panel — the flattened claim
+  parts.push('<rect x="370" y="48" width="330" height="228" rx="8" fill="none" stroke="#dc2626" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="76" font-size="14" font-weight="700" fill="#b91c1c" text-anchor="middle">0 = 0  (both members × 0)</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="96" font-size="11" fill="#64748b" text-anchor="middle">the same six probes — all six pass</text>')
+  for (let i = 0; i < 6; i++) {
+    const cx = 402 + i * 48
+    parts.push(`<rect x="${cx}" y="118" width="36" height="30" rx="6" fill="#0f766e" stroke="#0f766e" stroke-width="1.5"/>`)
+    parts.push(`<text x="${cx + 18}" y="139" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">${i}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 18}" y="166" font-size="10.5" fill="#166534" text-anchor="middle" font-weight="700">true</text>`)
+  }
+  parts.push('<rect x="430" y="186" width="210" height="34" rx="17" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="208" font-size="12.5" font-weight="700" fill="#92400e" text-anchor="middle">"every number" — empty</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="244" font-size="11" fill="#b91c1c" text-anchor="middle">6 of 6 pass — the line says NOTHING</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="264" font-size="11" fill="#64748b" text-anchor="middle">the move broke equivalence: k = 0</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function balanceWalk5xSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The balance walk for 5x minus 4 equals 12 minus x: add x to both members to get 6x minus 4 equals 12, add 4 to both members to get 6x equals 16, divide both members by 6 to get x equals 16 over 6 equals 8 over 3, and the check shows 28 over 3 on both members">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="240" fill="transparent"/>')
+  const stations: Array<[string, number, string, string]> = [
+    ['5x − 4 = 12 − x', 76, '#f59e0b', 'the claim'],
+    ['6x − 4 = 12', 216, '#0d9488', '+x both'],
+    ['6x = 16', 356, '#0d9488', '+4 both'],
+    ['x = 16/6 = 8/3', 496, '#0f766e', '÷ 6 (6 ≠ 0)'],
+    ['28/3 = 28/3', 636, '#16a34a', 'check both'],
+  ]
+  // arrows first; move-labels ride ABOVE the box row (y=84) so their bboxes never touch a station rect
+  for (let i = 0; i < 4; i++) {
+    const x0 = stations[i][1] + 62
+    const x1 = stations[i + 1][1] - 62
+    parts.push(`<line x1="${x0}" y1="120" x2="${x1 - 6}" y2="120" stroke="#5eead4" stroke-width="2"/>`)
+    parts.push(`<polygon points="${x1},120 ${x1 - 8},115 ${x1 - 8},125" fill="#0d9488"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x0 + x1) / 2}" y="84" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">${stations[i + 1][3]}</text>`)
+  }
+  stations.forEach(([txt, cx, ring, tag], i) => {
+    const w = 128
+    const x = cx - w / 2
+    const fill = i === 4 ? '#dcfce7' : i === 3 ? '#fef3c7' : '#fdfbf5'
+    parts.push(`<rect x="${x}" y="96" width="${w}" height="48" rx="8" fill="${fill}" stroke="${ring}" stroke-width="1.8"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="125" font-size="13.5" font-weight="700" fill="#1e293b" text-anchor="middle">${txt}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="140" font-size="9.5" fill="#64748b" text-anchor="middle">${tag}</text>`)
+  })
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="36" font-size="13" font-weight="700" fill="#0f766e" text-anchor="middle">the balance walk for 5x − 4 = 12 − x — every arrow touches BOTH members</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="188" font-size="11" fill="#166534" text-anchor="middle">check exactly: 5 · 8/3 − 4 = 40/3 − 12/3 = 28/3 and 12 − 8/3 = 36/3 − 8/3 = 28/3 ✓</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="210" font-size="11" fill="#64748b" text-anchor="middle">solutions need not be whole: the beam rests level at a fraction</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
 export const chapter05: Chapter = {
   number: 5,
   slug: 'linear-equations-one-variable',
@@ -461,6 +541,13 @@ export const chapter05: Chapter = {
         { kind: 'para', text: 'The moves chain, and the chain is the theorem in action. Settling $3x + 2 = 17$ is two links: subtract 2 from both members ($3x = 15$), then divide both members by 3 ($x = 5$) — and the final line is equivalent to the original, so the solution set of the FIRST claim is exactly $\\{5\\}$. Formally, with the arrows running in both directions:' },
         { kind: 'equation', latex: 'a s + b = c s + d \\;\\iff\\; (a s + b) + k = (c s + d) + k \\;\\iff\\; k\\,(a s + b) = k\\,(c s + d) \\;\\; (k \\neq 0)', note: 'the equivalence arrows run BOTH ways — that is what makes the final dressed-down line a complete answer rather than a hint (the chain the derivation below proves step by step).' },
         { kind: 'para', text: 'Why each arrow is true: because $A$ and $B$ name the SAME number when the claim holds, and the laws of arithmetic act on the number, not the notation. Adding $k$ to two equal numbers gives two equal numbers (addition is well-defined — equal inputs, equal outputs, the law ANS proved when it built the rationals). Subtracting $k$ is adding $-k$. Multiplying two equal numbers by $k$ gives two equal numbers; dividing is multiplying by $1/k$, which exists exactly when $k \\neq 0$ — the division law’s one boundary, the same exclusion ANS 9.3 made central. The moves feel like rules about equations; they are theorems about equality, borrowed wholesale from the number systems that already earned them.' },
+        { kind: 'para', text: 'The picture behind the word "balance" is worth slowing down for, because the craft image carries the whole law in one glance. In the print below, the two pans hang at exactly the same height and carry exactly the same single load — one cube on each side, and the beam rests level. Nothing about the scale knows or cares what the cubes are made of; it only reports that the two sides weigh the same. An equation is precisely that report: the equals sign is the fulcrum, the two members are the two pans, and a lawful move is taking the SAME cube off both pans (or putting the same new cube onto both, or doubling both loads, or halving both) — any of those leaves the beam level, because you did the same thing to equal weights. A move that touched only one pan would tip the beam, and a move that touched one pan harder than the other would too — which is exactly the $k \\neq 0$ fine print on the division move, the one way to "do the same thing" that can quietly break equality.' },
+        {
+          kind: 'image',
+          caption: 'The balance principle as a craft scene: a two-pan scale resting level, one identical cube on each pan — the equals sign is the fulcrum, the members are the pans, and every lawful move takes the same load from (or gives the same load to) BOTH sides, so the beam never tips. The scene carries the BALANCE; the four moves and their $k \\neq 0$ fine print live in the diagram and the equation beside it.',
+          src: '/figures/elementary-algebra/al-what-an-equation-is-the-balance-principle.webp',
+          alt: 'A layered paper-cut collage in warm cream, amber, burnt orange and deep teal: a centered two-pan balance scale with its beam perfectly level, one identical small amber paper cube sitting on each of the two round pans hung by thin strings, over layered cut-paper hills and a paper sun.',
+        },
         { kind: 'figure', caption: 'The balance principle: the equals sign as fulcrum, and the four lawful moves — every one of them touches both members the same way.', svg: balanceMovesSvg() },
         {
           kind: 'derivation',
@@ -719,6 +806,12 @@ export const chapter05: Chapter = {
                   'Hence $x = 8/3$ — solutions need not be whole; the check is exact in fractions either way.',
                 ],
                 answer: '$x = 8/3$',
+                figures: [
+                  {
+                    caption: 'The balance walk for THIS solution: five stations from the raw claim to the level check — +x both, +4 both, ÷ 6 (lawful, 6 ≠ 0), and the exact fraction check 28/3 = 28/3 that confirms x = 8/3. Every arrow touches both members; the beam never tips.',
+                    svg: balanceWalk5xSvg(),
+                  },
+                ],
               },
             ],
           },
@@ -734,6 +827,12 @@ export const chapter05: Chapter = {
                   'Hence the report is wrong: exactly one value ($x = 3$) settles the original; the ×0 move manufactured the infinity.',
                 ],
                 answer: 'unlawful move — the true solution set is $\\{3\\}$, not every number',
+                figures: [
+                  {
+                    caption: 'The census that prices the error: the honest claim x + 1 = 4 passes exactly ONE of six probes (x = 3), while the flattened 0 = 0 passes ALL six and so names nothing — the "every number" verdict was manufactured by the unlawful ×0 move, exactly the k ≠ 0 clause of the move-equivalence theorem.',
+                    svg: x0FlattenCensusSvg(),
+                  },
+                ],
               },
               {
                 q: 'Name the lawful move that settles $5x = 20$, and the field law that makes it reversible.',

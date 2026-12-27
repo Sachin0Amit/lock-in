@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-28 02:58:57 (Asia/Kolkata)",
+  "generated": "2026-12-28 04:18:46 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -5724,7 +5724,7 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6772,
+                "words": 6771,
                 "readMins": 34,
                 "concepts": [
                   "Śūnya",
@@ -5789,7 +5789,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 17002
+            "words": 17001
           },
           {
             "number": 10,
@@ -7211,8 +7211,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5027,
-                "readMins": 25,
+                "words": 5396,
+                "readMins": 27,
                 "concepts": [
                   "the equation as an assertion",
                   "members and the unknown",
@@ -7242,7 +7242,7 @@
                   "cengage-jee-style"
                 ],
                 "blockCounts": {
-                  "para": 18,
+                  "para": 19,
                   "heading": 5,
                   "list": 2,
                   "terms": 1,
@@ -7250,6 +7250,7 @@
                   "figure": 2,
                   "callout": 5,
                   "equation": 2,
+                  "image": 1,
                   "derivation": 2,
                   "example": 4,
                   "formula": 3,
@@ -7420,7 +7421,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 14024
+            "words": 14393
           },
           {
             "number": 6,
@@ -112134,13 +112135,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 737,
-      "totalLines": 913355,
+      "totalLines": 913460,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 868460,
+        "src/data/library (content model + books)": 868565,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -217254,6 +217255,158 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "b77c77dfc42226248ee862d922192bd2c51fc65c",
+      "short": "b77c77df",
+      "date": "2026-12-27 21:27",
+      "message": "maths RUN 160 close: coordinate-geometry ch.5 'The Parabola' CLOSED COMPLETE 3 of 3 — seat 5.3 authored ELI5 (amendment 17's first maths lesson): 6,146 words, pins 53-T1..T11, equations (5.21)-(5.30), 7 body + 3 solution figures; the three quiz keys re-seated FREE vs the LIVE 1,152-key census (10024/13212/10043 — the RUN 159 planned keys taken by dld-map-method-two-three-vars + the-linux-practice-pole; pure option reorders, FIRST-SHIPPED-STANDS); banked 5.2 enriched 4,956->6,023 words over its floor (pin-derived paras + exercises); 5.1 four-forms pile-up fixed 39->1 + construction re-laid; verify-book6-ch05 78/78 (18,347 chapter words); pack 1155 (+3 exactly); build exit 0 on the chrome-kill OOM law; e2e-cg5 8/8 (keys 10024/13212/10043, light+dark+390); 5.3 figure gate 7x0 (svg4 one-sided-axis rewrite); residual ch.5 flags + the ch.4/ch.3 expanded audits + ch.1 VLM sweep -> RUN 161 DEBT-FIRST; ledgers + pointer -> RUN 161 (ch.6 'The Ellipse' whole-chapter, ELI5-voiced seats); echo state quarantined as the RUN 160 STEP 0 stash (0 work destroyed); no token in any file",
+      "filesChanged": 24,
+      "insertions": 5310,
+      "deletions": 1421,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1014,
+          "del": 991
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 337,
+          "del": 398
+        },
+        {
+          "path": "docs/research/cg-ch05-wip/CG_CH05_MASTER_PLAN.md",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/cg-ch05-wip/part-cg501-body.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "docs/research/cg-ch05-wip/part-cg501-helpers.ts",
+          "add": 9,
+          "del": 4
+        },
+        {
+          "path": "docs/research/cg-ch05-wip/part-cg502-body.ts",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch05-wip/part-cg503-body.ts",
+          "add": 476,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch05-wip/part-cg503-helpers.ts",
+          "add": 345,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch05-wip/spec-cg503.md",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cg5.py",
+          "add": 185,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-svg-overlaps.sh",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cg5.sh",
+          "add": 124,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book6-ch05.ts",
+          "add": 180,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/coordinate-geometry/book.ts",
+          "add": 6,
+          "del": 17
+        },
+        {
+          "path": "src/data/library/books/mathematics/coordinate-geometry/ch-05.ts",
+          "add": 2395,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.cg-ch05.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "dbc71b1c47a7fe1a8298bfd8996a9a533719a99f",
+      "short": "dbc71b1c",
+      "date": "2026-12-27 21:29",
+      "message": "maths RUN 160 push record — rebased over eng RUN 49 (99e31333..5fcca77d rejected first push -> fetch/rebase/union ledgers/re-gate 78/78 + pack 1156/lib:check PASS -> 5fcca77d..b77c77df synced; ls-remote == HEAD == b77c77df; no token)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -217263,17 +217416,17 @@
     "chaptersWritten": 258,
     "chaptersInProgress": 0,
     "lessonsWritten": 1156,
-    "wordsAuthored": 8874542,
+    "wordsAuthored": 8874910,
     "termsDefined": 10291,
     "quizItems": 5780,
     "exerciseQuestions": 13338,
     "blockTotals": {
-      "para": 26732,
+      "para": 26733,
       "callout": 7161,
       "heading": 7667,
       "list": 993,
       "terms": 1474,
-      "image": 155,
+      "image": 156,
       "equation": 1329,
       "figure": 4353,
       "derivation": 1801,

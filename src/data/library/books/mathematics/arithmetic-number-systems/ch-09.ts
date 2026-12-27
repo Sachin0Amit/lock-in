@@ -75,7 +75,13 @@ function compressionLadderSvg(): string {
     x += 14
   }
   run('lotus', 3, 26, '3 × 1000')
-  run('coil', 2, 26, '2 × 100')
+  // zero hundreds: the writing system draws NOTHING for the empty place — dashed witness only
+  {
+    const zw = 26
+    parts.push(`<rect x="${x}" y="${y2 - 10}" width="${zw}" height="20" rx="4" fill="none" stroke="#5eead4" stroke-width="1" stroke-dasharray="3 3"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + zw / 2}" y="${y2 + 32}" font-size="11" fill="#0d9488" text-anchor="middle">0 × 100</text>`)
+    x += zw + 10 + 14
+  }
   run('heel', 2, 24, '2 × 10')
   run('stroke', 7, 10, '7 × 1')
   parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="48" y="${y2 - 22}" font-size="12" fill="#0d9488">hieroglyphs — a symbol per scale, repeated per digit</text>`)
@@ -295,7 +301,7 @@ function capstone3601Svg(): string {
   )
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle">One number, five systems: 3,601</text>')
   const rows: Array<[string, string, string, string]> = [
-    ['Hieroglyphs', '3 fingers, 6 coils, 1 stroke', '10 symbols — the empty tens place', 'simply vanishes'],
+    ['Hieroglyphs', '3 lotuses, 6 coils, 1 stroke', '10 symbols — the empty tens place', 'simply vanishes'],
     ['Roman', 'MMMDCI', '6 letters — additive classes, no zero', 'is ever needed'],
     ['Babylonian', '⟨1, 0, 1⟩', 'the tens place is a bare gap — the string', 'also reads 216,060, or 60 + 1/60'],
     ['Mayan', '⟨10, 0, 1⟩', 'the shell pins the gap — but on the pure', 'ladder the same string reads 4,001'],
@@ -309,7 +315,7 @@ function capstone3601Svg(): string {
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="424" y="${y + 19}" font-size="10.5" fill="#0d9488">${note1}</text>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="424" y="${y + 34}" font-size="10.5" fill="#0d9488">${note2}</text>`)
   })
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="332" font-size="11" fill="#d97706" text-anchor="middle">only the decimal name is a single number — the tenth digit pins every scale</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="332" font-size="11" fill="#d97706" text-anchor="middle">only the decimal name is a single number — the zero digit pins every scale</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -1434,7 +1440,7 @@ export const chapter09: Chapter = {
           kind: 'example',
           title: 'The capstone exhibit: write 3,601 in all five systems of this chapter, and say what each does with the empty tens place',
           steps: [
-            'Hieroglyphs (9.1): 3 pointed fingers + 6 coils of rope + 1 stroke — 10 symbols; the tens place holds nothing and the additive string simply skips it.',
+            'Hieroglyphs (9.1): 3 lotuses + 6 coils of rope + 1 stroke — 10 symbols; the tens place holds nothing and the additive string simply skips it.',
             'Roman (9.1): MMMDCI — 6 letters; additive classes again, no zero needed, the classical ceiling 3,999 comfortably respected.',
             'Babylonian (9.2): $3{,}601 = 1 \\cdot 3{,}600 + 0 \\cdot 60 + 1 = \\langle 1, 0, 1 \\rangle$ — the middle place is a bare GAP. The zeroless string «1 1» names the whole family $\\{3{,}601 \\cdot 60^j\\}$: also $216{,}060$, or $12{,}963{,}600$, or $60 + 1/60$.',
             'Mayan (9.2): on the calendar ladder $3{,}601 = 10 \\cdot 360 + 0 \\cdot 20 + 1 = \\langle 10, 0, 1 \\rangle$ — the shell pins the gap; on the pure ladder the same string reads $4{,}001$, a gap of $400 = 10 \\cdot (400 - 360)$. The kink doubles the string.',
@@ -1607,7 +1613,7 @@ export const chapter09: Chapter = {
                 {
                   q: 'Write 2,807 in all five systems. Which systems need no zero for it, and why?',
                   solution: [
-                    'Hieroglyphs: 2 fingers + 8 coils + 0 tens (skipped) + 7 strokes = 17 symbols.',
+                    'Hieroglyphs: 2 lotuses + 8 coils + 0 tens (skipped) + 7 strokes = 17 symbols.',
                     'Roman: MMDCCCVII — 9 letters.',
                     'Babylonian: $2{,}807 = 46 \\cdot 60 + 47 = \\langle 46, 47 \\rangle$ — 4 corner + 6 vertical = 10 wedges, then 4 corner + 7 vertical = 11 wedges: 21 wedges, no internal gap for THIS number.',
                     'Mayan (calendar ladder): $2{,}807 = 7 \\cdot 360 + 14 \\cdot 20 + 7 = \\langle 7, 14, 7 \\rangle$ — 1 bar + 2 dots, 2 bars + 4 dots, 1 bar + 2 dots.',

@@ -844,7 +844,9 @@ console.log('(M) figure geometry audits')
     { y: 240, count: '4 digits' },
   ]
   ok(rows.every((r) => r.y > 20 && r.y < H - 20), 'M: fig 9.1-1 rows inside the viewBox')
-  // row 2: 3 lotus + 2 coils + 2 heels + 7 strokes, laid left to right with gaps ≥ 10px
+  // row 2: 3 lotus + 0 coil (the EMPTY hundreds place — dashed witness, no glyphs) + 2 heels + 7 strokes
+  // (RUN 67 fix: the old pin drew 2 coils for the zero hundreds — 14 glyphs vs the 12 claimed;
+  //  hieroglyphs write nothing for the empty place, so the row draws a dashed witness box instead)
   const glyphs: { x: number; w: number; t: string }[] = []
   let x = 48
   const place = (w: number, t: string) => {
@@ -853,15 +855,16 @@ console.log('(M) figure geometry audits')
   }
   for (let i = 0; i < 3; i++) place(26, 'lotus')
   x += 14
-  for (let i = 0; i < 2; i++) place(26, 'coil')
-  x += 14
+  const zeroBoxX = x // dashed witness 26 wide — NO coil glyphs drawn
+  x += 26 + 10 + 14
   for (let i = 0; i < 2; i++) place(24, 'heel')
   x += 14
   for (let i = 0; i < 7; i++) place(10, 'stroke')
-  ok(x < 560, 'M: fig 9.1-1 the 12-glyph run ends at x = ' + x + ' < 560, clear of the right-margin counter')
+  ok(x < 560, 'M: fig 9.1-1 the 12-glyph run (3 lotus + 2 heels + 7 strokes) ends at x = ' + x + ' < 560, clear of the right-margin counter')
+  ok(glyphs.length === 12, 'M: fig 9.1-1 exactly 12 glyphs drawn (3 + 0 + 2 + 7 = 12 — the zero place is a dashed witness, not a glyph)')
   let overlap = false
   for (let i = 1; i < glyphs.length; i++) if (glyphs[i].x < glyphs[i - 1].x + glyphs[i - 1].w) overlap = true
-  ok(!overlap, 'M: fig 9.1-1 no two glyph boxes overlap (min gap 10px)')
+  ok(!overlap && glyphs[3].x >= zeroBoxX + 26, 'M: fig 9.1-1 no two glyph boxes overlap and the heel run clears the dashed zero-witness box')
   // value check: what the row draws is 3,027
   eq(3 * 1000 + 0 * 100 + 2 * 10 + 7, 3027, 'M: fig 9.1-1 the drawn multiset 3·1000 + 0·100 + 2·10 + 7 = 3,027')
 }
@@ -1140,7 +1143,7 @@ ok(1 / 4.237e-7 > 2e6, 'L: L4-2 the diagonal ratio is accurate to about one part
     for (const u of units) { s += Math.floor(n / u); n %= u }
     return s
   }
-  eq(hierCount(3601), 10, 'Q: Q-1 3,601 in hieroglyphs = 10 symbols (3 fingers + 6 coils + 1 stroke); the empty tens vanish')
+  eq(hierCount(3601), 10, 'Q: Q-1 3,601 in hieroglyphs = 10 symbols (3 lotuses + 6 coils + 1 stroke); the empty tens vanish')
   eq(hierCount(2807), 17, 'Q: Q-1 2,807 in hieroglyphs = 17 symbols (2 + 8 + 0 + 7)')
 }
 // Q-2: the Roman spellings (canonical subtractive, both ≤ 3,999)

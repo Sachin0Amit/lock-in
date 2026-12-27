@@ -4697,3 +4697,13 @@ raw law d² = 53 = 1 + 52 both demand it; the shipped circle is x² + y² − 14
 ## 2026-12-28 — maths RUN 160 provenance
 - ground REUSED per the ledger-economy law: key `cg-ch05-ground` (banked RUN 159: Cengage M3-05 Tesseract-OCR corpus `docs/research/cg-ch05-wip/ref-m3-05-ocr.txt` + OpenStax College Algebra 2e §8.3 + AMSI 'Chords, tangents and normals'); ZERO new downloads this fire.
 - NEW instrument logged: the assembly-time LIVE-CENSUS quiz-key probe (bun -e over allBooks' shipped lessons, 1,152 keys / 811 distinct) — caught the RUN 159 stale-tree probe's collisions (34012/20431 = dld-map-method-two-three-vars; 41203 = the-linux-practice-pole/os-windows-pole) before shipping; re-seat by pure option reorder.
+## 2026-12-28 — figures lane run 67 (Pass B raster, elementary-algebra 5.1)
+
+| item | detail |
+|---|---|
+| file | public/figures/elementary-algebra/al-what-an-equation-is-the-balance-principle.webp (122,314 B, 1344x768, q88) |
+| tool | z-ai image (generate), slot-4 paper-cut layered collage per FIGURES_LANE_POINTER.json styleRotation |
+| prompt | Flat layered paper-cut collage, perfectly symmetrical composition, clean vector-like cut-paper edges with absolutely no texture or grain: centered front view of a two-pan balance scale, beam exactly horizontal, two round pans hanging at exactly the same height by thin strings, each pan holding one identical small amber paper cube, layered cream and warm amber and burnt orange and deep teal paper shapes arranged as a simple backdrop of hills and sun, soft shadow between each paper layer, cozy handcrafted children-book craft style, no text, no letters, no numbers, no words, no labels |
+| generation trail | gen-1 PASS-with-nits REJECTED on strict gate (pans' stacks carried mismatched top-book colors — weakens the identical-members pedagogy; style drifted woodcut); gen-2 FAIL (beam tilted left-high, photoreal 3D render not paper-cut); gen-3 SHIPPED — strict 5-point VLM PASS (no text; identical amber cube each pan; beam level; paper-cut style clean; nothing clipped) |
+| audit | 5-point VLM PASS light (prompt above); embedded as kind:'image' with teaching caption + honest alt; prose paragraph references it (never decoration-only) |
+| date | 2026-12-28 (figures lane run 67, job 557902) |
