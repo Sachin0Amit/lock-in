@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-27 06:06:25 (Asia/Kolkata)",
+  "generated": "2026-12-27 06:08:39 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -7059,8 +7059,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4026,
-                "readMins": 20,
+                "words": 4530,
+                "readMins": 23,
                 "concepts": [
                   "the factor theorem",
                   "evaluate, never divide",
@@ -7090,7 +7090,8 @@
                   "ncert-math9-ch2-polynomials"
                 ],
                 "blockCounts": {
-                  "para": 14,
+                  "para": 15,
+                  "image": 1,
                   "heading": 4,
                   "callout": 4,
                   "equation": 1,
@@ -7191,7 +7192,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 22146
+            "words": 22650
           },
           {
             "number": 5,
@@ -52890,7 +52891,7 @@
         "description": "The dynamics of engineered links: kinematic pairs, chains and inversions with degrees of freedom; velocity analysis by the instantaneous-centre and relative-velocity methods; acceleration analysis including the Coriolis engine; cams and followers designed against displacement diagrams; toothed gearing from the law of gearing to tooth interference; gear trains — simple, compound and the epicyclic craft; flywheels against turning-moment diagrams and the governor family; balancing of rotating and reciprocating masses; the gyroscopic couple priced on vehicles; and the vibrations arc — free and forced vibration of single-degree-of-freedom systems, damping and resonance, vibration isolation, whirling and critical speeds of shafts. Cross-references Engineering Mechanics (the kinetics engine), Machine Design (gears and brakes at design level) and hands off to Machine Design and Robotics and Automation.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 5,
+        "chaptersWritten": 6,
         "chapters": [
           {
             "number": 1,
@@ -54009,14 +54010,135 @@
             "slug": "gear-trains",
             "title": "Gear Trains",
             "summary": "Simple, compound and reverted trains with train-value arithmetic; the epicyclic craft — tabular and algebraic methods worked on planetary drives; torque relations in epicyclic trains; and the applications census (automotive gearboxes, differentials) that makes the arithmetic worth learning.",
-            "status": "planned",
-            "lessonsWritten": 0,
+            "status": "complete",
+            "lessonsWritten": 2,
             "plannedLessons": [
               "The Epicyclic Craft",
               "Torque in Planetary Drives"
             ],
-            "lessons": [],
-            "words": 0
+            "lessons": [
+              {
+                "id": "tom-epicyclic-craft",
+                "number": "6.1",
+                "title": "The Epicyclic Craft",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6054,
+                "readMins": 30,
+                "concepts": [
+                  "simple and compound trains recapped",
+                  "the epicyclic difference",
+                  "the tabular method",
+                  "the ring-fixed solve",
+                  "the Willis equation",
+                  "the three fixed-member arrangements",
+                  "the planet spin",
+                  "the assembly law"
+                ],
+                "objectives": [
+                  "run the tabular ledger on a planetary set and read the ring-fixed solve",
+                  "derive the Willis equation and cross-check it against the tabular rows",
+                  "price the planetary, star and solar arrangements from one arm-fixed row",
+                  "read the planet spin and the assembly law from the same ledger"
+                ],
+                "prerequisites": [
+                  "tom-velocity-ratio-bookkeeping"
+                ],
+                "sources": [
+                  "khurmi-gupta-theory-of-machines-ch13",
+                  "roymech-epicyclic-gears",
+                  "wikipedia-epicyclic-gearing",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 16,
+                  "figure": 6,
+                  "heading": 6,
+                  "callout": 3,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "theorem": 1,
+                  "insight": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "tom-torque-planetary-drives",
+                "number": "6.2",
+                "title": "Torque in Planetary Drives",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6146,
+                "readMins": 31,
+                "concepts": [
+                  "the torque balance",
+                  "the power ledger",
+                  "the housing reaction",
+                  "the reaction share",
+                  "the carrier-input flip",
+                  "torque economy of overdrives",
+                  "the applications census",
+                  "the chapter hand-off"
+                ],
+                "objectives": [
+                  "assemble the three-torque balance on a planetary set from the mesh geometry",
+                  "price the output and housing torques from the no-loss power ledger",
+                  "flip the drive and read the torque economy of the overdrive",
+                  "place the register arithmetic in the automotive applications census"
+                ],
+                "prerequisites": [
+                  "tom-epicyclic-craft"
+                ],
+                "sources": [
+                  "khurmi-gupta-theory-of-machines-ch13",
+                  "roymech-epicyclic-gears",
+                  "wikipedia-epicyclic-gearing",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 17,
+                  "figure": 6,
+                  "heading": 6,
+                  "callout": 3,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "theorem": 1,
+                  "warn": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              }
+            ],
+            "words": 12200
           },
           {
             "number": 7,
@@ -111656,14 +111778,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 734,
-      "totalLines": 907099,
+      "srcFilesTracked": 735,
+      "totalLines": 908553,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 862204,
+        "src/data/library (content model + books)": 863658,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -215255,33 +215377,454 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "1ce3d57f13d98201efd98c778be428e9ee334d16",
+      "short": "1ce3d57f",
+      "date": "2026-12-26 21:26",
+      "message": "ENG RUN 46 bank-first: TM_CH06_MASTER_PLAN + specs tom601/tom602 + pin engine 50/50 + keys probed FREE + ch.6 reference ground + the ch.4 SVG fix pass (55 issues -> 0, harness-verified) + the ch.5 audit bank (90 issues banked for RUN 47)",
+      "filesChanged": 12,
+      "insertions": 2096,
+      "deletions": 36,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch06-wip/TM_CH06_MASTER_PLAN.md",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch06-wip/ch05-audit-bank-run46.json",
+          "add": 1480,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch06-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch06-wip/refs/REFERENCE_EXTRACT.md",
+          "add": 27,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch06-wip/seated_keys.json",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch06-wip/spec-tom601.md",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch06-wip/spec-tom602.md",
+          "add": 75,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_tm6.py",
+          "add": 158,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_tm6_keys.py",
+          "add": 63,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/ch-04.ts",
+          "add": 36,
+          "del": 36
+        }
+      ]
+    },
+    {
+      "sha": "20b61d3f2c6f146a0a81e6a7abfa8713c99bb3c2",
+      "short": "20b61d3f",
+      "date": "2026-12-26 22:00",
+      "message": "ENG RUN 46: theory-of-machines ch.6 'Gear Trains' CLOSED COMPLETE 2 of 2 — seats 6.1 tom-epicyclic-craft (6,054w, key [3,0,3,2,1]) + 6.2 tom-torque-planetary-drives (6,146w, key [4,2,2,1,3]) direct-written on the banked specs (wave died empty, eighth cycle); assemble_tm6 -> 2 of 2; verify-tm-ch06 33/33; pin_check_tm6 69/69 (C6 second register, caught the 13/3 slip); scoped tsc 0; pack v147 1148 (+2 exactly); lib:check PASS; ch.6 SVG audit + e2e-tm5/tm6 + BUILD deferred to RUN 47 DEBT-FIRST",
+      "filesChanged": 18,
+      "insertions": 4454,
+      "deletions": 1041,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 9,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1024,
+          "del": 984
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 767,
+          "del": 26
+        },
+        {
+          "path": "docs/research/tm-ch06-wip/TM_CH06_MASTER_PLAN.md",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/tm-ch06-wip/part-tom601.ts",
+          "add": 584,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch06-wip/part-tom602.ts",
+          "add": 546,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch06-wip/spec-tom601.md",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/tm-ch06-wip/spec-tom602.md",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "scripts/assemble_tm6.py",
+          "add": 146,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_tm6.py",
+          "add": 40,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-tm-ch06.ts",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/book.ts",
+          "add": 7,
+          "del": 17
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/ch-06.ts",
+          "add": 1188,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.tm-ch06.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "36376c0c9bb94cbb38cecb0a50552fa81aa7cce9",
+      "short": "36376c0c",
+      "date": "2026-12-26 22:00",
+      "message": "ENG RUN 46 push record — synced 20b61d3f, tree clean, pointer at RUN 47",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5654600a685a3c5eeadfbea66e65f958e6c577e3",
+      "short": "5654600a",
+      "date": "2026-12-26 22:47",
+      "message": "figures lane: run 65 — al-factor-theorem-and-cubics 4.4 enriched (Pass A 7x blue->teal + 2 real DOM catches fixed at source -> 0 issues x8; Pass C +6 sympy-verified solution SVGs; Pass B slot-2 watercolor gen-3 SHIPPED, styleCursor 2->3; riders 4.3 site re-audit + e2e-al-43 PAID; sweep 4 ans items PAID; step-0 reconcile 698 behind, 0 novel, ff to 36376c0c)",
+      "filesChanged": 17,
+      "insertions": 903,
+      "deletions": 545,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 9,
+          "del": 26
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 75,
+          "del": 68
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 112,
+          "del": 49
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 7,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 20,
+          "del": 17
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 138,
+          "del": 377
+        },
+        {
+          "path": "public/figures/elementary-algebra/al-factor-theorem-and-cubics.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/fig65-viewport-capture.sh",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "scripts/reconcile_step0_run65.py",
+          "add": 66,
+          "del": 0
+        },
+        {
+          "path": "scripts/reconcile_step0_run65_deep.py",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "scripts/reconcile_step0_run65_hist.py",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-04.ts",
+          "add": 282,
+          "del": 7
+        }
+      ]
+    },
+    {
+      "sha": "9c4c47e2641e83980a81191ea5ab6c75fa3f3d64",
+      "short": "9c4c47e2",
+      "date": "2026-12-26 22:47",
+      "message": "figures lane: run 65 push record — 36376c0c..5654600a synced (push first-try, no collision; ls-remote == HEAD == 5654600a; no token)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "787502da7c3166a7fea3cd857606398e63d58f5b",
+      "short": "787502da",
+      "date": "2026-12-27 00:36",
+      "message": "exam-gap RUN 54 run-end: quantum-chemistry ch.4 'The Hydrogen Atom's Orbitals' CLOSED COMPLETE 6/6 — the RUN 53 debt paid in full (the ALL-SUBJECTS slot-10 chemistry visit; the STATE-time collision check NEGATIVE: the chemistry lane rides physical-chemistry ch.9, the maths lane rides coordinate-geometry ch.5). STEP 0 pull: the sandbox was stale at RUN 10 (local c21510be an ancestor of remote main 94ed1df6) — 1,325 strays stashed, reset --hard FIRST-SHIPPED-STANDS. THE WAVE: seats B/C launched one-message on the banked specs; the gateway died twice at Task-launch (context deadline exceeded); seat B 'The Orbital Census' 6,901 words engine 1324/0 first-try; seat C 'The Node Arithmetic' died empty, the part-only relaunch landed the staged part (8,091 words) and the orchestrator built the engine v-qchem403.ts itself per the run-2 precedent (79/0, Simpson recompute of the whole node register — the 3s roots (9-/+3sqrt3)/2 = 1.901924a/7.098076a, the <r> ladder, <1/r> = 1/n^2a, the virial split -27.211386/+13.605693 eV, the spherical caps 0.32332358/0.23810331/0.43857311/0.08030140, the 2p sphere integral 0.371163); two Sol.-pill example re-chains at source. ASSEMBLY 6/6: assemble_qchem4.py rewritten (the RUN 53 PRUNES GONE — prereq chains restored 4.4->[qchem-orbital-census, qchem-commutator-pair], 4.5->[qchem-node-arithmetic], 4.6->[qchem-node-arithmetic, qchem-spherical-separation]; status complete, plannedLessons removed), book.ts swap + STATUS refreshed, ch-04.ts 475,041 chars. VERIFY: verify-qchem-ch04.ts 87/87 ALL GREEN (21-key whole-book census pairwise distinct, prereq restore asserted, chapter 45,242 words). GATES: scoped tsc 0 NEW (40 pre-existing ch-01/02 sibling baseline untouched); scoped eslint 0; lib:pack 1148 written (+2 exactly) + lib:check PASS; coverage 870/870; toc 4023/4023; the prod rebuild landed on a CLEAN .next (exit 0 after four OOM rides exit 134/137 — and the ISR stale-payload law banked: the standalone serves statically-prerendered payloads, .next/cache carried stale prerenders across builds, so the honest gate is the wiped rebuild); routes 200 x4 on the standalone; SVG audit 0/0 on the final build (15 orbital-census flags fixed at source by the styling agent with the engine held at 1324/0 + 2 node-arithmetic flags fixed at source, the F2 annotation re-seated y=410); e2e-qchem4.sh 96 PASS / 0 FAIL (2 lessons x desktop-1280/mobile-390/dark, viewport set AFTER open so 390 is really ridden, dark class after open, quiz 5/5 LIVE on the pinned keys [0,1,3,3,4]/[0,1,4,0,3], KaTeX 0 errors with floors 40/35 from the observed census 53/45, figures 4+3, Sol. pills expand, no overflow at 390 AND 1280, console 0); the dev-server OOM-flap diagnosed via dmesg oom-kill (bun) — the battery ridden on the prod-standalone per the e2e-qchem3 precedent. RESEARCH DUTY: the IIT JAM 2026 Chemistry (CY) row ADDED from the OFFICIAL source fetched live (jam2026.iitb.ac.in, IIT Bombay organizing; the official syllabus_CY.pdf downloaded 559,984 bytes and parsed; syllabus 2.1 'Atomic and Molecular Structure' transcribed verbatim — the hydrogen-atom lines are exactly the chapter this fire completed); registry 67->68, add-only. LEDGERS: WORKLOG root+docs, DETAILED_LOG, SOURCE_LOG, PROGRESS examGapRun54, the pointer -> RUN 55 (DEBT-FIRST the modern-physics ch.4 14 SVG flags close-out — they rode 52->53->54, no more riding — then slot 1 mathematics statistics ch.5 whole-chapter swarm; the RUN 54 infra laws banked into the pointer), WORK_INVENTORY regenerated. No token in any file",
+      "filesChanged": 20,
+      "insertions": 4825,
+      "deletions": 1504,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 5,
+          "del": 4
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 24,
+          "del": 1
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1064,
+          "del": 985
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 181,
+          "del": 356
+        },
+        {
+          "path": "docs/research/qchem-ch04-wip/part-qchem402.ts",
+          "add": 633,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch04-wip/part-qchem403.ts",
+          "add": 604,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch04-wip/v-qchem402.ts",
+          "add": 469,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch04-wip/v-qchem403.ts",
+          "add": 221,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_qchem4.py",
+          "add": 76,
+          "del": 81
+        },
+        {
+          "path": "scripts/e2e-qchem4.sh",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "scripts/research_upgrade_run54.py",
+          "add": 69,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-qchem-ch04.ts",
+          "add": 39,
+          "del": 22
+        },
+        {
+          "path": "src/data/library/books/chemistry/quantum-chemistry/book.ts",
+          "add": 11,
+          "del": 11
+        },
+        {
+          "path": "src/data/library/books/chemistry/quantum-chemistry/ch-04.ts",
+          "add": 1275,
+          "del": 38
+        },
+        {
+          "path": "tsconfig.qchem-ch04.json",
+          "add": 22,
+          "del": 6
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 255,
+    "chaptersWritten": 256,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1148,
-    "wordsAuthored": 8815557,
-    "termsDefined": 10225,
-    "quizItems": 5740,
-    "exerciseQuestions": 13231,
+    "lessonsWritten": 1150,
+    "wordsAuthored": 8828261,
+    "termsDefined": 10242,
+    "quizItems": 5750,
+    "exerciseQuestions": 13261,
     "blockTotals": {
-      "para": 26578,
-      "callout": 7137,
-      "heading": 7610,
+      "para": 26612,
+      "callout": 7143,
+      "heading": 7622,
       "list": 993,
-      "terms": 1466,
-      "image": 153,
+      "terms": 1468,
+      "image": 154,
       "equation": 1308,
-      "figure": 4302,
+      "figure": 4314,
       "derivation": 1797,
       "table": 2340,
       "example": 3902,
-      "quiz": 1148,
-      "exercises": 1152,
+      "quiz": 1150,
+      "exercises": 1154,
       "formula": 3214,
       "algorithm": 587,
       "definition": 3,
