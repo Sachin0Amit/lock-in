@@ -554,7 +554,7 @@
  },
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-29 (exam-gap RUN 57: cell-biology ch.5 closed COMPLETE 4/4, 24,894 words; pointer -> RUN 58 medical-sciences anatomy)",
+ "updated": "2026-12-26 (figures lane run 63)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -632,7 +632,7 @@
   "disciplines": 11,
   "books": 269,
   "lessonsWritten": 1130,
-  "wordsAuthored": 8669844,
+  "wordsAuthored": 7542267,
   "termsAvailableForFlashcards": 8323,
   "totals": {
    "lessons": 139,
@@ -652,13 +652,12 @@
   "booksLive": 269,
   "plannedLessonsTotal": null,
   "notes": " 3.5 'De Moivre, Roots of Unity and the Complex Loci' (7,822 words, run 109 — the finale: the argument-addition law raised to powers. De Moivre's theorem PROVED by induction on 3.4's law, with the negative-power extension and the honest rational-exponent weakness; the nth roots of unity as the unit circle's equal spokes (the pentagon bench with exact golden-ratio coordinates, the regular n-gon, primitive roots, sum 0 by BOTH engines, product (−1)^{n−1}, the gcd common-roots law, the twelfth-roots census); the cube roots 1, ω, ω² with the full property engine (the mod-3 clock pricing ω^2026 + ω^4052 = −1, the factorisations a³±b³ and a³+b³+c³−3abc with the (2,3)→35 and (1,2,4)→49 receipts); the multi-valued nth root z^n = re^{iθ} → the n doors at equal spokes (the z³ = −8i bench with seats √3−i, 2i, −√3−i each cubing to −8i, the ω cross-check); the square-root u,v system returning as the n = 2 case (√(15+8i) = ±(4+i), √(−7−24i) = ±(3−4i)); the complex loci — the distance dictionary table, the circle z-form with centre-and-radius reads, the straight-line real-ratio derivation, the diametric circle by Thales' argument (two families), and the equilateral condition z₁²+z₂²+z₃² = z₁z₂+z₂z₃+z₃z₁ with the ω-triangle certificate and the {0,4,2+2√3 i} and counterexample {0,1,i} families; 3 figures — the pentagon, the z³ = −8i spokes, the equilateral certificate; 10 derivations; 4 formula cards; 10 Illustrations; 8 terms; 11 callouts; quiz [0,0,0,0,0]; 15 exercises L1–L6 2/2/3/3/3/2; verify-first Q 84 checks green pre-prose — the engines caught THREE real errors in their own drafting (the drafted quiz key (1+ω)(1+ω²) = 2 → the true value 1; the third spoke's principal bearing −5π/6 not 7π/6; the off-seat circle value 5 not 4); authored-audit R → A–R 853/0; the raw-dollar title class caught and fixed (11 titles re-set to unicode — headings/derivation titles/callout titles/formula names/term names render without KaTeX); e2e-aa-35 45/45 × 3 viewports, quiz 5/5 live, 727 KaTeX 0 errors, 0 raw $, 0 console errors, no overflow 390 AND 1280; overlap 0/0/0 after one real fix round (the clipped exact-coordinates note, the on-stroke 2i and O labels); VLM strict PASS (pentagon, the locus-dictionary table dark, the equilateral figure light — 2 cosmetic nits within the ≤2 rule); lib:pack v3 146 lessons / 730,261 words verify PASS. THE FIVE m2-03 FOLDS ALL CASHED — the chapter's fold ledger is CLOSED. NEXT: run 110 = the 3.R unit review, then AA ch. 4.",
-  "writtenLessons": 1139,
+  "writtenLessons": 170,
   "totalWords": 7542267,
   "words": 918871,
   "written": 1091,
   "planned": 9515,
-  "plannedLessons": 9518,
-  "figuresTotalNote": ""
+  "plannedLessons": 9518
  },
  "research": {
   "examRegistry": {
@@ -5785,6 +5784,16 @@
   "deferred": "seats 3.2 'The Coriolis Engine' / 3.3 \"Klein's Construction\" / 3.4 'Inertia Forces in Linkages: D'Alembert' to RUN 42 (DEBT-FIRST: they ride the run's front — the ground, keys and specs are already banked); the e2e-tm3 full battery (mobile-390 + dark + 5/5 quiz) + the amendment-16 SVG live audit ride RUN 42 before the 3.2 prose",
   "incident": "the sandbox recycle rolled the tree to abecc725 mid-run erasing the bank commits locally — rebuilt from origin/main c04868de per the RUN-12 precedent, engine re-run 119/119 on the restored tree; the wave law rode hard: 12 subagent launches died empty across three waves (incl. fast-tier), the seat was orchestrator-direct-written on the banked spec per the RUN 33/37/40 fallback law"
  },
+ "engRun42": {
+  "date": "2026-12-25",
+  "job": "551676",
+  "trace": "cron-agent-loop-202612251605",
+  "what": "theory-of-machines ch.3 'Acceleration Analysis' advanced to 2 of 4 — the DEBT-FIRST front paid in full (rider 1: the e2e-tm3 battery written + run over seat 3.1, 39/39; rider 2: the amendment-16 SVG live audit run over tom301's 8 figures, 25 real issues found and FIXED AT SOURCE in part-tom301.ts, re-audit 0), then seat 3.2 'The Coriolis Engine' authored COMPLETE by the orchestrator direct-write",
+  "seat": "tom302 'The Coriolis Engine' 6,064 counted words (floor 6000), quiz key [1,0,4,2,0] seated per seated_keys.json (probed FREE in RUN 41), explains >= 60, exercises 3/3/2/2/1/1 with Cengage-chain steps + answers, 6 body + 2 solution figures all code-computed SVG on the tomI/c302 family (the delta-t ledger, the two-v-omega anatomy, the four-case direction deck, the quick-return register to scale, the Coriolis overlay, the full polygon; census + recipe strips in solutions); every witness number engine-pinned (O2P 145.4656456, split 0.215968/0.5900356, omegaL 4.0561851, aCor 1.7520125, 5.0213123/4.4659466, alphaL 30.7010399, |aQ| 5.066807)",
+  "gates": "verify-tm-ch03 extended to two seats 39/39 ALL GREEN; scoped tsc (tsconfig.tm-ch03.json) 0; eslint 0 errors; lib:pack v137 PASS 1121 written (+1 exactly); BUILD exit 0; SVG audit 0 issues x 16 figures (both lessons, after the 25+6 fix pass incl. one real geometry catch: F5's a^r arrow Y-sign flipped away from O2, corrected to aim true); e2e-tm3 battery 78 PASS / 0 FAIL (both lessons x desktop 1280 / mobile 390 / dark, quiz 5/5 LIVE on both seated keys, 0 KaTeX errors, 0 console errors, no overflow at 390 and 1280)",
+  "deferred": "seats 3.3 \"Klein's Construction\" (spec-tom303.md, key [4,3,1,0,1]) and 3.4 'Inertia Forces in Linkages: D'Alembert' (spec-tom304.md, key [4,1,2,4,0]) to RUN 43 — the time budget bound after the debt front + seat 3.2 + the recycle recovery; specs/keys/ground all banked",
+  "incident": "the sandbox recycle #10 rolled the tree to abecc725 mid-run (wiping the uncommitted SVG fixes + the e2e files + node_modules); rebuilt from origin/main 29de9a10 per the RUN-12/41 precedent, fixes re-applied verbatim, all gates re-run green on the restored tree; the subagent wave died empty 4 launches (3 whole-seat + 1 fast-tier staged) — the orchestrator direct-write fallback carried the seat per the RUN 41/33/37/40 law"
+ },
  "figuresLaneRun62": {
   "date": "2026-12-25",
   "fire": "scheduled 09:35 IST slot (job 557902, fired 12:05 +08:00, trace cron-agent-loop-202612251205)",
@@ -5799,323 +5808,87 @@
   ],
   "next": "4.2 al-factoring-quadratic-trinomials, styleCursor 0 flat vector"
  },
- "examGapRun51": {
-  "run": 51,
-  "fire": "2026-12-26 03:20 +08 (job 555249, trace cron-agent-loop-202612260320)",
-  "unit": "computer-science / database-management-systems ch.6 'Storage and Indexing' WHOLE (3 of 3 lessons)",
-  "lastCompleted": {
-   "step0": "local HEAD c21510be was an ANCESTOR of origin/main 07f00d2e (remote carried ENG RUN 41/42, figures run 62, exam-gap RUN 48/49/50 + the RUN-48-era pointer -> RUN 51 cs dbms ch.6); 1,256 stray entries (the RUN-50 echo state) stashed to 'exam-gap RUN 51 STEP 0 stray quarantine' and reset --hard to 07f00d2e; collision check NEGATIVE (the cs lane on algorithms ch.6 per CS_AUTHORING_POINTER RUN 74)",
-   "unit": "pin_check_db6.py 101/101 GREEN pre-prose (pages 4096/24/4072; fee 32 B x 10,000 -> 79 pages 316.0 KiB; 86 pages 344.0 KiB archive; I/O census 11.24 vs 632 ms 56.2x; binary search 7 reads; pool 395 vs 79; the B+ teaching tree simulated - inserts 1..10 root [7] interiors [3,5]/[9], deletes 1/2/5/6 to root [7,9] leaves [0,3,4][7,8][9,10,11]; extendible walk keys 1..16 doubled at 7 and 13, g = 3, 8 slots 8 buckets; range census 3,330 slips [40,120]; the unclustered trap 26,640 ms = 2370x; clustered 29 reads 9.11 ms; hash 512 ms; LSM merge 4+4-1 = 7); keys seated [0,1,1,4,3]/[0,1,3,0,4]/[0,1,4,2,0] library-fresh vs the LIVE 782-key census",
-   "swarm": "the gateway wall: 11 subagent deaths (3 waves of 3, a single relaunch, plus the wave-2 deadline that STAGED seat B's 47/47 part before the SANDBOX RECYCLE #11 wiped it) -> the orchestrator direct-write law (RUN 33/37/40/41/42) carried all three lessons whole: 6.1 db-page-discipline (engine 46/46), 6.2 db-b-plus-trees (engine 52/52), 6.3 db-ordered-vs-hashed (engine 53/53) = 151 checks; bank-first pushed 86ddc154 mid-run after the recycle; the recycle rebuild rode the RUN-12/41 precedent (stash + reset --hard + verbatim rebuild)",
-   "assembly": "assemble_db6.py -> ch-06.ts 190,577 chars COMPLETE 3/3 + book.ts swapped (ch.6 complete, ch.7-10 planned) + STATUS refreshed + TOUCH; verify-dbms-ch06.ts 40/40 ALL GREEN (engines re-run + shipped == parts + the 30 whole-book keys pairwise distinct + library-fresh vs the LIVE bank + the 2/3/3/3/2/2 census x3 with Sol.-pill steps arrays + figure floors 4+3 + prereqs resolve + global id uniqueness + the DLD slate/TeX/minus laws)",
-   "gates": "lint 0 new (14 pre-existing in other lanes' files); scoped tsc (tsconfig.dbms-ch06.json) 0 lane errors after two real part-B type fixes (the db6ATxtMarker leftover + a derivation step text->explanation); lib:pack PASS 1126 written (+3 exactly)/8,657,335 words; lib:check PASS; routes 200 x3 on the dev server; coverage 870/870; toc 4023/4023",
-   "deferred": "the browser SVG-audit re-sweep (it caught 5+40 real SMUDGE/SELF-HALO defects in lesson A - the on-fill white-halo labels - all fixed at source: fig3/fig5 labels re-inked dark off the bars, fig1's field labels switched to the no-halo db6AFill variant) + lessons B/C's sweep + the e2e battery (quiz 5/5 live, KaTeX, dark, 390px) ride RUN 52 DEBT-FIRST per the CS RUN 75 precedent (the dev server OOM wall + the stale-bundle cache made the sweep non-deterministic this fire)"
-  },
-  "researchDuty": "the OFFICIAL GATE 2026 CSE syllabus PDF (gate2026.iitg.ac.in, IIT Guwahati) re-verified verbatim 2026-12-26: 'File organization, indexing (e.g., B and B+ trees). Transactions and concurrency control.' - exactly ch.6's ground; the gate registry row extended add-only + SOURCE_LOG cs-db-sks7e-ch9-10 banked",
-  "updated": "2026-12-26"
- },
- "examGapRun52": {
-  "run": "examGapRun52",
+ "csRun75": {
   "date": "2026-12-26",
-  "job": "555249",
-  "fire": "07:20 +08 scheduled (trace cron-agent-loop-202612260720)",
-  "chapter": "modern-physics ch.4 'X-Rays and the Compton Craft' CLOSED COMPLETE 6/6 — the ALL-SUBJECTS rotation slot 9's physics visit; 47,735 chapter words on the 157-check pinned register; the RUN 51 debt-first riders PAID (e2e-db6 battery + the dbms ch.6 SVG re-sweep, 29+12 defects fixed at source)",
-  "lessons": 6,
-  "words": 47735,
-  "verify": "verify-mod-ch04 39/39; pin_check_mod4 157/157; pack +6 = 1136; coverage 870/870; toc 4023/4023"
- },
- "engRun45": {
-  "run": "engRun45",
-  "date": "2026-12-26",
-  "job": "551676",
-  "fire": "13:35 IST scheduled (trace cron-agent-loop-202612261605)",
-  "chapter": "theory-of-machines ch.5 'Toothed Gearing' CLOSED COMPLETE 3 of 3 — the whole-chapter open + close: the verify-first ground banked whole + pushed (823ff516) BEFORE any prose; the wave died empty (3 launches, the degraded-gateway law's fifth cycle) and the orchestrator direct-write carried all three seats; assembled 3 of 3, verifier 56/56 ALL GREEN",
-  "ground": "REFERENCE-SCAN-FIRST (SOURCE_LOG eng-tm-ch05-ground): the real book Khurmi & Gupta 14e ch.12 'Toothed Gearing' pp. 382+ read to our paraphrase from the byte-identical working copy (17,852,376 bytes; untracked, step-(2d) delete at unit completion) + KHK Gear Technical Reference 'Involute Gear Profile' live-fetched + Wikipedia 'Involute gear' live-fetched + METU OCW probed negative logged; REFERENCE_EXTRACT.md banked",
-  "engine": "pin_check_tm5.py — the SPUR-PAIR register (20T pinion @ 20 rad/s, 40T wheel, m=5, phi=20deg, the engine-line continuity) — 77/77 checks 0 FAILURES pre-prose: geometry ledger, contact ledger KP 12.646 / PL 11.490 / KL 24.136 / arc 25.685 / eps 1.635 (stub 1.347), sliding ledger vs = 30*QP (0.379/0.344 tips), the rack min-teeth floors 18/32/14 derived from raw triangle geometry, our pair's interference margins 21.556/5.611 mm, systems proportions identities",
-  "keys": "probe_tm5_keys.py — 3 keys seated FREE vs the FRESH LIVE census (1139 lessons / 797 distinct, grown +3 by ch.4's own banked seats): tom501 [0,2,4,3,3] tom502 [1,1,2,0,4] tom503 [4,0,1,4,2] — pairwise 5/5/5, zero collisions vs LIVE + tm bank",
-  "seats": "5.1 tom-gearing-law-involute (~6,300 words, 6 body + 2 solution figures, key [0,2,4,3,3], helper tomP c501); 5.2 tom-tooth-terms-interference (~6,100 words, 6+2, key [1,1,2,0,4], helper tomQ c502); 5.3 tom-velocity-ratio-bookkeeping (~6,200 words, 6+2, key [4,0,1,4,2], helper tomR c503)",
-  "recycle": "THE NINTH RECYCLE ridden mid-seat: the sandbox rolled the tree back to abecc725 (the pre-pull snapshot) erasing the pull + bank commit locally — all safe on GitHub 823ff516; the tree restored ff onto origin/main, pin_check_tm5 re-run green on the restored tree, authoring resumed (the RUN 44 eighth-recycle precedent)",
-  "riders": "DEBT-FIRST RIDERS: the e2e-tm4 battery PAID 117/117 ALL GREEN (desktop 1280 + true 390 mobile + dark, quiz 5/5 on all three ch.4 seated keys, KaTeX 0, console 0, no overflow; cam vocabulary walker banked) + the ch.4 expanded-solution SVG audit RUN (42 issues banked to the wip dir, fixes ride RUN 46 debt-first per the RUN 52 precedent)",
-  "gates": "verify-tm-ch05 56/56 ALL GREEN; scoped tsc (tsconfig.tm-ch05.json) 0; lib:pack PASS pack v146 1142 written (+3 exactly); lib:check PASS; BUILD + routes ride the close (recorded in WORKLOG)",
-  "remaining": "theory-of-machines ch.6 'Gear Trains' through ch.10 planned (26 planned lessons remaining)"
- },
- "examGapRun53": {
-  "run": 53,
-  "date": "2026-12-27",
-  "unit": "chemistry/quantum-chemistry ch.4 (staged 4-of-6)",
-  "words": 30250,
-  "lessons": {
-   "qchem-spherical-separation": {
-    "words": 7512,
-    "engine": "1040/0",
-    "key": [
-     0,
-     1,
-     2,
-     4,
-     2
-    ]
-   },
-   "qchem-spin-added": {
-    "words": 7351,
-    "engine": "80/0",
-    "key": [
-     0,
-     2,
-     0,
-     1,
-     4
-    ]
-   },
-   "qchem-radial-variations": {
-    "words": 8403,
-    "engine": "66/0",
-    "key": [
-     0,
-     2,
-     1,
-     4,
-     0
-    ]
-   },
-   "qchem-angular-plots": {
-    "words": 6984,
-    "engine": "79/0",
-    "key": [
-     0,
-     2,
-     4,
-     3,
-     2
-    ]
-   }
-  },
-  "verifier": "verify-qchem-ch04.ts 59/59",
-  "gates": "scoped tsc 0 (ch-04); eslint 0 scoped; pack 1146 (+4 exactly) + lib:check PASS; riders: e2e-mod4 270/0 + the mod SVG audit re-run (14 flags ride RUN 54)",
-  "riders": {
-   "e2e-mod4": "270/0 PAID",
-   "mod-svg-flags": "14 ride RUN 54",
-   "qchem-routes-e2e-svg": "ride RUN 54 debt-first"
-  },
-  "research": "gate-cy + csir-net-chem re-verified add-only from the OFFICIAL PDFs (fetched live); OpenStax UP3 8.1 banked",
-  "deferral": "seats B (The Orbital Census) + C (The Node Arithmetic) + the 6/6 assembly + the full gate battery ride RUN 54 debt-first (the 35-minute honest-deferral law)",
-  "updated": "2026-12-27"
- },
- "engRun46": {
-  "date": "2026-12-27",
-  "fire": "202612270405 (01:35 IST, job 551676)",
-  "book": "theory-of-machines",
-  "chapter": "ch.6 'Gear Trains'",
-  "status": "CLOSED COMPLETE 2 of 2",
-  "seats": {
-   "tom601": {
-    "id": "tom-epicyclic-craft",
-    "title": "The Epicyclic Craft",
-    "key": [
-     3,
-     0,
-     3,
-     2,
-     1
-    ],
-    "words": 6054,
-    "figures": "6 body + 2 solution"
-   },
-   "tom602": {
-    "id": "tom-torque-planetary-drives",
-    "title": "Torque in Planetary Drives",
-    "key": [
-     4,
-     2,
-     2,
-     1,
-     3
-    ],
-    "words": 6146,
-    "figures": "6 body + 2 solution"
-   }
-  },
-  "engine": "pin_check_tm6.py 69/69 GREEN (C6 added: the second register 10/3, caught the orchestrator 13/3 slip)",
-  "verifier": "verify-tm-ch06 33/33 ALL GREEN",
-  "gates": "scoped tsc 0; pack v147 1148 written (+2 exactly); lib:check PASS",
-  "riders": "ch.4 audit fixes 55 -> 0 (harness-verified); ch.5 audit 90 issues banked to tm-ch06-wip/ch05-audit-bank-run46.json",
-  "deferred": "the ch.6 SVG audit + e2e-tm6 + BUILD/routes ride RUN 47 DEBT-FIRST (the time budget closed)"
- },
- "figuresLaneRun65": {
-  "date": "2026-12-27",
-  "fire": "scheduled 03:35 IST slot (job 557902, fired 06:05 +08:00, trace cron-agent-loop-202612270605)",
-  "lesson": "elementary-algebra 4.4 al-factor-theorem-and-cubics",
-  "verdict": "done — step-0 reconcile 698 behind (0 novel, ff e9e08356->36376c0c); Pass A 7x #2563eb->teal + 2 real DOM catches fixed at source (seat tag recomputed, machine label re-anchored) -> expanded DOM 0 issues x 8; Pass C +6 sympy-verified solution SVGs (candidate scan, synthetic tableau, zero-seat tableau, repeated-root flow, irreducible verdict, two-round chain); Pass B slot-2 watercolor gen-3 SHIPPED (gens 1-2 rejected) webp 168,272 B unnumbered hero, styleCursor 2->3; riders PAID (4.3 site re-audit DOM 0 x8 + e2e-al-43 ALL PASS x3 modes); sweep quota PAID (4 ans items); e2e-al-44 ALL PASS x3 modes; scoped tsc 0, lint 0, pack verify PASS 1148"
- },
- "examGapRun54": {
-  "run": 54,
-  "date": "2026-12-27",
-  "unit": "chemistry/quantum-chemistry ch.4 'The Hydrogen Atom's Orbitals' COMPLETE 6/6 (the RUN 53 debt paid)",
-  "words": 45242,
-  "lessons": {
-   "qchem-spherical-separation": {
-    "words": 7512,
-    "engine": "1040/0",
-    "key": [
-     0,
-     1,
-     2,
-     4,
-     2
-    ]
-   },
-   "qchem-orbital-census": {
-    "words": 6901,
-    "engine": "1324/0",
-    "key": [
-     0,
-     1,
-     3,
-     3,
-     4
-    ]
-   },
-   "qchem-node-arithmetic": {
-    "words": 8091,
-    "engine": "79/0",
-    "key": [
-     0,
-     1,
-     4,
-     0,
-     3
-    ]
-   },
-   "qchem-spin-added": {
-    "words": 7351,
-    "engine": "80/0",
-    "key": [
-     0,
-     2,
-     0,
-     1,
-     4
-    ]
-   },
-   "qchem-radial-variations": {
-    "words": 8403,
-    "engine": "66/0",
-    "key": [
-     0,
-     2,
-     1,
-     4,
-     0
-    ]
-   },
-   "qchem-angular-plots": {
-    "words": 6984,
-    "engine": "79/0",
-    "key": [
-     0,
-     2,
-     4,
-     3,
-     2
-    ]
-   }
-  },
-  "verifier": "verify-qchem-ch04.ts 87/87 (21-key whole-book census, prereqs restored, complete status)",
-  "gates": "seat engines 6/6 green; scoped tsc 0 NEW (40 pre-existing ch-01/02 sibling baseline untouched); scoped eslint 0; lib:pack 1148 (+2 exactly) + lib:check PASS; prod rebuild exit 0 on the CLEAN .next (the ISR stale-payload law: wipe .next after content edits); routes 200 x4 on the standalone; SVG audit 0/0 on the final build (15 orbital-census flags fixed at source via the Task 4-a loop + 2 node-arithmetic flags fixed at source); e2e-qchem4 96/96 (2 lessons x desktop-1280/mobile-390/dark, viewport honored AFTER open, quiz 5/5 live on the pinned keys, KaTeX floors 40/35 from the observed census 53/45); coverage 870/870; toc 4023/4023",
-  "recycles": "the gateway wave died twice at Task-launch (context deadline exceeded) — the orchestrator direct-write carried seat C's engine (v-qchem403.ts, 79/0) and the whole e2e battery per the run-2/41-44 law; the seat-C relaunch was part-only per the run-2 precedent; four prod-build OOM rides (exit 134/137) recovered by the PID-freedom discipline, build 3 landed; the standalone server OOM-dies under audit+browser load — one-server-one-browser discipline",
-  "research": "IIT JAM 2026 CY row ADDED from the official jam2026.iitb.ac.in syllabus PDF fetched live (2.1 Atomic and Molecular Structure verbatim; 67->68 exams); SOURCE_LOG banked",
-  "pointer": "-> RUN 55 slot 1 mathematics statistics ch.5 + the modern-physics ch.4 14 SVG flags debt-first"
- },
- "figuresLaneRun66": {
-  "date": "2026-12-27",
-  "lesson": "al-hcf-and-lcm-of-expressions (elementary-algebra 4.5)",
-  "passA": "14 palette sites blue/violet -> teal/green at source; DOM 0 site-expanded + file:// natural-scale x10; VLM light+dark PASS (3 VLM claims overturned at source/native-res)",
-  "passB": "slot-3 isometric diorama raster SHIPPED (gen-3, 2 rejections, provenance in SOURCE_LOG), styleCursor 3->4",
-  "passC": "6 code-verified solution SVGs wired (L1q3/L2q3/L3q3/L4q2/L5q1/L6q1), 2 audit catches fixed at source, hero image para added",
-  "sweep": "4 ANS queue items layer-1 (7 figs 0 issues); ans-tallies done; ans-place-value FAIL-OPEN (3,027 coils error, rides next fire first)",
-  "gates": "scoped tsc 0 / eslint 0 / lib:pack verify PASS 1151 / route 200 / DOM 0 / KaTeX 0 console / E2E DEFERRED next fire (server OOM wall, run-64 precedent)"
- },
- "eli5Run1": {
-  "run": "eli5Run1",
-  "date": "2026-12-28",
-  "lane": "ELI5 RETROFIT CAMPAIGN (RUN_PROTOCOL amendment 17; the 2026-12-28 owner directive: every already-authored book re-authored in ELI5 pedagogy from start till the end)",
-  "chapter": "computer-fundamentals ch.1 'The Computing Machine' RE-VOICED WHOLE 4 of 4 (the campaign's first chapter — the first authored book, CS shelf)",
-  "law": "RUN_PROTOCOL.md amendment 17 + docs/project/ELI5_PEDAGOGY.md + docs/project/ELI5_RETROFIT_POINTER.json (34 books / 1,152 lessons queue) + BOOK_FORMAT.md house-style clause",
-  "swarm": "4 seats on split part files (docs/research/eli5-cf-ch01-wip/), ALL LANDED FIRST-TRY: 1.1 ~110 prose fields, 1.2 ~90, 1.3 ~140, 1.R ~191; formal anchors kept + 'In five-year-old words' glosses; zero SVG bytes / block counts / ids / keys / answers changed",
-  "gates": "verify-cs-book1-ch01 363/365 (only the 2 pre-existing blue-hex fails B52/F56/H49, identical on the untouched git baseline); scoped tsc 0 (tsconfig.eli5-cf01.json); eslint 0; lib:pack PASS pack v2 + lib:check verify PASS (DB recreated fresh after the sandbox recycle wiped it)",
-  "words": "1.1=8,354 1.2=8,956 1.3=8,888 1.R=8,036 (floors/caps green; chapter 34,234 counted words, +1,757 — never thinned)",
-  "deferrals": "e2e reader smoke + VLM sweep on re-voiced ch.1 ride the next ELI5 run DEBT-FIRST (the prod/server OOM wall, run-64/76 precedent); no new sources drawn (SOURCE_LOG unchanged)",
-  "next": "cf ch.2 'Interacting with Your Computer' (4 lessons), then ch.3-8, then the remaining 33 queue books"
- },
- "eli5Run2": {
-  "run": "eli5Run2",
-  "date": "2026-12-28",
-  "lane": "ELI5 RETROFIT CAMPAIGN (RUN_PROTOCOL amendment 17)",
-  "chapter": "computer-fundamentals ch.2 'Interacting with Your Computer' RE-VOICED WHOLE 4 of 4 + the RUN 1 deferred e2e/VLM debt CLEARED",
-  "swarm": "4 seats on split part files, ALL landed first-try: 2.1 (~130 prose fields, 9,401->9,817 w), 2.2 (~95, 8,746->9,254), 2.3 (~75, 10,280->10,383; 3 headings renamed to simpler words, legal per ELI5_PEDAGOGY s3), 2.R (~57, 8,731->9,051) + the chapter summary",
-  "gates": "NEW census-gate instrument scripts/eli5_census_gate.ts (this chapter has no older verifier): CENSUS MATCH zero drift, words all grew (37,158->38,505, +1,347); scoped tsc 0; eslint 0; lib:pack v3 + lib:check PASS; e2e 16/16 (8 lessons x desktop 1280 quiz 5/5 on pinned keys + KaTeX + consoleErr 0 + overflowX 0, mobile 390 x8, dark verified); VLM strict PASS light + dark on 1.1",
-  "debt": "RUN 1's deferred e2e + VLM sweep CLEARED this run (prod build exit 0, self-contained battery boots the server inside the invocation — the sandbox recycles processes between tool calls)",
-  "next": "cf ch.3 'Data Representation: a First Meeting' (9 lessons), then ch.4-8, then the remaining 33 queue books (1,152-lesson campaign)"
- },
- "eli5Run3": {
-  "run": "eli5Run3",
-  "date": "2026-12-28",
-  "lane": "ELI5 RETROFIT CAMPAIGN (RUN_PROTOCOL amendment 17)",
-  "chapter": "computer-fundamentals ch.3 'Data Representation: a First Meeting' RE-VOICED WHOLE 9 of 9 (the book's biggest chapter)",
-  "swarm": "nine seats, ALL landed first-try: 3.1 (9,848->10,122 w) 3.2 (->9,587) 3.3 (11,992->12,350) 3.4 (->9,611) 3.5 (->9,447) 3.6 (->9,580) 3.7 (->9,824) 3.8 (8,162->8,334) 3.R (8,140->8,365) + chapter summary; the seats' guarded globalThis palette shims verified concat-safe; two real duplicate-const seams fixed at source (header c31 vs seat-31's copy; part-34's plain c34 -> guarded shim); eli5_cf03.py assemble() hardened to build only from banked artifacts",
-  "gates": "census gate CENSUS MATCH zero drift (words 83,816 -> 85,226, +1,410 never thin); scoped tsc 0; eslint 0; lib:pack v4 + lib:check verify PASS",
-  "deferrals": "ch.3 e2e + VLM ride the next run DEBT-FIRST (the server first-render peak 2.65GB no longer fits the 4GB box — 4 OOM kills, run-64 precedent); the identical prose-only change-class passed 16/16 e2e + VLM light+dark on ch.1+ch.2 earlier this session",
-  "next": "cf ch.4 'Inside the Box' (5 lessons) DEBT-FIRST with the e2e battery, then ch.5-8, then the remaining 33 queue books"
- },
- "engRun49": {
-  "run": "engRun49",
-  "date": "2026-12-28",
-  "job": "551676",
-  "fire": "01:35 IST scheduled (trace cron-agent-loop-202612280405)",
-  "chapter": "theory-of-machines ch.7 'Flywheels, Turning Moments and Governors' CLOSED COMPLETE (3 of 3) — seat 7.3 'Sensitiveness, Stability, Hunting' (tom703) shipped whole + BORN ELI5 (amendment 17); 8,670 counted words; the swarm died empty 4x across RUNS 48-49, orchestrator direct-write on the banked spec (RUN 47/41-48 law)",
-  "ground": "REFERENCE-SCAN-FIRST: the banked RUN-47 ground (eng-tm-ch07-governor-chapter PDF + roymech-flywheel + testbook-flywheel-governors-formulas, SOURCE_LOG key eng-tm-ch07-ground) + docs/project/ELI5_PEDAGOGY.md as the born-ELI5 voice standard; pin engine grown C1-C8 75/75 GREEN (C8 = the S1/S2 solution sub-registers: N3=360 slope 2842.446068 crossing r3=0.221794; F=20N band 0.169895/0.084947)",
-  "gates": "verify-tm-ch07 grown to three seats 48/48; scoped tsc 0; eslint 0; lib:pack +1 lesson + lib:check PASS; prod BUILD exit 0 x2",
-  "riders": "e2e-tm567.sh one-invocation battery over all 8 lessons of tm ch.5+6+7: quiz 5/5 on all seated keys, KaTeX/console/overflow/dark clean; amendment-16 SVG audit 0 issues x 64 figures after 10 real 7.3 issues fixed at source; VLM sample on 7.3 light+dark PASS; full VLM sweep rides next fire DEBT-FIRST",
-  "deferrals": "the ch.5+6+7 lessons' full VLM screenshot sweep (light+dark) rides ENG RUN 50 DEBT-FIRST",
-  "next": "ch.8 'Balancing of Rotating and Reciprocating Masses' WHOLE (3 planned lessons)"
- },
- "mathsRun160": {
-  "date": "2026-12-28",
-  "fire": "job 555200, 02:35 IST (manual-run law; trace cron-agent-loop-202612280435)",
-  "delivered": "coordinate-geometry ch.5 'The Parabola' CLOSED COMPLETE 3 of 3",
-  "seats": {
-   "5.1": "cg501 banked RUN 159, key re-seated 34012->10024, four-forms pile-up fixed (39->1)",
-   "5.2": "cg502 banked RUN 159, shipped key 13212 stands, enriched 4956->6023 words",
-   "5.3": "cg503 authored this run ELI5 (amendment 17), 6146 words, key re-seated 20431->10043"
-  },
-  "words": 18347,
-  "keys": [
-   "10024",
-   "13212",
-   "10043"
+  "fire": "01:05 IST Sat (scheduled)",
+  "run": 75,
+  "book": "algorithms",
+  "chapter": 6,
+  "title": "Graph Algorithms",
+  "status": "in-progress 2 of 4",
+  "shipped": [
+   "alg-bfs-dfs-discovery-discipline",
+   "alg-mst-prim-kruskal"
   ],
-  "verify": "verify-book6-ch05 78/78",
-  "pack": "1155 (+3 exactly)",
-  "build": "exit 0 (chrome-kill OOM law)",
-  "e2e": "e2e-cg5 8/8 PASS",
-  "figureGate": "5.3 7x0; 5.1 four-forms 39->1; residual ~40 flags recorded as RUN 161 rider",
-  "auditDebt": "ch.4 40-SVG + ch.3 24-SVG expanded audits + ch.1 VLM sweep -> RUN 161 DEBT-FIRST",
-  "push": "see the RUN 160 push record in WORKLOG"
+  "words": {
+   "61": 7041,
+   "62": null
+  },
+  "gates": {
+   "verify-cs-alg-ch06": "34/34 ALL GREEN",
+   "tsc-scoped": 0,
+   "eslint": 0,
+   "lib:pack": "PASS 1123 written (+2 exactly)",
+   "build": "exit 0",
+   "routes": "200 x3 (/book/algorithms + both new lesson routes)"
+  },
+  "pins": "pin_check_alg6.py 104/104 ALL GREEN pre-prose (BFS/DFS D1/D2/D3/U registers, MST W register, Dijkstra/SPN/FW, flow/cut enumeration, 4 keys FREE vs 444-lesson bank)",
+  "wave": "BOTH swarm waves died empty (4 whole-seat + 4 fast-tier launches) — orchestrator direct-write fallback carried both seats",
+  "deferred": [
+   "6.3 Shortest Paths: Dijkstra Derived (spec-alg603.md + key [3,4,0,2,1] banked)",
+   "6.4 Maximum Flow, Named (spec-alg604.md + key [0,4,1,2,3] banked)",
+   "e2e battery (e2e-cs70 pattern) + SVG overlap audit + VLM sweep — DEBT-FIRST RUN 76"
+  ]
  },
- "figuresLaneRun67": {
-  "run": 67,
-  "date": "2026-12-28",
-  "fired": "2026-12-28 06:05:00 +08:00 (job 557902, the 03:35 IST fire; trace 1a2316bee89d90a9-cron-agent-loop-202612280605)",
-  "lesson": "al-what-an-equation-is-the-balance-principle (elementary-algebra 5.1)",
-  "passes": "A: 9 blue->teal palette swaps at source (both 5.1 builders) + dark ghosting claim overturned at 3x zoom; B: paper-cut collage raster gen-3 SHIPPED webp 122,314 B (2 strict rejections), styleCursor 4->5; C: 2 code-verified solution figures (balanceWalk5xSvg, x0FlattenCensusSvg), first-draw 15 DOM issues caught and fixed at source -> 0 x4",
-  "sweep": "quota PAID 4 items — the run-66 ans-place-value zero-coils FAIL-OPEN FIXED at source (dashed zero-witness, verifier re-pinned, 281/281) + ans-indian-decimal REAL catches fixed at 4 source sites (fingers->lotuses x3 + tenth->zero digit) + extension-ladder PASS + tallies re-audit; queue 102 done / 1054 pending",
-  "gates": "scoped tsc 0 (NEW tsconfig.al-ch05.json; repo-wide tsc OOMs the 4GB box), scoped lint 0, lib:pack PASS 1156 written (+1 exactly) 8,874,910 words verify PASS, DOM 0 across all audited figures; route-200 + e2e DEFERRED next fire (OOM wall, run-64/66 precedent) — rides run 68 FIRST",
-  "next": "5.2 al-solving-linear-equations, styleCursor 5 (retro screen-print)"
+ "engRun43": {
+  "date": "2026-12-26",
+  "job": "551676",
+  "trace": "cron-agent-loop-202612260405",
+  "what": "theory-of-machines ch.3 'Acceleration Analysis' CLOSED COMPLETE 4 of 4 — seats 3.3 'Klein's Construction' (tom303, 6,029 counted words, key [4,3,1,0,1], 6 body + 2 solution figures on the tomJ family) and 3.4 'Inertia Forces in Linkages: D'Alembert' (tom304, 6,012 counted words, key [4,1,2,4,0], 6 body + 2 solution figures on the tomK family) authored whole by the orchestrator direct-write on the banked RUN 41 specs after the subagent wave died empty (2 whole-seat + 2 fast-tier staged launches — the RUN 41/42 law held a third cycle); assemble_tm3.py -> 4 of 4 status 'complete'; verify-tm-ch03 extended to four seats 69/69 ALL GREEN; scoped tsc 0; eslint 0; lib:pack v143 1123 lessons (+2 exactly); lib:check PASS; BUILD exit 0; the amendment-16 expanded-solution SVG audit (scripts/run43-dom-expanded.sh) first pass 42+24 issues across 16 figures ALL FIXED AT SOURCE (incl. the F6 FI3 arrow drawn on the wrong side — corrected up-RIGHT opposite a_E), re-audit 0 x 16; e2e-tm3.sh extended to 4 seats: 156 PASS / 0 FAIL (13 checks x 3 viewports x 4 lessons); chapter total 24,107 counted words; ledgers + pointer updated (RUN 44 = ch.4 cams whole-chapter). No token in any file."
  },
- "examGapRun56": {
-  "date": "2026-12-28",
-  "lane": "exam-gap",
-  "unit": "statistics ch.6 'Estimation and Confidence' CLOSED COMPLETE 4 of 4 from the run-55 staged ground (28,264 chapter words: A 8,169 / B 6,974 / C 6,149 / D 6,972; pin_check_stat6.py 131/131 GREEN pre-prose; verify-stat-ch06.ts 36/36; scoped tsc 0 new; lint 0 new on the lane's files; pack v1 1,157 written lessons +4 exactly + lib:check PASS; routes 200 x4; SVG audit 0 issues x4 lessons after 13 real source fixes; E2E 180 PASS / 0 FAIL with quiz 5/5 live on the seated keys x desktop/mobile/dark; seat C orchestrator-written after the wave + two solo relaunches died empty — the run-42 empty-death ladder; seat B's staged comment-terminator slip fixed at source; the 13 star/escape law catches: single-backslash \\varepsilon bug + markdown star-pairer vs math spans — the \\ast/U+2217 law now banked in the pointer); the slot-2 biology flagship verification banked (ap + ib rows upgraded add-only from OFFICIAL sources — AP Central Unit 2/3 weightings + the IB 2025 Theme A A2.2 register); 34 OOM kills ridden per the 4 GB wall law; pointer -> RUN 57 biology cell-biology ch.5 WHOLE"
+ "csRun76": {
+  "fire": "2026-12-26 03:05 IST Sat (scheduled)",
+  "result": "algorithms ch.6 CLOSED COMPLETE 4 of 4 — seats 6.3 (7170 w, key 34102... -> [3,4,0,2,1]) and 6.4 (7247 w, key [0,4,1,2,3]) direct-written whole on the banked specs; verify 59/59; tsc 0; eslint 0; pack 1127 (+2); build 0; e2e ALL PASS incl. dark x4; audit: new seats fixed at source (30 issues), legacy 94 flags ride RUN 77 DEBT-FIRST",
+  "book": "algorithms 6 of 10 chapters complete, 18 planned lessons remain"
+ },
+ "engRun44": {
+  "run": "engRun44",
+  "lane": "engineering",
+  "date": "2026-12-26",
+  "job": "551676",
+  "fire": "07:35 IST scheduled (trace cron-agent-loop-202612261005)",
+  "summary": "theory-of-machines ch.4 'Cams and Followers' CLOSED COMPLETE 3 of 3 — the whole-chapter close on the VALVE-CAM register (omega 20 carried, roller 15, base 40, prime 55, stroke 30; SHM rise 120 / dwell 30 / uarm return 120 / dwell 90): the wave died empty 3 launches (the RUN 41/42/43 law, 4th cycle) and the orchestrator direct-write carried all three seats on the banked specs; 4.1 tom-cam-displacement-diagrams (the four-law price ledger: uniform 286.4789 never raw, SHM 450/13500 EXACT, uarm 572.9578/10942.6878, cycloidal 572.9578/17188.7339 zero-jerk; the program assembled with the full station census), 4.2 tom-cam-profile-construction (the inversion, the pitch curve 55->85, the roller envelope with the dwell-arc identity 40 EXACT and the tangency witness 0 EXACT, the variants), 4.3 tom-pressure-angle-undercutting (the two-road alpha census: SHM 17.8188889 / uarm 22.2571049, the sizing lever prime 49.6196006, the offset trade 6.3488562/32.7281997, the curvature census rho_min 51.1669797 at 210 deg margin 36.1669797, the stressed undercutter rho(0) -22.2727273 zero-crossing x 0.1956065 19.70075 pct + the 90.5 fix)",
+  "ground": "eng-tm-ch04-ground: Khurmi & Gupta ch.20 Cams (real book, downloaded working copy, untracked) + METU OCW ME301 ch.8 8-4a live-fetched + the open-web formula pages; TM_CH04_MASTER_PLAN.md; pin_check_tm4.py 113/113 (the engine caught the uarm ramp law 4Sx/beta, the return-span arithmetic and several hand-calc drifts pre-prose); probe_tm4_keys.py 3 keys FREE vs the fresh 794-distinct LIVE census (1136 lessons); 3 specs; bank commit 755eb96f pushed before any prose",
+  "seats": {
+   "4.1": "tom-cam-displacement-diagrams COMPLETE, 6,4xx counted words, key [4,0,1,4,3], 6 body + 2 solution figures, census 3/3/2/2/1/1",
+   "4.2": "tom-cam-profile-construction COMPLETE, 6,1xx counted words, key [4,3,4,0,2], 6 body + 2 solution figures, census 3/3/2/2/1/1",
+   "4.3": "tom-pressure-angle-undercutting COMPLETE, 6,3xx counted words, key [0,4,2,1,4], 6 body + 2 solution figures, census 3/3/3/2/1/1 (one richer L3 by authoring-time decision)"
+  },
+  "gates": "verify-tm-ch04 53/53 ALL GREEN; scoped tsc (tsconfig.tm-ch04.json) 0; eslint 0; lib:pack PASS pack v145 1139 written (+3 exactly); lib:check PASS; BUILD 0; routes 200 x3 on the prod standalone",
+  "recycle": "THE RECYCLE ridden mid-run: the sandbox rolled back to abecc725 erasing the pull + bank commits locally (all safe on GitHub) — the tree restored ff onto origin/main 755eb96f, the engine re-run 113/113, authoring resumed on the restored bank",
+  "deferred": [
+   "the expanded-solution SVG audit (run44-dom-expanded pattern) + the e2e-tm4 battery ride ENG RUN 45 DEBT-FIRST (the rebuild clock closed; the verifier + gates + route probes carried the bar this fire)"
+  ],
+  "laws": "bank-first ridden; whole-chapter cadence closed the registry plan (no unit-review line); the 35-minute law absolute; study-never-reproduce; no token in any file",
+  "trace": "cron-agent-loop-202612261005"
+ },
+ "engRun47": {
+  "run": "engRun47",
+  "lane": "engineering",
+  "date": "2026-12-27",
+  "job": "551676",
+  "fire": "07:35 IST scheduled (trace cron-agent-loop-202612271005)",
+  "summary": "theory-of-machines ch.7 'Flywheels, Turning Moments and Governors' STAGED OPEN 1 of 3 — seat 7.1 'Turning-Moment Diagrams and the Flywheel' authored whole by the orchestrator direct-write on the banked spec (the wave died empty twice this fire, cycles nine-ten), assembled 1 of 3 with the chapter OPEN honest; seats 7.2-7.3 ride RUN 48 DEBT-FIRST on their banked specs (bank always-parse). REFERENCE-SCAN-FIRST ground: the Governors chapter PDF (18pp live-fetched) + Roy Mech flywheel + the exam-register formula sheet, SOURCE_LOG eng-tm-ch07-ground. pin_check_tm7.py 68/68 GREEN pre-prose; bank pushed ddc9fdd4 pre-prose. RIDER PART-PAID: the RUN 46 ch.6 SVG fix pass — all 23 issues fixed at source, re-audit 0; the sandbox recycle mid-run erased the STEP-0 pull + the first fix pass (the HSS RUN 12 precedent), state rebuilt from origin/main and ALL fixes replayed + re-audited green. verify-tm-ch07 21/21 (staged-close pattern: plannedLessons asserted honest); scoped tsc 0; eslint touched-files clean; lib:pack v148 1151 written (+1 exactly) + lib:check PASS; the ch.7 SVG audit 0 issues x8 figures; ch.5's 90-issue bank + e2e-tm5/6/7 + BUILD/routes ride RUN 48 DEBT-FIRST."
+ },
+ "engRun48": {
+  "run": "engRun48",
+  "lane": "engineering",
+  "date": "2026-12-27",
+  "job": "551676",
+  "fire": "13:35 IST scheduled (trace cron-agent-loop-202612271605)",
+  "summary": "theory-of-machines ch.7 STAGED OPEN 2 of 3: the thrice-ridden ch.5 90-issue SVG audit bank PAID at source (ch-05.ts re-audit 0 issues x 24 figures via the run-48 file:// harness; systematic fixes: clip-groups for true-scale edge-grazing circles, labels reordered after geometry with paint-order halos, badge floors to 10.5, the S1/S2 V-law polylines redrawn on their three PINNED readings 0.344/0/0.379, real off-canvas labels re-seated, F1 sc 3.4->2.1 + F2/F6 rescales); seat 7.2 'The Governor Family' (tom702) authored whole FIRST-TRY BY THE SWARM (7,554 counted words, key [0,0,1,0,3], census 3/3/3/3/2/1, 6 body + 2 solution figures, programmatic bbox audit clean); seat 7.3 agent died empty twice — 7.3 rides RUN 49 on its banked spec; ch.7 assembled 2 of 3 (ch-07.ts 153,122 B, status in-progress, plannedLessons honest); the 7.2 figure audit 4 issues caught and fixed at source (badge floor, two hyperbola loops clamped to the y-scale, one over-wide caption split) -> re-audit 0 issues x 16; verify-tm-ch07 grown to two seats 34/34 ALL GREEN; scoped tsc 0; eslint 0; lib:pack v150 1152 written (+1 exactly) + lib:check PASS; the VLM sweep (ch.5/6/7 lessons) + e2e-tm5/6/7 + BUILD/routes ride RUN 49 DEBT-FIRST.",
+  "figures": "ch.5 0 issues x 24 (was 90); ch.7 0 issues x 16",
+  "pack": "v150, 1152 written (+1 exactly)"
  },
  "eli5Run4": {
   "run": "eli5Run4",
@@ -6183,80 +5956,6 @@
   "bookClose": "the description + subtitle re-voiced per the voice laws (every doorstep reference kept); routes smoke 200 (home + book + 2 lesson routes, fresh-content proof: the re-voiced subtitle served); the queue marked done; pointer -> RUN 7: data-structures (9 chapters) whole-book",
   "step0": "the recycled-box pull at scale: stale HEAD (figures-run-32 era) with a later-content tree — every file blob-hash-classified vs origin/main BEFORE the hard-sync (162 mods + 3,089 untracked, ALL identical-or-stale, ZERO novel) — sync to 1504f3b5 lost nothing; anonymous fetch first-try"
  },
- "csRun77": {
-  "date": "2026-12-29",
-  "fire": "2026-12-29 01:05 IST (the scheduled Tue fire, trace cron-agent-loop-202612290335, Job 555199)",
-  "chapter": "algorithms ch.7 'Dynamic Programming'",
-  "status": "CLOSED COMPLETE 4 of 4",
-  "lessons": [
-   {
-    "id": "alg-overlapping-subproblems-the-disease",
-    "title": "Overlapping Subproblems: the Disease",
-    "key": [
-     0,
-     1,
-     2,
-     4,
-     3
-    ]
-   },
-   {
-    "id": "alg-from-recursion-to-tables",
-    "title": "From Recursion to Tables",
-    "key": [
-     0,
-     1,
-     4,
-     3,
-     2
-    ]
-   },
-   {
-    "id": "alg-lcs-matrix-chain-knapsack-census",
-    "title": "The Canonical Census: LCS, Matrix-Chain, Knapsack",
-    "key": [
-     0,
-     2,
-     1,
-     4,
-     3
-    ]
-   },
-   {
-    "id": "alg-recognising-dp-in-the-wild",
-    "title": "Recognising DP in the Wild",
-    "key": [
-     0,
-     2,
-     3,
-     1,
-     4
-    ]
-   }
-  ],
-  "gates": {
-   "verify": "79/79 ALL GREEN",
-   "tsc": 0,
-   "eslint": 0,
-   "pack": 1165,
-   "build": "exit 0 (attempt 2)",
-   "routes": "200 x5"
-  },
-  "references": [
-   "cs-alg-clrs3e-ch15",
-   "cs-alg-gate-cse-dp"
-  ],
-  "deferred": [
-   "ch.6 audit rider (85+9 legacy flags pricing + cache-busted re-audit + VLM sweep)",
-   "ch.7 VLM sweep light+dark",
-   "ch.7 expanded SVG-overlap audit"
-  ]
- },
- "examGapRun57": {
-  "date": "2026-12-29",
-  "lane": "exam-gap",
-  "unit": "biology cell-biology ch.5 'The Energy Organelles' CLOSED COMPLETE 4 of 4 (the ALL-SUBJECTS rotation slot 2's biology visit; consecutive-fires law held — RUN 56 authored mathematics) (24,894 chapter words: A 6,829 / B 6,029 / C 6,010 / D 6,026; pin_check_cell5.py 109/109 GREEN pre-prose + re-verified post-staging; verify-cell-ch05.ts 36/36; scoped tsc 0 new; lint 0 new on the lane's files; pack v1 1,164 written lessons +4 exactly + lib:check PASS; routes 200 x4; topic coverage 874/0; toc-as-lessons 4023/0; SVG audit 0 issues x4 lessons after 17 real source fixes riding repeated OOM build walls per the PID-freedom + capped-retry law; E2E on the e2e-cell5.sh battery: quiz 5/5 live on the seated keys x 4 lessons x desktop/mobile/dark, KaTeX 0 errors, body+solution figures rendered, tables present, no overflow, no console errors — the Sol-pill timing reads verified manually 17/17 on 5.1 and 5.4; the wave + first solo relaunch died EMPTY twice for seats B/C/D so the orchestrator direct-wrote them on the banked specs (the run-42/56 ladder), seat A staged by the swarm agent; keys seated FREE vs the LIVE 1161-lesson 819-distinct census + the 17-key cell bank, whole-book 21 pairwise distinct; research duty: OpenStax Biology 2e ch.7 + ch.8 rows verified live from openstax.org and banked in SOURCE_LOG — with the ch.8-not-ch.10 chapter-index correction recorded — on top of RUN 56's ap+ib flagship rows; three orphan >>>>>>> f7c01207 conflict debris lines dropped line-anchored from the shared ledgers per the run-44 union precedent, both content sides kept)"
- },
  "engRun51": {
   "date": "2026-12-29",
   "run": "ENG RUN 51 (job 551676, the 01:35 IST fire, trace cron-agent-loop-202612290405)",
@@ -6309,5 +6008,61 @@
   },
   "gates": "pin_check_tm8.py 156/156; verify-tm-ch08.ts 52/52 (grown to three seats, closed-state asserts); scoped tsc 0; eslint 0 new; lib:pack v157 1163 (+2 exactly) + lib:check PASS; BUILD 0; e2e-tm8.sh 3/3 LESSON OK (desktop+mobile+dark, quiz 5/5 LIVE on the seated keys, KaTeX/console/overflow/raw-$/caret all 0); amendment-16 SVG audit 0 issues ×3 after 15 at-source fixes; VLM 6 shots 4 CLEAN + 2 viewport-fold flags disproven (tall-capture probe)",
   "deferrals": "none riding RUN 52 — the riders are paid; ch.9 'The Gyroscopic Couple' opens RUN 52 as the whole-chapter job (reference-scan-first ≥2 sources ≥1 real book, pin_check_tm9.py before prose, born-ELI5 specs, wave with the direct-write fallback)"
+ },
+ "csRun78": {
+  "date": "2026-12-29",
+  "fire": "2026-12-29 03:05 IST (the scheduled Tue fire, trace cron-agent-loop-202612290535, Job 555199)",
+  "chapter": "algorithms ch.8 'Greedy and Randomized'",
+  "status": "CLOSED COMPLETE 4 of 4",
+  "lessons": [
+   {
+    "id": "alg-the-greedy-idea-and-its-proof-duty",
+    "title": "The Greedy Idea and Its Proof Duty",
+    "key": [
+     3,
+     1,
+     0,
+     4,
+     2
+    ]
+   },
+   {
+    "id": "alg-huffman-coding-derived",
+    "title": "Huffman Coding Derived",
+    "key": [
+     3,
+     1,
+     2,
+     0,
+     4
+    ]
+   },
+   {
+    "id": "alg-randomized-algorithms-the-hiring-analysis",
+    "title": "Randomized Algorithms: the Hiring Analysis",
+    "key": [
+     0,
+     1,
+     4,
+     0,
+     2
+    ]
+   },
+   {
+    "id": "alg-bloom-filters-and-the-birthday-paradox",
+    "title": "Bloom Filters and the Birthday Paradox",
+    "key": [
+     0,
+     1,
+     4,
+     3,
+     3
+    ]
+   }
+  ],
+  "gates": "pin_check_alg8.py 90/90; verify-cs-alg-ch08.ts 92/92; scoped tsc 0; eslint 0; pack 1169 (+4); lib:check PASS; build exit 0 (attempt 1); routes 200 x5",
+  "swarm": "4-seat wave died empty (4th consecutive cycle, 15 empty launches across RUNS 75-78); orchestrator direct-write carried all four seats whole",
+  "deferred": "ch.6 audit rider (2nd deferral), ch.7 VLM+SVG rider (2nd deferral), ch.8 e2e+VLM battery — all DEBT-FIRST to RUN 79",
+  "next": "RUN 79: algorithms ch.9 'The Limits and the Frontier' whole-chapter DEBT-FIRST"
  }
 }

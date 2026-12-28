@@ -2,7 +2,11 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
+<<<<<<< HEAD
   "generated": "2026-12-29 03:28:16 (Asia/Kolkata)",
+=======
+  "generated": "2026-12-29 03:56:47 (Asia/Kolkata)",
+>>>>>>> e9b313a8 (CS RUN 78: algorithms ch.8 'Greedy and Randomized' CLOSED COMPLETE 4/4 — born-ELI5 swarm (wave died empty 4/4, 15 empty launches across RUNS 75-78; orchestrator direct-write carried 8.1/8.2/8.3/8.4 whole on the banked specs), pin engine 90/90 before prose (W1/W2 traps, 57-vs-51 knapsack gap, Huffman 7 merges + 2720 cost identity, H_8 = 761/280 + 100k census, birthday 23-crossover, Bloom FP 0.017637 + k=7 bowl), keys [3,1,0,4,2]/[3,1,2,0,4]/[0,1,4,0,2]/[0,1,4,3,3] seated FREE vs the 819-key live bank (probe's live-bank scan flaw caught + fixed), verify-cs-alg-ch08 92/92, tsc 0 (scoped), eslint 0, pack 1169 (+4 exactly), build exit 0 (attempt 1), routes 200 x5 — CLRS ch.16 + ch.5 + GATE register ground, ledgers + pointer re-pointed to RUN 79 DEBT-FIRST)
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -35283,7 +35287,7 @@
         "description": "The four-pole algorithms home (CLRS theory, Skiena’s catalog craft, Sedgewick’s implementations, Grokking’s on-ramp). What an algorithm owes plus induction/invariant correctness reasoning and modeling; analysis from the RAM model through Big-Oh to the growth-rate census; divide-and-conquer with recurrences solved three ways (substitution, tree, master) and binary search, Strassen, closest pair; the sorting census to the decision-tree lower bound with linear-time families and selection; searching — BST claims proved, red-black guarantees, augmented structures, randomized hashing; the graph block (BFS/DFS applications, MST with the cut property, Dijkstra derived, flow named); dynamic programming from overlapping subproblems to the canonical census and recognition craft; greedy with its exchange-argument proof duty plus randomized algorithms, Bloom filters and the birthday paradox; amortized analysis and KMP; approximation as NP-coping. Cross-references Data Structures (the engineering), Theory of Computation (the limits); hands off to Machine Learning’s data-bearing cousins.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 7,
+        "chaptersWritten": 8,
         "chapters": [
           {
             "number": 1,
@@ -37161,17 +37165,257 @@
             "number": 8,
             "slug": "greedy-and-randomized",
             "title": "Greedy and Randomized",
-            "summary": "The greedy idea and its proof duty (the exchange argument — when local choice is globally right), Huffman coding derived, the randomized family (the hiring analysis, randomized quicksort, Bloom filters, the birthday paradox priced) and Monte Carlo versus Las Vegas as the honest census.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Greedy Idea and Its Proof Duty",
-              "Huffman Coding Derived",
-              "Randomized Algorithms: the Hiring Analysis",
-              "Bloom Filters and the Birthday Paradox"
+            "summary": "The greedy idea and its proof duty (the exchange argument — when local choice is globally right, priced on two trap rosters and the fractional bag), Huffman coding derived (the merge census, the cost identity, the Kraft ladder, the sibling-swap proof), the randomized family (the hiring analysis priced by the 1/i law and the indicator trick, the seeded 100,000-week census) and the birthday paradox with Bloom filters (the 23 crossover, the FP bowl, the honesty law) as the honest census of what randomness can promise.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "alg-the-greedy-idea-and-its-proof-duty",
+                "number": "8.1",
+                "title": "The Greedy Idea and Its Proof Duty",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4409,
+                "readMins": 22,
+                "concepts": [
+                  "The booking game: one room, half-open slices [s, f), touching is compatible — 32 subsets brute-forced on W1, 8 on W2",
+                  "The earliest-start trap: grabbing A [0,10) first books 1 showing against the unique optimum 4 {B,C,D,E}",
+                  "The shortest-first trap on W2: booking the 2-wide B blocks both neighbours — 1 against the optimum 2 {A,C}",
+                  "Earliest-finish wins by proof: f* = 2 (B) heads the unique optimum, and the remainder is a smaller booking game",
+                  "The exchange argument: any optimum swaps into the greedy's choices one head at a time, never shrinking",
+                  "Fractional knapsack by density: B(7.0), A(6.0), C(3.0) fills 10 exactly for 57 — provable; the 0/1 optimum is 51, gap 6, no proof"
+                ],
+                "objectives": [
+                  "trace earliest-start, shortest-first and earliest-finish greedy rules on a given roster and price each against the brute-forced optimum",
+                  "construct trap rosters that break a proposed greedy rule and explain which property the rule lacks",
+                  "run the first swap step of the exchange argument on any roster and say what \"some optimum wears the greedy pick\" means",
+                  "fill a fractional knapsack in density order with a pro-rata leftover and prove the fill optimal",
+                  "contrast the fractional optimum (57) with the 0/1 optimum (51) on the same items and locate the boundary where DP takes over",
+                  "apply the two-condition checklist (greedy-choice property + optimal substructure) before ever trusting a greedy rule"
+                ],
+                "prerequisites": [
+                  "alg-lcs-matrix-chain-knapsack-census",
+                  "alg-recognising-dp-in-the-wild"
+                ],
+                "sources": [
+                  "cs-alg-ch08-clrs-ch16",
+                  "cs-alg-ch08-gate-cse-greedy"
+                ],
+                "blockCounts": {
+                  "para": 15,
+                  "heading": 9,
+                  "figure": 6,
+                  "table": 1,
+                  "callout": 8,
+                  "terms": 1,
+                  "derivation": 1,
+                  "list": 1,
+                  "formula": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 2,
+                  "definition": 1,
+                  "insight": 2,
+                  "theorem": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              },
+              {
+                "id": "alg-huffman-coding-derived",
+                "number": "8.2",
+                "title": "Huffman Coding Derived",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4098,
+                "readMins": 20,
+                "concepts": [
+                  "The roster: S 320, T 190, A 150, N 110, E 80, O 60, I 50, X 40 — 1000 letters, 8 kinds",
+                  "n − 1 merges, always: each merge shrinks the queue by one — 7 merges for 8 letters, outputs [90,140,200,290,390,610,1000]",
+                  "Code lengths [2,2,3,3,4,4,4,4]: the rarest (X, I) sit deepest as siblings, the commonest (S) rides a 2-bit code",
+                  "The cost identity: merge outputs sum to 2720 = the per-letter book 640+380+450+330+240+320+160+200",
+                  "Fixed 3-bit costs 3000; Huffman saves 280 bits = 9.33%; average length 2.72 bits per letter",
+                  "The Kraft ladder closes at exactly 1 (full binary tree), and the sibling-swap lemma pays the proof duty"
+                ],
+                "objectives": [
+                  "run the merge-two-smallest greedy on any roster and record every merge output in order",
+                  "read code lengths off the finished tree and explain why the rarest letters sit deepest",
+                  "price a code by the per-letter book AND by the merge book, and use their agreement as a self-check",
+                  "compute the Kraft sum for any length multiset and reject counterfeit codes whose sum exceeds 1",
+                  "state the sibling-swap lemma and outline how swap-plus-induction proves greedy optimality",
+                  "contrast flat rosters (zero savings) with skewed rosters (savings from skew) and locate the mechanism"
+                ],
+                "prerequisites": [
+                  "alg-the-greedy-idea-and-its-proof-duty"
+                ],
+                "sources": [
+                  "cs-alg-ch08-clrs-ch16",
+                  "cs-alg-ch08-gate-cse-greedy"
+                ],
+                "blockCounts": {
+                  "para": 13,
+                  "heading": 9,
+                  "figure": 6,
+                  "terms": 1,
+                  "callout": 6,
+                  "derivation": 1,
+                  "list": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "theorem": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              },
+              {
+                "id": "alg-randomized-algorithms-the-hiring-analysis",
+                "number": "8.3",
+                "title": "Randomized Algorithms: the Hiring Analysis",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3441,
+                "readMins": 17,
+                "concepts": [
+                  "The best-so-far hiring policy hires candidate i exactly when i is the best of the first i arrivals — probability 1/i by pure symmetry",
+                  "The indicator trick: flags X_i per day, summed by linearity of expectation with NO independence needed",
+                  "E[hires] = H_n: H_8 = 761/280 = 2.717857, H_10 = 7381/2520 = 2.928968, H_100 = 5.187378 — the ln n crawl",
+                  "The bill ladder at ci=1, ch=4, n=8: best 12, expected 18.871429, worst 40 — all 28 of the gap lives in the hire column",
+                  "The worst order is 1 of 40320 equally likely shuffles — probability 0.000025, a 1-in-40,320 tail",
+                  "The seeded census (778899, 100k weeks): mean 2.712810 vs theory 2.717857; the hump sits at 2-3 hires"
+                ],
+                "objectives": [
+                  "justify P(hire on day i) = 1/i from the uniform-shuffle symmetry and identify exactly where symmetry is used",
+                  "deploy indicator variables and linearity of expectation on dependent events without flinching",
+                  "compute H_n for small n exactly and price expected costs n·ci + ch·H_n against best and worst brackets",
+                  "read a seeded simulation census against its theoretical mean and reason about which discrepancies matter",
+                  "locate the parameter boundary where a rival policy beats the analyzed one and explain the switch price",
+                  "carry the flag-and-sum grammar to a new rule honestly — redefining flags rather than transplanting constants"
+                ],
+                "prerequisites": [
+                  "alg-the-greedy-idea-and-its-proof-duty"
+                ],
+                "sources": [
+                  "cs-alg-ch08-clrs-ch05",
+                  "cs-alg-ch08-gate-cse-greedy"
+                ],
+                "blockCounts": {
+                  "para": 10,
+                  "heading": 8,
+                  "figure": 6,
+                  "terms": 1,
+                  "callout": 5,
+                  "derivation": 1,
+                  "list": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              },
+              {
+                "id": "alg-bloom-filters-and-the-birthday-paradox",
+                "number": "8.4",
+                "title": "Bloom Filters and the Birthday Paradox",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3702,
+                "readMins": 19,
+                "concepts": [
+                  "The birthday crossover: P(collision) crosses 1/2 at n = 23 (0.507297) for d = 365; 22 stays under; 100 people give 0.9999997",
+                  "The pair census explains the speed: n(n−1)/2 pairs each carry a 1/365 chance — the threshold scales like √d (1.178√d ≈ 22.5, table says 23)",
+                  "The Bloom witness m=100, k=3, n=10: 0.99³⁰ = 0.739700 dark, 0.260300 lit, expected 26.03 set bits",
+                  "FP pricing: exact (1 − 0.99³⁰)³ = 0.017637; the e-approximation 0.017411 sits within 2.2%",
+                  "The Goldilocks dial k* = (m/n)ln2 = 6.931472 → 7 hashes; the sweep floors at 0.008194; k = 3 pays 2.12× the floor",
+                  "The honesty law: zero false negatives (insertion only sets bits); plain filters cannot delete; counting counters are the honest cousin"
+                ],
+                "objectives": [
+                  "compute birthday no-collision products for small n and locate the crossover with the pair-census explanation",
+                  "state and verify the √d threshold law against the pinned table (1.178√d ≈ 22.5 vs the actual 23)",
+                  "price a Bloom filter's dark-bit, lit-bit and FP quantities from m, k, n — exact and e-approximated forms side by side",
+                  "derive or verify k* = (m/n)ln2 and read the FP bowl's two failure walls",
+                  "prove the zero-false-negative law from insertion's set-only behaviour and explain the deletion straitjacket",
+                  "connect the two halves formally: both price one coincidence among many chances by multiplying misses"
+                ],
+                "prerequisites": [
+                  "alg-randomized-algorithms-the-hiring-analysis"
+                ],
+                "sources": [
+                  "cs-alg-ch08-clrs-ch05",
+                  "cs-alg-ch08-bloom-wikipedia"
+                ],
+                "blockCounts": {
+                  "para": 11,
+                  "heading": 9,
+                  "figure": 6,
+                  "table": 2,
+                  "callout": 7,
+                  "terms": 1,
+                  "list": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "theorem": 2,
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 15650
           },
           {
             "number": 9,
@@ -113072,14 +113316,23 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
+<<<<<<< HEAD
       "srcFilesTracked": 741,
       "totalLines": 923124,
+=======
+      "srcFilesTracked": 740,
+      "totalLines": 919076,
+>>>>>>> e9b313a8 (CS RUN 78: algorithms ch.8 'Greedy and Randomized' CLOSED COMPLETE 4/4 — born-ELI5 swarm (wave died empty 4/4, 15 empty launches across RUNS 75-78; orchestrator direct-write carried 8.1/8.2/8.3/8.4 whole on the banked specs), pin engine 90/90 before prose (W1/W2 traps, 57-vs-51 knapsack gap, Huffman 7 merges + 2720 cost identity, H_8 = 761/280 + 100k census, birthday 23-crossover, Bloom FP 0.017637 + k=7 bowl), keys [3,1,0,4,2]/[3,1,2,0,4]/[0,1,4,0,2]/[0,1,4,3,3] seated FREE vs the 819-key live bank (probe's live-bank scan flaw caught + fixed), verify-cs-alg-ch08 92/92, tsc 0 (scoped), eslint 0, pack 1169 (+4 exactly), build exit 0 (attempt 1), routes 200 x5 — CLRS ch.16 + ch.5 + GATE register ground, ledgers + pointer re-pointed to RUN 79 DEBT-FIRST)
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
+<<<<<<< HEAD
         "src/data/library (content model + books)": 878229,
+=======
+        "src/data/library (content model + books)": 874181,
+>>>>>>> e9b313a8 (CS RUN 78: algorithms ch.8 'Greedy and Randomized' CLOSED COMPLETE 4/4 — born-ELI5 swarm (wave died empty 4/4, 15 empty launches across RUNS 75-78; orchestrator direct-write carried 8.1/8.2/8.3/8.4 whole on the banked specs), pin engine 90/90 before prose (W1/W2 traps, 57-vs-51 knapsack gap, Huffman 7 merges + 2720 cost identity, H_8 = 761/280 + 100k census, birthday 23-crossover, Bloom FP 0.017637 + k=7 bowl), keys [3,1,0,4,2]/[3,1,2,0,4]/[0,1,4,0,2]/[0,1,4,3,3] seated FREE vs the 819-key live bank (probe's live-bank scan flaw caught + fixed), verify-cs-alg-ch08 92/92, tsc 0 (scoped), eslint 0, pack 1169 (+4 exactly), build exit 0 (attempt 1), routes 200 x5 — CLRS ch.16 + ch.5 + GATE register ground, ledgers + pointer re-pointed to RUN 79 DEBT-FIRST)
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -220387,6 +220640,7 @@
           "del": 0
         }
       ]
+<<<<<<< HEAD
     },
     {
       "sha": "7220adeb2ddaac1d7227b823facc46eb52a4ff4a",
@@ -220590,12 +220844,15 @@
           "del": 0
         }
       ]
+=======
+>>>>>>> e9b313a8 (CS RUN 78: algorithms ch.8 'Greedy and Randomized' CLOSED COMPLETE 4/4 — born-ELI5 swarm (wave died empty 4/4, 15 empty launches across RUNS 75-78; orchestrator direct-write carried 8.1/8.2/8.3/8.4 whole on the banked specs), pin engine 90/90 before prose (W1/W2 traps, 57-vs-51 knapsack gap, Huffman 7 merges + 2720 cost identity, H_8 = 761/280 + 100k census, birthday 23-crossover, Bloom FP 0.017637 + k=7 bowl), keys [3,1,0,4,2]/[3,1,2,0,4]/[0,1,4,0,2]/[0,1,4,3,3] seated FREE vs the 819-key live bank (probe's live-bank scan flaw caught + fixed), verify-cs-alg-ch08 92/92, tsc 0 (scoped), eslint 0, pack 1169 (+4 exactly), build exit 0 (attempt 1), routes 200 x5 — CLRS ch.16 + ch.5 + GATE register ground, ledgers + pointer re-pointed to RUN 79 DEBT-FIRST)
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
+<<<<<<< HEAD
     "chaptersWritten": 262,
     "chaptersInProgress": 0,
     "lessonsWritten": 1171,
@@ -220618,6 +220875,30 @@
       "quiz": 1171,
       "exercises": 1175,
       "formula": 3254,
+=======
+    "chaptersWritten": 261,
+    "chaptersInProgress": 0,
+    "lessonsWritten": 1169,
+    "wordsAuthored": 8962586,
+    "termsDefined": 10373,
+    "quizItems": 5845,
+    "exerciseQuestions": 13509,
+    "blockTotals": {
+      "para": 27139,
+      "callout": 7248,
+      "heading": 7761,
+      "list": 1007,
+      "terms": 1486,
+      "image": 157,
+      "equation": 1332,
+      "figure": 4425,
+      "derivation": 1819,
+      "table": 2372,
+      "example": 3927,
+      "quiz": 1169,
+      "exercises": 1173,
+      "formula": 3269,
+>>>>>>> e9b313a8 (CS RUN 78: algorithms ch.8 'Greedy and Randomized' CLOSED COMPLETE 4/4 — born-ELI5 swarm (wave died empty 4/4, 15 empty launches across RUNS 75-78; orchestrator direct-write carried 8.1/8.2/8.3/8.4 whole on the banked specs), pin engine 90/90 before prose (W1/W2 traps, 57-vs-51 knapsack gap, Huffman 7 merges + 2720 cost identity, H_8 = 761/280 + 100k census, birthday 23-crossover, Bloom FP 0.017637 + k=7 bowl), keys [3,1,0,4,2]/[3,1,2,0,4]/[0,1,4,0,2]/[0,1,4,3,3] seated FREE vs the 819-key live bank (probe's live-bank scan flaw caught + fixed), verify-cs-alg-ch08 92/92, tsc 0 (scoped), eslint 0, pack 1169 (+4 exactly), build exit 0 (attempt 1), routes 200 x5 — CLRS ch.16 + ch.5 + GATE register ground, ledgers + pointer re-pointed to RUN 79 DEBT-FIRST)
       "algorithm": 587,
       "definition": 3,
       "theorem": 1,

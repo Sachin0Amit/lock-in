@@ -6008,5 +6008,61 @@
   },
   "gates": "pin_check_tm8.py 156/156; verify-tm-ch08.ts 52/52 (grown to three seats, closed-state asserts); scoped tsc 0; eslint 0 new; lib:pack v157 1163 (+2 exactly) + lib:check PASS; BUILD 0; e2e-tm8.sh 3/3 LESSON OK (desktop+mobile+dark, quiz 5/5 LIVE on the seated keys, KaTeX/console/overflow/raw-$/caret all 0); amendment-16 SVG audit 0 issues ×3 after 15 at-source fixes; VLM 6 shots 4 CLEAN + 2 viewport-fold flags disproven (tall-capture probe)",
   "deferrals": "none riding RUN 52 — the riders are paid; ch.9 'The Gyroscopic Couple' opens RUN 52 as the whole-chapter job (reference-scan-first ≥2 sources ≥1 real book, pin_check_tm9.py before prose, born-ELI5 specs, wave with the direct-write fallback)"
+ },
+ "csRun78": {
+  "date": "2026-12-29",
+  "fire": "2026-12-29 03:05 IST (the scheduled Tue fire, trace cron-agent-loop-202612290535, Job 555199)",
+  "chapter": "algorithms ch.8 'Greedy and Randomized'",
+  "status": "CLOSED COMPLETE 4 of 4",
+  "lessons": [
+   {
+    "id": "alg-the-greedy-idea-and-its-proof-duty",
+    "title": "The Greedy Idea and Its Proof Duty",
+    "key": [
+     3,
+     1,
+     0,
+     4,
+     2
+    ]
+   },
+   {
+    "id": "alg-huffman-coding-derived",
+    "title": "Huffman Coding Derived",
+    "key": [
+     3,
+     1,
+     2,
+     0,
+     4
+    ]
+   },
+   {
+    "id": "alg-randomized-algorithms-the-hiring-analysis",
+    "title": "Randomized Algorithms: the Hiring Analysis",
+    "key": [
+     0,
+     1,
+     4,
+     0,
+     2
+    ]
+   },
+   {
+    "id": "alg-bloom-filters-and-the-birthday-paradox",
+    "title": "Bloom Filters and the Birthday Paradox",
+    "key": [
+     0,
+     1,
+     4,
+     3,
+     3
+    ]
+   }
+  ],
+  "gates": "pin_check_alg8.py 90/90; verify-cs-alg-ch08.ts 92/92; scoped tsc 0; eslint 0; pack 1169 (+4); lib:check PASS; build exit 0 (attempt 1); routes 200 x5",
+  "swarm": "4-seat wave died empty (4th consecutive cycle, 15 empty launches across RUNS 75-78); orchestrator direct-write carried all four seats whole",
+  "deferred": "ch.6 audit rider (2nd deferral), ch.7 VLM+SVG rider (2nd deferral), ch.8 e2e+VLM battery — all DEBT-FIRST to RUN 79",
+  "next": "RUN 79: algorithms ch.9 'The Limits and the Frontier' whole-chapter DEBT-FIRST"
  }
 }

@@ -6,6 +6,7 @@ import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
+import { chapter8 } from './ch-08'
 
 /**
  * Algorithms — the sixth book of the Computer Science shelf.
@@ -74,21 +75,7 @@ const chapters: Chapter[] = [
   chapter5,
   chapter6,
   chapter7,
-  {
-    number: 8,
-    slug: 'greedy-and-randomized',
-    title: 'Greedy and Randomized',
-    summary:
-      'The greedy idea and its proof duty (the exchange argument — when local choice is globally right), Huffman coding derived, the randomized family (the hiring analysis, randomized quicksort, Bloom filters, the birthday paradox priced) and Monte Carlo versus Las Vegas as the honest census.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Greedy Idea and Its Proof Duty',
-      'Huffman Coding Derived',
-      'Randomized Algorithms: the Hiring Analysis',
-      'Bloom Filters and the Birthday Paradox',
-    ],
-  },
+  chapter8,
   {
     number: 9,
     slug: 'the-limits-and-the-frontier',
