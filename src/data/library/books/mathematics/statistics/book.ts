@@ -4,19 +4,22 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
 
 /**
  * Statistics — the nineteenth book of the Mathematics shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane RUN 42, 2026-12-22) — ch.1 'Data and
+ * STATUS: IN-PROGRESS (exam-gap lane RUN 56, 2026-12-28) — ch.1 'Data and
  * Its Shapes' + ch.2 'Central Tendency' + ch.3 'Dispersion' + ch.4
  * 'Bivariate Data: Correlation and Regression' COMPLETE (14 written
  * lessons) and ch.5 'Probability Meets Data: Sampling Distributions'
+ * COMPLETE (4/4 lessons, RUN 42) and ch.6 'Estimation and Confidence'
  * COMPLETE (4/4 lessons, the ALL-SUBJECTS rotation slot 1's mathematics
- * visit closed from the run-41 staged ground; the STATE-time sibling
- * collision checks NEGATIVE — the maths lane holds geometry cg-* ch.3).
- * Chapters 6-8 planned (13 planned lessons). Lesson ids use the `stat-`
- * prefix (verified unused across all existing lesson ids).
+ * visit closed from the run-55 staged ground; the STATE-time sibling
+ * collision checks NEGATIVE — the figures lane is on elementary-algebra
+ * and no dedicated statistics sibling exists). Chapters 7-8 planned
+ * (9 planned lessons). Lesson ids use the `stat-` prefix (verified
+ * unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Foundation Mathematics ch. 10
  * 'Data and Graphs' banked the first census; Probability Theory hands
@@ -82,15 +85,9 @@ const chapters: Chapter[] = [
     slug: 'estimation-and-confidence',
     title: 'Estimation and Confidence',
     summary:
-      'Speaking about the unknown: point estimates and their properties (unbiasedness, efficiency — the sample variance\u2019s n\u22121 explained by derivation, not folklore), confidence intervals for means (known and unknown \u03c3, the t cases), for proportions (with the Wald interval\u2019s honest weakness named), sample-size determination (the margin\u2013confidence\u2013size tradeoff priced exactly), and the reading discipline: what a confidence interval does and does not promise.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Point Estimates and Their Properties',
-      'Confidence Intervals for Means',
-      'Proportions and Sample Size',
-      'What Confidence Does and Does Not Mean',
-    ],
+      'Speaking about the unknown: point estimates and their properties (unbiasedness, efficiency — the sample variance’s n−1 explained by derivation, not folklore), confidence intervals for means (known and unknown σ, the t cases), for proportions (with the Wald interval’s honest weakness named and the Wilson and plus-four repairs seated), sample-size determination (the margin–confidence–size tradeoff priced exactly, the round-up law), and the reading discipline: what a confidence interval does and does not promise.',
+    status: 'complete',
+    lessons: chapter6.lessons,
   },
   {
     number: 7,

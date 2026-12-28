@@ -767,7 +767,7 @@
    "category": "school-leaving",
    "conductor": "College Board",
    "status": "researched",
-   "researched": "AP Calculus BC course topics (limits, derivatives, integrals, differential equations, series; parametric/polar/vector) + AP Statistics scope (web-checked 2026-11-10) + AP Computer Science A course units (apcentral.collegeboard.org; web-checked 2026-11-15)",
+   "researched": "AP Calculus BC course topics (limits, derivatives, integrals, differential equations, series; parametric/polar/vector) + AP Statistics scope (web-checked 2026-11-10) + AP Computer Science A course units (apcentral.collegeboard.org; web-checked 2026-11-15) + 2026-12-28 (exam-gap lane RUN 56: the AP CENTRAL official AP Biology course page (apcentral.collegeboard.org/courses/ap-biology/course) fetched live — the official unit table with exam weightings re-confirms Unit 2 'Cells' at 10%-13% of the multiple-choice section and Unit 3 'Cellular Energetics' at 12%-16%; together these two units price the organelle-structure and energetics ground — the CED's Unit 2 topics carry organelle structure/function and the origins of compartmentalization (the endosymbiotic evidence), Unit 3 carries cellular respiration and photosynthesis — exactly the cell-biology ch.5 'The Energy Organelles' scope (its four planned lessons: The Two Power Plants / The Endosymbiotic Evidence / The Plastid Family / The Maternal Lineage); the rotation's slot-2 biology opening is priced and the written-coverage plan targets that scope)",
    "mathSection": "AP Calculus AB/BC; AP Statistics",
    "mathUnits": [
     "precalculus (2023 course): polynomial and rational functions; exponential and logarithmic functions; trigonometric and polar functions; parametric functions and rates of change",
@@ -804,7 +804,7 @@
    "category": "school-leaving",
    "conductor": "IBO",
    "status": "researched",
-   "researched": "ibo.org DP mathematics courses (AA and AI, SL/HL subject briefs: number and algebra, functions, geometry and trigonometry, statistics and probability, calculus) (web-checked 2026-11-10) + IB DP Computer Science (the new 2027 themes via computersciencewiki.org mirror + ibo.org subject brief; web-checked 2026-11-15)",
+   "researched": "ibo.org DP mathematics courses (AA and AI, SL/HL subject briefs: number and algebra, functions, geometry and trigonometry, statistics and probability, calculus) (web-checked 2026-11-10) + IB DP Computer Science (the new 2027 themes via computersciencewiki.org mirror + ibo.org subject brief; web-checked 2026-11-15) + 2026-12-28 (exam-gap lane RUN 56: the IB DP Biology page (ibo.org/programmes/diploma-programme/curriculum/sciences/biology) fetched live — the page confirms the DP sciences framework while the detailed 2025-guide content sat behind cookie-wall navigation at fetch time; the new IB Biology syllabus (first assessment 2025) web-checked via the syllabus mirrors: four organizing themes — Unity and diversity, Form and function, Interaction and interdependence, Continuity and change — with Theme A Unity and Diversity topic A2.2 'Cell structure' pricing the organelle register (mitochondrion and chloroplast structure included) and A2.1/A3.1 carrying origins and diversity of cells — the same cell-biology ch.5 scope the AP Biology upgrade prices; the rotation's slot-2 biology opening verified against the DP standard)",
    "mathSection": "Mathematics AA or AI (SL/HL)",
    "mathUnits": [
     "number and algebra (exponents, logs, sequences, binomial; AA HL: complex numbers, proof)",

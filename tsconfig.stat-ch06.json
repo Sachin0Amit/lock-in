@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": [
+    "src/data/library/books/mathematics/statistics/ch-06.ts",
+    "src/data/library/books/mathematics/statistics/book.ts",
+    "src/data/library/books/mathematics/statistics/ch-05.ts",
+    "scripts/verify-stat-ch06.ts"
+  ]
+}

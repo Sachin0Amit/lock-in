@@ -2688,3 +2688,8 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/docs/research/stat-ch06-wip/check_stat6_all.ts
 !/docs/research/stat-ch06-wip/seated_keys.json
 !/docs/research/stat-ch06-wip/quiz_census.json
+!/scripts/assemble_stat6.py
+!/scripts/verify-stat-ch06.ts
+!/scripts/e2e-stat6.sh
+!/scripts/e2e-stat6-lesson.page.js
+!/tsconfig.stat-ch06.json

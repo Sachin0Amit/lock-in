@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-28 04:18:46 (Asia/Kolkata)",
+  "generated": "2026-12-28 05:50:20 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -23463,7 +23463,7 @@
         "description": "The book that makes the sample speak. Data and its shapes; central tendency with every measure’s failure mode shown; dispersion with the computational formula derived; bivariate data — Pearson’s r bounded by derivation, Spearman’s ranks, and the two regression lines with least squares derived twice (Differential Calculus’s minimization and Linear Algebra’s projection — the cross-references both books asked for); sampling distributions with the central-limit engine applied and Student’s t introduced with its verified story; estimation with confidence intervals and the honest reading discipline; and the hypothesis-testing family — z, t, chi-square, ANOVA — with p-values read correctly and the multiple-comparisons hazard named. Cross-references Foundation Mathematics, Probability Theory, Differential Calculus and Linear Algebra; hands off to the data-science doorstep and the economics shelf.",
         "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 5,
+        "chaptersWritten": 6,
         "chapters": [
           {
             "number": 1,
@@ -24715,17 +24715,282 @@
             "number": 6,
             "slug": "estimation-and-confidence",
             "title": "Estimation and Confidence",
-            "summary": "Speaking about the unknown: point estimates and their properties (unbiasedness, efficiency — the sample variance’s n−1 explained by derivation, not folklore), confidence intervals for means (known and unknown σ, the t cases), for proportions (with the Wald interval’s honest weakness named), sample-size determination (the margin–confidence–size tradeoff priced exactly), and the reading discipline: what a confidence interval does and does not promise.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Point Estimates and Their Properties",
-              "Confidence Intervals for Means",
-              "Proportions and Sample Size",
-              "What Confidence Does and Does Not Mean"
+            "summary": "Speaking about the unknown: point estimates and their properties (unbiasedness, efficiency — the sample variance’s n−1 explained by derivation, not folklore), confidence intervals for means (known and unknown σ, the t cases), for proportions (with the Wald interval’s honest weakness named and the Wilson and plus-four repairs seated), sample-size determination (the margin–confidence–size tradeoff priced exactly, the round-up law), and the reading discipline: what a confidence interval does and does not promise.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "stat-point-estimates-and-their-properties",
+                "number": "6.1",
+                "title": "Point Estimates and Their Properties",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8169,
+                "readMins": 41,
+                "concepts": [
+                  "point estimate",
+                  "unbiased estimator",
+                  "biased estimator",
+                  "efficiency",
+                  "relative efficiency",
+                  "consistency",
+                  "n-1 correction",
+                  "Chebyshev bound"
+                ],
+                "objectives": [
+                  "Say what a point estimate is — one number from a small sample standing in for a big population truth, the one-spoon-tastes-the-pot move — and name the three everyday stand-ins: x̄ for mu, s for sigma, p̂ for p.",
+                  "Grade a guessing rule as unbiased or biased: check where its guesses centre over ALL samples, and show the n-divisor s² missing the share 1/n of sigma² on the bias ladder (0.5 at n = 2, climbing to 0.99 at n = 100).",
+                  "Derive the n − 1 divisor from the identity Σ(xi − x̄)² = Σ(xi − mu)² − n(x̄ − mu)², and show 8.75 − 0.75 = 8 on the sample {2, 4, 6} before the general proof.",
+                  "Race two unbiased estimators and score the race with relative efficiency: read 0.9722/1.8796 = 0.5172 as “the mean of 3 needs about half the median’s data”.",
+                  "State consistency in words and in Chebyshev’s ceiling sigma²/(n·ε²), and keep the shape-free bound (0.1167 at n = 100) honestly apart from the bell-priced 0.0034."
+                ],
+                "prerequisites": [
+                  "stat-the-sample-mean-as-a-random-variable",
+                  "stat-variance-and-standard-deviation-derived"
+                ],
+                "sources": [
+                  "openstax-intro-stats-ci",
+                  "jam-ms-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 24,
+                  "table": 5,
+                  "figure": 4,
+                  "list": 2,
+                  "callout": 9,
+                  "example": 2,
+                  "derivation": 1,
+                  "formula": 3,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 4,
+                  "warn": 2,
+                  "theorem": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "stat-confidence-intervals-for-means",
+                "number": "6.2",
+                "title": "Confidence Intervals for Means",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6974,
+                "readMins": 35,
+                "concepts": [
+                  "confidence interval",
+                  "margin of error",
+                  "critical value",
+                  "standard error",
+                  "degrees of freedom",
+                  "Student t",
+                  "interval width",
+                  "capture rate"
+                ],
+                "objectives": [
+                  "Build a confidence interval for a mean from its two parts — the estimate as centre and the margin of error as half-width — and say what each part is for.",
+                  "Walk the sugar-bag register at all three dial clicks: SE 1.0 g, margins 1.6449/1.96/2.5758 g, intervals and widths 3.2898/3.92/5.1516 g.",
+                  "Read the dial honestly: state the capture identity 2Φ(1.959964) − 1 = 0.95 as a property of the recipe, and name the CLT approximation for real data.",
+                  "Price precision with the width ladder — 3.92/1.96/0.98 g at n = 25/100/400 — and quote the quadruple-n law as the cost of every halving.",
+                  "Switch doors when sigma is unknown: estimate s (1.0424 mL), set df = n − 1, pay the t∗ fattening, and build the brewing interval [498.3413, 501.6587] mL."
+                ],
+                "prerequisites": [
+                  "stat-point-estimates-and-their-properties",
+                  "stat-students-t",
+                  "stat-the-central-limit-engine-applied"
+                ],
+                "sources": [
+                  "openstax-intro-stats-ci",
+                  "jam-ms-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 28,
+                  "callout": 8,
+                  "list": 2,
+                  "table": 4,
+                  "figure": 4,
+                  "example": 2,
+                  "formula": 3,
+                  "derivation": 2,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "insight": 1,
+                  "theorem": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "stat-proportions-and-sample-size",
+                "number": "6.3",
+                "title": "Proportions and Sample Size",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6149,
+                "readMins": 31,
+                "concepts": [
+                  "sample proportion",
+                  "Wald interval",
+                  "Wilson score interval",
+                  "plus-four",
+                  "margin of error",
+                  "sample size",
+                  "worst case",
+                  "round-up law"
+                ],
+                "objectives": [
+                  "Compute a sample proportion p-hat and its standard error, and wrap both into a 95% interval you can read aloud.",
+                  "Name exactly why the Wald interval breaks for a rare share — and check the break on the 1-of-40 register.",
+                  "Apply the two repairs, Wilson and plus-four, and pick the right one for a dashboard or a quick tally.",
+                  "Design a study backwards: from a chosen margin m to the sample size n, with the worst case and the round-up law.",
+                  "Price the tradeoff honestly — halving the margin costs four times the study, and knowing a little p saves studies."
+                ],
+                "prerequisites": [
+                  "stat-confidence-intervals-for-means",
+                  "stat-the-sample-mean-as-a-random-variable"
+                ],
+                "sources": [
+                  "openstax-intro-stats-ci",
+                  "jam-ms-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 25,
+                  "table": 3,
+                  "figure": 4,
+                  "callout": 6,
+                  "example": 6,
+                  "derivation": 2,
+                  "formula": 2,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "stat-what-confidence-does-and-does-not-mean",
+                "number": "6.4",
+                "title": "What Confidence Does and Does Not Mean",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6972,
+                "readMins": 35,
+                "concepts": [
+                  "capture rate",
+                  "repeated sampling",
+                  "long-run frequency",
+                  "credible interval",
+                  "frequentist",
+                  "Bayesian",
+                  "individuals band",
+                  "misreading"
+                ],
+                "objectives": [
+                  "Say what 95% really counts: the procedure’s capture rate over many repeated studies — never a promise about one finished interval.",
+                  "Build a z-interval from its SE and margin, walk three real throws against a fixed mean, and mark each capture or miss calmly.",
+                  "Read the 100-interval census — peak 0.1800, hot tail 0.2578, cold tail 0.1280 — and tell long-run rate from batch luck.",
+                  "Correct the four classic misreadings, using the 5× width contrast (3.92 against 19.6) wherever the one-bag confusion appears.",
+                  "Price confidence on purpose: compute the 1.3142× cost of 99% over 95% and choose the dial that the risk deserves."
+                ],
+                "prerequisites": [
+                  "stat-confidence-intervals-for-means",
+                  "stat-proportions-and-sample-size",
+                  "stat-the-sample-mean-as-a-random-variable"
+                ],
+                "sources": [
+                  "openstax-intro-stats-ci",
+                  "jam-ms-2026-syllabus"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 22,
+                  "example": 2,
+                  "table": 4,
+                  "figure": 4,
+                  "callout": 8,
+                  "equation": 2,
+                  "derivation": 1,
+                  "list": 2,
+                  "formula": 1,
+                  "terms": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "insight": 3,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 28264
           },
           {
             "number": 7,
@@ -112134,14 +112399,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 737,
-      "totalLines": 913460,
+      "srcFilesTracked": 738,
+      "totalLines": 916206,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 868565,
+        "src/data/library (content model + books)": 871311,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -217407,34 +217672,121 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "d5e6a4ab158aaa178c16ea779dbacd86361a28ad",
+      "short": "d5e6a4ab",
+      "date": "2026-12-27 22:49",
+      "message": "figures lane: run 67 — al-what-an-equation-is-the-balance-principle 5.1 enriched (ch.5 opens) + the run-66 FAIL-OPEN paid at source + 4-item sweep quota PAID",
+      "filesChanged": 12,
+      "insertions": 9701,
+      "deletions": 9340,
+      "files": [
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 80,
+          "del": 71
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 8283,
+          "del": 8245
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1002,
+          "del": 992
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 165,
+          "del": 12
+        },
+        {
+          "path": "public/figures/elementary-algebra/al-what-an-equation-is-the-balance-principle.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book2-ch09.ts",
+          "add": 9,
+          "del": 6
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-09.ts",
+          "add": 11,
+          "del": 5
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-05.ts",
+          "add": 108,
+          "del": 9
+        },
+        {
+          "path": "tsconfig.al-ch05.json",
+          "add": 16,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "67aa3146ffe3f8ea6be11969ae0f4effeebe55af",
+      "short": "67aa3146",
+      "date": "2026-12-27 22:49",
+      "message": "figures lane: run 67 push record — dbc71b1c..d5e6a4ab synced (push first-try, no collision; ls-remote == HEAD == d5e6a4ab; no token)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 258,
+    "chaptersWritten": 259,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1156,
-    "wordsAuthored": 8874910,
-    "termsDefined": 10291,
-    "quizItems": 5780,
-    "exerciseQuestions": 13338,
+    "lessonsWritten": 1160,
+    "wordsAuthored": 8903174,
+    "termsDefined": 10323,
+    "quizItems": 5800,
+    "exerciseQuestions": 13398,
     "blockTotals": {
-      "para": 26733,
-      "callout": 7161,
-      "heading": 7667,
-      "list": 993,
-      "terms": 1474,
+      "para": 26832,
+      "callout": 7192,
+      "heading": 7691,
+      "list": 999,
+      "terms": 1478,
       "image": 156,
-      "equation": 1329,
-      "figure": 4353,
-      "derivation": 1801,
-      "table": 2341,
-      "example": 3907,
-      "quiz": 1156,
-      "exercises": 1160,
-      "formula": 3234,
+      "equation": 1331,
+      "figure": 4369,
+      "derivation": 1807,
+      "table": 2357,
+      "example": 3919,
+      "quiz": 1160,
+      "exercises": 1164,
+      "formula": 3243,
       "algorithm": 587,
       "definition": 3,
       "theorem": 1,
