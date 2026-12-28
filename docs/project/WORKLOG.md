@@ -3403,3 +3403,6 @@ pointer records. book.ts's ch.4 swap is type-safe (scoped tsc 0) — the dev/pro
 **LEDGERS:** PROGRESS.json csRun77 added; SOURCE_LOG cs-alg-ch07-ground entry; DETAILED_LOG run line; CS_AUTHORING_POINTER re-pointed to RUN 78 (ch.8 'Greedy and Randomized' whole-chapter DEBT-FIRST); WORK_INVENTORY regenerated post-pack. The wip mirror docs/research/algo-ch07-wip/ carries parts, specs, pin engine, assembler and patch scripts for audit.
 
 No token anywhere. PAT push at run end per the standing law.
+
+
+CS RUN 77 push record — SYNCED 17b03eb1 (ff8fbe68..17b03eb1 on the first push attempt, no retries; ls-remote == HEAD verified) — no token anywhere. The run ends clean: chapter closed, all gates green or honestly deferred (ch.6 audit rider + ch.7 VLM sweep + ch.7 expanded SVG audit ride RUN 78 DEBT-FIRST), tree pushed, pointer carries RUN 78.
