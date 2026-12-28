@@ -211,8 +211,10 @@ function isbnEngineSvg(): string {
         `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + 22}" y="142" font-size="12" fill="#0d9488" text-anchor="middle">${digits[i] * (10 - i)}</text>`
       )
     } else {
+      // run-68 VLM catch: the zero product was a pale mid-dot the auditor
+      // read as a missing value — the sum line names the 0, so draw the 0
       parts.push(
-        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + 22}" y="142" font-size="12" fill="#5eead4" text-anchor="middle">·</text>`
+        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + 22}" y="142" font-size="12" fill="#0d9488" text-anchor="middle">0</text>`
       )
     }
   }

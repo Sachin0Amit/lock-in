@@ -171,7 +171,7 @@ function pipelineSvg(): string {
     '<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The five-station solving pipeline. Five stations in a row: clear fractions by multiplying every term by the LCD; clear brackets by distributing; collect like terms on each member; gather the unknown onto one member; divide by the coefficient. Below, the running example flows through: 2 times the bracket x minus 1 over 3 equals the bracket x plus 1 over 2 plus 1, cleared to 4 x minus 4 equals 3 x plus 9, gathered to x equals 13. The check substitutes into the original.">'
   )
   parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the five-station pipeline</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">every station is one of 5.1’s lawful moves — the solution set survives the whole journey</text>')
   const stations: [string, string][] = [
@@ -183,7 +183,7 @@ function pipelineSvg(): string {
   ]
   stations.forEach(([title, sub], i) => {
     const x = 40 + i * 130
-    parts.push(`<rect x="${x}" y="110" width="122" height="70" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>`)
+    parts.push(`<rect x="${x}" y="110" width="122" height="70" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 61}" y="138" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">${title}</text>`)
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 61}" y="156" font-size="9.5" fill="#059669" text-anchor="middle">${sub}</text>`)
   })
@@ -193,13 +193,13 @@ function pipelineSvg(): string {
     parts.push(`<path d="M ${x1 + 2} 145 L ${x1 + 6} 145" stroke="#64748b" stroke-width="1.5"/>`)
   }
   // collection band: the running example flows through
-  parts.push('<rect x="30" y="220" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="220" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<rect x="45" y="227" width="300" height="30" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="246" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">2(x − 1)/3 = (x + 1)/2 + 1</text>')
   parts.push('<rect x="365" y="227" width="300" height="30" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="515" y="246" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">×6 → 4x − 4 = 3x + 9 → x = 13</text>')
   // note strip: the check
-  parts.push('<rect x="30" y="284" width="660" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="284" width="660" height="40" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<rect x="220" y="291" width="280" height="26" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="308" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">habit — check in the ORIGINAL: 8 = 8 ✓</text>')
   parts.push('</svg>')
@@ -221,11 +221,11 @@ function invariantSetSvg(): string {
     '<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The invariant solution set. Four equivalent forms of one claim: the fraction form, the cleared form, the collected form, and x equals 13 — each arrow a lawful move. The right panel notes that the solution set never changed, that every arrow is reversible, and that the check confirms the end of the chain against the beginning.">'
   )
   parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">one claim, four dresses — the solution set never moves</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">the pipeline changes the CLOTHES; equivalence keeps the TRUTH</text>')
   // LEFT panel: the chain of forms
-  parts.push('<rect x="30" y="84" width="360" height="200" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="84" width="360" height="200" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="104" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">the running example, station by station</text>')
   const forms: [string, string][] = [
     ['2(x − 1)/3 = (x + 1)/2 + 1', 'the original claim (fractions)'],
@@ -234,13 +234,22 @@ function invariantSetSvg(): string {
     ['x = 13', 'gathered and divided'],
   ]
   forms.forEach(([f, note], i) => {
-    const y = 116 + i * 44
-    parts.push(`<rect x="50" y="${y}" width="320" height="36" rx="6" fill="none" stroke="#059669" stroke-width="1"/>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="${y + 15}" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">${f}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="${y + 30}" font-size="9.5" fill="#059669" text-anchor="middle">${note}</text>`)
+    const y = 112 + i * 44
+    parts.push(`<rect x="50" y="${y}" width="320" height="32" rx="6" fill="none" stroke="#059669" stroke-width="1"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="${y + 14}" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">${f}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="${y + 27}" font-size="9.5" fill="#059669" text-anchor="middle">${note}</text>`)
   })
+  // the lawful-move arrows — the caption's "every arrow a lawful move" needs
+  // its visual referent (run-68 VLM catch); recomputed pitch 44, boxes 32,
+  // 12px gaps: shaft y+33..y+38, head base y+38 tip y+43, next box top y+44
+  for (let i = 0; i < 3; i++) {
+    const y0 = 112 + i * 44 + 33
+    const y1 = 112 + (i + 1) * 44 - 6
+    parts.push(`<line x1="210" y1="${y0}" x2="210" y2="${y1}" stroke="#0d9488" stroke-width="1.8"/>`)
+    parts.push(`<polygon points="210,${y1 + 5} 206,${y1} 214,${y1}" fill="#0d9488"/>`)
+  }
   // RIGHT panel: the invariants
-  parts.push('<rect x="410" y="84" width="280" height="200" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="410" y="84" width="280" height="200" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="104" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">what never changed</text>')
   const notes: [string, string][] = [
     ['the solution set: {13} at every arrow', 'equivalence composes — the chain is safe'],
@@ -254,7 +263,7 @@ function invariantSetSvg(): string {
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="${y + 36}" font-size="9.5" fill="#059669" text-anchor="middle">${sub}</text>`)
   })
   // collection band
-  parts.push('<rect x="30" y="300" width="660" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="300" width="660" height="40" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<rect x="55" y="308" width="250" height="24" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="324" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">the last line speaks for the first</text>')
   parts.push('<rect x="340" y="308" width="250" height="24" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
@@ -280,11 +289,11 @@ function verdictMachineSvg(): string {
   )
   parts.push('<rect x="0" y="0" width="720" height="340" fill="transparent"/>')
   // header band
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the verdict machine</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">gather the claim — the coefficient of x DECIDES; the three doors are exhaustive</text>')
   // LEFT panel: the gather
-  parts.push('<rect x="30" y="84" width="300" height="200" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="84" width="300" height="200" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="102" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">the gather</text>')
   const forms: [string, string][] = [
     ['ax + b = cx + d', 'any dressed linear claim'],
@@ -300,12 +309,12 @@ function verdictMachineSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="241" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">read a − c BEFORE dividing</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="258" font-size="9.5" fill="#d97706" text-anchor="middle">the coefficient decides; k only finishes the story</text>')
   // RIGHT panel: the three doors
-  parts.push('<rect x="350" y="84" width="340" height="200" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="350" y="84" width="340" height="200" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="98" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">the three doors</text>')
   const doors: [string, string, string][] = [
     ['a − c ≠ 0', 'EXACTLY ONE — x = (d − b)/(a − c)', '#059669'],
     ['a − c = 0,  k ≠ 0', 'NONE — 0·x = k is false forever', '#dc2626'],
-    ['a − c = 0,  k = 0', 'EVERY NUMBER — 0 = 0 is true forever', '#2563eb'],
+    ['a − c = 0,  k = 0', 'EVERY NUMBER — 0 = 0 is true forever', '#0f766e'],
   ]
   doors.forEach(([cond, verdict, colour], i) => {
     const y = 110 + i * 52
@@ -314,7 +323,7 @@ function verdictMachineSvg(): string {
     parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="${y + 34}" font-size="10" fill="${colour}" text-anchor="middle">${verdict}</text>`)
   })
   // collection band
-  parts.push('<rect x="30" y="300" width="660" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="300" width="660" height="40" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   const results = [
     ['exhaustive — no fourth door', 55],
     ['exclusive — one verdict each', 270],
@@ -345,11 +354,11 @@ function verdictLinesSvg(): string {
   )
   parts.push('<rect x="0" y="0" width="720" height="360" fill="transparent"/>')
   // header band
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="37" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="700">the three verdicts on the number line</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="54" font-size="12" fill="#64748b" text-anchor="middle">the solution set IS the picture — one dot, no dot, or the whole line</text>')
   // row 1: exactly one
-  parts.push('<rect x="30" y="84" width="660" height="64" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="84" width="660" height="64" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<rect x="45" y="96" width="170" height="40" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="113" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">exactly one</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="128" font-size="9.5" fill="#059669" text-anchor="middle">the set {4}</text>')
@@ -357,12 +366,12 @@ function verdictLinesSvg(): string {
   parts.push('<line x1="260" y1="112" x2="640" y2="112" stroke="#059669" stroke-width="1.2"/>')
   parts.push('<line x1="340" y1="108" x2="340" y2="116" stroke="#d97706" stroke-width="1"/>')
   parts.push('<line x1="420" y1="108" x2="420" y2="116" stroke="#d97706" stroke-width="1"/>')
-  parts.push('<circle cx="450" cy="112" r="4" fill="#7c3aed"/>')
+  parts.push('<circle cx="450" cy="112" r="4" fill="#16a34a"/>')
   parts.push('<line x1="480" y1="108" x2="480" y2="116" stroke="#d97706" stroke-width="1"/>')
   parts.push('<line x1="560" y1="108" x2="560" y2="116" stroke="#d97706" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="131" font-size="9.5" fill="#1e293b" text-anchor="middle">5x − 3 = 2x + 9 → 3x = 12 — one dot, at x = 4</text>')
   // row 2: none
-  parts.push('<rect x="30" y="156" width="660" height="64" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="156" width="660" height="64" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<rect x="45" y="168" width="170" height="40" rx="6" fill="none" stroke="#dc2626" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="185" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="700">no solution</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="200" font-size="9.5" fill="#dc2626" text-anchor="middle">the set is empty</text>')
@@ -371,8 +380,8 @@ function verdictLinesSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="177" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700">∅</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="203" font-size="9.5" fill="#1e293b" text-anchor="middle">x + 4 = x + 7 → 0·x = 3 — the gathered claim 3 = 0 is false at every x</text>')
   // row 3: every number
-  parts.push('<rect x="30" y="228" width="660" height="64" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
-  parts.push('<rect x="45" y="240" width="170" height="40" rx="6" fill="none" stroke="#2563eb" stroke-width="1"/>')
+  parts.push('<rect x="30" y="228" width="660" height="64" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
+  parts.push('<rect x="45" y="240" width="170" height="40" rx="6" fill="none" stroke="#0f766e" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="257" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">every number</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="272" font-size="9.5" fill="#059669" text-anchor="middle">the whole line</text>')
   parts.push('<rect x="235" y="240" width="430" height="40" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
@@ -380,7 +389,7 @@ function verdictLinesSvg(): string {
   parts.push('<line x1="260" y1="256" x2="640" y2="256" stroke="#059669" stroke-width="1.2"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="275" font-size="9.5" fill="#1e293b" text-anchor="middle">2(x + 3) = 2x + 6 → 0 = 0 — the gathered claim is true at every x</text>')
   // collection band
-  parts.push('<rect x="30" y="300" width="660" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="30" y="300" width="660" height="40" rx="8" fill="none" stroke="#0f766e" stroke-width="1.5"/>')
   parts.push('<rect x="60" y="308" width="240" height="24" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="324" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">one dot — the census lands once (5.1)</text>')
   parts.push('<rect x="360" y="308" width="240" height="24" rx="5" fill="none" stroke="#059669" stroke-width="1"/>')
@@ -465,6 +474,81 @@ function balanceWalk5xSvg(): string {
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="36" font-size="13" font-weight="700" fill="#0f766e" text-anchor="middle">the balance walk for 5x − 4 = 12 − x — every arrow touches BOTH members</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="188" font-size="11" fill="#166534" text-anchor="middle">check exactly: 5 · 8/3 − 4 = 40/3 − 12/3 = 28/3 and 12 − 8/3 = 36/3 − 8/3 = 28/3 ✓</text>')
   parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="210" font-size="11" fill="#64748b" text-anchor="middle">solutions need not be whole: the beam rests level at a fraction</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+/* RUN 68 Pass C solution figures (lesson 5.2) — every drawn value computed
+ * from the solution's OWN numbers and code-verified before drawing:
+ * Q6 gather walk 5x−3=2x+9 → 3x−3=9 → 3x=12 → x=4 → check 5·4−3=17, 2·4+9=17;
+ * Q7 LCD strike walk x/2+x/3=10 → ×6 → 3x+2x=60 → 5x=60 → x=12 → check 6+4=10. */
+function gatherWalkSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The gather walk for 5x minus 3 equals 2x plus 9: subtract 2x from both members to get 3x minus 3 equals 9, add 3 to both members to get 3x equals 12, divide both members by 3 to get x equals 4, and the check shows 17 equals 17 on both pans">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="240" fill="transparent"/>')
+  const stations: Array<[string, number, string, string]> = [
+    ['5x − 3 = 2x + 9', 76, '#f59e0b', 'the claim'],
+    ['3x − 3 = 9', 216, '#0d9488', '− 2x both'],
+    ['3x = 12', 356, '#0d9488', '+ 3 both'],
+    ['x = 4', 496, '#0f766e', 'divide by 3 (3 ≠ 0)'],
+    ['17 = 17', 636, '#16a34a', 'check both'],
+  ]
+  // arrows first; move-labels ride ABOVE the box row (y=84) so their bboxes never touch a station rect
+  for (let i = 0; i < 4; i++) {
+    const x0 = stations[i][1] + 62
+    const x1 = stations[i + 1][1] - 62
+    parts.push(`<line x1="${x0}" y1="120" x2="${x1 - 6}" y2="120" stroke="#5eead4" stroke-width="2"/>`)
+    parts.push(`<polygon points="${x1},120 ${x1 - 8},115 ${x1 - 8},125" fill="#0d9488"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x0 + x1) / 2}" y="84" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">${stations[i + 1][3]}</text>`)
+  }
+  stations.forEach(([txt, cx, ring, tag], i) => {
+    const w = 128
+    const x = cx - w / 2
+    const fill = i === 4 ? '#dcfce7' : i === 3 ? '#fef3c7' : '#fdfbf5'
+    parts.push(`<rect x="${x}" y="96" width="${w}" height="48" rx="8" fill="${fill}" stroke="${ring}" stroke-width="1.8"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="125" font-size="13.5" font-weight="700" fill="#1e293b" text-anchor="middle">${txt}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="140" font-size="9.5" fill="#64748b" text-anchor="middle">${tag}</text>`)
+  })
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="36" font-size="13" font-weight="700" fill="#0f766e" text-anchor="middle">the gather walk for 5x − 3 = 2x + 9 — every arrow touches BOTH members</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="188" font-size="11" fill="#166534" text-anchor="middle">check exactly: 5 · 4 − 3 = 17 and 2 · 4 + 9 = 17 ✓</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="210" font-size="11" fill="#64748b" text-anchor="middle">the gather — subtract the SMALLER x-side — is the house convention; the coefficient stays friendly</text>')
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+function lcdStrikeWalkSvg(): string {
+  const parts: string[] = []
+  parts.push(
+    '<svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The LCD strike walk for x over 2 plus x over 3 equals 10: multiply every term of both members by 6 to get 3x plus 2x equals 60, collect to 5x equals 60, divide by 5 to get x equals 12, and the check shows 6 plus 4 equals 10">'
+  )
+  parts.push('<rect x="0" y="0" width="720" height="240" fill="transparent"/>')
+  const stations: Array<[string, number, string, string]> = [
+    ['x/2 + x/3 = 10', 76, '#f59e0b', 'the claim'],
+    ['3x + 2x = 60', 216, '#0d9488', '× 6 (LCD)'],
+    ['5x = 60', 356, '#0d9488', 'collect'],
+    ['x = 12', 496, '#0f766e', 'divide by 5 (5 ≠ 0)'],
+    ['6 + 4 = 10', 636, '#16a34a', 'check both'],
+  ]
+  for (let i = 0; i < 4; i++) {
+    const x0 = stations[i][1] + 62
+    const x1 = stations[i + 1][1] - 62
+    parts.push(`<line x1="${x0}" y1="120" x2="${x1 - 6}" y2="120" stroke="#5eead4" stroke-width="2"/>`)
+    parts.push(`<polygon points="${x1},120 ${x1 - 8},115 ${x1 - 8},125" fill="#0d9488"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x0 + x1) / 2}" y="84" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">${stations[i + 1][3]}</text>`)
+  }
+  stations.forEach(([txt, cx, ring, tag], i) => {
+    const w = 128
+    const x = cx - w / 2
+    const fill = i === 4 ? '#dcfce7' : i === 3 ? '#fef3c7' : '#fdfbf5'
+    parts.push(`<rect x="${x}" y="96" width="${w}" height="48" rx="8" fill="${fill}" stroke="${ring}" stroke-width="1.8"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="125" font-size="13.5" font-weight="700" fill="#1e293b" text-anchor="middle">${txt}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="140" font-size="9.5" fill="#64748b" text-anchor="middle">${tag}</text>`)
+  })
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="36" font-size="13" font-weight="700" fill="#0f766e" text-anchor="middle">the LCD strike walk for x/2 + x/3 = 10 — ×6 strikes EVERY term at once</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="188" font-size="11" fill="#166534" text-anchor="middle">check in the ORIGINAL: 12/2 + 12/3 = 6 + 4 = 10 ✓ — the strike touched only the clothes</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="210" font-size="11" fill="#64748b" text-anchor="middle">the denominators 2 and 3 divide 6 — the LCD multiplier is never zero, so the move is lawful</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -890,6 +974,12 @@ export const chapter05: Chapter = {
       sources: ['hall-knight-elementary-algebra', 'ncert-math8-ch2-linear-equations', 'alkhwarizmi-c825-aljabr', 'khattar-qa-4e'],
       blocks: [
         { kind: 'para', text: 'Lesson 5.1 granted the license: four lawful moves, each an equivalence theorem, each touching both members the same way. This lesson builds the ROUTINE that makes the license industrial. The equations the examinations actually ask arrive heavily dressed — $\\frac{2(x-1)}{3} = \\frac{x+1}{2} + 1$ is a typical honest specimen — and no one settles such a line by one inspired balance. One settles it by a fixed sequence of stations, each station a lawful move (or a few), each station leaving the solution set untouched while the equation loses one layer of clothing. The routine is short enough to memorise and lawful enough to trust: clear the fractions, clear the brackets, collect the like terms, gather the unknown, divide by the coefficient — then CHECK at the original claim, always.' },
+        {
+          kind: 'image',
+          src: '/figures/elementary-algebra/al-solving-linear-equations.webp',
+          alt: 'A vintage two-pan balance scale resting level on a wooden counter, both pans carrying the same stack of wooden cubes — the beam stays level because every move loads both pans the same way',
+          caption: 'The beam rests level at every station: the pipeline never touches one member harder than the other, so the two pans carry the same truth from the dressed claim to the settled line — the solution set survives the whole journey.',
+        },
         { kind: 'para', text: 'The order is not folklore; each station sets up the next. Fractions go first because the LCD multiplier strikes EVERY term at once — clearing them later means striking a longer line for no reason. Brackets go next because like terms hide inside brackets: collecting before expanding mis-collects, and 3.2’s distributed minus is the classic casualty. Collecting comes third so that each member is a single tidy sum. Gathering the unknown onto one member comes fourth — subtract the smaller $x$-side, the house convention, and the coefficient stays friendly. Dividing comes last, when the unknown stands multiplied by one bare number. Then the check, which is not a station but the seatbelt worn through the whole ride.' },
         { kind: 'terms', items: [
           { term: 'the five-station pipeline', def: 'clear fractions → clear brackets → collect → gather → divide, then the check — the fixed routine that settles any dressed-up linear equation' },
@@ -1125,6 +1215,12 @@ export const chapter05: Chapter = {
                   'Add 3: $3x = 12$; divide by 3: $x = 4$.',
                   'Check: $5 \\cdot 4 - 3 = 17$ and $2 \\cdot 4 + 9 = 17$ ✓.',
                 ],
+                figures: [
+                  {
+                    caption: 'The gather walk for THIS solution: subtract $2x$ both members, add 3 both, divide by 3 — the check lands $17 = 17$ on both pans.',
+                    svg: gatherWalkSvg(),
+                  },
+                ],
                 answer: '$x = 4$',
               },
             ],
@@ -1138,6 +1234,12 @@ export const chapter05: Chapter = {
                   'LCD 6 — strike every term of both members: $3x + 2x = 60$.',
                   'Collect: $5x = 60$; divide by 5: $x = 12$.',
                   'Check in the original: $\\frac{12}{2} + \\frac{12}{3} = 6 + 4 = 10$ ✓.',
+                ],
+                figures: [
+                  {
+                    caption: 'The LCD strike walk for THIS solution: ×6 strikes EVERY term at once — $3x + 2x = 60$ — then collect, divide, and the check $6 + 4 = 10$ confirms at the original.',
+                    svg: lcdStrikeWalkSvg(),
+                  },
                 ],
                 answer: '$x = 12$',
               },

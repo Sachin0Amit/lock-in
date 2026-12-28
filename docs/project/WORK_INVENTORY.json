@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-28 09:21:00 (Asia/Kolkata)",
+  "generated": "2026-12-28 10:06:05 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -7283,8 +7283,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4277,
-                "readMins": 21,
+                "words": 4369,
+                "readMins": 22,
                 "concepts": [
                   "the five-station pipeline",
                   "clearing fractions with the LCD",
@@ -7315,6 +7315,7 @@
                 ],
                 "blockCounts": {
                   "para": 14,
+                  "image": 1,
                   "terms": 1,
                   "heading": 5,
                   "algorithm": 1,
@@ -7421,7 +7422,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 14393
+            "words": 14485
           },
           {
             "number": 6,
@@ -112458,13 +112459,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 739,
-      "totalLines": 916840,
+      "totalLines": 916944,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 871945,
+        "src/data/library (content model + books)": 872049,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -218426,6 +218427,239 @@
           "del": 17
         }
       ]
+    },
+    {
+      "sha": "18d10606c451ed58562a0b36618e8d1238c19343",
+      "short": "18d10606",
+      "date": "2026-12-28 03:49",
+      "message": "eli5 retrofit RUN 5: computer-fundamentals ch.5 'Software Families' re-voiced whole 4/4 in ELI5 pedagogy — 5.1 manager layer (12,689->13,118 w) + 5.2 worker families (->10,289) + 5.3 installing updating licensing honestly (->11,380) + 5.R unit review (->9,554) + chapter summary; FOUR-seat swarm ALL landed first-try (the wave 22-for-22); census gate CENSUS MATCH zero drift (words 42,945 -> 44,341, +1,396 never thin); scoped tsc 0; eslint 0; lib:pack v3 + lib:check verify PASS; the OOM wall ridden honestly: standalone rebuilt exit 0 after two kills, the single-boot battery OOM'd mid-sweep (first SSR render holds ~3.0GB anon-rss), the PER-LESSON-BOOT battery born — 5.1/5.3/5.R PASS live x desktop quiz 5/5 on the seated keys + KaTeX + mobile 390, 5.2's live check + the ch.5 VLM sample deferred DEBT-FIRST (every boot variant tried, its SSR peak kills the box; content integrity census-proven); pointer advanced -> cf ch.6 with the debt (5 of 8 done); no token in any file",
+      "filesChanged": 32,
+      "insertions": 6009,
+      "deletions": 776,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 12,
+          "del": 1
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ELI5_RETROFIT_POINTER.json",
+          "add": 7,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 12,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 100,
+          "del": 385
+        },
+        {
+          "path": "docs/research/eli5-cf-ch05-wip/SPEC-CORE.md",
+          "add": 115,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch05-wip/cf05-census-after.json",
+          "add": 420,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch05-wip/cf05-census-before.json",
+          "add": 420,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch05-wip/check-seat-51.py",
+          "add": 126,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch05-wip/check-seat-52.py",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch05-wip/header.txt",
+          "add": 57,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch05-wip/part-eli5-51.ts",
+          "add": 916,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch05-wip/part-eli5-52.ts",
+          "add": 952,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch05-wip/part-eli5-53.ts",
+          "add": 830,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch05-wip/part-eli5-5R.ts",
+          "add": 692,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch05-wip/pins-51.txt",
+          "add": 110,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch05-wip/pins-52.txt",
+          "add": 108,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch05-wip/pins-53.txt",
+          "add": 96,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch05-wip/pins-5R.txt",
+          "add": 95,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch05-wip/spec-seat-51.md",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch05-wip/spec-seat-52.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch05-wip/spec-seat-53.md",
+          "add": 27,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch05-wip/spec-seat-5R.md",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch05-wip/tail.txt",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eli5-cf5-perlesson.sh",
+          "add": 100,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eli5-cf5.sh",
+          "add": 118,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_cf05.py",
+          "add": 79,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-05.ts",
+          "add": 384,
+          "del": 384
+        }
+      ]
+    },
+    {
+      "sha": "45cd6dda176d376e990179e9250923b2aefa2fbd",
+      "short": "45cd6dda",
+      "date": "2026-12-28 03:51",
+      "message": "eli5 retrofit RUN 5 push record: rejected non-ff by ENG RUN 50 mid-run -> rebase ddce3926, PROGRESS union-merged both entries, WORK_INVENTORY regenerated, re-gated lib:pack v4 1161 + lib:check PASS + census zero drift post-rebase; retry clean ddce3926..18d10606 synced; no token",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5da2dd4820100f420f42351002d129dfb9b473bc",
+      "short": "5da2dd48",
+      "date": "2026-12-28 03:58",
+      "message": "eli5 retrofit lane: amendment 19 adopted — ONE WHOLE BOOK PER FIRE + MULTI-SWARM (owner directive 'make change in corn of eli5 pedogogoy each run should finish one book launchin multiple aggen ai swarm'): RUN_PROTOCOL v9.9 (book-per-run law, swarm raised to many seats at once, gates unbatched per chapter, book-close duties, pointer advances one book per fire), ELI5_RETROFIT_POINTER nextAction re-cut to whole-book units (RUN 6 = finish computer-fundamentals: 5.2 e2e + ch.5 VLM debt-first, ch.6-8 + book close, then data-structures), WORKLOG/DETAILED_LOG law-change entries on both twins; cron payload recreated one-time on the same 3-fire schedule; no lesson content touched; no token in any file",
+      "filesChanged": 6,
+      "insertions": 22,
+      "deletions": 6,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ELI5_RETROFIT_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/RUN_PROTOCOL.md",
+          "add": 9,
+          "del": 3
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -218435,7 +218669,7 @@
     "chaptersWritten": 259,
     "chaptersInProgress": 0,
     "lessonsWritten": 1161,
-    "wordsAuthored": 8912840,
+    "wordsAuthored": 8912932,
     "termsDefined": 10331,
     "quizItems": 5805,
     "exerciseQuestions": 13413,
@@ -218445,7 +218679,7 @@
       "heading": 7697,
       "list": 999,
       "terms": 1479,
-      "image": 156,
+      "image": 157,
       "equation": 1331,
       "figure": 4375,
       "derivation": 1807,
