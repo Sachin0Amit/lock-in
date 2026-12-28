@@ -2714,3 +2714,4 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/scripts/eli5_run6_ledgers.py
 !/scripts/eli5_run6_worklog.py
 !/scripts/eli5_step0_classify.py
+!/scripts/eli5_run6_pushrecord.py
