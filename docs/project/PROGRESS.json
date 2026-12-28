@@ -6182,5 +6182,74 @@
   "e2e": "the RUN-5 debt CLEARED first (5.2 live quiz 5/5 on [2,3,0,1,3] + mobile 390 + ch.5 VLM PASS); the per-lesson-boot battery 12/12 lessons PASS live (desktop quiz 5/5 on the seated keys, KaTeX, console 0, overflow 0 at 1280+390; the battery A-E letters fix — ch.6-8 quizzes carry five-option questions); the OOM wall ridden honestly x3 (6.R/7.R/8.3 boots kernel-killed mid-battery, each PASSED on a fresh-boot retry); VLM samples PASS light+dark x3 chapters (6.1, 7.1, 8.1)",
   "bookClose": "the description + subtitle re-voiced per the voice laws (every doorstep reference kept); routes smoke 200 (home + book + 2 lesson routes, fresh-content proof: the re-voiced subtitle served); the queue marked done; pointer -> RUN 7: data-structures (9 chapters) whole-book",
   "step0": "the recycled-box pull at scale: stale HEAD (figures-run-32 era) with a later-content tree — every file blob-hash-classified vs origin/main BEFORE the hard-sync (162 mods + 3,089 untracked, ALL identical-or-stale, ZERO novel) — sync to 1504f3b5 lost nothing; anonymous fetch first-try"
+ },
+ "csRun77": {
+  "date": "2026-12-29",
+  "fire": "2026-12-29 01:05 IST (the scheduled Tue fire, trace cron-agent-loop-202612290335, Job 555199)",
+  "chapter": "algorithms ch.7 'Dynamic Programming'",
+  "status": "CLOSED COMPLETE 4 of 4",
+  "lessons": [
+   {
+    "id": "alg-overlapping-subproblems-the-disease",
+    "title": "Overlapping Subproblems: the Disease",
+    "key": [
+     0,
+     1,
+     2,
+     4,
+     3
+    ]
+   },
+   {
+    "id": "alg-from-recursion-to-tables",
+    "title": "From Recursion to Tables",
+    "key": [
+     0,
+     1,
+     4,
+     3,
+     2
+    ]
+   },
+   {
+    "id": "alg-lcs-matrix-chain-knapsack-census",
+    "title": "The Canonical Census: LCS, Matrix-Chain, Knapsack",
+    "key": [
+     0,
+     2,
+     1,
+     4,
+     3
+    ]
+   },
+   {
+    "id": "alg-recognising-dp-in-the-wild",
+    "title": "Recognising DP in the Wild",
+    "key": [
+     0,
+     2,
+     3,
+     1,
+     4
+    ]
+   }
+  ],
+  "gates": {
+   "verify": "79/79 ALL GREEN",
+   "tsc": 0,
+   "eslint": 0,
+   "pack": 1165,
+   "build": "exit 0 (attempt 2)",
+   "routes": "200 x5"
+  },
+  "references": [
+   "cs-alg-clrs3e-ch15",
+   "cs-alg-gate-cse-dp"
+  ],
+  "deferred": [
+   "ch.6 audit rider (85+9 legacy flags pricing + cache-busted re-audit + VLM sweep)",
+   "ch.7 VLM sweep light+dark",
+   "ch.7 expanded SVG-overlap audit"
+  ]
  }
 }

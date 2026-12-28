@@ -5,6 +5,7 @@ import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
+import { chapter7 } from './ch-07'
 
 /**
  * Algorithms — the sixth book of the Computer Science shelf.
@@ -72,21 +73,7 @@ const chapters: Chapter[] = [
   chapter4,
   chapter5,
   chapter6,
-  {
-    number: 7,
-    slug: 'dynamic-programming',
-    title: 'Dynamic Programming',
-    summary:
-      'The DP idea from overlapping subproblems and optimal substructure (each priced on a first example where recursion\u2019s tree is the disease), the memo-to-table discipline, the canonical census — rod cutting, LCS, matrix-chain, knapsack — and the honest craft of recognizing a DP problem in the wild.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Overlapping Subproblems: the Disease',
-      'From Recursion to Tables',
-      'The Canonical Census: LCS, Matrix-Chain, Knapsack',
-      'Recognising DP in the Wild',
-    ],
-  },
+  chapter7,
   {
     number: 8,
     slug: 'greedy-and-randomized',

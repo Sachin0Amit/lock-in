@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-28 11:54:12 (Asia/Kolkata)",
+  "generated": "2026-12-29 02:10:51 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -35283,7 +35283,7 @@
         "description": "The four-pole algorithms home (CLRS theory, Skiena’s catalog craft, Sedgewick’s implementations, Grokking’s on-ramp). What an algorithm owes plus induction/invariant correctness reasoning and modeling; analysis from the RAM model through Big-Oh to the growth-rate census; divide-and-conquer with recurrences solved three ways (substitution, tree, master) and binary search, Strassen, closest pair; the sorting census to the decision-tree lower bound with linear-time families and selection; searching — BST claims proved, red-black guarantees, augmented structures, randomized hashing; the graph block (BFS/DFS applications, MST with the cut property, Dijkstra derived, flow named); dynamic programming from overlapping subproblems to the canonical census and recognition craft; greedy with its exchange-argument proof duty plus randomized algorithms, Bloom filters and the birthday paradox; amortized analysis and KMP; approximation as NP-coping. Cross-references Data Structures (the engineering), Theory of Computation (the limits); hands off to Machine Learning’s data-bearing cousins.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 6,
+        "chaptersWritten": 7,
         "chapters": [
           {
             "number": 1,
@@ -36906,16 +36906,256 @@
             "slug": "dynamic-programming",
             "title": "Dynamic Programming",
             "summary": "The DP idea from overlapping subproblems and optimal substructure (each priced on a first example where recursion’s tree is the disease), the memo-to-table discipline, the canonical census — rod cutting, LCS, matrix-chain, knapsack — and the honest craft of recognizing a DP problem in the wild.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Overlapping Subproblems: the Disease",
-              "From Recursion to Tables",
-              "The Canonical Census: LCS, Matrix-Chain, Knapsack",
-              "Recognising DP in the Wild"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "alg-overlapping-subproblems-the-disease",
+                "number": "7.1",
+                "title": "Overlapping Subproblems: the Disease",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7137,
+                "readMins": 36,
+                "concepts": [
+                  "The naive fib tree: 25 calls for 7 distinct questions — the disease made visible (multiplicity 5, 8, 5, 3, 2, 1, 1)",
+                  "The call census C(n) = 1 + C(n-1) + C(n-2): 177 at n = 10, 2,692,537 at n = 30, climbing about 1.62× per step",
+                  "The sticky-note cure: memo calls exactly 2n − 1 (misses n − 1, seeds 2, repeat hits n − 2) — 59 calls at n = 30",
+                  "The tree folds into a 7-node, 10-arrow DAG — dynamic programming sees the map instead of the tree",
+                  "fib(2) is invoked 34 times inside fib(10): repeats walk the fibonacci ladder backwards",
+                  "The two-condition gate: optimal substructure + overlapping subproblems — both green or no table"
+                ],
+                "objectives": [
+                  "diagnose overlapping subproblems in any recursive formulation and measure the calls-versus-questions gap",
+                  "walk the naive call census C(n) rung by rung from the recurrence and verify it against the multiplicity ledger",
+                  "derive the memoized census 2n − 1 as misses plus seeds plus repeat hits and price the discount at any n",
+                  "redraw a call tree as the honest subproblem DAG and count its boxes and arrows",
+                  "apply the two-condition gate to sort DP territory from divide-and-conquer territory",
+                  "memoize safely: exact-state keys, seeds written first, naive-twin verification on small inputs"
+                ],
+                "prerequisites": [
+                  "alg-recurrences-three-methods"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch15",
+                  "cs-alg-gate-cse-dp"
+                ],
+                "blockCounts": {
+                  "para": 66,
+                  "heading": 9,
+                  "figure": 6,
+                  "table": 2,
+                  "terms": 1,
+                  "callout": 10,
+                  "example": 1,
+                  "derivation": 2,
+                  "formula": 3,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 4,
+                  "historical": 1,
+                  "warn": 2,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              },
+              {
+                "id": "alg-from-recursion-to-tables",
+                "number": "7.2",
+                "title": "From Recursion to Tables",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7613,
+                "readMins": 38,
+                "concepts": [
+                  "The rod-cutter witness: prices 1, 5, 8, 9, 10, 17, 17, 20, 24, 30 — revenues 1, 5, 8, 10, 13, 17, 18, 22, 25, 30",
+                  "The naive census T(n) = 2ⁿ doubles per inch: 1,024 calls at n = 10 against 55 bottom-up inner loops",
+                  "The memo-to-table discipline: same answers, one chosen fill order, dependency arrows respected",
+                  "The split table s = 1, 2, 3, 2, 2, 6, 1, 2, 3, 10 reconstructs n = 9 as pieces 3 + 6 worth 25",
+                  "The n = 4 snap: two 2-inch pieces pay 10, beating the 9-dollar sticker — the table finds what instinct splits wrong",
+                  "The per-inch trap priced: for n = 6 the whole 6-inch piece (17/6 ≈ 2.83 per inch) is the best single buy"
+                ],
+                "objectives": [
+                  "fill the rod-cutting r and s tables bottom-up from the pinned price table and reconstruct optimal splits",
+                  "price the naive census 2ⁿ against the bottom-up loop census n(n+1)/2 and the memoized Θ(n)",
+                  "choose a dependency-safe fill order for any one-dimensional DP table and defend it",
+                  "read the s-table as the which-way companion of the how-much table and walk reconstructions",
+                  "explain why memoization and tabulation share one recurrence and differ only in bookkeeping",
+                  "audit a DP table by its corners: seeds honest, dependencies finished, answer cell consistent"
+                ],
+                "prerequisites": [
+                  "alg-overlapping-subproblems-the-disease"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch15",
+                  "cs-alg-gate-cse-dp"
+                ],
+                "blockCounts": {
+                  "para": 50,
+                  "heading": 9,
+                  "list": 1,
+                  "terms": 1,
+                  "callout": 4,
+                  "table": 4,
+                  "figure": 8,
+                  "example": 2,
+                  "equation": 1,
+                  "derivation": 2,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              },
+              {
+                "id": "alg-lcs-matrix-chain-knapsack-census",
+                "number": "7.3",
+                "title": "The Canonical Census: LCS, Matrix-Chain, Knapsack",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7218,
+                "readMins": 36,
+                "concepts": [
+                  "LCS witness: riverbed × driver fills 63 cells with 48 comparisons and walks the diagonal r-i-v-e-r to length 5",
+                  "The two-branch c-rule: diagonal-plus-one on a match, max-of-above-and-left otherwise — a proved sentence per cell",
+                  "Matrix-chain witness: dimensions (20, 15, 40, 10, 25, 5, 30) — optimum 10,750 scalars via ((A1(A2(A3(A4A5))))A6)",
+                  "The order spread priced: left-to-right 30,500, worst 79,750, 41 distinct costs — a 7.4× lever closed by 15 cells",
+                  "Knapsack witness: capacity 11, items A(2,7) B(3,11) C(5,16) D(7,24) E(4,14) — optimum 38 at the exactly-full pack {D,E}",
+                  "The census table: states first, cells second, neighbours third — Θ(mn), Θ(n³), Θ(nW) as three growth personalities"
+                ],
+                "objectives": [
+                  "fill an LCS table from the two-branch rule and reconstruct the shared spine by the diagonal walk",
+                  "fill a matrix-chain triangle band by band, read the optimum from m[1,n] and the order from the s-table",
+                  "fill a 0/1 knapsack row by row with the take-or-skip rule and trace the chosen set from the take marks",
+                  "state each canonical recurrence as a proved sentence and identify its dependency direction",
+                  "compute any census line — cells, comparisons, split trials — from the pinned witnesses",
+                  "read a filled table as a price list and answer neighbouring questions without refilling"
+                ],
+                "prerequisites": [
+                  "alg-from-recursion-to-tables"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch15",
+                  "cs-alg-gate-cse-dp"
+                ],
+                "blockCounts": {
+                  "para": 62,
+                  "heading": 4,
+                  "figure": 6,
+                  "derivation": 3,
+                  "table": 4,
+                  "callout": 8,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 4,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "alg-recognising-dp-in-the-wild",
+                "number": "7.4",
+                "title": "Recognising DP in the Wild",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7144,
+                "readMins": 36,
+                "concepts": [
+                  "The two-question gate: optimal substructure plus overlapping subproblems — both green or no table",
+                  "Coin witness: coins {1, 3, 4} fill T[0..8] = 0, 1, 2, 1, 1, 2, 2, 2, 2 — greedy takes 3 coins at 6, the table 2 (3+3)",
+                  "LIS witness: [5, 2, 8, 6, 3, 9] fills L = 1, 1, 2, 2, 2, 3 with witness chain 5→8→9 and honest ties named",
+                  "The state-space census: 31, 10, 63, 21, 72, 9, 6 cells across the seven witnesses — states × neighbours = work",
+                  "The three state shapes: index (fib, coin), pair (LCS, pack), interval (chain) — write the state sentence first",
+                  "The boundaries: strangers vs overlaps splits D&C from DP; proved vs plausible splits greedy from DP; memo changes bookkeeping, never maths"
+                ],
+                "objectives": [
+                  "run the two-question recognition gate on a new problem and cite the cut-and-paste check for light one",
+                  "fill a coin-change row for a given coin set and demonstrate a greedy counterexample honestly",
+                  "fill an LIS ladder with an ends-here state and walk the pointer chain with its ties named",
+                  "quote the state-space census for the seven witnesses and price any line as cells times neighbours",
+                  "classify new problems as index, pair or interval state shapes and draft the recurrence sentence",
+                  "place a problem on the family map: DP, divide-and-conquer, greedy, or the exponential-state frontier"
+                ],
+                "prerequisites": [
+                  "alg-lcs-matrix-chain-knapsack-census"
+                ],
+                "sources": [
+                  "cs-alg-clrs3e-ch15",
+                  "cs-alg-gate-cse-dp"
+                ],
+                "blockCounts": {
+                  "para": 65,
+                  "heading": 7,
+                  "terms": 1,
+                  "callout": 6,
+                  "figure": 6,
+                  "derivation": 2,
+                  "example": 2,
+                  "table": 2,
+                  "list": 2,
+                  "formula": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "insight": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 29112
           },
           {
             "number": 8,
@@ -112459,13 +112699,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 739,
-      "totalLines": 916944,
+      "totalLines": 916931,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 872049,
+        "src/data/library (content model + books)": 872036,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -218757,34 +218997,491 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "8b8a1d8268640d6bbd7bd8216428c23f2e91f372",
+      "short": "8b8a1d82",
+      "date": "2026-12-28 06:30",
+      "message": "eli5 retrofit RUN 6: THE FIRST WHOLE-BOOK FIRE — computer-fundamentals FINISHED whole (amendment 19's first execution): the RUN-5 debt cleared (5.2 live e2e quiz 5/5 on [2,3,0,1,3] + mobile 390 + ch.5 VLM PASS), ch.6 'Connecting Computers' + ch.7 'Files and Your Digital Space' + ch.8 'The Synthesis and the Doorstep' each re-voiced whole in ELI5 — every chapter a FOUR-SEAT PARALLEL SWARM launched as one batch (12 seats, ALL 12 landed first-try; the campaign wave 34-for-34), census gate ZERO DRIFT every chapter (+1,448/+1,545/+1,899 words; every lesson grew), scoped tsc 0 (tsconfig.eli5-cf06/07/08.json born) + eslint 0 + lib:pack v3-v6 + lib:check PASS per chapter unbatched, the per-lesson-boot e2e battery 12/12 lessons PASS live (desktop quiz 5/5 on the seated keys, KaTeX, console 0, overflow 0 at 1280+390; the battery's A-E letters fix — ch.6-8 carry five-option questions; the OOM wall ridden x3 with fresh-boot retries) + VLM light+dark PASS on 6.1/7.1/8.1; THE BOOK CLOSE: description + subtitle re-voiced, routes 200 with fresh-content proof, the queue marked done, pointer -> RUN 7 data-structures whole-book; A MID-RUN BOX RECYCLE reverted the assembled chapters + book.ts + WORKLOG + pointer + the db pack — FULLY RECOVERED from the banked wip artifacts (the reassemblies census-proven IDENTICAL to the gated state via cf06/07/08-census-verify.json), db re-packed + routes + a live quiz probe re-proven 5/5; ledgers WORKLOG/PROGRESS eli5Run6/DETAILED_LOG/WORK_INVENTORY on both twins; no token in any file",
+      "filesChanged": 83,
+      "insertions": 20451,
+      "deletions": 1494,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 14,
+          "del": 2
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ELI5_RETROFIT_POINTER.json",
+          "add": 10,
+          "del": 6
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 14,
+          "del": 2
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 185,
+          "del": 88
+        },
+        {
+          "path": "docs/research/eli5-cf-ch06-wip/SPEC-CORE.md",
+          "add": 115,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch06-wip/cf06-census-after.json",
+          "add": 479,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch06-wip/cf06-census-before.json",
+          "add": 479,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch06-wip/cf06-census-verify.json",
+          "add": 479,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch06-wip/check_seat.py",
+          "add": 116,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch06-wip/header.txt",
+          "add": 55,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch06-wip/part-eli5-61.ts",
+          "add": 897,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch06-wip/part-eli5-62.ts",
+          "add": 1018,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch06-wip/part-eli5-63.ts",
+          "add": 998,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch06-wip/part-eli5-6R.ts",
+          "add": 841,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch06-wip/pins-61.txt",
+          "add": 122,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch06-wip/pins-62.txt",
+          "add": 100,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch06-wip/pins-63.txt",
+          "add": 112,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch06-wip/pins-6R.txt",
+          "add": 134,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch06-wip/spec-seat-61.md",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch06-wip/spec-seat-62.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch06-wip/spec-seat-63.md",
+          "add": 28,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch06-wip/spec-seat-6R.md",
+          "add": 28,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch06-wip/tail.txt",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch07-wip/SPEC-CORE.md",
+          "add": 115,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch07-wip/cf07-census-after.json",
+          "add": 478,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch07-wip/cf07-census-before.json",
+          "add": 478,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch07-wip/cf07-census-verify.json",
+          "add": 478,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch07-wip/check_seat.py",
+          "add": 116,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch07-wip/header.txt",
+          "add": 66,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch07-wip/part-eli5-71.ts",
+          "add": 902,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch07-wip/part-eli5-72.ts",
+          "add": 911,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch07-wip/part-eli5-73.ts",
+          "add": 884,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch07-wip/part-eli5-7R.ts",
+          "add": 870,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch07-wip/pins-71.txt",
+          "add": 101,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch07-wip/pins-72.txt",
+          "add": 98,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch07-wip/pins-73.txt",
+          "add": 129,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch07-wip/pins-7R.txt",
+          "add": 139,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch07-wip/spec-seat-71.md",
+          "add": 27,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch07-wip/spec-seat-72.md",
+          "add": 26,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch07-wip/spec-seat-73.md",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch07-wip/spec-seat-7R.md",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch07-wip/tail.txt",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch08-wip/SPEC-CORE.md",
+          "add": 115,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch08-wip/cf08-census-after.json",
+          "add": 463,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch08-wip/cf08-census-before.json",
+          "add": 463,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch08-wip/cf08-census-verify.json",
+          "add": 463,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch08-wip/check_seat.py",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch08-wip/header.txt",
+          "add": 71,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch08-wip/part-eli5-81.ts",
+          "add": 918,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch08-wip/part-eli5-82.ts",
+          "add": 927,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch08-wip/part-eli5-83.ts",
+          "add": 1041,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch08-wip/part-eli5-8R.ts",
+          "add": 827,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch08-wip/pins-81.txt",
+          "add": 110,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch08-wip/pins-82.txt",
+          "add": 109,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch08-wip/pins-83.txt",
+          "add": 109,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch08-wip/pins-8R.txt",
+          "add": 124,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch08-wip/spec-seat-81.md",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch08-wip/spec-seat-82.md",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch08-wip/spec-seat-83.md",
+          "add": 27,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch08-wip/spec-seat-8R.md",
+          "add": 27,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch08-wip/tail.txt",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eli5-cf52-debt.sh",
+          "add": 84,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eli5-cf6-perlesson.sh",
+          "add": 102,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eli5-cf7-perlesson.sh",
+          "add": 102,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eli5-cf8-perlesson.sh",
+          "add": 102,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_cf06.py",
+          "add": 80,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_cf07.py",
+          "add": 80,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_cf08.py",
+          "add": 80,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_run6_ledgers.py",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_run6_worklog.py",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_step0_classify.py",
+          "add": 56,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/book.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-06.ts",
+          "add": 438,
+          "del": 438
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-07.ts",
+          "add": 437,
+          "del": 437
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-08.ts",
+          "add": 519,
+          "del": 519
+        },
+        {
+          "path": "tsconfig.eli5-cf06.json",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.eli5-cf07.json",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.eli5-cf08.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "ff8fbe6809661d4a1dbe84f07f6abe3212627c95",
+      "short": "ff8fbe68",
+      "date": "2026-12-28 06:31",
+      "message": "eli5 retrofit RUN 6 push record: 1504f3b5..8b8a1d82 synced first-try (ls-remote == HEAD == 8b8a1d82); no token",
+      "filesChanged": 4,
+      "insertions": 17,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_run6_pushrecord.py",
+          "add": 12,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 259,
+    "chaptersWritten": 260,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1161,
-    "wordsAuthored": 8917824,
-    "termsDefined": 10331,
-    "quizItems": 5805,
-    "exerciseQuestions": 13413,
+    "lessonsWritten": 1165,
+    "wordsAuthored": 8946936,
+    "termsDefined": 10349,
+    "quizItems": 5825,
+    "exerciseQuestions": 13461,
     "blockTotals": {
-      "para": 26847,
-      "callout": 7194,
-      "heading": 7697,
-      "list": 999,
-      "terms": 1479,
+      "para": 27090,
+      "callout": 7222,
+      "heading": 7726,
+      "list": 1003,
+      "terms": 1482,
       "image": 157,
-      "equation": 1331,
-      "figure": 4375,
-      "derivation": 1807,
-      "table": 2357,
-      "example": 3919,
-      "quiz": 1161,
-      "exercises": 1165,
-      "formula": 3243,
+      "equation": 1332,
+      "figure": 4401,
+      "derivation": 1816,
+      "table": 2369,
+      "example": 3927,
+      "quiz": 1165,
+      "exercises": 1169,
+      "formula": 3254,
       "algorithm": 587,
       "definition": 3,
       "theorem": 1,

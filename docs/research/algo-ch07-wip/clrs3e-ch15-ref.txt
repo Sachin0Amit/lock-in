@@ -1,0 +1,1828 @@
+342
+
+Chapter 14 Augmenting Data Structures
+
+OS-R ANK .T; x/
+1 r D x:left:size C 1
+2 y Dx
+3 while y ¤ T:root
+4
+if y == y:p:right
+5
+r D r C y:p:left:size C 1
+6
+y D y:p
+7 return r
+The procedure works as follows. We can think of node x’s rank as the number of
+nodes preceding x in an inorder tree walk, plus 1 for x itself. OS-R ANK maintains
+the following loop invariant:
+At the start of each iteration of the while loop of lines 3–6, r is the rank
+of x:key in the subtree rooted at node y.
+We use this loop invariant to show that OS-R ANK works correctly as follows:
+Initialization: Prior to the ﬁrst iteration, line 1 sets r to be the rank of x:key within
+the subtree rooted at x. Setting y D x in line 2 makes the invariant true the
+ﬁrst time the test in line 3 executes.
+Maintenance: At the end of each iteration of the while loop, we set y D y:p.
+Thus we must show that if r is the rank of x:key in the subtree rooted at y at the
+start of the loop body, then r is the rank of x:key in the subtree rooted at y:p
+at the end of the loop body. In each iteration of the while loop, we consider
+the subtree rooted at y:p. We have already counted the number of nodes in the
+subtree rooted at node y that precede x in an inorder walk, and so we must add
+the nodes in the subtree rooted at y’s sibling that precede x in an inorder walk,
+plus 1 for y:p if it, too, precedes x. If y is a left child, then neither y:p nor any
+node in y:p’s right subtree precedes x, and so we leave r alone. Otherwise, y is
+a right child and all the nodes in y:p’s left subtree precede x, as does y:p itself.
+Thus, in line 5, we add y:p:left:size C 1 to the current value of r.
+Termination: The loop terminates when y D T:root, so that the subtree rooted
+at y is the entire tree. Thus, the value of r is the rank of x:key in the entire tree.
+As an example, when we run OS-R ANK on the order-statistic tree of Figure 14.1
+to ﬁnd the rank of the node with key 38, we get the following sequence of values
+of y:key and r at the top of the while loop:
+iteration
+1
+2
+3
+4
+
+y:key
+38
+30
+41
+26
+
+r
+2
+4
+4
+17
+
+14.1 Dynamic order statistics
+
+343
+
+The procedure returns the rank 17.
+Since each iteration of the while loop takes O.1/ time, and y goes up one level in
+the tree with each iteration, the running time of OS-R ANK is at worst proportional
+to the height of the tree: O.lg n/ on an n-node order-statistic tree.
+Maintaining subtree sizes
+Given the size attribute in each node, OS-S ELECT and OS-R ANK can quickly
+compute order-statistic information. But unless we can efﬁciently maintain these
+attributes within the basic modifying operations on red-black trees, our work will
+have been for naught. We shall now show how to maintain subtree sizes for both
+insertion and deletion without affecting the asymptotic running time of either operation.
+We noted in Section 13.3 that insertion into a red-black tree consists of two
+phases. The ﬁrst phase goes down the tree from the root, inserting the new node
+as a child of an existing node. The second phase goes up the tree, changing colors
+and performing rotations to maintain the red-black properties.
+To maintain the subtree sizes in the ﬁrst phase, we simply increment x:size for
+each node x on the simple path traversed from the root down toward the leaves. The
+new node added gets a size of 1. Since there are O.lg n/ nodes on the traversed
+path, the additional cost of maintaining the size attributes is O.lg n/.
+In the second phase, the only structural changes to the underlying red-black tree
+are caused by rotations, of which there are at most two. Moreover, a rotation is
+a local operation: only two nodes have their size attributes invalidated. The link
+around which the rotation is performed is incident on these two nodes. Referring
+to the code for L EFT-ROTATE .T; x/ in Section 13.2, we add the following lines:
+13
+14
+
+y:size D x:size
+x:size D x:left:size C x:right:size C 1
+
+Figure 14.2 illustrates how the attributes are updated. The change to R IGHTROTATE is symmetric.
+Since at most two rotations are performed during insertion into a red-black tree,
+we spend only O.1/ additional time updating size attributes in the second phase.
+Thus, the total time for insertion into an n-node order-statistic tree is O.lg n/,
+which is asymptotically the same as for an ordinary red-black tree.
+Deletion from a red-black tree also consists of two phases: the ﬁrst operates
+on the underlying search tree, and the second causes at most three rotations and
+otherwise performs no structural changes. (See Section 13.4.) The ﬁrst phase
+either removes one node y from the tree or moves upward it within the tree. To
+update the subtree sizes, we simply traverse a simple path from node y (starting
+from its original position within the tree) up to the root, decrementing the size
+
+344
+
+Chapter 14 Augmenting Data Structures
+
+93
+19
+
+42
+11
+
+LEFT-ROTATE(T, x)
+
+42
+
+y
+
+19
+
+x
+93
+
+x
+7
+
+6
+
+RIGHT-ROTATE(T, y)
+
+4
+
+12
+
+y
+
+6
+4
+
+7
+
+Figure 14.2 Updating subtree sizes during rotations. The link around which we rotate is incident
+on the two nodes whose size attributes need to be updated. The updates are local, requiring only the
+size information stored in x, y, and the roots of the subtrees shown as triangles.
+
+attribute of each node on the path. Since this path has length O.lg n/ in an nnode red-black tree, the additional time spent maintaining size attributes in the ﬁrst
+phase is O.lg n/. We handle the O.1/ rotations in the second phase of deletion
+in the same manner as for insertion. Thus, both insertion and deletion, including
+maintaining the size attributes, take O.lg n/ time for an n-node order-statistic tree.
+Exercises
+14.1-1
+Show how OS-S ELECT .T:root; 10/ operates on the red-black tree T of Figure 14.1.
+14.1-2
+Show how OS-R ANK .T; x/ operates on the red-black tree T of Figure 14.1 and
+the node x with x:key D 35.
+14.1-3
+Write a nonrecursive version of OS-S ELECT.
+14.1-4
+Write a recursive procedure OS-K EY-R ANK .T; k/ that takes as input an orderstatistic tree T and a key k and returns the rank of k in the dynamic set represented
+by T . Assume that the keys of T are distinct.
+14.1-5
+Given an element x in an n-node order-statistic tree and a natural number i, how
+can we determine the ith successor of x in the linear order of the tree in O.lg n/
+time?
+
+14.2 How to augment a data structure
+
+345
+
+14.1-6
+Observe that whenever we reference the size attribute of a node in either OSS ELECT or OS-R ANK, we use it only to compute a rank. Accordingly, suppose
+we store in each node its rank in the subtree of which it is the root. Show how to
+maintain this information during insertion and deletion. (Remember that these two
+operations can cause rotations.)
+14.1-7
+Show how to use an order-statistic tree to count the number of inversions (see
+Problem 2-4) in an array of size n in time O.n lg n/.
+14.1-8 ?
+Consider n chords on a circle, each deﬁned by its endpoints. Describe an O.n lg n/time algorithm to determine the number of pairs of chords that intersect inside the
+circle. (For example, if the n chords are all diameters that meet at the center, then
+the correct answer is n2 .) Assume that no two chords share an endpoint.
+
+14.2 How to augment a data structure
+The process of augmenting a basic data structure to support additional functionality
+occurs quite frequently in algorithm design. We shall use it again in the next section
+to design a data structure that supports operations on intervals. In this section, we
+examine the steps involved in such augmentation. We shall also prove a theorem
+that allows us to augment red-black trees easily in many cases.
+We can break the process of augmenting a data structure into four steps:
+1. Choose an underlying data structure.
+2. Determine additional information to maintain in the underlying data structure.
+3. Verify that we can maintain the additional information for the basic modifying
+operations on the underlying data structure.
+4. Develop new operations.
+As with any prescriptive design method, you should not blindly follow the steps
+in the order given. Most design work contains an element of trial and error, and
+progress on all steps usually proceeds in parallel. There is no point, for example, in
+determining additional information and developing new operations (steps 2 and 4)
+if we will not be able to maintain the additional information efﬁciently. Nevertheless, this four-step method provides a good focus for your efforts in augmenting
+a data structure, and it is also a good way to organize the documentation of an
+augmented data structure.
+
+346
+
+Chapter 14 Augmenting Data Structures
+
+We followed these steps in Section 14.1 to design our order-statistic trees. For
+step 1, we chose red-black trees as the underlying data structure. A clue to the
+suitability of red-black trees comes from their efﬁcient support of other dynamicset operations on a total order, such as M INIMUM, M AXIMUM, S UCCESSOR, and
+P REDECESSOR.
+For step 2, we added the size attribute, in which each node x stores the size of the
+subtree rooted at x. Generally, the additional information makes operations more
+efﬁcient. For example, we could have implemented OS-S ELECT and OS-R ANK
+using just the keys stored in the tree, but they would not have run in O.lg n/ time.
+Sometimes, the additional information is pointer information rather than data, as
+in Exercise 14.2-1.
+For step 3, we ensured that insertion and deletion could maintain the size attributes while still running in O.lg n/ time. Ideally, we should need to update only
+a few elements of the data structure in order to maintain the additional information.
+For example, if we simply stored in each node its rank in the tree, the OS-S ELECT
+and OS-R ANK procedures would run quickly, but inserting a new minimum element would cause a change to this information in every node of the tree. When we
+store subtree sizes instead, inserting a new element causes information to change
+in only O.lg n/ nodes.
+For step 4, we developed the operations OS-S ELECT and OS-R ANK. After all,
+the need for new operations is why we bother to augment a data structure in the ﬁrst
+place. Occasionally, rather than developing new operations, we use the additional
+information to expedite existing ones, as in Exercise 14.2-1.
+Augmenting red-black trees
+When red-black trees underlie an augmented data structure, we can prove that insertion and deletion can always efﬁciently maintain certain kinds of additional information, thereby making step 3 very easy. The proof of the following theorem is
+similar to the argument from Section 14.1 that we can maintain the size attribute
+for order-statistic trees.
+Theorem 14.1 (Augmenting a red-black tree)
+Let f be an attribute that augments a red-black tree T of n nodes, and suppose that
+the value of f for each node x depends on only the information in nodes x, x:left,
+and x:right, possibly including x:left:f and x:right:f . Then, we can maintain the
+values of f in all nodes of T during insertion and deletion without asymptotically
+affecting the O.lg n/ performance of these operations.
+Proof The main idea of the proof is that a change to an f attribute in a node x
+propagates only to ancestors of x in the tree. That is, changing x:f may re-
+
+14.2 How to augment a data structure
+
+347
+
+quire x:p:f to be updated, but nothing else; updating x:p:f may require x:p:p:f
+to be updated, but nothing else; and so on up the tree. Once we have updated
+T:root:f , no other node will depend on the new value, and so the process terminates. Since the height of a red-black tree is O.lg n/, changing an f attribute in a
+node costs O.lg n/ time in updating all nodes that depend on the change.
+Insertion of a node x into T consists of two phases. (See Section 13.3.) The
+ﬁrst phase inserts x as a child of an existing node x:p. We can compute the value
+of x:f in O.1/ time since, by supposition, it depends only on information in the
+other attributes of x itself and the information in x’s children, but x’s children are
+both the sentinel T:nil. Once we have computed x:f , the change propagates up
+the tree. Thus, the total time for the ﬁrst phase of insertion is O.lg n/. During the
+second phase, the only structural changes to the tree come from rotations. Since
+only two nodes change in a rotation, the total time for updating the f attributes
+is O.lg n/ per rotation. Since the number of rotations during insertion is at most
+two, the total time for insertion is O.lg n/.
+Like insertion, deletion has two phases. (See Section 13.4.) In the ﬁrst phase,
+changes to the tree occur when the deleted node is removed from the tree. If the
+deleted node had two children at the time, then its successor moves into the position
+of the deleted node. Propagating the updates to f caused by these changes costs
+at most O.lg n/, since the changes modify the tree locally. Fixing up the red-black
+tree during the second phase requires at most three rotations, and each rotation
+requires at most O.lg n/ time to propagate the updates to f . Thus, like insertion,
+the total time for deletion is O.lg n/.
+In many cases, such as maintaining the size attributes in order-statistic trees, the
+cost of updating after a rotation is O.1/, rather than the O.lg n/ derived in the proof
+of Theorem 14.1. Exercise 14.2-3 gives an example.
+Exercises
+14.2-1
+Show, by adding pointers to the nodes, how to support each of the dynamic-set
+queries M INIMUM, M AXIMUM, S UCCESSOR, and P REDECESSOR in O.1/ worstcase time on an augmented order-statistic tree. The asymptotic performance of
+other operations on order-statistic trees should not be affected.
+14.2-2
+Can we maintain the black-heights of nodes in a red-black tree as attributes in the
+nodes of the tree without affecting the asymptotic performance of any of the redblack tree operations? Show how, or argue why not. How about maintaining the
+depths of nodes?
+
+348
+
+Chapter 14 Augmenting Data Structures
+
+14.2-3 ?
+Let ˝ be an associative binary operator, and let a be an attribute maintained in each
+node of a red-black tree. Suppose that we want to include in each node x an additional attribute f such that x:f D x1 :a ˝ x2 :a ˝    ˝ xm :a, where x1 ; x2 ; : : : ; xm
+is the inorder listing of nodes in the subtree rooted at x. Show how to update the f
+attributes in O.1/ time after a rotation. Modify your argument slightly to apply it
+to the size attributes in order-statistic trees.
+14.2-4 ?
+We wish to augment red-black trees with an operation RB-E NUMERATE .x; a; b/
+that outputs all the keys k such that a  k  b in a red-black tree rooted at x.
+Describe how to implement RB-E NUMERATE in ‚.m C lg n/ time, where m is the
+number of keys that are output and n is the number of internal nodes in the tree.
+(Hint: You do not need to add new attributes to the red-black tree.)
+
+14.3 Interval trees
+In this section, we shall augment red-black trees to support operations on dynamic
+sets of intervals. A closed interval is an ordered pair of real numbers Œt1 ; t2 , with
+t1  t2 . The interval Œt1 ; t2  represents the set ft 2 R W t1  t  t2 g. Open and
+half-open intervals omit both or one of the endpoints from the set, respectively. In
+this section, we shall assume that intervals are closed; extending the results to open
+and half-open intervals is conceptually straightforward.
+Intervals are convenient for representing events that each occupy a continuous
+period of time. We might, for example, wish to query a database of time intervals
+to ﬁnd out what events occurred during a given interval. The data structure in this
+section provides an efﬁcient means for maintaining such an interval database.
+We can represent an interval Œt1 ; t2  as an object i, with attributes i:low D t1
+(the low endpoint) and i:high D t2 (the high endpoint). We say that intervals i
+and i 0 overlap if i \ i 0 ¤ ;, that is, if i:low  i 0 :high and i 0 :low  i:high. As
+Figure 14.3 shows, any two intervals i and i 0 satisfy the interval trichotomy; that
+is, exactly one of the following three properties holds:
+a. i and i 0 overlap,
+b. i is to the left of i 0 (i.e., i:high < i 0 :low),
+c. i is to the right of i 0 (i.e., i 0 :high < i:low).
+An interval tree is a red-black tree that maintains a dynamic set of elements, with
+each element x containing an interval x:int. Interval trees support the following
+operations:
+
+14.3 Interval trees
+
+349
+
+i
+i′
+
+i
+i′
+
+i
+i′
+
+i
+i′
+
+(a)
+i
+
+i′
+
+(b)
+
+i′
+
+i
+(c)
+
+Figure 14.3 The interval trichotomy for two closed intervals i and i 0 . (a) If i and i 0 overlap, there
+are four situations; in each, i: low  i 0 : high and i 0 : low  i: high. (b) The intervals do not overlap,
+and i: high < i 0 : low. (c) The intervals do not overlap, and i 0 : high < i: low.
+
+I NTERVAL -I NSERT .T; x/ adds the element x, whose int attribute is assumed to
+contain an interval, to the interval tree T .
+I NTERVAL -D ELETE .T; x/ removes the element x from the interval tree T .
+I NTERVAL -S EARCH .T; i/ returns a pointer to an element x in the interval tree T
+such that x:int overlaps interval i, or a pointer to the sentinel T:nil if no such
+element is in the set.
+Figure 14.4 shows how an interval tree represents a set of intervals. We shall track
+the four-step method from Section 14.2 as we review the design of an interval tree
+and the operations that run on it.
+Step 1: Underlying data structure
+We choose a red-black tree in which each node x contains an interval x:int and the
+key of x is the low endpoint, x:int:low, of the interval. Thus, an inorder tree walk
+of the data structure lists the intervals in sorted order by low endpoint.
+Step 2: Additional information
+In addition to the intervals themselves, each node x contains a value x:max, which
+is the maximum value of any interval endpoint stored in the subtree rooted at x.
+Step 3: Maintaining the information
+We must verify that insertion and deletion take O.lg n/ time on an interval tree
+of n nodes. We can determine x:max given interval x:int and the max values of
+node x’s children:
+
+350
+
+Chapter 14 Augmenting Data Structures
+
+26 26
+25
+19
+17
+
+(a)
+
+19
+
+16
+
+21
+
+15
+8
+
+23
+
+9
+
+6
+
+10
+
+5
+0
+
+30
+
+20
+
+8
+
+3
+0
+
+5
+
+10
+
+15
+
+20
+
+25
+
+30
+
+[16,21]
+30
+
+[8,9]
+
+[25,30]
+
+23
+
+30
+
+(b)
+
+int
+max
+
+[5,8]
+
+[15,23]
+
+[17,19]
+
+[26,26]
+
+10
+
+23
+
+20
+
+26
+
+[0,3]
+
+[6,10]
+
+[19,20]
+
+3
+
+10
+
+20
+
+Figure 14.4 An interval tree. (a) A set of 10 intervals, shown sorted bottom to top by left endpoint.
+(b) The interval tree that represents them. Each node x contains an interval, shown above the dashed
+line, and the maximum value of any interval endpoint in the subtree rooted at x, shown below the
+dashed line. An inorder tree walk of the tree lists the nodes in sorted order by left endpoint.
+
+x:max D max.x:int:high; x:left:max; x:right:max/ :
+Thus, by Theorem 14.1, insertion and deletion run in O.lg n/ time. In fact, we
+can update the max attributes after a rotation in O.1/ time, as Exercises 14.2-3
+and 14.3-1 show.
+Step 4: Developing new operations
+The only new operation we need is I NTERVAL -S EARCH .T; i/, which ﬁnds a node
+in tree T whose interval overlaps interval i. If there is no interval that overlaps i in
+the tree, the procedure returns a pointer to the sentinel T:nil.
+
+14.3 Interval trees
+
+351
+
+I NTERVAL -S EARCH .T; i/
+1 x D T:root
+2 while x ¤ T:nil and i does not overlap x:int
+3
+if x:left ¤ T:nil and x:left:max  i:low
+4
+x D x:left
+5
+else x D x:right
+6 return x
+The search for an interval that overlaps i starts with x at the root of the tree and
+proceeds downward. It terminates when either it ﬁnds an overlapping interval or x
+points to the sentinel T:nil. Since each iteration of the basic loop takes O.1/ time,
+and since the height of an n-node red-black tree is O.lg n/, the I NTERVAL -S EARCH
+procedure takes O.lg n/ time.
+Before we see why I NTERVAL -S EARCH is correct, let’s examine how it works
+on the interval tree in Figure 14.4. Suppose we wish to ﬁnd an interval that overlaps
+the interval i D Œ22; 25. We begin with x as the root, which contains Œ16; 21 and
+does not overlap i. Since x:left:max D 23 is greater than i:low D 22, the loop
+continues with x as the left child of the root—the node containing Œ8; 9, which also
+does not overlap i. This time, x:left:max D 10 is less than i:low D 22, and so the
+loop continues with the right child of x as the new x. Because the interval Œ15; 23
+stored in this node overlaps i, the procedure returns this node.
+As an example of an unsuccessful search, suppose we wish to ﬁnd an interval
+that overlaps i D Œ11; 14 in the interval tree of Figure 14.4. We once again begin with x as the root. Since the root’s interval Œ16; 21 does not overlap i, and
+since x:left:max D 23 is greater than i:low D 11, we go left to the node containing Œ8; 9. Interval Œ8; 9 does not overlap i, and x:left:max D 10 is less than
+i:low D 11, and so we go right. (Note that no interval in the left subtree overlaps i.) Interval Œ15; 23 does not overlap i, and its left child is T:nil, so again we
+go right, the loop terminates, and we return the sentinel T:nil.
+To see why I NTERVAL -S EARCH is correct, we must understand why it sufﬁces
+to examine a single path from the root. The basic idea is that at any node x,
+if x:int does not overlap i, the search always proceeds in a safe direction: the
+search will deﬁnitely ﬁnd an overlapping interval if the tree contains one. The
+following theorem states this property more precisely.
+Theorem 14.2
+Any execution of I NTERVAL -S EARCH .T; i/ either returns a node whose interval
+overlaps i, or it returns T:nil and the tree T contains no node whose interval overlaps i.
+
+352
+
+Chapter 14 Augmenting Data Structures
+
+i′′
+i′′
+i′
+i′
+
+i
+
+(a)
+
+i
+
+i′′
+i′
+
+(b)
+
+Figure 14.5 Intervals in the proof of Theorem 14.2. The value of x: left: max is shown in each case
+as a dashed line. (a) The search goes right. No interval i 0 in x’s left subtree can overlap i. (b) The
+search goes left. The left subtree of x contains an interval that overlaps i (situation not shown),
+or x’s left subtree contains an interval i 0 such that i 0 : high D x: left: max. Since i does not overlap i 0 ,
+neither does it overlap any interval i 00 in x’s right subtree, since i 0 : low  i 00 : low.
+
+Proof The while loop of lines 2–5 terminates either when x D T:nil or i overlaps x:int. In the latter case, it is certainly correct to return x. Therefore, we focus
+on the former case, in which the while loop terminates because x D T:nil.
+We use the following invariant for the while loop of lines 2–5:
+If tree T contains an interval that overlaps i, then the subtree rooted at x
+contains such an interval.
+We use this loop invariant as follows:
+Initialization: Prior to the ﬁrst iteration, line 1 sets x to be the root of T , so that
+the invariant holds.
+Maintenance: Each iteration of the while loop executes either line 4 or line 5. We
+shall show that both cases maintain the loop invariant.
+If line 5 is executed, then because of the branch condition in line 3, we
+have x:left D T:nil, or x:left:max < i:low. If x:left D T:nil, the subtree
+rooted at x:left clearly contains no interval that overlaps i, and so setting x
+to x:right maintains the invariant. Suppose, therefore, that x:left ¤ T:nil and
+x:left:max < i:low. As Figure 14.5(a) shows, for each interval i 0 in x’s left
+subtree, we have
+i 0 :high  x:left:max
+< i:low :
+By the interval trichotomy, therefore, i 0 and i do not overlap. Thus, the left
+subtree of x contains no intervals that overlap i, so that setting x to x:right
+maintains the invariant.
+
+14.3 Interval trees
+
+353
+
+If, on the other hand, line 4 is executed, then we will show that the contrapositive of the loop invariant holds. That is, if the subtree rooted at x:left contains no interval overlapping i, then no interval anywhere in the tree overlaps i.
+Since line 4 is executed, then because of the branch condition in line 3, we
+have x:left:max  i:low. Moreover, by deﬁnition of the max attribute, x’s left
+subtree must contain some interval i 0 such that
+i 0 :high D x:left:max
+ i:low :
+(Figure 14.5(b) illustrates the situation.) Since i and i 0 do not overlap, and
+since it is not true that i 0 :high < i:low, it follows by the interval trichotomy
+that i:high < i 0 :low. Interval trees are keyed on the low endpoints of intervals,
+and thus the search-tree property implies that for any interval i 00 in x’s right
+subtree,
+i:high < i 0 :low
+ i 00 :low :
+By the interval trichotomy, i and i 00 do not overlap. We conclude that whether
+or not any interval in x’s left subtree overlaps i, setting x to x:left maintains
+the invariant.
+Termination: If the loop terminates when x D T:nil, then the subtree rooted at x
+contains no interval overlapping i. The contrapositive of the loop invariant
+implies that T contains no interval that overlaps i. Hence it is correct to return
+x D T:nil.
+Thus, the I NTERVAL -S EARCH procedure works correctly.
+Exercises
+14.3-1
+Write pseudocode for L EFT-ROTATE that operates on nodes in an interval tree and
+updates the max attributes in O.1/ time.
+14.3-2
+Rewrite the code for I NTERVAL -S EARCH so that it works properly when all intervals are open.
+14.3-3
+Describe an efﬁcient algorithm that, given an interval i, returns an interval overlapping i that has the minimum low endpoint, or T:nil if no such interval exists.
+
+354
+
+Chapter 14 Augmenting Data Structures
+
+14.3-4
+Given an interval tree T and an interval i, describe how to list all intervals in T
+that overlap i in O.min.n; k lg n// time, where k is the number of intervals in the
+output list. (Hint: One simple method makes several queries, modifying the tree
+between queries. A slightly more complicated method does not modify the tree.)
+14.3-5
+Suggest modiﬁcations to the interval-tree procedures to support the new operation I NTERVAL -S EARCH -E XACTLY .T; i/, where T is an interval tree and i is
+an interval. The operation should return a pointer to a node x in T such that
+x:int:low D i:low and x:int:high D i:high, or T:nil if T contains no such node.
+All operations, including I NTERVAL -S EARCH -E XACTLY, should run in O.lg n/
+time on an n-node interval tree.
+14.3-6
+Show how to maintain a dynamic set Q of numbers that supports the operation
+M IN -G AP, which gives the magnitude of the difference of the two closest numbers in Q. For example, if Q D f1; 5; 9; 15; 18; 22g, then M IN -G AP .Q/ returns
+18  15 D 3, since 15 and 18 are the two closest numbers in Q. Make the operations I NSERT, D ELETE, S EARCH, and M IN -G AP as efﬁcient as possible, and
+analyze their running times.
+14.3-7 ?
+VLSI databases commonly represent an integrated circuit as a list of rectangles. Assume that each rectangle is rectilinearly oriented (sides parallel to the
+x- and y-axes), so that we represent a rectangle by its minimum and maximum xand y-coordinates. Give an O.n lg n/-time algorithm to decide whether or not a set
+of n rectangles so represented contains two rectangles that overlap. Your algorithm
+need not report all intersecting pairs, but it must report that an overlap exists if one
+rectangle entirely covers another, even if the boundary lines do not intersect. (Hint:
+Move a “sweep” line across the set of rectangles.)
+
+Problems
+14-1 Point of maximum overlap
+Suppose that we wish to keep track of a point of maximum overlap in a set of
+intervals—a point with the largest number of intervals in the set that overlap it.
+a. Show that there will always be a point of maximum overlap that is an endpoint
+of one of the segments.
+
+Notes for Chapter 14
+
+355
+
+b. Design a data structure that efﬁciently supports the operations I NTERVAL I NSERT, I NTERVAL -D ELETE, and F IND -POM, which returns a point of maximum overlap. (Hint: Keep a red-black tree of all the endpoints. Associate
+a value of C1 with each left endpoint, and associate a value of 1 with each
+right endpoint. Augment each node of the tree with some extra information to
+maintain the point of maximum overlap.)
+14-2 Josephus permutation
+We deﬁne the Josephus problem as follows. Suppose that n people form a circle
+and that we are given a positive integer m  n. Beginning with a designated
+ﬁrst person, we proceed around the circle, removing every mth person. After each
+person is removed, counting continues around the circle that remains. This process
+continues until we have removed all n people. The order in which the people are
+removed from the circle deﬁnes the .n; m/-Josephus permutation of the integers
+1; 2; : : : ; n. For example, the .7; 3/-Josephus permutation is h3; 6; 2; 7; 5; 1; 4i.
+a. Suppose that m is a constant. Describe an O.n/-time algorithm that, given an
+integer n, outputs the .n; m/-Josephus permutation.
+b. Suppose that m is not a constant. Describe an O.n lg n/-time algorithm that,
+given integers n and m, outputs the .n; m/-Josephus permutation.
+
+Chapter notes
+In their book, Preparata and Shamos [282] describe several of the interval trees
+that appear in the literature, citing work by H. Edelsbrunner (1980) and E. M.
+McCreight (1981). The book details an interval tree that, given a static database
+of n intervals, allows us to enumerate all k intervals that overlap a given query
+interval in O.k C lg n/ time.
+
+IV
+
+Advanced Design and Analysis Techniques
+
+Introduction
+This part covers three important techniques used in designing and analyzing efﬁcient algorithms: dynamic programming (Chapter 15), greedy algorithms (Chapter 16), and amortized analysis (Chapter 17). Earlier parts have presented other
+widely applicable techniques, such as divide-and-conquer, randomization, and how
+to solve recurrences. The techniques in this part are somewhat more sophisticated,
+but they help us to attack many computational problems. The themes introduced in
+this part will recur later in this book.
+Dynamic programming typically applies to optimization problems in which we
+make a set of choices in order to arrive at an optimal solution. As we make
+each choice, subproblems of the same form often arise. Dynamic programming
+is effective when a given subproblem may arise from more than one partial set of
+choices; the key technique is to store the solution to each such subproblem in case it
+should reappear. Chapter 15 shows how this simple idea can sometimes transform
+exponential-time algorithms into polynomial-time algorithms.
+Like dynamic-programming algorithms, greedy algorithms typically apply to
+optimization problems in which we make a set of choices in order to arrive at an
+optimal solution. The idea of a greedy algorithm is to make each choice in a locally
+optimal manner. A simple example is coin-changing: to minimize the number of
+U.S. coins needed to make change for a given amount, we can repeatedly select
+the largest-denomination coin that is not larger than the amount that remains. A
+greedy approach provides an optimal solution for many such problems much more
+quickly than would a dynamic-programming approach. We cannot always easily
+tell whether a greedy approach will be effective, however. Chapter 16 introduces
+
+358
+
+Part IV Advanced Design and Analysis Techniques
+
+matroid theory, which provides a mathematical basis that can help us to show that
+a greedy algorithm yields an optimal solution.
+We use amortized analysis to analyze certain algorithms that perform a sequence
+of similar operations. Instead of bounding the cost of the sequence of operations
+by bounding the actual cost of each operation separately, an amortized analysis
+provides a bound on the actual cost of the entire sequence. One advantage of this
+approach is that although some operations might be expensive, many others might
+be cheap. In other words, many of the operations might run in well under the worstcase time. Amortized analysis is not just an analysis tool, however; it is also a way
+of thinking about the design of algorithms, since the design of an algorithm and the
+analysis of its running time are often closely intertwined. Chapter 17 introduces
+three ways to perform an amortized analysis of an algorithm.
+
+15
+
+Dynamic Programming
+
+Dynamic programming, like the divide-and-conquer method, solves problems by
+combining the solutions to subproblems. (“Programming” in this context refers
+to a tabular method, not to writing computer code.) As we saw in Chapters 2
+and 4, divide-and-conquer algorithms partition the problem into disjoint subproblems, solve the subproblems recursively, and then combine their solutions to solve
+the original problem. In contrast, dynamic programming applies when the subproblems overlap—that is, when subproblems share subsubproblems. In this context,
+a divide-and-conquer algorithm does more work than necessary, repeatedly solving the common subsubproblems. A dynamic-programming algorithm solves each
+subsubproblem just once and then saves its answer in a table, thereby avoiding the
+work of recomputing the answer every time it solves each subsubproblem.
+We typically apply dynamic programming to optimization problems. Such problems can have many possible solutions. Each solution has a value, and we wish to
+ﬁnd a solution with the optimal (minimum or maximum) value. We call such a
+solution an optimal solution to the problem, as opposed to the optimal solution,
+since there may be several solutions that achieve the optimal value.
+When developing a dynamic-programming algorithm, we follow a sequence of
+four steps:
+1. Characterize the structure of an optimal solution.
+2. Recursively deﬁne the value of an optimal solution.
+3. Compute the value of an optimal solution, typically in a bottom-up fashion.
+4. Construct an optimal solution from computed information.
+Steps 1–3 form the basis of a dynamic-programming solution to a problem. If we
+need only the value of an optimal solution, and not the solution itself, then we
+can omit step 4. When we do perform step 4, we sometimes maintain additional
+information during step 3 so that we can easily construct an optimal solution.
+The sections that follow use the dynamic-programming method to solve some
+optimization problems. Section 15.1 examines the problem of cutting a rod into
+
+360
+
+Chapter 15 Dynamic Programming
+
+rods of smaller length in way that maximizes their total value. Section 15.2 asks
+how we can multiply a chain of matrices while performing the fewest total scalar
+multiplications. Given these examples of dynamic programming, Section 15.3 discusses two key characteristics that a problem must have for dynamic programming
+to be a viable solution technique. Section 15.4 then shows how to ﬁnd the longest
+common subsequence of two sequences via dynamic programming. Finally, Section 15.5 uses dynamic programming to construct binary search trees that are optimal, given a known distribution of keys to be looked up.
+
+15.1 Rod cutting
+Our ﬁrst example uses dynamic programming to solve a simple problem in deciding where to cut steel rods. Serling Enterprises buys long steel rods and cuts them
+into shorter rods, which it then sells. Each cut is free. The management of Serling
+Enterprises wants to know the best way to cut up the rods.
+We assume that we know, for i D 1; 2; : : :, the price pi in dollars that Serling
+Enterprises charges for a rod of length i inches. Rod lengths are always an integral
+number of inches. Figure 15.1 gives a sample price table.
+The rod-cutting problem is the following. Given a rod of length n inches and a
+table of prices pi for i D 1; 2; : : : ; n, determine the maximum revenue rn obtainable by cutting up the rod and selling the pieces. Note that if the price pn for a rod
+of length n is large enough, an optimal solution may require no cutting at all.
+Consider the case when n D 4. Figure 15.2 shows all the ways to cut up a rod
+of 4 inches in length, including the way with no cuts at all. We see that cutting a
+4-inch rod into two 2-inch pieces produces revenue p2 C p2 D 5 C 5 D 10, which
+is optimal.
+We can cut up a rod of length n in 2n1 different ways, since we have an independent option of cutting, or not cutting, at distance i inches from the left end,
+
+length i
+price pi
+
+1
+1
+
+2
+5
+
+3
+8
+
+4
+9
+
+5
+10
+
+6
+17
+
+7
+17
+
+8
+20
+
+9
+24
+
+10
+30
+
+Figure 15.1 A sample price table for rods. Each rod of length i inches earns the company pi
+dollars of revenue.
+
+15.1 Rod cutting
+
+9
+
+1
+
+(a)
+1
+
+1
+
+(e)
+
+361
+
+8
+
+5
+
+(b)
+5
+
+1
+
+5
+
+5
+
+8
+
+(c)
+1
+
+(f)
+
+5
+
+1
+
+(g)
+
+1
+
+(d)
+1
+
+1
+
+1
+
+1
+
+1
+
+(h)
+
+Figure 15.2 The 8 possible ways of cutting up a rod of length 4. Above each piece is the
+value of that piece, according to the sample price chart of Figure 15.1. The optimal strategy is
+part (c)—cutting the rod into two pieces of length 2—which has total value 10.
+
+for i D 1; 2; : : : ; n  1.1 We denote a decomposition into pieces using ordinary
+additive notation, so that 7 D 2 C 2 C 3 indicates that a rod of length 7 is cut into
+three pieces—two of length 2 and one of length 3. If an optimal solution cuts the
+rod into k pieces, for some 1  k  n, then an optimal decomposition
+n D i1 C i2 C    C ik
+of the rod into pieces of lengths i1 , i2 , . . . , ik provides maximum corresponding
+revenue
+rn D pi 1 C pi 2 C    C pi k :
+For our sample problem, we can determine the optimal revenue ﬁgures ri , for
+i D 1; 2; : : : ; 10, by inspection, with the corresponding optimal decompositions
+
+1 If we required the pieces to be cut in order of nondecreasing size, there would be fewer ways
+
+to consider. For n D 4, we would consider only 5 such ways: parts (a), (b), (c), (e), and (h)
+in p
+Figure 15.2. The number of ways is called the partition function; it is approximately equal to
+p
+e  2n=3 =4n 3. This quantity is less than 2n1 , but still much greater than any polynomial in n.
+We shall not pursue this line of inquiry further, however.
+
+362
+
+Chapter 15 Dynamic Programming
+
+r1
+r2
+r3
+r4
+r5
+r6
+r7
+r8
+r9
+r10
+
+D 1 from solution 1 D 1 (no cuts) ;
+D 5 from solution 2 D 2 (no cuts) ;
+D 8 from solution 3 D 3 (no cuts) ;
+D 10 from solution 4 D 2 C 2 ;
+D 13 from solution 5 D 2 C 3 ;
+D 17 from solution 6 D 6 (no cuts) ;
+D 18 from solution 7 D 1 C 6 or 7 D 2 C 2 C 3 ;
+D 22 from solution 8 D 2 C 6 ;
+D 25 from solution 9 D 3 C 6 ;
+D 30 from solution 10 D 10 (no cuts) :
+
+More generally, we can frame the values rn for n  1 in terms of optimal revenues from shorter rods:
+rn D max .pn ; r1 C rn1 ; r2 C rn2 ; : : : ; rn1 C r1 / :
+
+(15.1)
+
+The ﬁrst argument, pn , corresponds to making no cuts at all and selling the rod of
+length n as is. The other n  1 arguments to max correspond to the maximum revenue obtained by making an initial cut of the rod into two pieces of size i and n  i,
+for each i D 1; 2; : : : ; n  1, and then optimally cutting up those pieces further,
+obtaining revenues ri and rni from those two pieces. Since we don’t know ahead
+of time which value of i optimizes revenue, we have to consider all possible values
+for i and pick the one that maximizes revenue. We also have the option of picking
+no i at all if we can obtain more revenue by selling the rod uncut.
+Note that to solve the original problem of size n, we solve smaller problems of
+the same type, but of smaller sizes. Once we make the ﬁrst cut, we may consider
+the two pieces as independent instances of the rod-cutting problem. The overall
+optimal solution incorporates optimal solutions to the two related subproblems,
+maximizing revenue from each of those two pieces. We say that the rod-cutting
+problem exhibits optimal substructure: optimal solutions to a problem incorporate
+optimal solutions to related subproblems, which we may solve independently.
+In a related, but slightly simpler, way to arrange a recursive structure for the rodcutting problem, we view a decomposition as consisting of a ﬁrst piece of length i
+cut off the left-hand end, and then a right-hand remainder of length n  i. Only
+the remainder, and not the ﬁrst piece, may be further divided. We may view every
+decomposition of a length-n rod in this way: as a ﬁrst piece followed by some
+decomposition of the remainder. When doing so, we can couch the solution with
+no cuts at all as saying that the ﬁrst piece has size i D n and revenue pn and that
+the remainder has size 0 with corresponding revenue r0 D 0. We thus obtain the
+following simpler version of equation (15.1):
+rn D max .pi C rni / :
+1i n
+
+(15.2)
+
+15.1 Rod cutting
+
+363
+
+In this formulation, an optimal solution embodies the solution to only one related
+subproblem—the remainder—rather than two.
+Recursive top-down implementation
+The following procedure implements the computation implicit in equation (15.2)
+in a straightforward, top-down, recursive manner.
+C UT-ROD .p; n/
+1 if n == 0
+2
+return 0
+3 q D 1
+4 for i D 1 to n
+5
+q D max.q; pŒi C C UT-ROD .p; n  i//
+6 return q
+Procedure C UT-ROD takes as input an array pŒ1 : : n of prices and an integer n,
+and it returns the maximum revenue possible for a rod of length n. If n D 0, no
+revenue is possible, and so C UT-ROD returns 0 in line 2. Line 3 initializes the
+maximum revenue q to 1, so that the for loop in lines 4–5 correctly computes
+q D max1i n .pi C C UT-ROD .p; n  i//; line 6 then returns this value. A simple
+induction on n proves that this answer is equal to the desired answer rn , using
+equation (15.2).
+If you were to code up C UT-ROD in your favorite programming language and run
+it on your computer, you would ﬁnd that once the input size becomes moderately
+large, your program would take a long time to run. For n D 40, you would ﬁnd that
+your program takes at least several minutes, and most likely more than an hour. In
+fact, you would ﬁnd that each time you increase n by 1, your program’s running
+time would approximately double.
+Why is C UT-ROD so inefﬁcient? The problem is that C UT-ROD calls itself
+recursively over and over again with the same parameter values; it solves the
+same subproblems repeatedly. Figure 15.3 illustrates what happens for n D 4:
+C UT-ROD .p; n/ calls C UT-ROD .p; n  i/ for i D 1; 2; : : : ; n. Equivalently,
+C UT-ROD .p; n/ calls C UT-ROD .p; j / for each j D 0; 1; : : : ; n  1. When this
+process unfolds recursively, the amount of work done, as a function of n, grows
+explosively.
+To analyze the running time of C UT-ROD, let T .n/ denote the total number of
+calls made to C UT-ROD when called with its second parameter equal to n. This
+expression equals the number of nodes in a subtree whose root is labeled n in the
+recursion tree. The count includes the initial call at its root. Thus, T .0/ D 1 and
+
+364
+
+Chapter 15 Dynamic Programming
+
+4
+2
+
+3
+2
+1
+
+1
+0
+
+0
+
+0
+
+1
+
+1
+0
+
+0
+
+0
+
+0
+
+0
+
+Figure 15.3 The recursion tree showing recursive calls resulting from a call C UT-ROD.p; n/ for
+n D 4. Each node label gives the size n of the corresponding subproblem, so that an edge from
+a parent with label s to a child with label t corresponds to cutting off an initial piece of size s  t
+and leaving a remaining subproblem of size t. A path from the root to a leaf corresponds to one of
+the 2n1 ways of cutting up a rod of length n. In general, this recursion tree has 2n nodes and 2n1
+leaves.
+
+T .n/ D 1 C
+
+n1
+X
+
+T .j / :
+
+(15.3)
+
+j D0
+
+The initial 1 is for the call at the root, and the term T .j / counts the number of calls
+(including recursive calls) due to the call C UT-ROD .p; n  i/, where j D n  i.
+As Exercise 15.1-1 asks you to show,
+T .n/ D 2n ;
+
+(15.4)
+
+and so the running time of C UT-ROD is exponential in n.
+In retrospect, this exponential running time is not so surprising. C UT-ROD explicitly considers all the 2n1 possible ways of cutting up a rod of length n. The
+tree of recursive calls has 2n1 leaves, one for each possible way of cutting up the
+rod. The labels on the simple path from the root to a leaf give the sizes of each
+remaining right-hand piece before making each cut. That is, the labels give the
+corresponding cut points, measured from the right-hand end of the rod.
+Using dynamic programming for optimal rod cutting
+We now show how to convert C UT-ROD into an efﬁcient algorithm, using dynamic
+programming.
+The dynamic-programming method works as follows. Having observed that a
+naive recursive solution is inefﬁcient because it solves the same subproblems repeatedly, we arrange for each subproblem to be solved only once, saving its solution. If we need to refer to this subproblem’s solution again later, we can just look it
+
+15.1 Rod cutting
+
+365
+
+up, rather than recompute it. Dynamic programming thus uses additional memory
+to save computation time; it serves an example of a time-memory trade-off. The
+savings may be dramatic: an exponential-time solution may be transformed into a
+polynomial-time solution. A dynamic-programming approach runs in polynomial
+time when the number of distinct subproblems involved is polynomial in the input
+size and we can solve each such subproblem in polynomial time.
+There are usually two equivalent ways to implement a dynamic-programming
+approach. We shall illustrate both of them with our rod-cutting example.
+The ﬁrst approach is top-down with memoization.2 In this approach, we write
+the procedure recursively in a natural manner, but modiﬁed to save the result of
+each subproblem (usually in an array or hash table). The procedure now ﬁrst checks
+to see whether it has previously solved this subproblem. If so, it returns the saved
+value, saving further computation at this level; if not, the procedure computes the
+value in the usual manner. We say that the recursive procedure has been memoized;
+it “remembers” what results it has computed previously.
+The second approach is the bottom-up method. This approach typically depends
+on some natural notion of the “size” of a subproblem, such that solving any particular subproblem depends only on solving “smaller” subproblems. We sort the
+subproblems by size and solve them in size order, smallest ﬁrst. When solving a
+particular subproblem, we have already solved all of the smaller subproblems its
+solution depends upon, and we have saved their solutions. We solve each subproblem only once, and when we ﬁrst see it, we have already solved all of its
+prerequisite subproblems.
+These two approaches yield algorithms with the same asymptotic running time,
+except in unusual circumstances where the top-down approach does not actually
+recurse to examine all possible subproblems. The bottom-up approach often has
+much better constant factors, since it has less overhead for procedure calls.
+Here is the the pseudocode for the top-down C UT-ROD procedure, with memoization added:
+M EMOIZED -C UT-ROD .p; n/
+1 let rŒ0 : : n be a new array
+2 for i D 0 to n
+3
+rŒi D 1
+4 return M EMOIZED -C UT-ROD -AUX .p; n; r/
+
+2 This is not a misspelling. The word really is memoization, not memorization. Memoization comes
+
+from memo, since the technique consists of recording a value so that we can look it up later.
+
+366
+
+Chapter 15 Dynamic Programming
+
+M EMOIZED -C UT-ROD -AUX .p; n; r/
+1 if rŒn  0
+2
+return rŒn
+3 if n == 0
+4
+q D0
+5 else q D 1
+6
+for i D 1 to n
+7
+q D max.q; pŒi C M EMOIZED -C UT-ROD -AUX .p; n  i; r//
+8 rŒn D q
+9 return q
+Here, the main procedure M EMOIZED -C UT-ROD initializes a new auxiliary array rŒ0 : : n with the value 1, a convenient choice with which to denote “unknown.” (Known revenue values are always nonnegative.) It then calls its helper
+routine, M EMOIZED -C UT-ROD -AUX.
+The procedure M EMOIZED -C UT-ROD -AUX is just the memoized version of our
+previous procedure, C UT-ROD. It ﬁrst checks in line 1 to see whether the desired
+value is already known and, if it is, then line 2 returns it. Otherwise, lines 3–7
+compute the desired value q in the usual manner, line 8 saves it in rŒn, and line 9
+returns it.
+The bottom-up version is even simpler:
+B OTTOM -U P -C UT-ROD .p; n/
+1 let rŒ0 : : n be a new array
+2 rŒ0 D 0
+3 for j D 1 to n
+4
+q D 1
+5
+for i D 1 to j
+6
+q D max.q; pŒi C rŒj  i/
+7
+rŒj  D q
+8 return rŒn
+For the bottom-up dynamic-programming approach, B OTTOM -U P -C UT-ROD
+uses the natural ordering of the subproblems: a problem of size i is “smaller”
+than a subproblem of size j if i < j . Thus, the procedure solves subproblems of
+sizes j D 0; 1; : : : ; n, in that order.
+Line 1 of procedure B OTTOM -U P -C UT-ROD creates a new array rŒ0 : : n in
+which to save the results of the subproblems, and line 2 initializes rŒ0 to 0, since
+a rod of length 0 earns no revenue. Lines 3–6 solve each subproblem of size j , for
+j D 1; 2; : : : ; n, in order of increasing size. The approach used to solve a problem
+of a particular size j is the same as that used by C UT-ROD, except that line 6 now
+
+15.1 Rod cutting
+
+367
+
+4
+3
+2
+1
+0
+
+Figure 15.4 The subproblem graph for the rod-cutting problem with n D 4. The vertex labels
+give the sizes of the corresponding subproblems. A directed edge .x; y/ indicates that we need a
+solution to subproblem y when solving subproblem x. This graph is a reduced version of the tree of
+Figure 15.3, in which all nodes with the same label are collapsed into a single vertex and all edges
+go from parent to child.
+
+directly references array entry rŒj  i instead of making a recursive call to solve
+the subproblem of size j  i. Line 7 saves in rŒj  the solution to the subproblem
+of size j . Finally, line 8 returns rŒn, which equals the optimal value rn .
+The bottom-up and top-down versions have the same asymptotic running time.
+The running time of procedure B OTTOM -U P -C UT-ROD is ‚.n2 /, due to its
+doubly-nested loop structure. The number of iterations of its inner for loop, in
+lines 5–6, forms an arithmetic series. The running time of its top-down counterpart,
+M EMOIZED -C UT-ROD, is also ‚.n2 /, although this running time may be a little
+harder to see. Because a recursive call to solve a previously solved subproblem
+returns immediately, M EMOIZED -C UT-ROD solves each subproblem just once. It
+solves subproblems for sizes 0; 1; : : : ; n. To solve a subproblem of size n, the for
+loop of lines 6–7 iterates n times. Thus, the total number of iterations of this for
+loop, over all recursive calls of M EMOIZED -C UT-ROD, forms an arithmetic series,
+giving a total of ‚.n2 / iterations, just like the inner for loop of B OTTOM -U P C UT-ROD. (We actually are using a form of aggregate analysis here. We shall see
+aggregate analysis in detail in Section 17.1.)
+Subproblem graphs
+When we think about a dynamic-programming problem, we should understand the
+set of subproblems involved and how subproblems depend on one another.
+The subproblem graph for the problem embodies exactly this information. Figure 15.4 shows the subproblem graph for the rod-cutting problem with n D 4. It
+is a directed graph, containing one vertex for each distinct subproblem. The sub-
+
+368
+
+Chapter 15 Dynamic Programming
+
+problem graph has a directed edge from the vertex for subproblem x to the vertex
+for subproblem y if determining an optimal solution for subproblem x involves
+directly considering an optimal solution for subproblem y. For example, the subproblem graph contains an edge from x to y if a top-down recursive procedure for
+solving x directly calls itself to solve y. We can think of the subproblem graph
+as a “reduced” or “collapsed” version of the recursion tree for the top-down recursive method, in which we coalesce all nodes for the same subproblem into a single
+vertex and direct all edges from parent to child.
+The bottom-up method for dynamic programming considers the vertices of the
+subproblem graph in such an order that we solve the subproblems y adjacent to
+a given subproblem x before we solve subproblem x. (Recall from Section B.4
+that the adjacency relation is not necessarily symmetric.) Using the terminology
+from Chapter 22, in a bottom-up dynamic-programming algorithm, we consider the
+vertices of the subproblem graph in an order that is a “reverse topological sort,” or
+a “topological sort of the transpose” (see Section 22.4) of the subproblem graph. In
+other words, no subproblem is considered until all of the subproblems it depends
+upon have been solved. Similarly, using notions from the same chapter, we can
+view the top-down method (with memoization) for dynamic programming as a
+“depth-ﬁrst search” of the subproblem graph (see Section 22.3).
+The size of the subproblem graph G D .V; E/ can help us determine the running
+time of the dynamic programming algorithm. Since we solve each subproblem just
+once, the running time is the sum of the times needed to solve each subproblem.
+Typically, the time to compute the solution to a subproblem is proportional to the
+degree (number of outgoing edges) of the corresponding vertex in the subproblem
+graph, and the number of subproblems is equal to the number of vertices in the subproblem graph. In this common case, the running time of dynamic programming
+is linear in the number of vertices and edges.
+Reconstructing a solution
+Our dynamic-programming solutions to the rod-cutting problem return the value of
+an optimal solution, but they do not return an actual solution: a list of piece sizes.
+We can extend the dynamic-programming approach to record not only the optimal
+value computed for each subproblem, but also a choice that led to the optimal
+value. With this information, we can readily print an optimal solution.
+Here is an extended version of B OTTOM -U P -C UT-ROD that computes, for each
+rod size j , not only the maximum revenue rj , but also sj , the optimal size of the
+ﬁrst piece to cut off:
+
+15.1 Rod cutting
+
+369
+
+E XTENDED -B OTTOM -U P -C UT-ROD .p; n/
+1 let rŒ0 : : n and sŒ0 : : n be new arrays
+2 rŒ0 D 0
+3 for j D 1 to n
+4
+q D 1
+5
+for i D 1 to j
+6
+if q < pŒi C rŒj  i
+7
+q D pŒi C rŒj  i
+8
+sŒj  D i
+9
+rŒj  D q
+10 return r and s
+This procedure is similar to B OTTOM -U P -C UT-ROD, except that it creates the array s in line 1, and it updates sŒj  in line 8 to hold the optimal size i of the ﬁrst
+piece to cut off when solving a subproblem of size j .
+The following procedure takes a price table p and a rod size n, and it calls
+E XTENDED -B OTTOM -U P -C UT-ROD to compute the array sŒ1 : : n of optimal
+ﬁrst-piece sizes and then prints out the complete list of piece sizes in an optimal
+decomposition of a rod of length n:
+P RINT-C UT-ROD -S OLUTION .p; n/
+1 .r; s/ D E XTENDED -B OTTOM -U P -C UT-ROD .p; n/
+2 while n > 0
+3
+print sŒn
+4
+n D n  sŒn
+In our rod-cutting example, the call E XTENDED -B OTTOM -U P -C UT-ROD .p; 10/
+would return the following arrays:
+0 1 2 3 4 5 6 7 8 9 10
+i
+rŒi 0 1 5 8 10 13 17 18 22 25 30
+sŒi 0 1 2 3 2 2 6 1 2 3 10
+A call to P RINT-C UT-ROD -S OLUTION .p; 10/ would print just 10, but a call with
+n D 7 would print the cuts 1 and 6, corresponding to the ﬁrst optimal decomposition for r7 given earlier.
+Exercises
+15.1-1
+Show that equation (15.4) follows from equation (15.3) and the initial condition
+T .0/ D 1.
+
+370
+
+Chapter 15 Dynamic Programming
+
+15.1-2
+Show, by means of a counterexample, that the following “greedy” strategy does
+not always determine an optimal way to cut rods. Deﬁne the density of a rod of
+length i to be pi =i, that is, its value per inch. The greedy strategy for a rod of
+length n cuts off a ﬁrst piece of length i, where 1  i  n, having maximum
+density. It then continues by applying the greedy strategy to the remaining piece of
+length n  i.
+15.1-3
+Consider a modiﬁcation of the rod-cutting problem in which, in addition to a
+price pi for each rod, each cut incurs a ﬁxed cost of c. The revenue associated with
+a solution is now the sum of the prices of the pieces minus the costs of making the
+cuts. Give a dynamic-programming algorithm to solve this modiﬁed problem.
+15.1-4
+Modify M EMOIZED -C UT-ROD to return not only the value but the actual solution,
+too.
+15.1-5
+The Fibonacci numbers are deﬁned by recurrence (3.22). Give an O.n/-time
+dynamic-programming algorithm to compute the nth Fibonacci number. Draw the
+subproblem graph. How many vertices and edges are in the graph?
+
+15.2 Matrix-chain multiplication
+Our next example of dynamic programming is an algorithm that solves the problem
+of matrix-chain multiplication. We are given a sequence (chain) hA1 ; A2 ; : : : ; An i
+of n matrices to be multiplied, and we wish to compute the product
+A1 A2    An :
+
+(15.5)
+
+We can evaluate the expression (15.5) using the standard algorithm for multiplying pairs of matrices as a subroutine once we have parenthesized it to resolve all
+ambiguities in how the matrices are multiplied together. Matrix multiplication is
+associative, and so all parenthesizations yield the same product. A product of matrices is fully parenthesized if it is either a single matrix or the product of two fully
+parenthesized matrix products, surrounded by parentheses. For example, if the
+chain of matrices is hA1 ; A2 ; A3 ; A4 i, then we can fully parenthesize the product
+A1 A2 A3 A4 in ﬁve distinct ways:
+
+15.2 Matrix-chain multiplication
+
+371
+
+.A1 .A2 .A3 A4 /// ;
+.A1 ..A2 A3 /A4 // ;
+..A1 A2 /.A3 A4 // ;
+..A1 .A2 A3 //A4 / ;
+...A1 A2 /A3 /A4 / :
+How we parenthesize a chain of matrices can have a dramatic impact on the cost
+of evaluating the product. Consider ﬁrst the cost of multiplying two matrices. The
+standard algorithm is given by the following pseudocode, which generalizes the
+S QUARE -M ATRIX -M ULTIPLY procedure from Section 4.2. The attributes rows
+and columns are the numbers of rows and columns in a matrix.
+M ATRIX -M ULTIPLY .A; B/
+1 if A:columns ¤ B:rows
+2
+error “incompatible dimensions”
+3 else let C be a new A:rows B:columns matrix
+4
+for i D 1 to A:rows
+5
+for j D 1 to B:columns
+6
+cij D 0
+7
+for k D 1 to A:columns
+8
+cij D cij C ai k  bkj
+9
+return C
+We can multiply two matrices A and B only if they are compatible: the number of
+columns of A must equal the number of rows of B. If A is a p q matrix and B is
+a q r matrix, the resulting matrix C is a p r matrix. The time to compute C is
+dominated by the number of scalar multiplications in line 8, which is pqr. In what
+follows, we shall express costs in terms of the number of scalar multiplications.
+To illustrate the different costs incurred by different parenthesizations of a matrix
+product, consider the problem of a chain hA1 ; A2 ; A3 i of three matrices. Suppose
+that the dimensions of the matrices are 10 100, 100 5, and 5 50, respectively. If we multiply according to the parenthesization ..A1 A2 /A3 /, we perform
+10  100  5 D 5000 scalar multiplications to compute the 10 5 matrix product A1 A2 , plus another 10  5  50 D 2500 scalar multiplications to multiply this
+matrix by A3 , for a total of 7500 scalar multiplications. If instead we multiply
+according to the parenthesization .A1 .A2 A3 //, we perform 100  5  50 D 25,000
+scalar multiplications to compute the 100 50 matrix product A2 A3 , plus another
+10  100  50 D 50,000 scalar multiplications to multiply A1 by this matrix, for a
+total of 75,000 scalar multiplications. Thus, computing the product according to
+the ﬁrst parenthesization is 10 times faster.
+We state the matrix-chain multiplication problem as follows: given a chain
+hA1 ; A2 ; : : : ; An i of n matrices, where for i D 1; 2; : : : ; n, matrix Ai has dimension
+
+372
+
+Chapter 15 Dynamic Programming
+
+pi 1 pi , fully parenthesize the product A1 A2    An in a way that minimizes the
+number of scalar multiplications.
+Note that in the matrix-chain multiplication problem, we are not actually multiplying matrices. Our goal is only to determine an order for multiplying matrices
+that has the lowest cost. Typically, the time invested in determining this optimal
+order is more than paid for by the time saved later on when actually performing the
+matrix multiplications (such as performing only 7500 scalar multiplications instead
+of 75,000).
+Counting the number of parenthesizations
+Before solving the matrix-chain multiplication problem by dynamic programming,
+let us convince ourselves that exhaustively checking all possible parenthesizations
+does not yield an efﬁcient algorithm. Denote the number of alternative parenthesizations of a sequence of n matrices by P .n/. When n D 1, we have just one
+matrix and therefore only one way to fully parenthesize the matrix product. When
+n  2, a fully parenthesized matrix product is the product of two fully parenthesized matrix subproducts, and the split between the two subproducts may occur
+between the kth and .k C 1/st matrices for any k D 1; 2; : : : ; n  1. Thus, we
+obtain the recurrence
+
+1
+
+P .n/ D
+
+n1
+X
+
+if n D 1 ;
+P .k/P .n  k/ if n  2 :
+
+(15.6)
+
+kD1
+
+Problem 12-4 asked you to show that the solution to a similar recurrence is the
+sequence of Catalan numbers, which grows as .4n =n3=2 /. A simpler exercise
+(see Exercise 15.2-3) is to show that the solution to the recurrence (15.6) is .2n /.
+The number of solutions is thus exponential in n, and the brute-force method of
+exhaustive search makes for a poor strategy when determining how to optimally
+parenthesize a matrix chain.
+Applying dynamic programming
+We shall use the dynamic-programming method to determine how to optimally
+parenthesize a matrix chain. In so doing, we shall follow the four-step sequence
+that we stated at the beginning of this chapter:
+1. Characterize the structure of an optimal solution.
+2. Recursively deﬁne the value of an optimal solution.
+3. Compute the value of an optimal solution.
+
+15.2 Matrix-chain multiplication
+
+373
+
+4. Construct an optimal solution from computed information.
+We shall go through these steps in order, demonstrating clearly how we apply each
+step to the problem.
+Step 1: The structure of an optimal parenthesization
+For our ﬁrst step in the dynamic-programming paradigm, we ﬁnd the optimal substructure and then use it to construct an optimal solution to the problem from optimal solutions to subproblems. In the matrix-chain multiplication problem, we can
+perform this step as follows. For convenience, let us adopt the notation Ai ::j , where
+i  j , for the matrix that results from evaluating the product Ai Ai C1    Aj . Observe that if the problem is nontrivial, i.e., i < j , then to parenthesize the product
+Ai Ai C1    Aj , we must split the product between Ak and AkC1 for some integer k
+in the range i  k < j . That is, for some value of k, we ﬁrst compute the matrices
+Ai ::k and AkC1::j and then multiply them together to produce the ﬁnal product Ai ::j .
+The cost of parenthesizing this way is the cost of computing the matrix Ai ::k , plus
+the cost of computing AkC1::j , plus the cost of multiplying them together.
+The optimal substructure of this problem is as follows. Suppose that to optimally parenthesize Ai Ai C1    Aj , we split the product between Ak and AkC1 .
+Then the way we parenthesize the “preﬁx” subchain Ai Ai C1    Ak within this
+optimal parenthesization of Ai Ai C1    Aj must be an optimal parenthesization of
+Ai Ai C1    Ak . Why? If there were a less costly way to parenthesize Ai Ai C1    Ak ,
+then we could substitute that parenthesization in the optimal parenthesization
+of Ai Ai C1    Aj to produce another way to parenthesize Ai Ai C1    Aj whose cost
+was lower than the optimum: a contradiction. A similar observation holds for how
+we parenthesize the subchain AkC1 AkC2    Aj in the optimal parenthesization of
+Ai Ai C1    Aj : it must be an optimal parenthesization of AkC1 AkC2    Aj .
+Now we use our optimal substructure to show that we can construct an optimal
+solution to the problem from optimal solutions to subproblems. We have seen that
+any solution to a nontrivial instance of the matrix-chain multiplication problem
+requires us to split the product, and that any optimal solution contains within it optimal solutions to subproblem instances. Thus, we can build an optimal solution to
+an instance of the matrix-chain multiplication problem by splitting the problem into
+two subproblems (optimally parenthesizing Ai Ai C1    Ak and AkC1 AkC2    Aj ),
+ﬁnding optimal solutions to subproblem instances, and then combining these optimal subproblem solutions. We must ensure that when we search for the correct
+place to split the product, we have considered all possible places, so that we are
+sure of having examined the optimal one.
+
+374
+
+Chapter 15 Dynamic Programming
+
+Step 2: A recursive solution
+Next, we deﬁne the cost of an optimal solution recursively in terms of the optimal
+solutions to subproblems. For the matrix-chain multiplication problem, we pick as
+our subproblems the problems of determining the minimum cost of parenthesizing
+Ai Ai C1    Aj for 1  i  j  n. Let mŒi; j  be the minimum number of scalar
+multiplications needed to compute the matrix Ai ::j ; for the full problem, the lowestcost way to compute A1::n would thus be mŒ1; n.
+We can deﬁne mŒi; j  recursively as follows. If i D j , the problem is trivial;
+the chain consists of just one matrix Ai ::i D Ai , so that no scalar multiplications
+are necessary to compute the product. Thus, mŒi; i D 0 for i D 1; 2; : : : ; n. To
+compute mŒi; j  when i < j , we take advantage of the structure of an optimal
+solution from step 1. Let us assume that to optimally parenthesize, we split the
+product Ai Ai C1    Aj between Ak and AkC1 , where i  k < j . Then, mŒi; j 
+equals the minimum cost for computing the subproducts Ai ::k and AkC1::j , plus the
+cost of multiplying these two matrices together. Recalling that each matrix Ai is
+pi 1 pi , we see that computing the matrix product Ai ::k AkC1::j takes pi 1 pk pj
+scalar multiplications. Thus, we obtain
+mŒi; j  D mŒi; k C mŒk C 1; j  C pi 1 pk pj :
+This recursive equation assumes that we know the value of k, which we do not.
+There are only j i possible values for k, however, namely k D i; i C1; : : : ; j 1.
+Since the optimal parenthesization must use one of these values for k, we need only
+check them all to ﬁnd the best. Thus, our recursive deﬁnition for the minimum cost
+of parenthesizing the product Ai Ai C1    Aj becomes
+(
+0
+if i D j ;
+mŒi; j  D
+(15.7)
+min fmŒi; k C mŒk C 1; j  C pi 1 pk pj g if i < j :
+i k<j
+
+The mŒi; j  values give the costs of optimal solutions to subproblems, but they
+do not provide all the information we need to construct an optimal solution. To
+help us do so, we deﬁne sŒi; j  to be a value of k at which we split the product
+Ai Ai C1    Aj in an optimal parenthesization. That is, sŒi; j  equals a value k such
+that mŒi; j  D mŒi; k C mŒk C 1; j  C pi 1 pk pj .
+Step 3: Computing the optimal costs
+At this point, we could easily write a recursive algorithm based on recurrence (15.7)
+to compute the minimum cost mŒ1; n for multiplying A1 A2    An . As we saw for
+the rod-cutting problem, and as we shall see in Section 15.3, this recursive algorithm takes exponential time, which is no better than the brute-force method of
+checking each way of parenthesizing the product.
+
+15.2 Matrix-chain multiplication
+
+375
+
+Observe that we have relatively few distinct subproblems: one subproblem for
+each choice of i and j satisfying 1  i  j  n, or n2 C n D ‚.n2 / in all.
+A recursive algorithm may encounter each subproblem many times in different
+branches of its recursion tree. This property of overlapping subproblems is the
+second hallmark of when dynamic programming applies (the ﬁrst hallmark being
+optimal substructure).
+Instead of computing the solution to recurrence (15.7) recursively, we compute
+the optimal cost by using a tabular, bottom-up approach. (We present the corresponding top-down approach using memoization in Section 15.3.)
+We shall implement the tabular, bottom-up method in the procedure M ATRIX C HAIN -O RDER, which appears below. This procedure assumes that matrix Ai
+has dimensions pi 1 pi for i D 1; 2; : : : ; n. Its input is a sequence p D
+hp0 ; p1 ; : : : ; pn i, where p:length D n C 1. The procedure uses an auxiliary
+table mŒ1 : : n; 1 : : n for storing the mŒi; j  costs and another auxiliary table
+sŒ1 : : n  1; 2 : : n that records which index of k achieved the optimal cost in computing mŒi; j . We shall use the table s to construct an optimal solution.
+In order to implement the bottom-up approach, we must determine which entries
+of the table we refer to when computing mŒi; j . Equation (15.7) shows that the
+cost mŒi; j  of computing a matrix-chain product of j i C1 matrices depends only
+on the costs of computing matrix-chain products of fewer than j  i C 1 matrices.
+That is, for k D i; i C 1; : : : ; j  1, the matrix Ai ::k is a product of k  i C 1 <
+j  i C 1 matrices and the matrix AkC1::j is a product of j  k < j  i C 1
+matrices. Thus, the algorithm should ﬁll in the table m in a manner that corresponds
+to solving the parenthesization problem on matrix chains of increasing length. For
+the subproblem of optimally parenthesizing the chain Ai Ai C1    Aj , we consider
+the subproblem size to be the length j  i C 1 of the chain.
+M ATRIX -C HAIN -O RDER .p/
+1 n D p:length  1
+2 let mŒ1 : : n; 1 : : n and sŒ1 : : n  1; 2 : : n be new tables
+3 for i D 1 to n
+4
+mŒi; i D 0
+5 for l D 2 to n
+// l is the chain length
+6
+for i D 1 to n  l C 1
+7
+j D i Cl 1
+8
+mŒi; j  D 1
+9
+for k D i to j  1
+10
+q D mŒi; k C mŒk C 1; j  C pi 1 pk pj
+11
+if q < mŒi; j 
+12
+mŒi; j  D q
+13
+sŒi; j  D k
+14 return m and s
+
+376
+
+Chapter 15 Dynamic Programming
+
+m
+
+s
+
+6
+
+1
+
+6
+
+15,125
+
+j
+
+5
+2
+11,875 10,500
+
+4
+
+9,375
+
+3
+
+7,875
+
+1
+
+2
+15,750
+
+7,125
+
+4,375
+
+2,625
+
+3
+
+5,375
+
+2,500
+750
+
+3
+
+4
+
+4
+
+3
+
+3
+
+3,500
+
+1,000
+
+5
+
+j
+
+i
+
+5
+
+5,000
+
+1
+
+6
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+A1
+
+A2
+
+A3
+
+A4
+
+A5
+
+A6
+
+1
+
+2
+
+1
+3
+
+2
+3
+
+3
+3
+
+2
+
+3
+3
+
+3
+
+i
+3
+4
+5
+
+4
+
+5
+5
+
+Figure 15.5 The m and s tables computed by M ATRIX -C HAIN -O RDER for n D 6 and the following matrix dimensions:
+matrix
+dimension
+
+A1
+30 35
+
+A2
+35 15
+
+A3
+15 5
+
+5
+
+A4
+10
+
+A5
+10 20
+
+A6
+20 25
+
+The tables are rotated so that the main diagonal runs horizontally. The m table uses only the main
+diagonal and upper triangle, and the s table uses only the upper triangle. The minimum number of
+scalar multiplications to multiply the 6 matrices is mŒ1; 6 D 15,125. Of the darker entries, the pairs
+that have the same shading are taken together in line 10 when computing
+8
+D 13,000 ;
+ˆ
+<mŒ2; 2 C mŒ3; 5 C p1 p2 p5 D 0 C 2500 C 35  15  20
+mŒ2; 5 D min mŒ2; 3 C mŒ4; 5 C p1 p3 p5 D 2625 C 1000 C 35  5  20 D 7125 ;
+:̂
+D 11,375
+mŒ2; 4 C mŒ5; 5 C p1 p4 p5 D 4375 C 0 C 35  10  20
+D 7125 :
+
+The algorithm ﬁrst computes mŒi; i D 0 for i D 1; 2; : : : ; n (the minimum
+costs for chains of length 1) in lines 3–4. It then uses recurrence (15.7) to compute
+mŒi; i C 1 for i D 1; 2; : : : ; n  1 (the minimum costs for chains of length l D 2)
+during the ﬁrst execution of the for loop in lines 5–13. The second time through the
+loop, it computes mŒi; iC2 for i D 1; 2; : : : ; n2 (the minimum costs for chains of
+length l D 3), and so forth. At each step, the mŒi; j  cost computed in lines 10–13
+depends only on table entries mŒi; k and mŒk C 1; j  already computed.
+Figure 15.5 illustrates this procedure on a chain of n D 6 matrices. Since
+we have deﬁned mŒi; j  only for i  j , only the portion of the table m strictly
+above the main diagonal is used. The ﬁgure shows the table rotated to make the
+main diagonal run horizontally. The matrix chain is listed along the bottom. Using this layout, we can ﬁnd the minimum cost mŒi; j  for multiplying a subchain
+Ai Ai C1    Aj of matrices at the intersection of lines running northeast from Ai and
+
+15.2 Matrix-chain multiplication
+
+377
+
+northwest from Aj . Each horizontal row in the table contains the entries for matrix
+chains of the same length. M ATRIX -C HAIN -O RDER computes the rows from bottom to top and from left to right within each row. It computes each entry mŒi; j 
+using the products pi 1 pk pj for k D i; i C 1; : : : ; j  1 and all entries southwest
+and southeast from mŒi; j .
+A simple inspection of the nested loop structure of M ATRIX -C HAIN -O RDER
+yields a running time of O.n3 / for the algorithm. The loops are nested three deep,
+and each loop index (l, i, and k) takes on at most n1 values. Exercise 15.2-5 asks
+you to show that the running time of this algorithm is in fact also .n3 /. The algorithm requires ‚.n2 / space to store the m and s tables. Thus, M ATRIX -C HAIN O RDER is much more efﬁcient than the exponential-time method of enumerating
+all possible parenthesizations and checking each one.
+Step 4: Constructing an optimal solution
+Although M ATRIX -C HAIN -O RDER determines the optimal number of scalar multiplications needed to compute a matrix-chain product, it does not directly show
+how to multiply the matrices. The table sŒ1 : : n  1; 2 : : n gives us the information we need to do so. Each entry sŒi; j  records a value of k such that an optimal parenthesization of Ai Ai C1    Aj splits the product between Ak and AkC1 .
+Thus, we know that the ﬁnal matrix multiplication in computing A1::n optimally
+is A1::sŒ1;n AsŒ1;nC1::n . We can determine the earlier matrix multiplications recursively, since sŒ1; sŒ1; n determines the last matrix multiplication when computing
+A1::sŒ1;n and sŒsŒ1; n C 1; n determines the last matrix multiplication when computing AsŒ1;nC1::n . The following recursive procedure prints an optimal parenthesization of hAi ; Ai C1 ; : : : ; Aj i, given the s table computed by M ATRIX -C HAIN O RDER and the indices i and j . The initial call P RINT-O PTIMAL -PARENS .s; 1; n/
+prints an optimal parenthesization of hA1 ; A2 ; : : : ; An i.
+P RINT-O PTIMAL -PARENS .s; i; j /
+1 if i == j
+2
+print “A”i
+3 else print “(”
+4
+P RINT-O PTIMAL -PARENS .s; i; sŒi; j /
+5
+P RINT-O PTIMAL -PARENS .s; sŒi; j  C 1; j /
+6
+print “)”
+In the example of Figure 15.5, the call P RINT-O PTIMAL -PARENS .s; 1; 6/ prints
+the parenthesization ..A1 .A2 A3 //..A4 A5 /A6 //.
+
+378
+
+Chapter 15 Dynamic Programming
+
+Exercises
+15.2-1
+Find an optimal parenthesization of a matrix-chain product whose sequence of
+dimensions is h5; 10; 3; 12; 5; 50; 6i.
+15.2-2
+Give a recursive algorithm M ATRIX -C HAIN -M ULTIPLY .A; s; i; j / that actually
+performs the optimal matrix-chain multiplication, given the sequence of matrices
+hA1 ; A2 ; : : : ; An i, the s table computed by M ATRIX -C HAIN -O RDER, and the indices i and j . (The initial call would be M ATRIX -C HAIN -M ULTIPLY .A; s; 1; n/.)
+15.2-3
+Use the substitution method to show that the solution to the recurrence (15.6)
+is .2n /.
+15.2-4
+Describe the subproblem graph for matrix-chain multiplication with an input chain
+of length n. How many vertices does it have? How many edges does it have, and
+which edges are they?
+15.2-5
+Let R.i; j / be the number of times that table entry mŒi; j  is referenced while
+computing other table entries in a call of M ATRIX -C HAIN -O RDER. Show that the
+total number of references for the entire table is
+n X
+n
+X
+i D1 j Di
+
+R.i; j / D
+
+n3  n
+:
+3
+
+(Hint: You may ﬁnd equation (A.3) useful.)
+15.2-6
+Show that a full parenthesization of an n-element expression has exactly n1 pairs
+of parentheses.
+
+15.3 Elements of dynamic programming
+Although we have just worked through two examples of the dynamic-programming
+method, you might still be wondering just when the method applies. From an engineering perspective, when should we look for a dynamic-programming solution
+to a problem? In this section, we examine the two key ingredients that an opti-
+
+15.3 Elements of dynamic programming
+
+379
+
+mization problem must have in order for dynamic programming to apply: optimal
+substructure and overlapping subproblems. We also revisit and discuss more fully
+how memoization might help us take advantage of the overlapping-subproblems
+property in a top-down recursive approach.
+Optimal substructure
+The ﬁrst step in solving an optimization problem by dynamic programming is to
+characterize the structure of an optimal solution. Recall that a problem exhibits
+optimal substructure if an optimal solution to the problem contains within it optimal solutions to subproblems. Whenever a problem exhibits optimal substructure,
+we have a good clue that dynamic programming might apply. (As Chapter 16 discusses, it also might mean that a greedy strategy applies, however.) In dynamic
+programming, we build an optimal solution to the problem from optimal solutions
+to subproblems. Consequently, we must take care to ensure that the range of subproblems we consider includes those used in an optimal solution.
+We discovered optimal substructure in both of the problems we have examined
+in this chapter so far. In Section 15.1, we observed that the optimal way of cutting up a rod of length n (if we make any cuts at all) involves optimally cutting
+up the two pieces resulting from the ﬁrst cut. In Section 15.2, we observed that
+an optimal parenthesization of Ai Ai C1    Aj that splits the product between Ak
+and AkC1 contains within it optimal solutions to the problems of parenthesizing
+Ai Ai C1    Ak and AkC1 AkC2    Aj .
+You will ﬁnd yourself following a common pattern in discovering optimal substructure:
+1. You show that a solution to the problem consists of making a choice, such as
+choosing an initial cut in a rod or choosing an index at which to split the matrix
+chain. Making this choice leaves one or more subproblems to be solved.
+2. You suppose that for a given problem, you are given the choice that leads to an
+optimal solution. You do not concern yourself yet with how to determine this
+choice. You just assume that it has been given to you.
+3. Given this choice, you determine which subproblems ensue and how to best
+characterize the resulting space of subproblems.
+4. You show that the solutions to the subproblems used within an optimal solution
+to the problem must themselves be optimal by using a “cut-and-paste” technique. You do so by supposing that each of the subproblem solutions is not
+optimal and then deriving a contradiction. In particular, by “cutting out” the
+nonoptimal solution to each subproblem and “pasting in” the optimal one, you
+show that you can get a better solution to the original problem, thus contradicting your supposition that you already had an optimal solution. If an optimal
+
+
