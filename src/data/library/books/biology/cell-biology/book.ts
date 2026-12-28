@@ -3,13 +3,16 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Cell Biology — the second book of the Biology shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane run 43, 2026-12-22) — ch.1 'The
+ * STATUS: IN-PROGRESS (exam-gap lane RUN 57, 2026-12-29) — ch.1 'The
  * Theory and the Tools' COMPLETE (4 written lessons, run 3), ch.2
  * 'The Prokaryotic Architecture' COMPLETE (4, run 11), ch.3
  * 'Membranes and Transport' COMPLETE (4 written lessons: 3.1-3.4,
- * run 30) and ch.4 'The Endomembrane System' COMPLETE (5 written
- * lessons: 4.1-4.5, run 43); chapters 5-9 planned. Lesson ids use
- * the `cell-` prefix.
+ * run 30), ch.4 'The Endomembrane System' COMPLETE (5 written
+ * lessons: 4.1-4.5, run 43) and ch.5 'The Energy Organelles'
+ * COMPLETE (4/4 lessons, the ALL-SUBJECTS rotation slot 2's biology
+ * visit closed from the run-57 staged ground; the STATE-time sibling
+ * collision checks NEGATIVE — no dedicated biology lane exists);
+ * chapters 6-9 planned. Lesson ids use the `cell-` prefix.
  *
  * POSITIONING (no-duplication contract): Cell Biology owns the general register of cell structure and division. The metabolism itself (glycolysis through oxidative phosphorylation) belongs to the chemistry shelf’s biochemistry book; the central dogma machinery (replication, transcription, translation) belongs to molecular-biology; the bacterial cell’s deep physiology belongs to microbiology; cytokinesis specifics of plants are cross-referenced from plant-anatomy; NEET’s cell-division unit is priced here.
  *
@@ -22,6 +25,7 @@ import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -33,15 +37,9 @@ const chapters: Chapter[] = [
     slug: 'energy-organelles',
     title: 'The Energy Organelles',
     summary:
-      'The power plants and their origin: mitochondria as the respiration site (double membrane, cristae, matrix, its own circular DNA); chloroplasts as the photosynthesis site (thylakoids, grana, stroma) with the plastid family beyond; the endosymbiosis theory\u2019s evidence — double membranes, own DNA, own ribosomes, binary fission, and the divide-and-conquer logic of an ancient engulfment; and the inheritance honesty: mitochondrial DNA passed mother-to-child, the register the genetics book prices at its chapter on extranuclear inheritance.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Two Power Plants',
-      'The Endosymbiotic Evidence',
-      'The Plastid Family',
-      'The Maternal Lineage',
-    ],
+      'The power plants and their origin: mitochondria as the respiration site (double membrane, cristae, matrix, its own circular DNA); chloroplasts as the photosynthesis site (thylakoids, grana, stroma) with the plastid family beyond; the endosymbiosis theory\u2019s evidence \u2014 double membranes, own DNA, own ribosomes, binary fission, and the divide-and-conquer logic of an ancient engulfment; and the inheritance honesty: mitochondrial DNA passed mother-to-child, the register the genetics book prices at its chapter on extranuclear inheritance.',
+    status: 'complete',
+    lessons: chapter5.lessons,
   },
   {
     number: 6,

@@ -554,7 +554,7 @@
  },
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-28",
+ "updated": "2026-12-29 (exam-gap RUN 57: cell-biology ch.5 closed COMPLETE 4/4, 24,894 words; pointer -> RUN 58 medical-sciences anatomy)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -6251,5 +6251,10 @@
    "ch.7 VLM sweep light+dark",
    "ch.7 expanded SVG-overlap audit"
   ]
+ },
+ "examGapRun57": {
+  "date": "2026-12-29",
+  "lane": "exam-gap",
+  "unit": "biology cell-biology ch.5 'The Energy Organelles' CLOSED COMPLETE 4 of 4 (the ALL-SUBJECTS rotation slot 2's biology visit; consecutive-fires law held — RUN 56 authored mathematics) (24,894 chapter words: A 6,829 / B 6,029 / C 6,010 / D 6,026; pin_check_cell5.py 109/109 GREEN pre-prose + re-verified post-staging; verify-cell-ch05.ts 36/36; scoped tsc 0 new; lint 0 new on the lane's files; pack v1 1,164 written lessons +4 exactly + lib:check PASS; routes 200 x4; topic coverage 874/0; toc-as-lessons 4023/0; SVG audit 0 issues x4 lessons after 17 real source fixes riding repeated OOM build walls per the PID-freedom + capped-retry law; E2E on the e2e-cell5.sh battery: quiz 5/5 live on the seated keys x 4 lessons x desktop/mobile/dark, KaTeX 0 errors, body+solution figures rendered, tables present, no overflow, no console errors — the Sol-pill timing reads verified manually 17/17 on 5.1 and 5.4; the wave + first solo relaunch died EMPTY twice for seats B/C/D so the orchestrator direct-wrote them on the banked specs (the run-42/56 ladder), seat A staged by the swarm agent; keys seated FREE vs the LIVE 1161-lesson 819-distinct census + the 17-key cell bank, whole-book 21 pairwise distinct; research duty: OpenStax Biology 2e ch.7 + ch.8 rows verified live from openstax.org and banked in SOURCE_LOG — with the ch.8-not-ch.10 chapter-index correction recorded — on top of RUN 56's ap+ib flagship rows; three orphan >>>>>>> f7c01207 conflict debris lines dropped line-anchored from the shared ledgers per the run-44 union precedent, both content sides kept)"
  }
 }
