@@ -2,11 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-<<<<<<< HEAD
-  "generated": "2026-12-29 03:28:16 (Asia/Kolkata)",
-=======
-  "generated": "2026-12-29 03:56:47 (Asia/Kolkata)",
->>>>>>> e9b313a8 (CS RUN 78: algorithms ch.8 'Greedy and Randomized' CLOSED COMPLETE 4/4 — born-ELI5 swarm (wave died empty 4/4, 15 empty launches across RUNS 75-78; orchestrator direct-write carried 8.1/8.2/8.3/8.4 whole on the banked specs), pin engine 90/90 before prose (W1/W2 traps, 57-vs-51 knapsack gap, Huffman 7 merges + 2720 cost identity, H_8 = 761/280 + 100k census, birthday 23-crossover, Bloom FP 0.017637 + k=7 bowl), keys [3,1,0,4,2]/[3,1,2,0,4]/[0,1,4,0,2]/[0,1,4,3,3] seated FREE vs the 819-key live bank (probe's live-bank scan flaw caught + fixed), verify-cs-alg-ch08 92/92, tsc 0 (scoped), eslint 0, pack 1169 (+4 exactly), build exit 0 (attempt 1), routes 200 x5 — CLRS ch.16 + ch.5 + GATE register ground, ledgers + pointer re-pointed to RUN 79 DEBT-FIRST)
+  "generated": "2026-12-29 04:00:34 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -113316,23 +113312,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-<<<<<<< HEAD
-      "srcFilesTracked": 741,
-      "totalLines": 923124,
-=======
-      "srcFilesTracked": 740,
-      "totalLines": 919076,
->>>>>>> e9b313a8 (CS RUN 78: algorithms ch.8 'Greedy and Randomized' CLOSED COMPLETE 4/4 — born-ELI5 swarm (wave died empty 4/4, 15 empty launches across RUNS 75-78; orchestrator direct-write carried 8.1/8.2/8.3/8.4 whole on the banked specs), pin engine 90/90 before prose (W1/W2 traps, 57-vs-51 knapsack gap, Huffman 7 merges + 2720 cost identity, H_8 = 761/280 + 100k census, birthday 23-crossover, Bloom FP 0.017637 + k=7 bowl), keys [3,1,0,4,2]/[3,1,2,0,4]/[0,1,4,0,2]/[0,1,4,3,3] seated FREE vs the 819-key live bank (probe's live-bank scan flaw caught + fixed), verify-cs-alg-ch08 92/92, tsc 0 (scoped), eslint 0, pack 1169 (+4 exactly), build exit 0 (attempt 1), routes 200 x5 — CLRS ch.16 + ch.5 + GATE register ground, ledgers + pointer re-pointed to RUN 79 DEBT-FIRST)
+      "srcFilesTracked": 742,
+      "totalLines": 924518,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-<<<<<<< HEAD
-        "src/data/library (content model + books)": 878229,
-=======
-        "src/data/library (content model + books)": 874181,
->>>>>>> e9b313a8 (CS RUN 78: algorithms ch.8 'Greedy and Randomized' CLOSED COMPLETE 4/4 — born-ELI5 swarm (wave died empty 4/4, 15 empty launches across RUNS 75-78; orchestrator direct-write carried 8.1/8.2/8.3/8.4 whole on the banked specs), pin engine 90/90 before prose (W1/W2 traps, 57-vs-51 knapsack gap, Huffman 7 merges + 2720 cost identity, H_8 = 761/280 + 100k census, birthday 23-crossover, Bloom FP 0.017637 + k=7 bowl), keys [3,1,0,4,2]/[3,1,2,0,4]/[0,1,4,0,2]/[0,1,4,3,3] seated FREE vs the 819-key live bank (probe's live-bank scan flaw caught + fixed), verify-cs-alg-ch08 92/92, tsc 0 (scoped), eslint 0, pack 1169 (+4 exactly), build exit 0 (attempt 1), routes 200 x5 — CLRS ch.16 + ch.5 + GATE register ground, ledgers + pointer re-pointed to RUN 79 DEBT-FIRST)
+        "src/data/library (content model + books)": 879623,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -113568,374 +113555,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -220640,7 +220265,6 @@
           "del": 0
         }
       ]
-<<<<<<< HEAD
     },
     {
       "sha": "7220adeb2ddaac1d7227b823facc46eb52a4ff4a",
@@ -220844,61 +220468,257 @@
           "del": 0
         }
       ]
-=======
->>>>>>> e9b313a8 (CS RUN 78: algorithms ch.8 'Greedy and Randomized' CLOSED COMPLETE 4/4 — born-ELI5 swarm (wave died empty 4/4, 15 empty launches across RUNS 75-78; orchestrator direct-write carried 8.1/8.2/8.3/8.4 whole on the banked specs), pin engine 90/90 before prose (W1/W2 traps, 57-vs-51 knapsack gap, Huffman 7 merges + 2720 cost identity, H_8 = 761/280 + 100k census, birthday 23-crossover, Bloom FP 0.017637 + k=7 bowl), keys [3,1,0,4,2]/[3,1,2,0,4]/[0,1,4,0,2]/[0,1,4,3,3] seated FREE vs the 819-key live bank (probe's live-bank scan flaw caught + fixed), verify-cs-alg-ch08 92/92, tsc 0 (scoped), eslint 0, pack 1169 (+4 exactly), build exit 0 (attempt 1), routes 200 x5 — CLRS ch.16 + ch.5 + GATE register ground, ledgers + pointer re-pointed to RUN 79 DEBT-FIRST)
+    },
+    {
+      "sha": "856df37d0eff309679c36084ea81b239efe3b4e8",
+      "short": "856df37d",
+      "date": "2026-12-28 21:56",
+      "message": "eng run 51 ledger sync: WORKLOG/PROGRESS/SOURCE_LOG/DETAILED_LOG appended to BOTH the root mirrors and the CANONICAL docs/project twins (append-only, never forked); PROGRESS +engRun51; WORK_INVENTORY regenerated on the closed tree; ENG pointer -> RUN 52 (ch.9 'The Gyroscopic Couple' whole-chapter: reference-scan-first >= 2 sources >= 1 real book, pin_check_tm9.py before prose, born-ELI5 specs, wave with the direct-write fallback; no riders outstanding); no token in any file",
+      "filesChanged": 10,
+      "insertions": 1248,
+      "deletions": 214,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 54,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 1108,
+          "del": 208
+        }
+      ]
+    },
+    {
+      "sha": "7360db448e5584c393b458d910cc120dda47a7b6",
+      "short": "7360db44",
+      "date": "2026-12-28 21:59",
+      "message": "eng run 51 push record — 30870b21..856df37d synced (attempt 1 rejected by exam-gap RUN 57 + CS RUN 77 mid-run -> FIRST-SHIPPED-STANDS rebase -> the shared-ledger conflicts union-merged never-fork -> re-gated pin 156/156 + verify 52/52 + pack v158/lib:check PASS -> attempt 2 clean; ls-remote == HEAD == 856df37d; no token)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "8f5ac33ac7399a0278911a296d062fc054b8702e",
+      "short": "8f5ac33a",
+      "date": "2026-12-28 22:27",
+      "message": "CS RUN 78: algorithms ch.8 'Greedy and Randomized' CLOSED COMPLETE 4/4 — born-ELI5 swarm (wave died empty 4/4, 15 empty launches across RUNS 75-78; orchestrator direct-write carried 8.1/8.2/8.3/8.4 whole on the banked specs), pin engine 90/90 before prose (W1/W2 traps, 57-vs-51 knapsack gap, Huffman 7 merges + 2720 cost identity, H_8 = 761/280 + 100k census, birthday 23-crossover, Bloom FP 0.017637 + k=7 bowl), keys [3,1,0,4,2]/[3,1,2,0,4]/[0,1,4,0,2]/[0,1,4,3,3] seated FREE vs the 819-key live bank (probe's live-bank scan flaw caught + fixed), verify-cs-alg-ch08 92/92, tsc 0 (scoped), eslint 0, pack 1169 (+4 exactly), build exit 0 (attempt 1), routes 200 x5 — CLRS ch.16 + ch.5 + GATE register ground, ledgers + pointer re-pointed to RUN 79 DEBT-FIRST",
+      "filesChanged": 26,
+      "insertions": 6878,
+      "deletions": 9540,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 9,
+          "del": 590
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 57,
+          "del": 1
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 3,
+          "del": 385
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 24,
+          "del": 3418
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 140,
+          "del": 385
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 4731
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 25,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 292,
+          "del": 11
+        },
+        {
+          "path": "docs/research/algo-ch08-wip/COMMON_SPEC.md",
+          "add": 154,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch08-wip/clrs3e-ch05-ref.txt",
+          "add": 1190,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch08-wip/clrs3e-ch16-ref.txt",
+          "add": 1631,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch08-wip/part-alg801.ts",
+          "add": 360,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch08-wip/part-alg802.ts",
+          "add": 333,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch08-wip/part-alg803.ts",
+          "add": 304,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch08-wip/part-alg804.ts",
+          "add": 344,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch08-wip/pin_check_alg8.py",
+          "add": 329,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch08-wip/spec-alg801.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch08-wip/spec-alg802.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch08-wip/spec-alg803.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch08-wip/spec-alg804.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch08-wip/verify-cs-alg-ch08.ts",
+          "add": 198,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/book.ts",
+          "add": 2,
+          "del": 15
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/ch-08.ts",
+          "add": 1406,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.alg-ch08.json",
+          "add": 5,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-<<<<<<< HEAD
-    "chaptersWritten": 262,
+    "chaptersWritten": 263,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1171,
-    "wordsAuthored": 8986119,
-    "termsDefined": 10397,
-    "quizItems": 5855,
-    "exerciseQuestions": 13551,
+    "lessonsWritten": 1175,
+    "wordsAuthored": 9001769,
+    "termsDefined": 10421,
+    "quizItems": 5875,
+    "exerciseQuestions": 13599,
     "blockTotals": {
-      "para": 27310,
-      "callout": 7251,
-      "heading": 7764,
-      "list": 1009,
-      "terms": 1488,
+      "para": 27359,
+      "callout": 7277,
+      "heading": 7799,
+      "list": 1013,
+      "terms": 1492,
       "image": 157,
       "equation": 1335,
-      "figure": 4430,
-      "derivation": 1822,
-      "table": 2379,
+      "figure": 4454,
+      "derivation": 1825,
+      "table": 2382,
       "example": 3938,
-      "quiz": 1171,
-      "exercises": 1175,
-      "formula": 3254,
-=======
-    "chaptersWritten": 261,
-    "chaptersInProgress": 0,
-    "lessonsWritten": 1169,
-    "wordsAuthored": 8962586,
-    "termsDefined": 10373,
-    "quizItems": 5845,
-    "exerciseQuestions": 13509,
-    "blockTotals": {
-      "para": 27139,
-      "callout": 7248,
-      "heading": 7761,
-      "list": 1007,
-      "terms": 1486,
-      "image": 157,
-      "equation": 1332,
-      "figure": 4425,
-      "derivation": 1819,
-      "table": 2372,
-      "example": 3927,
-      "quiz": 1169,
-      "exercises": 1173,
+      "quiz": 1175,
+      "exercises": 1179,
       "formula": 3269,
->>>>>>> e9b313a8 (CS RUN 78: algorithms ch.8 'Greedy and Randomized' CLOSED COMPLETE 4/4 — born-ELI5 swarm (wave died empty 4/4, 15 empty launches across RUNS 75-78; orchestrator direct-write carried 8.1/8.2/8.3/8.4 whole on the banked specs), pin engine 90/90 before prose (W1/W2 traps, 57-vs-51 knapsack gap, Huffman 7 merges + 2720 cost identity, H_8 = 761/280 + 100k census, birthday 23-crossover, Bloom FP 0.017637 + k=7 bowl), keys [3,1,0,4,2]/[3,1,2,0,4]/[0,1,4,0,2]/[0,1,4,3,3] seated FREE vs the 819-key live bank (probe's live-bank scan flaw caught + fixed), verify-cs-alg-ch08 92/92, tsc 0 (scoped), eslint 0, pack 1169 (+4 exactly), build exit 0 (attempt 1), routes 200 x5 — CLRS ch.16 + ch.5 + GATE register ground, ledgers + pointer re-pointed to RUN 79 DEBT-FIRST)
       "algorithm": 587,
       "definition": 3,
       "theorem": 1,
