@@ -26,6 +26,43 @@ never touch the mathematics job's pointer files.
 
 ---
 
+## The ELI5 voice — every lesson you write (owner directive 2026-12-28, binding)
+
+**Every NEW lesson is authored in ELI5 pedagogy from the first draft** —
+protocol amendment 17 (re-carried by amendment 18 and the born-ELI5 law line
+in `CS_AUTHORING_POINTER.json`). The full standard is
+`docs/project/ELI5_PEDAGOGY.md` — read it before writing any lesson:
+
+- **Tiny sentences** — aim ≤ 15 words, hard cap ~25; one idea per sentence.
+- **Home first, then the term** — open every new idea inside a five-year-old's
+  world (toys, cookies, school bags, kitchens, playgrounds) BEFORE the
+  technical name arrives; the official name is always given, wrapped in the
+  plain picture.
+- **Name and gloss** — every technical word gets a one-line plain gloss at
+  first use, right next to the bold name; the `terms` entry repeats the
+  official meaning.
+- **Warm coach voice** — direct address (*you*), tiny questions to the reader,
+  steady encouragement; never sarcasm, never baby talk, never condescension.
+- **Show, then tell** — a tiny concrete scene before every formal statement;
+  tables, figures and equations stay as they are, the prose points at them
+  plainly.
+- **Keep every pin / never thin** — every fact, number, figure, exercise,
+  quiz and solution survives; simple words may fatten a lesson, never shrink
+  it; math (`$...$` spans, latex, equations), quiz keys, answers and pinned
+  facts stay exact.
+- **Cengage anchors stay** — the formal definition keeps its *"X is said to
+  be …"* opening and gains an *"In five-year-old words: …"* gloss line inside
+  the same callout; solution chains keep the Sol./Now,/So,/Hence staircase
+  with the terminal answer line, no step numbers.
+
+Every swarm-seat spec you write SAYS SO — a seat that does not see the law
+does not follow it. Already-written lessons are re-voiced by the separate
+**eli5 retrofit lane** (`ELI5_RETROFIT_POINTER.json`), never by this lane; and
+no new lesson is ever authored in the old grown-up voice to be re-voiced
+later.
+
+---
+
 ## The PAT (embedded in the cron payload, NEVER in this file)
 
 The GitHub PAT is embedded ONCE in the cron job payload that fired you. It
