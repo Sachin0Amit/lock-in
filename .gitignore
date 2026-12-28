@@ -2701,3 +2701,16 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/scripts/eli5_cf05.py
 !/scripts/e2e-eli5-cf5.sh
 !/scripts/e2e-eli5-cf5-perlesson.sh
+!/docs/research/eli5-cf-ch06-wip/
+!/scripts/eli5_cf06.py
+!/scripts/e2e-eli5-cf6-perlesson.sh
+!/docs/research/eli5-cf-ch07-wip/
+!/scripts/eli5_cf07.py
+!/scripts/e2e-eli5-cf7-perlesson.sh
+!/docs/research/eli5-cf-ch08-wip/
+!/scripts/eli5_cf08.py
+!/scripts/e2e-eli5-cf8-perlesson.sh
+!/scripts/e2e-eli5-cf52-debt.sh
+!/scripts/eli5_run6_ledgers.py
+!/scripts/eli5_run6_worklog.py
+!/scripts/eli5_step0_classify.py

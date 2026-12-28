@@ -1,0 +1,55 @@
+import type { Chapter, Lesson } from '../../../types'
+
+/**
+ * Computer Fundamentals — chapter 6 "Connecting Computers" (CLOSED COMPLETE
+ * by the CS RUN 11 swarm, 2026-11-28, under the whole-chapter cadence: all
+ * four seats shipped whole in one first-wave launch — 6.1 'The Network
+ * Idea' (V-CF61 132/132, 10,918 words), 6.2 'The Internet: a Network of
+ * Networks' (V-CF62 122/122, 11,513 words), 6.3 'Browsing the Web: the
+ * Citizen's Vocabulary' (V-CF63 98/98, 13,307 words), 6.R 'Unit 6
+ * Completion Review' (V-CF6R 155/155, 10,154 words). 45,892 chapter words;
+ * 15 body + 21 solution figures; quiz keys [3,0,2,4,1] / [1,4,2,0,3] /
+ * [2,1,4,3,0] / [0,3,1,4,2] pairwise distinct.
+ *
+ * PROVENANCE: ground = the RUN 11 reference-scan-first harvest banked under
+ * citation key `cs-cf-web-ground-ch06`, docs/project/SOURCE_LOG.md — NCERT
+ * XII CS ch 10-12 + XII IP ch 5 (real books, ncert.nic.in), Kurose & Ross
+ * 8e + Tanenbaum 5e arcs (the Drive's university poles), MDN, Cloudflare
+ * Learning, Internet Society, Wikipedia (ARPANET/DNS/WWW/Internet-in-India),
+ * CBSE IX-X Computer Applications 165. STUDY-NEVER-REPRODUCE absolute:
+ * every roster, figure, Illustration, quiz item and exercise below is OUR
+ * OWN, engine-pinned in the four seat harnesses (docs/research/cf-ch06-wip/
+ * v-cf6*.ts) and closed by the Z census (scripts/verify-cs-book2-ch06.ts).
+ */
+
+/**
+ * part-cf61.ts — CS RUN 11 seat cf61 (the LIBRARY lesson).
+ *
+ * Lesson 6.1 'The Network Idea' of Computer Fundamentals chapter 6
+ * 'Connecting Computers'. The chapter opens with the honest anatomy of
+ * every conversation between machines: the five components of data
+ * communication (sender, receiver, medium, message, protocol), the
+ * distance census (PAN about 10 m, LAN up to 1 km, MAN 30-40 km, WAN
+ * countries and continents, the Internet the largest WAN), the media
+ * census (twisted-pair, coaxial, optical fibre against Wi-Fi, Bluetooth,
+ * microwave), the topology arithmetic (star n-1, bus 1, ring n, mesh
+ * n(n-1)/2: n=6 -> 5/1/6/15, and the MDN case n=10 -> 45 direct cables
+ * vs 10 through a switch), bandwidth and latency named honestly (the
+ * 2^10/2^20/2^30/2^40 ladder, 1 MBps = 8 Mbps, 4 hops x 25 ms = 100 ms
+ * one-way and 200 ms round-trip), packets (the pinned 750-byte message
+ * in 250-byte payloads with 20-byte headers = 3 packets, 810 bytes on
+ * the wire, overhead 7.41%), the 6,400 bps transfer-rate genre (10
+ * pages x 1,600 characters x 8 bits in 20 s) and the six-member device
+ * census (NIC, repeater, hub, switch, router, modem). The deep theory
+ * rides the 'Computer Networks' book; the bus-level view inside the box
+ * rides 'Computer Organization and Architecture'.
+ *
+ * Every number printed here is pinned green by v-cf61.ts (76 engine
+ * checks ran GREEN before this prose was written; the pin block closes
+ * the ring). All figures are self-contained computed SVGs in the house
+ * palette; every geometry constant is derived, never eyeballed.
+ * Study-never-reproduce: every roster, witness, figure, Illustration,
+ * quiz item and exercise is OUR OWN.
+ */
+
+/* palette (vivid set; never blue/indigo) — SPEC_CORE */

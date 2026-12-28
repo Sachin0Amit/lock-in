@@ -1,0 +1,11 @@
+export const chapter7: Chapter = {
+  number: 7,
+  slug: 'files-and-your-digital-space',
+  title: 'Files and Your Digital Space',
+  summary: 'Chapter 7 is about your own corner of the computer. First the **file**: a named box of bytes, with folders as drawers and the desktop as a friendly picture. Then the honest contracts: the extension at the end of a name, and how files shrink (some perfectly, some by letting go). Then the craft of keeping your space tidy and safe: good names, the 3-2-1 backup rule, strong passwords, encryption. The deep file-system machinery is handed off to the Operating Systems and Databases books.',
+  status: 'complete',
+  lessons: [
+    lesson71, lesson72, lesson73, lesson7R,
+  ],
+  plannedLessons: [],
+}

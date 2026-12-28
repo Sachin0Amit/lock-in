@@ -1,0 +1,124 @@
+lesson_8.R
+{
+ "number": "8.R",
+ "title": "Unit 8 Completion Review",
+ "id": "cf-unit-8-completion-review",
+ "prereq": [
+  "cf-security-basics-for-every-user",
+  "cf-the-computer-in-society-an-honest-look",
+  "cf-the-whole-machine-map-and-the-shelf-doorstep"
+ ],
+ "sources": [
+  "cs-cf-web-ground-ch08"
+ ],
+ "concepts": [
+  "the chapter in one map: the steward (8.1), the honest register (8.2), the synthesis (8.3) - three lessons plus this closing review",
+  "the census re-run: the APWG register, the attack-time ladder, the divide rows, the WEF triangle, the e-waste register",
+  "the key families: security, society, honesty, synthesis, carried - hear the clue, reach for the family, quote the witness",
+  "the book-complete retrospective: 8 chapters, 38 written lessons, one carried witness per chapter",
+  "the 8-stop whole-machine map with I-P-O-S as its spine, and the 9-door shelf doorstep",
+  "the mixed bench: fifteen questions across 8.1, 8.2 and 8.3, graded L1 to L4",
+  "the whole-book exam corner, honestly labelled, and the terms bank of ten"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>callout>para>list>heading>para>table>para>figure>heading>para>heading>para>table>example>para>para>equation>formula>formula>para>table>example>derivation>para>para>example>callout>heading>para>table>callout>para>equation>equation>para>table>callout>para>para>table>example>derivation>para>formula>formula>formula>heading>para>table>callout>para>para>table>para>example>formula>formula>heading>para>table>para>figure>example>heading>para>callout>para>heading>para>para>table>example>callout>para>figure>heading>para>algorithm>heading>para>exercises>heading>para>terms>heading>para>quiz>para",
+ "blockCounts": {
+  "para": 33,
+  "callout": 7,
+  "list": 1,
+  "heading": 12,
+  "table": 10,
+  "figure": 3,
+  "example": 7,
+  "equation": 3,
+  "formula": 7,
+  "derivation": 2,
+  "algorithm": 1,
+  "exercises": 1,
+  "terms": 1,
+  "quiz": 1
+ },
+ "svgAndImageHashes": [
+  "a31401e8ddf2e46d",
+  "b9e8137511c11d27",
+  "82a7ca9d19c56932"
+ ],
+ "quizKeys": [
+  1,
+  3,
+  4,
+  0,
+  2
+ ],
+ "exerciseAnswers": [
+  "all five flags tripped - sender mismatch, urgency pressure, generic greeting, unexpected link, lookalike domain; verify out-of-band.",
+  "2025: 6B online / 2.2B offline; 2024: 5.5B / 2.6B; gaps 66 points (internet use) and 80 points (5G) - the 80-point 5G gap is wider.",
+  "1950 / 1956 / 1966 / 1997 / 2017 / 2022; gaps 6, 31, 20 and 5 years; Dartmouth 1956 coined the term; the 100-million figure is a labelled UBS estimate.",
+  "STOP 1 the cycle; STOP 3 the hex digit; STOP 5 the manager layer; STOP 6 the 32 Mbps witness; STOP 7 the 3-2-1 rule.",
+  "3,763,576 attacks in 2024; Q4 the largest at 989,123; Q2 2025 = 1,130,393, up 13% on Q1 2025 (1,003,924).",
+  "the PIN falls in 500 s = 8.3 minutes; the 8-char full-mix in 109,170 s = 30.3 hours at a billion per second, and 109 s at a trillion - illustrative rates.",
+  "13.8 Mt collected (22.3%), 48.2 Mt uncollected, and 13.8 + 48.2 = 62; the 2010 baseline about 34.1 Mt; 82 Mt by 2030 = +32% on 62.",
+  "the ~66-bit bar; falling rows 47.63 and 56.41 bits; clearing rows 71.45, 75.21, 94.01 and 95.27 bits - 16 lowercase at 75.21 is the cheapest clear.",
+  "36,000,000 bytes = 36 MB = 34.33 MiB; at 4 MB per second (32 Mbps) the upload takes 9 seconds - chapters 3 and 6 crossed, with chapter 7's units carried.",
+  "net +78 million by 2030; churn 22%; ratio about 1.85; skill side: 40% of core skills changing, 77% planning upskilling, 86% expecting AI transformation.",
+  "the four limits: hallucination, training-data cutoff, bias inherited from data, no guaranteed understanding; (a) hallucination, (b) training-data cutoff, (c) bias inherited from data.",
+  "(a) the Operating Systems door, fed by chapters 5 and 7; (b) the Cryptography door, fed by 8.1 and chapter 7; (c) the AI family door, fed by 8.2.",
+  "STOP 1 the cycle, STOP 2 the devices, STOP 3 the bits, STOP 4 the box, STOP 5 the software, STOP 6 the network (32 Mbps), STOP 7 the files (PNG 89 50 4E 47), STOP 8 the steward.",
+  "94.01 bits, well past the ~66-bit bar; about 316 million years at 10\u00b9\u00b2 guesses per second (illustrative); 3-2-1 answers ransomware, and 2FA pairs the password with a factor from knowledge, possession or inherence - a different kind.",
+  "chapters 1-8 ship 4 + 4 + 9 + 5 + 4 + 4 + 4 + 4 = 38 lessons; chapter 3 (9 lessons) and chapter 4 (5) break the run; witnesses: hex 4 bits + ASCII 128 (ch 3), 32 Mbps (ch 6), 37 extensions (ch 7)."
+ ],
+ "termNames": [
+  "phishing",
+  "social engineering",
+  "two-factor authentication",
+  "digital divide",
+  "meaningful connectivity",
+  "hallucination",
+  "e-waste",
+  "whole-machine map",
+  "doorstep",
+  "I-P-O-S"
+ ],
+ "tableShapes": [
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   8
+  ],
+  [
+   2,
+   10
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   4,
+   8
+  ]
+ ]
+}

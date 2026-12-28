@@ -1,0 +1,112 @@
+lesson_6.3
+{
+ "number": "6.3",
+ "title": "Browsing the Web: the Citizen's Vocabulary",
+ "id": "cf-browsing-the-web-the-citizens-vocabulary",
+ "prereq": [
+  "cf-the-internet-a-network-of-networks"
+ ],
+ "sources": [
+  "cs-cf-web-ground-ch06"
+ ],
+ "concepts": [
+  "the Internet as infrastructure, the Web as one service riding it",
+  "the browser census and the anatomy walk",
+  "the URL: 5 top-level parts, an authority of 3, ports 80 and 443",
+  "HTTP: the two-message dance, stateless, 404 honest",
+  "HTTPS: the same dance wrapped in TLS",
+  "search engines against typed URLs",
+  "cookies: the memory patches of a stateless protocol",
+  "phishing and the lookalike-domain trick"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>heading>para>callout>callout>para>figure>para>callout>table>para>terms>example>callout>heading>para>callout>para>callout>para>table>example>para>callout>terms>heading>para>callout>figure>para>derivation>equation>equation>para>callout>para>example>example>example>para>terms>heading>para>callout>figure>para>table>para>para>algorithm>para>example>example>terms>heading>para>callout>para>para>callout>table>example>terms>heading>para>callout>para>para>table>example>callout>terms>heading>para>callout>figure>para>callout>para>example>terms>heading>para>callout>para>callout>para>example>terms>heading>para>formula>formula>formula>formula>formula>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 10,
+  "para": 32,
+  "callout": 19,
+  "figure": 4,
+  "table": 5,
+  "terms": 8,
+  "example": 11,
+  "derivation": 1,
+  "equation": 2,
+  "algorithm": 1,
+  "formula": 5,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "2aef9db6a17ae20c",
+  "8a81c2d949fe7b01",
+  "73ab12cd78f30cb0",
+  "99151fae312456be"
+ ],
+ "quizKeys": [
+  2,
+  1,
+  4,
+  3,
+  0
+ ],
+ "exerciseAnswers": [
+  "Hence the Internet is the infrastructure, the Web is one service riding it, MDN's line is the backbone, and email is a different service on the same wires",
+  "Hence the census is Chrome, Firefox, Safari, Opera, Edge - and Edge is Internet Explorer's successor, IE being the 1995 browser-war generation",
+  "Hence scheme https; authority portal.school.edu.in:443 (subdomain portal, domain school.edu.in, port 443); path homework/task2.htm; parameters subject=science; anchor q3 - and 443 announces HTTPS",
+  "Hence 80 = HTTP, 443 = HTTPS, 53 = DNS - and an untyped port is assumed from the scheme: 443 for https, 80 for http",
+  "Hence the address bar (accepts a URL, starts the fetch), the back button (one step back through your history), tabs (many independent pages in one window), bookmarks (addresses saved by name for later)",
+  "Hence DNS lookup (53), TCP connection (80 or 443), HTTP request, HTTP response, render - and the domain typo dies at beat 1, the path typo at beat 4 as the honest 404",
+  "Hence (i) and (iii) are plain HTTP on door 80, (ii) and (iv) are HTTPS on 443 - sorted by the scheme alone - and HTTPS is HTTP over TLS, the same dance wrapped in encryption",
+  "Hence set, store, ride back - forced because HTTP forgets between requests - and clearing empties the store (strangers again), while never touching the hard disk, which cookies cannot read",
+  "Hence the typed URL goes straight to the page's own server, the search goes to the engine's index first (google.co.in, bing.com, duckduckgo.com) - and the click that follows is a second, ordinary fetch",
+  "Hence the 404 is the server's honest page-not-found answer at beat 4 - it means the path names no page, not that the network, the connection or the server is broken",
+  "Hence 4 infrastructure (the router, the optical fibre, the TCP/IP suite, the DNS system) and 6 service (the Web, the email message, the HTTP request, the webpage, the video call, the search engine's index), by the one question: does the thing carry cargo, or is it the cargo",
+  "Hence my-bank.examp1e.com is the fake - the digit 1 for the letter l, the sixth character - and the checklist reads the domain first, checks the padlock second (it proves the pipe, not the person), and never clicks through fear",
+  "Hence the gaps are 1 and 1 (three consecutive years), and the spans to 2026 are 33 years from Mosaic, 32 from Netscape's cookies, 31 from Internet Explorer",
+  "Hence 5 top-level parts, 3 sub-parts, 63 characters; and the short form shows 3 of the 5 (scheme, authority, path), with the untyped port meaning the assumed 443",
+  "Hence DNS (53), TCP at 443, request, response, render; the wrap turns the wire's text to ciphertext; the cookie makes visit 2 remembered; and the examp1e domain - digit 1 for letter l - is the fake, whatever the padlock says"
+ ],
+ "termNames": [
+  "World Wide Web",
+  "website",
+  "webpage",
+  "web server",
+  "the Internet (recalled)",
+  "web browser",
+  "Mosaic",
+  "URL",
+  "scheme",
+  "authority",
+  "port",
+  "HTTP",
+  "stateless",
+  "404",
+  "HTTPS",
+  "TLS",
+  "search engine",
+  "cookie",
+  "phishing"
+ ],
+ "tableShapes": [
+  [
+   3,
+   5
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   2
+  ]
+ ]
+}

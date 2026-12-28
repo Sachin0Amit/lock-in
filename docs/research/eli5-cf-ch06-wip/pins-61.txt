@@ -1,0 +1,122 @@
+lesson_6.1
+{
+ "number": "6.1",
+ "title": "The Network Idea",
+ "id": "cf-the-network-idea",
+ "prereq": [
+  "cf-unit-5-completion-review"
+ ],
+ "sources": [
+  "cs-cf-web-ground-ch06"
+ ],
+ "concepts": [
+  "why machines talk: files, printers, one Internet connection",
+  "the five components: sender, receiver, medium, message, protocol",
+  "the distance census: PAN, LAN, MAN, WAN",
+  "wired and wireless media",
+  "topology and the link count: star, bus, ring, mesh",
+  "bandwidth and latency, named honestly",
+  "packets, headers and overhead",
+  "the device census: NIC to modem"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>callout>para>callout>para>heading>para>callout>para>para>list>figure>para>example>para>table>terms>heading>para>callout>para>para>para>table>para>example>callout>heading>para>table>para>para>callout>heading>para>callout>para>para>para>para>figure>callout>derivation>equation>para>example>example>callout>para>formula>formula>callout>heading>para>callout>callout>para>table>callout>equation>example>para>callout>formula>formula>heading>para>callout>figure>para>derivation>algorithm>example>callout>heading>para>table>para>example>callout>heading>para>derivation>equation>para>example>example>para>figure>equation>example>formula>formula>heading>para>callout>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 10,
+  "para": 35,
+  "callout": 18,
+  "list": 1,
+  "figure": 4,
+  "example": 10,
+  "table": 5,
+  "terms": 2,
+  "derivation": 3,
+  "equation": 4,
+  "formula": 6,
+  "algorithm": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "cd56a684dc08032b",
+  "c8bf4732459403c9",
+  "80506605206c19c1",
+  "2dbabc9b43e5e2af"
+ ],
+ "quizKeys": [
+  3,
+  0,
+  2,
+  4,
+  1
+ ],
+ "exerciseAnswers": [
+  "(a) PAN, (b) LAN, (c) MAN, (d) WAN",
+  "sender Asha's machine, receiver Bharat's machine, message the photograph, medium the Wi-Fi channel, protocol the mail rules",
+  "(a) star; (b) 11 links",
+  "(i) router; (ii) hub",
+  "2 Kbps = 2,048 bps; 512 Kbps = 524,288 bps",
+  "2,400 bps",
+  "star 7 links, ring 8 links, mesh 28 links; the mesh pays 21 extra",
+  "32 Mbps; 12.5 MB/s",
+  "3 packets, 960 bytes, 6.25% overhead",
+  "8,000 bps = 8 kbps",
+  "one-way 125 ms; ping reports 250 ms",
+  "(a) 45 cables; (b) 10 cables",
+  "star: 0 conversations survive; mesh: 14 of 15 links remain and all computers stay connected",
+  "4 packets, 1,680 bytes, 4.76% overhead",
+  "32 seconds"
+ ],
+ "termNames": [
+  "network",
+  "data communication",
+  "sender",
+  "receiver",
+  "message",
+  "communication medium",
+  "protocol",
+  "PAN",
+  "LAN",
+  "MAN",
+  "WAN",
+  "topology",
+  "star",
+  "bus",
+  "ring",
+  "mesh",
+  "bandwidth",
+  "latency",
+  "hop",
+  "packet",
+  "header",
+  "payload",
+  "hub",
+  "switch",
+  "router",
+  "NIC",
+  "repeater",
+  "modem"
+ ],
+ "tableShapes": [
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   6
+  ]
+ ]
+}

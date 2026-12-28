@@ -1,0 +1,479 @@
+{
+ "chapter": {
+  "number": 6,
+  "slug": "connecting-computers",
+  "title": "Connecting Computers",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_6.1": {
+  "number": "6.1",
+  "title": "The Network Idea",
+  "id": "cf-the-network-idea",
+  "prereq": [
+   "cf-unit-5-completion-review"
+  ],
+  "sources": [
+   "cs-cf-web-ground-ch06"
+  ],
+  "concepts": [
+   "why machines talk: files, printers, one Internet connection",
+   "the five components: sender, receiver, medium, message, protocol",
+   "the distance census: PAN, LAN, MAN, WAN",
+   "wired and wireless media",
+   "topology and the link count: star, bus, ring, mesh",
+   "bandwidth and latency, named honestly",
+   "packets, headers and overhead",
+   "the device census: NIC to modem"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>callout>para>callout>para>heading>para>callout>para>para>list>figure>para>example>para>table>terms>heading>para>callout>para>para>para>table>para>example>callout>heading>para>table>para>para>callout>heading>para>callout>para>para>para>para>figure>callout>derivation>equation>para>example>example>callout>para>formula>formula>callout>heading>para>callout>callout>para>table>callout>equation>example>para>callout>formula>formula>heading>para>callout>figure>para>derivation>algorithm>example>callout>heading>para>table>para>example>callout>heading>para>derivation>equation>para>example>example>para>figure>equation>example>formula>formula>heading>para>callout>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 10,
+   "para": 35,
+   "callout": 18,
+   "list": 1,
+   "figure": 4,
+   "example": 10,
+   "table": 5,
+   "terms": 2,
+   "derivation": 3,
+   "equation": 4,
+   "formula": 6,
+   "algorithm": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "cd56a684dc08032b",
+   "c8bf4732459403c9",
+   "80506605206c19c1",
+   "2dbabc9b43e5e2af"
+  ],
+  "quizKeys": [
+   3,
+   0,
+   2,
+   4,
+   1
+  ],
+  "exerciseAnswers": [
+   "(a) PAN, (b) LAN, (c) MAN, (d) WAN",
+   "sender Asha's machine, receiver Bharat's machine, message the photograph, medium the Wi-Fi channel, protocol the mail rules",
+   "(a) star; (b) 11 links",
+   "(i) router; (ii) hub",
+   "2 Kbps = 2,048 bps; 512 Kbps = 524,288 bps",
+   "2,400 bps",
+   "star 7 links, ring 8 links, mesh 28 links; the mesh pays 21 extra",
+   "32 Mbps; 12.5 MB/s",
+   "3 packets, 960 bytes, 6.25% overhead",
+   "8,000 bps = 8 kbps",
+   "one-way 125 ms; ping reports 250 ms",
+   "(a) 45 cables; (b) 10 cables",
+   "star: 0 conversations survive; mesh: 14 of 15 links remain and all computers stay connected",
+   "4 packets, 1,680 bytes, 4.76% overhead",
+   "32 seconds"
+  ],
+  "termNames": [
+   "network",
+   "data communication",
+   "sender",
+   "receiver",
+   "message",
+   "communication medium",
+   "protocol",
+   "PAN",
+   "LAN",
+   "MAN",
+   "WAN",
+   "topology",
+   "star",
+   "bus",
+   "ring",
+   "mesh",
+   "bandwidth",
+   "latency",
+   "hop",
+   "packet",
+   "header",
+   "payload",
+   "hub",
+   "switch",
+   "router",
+   "NIC",
+   "repeater",
+   "modem"
+  ],
+  "tableShapes": [
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    6
+   ]
+  ]
+ },
+ "lesson_6.2": {
+  "number": "6.2",
+  "title": "The Internet: a Network of Networks",
+  "id": "cf-the-internet-a-network-of-networks",
+  "prereq": [
+   "cf-the-network-idea"
+  ],
+  "sources": [
+   "cs-cf-web-ground-ch06"
+  ],
+  "concepts": [
+   "the Internet as a network of networks",
+   "the six-rung tier ladder from device to backbone",
+   "TCP/IP: the one protocol family every member speaks",
+   "IPv4, IPv6 and MAC: the three numbering schemes",
+   "DNS resolution: 8 steps, 4 server kinds, port 53",
+   "routers, hops and accumulated delay",
+   "client and server: request-maker and answer-keeper",
+   "the dated beats from ARPANET 1969 to VSNL 1995"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>callout>para>callout>para>para>heading>para>callout>figure>para>table>para>example>callout>terms>heading>para>callout>para>callout>para>para>callout>terms>heading>para>figure>table>para>example>list>callout>para>heading>para>callout>figure>para>equation>example>para>example>para>equation>example>callout>derivation>terms>heading>para>callout>example>table>para>callout>terms>heading>para>callout>figure>algorithm>para>list>para>para>example>callout>callout>terms>heading>para>callout>equation>example>para>terms>heading>para>callout>terms>heading>para>derivation>equation>equation>example>example>callout>heading>para>callout>formula>formula>formula>formula>formula>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 11,
+   "para": 31,
+   "callout": 19,
+   "figure": 4,
+   "table": 3,
+   "example": 10,
+   "terms": 7,
+   "list": 2,
+   "equation": 5,
+   "derivation": 2,
+   "algorithm": 1,
+   "formula": 5,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "dcf19cd0901ef32b",
+   "aadbe5fb5679dd79",
+   "c2f8ca2d6aa04ba9",
+   "b2b8c5d07bae327e"
+  ],
+  "quizKeys": [
+   1,
+   4,
+   2,
+   0,
+   3
+  ],
+  "exerciseAnswers": [
+   "Hence the rungs are device, modem, local ISP, regional network, national network and backbone - with 5 handoffs between neighbours",
+   "Hence an ISP is any organisation that provides access to the Internet - the owner of the third rung, the local access network you pay",
+   "Hence 'lo' was sent - 2 letters - and 5 - 2 = 3 letters of 'login' were lost to the crash",
+   "Hence IPv4 carries 32 bits in four octets, IPv6 carries 8 groups of 16 bits = 128 bits, and a MAC address carries 48 bits",
+   "Hence the order is recursive resolver (the librarian), root server (the index), TLD server (the rack), authoritative server (the book)",
+   "Hence the gaps are 14, 3, 9, 26, 2, 2 and 2 years, with 14 + 3 + 9 = 26 and 2 + 2 + 2 = 6 closing both chains",
+   "Hence the first 24 bits are the maker OUI and the last 24 the serial; 48/4 = 12 hex digits; and 2²⁴ = 16,777,216 values per half",
+   "Hence A to M is 13 root name servers: 10 in the US, 1 in London, 1 in Stockholm, 1 in Japan - 10 + 1 + 1 + 1 = 13",
+   "Hence the 4 dotted quads are IPv4, the 4 eight-group hex strings are IPv6 and the 4 paired strings are MAC - 4 + 4 + 4 = 12",
+   "Hence 75 ms, 100 ms and 150 ms one-way for 3, 4 and 6 hops, and the 4-hop round trip is 2 x 100 = 200 ms",
+   "Hence 2³² = 4,294,967,296, just under 4.3 billion; 2¹²⁸ ~ 3.4 x 10³⁸; the ratio is 2⁹⁶ ~ 7.9 x 10²⁸ - and the IPv4 census fell short of the world's devices",
+   "Hence the file took 480 Mbit / 9,600 bps = 50,000 s = 13.9 hours, and an hour online cost 5,200 / 250 = 20.80 rupees",
+   "Hence HOSTS.TXT - one table for every host, fetched from one place - could not scale; DNS replaced it with a tree of recursive resolvers, 13 root letter-groups A-M, TLD servers and authoritative servers, riding on port 53",
+   "Hence 21 - 6 = 15 nodes were added, and the trunks sped up by 45,000/56, about 803.6 times - more members, and far more room for their traffic",
+   "Hence the Internet is the network of networks and the Web a service riding on it; the beats run 1969, 1983, 1983, 1986, 1989, 1991, 1993, 1995; and the spans to 2026 are 57 years from 1969 and 31 years from 1995"
+  ],
+  "termNames": [
+   "Internet",
+   "ISP",
+   "backbone",
+   "TCP/IP",
+   "IP address",
+   "IPv4",
+   "IPv6",
+   "MAC address",
+   "DNS",
+   "root server",
+   "router",
+   "hop",
+   "client",
+   "server"
+  ],
+  "tableShapes": [
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "lesson_6.3": {
+  "number": "6.3",
+  "title": "Browsing the Web: the Citizen's Vocabulary",
+  "id": "cf-browsing-the-web-the-citizens-vocabulary",
+  "prereq": [
+   "cf-the-internet-a-network-of-networks"
+  ],
+  "sources": [
+   "cs-cf-web-ground-ch06"
+  ],
+  "concepts": [
+   "the Internet as infrastructure, the Web as one service riding it",
+   "the browser census and the anatomy walk",
+   "the URL: 5 top-level parts, an authority of 3, ports 80 and 443",
+   "HTTP: the two-message dance, stateless, 404 honest",
+   "HTTPS: the same dance wrapped in TLS",
+   "search engines against typed URLs",
+   "cookies: the memory patches of a stateless protocol",
+   "phishing and the lookalike-domain trick"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>heading>para>callout>callout>para>figure>para>callout>table>para>terms>example>callout>heading>para>callout>para>callout>para>table>example>para>callout>terms>heading>para>callout>figure>para>derivation>equation>equation>para>callout>para>example>example>example>para>terms>heading>para>callout>figure>para>table>para>para>algorithm>para>example>example>terms>heading>para>callout>para>para>callout>table>example>terms>heading>para>callout>para>para>table>example>callout>terms>heading>para>callout>figure>para>callout>para>example>terms>heading>para>callout>para>callout>para>example>terms>heading>para>formula>formula>formula>formula>formula>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 10,
+   "para": 32,
+   "callout": 19,
+   "figure": 4,
+   "table": 5,
+   "terms": 8,
+   "example": 11,
+   "derivation": 1,
+   "equation": 2,
+   "algorithm": 1,
+   "formula": 5,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "2aef9db6a17ae20c",
+   "8a81c2d949fe7b01",
+   "73ab12cd78f30cb0",
+   "99151fae312456be"
+  ],
+  "quizKeys": [
+   2,
+   1,
+   4,
+   3,
+   0
+  ],
+  "exerciseAnswers": [
+   "Hence the Internet is the infrastructure, the Web is one service riding it, MDN's line is the backbone, and email is a different service on the same wires",
+   "Hence the census is Chrome, Firefox, Safari, Opera, Edge - and Edge is Internet Explorer's successor, IE being the 1995 browser-war generation",
+   "Hence scheme https; authority portal.school.edu.in:443 (subdomain portal, domain school.edu.in, port 443); path homework/task2.htm; parameters subject=science; anchor q3 - and 443 announces HTTPS",
+   "Hence 80 = HTTP, 443 = HTTPS, 53 = DNS - and an untyped port is assumed from the scheme: 443 for https, 80 for http",
+   "Hence the address bar (accepts a URL, starts the fetch), the back button (one step back through your history), tabs (many independent pages in one window), bookmarks (addresses saved by name for later)",
+   "Hence DNS lookup (53), TCP connection (80 or 443), HTTP request, HTTP response, render - and the domain typo dies at beat 1, the path typo at beat 4 as the honest 404",
+   "Hence (i) and (iii) are plain HTTP on door 80, (ii) and (iv) are HTTPS on 443 - sorted by the scheme alone - and HTTPS is HTTP over TLS, the same dance wrapped in encryption",
+   "Hence set, store, ride back - forced because HTTP forgets between requests - and clearing empties the store (strangers again), while never touching the hard disk, which cookies cannot read",
+   "Hence the typed URL goes straight to the page's own server, the search goes to the engine's index first (google.co.in, bing.com, duckduckgo.com) - and the click that follows is a second, ordinary fetch",
+   "Hence the 404 is the server's honest page-not-found answer at beat 4 - it means the path names no page, not that the network, the connection or the server is broken",
+   "Hence 4 infrastructure (the router, the optical fibre, the TCP/IP suite, the DNS system) and 6 service (the Web, the email message, the HTTP request, the webpage, the video call, the search engine's index), by the one question: does the thing carry cargo, or is it the cargo",
+   "Hence my-bank.examp1e.com is the fake - the digit 1 for the letter l, the sixth character - and the checklist reads the domain first, checks the padlock second (it proves the pipe, not the person), and never clicks through fear",
+   "Hence the gaps are 1 and 1 (three consecutive years), and the spans to 2026 are 33 years from Mosaic, 32 from Netscape's cookies, 31 from Internet Explorer",
+   "Hence 5 top-level parts, 3 sub-parts, 63 characters; and the short form shows 3 of the 5 (scheme, authority, path), with the untyped port meaning the assumed 443",
+   "Hence DNS (53), TCP at 443, request, response, render; the wrap turns the wire's text to ciphertext; the cookie makes visit 2 remembered; and the examp1e domain - digit 1 for letter l - is the fake, whatever the padlock says"
+  ],
+  "termNames": [
+   "World Wide Web",
+   "website",
+   "webpage",
+   "web server",
+   "the Internet (recalled)",
+   "web browser",
+   "Mosaic",
+   "URL",
+   "scheme",
+   "authority",
+   "port",
+   "HTTP",
+   "stateless",
+   "404",
+   "HTTPS",
+   "TLS",
+   "search engine",
+   "cookie",
+   "phishing"
+  ],
+  "tableShapes": [
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    2
+   ]
+  ]
+ },
+ "lesson_6.R": {
+  "number": "6.R",
+  "title": "Unit 6 Completion Review",
+  "id": "cf-unit-6-completion-review",
+  "prereq": [
+   "cf-the-network-idea",
+   "cf-the-internet-a-network-of-networks",
+   "cf-browsing-the-web-the-citizens-vocabulary"
+  ],
+  "sources": [
+   "cs-cf-web-ground-ch06"
+  ],
+  "concepts": [
+   "the chapter in one map: the network idea, the Internet, the Web - three lessons, one teaching chain",
+   "the census re-run: five components, four spans, four topologies, the units ladder, the address census, the URL five",
+   "the Classify-12 board: twelve items sorted 3-3-3-3 across span, topology, protocol-speaker and web-word",
+   "the honest re-checks: 15 links at n = 6, 810 bytes and 7.41%, the gap arithmetic 14/3/9/26/2/2/2, 13.9 hours of 1995 patience",
+   "the formula and vocabulary harvest of the chapter",
+   "the mixed bench: fifteen exam-style questions across all three lessons",
+   "the doorsteps recap: what chapter 6 deliberately left closed"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "para>para>heading>figure>callout>para>example>heading>para>table>heading>para>list>para>table>para>table>example>callout>para>table>callout>para>example>para>table>heading>para>para>table>example>para>table>para>table>example>para>callout>para>heading>para>para>para>table>example>para>callout>para>callout>heading>para>figure>example>callout>heading>para>figure>derivation>equation>example>heading>para>callout>callout>callout>callout>callout>heading>callout>para>formula>formula>formula>formula>formula>formula>formula>formula>heading>callout>table>heading>para>exercises>heading>para>terms>heading>quiz>para",
+  "blockCounts": {
+   "para": 28,
+   "heading": 13,
+   "figure": 3,
+   "callout": 14,
+   "example": 8,
+   "table": 10,
+   "list": 1,
+   "derivation": 1,
+   "equation": 1,
+   "formula": 8,
+   "exercises": 1,
+   "terms": 1,
+   "quiz": 1
+  },
+  "svgAndImageHashes": [
+   "d58314573781595c",
+   "131fddb20f2ed8dc",
+   "90f1b3f4896580e4"
+  ],
+  "quizKeys": [
+   0,
+   3,
+   1,
+   4,
+   2
+  ],
+  "exerciseAnswers": [
+   "sender, receiver, message, communication medium, protocol - five components, no more and no fewer.",
+   "PAN, LAN, MAN, WAN - and the Internet is the largest WAN of all.",
+   "80 = HTTP, 443 = HTTPS, 53 = DNS; the port hides inside the authority.",
+   "scheme, authority (subdomain + domain + port), path, parameters, anchor - five parts.",
+   "1969 lo; Jan 1983 flag day; Nov 1983 DNS; 1986 ERNET; 1989 proposal; 1991 first site; 1993 public domain; 1995 VSNL.",
+   "45 direct cables against 10 through the switch: a saving of 35, at the cost of one central point of failure.",
+   "32 Mbps; 10 seconds; 12.5 MBps.",
+   "3 packets, 960 bytes on the wire, 6.25% overhead.",
+   "recursive resolver -> root server -> TLD server -> authoritative server; port 53; 13 roots, A to M.",
+   "a phishing lookalike riding subdomains of the attacker's domain - read the domain from the right, check the padlock, refuse the fear.",
+   "2,400 bps, that is 2.4 kbps.",
+   "50,000 s = 13.9 hours; 9 years after ERNET; 26 years after ARPANET.",
+   "IPv4 32 bits, IPv6 128 bits, MAC 48 bits; 2³² = 4,294,967,296; MAC = OUI (24 bits) + serial (24 bits).",
+   "request then response; no memory between requests; 404 = page not found; HTTPS = HTTP over TLS.",
+   "100 ms one-way, 200 ms RTT; two packets of three - an incomplete message, by the all-or-nothing reassembly rule."
+  ],
+  "termNames": [
+   "network",
+   "protocol",
+   "PAN",
+   "LAN",
+   "MAN",
+   "WAN",
+   "topology",
+   "bandwidth",
+   "latency",
+   "packet",
+   "router",
+   "ISP",
+   "IP address",
+   "MAC address",
+   "DNS",
+   "World Wide Web",
+   "URL",
+   "HTTP",
+   "HTTPS",
+   "cookie",
+   "phishing"
+  ],
+  "tableShapes": [
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    8
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "6.1": 10918,
+  "6.2": 11513,
+  "6.3": 13307,
+  "6.R": 10154
+ }
+}

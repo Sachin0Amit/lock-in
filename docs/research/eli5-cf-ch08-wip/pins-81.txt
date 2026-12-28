@@ -1,0 +1,110 @@
+lesson_8.1
+{
+ "number": "8.1",
+ "title": "Security Basics for Every User",
+ "id": "cf-security-basics-for-every-user",
+ "prereq": [
+  "cf-unit-7-completion-review"
+ ],
+ "sources": [
+  "cs-cf-web-ground-ch08"
+ ],
+ "concepts": [
+  "phishing and social engineering: hacking the human, not the machine",
+  "the red-flag census: five warnings printed on every suspicious message",
+  "homoglyphs, lookalike domains and the hidden extension",
+  "the entropy law carried forward: length beats complexity",
+  "the attack-time ladder and the honest rates behind it",
+  "the factor census and why two-factor breaks the phishing economics",
+  "patching, the exposure window and 3-2-1 as the ransomware answer"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>callout>heading>para>callout>para>para>list>para>table>para>example>callout>callout>heading>para>table>para>para>figure>example>callout>para>algorithm>heading>para>callout>para>example>callout>para>heading>para>equation>para>derivation>table>callout>example>para>callout>para>callout>heading>para>equation>para>figure>derivation>table>example>para>equation>example>callout>formula>formula>formula>para>heading>para>callout>para>table>figure>para>list>example>para>callout>example>para>heading>para>callout>callout>para>example>callout>para>heading>para>list>callout>para>callout>example>heading>para>table>para>para>callout>heading>para>figure>para>callout>para>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 11,
+  "para": 39,
+  "callout": 20,
+  "list": 3,
+  "table": 6,
+  "example": 10,
+  "figure": 4,
+  "algorithm": 1,
+  "equation": 3,
+  "derivation": 2,
+  "formula": 3,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "f69f20c8aad49b34",
+  "1fe0486623dbb157",
+  "f7df7fe51853a403",
+  "55ee92431fe2e365"
+ ],
+ "quizKeys": [
+  3,
+  2,
+  0,
+  1,
+  4
+ ],
+ "exerciseAnswers": [
+  "all five flags: sender mismatch, urgency pressure, generic greeting, unexpected attachment, lookalike domain",
+  "the PIN is knowledge, the card is possession, the face scan is inherence",
+  "modem-billing.com (rn collapsed to m) and paypa1-login (the digit 1 for the letter l)",
+  "3 copies, 2 media, 1 offsite - the offline copy answers ransomware",
+  "a - triage; b - unique passwords; c - backup; d - updates",
+  "displays as invoice.pdf; truly a program (an exe); caught by the unexpected link or attachment flag",
+  "56.41 bits and 75.21 bits - only the 16-character password clears the bar",
+  "at $10^9$ per second: 109,170 seconds = 30.3 hours; at $10^{12}$ per second: 109 seconds",
+  "password, then two-factor, then patches, then backup - innermost to outermost",
+  "long unique passphrases in a manager (drop rotation and reuse); two-factor on top",
+  "vendor lag 14 days, user lag 13 days, total exposure window 27 days",
+  "urgency rises and the request is uncharacteristic - verify out-of-band before approving anything",
+  "(a) 47.00 bits, 70.6 seconds; (b) 71.45 bits, 51.1 years",
+  "3 copies, 3 media, 1 offsite on paper; repair: unplug the drive so it becomes the offline copy",
+  "(a) knowledge, possession, inherence; (b) 3 copies, 2 media, 1 offsite; (c) the code proves the phone is in your hand"
+ ],
+ "termNames": [
+  "phishing",
+  "social engineering",
+  "two-factor authentication",
+  "knowledge factor",
+  "possession factor",
+  "inherence factor",
+  "patch",
+  "exposure window",
+  "ransomware",
+  "password manager",
+  "homoglyph",
+  "passphrase",
+  "defence in depth"
+ ],
+ "tableShapes": [
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   2,
+   5
+  ]
+ ]
+}

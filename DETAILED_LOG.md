@@ -1,3 +1,23 @@
+## 2026-12-28 — ELI5 RETROFIT RUN 6 — detailed change list (THE FIRST WHOLE-BOOK FIRE: cf ch.6 + ch.7 + ch.8 + the book close; the CS shelf's first book fully ELI5)
+
+**Files touched:**
+- `src/data/library/books/computer-science/computer-fundamentals/ch-06.ts` — re-voiced whole 4/4 in ELI5 (6.1/6.2/6.3/6.R + chapter summary; census zero drift, +1,448 words 45,892 -> 47,340; every never-touch surface byte-identical: quiz keys [3,0,2,4,1]/[1,4,2,0,3]/[2,1,4,3,0]/[0,3,1,4,2], 60 exercise answers, all SVG code).
+- `src/data/library/books/computer-science/computer-fundamentals/ch-07.ts` — re-voiced whole 4/4 (7.1/7.2/7.3/7.R + summary; zero drift, +1,545 words 44,874 -> 46,419; keys [4,1,0,3,2]/[0,4,2,1,3]/[2,3,0,4,1]/[1,0,3,4,2], 60 answers, all SVG).
+- `src/data/library/books/computer-science/computer-fundamentals/ch-08.ts` — re-voiced whole 4/4 (8.1/8.2/8.3/8.R + summary; zero drift, +1,899 words 50,411 -> 52,310; keys [3,2,0,1,4]/[0,4,3,2,1]/[2,1,0,4,3]/[1,3,4,0,2], 60 answers, all SVG incl. the Sec-const style seat 8.2 whose reader text lives in cf82Sec1..8 consts — handled by the checker's dual-style pass).
+- `src/data/library/books/computer-science/computer-fundamentals/book.ts` — the BOOK CLOSE: description + subtitle re-voiced per the voice laws (every doorstep reference kept: Arithmetic and Number Systems, Digital Logic Design, Computer Networks, Operating Systems, Cybersecurity, the shelf corridor).
+- `docs/research/eli5-cf-ch06-wip/` — banked ground: census-before/after.json, pins-61..6R.txt, SPEC-CORE.md, spec-seat-61..6R.md, check_seat.py (the hardened per-seat checker: dual-quoted answers, A-E quizzes, whole-file numeric quiz keys, escaped titles), header/tail/part files.
+- `docs/research/eli5-cf-ch07-wip/` — same pattern for ch.7 (pins-71..7R, specs, checker, round-trip EXACT proven per chapter).
+- `docs/research/eli5-cf-ch08-wip/` — same pattern for ch.8 + the Sec-const-style checker extensions (export-scoped identity checks, double-quote string scan, svg const-reference form, ${...} strip for the italic-balance check).
+- `scripts/eli5_cf06.py`, `scripts/eli5_cf07.py`, `scripts/eli5_cf08.py` — the split/assemble tools (byte-exact round-trip proven 447,675 / 448,903 / 479,654 bytes).
+- `scripts/e2e-eli5-cf52-debt.sh` — the RUN-5 debt battery (5.2 live e2e + ch.5 VLM).
+- `scripts/e2e-eli5-cf6-perlesson.sh`, `scripts/e2e-eli5-cf7-perlesson.sh`, `scripts/e2e-eli5-cf8-perlesson.sh` — the per-chapter per-lesson-boot e2e batteries (A-E letters fix; VLM sample light+dark per chapter).
+- `scripts/eli5_step0_classify.py` — the recycled-box STEP-0 classifier (blob-hash comparison of every untracked/modified file vs origin/main before the hard-sync; zero novel work proven).
+- `tsconfig.eli5-cf06.json`, `tsconfig.eli5-cf07.json`, `tsconfig.eli5-cf08.json` — the scoped tsc gates (born this fire).
+- `docs/project/ELI5_RETROFIT_POINTER.json` — cf marked DONE (chapters 1-8) + the book close; nextAction -> RUN 7 data-structures whole-book; the RUN 6 history entry; lastCompleted rewritten.
+- Ledgers: WORKLOG.md + docs/project/WORKLOG.md, DETAILED_LOG.md + docs/project/DETAILED_LOG.md, PROGRESS.json + docs/project/PROGRESS.json (eli5Run6), WORK_INVENTORY regenerated.
+
+**The run's numbers:** 12 seats launched in 3 whole-chapter swarms, 12/12 first-try (wave 34-for-34); +4,892 re-voiced words across ch.6-8 (never thin, every lesson grew); 12/12 lessons live-e2e PASS (3 fresh-boot retries over the OOM wall); VLM 6/6 PASS (3 chapters x light+dark); pack v6: 1,161 lessons / 8,917,824 words; zero quiz-key or exercise-answer drift (census-proven per chapter).
+
 ## 2026-12-28 — ELI5 RETROFIT RUN 5 — detailed change list (cf ch.5 'Software Families' re-voiced whole)
 
 **Files touched:**

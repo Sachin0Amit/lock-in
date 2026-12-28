@@ -1,0 +1,109 @@
+lesson_8.3
+{
+ "number": "8.3",
+ "title": "The Whole-Machine Map and the Shelf Doorstep",
+ "id": "cf-the-whole-machine-map-and-the-shelf-doorstep",
+ "prereq": [
+  "cf-security-basics-for-every-user",
+  "cf-the-computer-in-society-an-honest-look"
+ ],
+ "sources": [
+  "cs-cf-web-ground-ch08"
+ ],
+ "concepts": [
+  "the whole-machine map: eight stops, one per chapter, redrawn from memory",
+  "the carried-witness law: every number restated and re-derived at the bench",
+  "the vertical slice: one photo followed through all eight stops",
+  "the shelf doorstep: nine doors, each labelled with its feeding chapter",
+  "the reader's three honest paths: registry order, interest-led, exam-led",
+  "the 1024 rung and the binary ladder it anchors",
+  "the entropy law as the steward's arithmetic",
+  "the book-complete ritual: every layer named, with a number attached"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>callout>callout>heading>para>figure>table>example>para>para>para>para>example>para>para>derivation>example>para>example>para>example>para>para>para>para>callout>heading>para>algorithm>para>para>equation>table>example>derivation>formula>formula>para>table>para>para>table>para>para>para>para>equation>table>example>formula>callout>heading>para>figure>list>para>example>para>example>derivation>equation>formula>para>para>callout>heading>para>figure>table>para>para>para>para>example>callout>callout>heading>para>list>table>para>para>callout>heading>para>para>para>list>callout>callout>heading>terms>heading>quiz>heading>exercises",
+ "blockCounts": {
+  "heading": 10,
+  "para": 42,
+  "callout": 10,
+  "figure": 3,
+  "table": 7,
+  "example": 10,
+  "derivation": 3,
+  "algorithm": 1,
+  "equation": 3,
+  "formula": 4,
+  "list": 3,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "b82fcaf45e11e28b",
+  "2a77d0cd6a17135e",
+  "36c40a6f40fb23cd"
+ ],
+ "quizKeys": [
+  2,
+  1,
+  0,
+  4,
+  3
+ ],
+ "exerciseAnswers": [
+  "stops 2, 3, 4, 6, 7 and 8 - chapters 2, 3, 4, 6, 7 and 8",
+  "8 stops, one per chapter, 8 chapters - and every witness is a number or law you can re-derive from zero",
+  "input the keystroke (ch.2); process the write request under the OS (ch.5 on ch.4); output the bytes to the drive (ch.4); storage the file in the tree (ch.7)",
+  "Operating Systems: ch.5 + ch.7; Database Management Systems: ch.7; Cybersecurity: ch.7 + 8.1; Cryptography: 8.1; the AI family: 8.2",
+  "37 extensions name 36 formats, because .jpg and .jpeg are two spellings of one format",
+  "(a) 32 Mbps; (b) 12.5 MB/s; (c) sellers quote bits - the number is eight times bigger",
+  "1,024 / 1,048,576 / 1,073,741,824 / 1,099,511,627,776 bytes; gaps 2.34, 4.63, 6.87 and 9.05 per cent",
+  "37.60, 47.63, 56.41, 75.21, 95.27 and 94.01 bits; 16 lowercase (75.21) beats 8 full-mix (47.63) - length beats complexity",
+  "photo.png: 89 50 4E 47; holiday.jpg: FF D8 FF; report.pdf: 25 50 44 46; songs.zip: 50 4B - and PNG's first byte, 137, stands beyond ASCII's 128-code ceiling",
+  "(a) Digital Logic Design; (b) Operating Systems; (c) Computer Networks; (d) Cryptography",
+  "11 feed arrows; ch.7 is the busiest feeder, with 3 doors (Operating Systems, Database Management Systems, Cybersecurity)",
+  "(c) is the intruder - true in the world, never taught in this book; its home is the Assembly and Microprocessors door",
+  "raw rate 176,400 B/s; raw size 31,752,000 bytes; MP3 2,880,000 bytes (2.75 MiB); ratio about 11 to 1; upload 0.72 s",
+  "input, process, output, storage; 8 bits; 128 codes; 3 copies, 2 media, 1 offsite; Digital Logic Design",
+  "(i) the registry order - the default; (ii) the interest-led path - the fuel; (iii) the exam-led path - the checkpoint"
+ ],
+ "termNames": [
+  "information processing cycle",
+  "memory hierarchy",
+  "operating system",
+  "file system",
+  "magic number",
+  "digital divide",
+  "doorstep"
+ ],
+ "tableShapes": [
+  [
+   3,
+   8
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   8
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   2,
+   9
+  ],
+  [
+   4,
+   3
+  ]
+ ]
+}

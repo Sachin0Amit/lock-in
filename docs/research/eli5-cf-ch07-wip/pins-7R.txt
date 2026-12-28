@@ -1,0 +1,139 @@
+lesson_7.R
+{
+ "number": "7.R",
+ "title": "Unit 7 Completion Review",
+ "id": "cf-unit-7-completion-review",
+ "prereq": [
+  "cf-file-management-files-folders-and-the-desktop-metaphor",
+  "cf-file-formats-the-extension-contracts",
+  "cf-managing-and-protecting-your-digital-space"
+ ],
+ "sources": [
+  "cs-cf-web-ground-ch07"
+ ],
+ "concepts": [
+  "the chapter in one map: the tree, the contracts, the protection - three lessons, one teaching chain",
+  "the census re-run: the 5-file 6-folder tree, the 8-family 37-extension format census, the 6-member malware census",
+  "the honest re-checks: the RLE witness 12 to 3 at 4:1, the 6,220,800-byte bitmap, the 931.32 GiB drive, the entropy rows",
+  "the trap board: 1000 versus 1024, the hidden double extension, v10 before v2, the lossy-zip myth",
+  "the key-families drill: hear the clue, reach for the family, quote the witness",
+  "the mixed bench: fifteen exam-style questions across all three lessons",
+  "the doorsteps recap: what chapter 7 deliberately left closed"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "para>callout>heading>para>table>para>figure>heading>para>heading>para>table>example>para>table>para>para>table>callout>example>callout>callout>heading>para>para>table>para>para>derivation>equation>example>para>table>callout>callout>heading>para>para>table>derivation>example>para>para>table>para>callout>para>table>para>heading>para>figure>para>heading>para>list>callout>figure>heading>callout>table>heading>para>example>example>example>example>heading>callout>para>formula>formula>formula>formula>formula>formula>formula>formula>heading>para>exercises>heading>para>terms>heading>quiz>para",
+ "blockCounts": {
+  "para": 28,
+  "callout": 10,
+  "heading": 13,
+  "table": 10,
+  "figure": 3,
+  "example": 8,
+  "derivation": 2,
+  "equation": 1,
+  "list": 1,
+  "formula": 8,
+  "exercises": 1,
+  "terms": 1,
+  "quiz": 1
+ },
+ "svgAndImageHashes": [
+  "56f4d01c1e246740",
+  "0afc164334d16093",
+  "fd6d8ac8cd4877b7"
+ ],
+ "quizKeys": [
+  1,
+  0,
+  3,
+  4,
+  2
+ ],
+ "exerciseAnswers": [
+  "6 folders, 5 files, 11 nodes - and beach.jpg is the deepest file at depth 5.",
+  "../../Music/song.mp3 lands at /home/mira/Music/song.mp3; ../../Documents/school/data.csv returns to /home/mira/Documents/school/data.csv - itself.",
+  "(b) and (c) absolute, (a) and (d) relative; (a) resolves to /home/mira/Documents/notes.txt, (d) to /home/mira/Pictures/picnic.png; same file on Windows, two files on Linux.",
+  "(a) PNG, images, lossless; (b) JPEG, images, lossy; (c) PDF, documents, container; (d) ZIP, archives, lossless.",
+  "string order v1, v10, v2, v9; repairs: zero-pad to v01..v10, or date-stamp - and the 10-character ISO form is born width-equal.",
+  "documents 5, spreadsheets 3, presentations 2, images 7, audio 5, video 5, archives 5, data+code 5 - 37 in all; images largest; .jpg = .jpeg.",
+  "20B, ratio 6.67:1, saving 17 bytes = 85 percent; ABABABAB doubles to 16 bytes - no runs, pure cost.",
+  "2 GiB = 2,147,483,648 bytes = 2.15 GB; 1 GB = 1,048,576 KB; the box counts decimal, the system reports binary.",
+  "3 copies, 3 media kinds (>= 2), 1 offsite - the audit passes; the cloud copy survives because it was never in the room; media census of six; CD 700 MB, DVD 4.7 GB, Blu-ray 25 GB.",
+  "virus rides files, worm self-spreads, trojan masquerades (the invoice.pdf.exe costume), ransomware encrypts for payment (the 3-2-1 answer), spyware watches, adware advertises.",
+  "1 TB = 10\u00b9\u00b2 bytes = 931.32 GiB; gap 92.68 GiB; 500 GB shows 465.66 GiB; the gap ladder 2.34 / 4.63 / 6.87 / 9.05 percent, growing with the rung.",
+  "47.63, 75.21 and 95.27 bits; length beats complexity (75.21 > 47.63); NIST: minimum 8, allow 64.",
+  "6,220,800 bytes = 5.93 MiB = 6.22 MB; PNG is the lossless strategy, JPEG the lossy one - both exist because the raw bitmap is enormous.",
+  "the walk lands at /home/mira/Music/song.mp3: audio family, lossy, ID3 opening 49 44 33; and a trailing .exe would be the hidden-extension trojan costume - show extensions and read to the last dot.",
+  "active = what you deliberately post, passive = what is collected about you (logs, cookies); hygiene: unique strong passwords, think before posting, review privacy settings, log out; the cloud trade: convenience and the offsite copy, at the price of someone else's machines."
+ ],
+ "termNames": [
+  "file",
+  "metadata",
+  "folder (directory)",
+  "tree",
+  "absolute path",
+  "relative path",
+  "current working directory",
+  "desktop metaphor",
+  "extension",
+  "file format",
+  "plain text",
+  "binary file",
+  "lossless compression",
+  "lossy compression",
+  "run-length encoding",
+  "magic number",
+  "storage unit ladder",
+  "3-2-1 rule",
+  "offsite copy",
+  "entropy",
+  "passphrase",
+  "two-factor authentication",
+  "encryption",
+  "malware",
+  "ransomware",
+  "digital footprint"
+ ],
+ "tableShapes": [
+  [
+   4,
+   4
+  ],
+  [
+   4,
+   10
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   3,
+   8
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   8
+  ]
+ ]
+}

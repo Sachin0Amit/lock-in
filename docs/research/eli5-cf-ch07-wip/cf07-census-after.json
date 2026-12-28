@@ -1,0 +1,478 @@
+{
+ "chapter": {
+  "number": 7,
+  "slug": "files-and-your-digital-space",
+  "title": "Files and Your Digital Space",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_7.1": {
+  "number": "7.1",
+  "title": "File Management: Files, Folders and the Desktop Metaphor",
+  "id": "cf-file-management-files-folders-and-the-desktop-metaphor",
+  "prereq": [
+   "cf-unit-6-completion-review"
+  ],
+  "sources": [
+   "cs-cf-web-ground-ch07"
+  ],
+  "concepts": [
+   "the file as a named sequence of bytes plus its metadata",
+   "folders, nesting and the tree: one root, one parent, unique sibling names",
+   "the pinned tree /home/mira: 5 files, 6 folders, depths to 5",
+   "the desktop metaphor, honestly historicized: Xerox Star 1981 to Windows 1.0 1985",
+   "absolute and relative paths, the CWD and the dot-dot walk",
+   "naming instincts: 8.3, 255, MAX_PATH 260, forbidden characters",
+   "the version-sort trap and the zero-pad and ISO date repairs"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>heading>para>callout>para>table>para>example>callout>para>heading>para>callout>para>callout>para>list>figure>para>example>derivation>example>equation>callout>para>heading>para>callout>figure>para>para>example>callout>heading>para>callout>para>para>callout>para>algorithm>para>figure>example>example>example>example>derivation>para>table>para>callout>para>heading>para>para>figure>para>equation>para>table>para>callout>heading>para>callout>equation>example>para>example>formula>formula>formula>heading>para>para>heading>para>callout>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 9,
+   "para": 33,
+   "callout": 13,
+   "table": 3,
+   "example": 10,
+   "list": 1,
+   "figure": 4,
+   "derivation": 2,
+   "equation": 3,
+   "algorithm": 1,
+   "formula": 3,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "57c4d00b883e4f56",
+   "a14e533495584f04",
+   "d35dd1a467bf2636",
+   "31719edabb2264fb"
+  ],
+  "quizKeys": [
+   4,
+   1,
+   0,
+   3,
+   2
+  ],
+  "exerciseAnswers": [
+   "5 folders (home, arjun, Projects, alpha, Reports) and 5 files (notes.txt, budget.ods, launch.md, annual.pdf, photos.zip)",
+   "(a) absolute; (b) relative; (c) relative; (d) absolute",
+   "name, size in bytes, created timestamp, modified timestamp, type, permissions; a rename changes the name alone",
+   "/home/mira/Documents/school/data.csv; the dot changes nothing",
+   "string order: report-v1, report-v10, report-v2, report-v9; the intended numeric order is report-v1, report-v2, report-v9, report-v10",
+   "/home/mira/Documents/school/essay.odt - 5 components after the root",
+   "/home/mira/Pictures/picnic.png (1 pop, 1 push)",
+   "/home/mira/Documents/school/data.csv - the walk returns to its own start (2 ups, then 2 downs)",
+   "my-report.txt, version-2.doc, sales-q3.csv, photo-picnic.png (breaking the space and ? laws, the < > law, the | law, the : law)",
+   "v09 before v10; ISO stamps 2026-11-09, 2026-11-10, 2026-11-29 (string order becomes chronological order)",
+   "Windows: 1 file (the name folds); Linux: 2 distinct files",
+   "/home/arjun/Reports/annual.pdf (2 ups: pop alpha, pop Projects, push Reports)",
+   "MAX_PATH 260 = 3 + 256 + 1; the 8.3 ceiling is 12 characters (CP/M, 1974); VFAT in Windows 95 lifted names to 255",
+   "6 folders, 5 files, 11 nodes, 10 edges; essay.odt at depth 5 via 5 components; ../../Music/song.mp3 resolves to /home/mira/Music/song.mp3",
+   "4 MiB; the remaining fields are name, created, modified, type, permissions; a copy refreshes the created timestamp"
+  ],
+  "termNames": [
+   "file",
+   "metadata",
+   "folder",
+   "directory",
+   "tree",
+   "root",
+   "parent folder",
+   "path",
+   "absolute path",
+   "relative path",
+   "CWD",
+   "extension",
+   "desktop metaphor",
+   "file manager",
+   "8.3 naming",
+   "case sensitivity"
+  ],
+  "tableShapes": [
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    5
+   ]
+  ]
+ },
+ "lesson_7.2": {
+  "number": "7.2",
+  "title": "File Formats: the Extension Contracts",
+  "id": "cf-file-formats-the-extension-contracts",
+  "prereq": [
+   "cf-file-management-files-folders-and-the-desktop-metaphor"
+  ],
+  "sources": [
+   "cs-cf-web-ground-ch07"
+  ],
+  "concepts": [
+   "the extension as a promise about file contents",
+   "the format-family census: 8 families, 37 extensions",
+   "plain text versus binary files",
+   "lossless versus lossy compression",
+   "run-length encoding and its honest failure",
+   "magic numbers: signatures at the head of the file",
+   "office documents as ZIP packages",
+   "the double-extension trick and hidden extensions"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>callout>para>para>list>callout>para>example>example>heading>para>callout>para>para>heading>para>table>para>figure>para>para>example>heading>para>callout>para>figure>example>para>callout>para>heading>para>callout>para>table>para>callout>figure>heading>para>derivation>para>derivation>equation>equation>example>example>formula>formula>heading>para>derivation>equation>equation>para>para>example>formula>formula>heading>para>callout>table>para>figure>para>algorithm>callout>example>para>heading>para>callout>para>para>example>heading>para>callout>para>example>para>heading>para>callout>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 11,
+   "para": 35,
+   "callout": 12,
+   "list": 1,
+   "example": 10,
+   "table": 3,
+   "figure": 4,
+   "derivation": 3,
+   "equation": 4,
+   "formula": 4,
+   "algorithm": 1,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "6141eb6a57be771c",
+   "4f7b132f6023fb44",
+   "a7f4c665b31a7d4b",
+   "eadc8e24c34dbd58"
+  ],
+  "quizKeys": [
+   0,
+   4,
+   2,
+   1,
+   3
+  ],
+  "exerciseAnswers": [
+   "(a) spreadsheets, (b) images, (c) audio, (d) archives, (e) presentations",
+   ".jpg - the only binary file; .txt, .csv and .html are plain text",
+   "(a) 2 dots, extension .png; (b) 2 dots, extension .gz",
+   "PNG and FLAC lossless; JPEG and MP3 lossy",
+   "(a) .odt / .docx, (b) .ods / .xlsx, (c) .odp / .pptx; the OpenDocument trio is .odt, .ods, .odp",
+   "zero content bytes change; the head still reads 25 50 44 46 (%PDF)",
+   "PNG - an image: the middle three bytes 50 4E 47 spell P-N-G",
+   "(a) PDF, (b) JPEG, (c) ZIP - or an office document package",
+   "16B - 3 bytes for 16: ratio 16:3, saving 13 bytes = 81.25%",
+   "AAAAAABBBB - 4 bytes in, 10 bytes out",
+   "1,440,000 bytes = 1.44 MB decimal = 1.37 MiB binary",
+   "1A1B1A1B1A1B1A1B - 16 bytes for 8: a 2x expansion, because with no runs every pair costs double",
+   "rename a copy to .zip and it opens: the head reads 50 4B 03 04 (PK); the 6 extensions .docx .xlsx .pptx .odt .ods .odp all sniff PK",
+   "worst case invoice.pdf.exe - 2 dots, true extension .exe, an executable launches; countermeasure: show extensions",
+   "(a) JPEG, lossy - the eye forgives and size wins; (b) ZIP (or the already-ZIP .xlsx), lossless - a spreadsheet that loses bits is corrupt"
+  ],
+  "termNames": [
+   "file format",
+   "extension",
+   "plain text",
+   "binary",
+   "lossless",
+   "lossy",
+   "compression",
+   "run-length encoding",
+   "magic number",
+   "signature",
+   "archive",
+   "container"
+  ],
+  "tableShapes": [
+   [
+    3,
+    8
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    7
+   ]
+  ]
+ },
+ "lesson_7.3": {
+  "number": "7.3",
+  "title": "Managing and Protecting Your Digital Space",
+  "id": "cf-managing-and-protecting-your-digital-space",
+  "prereq": [
+   "cf-file-management-files-folders-and-the-desktop-metaphor",
+   "cf-file-formats-the-extension-contracts"
+  ],
+  "sources": [
+   "cs-cf-web-ground-ch07"
+  ],
+  "concepts": [
+   "the workspace craft: folder architecture, naming, honest versioning",
+   "the storage-unit ladder: binary 1,024 rungs and decimal 1,000 rungs",
+   "the marketing witness: 1 TB = 931.32 GiB and the gap ladder",
+   "backup and the 3-2-1 rule: three copies, two media, one offsite",
+   "password entropy and the NIST guidance: length beats complexity",
+   "encryption, the malware census and your digital footprint"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>table>para>para>example>algorithm>callout>callout>para>heading>para>callout>para>list>table>equation>para>table>equation>figure>callout>para>example>example>heading>para>derivation>equation>para>table>formula>callout>example>example>para>heading>para>callout>figure>para>table>para>example>example>algorithm>callout>formula>para>heading>para>callout>equation>para>table>derivation>figure>callout>example>example>para>table>para>callout>para>formula>heading>para>callout>para>example>callout>heading>para>callout>table>figure>example>callout>para>heading>para>callout>para>list>para>para>callout>heading>para>callout>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 9,
+   "para": 30,
+   "table": 8,
+   "example": 11,
+   "algorithm": 2,
+   "callout": 17,
+   "list": 2,
+   "equation": 4,
+   "figure": 4,
+   "derivation": 2,
+   "formula": 3,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "b858f6e3ad9a5528",
+   "3faa847d94827b72",
+   "a2997bf9d3e553cb",
+   "30e014f8e2cb7561"
+  ],
+  "quizKeys": [
+   2,
+   3,
+   0,
+   4,
+   1
+  ],
+  "exerciseAnswers": [
+   "(a) 1,024 B; (b) 1,024 MiB; (c) 524,288 B; (d) 2,097,152 KiB",
+   "CD 700 MB, DVD 4.7 GB, Blu-ray 25 GB; 2.1 GB needs 3 CDs",
+   "internal SSD/HDD, external HDD, USB flash drive, optical disc, NAS, cloud; the cloud copy is offsite by nature",
+   "(a) worm, (b) trojan, (c) ransomware, (d) virus, (e) spyware, (f) adware",
+   "plaintext; ciphertext; key; the padlock means encrypted transport (HTTPS)",
+   "465.66 GiB reported; shortfall 34.34 GiB",
+   "47.00 bits; 119.08 bits",
+   "all three fail: 2 copies, 1 medium, 0 offsite",
+   "4,096 MiB; 4 GiB; 4.19 GB",
+   "10,000; 218,340,105,584,896; 308,915,776; about 2.18 x 10¹⁰ times harder",
+   "1,862.65 GiB reported; shortfall 185.35 GiB",
+   "47.63 < 56.41 < 71.45 < 75.21; 16 lowercase is strongest - length beats complexity",
+   "the cloud copy survives; the offsite 1 saved the data",
+   "naive order: report-v1, report-v10, report-v2; fix: v01, v02, v10; ISO dates sort chronologically because year precedes month precedes day",
+   "(a) and (c) active; (b) and (d) passive; census: strong unique passwords, think before posting, review privacy settings, log out of shared machines"
+  ],
+  "termNames": [
+   "backup",
+   "3-2-1 rule",
+   "offsite",
+   "storage unit",
+   "kibibyte",
+   "mebibyte",
+   "gibibyte",
+   "tebibyte",
+   "gigabyte",
+   "entropy",
+   "passphrase",
+   "two-factor authentication",
+   "encryption",
+   "plaintext",
+   "ciphertext",
+   "malware",
+   "virus",
+   "worm",
+   "trojan",
+   "ransomware",
+   "spyware",
+   "adware",
+   "antivirus",
+   "digital footprint"
+  ],
+  "tableShapes": [
+   [
+    3,
+    6
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    6
+   ]
+  ]
+ },
+ "lesson_7.R": {
+  "number": "7.R",
+  "title": "Unit 7 Completion Review",
+  "id": "cf-unit-7-completion-review",
+  "prereq": [
+   "cf-file-management-files-folders-and-the-desktop-metaphor",
+   "cf-file-formats-the-extension-contracts",
+   "cf-managing-and-protecting-your-digital-space"
+  ],
+  "sources": [
+   "cs-cf-web-ground-ch07"
+  ],
+  "concepts": [
+   "the chapter in one map: the tree, the contracts, the protection - three lessons, one teaching chain",
+   "the census re-run: the 5-file 6-folder tree, the 8-family 37-extension format census, the 6-member malware census",
+   "the honest re-checks: the RLE witness 12 to 3 at 4:1, the 6,220,800-byte bitmap, the 931.32 GiB drive, the entropy rows",
+   "the trap board: 1000 versus 1024, the hidden double extension, v10 before v2, the lossy-zip myth",
+   "the key-families drill: hear the clue, reach for the family, quote the witness",
+   "the mixed bench: fifteen exam-style questions across all three lessons",
+   "the doorsteps recap: what chapter 7 deliberately left closed"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "para>callout>heading>para>table>para>figure>heading>para>heading>para>table>example>para>table>para>para>table>callout>example>callout>callout>heading>para>para>table>para>para>derivation>equation>example>para>table>callout>callout>heading>para>para>table>derivation>example>para>para>table>para>callout>para>table>para>heading>para>figure>para>heading>para>list>callout>figure>heading>callout>table>heading>para>example>example>example>example>heading>callout>para>formula>formula>formula>formula>formula>formula>formula>formula>heading>para>exercises>heading>para>terms>heading>quiz>para",
+  "blockCounts": {
+   "para": 28,
+   "callout": 10,
+   "heading": 13,
+   "table": 10,
+   "figure": 3,
+   "example": 8,
+   "derivation": 2,
+   "equation": 1,
+   "list": 1,
+   "formula": 8,
+   "exercises": 1,
+   "terms": 1,
+   "quiz": 1
+  },
+  "svgAndImageHashes": [
+   "56f4d01c1e246740",
+   "0afc164334d16093",
+   "fd6d8ac8cd4877b7"
+  ],
+  "quizKeys": [
+   1,
+   0,
+   3,
+   4,
+   2
+  ],
+  "exerciseAnswers": [
+   "6 folders, 5 files, 11 nodes - and beach.jpg is the deepest file at depth 5.",
+   "../../Music/song.mp3 lands at /home/mira/Music/song.mp3; ../../Documents/school/data.csv returns to /home/mira/Documents/school/data.csv - itself.",
+   "(b) and (c) absolute, (a) and (d) relative; (a) resolves to /home/mira/Documents/notes.txt, (d) to /home/mira/Pictures/picnic.png; same file on Windows, two files on Linux.",
+   "(a) PNG, images, lossless; (b) JPEG, images, lossy; (c) PDF, documents, container; (d) ZIP, archives, lossless.",
+   "string order v1, v10, v2, v9; repairs: zero-pad to v01..v10, or date-stamp - and the 10-character ISO form is born width-equal.",
+   "documents 5, spreadsheets 3, presentations 2, images 7, audio 5, video 5, archives 5, data+code 5 - 37 in all; images largest; .jpg = .jpeg.",
+   "20B, ratio 6.67:1, saving 17 bytes = 85 percent; ABABABAB doubles to 16 bytes - no runs, pure cost.",
+   "2 GiB = 2,147,483,648 bytes = 2.15 GB; 1 GB = 1,048,576 KB; the box counts decimal, the system reports binary.",
+   "3 copies, 3 media kinds (>= 2), 1 offsite - the audit passes; the cloud copy survives because it was never in the room; media census of six; CD 700 MB, DVD 4.7 GB, Blu-ray 25 GB.",
+   "virus rides files, worm self-spreads, trojan masquerades (the invoice.pdf.exe costume), ransomware encrypts for payment (the 3-2-1 answer), spyware watches, adware advertises.",
+   "1 TB = 10¹² bytes = 931.32 GiB; gap 92.68 GiB; 500 GB shows 465.66 GiB; the gap ladder 2.34 / 4.63 / 6.87 / 9.05 percent, growing with the rung.",
+   "47.63, 75.21 and 95.27 bits; length beats complexity (75.21 > 47.63); NIST: minimum 8, allow 64.",
+   "6,220,800 bytes = 5.93 MiB = 6.22 MB; PNG is the lossless strategy, JPEG the lossy one - both exist because the raw bitmap is enormous.",
+   "the walk lands at /home/mira/Music/song.mp3: audio family, lossy, ID3 opening 49 44 33; and a trailing .exe would be the hidden-extension trojan costume - show extensions and read to the last dot.",
+   "active = what you deliberately post, passive = what is collected about you (logs, cookies); hygiene: unique strong passwords, think before posting, review privacy settings, log out; the cloud trade: convenience and the offsite copy, at the price of someone else's machines."
+  ],
+  "termNames": [
+   "file",
+   "metadata",
+   "folder (directory)",
+   "tree",
+   "absolute path",
+   "relative path",
+   "current working directory",
+   "desktop metaphor",
+   "extension",
+   "file format",
+   "plain text",
+   "binary file",
+   "lossless compression",
+   "lossy compression",
+   "run-length encoding",
+   "magic number",
+   "storage unit ladder",
+   "3-2-1 rule",
+   "offsite copy",
+   "entropy",
+   "passphrase",
+   "two-factor authentication",
+   "encryption",
+   "malware",
+   "ransomware",
+   "digital footprint"
+  ],
+  "tableShapes": [
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    10
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    8
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "7.1": 10594,
+  "7.2": 12120,
+  "7.3": 11294,
+  "7.R": 12411
+ }
+}

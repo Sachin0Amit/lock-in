@@ -5943,5 +5943,17 @@
   "e2e": "the standalone rebuilt after two OOM kills (exit 0 third try); the single-boot battery OOM'd mid-sweep (the server holds ~3.0GB anon-rss after the first SSR render), the PER-LESSON-BOOT battery born (scripts/e2e-eli5-cf5-perlesson.sh): 5.1/5.3/5.R PASS live x desktop 1280 (quiz 5/5 on the seated keys [1,0,3,2,1]/[0,2,1,3,2]/[3,1,2,0,1], katex 77/44/98, console 0, overflowX 0) + mobile 390; 5.2's live check deferred DEBT-FIRST (its SSR peak kills the box on every boot variant tried - node heap 2200/2000/1600, with and without chrome resident) + the ch.5 VLM light+dark sample rides with it; content integrity for 5.2 proven by the census pins + tsc + eslint + pack",
   "next": "cf ch.6 'Networking: the First Meeting' (per book.ts) with the 5.2 e2e + VLM debt DEBT-FIRST, then ch.7-8, then the remaining 33 queue books",
   "trace": "manual fire (the owner's 2026-12-28 'dont stop until all boks are done' directive)",
-  "laws": "never-touch absolute; never-thin (+3.2%); no new sources (pure re-voice); no token in any file" }
+  "laws": "never-touch absolute; never-thin (+3.2%); no new sources (pure re-voice); no token in any file"
+ },
+ "eli5Run6": {
+  "run": "eli5Run6",
+  "date": "2026-12-28",
+  "lane": "ELI5 RETROFIT CAMPAIGN (RUN_PROTOCOL v9.9 amendment 19 — ONE WHOLE BOOK PER FIRE)",
+  "chapter": "THE FIRST WHOLE-BOOK FIRE: computer-fundamentals FINISHED — ch.6 + ch.7 + ch.8 re-voiced whole + the book close; all 8 chapters now ELI5 (ch.1-5 RUNS 1-5)",
+  "swarm": "every chapter a four-seat parallel swarm launched as ONE batch (amendment 19): ch.6 4/4, ch.7 4/4, ch.8 4/4 — ALL TWELVE SEATS LANDED FIRST-TRY (the wave 34-for-34); the orchestrator direct-write fallback never needed; chapter summaries re-voiced by the orchestrator; seat 8.2's Sec-const layout handled (reader text in cf82Sec consts, double-quoted)",
+  "gates": "census ZERO DRIFT every chapter (ch.6 +1,448 / ch.7 +1,545 / ch.8 +1,899 words — every lesson grew); scoped tsc 0 x3 (tsconfig.eli5-cf06/07/08.json born this fire); eslint 0 x4 (ch.6/7/8 + book.ts at close); lib:pack v3->v6 + lib:check verify PASS every chapter (1,161 lessons; the pack word deltas == the census deltas exactly)",
+  "e2e": "the RUN-5 debt CLEARED first (5.2 live quiz 5/5 on [2,3,0,1,3] + mobile 390 + ch.5 VLM PASS); the per-lesson-boot battery 12/12 lessons PASS live (desktop quiz 5/5 on the seated keys, KaTeX, console 0, overflow 0 at 1280+390; the battery A-E letters fix — ch.6-8 quizzes carry five-option questions); the OOM wall ridden honestly x3 (6.R/7.R/8.3 boots kernel-killed mid-battery, each PASSED on a fresh-boot retry); VLM samples PASS light+dark x3 chapters (6.1, 7.1, 8.1)",
+  "bookClose": "the description + subtitle re-voiced per the voice laws (every doorstep reference kept); routes smoke 200 (home + book + 2 lesson routes, fresh-content proof: the re-voiced subtitle served); the queue marked done; pointer -> RUN 7: data-structures (9 chapters) whole-book",
+  "step0": "the recycled-box pull at scale: stale HEAD (figures-run-32 era) with a later-content tree — every file blob-hash-classified vs origin/main BEFORE the hard-sync (162 mods + 3,089 untracked, ALL identical-or-stale, ZERO novel) — sync to 1504f3b5 lost nothing; anonymous fetch first-try"
+ }
 }

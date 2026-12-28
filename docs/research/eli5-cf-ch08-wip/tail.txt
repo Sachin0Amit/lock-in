@@ -1,0 +1,11 @@
+export const chapter8: Chapter = {
+  number: 8,
+  slug: 'the-synthesis-and-the-doorstep',
+  title: 'The Synthesis and the Doorstep',
+  summary: 'Chapter 8 closes the book. First the safety kit every user must own: spotting tricky messages, strong passwords, backups — with the deep theory waiting in the Cybersecurity book. Then the machine set honestly into its world: who is online, what work becomes, what AI really is, and the waste we must mend. Then the whole-machine map: eight stops, one per chapter, redrawn from memory — and the corridor of nine doors, one for each book on the shelf, so this reader always knows which door opens next.',
+  status: 'complete',
+  lessons: [
+    lesson81, lesson82, lesson83, lesson8R,
+  ],
+  plannedLessons: [],
+}

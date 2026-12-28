@@ -1,0 +1,100 @@
+lesson_6.2
+{
+ "number": "6.2",
+ "title": "The Internet: a Network of Networks",
+ "id": "cf-the-internet-a-network-of-networks",
+ "prereq": [
+  "cf-the-network-idea"
+ ],
+ "sources": [
+  "cs-cf-web-ground-ch06"
+ ],
+ "concepts": [
+  "the Internet as a network of networks",
+  "the six-rung tier ladder from device to backbone",
+  "TCP/IP: the one protocol family every member speaks",
+  "IPv4, IPv6 and MAC: the three numbering schemes",
+  "DNS resolution: 8 steps, 4 server kinds, port 53",
+  "routers, hops and accumulated delay",
+  "client and server: request-maker and answer-keeper",
+  "the dated beats from ARPANET 1969 to VSNL 1995"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>callout>para>callout>para>para>heading>para>callout>figure>para>table>para>example>callout>terms>heading>para>callout>para>callout>para>para>callout>terms>heading>para>figure>table>para>example>list>callout>para>heading>para>callout>figure>para>equation>example>para>example>para>equation>example>callout>derivation>terms>heading>para>callout>example>table>para>callout>terms>heading>para>callout>figure>algorithm>para>list>para>para>example>callout>callout>terms>heading>para>callout>equation>example>para>terms>heading>para>callout>terms>heading>para>derivation>equation>equation>example>example>callout>heading>para>callout>formula>formula>formula>formula>formula>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 11,
+  "para": 31,
+  "callout": 19,
+  "figure": 4,
+  "table": 3,
+  "example": 10,
+  "terms": 7,
+  "list": 2,
+  "equation": 5,
+  "derivation": 2,
+  "algorithm": 1,
+  "formula": 5,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "dcf19cd0901ef32b",
+  "aadbe5fb5679dd79",
+  "c2f8ca2d6aa04ba9",
+  "b2b8c5d07bae327e"
+ ],
+ "quizKeys": [
+  1,
+  4,
+  2,
+  0,
+  3
+ ],
+ "exerciseAnswers": [
+  "Hence the rungs are device, modem, local ISP, regional network, national network and backbone - with 5 handoffs between neighbours",
+  "Hence an ISP is any organisation that provides access to the Internet - the owner of the third rung, the local access network you pay",
+  "Hence 'lo' was sent - 2 letters - and 5 - 2 = 3 letters of 'login' were lost to the crash",
+  "Hence IPv4 carries 32 bits in four octets, IPv6 carries 8 groups of 16 bits = 128 bits, and a MAC address carries 48 bits",
+  "Hence the order is recursive resolver (the librarian), root server (the index), TLD server (the rack), authoritative server (the book)",
+  "Hence the gaps are 14, 3, 9, 26, 2, 2 and 2 years, with 14 + 3 + 9 = 26 and 2 + 2 + 2 = 6 closing both chains",
+  "Hence the first 24 bits are the maker OUI and the last 24 the serial; 48/4 = 12 hex digits; and 2\u00b2\u2074 = 16,777,216 values per half",
+  "Hence A to M is 13 root name servers: 10 in the US, 1 in London, 1 in Stockholm, 1 in Japan - 10 + 1 + 1 + 1 = 13",
+  "Hence the 4 dotted quads are IPv4, the 4 eight-group hex strings are IPv6 and the 4 paired strings are MAC - 4 + 4 + 4 = 12",
+  "Hence 75 ms, 100 ms and 150 ms one-way for 3, 4 and 6 hops, and the 4-hop round trip is 2 x 100 = 200 ms",
+  "Hence 2\u00b3\u00b2 = 4,294,967,296, just under 4.3 billion; 2\u00b9\u00b2\u2078 ~ 3.4 x 10\u00b3\u2078; the ratio is 2\u2079\u2076 ~ 7.9 x 10\u00b2\u2078 - and the IPv4 census fell short of the world's devices",
+  "Hence the file took 480 Mbit / 9,600 bps = 50,000 s = 13.9 hours, and an hour online cost 5,200 / 250 = 20.80 rupees",
+  "Hence HOSTS.TXT - one table for every host, fetched from one place - could not scale; DNS replaced it with a tree of recursive resolvers, 13 root letter-groups A-M, TLD servers and authoritative servers, riding on port 53",
+  "Hence 21 - 6 = 15 nodes were added, and the trunks sped up by 45,000/56, about 803.6 times - more members, and far more room for their traffic",
+  "Hence the Internet is the network of networks and the Web a service riding on it; the beats run 1969, 1983, 1983, 1986, 1989, 1991, 1993, 1995; and the spans to 2026 are 57 years from 1969 and 31 years from 1995"
+ ],
+ "termNames": [
+  "Internet",
+  "ISP",
+  "backbone",
+  "TCP/IP",
+  "IP address",
+  "IPv4",
+  "IPv6",
+  "MAC address",
+  "DNS",
+  "root server",
+  "router",
+  "hop",
+  "client",
+  "server"
+ ],
+ "tableShapes": [
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   9
+  ],
+  [
+   3,
+   5
+  ]
+ ]
+}

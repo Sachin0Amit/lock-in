@@ -1,0 +1,463 @@
+{
+ "chapter": {
+  "number": 8,
+  "slug": "the-synthesis-and-the-doorstep",
+  "title": "The Synthesis and the Doorstep",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_8.1": {
+  "number": "8.1",
+  "title": "Security Basics for Every User",
+  "id": "cf-security-basics-for-every-user",
+  "prereq": [
+   "cf-unit-7-completion-review"
+  ],
+  "sources": [
+   "cs-cf-web-ground-ch08"
+  ],
+  "concepts": [
+   "phishing and social engineering: hacking the human, not the machine",
+   "the red-flag census: five warnings printed on every suspicious message",
+   "homoglyphs, lookalike domains and the hidden extension",
+   "the entropy law carried forward: length beats complexity",
+   "the attack-time ladder and the honest rates behind it",
+   "the factor census and why two-factor breaks the phishing economics",
+   "patching, the exposure window and 3-2-1 as the ransomware answer"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>callout>heading>para>callout>para>para>list>para>table>para>example>callout>callout>heading>para>table>para>para>figure>example>callout>para>algorithm>heading>para>callout>para>example>callout>para>heading>para>equation>para>derivation>table>callout>example>para>callout>para>callout>heading>para>equation>para>figure>derivation>table>example>para>equation>example>callout>formula>formula>formula>para>heading>para>callout>para>table>figure>para>list>example>para>callout>example>para>heading>para>callout>callout>para>example>callout>para>heading>para>list>callout>para>callout>example>heading>para>table>para>para>callout>heading>para>figure>para>callout>para>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 11,
+   "para": 39,
+   "callout": 20,
+   "list": 3,
+   "table": 6,
+   "example": 10,
+   "figure": 4,
+   "algorithm": 1,
+   "equation": 3,
+   "derivation": 2,
+   "formula": 3,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "f69f20c8aad49b34",
+   "1fe0486623dbb157",
+   "f7df7fe51853a403",
+   "55ee92431fe2e365"
+  ],
+  "quizKeys": [
+   3,
+   2,
+   0,
+   1,
+   4
+  ],
+  "exerciseAnswers": [
+   "all five flags: sender mismatch, urgency pressure, generic greeting, unexpected attachment, lookalike domain",
+   "the PIN is knowledge, the card is possession, the face scan is inherence",
+   "modem-billing.com (rn collapsed to m) and paypa1-login (the digit 1 for the letter l)",
+   "3 copies, 2 media, 1 offsite - the offline copy answers ransomware",
+   "a - triage; b - unique passwords; c - backup; d - updates",
+   "displays as invoice.pdf; truly a program (an exe); caught by the unexpected link or attachment flag",
+   "56.41 bits and 75.21 bits - only the 16-character password clears the bar",
+   "at $10^9$ per second: 109,170 seconds = 30.3 hours; at $10^{12}$ per second: 109 seconds",
+   "password, then two-factor, then patches, then backup - innermost to outermost",
+   "long unique passphrases in a manager (drop rotation and reuse); two-factor on top",
+   "vendor lag 14 days, user lag 13 days, total exposure window 27 days",
+   "urgency rises and the request is uncharacteristic - verify out-of-band before approving anything",
+   "(a) 47.00 bits, 70.6 seconds; (b) 71.45 bits, 51.1 years",
+   "3 copies, 3 media, 1 offsite on paper; repair: unplug the drive so it becomes the offline copy",
+   "(a) knowledge, possession, inherence; (b) 3 copies, 2 media, 1 offsite; (c) the code proves the phone is in your hand"
+  ],
+  "termNames": [
+   "phishing",
+   "social engineering",
+   "two-factor authentication",
+   "knowledge factor",
+   "possession factor",
+   "inherence factor",
+   "patch",
+   "exposure window",
+   "ransomware",
+   "password manager",
+   "homoglyph",
+   "passphrase",
+   "defence in depth"
+  ],
+  "tableShapes": [
+   [
+    3,
+    7
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    2,
+    5
+   ]
+  ]
+ },
+ "lesson_8.2": {
+  "number": "8.2",
+  "title": "The Computer in Society: an Honest Look",
+  "id": "cf-the-computer-in-society-an-honest-look",
+  "prereq": [
+   "cf-security-basics-for-every-user"
+  ],
+  "sources": [
+   "cs-cf-web-ground-ch08"
+  ],
+  "concepts": [
+   "digital divide",
+   "meaningful connectivity",
+   "automation and the jobs balance",
+   "the AI milestone ladder",
+   "the four limits of an LLM",
+   "e-waste and the 3-R ladder",
+   "digital citizenship and netiquette"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>callout>para>heading>para>callout>para>para>list>example>callout>para>table>para>figure>para>example>para>para>callout>para>heading>para>para>equation>callout>para>figure>para>derivation>callout>example>para>table>para>example>para>callout>para>heading>para>callout>para>figure>table>example>para>callout>para>equation>list>example>para>callout>algorithm>para>heading>para>callout>para>callout>para>callout>para>callout>para>callout>table>para>heading>para>callout>para>example>para>equation>figure>para>derivation>derivation>example>example>example>table>para>para>para>list>para>callout>heading>para>callout>para>para>list>para>equation>callout>example>para>example>para>table>callout>heading>para>list>para>para>callout>heading>para>terms>formula>formula>formula>formula>formula>callout>para>quiz>exercises",
+  "blockCounts": {
+   "para": 50,
+   "callout": 22,
+   "heading": 8,
+   "list": 5,
+   "example": 12,
+   "table": 6,
+   "figure": 4,
+   "equation": 4,
+   "derivation": 3,
+   "algorithm": 1,
+   "terms": 1,
+   "formula": 5,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "f5403096fe72f1ee",
+   "3e5c3ffd0cff41e3",
+   "3e2a878e6e341a66",
+   "32027407ec69ad1b"
+  ],
+  "quizKeys": [
+   0,
+   4,
+   3,
+   2,
+   1
+  ],
+  "exerciseAnswers": [
+   "66 percentage points; 7% and 73% offline",
+   "2.2 billion offline (about 6 billion of 8.2 billion online)",
+   "13.8 Mt collected, 48.2 Mt uncollected",
+   "about 0.15 kg per person per week",
+   "reduce > reuse > recycle",
+   "net +78 million; churn 262 million",
+   "20 years and 31 years; span 72 years",
+   "about 16 GB a month",
+   "about 34.1 Mt in 2010",
+   "active: the review and the caption; passive: the app list, the location log and the ad profile",
+   "10 change and 15 persist; 77% plan upskilling",
+   "the training-data cutoff; remedy: check a current source",
+   "82 Mt total, 63.7 Mt uncollected",
+   "by 14 percentage points",
+   "170 created, 92 displaced, net +78 million, ratio about 1.85, churn 22%"
+  ],
+  "termNames": [
+   "digital divide",
+   "meaningful connectivity",
+   "automation",
+   "churn",
+   "percentage point",
+   "token",
+   "hallucination",
+   "training-data cutoff",
+   "bias",
+   "e-waste",
+   "netiquette",
+   "digital footprint"
+  ],
+  "tableShapes": [
+   [
+    3,
+    7
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    3,
+    6
+   ]
+  ]
+ },
+ "lesson_8.3": {
+  "number": "8.3",
+  "title": "The Whole-Machine Map and the Shelf Doorstep",
+  "id": "cf-the-whole-machine-map-and-the-shelf-doorstep",
+  "prereq": [
+   "cf-security-basics-for-every-user",
+   "cf-the-computer-in-society-an-honest-look"
+  ],
+  "sources": [
+   "cs-cf-web-ground-ch08"
+  ],
+  "concepts": [
+   "the whole-machine map: eight stops, one per chapter, redrawn from memory",
+   "the carried-witness law: every number restated and re-derived at the bench",
+   "the vertical slice: one photo followed through all eight stops",
+   "the shelf doorstep: nine doors, each labelled with its feeding chapter",
+   "the reader's three honest paths: registry order, interest-led, exam-led",
+   "the 1024 rung and the binary ladder it anchors",
+   "the entropy law as the steward's arithmetic",
+   "the book-complete ritual: every layer named, with a number attached"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>callout>callout>heading>para>figure>table>example>para>para>para>para>example>para>para>derivation>example>para>example>para>example>para>para>para>para>callout>heading>para>algorithm>para>para>equation>table>example>derivation>formula>formula>para>table>para>para>table>para>para>para>para>equation>table>example>formula>callout>heading>para>figure>list>para>example>para>example>derivation>equation>formula>para>para>callout>heading>para>figure>table>para>para>para>para>example>callout>callout>heading>para>list>table>para>para>callout>heading>para>para>para>list>callout>callout>heading>terms>heading>quiz>heading>exercises",
+  "blockCounts": {
+   "heading": 10,
+   "para": 42,
+   "callout": 10,
+   "figure": 3,
+   "table": 7,
+   "example": 10,
+   "derivation": 3,
+   "algorithm": 1,
+   "equation": 3,
+   "formula": 4,
+   "list": 3,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "b82fcaf45e11e28b",
+   "2a77d0cd6a17135e",
+   "36c40a6f40fb23cd"
+  ],
+  "quizKeys": [
+   2,
+   1,
+   0,
+   4,
+   3
+  ],
+  "exerciseAnswers": [
+   "stops 2, 3, 4, 6, 7 and 8 - chapters 2, 3, 4, 6, 7 and 8",
+   "8 stops, one per chapter, 8 chapters - and every witness is a number or law you can re-derive from zero",
+   "input the keystroke (ch.2); process the write request under the OS (ch.5 on ch.4); output the bytes to the drive (ch.4); storage the file in the tree (ch.7)",
+   "Operating Systems: ch.5 + ch.7; Database Management Systems: ch.7; Cybersecurity: ch.7 + 8.1; Cryptography: 8.1; the AI family: 8.2",
+   "37 extensions name 36 formats, because .jpg and .jpeg are two spellings of one format",
+   "(a) 32 Mbps; (b) 12.5 MB/s; (c) sellers quote bits - the number is eight times bigger",
+   "1,024 / 1,048,576 / 1,073,741,824 / 1,099,511,627,776 bytes; gaps 2.34, 4.63, 6.87 and 9.05 per cent",
+   "37.60, 47.63, 56.41, 75.21, 95.27 and 94.01 bits; 16 lowercase (75.21) beats 8 full-mix (47.63) - length beats complexity",
+   "photo.png: 89 50 4E 47; holiday.jpg: FF D8 FF; report.pdf: 25 50 44 46; songs.zip: 50 4B - and PNG's first byte, 137, stands beyond ASCII's 128-code ceiling",
+   "(a) Digital Logic Design; (b) Operating Systems; (c) Computer Networks; (d) Cryptography",
+   "11 feed arrows; ch.7 is the busiest feeder, with 3 doors (Operating Systems, Database Management Systems, Cybersecurity)",
+   "(c) is the intruder - true in the world, never taught in this book; its home is the Assembly and Microprocessors door",
+   "raw rate 176,400 B/s; raw size 31,752,000 bytes; MP3 2,880,000 bytes (2.75 MiB); ratio about 11 to 1; upload 0.72 s",
+   "input, process, output, storage; 8 bits; 128 codes; 3 copies, 2 media, 1 offsite; Digital Logic Design",
+   "(i) the registry order - the default; (ii) the interest-led path - the fuel; (iii) the exam-led path - the checkpoint"
+  ],
+  "termNames": [
+   "information processing cycle",
+   "memory hierarchy",
+   "operating system",
+   "file system",
+   "magic number",
+   "digital divide",
+   "doorstep"
+  ],
+  "tableShapes": [
+   [
+    3,
+    8
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    2,
+    9
+   ],
+   [
+    4,
+    3
+   ]
+  ]
+ },
+ "lesson_8.R": {
+  "number": "8.R",
+  "title": "Unit 8 Completion Review",
+  "id": "cf-unit-8-completion-review",
+  "prereq": [
+   "cf-security-basics-for-every-user",
+   "cf-the-computer-in-society-an-honest-look",
+   "cf-the-whole-machine-map-and-the-shelf-doorstep"
+  ],
+  "sources": [
+   "cs-cf-web-ground-ch08"
+  ],
+  "concepts": [
+   "the chapter in one map: the steward (8.1), the honest register (8.2), the synthesis (8.3) - three lessons plus this closing review",
+   "the census re-run: the APWG register, the attack-time ladder, the divide rows, the WEF triangle, the e-waste register",
+   "the key families: security, society, honesty, synthesis, carried - hear the clue, reach for the family, quote the witness",
+   "the book-complete retrospective: 8 chapters, 38 written lessons, one carried witness per chapter",
+   "the 8-stop whole-machine map with I-P-O-S as its spine, and the 9-door shelf doorstep",
+   "the mixed bench: fifteen questions across 8.1, 8.2 and 8.3, graded L1 to L4",
+   "the whole-book exam corner, honestly labelled, and the terms bank of ten"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "para>callout>para>list>heading>para>table>para>figure>heading>para>heading>para>table>example>para>para>equation>formula>formula>para>table>example>derivation>para>para>example>callout>heading>para>table>callout>para>equation>equation>para>table>callout>para>para>table>example>derivation>para>formula>formula>formula>heading>para>table>callout>para>para>table>para>example>formula>formula>heading>para>table>para>figure>example>heading>para>callout>para>heading>para>para>table>example>callout>para>figure>heading>para>algorithm>heading>para>exercises>heading>para>terms>heading>para>quiz>para",
+  "blockCounts": {
+   "para": 33,
+   "callout": 7,
+   "list": 1,
+   "heading": 12,
+   "table": 10,
+   "figure": 3,
+   "example": 7,
+   "equation": 3,
+   "formula": 7,
+   "derivation": 2,
+   "algorithm": 1,
+   "exercises": 1,
+   "terms": 1,
+   "quiz": 1
+  },
+  "svgAndImageHashes": [
+   "a31401e8ddf2e46d",
+   "b9e8137511c11d27",
+   "82a7ca9d19c56932"
+  ],
+  "quizKeys": [
+   1,
+   3,
+   4,
+   0,
+   2
+  ],
+  "exerciseAnswers": [
+   "all five flags tripped - sender mismatch, urgency pressure, generic greeting, unexpected link, lookalike domain; verify out-of-band.",
+   "2025: 6B online / 2.2B offline; 2024: 5.5B / 2.6B; gaps 66 points (internet use) and 80 points (5G) - the 80-point 5G gap is wider.",
+   "1950 / 1956 / 1966 / 1997 / 2017 / 2022; gaps 6, 31, 20 and 5 years; Dartmouth 1956 coined the term; the 100-million figure is a labelled UBS estimate.",
+   "STOP 1 the cycle; STOP 3 the hex digit; STOP 5 the manager layer; STOP 6 the 32 Mbps witness; STOP 7 the 3-2-1 rule.",
+   "3,763,576 attacks in 2024; Q4 the largest at 989,123; Q2 2025 = 1,130,393, up 13% on Q1 2025 (1,003,924).",
+   "the PIN falls in 500 s = 8.3 minutes; the 8-char full-mix in 109,170 s = 30.3 hours at a billion per second, and 109 s at a trillion - illustrative rates.",
+   "13.8 Mt collected (22.3%), 48.2 Mt uncollected, and 13.8 + 48.2 = 62; the 2010 baseline about 34.1 Mt; 82 Mt by 2030 = +32% on 62.",
+   "the ~66-bit bar; falling rows 47.63 and 56.41 bits; clearing rows 71.45, 75.21, 94.01 and 95.27 bits - 16 lowercase at 75.21 is the cheapest clear.",
+   "36,000,000 bytes = 36 MB = 34.33 MiB; at 4 MB per second (32 Mbps) the upload takes 9 seconds - chapters 3 and 6 crossed, with chapter 7's units carried.",
+   "net +78 million by 2030; churn 22%; ratio about 1.85; skill side: 40% of core skills changing, 77% planning upskilling, 86% expecting AI transformation.",
+   "the four limits: hallucination, training-data cutoff, bias inherited from data, no guaranteed understanding; (a) hallucination, (b) training-data cutoff, (c) bias inherited from data.",
+   "(a) the Operating Systems door, fed by chapters 5 and 7; (b) the Cryptography door, fed by 8.1 and chapter 7; (c) the AI family door, fed by 8.2.",
+   "STOP 1 the cycle, STOP 2 the devices, STOP 3 the bits, STOP 4 the box, STOP 5 the software, STOP 6 the network (32 Mbps), STOP 7 the files (PNG 89 50 4E 47), STOP 8 the steward.",
+   "94.01 bits, well past the ~66-bit bar; about 316 million years at 10¹² guesses per second (illustrative); 3-2-1 answers ransomware, and 2FA pairs the password with a factor from knowledge, possession or inherence - a different kind.",
+   "chapters 1-8 ship 4 + 4 + 9 + 5 + 4 + 4 + 4 + 4 = 38 lessons; chapter 3 (9 lessons) and chapter 4 (5) break the run; witnesses: hex 4 bits + ASCII 128 (ch 3), 32 Mbps (ch 6), 37 extensions (ch 7)."
+  ],
+  "termNames": [
+   "phishing",
+   "social engineering",
+   "two-factor authentication",
+   "digital divide",
+   "meaningful connectivity",
+   "hallucination",
+   "e-waste",
+   "whole-machine map",
+   "doorstep",
+   "I-P-O-S"
+  ],
+  "tableShapes": [
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    8
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "8.1": 12894,
+  "8.2": 12299,
+  "8.3": 13443,
+  "8.R": 13674
+ }
+}

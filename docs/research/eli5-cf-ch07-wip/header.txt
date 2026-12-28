@@ -1,0 +1,66 @@
+import type { Chapter, Lesson } from '../../../types'
+
+/**
+ * Computer Fundamentals — chapter 7 "Files and Your Digital Space"
+ * (CLOSED COMPLETE by the CS RUN 14 swarm, 2026-11-29, under the
+ * whole-chapter cadence: all four seats shipped whole in one first-wave
+ * launch — 7.1 'File Management: Files, Folders and the Desktop
+ * Metaphor' (V-CF71 130/130, 10,144 words), 7.2 'File Formats: the
+ * Extension Contracts' (V-CF72 122/122, 11,862 words), 7.3 'Managing
+ * and Protecting Your Digital Space' (V-CF73 120/120, 10,818 words),
+ * 7.R 'Unit 7 Completion Review' (V-CF7R 152/152, 12,050 words).
+ * 44,874 chapter words; 15 body + 21 solution figures; quiz keys
+ * [4,1,0,3,2] / [0,4,2,1,3] / [2,3,0,4,1] / [1,0,3,4,2] pairwise
+ * distinct.
+ *
+ * PROVENANCE: ground = the RUN 13 staged + RUN 14 deepened reference
+ * scans banked under citation key `cs-cf-web-ground-ch07`,
+ * docs/project/SOURCE_LOG.md — CBSE IT-402 IX 'Domestic Data Entry
+ * Operator' + CBSE Computer Applications 165 IX (real books,
+ * cbseacademic.nic.in), the banked cs-cf-web-ground-ch06 sibling
+ * canon, filesignature.org/forensicspot (magic bytes), MITRE ATT&CK
+ * T1036.007 (double extension), CISA/Backblaze/QNAP (3-2-1),
+ * Microsoft Learn (MAX_PATH), IEC 80000-13 (kibibyte family),
+ * Wikipedia (8.3 filename, Xerox Star), NIST SP 800-63B (passwords),
+ * CS Field Guide (lossy vs lossless), OASIS OpenDocument (ZIP
+ * packages). STUDY-NEVER-REPRODUCE absolute: every roster, figure,
+ * Illustration, quiz item and exercise below is OUR OWN, engine-pinned
+ * in the four seat harnesses (docs/research/cf-ch07-wip/v-cf7*.ts)
+ * and closed by the Z census (scripts/verify-cs-book2-ch07.ts).
+ */
+
+/**
+ * part-cf71.ts — CS RUN 14 seat cf71 (the LIBRARY lesson).
+ *
+ * Lesson 7.1 'File Management: Files, Folders and the Desktop Metaphor'
+ * of Computer Fundamentals chapter 7 'Files and Your Digital Space'.
+ * The chapter opens with the honest anatomy of the user's digital space:
+ * the file as a named sequence of bytes plus its six-field metadata; the
+ * folder as a container that nests into a tree (one root, every node one
+ * parent, unique sibling names); THE PINNED TREE /home/mira (5 files,
+ * 6 folders, 11 nodes, 10 edges, depths 1-5, the school files at depth
+ * 5); the desktop metaphor honestly historicized (Xerox 8010 Star 1981,
+ * David Canfield Smith naming it, Apple Lisa 1983, Macintosh 1984,
+ * Windows 1.0 1985 - Star to Mac gap 3 years, Mac to Windows 1.0 gap
+ * 1 year); paths absolute and relative with the stack-machine resolution
+ * (the 1-up walk ../Pictures/picnic.png, the 2-up walk
+ * ../../Music/song.mp3, the full circle back to school, '.' and '..');
+ * the Windows drive-letter shape and the case verdicts (folded on
+ * Windows, distinct on Linux); the naming ladder (CP/M 1974 with 8 + 3
+ * on 8-inch floppies, the 8.3 ceiling 12, VFAT in Windows 95 lifting
+ * names to 255, MAX_PATH 260 = 3 + 256 + 1, 9 forbidden characters on
+ * Windows against 2 on Linux); and the version-sort trap (v10 before v2
+ * because '1' 0x31 sorts before '2' 0x32) with the zero-pad and ISO
+ * date repairs. The deep machinery - inodes, allocation, journaling,
+ * permissions enforcement - rides the 'Operating Systems' book on this
+ * shelf; this lesson is the user-level meeting.
+ *
+ * Every number printed here is pinned green by v-cf71.ts (75 engine
+ * checks ran GREEN before this prose was written; the pin block closes
+ * the ring). All figures are self-contained computed SVGs in the house
+ * palette; every geometry constant is derived, never eyeballed.
+ * Study-never-reproduce: every roster, witness, figure, Illustration,
+ * quiz item and exercise is OUR OWN.
+ */
+
+/* palette (vivid set; never blue/indigo) — SPEC_CORE */

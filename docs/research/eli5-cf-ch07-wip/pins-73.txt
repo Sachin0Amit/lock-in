@@ -1,0 +1,129 @@
+lesson_7.3
+{
+ "number": "7.3",
+ "title": "Managing and Protecting Your Digital Space",
+ "id": "cf-managing-and-protecting-your-digital-space",
+ "prereq": [
+  "cf-file-management-files-folders-and-the-desktop-metaphor",
+  "cf-file-formats-the-extension-contracts"
+ ],
+ "sources": [
+  "cs-cf-web-ground-ch07"
+ ],
+ "concepts": [
+  "the workspace craft: folder architecture, naming, honest versioning",
+  "the storage-unit ladder: binary 1,024 rungs and decimal 1,000 rungs",
+  "the marketing witness: 1 TB = 931.32 GiB and the gap ladder",
+  "backup and the 3-2-1 rule: three copies, two media, one offsite",
+  "password entropy and the NIST guidance: length beats complexity",
+  "encryption, the malware census and your digital footprint"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>table>para>para>example>algorithm>callout>callout>para>heading>para>callout>para>list>table>equation>para>table>equation>figure>callout>para>example>example>heading>para>derivation>equation>para>table>formula>callout>example>example>para>heading>para>callout>figure>para>table>para>example>example>algorithm>callout>formula>para>heading>para>callout>equation>para>table>derivation>figure>callout>example>example>para>table>para>callout>para>formula>heading>para>callout>para>example>callout>heading>para>callout>table>figure>example>callout>para>heading>para>callout>para>list>para>para>callout>heading>para>callout>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 9,
+  "para": 30,
+  "table": 8,
+  "example": 11,
+  "algorithm": 2,
+  "callout": 17,
+  "list": 2,
+  "equation": 4,
+  "figure": 4,
+  "derivation": 2,
+  "formula": 3,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "b858f6e3ad9a5528",
+  "3faa847d94827b72",
+  "a2997bf9d3e553cb",
+  "30e014f8e2cb7561"
+ ],
+ "quizKeys": [
+  2,
+  3,
+  0,
+  4,
+  1
+ ],
+ "exerciseAnswers": [
+  "(a) 1,024 B; (b) 1,024 MiB; (c) 524,288 B; (d) 2,097,152 KiB",
+  "CD 700 MB, DVD 4.7 GB, Blu-ray 25 GB; 2.1 GB needs 3 CDs",
+  "internal SSD/HDD, external HDD, USB flash drive, optical disc, NAS, cloud; the cloud copy is offsite by nature",
+  "(a) worm, (b) trojan, (c) ransomware, (d) virus, (e) spyware, (f) adware",
+  "plaintext; ciphertext; key; the padlock means encrypted transport (HTTPS)",
+  "465.66 GiB reported; shortfall 34.34 GiB",
+  "47.00 bits; 119.08 bits",
+  "all three fail: 2 copies, 1 medium, 0 offsite",
+  "4,096 MiB; 4 GiB; 4.19 GB",
+  "10,000; 218,340,105,584,896; 308,915,776; about 2.18 x 10\u00b9\u2070 times harder",
+  "1,862.65 GiB reported; shortfall 185.35 GiB",
+  "47.63 < 56.41 < 71.45 < 75.21; 16 lowercase is strongest - length beats complexity",
+  "the cloud copy survives; the offsite 1 saved the data",
+  "naive order: report-v1, report-v10, report-v2; fix: v01, v02, v10; ISO dates sort chronologically because year precedes month precedes day",
+  "(a) and (c) active; (b) and (d) passive; census: strong unique passwords, think before posting, review privacy settings, log out of shared machines"
+ ],
+ "termNames": [
+  "backup",
+  "3-2-1 rule",
+  "offsite",
+  "storage unit",
+  "kibibyte",
+  "mebibyte",
+  "gibibyte",
+  "tebibyte",
+  "gigabyte",
+  "entropy",
+  "passphrase",
+  "two-factor authentication",
+  "encryption",
+  "plaintext",
+  "ciphertext",
+  "malware",
+  "virus",
+  "worm",
+  "trojan",
+  "ransomware",
+  "spyware",
+  "adware",
+  "antivirus",
+  "digital footprint"
+ ],
+ "tableShapes": [
+  [
+   3,
+   6
+  ],
+  [
+   5,
+   5
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   6
+  ]
+ ]
+}

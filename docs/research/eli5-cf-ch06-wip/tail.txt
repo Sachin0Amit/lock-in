@@ -1,0 +1,12 @@
+
+export const chapter6: Chapter = {
+  number: 6,
+  slug: 'connecting-computers',
+  title: 'Connecting Computers',
+  summary: 'Chapter 6 is the first meeting with the wires. Why do two machines want to talk at all? You learn the small idea: a **network**. You learn the reach words: LANs and WANs. Then the big one: the Internet, a network of networks. Then the Web, one application riding on top of it. You also collect the words a citizen of the field must own: IP, DNS, browsers. The theory then hands off to the Computer Networks book waiting on the shelf.',
+  status: 'complete',
+  lessons: [
+    lesson61, lesson62, lesson63, lesson6R,
+  ],
+  plannedLessons: [],
+}

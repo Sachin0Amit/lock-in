@@ -1,0 +1,71 @@
+import type { Chapter, Lesson } from '../../../types'
+
+/**
+ * Computer Fundamentals — chapter 8 "The Synthesis and the Doorstep"
+ * * (CLOSED COMPLETE by the CS RUN 15 swarm, 2026-11-29, under the
+ * whole-chapter cadence — and with it the BOOK completes: 8/8 chapters,
+ * 38 written lessons, the CS shelf's first book done). All four seats
+ * shipped whole: 8.1 'Security Basics for Every User' (V-CF81 139/139,
+ * 12,588 words), 8.2 'The Computer in Society: an Honest Look'
+ * (V-CF82 149/149, 11,678 words), 8.3 'The Whole-Machine Map and the
+ * Shelf Doorstep' (V-CF83 134/134, 12,801 words), 8.R 'Unit 8
+ * Completion Review' (V-CF8R 167/167, 13,342 words). 50,409 chapter
+ * words; 14 body + 21 solution figures; quiz keys [3,2,0,1,4] /
+ * [0,4,3,2,1] / [2,1,0,4,3] / [1,3,4,0,2] pairwise distinct.
+ *
+ * PROVENANCE: ground = the RUN 15 reference scans banked under citation
+ * key `cs-cf-web-ground-ch08`, docs/project/SOURCE_LOG.md — the banked
+ * CBSE IT-402 IX + CBSE Computer Applications 165 IX + NCERT Class XI
+ * IP ch.6 'Societal Impacts' (real books, cbseacademic.nic.in /
+ * ncert.nic.in), APWG Phishing Activity Trends Q1-Q4 2024 + Q2 2025,
+ * ITU Facts and Figures 2024 + 2025, Global E-waste Monitor 2024
+ * (UNITAR/ITU), WEF Future of Jobs Report 2025, 'Attention Is All You
+ * Need' (NeurIPS 2017) + the ChatGPT launch record, and the library's
+ * own shipped chs 1-7 (the census witnesses the synthesis re-derives).
+ * STUDY-NEVER-REPRODUCE absolute: every roster, figure, Illustration,
+ * quiz item and exercise below is OUR OWN, engine-pinned in the four
+ * seat harnesses (docs/research/cf-ch08-wip/v-cf8*.ts) and closed by
+ * the Z census (scripts/verify-cs-book2-ch08.ts).
+ */
+
+/**
+ * part-cf81.ts — CS RUN 15 seat cf81.
+ *
+ * Lesson 8.1 'Security Basics for Every User' of Computer Fundamentals
+ * chapter 8 'The Synthesis and the Doorstep'. Lesson 7.3 gave the reader
+ * the arithmetic of protection (entropy, 3-2-1, the malware census of
+ * six); this lesson is the USER'S side of the war: how attacks actually
+ * arrive - phishing and social engineering, observed by APWG at
+ * 963,994 / 877,536 / 932,923 / 989,123 attacks across Q1-Q4 2024
+ * (3,763,576 for the year, every 2024 quarter below one million), then
+ * 1,130,393 in Q2 2025, up 13 per cent (126,469 attacks) on Q1 2025's
+ * 1,003,924; the red-flag census (our own five: sender mismatch,
+ * urgency pressure, generic greeting, unexpected link or attachment,
+ * lookalike domain); the homoglyph witness (rn for m turns modern into
+ * modem) and the hidden extension invoice.pdf.exe that displays as
+ * invoice.pdf (MITRE T1036.007 ground from 7.2); the entropy law
+ * E = L log2 N carried forward with the verdict LENGTH BEATS COMPLEXITY
+ * (16 lowercase 75.21 bits beats 8 full-mix 47.63 bits; rows 71.45 /
+ * 75.21 / 94.01 / 95.27 bits); the attack-time ladder at honestly
+ * labelled illustrative rates (the 4-digit PIN at 500 s = 8.3 minutes;
+ * 8-char full-mix 62^8 = 218,340,105,584,896 at 109,170 s = 30.3 hours
+ * and 109 s; 16 lowercase 691 years; 16 full-mix 755 million years; the
+ * ~66-bit bar from 2 x 10^12 x 31,557,600); NIST SP 800-63B (minimum 8,
+ * at least 64, no forced composition or rotation without reason); the
+ * factor census (knowledge, possession, inherence) and why 2FA breaks
+ * the phishing economics, with the SMS/SIM-swap honesty; patching and
+ * the exposure window; 3-2-1 backup as the ransomware answer
+ * (resilience, not prevention); and the safe-habits census (our own
+ * five). The deep threat theory belongs to 'Cybersecurity' on this
+ * shelf and the plaintext-to-ciphertext machinery to 'Cryptography' -
+ * this lesson is the every-user meeting.
+ *
+ * Every number printed here is pinned green by v-cf81.ts (84 engine
+ * checks ran GREEN before this prose was written; the pin block closes
+ * the ring). All figures are self-contained computed SVGs in the house
+ * palette; every geometry constant is derived, never eyeballed.
+ * Study-never-reproduce: every roster, witness, figure, Illustration,
+ * quiz item and exercise is OUR OWN.
+ */
+
+/* palette (vivid set; never blue/indigo) — SPEC_CORE */

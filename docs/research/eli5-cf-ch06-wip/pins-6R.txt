@@ -1,0 +1,134 @@
+lesson_6.R
+{
+ "number": "6.R",
+ "title": "Unit 6 Completion Review",
+ "id": "cf-unit-6-completion-review",
+ "prereq": [
+  "cf-the-network-idea",
+  "cf-the-internet-a-network-of-networks",
+  "cf-browsing-the-web-the-citizens-vocabulary"
+ ],
+ "sources": [
+  "cs-cf-web-ground-ch06"
+ ],
+ "concepts": [
+  "the chapter in one map: the network idea, the Internet, the Web - three lessons, one teaching chain",
+  "the census re-run: five components, four spans, four topologies, the units ladder, the address census, the URL five",
+  "the Classify-12 board: twelve items sorted 3-3-3-3 across span, topology, protocol-speaker and web-word",
+  "the honest re-checks: 15 links at n = 6, 810 bytes and 7.41%, the gap arithmetic 14/3/9/26/2/2/2, 13.9 hours of 1995 patience",
+  "the formula and vocabulary harvest of the chapter",
+  "the mixed bench: fifteen exam-style questions across all three lessons",
+  "the doorsteps recap: what chapter 6 deliberately left closed"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "para>para>heading>figure>callout>para>example>heading>para>table>heading>para>list>para>table>para>table>example>callout>para>table>callout>para>example>para>table>heading>para>para>table>example>para>table>para>table>example>para>callout>para>heading>para>para>para>table>example>para>callout>para>callout>heading>para>figure>example>callout>heading>para>figure>derivation>equation>example>heading>para>callout>callout>callout>callout>callout>heading>callout>para>formula>formula>formula>formula>formula>formula>formula>formula>heading>callout>table>heading>para>exercises>heading>para>terms>heading>quiz>para",
+ "blockCounts": {
+  "para": 28,
+  "heading": 13,
+  "figure": 3,
+  "callout": 14,
+  "example": 8,
+  "table": 10,
+  "list": 1,
+  "derivation": 1,
+  "equation": 1,
+  "formula": 8,
+  "exercises": 1,
+  "terms": 1,
+  "quiz": 1
+ },
+ "svgAndImageHashes": [
+  "d58314573781595c",
+  "131fddb20f2ed8dc",
+  "90f1b3f4896580e4"
+ ],
+ "quizKeys": [
+  0,
+  3,
+  1,
+  4,
+  2
+ ],
+ "exerciseAnswers": [
+  "sender, receiver, message, communication medium, protocol - five components, no more and no fewer.",
+  "PAN, LAN, MAN, WAN - and the Internet is the largest WAN of all.",
+  "80 = HTTP, 443 = HTTPS, 53 = DNS; the port hides inside the authority.",
+  "scheme, authority (subdomain + domain + port), path, parameters, anchor - five parts.",
+  "1969 lo; Jan 1983 flag day; Nov 1983 DNS; 1986 ERNET; 1989 proposal; 1991 first site; 1993 public domain; 1995 VSNL.",
+  "45 direct cables against 10 through the switch: a saving of 35, at the cost of one central point of failure.",
+  "32 Mbps; 10 seconds; 12.5 MBps.",
+  "3 packets, 960 bytes on the wire, 6.25% overhead.",
+  "recursive resolver -> root server -> TLD server -> authoritative server; port 53; 13 roots, A to M.",
+  "a phishing lookalike riding subdomains of the attacker's domain - read the domain from the right, check the padlock, refuse the fear.",
+  "2,400 bps, that is 2.4 kbps.",
+  "50,000 s = 13.9 hours; 9 years after ERNET; 26 years after ARPANET.",
+  "IPv4 32 bits, IPv6 128 bits, MAC 48 bits; 2\u00b3\u00b2 = 4,294,967,296; MAC = OUI (24 bits) + serial (24 bits).",
+  "request then response; no memory between requests; 404 = page not found; HTTPS = HTTP over TLS.",
+  "100 ms one-way, 200 ms RTT; two packets of three - an incomplete message, by the all-or-nothing reassembly rule."
+ ],
+ "termNames": [
+  "network",
+  "protocol",
+  "PAN",
+  "LAN",
+  "MAN",
+  "WAN",
+  "topology",
+  "bandwidth",
+  "latency",
+  "packet",
+  "router",
+  "ISP",
+  "IP address",
+  "MAC address",
+  "DNS",
+  "World Wide Web",
+  "URL",
+  "HTTP",
+  "HTTPS",
+  "cookie",
+  "phishing"
+ ],
+ "tableShapes": [
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   5,
+   4
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   3,
+   8
+  ],
+  [
+   2,
+   7
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   3,
+   8
+  ]
+ ]
+}

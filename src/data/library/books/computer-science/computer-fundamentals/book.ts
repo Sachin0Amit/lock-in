@@ -33,11 +33,11 @@ const chapters: Chapter[] = [
 export const computerFundamentals: Book = {
   id: 'computer-fundamentals',
   title: 'Computer Fundamentals',
-  subtitle: 'The machine from zero — hardware, software and the vocabulary of computing',
+  subtitle: 'The machine from zero — hardware, software and the words of computing, told to a five-year-old',
   discipline: 'computer-science',
   level: 'Absolute beginner → comfortable computer literacy',
   description:
-    'The zero-rung entry to the Computer Science shelf (its Foundation Mathematics). The information processing cycle priced on real machines; a census of hardware from desktops to embedded chips; interacting with computers — input and output devices and the first usability instincts; data representation as a first meeting (bits, codes, text/image/sound) that hands its theory to Arithmetic and Number Systems and Digital Logic Design; inside the box — motherboard, processor named honestly, the first memory hierarchy; the software families and the manager layer that Operating Systems will theorize; the network idea that Computer Networks takes over; files and digital space; and the synthesis with user-level security. Cross-references every core CS book as its doorstep; no prior knowledge assumed.',
+    'This is the first book on the Computer Science shelf. It is the shelf\'s Foundation Mathematics, and it starts from zero: no prior knowledge is assumed. You meet the machine as a helper that takes input, works on it, keeps it, and shows it back — the information processing cycle priced on real machines. Then you look inside the box: the motherboard city, the processor named honestly, memory as a school bag. You learn how a machine counts (bits and codes) — the deep math waits in Arithmetic and Number Systems, the circuit math in Digital Logic Design. You meet the software families, the wires that join computers (Computer Networks takes over later), your own files and folders, and how to stay safe. The book closes with one whole-machine map you can redraw from memory — and a corridor of doors, one for every book on the shelf.',
   status: 'complete',
   accent: ['#0f766e', '#115e59'],
   chapters,

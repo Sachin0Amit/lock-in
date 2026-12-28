@@ -1,0 +1,109 @@
+lesson_8.2
+{
+ "number": "8.2",
+ "title": "The Computer in Society: an Honest Look",
+ "id": "cf-the-computer-in-society-an-honest-look",
+ "prereq": [
+  "cf-security-basics-for-every-user"
+ ],
+ "sources": [
+  "cs-cf-web-ground-ch08"
+ ],
+ "concepts": [
+  "digital divide",
+  "meaningful connectivity",
+  "automation and the jobs balance",
+  "the AI milestone ladder",
+  "the four limits of an LLM",
+  "e-waste and the 3-R ladder",
+  "digital citizenship and netiquette"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "para>callout>para>heading>para>callout>para>para>list>example>callout>para>table>para>figure>para>example>para>para>callout>para>heading>para>para>equation>callout>para>figure>para>derivation>callout>example>para>table>para>example>para>callout>para>heading>para>callout>para>figure>table>example>para>callout>para>equation>list>example>para>callout>algorithm>para>heading>para>callout>para>callout>para>callout>para>callout>para>callout>table>para>heading>para>callout>para>example>para>equation>figure>para>derivation>derivation>example>example>example>table>para>para>para>list>para>callout>heading>para>callout>para>para>list>para>equation>callout>example>para>example>para>table>callout>heading>para>list>para>para>callout>heading>para>terms>formula>formula>formula>formula>formula>callout>para>quiz>exercises",
+ "blockCounts": {
+  "para": 50,
+  "callout": 22,
+  "heading": 8,
+  "list": 5,
+  "example": 12,
+  "table": 6,
+  "figure": 4,
+  "equation": 4,
+  "derivation": 3,
+  "algorithm": 1,
+  "terms": 1,
+  "formula": 5,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "f5403096fe72f1ee",
+  "3e5c3ffd0cff41e3",
+  "3e2a878e6e341a66",
+  "32027407ec69ad1b"
+ ],
+ "quizKeys": [
+  0,
+  4,
+  3,
+  2,
+  1
+ ],
+ "exerciseAnswers": [
+  "66 percentage points; 7% and 73% offline",
+  "2.2 billion offline (about 6 billion of 8.2 billion online)",
+  "13.8 Mt collected, 48.2 Mt uncollected",
+  "about 0.15 kg per person per week",
+  "reduce > reuse > recycle",
+  "net +78 million; churn 262 million",
+  "20 years and 31 years; span 72 years",
+  "about 16 GB a month",
+  "about 34.1 Mt in 2010",
+  "active: the review and the caption; passive: the app list, the location log and the ad profile",
+  "10 change and 15 persist; 77% plan upskilling",
+  "the training-data cutoff; remedy: check a current source",
+  "82 Mt total, 63.7 Mt uncollected",
+  "by 14 percentage points",
+  "170 created, 92 displaced, net +78 million, ratio about 1.85, churn 22%"
+ ],
+ "termNames": [
+  "digital divide",
+  "meaningful connectivity",
+  "automation",
+  "churn",
+  "percentage point",
+  "token",
+  "hallucination",
+  "training-data cutoff",
+  "bias",
+  "e-waste",
+  "netiquette",
+  "digital footprint"
+ ],
+ "tableShapes": [
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   8
+  ],
+  [
+   3,
+   6
+  ]
+ ]
+}

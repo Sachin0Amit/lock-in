@@ -1,0 +1,101 @@
+lesson_7.1
+{
+ "number": "7.1",
+ "title": "File Management: Files, Folders and the Desktop Metaphor",
+ "id": "cf-file-management-files-folders-and-the-desktop-metaphor",
+ "prereq": [
+  "cf-unit-6-completion-review"
+ ],
+ "sources": [
+  "cs-cf-web-ground-ch07"
+ ],
+ "concepts": [
+  "the file as a named sequence of bytes plus its metadata",
+  "folders, nesting and the tree: one root, one parent, unique sibling names",
+  "the pinned tree /home/mira: 5 files, 6 folders, depths to 5",
+  "the desktop metaphor, honestly historicized: Xerox Star 1981 to Windows 1.0 1985",
+  "absolute and relative paths, the CWD and the dot-dot walk",
+  "naming instincts: 8.3, 255, MAX_PATH 260, forbidden characters",
+  "the version-sort trap and the zero-pad and ISO date repairs"
+ ],
+ "objectivesCount": 6,
+ "blockKindSeq": "heading>para>para>para>heading>para>callout>para>table>para>example>callout>para>heading>para>callout>para>callout>para>list>figure>para>example>derivation>example>equation>callout>para>heading>para>callout>figure>para>para>example>callout>heading>para>callout>para>para>callout>para>algorithm>para>figure>example>example>example>example>derivation>para>table>para>callout>para>heading>para>para>figure>para>equation>para>table>para>callout>heading>para>callout>equation>example>para>example>formula>formula>formula>heading>para>para>heading>para>callout>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 9,
+  "para": 33,
+  "callout": 13,
+  "table": 3,
+  "example": 10,
+  "list": 1,
+  "figure": 4,
+  "derivation": 2,
+  "equation": 3,
+  "algorithm": 1,
+  "formula": 3,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "57c4d00b883e4f56",
+  "a14e533495584f04",
+  "d35dd1a467bf2636",
+  "31719edabb2264fb"
+ ],
+ "quizKeys": [
+  4,
+  1,
+  0,
+  3,
+  2
+ ],
+ "exerciseAnswers": [
+  "5 folders (home, arjun, Projects, alpha, Reports) and 5 files (notes.txt, budget.ods, launch.md, annual.pdf, photos.zip)",
+  "(a) absolute; (b) relative; (c) relative; (d) absolute",
+  "name, size in bytes, created timestamp, modified timestamp, type, permissions; a rename changes the name alone",
+  "/home/mira/Documents/school/data.csv; the dot changes nothing",
+  "string order: report-v1, report-v10, report-v2, report-v9; the intended numeric order is report-v1, report-v2, report-v9, report-v10",
+  "/home/mira/Documents/school/essay.odt - 5 components after the root",
+  "/home/mira/Pictures/picnic.png (1 pop, 1 push)",
+  "/home/mira/Documents/school/data.csv - the walk returns to its own start (2 ups, then 2 downs)",
+  "my-report.txt, version-2.doc, sales-q3.csv, photo-picnic.png (breaking the space and ? laws, the < > law, the | law, the : law)",
+  "v09 before v10; ISO stamps 2026-11-09, 2026-11-10, 2026-11-29 (string order becomes chronological order)",
+  "Windows: 1 file (the name folds); Linux: 2 distinct files",
+  "/home/arjun/Reports/annual.pdf (2 ups: pop alpha, pop Projects, push Reports)",
+  "MAX_PATH 260 = 3 + 256 + 1; the 8.3 ceiling is 12 characters (CP/M, 1974); VFAT in Windows 95 lifted names to 255",
+  "6 folders, 5 files, 11 nodes, 10 edges; essay.odt at depth 5 via 5 components; ../../Music/song.mp3 resolves to /home/mira/Music/song.mp3",
+  "4 MiB; the remaining fields are name, created, modified, type, permissions; a copy refreshes the created timestamp"
+ ],
+ "termNames": [
+  "file",
+  "metadata",
+  "folder",
+  "directory",
+  "tree",
+  "root",
+  "parent folder",
+  "path",
+  "absolute path",
+  "relative path",
+  "CWD",
+  "extension",
+  "desktop metaphor",
+  "file manager",
+  "8.3 naming",
+  "case sensitivity"
+ ],
+ "tableShapes": [
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   5
+  ]
+ ]
+}
