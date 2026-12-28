@@ -2,11 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-<<<<<<< HEAD
-  "generated": "2026-12-29 02:10:51 (Asia/Kolkata)",
-=======
-  "generated": "2026-12-29 03:21:31 (Asia/Kolkata)",
->>>>>>> df81b4a1 (exam-gap RUN 57: biology cell-biology ch.5 'The Energy Organelles' CLOSED COMPLETE 4 of 4 — the ALL-SUBJECTS rotation slot 2's biology visit (24,894 words: A 6,829 staged / B 6,029 / C 6,010 / D 6,026 orchestrator-written per the empty-death ladder; pin_check_cell5.py 109/109 GREEN pre-prose; verify-cell-ch05.ts 36/36; scoped tsc 0 new; lint 0 new on the lane's files; pack 1,164 written lessons +4 exactly + lib:check PASS; routes 200 x4; topic coverage 874/0; toc-as-lessons 4023/0; SVG audit 0 issues x4 lessons after 17 source fixes riding OOM walls with capped retries; E2E quiz 5/5 live on the seated keys x 4 lessons x desktop/mobile/dark with KaTeX 0 errors, figures, tables, no overflow, console 0; keys A [4,1,1,0,2] / B [2,2,1,4,3] / C [2,1,4,3,4] / D [4,2,0,3,4] whole-book 21 pairwise distinct and library-fresh; research duty: OpenStax Biology 2e ch.7 + ch.8 rows upgraded from official openstax.org with the ch.8-not-ch.10 index correction banked; three orphan >>>>>>> run-56 debris lines dropped line-anchored from the shared ledgers per the run-44 union precedent; pointer -> RUN 58 medical-sciences anatomy ch.7 WHOLE; no token in any file))
+  "generated": "2026-12-29 03:28:16 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -7287,8 +7283,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4277,
-                "readMins": 21,
+                "words": 4369,
+                "readMins": 22,
                 "concepts": [
                   "the five-station pipeline",
                   "clearing fractions with the LCD",
@@ -7319,6 +7315,7 @@
                 ],
                 "blockCounts": {
                   "para": 14,
+                  "image": 1,
                   "terms": 1,
                   "heading": 5,
                   "algorithm": 1,
@@ -7425,7 +7422,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 14393
+            "words": 14485
           },
           {
             "number": 6,
@@ -26319,10 +26316,10 @@
       {
         "id": "computer-fundamentals",
         "title": "Computer Fundamentals",
-        "subtitle": "The machine from zero — hardware, software and the vocabulary of computing",
+        "subtitle": "The machine from zero — hardware, software and the words of computing, told to a five-year-old",
         "discipline": "computer-science",
         "level": "Absolute beginner → comfortable computer literacy",
-        "description": "The zero-rung entry to the Computer Science shelf (its Foundation Mathematics). The information processing cycle priced on real machines; a census of hardware from desktops to embedded chips; interacting with computers — input and output devices and the first usability instincts; data representation as a first meeting (bits, codes, text/image/sound) that hands its theory to Arithmetic and Number Systems and Digital Logic Design; inside the box — motherboard, processor named honestly, the first memory hierarchy; the software families and the manager layer that Operating Systems will theorize; the network idea that Computer Networks takes over; files and digital space; and the synthesis with user-level security. Cross-references every core CS book as its doorstep; no prior knowledge assumed.",
+        "description": "This is the first book on the Computer Science shelf. It is the shelf's Foundation Mathematics, and it starts from zero: no prior knowledge is assumed. You meet the machine as a helper that takes input, works on it, keeps it, and shows it back — the information processing cycle priced on real machines. Then you look inside the box: the motherboard city, the processor named honestly, memory as a school bag. You learn how a machine counts (bits and codes) — the deep math waits in Arithmetic and Number Systems, the circuit math in Digital Logic Design. You meet the software families, the wires that join computers (Computer Networks takes over later), your own files and folders, and how to stay safe. The book closes with one whole-machine map you can redraw from memory — and a corridor of doors, one for every book on the shelf.",
         "status": "complete",
         "chaptersPlanned": 8,
         "chaptersWritten": 8,
@@ -27499,7 +27496,7 @@
             "number": 4,
             "slug": "inside-the-box",
             "title": "Inside the Box",
-            "summary": "The motherboard as a city plan, the processor named honestly (cores, clock, cache — the vocabulary without the architecture theory), the first memory hierarchy (RAM, ROM, the storage ladder from registers to the cloud), and how the pieces talk: buses and ports at the first-meeting level; Computer Organization and Architecture takes the theory door.",
+            "summary": "A city on a board: the motherboard drawn as a city plan. Its worker named honestly — cores, clock and cache, the words without the deep theory yet. The book ladder of memory from the smallest shelf to the cloud: RAM, ROM and the storage ladder. And the roads that join the city: buses and ports at the first-meeting level. The deep theory door opens later, in Computer Organization and Architecture.",
             "status": "complete",
             "lessonsWritten": 5,
             "plannedLessons": [],
@@ -27511,8 +27508,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10490,
-                "readMins": 52,
+                "words": 10818,
+                "readMins": 54,
                 "concepts": [
                   "the motherboard as the main printed circuit board",
                   "the city-plan metaphor: roads, plots, utilities, districts",
@@ -27578,8 +27575,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9992,
-                "readMins": 50,
+                "words": 10395,
+                "readMins": 52,
                 "concepts": [
                   "the honest contract: fetch, decode, execute, write back",
                   "the clock: cycles per second, the metronome priced",
@@ -27590,11 +27587,11 @@
                   "threads and SMT: two streams, not two cores"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can say precisely what a processor is - the component that fetches instructions from memory, decodes them, executes them and writes back the results, billions of times a second - and refuse the 'brain of the computer' shorthand as a lie of convenience.",
-                  "By the end of this lesson you can price a clock rate honestly: 1 GHz means $10^9$ cycles per second, one 5 GHz cycle lasts 0.2 ns, and the 4004's 740 kHz makes a 5 GHz core 6756.7568 times faster in beats.",
-                  "By the end of this lesson you can tell the dated story straight: AMD's 1 GHz Athlon of 6 March 2000 with Intel two days later, the heat wall that flattened the race, and the dual-core month of May 2005 that answered it with workers instead of beats.",
-                  "By the end of this lesson you can compute Moore's-law predictions: 2,300 transistors doubling every two years gives $2,300 \\times 2^{26} = 154{,}350{,}387{,}200$ for 2023, within 15.186856 percent of the M2 Ultra's 134 billion actual.",
-                  "By the end of this lesson you can explain why a cache is small and fast - SRAM spends six transistors a bit against DRAM's one transistor plus one capacitor - and why SMT gives a core two streams of work without making it two cores."
+                  "By the end of this lesson you can say precisely what a processor is - the part that fetches instructions from memory, decodes them, executes them and writes back the results, billions of times a second - and you can politely refuse the 'brain of the computer' nickname as a convenient lie.",
+                  "By the end of this lesson you can price a clock rate honestly: 1 GHz means $10^9$ cycles per second, one 5 GHz cycle lasts 0.2 ns, and you can show that the 4004's 740 kHz makes a 5 GHz core 6756.7568 times faster in beats.",
+                  "By the end of this lesson you can tell the dated story straight: AMD's 1 GHz Athlon of 6 March 2000, Intel two days later, the heat wall that flattened the race, and the dual-core month of May 2005 that answered with workers instead of beats.",
+                  "By the end of this lesson you can compute Moore's-law predictions yourself: 2,300 transistors doubling every two years gives $2,300 \\times 2^{26} = 154{,}350{,}387{,}200$ for 2023 - within 15.186856 percent of the M2 Ultra's 134 billion actual.",
+                  "By the end of this lesson you can explain why a cache is small and fast - SRAM spends six transistors a bit, against DRAM's one transistor plus one capacitor - and why SMT gives a core two streams of work without making it two cores."
                 ],
                 "prerequisites": [
                   "cf-the-motherboard-the-city-plan"
@@ -27644,8 +27641,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9627,
-                "readMins": 48,
+                "words": 9995,
+                "readMins": 50,
                 "concepts": [
                   "the impossible wish: fast, big, cheap - pick two",
                   "RAM and ROM named honestly",
@@ -27656,12 +27653,12 @@
                   "temporal and spatial locality"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can state the impossible wish - FAST, BIG, CHEAP, pick any two - and define the memory hierarchy as the honest arrangement of memories that buys back, level by level, what the previous level cannot afford.",
-                  "By the end of this lesson you can name RAM and ROM honestly: the uniform-time promise of random access, volatility as the real dividing line, and the firmware flash chip as ROM’s modern home.",
-                  "By the end of this lesson you can draw DRAM’s 1T1C cell against SRAM’s six-transistor cell, explain the leak, and compute the refresh cadence - every row re-topped within the 64 ms window, 15.625 visits per row per second.",
+                  "By the end of this lesson you can say the impossible wish out loud - FAST, BIG, CHEAP, pick any two - and explain the memory hierarchy as the honest stack of memories that buys back, level by level, what the level above cannot afford.",
+                  "By the end of this lesson you can name RAM and ROM honestly: random access as the same-time-for-every-address promise, forgetting at power-off as the real dividing line, and the firmware flash chip as ROM’s modern home.",
+                  "By the end of this lesson you can draw DRAM’s 1T1C cell next to SRAM’s six-transistor cell, explain the leak, and work out the refresh beat - every row re-topped within the 64 ms window, 15.625 visits per row per second.",
                   "By the end of this lesson you can recite the latency census (0.5 ns, 7 ns, 100 ns, 150 μs, 10 ms, 150 ms) with every ratio (14, 14.2857, 200, 1,500, 66.6667, 15) and compute the whole-ladder stretch of 300,000,000.",
-                  "By the end of this lesson you can walk the human ladder at the one-second baseline: L2 at 14 s, RAM at 200 s, SSD at 3.472222 days, HDD at 7.605141 months, an ocean round trip at 9.5064263 years.",
-                  "By the end of this lesson you can use temporal and spatial locality to explain why a small pocket serves a big warehouse, and carry the shelf’s history: Dennard 1966, patent 3,387,286 on 4 June 1968, and RAMAC on 14 September 1956."
+                  "By the end of this lesson you can walk the human ladder with one second at the top: L2 at 14 s, RAM at 200 s, SSD at 3.472222 days, HDD at 7.605141 months, an ocean round trip at 9.5064263 years.",
+                  "By the end of this lesson you can use temporal and spatial locality to explain why a small pocket can serve a big warehouse, and carry the shelf’s history: Dennard 1966, patent 3,387,286 on 4 June 1968, and RAMAC on 14 September 1956."
                 ],
                 "prerequisites": [
                   "cf-the-processor-named-honestly"
@@ -27711,8 +27708,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8294,
-                "readMins": 41,
+                "words": 8555,
+                "readMins": 43,
                 "concepts": [
                   "the three buses: address, data, control",
                   "address-width arithmetic: n lines name 2ⁿ addresses",
@@ -27724,12 +27721,12 @@
                   "the port-versus-internal-road divide"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can name the three buses of the classic design - address, data and control - and say, in one phrase each, which question each road answers.",
-                  "By the end of this lesson you can compute the reach of any address bus from its width: n lines name 2ⁿ addresses, so 32 lines name 4,294,967,296 bytes = exactly 4 GiB and 64 lines name 16 EiB.",
-                  "By the end of this lesson you can explain why a shared bus jams - one transaction at a time - and why parallel gave way to serial once skew punished width at speed.",
-                  "By the end of this lesson you can price a PCIe lane from its generation: transfers per second through the encoding toll, per lane and per x16 bundle, from 250 MB/s at gen 1.0 to 63.0154 GB/s at x16 gen 5.0.",
-                  "By the end of this lesson you can recite the port census with dates and rates - USB 1.0 1996 to USB4 2019, HDMI 1.0 of 9 December 2002 to 2.1 of 2017, SATA 1.0 of 2003 to 3.0 of 2009 - and convert line rates to byte rates honestly.",
-                  "By the end of this lesson you can divide the board into internal buses, external ports and storage roads, place NVMe on the PCIe lanes, and compute the 525.1282x gap between a graphics road and a USB 2.0 stick."
+                  "By the end of this lesson you can name the three buses of the classic design - address, data and control - and say which question each little road answers: where, what, or when and how.",
+                  "By the end of this lesson you can work out the reach of any address bus from its width: n lines name 2ⁿ addresses, so 32 lines name 4,294,967,296 bytes - exactly 4 GiB - and 64 lines name 16 EiB.",
+                  "By the end of this lesson you can explain why a shared bus jams - one transaction at a time - and why parallel roads gave way to serial ones once skew punished wide roads at speed.",
+                  "By the end of this lesson you can price a PCIe lane from its generation - transfers per second through the encoding toll, per lane and per x16 bundle - from 250 MB/s at gen 1.0 to 63.0154 GB/s at x16 gen 5.0.",
+                  "By the end of this lesson you can recite the port census with its dates and rates - USB 1.0 in 1996 to USB4 in 2019, HDMI 1.0 of 9 December 2002 to 2.1 of 2017, SATA 1.0 of 2003 to 3.0 of 2009 - and turn line rates into byte rates honestly.",
+                  "By the end of this lesson you can sort the board's roads into internal buses, external ports and storage roads, place NVMe on the PCIe lanes, and work out the 525.1282x gap between a graphics road and a USB 2.0 stick."
                 ],
                 "prerequisites": [
                   "cf-the-motherboard-the-city-plan",
@@ -27779,8 +27776,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8472,
-                "readMins": 42,
+                "words": 8724,
+                "readMins": 44,
                 "concepts": [
                   "the chapter in one map: the city-and-its-life pipeline from board to processor to memory ladder, joined by the roads",
                   "the four lesson recaps, grounded in the engine-pinned harvest numbers",
@@ -27791,11 +27788,11 @@
                   "the forward door: Software Families - the manager layer and the Operating System's doorstep"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can redraw the chapter's one map - the board hosting the worker station served by the memory ladder, all talking along the roads - from memory.",
-                  "By the end of this lesson you can restate the chapter's engine-pinned censuses cold: the form-factor harvest, the clock and Moore census, the latency ladder, and the port census.",
+                  "By the end of this lesson you can draw the chapter's one map again from memory - the board hosting the worker station, the memory ladder serving it, and the roads joining them all.",
+                  "By the end of this lesson you can say the chapter's engine-pinned censuses out loud, cold: the form-factor harvest, the clock and Moore census, the latency ladder, and the port census.",
                   "By the end of this lesson you can chain two lessons in one move - a form-factor area to a ladder rung to a lane budget - without putting the pencil down.",
-                  "By the end of this lesson you can price any inside-the-box choice with arithmetic: square millimetres, nanoseconds per beat, times-slower factors, bytes per second.",
-                  "By the end of this lesson you can walk through the forward door: name what chapter 5 asks of the machine you now know, and say what this chapter handed it."
+                  "By the end of this lesson you can price any inside-the-box choice with easy arithmetic: square millimetres, nanoseconds per beat, times-slower factors, bytes per second.",
+                  "By the end of this lesson you can walk through the forward door: say what chapter 5 asks of the machine you now know, and tell what this chapter handed it."
                 ],
                 "prerequisites": [
                   "cf-the-motherboard-the-city-plan",
@@ -27837,13 +27834,13 @@
                 "termsDefined": 12
               }
             ],
-            "words": 46875
+            "words": 48487
           },
           {
             "number": 5,
             "slug": "software-families",
             "title": "Software Families",
-            "summary": "System software versus application software priced on the reader’s own machine: what an operating system visibly does (the manager layer — the full story is Operating Systems’), utilities, productivity and creative families, and the practical craft of installing, updating and licensing software honestly.",
+            "summary": "Two families of software, met on your own machine. The manager layer: what an operating system visibly does for the box (the full story is Operating Systems’). The workers: productivity and creative families doing your jobs. And the practical craft of bringing software home: installing, updating and licensing it honestly.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -27855,8 +27852,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 12689,
-                "readMins": 63,
+                "words": 13118,
+                "readMins": 66,
                 "concepts": [
                   "software as instructions for the box",
                   "the two families: system and application",
@@ -27867,11 +27864,11 @@
                   "GM-NAA I/O 1956, UNIX 1969, and the GUI lineage"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can define software as the set of instructions, and the data they work on, that tells the hardware what to do - and sort every program you meet into the two families: system software, which runs the machine and provides the platform, and application software, which does the user's own job.",
+                  "By the end of this lesson you can say what software is - the set of instructions, and the data they work on, that tells the hardware what to do - and you can sort every program you meet into the two families: system software, which runs the machine and provides the platform, and application software, which does the user's own job.",
                   "By the end of this lesson you can draw the four-layer stack (user, application software, system software, hardware) and state its neighbour rule: each layer talks only to its neighbours, and the manager layer hides the hardware's dialect from the workers.",
                   "By the end of this lesson you can list the operating system's five visible jobs - process management, memory management, the file system, device input/output through drivers, and the user interface - and distinguish the kernel (the core) from the shell (the face).",
-                  "By the end of this lesson you can compute the price of the multitasking illusion: 10 ms slices with 2 processes make a 20 ms round, so 50 switches a second at about 1 μs each cost 50 μs of every second - 0.005% of the wall clock - and 4 jobs on 1 core leave each waiting 30 ms between turns.",
-                  "By the end of this lesson you can name the six-utility census, the driver census (7 devices need 7 drivers; 2 operating systems need 14), and firmware as software stored permanently on a chip inside the device.",
+                  "By the end of this lesson you can price the multitasking illusion: 10 ms slices with 2 processes make a 20 ms round, so 50 switches a second at about 1 μs each cost 50 μs of every second - 0.005% of the wall clock - and 4 jobs on 1 core leave each waiting 30 ms between turns.",
+                  "By the end of this lesson you can name the six-utility census and the driver census (7 devices need 7 drivers; 2 operating systems need 14), and you can say what firmware is: software stored permanently on a chip inside the device.",
                   "By the end of this lesson you can walk the five-stage boot handoff (power on, firmware POST, bootloader, OS kernel, login prompt) and carry the dated beats honestly: GM-NAA I/O in 1956 for the IBM 704, UNIX in 1969 at Bell Labs, the Xerox Alto in 1973 and the Macintosh in 1984."
                 ],
                 "prerequisites": [
@@ -27920,8 +27917,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9911,
-                "readMins": 50,
+                "words": 10289,
+                "readMins": 51,
                 "concepts": [
                   "the worker test: whose job does it do",
                   "the census of seven worker families",
@@ -27935,7 +27932,7 @@
                   "By the end of this lesson you can define application software as the worker that performs the user's own task while standing on the platform the system software keeps, and run the one-question sorting test - whose job does it do - on any program you are shown.",
                   "By the end of this lesson you can recite the census of the seven worker families with each family's verb and a named example, including the four core kinds of the productivity family.",
                   "By the end of this lesson you can walk one family close, the spreadsheet: 26 columns by 100 rows is 2,600 cells, one SUM over a 100-cell column is 99 additions, and the storage-honesty model prices the grid at 2,600 x 8 = 20,800 bytes = 20.3125 KiB.",
-                  "By the end of this lesson you can tell the three uniforms apart - desktop installable, web app, mobile app - by the three questions: where it lives, who updates it, and when it needs the network.",
+                  "By the end of this lesson you can tell the three uniforms apart - desktop installable, web app, mobile app - by three little questions: where it lives, who updates it, and when it needs the network.",
                   "By the end of this lesson you can price a suite against singles honestly (four singles at four licences against one suite licence) and say when a suite's spare apps are dead weight and when they are the point.",
                   "By the end of this lesson you can choose with the lock-in question - can your work leave? - export before you commit, and carry the two dated beats honestly: VisiCalc in 1979 and Photoshop in 1990, eleven years apart."
                 ],
@@ -27986,8 +27983,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11041,
-                "readMins": 55,
+                "words": 11380,
+                "readMins": 57,
                 "concepts": [
                   "the install census: five steps, one contract",
                   "three ways to bring software home",
@@ -28051,8 +28048,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9304,
-                "readMins": 47,
+                "words": 9554,
+                "readMins": 48,
                 "concepts": [
                   "the chapter in one map: the two-family tree - system side and application side joined by the craft bridge",
                   "the 24-entry catalogue: 5 OS jobs, 6 utilities, 7 worker families, 6 licence kinds",
@@ -28063,9 +28060,9 @@
                   "the doorsteps recap: what chapter 5 deliberately left closed"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can redraw the chapter's one map - the two families joined by the craft bridge, 24 catalogued entries placed - from memory.",
-                  "By the end of this lesson you can restate the chapter's engine-pinned censuses cold: the four-layer stack, the five jobs, the six utilities, the seven families, the six licences.",
-                  "By the end of this lesson you can chain the lessons in one move - a licence choice to an install census to a semver walk - without putting the pencil down.",
+                  "By the end of this lesson you can redraw the chapter's one map - the two families joined by the craft bridge, 24 catalogued entries in place - from memory.",
+                  "By the end of this lesson you can recite the chapter's engine-pinned counts from memory: the four-layer stack, the five jobs, the six utilities, the seven families, the six licences.",
+                  "By the end of this lesson you can chain the lessons in one move - a licence choice, then an install census, then a semver walk - without putting the pencil down.",
                   "By the end of this lesson you can re-derive the chapter's arithmetic witnesses: 120 orderings, 0.005% overhead, 2,600 cells, 20.3125 KiB, 25 years to parity.",
                   "By the end of this lesson you can sit the mixed bench: fifteen questions across all three lessons, at least three of them honest exam-style asks."
                 ],
@@ -28108,13 +28105,13 @@
                 "termsDefined": 16
               }
             ],
-            "words": 42945
+            "words": 44341
           },
           {
             "number": 6,
             "slug": "connecting-computers",
             "title": "Connecting Computers",
-            "summary": "The network idea at first-meeting level: why two machines want to talk, LANs and WANs, the Internet as a network of networks, the Web as one application riding it, and the vocabulary (IP, DNS, browsers) a citizen of the field must own — the theory hands off to Computer Networks.",
+            "summary": "Chapter 6 is the first meeting with the wires. Why do two machines want to talk at all? You learn the small idea: a **network**. You learn the reach words: LANs and WANs. Then the big one: the Internet, a network of networks. Then the Web, one application riding on top of it. You also collect the words a citizen of the field must own: IP, DNS, browsers. The theory then hands off to the Computer Networks book waiting on the shelf.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -28126,8 +28123,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10918,
-                "readMins": 55,
+                "words": 11221,
+                "readMins": 56,
                 "concepts": [
                   "why machines talk: files, printers, one Internet connection",
                   "the five components: sender, receiver, medium, message, protocol",
@@ -28139,10 +28136,10 @@
                   "the device census: NIC to modem"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can state the five components of data communication - sender, receiver, message, communication medium and protocol - and name all five in any conversation you are shown, including one passed by notes through a corridor.",
-                  "By the end of this lesson you can sort any network into the distance census by asking one dividing question, how far does it reach: a PAN of about 10 m, a LAN of up to 1 km, a MAN of 30-40 km across a city, or a WAN joining countries and continents - and you can say why the Internet is the largest WAN.",
+                  "By the end of this lesson you can name the five components of data communication - sender, receiver, message, communication medium and protocol - and spot all five in any conversation you are shown, including one passed by notes through a corridor.",
+                  "By the end of this lesson you can sort any network into the distance census with one dividing question - how far does it reach: a PAN of about 10 m, a LAN of up to 1 km, a MAN of 30-40 km across a city, or a WAN joining countries and continents - and you can say why the Internet is the largest WAN.",
                   "By the end of this lesson you can count the wiring bill of each topology: a star of $n$ computers needs $n-1$ links, a bus needs 1 shared backbone, a ring needs $n$, and a full mesh needs $n(n-1)/2$ - so for $n = 6$ you get 5, 1, 6 and 15, and for ten computers 45 direct cables against 10 through a switch.",
-                  "By the end of this lesson you can convert the bandwidth ladder honestly ($1$ Kbps $= 1{,}024$ bps up to $1$ Tbps $= 2^{40}$ bps), refuse the classic trap ($1$ MBps $= 8$ Mbps), and compute the required rate of a transfer in the 6,400 bps genre: pages x characters x 8 bits divided by seconds.",
+                  "By the end of this lesson you can convert the bandwidth ladder honestly ($1$ Kbps $= 1{,}024$ bps up to $1$ Tbps $= 2^{40}$ bps), refuse the classic trap ($1$ MBps $= 8$ Mbps), and compute the required rate of a transfer in the 6,400 bps genre: pages x characters x 8 bits, divided by seconds.",
                   "By the end of this lesson you can slice a message into packets and price the overhead: a 750-byte message in 250-byte payloads with 20-byte headers travels as 3 packets of 270 bytes, 810 bytes on the wire, 60 bytes of pure header - 7.41% overhead - and you can re-run the arithmetic for any message size.",
                   "By the end of this lesson you can add latency hop by hop (4 hops x 25 ms = 100 ms one way, 200 ms round trip, which is what ping measures) and name the six-member device census - NIC, repeater, hub, switch, router, modem - one honest line each."
                 ],
@@ -28192,8 +28189,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11513,
-                "readMins": 58,
+                "words": 11980,
+                "readMins": 60,
                 "concepts": [
                   "the Internet as a network of networks",
                   "the six-rung tier ladder from device to backbone",
@@ -28205,12 +28202,12 @@
                   "the dated beats from ARPANET 1969 to VSNL 1995"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can define the Internet as the worldwide network of networks - millions of independent networks agreeing to exchange traffic by speaking one common protocol family - and walk the six-rung tier ladder from your device through the modem, the local ISP, the regional and national networks to the backbone.",
-                  "By the end of this lesson you can carry the dated beats honestly and do their gap arithmetic: ARPANET's 'lo' message on 29 October 1969, the TCP/IP flag day on 1 January 1983, DNS in November 1983, ERNET in 1986, the Web proposal in March 1989, the first site on 6 August 1991, the public-domain release in April 1993 and VSNL's gateway on 15 August 1995 - with the gaps 14, 3, 9, 26, 2, 2 and 2 years.",
-                  "By the end of this lesson you can anatomise the three numbering schemes: an IPv4 address as four dot-separated octets of 8 bits (32 bits, $2^{32}$ = 4,294,967,296 addresses, just under 4.3 billion), an IPv6 address as eight colon-separated hex groups of 16 bits (128 bits, $2^{128}$ addresses), and a MAC address as 48 bits in 12 hex digits - a 24-bit maker code plus a 24-bit serial.",
-                  "By the end of this lesson you can walk the DNS ladder: name the 8 steps of a lookup, the 4 server kinds it visits (recursive resolver, root, TLD, authoritative), the 13 root name servers A to M, and port 53; and you can say why names are for humans while routing is done on numbers.",
-                  "By the end of this lesson you can compute the price of distance and of patience: 4 hops at 25 ms each make 100 ms one-way (200 ms round trip), and a 60 MB file at 9.6 kbit/s took 50,000 s - 13.9 hours - while an hour online under the 1995 GIAS tariff cost 5,200 rupees over 250 hours = 20.80 rupees.",
-                  "By the end of this lesson you can distinguish client from server and Internet from Web, and name the doorstep books honestly: 'Computer Networks' owns switching theory, routing algorithms and the full protocol stack, and 'Cybersecurity' owns the attack surface."
+                  "By the end of this lesson you can say what the Internet is - the worldwide network of networks, millions of little networks that agreed to pass one another's traffic by speaking one shared protocol family - and you can walk the six-rung tier ladder from your device, through the modem, the local ISP, and the regional and national networks, up to the backbone.",
+                  "By the end of this lesson you can tell the dated beats honestly and do their gap arithmetic by hand: ARPANET's 'lo' message on 29 October 1969, the TCP/IP flag day on 1 January 1983, DNS in November 1983, ERNET in 1986, the Web proposal in March 1989, the first site on 6 August 1991, the public-domain release in April 1993, and VSNL's gateway on 15 August 1995 - with the gaps 14, 3, 9, 26, 2, 2 and 2 years.",
+                  "By the end of this lesson you can take apart the three numbering schemes: an IPv4 address as four dot-separated octets of 8 bits (32 bits, $2^{32}$ = 4,294,967,296 addresses, just under 4.3 billion), an IPv6 address as eight colon-separated hex groups of 16 bits (128 bits, $2^{128}$ addresses), and a MAC address as 48 bits in 12 hex digits - a 24-bit maker code plus a 24-bit serial.",
+                  "By the end of this lesson you can walk the DNS ladder: name the 8 steps of a lookup, the 4 server kinds it visits (recursive resolver, root, TLD, authoritative), the 13 root name servers A to M, and port 53 - and you can say why names are for humans while routing is done on numbers.",
+                  "By the end of this lesson you can work out the price of distance and of patience: 4 hops at 25 ms each make 100 ms one-way (200 ms round trip), and a 60 MB file at 9.6 kbit/s took 50,000 s - 13.9 hours - while an hour online under the 1995 GIAS tariff cost 5,200 rupees over 250 hours = 20.80 rupees.",
+                  "By the end of this lesson you can tell client from server, and Internet from Web - and you can name the doorstep books honestly: 'Computer Networks' owns switching theory, routing algorithms and the full protocol stack, and 'Cybersecurity' owns the attack surface."
                 ],
                 "prerequisites": [
                   "cf-the-network-idea"
@@ -28258,8 +28255,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 13307,
-                "readMins": 67,
+                "words": 13648,
+                "readMins": 68,
                 "concepts": [
                   "the Internet as infrastructure, the Web as one service riding it",
                   "the browser census and the anatomy walk",
@@ -28271,12 +28268,12 @@
                   "phishing and the lookalike-domain trick"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can draw the citizen's first distinction: the Internet is the infrastructure - the wires, routers and protocols of lesson 6.2 - and the Web is ONE service built on top, a world of pages written in HTML, found by URLs, moved by HTTP; email is a different service riding the same infrastructure, and MDN's honest line says the Internet is the backbone of the Web.",
-                  "By the end of this lesson you can define the browser as the software application that fetches, renders and displays pages - text, images, audio, video, hyperlinks - and carry the five-browser census (Chrome, Firefox, Safari, Opera, Edge) with the honest note that Edge is Internet Explorer's successor of the 1995 browser-war generation, and that Mosaic (NCSA, 1993) was the first popular graphical browser.",
-                  "By the end of this lesson you can dissect a URL into its 5 top-level parts (scheme, authority, path, parameters, anchor), split the authority into its 3 sub-parts (subdomain, domain, port), and pin the port census: 80 = HTTP, 443 = HTTPS, 53 = DNS.",
-                  "By the end of this lesson you can walk HTTP's two-message dance - the browser's request, the server's response - state the protocol's statelessness (each request stands alone), read 404 as the honest page-not-found answer, and order the 5 beats of every fetch: DNS lookup, TCP connection, HTTP request, HTTP response, render.",
-                  "By the end of this lesson you can state that HTTPS is HTTP over TLS (the old name SSL survives in speech), read the padlock in the address bar, and explain why plain HTTP on public Wi-Fi is sniffable.",
-                  "By the end of this lesson you can explain cookies as the memory patches of a stateless protocol (Netscape, 1994, first-time against returning visitors), state their honest limits - they cannot read your hard disk or carry viruses, but they do track - and run the phishing checklist: read the domain, look for the padlock, never click through fear."
+                  "By the end of this lesson you can draw the citizen's first distinction: the Internet is the infrastructure - the wires, routers and protocols of lesson 6.2 - and the Web is ONE service built on top: a world of pages written in HTML, found by URLs, moved by HTTP. You can say that email is a different service riding the same wires. And you can quote MDN's honest line word for word: the Internet is the backbone of the Web.",
+                  "By the end of this lesson you can define the browser as the software application that fetches, renders and displays pages - text, images, audio, video, hyperlinks. You can carry the five-browser census: Chrome, Firefox, Safari, Opera, Edge. And you can add the two honest notes - Edge is Internet Explorer's successor from the 1995 browser-war generation, and Mosaic (NCSA, 1993) was the first popular graphical browser.",
+                  "By the end of this lesson you can dissect a URL into its 5 top-level parts - scheme, authority, path, parameters, anchor - and split the authority into its 3 sub-parts: subdomain, domain, port. You can also pin the port census: 80 = HTTP, 443 = HTTPS, 53 = DNS.",
+                  "By the end of this lesson you can walk HTTP's two-message dance: the browser's request, the server's response. You can state the protocol's statelessness - each request stands alone. You can read 404 as the honest page-not-found answer. And you can order the 5 beats of every fetch: DNS lookup, TCP connection, HTTP request, HTTP response, render.",
+                  "By the end of this lesson you can state that HTTPS is HTTP over TLS - the old name SSL survives in speech. You can read the padlock in the address bar. And you can explain why plain HTTP on public Wi-Fi is sniffable.",
+                  "By the end of this lesson you can explain cookies as the memory patches of a stateless protocol - Netscape, 1994, first-time against returning visitors. You can state their honest limits: they cannot read your hard disk or carry viruses, but they do track. And you can run the phishing checklist: read the domain, look for the padlock, never click through fear."
                 ],
                 "prerequisites": [
                   "cf-the-internet-a-network-of-networks"
@@ -28322,8 +28319,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10154,
-                "readMins": 51,
+                "words": 10491,
+                "readMins": 52,
                 "concepts": [
                   "the chapter in one map: the network idea, the Internet, the Web - three lessons, one teaching chain",
                   "the census re-run: five components, four spans, four topologies, the units ladder, the address census, the URL five",
@@ -28334,9 +28331,9 @@
                   "the doorsteps recap: what chapter 6 deliberately left closed"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can redraw the chapter's one map - 6.1's five-component path and topology census, 6.2's tier ladder, DNS and dated beats, 6.3's Web stack, URL anatomy and two-message dance - from memory.",
-                  "By the end of this lesson you can restate the chapter's engine-pinned censuses cold: the span census, the topology arithmetic at n = 4, 6 and 10, the units ladder, the address census, the URL five and the ports 80/443/53.",
-                  "By the end of this lesson you can sort the Classify-12 board without hesitating - twelve items, four families, 3-3-3-3 - and say the reason for every placement.",
+                  "By the end of this lesson you can redraw the chapter's one map from memory - 6.1's five-component conversation and topology counts, 6.2's tier ladder, DNS and dated beats, 6.3's Web stack, the URL's five parts and the two-message dance.",
+                  "By the end of this lesson you can say the chapter's engine-pinned censuses cold: the span census, the topology counts at n = 4, 6 and 10, the units ladder, the address census, the URL five and the ports 80/443/53.",
+                  "By the end of this lesson you can sort the Classify-12 board without stopping to think - twelve items, four families, 3-3-3-3 - and give the reason for every card you place.",
                   "By the end of this lesson you can re-derive the chapter's arithmetic witnesses: mesh 15 at n = 6 and 45 at n = 10, 810 bytes at 7.41% overhead, the gaps 14/3/9/26/2/2/2, 13.9 hours at 9.6 kbit/s, and the new 2,400 bps instance.",
                   "By the end of this lesson you can sit the mixed bench: fifteen questions across all three lessons, at least three of them honest exam-style asks."
                 ],
@@ -28381,13 +28378,13 @@
                 "termsDefined": 21
               }
             ],
-            "words": 45892
+            "words": 47340
           },
           {
             "number": 7,
             "slug": "files-and-your-digital-space",
             "title": "Files and Your Digital Space",
-            "summary": "The file abstraction: folders and the desktop metaphor, file formats and extensions as honest contracts, managing a digital workspace (naming, backup, versioning instincts), and compression as the everyday magic — with the deep file-system machinery handed off to Operating Systems and Databases.",
+            "summary": "Chapter 7 is about your own corner of the computer. First the **file**: a named box of bytes, with folders as drawers and the desktop as a friendly picture. Then the honest contracts: the extension at the end of a name, and how files shrink (some perfectly, some by letting go). Then the craft of keeping your space tidy and safe: good names, the 3-2-1 backup rule, strong passwords, encryption. The deep file-system machinery is handed off to the Operating Systems and Databases books.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -28399,8 +28396,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10144,
-                "readMins": 51,
+                "words": 10594,
+                "readMins": 53,
                 "concepts": [
                   "the file as a named sequence of bytes plus its metadata",
                   "folders, nesting and the tree: one root, one parent, unique sibling names",
@@ -28411,12 +28408,12 @@
                   "the version-sort trap and the zero-pad and ISO date repairs"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can define a file as a named sequence of bytes stored as one unit, list its six metadata fields - name, size in bytes, created and modified timestamps, type, permissions - and say which part of a file the metadata is not.",
-                  "By the end of this lesson you can draw any folder structure as a tree and run the census on the pinned /home/mira tree: 6 folders (home, mira, Documents, school, Pictures, Music), 5 files, 11 nodes, 10 edges, with the school files sitting at depth 5.",
-                  "By the end of this lesson you can retell the history of the desktop metaphor honestly - Xerox 8010 Star 1981, Apple Lisa 1983, Macintosh 1984, Windows 1.0 1985, with David Canfield Smith credited with naming it - and state why the metaphor is a convenience layered over the tree rather than the truth of the system.",
-                  "By the end of this lesson you can resolve any path against a current working directory using the stack machine: each .. pops one name, each ordinary name pushes, . changes nothing - so ../Pictures/picnic.png from /home/mira/Documents lands on /home/mira/Pictures/picnic.png, and ../../Music/song.mp3 from the school folder lands on /home/mira/Music/song.mp3 after exactly 2 ups.",
-                  "By the end of this lesson you can judge filenames like a craft: the 8.3 ceiling of 12 characters, the 255-character name rung, the MAX_PATH 260 = 3 + 256 + 1 decomposition, the 9 forbidden Windows characters against Linux's 2, and the case verdicts - Essay.ODT equals essay.odt on Windows but not on Linux.",
-                  "By the end of this lesson you can catch and repair the version-sort trap - lexicographic order puts v10 before v2 because the character 1 (0x31) sorts before 2 (0x32) - using zero-padding (v09 before v10) or ISO dates (2026-11-09 sorting before 2026-11-10), and name the good habits: no spaces, hyphens or underscores, padded numbers, date-stamped names."
+                  "By the end of this lesson you can say what a file is: a named sequence of bytes, stored as one unit. You can list its six metadata fields: name, size in bytes, created and modified timestamps, type, permissions. You can also say which part of a file the metadata is not.",
+                  "By the end of this lesson you can draw any folder structure as a tree. You can run the census on the pinned /home/mira tree: 6 folders (home, mira, Documents, school, Pictures, Music), 5 files, 11 nodes, 10 edges - with the school files sitting at depth 5.",
+                  "By the end of this lesson you can retell the history of the desktop metaphor honestly. The dates: Xerox 8010 Star 1981, Apple Lisa 1983, Macintosh 1984, Windows 1.0 1985 - with David Canfield Smith credited with naming it. You can also say why the metaphor is a convenience layered over the tree, not the truth of the system.",
+                  "By the end of this lesson you can resolve any path against a current working directory with the stack machine: each .. pops one name, each ordinary name pushes, and . changes nothing. So ../Pictures/picnic.png from /home/mira/Documents lands on /home/mira/Pictures/picnic.png. And ../../Music/song.mp3 from the school folder lands on /home/mira/Music/song.mp3 after exactly 2 ups.",
+                  "By the end of this lesson you can judge filenames like a craft. You can quote the ceilings: the 8.3 ceiling of 12 characters, the 255-character name rung, and MAX_PATH 260 = 3 + 256 + 1. You can name the 9 forbidden Windows characters against Linux's 2 - and the case verdicts: Essay.ODT equals essay.odt on Windows, but not on Linux.",
+                  "By the end of this lesson you can catch and repair the version-sort trap. You can say why lexicographic (string) order puts v10 before v2: the character 1 (0x31) sorts before 2 (0x32). You can fix it with zero-padding (v09 before v10) or ISO dates (2026-11-09 sorting before 2026-11-10). You can also name the good habits: no spaces, hyphens or underscores, padded numbers, date-stamped names."
                 ],
                 "prerequisites": [
                   "cf-unit-6-completion-review"
@@ -28464,8 +28461,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11862,
-                "readMins": 59,
+                "words": 12120,
+                "readMins": 61,
                 "concepts": [
                   "the extension as a promise about file contents",
                   "the format-family census: 8 families, 37 extensions",
@@ -28477,12 +28474,12 @@
                   "the double-extension trick and hidden extensions"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can state what a file extension is - the suffix after the final dot of a filename, a promise about the format of the contents that the OS and applications read to choose the icon and the opening program - and you can explain why it is a label rather than a guarantee, proving with the renaming witness that report.pdf renamed to report.txt changes zero content bytes.",
-                  "By the end of this lesson you can recite the format-family census - 8 families holding 37 extensions in the working set: documents 5, spreadsheets 3, presentations 2, images 7 (the largest), audio 5, video 5, archives 5, data and code 5 - and place any of the 37 extensions into its family on sight, noting that .jpg and .jpeg are one format under two spellings.",
-                  "By the end of this lesson you can separate plain text files from binary files by their bytes, run the final-dot rule on any filename however many dots it carries, and explain why text survives sloppy round trips that corrupt binary files.",
-                  "By the end of this lesson you can classify formats as lossless (PNG, GIF, FLAC, ZIP - every bit returns) or lossy (JPEG, MP3, AAC - discarded detail never returns), compute run-length encoding arithmetic (12 bytes to 3 bytes at 4:1 saving 75%, and the ABABABAB failure at 2x expansion), and price a raw bitmap at $1920 \\times 1080 \\times 3 = 6{,}220{,}800$ bytes $= 5.93$ MiB $= 6.22$ MB.",
-                  "By the end of this lesson you can identify a file from its magic number - PNG 89 50 4E 47 0D 0A 1A 0A, JPEG FF D8 FF, PDF 25 50 44 46, ZIP 50 4B 03 04, GIF 47 49 46 38, EXE 4D 5A, ID3 49 44 33 - and explain why file-type checkers and antivirus read the signature rather than the label.",
-                  "By the end of this lesson you can explain that the six office extensions .docx, .xlsx, .pptx, .odt, .ods and .odp all sniff as PK because office documents are ZIP packages of XML parts, and defend yourself against the double-extension trick (invoice.pdf.exe, MITRE ATT&CK T1036.007) by showing extensions in your file manager."
+                  "By the end of this lesson you can say what a file extension is - the letters after the final dot of a file name, a promise about the contents that the OS and apps read to pick the icon and the opening program - and you can explain why it is a label, not a guarantee, proving it with the renaming witness: report.pdf renamed to report.txt changes zero content bytes.",
+                  "By the end of this lesson you can recite the format-family census - 8 families holding 37 extensions in the working set: documents 5, spreadsheets 3, presentations 2, images 7 (the largest), audio 5, video 5, archives 5, data and code 5 - and drop any of the 37 extensions into the right family on sight, remembering that .jpg and .jpeg are one format under two spellings.",
+                  "By the end of this lesson you can tell plain text files from binary files by their bytes, run the final-dot rule on any file name however many dots it carries, and explain why text survives sloppy round trips that corrupt binary files.",
+                  "By the end of this lesson you can sort formats into lossless (PNG, GIF, FLAC, ZIP - every bit returns) and lossy (JPEG, MP3, AAC - thrown-away detail never returns), do run-length encoding arithmetic (12 bytes to 3 bytes at 4:1 saving 75%, plus the ABABABAB failure at 2x expansion), and price a raw bitmap at $1920 \\times 1080 \\times 3 = 6{,}220{,}800$ bytes $= 5.93$ MiB $= 6.22$ MB.",
+                  "By the end of this lesson you can identify a file from its magic number - PNG 89 50 4E 47 0D 0A 1A 0A, JPEG FF D8 FF, PDF 25 50 44 46, ZIP 50 4B 03 04, GIF 47 49 46 38, EXE 4D 5A, ID3 49 44 33 - and explain why file-type checkers and antivirus trust the signature rather than the label.",
+                  "By the end of this lesson you can explain that the six office extensions .docx, .xlsx, .pptx, .odt, .ods and .odp all sniff as PK because office documents are ZIP packages of XML parts, and guard yourself against the double-extension trick (invoice.pdf.exe, MITRE ATT&CK T1036.007) by turning on extensions in your file manager."
                 ],
                 "prerequisites": [
                   "cf-file-management-files-folders-and-the-desktop-metaphor"
@@ -28530,8 +28527,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10818,
-                "readMins": 54,
+                "words": 11294,
+                "readMins": 56,
                 "concepts": [
                   "the workspace craft: folder architecture, naming, honest versioning",
                   "the storage-unit ladder: binary 1,024 rungs and decimal 1,000 rungs",
@@ -28541,12 +28538,12 @@
                   "encryption, the malware census and your digital footprint"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can design a folder architecture you can navigate months later - projects by subject, then by date - name files in lowercase with hyphens, zero-pad versions v01..v10, and write ISO dates such as 2026-11-29 that sort chronologically as strings, refusing the report-final-FINAL-v2 anti-pattern.",
-                  "By the end of this lesson you can climb the storage-unit ladder in both systems: $1$ KiB $= 1{,}024$ B, $1$ MiB $= 1{,}048{,}576$ B, $1$ GiB $= 1{,}073{,}741{,}824$ B and $1$ TiB $= 1{,}099{,}511{,}627{,}776$ B, each rung $\\times 1{,}024$, against the decimal kB, MB, GB, TB whose rungs go $\\times 1{,}000$ - and read an older book's KB honestly by context.",
-                  "By the end of this lesson you can run the marketing witness: a drive sold as 1 TB holds $10^{12}/2^{30} = 931.32$ GiB, a gap of $92.68$ GiB; a 500 GB drive shows $465.66$ GiB; and the gap ladder grows $2.34\\%$, $4.63\\%$, $6.87\\%$, $9.05\\%$ up the rungs - nobody stole anything.",
-                  "By the end of this lesson you can audit any arrangement against the 3-2-1 rule - 3 copies (1 original + 2 backups) on at least 2 kinds of media with 1 copy offsite - name the six-kind media census, and price the optical ladder: CD 700 MB, DVD 4.7 GB, Blu-ray 25 GB.",
-                  "By the end of this lesson you can compute password entropy with $E = L \\times \\log_2 N$ (8 lowercase $= 37.60$ bits, 8 full-mix $= 47.63$, 16 lowercase $= 75.21$, 16 full-mix $= 95.27$), state why length beats complexity, and apply the NIST SP 800-63B guidance: minimum 8 characters, allow at least 64, no forced composition or rotation.",
-                  "By the end of this lesson you can define encryption, plaintext, ciphertext and key, classify all six members of the malware census - virus, worm, trojan, ransomware, spyware, adware - and sort your digital footprint into active and passive while reciting the four-item privacy hygiene census."
+                  "By the end of this lesson you can design a folder tree your future self can navigate months later - projects by subject, then by date - name files in lowercase with hyphens, zero-pad versions v01..v10, and write ISO dates such as 2026-11-29 that sort chronologically as strings, and refuse the report-final-FINAL-v2 anti-pattern.",
+                  "By the end of this lesson you can climb the storage-unit ladder in both families: $1$ KiB $= 1{,}024$ B, $1$ MiB $= 1{,}048{,}576$ B, $1$ GiB $= 1{,}073{,}741{,}824$ B and $1$ TiB $= 1{,}099{,}511{,}627{,}776$ B, each rung $\\times 1{,}024$, next to the decimal kB, MB, GB, TB whose rungs go $\\times 1{,}000$ - and read an older book's KB honestly by asking which family it means.",
+                  "By the end of this lesson you can run the marketing witness yourself: a drive sold as 1 TB holds $10^{12}/2^{30} = 931.32$ GiB, a gap of $92.68$ GiB; a 500 GB drive shows $465.66$ GiB; and the gap ladder grows $2.34\\%$, $4.63\\%$, $6.87\\%$, $9.05\\%$ as you climb the rungs - nobody stole anything.",
+                  "By the end of this lesson you can audit any arrangement against the 3-2-1 rule - 3 copies (1 original + 2 backups) on at least 2 kinds of media with 1 copy offsite - recite the six-kind media census, and price the optical ladder: CD 700 MB, DVD 4.7 GB, Blu-ray 25 GB.",
+                  "By the end of this lesson you can price password entropy with $E = L \\times \\log_2 N$ (8 lowercase $= 37.60$ bits, 8 full-mix $= 47.63$, 16 lowercase $= 75.21$, 16 full-mix $= 95.27$), say why length beats complexity, and apply the NIST SP 800-63B guidance: minimum 8 characters, systems should allow at least 64, no forced composition rules, no forced rotation.",
+                  "By the end of this lesson you can define encryption, plaintext, ciphertext and key, classify all six members of the malware census - virus, worm, trojan, ransomware, spyware, adware - and sort your digital footprint into active and passive, while reciting the four-item privacy hygiene census."
                 ],
                 "prerequisites": [
                   "cf-file-management-files-folders-and-the-desktop-metaphor",
@@ -28595,8 +28592,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 12050,
-                "readMins": 60,
+                "words": 12411,
+                "readMins": 62,
                 "concepts": [
                   "the chapter in one map: the tree, the contracts, the protection - three lessons, one teaching chain",
                   "the census re-run: the 5-file 6-folder tree, the 8-family 37-extension format census, the 6-member malware census",
@@ -28607,9 +28604,9 @@
                   "the doorsteps recap: what chapter 7 deliberately left closed"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can redraw the chapter's one map - 7.1's tree and paths, 7.2's extension census and magic numbers, 7.3's storage ladder and protections - from memory.",
-                  "By the end of this lesson you can restate the chapter's engine-pinned censuses cold: the 5 files and 6 folders of /home/mira, the 8 families and 37 extensions, the 6 media kinds and the 6 malware members.",
-                  "By the end of this lesson you can re-derive the chapter's arithmetic witnesses: the RLE ratio 4:1 and its 2x failure, the 5.93 MiB bitmap, the 931.32 GiB marketing gap, and the entropy ladder 37.60 to 95.27 bits.",
+                  "By the end of this lesson you can draw the chapter's one map from memory - 7.1's tree and paths, 7.2's extension census and magic numbers, 7.3's storage ladder and protections.",
+                  "By the end of this lesson you can say the chapter's engine-pinned censuses cold: the 5 files and 6 folders of /home/mira, the 8 families and 37 extensions, the 6 media kinds and the 6 malware members.",
+                  "By the end of this lesson you can re-work the chapter's arithmetic witnesses with your own pencil: the RLE ratio 4:1 and its 2x failure, the 5.93 MiB bitmap, the 931.32 GiB marketing gap, and the entropy ladder 37.60 to 95.27 bits.",
                   "By the end of this lesson you can spot the four classic traps on sight - 1000 versus 1024, the hidden extension, the version sort, the lossy-zip myth - and say the repair for each.",
                   "By the end of this lesson you can sit the mixed bench: fifteen questions across all three lessons, at least three of them honest exam-style asks."
                 ],
@@ -28654,13 +28651,13 @@
                 "termsDefined": 26
               }
             ],
-            "words": 44874
+            "words": 46419
           },
           {
             "number": 8,
             "slug": "the-synthesis-and-the-doorstep",
             "title": "The Synthesis and the Doorstep",
-            "summary": "The closing synthesis: security basics every user must own (threats, passwords, backups — the theory lives in Cybersecurity), the computer in society (work, privacy, AI named honestly as the doorstep of the AI family), the whole-machine map from cycle to cloud, and the shelf's roadmap — which door opens next for this reader.",
+            "summary": "Chapter 8 closes the book. First the safety kit every user must own: spotting tricky messages, strong passwords, backups — with the deep theory waiting in the Cybersecurity book. Then the machine set honestly into its world: who is online, what work becomes, what AI really is, and the waste we must mend. Then the whole-machine map: eight stops, one per chapter, redrawn from memory — and the corridor of nine doors, one for each book on the shelf, so this reader always knows which door opens next.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -28672,8 +28669,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 12590,
-                "readMins": 63,
+                "words": 12894,
+                "readMins": 64,
                 "concepts": [
                   "phishing and social engineering: hacking the human, not the machine",
                   "the red-flag census: five warnings printed on every suspicious message",
@@ -28684,12 +28681,12 @@
                   "patching, the exposure window and 3-2-1 as the ransomware answer"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can read the APWG phishing ladder honestly - 963,994 / 877,536 / 932,923 / 989,123 attacks across the four quarters of 2024, summing to 3,763,576, every 2024 quarter below one million - and place Q2 2025's 1,130,393, up 13 per cent (126,469 attacks) on Q1 2025's 1,003,924, in its context.",
-                  "By the end of this lesson you can triage any incoming message against the red-flag census - sender mismatch, urgency pressure, generic greeting, unexpected link or attachment, lookalike domain - and say what to do when any one flag appears: stop and verify out-of-band.",
-                  "By the end of this lesson you can catch a homoglyph at a glance's expense - the rn-for-m swap that turns modern into modem, the digit 1 standing in for the letter l - and unmask the hidden extension invoice.pdf.exe that displays as invoice.pdf (MITRE T1036.007 ground).",
-                  "By the end of this lesson you can carry the entropy law $E = L \\times \\log_2 N$ forward, compute rows such as 47.63 / 71.45 / 75.21 / 94.01 / 95.27 bits, defend the verdict LENGTH BEATS COMPLEXITY (16 lowercase at 75.21 bits beats 8 full-mix at 47.63 bits), and place any password on the attack-time ladder at honestly labelled illustrative rates.",
-                  "By the end of this lesson you can state the factor census - knowledge, possession, inherence - classify any login's checks against it, explain why two-factor authentication breaks the phishing economics, and say honestly why SMS codes are the weakest common channel (SIM swap risk).",
-                  "By the end of this lesson you can run a 3-2-1 backup audit (3 copies, 2 media, 1 offsite - the offline copy being the one the malware cannot reach), explain the exposure window between disclosure and your update, and name the five habits of the safe-habits census."
+                  "By the end of this lesson you can read the APWG phishing ladder honestly. That means the 2024 quarters - 963,994 / 877,536 / 932,923 / 989,123 attacks - and their sum, 3,763,576, with every 2024 quarter below one million. It also means you can place Q2 2025 in context: 1,130,393 attacks, up 13 per cent (126,469 attacks) on Q1 2025's 1,003,924.",
+                  "By the end of this lesson you can check any incoming message against the red-flag census - sender mismatch, urgency pressure, generic greeting, unexpected link or attachment, lookalike domain - and you can say what to do when any one flag appears: stop, and verify out-of-band.",
+                  "By the end of this lesson you can catch a homoglyph before your glance is fooled - the rn-for-m swap that turns modern into modem, the digit 1 standing in for the letter l - and you can unmask the hidden extension invoice.pdf.exe that displays as invoice.pdf (MITRE T1036.007 ground).",
+                  "By the end of this lesson you can carry the entropy law $E = L \\times \\log_2 N$ forward. You can compute rows such as 47.63 / 71.45 / 75.21 / 94.01 / 95.27 bits. You can defend the verdict LENGTH BEATS COMPLEXITY - 16 lowercase at 75.21 bits beats 8 full-mix at 47.63 bits. And you can place any password on the attack-time ladder at honestly labelled illustrative rates.",
+                  "By the end of this lesson you can say the factor census - knowledge, possession, inherence - and sort any login's checks against it. You can explain why two-factor authentication breaks the phishing economics. And you can say honestly why SMS codes are the weakest common channel (SIM swap risk).",
+                  "By the end of this lesson you can run a 3-2-1 backup audit - 3 copies, 2 media, 1 offsite, with the offline copy being the one the malware cannot reach. You can explain the exposure window between disclosure and your update. And you can name the five habits of the safe-habits census."
                 ],
                 "prerequisites": [
                   "cf-unit-7-completion-review"
@@ -28737,8 +28734,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11678,
-                "readMins": 58,
+                "words": 12299,
+                "readMins": 61,
                 "concepts": [
                   "digital divide",
                   "meaningful connectivity",
@@ -28802,8 +28799,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 12801,
-                "readMins": 64,
+                "words": 13443,
+                "readMins": 67,
                 "concepts": [
                   "the whole-machine map: eight stops, one per chapter, redrawn from memory",
                   "the carried-witness law: every number restated and re-derived at the bench",
@@ -28815,11 +28812,11 @@
                   "the book-complete ritual: every layer named, with a number attached"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can redraw THE WHOLE-MACHINE MAP from memory - eight stops, one per chapter, each carrying its witness: I-P-O-S at the cycle, the input-output census with the QWERTY rows $10 + 9 + 7 = 26$ at the devices, one hex digit as 4 bits and ASCII's 128 codes at the bits, the plot census of 12 and the $24 + 8 = 32$ power pins at the box, system versus application at the software, the $4 \\times 8 = 32$ Mbps rate witness at the network, the 5-file 6-folder tree with 8 families holding 37 extensions and the 3-2-1 rule at the files, and the steward who completes the machine.",
-                  "By the end of this lesson you can re-derive the book's carried witnesses at bench speed - the byte arithmetic, the 1024 rung from $2^{10}$ to $2^{40}$ with its widening gap ladder, the six entropy rows of $E = L \\log_2 N$, the magic-number census, and the format census - and you can say, for any number this book taught, which chapter owns it and how the derivation runs.",
-                  "By the end of this lesson you can run the vertical slice for one photograph from camera card to cloud - 12 megapixels as $4000 \\times 3000$ photosites, 36,000,000 raw bytes, 34.33 MiB on the binary ladder, 4 MiB stored as 4,194,304 bytes, 33,554,432 bits on the line, 1.05 seconds at 32 Mbps - and adapt the same eight-leg journey to a different artefact such as a song file.",
-                  "By the end of this lesson you can read the shelf doorstep: name all nine CS doors with their feeding chapters, place the maths-shelf door Arithmetic and Number Systems beside them, explain why the registry order names Digital Logic Design as the next book, and choose honestly among the three reader paths.",
-                  "By the end of this lesson you can perform the book-complete ritual: at any moment, name every layer of the machine you are touching - in order, with a number attached to each - and close with the map redrawn in five sentences."
+                  "By the end of this lesson you can draw THE WHOLE-MACHINE MAP again from memory - eight stops, one per chapter, and every stop carrying its witness. You can say I-P-O-S at the cycle, the input-output census with the QWERTY rows $10 + 9 + 7 = 26$ at the devices, one hex digit as 4 bits and ASCII's 128 codes at the bits, the plot census of 12 and the $24 + 8 = 32$ power pins at the box, system versus application at the software, the $4 \\times 8 = 32$ Mbps rate witness at the network, the 5-file 6-folder tree with 8 families holding 37 extensions and the 3-2-1 rule at the files - and you can name the steward who completes the machine.",
+                  "By the end of this lesson you can re-derive the book's carried witnesses at bench speed - that means fast, with the book closed. You can run the byte arithmetic, climb the 1024 rung from $2^{10}$ to $2^{40}$ with its widening gap ladder, recite the six entropy rows of $E = L \\log_2 N$, and call the magic-number census and the format census - and you can say, for any number this book taught, which chapter owns it and how the derivation runs.",
+                  "By the end of this lesson you can follow the vertical slice for one photograph, all the way from camera card to cloud - 12 megapixels as $4000 \\times 3000$ photosites, 36,000,000 raw bytes, 34.33 MiB on the binary ladder, 4 MiB stored as 4,194,304 bytes, 33,554,432 bits on the line, 1.05 seconds at 32 Mbps - and run the same eight-leg journey on a different artefact, such as a song file.",
+                  "By the end of this lesson you can read the shelf doorstep - the corridor of doors at the end of the shelf. You can name all nine CS doors with their feeding chapters, place the maths-shelf door Arithmetic and Number Systems beside them, say why the registry order names Digital Logic Design as the next book, and choose honestly among the three reader paths.",
+                  "By the end of this lesson you can perform the book-complete ritual - the little closing ceremony of the whole book. At any moment you can name every layer of the machine you are touching, in order, with a number attached to each - and you can close with the map redrawn in five sentences."
                 ],
                 "prerequisites": [
                   "cf-security-basics-for-every-user",
@@ -28868,8 +28865,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 13342,
-                "readMins": 67,
+                "words": 13674,
+                "readMins": 68,
                 "concepts": [
                   "the chapter in one map: the steward (8.1), the honest register (8.2), the synthesis (8.3) - three lessons plus this closing review",
                   "the census re-run: the APWG register, the attack-time ladder, the divide rows, the WEF triangle, the e-waste register",
@@ -28880,11 +28877,11 @@
                   "the whole-book exam corner, honestly labelled, and the terms bank of ten"
                 ],
                 "objectives": [
-                  "By the end of this lesson you can redraw the chapter's one map from memory - 8.1's censuses and ladder, 8.2's registers, 8.3's stops and doors - and say what each quadrant owns.",
-                  "By the end of this lesson you can restate the chapter's engine-pinned numbers cold: the APWG year, the five ladder rungs, the divide rows, the WEF triangle and the e-waste register.",
-                  "By the end of this lesson you can re-derive the chapter's arithmetic on demand: an attack-time cell, a divide gap, an e-waste share, and the ~66-bit bar.",
+                  "By the end of this lesson you can draw the chapter's one map from memory - 8.1's censuses and ladder, 8.2's registers, 8.3's stops and doors - and say what each quadrant owns.",
+                  "By the end of this lesson you can say the chapter's engine-pinned numbers cold: the APWG year, the five ladder rungs, the divide rows, the WEF triangle and the e-waste register.",
+                  "By the end of this lesson you can work out the chapter's arithmetic again on demand: an attack-time cell, a divide gap, an e-waste share, and the ~66-bit bar.",
                   "By the end of this lesson you can place any fact from the book at its stop on the whole-machine map and name the shelf door it feeds.",
-                  "By the end of this lesson you can recite the book census - 8 chapters, 38 lessons, one carried witness each - and close the book honestly.",
+                  "By the end of this lesson you can say the book census like a drumbeat - 8 chapters, 38 lessons, one carried witness each - and close the book honestly.",
                   "By the end of this lesson you can sit the mixed bench: fifteen questions across the chapter and the book, at least three of them honest exam-style asks."
                 ],
                 "prerequisites": [
@@ -28930,7 +28927,7 @@
                 "termsDefined": 10
               }
             ],
-            "words": 50411
+            "words": 52310
           }
         ]
       },
@@ -53585,7 +53582,7 @@
         "description": "The dynamics of engineered links: kinematic pairs, chains and inversions with degrees of freedom; velocity analysis by the instantaneous-centre and relative-velocity methods; acceleration analysis including the Coriolis engine; cams and followers designed against displacement diagrams; toothed gearing from the law of gearing to tooth interference; gear trains — simple, compound and the epicyclic craft; flywheels against turning-moment diagrams and the governor family; balancing of rotating and reciprocating masses; the gyroscopic couple priced on vehicles; and the vibrations arc — free and forced vibration of single-degree-of-freedom systems, damping and resonance, vibration isolation, whirling and critical speeds of shafts. Cross-references Engineering Mechanics (the kinetics engine), Machine Design (gears and brakes at design level) and hands off to Machine Design and Robotics and Automation.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 7,
+        "chaptersWritten": 8,
         "chapters": [
           {
             "number": 1,
@@ -55025,15 +55022,187 @@
             "slug": "balancing",
             "title": "Balancing of Rotating and Reciprocating Masses",
             "summary": "Static and dynamic unbalance; balancing of several masses in different planes by the two-plane correction craft; balancing of a single cylinder and multi-cylinder inline engines — primary and secondary forces and couples; V-engines and radial configurations glanced; partial balancing with its honest residue.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Two-Plane Correction of Rotating Masses",
-              "Reciprocating Engines: Primary and Secondary",
-              "Partial Balancing and the Honest Residue"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "tom-two-plane-correction",
+                "number": "8.1",
+                "title": "Two-Plane Correction of Rotating Masses",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6658,
+                "readMins": 33,
+                "concepts": [
+                  "static balance",
+                  "dynamic balance",
+                  "the force polygon",
+                  "the couple polygon",
+                  "the reference plane",
+                  "two-plane correction",
+                  "the lever rule",
+                  "the wide-plane law"
+                ],
+                "objectives": [
+                  "tell static from dynamic unbalance and price each with our witness numbers",
+                  "close the force polygon and seat the static correction of 1.0 EXACT",
+                  "run the two-plane craft: couple polygon first at the far plane, force polygon second",
+                  "split a single unbalance by the lever rule and choose correction planes by the wide-plane law"
+                ],
+                "prerequisites": [
+                  "tom-sensitiveness-stability-hunting"
+                ],
+                "sources": [
+                  "eng-tm-ch08-rotating-masses-ground",
+                  "eng-tm-ch08-reciprocating-ground",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 15,
+                  "figure": 6,
+                  "heading": 6,
+                  "callout": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "tom-reciprocating-primary-secondary",
+                "number": "8.2",
+                "title": "Reciprocating Engines: Primary and Secondary",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7523,
+                "readMins": 38,
+                "concepts": [
+                  "the reciprocating mass",
+                  "the obliquity ratio",
+                  "the primary force",
+                  "the secondary force",
+                  "the shaking force",
+                  "the inline-4 ledger",
+                  "the force and couple polygons",
+                  "the speed-squared law"
+                ],
+                "objectives": [
+                  "read the slider-crank’s honest acceleration a = r·ω²(cos θ + cos 2θ/n) and split it into its primary and secondary pieces",
+                  "price the primary and secondary force ceilings of engine E8 (1973.920880 N and 493.480220 N) and sample both curves at any crank angle",
+                  "run the four-polygon ledger on the inline-4 (forces and couples at both frequencies) and state its 41800.677463 N secondary verdict",
+                  "apply the speed-squared law to re-price any engine at any speed and argue why the secondary rules at high rpm"
+                ],
+                "prerequisites": [
+                  "tom-two-plane-correction"
+                ],
+                "sources": [
+                  "eng-tm-ch08-reciprocating-ground",
+                  "eng-tm-ch08-wiki-engine-balance",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 19,
+                  "figure": 6,
+                  "heading": 7,
+                  "callout": 3,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "tom-partial-balancing-honest-residue",
+                "number": "8.3",
+                "title": "Partial Balancing and the Honest Residue",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6766,
+                "readMins": 34,
+                "concepts": [
+                  "the balance fraction c",
+                  "the constant residue",
+                  "the min-max choice",
+                  "the hammer blow",
+                  "the V-90 primary balance",
+                  "the radial (n/2) law",
+                  "the Lanchester shafts",
+                  "the honest residue"
+                ],
+                "objectives": [
+                  "Set up the partial-balance model: a rotating balance mass of fraction c opposite the crank, with the bore residue (1−c)·F·cos θ and the cross push c·F·sin θ.",
+                  "Prove the c = ½ constant-residue result: the resultant is F/2 = 986.960440 N at every angle, and state the min-max law F·max(c, 1−c).",
+                  "Run the balance ledgers of the 90° V-twin and the radial-5: one rotating resultant each, killed by one counter-mass (0.5 kg·m and 1.25 kg·m).",
+                  "Size the Lanchester pair on the inline-4: two counter-rotating shafts at twice engine speed carrying 0.013235 kg·m each, cancelling 41800.677463 N EXACT."
+                ],
+                "prerequisites": [
+                  "tom-reciprocating-primary-secondary"
+                ],
+                "sources": [
+                  "eng-tm-ch08-reciprocating-ground",
+                  "eng-tm-ch08-wiki-engine-balance",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 17,
+                  "figure": 6,
+                  "heading": 7,
+                  "callout": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 20947
           },
           {
             "number": 9,
@@ -112903,22 +113072,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 739,
-<<<<<<< HEAD
-      "totalLines": 916931,
-=======
-      "totalLines": 916848,
->>>>>>> df81b4a1 (exam-gap RUN 57: biology cell-biology ch.5 'The Energy Organelles' CLOSED COMPLETE 4 of 4 — the ALL-SUBJECTS rotation slot 2's biology visit (24,894 words: A 6,829 staged / B 6,029 / C 6,010 / D 6,026 orchestrator-written per the empty-death ladder; pin_check_cell5.py 109/109 GREEN pre-prose; verify-cell-ch05.ts 36/36; scoped tsc 0 new; lint 0 new on the lane's files; pack 1,164 written lessons +4 exactly + lib:check PASS; routes 200 x4; topic coverage 874/0; toc-as-lessons 4023/0; SVG audit 0 issues x4 lessons after 17 source fixes riding OOM walls with capped retries; E2E quiz 5/5 live on the seated keys x 4 lessons x desktop/mobile/dark with KaTeX 0 errors, figures, tables, no overflow, console 0; keys A [4,1,1,0,2] / B [2,2,1,4,3] / C [2,1,4,3,4] / D [4,2,0,3,4] whole-book 21 pairwise distinct and library-fresh; research duty: OpenStax Biology 2e ch.7 + ch.8 rows upgraded from official openstax.org with the ch.8-not-ch.10 index correction banked; three orphan >>>>>>> run-56 debris lines dropped line-anchored from the shared ledgers per the run-44 union precedent; pointer -> RUN 58 medical-sciences anatomy ch.7 WHOLE; no token in any file))
+      "srcFilesTracked": 741,
+      "totalLines": 923124,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-<<<<<<< HEAD
-        "src/data/library (content model + books)": 872036,
-=======
-        "src/data/library (content model + books)": 871953,
->>>>>>> df81b4a1 (exam-gap RUN 57: biology cell-biology ch.5 'The Energy Organelles' CLOSED COMPLETE 4 of 4 — the ALL-SUBJECTS rotation slot 2's biology visit (24,894 words: A 6,829 staged / B 6,029 / C 6,010 / D 6,026 orchestrator-written per the empty-death ladder; pin_check_cell5.py 109/109 GREEN pre-prose; verify-cell-ch05.ts 36/36; scoped tsc 0 new; lint 0 new on the lane's files; pack 1,164 written lessons +4 exactly + lib:check PASS; routes 200 x4; topic coverage 874/0; toc-as-lessons 4023/0; SVG audit 0 issues x4 lessons after 17 source fixes riding OOM walls with capped retries; E2E quiz 5/5 live on the seated keys x 4 lessons x desktop/mobile/dark with KaTeX 0 errors, figures, tables, no overflow, console 0; keys A [4,1,1,0,2] / B [2,2,1,4,3] / C [2,1,4,3,4] / D [4,2,0,3,4] whole-book 21 pairwise distinct and library-fresh; research duty: OpenStax Biology 2e ch.7 + ch.8 rows upgraded from official openstax.org with the ch.8-not-ch.10 index correction banked; three orphan >>>>>>> run-56 debris lines dropped line-anchored from the shared ledgers per the run-44 union precedent; pointer -> RUN 58 medical-sciences anatomy ch.7 WHOLE; no token in any file))
+        "src/data/library (content model + books)": 878229,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -113154,12 +113315,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -219667,57 +220190,434 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "17b03eb196a80303849218c170817b1f963cb7fc",
+      "short": "17b03eb1",
+      "date": "2026-12-28 20:40",
+      "message": "CS RUN 77: algorithms ch.7 'Dynamic Programming' CLOSED COMPLETE 4/4 — born-ELI5 swarm (7.2 agent survivor + orchestrator direct-write 7.1/7.3/7.4), pin engine 74/74 before prose, verify-cs-alg-ch07 79/79, tsc 0, eslint 0, pack 1165 (+4), build exit 0 (attempt 2), routes 200 x5, keys FREE vs 477-lesson bank — CLRS ch.15 + GATE DP ground, ledgers + pointer re-pointed to RUN 78 DEBT-FIRST",
+      "filesChanged": 33,
+      "insertions": 7410,
+      "deletions": 51,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 70,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 729,
+          "del": 32
+        },
+        {
+          "path": "docs/research/algo-ch07-wip/COMMON_SPEC.md",
+          "add": 135,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch07-wip/assemble_cs77.py",
+          "add": 202,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch07-wip/clrs3e-ch15-ref.txt",
+          "add": 1828,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch07-wip/part-alg71-a.ts",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch07-wip/part-alg71-b.ts",
+          "add": 149,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch07-wip/part-alg71-c.ts",
+          "add": 102,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch07-wip/part-alg72-a.ts",
+          "add": 178,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch07-wip/part-alg72-b.ts",
+          "add": 196,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch07-wip/part-alg72-c.ts",
+          "add": 310,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch07-wip/part-alg73-a.ts",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch07-wip/part-alg73-b.ts",
+          "add": 144,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch07-wip/part-alg73-c.ts",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch07-wip/part-alg74-a.ts",
+          "add": 94,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch07-wip/part-alg74-b.ts",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch07-wip/part-alg74-c.ts",
+          "add": 105,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch07-wip/patch_cs77.py",
+          "add": 173,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch07-wip/pin_check_alg7.py",
+          "add": 308,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch07-wip/spec-alg701.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch07-wip/spec-alg702.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch07-wip/spec-alg703.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch07-wip/spec-alg704.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/book.ts",
+          "add": 2,
+          "del": 15
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/ch-07.ts",
+          "add": 2157,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.alg-ch07.json",
+          "add": 5,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "32c762f08950d226df926aee272fa85cb56d9fa5",
+      "short": "32c762f0",
+      "date": "2026-12-28 20:41",
+      "message": "CS RUN 77: push record — SYNCED 17b03eb1 (first attempt, ls-remote == HEAD) — no token",
+      "filesChanged": 2,
+      "insertions": 6,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 3,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7220adeb2ddaac1d7227b823facc46eb52a4ff4a",
+      "short": "7220adeb",
+      "date": "2026-12-28 21:52",
+      "message": "exam-gap RUN 57: biology cell-biology ch.5 'The Energy Organelles' CLOSED COMPLETE 4 of 4 — the ALL-SUBJECTS rotation slot 2's biology visit (24,894 words: A 6,829 staged / B 6,029 / C 6,010 / D 6,026 orchestrator-written per the empty-death ladder; pin_check_cell5.py 109/109 GREEN pre-prose; verify-cell-ch05.ts 36/36; scoped tsc 0 new; lint 0 new on the lane's files; pack 1,164 written lessons +4 exactly + lib:check PASS; routes 200 x4; topic coverage 874/0; toc-as-lessons 4023/0; SVG audit 0 issues x4 lessons after 17 source fixes riding OOM walls with capped retries; E2E quiz 5/5 live on the seated keys x 4 lessons x desktop/mobile/dark with KaTeX 0 errors, figures, tables, no overflow, console 0; keys A [4,1,1,0,2] / B [2,2,1,4,3] / C [2,1,4,3,4] / D [4,2,0,3,4] whole-book 21 pairwise distinct and library-fresh; research duty: OpenStax Biology 2e ch.7 + ch.8 rows upgraded from official openstax.org with the ch.8-not-ch.10 index correction banked; three orphan >>>>>>> run-56 debris lines dropped line-anchored from the shared ledgers per the run-44 union precedent; pointer -> RUN 58 medical-sciences anatomy ch.7 WHOLE; no token in any file)",
+      "filesChanged": 24,
+      "insertions": 4868,
+      "deletions": 234,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 10,
+          "del": 1
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 2
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 9,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 6,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 2
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 447,
+          "del": 211
+        },
+        {
+          "path": "docs/research/cell-ch05-wip/CELL_CH05_MASTER_PLAN.md",
+          "add": 74,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cell-ch05-wip/check_cell5_all.ts",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cell-ch05-wip/pin_check_cell5.py",
+          "add": 276,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cell-ch05-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cell-ch05-wip/seated_keys.json",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cell-ch05-wip/spec-cell501.md",
+          "add": 164,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cell-ch05-wip/spec-cell502.md",
+          "add": 147,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cell-ch05-wip/spec-cell503.md",
+          "add": 154,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cell-ch05-wip/spec-cell504.md",
+          "add": 159,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cell5.py",
+          "add": 193,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cell5-lesson.page.js",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cell5.sh",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_cell5_keys.py",
+          "add": 68,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cell-ch05.ts",
+          "add": 190,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/biology/cell-biology/book.ts",
+          "add": 11,
+          "del": 13
+        },
+        {
+          "path": "src/data/library/books/biology/cell-biology/ch-05.ts",
+          "add": 2735,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.cell-ch05.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "30870b219f902ce16d4d0d16e9d21282e9eae422",
+      "short": "30870b21",
+      "date": "2026-12-28 21:55",
+      "message": "exam-gap RUN 57 push record — the non-fast-forward rebase (CS RUN 77 landed mid-fire), union-resolved on the remote base, re-gated, retry synced 32c762f0..7220adeb, ls-remote verified — no token",
+      "filesChanged": 1,
+      "insertions": 3,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 3,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "66b44a7639827f1c97e220bb2853c5834fd2a485",
+      "short": "66b44a76",
+      "date": "2026-12-28 21:56",
+      "message": "eng run 51 ship: theory-of-machines ch.8 'Balancing of Rotating and Reciprocating Masses' CLOSED COMPLETE 3 of 3 — seat 8.2 'Reciprocating Engines: Primary and Secondary' (tom802) landed whole FIRST-TRY by the fast-tier swarm seat on the banked spec spec-tom802.md (born-ELI5 amendment 17, 7,523 counted words, 6 body + 3 solution-figure placements, census 3/3/3/3/2/1, key [3,0,2,2,1] seated); seat 8.3 'Partial Balancing and the Honest Residue' (tom803) authored whole by orchestrator direct-write on the banked spec spec-tom803.md after the wave's second seat died empty twice across the fast tier (the degraded-gateway law; the RUN 47-50 precedent) — born-ELI5, 6,766 counted words, 6+2 figures, census 3/3/3/3/2/1, key [0,2,0,4,1] seated, the chapter's ledger + the ch.9 hand-off written in-prose; assemble_tm8_close.py (idempotent) folded plannedLessons, chapter8 status 'complete', book.ts census -> 'ch.8 COMPLETE (3 of 3 — closed ENG RUN 51, all three seats BORN ELI5)' + 17 planned remaining; the RUN-50 DEBT-FIRST riders PAID inside the 3-seat battery scripts/e2e-tm8.sh (8.1 e2e desktop 1280 + mobile 390 + dark, quiz 5/5 LIVE on [4,3,0,0,2]); the amendment-16 SVG audit 15 flagged figure instances FIXED AT SOURCE (801 F1/F2/F3/F4/S2 incl. the 480->330 px/m rescale, 802 F1/S1, 803 F1-F6+S1 incl. the 260->110 px/unit walk rescale and the S1 re-map) -> re-audit 0 issues x3 lessons; pin_check_tm8.py 156/156; verify-tm-ch08.ts GROWN to three seats 52/52 ALL GREEN (closed-state asserts); scoped tsc 0 (tsconfig.tm-ch08.json, the 4 GB wall law); eslint 0 new (sibling-lane scratch untouched); lib:pack v157 1163 (+2 exactly) + lib:check PASS; BUILD 0; e2e 3/3 LESSON OK (keys live 5/5 x desktop/mobile/dark, KaTeX 0, console 0, overflow 0, raw-$ 0, caret 0); VLM 6 shots light+dark 4 CLEAN + 2 viewport-fold flags disproven by the tall-capture probe (0 confirmed defects); no token in any file",
+      "filesChanged": 9,
+      "insertions": 2975,
+      "deletions": 110,
+      "files": [
+        {
+          "path": "docs/research/tm-ch08-wip/part-tom801.ts",
+          "add": 36,
+          "del": 34
+        },
+        {
+          "path": "docs/research/tm-ch08-wip/part-tom802.ts",
+          "add": 670,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch08-wip/part-tom803.ts",
+          "add": 609,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_tm8_close.py",
+          "add": 161,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-tm8.sh",
+          "add": 105,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-tm-ch08.ts",
+          "add": 20,
+          "del": 14
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/book.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/ch-08.ts",
+          "add": 1358,
+          "del": 57
+        },
+        {
+          "path": "tsconfig.tm-ch08.json",
+          "add": 11,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 260,
+    "chaptersWritten": 262,
     "chaptersInProgress": 0,
-<<<<<<< HEAD
-    "lessonsWritten": 1165,
-    "wordsAuthored": 8946936,
-    "termsDefined": 10349,
-    "quizItems": 5825,
-    "exerciseQuestions": 13461,
+    "lessonsWritten": 1171,
+    "wordsAuthored": 8986119,
+    "termsDefined": 10397,
+    "quizItems": 5855,
+    "exerciseQuestions": 13551,
     "blockTotals": {
-      "para": 27090,
-      "callout": 7222,
-      "heading": 7726,
-      "list": 1003,
-      "terms": 1482,
+      "para": 27310,
+      "callout": 7251,
+      "heading": 7764,
+      "list": 1009,
+      "terms": 1488,
       "image": 157,
-      "equation": 1332,
-      "figure": 4401,
-      "derivation": 1816,
-      "table": 2369,
-      "example": 3927,
-      "quiz": 1165,
-      "exercises": 1169,
+      "equation": 1335,
+      "figure": 4430,
+      "derivation": 1822,
+      "table": 2379,
+      "example": 3938,
+      "quiz": 1171,
+      "exercises": 1175,
       "formula": 3254,
-=======
-    "lessonsWritten": 1164,
-    "wordsAuthored": 8928068,
-    "termsDefined": 10355,
-    "quizItems": 5820,
-    "exerciseQuestions": 13458,
-    "blockTotals": {
-      "para": 27016,
-      "callout": 7216,
-      "heading": 7715,
-      "list": 1005,
-      "terms": 1482,
-      "image": 156,
-      "equation": 1334,
-      "figure": 4386,
-      "derivation": 1813,
-      "table": 2367,
-      "example": 3930,
-      "quiz": 1164,
-      "exercises": 1168,
-      "formula": 3243,
->>>>>>> df81b4a1 (exam-gap RUN 57: biology cell-biology ch.5 'The Energy Organelles' CLOSED COMPLETE 4 of 4 — the ALL-SUBJECTS rotation slot 2's biology visit (24,894 words: A 6,829 staged / B 6,029 / C 6,010 / D 6,026 orchestrator-written per the empty-death ladder; pin_check_cell5.py 109/109 GREEN pre-prose; verify-cell-ch05.ts 36/36; scoped tsc 0 new; lint 0 new on the lane's files; pack 1,164 written lessons +4 exactly + lib:check PASS; routes 200 x4; topic coverage 874/0; toc-as-lessons 4023/0; SVG audit 0 issues x4 lessons after 17 source fixes riding OOM walls with capped retries; E2E quiz 5/5 live on the seated keys x 4 lessons x desktop/mobile/dark with KaTeX 0 errors, figures, tables, no overflow, console 0; keys A [4,1,1,0,2] / B [2,2,1,4,3] / C [2,1,4,3,4] / D [4,2,0,3,4] whole-book 21 pairwise distinct and library-fresh; research duty: OpenStax Biology 2e ch.7 + ch.8 rows upgraded from official openstax.org with the ch.8-not-ch.10 index correction banked; three orphan >>>>>>> run-56 debris lines dropped line-anchored from the shared ledgers per the run-44 union precedent; pointer -> RUN 58 medical-sciences anatomy ch.7 WHOLE; no token in any file))
       "algorithm": 587,
       "definition": 3,
       "theorem": 1,

@@ -5955,5 +5955,58 @@
   "e2e": "the RUN-5 debt CLEARED first (5.2 live quiz 5/5 on [2,3,0,1,3] + mobile 390 + ch.5 VLM PASS); the per-lesson-boot battery 12/12 lessons PASS live (desktop quiz 5/5 on the seated keys, KaTeX, console 0, overflow 0 at 1280+390; the battery A-E letters fix — ch.6-8 quizzes carry five-option questions); the OOM wall ridden honestly x3 (6.R/7.R/8.3 boots kernel-killed mid-battery, each PASSED on a fresh-boot retry); VLM samples PASS light+dark x3 chapters (6.1, 7.1, 8.1)",
   "bookClose": "the description + subtitle re-voiced per the voice laws (every doorstep reference kept); routes smoke 200 (home + book + 2 lesson routes, fresh-content proof: the re-voiced subtitle served); the queue marked done; pointer -> RUN 7: data-structures (9 chapters) whole-book",
   "step0": "the recycled-box pull at scale: stale HEAD (figures-run-32 era) with a later-content tree — every file blob-hash-classified vs origin/main BEFORE the hard-sync (162 mods + 3,089 untracked, ALL identical-or-stale, ZERO novel) — sync to 1504f3b5 lost nothing; anonymous fetch first-try"
+ },
+ "engRun51": {
+  "date": "2026-12-29",
+  "run": "ENG RUN 51 (job 551676, the 01:35 IST fire, trace cron-agent-loop-202612290405)",
+  "deliverable": "theory-of-machines ch.8 'Balancing of Rotating and Reciprocating Masses' CLOSED COMPLETE 3 of 3 — seat 8.2 (tom802) landed whole FIRST-TRY by the fast-tier swarm seat on the banked spec; seat 8.3 (tom803) authored by orchestrator direct-write on the banked spec after the wave's second seat died empty twice (the degraded-gateway law); both BORN ELI5; the RUN-50 DEBT-FIRST riders (8.1 e2e + amendment-16 SVG audit + VLM sample) paid in full inside the 3-seat battery",
+  "seats": {
+   "8.2": {
+    "id": "tom-reciprocating-primary-secondary",
+    "born_eli5": true,
+    "key": [
+     3,
+     0,
+     2,
+     2,
+     1
+    ],
+    "census": [
+     3,
+     3,
+     3,
+     3,
+     2,
+     1
+    ],
+    "words": 7523,
+    "figures": "6 body + 3 solution placements (S1 x2, S2)",
+    "registers": "E8 (F 1973.920880 N primary, 493.480220 N secondary, a_max 493.480220 m·s⁻², ×25 speed law 49348.022005/12337.005501 N, n=3/6 variants) + I4 inline-4 (primary forces/couples + secondary couples 0 EXACT, secondary 41800.677463 N) + I3 glance (couple 7384.891510 / 1881.030486 N·m)"
+   },
+   "8.3": {
+    "id": "tom-partial-balancing-honest-residue",
+    "born_eli5": true,
+    "key": [
+     0,
+     2,
+     0,
+     4,
+     1
+    ],
+    "census": [
+     3,
+     3,
+     3,
+     3,
+     2,
+     1
+    ],
+    "words": 6766,
+    "figures": "6 body + 2 solution",
+    "registers": "B8 partial balance (c=½ constant residue 986.960440 N, m_B 2.5 kg @ 0.10 m, min-max law bottoms at ½, hammer blow) + V90 (resultant 1973.920880 N constant, one-mass kill 0.5 kg·m, diagonal secondary 697.886420 N) + R5 radial (2.5·F = 4934.802201 N, kill 1.25 kg·m) + Lanchester (2ω shafts, 0.013235 kg·m each, cancellation 41800.677463 N EXACT)"
+   }
+  },
+  "gates": "pin_check_tm8.py 156/156; verify-tm-ch08.ts 52/52 (grown to three seats, closed-state asserts); scoped tsc 0; eslint 0 new; lib:pack v157 1163 (+2 exactly) + lib:check PASS; BUILD 0; e2e-tm8.sh 3/3 LESSON OK (desktop+mobile+dark, quiz 5/5 LIVE on the seated keys, KaTeX/console/overflow/raw-$/caret all 0); amendment-16 SVG audit 0 issues ×3 after 15 at-source fixes; VLM 6 shots 4 CLEAN + 2 viewport-fold flags disproven (tall-capture probe)",
+  "deferrals": "none riding RUN 52 — the riders are paid; ch.9 'The Gyroscopic Couple' opens RUN 52 as the whole-chapter job (reference-scan-first ≥2 sources ≥1 real book, pin_check_tm9.py before prose, born-ELI5 specs, wave with the direct-write fallback)"
  }
 }
