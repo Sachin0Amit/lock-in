@@ -11,17 +11,17 @@ import { chapter8 } from './ch-08'
 /**
  * Theory of Machines — the third book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN PROGRESS (ENG RUN 50, 2026-12-28) — ch.1 'Mechanisms and Inversion'
+ * STATUS: IN PROGRESS (ENG RUN 51, 2026-12-29) — ch.1 'Mechanisms and Inversion'
  * COMPLETE (4 of 4), ch.2 'Velocity Analysis' COMPLETE (3 of 3) and ch.3 'Acceleration Analysis' COMPLETE (4 of 4) and
  * ch.4 'Cams and Followers' COMPLETE (3 of 3) and
  * ch.5 'Toothed Gearing' COMPLETE (3 of 3) and
  * ch.6 'Gear Trains' COMPLETE (2 of 2 — closed ENG RUN 46) and
  * ch.7 'Flywheels, Turning Moments and Governors' COMPLETE
  * (3 of 3 — closed ENG RUN 49, seat 7.3 BORN ELI5) and ch.8
- * 'Balancing of Rotating and Reciprocating Masses' OPEN
- * (1 of 3 — staged ENG RUN 50: 8.1 shipped BORN ELI5, 8.2-8.3
- * banked for RUN 51); ch.9 'The Gyroscopic Couple' through
- * ch.10 'Vibrations' planned (19 planned lessons remaining).
+ * 'Balancing of Rotating and Reciprocating Masses' COMPLETE
+ * (3 of 3 — closed ENG RUN 51, all three seats BORN ELI5);
+ * ch.9 'The Gyroscopic Couple' through ch.10 'Vibrations'
+ * planned (17 planned lessons remaining).
  * Lesson ids use the `tom-` prefix (verified unused across all existing ids).
  *
  * POSITIONING (no-duplication contract): Theory of Machines owns mechanism kinematics, gearing, governors, balancing, gyroscopics and vibrations. Machine Design grows the element design (gear tooth as a loaded member, brake capacity); Engineering Mechanics owns the bare kinetics theorems; Robotics and Automation inherits the kinematic machinery for manipulators; the vibrations arc serves every branch that spins or oscillates.
