@@ -1,0 +1,103 @@
+lesson_4.3
+{
+ "blockCounts": {
+  "algorithm": 1,
+  "callout": 10,
+  "derivation": 2,
+  "equation": 4,
+  "example": 8,
+  "exercises": 1,
+  "figure": 4,
+  "formula": 5,
+  "heading": 9,
+  "image": 1,
+  "list": 1,
+  "para": 32,
+  "quiz": 1,
+  "table": 4,
+  "terms": 2
+ },
+ "blockKindSeq": "heading>para>image>para>para>callout>para>equation>example>para>list>para>heading>para>callout>callout>para>callout>table>example>para>terms>heading>para>callout>para>equation>example>para>figure>table>para>heading>para>figure>para>table>para>example>para>example>example>algorithm>heading>para>derivation>equation>figure>derivation>para>callout>heading>para>callout>para>figure>para>example>callout>equation>para>para>terms>heading>para>callout>para>table>para>example>heading>para>para>para>heading>para>callout>formula>formula>formula>formula>formula>para>quiz>exercises",
+ "concepts": [
+  "the impossible wish: fast, big, cheap - pick two",
+  "RAM and ROM named honestly",
+  "DRAM 1T1C, SRAM 6T and the 64 ms refresh",
+  "the latency census 0.5 ns to 150 ms",
+  "the human ladder at the one-second baseline",
+  "RAMAC 1956 and the storage shelf\u2019s history",
+  "temporal and spatial locality"
+ ],
+ "exerciseAnswers": [
+  "Hence the two lines to carry: same time for every address; contents lost at power-off",
+  "Hence ROM survives power-off, and the cloth that fills its job today is flash",
+  "Hence the order stands: registers, L1, RAM, SSD, HDD, cloud - fastest at the top, as the diagram shows",
+  "Hence the pair to carry: temporal locality - used once, used again soon; spatial locality - used once, its neighbours are wanted",
+  "Hence the ratio is 14, and it survives the rescaling untouched: L2 costs 14 s",
+  "Hence the pair is 200 x L1 and 14.2857 x L2, and they compose to the same rung",
+  "Hence 1,500 RAM waits fit inside one SSD random read - the first rung of the shelf below the warehouse",
+  "Hence 15 seeks and 300,000,000 L1 answers fit inside one ocean round trip",
+  "Hence the human wait is 300,000 s = 3.472222 days - a long weekend for one flash read",
+  "Hence one seek costs 231.481481 days = 7.605141 months - about 7.6 months in prose",
+  "Hence 15.625 refresh visits per row per second, inside each 64 ms window",
+  "Hence the chain reads 14, then 14.2857 (or 200 x L1), then 1,500, then 66.6667, then 15 x HDD - the diagram draws each rung against the one above",
+  "Hence 5,000,000 x 6/8 = 3,750,000 bytes, and 3,750,000 / 50 = 75,000 bytes per platter - the diagram lays the chain out chip by chip",
+  "Hence the bills are 150 ms and 10 s, and one ocean round trip buys time for 1,500,000 RAM fetches",
+  "Hence reader A\u2019s hit fraction is 90% (10.45 ns) and reader B\u2019s is 0% (100 ns) - the diagram plots both on one axis"
+ ],
+ "id": "cf-the-first-memory-hierarchy",
+ "number": "4.3",
+ "objectivesCount": 6,
+ "prereq": [
+  "cf-the-processor-named-honestly"
+ ],
+ "quizKeys": [
+  1,
+  3,
+  0,
+  2,
+  2
+ ],
+ "sources": [
+  "cs-cf-web-ground-ch04"
+ ],
+ "svgAndImageHashes": [
+  "be7584427904f724",
+  "b02c283a46a8b72a",
+  "97bb0dec36599aa2",
+  "958d4c8d1b8a4b87",
+  "97fa77fb7e780520"
+ ],
+ "tableShapes": [
+  [
+   3,
+   5
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   5,
+   4
+  ]
+ ],
+ "termNames": [
+  "random access",
+  "volatile memory",
+  "non-volatile memory",
+  "RAM",
+  "ROM",
+  "firmware",
+  "cache hit",
+  "cache miss",
+  "temporal locality",
+  "spatial locality",
+  "hit fraction",
+  "cache line"
+ ],
+ "title": "The First Memory Hierarchy"
+}

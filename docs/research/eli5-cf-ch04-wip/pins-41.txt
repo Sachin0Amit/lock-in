@@ -1,0 +1,107 @@
+lesson_4.1
+{
+ "blockCounts": {
+  "algorithm": 1,
+  "callout": 10,
+  "derivation": 2,
+  "equation": 3,
+  "example": 8,
+  "exercises": 1,
+  "figure": 4,
+  "formula": 7,
+  "heading": 6,
+  "image": 1,
+  "list": 1,
+  "para": 30,
+  "quiz": 1,
+  "table": 3,
+  "terms": 3
+ },
+ "blockKindSeq": "heading>para>image>para>callout>para>para>list>para>table>para>callout>heading>para>para>para>para>figure>para>callout>para>callout>terms>heading>para>callout>para>table>para>equation>equation>example>example>figure>para>equation>derivation>example>derivation>para>example>callout>callout>callout>terms>heading>para>figure>para>para>para>para>para>para>para>table>para>example>example>algorithm>terms>heading>para>para>figure>example>callout>heading>para>example>callout>para>formula>formula>formula>formula>formula>formula>formula>quiz>exercises",
+ "concepts": [
+  "the motherboard as the main printed circuit board",
+  "the city-plan metaphor: roads, plots, utilities, districts",
+  "form factors as contracts: ATX, microATX, Mini-ITX",
+  "the exact area arithmetic: 0.800000 and its chain",
+  "the plots: socket, DIMM slots, PCIe slots, chipset",
+  "firmware, the CMOS coin cell and the VRM",
+  "the 24-pin and 8-pin feeds; one clock for the city"
+ ],
+ "exerciseAnswers": [
+  "Hence the motherboard is the main printed circuit board, carrying the processor, memory, chipset and expansion slots, and interconnecting them with printed copper traces",
+  "Hence a form factor is the contract fixing size, mounting holes and I/O layout - ATX (Intel, 1995, 305 x 244 mm), microATX (1996, at most 244 mm square), Mini-ITX (VIA Technologies, 2001, 170 x 170 mm)",
+  "Hence the six plots are the socket, the DIMM slots (288 pins each), the PCIe slots, the chipset, the CR2032 coin and the 24-pin main lead",
+  "Hence the CMOS cell is a CR2032 3 V lithium coin cell keeping the real-time clock and the settings alive while the machine sleeps",
+  "Hence the areas are 74,420, 59,536 and 28,900 mm2 - 744.2, 595.36 and 289 cm2",
+  "Hence microATX = 0.800000 of ATX exactly, ATX = 1.25 x microATX, and the compact hop surrenders 14,884 mm2",
+  "Hence the shares are 0.388336 of ATX and 0.485421 of microATX, and 0.485421 x 0.800000 = 0.388336",
+  "Hence 135 mm of length and 74 mm of depth stay spare, 45,520 mm2 stays free - 0.611663531 of the ATX face",
+  "Hence ATX land holds 2.575087 small districts (16,620 mm2 left) and microATX land holds 2.060069 (30,636 mm2 left)",
+  "Hence four slots wire 1,152 memory pins - 144 per face per module - against the 32 power pins: a 36-times-wider front door",
+  "Hence the 24-pin main and the 8-pin CPU feed (32 pins together) both land at the VRM bank, which steps the supply down before the socket",
+  "Hence the signal travels through a via - a drilled, plated tube - across a stack commonly 6 to 10 layers, under a solder mask that gives the board its colour",
+  "Hence 74,420 and 28,900 mm2; shares 0.388336 and 0.485421; land saved 45,520 mm2; stacking count 2.575087",
+  "Hence the gaps are 1 and 5 years, Nehalem lands 27 years after the planar board, and the vantages are 45, 31 and 25 years",
+  "Hence the claim is corrected to exactly 0.800000 - 80.0 percent of ATX land, not about three-quarters"
+ ],
+ "id": "cf-the-motherboard-the-city-plan",
+ "number": "4.1",
+ "objectivesCount": 6,
+ "prereq": [
+  "cf-the-basic-structure-and-operation-of-the-computer"
+ ],
+ "quizKeys": [
+  2,
+  0,
+  3,
+  1,
+  3
+ ],
+ "sources": [
+  "cs-cf-web-ground-ch04"
+ ],
+ "svgAndImageHashes": [
+  "b925ca96f1996fe5",
+  "e7d20e67ddda5f7d",
+  "faddf2aaeacefd54",
+  "9b5ab5f92ac34b13",
+  "767f27197657c3ba"
+ ],
+ "tableShapes": [
+  [
+   3,
+   4
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   3,
+   7
+  ]
+ ],
+ "termNames": [
+  "motherboard",
+  "printed circuit board",
+  "trace",
+  "via",
+  "solder mask",
+  "planar board",
+  "form factor",
+  "ATX",
+  "microATX",
+  "Mini-ITX",
+  "mounting holes",
+  "I/O panel layout",
+  "CPU socket",
+  "DIMM slot",
+  "PCIe slot",
+  "chipset",
+  "northbridge and southbridge",
+  "firmware chip",
+  "CMOS cell",
+  "VRM"
+ ],
+ "title": "The Motherboard: the City Plan"
+}

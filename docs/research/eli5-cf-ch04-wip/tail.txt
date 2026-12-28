@@ -1,0 +1,12 @@
+export const chapter4: Chapter = {
+  number: 4,
+  slug: 'inside-the-box',
+  title: 'Inside the Box',
+  summary:
+    'The motherboard as a city plan, the processor named honestly (cores, clock, cache — the vocabulary without the architecture theory), the first memory hierarchy (RAM, ROM, the storage ladder from registers to the cloud), and how the pieces talk: buses and ports at the first-meeting level; Computer Organization and Architecture takes the theory door.',
+  status: 'complete',
+  lessons: [
+    lesson41, lesson42, lesson43, lesson44, lesson4R,
+  ],
+  plannedLessons: [],
+}

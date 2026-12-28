@@ -1,0 +1,54 @@
+import type { Chapter, Lesson } from '../../../types'
+
+/**
+ * Computer Fundamentals — chapter 4 "Inside the Box" (CLOSED COMPLETE
+ * by the CS RUN 8 swarm, 2026-11-26, under the whole-chapter cadence).
+ * The honest shape across the two fires: RUN 7 shipped 4.3 'The First
+ * Memory Hierarchy' (128/128), 4.4 'Buses and Ports: How the Pieces
+ * Talk' (83/83) and the 4.R 'Unit 4 Completion Review' (84/84) whole
+ * under the time-budget law; RUN 8 shipped the two deferred seats —
+ * 4.1 'The Motherboard: the City Plan' (117/117) and 4.2 'The
+ * Processor Named Honestly' (83/83) — and closed the census: five
+ * lessons, plannedLessons empty, chapter COMPLETE.
+ *
+ * PROVENANCE: ground = the sanctioned internet fallback (the Drive
+ * holds no Computer Fundamentals source — the standing honest note in
+ * docs/research/CS_TOC_SURVEY.md): the 2026-11-25 web-verified pins
+ * (ATX 1995; Mini-ITX VIA 2001; the 0.800000 microATX ratio; Nehalem
+ * 2008; Dennard 1966/patent 3,387,286 1968; RAMAC 14 September 1956;
+ * 4004 15 November 1971; Moore 19 April 1965; the May 2005 dual-core
+ * month; USB/HDMI/SATA/PCIe censuses; the Dean latency ladder) banked
+ * under citation key `cs-cf-web-ground-ch04`,
+ * docs/project/SOURCE_LOG.md. STUDY-NEVER-REPRODUCE absolute: every
+ * roster, witness, figure, Illustration, quiz item and exercise below
+ * is OUR OWN, engine-pinned in scripts/verify-cs-book2-ch04.ts (which
+ * re-runs the five verify-first harnesses against THIS file and closes
+ * with the closed-chapter census).
+ */
+/**
+ * part-cf41.ts — CS RUN 8 seat cf41 (the CITY-PLAN lesson).
+ *
+ * Lesson 4.1 'The Motherboard: the City Plan' of Computer Fundamentals
+ * chapter 4 'Inside the Box'. The board as the addressable ground the
+ * chapter's map is drawn on: the definition (main PCB carrying the
+ * processor, memory, chipset and expansion slots, interconnected by
+ * printed copper traces), the city-plan metaphor priced row by row
+ * (roads = traces and buses, plots = sockets and slots, utilities =
+ * power and the CR2032 coin, districts = form factors), the PCB itself
+ * (multi-layer copper, vias, solder mask, the IBM PC's August 1981
+ * planar board), the form-factor contracts with their exact arithmetic
+ * (ATX 1995 Intel 305 x 244 = 74,420 mm2; microATX 1996 244 square =
+ * 59,536 mm2 = EXACTLY 0.800000 of ATX; Mini-ITX 2001 VIA 170 square =
+ * 28,900 mm2 = 0.388336 of ATX = 0.485421 of microATX), the plot census
+ * (ZIF socket, 288-pin DIMMs, PCIe, the chipset with the Nehalem 2008
+ * line, firmware, CMOS, VRM), and the power-and-pulse pair (24-pin main
+ * + 8-pin CPU; one clock, priced in 4.2).
+ *
+ * Every number printed here is pinned green by v-cf41.ts (60 engine
+ * checks ran GREEN before this prose was written; the pin block closes
+ * the ring). All figures are self-contained computed SVGs in the house
+ * palette; every geometry constant is derived, never eyeballed.
+ * Study-never-reproduce: every roster, figure, Illustration, quiz item
+ * and exercise is OUR OWN.
+ */
+

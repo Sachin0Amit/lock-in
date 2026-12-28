@@ -1,0 +1,91 @@
+lesson_4.2
+{
+ "blockCounts": {
+  "algorithm": 1,
+  "callout": 16,
+  "derivation": 1,
+  "equation": 2,
+  "example": 9,
+  "exercises": 1,
+  "figure": 4,
+  "formula": 5,
+  "heading": 8,
+  "image": 1,
+  "list": 1,
+  "para": 30,
+  "quiz": 1,
+  "table": 1,
+  "terms": 1
+ },
+ "blockKindSeq": "para>image>para>callout>para>para>list>para>figure>para>algorithm>callout>heading>para>para>callout>heading>para>callout>equation>example>para>callout>para>example>example>para>figure>heading>para>callout>para>para>heading>callout>para>para>figure>example>para>example>callout>para>callout>heading>para>callout>para>derivation>equation>para>example>figure>para>example>callout>heading>para>callout>para>table>para>para>example>callout>heading>para>callout>para>callout>example>heading>para>callout>terms>formula>formula>formula>formula>formula>quiz>exercises",
+ "concepts": [
+  "the honest contract: fetch, decode, execute, write back",
+  "the clock: cycles per second, the metronome priced",
+  "the gigahertz race and the heat wall that ended it",
+  "cores: from one worker to a team, 4 x 3 = 12 GHz summed",
+  "Moore's law: 19 April 1965, revised 1975, doubling every two years",
+  "cache: the pocket, SRAM at six transistors a bit",
+  "threads and SMT: two streams, not two cores"
+ ],
+ "exerciseAnswers": [
+  "fetch, decode, execute, write back - take, read, do, keep",
+  "one 3 GHz cycle lasts 0.3333333 ns",
+  "15 November 1971; 2,300 transistors; 740 kHz = 740,000 cycles/s",
+  "6 GHz summed, only for parallelisable work",
+  "48 transistors vs 16 parts per byte; 6x per bit",
+  "0.5 ns and 0.25 ns; the 5 GHz beat is 5x shorter than the 1 GHz beat",
+  "1351.3514 times; exactly one-fifth of the 6756.7568 pin",
+  "16 streams on 8 cores; 19.2 GHz summed",
+  "L1 tens of KB private per core; L2 hundreds of KB to a few MB private; L3 tens of MB shared",
+  "2,300 x 2\u00b9\u2070 = 2,355,200 transistors for 1991",
+  "first four finish at 3 s; the fifth at 6 s - the fifth waits for a free worker",
+  "2,300 x 2\u00b2\u2075 = 77,175,193,600 for 2021; doubled, it gives the 154,350,387,200 pin",
+  "1.151869; 15.186856 percent; 20,350,387,200 transistors",
+  "10,358,279,142,952,140,800 predicted; exactly 2\u00b2\u2076 = 67,108,864 times the revised prediction",
+  "4004 (15 Nov 1971, 740 kHz) - AMD 1 GHz first (6 Mar 2000), Intel two days later - heat wall - May 2005 dual-core month; 6756.7568 beats per 4004 beat"
+ ],
+ "id": "cf-the-processor-named-honestly",
+ "number": "4.2",
+ "objectivesCount": 5,
+ "prereq": [
+  "cf-the-motherboard-the-city-plan"
+ ],
+ "quizKeys": [
+  3,
+  0,
+  1,
+  2,
+  1
+ ],
+ "sources": [
+  "cs-cf-web-ground-ch04"
+ ],
+ "svgAndImageHashes": [
+  "ff8efe44169ed9d7",
+  "68aeb6c8a226602d",
+  "231059c5dcaaf235",
+  "ba511eef70769886",
+  "372b500486d78f0e"
+ ],
+ "tableShapes": [
+  [
+   4,
+   4
+  ]
+ ],
+ "termNames": [
+  "processor (CPU)",
+  "instruction cycle (machine cycle)",
+  "clock rate",
+  "cycle period",
+  "von Neumann bottleneck",
+  "core",
+  "cache",
+  "SRAM",
+  "DRAM",
+  "thread",
+  "Moore's law",
+  "gigahertz race"
+ ],
+ "title": "The Processor Named Honestly"
+}

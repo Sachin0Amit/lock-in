@@ -1,0 +1,103 @@
+lesson_4.R
+{
+ "blockCounts": {
+  "callout": 8,
+  "example": 5,
+  "exercises": 1,
+  "figure": 7,
+  "formula": 6,
+  "heading": 12,
+  "para": 27,
+  "quiz": 1,
+  "table": 4,
+  "terms": 1
+ },
+ "blockKindSeq": "para>para>heading>para>figure>callout>para>para>figure>para>heading>para>para>figure>table>example>callout>heading>para>para>figure>example>callout>heading>para>para>table>figure>example>callout>callout>example>heading>para>para>figure>table>example>callout>heading>para>para>para>heading>para>para>exercises>para>heading>para>para>callout>figure>heading>callout>para>table>heading>para>formula>formula>formula>formula>formula>formula>heading>para>terms>heading>para>quiz>para",
+ "concepts": [
+  "the chapter in one map: the city-and-its-life pipeline from board to processor to memory ladder, joined by the roads",
+  "the four lesson recaps, grounded in the engine-pinned harvest numbers",
+  "inside the box as a choice with a price: footprint, clock, latency rung, lane width",
+  "the four headline witnesses: 74,420 mm2, 6756.7568x, 1,500x, 31.5077 GB/s",
+  "the formula and vocabulary harvest of the chapter",
+  "the mixed bench: fifteen exam-style questions across all four lessons",
+  "the forward door: Software Families - the manager layer and the Operating System's doorstep"
+ ],
+ "exerciseAnswers": [
+  "socket = the processor; DIMM slots = RAM on 288 pins; chipset = the town hall; 24-pin + 8-pin = the power feeds; CR2032 at 3 V = the always-on timekeeper",
+  "one beat = 0.25 ns; the cycle is fetch -> decode -> execute -> write back",
+  "registers 0.5 ns, L1 7 ns, L2 100 ns, RAM 150 us, SSD 10 ms, HDD 150 ms - FAST at the top, BIG-CHEAP at the floor, RAM the balance",
+  "ATX = 74,420 mm2; Mini-ITX = 28,900 mm2 = 0.388336 of ATX; two complete ITX footprints tile one ATX (2.5751 with the fraction)",
+  "6756.7568x the clock; 26 doublings (2\u00b2\u2076 = 67,108,864) from 1971 to 2023",
+  "2\u00b3\u00b2 = 4,294,967,296 bytes = exactly 4 GiB (the decimal 4 GB undersells it by 7.37%)",
+  "14.2857 L1 hits per L2 miss; 1,500 L2 misses per RAM visit; temporal and spatial locality keep you cheap",
+  "microATX = 0.800000 of ATX both roads; 14,884 mm2 handed back (20.0%); Mini-ITX = 0.485421 of microATX",
+  "prediction 154,350,387,200; ratio 1.151869; overshoot 15.1869% - the law graded close, not exact",
+  "16 x 1969.2308 MB/s = 31.5077 GB/s; 4 GiB crosses in 0.1363 s",
+  "0.9 x 7 + 0.1 x 100 = 16.3 ns average; temporal and spatial locality make the mix friendly",
+  "60 MB/s, 600 MB/s, 31,507.7 MB/s; SATA fits 10x over USB 2.0 and the bundle 52.5128x over SATA",
+  "1996: 12 -> 2000 (27 April): 480 (40x) -> 2008: 5 Gbit/s (10.4167x) -> 2019: 40 Gbit/s (8x); USB-C August 2014; HDMI 2002: 4.95 -> 2017: 48 (9.69697x); USB4 = 3333.3333x the original",
+  "59,536 mm2 = 0.800000 of ATX; 4 x 3 GHz sums to 12 GHz only on paper, the true beat 0.3333 ns; RAM 150 us = 1,500x below L2; road 31.5077 GB/s; FAST + BIG bought, CHEAP paid",
+  "(i) 2\u00b3\u00b2 = 4,294,967,296 B = exactly 4 GiB, +7.37% over decimal 4 GB; (ii) 16 x 1969.2308 MB/s = 31.5077 GB/s - the advert rounded 31.5077 to 32"
+ ],
+ "id": "cf-unit-4-completion-review",
+ "number": "4.R",
+ "objectivesCount": 5,
+ "prereq": [
+  "cf-the-motherboard-the-city-plan",
+  "cf-the-processor-named-honestly",
+  "cf-the-first-memory-hierarchy",
+  "cf-buses-and-ports-how-the-pieces-talk"
+ ],
+ "quizKeys": [
+  3,
+  1,
+  0,
+  1,
+  2
+ ],
+ "sources": [
+  "cs-cf-web-ground-ch04"
+ ],
+ "svgAndImageHashes": [
+  "f0a2f775d0d801b5",
+  "e91aa7dff93a7c39",
+  "9ed84a836018b879",
+  "2120283c80a03821",
+  "f61c5ddacdaefdc6",
+  "f4d020797fcba6f1",
+  "e788cf1bdd5b88a0"
+ ],
+ "tableShapes": [
+  [
+   3,
+   7
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   7
+  ]
+ ],
+ "termNames": [
+  "Motherboard",
+  "Form factor",
+  "Chipset",
+  "The cycle",
+  "Clock",
+  "Moore's law",
+  "Memory hierarchy",
+  "Latency",
+  "Locality",
+  "Bus",
+  "Lane (PCIe)",
+  "Port wall"
+ ],
+ "title": "Unit 4 Completion Review"
+}

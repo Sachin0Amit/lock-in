@@ -1,3 +1,20 @@
+## 2026-12-28 — ELI5 RETROFIT RUN 4 — detailed change list (cf ch.4 'Inside the Box' re-voiced whole)
+
+**Files touched:**
+- `src/data/library/books/computer-science/computer-fundamentals/ch-04.ts` — the assembled chapter: five lessons re-voiced in ELI5 pedagogy (the re-voice surface ONLY: para texts, callout texts [+ 'In five-year-old words:' gloss lines added inside the definition callouts], heading texts, example titles/steps wording, derivation explanations, exercise question/hint/solution words, quiz stems/explains, term defs, formula notes, prose table cells, objectives tails, figure captions re-voiced keeping every pinned token) + the chapter summary re-voiced; every never-touch surface byte-identical (line-1 import, comments, palettes c41/c42/c43/c44/c4R, all 46 SVG helpers incl. the 4R F-fig tail, block kinds/counts/order, quiz keys, 75 exercise answers, all numbers/dates/rosters). Words 46,875 -> 48,487.
+- `docs/research/eli5-cf-ch04-wip/` — the banked ground, created this run: header.txt, tail.txt, part-eli5-41.ts .. part-eli5-4R.ts (the five seats' deliverables), pins-41..4R.txt (the per-lesson never-touch census), SPEC-CORE.md + spec-seat-41..4R.md (the seat contracts), cf04-census-before/after.json, cf04-verifier-baseline.txt.
+- `scripts/eli5_cf04.py` — the RUN-4 split/assemble tool (the eli5_cf03.py pattern; assemble() builds only from the banked artifacts).
+- `scripts/wordcheck-one-lesson.ts` — the seats' word counter (countLessonWords on a part file).
+- `scripts/e2e-eli5-cf4.sh` — the RUN-4 rider battery (ch.3 debt + ch.4, boots the standalone as node --max-old-space-size=2200).
+- `docs/project/ELI5_RETROFIT_POINTER.json` — advanced: cf ch.4 done -> next ch.5; history + RUN-3 debt-cleared note.
+- `docs/project/PROGRESS.json` + `PROGRESS.json` — eli5Run4 entry.
+- `docs/project/WORKLOG.md` + `WORKLOG.md` — the RUN-4 entry (mirrored).
+- `docs/project/WORK_INVENTORY.json` — regenerated.
+
+**Block-level detail:** 4.1 59 fields / 81 blocks; 4.2 77 fields / 82 blocks; 4.3 121 lines / 85 blocks (bolds restored after the backtick deviation); 4.4 83 fields / 77 blocks (incl. one seat-tag typo fix 'then c44' -> 'then **C**' inside an owned Illustration step); 4.R ~115 fields / 72 blocks. Chapter summary re-voiced by the orchestrator.
+
+**Gates:** census zero drift; verifier 537/5 == baseline (no new fails); tsc 0; eslint 0; lib:pack + lib:check PASS; e2e-eli5-cf4.sh 28/28 (14 lessons x desktop quiz 5/5 + mobile 390; ch.3 debt cleared); VLM 6/6 light+dark.
+
 ## CS RUN 73 — algorithms ch.5 'Searching: Structures as Machinery' (2026-12-24, 03:05 IST Thu fire)
 
 - Whole-chapter 4-of-4 swarm: 38,886 counted words (8,586 + 9,913 + 10,752 + 9,635), 32 SVG builders (8 per seat: 6 body + 2 solution-embedded), 48 exercises (12 × L1/L2/L3 4/4/4), 4 quizzes on probed-FREE keys [0,1,2,4,3] / [4,0,2,3,1] / [0,2,3,1,4] / [1,3,4,2,0].

@@ -1,0 +1,35 @@
+== A. THE FORM-FACTOR GROUND (sides and areas) ==
+== B. THE EXACT-RATIO BLOCK (the arithmetic the spec pins) ==
+== C. BOARD-COUNT AND STACKING ARITHMETIC ==
+== D. THE PIN CENSUS (DIMM, power, the coin cell) ==
+== E. THE DATES (web-verified, carried exactly) ==
+== F. THE BOARD ITSELF (layers, traces, figure scales) ==
+== G. THE QUIZ KEY + CROSS-CHECKS ==
+== I. PIN SECTION: audit the shipped part ==
+[SUMMARY] words=10490 | bodyFigs=4 | solFigs=5 | quizKey=[2,0,3,1,3] | exercises=15 | illustrations=8
+== A. THE LATENCY CENSUS ==
+== B. THE HUMAN LADDER (L1 = 1 second) ==
+== C. DRAM, SRAM AND THE REFRESH BEAT ==
+== D. THE STORAGE SHELF'S OWN HISTORY (RAMAC + flash) ==
+== E. LOCALITY: THE TWO READING PATTERNS ==
+== F. THE 0.2 ns METRONOME (4.2's beat) ==
+== G. SIZES AND THE IMPOSSIBLE WISH ==
+== H. THE QUIZ KEY + WITNESS COVERAGE ==
+== I. PIN SECTION: audit the shipped part ==
+[SUMMARY] words=9627 | bodyFigs=4 | solFigs=5 | quizKey=[1,3,0,2,2] | exercises=15 | illustrations=8
+== SECTION Z: the CLOSED chapter census ==
+  Z word counts: 10490, 9992, 9627, 8294, 8472
+  Z FAIL Z16 book status in-progress (chapters 5-8 still owed) — complete
+  Z FAIL Z19 chapter 4 COMPLETE, chapters 5-8 planned — complete,complete,complete,complete,complete,complete,complete,complete
+  Z shipped chapter word count: 46875
+  Z FAIL Z23 the shelf census grows to 22 written lessons (20 + 4.1 + 4.2) — 38
+
+============= verify-cs-book2-ch04: verdict =============
+  cf41 engines+pins: 116 pass, 1 fail
+  cf42 engines+pins: 83 pass, 0 fail
+  cf43 engines+pins: 127 pass, 1 fail
+  cf44 engines+pins: 83 pass, 0 fail
+  cf4R engines+pins: 84 pass, 0 fail
+  Z: 44 pass, 3 fail
+  TOTAL: 537 pass, 5 fail
+RESULT: NOT ALL GREEN — fix the failures and re-run.

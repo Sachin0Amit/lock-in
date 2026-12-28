@@ -2693,3 +2693,7 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/scripts/e2e-stat6.sh
 !/scripts/e2e-stat6-lesson.page.js
 !/tsconfig.stat-ch06.json
+!/docs/research/eli5-cf-ch04-wip/
+!/scripts/eli5_cf04.py
+!/scripts/wordcheck-one-lesson.ts
+!/scripts/e2e-eli5-cf4.sh
