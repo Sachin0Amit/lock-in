@@ -6129,5 +6129,35 @@
   "next": "cf ch.5 'Software Families' (planned lessons per book.ts), then ch.6-8, then the remaining 33 queue books",
   "trace": "manual fire (the owner's 2026-12-28 'start reauthoring in eli5 pedagogy... launch agent swarm' directive)",
   "laws": "never-touch list absolute; never-thin (+3.4% this chapter); study-never-reproduce (no new sources - a pure re-voice); no token in any file"
+ },
+ "engRun50": {
+  "date": "2026-12-28",
+  "run": "ENG RUN 50 (job 551676, the 07:35 IST fire, trace cron-agent-loop-202612281005)",
+  "deliverable": "theory-of-machines ch.8 'Balancing of Rotating and Reciprocating Masses' STAGED 1 of 3 — seat 8.1 'Two-Plane Correction of Rotating Masses' (tom801) authored whole BORN ELI5 (amendment 17) by orchestrator direct-write on the banked spec after the swarm wave died empty SEVEN times across two tiers (the degraded-gateway law); the DEBT-FIRST rider PAID: the ch.5-7 full VLM screenshot sweep 8 lessons light+dark ALL CLEAN (0 confirmed defects, 2 raw flags disproven as viewport folds); seats 8.2 + 8.3 banked for RUN 51 on their specs",
+  "seats": {
+   "8.1": {
+    "id": "tom-two-plane-correction",
+    "born_eli5": true,
+    "key": [
+     4,
+     3,
+     0,
+     0,
+     2
+    ],
+    "census": [
+     3,
+     3,
+     3,
+     3,
+     2,
+     1
+    ],
+    "figures": "6 body + 2 solution",
+    "registers": "R1 two-plane (1.0 EXACT @ 53.130102 static resultant; couple 0.807217 @ 131.987212; R 0.538145 @ 311.987212, L 1.04 EXACT @ 202.619865; polygons close 1e-12) + R2 lever rule (1.0/1.0 EXACT) + C1b witness (2368.705056 N·m, 1184.352528 N) + the wide-plane law (0.448454/1.013794 @ 1.8 m, 0.336341/0.991527 @ 2.4 m)"
+   }
+  },
+  "gates": "pin_check_tm8.py 156/156 pre-prose; verify-tm-ch08.ts 22/22 staged GREEN; scoped tsc 0 (ch-08 + book, full-repo tsc OOM-killed twice at the 4 GB wall — the scoped pattern per the RUN 47/49 law); eslint 0; lib:pack v153 1161 written (+1 exactly) + lib:check PASS; BUILD 0 + routes 200 x3 recorded in-run",
+  "deferrals": "seats 8.2 + 8.3 (banked specs spec-tom802.md / spec-tom803.md) + the 8.1 e2e battery ride RUN 51 DEBT-FIRST"
  }
 }

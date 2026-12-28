@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-28 08:40:06 (Asia/Kolkata)",
+  "generated": "2026-12-28 09:12:17 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -54782,14 +54782,72 @@
             "title": "Balancing of Rotating and Reciprocating Masses",
             "summary": "Static and dynamic unbalance; balancing of several masses in different planes by the two-plane correction craft; balancing of a single cylinder and multi-cylinder inline engines — primary and secondary forces and couples; V-engines and radial configurations glanced; partial balancing with its honest residue.",
             "status": "planned",
-            "lessonsWritten": 0,
+            "lessonsWritten": 1,
             "plannedLessons": [
-              "Two-Plane Correction of Rotating Masses",
               "Reciprocating Engines: Primary and Secondary",
               "Partial Balancing and the Honest Residue"
             ],
-            "lessons": [],
-            "words": 0
+            "lessons": [
+              {
+                "id": "tom-two-plane-correction",
+                "number": "8.1",
+                "title": "Two-Plane Correction of Rotating Masses",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6658,
+                "readMins": 33,
+                "concepts": [
+                  "static balance",
+                  "dynamic balance",
+                  "the force polygon",
+                  "the couple polygon",
+                  "the reference plane",
+                  "two-plane correction",
+                  "the lever rule",
+                  "the wide-plane law"
+                ],
+                "objectives": [
+                  "tell static from dynamic unbalance and price each with our witness numbers",
+                  "close the force polygon and seat the static correction of 1.0 EXACT",
+                  "run the two-plane craft: couple polygon first at the far plane, force polygon second",
+                  "split a single unbalance by the lever rule and choose correction planes by the wide-plane law"
+                ],
+                "prerequisites": [
+                  "tom-sensitiveness-stability-hunting"
+                ],
+                "sources": [
+                  "eng-tm-ch08-rotating-masses-ground",
+                  "eng-tm-ch08-reciprocating-ground",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 15,
+                  "figure": 6,
+                  "heading": 6,
+                  "callout": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
+            ],
+            "words": 6658
           },
           {
             "number": 9,
@@ -112399,14 +112457,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 738,
-      "totalLines": 916206,
+      "srcFilesTracked": 739,
+      "totalLines": 916840,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 871311,
+        "src/data/library (content model + books)": 871945,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -112642,12 +112700,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -217977,6 +218397,320 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "c5d9f12206bc6a1ae7dc61fa90488f4637b3e3a8",
+      "short": "c5d9f122",
+      "date": "2026-12-28 03:10",
+      "message": "eli5 retrofit RUN 4: computer-fundamentals ch.4 'Inside the Box' re-voiced whole 5/5 in ELI5 pedagogy — 4.1 motherboard city plan (10,490->10,818 w) + 4.2 processor named honestly (->10,395) + 4.3 first memory hierarchy (->9,995) + 4.4 buses and ports (->8,555) + 4.R unit review (->8,724) + chapter summary; FIVE-seat swarm ALL landed first-try (the wave 18-for-18); orchestrator seam-work: seat-43's backtick deviation converted back to the house **term** convention (5 reader-facing strings only); census gate CENSUS MATCH zero drift on all five lessons (words 46,875 -> 48,487, +1,612 never thin); chapter verifier 537/5 byte-identical to the banked baseline (zero new fails); scoped tsc 0; eslint 0; lib:pack + lib:check verify PASS (1,160 lessons); THE RUN-3 DEBT CLEARED IN THE SAME FIRE: standalone rebuilt exit 0, the OOM wall broken by booting as node --max-old-space-size=2200 (bun --smol peaked 3.43GB RSS and was kernel-killed), e2e-eli5-cf4.sh battery 28/28 PASS 0 FAIL (ch.3's nine lessons — the deferred debt — + ch.4's five: quiz 5/5 live on the seated keys x14, KaTeX renders, console 0, overflowX 0 at 1280 AND 390, dark verified) + VLM sample 6/6 PASS light+dark; pointer advanced -> cf ch.5 'Software Families' (5 of 8 done); no token in any file",
+      "filesChanged": 38,
+      "insertions": 7454,
+      "deletions": 495,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ELI5_RETROFIT_POINTER.json",
+          "add": 7,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 252,
+          "del": 34
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/.checks-4R/check4R.py",
+          "add": 123,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/SPEC-CORE.md",
+          "add": 115,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/cf04-census-after.json",
+          "add": 518,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/cf04-census-before.json",
+          "add": 518,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/cf04-verifier-baseline.txt",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/check-seat-42.py",
+          "add": 116,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/check-seat41-census.ts",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/check-seat41.py",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/header.txt",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/part-eli5-41.ts",
+          "add": 921,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/part-eli5-42.ts",
+          "add": 803,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/part-eli5-43.ts",
+          "add": 891,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/part-eli5-44.ts",
+          "add": 805,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/part-eli5-4R.ts",
+          "add": 714,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/pins-41.txt",
+          "add": 107,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/pins-42.txt",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/pins-43.txt",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/pins-44.txt",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/pins-4R.txt",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/spec-seat-41.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/spec-seat-42.md",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/spec-seat-43.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/spec-seat-44.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/spec-seat-4R.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-cf-ch04-wip/tail.txt",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eli5-cf4.sh",
+          "add": 129,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_cf04.py",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "scripts/wordcheck-one-lesson.ts",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-04.ts",
+          "add": 456,
+          "del": 456
+        }
+      ]
+    },
+    {
+      "sha": "6f55cff63f9393e84cc355b930123426123da507",
+      "short": "6f55cff6",
+      "date": "2026-12-28 03:11",
+      "message": "eli5 retrofit RUN 4 push record: 5e7081bb..c5d9f122 first-try, ls-remote == HEAD == c5d9f122, no token",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "0ded892d5ab8c34481c5d70bab328914960b7f46",
+      "short": "0ded892d",
+      "date": "2026-12-28 02:38",
+      "message": "eng run 50 bank: theory-of-machines ch.8 'Balancing of Rotating and Reciprocating Masses' — the verify-first ground before any prose — reference-scan-first pass banked (SOURCE_LOG eng-tm-ch08-ground keys: Mustansiriya rotating-masses PDF 46pp + VTU EDUSAT Dynamics of Machines unit4/5 89pp + Wikipedia engine-balance live 2026-12-28); TM_CH08_MASTER_PLAN.md with the full registers (R1 rotor two-plane: static resultant 1.0 EXACT @ 53.130102, couple 0.807217 @ 131.987212, corrections 1.04 EXACT @ 202.619865 + 0.538145 @ 311.987212, polygons close 1e-12; R2 lever rule 1.0/1.0 EXACT; C1b static-vs-dynamic witness; E8 engine 1973.920880/493.480220 ceilings; I4 inline-4 ledger primary 0 EXACT forces+couples, secondary 41800.677463 N; I3 inline-3 couple 1.732051; B8 partial balance c=1/2 constant residue 986.960440, min-max law; V90 + R5 glances); pin_check_tm8.py 156/156 ALL GREEN pre-prose; three seat specs banked born-ELI5 per amendment 17; keys seated FREE vs the LIVE census (1160 lessons, 818 distinct); no token in any file",
+      "filesChanged": 9,
+      "insertions": 1210,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch08-wip/TM_CH08_MASTER_PLAN.md",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch08-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch08-wip/seated_keys.json",
+          "add": 28,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch08-wip/spec-tom801.md",
+          "add": 205,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch08-wip/spec-tom802.md",
+          "add": 208,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch08-wip/spec-tom803.md",
+          "add": 232,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_tm8.py",
+          "add": 328,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_tm8_keys.py",
+          "add": 62,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "33e634d120dd56eacd7c860af7fa1b32c6b85d3d",
+      "short": "33e634d1",
+      "date": "2026-12-28 03:34",
+      "message": "eng run 50 staged ship: theory-of-machines ch.8 'Balancing of Rotating and Reciprocating Masses' — seat 8.1 'Two-Plane Correction of Rotating Masses' (tom801) authored whole BORN ELI5 (amendment 17) by orchestrator direct-write on the banked spec after the swarm wave died empty SEVEN times across two tiers (sonnet 3x + fast-tier 3x empty, 1x deadline — the degraded-gateway law; the RUN 47/48/49 direct-write precedent); registers R1 two-plane (static resultant 1.0 EXACT @ 53.130102, couple 0.807217 @ 131.987212, R 0.538145 @ 311.987212 + L 1.04 EXACT @ 202.619865, both polygons close 1e-12, forces 3947.841760/4105.755431/2124.511154 N, masses 5.2 EXACT/2.690725 kg) + R2 lever rule (1.0/1.0 EXACT) + C1b witness (0 EXACT force, -0.6 kg·m² couple = 2368.705056 N·m, reactions 1184.352528 N) + the wide-plane law (1.8/2.4 m variants); 6 body + 2 solution figures, census 3/3/3/3/2/1 = 15 exercises on the Cengage staircase, quiz key [4,3,0,0,2] seated FREE vs the LIVE census (option reorders at assembly, explains letters re-anchored); verify-tm-ch08.ts 22/22 staged GREEN; pin 156/156; scoped tsc 0 (ch-08 + book); eslint 0; lib:pack v153 1161 (+1 exactly) + lib:check PASS; ch.8 STAGED 1 of 3 (8.2-8.3 banked for RUN 51 on spec-tom802/803, plannedLessons unfolded); no token in any file",
+      "filesChanged": 5,
+      "insertions": 1474,
+      "deletions": 18,
+      "files": [
+        {
+          "path": "docs/research/tm-ch08-wip/part-tom801.ts",
+          "add": 580,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_tm8.py",
+          "add": 154,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-tm-ch08.ts",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/book.ts",
+          "add": 8,
+          "del": 18
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/ch-08.ts",
+          "add": 643,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -217985,25 +218719,25 @@
     "booksLive": 269,
     "chaptersWritten": 259,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1160,
-    "wordsAuthored": 8904786,
-    "termsDefined": 10323,
-    "quizItems": 5800,
-    "exerciseQuestions": 13398,
+    "lessonsWritten": 1161,
+    "wordsAuthored": 8911444,
+    "termsDefined": 10331,
+    "quizItems": 5805,
+    "exerciseQuestions": 13413,
     "blockTotals": {
-      "para": 26832,
-      "callout": 7192,
-      "heading": 7691,
+      "para": 26847,
+      "callout": 7194,
+      "heading": 7697,
       "list": 999,
-      "terms": 1478,
+      "terms": 1479,
       "image": 156,
       "equation": 1331,
-      "figure": 4369,
+      "figure": 4375,
       "derivation": 1807,
       "table": 2357,
       "example": 3919,
-      "quiz": 1160,
-      "exercises": 1164,
+      "quiz": 1161,
+      "exercises": 1165,
       "formula": 3243,
       "algorithm": 587,
       "definition": 3,
