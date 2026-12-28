@@ -1,0 +1,95 @@
+lesson_5.R
+{
+ "blockCounts": {
+  "callout": 11,
+  "derivation": 1,
+  "example": 7,
+  "exercises": 1,
+  "figure": 3,
+  "formula": 7,
+  "heading": 13,
+  "para": 30,
+  "quiz": 1,
+  "table": 2,
+  "terms": 1
+ },
+ "blockKindSeq": "para>para>heading>para>figure>callout>para>para>heading>para>table>figure>para>example>heading>para>para>callout>callout>callout>heading>para>para>callout>heading>para>para>callout>example>callout>example>example>heading>para>para>figure>example>para>callout>example>para>example>heading>para>derivation>para>para>para>para>callout>heading>para>para>exercises>heading>para>callout>heading>callout>para>table>heading>para>formula>formula>formula>formula>formula>formula>formula>heading>para>terms>heading>para>quiz>para",
+ "concepts": [
+  "the chapter in one map: the two-family tree - system side and application side joined by the craft bridge",
+  "the 24-entry catalogue: 5 OS jobs, 6 utilities, 7 worker families, 6 licence kinds",
+  "the cross-lesson threads: one program's journey, the classify-12 roster, the boot-to-login walk",
+  "the honest re-checks: time-slicing at 0.005%, the 2,600-cell grid, 20.3125 KiB, 25 years to parity, the EOL spans",
+  "the formula and vocabulary harvest of the chapter",
+  "the mixed bench: fifteen exam-style questions across all three lessons",
+  "the doorsteps recap: what chapter 5 deliberately left closed"
+ ],
+ "exerciseAnswers": [
+  "user -> application -> system -> hardware; system software sits directly above the hardware; firmware straddles system and hardware",
+  "process, memory, file system, device I/O, user interface - and the shell is job (v), the face",
+  "26 x 100 = 2,600 cells; one full-column SUM performs 99 additions",
+  "5 system-side + 7 application-side = 12 - the board drawn in the figure",
+  "power on -> POST -> bootloader -> kernel -> login; 5! = 120 orderings, 1 honest, 119 wrong - a 1-in-120 guess",
+  "2.4.2; 2.5.0; 3.0.0; and 1.9.9 + feature = 1.10.0 (never 2.0.0 - no carry, no decimal)",
+  "50 switches/s; 50 microseconds per second = 0.005%; per hour 180,000 switches and 0.18 s; 20 ms between turns",
+  "20,800 bytes = 20.3125 KiB; the decimal 20.8 kB is 1.024x - a 2.4% oversell; 320 bytes over the clean 20 KiB",
+  "six kinds named; the four freedoms belong to free and open source alone; day 31 demands pay-or-stop",
+  "proprietary; freeware; shareware; free and open source; public domain; subscription/SaaS - as the board arrows it",
+  "parity at 25 years; year 26 = 3,120 (+120); year 30 = 3,600; doubled at year 50; half-parity 12.5 years = 1,500",
+  "XP 13 years (to 8 April 2014); Win10 10 years (to 14 October 2025); difference 3, sum 23 - and an unpatched machine is an unlocked door",
+  "creative and media; shareware -> paid; the 5-step install census; 2.4.2 then 2.5.0; leftovers: settings, caches, associations",
+  "24 both roads (5+6+7+6 and 11+7+6); classify-12 = 5 + 7 named programs - kinds versus items",
+  "(i) system software; a driver translates OS standard calls into one device's private commands; (ii) 1.10.0, then 1.11.0"
+ ],
+ "id": "cf-unit-5-completion-review",
+ "number": "5.R",
+ "objectivesCount": 5,
+ "prereq": [
+  "cf-system-software-the-manager-layer",
+  "cf-application-software-the-worker-families",
+  "cf-installing-updating-and-licensing-honestly"
+ ],
+ "quizKeys": [
+  3,
+  1,
+  2,
+  0,
+  1
+ ],
+ "sources": [
+  "cs-cf-web-ground-ch05"
+ ],
+ "svgAndImageHashes": [
+  "97f3c380889dc25f",
+  "ec22cfadf8345823",
+  "1475b4d3d8612cf7"
+ ],
+ "tableShapes": [
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   7
+  ]
+ ],
+ "termNames": [
+  "Software",
+  "System software",
+  "Application software",
+  "Operating system",
+  "Kernel",
+  "Shell",
+  "Multitasking",
+  "Utility software",
+  "Device driver",
+  "Firmware",
+  "Installing",
+  "Update vs upgrade",
+  "End of life (EOL)",
+  "Software licence",
+  "EULA",
+  "SaaS"
+ ],
+ "title": "Unit 5 Completion Review"
+}

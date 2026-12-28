@@ -1,0 +1,420 @@
+{
+ "chapter": {
+  "number": 5,
+  "slug": "software-families",
+  "title": "Software Families",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_5.1": {
+  "number": "5.1",
+  "title": "System Software: the Manager Layer",
+  "id": "cf-system-software-the-manager-layer",
+  "prereq": [
+   "cf-unit-4-completion-review"
+  ],
+  "sources": [
+   "cs-cf-web-ground-ch05"
+  ],
+  "concepts": [
+   "software as instructions for the box",
+   "the two families: system and application",
+   "the four-layer stack and its neighbour rule",
+   "the OS's five jobs and multitasking's 0.005% illusion",
+   "utilities, drivers and firmware named honestly",
+   "the boot handoff: 5 stages, 4 handoffs",
+   "GM-NAA I/O 1956, UNIX 1969, and the GUI lineage"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>callout>para>callout>para>para>list>para>terms>heading>para>figure>para>para>callout>callout>table>para>heading>para>callout>para>figure>table>para>callout>para>derivation>equation>equation>figure>example>example>callout>para>example>para>derivation>equation>para>para>para>callout>para>algorithm>example>para>para>terms>heading>para>callout>para>table>example>para>heading>para>callout>para>example>para>callout>para>terms>heading>para>callout>para>figure>para>example>para>para>terms>heading>para>callout>callout>callout>table>para>para>heading>para>example>para>heading>para>callout>formula>formula>formula>formula>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 9,
+   "para": 40,
+   "callout": 16,
+   "list": 1,
+   "terms": 4,
+   "figure": 4,
+   "table": 4,
+   "derivation": 2,
+   "equation": 3,
+   "example": 8,
+   "algorithm": 1,
+   "formula": 4,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "bc78bc36da7bd4b6",
+   "441151a995262189",
+   "42192bbd65b7debc",
+   "f90da22bfd132651"
+  ],
+  "quizKeys": [
+   1,
+   0,
+   3,
+   2,
+   1
+  ],
+  "exerciseAnswers": [
+   "Hence 2 software families, system and application, sorted by one question: who is the work for - the machine's house or the user's own job",
+   "Hence the stack is user, application software, system software, hardware - 3 internal boundaries, and the applications never speak to the hardware directly",
+   "Hence the duty list: process management, memory management, the file system, device input/output through drivers, and the user interface - the shell",
+   "Hence the matches: antivirus, backup, disk cleanup / defragmenter, compression, uninstaller, task manager - six tasks, six utilities, as the wheel shows",
+   "Hence 20 ms a round, 50 switches/s, 50 μs of overhead a second - 0.005% of the wall clock, as the ledger shows",
+   "Hence each job waits 30 ms between turns, its turns arrive every 40 ms, and it receives 25 turns a second",
+   "Hence 7 devices need 7 drivers under one OS, and 2 x 7 = 14 across two - the census multiplies because each OS speaks a different standard dialect",
+   "Hence the kernel is the core doing the five jobs, the shell is the face - GUI or command line - and you talk to the shell, which talks to the kernel",
+   "Hence the order is power on, firmware POST, bootloader, OS kernel, login prompt - and of the 120 orderings of 5 stages, exactly 1 boots",
+   "Hence the twelve split 5 system-side (the OS, the printer driver, the antivirus, the backup utility, the UEFI firmware) and 7 application-side (the word processor, browser, spreadsheet, photo editor, game, media player, video-call app), by the one dividing question: who is the work for",
+   "Hence at 5 μs a switch the bill is 50 x 5 = 250 μs = 0.025% of the wall clock, and the doubled per-slice count is 100 switches/s = 100 μs = 0.01% - cheap either way",
+   "Hence firmware is software by nature (instructions) and hardware by residence (a chip), so it straddles the system software and hardware layers - and unlike installed software it is stored permanently on the chip, present before any disk can be read",
+   "Hence the gaps are 13 years (1956 to 1969), 11 years (1973 to 1984), 15 years (1969 to 1984), and the spans to 2026 are 70 years from GM-NAA I/O and 57 years from UNIX",
+   "Hence the law gives 1/20,000 = 0.005% on the pinned case, predicts 1/10,000 = 0.01% at 5 ms slices, and the direct check agrees: 10 ms round, 100 switches/s, 100 μs, 0.01%",
+   "Hence plug-and-play probed the identity and loaded a driver - the probe and match both ran, but the matched translator is wrong or aged, so the remedy is to install the driver that matches both the printer and this OS"
+  ],
+  "termNames": [
+   "software",
+   "program",
+   "system software",
+   "application software",
+   "operating system",
+   "process",
+   "time slice",
+   "context switch",
+   "multitasking",
+   "kernel",
+   "shell",
+   "utility software",
+   "device driver",
+   "plug-and-play",
+   "defragmenter",
+   "firmware",
+   "boot",
+   "POST",
+   "bootloader",
+   "BIOS",
+   "UEFI"
+  ],
+  "tableShapes": [
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ "lesson_5.2": {
+  "number": "5.2",
+  "title": "Application Software: the Worker Families",
+  "id": "cf-application-software-the-worker-families",
+  "prereq": [
+   "cf-system-software-the-manager-layer"
+  ],
+  "sources": [
+   "cs-cf-web-ground-ch05"
+  ],
+  "concepts": [
+   "the worker test: whose job does it do",
+   "the census of seven worker families",
+   "the spreadsheet close-up: 2,600 cells and the recipe",
+   "three uniforms: desktop, web, mobile",
+   "suites against single-purpose workers",
+   "choosing honestly: formats, export, lock-in",
+   "VisiCalc 1979 and Photoshop 1990"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>callout>para>para>list>para>example>callout>para>example>terms>heading>para>figure>para>table>para>para>para>example>terms>heading>para>equation>example>figure>para>callout>para>example>callout>derivation>equation>para>derivation>equation>example>callout>para>example>terms>heading>para>figure>table>para>para>example>para>heading>para>para>example>para>table>para>heading>para>para>algorithm>example>callout>para>terms>heading>para>callout>para>callout>para>heading>para>para>heading>callout>formula>formula>formula>formula>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 9,
+   "para": 32,
+   "callout": 9,
+   "list": 1,
+   "example": 10,
+   "terms": 4,
+   "figure": 3,
+   "table": 3,
+   "equation": 3,
+   "derivation": 2,
+   "algorithm": 1,
+   "formula": 4,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "7a398b85f4f3b7ad",
+   "9b0c377a55ea5ca0",
+   "a256ea5db99ea51e"
+  ],
+  "quizKeys": [
+   2,
+   3,
+   0,
+   1,
+   3
+  ],
+  "exerciseAnswers": [
+   "Hence the test is whose job does it do, and it sends the operating system to the machine's side and the word processor to yours",
+   "Hence the census runs productivity, creative and media, browsers and content access, communication, education and reference, developer tools, and games and simulation - seven families, eight verbs",
+   "Hence the four core kinds are the word processor, the spreadsheet, the presentation and the email client, and the family wears the two verbs compose and compute",
+   "Hence the uniforms are the desktop installable, the web app and the mobile app, told apart by where it lives, who updates it and when it needs the network",
+   "Hence the board splits 5 system-side and 7 application-side - 12 programs sorted by one question",
+   "Hence the grid is 26 x 100 = 2,600 cells, with 100 cells in one column and 26 in one row",
+   "Hence one SUM over the 100-cell column performs 99 additions, because 100 - 1 = 99",
+   "Hence four singles need 4 licences while the suite needs 1 - a 4-to-1 count",
+   "Hence the grid reads: your disk, the owner's server, or the phone via a store; you, the owner, or the store; and to save-print-sync, every second, or as the worker demands",
+   "Hence 2,600 x 8 = 20,800 bytes, and 20,800 / 1,024 = 20.3125 KiB, with 208 bytes in one row",
+   "Hence the singles bill is 4,000, the suite is 2,400, the saving is 1,600 which is 40%, and the break-even is 3 of the 4 apps",
+   "Hence the match is compose and compute, narrate, reach, converse, learn, build and play - with productivity wearing two verbs for its four core kinds",
+   "Hence five separate changes re-cook the column five times for 5 x 99 = 495 additions in all",
+   "Hence 4 of the 6 are application software - the spreadsheet, the browser, the photo editor and the game - and 2 are system software - the operating system and the driver",
+   "Hence the purpose is the automatic re-cooking of the user's arithmetic on a grid; the census is 26 x 100 = 2,600 cells, and one SUM over a column performs 99 additions"
+  ],
+  "termNames": [
+   "application software",
+   "system software",
+   "the worker test",
+   "bundling",
+   "productivity software",
+   "creative and media software",
+   "content access software",
+   "communication software",
+   "education and reference software",
+   "developer tools",
+   "games and simulation software",
+   "cell",
+   "formula",
+   "range",
+   "re-calculation",
+   "grid",
+   "file format",
+   "native format",
+   "open format",
+   "export",
+   "lock-in",
+   "software suite",
+   "single-purpose worker",
+   "web app"
+  ],
+  "tableShapes": [
+   [
+    4,
+    7
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "lesson_5.3": {
+  "number": "5.3",
+  "title": "Installing, Updating and Licensing Honestly",
+  "id": "cf-installing-updating-and-licensing-honestly",
+  "prereq": [
+   "cf-application-software-the-worker-families"
+  ],
+  "sources": [
+   "cs-cf-web-ground-ch05"
+  ],
+  "concepts": [
+   "the install census: five steps, one contract",
+   "three ways to bring software home",
+   "semantic versioning: MAJOR.MINOR.PATCH",
+   "update against upgrade, and end of life",
+   "the uninstall leftovers census",
+   "six licence families and the four freedoms",
+   "the arithmetic of permission: trials, seats, subscriptions"
+  ],
+  "objectivesCount": 6,
+  "blockKindSeq": "heading>para>para>para>heading>para>para>para>list>para>callout>para>figure>para>algorithm>example>para>heading>para>list>table>para>para>callout>para>callout>para>heading>para>list>para>para>para>callout>heading>para>callout>para>equation>figure>example>para>example>example>derivation>para>heading>para>table>para>para>table>example>callout>para>heading>para>para>list>para>callout>para>heading>para>callout>para>figure>example>example>example>para>list>para>list>callout>para>derivation>callout>equation>equation>para>heading>para>list>callout>heading>para>heading>para>callout>formula>formula>formula>formula>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 11,
+   "para": 40,
+   "list": 7,
+   "callout": 12,
+   "figure": 3,
+   "algorithm": 1,
+   "example": 8,
+   "table": 3,
+   "equation": 3,
+   "derivation": 2,
+   "formula": 4,
+   "terms": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "313a782a77ecc26c",
+   "0ad7baf243759ce4",
+   "256d0ba6bdb0acc5"
+  ],
+  "quizKeys": [
+   0,
+   2,
+   1,
+   3,
+   2
+  ],
+  "exerciseAnswers": [
+   "The install census: files, registration, associations, settings, and the occasional driver or service.",
+   "Freeware; most often confused with free and open-source software.",
+   "Bugs repaired, security holes plugged, features added.",
+   "EOL ends the arrival of fixes, not the running of the software.",
+   "2 machines beyond the grant; buy two more seats or run fewer machines.",
+   "2.4.2 (bug fix), 2.5.0 (feature), 3.0.0 (breaking change).",
+   "The successor is 1.10.0; 2.0.0 would falsely announce a breaking change.",
+   "5 releases, 4 steps (four releases after 2.4.1).",
+   "Parity at 25 years; it names the crossover, not the better deal.",
+   "shareware, free and open-source, proprietary, public domain, subscription, freeware.",
+   "Settings, caches, file associations; the store/package route leaves the fewest.",
+   "XP 13 years, Windows 10 10 years (3 apart), ends 4,207 days apart.",
+   "Shareware trial; paid grant; the five-mark install; the 2.5.0 feature bump; the settings leftover.",
+   "Two machines beyond the grant and one expired trial; the move dissolves both into the four freedoms.",
+   "The six doors: pay/seats; free/conditions; trial/day 31; freedom/copies; rarity/nothing; rent/the stop."
+  ],
+  "termNames": [
+   "software licence",
+   "proprietary software",
+   "freeware",
+   "shareware",
+   "free and open-source software",
+   "public domain",
+   "subscription (SaaS)",
+   "end-user licence agreement (EULA)",
+   "end of life (EOL)",
+   "semantic versioning",
+   "per-seat overage",
+   "parity time"
+  ],
+  "tableShapes": [
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    2
+   ]
+  ]
+ },
+ "lesson_5.R": {
+  "number": "5.R",
+  "title": "Unit 5 Completion Review",
+  "id": "cf-unit-5-completion-review",
+  "prereq": [
+   "cf-system-software-the-manager-layer",
+   "cf-application-software-the-worker-families",
+   "cf-installing-updating-and-licensing-honestly"
+  ],
+  "sources": [
+   "cs-cf-web-ground-ch05"
+  ],
+  "concepts": [
+   "the chapter in one map: the two-family tree - system side and application side joined by the craft bridge",
+   "the 24-entry catalogue: 5 OS jobs, 6 utilities, 7 worker families, 6 licence kinds",
+   "the cross-lesson threads: one program's journey, the classify-12 roster, the boot-to-login walk",
+   "the honest re-checks: time-slicing at 0.005%, the 2,600-cell grid, 20.3125 KiB, 25 years to parity, the EOL spans",
+   "the formula and vocabulary harvest of the chapter",
+   "the mixed bench: fifteen exam-style questions across all three lessons",
+   "the doorsteps recap: what chapter 5 deliberately left closed"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "para>para>heading>para>figure>callout>para>para>heading>para>table>figure>para>example>heading>para>para>callout>callout>callout>heading>para>para>callout>heading>para>para>callout>example>callout>example>example>heading>para>para>figure>example>para>callout>example>para>example>heading>para>derivation>para>para>para>para>callout>heading>para>para>exercises>heading>para>callout>heading>callout>para>table>heading>para>formula>formula>formula>formula>formula>formula>formula>heading>para>terms>heading>para>quiz>para",
+  "blockCounts": {
+   "para": 30,
+   "heading": 13,
+   "figure": 3,
+   "callout": 11,
+   "table": 2,
+   "example": 7,
+   "derivation": 1,
+   "exercises": 1,
+   "formula": 7,
+   "terms": 1,
+   "quiz": 1
+  },
+  "svgAndImageHashes": [
+   "97f3c380889dc25f",
+   "ec22cfadf8345823",
+   "1475b4d3d8612cf7"
+  ],
+  "quizKeys": [
+   3,
+   1,
+   2,
+   0,
+   1
+  ],
+  "exerciseAnswers": [
+   "user -> application -> system -> hardware; system software sits directly above the hardware; firmware straddles system and hardware",
+   "process, memory, file system, device I/O, user interface - and the shell is job (v), the face",
+   "26 x 100 = 2,600 cells; one full-column SUM performs 99 additions",
+   "5 system-side + 7 application-side = 12 - the board drawn in the figure",
+   "power on -> POST -> bootloader -> kernel -> login; 5! = 120 orderings, 1 honest, 119 wrong - a 1-in-120 guess",
+   "2.4.2; 2.5.0; 3.0.0; and 1.9.9 + feature = 1.10.0 (never 2.0.0 - no carry, no decimal)",
+   "50 switches/s; 50 microseconds per second = 0.005%; per hour 180,000 switches and 0.18 s; 20 ms between turns",
+   "20,800 bytes = 20.3125 KiB; the decimal 20.8 kB is 1.024x - a 2.4% oversell; 320 bytes over the clean 20 KiB",
+   "six kinds named; the four freedoms belong to free and open source alone; day 31 demands pay-or-stop",
+   "proprietary; freeware; shareware; free and open source; public domain; subscription/SaaS - as the board arrows it",
+   "parity at 25 years; year 26 = 3,120 (+120); year 30 = 3,600; doubled at year 50; half-parity 12.5 years = 1,500",
+   "XP 13 years (to 8 April 2014); Win10 10 years (to 14 October 2025); difference 3, sum 23 - and an unpatched machine is an unlocked door",
+   "creative and media; shareware -> paid; the 5-step install census; 2.4.2 then 2.5.0; leftovers: settings, caches, associations",
+   "24 both roads (5+6+7+6 and 11+7+6); classify-12 = 5 + 7 named programs - kinds versus items",
+   "(i) system software; a driver translates OS standard calls into one device's private commands; (ii) 1.10.0, then 1.11.0"
+  ],
+  "termNames": [
+   "Software",
+   "System software",
+   "Application software",
+   "Operating system",
+   "Kernel",
+   "Shell",
+   "Multitasking",
+   "Utility software",
+   "Device driver",
+   "Firmware",
+   "Installing",
+   "Update vs upgrade",
+   "End of life (EOL)",
+   "Software licence",
+   "EULA",
+   "SaaS"
+  ],
+  "tableShapes": [
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    7
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "5.1": 12689,
+  "5.2": 9911,
+  "5.3": 11041,
+  "5.R": 9304
+ }
+}

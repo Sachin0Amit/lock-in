@@ -1,0 +1,11 @@
+export const chapter5: Chapter = {
+  number: 5,
+  slug: 'software-families',
+  title: 'Software Families',
+  summary: 'System software versus application software priced on the reader\u2019s own machine: what an operating system visibly does (the manager layer \u2014 the full story is Operating Systems\u2019), utilities, productivity and creative families, and the practical craft of installing, updating and licensing software honestly.',
+  status: 'complete',
+  lessons: [
+    lesson51, lesson52, lesson53, lesson5R,
+  ],
+  plannedLessons: [],
+}

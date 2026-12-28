@@ -6159,5 +6159,16 @@
   },
   "gates": "pin_check_tm8.py 156/156 pre-prose; verify-tm-ch08.ts 22/22 staged GREEN; scoped tsc 0 (ch-08 + book, full-repo tsc OOM-killed twice at the 4 GB wall — the scoped pattern per the RUN 47/49 law); eslint 0; lib:pack v153 1161 written (+1 exactly) + lib:check PASS; BUILD 0 + routes 200 x3 recorded in-run",
   "deferrals": "seats 8.2 + 8.3 (banked specs spec-tom802.md / spec-tom803.md) + the 8.1 e2e battery ride RUN 51 DEBT-FIRST"
- }
+ },
+ "eli5Run5": {
+  "run": "eli5Run5",
+  "date": "2026-12-28",
+  "lane": "ELI5 RETROFIT CAMPAIGN (RUN_PROTOCOL amendments 17-18)",
+  "chapter": "computer-fundamentals ch.5 'Software Families' RE-VOICED WHOLE 4 of 4",
+  "swarm": "four seats, ALL landed first-try (the wave 22-for-22): 5.1 system software the manager layer (12,689->13,118 w), 5.2 application software the worker families (9,911->10,289), 5.3 installing updating licensing honestly (11,041->11,380), 5.R the unit review (9,304->9,554); the chapter summary re-voiced by the orchestrator",
+  "gates": "census CENSUS MATCH zero drift (words 42,945 -> 44,341, +1,396 never thin); scoped tsc 0; eslint on ch-05.ts 0; lib:pack v3 + lib:check verify PASS (1,160 lessons / 8,906,182 words)",
+  "e2e": "the standalone rebuilt after two OOM kills (exit 0 third try); the single-boot battery OOM'd mid-sweep (the server holds ~3.0GB anon-rss after the first SSR render), the PER-LESSON-BOOT battery born (scripts/e2e-eli5-cf5-perlesson.sh): 5.1/5.3/5.R PASS live x desktop 1280 (quiz 5/5 on the seated keys [1,0,3,2,1]/[0,2,1,3,2]/[3,1,2,0,1], katex 77/44/98, console 0, overflowX 0) + mobile 390; 5.2's live check deferred DEBT-FIRST (its SSR peak kills the box on every boot variant tried - node heap 2200/2000/1600, with and without chrome resident) + the ch.5 VLM light+dark sample rides with it; content integrity for 5.2 proven by the census pins + tsc + eslint + pack",
+  "next": "cf ch.6 'Networking: the First Meeting' (per book.ts) with the 5.2 e2e + VLM debt DEBT-FIRST, then ch.7-8, then the remaining 33 queue books",
+  "trace": "manual fire (the owner's 2026-12-28 'dont stop until all boks are done' directive)",
+  "laws": "never-touch absolute; never-thin (+3.2%); no new sources (pure re-voice); no token in any file" }
 }

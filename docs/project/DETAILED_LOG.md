@@ -1,3 +1,17 @@
+## 2026-12-28 — ELI5 RETROFIT RUN 5 — detailed change list (cf ch.5 'Software Families' re-voiced whole)
+
+**Files touched:**
+- `src/data/library/books/computer-science/computer-fundamentals/ch-05.ts` — the assembled chapter: four lessons re-voiced in ELI5 pedagogy (re-voice surface only; every never-touch surface byte-identical) + the chapter summary re-voiced. Words 42,945 -> 44,341.
+- `docs/research/eli5-cf-ch05-wip/` — the banked ground: header.txt, tail.txt, part-eli5-51.ts .. part-eli5-5R.ts, pins-51..5R.txt, SPEC-CORE.md (copied forward), spec-seat-51..5R.md, cf05-census-before/after.json, the seats' checkers (check-seat-51.py etc.).
+- `scripts/eli5_cf05.py` — the RUN-5 split/assemble tool.
+- `scripts/e2e-eli5-cf5.sh` — the single-boot battery attempt (OOM'd mid-sweep, kept as the record).
+- `scripts/e2e-eli5-cf5-perlesson.sh` — the OOM-wall-riding per-lesson-boot battery (born this run).
+- `docs/project/ELI5_RETROFIT_POINTER.json`, `docs/project/PROGRESS.json` + `PROGRESS.json` (eli5Run5), `docs/project/WORKLOG.md` + `WORKLOG.md`, `docs/project/WORK_INVENTORY.json`, `DETAILED_LOG.md` (both copies), `.gitignore` (the RUN-5 whitelist).
+
+**Block-level detail:** 5.1 89 fields / 98 blocks; 5.2 ~102 fields / 83 blocks; 5.3 ~80 fields / 97 blocks; 5.R ~114 fields / 77 blocks.
+
+**Gates:** census zero drift; tsc 0; eslint 0; lib:pack v3 + lib:check PASS; e2e per-lesson-boot 5.1/5.3/5.R PASS live (quiz 5/5 x3, mobile 390 x3), 5.2 + VLM deferred DEBT-FIRST; build exit 0 after two OOM kills.
+
 ## 2026-12-28 — ELI5 RETROFIT RUN 4 — detailed change list (cf ch.4 'Inside the Box' re-voiced whole)
 
 **Files touched:**

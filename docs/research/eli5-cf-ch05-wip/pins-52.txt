@@ -1,0 +1,108 @@
+lesson_5.2
+{
+ "blockCounts": {
+  "algorithm": 1,
+  "callout": 9,
+  "derivation": 2,
+  "equation": 3,
+  "example": 10,
+  "exercises": 1,
+  "figure": 3,
+  "formula": 4,
+  "heading": 9,
+  "list": 1,
+  "para": 32,
+  "quiz": 1,
+  "table": 3,
+  "terms": 4
+ },
+ "blockKindSeq": "heading>para>callout>para>para>list>para>example>callout>para>example>terms>heading>para>figure>para>table>para>para>para>example>terms>heading>para>equation>example>figure>para>callout>para>example>callout>derivation>equation>para>derivation>equation>example>callout>para>example>terms>heading>para>figure>table>para>para>example>para>heading>para>para>example>para>table>para>heading>para>para>algorithm>example>callout>para>terms>heading>para>callout>para>callout>para>heading>para>para>heading>callout>formula>formula>formula>formula>para>quiz>exercises",
+ "concepts": [
+  "the worker test: whose job does it do",
+  "the census of seven worker families",
+  "the spreadsheet close-up: 2,600 cells and the recipe",
+  "three uniforms: desktop, web, mobile",
+  "suites against single-purpose workers",
+  "choosing honestly: formats, export, lock-in",
+  "VisiCalc 1979 and Photoshop 1990"
+ ],
+ "exerciseAnswers": [
+  "Hence the test is whose job does it do, and it sends the operating system to the machine's side and the word processor to yours",
+  "Hence the census runs productivity, creative and media, browsers and content access, communication, education and reference, developer tools, and games and simulation - seven families, eight verbs",
+  "Hence the four core kinds are the word processor, the spreadsheet, the presentation and the email client, and the family wears the two verbs compose and compute",
+  "Hence the uniforms are the desktop installable, the web app and the mobile app, told apart by where it lives, who updates it and when it needs the network",
+  "Hence the board splits 5 system-side and 7 application-side - 12 programs sorted by one question",
+  "Hence the grid is 26 x 100 = 2,600 cells, with 100 cells in one column and 26 in one row",
+  "Hence one SUM over the 100-cell column performs 99 additions, because 100 - 1 = 99",
+  "Hence four singles need 4 licences while the suite needs 1 - a 4-to-1 count",
+  "Hence the grid reads: your disk, the owner's server, or the phone via a store; you, the owner, or the store; and to save-print-sync, every second, or as the worker demands",
+  "Hence 2,600 x 8 = 20,800 bytes, and 20,800 / 1,024 = 20.3125 KiB, with 208 bytes in one row",
+  "Hence the singles bill is 4,000, the suite is 2,400, the saving is 1,600 which is 40%, and the break-even is 3 of the 4 apps",
+  "Hence the match is compose and compute, narrate, reach, converse, learn, build and play - with productivity wearing two verbs for its four core kinds",
+  "Hence five separate changes re-cook the column five times for 5 x 99 = 495 additions in all",
+  "Hence 4 of the 6 are application software - the spreadsheet, the browser, the photo editor and the game - and 2 are system software - the operating system and the driver",
+  "Hence the purpose is the automatic re-cooking of the user's arithmetic on a grid; the census is 26 x 100 = 2,600 cells, and one SUM over a column performs 99 additions"
+ ],
+ "id": "cf-application-software-the-worker-families",
+ "number": "5.2",
+ "objectivesCount": 6,
+ "prereq": [
+  "cf-system-software-the-manager-layer"
+ ],
+ "quizKeys": [
+  2,
+  3,
+  0,
+  1,
+  3
+ ],
+ "sources": [
+  "cs-cf-web-ground-ch05"
+ ],
+ "svgAndImageHashes": [
+  "7a398b85f4f3b7ad",
+  "9b0c377a55ea5ca0",
+  "a256ea5db99ea51e"
+ ],
+ "tableShapes": [
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   5
+  ]
+ ],
+ "termNames": [
+  "application software",
+  "system software",
+  "the worker test",
+  "bundling",
+  "productivity software",
+  "creative and media software",
+  "content access software",
+  "communication software",
+  "education and reference software",
+  "developer tools",
+  "games and simulation software",
+  "cell",
+  "formula",
+  "range",
+  "re-calculation",
+  "grid",
+  "file format",
+  "native format",
+  "open format",
+  "export",
+  "lock-in",
+  "software suite",
+  "single-purpose worker",
+  "web app"
+ ],
+ "title": "Application Software: the Worker Families"
+}

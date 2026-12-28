@@ -1,0 +1,96 @@
+lesson_5.3
+{
+ "blockCounts": {
+  "algorithm": 1,
+  "callout": 12,
+  "derivation": 2,
+  "equation": 3,
+  "example": 8,
+  "exercises": 1,
+  "figure": 3,
+  "formula": 4,
+  "heading": 11,
+  "list": 7,
+  "para": 40,
+  "quiz": 1,
+  "table": 3,
+  "terms": 1
+ },
+ "blockKindSeq": "heading>para>para>para>heading>para>para>para>list>para>callout>para>figure>para>algorithm>example>para>heading>para>list>table>para>para>callout>para>callout>para>heading>para>list>para>para>para>callout>heading>para>callout>para>equation>figure>example>para>example>example>derivation>para>heading>para>table>para>para>table>example>callout>para>heading>para>para>list>para>callout>para>heading>para>callout>para>figure>example>example>example>para>list>para>list>callout>para>derivation>callout>equation>equation>para>heading>para>list>callout>heading>para>heading>para>callout>formula>formula>formula>formula>terms>quiz>exercises",
+ "concepts": [
+  "the install census: five steps, one contract",
+  "three ways to bring software home",
+  "semantic versioning: MAJOR.MINOR.PATCH",
+  "update against upgrade, and end of life",
+  "the uninstall leftovers census",
+  "six licence families and the four freedoms",
+  "the arithmetic of permission: trials, seats, subscriptions"
+ ],
+ "exerciseAnswers": [
+  "The install census: files, registration, associations, settings, and the occasional driver or service.",
+  "Freeware; most often confused with free and open-source software.",
+  "Bugs repaired, security holes plugged, features added.",
+  "EOL ends the arrival of fixes, not the running of the software.",
+  "2 machines beyond the grant; buy two more seats or run fewer machines.",
+  "2.4.2 (bug fix), 2.5.0 (feature), 3.0.0 (breaking change).",
+  "The successor is 1.10.0; 2.0.0 would falsely announce a breaking change.",
+  "5 releases, 4 steps (four releases after 2.4.1).",
+  "Parity at 25 years; it names the crossover, not the better deal.",
+  "shareware, free and open-source, proprietary, public domain, subscription, freeware.",
+  "Settings, caches, file associations; the store/package route leaves the fewest.",
+  "XP 13 years, Windows 10 10 years (3 apart), ends 4,207 days apart.",
+  "Shareware trial; paid grant; the five-mark install; the 2.5.0 feature bump; the settings leftover.",
+  "Two machines beyond the grant and one expired trial; the move dissolves both into the four freedoms.",
+  "The six doors: pay/seats; free/conditions; trial/day 31; freedom/copies; rarity/nothing; rent/the stop."
+ ],
+ "id": "cf-installing-updating-and-licensing-honestly",
+ "number": "5.3",
+ "objectivesCount": 6,
+ "prereq": [
+  "cf-application-software-the-worker-families"
+ ],
+ "quizKeys": [
+  0,
+  2,
+  1,
+  3,
+  2
+ ],
+ "sources": [
+  "cs-cf-web-ground-ch05"
+ ],
+ "svgAndImageHashes": [
+  "313a782a77ecc26c",
+  "0ad7baf243759ce4",
+  "256d0ba6bdb0acc5"
+ ],
+ "tableShapes": [
+  [
+   4,
+   3
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   4,
+   2
+  ]
+ ],
+ "termNames": [
+  "software licence",
+  "proprietary software",
+  "freeware",
+  "shareware",
+  "free and open-source software",
+  "public domain",
+  "subscription (SaaS)",
+  "end-user licence agreement (EULA)",
+  "end of life (EOL)",
+  "semantic versioning",
+  "per-seat overage",
+  "parity time"
+ ],
+ "title": "Installing, Updating and Licensing Honestly"
+}

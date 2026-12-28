@@ -2697,3 +2697,7 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/scripts/eli5_cf04.py
 !/scripts/wordcheck-one-lesson.ts
 !/scripts/e2e-eli5-cf4.sh
+!/docs/research/eli5-cf-ch05-wip/
+!/scripts/eli5_cf05.py
+!/scripts/e2e-eli5-cf5.sh
+!/scripts/e2e-eli5-cf5-perlesson.sh
