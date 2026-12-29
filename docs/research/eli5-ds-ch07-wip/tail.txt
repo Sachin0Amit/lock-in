@@ -3,7 +3,7 @@ export const chapter7: Chapter = {
   number: 7,
   slug: 'hash-tables',
   title: 'Hash Tables',
-  summary: 'Direct addressing grown up: hash functions and the division/multiplication practice, collision resolution (separate chaining versus open addressing — linear and quadratic probing, double hashing), the load-factor arithmetic with the probe-cost formulas, and rehashing as honest growth.',
+  summary: 'One number picks one slot. That is the hash idea. The chapter meets the division and multiplication ways to pick. Then two plans for crowded slots: chains that hang, or probes that walk — linear, quadratic, double hashing. The load factor counts how full the table is. Its formulas price every probe. And when the table fills, rehashing moves every key to a bigger home.',
   status: 'complete',
   lessons: [
   lesson71,

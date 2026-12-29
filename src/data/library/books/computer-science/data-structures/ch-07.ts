@@ -195,24 +195,24 @@ function ds71DivisionCensusSvg(): string {
 export const blocks71a: Block[] = [
   {
     kind: 'para',
-    text: 'Every structure so far has made the reader walk. Chapter 2’s array found a named element only by scanning; chapter 3’s linked list walked node by node; chapter 5’s binary search tree climbed $O(\\log n)$ probes to find a named key; chapter 6’s heap paid chapter 4’s serve debt honestly at $O(\\log n)$ per boarding. The number of steps always grew with the data — smaller and smaller as the structures grew cleverer, but growing all the same. This chapter, the last of the book’s second act, makes a promise no earlier chapter dared: the roster found in **one probe**, $O(1)$, no matter how many passengers the railway carries. And it prices that promise more honestly than any before it — because the one-probe read is bought, and the coin it is bought with has two faces: a compressed index that must collide, and arithmetic that says exactly how often the collisions come.',
+    text: 'Every structure so far has made you walk. Chapter 2’s array found a named element only by scanning. Chapter 3’s linked list walked node by node. Chapter 5’s binary search tree climbed $O(\\log n)$ probes to find a named key. Chapter 6’s heap paid chapter 4’s serve debt honestly, at $O(\\log n)$ per boarding. The number of steps always grew with the data. The steps grew smaller as the structures grew cleverer. But they grew all the same. Now this chapter — the last of the book’s second act — makes a promise no earlier chapter dared: the roster found in **one probe**, $O(1)$, no matter how many passengers the railway carries. One read, every time. Can you picture that? And the chapter prices that promise more honestly than any before it. The one-probe read is bought, not found. The coin it is bought with has two faces. One face is a compressed index that must collide. The other face is arithmetic that says exactly how often the collisions come. Keep both faces in view. The chapter never hides either one.',
   },
   {
     kind: 'para',
-    text: 'The world is the Amba Valley Railway’s booking desk — the same line the whole book has ridden. Each morning the desk holds the reservation register: every booked passenger carries a **PNR**, a Passenger Name Record number, and the PNR is the key the desk files the booking under. The morning census this lesson carries through the whole chapter holds fifteen passengers. Read them in roster order, the order the desk logs them: Anaya 41207, Bhaskar 41538, Chinmay 42189, Divya 42640, Esha 43311, Farid 43952, Gauri 44603, Harsh 45264, Indrayani 45905, Jayant 46546, Kiran 47187, Lalita 47828, Mandar 48469, Niraja 49110, Omkar 49751. Fifteen keys, 41207 through 49751 — small enough to walk on paper, wide enough to make every point the chapter needs, and honest enough that every number in this lesson is one of these fifteen or a direct arithmetic consequence of them.',
+    text: 'The world is the Amba Valley Railway’s booking desk — the same line the whole book has ridden. Each morning the desk holds the reservation register. Every booked passenger carries a **PNR**, a Passenger Name Record number, and the PNR is the key the desk files the booking under. The morning census this lesson carries through the whole chapter holds fifteen passengers. Read them in roster order, the order the desk logs them: Anaya 41207, Bhaskar 41538, Chinmay 42189, Divya 42640, Esha 43311, Farid 43952, Gauri 44603, Harsh 45264, Indrayani 45905, Jayant 46546, Kiran 47187, Lalita 47828, Mandar 48469, Niraja 49110, Omkar 49751. Fifteen keys, 41207 through 49751. Fifteen names, fifteen numbers — the whole cast of the chapter. Small enough to walk on paper. Wide enough to make every point the chapter needs. And honest enough that every number in this lesson is one of these fifteen, or a direct arithmetic consequence of them.',
   },
   {
     kind: 'para',
-    text: 'The lesson’s road runs in five stations, and it is worth naming them before travelling. First, the **direct-address promise**: chapter 2’s array used as the register itself — the key as the index, the roster found in one read, $O(1)$ at its cleanest. Second, the promise’s price: an array of 49,752 slots to seat 15 passengers — the honest waste, priced to the slot. Third, the **division method**, $h(k) = k \\bmod 7$, the register compressed into a seven-slot table — and the engine’s census of what lands where, chains of three and all. Fourth, the **multiplication method**, the division method’s partner, named honestly with its golden-ratio constant and its fractional walk. Fifth, the **birthday census**: 23 people, 365 days, a shared birthday at 50.7% — the collision promise computed, and the reason lesson 7.2’s resolution disciplines are not optional equipment but the table’s necessary furniture.',
+    text: 'The lesson’s road runs in five stations, and it is worth naming them before travelling. Knowing the stops makes the journey easy to follow. First, the **direct-address promise**: chapter 2’s array used as the register itself. The key is the index. The roster is found in one read, $O(1)$ at its cleanest. Second, the promise’s price: an array of 49,752 slots to seat 15 passengers — the honest waste, priced to the slot. Third, the **division method**, $h(k) = k \\bmod 7$ — the register compressed into a seven-slot table. We will walk the engine’s census of what lands where, chains of three and all. Fourth, the **multiplication method** — the division method’s partner, named honestly with its golden-ratio constant and its fractional walk. Fifth, the **birthday census**: 23 people, 365 days, a shared birthday at 50.7%. That is the collision promise, computed. It is also the reason lesson 7.2’s resolution disciplines are not optional equipment. They are the table’s necessary furniture.',
   },
   { kind: 'heading', text: 'The direct-address promise — the roster in one read' },
   {
     kind: 'para',
-    text: 'Begin with the structure that needs no new machinery at all, because the reader already owns it: chapter 2’s array. **Direct addressing** is the array with the key as the index — a table $T$ with one slot for every possible key, in which the record with key $k$ lives in slot $k$, and nothing is ever searched for because everything is addressed. The desk’s register under direct addressing is a table whose indices run over the whole **universe of keys** $U$, the set of keys that might ever be filed: here every number from 0 up to the roster’s largest PNR, $U = \\{0, 1, \\ldots, 49751\\}$. Anaya’s booking lives in slot 41207 because her PNR is 41207; Omkar’s lives in slot 49751; a key that has never been booked still owns its slot, standing empty until the day it arrives.',
+    text: 'Begin with the structure that needs no new machinery at all. You already own it. It is chapter 2’s array. Think of a long row of numbered letter boxes. Every box already knows its number. **Direct addressing** is the array with the key as the index — a table $T$ with one slot for every possible key. In that table, the record with key $k$ lives in slot $k$. Nothing is ever searched for, because everything is addressed. The desk’s register under direct addressing is a table whose indices run over the whole **universe of keys** $U$ — the set of keys that might ever be filed. Here that set is every number from 0 up to the roster’s largest PNR: $U = \\{0, 1, \\ldots, 49751\\}$. Anaya’s booking lives in slot 41207, because her PNR is 41207. Omkar’s lives in slot 49751. And a key that has never been booked? It still owns its slot. The slot stands empty, waiting for the day it arrives.',
   },
   {
     kind: 'para',
-    text: 'Now watch the promise perform, because it is worth seeing before pricing it. The desk asks: is PNR 47187 booked, and to whom? Under direct addressing the answer is one probe — chapter 1’s complexity contract priced at its floor: read slot 47187. What comes back is Kiran’s record, and the read cost one memory access: no comparison against Anaya, no climb through a tree, no walk down a chain. Insertion is the same read run backwards — write the record into slot $k$ — and deletion clears the slot. Search, insert and delete are each $O(1)$ **worst-case**, a phrase no earlier chapter could attach to its search verb: the tree’s $O(\\log n)$ was a worst-case only when balanced, and chapter 4’s array-queue paid $O(n)$ for every serve. Direct addressing is the only structure in this book that hits the complexity contract’s floor on the worst case — and the next paragraph is where the bill arrives.',
+    text: 'Now watch the promise perform. It is worth seeing before pricing it. The desk asks: is PNR 47187 booked, and to whom? Under direct addressing the answer is one probe — chapter 1’s complexity contract priced at its floor: read slot 47187. What comes back? Kiran’s record. That is the whole trick. Really. And the read cost one memory access. No comparison against Anaya. No climb through a tree. No walk down a chain. Insertion is the same read run backwards — write the record into slot $k$ — and deletion clears the slot. Search, insert and delete are each $O(1)$ **worst-case**. That is a phrase no earlier chapter could attach to its search verb. The tree’s $O(\\log n)$ was a worst-case only when balanced. Chapter 4’s array-queue paid $O(n)$ for every serve. Direct addressing is the only structure in this book that hits the complexity contract’s floor on the worst case. And the next paragraph is where the bill arrives.',
   },
   {
     kind: 'terms',
@@ -226,21 +226,21 @@ export const blocks71a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The first figure draws the register at its honest scale, and it is worth a slow look, because the whole chapter lives inside the gap between its two halves. The long bar is the table: slot 0 on the left, slot 49751 on the right, drawn to scale. The red stretch is the leading waste — 41,207 slots, every one of them below the roster’s floor, every one of them empty, waiting for keys that will never be booked. The darker band at the right end is the roster band: 8,545 slots holding all fifteen passengers, 15 seated and 8,530 standing empty even inside the band. Beneath the bar, the two zoom plates show what the compressed drawing cannot: the register’s head cell by cell — Anaya seated at 41207, her neighbours empty — and the one-read promise kept in the flesh, search of 47187 returning Kiran in a single probe.',
+    text: 'The first figure draws the register at its honest scale. Give it a slow look, because the whole chapter lives inside the gap between its two halves. The long bar is the table: slot 0 on the left, slot 49751 on the right, drawn to scale. Most of that bar carries nobody at all. The red stretch is the leading waste — 41,207 slots, every one of them below the roster’s floor, every one of them empty, waiting for keys that will never be booked. The darker band at the right end is the roster band: 8,545 slots holding all fifteen passengers. Inside the band, 15 are seated and 8,530 stand empty. Beneath the bar, the two zoom plates show what the compressed drawing cannot. One shows the register’s head cell by cell — Anaya seated at 41207, her neighbours empty. The other shows the one-read promise kept in the flesh: search of 47187 returning Kiran in a single probe.',
   },
   {
     kind: 'figure',
-    caption: 'The direct-address register at scale: a 49,752-slot table indexed 0 … 49751, of which the first 41,207 slots stand entirely empty (the leading waste below the roster’s floor) and the roster band 41207 … 49751 — 8,545 slots — carries all fifteen passengers. The zoom plates show the register’s head cell by cell (Anaya at 41207, neighbours empty) and the one-read promise: search(47187) reads slot 47187 and returns Kiran in one probe. The ledger strip prices it: 49,752 slots, 15 seated, 49,737 empty — 15/49,752 ≈ 0.0003.',
+    caption: 'The direct-address register at scale. It is a 49,752-slot table, indexed 0 … 49751. The first 41,207 slots stand entirely empty — the leading waste below the roster’s floor. The roster band 41207 … 49751 — 8,545 slots — carries all fifteen passengers. The zoom plates show the register’s head cell by cell (Anaya at 41207, neighbours empty) and the one-read promise: search(47187) reads slot 47187 and returns Kiran in one probe. The ledger strip prices it: 49,752 slots, 15 seated, 49,737 empty — 15/49,752 ≈ 0.0003.',
     svg: ds71DirectAddressSvg(),
   },
   {
     kind: 'example',
     title: 'Illustration 1. Seat the roster directly, then read it once',
     steps: [
-      'Take the roster’s fifteen PNRs — Anaya 41207 through Omkar 49751 — and the direct-address law: slot k holds the key-k record, so the table must offer a slot to every possible key.',
+      'Take the roster’s fifteen PNRs — Anaya 41207 through Omkar 49751 — and the direct-address law: slot k holds the key-k record. So the table must offer a slot to every possible key.',
       'So, size the table: the universe runs from 0 to the largest PNR, giving indices 0 … 49751 — that is 49751 + 1 = 49,752 slots, one for every key that could ever be searched, booked or asked after.',
       'Now, seat the fifteen: Anaya at 41207, Bhaskar at 41538, and so on through Omkar at 49751 — and run the desk’s question on Kiran: read slot 47187, one probe, $O(1)$, the promise kept exactly as advertised.',
-      'Check the empties, because they are the price: slots 0 … 41206 — 41,207 of them — hold nothing at all (the leading waste); inside the roster band’s 8,545 slots the fifteen passengers sit with 8,530 gaps between them; in all, 49,752 − 15 = 49,737 slots stand empty.',
+      'Check the empties, because they are the price: slots 0 … 41206 — 41,207 of them — hold nothing at all (the leading waste). Inside the roster band’s 8,545 slots the fifteen passengers sit with 8,530 gaps between them. In all, 49,752 − 15 = 49,737 slots stand empty.',
       'Hence the honest ledger: fifteen passengers in a forty-nine-thousand-slot table — 15 of every 49,752 slots used, the ratio 15/49,752 ≈ 0.0003, one used slot in every ≈ 3,317 — the one-read promise bought with a table three thousand times the roster’s size.',
     ],
     answer: 'The direct-address table spans indices 0 … 49751 — 49,752 slots, of which 41,207 lead empty, 8,530 sit empty inside the roster band, and 49,737 in all stand unused; every lookup — Kiran at 47187, Omkar at 49751 — is one read, O(1) worst-case.',
@@ -249,16 +249,16 @@ export const blocks71a: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'THE PROMISE, HONESTLY PRICED',
-    text: 'Direct addressing is the only structure in this book whose search, insert and delete are all O(1) worst-case — not average, not amortised, worst-case — because the key itself performs the addressing and no probe ever depends on the data’s shape. The price is storage sized by the universe, not by the roster: 49,752 slots for 15 passengers, a fill ratio of 15/49,752 ≈ 0.0003 — three passengers in every ten thousand slots. Lesson 7.3 will name this ratio properly as the load factor α = n/m and price every promise in the chapter against it; here it is enough to read it as the waste, written as a number. The one-read promise is real. It is also, on this key space, unaffordable.',
+    text: 'Direct addressing is the only structure in this book whose search, insert and delete are all O(1) worst-case. Not average. Not amortised. Worst-case. Why? Because the key itself performs the addressing, and no probe ever depends on the data’s shape. The price is storage sized by the universe, not by the roster: 49,752 slots for 15 passengers. The fill ratio is 15/49,752 ≈ 0.0003 — three passengers in every ten thousand slots. Lesson 7.3 will name this ratio properly as the load factor α = n/m, and price every promise in the chapter against it. Here it is enough to read it as the waste, written as a number. The one-read promise is real. It is also, on this key space, unaffordable.',
   },
   { kind: 'heading', text: 'The honest waste — 49,752 slots for 15 passengers' },
   {
     kind: 'para',
-    text: 'Price the waste precisely, because vague discomfort is where bad engineering begins. The table must span indices 0 … 49751, so it holds 49,752 slots. Of these, the fifteen seated passengers occupy fifteen — one in every 3,317 or so — and 49,737 stand empty. The emptiness is not uniform, and its shape teaches something: the leading waste, slots 0 … 41206, is 41,207 slots of pure vacuum, all of it below the roster’s smallest key, waiting for PNRs that will never be booked; the interior waste, 8,530 slots, is scattered between the passengers inside the band, the gaps between consecutive roster entries. Nothing about this is sloppiness. The waste is the direct-address law working exactly as designed — the table is sized by the key space, the key space is what it is, and the roster is fifteen records inside it.',
+    text: 'Price the waste precisely, because vague discomfort is where bad engineering begins. The table must span indices 0 … 49751, so it holds 49,752 slots. Of these, the fifteen seated passengers occupy fifteen — one in every 3,317 or so — and 49,737 stand empty. Feel how big that empty stretch is. The emptiness is not uniform, and its shape teaches something. The leading waste, slots 0 … 41206, is 41,207 slots of pure vacuum. All of it sits below the roster’s smallest key, waiting for PNRs that will never be booked. The interior waste, 8,530 slots, is scattered between the passengers inside the band — the gaps between consecutive roster entries. Nothing about this is sloppiness. The waste is the direct-address law working exactly as designed. The table is sized by the key space. The key space is what it is. And the roster is fifteen records inside it.',
   },
   {
     kind: 'table',
-    caption: 'The direct-address ledger, region by region: the whole key space 0 … 49751 split into the leading waste below the roster’s floor and the roster band itself. The table is sized by the universe (49,752 slots) while the roster seats 15 — the honest waste in three lines.',
+    caption: 'The direct-address ledger, region by region. The whole key space 0 … 49751 splits into the leading waste below the roster’s floor and the roster band itself. The table is sized by the universe (49,752 slots) while the roster seats 15 — the honest waste in three lines.',
     head: ['Region of the table', 'Slots', 'Seated', 'Empty'],
     rows: [
       ['0 … 41206 — below the roster’s floor (the leading waste)', '41,207', '0', '41,207'],
@@ -268,17 +268,17 @@ export const blocks71a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Fairness demands the other side of the ledger, because direct addressing is not a mistake — it is a narrow tool magnificently suited to its niche. When the key space is small and dense, direct addressing is the correct answer and nothing else comes close: a coach’s numbered seats, the days of a fixed month, the cells of chapter 2’s own arrays — universes where the keys and the records are nearly one-to-one, where the “waste” is a rounding error. The waste appears only when the key space is sparse: when the keys are drawn from a vast range but only a few of them are ever filed. PNRs are exactly that — wide-range keys, fifteen filed. And so the desk faces the chapter’s real question, and it is not “is direct addressing bad?” It is: **can the one-read shape be kept while the table shrinks to something the roster’s size can pay for?**',
+    text: 'Fairness demands the other side of the ledger, because direct addressing is not a mistake. It is a narrow tool, magnificently suited to its niche. When the key space is small and dense, direct addressing is the correct answer, and nothing else comes close. Think of a coach’s numbered seats. Think of the days of a fixed month. Think of the cells of chapter 2’s own arrays. Those are universes where the keys and the records are nearly one-to-one, and where the “waste” is a rounding error. The waste appears only when the key space is sparse — when the keys are drawn from a vast range but only a few of them are ever filed. PNRs are exactly that: wide-range keys, fifteen filed. And so the desk faces the chapter’s real question. It is not “is direct addressing bad?” It is: **can the one-read shape be kept while the table shrinks to something the roster’s size can pay for?**',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'DIRECT ADDRESSING IS NOT WRONG — IT IS NARROW',
-    text: 'Dense universes (a coach’s seats, a month’s days, an array’s own indices) direct addressing serves perfectly, and the waste is a rounding error. Sparse universes (PNRs, names, any wide-range key) it prices out of memory: 49,752 slots for 15 passengers. The exam-family trap is the twin extremes — believing O(1) search is impossible without direct addressing’s waste (false: the hash table keeps the one-probe promise at a table size the roster pays for), or believing the hash table improves on direct addressing in every way (false: the hash table’s O(1) is an average-case promise that collisions can degrade, while direct addressing’s is worst-case). The chapter’s honesty lives between the two.',
+    text: 'Dense universes — a coach’s seats, a month’s days, an array’s own indices — direct addressing serves perfectly, and the waste is a rounding error. Sparse universes — PNRs, names, any wide-range key — it prices out of memory: 49,752 slots for 15 passengers. The exam-family trap is the twin extremes. One extreme: believing O(1) search is impossible without direct addressing’s waste. False — the hash table keeps the one-probe promise at a table size the roster pays for. The other extreme: believing the hash table improves on direct addressing in every way. Also false — the hash table’s O(1) is an average-case promise that collisions can degrade, while direct addressing’s is worst-case. The chapter’s honesty lives between the two.',
   },
   {
     kind: 'para',
-    text: 'The answer to the desk’s question is the structure this chapter exists to build. Keep the array; give up the identity between key and index. Instead of slot $k$ holding key $k$, install a small function that computes the slot from the key: the **hash function** $h$, which maps the universe $U$ of keys into the slot set $\\{0, 1, \\ldots, m-1\\}$, where $m$ — the **table size** — is chosen by the engineer, not dictated by the key space. The record with key $k$ lives at slot $h(k)$, the **hash value** of $k$. With $m = 7$ the table is seven slots however many keys exist; the fifteen PNRs are filed by computing each one’s slot. The gain is storage — seven slots instead of 49,752 — and the cost is immediate and unavoidable: two different keys can compute the same slot. That event is the **collision**, and it is not a malfunction. With fifteen keys and seven slots it is an arithmetic certainty, and the birthday census at this lesson’s end will show just how certain it is even when the table has room to spare.',
+    text: 'The answer to the desk’s question is the structure this chapter exists to build. Keep the array. Give up the identity between key and index. Instead of slot $k$ holding key $k$, install a small function that computes the slot from the key. Can you guess what that little machine costs? The next sentences name the price. That function is the **hash function** $h$ — the machine that maps the universe $U$ of keys into the slot set $\\{0, 1, \\ldots, m-1\\}$. The $m$ is the **table size**, chosen by the engineer, not dictated by the key space. The record with key $k$ lives at slot $h(k)$, the **hash value** of $k$. With $m = 7$ the table is seven slots, however many keys exist. The fifteen PNRs are filed by computing each one’s slot. The gain is storage — seven slots instead of 49,752. And the cost is immediate and unavoidable: two different keys can compute the same slot. That event is the **collision**, and it is not a malfunction. With fifteen keys and seven slots it is an arithmetic certainty. And the birthday census at this lesson’s end will show just how certain it is — even when the table has room to spare.',
   },
   {
     kind: 'terms',
@@ -294,7 +294,7 @@ export const blocks71a: Block[] = [
     kind: 'formula',
     name: 'The division method',
     latex: 'h(k) = k \\bmod m',
-    note: 'The chapter’s first hash function: the remainder of the key divided by the table size — one machine division, and the slot is named. On the standing table m = 7: h(47187) = 47187 mod 7 = 0 — Kiran rides slot 0. The next section walks all fifteen keys through it.',
+    note: 'The chapter’s first hash function. Divide the key by the table size and keep the remainder — one machine division, and the slot is named. On the standing table m = 7: h(47187) = 47187 mod 7 = 0 — Kiran rides slot 0. The next section walks all fifteen keys through it.',
   },
 ]
 
@@ -312,11 +312,11 @@ export const blocks71b: Block[] = [
   { kind: 'heading', text: 'The division method — the seven-slot census' },
   {
     kind: 'para',
-    text: 'The division method maps a key $k$ into one of $m$ slots by taking the remainder of $k$ divided by $m$: $h(k) = k \\bmod m$. The cost is a single division — one operation, whatever the key’s width — and the whole slot set is reachable: every key from $0$ to $m-1$ hashes to itself, $m$ itself hashes to $0$, and the keys march through the slots in order, wrapping like a clock face. That marching order is the method’s honesty and its fragility at once. Honest, because the function is transparent: given the key and the modulus, anyone can name the slot, by hand, in one line — which is exactly what the examination register means when it asks “which slot does the named key take?” Fragile, because transparent arithmetic responds to patterns in the keys, and real key spaces are nothing but patterns; the modulus-choice section at the end of this third exists entirely because of that fragility.',
+    text: 'The division method maps a key $k$ into one of $m$ slots by taking the remainder of $k$ divided by $m$: $h(k) = k \\bmod m$. The cost is a single division — one operation, whatever the key’s width. And the whole slot set is reachable. Every key from $0$ to $m-1$ hashes to itself. The key $m$ itself hashes to $0$. The keys march through the slots in order, wrapping like a clock face. You have met this wrap before. Twelve hours, and the count begins again. That marching order is the method’s honesty and its fragility at once. Honest, because the function is transparent. Given the key and the modulus, anyone can name the slot — by hand, in one line. That is exactly what the examination register means when it asks “which slot does the named key take?” Fragile, because transparent arithmetic responds to patterns in the keys. And real key spaces are nothing but patterns. The modulus-choice section at the end of this third exists entirely because of that fragility.',
   },
   {
     kind: 'para',
-    text: 'Take the standing table, $m = 7$, and hash the morning census. The engine’s result deserves to be read slowly, because every claim the rest of the chapter makes about collisions is already fully present in it. Three slots come under triple occupation: slot 0 holds Bhaskar 41538, Chinmay 42189 and Kiran 47187; slot 2 holds Esha 43311, Harsh 45264 and Omkar 49751; slot 6 holds Farid 43952, Gauri 44603 and Indrayani 45905 — three chains of three. Two slots hold pairs: slot 3 holds Divya 42640 and Jayant 46546; slot 5 holds Anaya 41207 and Niraja 49110. And two slots hold lone keys: Mandar 48469 rides slot 1 alone, Lalita 47828 rides slot 4 alone. Count the colliding slots — those holding two or more keys — and the census reads five of seven. The fifteen-passenger roster, compressed from a 49,752-slot table into seven slots, has paid for the compression with exactly this: five slots where a lookup must now decide between candidates.',
+    text: 'Take the standing table, $m = 7$, and hash the morning census. The engine’s result deserves a slow read, because every claim the rest of the chapter makes about collisions is already fully present in it. Three slots come under triple occupation. Slot 0 holds Bhaskar 41538, Chinmay 42189 and Kiran 47187. Slot 2 holds Esha 43311, Harsh 45264 and Omkar 49751. Slot 6 holds Farid 43952, Gauri 44603 and Indrayani 45905 — three chains of three. Two slots hold pairs: slot 3 holds Divya 42640 and Jayant 46546, and slot 5 holds Anaya 41207 and Niraja 49110. And two slots hold lone keys: Mandar 48469 rides slot 1 alone, and Lalita 47828 rides slot 4 alone. Now count the colliding slots — those holding two or more keys. The census reads five of seven. Read that line twice. It is the heart of the lesson. The fifteen-passenger roster, compressed from a 49,752-slot table into seven slots, has paid for the compression with exactly this: five slots where a lookup must now decide between candidates.',
   },
   {
     kind: 'table',
@@ -346,11 +346,11 @@ export const blocks71b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The census deserves its picture, because a table of remainders hides what a drawing makes obvious: the census is lopsided by design of no one. Slot 1 and slot 4 stand nearly idle — one passenger each — while slot 0, slot 2 and slot 6 each carry three, and the pairs sit between. Nothing chose this distribution; fifteen remainders mod 7 landed where the arithmetic put them. The figure also names the walk the census forces: a search for Mandar reads slot 1 and stops — one probe, the hash table’s promise kept — while a search for Kiran reads slot 0, walks past Bhaskar, walks past Chinmay, and only then finds her passenger: third in the chain, three probes, the worst-case walk this census owns.',
+    text: 'The census deserves its picture, because a table of remainders hides what a drawing makes obvious: the census is lopsided, by the design of no one. Slot 1 and slot 4 stand nearly idle — one passenger each. Slot 0, slot 2 and slot 6 each carry three. The pairs sit between. Nothing chose this distribution. Fifteen remainders mod 7 landed where the arithmetic put them. No dealer stacked this deck. The remainders dealt themselves. The figure also names the walk the census forces. A search for Mandar reads slot 1 and stops — one probe, the hash table’s promise kept. A search for Kiran reads slot 0, walks past Bhaskar, walks past Chinmay, and only then finds her passenger: third in the chain, three probes — the worst-case walk this census owns.',
   },
   {
     kind: 'figure',
-    caption: 'The division census drawn: seven slot columns under h(k) = k mod 7, each hanging its chain — slot 0 (Bhaskar 41538, Chinmay 42189, Kiran 47187), slot 2 (Esha 43311, Harsh 45264, Omkar 49751) and slot 6 (Farid 43952, Gauri 44603, Indrayani 45905) in red as the chains of three; slots 3 and 5 in amber as the pairs (Divya–Jayant; Anaya–Niraja); slots 1 and 4 in emerald as the lone keys (Mandar; Lalita). Each column names its head key’s division identity, Kiran’s node is ringed as third in slot 0’s chain — the worst-case walk, 3 probes — and the strip recites the census: 3 + 3 + 3 + 2 + 2 + 1 + 1 = 15, 5 of 7 slots colliding, the pigeonhole floor ⌈15/7⌉ = 3 met exactly.',
+    caption: 'The division census drawn: seven slot columns under h(k) = k mod 7, each hanging its chain — slot 0 (Bhaskar 41538, Chinmay 42189, Kiran 47187), slot 2 (Esha 43311, Harsh 45264, Omkar 49751) and slot 6 (Farid 43952, Gauri 44603, Indrayani 45905) in red as the chains of three; slots 3 and 5 in amber as the pairs (Divya–Jayant; Anaya–Niraja); slots 1 and 4 in emerald as the lone keys (Mandar; Lalita). Each column names its head key’s division identity. Kiran’s node is ringed as third in slot 0’s chain — the worst-case walk, 3 probes — and the strip recites the census: 3 + 3 + 3 + 2 + 2 + 1 + 1 = 15, 5 of 7 slots colliding, the pigeonhole floor ⌈15/7⌉ = 3 met exactly.',
     svg: ds71DivisionCensusSvg(),
   },
   {
@@ -369,32 +369,32 @@ export const blocks71b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Say the structural fact out loud, because the census is about to look like bad luck and it is nothing of the kind. Fifteen keys were hashed into seven slots. Even a perfect spread — the fairest possible dealing — would put at least $\\lceil 15/7 \\rceil = 3$ keys in some slot: with fifteen keys and seven slots, some slot must receive a third key, because seven slots holding at most two keys each could hold at most fourteen. This is the pigeonhole principle, and it applies to the census with cold indifference: the arithmetic did not merely allow the chains of three, it demanded at least one of them — and the division method’s remainders obliged three times over. Five of seven slots collide not because mod 7 is a poor function but because compression without collision is arithmetically impossible whenever the universe exceeds the table.',
+    text: 'Say the structural fact out loud, because the census is about to look like bad luck and it is nothing of the kind. Fifteen keys were hashed into seven slots. Even a perfect spread — the fairest possible dealing — would put at least $\\lceil 15/7 \\rceil = 3$ keys in some slot. Why? With fifteen keys and seven slots, some slot must receive a third key, because seven slots holding at most two keys each could hold at most fourteen. This is the pigeonhole principle, and it applies to the census with cold indifference. Fifteen pigeons, seven holes: one hole must take three. The arithmetic did not merely allow the chains of three. It demanded at least one of them — and the division method’s remainders obliged three times over. So five of seven slots collide, not because mod 7 is a poor function, but because compression without collision is arithmetically impossible whenever the universe exceeds the table.',
   },
   {
     kind: 'callout',
     tone: 'theorem',
     title: 'THE PIGEONHOLE LAW — collisions are structural, not accidental',
-    text: 'A hash function h maps the universe U into the slot set {0, 1, …, m − 1}. Whenever the universe is larger than the table — |U| > m, which is the entire point of hashing — at least two keys of U must share a hash value: no function from a larger set into a smaller set can be one-to-one. Collisions therefore cannot be designed away; they can only be made rare (a good function), made cheap (a good resolution discipline, lesson 7.2), or made impossible by refusing to compress (direct addressing, and its 49,752 slots). On the roster: |U| = 49,752 against m = 7, and the pigeonhole floor ⌈15/7⌉ = 3 is not merely met but tripled — three separate slots hold chains of three.',
+    text: 'A hash function h maps the universe U into the slot set {0, 1, …, m − 1}. Whenever the universe is larger than the table — |U| > m, which is the entire point of hashing — at least two keys of U must share a hash value. Remember this: no function from a larger set into a smaller set can be one-to-one. Collisions therefore cannot be designed away. They can only be made rare (a good function), made cheap (a good resolution discipline, lesson 7.2), or made impossible by refusing to compress (direct addressing, and its 49,752 slots). On the roster: |U| = 49,752 against m = 7, and the pigeonhole floor ⌈15/7⌉ = 3 is not merely met but tripled — three separate slots hold chains of three.',
   },
   {
     kind: 'para',
-    text: 'The census’s worst case deserves its own honest paragraph, because the hash table’s average-case promise is only credible when its worst case is written down. The longest chain the census owns holds three keys, and Kiran 47187 rides slot 0 third in that chain: a search for Kiran examines Bhaskar’s node, then Chinmay’s, then hers — three probes, and the hash table’s one-probe promise broken honestly open. Worse is possible in principle: nothing in the arithmetic forbids all fifteen keys from landing in a single slot — a chain of fifteen, a search cost of $O(n)$, the whole table degenerated into chapter 2’s unsorted array with extra steps. The division method on this roster did not do that, and a well-chosen function makes it unlikely. But unlikely is not never, and the discipline that handles the inevitable collision — separate chaining and open addressing — is lesson 7.2’s subject. This lesson’s remaining work is the function itself: what makes a hash function good, and how to choose the modulus that a division method lives or dies by.',
+    text: 'The census’s worst case deserves its own honest paragraph, because the hash table’s average-case promise is only credible when its worst case is written down. The longest chain the census owns holds three keys, and Kiran 47187 rides slot 0 third in that chain. A search for Kiran examines Bhaskar’s node, then Chinmay’s, then hers — three probes, and the hash table’s one-probe promise broken honestly open. Worse is possible in principle. Nothing in the arithmetic forbids all fifteen keys from landing in a single slot — a chain of fifteen, a search cost of $O(n)$, the whole table degenerated into chapter 2’s unsorted array with extra steps. The division method on this roster did not do that, and a well-chosen function makes it unlikely. But unlikely is not never. The table must live with that fact. And the discipline that handles the inevitable collision — separate chaining and open addressing — is lesson 7.2’s subject. This lesson’s remaining work is the function itself. What makes a hash function good? And how do you choose the modulus that a division method lives or dies by?',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'THE WORST CASE, NAMED — a chain of all fifteen',
-    text: 'The engine’s census puts three keys at most in a slot, but the pigeonhole law permits all fifteen in one: a search would then walk the whole roster, O(n), and the hash table would be an unsorted array wearing a function as a badge. The average-case promise — the one-probe lookup — is a statement about good functions on typical keys, never a guarantee about every key set. The examination register’s honest framing: direct addressing guarantees O(1) worst-case and pays in storage; the hash table averages O(1) and pays in the discipline that resolves the collisions the pigeonhole law guarantees. Both prices are real; neither is hidden.',
+    text: 'The engine’s census puts three keys at most in a slot. But the pigeonhole law permits all fifteen in one. A search would then walk the whole roster, O(n), and the hash table would be an unsorted array wearing a function as a badge. The average-case promise — the one-probe lookup — is a statement about good functions on typical keys. It is never a guarantee about every key set. The examination register’s honest framing: direct addressing guarantees O(1) worst-case and pays in storage; the hash table averages O(1) and pays in the discipline that resolves the collisions the pigeonhole law guarantees. Both prices are real. Neither is hidden.',
   },
   { kind: 'heading', text: 'Choosing the modulus — the good-modulus honesty' },
   {
     kind: 'para',
-    text: 'The division method has exactly one knob — the modulus $m$ — and the knob turns out to matter more than a first look suggests. The trap is the convenient-looking power of two. Suppose the desk, seduced by round binary numbers, chose $m = 16 = 2^4$. The remainder after dividing by a power of two is just the key’s lowest bits: $k \\bmod 16$ reads off the last four bits of $k$ and discards everything else. Every bit the PNR carries above those last few — the leading digits, the 41 of Anaya’s key and the 49 of Omkar’s, everything that distinguishes one block of bookings from another — vanishes from the hash entirely. The desk would have built a machine that files fifteen keys by a handful of low bits while ignoring thousands of high ones, and patterned key sets — the kind real systems issue, where whole ranges of keys share their endings — would pile into the same few slots by construction.',
+    text: 'The division method has exactly one knob — the modulus $m$ — and the knob turns out to matter more than a first look suggests. The trap is the convenient-looking power of two. Round numbers look so friendly. Looks can fool the desk. Suppose the desk, seduced by round binary numbers, chose $m = 16 = 2^4$. The remainder after dividing by a power of two is just the key’s lowest bits: $k \\bmod 16$ reads off the last four bits of $k$ and discards everything else. And every bit the PNR carries above those last few vanishes from the hash entirely. The leading digits go — the 41 of Anaya’s key and the 49 of Omkar’s. Everything that distinguishes one block of bookings from another goes too. The desk would have built a machine that files fifteen keys by a handful of low bits while ignoring thousands of high ones. And patterned key sets — the kind real systems issue, where whole ranges of keys share their endings — would pile into the same few slots by construction.',
   },
   {
     kind: 'para',
-    text: 'Witness the trap on the roster’s own two ends. Under $m = 16$: Anaya’s $41207 = 16 \\cdot 2575 + 7$ — slot 7; Omkar’s $49751 = 16 \\cdot 3109 + 7$ — slot 7 again. The roster’s smallest and largest PNRs, 8,544 apart at the two ends of the register, land in the same slot, and the arithmetic says exactly why: $49751 - 41207 = 8544 = 534 \\cdot 16$ — their gap is a whole number of moduli, invisible to the remainder. Under the honest modulus $m = 7$ the same two keys land apart (Anaya in slot 5, Omkar in slot 2), because 7 does not divide the roster’s natural spacings evenly. This is the entire art of the modulus in one example: a modulus that shares factors with the key patterns collapses keys together; a modulus that shares none spreads them as far as remainders can.',
+    text: 'Witness the trap on the roster’s own two ends. Under $m = 16$: Anaya’s $41207 = 16 \\cdot 2575 + 7$ — slot 7. Omkar’s $49751 = 16 \\cdot 3109 + 7$ — slot 7 again. The roster’s smallest and largest PNRs, 8,544 apart at the two ends of the register, land in the same slot. Two extremes, one slot. And the arithmetic says exactly why: $49751 - 41207 = 8544 = 534 \\cdot 16$ — their gap is a whole number of moduli, invisible to the remainder. Under the honest modulus $m = 7$ the same two keys land apart — Anaya in slot 5, Omkar in slot 2 — because 7 does not divide the roster’s natural spacings evenly. Here is the entire art of the modulus in one example. A modulus that shares factors with the key patterns collapses keys together. A modulus that shares none spreads them as far as remainders can.',
   },
   {
     kind: 'example',
@@ -412,11 +412,11 @@ export const blocks71b: Block[] = [
     kind: 'callout',
     tone: 'definition',
     title: 'THE GOOD-MODULUS LAW',
-    text: 'For the division method h(k) = k mod m, prefer a prime m not close to an exact power of two. A power-of-two modulus keeps only the key’s lowest bits — $h(k) = k \\bmod 2^p$ is just the last p bits of k — so the leading digits of a wide key vanish and keys differing by multiples of the modulus collide by construction. A prime away from the powers of two shares factors with no round-number pattern, letting every part of the key’s arithmetic contribute to the slot. The register’s witnesses: 7 and 31 — small primes the chapter can walk on paper.',
+    text: 'For the division method h(k) = k mod m, prefer a prime m not close to an exact power of two. A power-of-two modulus keeps only the key’s lowest bits — $h(k) = k \\bmod 2^p$ is just the last p bits of k — so the leading digits of a wide key vanish and keys differing by multiples of the modulus collide by construction. A prime away from the powers of two shares factors with no round-number pattern, letting every part of the key’s arithmetic contribute to the slot. The register’s witnesses: 7 and 31 — small primes the chapter can walk on paper. In five-year-old words: the modulus is the number you count by. If you count by a power of two, you only ever look at the key’s last few bits — the big digits stay invisible, and keys that live far apart land together. If you count by a prime far from the powers of two, every part of the key helps pick the slot, and far-apart keys stay apart.',
   },
   {
     kind: 'para',
-    text: 'Two honest footnotes belong to the law, because an examination will probe both. First, the chapter’s own witnesses sit one below powers of two — $7 = 2^3 - 1$ and $31 = 2^5 - 1$ — which is precisely the neighbourhood the register’s law warns about at practice scale; they are chosen here because fifteen keys need a table small enough to draw every chain of, and the low-bit collapse needs key patterns aligned to the modulus to bite, which this roster’s scattered PNRs do not supply. At practice scale — thousands of keys, patterns everywhere — the register’s advice is the prime well away from every power of two. Second, the modulus is also the table size, so it cannot be chosen for bit-hygiene alone: it must suit the load the table carries, a trade lesson 7.3 prices properly as the load factor $\\alpha = n/m$. The division method’s honest summary: a beautiful, cheap, transparent function — whose one knob must be turned with the key patterns in one hand and the load arithmetic in the other.',
+    text: 'Two honest footnotes belong to the law, because an examination will probe both. Read them slowly. They are small, but they carry weight. First, the chapter’s own witnesses sit one below powers of two — $7 = 2^3 - 1$ and $31 = 2^5 - 1$ — which is precisely the neighbourhood the register’s law warns about at practice scale. Why are they chosen here? Because fifteen keys need a table small enough to draw every chain of. And the low-bit collapse needs key patterns aligned to the modulus to bite — which this roster’s scattered PNRs do not supply. At practice scale — thousands of keys, patterns everywhere — the register’s advice is the prime well away from every power of two. Second, the modulus is also the table size, so it cannot be chosen for bit-hygiene alone. It must suit the load the table carries — a trade lesson 7.3 prices properly as the load factor $\\alpha = n/m$. The division method’s honest summary: a beautiful, cheap, transparent function — whose one knob must be turned with the key patterns in one hand and the load arithmetic in the other.',
   },
   {
     kind: 'equation',
@@ -609,7 +609,7 @@ export const blocks71c: Block[] = [
   { kind: 'heading', text: 'The multiplication method — hash by the fractional multiply' },
   {
     kind: 'para',
-    text: 'The division method has a partner, and the register asks for it by name. The **multiplication method** operates in two steps. First, multiply the key $k$ by a constant $A$ with $0 < A < 1$ and keep only the **fractional part** of the product — the part that stands right of the decimal point, $kA - \\lfloor kA \\rfloor$. Second, scale that fraction by the table size and floor: the slot is $h(k) = \\lfloor m \\cdot (kA \\bmod 1) \\rfloor$. The constant the register pins is $A \\approx 0.618$ — the **golden-ratio neighbour**, the irrational $(\\sqrt{5} - 1)/2$ that Knuth suggested as likely to work reasonably well, carried here at exactly the two digits the honest register prints. And the register’s discipline holds for this method as for every other: named honestly, walked lightly, no digit invented beyond the pin.',
+    text: 'The division method has a partner, and the register asks for it by name. The **multiplication method** operates in two steps. First, multiply the key $k$ by a constant $A$ with $0 < A < 1$, and keep only the **fractional part** of the product — the part that stands right of the decimal point, $kA - \\lfloor kA \\rfloor$. Second, scale that fraction by the table size and floor: the slot is $h(k) = \\lfloor m \\cdot (kA \\bmod 1) \\rfloor$. The constant the register pins is $A \\approx 0.618$ — the **golden-ratio neighbour**, the irrational $(\\sqrt{5} - 1)/2$ that Knuth suggested as likely to work reasonably well, carried here at exactly the two digits the honest register prints. And the register’s discipline holds for this method as for every other. Named honestly. Walked lightly. No digit invented beyond the pin.',
   },
   {
     kind: 'formula',
@@ -619,7 +619,7 @@ export const blocks71c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The method’s whole genius lives in the fractional part, and one law explains it. Take any key $k$ and watch what happens to key $k+1$: the product grows by exactly $A \\approx 0.618$, so the fractional part advances by 0.618 and wraps past 1 whenever the sum crosses it. Five consecutive keys therefore ride the fractions $0.618$, then $0.236$ (which is $1.236 - 1$), then $0.854$, then $0.472$, then $0.090$ — five keys visiting five distant neighbourhoods of the unit interval in five strides. And because $A$ is irrational, the march never repeats: no whole number of strides ever returns the fraction to where it started, so the keys’ slots cannot fall into the aligned ruts that patterned key sets dig into a power-of-two modulus. The multiply has mixed every bit of the key before any modulus is taken — which is precisely the property the division method has to buy with a prime.',
+    text: 'The method’s whole genius lives in the fractional part, and one law explains it. Take any key $k$ and watch what happens to key $k+1$: the product grows by exactly $A \\approx 0.618$. So the fractional part advances by 0.618, and it wraps past 1 whenever the sum crosses it. Five consecutive keys therefore ride the fractions $0.618$, then $0.236$ (which is $1.236 - 1$), then $0.854$, then $0.472$, then $0.090$ — five keys visiting five distant neighbourhoods of the unit interval in five strides. Neighbours, yet never companions. That is the scatter at work. And because $A$ is irrational, the march never repeats. No whole number of strides ever returns the fraction to where it started. So the keys’ slots cannot fall into the aligned ruts that patterned key sets dig into a power-of-two modulus. The multiply has mixed every bit of the key before any modulus is taken — precisely the property the division method has to buy with a prime.',
   },
   {
     kind: 'example',
@@ -629,24 +629,24 @@ export const blocks71c: Block[] = [
       'So, watch the advance: each $+1$ in the key adds exactly 0.618 to the product, so the fractional parts of five consecutive keys run $0.618$, then $0.236$ (after $1.236$ wraps past 1), then $0.854$, then $0.472$, then $0.090$ — each step one addition and, when needed, one wrap.',
       'Now, scale by $m = 7$ and floor: $7 \\times 0.618 = 4.326$ → slot 4; $7 \\times 0.236 = 1.652$ → slot 1; $7 \\times 0.854 = 5.978$ → slot 5; $7 \\times 0.472 = 3.304$ → slot 3; $7 \\times 0.090 = 0.630$ → slot 0.',
       'Check the scatter: five consecutive keys, five distinct slots — 4, 1, 5, 3, 0 — no two neighbours sharing, and the parade cannot cycle because $A$ is irrational: an irrational stride around a unit circle never returns to its starting point.',
-      'Hence the walk stays light, and honestly so: this lesson prints the method’s law — the advance, the wrap, the scatter — but no named PNR’s fractional part, because that extraction needs more digits of $A$ than the register’s honest 0.618 carries. The discipline of the walk, not the digits, is the lesson.',
+      'Hence the walk stays light, and honestly so. This lesson prints the method’s law — the advance, the wrap, the scatter — but no named PNR’s fractional part, because that extraction needs more digits of $A$ than the register’s honest 0.618 carries. The discipline of the walk, not the digits, is the lesson.',
     ],
     answer: 'Under A ≈ 0.618 and m = 7, five consecutive keys ride the fractional parts 0.618, 0.236, 0.854, 0.472, 0.090 and land in slots 4, 1, 5, 3, 0 — five keys, five distinct slots, the parade never repeating because the stride is irrational.',
   },
   {
     kind: 'para',
-    text: 'Set the two methods side by side and their division of labour appears. The division method is one machine operation, transparent to the point of drawing on paper — and utterly dependent on the modulus, which must be a prime away from the powers of two so the key’s patterns cannot align with it. The multiplication method is one multiply and one shift, opaque in the best sense — the fractional part is not something the eye can predict — and indifferent to the modulus, which is why practice runs it with $m$ a power of two and lets the multiply do the mixing first. Neither method escapes the pigeonhole law: both compress a 49,752-key universe into seven slots, and both therefore guarantee collisions. What a good function buys is not the absence of collisions but their scatter — keys spread so that no slot’s chain grows long by design. How likely a collision is, even when the table has room to spare, is a question the register answers with a birthday party.',
+    text: 'Set the two methods side by side, and their division of labour appears. The division method is one machine operation, transparent to the point of drawing on paper — and utterly dependent on the modulus, which must be a prime away from the powers of two so the key’s patterns cannot align with it. The multiplication method is one multiply and one shift, opaque in the best sense — the fractional part is not something the eye can predict — and indifferent to the modulus. That is why practice runs it with $m$ a power of two, and lets the multiply do the mixing first. Neither method escapes the pigeonhole law. Both compress a 49,752-key universe into seven slots, and both therefore guarantee collisions. What a good function buys is not the absence of collisions but their scatter — keys spread so that no slot’s chain grows long by design. So how likely is a collision, even when the table has room to spare? That is the question the register answers with a birthday party.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'TWO METHODS, ONE JOB',
-    text: 'Both the division method and the multiplication method compress the universe into m slots — the pigeonhole law binds them equally, and both leave resolution to lesson 7.2’s disciplines. The division method: one division, transparent, prime modulus required. The multiplication method: one multiply and one shift, opaque, any modulus served. The examination register asks identification both ways — given h and a named key, name the slot — and the identification never needs more than the walk this lesson ran: the key, the modulus (or the constant), the slot.',
+    text: 'The two methods share one job. Both the division method and the multiplication method compress the universe into m slots — the pigeonhole law binds them equally, and both leave resolution to lesson 7.2’s disciplines. The division method: one division, transparent, prime modulus required. The multiplication method: one multiply and one shift, opaque, any modulus served. The examination register asks identification both ways — given h and a named key, name the slot. And the identification never needs more than the walk this lesson ran: the key, the modulus (or the constant), the slot.',
   },
   { kind: 'heading', text: 'The birthday census — the collision promise computed' },
   {
     kind: 'para',
-    text: 'The pigeonhole law says a collision is certain when the keys outnumber the slots — the fifteen-into-seven census witnessed that. But the register’s deeper question is about the room where the table is not full: how likely is a collision when there is space to spare? The classical form of the question is the birthday room. How many people must stand in a room before two of them share a birthday — of 365 possible days, all equally likely? Intuition says about half the days, so about 183 people. The arithmetic says otherwise, and says it with a product, and the engine’s answer is pinned: **23 people, at 50.7%** — a shared birthday more likely than not before the room is a tenth full. Hashing is the same arithmetic wearing a railway coat: people are keys, birthdays are slots, and the census prices the collision promise on any table with room to spare.',
+    text: 'The pigeonhole law says a collision is certain when the keys outnumber the slots — the fifteen-into-seven census witnessed that. But the register’s deeper question is about the room where the table is not full. How likely is a collision when there is space to spare? The classical form of the question is the birthday room. How many people must stand in a room before two of them share a birthday — of 365 possible days, all equally likely? Intuition says about half the days, so about 183 people. Most people guess there. The arithmetic says otherwise, and it says it with a product. The engine’s answer is pinned: **23 people, at 50.7%** — a shared birthday more likely than not, before the room is a tenth full. And hashing is the same arithmetic wearing a railway coat. People are keys. Birthdays are slots. And the census prices the collision promise on any table with room to spare.',
   },
   {
     kind: 'derivation',
@@ -656,7 +656,7 @@ export const blocks71c: Block[] = [
       {
         label: 'Seat the room one person at a time',
         formula: 'P(\\text{no match}) = \\prod_{i=1}^{n-1}\\left(1 - \\frac{i}{365}\\right)',
-        explanation: 'The first person takes any day freely. Person i must avoid the i days already taken, contributing the factor (365 − i)/365, that is 1 − i/365. No one collides only if every factor holds at once.',
+        explanation: 'The first person takes any day freely. Person i must avoid the i days already taken. She contributes the factor (365 − i)/365, that is 1 − i/365. No one collides only if every factor holds at once.',
       },
       {
         label: 'Count the factors for 23 people',
@@ -671,14 +671,14 @@ export const blocks71c: Block[] = [
       {
         label: 'Take the complement',
         formula: '1 - 0.4927 = 0.5073',
-        explanation: 'The match probability is everything the no-match product is not: one-half has been crossed, at exactly twenty-three people — the 50.7% census, the engine’s pinned value.',
+        explanation: 'The match probability is everything the no-match product is not. One-half has been crossed, at exactly twenty-three people — the 50.7% census, the engine’s pinned value.',
       },
     ],
     result: 'At 23 people the shared-birthday probability stands at 0.5073 — 50.7% — and hashing inherits the arithmetic whole: keys into slots collide by the same product, with 365 replaced by the table’s m.',
   },
   {
     kind: 'para',
-    text: 'Why does the crossing arrive so absurdly early? Because the room does not count people; it counts pairs. Twenty-three people make $23 \\times 22 / 2 = 253$ pairs, and every pair is, independently, a 1-in-365 shot at matching. The expected number of matching pairs is therefore $253/365 \\approx 0.69$ — under one — and yet the probability of at least one match is already past one-half, because the count is lumpy: just under half of all such rooms (the product says 0.4927 of them) hold no matching pair at all, while the rest hold one or two or three, and the split lands exactly at the coin flip. The pair census is the quadratic in disguise: double the people and the pairs nearly quadruple, and the collision promise climbs the curve the figure draws — past one-half at 23, and steeply onward from there.',
+    text: 'Why does the crossing arrive so absurdly early? Because the room does not count people. It counts pairs. That one switch changes everything. Twenty-three people make $23 \\times 22 / 2 = 253$ pairs, and every pair is, independently, a 1-in-365 shot at matching. The expected number of matching pairs is therefore $253/365 \\approx 0.69$ — under one. And yet the probability of at least one match is already past one-half. Why? Because the count is lumpy. Just under half of all such rooms — the product says 0.4927 of them — hold no matching pair at all. The rest hold one or two or three. And the split lands exactly at the coin flip. The pair census is the quadratic in disguise: double the people and the pairs nearly quadruple. And the collision promise climbs the curve the figure draws — past one-half at 23, and steeply onward from there.',
   },
   {
     kind: 'example',
@@ -696,24 +696,24 @@ export const blocks71c: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'THE PAIRS, NOT THE PEOPLE',
-    text: 'The birthday census is quadratic arithmetic wearing a party hat. n people make n(n − 1)/2 pairs — 23 people make 253 — and each pair is a 1-in-365 shot: the room is only 23/365 ≈ 6.3% full when the match becomes coin-flip likely. This is the single most counter-intuitive number in the chapter’s register, and it is also the most practical: it says that a hash table with room to spare still collides early and often, and that the resolution disciplines of lesson 7.2 are not insurance for unlucky days — they are the table’s daily furniture.',
+    text: 'The birthday census is quadratic arithmetic wearing a party hat. n people make n(n − 1)/2 pairs — 23 people make 253 — and each pair is a 1-in-365 shot. The room is only 23/365 ≈ 6.3% full when the match becomes coin-flip likely. This is the single most counter-intuitive number in the chapter’s register. It is also the most practical. It says that a hash table with room to spare still collides early and often. And it says that the resolution disciplines of lesson 7.2 are not insurance for unlucky days — they are the table’s daily furniture.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'THE GATE S4 LENS — the standing MCQ families',
-    text: 'The examination register draws on this lesson by arithmetic, not by accident, and four families repeat. First, hash-function identification: given h and a named key, name the slot — Kiran 47187 rides slot 0 under h(k) = k mod 7, and the two standing traps are the quotient (6741 is not a slot) and the modulus itself (7 is not a slot; the slots run 0 … 6). Second, the modulus-choice trap: why a prime not close to a power of two — because $k \\bmod 2^p$ keeps only the lowest p bits, witnessed by Anaya 41207 and Omkar 49751 both hashing to 7 under m = 16, their 8,544 gap an exact multiple of the modulus. Third, direct-address sizing: 49,752 slots for the 41207 … 49751 register — off-by-one options (49,751) and span options (8,545) are the planted errors. Fourth, the birthday census as a probability item: 23 people, 50.7%, the product over 22 factors. The neighbouring families arrive with the next seats — 7.2’s probe-sequence traces, 7.3’s load-factor arithmetic — but these four are this lesson’s, and they never leave the paper.',
+    text: 'The examination register draws on this lesson by arithmetic, not by accident, and four families repeat. First, hash-function identification: given h and a named key, name the slot. Kiran 47187 rides slot 0 under h(k) = k mod 7. The two standing traps are the quotient (6741 is not a slot) and the modulus itself (7 is not a slot; the slots run 0 … 6). Second, the modulus-choice trap: why a prime not close to a power of two — because $k \\bmod 2^p$ keeps only the lowest p bits, witnessed by Anaya 41207 and Omkar 49751 both hashing to 7 under m = 16, their 8,544 gap an exact multiple of the modulus. Third, direct-address sizing: 49,752 slots for the 41207 … 49751 register. The off-by-one options (49,751) and the span options (8,545) are the planted errors. Fourth, the birthday census as a probability item: 23 people, 50.7%, the product over 22 factors. The neighbouring families arrive with the next seats — 7.2’s probe-sequence traces, 7.3’s load-factor arithmetic — but these four are this lesson’s, and they never leave the paper.',
   },
   {
     kind: 'para',
-    text: 'The lesson opened with a promise and a price, and it closes having named both. The promise: the roster found in one read — direct addressing delivers it literally and pays 49,752 slots; the hash function delivers it on average and pays in collisions the birthday census has now priced. The lesson’s own ledger of what was built: the direct-address witness (one read, forty-nine thousand slots of waste); the division census (three chains of three, two pairs, two lone keys, 5 of 7 slots colliding, Kiran third in slot 0’s chain); the good-modulus law (a prime away from the powers of two, the low-bits trap witnessed on the roster’s two ends); the multiplication method (the golden-ratio constant, the advance walk); and the birthday arithmetic (23 among 365 at 50.7%). What is still missing is the furniture for living with the census — the chains this lesson drew must be built, walked, priced and, when the table grows too full, re-seated at a larger modulus. That is lesson 7.2’s whole subject, and the census it will inherit is exactly the one this lesson leaves on the desk.',
+    text: 'The lesson opened with a promise and a price, and it closes having named both. You can now name both too. The promise: the roster found in one read. Direct addressing delivers it literally — and pays 49,752 slots. The hash function delivers it on average — and pays in collisions the birthday census has now priced. The lesson’s own ledger of what was built: the direct-address witness (one read, forty-nine thousand slots of waste); the division census (three chains of three, two pairs, two lone keys, 5 of 7 slots colliding, Kiran third in slot 0’s chain); the good-modulus law (a prime away from the powers of two, the low-bits trap witnessed on the roster’s two ends); the multiplication method (the golden-ratio constant, the advance walk); and the birthday arithmetic (23 among 365 at 50.7%). What is still missing is the furniture for living with the census. The chains this lesson drew must be built, walked, priced — and, when the table grows too full, re-seated at a larger modulus. That is lesson 7.2’s whole subject. And the census it will inherit is exactly the one this lesson leaves on the desk.',
   },
   {
     kind: 'quiz',
     title: 'Check yourself',
     items: [
       {
-        q: 'The desk’s register holds fifteen PNRs, Anaya 41207 through Omkar 49751. If the desk files the register by direct addressing — slot k holds the key-k record — how large must the table be, and why?',
+        q: 'The desk’s register holds fifteen PNRs, Anaya 41207 through Omkar 49751. Suppose the desk files the register by direct addressing — slot k holds the key-k record. How large must the table be, and why?',
         options: [
           '49,752 slots — one for every possible key from 0 through 49751, the largest PNR: the table is sized by the key space, not by the roster.',
           '15 slots — one per passenger: the keys can be packed beside each other with no gaps, since only the seated records matter.',
@@ -723,7 +723,7 @@ export const blocks71c: Block[] = [
         ],
         answer: 0,
         explain:
-          'Option 0 is the direct-address law: the key IS the index, so every possible key needs its own slot — the universe here runs from 0 through 49751, and 49751 + 1 = 49,752 slots; of these the census seats 15 and leaves 49,737 empty, 41,207 of them leading waste below the roster’s floor. Option 1 describes packing, which direct addressing cannot do: with slot k holding key k there is nothing to pack — remove the gaps and the key is no longer the index, and a search would need to find the record first. Option 2 prices the span, 49751 − 41207 + 1 = 8,545, but a span-bounded table only works when the whole universe is known to lie inside the band — a direct-address table must serve any key that might ever be searched or booked, including every key from 0 upward; the span table is really a different scheme (an offset index), not direct addressing. Option 3 is the classic off-by-one: keys 0 … 49751 number 49,752, so dropping slot 0 saves exactly one slot of the 49,752 — a rounding error against the waste, and it leaves the key 0 homeless. Option 4 confuses the two structures of the lesson: direct addressing runs no function at all, while the seven-slot table is the hash table — the chapter’s fix for this very waste — and it does not cost the same: it trades 49,752 slots for the collisions the census counted, 5 of 7 slots colliding.',
+          'Option 0 is the direct-address law. The key IS the index, so every possible key needs its own slot. The universe here runs from 0 through 49751, and 49751 + 1 = 49,752 slots. Of these, the census seats 15 and leaves 49,737 empty — 41,207 of them leading waste below the roster’s floor. Option 1 describes packing, which direct addressing cannot do. With slot k holding key k, there is nothing to pack. Remove the gaps, and the key is no longer the index — a search would need to find the record first. Option 2 prices the span, 49751 − 41207 + 1 = 8,545. But a span-bounded table only works when the whole universe is known to lie inside the band. A direct-address table must serve any key that might ever be searched or booked, including every key from 0 upward. The span table is really a different scheme — an offset index — not direct addressing. Option 3 is the classic off-by-one. Keys 0 … 49751 number 49,752, so dropping slot 0 saves exactly one slot of the 49,752 — a rounding error against the waste. And it leaves the key 0 homeless. Option 4 confuses the two structures of the lesson. Direct addressing runs no function at all, while the seven-slot table is the hash table — the chapter’s fix for this very waste. And it does not cost the same: it trades 49,752 slots for the collisions the census counted, 5 of 7 slots colliding.',
       },
       {
         q: 'The desk hashes the register by the division method with m = 7. Which slot does Kiran’s PNR 47187 take?',
@@ -736,7 +736,7 @@ export const blocks71c: Block[] = [
         ],
         answer: 1,
         explain:
-          'Option 1 is the walk the lesson ran: 47187 = 7 × 6741 + 0, so the remainder — the slot — is 0, and Kiran rides slot 0, third in its chain behind Bhaskar 41538 and Chinmay 42189. Option 0 is the modulus trap: the slots run 0 … 6 under m = 7 — slot 7 does not exist, and a key congruent to 0 lands on slot 0, never on slot 7. Option 2 is the quotient trap, the examination register’s oldest: the quotient 6741 says how many whole sevens fit the key, and it is discarded — the remainder alone is the slot. Option 3 mistakes the chain position for the slot: Kiran’s being third in the chain is a fact about the collision discipline, not about the hash — her slot is h(47187) = 0, and she happens to be the third key seated there. Option 4’s digit folding is a different hash family altogether — summing or folding a key’s digits is not the division method — and its arithmetic lands elsewhere: the digit sum 27 hashes to 27 mod 7 = 6, which is slot 6’s territory — Farid, Gauri and Indrayani’s chain — not Kiran’s.',
+          'Option 1 is the walk the lesson ran: 47187 = 7 × 6741 + 0, so the remainder — the slot — is 0. Kiran rides slot 0, third in its chain behind Bhaskar 41538 and Chinmay 42189. Option 0 is the modulus trap. The slots run 0 … 6 under m = 7 — slot 7 does not exist. A key congruent to 0 lands on slot 0, never on slot 7. Option 2 is the quotient trap, the examination register’s oldest. The quotient 6741 says how many whole sevens fit the key, and it is discarded — the remainder alone is the slot. Option 3 mistakes the chain position for the slot. Kiran’s being third in the chain is a fact about the collision discipline, not about the hash. Her slot is h(47187) = 0, and she happens to be the third key seated there. Option 4’s digit folding is a different hash family altogether — summing or folding a key’s digits is not the division method. And its arithmetic lands elsewhere: the digit sum 27 hashes to 27 mod 7 = 6, which is slot 6’s territory — Farid, Gauri and Indrayani’s chain — not Kiran’s.',
       },
       {
         q: 'The engine hashes all fifteen PNRs by h(k) = k mod 7. Which census does the seven-slot table hold?',
@@ -749,7 +749,7 @@ export const blocks71c: Block[] = [
         ],
         answer: 0,
         explain:
-          'Option 0 is the engine’s census, verified key by key: 41538, 42189 and 47187 all leave remainder 0; 43311, 45264 and 49751 all leave remainder 2; 43952, 44603 and 45905 all leave remainder 6 — three chains of three; 42640 and 46546 share slot 3, 41207 and 49110 share slot 5 — two pairs; 48469 rides slot 1 and 47828 rides slot 4 alone — two lone keys; 5 of 7 slots collide. Option 1 is impossible by the pigeonhole law: fifteen keys into seven slots cannot be all-distinct — seven slots holding at most one key each could hold seven keys, not fifteen. Option 2 is the uniform intuition, and the census refutes it: Mandar and Lalita ride their slots alone, because hashing spreads keys on average, never per slot — ⌈15/7⌉ = 3 is a floor some slot must reach, not a ceiling every slot reaches. Option 3 invents a chain of five: the longest chain the arithmetic produced is 3 — the pigeonhole floor met exactly — and it appears three times over (slots 0, 2 and 6), not once. Option 4 is the census scrambled — a symmetry preference with no arithmetic behind it: the remainders put the threes on slots 0, 2 and 6 and the pairs on 3 and 5, and the census is what the arithmetic says, never what balance would prefer.',
+          'Option 0 is the engine’s census, verified key by key. 41538, 42189 and 47187 all leave remainder 0. 43311, 45264 and 49751 all leave remainder 2. 43952, 44603 and 45905 all leave remainder 6 — three chains of three. 42640 and 46546 share slot 3, and 41207 and 49110 share slot 5 — two pairs. 48469 rides slot 1 and 47828 rides slot 4 alone — two lone keys. And 5 of 7 slots collide. Option 1 is impossible by the pigeonhole law: fifteen keys into seven slots cannot be all-distinct — seven slots holding at most one key each could hold seven keys, not fifteen. Option 2 is the uniform intuition, and the census refutes it. Mandar and Lalita ride their slots alone, because hashing spreads keys on average, never per slot. ⌈15/7⌉ = 3 is a floor some slot must reach, not a ceiling every slot reaches. Option 3 invents a chain of five. The longest chain the arithmetic produced is 3 — the pigeonhole floor met exactly — and it appears three times over (slots 0, 2 and 6), not once. Option 4 is the census scrambled — a symmetry preference with no arithmetic behind it. The remainders put the threes on slots 0, 2 and 6 and the pairs on 3 and 5. The census is what the arithmetic says, never what balance would prefer.',
       },
       {
         q: 'Why does the register prefer a prime modulus not close to a power of two for the division method?',
@@ -762,7 +762,7 @@ export const blocks71c: Block[] = [
         ],
         answer: 3,
         explain:
-          'Option 3 is the low-bits law: dividing by $2^p$ reads off exactly the lowest p bits of the key, so every higher bit — the leading digits that name the booking blocks — vanishes from the hash; the witness is the roster’s two ends, Anaya 41207 and Omkar 49751, both ≡ 7 under m = 16 because their 8,544 gap is 534 × 16 — an exact multiple of the modulus. A prime away from the powers of two shares no factor with the round-number patterns real key sets carry, so every part of the key’s arithmetic can reach the slot. Option 0 is false economy: the division cost does not depend on the modulus’s primality — and no machine divides by primes “evenly”; the choice is about collision structure, not division speed. Option 1 states the wrong failure: under $m = 2^p$, consecutive keys land in consecutive slots (k and k+1 hash to adjacent slots) — the failure is alignment, not adjacency: keys differing by multiples of the modulus, and patterns whose endings repeat, collapse together. Option 2 demands the impossible: a one-to-one map from a 49,752-key universe into seven slots cannot exist whatever m is — the pigeonhole law binds primes as firmly as powers of two; the prime makes collisions unpatterned, not absent. Option 4 mixes up two laws: the modulus’s primality is about the key patterns (this lesson), while the m-versus-n relation is the load-factor arithmetic of lesson 7.3 — and 7 is not “wrong” for fifteen keys: the seven-slot census is walked honestly throughout, chains and all.',
+          'Option 3 is the low-bits law. Dividing by $2^p$ reads off exactly the lowest p bits of the key. So every higher bit — the leading digits that name the booking blocks — vanishes from the hash. The witness is the roster’s two ends, Anaya 41207 and Omkar 49751, both ≡ 7 under m = 16, because their 8,544 gap is 534 × 16 — an exact multiple of the modulus. A prime away from the powers of two shares no factor with the round-number patterns real key sets carry, so every part of the key’s arithmetic can reach the slot. Option 0 is false economy. The division cost does not depend on the modulus’s primality — and no machine divides by primes “evenly”. The choice is about collision structure, not division speed. Option 1 states the wrong failure. Under $m = 2^p$, consecutive keys land in consecutive slots — k and k+1 hash to adjacent slots. The failure is alignment, not adjacency: keys differing by multiples of the modulus, and patterns whose endings repeat, collapse together. Option 2 demands the impossible. A one-to-one map from a 49,752-key universe into seven slots cannot exist, whatever m is — the pigeonhole law binds primes as firmly as powers of two. The prime makes collisions unpatterned, not absent. Option 4 mixes up two laws. The modulus’s primality is about the key patterns (this lesson), while the m-versus-n relation is the load-factor arithmetic of lesson 7.3. And 7 is not “wrong” for fifteen keys: the seven-slot census is walked honestly throughout, chains and all.',
       },
       {
         q: 'The birthday census: how many people make a shared birthday more likely than not, and at what probability?',
@@ -775,7 +775,7 @@ export const blocks71c: Block[] = [
         ],
         answer: 4,
         explain:
-          'Option 4 is the pinned census: the no-match product over the 22 factors ∏(1 − i/365) for i = 1 … 22 falls to 0.4927 by the twenty-third person, and its complement 1 − 0.4927 = 0.5073 — a shared birthday more likely than not at 23 people, 50.7%. Option 0 is the linear intuition — half the days, half the chance — and it is the one the census exists to refute: 183 people are far past the crossing, and the naive reading misses that the room counts pairs (23 people already make 253), not people. Option 1 overshoots by a certainty that arrives absurdly late: with one person per day the match is indeed certain, but the curve crossed one-half at 23 — sixteen times fewer people than 365 — and long before the room was full. Option 2 misprices the event: 23/365 ≈ 6.3% is the chance that a single other person lands on one fixed day — the census prices “some pair among the 253 pairs matches,” a very different event, and it stands at 50.7%. Option 3 treats each pair as a coin flip — but any two people share a birthday with probability 1/365, not one-half, and twelve people make 66 pairs whose expected matches run at 66/365 ≈ 0.18 — nowhere near a likelihood, let alone a coin flip’s.',
+          'Option 4 is the pinned census. The no-match product over the 22 factors ∏(1 − i/365) for i = 1 … 22 falls to 0.4927 by the twenty-third person. Its complement is 1 − 0.4927 = 0.5073 — a shared birthday more likely than not at 23 people, 50.7%. Option 0 is the linear intuition — half the days, half the chance — and it is the one the census exists to refute. 183 people are far past the crossing. The naive reading misses that the room counts pairs (23 people already make 253), not people. Option 1 overshoots by a certainty that arrives absurdly late. With one person per day the match is indeed certain. But the curve crossed one-half at 23 — sixteen times fewer people than 365 — and long before the room was full. Option 2 misprices the event. 23/365 ≈ 6.3% is the chance that a single other person lands on one fixed day. The census prices “some pair among the 253 pairs matches” — a very different event, and it stands at 50.7%. Option 3 treats each pair as a coin flip. But any two people share a birthday with probability 1/365, not one-half. And twelve people make 66 pairs whose expected matches run at 66/365 ≈ 0.18 — nowhere near a likelihood, let alone a coin flip’s.',
       },
     ],
   },
@@ -787,12 +787,12 @@ export const blocks71c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'The direct-address drill. The desk files the fifteen-PNR register — Anaya 41207 through Omkar 49751 — by direct addressing. Size the table, walk the one-read search for Kiran and for Omkar, and price the empty ledger region by region.',
+            q: 'The direct-address drill. The desk files the fifteen-PNR register — Anaya 41207 through Omkar 49751 — by direct addressing. Size the table. Walk the one-read search for Kiran and for Omkar. Then price the empty ledger, region by region.',
             solution: [
-              'Take the roster’s fifteen PNRs and the direct-address law: slot k holds the key-k record, so the table must offer a slot to every possible key from 0 up to the largest PNR.',
+              'Take the roster’s fifteen PNRs and the direct-address law: slot k holds the key-k record. So the table must offer a slot to every possible key, from 0 up to the largest PNR.',
               'So, size the table: indices run 0 … 49751 — that is 49751 + 1 = 49,752 slots, sized by the key space and not by the roster.',
-              'Now, run the searches: Kiran — read slot 47187, one probe, O(1); Omkar — read slot 49751, one probe, O(1); the promise holds on every key, worst-case included.',
-              'Check the empty ledger: slots 0 … 41206 — 41,207 of them, the leading waste — hold nothing; inside the roster band 41207 … 49751 (8,545 slots) the fifteen passengers sit with 8,530 gaps around them; in all, 49,752 − 15 = 49,737 slots stand empty.',
+              'Now, run the searches: Kiran — read slot 47187, one probe, O(1). Omkar — read slot 49751, one probe, O(1). The promise holds on every key, worst-case included.',
+              'Check the empty ledger: slots 0 … 41206 — 41,207 of them, the leading waste — hold nothing. Inside the roster band 41207 … 49751 (8,545 slots) the fifteen passengers sit with 8,530 gaps around them. In all, 49,752 − 15 = 49,737 slots stand empty.',
               'Hence the ledger’s one-line honesty: 15 of 49,752 slots used — the ratio 15/49,752 ≈ 0.0003, one used slot in every ≈ 3,317 — the one-read promise bought with a table three thousand times the roster’s size.',
             ],
             answer:
@@ -801,7 +801,7 @@ export const blocks71c: Block[] = [
           {
             q: 'The division drill. Under h(k) = k mod 7, name the slot for Kiran 47187, Mandar 48469, Lalita 47828, and the head of each chain of three — Bhaskar 41538, Esha 43311 and Farid 43952 — giving each key’s division identity.',
             solution: [
-              'Take the six named keys, the modulus m = 7, and the division identity k = 7 · q + r — the remainder r is the slot; the quotient q and the modulus are never slots.',
+              'Take the six named keys, the modulus m = 7, and the division identity k = 7 · q + r — the remainder r is the slot. The quotient q and the modulus are never slots.',
               'So, the lone riders and Kiran: Kiran 47187 = 7 × 6741 + 0 → slot 0; Mandar 48469 = 7 × 6924 + 1 → slot 1; Lalita 47828 = 7 × 6832 + 4 → slot 4.',
               'Now, the chain heads: Bhaskar 41538 = 7 × 5934 + 0 → slot 0 (Kiran’s chain); Esha 43311 = 7 × 6187 + 2 → slot 2; Farid 43952 = 7 × 6278 + 6 → slot 6.',
               'Check each identity by multiplying back: 7 × 6741 = 47187, 7 × 6924 = 48468, 7 × 6832 = 47824, 7 × 5934 = 41538, 7 × 6187 = 43309, 7 × 6278 = 43946 — and the remainders 0, 1, 4, 0, 2, 6 fall out exactly as the slots claim.',
@@ -820,7 +820,7 @@ export const blocks71c: Block[] = [
             solution: [
               'Take the fifteen keys in roster order and hash each by the remainder after division by 7 — Anaya 41207 → 5, Bhaskar 41538 → 0, Chinmay 42189 → 0, Divya 42640 → 3, Esha 43311 → 2, Farid 43952 → 6, Gauri 44603 → 6, Harsh 45264 → 2, Indrayani 45905 → 6, Jayant 46546 → 3, Kiran 47187 → 0, Lalita 47828 → 4, Mandar 48469 → 1, Niraja 49110 → 5, Omkar 49751 → 2.',
               'So, the census by slot: slot 0 — Bhaskar 41538, Chinmay 42189, Kiran 47187; slot 2 — Esha 43311, Harsh 45264, Omkar 49751; slot 6 — Farid 43952, Gauri 44603, Indrayani 45905 — three chains of three; slot 3 — Divya 42640, Jayant 46546; slot 5 — Anaya 41207, Niraja 49110 — two pairs; slot 1 — Mandar 48469; slot 4 — Lalita 47828 — two lone keys.',
-              'Now, verify the count: 3 + 3 + 3 + 2 + 2 + 1 + 1 = 15 — every key seated; and the colliding slots are 0, 2, 3, 5 and 6 — five of seven.',
+              'Now, verify the count: 3 + 3 + 3 + 2 + 2 + 1 + 1 = 15 — every key seated. And the colliding slots are 0, 2, 3, 5 and 6 — five of seven.',
               'Check the worst-case walk: the longest chain holds 3 of the 15 keys, and Kiran 47187 rides slot 0 third in that chain — a search for Kiran examines Bhaskar, then Chinmay, then her: three probes.',
               'Hence the pigeonhole reading: fifteen keys into seven slots force some slot to hold at least ⌈15/7⌉ = 3 keys — seven slots holding at most two keys each could hold at most fourteen — so the census’s chains of three are the floor met, three times over, before any function is even chosen.',
             ],
@@ -850,7 +850,7 @@ export const blocks71c: Block[] = [
               'Take the room one person at a time: the first person takes any day (365/365); person i must avoid the i days already taken, contributing the factor (365 − i)/365 — that is 1 − i/365.',
               'So, for 23 people the no-match probability is the product of the 22 factors ∏(1 − i/365) for i = 1 … 22 — each factor close to one (the first is 364/365 ≈ 0.9973, the last 343/365 ≈ 0.9397), but twenty-two of them multiply down to the engine’s 0.4927.',
               'Now, take the complement: 1 − 0.4927 = 0.5073 — the shared-birthday probability crosses one-half at 23 people: 50.7%, more likely than not.',
-              'Check why so early: the 23 people make 23 × 22/2 = 253 pairs, each an independent 1-in-365 shot, so the expected matching pairs are 253/365 ≈ 0.69 — and the probability of at least one match is already past one-half because the count is lumpy: 0.4927 of such rooms hold no matching pair, the rest hold one or more.',
+              'Check why so early: the 23 people make 23 × 22/2 = 253 pairs, each an independent 1-in-365 shot, so the expected matching pairs are 253/365 ≈ 0.69. And yet the probability of at least one match is already past one-half, because the count is lumpy: 0.4927 of such rooms hold no matching pair, and the rest hold one or more.',
               'Hence the forecast for hashing: people are keys, birthdays are slots — 23 keys into a 365-slot table collide at 50.7%, and the same product prices any table with room to spare: the collision is the arithmetic’s promise, and the disciplines that live with it are lesson 7.2’s subject.',
             ],
             answer:
@@ -869,7 +869,7 @@ export const blocks71c: Block[] = [
               'Take the law: h(k) = ⌊m · (kA mod 1)⌋ with 0 < A < 1, the register pinning A ≈ 0.618 — the golden-ratio neighbour, the irrational (√5 − 1)/2 Knuth suggested, carried at exactly the two digits the register prints.',
               'So, walk the advance: each +1 in the key adds exactly 0.618 to the product, so the fractional parts of five consecutive keys run 0.618, then 0.236 (1.236 − 1), then 0.854, then 0.472, then 0.090 — one addition per step, wrapping past 1 whenever the sum crosses it.',
               'Now, scale by m = 7 and floor: 7 × 0.618 = 4.326 → slot 4; 7 × 0.236 = 1.652 → slot 1; 7 × 0.854 = 5.978 → slot 5; 7 × 0.472 = 3.304 → slot 3; 7 × 0.090 = 0.630 → slot 0 — five consecutive keys, five distinct slots.',
-              'Check why the walk stays light: printing a named PNR’s fractional part — Kiran’s 47187 under A ≈ 0.618 — would need more digits of A than the register carries, since the fraction is sensitive to every digit of the constant; the lesson walks the law (the advance, the wrap, the scatter) and invents no digits.',
+              'Check why the walk stays light: printing a named PNR’s fractional part — Kiran’s 47187 under A ≈ 0.618 — would need more digits of A than the register carries, since the fraction is sensitive to every digit of the constant. So the lesson walks the law (the advance, the wrap, the scatter) and invents no digits.',
               'Hence the indifference: the multiply has already mixed every bit of the key into the fractional part before any modulus is taken, so no modulus’s shape can trap the patterns the way $k \\bmod 2^p$ traps the low bits — which is why practice may run the method with m a power of two while the division method must buy a prime.',
             ],
             answer:
@@ -1277,30 +1277,30 @@ export const blocks72a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Lesson 7.1 ended with an honest discomfort. The division hash h(k) = k mod 7 seated the Amba Valley Railway’s fifteen waitlisted passengers into a seven-slot table, and the census was blunt: five of the seven slots collided. Slots 0, 2 and 6 each owned a crowd of three — Bhaskar, Chinmay and Kiran under slot 0; Esha, Harsh and Omkar under slot 2; Farid, Gauri and Indrayani under slot 6 — while slots 3 and 5 owned pairs, and only Mandar’s slot 1 and Lalita’s slot 4 held a single passenger apiece. The birthday census explained why this is not bad luck but arithmetic: twenty-three people among three hundred sixty-five days already share a birthday at 50.7%, and hashing fifteen keys into seven slots is the same arithmetic with worse odds. The collision, in other words, is a promise. This lesson is the desk’s answer to it.',
+    text: 'Lesson 7.1 ended with an honest worry. The division hash h(k) = k mod 7 seated the Amba Valley Railway’s fifteen waitlisted passengers at a seven-slot table. Then the census was blunt. Five of the seven slots collided. Can you guess where the crowds fell? Slots 0, 2 and 6 each owned a crowd of three. Slot 0 held Bhaskar, Chinmay and Kiran. Slot 2 held Esha, Harsh and Omkar. Slot 6 held Farid, Gauri and Indrayani. Slots 3 and 5 owned a pair each. Only Mandar’s slot 1 and Lalita’s slot 4 held a single passenger apiece. And this is not bad luck. It is arithmetic. The birthday census explained why. Twenty-three people among three hundred sixty-five days already share a birthday at 50.7%. And hashing fifteen keys into seven slots is the same arithmetic, with worse odds. So a collision is a promise. It will happen. This lesson is the desk’s answer to that promise. Two answers are coming. Both are honest.',
   },
 
   {
     kind: 'para',
-    text: 'There are exactly two families of answer, and every hash table ever built chooses one of them. The first is **separate chaining**: let the slot keep a list. Colliding passengers do not fight for the cell; they queue inside it, as a linked chain threaded from the slot itself, and a search walks that chain node by node. The second is **open addressing**: abolish the lists entirely. Every passenger lives in the table proper, at most one passenger per cell, and a collision launches a walk — the probe sequence — that steps from cell to cell until it finds a free one. The two families price the one-probe promise differently, tolerate different load factors, and fail in different ways, and the whole lesson is the pricing of that difference on one fixed roster of fifteen passengers.',
+    text: 'How many families of answer are there? Exactly two, and every hash table ever built picks one of them. The first is **separate chaining** — let the slot keep a little list. Picture a tea-stall line at one counter. Colliding passengers do not fight for the cell. They queue inside it, as a linked chain hung from the slot itself, and a search walks that chain node by node. The second is **open addressing** — throw the lists away entirely. Every passenger lives in the table itself, at most one passenger per cell. A collision launches a walk — the **probe sequence**, the ordered cells a key visits one after another. The walk steps from cell to cell until it finds a free one. The two families price the one-probe promise differently. They tolerate different load factors. They fail in different ways too. The whole lesson is the pricing of that difference, on one fixed roster of fifteen passengers. Keep both pictures in mind — the queue and the walk. The rest of the lesson walks through both.',
   },
 
   {
     kind: 'para',
-    text: 'The register demands witnesses, so here is the plan. First the chained seven-slot table, drawn and walked — its worst search, its honest average, and the over-full census that chaining quietly tolerates. Then the refusal: the same fifteen passengers attempt open addressing on the same seven slots, and the table itself says no. Then the grown table, m = 31, where open addressing becomes possible, and the two probing disciplines — linear and double — run their censuses hop by hop, with the clustering disease named where it appears. Throughout, the probe is the unit of cost: one probe is one cell read, and the complexity contract of chapter 1 rides underneath every count this lesson prints.',
+    text: 'The register demands witnesses, so here is the plan. First the chained seven-slot table, drawn and walked. We will meet its worst search. We will meet its honest average. We will meet the over-full census that chaining quietly tolerates. Then the refusal: the same fifteen passengers attempt open addressing on the same seven slots, and the table itself says no. Then the grown table, m = 31, where open addressing becomes possible. The two probing disciplines — linear and double — run their censuses hop by hop. And the clustering disease is named right where it appears. And one word rules every count this lesson prints: the **probe**. One probe is one cell read — one look inside one cell. It is this chapter’s unit of cost, and the complexity contract of chapter 1 rides underneath every count. Keep your probe counter in hand. We will need it.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'separate chaining', def: 'The resolution discipline in which each slot owns a linked chain of all the keys that hash to it: an insert hangs the newcomer at the chain’s head, a search walks the chain node by node, and the slot itself holds only a pointer.' },
-      { term: 'open addressing', def: 'The resolution discipline in which all keys live inside the table itself — at most one key per cell — so a collision launches a probe sequence through the table; it demands α < 1, because a full table has nowhere to walk.' },
-      { term: 'probe', def: 'One cell read: the examination of one table cell during a search or an insert. The probe is this chapter’s unit of cost — every census in this lesson counts probes.' },
-      { term: 'probe sequence', def: 'The ordered cells a key visits under open addressing: h(k, 0) first — the home — then h(k, 1), h(k, 2), …, the walk determined by the discipline: one step right per hop in linear probing, one step of h₂(k) per hop in double hashing.' },
-      { term: 'home slot', def: 'The first cell of a key’s probe sequence — h(k), the division hash’s verdict before any walking begins. A key never changes its home; the discipline decides the rest of the walk.' },
-      { term: 'primary clustering', def: 'The disease of linear probing: runs of consecutive occupied cells grow, because an empty cell preceded by i occupied cells receives the next landing with probability (i + 1)/m — long runs absorb more homes and so grow faster than their share.' },
-      { term: 'secondary clustering', def: 'The milder disease of quadratic probing: two keys sharing a home share the whole walk, because the initial probe determines the entire sequence — the immediate neighbourhood is scattered, but the walkers from one home travel together.' },
-      { term: 'double hashing', def: 'The probing discipline that hashes twice: h₁(k) fixes the home, and the second hash h₂(k) = 1 + (k mod (m − 1)) fixes the step, so each key walks its own arithmetic progression around the table.' },
+      { term: 'separate chaining', def: 'The rule where each slot owns a linked chain of all the keys that hash to it. An insert hangs the newcomer at the chain’s head. A search walks the chain node by node. And the slot itself holds only a pointer.' },
+      { term: 'open addressing', def: 'The rule where all keys live inside the table itself — at most one key per cell. A collision launches a probe sequence through the table. It demands α < 1, because a full table has nowhere left to walk.' },
+      { term: 'probe', def: 'One cell read: one look inside a single table cell during a search or an insert. The probe is this chapter’s unit of cost — every census in this lesson counts probes.' },
+      { term: 'probe sequence', def: 'The ordered cells a key visits under open addressing: h(k, 0) first — the home — then h(k, 1), h(k, 2), …, the walk fixed by the discipline. Linear probing steps one cell right per hop; double hashing steps by h₂(k) per hop.' },
+      { term: 'home slot', def: 'The first cell of a key’s probe sequence — h(k), the division hash’s verdict before any walking begins. A key never changes its home. The discipline decides the rest of the walk.' },
+      { term: 'primary clustering', def: 'The disease of linear probing. Runs of consecutive occupied cells grow, because an empty cell preceded by i occupied cells receives the next landing with probability (i + 1)/m. Long runs absorb more homes, so they grow faster than their share.' },
+      { term: 'secondary clustering', def: 'The milder disease of quadratic probing. Two keys sharing a home share the whole walk, because the initial probe fixes the entire sequence. The immediate neighbourhood is scattered, but the walkers from one home travel together.' },
+      { term: 'double hashing', def: 'The probing discipline that hashes twice. h₁(k) fixes the home, and the second hash h₂(k) = 1 + (k mod (m − 1)) fixes the step. So each key walks its own arithmetic progression around the table.' },
     ],
   },
 
@@ -1308,19 +1308,19 @@ export const blocks72a: Block[] = [
     kind: 'callout',
     tone: 'definition',
     title: 'The two disciplines, stated once',
-    text: 'Separate chaining: T[h(k)] owns a chain, every key with hash j lives in slot j’s chain, and the table holds n keys in m slots for any load factor α = n/m whatsoever. Open addressing: T[j] holds at most one key, and the keys with h(k) = j walk the probe sequence h(k, 0), h(k, 1), h(k, 2), … until a free cell appears — which demands that a free cell exist, that is, α < 1. Everything else in this lesson is the honest pricing of that one structural difference: where does the colliding passenger live?',
+    text: 'Separate chaining: T[h(k)] owns a chain, every key with hash j lives in slot j’s chain, and the table holds n keys in m slots for any load factor α = n/m whatsoever. Open addressing: T[j] holds at most one key, and the keys with h(k) = j walk the probe sequence h(k, 0), h(k, 1), h(k, 2), … until a free cell appears — which demands that a free cell exist, that is, α < 1. Everything else in this lesson is the honest pricing of that one structural difference: where does the colliding passenger live? In five-year-old words: chaining lets every slot hang a little train of nodes behind it, so any crowd fits, however big. Open addressing seats one passenger per cell, so a free cell must always exist — α < 1 — or the walk has nowhere to end. Underneath everything sits one question: where does the colliding passenger live?',
   },
 
   { kind: 'heading', text: 'Separate chaining — every slot owns a linked chain' },
 
   {
     kind: 'para',
-    text: 'Return to the seven-slot table of lesson 7.1, because chaining changes nothing about the hashing and everything about the seating. The division hash still computes h(k) = k mod 7 for every PNR: Anaya 41207 hashes to slot 5, Bhaskar 41538 to slot 0, and so on down the roster. What changes is the cell itself. Under chaining, each slot does not hold a passenger but a pointer — the head of a linked chain, the same pointer craft chapter 3 built for the railway’s passenger lists. The three passengers whose hash says slot 0 do not queue for one berth; each owns a node, and the nodes are threaded into a chain that hangs from slot 0. The insert is the cheapest verb in the chapter: compute the hash, hang the newcomer at the chain’s head — one write, no walk, and no collision handling at all, because the collision has nowhere left to happen.',
+    text: 'Return to the seven-slot table of lesson 7.1. Chaining changes nothing about the hashing. It changes everything about the seating. The division hash still computes h(k) = k mod 7 for every PNR. Anaya 41207 hashes to slot 5. Bhaskar 41538 hashes to slot 0. And so on down the roster. What changes is the cell itself. Under chaining, a slot does not hold a passenger. It holds a pointer — the head of a linked chain, the same pointer craft chapter 3 built for the railway’s passenger lists. The three passengers whose hash says slot 0 do not fight over one berth. Each owns a node. The nodes are threaded into a chain that hangs from slot 0. And the insert is the cheapest verb in the chapter. Compute the hash. Hang the newcomer at the chain’s head. One write, no walk, and no collision handling at all — because the collision has nowhere left to happen. That is the whole insert. Really.',
   },
 
   {
     kind: 'para',
-    text: 'The census, then, is lesson 7.1’s census read through new eyes. Slot 0 owns the chain Bhaskar → Chinmay → Kiran; slot 2 owns Esha → Harsh → Omkar; slot 6 owns Farid → Gauri → Indrayani; slot 3 owns the pair Divya → Jayant; slot 5 owns the pair Anaya → Niraja; and slots 1 and 4 own Mandar and Lalita alone. Every slot owns at least one passenger — the table is fully used — and five of the seven slots own more than one. The chains hold 3, 1, 3, 2, 1, 2 and 3 nodes from slot 0 to slot 6, and the figure draws all seven chains exactly as the engine computed them, null tails and all.',
+    text: 'The census, then, is lesson 7.1’s census read through new eyes. Slot 0 owns the chain Bhaskar → Chinmay → Kiran. Slot 2 owns Esha → Harsh → Omkar. Slot 6 owns Farid → Gauri → Indrayani. Slot 3 owns the pair Divya → Jayant. Slot 5 owns the pair Anaya → Niraja. And slots 1 and 4 own Mandar and Lalita alone. Every slot owns at least one passenger — the table is fully used. Five of the seven slots own more than one. From slot 0 to slot 6 the chains hold 3, 1, 3, 2, 1, 2 and 3 nodes. The figure draws all seven chains exactly as the engine computed them, null tails and all. Count the nodes if you like. The figure never lies.',
   },
 
   {
@@ -1346,7 +1346,7 @@ export const blocks72a: Block[] = [
 
   {
     kind: 'para',
-    text: 'A chained search is two verbs: hash, then walk. Kiran 47187 books late, and the desk looks her up: the hash says slot 0, the chain’s head is Bhaskar’s node — read, mismatch — then Chinmay’s node — read, mismatch — then Kiran’s own node — found. Three node reads, the longest chained walk this roster ever pays, and the figure’s amber node marks exactly that third read. The register prices the average chained search with one law: 1 + α probes, the leading 1 for the hash computation and α for the expected traffic of the chain that holds the key. On this table α = n/m = 15/7 ≈ 2.14, so the law bills an average search at 1 + 2.14 ≈ 3.14 — a number that deserves its honesty read aloud: Anaya, first in her chain, pays 2 in total (one hash, one node); Kiran, last in hers, pays 4; the law’s 3.14 sits between them, priced by the load factor alone.',
+    text: 'A chained search is two verbs: hash, then walk. Kiran 47187 books late, and the desk looks her up. The hash says slot 0. The chain’s head is Bhaskar’s node — read, mismatch. Then Chinmay’s node — read, mismatch. Then Kiran’s own node — found. Three node reads. Can you see the pattern? Hash, then follow the thread. That is the longest chained walk this roster ever pays, and the figure’s amber node marks exactly that third read. Now the register prices the average chained search with one law: 1 + α probes. The leading 1 pays for the hash computation. The α pays for the expected traffic of the chain that holds the key. On this table α = n/m = 15/7 ≈ 2.14. So the law bills an average search at 1 + 2.14 ≈ 3.14 — and that number deserves its honesty read aloud. Anaya, first in her chain, pays 2 in total (one hash, one node). Kiran, last in hers, pays 4. The law’s 3.14 sits between them, priced by the load factor alone.',
   },
 
   {
@@ -1372,43 +1372,43 @@ export const blocks72a: Block[] = [
       {
         label: 'The company',
         formula: '\\frac{n-1}{m}',
-        explanation: 'Each of the other n − 1 keys hashes to k’s slot with probability 1/m, so the expected number of fellow passengers riding k’s chain is (n − 1)/m.',
+        explanation: 'Each of the other n − 1 keys lands on k’s slot with probability 1/m. So the expected number of fellow passengers riding k’s chain is (n − 1)/m.',
       },
       {
         label: 'The chain holding k',
         formula: '1 + \\frac{n-1}{m}',
-        explanation: 'The chain that holds k contains k itself plus its company, so its expected length is 1 + (n − 1)/m.',
+        explanation: 'The chain that holds k carries k itself plus that company. So its expected length is 1 + (n − 1)/m.',
       },
       {
         label: 'Compare with α',
         formula: '1 + \\frac{n-1}{m} < 1 + \\alpha',
-        explanation: 'Since (n − 1)/m < n/m = α, the expected length sits below 1 + α — the law’s honest ceiling, and the register’s working bill.',
+        explanation: 'Now (n − 1)/m < n/m = α. So the expected length sits below 1 + α — the law’s honest ceiling, and the register’s working bill.',
       },
       {
         label: 'The roster’s numbers',
         formula: '1 + \\frac{14}{7} = 3 \\;<\\; 1 + \\frac{15}{7} \\approx 3.14',
-        explanation: 'On the seven-slot table: fourteen fellow passengers spread among seven slots, expected company 14/7 = 2, so the chain holding a present key expects 3 nodes — under the 3.14 ceiling the register bills for the average search.',
+        explanation: 'On the seven-slot table: fourteen fellow passengers spread among seven slots, so the expected company is 14/7 = 2. The chain holding a present key therefore expects 3 nodes — under the 3.14 ceiling the register bills for the average search.',
       },
     ],
-    result: 'The average chained search walks at most 1 + α: on the seven-slot census, 1 + 15/7 ≈ 3.14, with the worst walk the chain of 3 — Kiran, third at slot 0. The derivation never divided by anything that breaks at α > 1, which is exactly why chaining tolerates the over-full state.',
+    result: 'The average chained search walks at most 1 + α. On the seven-slot census that is 1 + 15/7 ≈ 3.14, with the worst walk the chain of 3 — Kiran, third at slot 0. And the derivation never divided by anything that breaks at α > 1. That is exactly why chaining tolerates the over-full state.',
   },
 
   {
     kind: 'formula',
     name: 'The chained search’s price',
     latex: '1 + \\alpha \\text{ probes}, \\qquad \\alpha = \\frac{n}{m}',
-    note: 'The leading 1 is the hash computation; α is the expected chain traffic. On the over-full seven-slot table α = 15/7 ≈ 2.14, so the bill is 1 + 2.14 ≈ 3.14 — and the law holds for α > 1, the tolerance that is chaining’s signature.',
+    note: 'The leading 1 pays the hash computation. The α is the expected chain traffic. On the over-full seven-slot table α = 15/7 ≈ 2.14, so the bill is 1 + 2.14 ≈ 3.14. And the law still holds for α > 1 — that tolerance is chaining’s signature.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 1. Kiran books late — the worst chained walk',
     steps: [
-      'Take the roster as hashed: slot 0’s chain already holds Bhaskar 41538 and Chinmay 42189 when Kiran 47187 books, and the desk must find her PNR at the morning audit.',
-      'So, the hash: 47187 mod 7 = 0, and the desk follows the chain head at slot 0 to Bhaskar’s node first.',
-      'Now, the walk: Bhaskar 41538 is read and mismatched — one probe; Chinmay 42189 is read and mismatched — two probes; Kiran 47187 is read at the third node — found.',
-      'Check the count against the census: three node reads, the longest chained walk on the roster — Kiran sits third in a chain of three, exactly the position lesson 7.1’s census printed for her.',
-      'Hence the bill: one hash plus three node reads — 4 probes in the register’s counting, against the average law 1 + α ≈ 3.14 at α = 15/7 ≈ 2.14. Had all fifteen passengers hashed to one slot, that chain would hold all fifteen and the walk would degrade to O(n) — the one-probe promise is an average, and α is its price tag.',
+      'Take the roster as hashed. Slot 0’s chain already holds Bhaskar 41538 and Chinmay 42189 when Kiran 47187 books, and the desk must find her PNR at the morning audit.',
+      'So, the hash: 47187 mod 7 = 0. The desk follows the chain head at slot 0, and the first node it meets is Bhaskar’s.',
+      'Now, the walk: Bhaskar 41538 is read and mismatched — one probe. Chinmay 42189 is read and mismatched — two probes. Kiran 47187 is read at the third node — found.',
+      'Check the count against the census: three node reads, the longest chained walk on the roster. Kiran sits third in a chain of three — exactly the position lesson 7.1’s census printed for her.',
+      'Hence the bill: one hash plus three node reads — 4 probes in the register’s counting, against the average law 1 + α ≈ 3.14 at α = 15/7 ≈ 2.14. Had all fifteen passengers hashed to one slot, that chain would hold all fifteen and the walk would degrade to O(n). The one-probe promise is an average, and α is its price tag.',
     ],
     answer: 'Kiran’s search hashes to slot 0 and walks three nodes — Bhaskar, then Chinmay, then Kiran — the roster’s worst chained walk; the average law bills the table at 1 + α ≈ 3.14 at α = 15/7 ≈ 2.14.',
   },
@@ -1417,19 +1417,19 @@ export const blocks72a: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'Why chaining tolerates α > 1',
-    text: 'The seven-slot table holds fifteen passengers because the table proper holds only pointers: the passengers live in nodes outside the slots, and the load factor may exceed 1 without any discipline breaking. The price of that tolerance is the walk — the chains lengthen as α grows, and the average law 1 + α says so linearly. The over-full census is therefore honest, not lucky: α = 15/7 ≈ 2.14 is a legal state for a chained table and an impossible one for a probed table, as the next section witnesses. Chaining buys its tolerance with memory — one node and one pointer per passenger beyond the slot array — and with the cache-hostile fact that one chain’s nodes may live anywhere the allocator pleased. The probing family pays neither cost, and pays instead in walk length.',
+    text: 'How can the seven-slot table hold fifteen passengers? Because the table proper holds only pointers. The passengers live in nodes outside the slots, and the load factor may exceed 1 without any discipline breaking. But the tolerance has a price: the walk. The chains lengthen as α grows, and the average law 1 + α says so in a straight line. So the over-full census is honest, not lucky. α = 15/7 ≈ 2.14 is a legal state for a chained table. For a probed table it is impossible — the next section witnesses that. Chaining buys its tolerance with memory: one node and one pointer per passenger beyond the slot array. It also buys a cache-hostile fact — one chain’s nodes may live anywhere the allocator pleased. The probing family pays neither cost. It pays instead in walk length.',
   },
 
   { kind: 'heading', text: 'The open-addressing refusal — the eighth key probes forever' },
 
   {
     kind: 'para',
-    text: 'Now abolish the chains and try the same fifteen passengers in the same seven slots, one passenger per cell. Open addressing is seductive on paper: no pointers, no memory outside the table, every passenger exactly one cell wide, the whole structure nothing but the array of chapter 2. A key’s home is still h(k) = k mod 7; but when the home is taken, the key does not queue — it walks. The probe sequence under linear probing is the simplest possible one: h(k, i) = (h(k) + i) mod m — try the home, then the next cell to the right, then the next, wrapping from cell 6 back to cell 0, until a free cell appears. The insert is a walk that ends at an empty cell; the search is the same walk that ends at the key or at an empty cell; and the deletion, which this chapter sets aside, is the one verb the discipline genuinely struggles with.',
+    text: 'Now throw the chains away. Try the same fifteen passengers in the same seven slots, one passenger per cell. Open addressing looks lovely on paper. No pointers. No memory outside the table. Every passenger exactly one cell wide. The whole structure is nothing but the array of chapter 2. A key’s **home slot** — the first cell the hash names, before any walking begins — is still h(k) = k mod 7. But when the home is taken, the key does not queue. It walks, one cell at a time. Under **linear probing** the probe sequence is the simplest possible one: h(k, i) = (h(k) + i) mod m. Try the home. Then the next cell to the right. Then the next, wrapping from cell 6 back to cell 0, until a free cell appears. The insert is a walk that ends at an empty cell. The search is the same walk, ending at the key or at an empty cell. And deletion — which this chapter sets aside — is the one verb the discipline genuinely struggles with.',
   },
 
   {
     kind: 'para',
-    text: 'Run the experiment honestly, arrival by arrival, and the table fills faster than intuition expects. Anaya 41207 hashes home to slot 5 — free, she lands at once. Bhaskar 41538 takes slot 0 at once. Chinmay 42189 also hashes to slot 0, finds Bhaskar there, and steps once: slot 1 is free, two probes. Divya 42640 lands on slot 3, Esha 43311 on slot 2, Farid 43952 on slot 6 — each at the first probe. Six arrivals, six occupied cells, one of them after a single-step walk. Then Gauri 44603 books: her hash is slot 6, Farid’s cell; she steps to 0 — Bhaskar; to 1 — Chinmay; to 2 — Esha; to 3 — Divya; to 4 — at last free. Six probes, and with her landing the table is full: seven passengers in seven slots, α = 7/7 = 1, not one empty cell left anywhere.',
+    text: 'Run the experiment honestly, arrival by arrival. The table fills faster than you would guess. Anaya 41207 hashes home to slot 5 — free, she lands at once. Bhaskar 41538 takes slot 0 at once. Chinmay 42189 also hashes to slot 0. He finds Bhaskar there and steps once: slot 1 is free, two probes. Divya 42640 lands on slot 3. Esha 43311 lands on slot 2. Farid 43952 lands on slot 6 — each at the first probe. Six arrivals, six occupied cells, one of them after a single-step walk. Then Gauri 44603 books. Her hash is slot 6, Farid’s cell. She steps to 0 — Bhaskar. To 1 — Chinmay. To 2 — Esha. To 3 — Divya. To 4 — at last free. Six probes. And with her landing the table is full: seven passengers in seven slots, α = 7/7 = 1, not one empty cell left anywhere. What happens when arrival number eight steps up? The table will answer.',
   },
 
   {
@@ -1452,11 +1452,11 @@ export const blocks72a: Block[] = [
     kind: 'example',
     title: 'Illustration 2. Harsh arrives eighth — the refusal witnessed',
     steps: [
-      'Take the table as Gauri left it: every cell occupied — slot 0 Bhaskar, slot 1 Chinmay, slot 2 Esha, slot 3 Divya, slot 4 Gauri, slot 5 Anaya, slot 6 Farid — and Harsh 45264 standing at the desk as the eighth arrival.',
+      'Take the table as Gauri left it: every cell occupied. Slot 0 holds Bhaskar, slot 1 Chinmay, slot 2 Esha, slot 3 Divya, slot 4 Gauri, slot 5 Anaya, slot 6 Farid. And Harsh 45264 stands at the desk as the eighth arrival.',
       'So, the hash: 45264 mod 7 = 2, and slot 2 is Esha’s cell — occupied — so the walk begins where the home refused him.',
-      'Now, hop by hop: 3 — Divya; 4 — Gauri; 5 — Anaya; 6 — Farid; the wrap — 0 — Bhaskar; 1 — Chinmay; seven probes, seven occupied cells, and the walk arrives back at slot 2.',
-      'Check the arithmetic of the wrap: the probe sequence (2 + i) mod 7 visits 2, 3, 4, 5, 6, 0, 1 and then repeats — after m = 7 probes the sequence has visited every cell exactly once, and a full table offers the second lap nothing the first lap did not have.',
-      'Hence the refusal: Harsh’s insert never terminates — the unguarded loop walks the table forever. With fifteen passengers and seven slots, open addressing is not slow; it is impossible: the discipline demands α < 1, and 15 > 7 is the refusal witnessed.',
+      'Now, hop by hop: 3 — Divya; 4 — Gauri; 5 — Anaya; 6 — Farid; the wrap — 0 — Bhaskar; 1 — Chinmay. Seven probes, seven occupied cells, and the walk arrives back at slot 2.',
+      'Check the arithmetic of the wrap: the probe sequence (2 + i) mod 7 visits 2, 3, 4, 5, 6, 0, 1 and then repeats. After m = 7 probes the sequence has visited every cell exactly once. A full table offers the second lap nothing the first lap did not have.',
+      'Hence the refusal: Harsh’s insert never terminates — the unguarded loop walks the table forever. With fifteen passengers and seven slots, open addressing is not slow. It is impossible. The discipline demands α < 1, and 15 > 7 is the refusal witnessed.',
     ],
     answer: 'The table fills at the seventh insert — Gauri’s six-probe walk takes the last free cell — and Harsh, the eighth, walks 2 → 3 → 4 → 5 → 6 → 0 → 1 and then the lap again, forever: open addressing demands α < 1.',
   },
@@ -1465,7 +1465,7 @@ export const blocks72a: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'The refusal is arithmetic, not slowness',
-    text: 'Open addressing’s demand is not a performance guideline but an existence condition: the probe sequence is a permutation of the m cells, so the discipline can seat at most m passengers, and the (m + 1)-th insert has nowhere to land — the unguarded loop runs forever, which is why an honest implementation carries the guard and refuses. A chained table in the same state simply lengthens a chain. The desk’s honest exit is growth: grow the table to m = 31 — the move lesson 7.3 prices as the rehash — so that α falls to 15/31 ≈ 0.48 and every probe sequence has empty cells to find. The rest of this lesson runs the probing disciplines on that grown table.',
+    text: 'Open addressing’s demand is not a speed guideline. It is an existence condition. The probe sequence is a permutation of the m cells — it visits each cell once and no more. So the discipline can seat at most m passengers. The (m + 1)-th insert has nowhere to land. The unguarded loop runs forever, which is why an honest implementation carries the guard and refuses. A chained table in the same state simply lengthens a chain. The desk’s honest exit is growth: grow the table to m = 31 — the move lesson 7.3 prices as the rehash — so that α falls to 15/31 ≈ 0.48. Then every probe sequence has empty cells to find. The rest of this lesson runs the probing disciplines on that grown table.',
   },
 
   {
@@ -1484,7 +1484,7 @@ export const blocks72a: Block[] = [
 
   {
     kind: 'para',
-    text: 'The refusal, honestly read, is a boundary post rather than a verdict against probing: it says the probed table must stay below full, and the desk’s response is the grown table of m = 31 slots — fifteen passengers, α = 15/31 ≈ 0.48, the honest half-full register. On that table every probe sequence has empty cells to find, and the two probing disciplines can finally show their characters. The next section runs linear probing on the grown table, hop by hop, and finds both its cheapness and its disease.',
+    text: 'Read the refusal honestly. It is a boundary post, not a verdict against probing. It says only this: the probed table must stay below full. The desk’s response is the grown table of m = 31 slots — fifteen passengers, α = 15/31 ≈ 0.48, the honest half-full register. On that table every probe sequence has empty cells to find, and the two probing disciplines can finally show their characters. The next section runs linear probing on the grown table, hop by hop. It finds both the cheapness and the disease.',
   },
 ]
 
@@ -1503,12 +1503,12 @@ export const blocks72b: Block[] = [
 
   {
     kind: 'para',
-    text: 'The grown table keeps the division hash’s shape but changes the modulus: h(k) = k mod 31. Thirty-one is prime — lesson 7.1’s good-modulus honesty, no power of two eating the PNRs’ leading digits — and fifteen passengers in thirty-one slots price the register at α = 15/31 ≈ 0.48, the honest half-full state. Linear probing runs the same walk the seven-slot refusal began: h(k, i) = (h(k) + i) mod 31 — the home, then one cell to the right, then the next, wrapping past slot 30 to slot 0. The arithmetic never forgets the modulus: a walk off the right edge re-enters at the left edge, because the cells of a hash table form a ring, not a line — a fact the census below will make Omkar pay for.',
+    text: 'The grown table keeps the division hash’s shape. It only changes the modulus: h(k) = k mod 31. Why thirty-one? It is prime — lesson 7.1’s good-modulus honesty, with no power of two eating the PNRs’ leading digits. Fifteen passengers in thirty-one slots price the register at α = 15/31 ≈ 0.48, the honest half-full state. Linear probing runs the same walk the seven-slot refusal began: h(k, i) = (h(k) + i) mod 31. The home first. Then one cell to the right. Then the next, wrapping past slot 30 to slot 0. The arithmetic never forgets the modulus. A walk off the right edge re-enters at the left edge, because the cells of a hash table form a ring, not a line. Remember that ring — the census below will make Omkar pay for it.',
   },
 
   {
     kind: 'para',
-    text: 'The engine seated the fifteen passengers in arrival order, and the census is walked here hop by hop. Anaya 41207 hashes to slot 8 and lands at once; Bhaskar 41538 to slot 29, at once. Chinmay 42189 also hashes to 29 — he finds Bhaskar there and steps once to 30: two probes. Divya 42640 lands on 15, Esha 43311 on 4, Farid 43952 on 25 — each at the first probe. Gauri 44603 hashes to Farid’s 25 and steps once to 26; Harsh 45264 hashes to Esha’s 4 and steps once to 5; Indrayani 45905 hashes to 25 and walks 25 → 26 → 27, three probes. Jayant 46546 finds Divya at 15 and steps to 16; Kiran 47187 finds Harsh at 5 and steps to 6; Lalita 47828 finds Gauri at 26 and walks 26 → 27 → 28; Mandar 48469 finds Jayant at 16 and steps to 17; Niraja 49110 finds Kiran at 6 and steps to 7. Then Omkar 49751, home 27, pays the census’s longest bill: 27 → 28 → 29 → 30 → 0 — four occupied cells and the wrap — landing at slot 0 on the fifth probe.',
+    text: 'The engine seated the fifteen passengers in arrival order. Here is the census, walked hop by hop. Anaya 41207 hashes to slot 8 and lands at once. Bhaskar 41538 hashes to slot 29 and lands at once. Chinmay 42189 also hashes to 29. He finds Bhaskar there and steps once to 30: two probes. Divya 42640 lands on 15. Esha 43311 lands on 4. Farid 43952 lands on 25. Each at the first probe. Gauri 44603 hashes to Farid’s 25 and steps once to 26. Harsh 45264 hashes to Esha’s 4 and steps once to 5. Indrayani 45905 hashes to 25 and walks 25 → 26 → 27 — three probes. Jayant 46546 finds Divya at 15 and steps to 16. Kiran 47187 finds Harsh at 5 and steps to 6. Lalita 47828 finds Gauri at 26 and walks 26 → 27 → 28. Mandar 48469 finds Jayant at 16 and steps to 17. Niraja 49110 finds Kiran at 6 and steps to 7. Then Omkar 49751, home 27, pays the census’s longest bill: 27 → 28 → 29 → 30 → 0. Four occupied cells and the wrap. He lands at slot 0 on the fifth probe. Remember that walk — it matters in a moment.',
   },
 
   {
@@ -1542,14 +1542,14 @@ export const blocks72b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Sum the ledger and the census lands on a suspiciously round number: 30 probes across 15 inserts, an average of exactly 2.0. The uniform-hashing ideal — the assumption that a key’s probe sequence is as good as a random permutation of the cells — prices an insert at at most 1/(1 − α) ≈ 1.94 probes at α = 0.48, a bound lesson 7.3 derives as the load-factor law. The linear census rides a hair above the ideal’s cap, and that hair is not noise. Linear probing is not uniform hashing: its walks are consecutive runs, its collisions become adjacencies, and the geometry that follows keeps the census above the ideal. The disease has a name, and this section names it with the engine’s own witness.',
+    text: 'Now sum the ledger. The census lands on a suspiciously round number: 30 probes across 15 inserts, an average of exactly 2.0. Next, meet the uniform-hashing ideal. That is the assumption that a key’s probe sequence is as good as a random permutation of the cells. The ideal prices an insert at no more than 1/(1 − α) ≈ 1.94 probes at α = 0.48. Lesson 7.3 derives that bound as the load-factor law. The linear census rides a hair above the ideal’s cap. And that hair is not noise. Linear probing is not uniform hashing. Its walks are consecutive runs. Its collisions become adjacencies. The geometry that follows keeps the census above the ideal. The disease has a name, and this section names it with the engine’s own witness.',
   },
 
   {
     kind: 'formula',
     name: 'The linear walk',
     latex: 'h(k, i) = (h(k) + i) \\bmod m',
-    note: 'Home first (i = 0), then one cell right per hop; the modulus wraps the walk past slot 30 back to slot 0 — Omkar’s landing is (27 + 4) mod 31 = 0, the fifth probe.',
+    note: 'Home first (i = 0), then one cell right per hop. The modulus wraps the walk past slot 30 back to slot 0. Omkar’s landing is (27 + 4) mod 31 = 0 — the fifth probe.',
   },
 
   {
@@ -1569,18 +1569,18 @@ export const blocks72b: Block[] = [
     kind: 'example',
     title: 'Illustration 3. Omkar’s walk — the census’s longest bill',
     steps: [
-      'Take the table as the fourteen earlier arrivals left it: cells 25, 26 and 27 hold Farid, Gauri and Indrayani; 28 holds Lalita; 29 and 30 hold Bhaskar and Chinmay — while slot 0 still sits free on the far side of the wrap.',
+      'Take the table as the fourteen earlier arrivals left it. Cells 25, 26 and 27 hold Farid, Gauri and Indrayani. Cell 28 holds Lalita. Cells 29 and 30 hold Bhaskar and Chinmay. Meanwhile slot 0 still sits free on the far side of the wrap.',
       'So, the hash: 49751 mod 31 = 27, Indrayani’s cell — the walk begins inside occupied territory.',
       'Now, hop by hop: 28 — Lalita; 29 — Bhaskar; 30 — Chinmay; the wrap — (27 + 4) mod 31 = 0 — free at last, on the fifth probe.',
-      'Check the census: five probes, the longest bill any passenger pays on the linear table, and every cell Omkar walked through — 27, 28, 29, 30 — belongs to one run of consecutive occupied cells at the table’s right edge.',
-      'Hence the reading: Omkar’s home sits inside the run, his bill is the run’s bill, and his landing at slot 0 founds a new occupied cell on the far side of the wrap. The walk is lawful, cheap by array standards — and a symptom, which the next section names.',
+      'Check the census: five probes, the longest bill any passenger pays on the linear table. And every cell Omkar walked through — 27, 28, 29, 30 — belongs to one run of consecutive occupied cells at the table’s right edge.',
+      'Hence the reading: Omkar’s home sits inside the run, his bill is the run’s bill, and his landing at slot 0 founds a new occupied cell on the far side of the wrap. The walk is lawful and cheap by array standards — and it is a symptom, which the next section names.',
     ],
     answer: 'Omkar walks 27 → 28 → 29 → 30 → 0: five probes, the linear census’s longest, wrapping past the table’s edge — his home sits inside the run of six.',
   },
 
   {
     kind: 'para',
-    text: 'Lay the fifteen landings on the strip and read the runs of consecutive occupied cells. The census: slot 0 alone — Omkar’s wrapped landing, a run of 1; slots 4 through 8 — Esha, Harsh, Kiran, Niraja, Anaya — a run of 5; slots 15 through 17 — Divya, Jayant, Mandar — a run of 3; and slots 25 through 30 — Farid, Gauri, Indrayani, Lalita, Bhaskar, Chinmay — the longest run, 6. The engine verifies it: after the fifteen inserts, the longest run of consecutive occupied cells on the linear table is 6. That run is the primary cluster, and it is the disease of linear probing made visible on the register.',
+    text: 'Lay the fifteen landings on the strip. Now read the runs of consecutive occupied cells — the little traffic jams. The census: slot 0 alone — Omkar’s wrapped landing, a run of 1. Slots 4 through 8 — Esha, Harsh, Kiran, Niraja, Anaya — a run of 5. Slots 15 through 17 — Divya, Jayant, Mandar — a run of 3. And slots 25 through 30 — Farid, Gauri, Indrayani, Lalita, Bhaskar, Chinmay — the longest run, 6. The engine verifies it. After the fifteen inserts, the longest run of consecutive occupied cells on the linear table is 6. That run is **primary clustering** — the disease of linear probing made visible on the register.',
   },
 
   {
@@ -1597,30 +1597,30 @@ export const blocks72b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Why do runs grow? Because a run absorbs homes. An insert lands in the first empty cell at or after its home, so an empty cell preceded by i occupied cells receives the next landing whenever the newcomer’s home is any of those i cells or the cell itself — probability (i + 1)/m. A run of length L therefore collects a share (L + 1)/m of all future landings, and the longer the run, the larger its share: the rich get richer, and the average search climbs with every absorption. This roster caught the mechanism in the act. The home-25 trio — Farid, Gauri, Indrayani — stacked into 25, 26, 27; Lalita’s home 26 then fed the run a fourth cell, Bhaskar’s and Chinmay’s homes at 29 sat beside it, and by Omkar’s arrival the run of six owned the whole right edge of the table.',
+    text: 'Why do runs grow? Because a run absorbs homes. An insert lands in the first empty cell at or after its home. So an empty cell preceded by i occupied cells receives the next landing whenever the newcomer’s home is any of those i cells, or the cell itself. That is a probability of (i + 1)/m. A run of length L therefore collects a share (L + 1)/m of all future landings. The longer the run, the larger its share. The rich get richer, and the average search climbs with every absorption. And this roster caught the mechanism in the act. The home-25 trio — Farid, Gauri, Indrayani — stacked into 25, 26, 27. Lalita’s home 26 then fed the run a fourth cell. Bhaskar’s and Chinmay’s homes at 29 sat beside it. By Omkar’s arrival the run of six owned the whole right edge of the table.',
   },
 
   {
     kind: 'callout',
     tone: 'warn',
     title: 'Primary clustering, named',
-    text: 'Long runs of occupied cells build up and increase the average search time: an empty cell preceded by i occupied cells receives the next landing with probability (i + 1)/m, so runs grow faster than their share of the table and the average climbs with every absorption. The engine’s witness: the run of six at slots 25 – 30, and Omkar’s five-probe walk through it. The discipline’s second structural fact sharpens the disease: the initial probe determines the entire sequence — a linear table owns only m = 31 distinct probe sequences, one per home, so every home-25 key walks the same cells in the same order.',
+    text: 'Long runs of occupied cells build up, and they raise the average search time. Why? An empty cell preceded by i occupied cells receives the next landing with probability (i + 1)/m. So runs grow faster than their share of the table, and the average climbs with every absorption. The engine’s witness: the run of six at slots 25 – 30, and Omkar’s five-probe walk through it. The discipline’s second structural fact sharpens the disease. The initial probe determines the entire sequence. A linear table owns only m = 31 distinct probe sequences — one per home. So every home-25 key walks the same cells in the same order.',
   },
 
   {
     kind: 'para',
-    text: 'Notice what the cluster is not: it is not fullness. At α = 0.48 the table is barely half occupied — sixteen empty cells — and still Omkar walked five probes, because his home sat inside a run that consecutive homes had stacked. The disease is geometric: linear probing converts every collision into adjacency, and adjacency compounds. A repair that only grows the table would thin the cluster but keep the geometry that builds it; the repair must change the shape of the walk itself. The register names two such repairs — one partial, one thorough.',
+    text: 'Notice what the cluster is not. It is not fullness. At α = 0.48 the table is barely half occupied — sixteen empty cells. And still Omkar walked five probes. Why? His home sat inside a run that consecutive homes had stacked. The disease is geometric. Linear probing converts every collision into adjacency, and adjacency compounds. A repair that only grows the table would thin the cluster. But it would keep the geometry that builds it. The repair must change the shape of the walk itself. The register names two such repairs — one partial, one thorough. Let us meet them both.',
   },
 
   {
     kind: 'para',
-    text: 'The partial repair is quadratic probing: replace the step of 1 with a step that grows with the probe number — h(k, i) = (h(k) + c·i + d·i²) mod m, with c and d positive constants. The idea is exactly to scatter the immediate neighbourhood: a colliding key no longer shadows the cluster’s edge, because its first hop jumps c + d cells, its second 2c + 4d, its third 3c + 9d — the offsets grow quadratically, and the walk leaves home’s vicinity almost at once. But the honest trade is the one the register refuses to hide: the initial probe still determines the entire sequence. Two keys sharing a home share the whole walk — h(k, 0) equal implies h(k, i) equal for every i — they ride the same quadratic ladder in the same order, and that is the second clustering: milder than the primary disease, since the shared walk at least leaves the neighbourhood, but real, and on a crowded table it stacks walkers exactly as the linear walk stacks neighbours.',
+    text: 'The partial repair is **quadratic probing**. Replace the step of 1 with a step that grows with the probe number: h(k, i) = (h(k) + c·i + d·i²) mod m, with c and d positive constants. The idea is exactly to scatter the immediate neighbourhood. A colliding key no longer shadows the cluster’s edge. Its first hop jumps c + d cells. Its second jumps 2c + 4d. Its third jumps 3c + 9d. The offsets grow quadratically, and the walk leaves home’s vicinity almost at once. But the honest trade is the one the register refuses to hide. The initial probe still determines the entire sequence. Two keys sharing a home share the whole walk — h(k, 0) equal implies h(k, i) equal for every i. They ride the same quadratic ladder in the same order. That is **secondary clustering**, the second disease. It is milder than the primary disease, since the shared walk at least leaves the neighbourhood. But it is real, and on a crowded table it stacks walkers exactly as the linear walk stacks neighbours.',
   },
 
   {
     kind: 'equation',
     latex: 'h(k, i) = (h(k) + c \\cdot i + d \\cdot i^2) \\bmod m',
-    note: 'Quadratic probing: c and d positive constants; the growing step scatters the immediate neighbourhood, but the initial probe still determines the entire sequence — the second clustering, keys sharing a home sharing the whole walk.',
+    note: 'Quadratic probing: c and d positive constants. The growing step scatters the immediate neighbourhood. But the initial probe still determines the entire sequence — the second clustering, keys sharing a home sharing the whole walk.',
   },
 
   {
@@ -1638,12 +1638,12 @@ export const blocks72b: Block[] = [
 
   {
     kind: 'para',
-    text: 'The thorough repair gives each key its own stride. Double hashing probes with h(k, i) = (h₁(k) + i · h₂(k)) mod m, where h₁(k) = k mod 31 is the familiar division hash — the home — and h₂(k) = 1 + (k mod 30) is a second, independent verdict: the offset that every hop adds. Two keys may share a home and still walk apart, because their steps differ; a key’s walk is its own arithmetic progression around the ring, not a shared queue and not a shared ladder. One condition keeps the walk lawful: the step must be coprime to m, or the walk cycles through a subset of cells and misses the empty ones — and here the prime modulus pays its second dividend, because every step from 1 to 30 is coprime to 31, so no key can be trapped short of a free cell.',
+    text: 'The thorough repair gives each key its own stride — its own step size. **Double hashing** probes with h(k, i) = (h₁(k) + i · h₂(k)) mod m. Here h₁(k) = k mod 31 is the familiar division hash — the home. And h₂(k) = 1 + (k mod 30) is a second, independent verdict: the offset that every hop adds. Two keys may share a home and still walk apart, because their steps differ. A key’s walk is its own arithmetic progression around the ring — not a shared queue, and not a shared ladder. One condition keeps the walk lawful: the step must be coprime to m. Otherwise the walk cycles through a subset of cells and misses the empty ones. Here the prime modulus pays its second dividend. Every step from 1 to 30 is coprime to 31. So no key can be trapped short of a free cell. Now watch the same fifteen keys walk it.',
   },
 
   {
     kind: 'para',
-    text: 'The engine ran the same fifteen keys, in the same arrival order, on the same table — and the census is startlingly cleaner. Ten of the fifteen land at the first probe: Anaya (home 8), Bhaskar (29), Divya (15), Esha (4), Farid (25), Kiran (5), Lalita (26), Mandar (16), Niraja (6) and Omkar (27) all find their homes free. Chinmay 42189, home 29 behind Bhaskar, steps by his own stride 10: 29 → 8 — Anaya — → 18, landing at slot 18 on the third probe, far from home. Gauri 44603, home 25 behind Farid, steps by 24: 25 → 18 — Chinmay’s landing — → 11, three probes. Harsh 45264, home 4 behind Esha, steps by 25: 4 → 29 — Bhaskar — → 23, three probes. Indrayani 45905, home 25, steps by 6: 25 → 0, two probes. Jayant 46546, home 15, steps by 17: 15 → 1, two probes. The sum: 23 probes over 15 inserts, an average of 23/15 ≈ 1.53 — against linear’s 30 and 2.0 on the identical roster.',
+    text: 'The engine ran the same fifteen keys, in the same arrival order, on the same table. The census is startlingly cleaner. Ten of the fifteen land at the first probe: Anaya (home 8), Bhaskar (29), Divya (15), Esha (4), Farid (25), Kiran (5), Lalita (26), Mandar (16), Niraja (6) and Omkar (27) all find their homes free. Now the five who walk. Chinmay 42189, home 29 behind Bhaskar, steps by his own stride 10: 29 → 8 — Anaya — → 18. He lands at slot 18 on the third probe, far from home. Gauri 44603, home 25 behind Farid, steps by 24: 25 → 18 — Chinmay’s landing — → 11. Three probes. Harsh 45264, home 4 behind Esha, steps by 25: 4 → 29 — Bhaskar — → 23. Three probes. Indrayani 45905, home 25, steps by 6: 25 → 0. Two probes. Jayant 46546, home 15, steps by 17: 15 → 1. Two probes. The sum: 23 probes over 15 inserts, an average of 23/15 ≈ 1.53 — against linear’s 30 and 2.0 on the identical roster. Same table. Same keys. Very different bills.',
   },
 
   {
@@ -1671,24 +1671,24 @@ export const blocks72b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the two censuses against each other where the cluster lived. Linear probing seated the home-25 trio Farid, Gauri and Indrayani at 25, 26, 27 — three keys in three consecutive cells — and the run grew from there into the six that Omkar paid for. Double hashing seats the same trio at 25, 11 and 0: the same three homes, scattered into three regions of the table, because Gauri strides 24 and Indrayani strides 6, and neither follows the other’s footprints. And Omkar himself — the linear census’s longest bill at five probes — lands at his home 27 at the first probe in the double table, because the walkers who would have stacked beside him were scattered away before he arrived. The step does not shrink the table or the load; it changes the geometry of every collision after the first, and the cluster never forms.',
+    text: 'Read the two censuses side by side, right where the cluster lived. Linear probing seated the home-25 trio Farid, Gauri and Indrayani at 25, 26, 27 — three keys in three consecutive cells. The run grew from there into the six that Omkar paid for. Double hashing seats the same trio at 25, 11 and 0. The same three homes, scattered into three regions of the table. Why? Gauri strides 24 and Indrayani strides 6. Neither follows the other’s footprints. And Omkar himself — the linear census’s longest bill at five probes — lands at his home 27 at the first probe in the double table. The walkers who would have stacked beside him were scattered away before he arrived. The step does not shrink the table. It does not shrink the load. It changes the geometry of every collision after the first — and the cluster never forms.',
   },
 
   {
     kind: 'formula',
     name: 'The double-hash walk',
     latex: 'h(k, i) = (h_1(k) + i \\cdot h_2(k)) \\bmod m, \\qquad h_2(k) = 1 + (k \\bmod (m - 1))',
-    note: 'On m = 31 the steps run 1 to 30, all coprime to the prime modulus, so every walk can reach every cell. The engine’s census: 23 probes over 15 inserts, an average of ≈ 1.53 — against linear’s 2.0 with the 6-cluster.',
+    note: 'On m = 31 the steps run from 1 to 30, all coprime to the prime modulus. So every walk can reach every cell. The engine’s census: 23 probes over 15 inserts, an average of ≈ 1.53 — against linear’s 2.0 with the 6-cluster.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 4. Chinmay walks by his own stride — the step witnessed',
     steps: [
-      'Take the double table as the engine built it, with Chinmay 42189 arriving third — after Anaya, seated at slot 8, and Bhaskar, seated at slot 29.',
+      'Take the double table as the engine built it. Chinmay 42189 arrives third — after Anaya, seated at slot 8, and Bhaskar, seated at slot 29.',
       'So, the two hashes: h₁ = 42189 mod 31 = 29 — Bhaskar’s occupied cell — and the stride h₂ = 1 + (42189 mod 30) = 1 + 9 = 10.',
-      'Now, the walk: (29 + 10) mod 31 = 8 — Anaya’s cell, occupied; (8 + 10) mod 31 = 18 — free, and Chinmay lands at slot 18 on the third probe.',
-      'Check the honesty against the other discipline: three probes is Chinmay’s bill under double hashing, against two under linear probing, where he walked 29 → 30 and stacked the cluster’s edge. Double hashing does not make every key cheaper; it removes the stacking — and the averages tell that story: 2.0 falls to ≈ 1.53.',
+      'Now, the walk: (29 + 10) mod 31 = 8 — Anaya’s cell, occupied. Then (8 + 10) mod 31 = 18 — free. Chinmay lands at slot 18 on the third probe.',
+      'Check the honesty against the other discipline. Three probes is Chinmay’s bill under double hashing. Under linear probing he paid two, walking 29 → 30 and stacking the cluster’s edge. Double hashing does not make every key cheaper; it removes the stacking — and the averages tell that story: 2.0 falls to ≈ 1.53.',
       'Hence the scatter: Chinmay’s landing sits 11 cells from his home, in a region no other walker of that neighbourhood visits. He and Bhaskar share exactly one cell of their walks — the home — and nothing after it.',
     ],
     answer: 'Chinmay hashes home to 29 and strides by 10: 29 → 8 → 18, landing at slot 18 on the third probe — his walk shares only the home with Bhaskar’s.',
@@ -1696,12 +1696,12 @@ export const blocks72b: Block[] = [
 
   {
     kind: 'para',
-    text: 'One more structural fact earns the discipline its name in the register. A linear table owns exactly m = 31 distinct probe sequences — one per home, the initial probe determining everything — and a quadratic table owns the same count. A double-hashed table pairs each of the 31 homes with each of the 30 strides — m(m − 1) = 930 distinct walks — so two keys share a whole walk only when they share both hash verdicts, a coincidence the birthday arithmetic prices as rare. That is why the register treats double hashing as the closest practical cousin of the ideal uniform hashing the 1.94 bound assumes: not because any single walk is shorter, but because the walks refuse to coincide. The price of the stride is a second hash computation per walk — cheap arithmetic against the cluster’s compounding bill — and the same α < 1 refusal, which no member of the probing family escapes.',
+    text: 'One more structural fact earns the discipline its name in the register. A linear table owns exactly m = 31 distinct probe sequences — one per home, the initial probe determining everything. A quadratic table owns the same count. A double-hashed table pairs each of the 31 homes with each of the 30 strides. That is m(m − 1) = 930 distinct walks. Two keys share a whole walk only when they share both hash verdicts — a coincidence the birthday arithmetic prices as rare. That is why the register treats double hashing as the closest practical cousin of the ideal uniform hashing the 1.94 bound assumes. Not because any single walk is shorter. Because the walks refuse to coincide. The price of the stride is a second hash computation per walk — cheap arithmetic against the cluster’s compounding bill. And the same α < 1 refusal stays, which no member of the probing family escapes.',
   },
 
   {
     kind: 'para',
-    text: 'So the same roster, one grown table, three disciplines, and the plate is set for the comparison. Chaining seated all fifteen in seven slots and billed the average at 1 + α ≈ 3.14 in its over-full honesty; linear probing seated them in thirty-one slots and billed 2.0 with a cluster of six; double hashing seated them again and billed ≈ 1.53 with no walk above three. The last third of the lesson sets the three side by side — and hands the whole arithmetic to the load-factor laws of lesson 7.3.',
+    text: 'So: the same roster, one grown table, three disciplines — and the plate is set for the comparison. Chaining seated all fifteen in seven slots and billed the average at 1 + α ≈ 3.14 in its over-full honesty. Linear probing seated them in thirty-one slots and billed 2.0, with a cluster of six. Double hashing seated them again and billed ≈ 1.53, with no walk above three. One roster, three very different stories. The last third of the lesson sets the three side by side — and hands the whole arithmetic to the load-factor laws of lesson 7.3.',
   },
 ]
 
@@ -1720,7 +1720,7 @@ export const blocks72c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Set the three disciplines side by side on the one roster that tested them all. Separate chaining on the seven-slot table: α = 15/7 ≈ 2.14, the over-full state, seated all fifteen passengers in chains of at most 3, billed the average search at 1 + α ≈ 3.14, and never refused an arrival — because the passengers live in nodes outside the slots. Linear probing on the grown table: α = 15/31 ≈ 0.48, the average insert paid 2.0 probes, the worst walk paid 5, and the table’s right edge carries the run of six. Double hashing on the same grown table: the same fifteen homes, the average ≈ 1.53, no walk above 3 — and the scatter meant the cluster never formed at all.',
+    text: 'Set the three disciplines side by side on the one roster that tested them all. How did each one fare? Separate chaining on the seven-slot table: α = 15/7 ≈ 2.14, the over-full state. It seated all fifteen passengers in chains of at most 3. It billed the average search at 1 + α ≈ 3.14. And it never refused an arrival — because the passengers live in nodes outside the slots. Linear probing on the grown table: α = 15/31 ≈ 0.48. The average insert paid 2.0 probes. The worst walk paid 5. And the table’s right edge carries the run of six. Double hashing on the same grown table: the same fifteen homes, the average ≈ 1.53, no walk above 3. The scatter meant the cluster never formed at all. And that is the whole plate, honestly.',
   },
 
   {
@@ -1737,12 +1737,12 @@ export const blocks72c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the plate honestly, because the numbers do not sit on one axis. The chained 3.14 was paid on the over-full table — a state the probing family cannot enter at all, as the refusal witnessed. On the same thirty-one-slot table the chaining law bills 1 + 0.48 ≈ 1.48, which is cheaper per search than either probing discipline on this register — but the chained table pays a node and a pointer for every passenger beyond the array, while the probed table pays nothing but the array itself: memory against probes is the family trade. And every number on the plate is an average with a birthday honesty underneath — lesson 7.3’s rehash census finds the longest direct-hash chain still running 3 even on the grown table, because the guarantees are on average, not per slot.',
+    text: 'Read the plate honestly, because the numbers do not sit on one axis. The chained 3.14 was paid on the over-full table — a state the probing family cannot enter at all, as the refusal witnessed. On the same thirty-one-slot table the chaining law bills 1 + 0.48 ≈ 1.48. That is cheaper per search than either probing discipline on this register. But the chained table pays a node and a pointer for every passenger beyond the array. The probed table pays nothing but the array itself. Memory against probes is the family trade. And every number on the plate is an average with a birthday honesty underneath. Lesson 7.3’s rehash census finds the longest direct-hash chain still running 3 even on the grown table. The guarantees are on average, not per slot.',
   },
 
   {
     kind: 'para',
-    text: 'The examiner’s favourite form draws one named key through the whole plate: the probe-sequence trace — where does this passenger land after each discipline? Omkar 49751 is the register’s chosen witness. Under chaining he rides third in slot 2’s chain, Esha → Harsh → Omkar, and his search walks three nodes. Under linear probing he hashes to 27, walks 27 → 28 → 29 → 30 → 0, and lands at slot 0 on the fifth probe — the wrap, the cluster’s bill. Under double hashing he hashes home to 27 with stride 12, finds it free — the earlier walkers were scattered away from his neighbourhood — and lands at the first probe. One passenger, three landings, three bills: 3, 5 and 1 probes. Chinmay 42189 is the honest counterweight: third in no chain at all — he sits second in slot 0’s chain under chaining — he pays 2 under linear probing (29 → 30) but 3 under double hashing (29 → 8 → 18), a reminder that the disciplines are averages, and the single key can pay either way.',
+    text: 'The examiner’s favourite form draws one named key through the whole plate. It is the probe-sequence trace: where does this passenger land after each discipline? Omkar 49751 is the register’s chosen witness. Under chaining he rides third in slot 2’s chain, Esha → Harsh → Omkar, and his search walks three nodes. Under linear probing he hashes to 27 and walks 27 → 28 → 29 → 30 → 0. He lands at slot 0 on the fifth probe — the wrap, the cluster’s bill. Under double hashing he hashes home to 27 with stride 12 and finds it free. The earlier walkers were scattered away from his neighbourhood. He lands at the first probe. One passenger, three landings, three bills: 3, 5 and 1 probes. Chinmay 42189 is the honest counterweight. He is third in no chain at all — he sits second in slot 0’s chain under chaining. He pays 2 under linear probing (29 → 30) but 3 under double hashing (29 → 8 → 18). A reminder: the disciplines are averages, and the single key can pay either way.',
   },
 
   {
@@ -1752,7 +1752,7 @@ export const blocks72c: Block[] = [
       'Take Omkar 49751 and the three tables as the engine built them: the chained seven-slot census, the linear thirty-one-slot census, and the double thirty-one-slot census.',
       'So, chaining first: 49751 mod 7 = 2, and slot 2’s chain reads Esha → Harsh → Omkar — Omkar rides third, and his audit search walks three nodes.',
       'Now, linear probing: 49751 mod 31 = 27, and the walk runs 27 → 28 → 29 → 30 → 0 — five probes, wrapping past the table’s right edge, the 6-cluster’s bill.',
-      'Check, double hashing: h₁ = 27 and the stride h₂ = 1 + (49751 mod 30) = 1 + 11 = 12; slot 27 sits empty in the double table — Indrayani walked to 0, Gauri to 11 — and Omkar lands at home on the first probe.',
+      'Check, double hashing: h₁ = 27 and the stride h₂ = 1 + (49751 mod 30) = 1 + 11 = 12. Slot 27 sits empty in the double table — Indrayani walked to 0, Gauri to 11 — so Omkar lands at home on the first probe.',
       'Hence the trace family the register demands: the same passenger is seated at slot 2 (third of a chain), at slot 0 (after a five-probe walk) and at slot 27 (at once) — three landings for one key, and each walk named hop by hop: the home, then the walk, then the landing.',
     ],
     answer: 'Omkar lands third in slot 2’s chain under chaining, at slot 0 after the five-probe wrap under linear probing, and at his home 27 on the first probe under double hashing — the same key, three landings.',
@@ -1762,12 +1762,12 @@ export const blocks72c: Block[] = [
     kind: 'callout',
     tone: 'exam',
     title: 'The GATE lens: probe-sequence traces',
-    text: 'Standing families in the Section 4 register: given the hash, the modulus and the discipline, trace a named key’s landing — the home, then the walk, then the landing, hop by hop. The traps are structural. Forgetting the wrap: Omkar’s linear landing is 0, not 31 — the walk is (h + i) mod m, and the cells form a ring. Assuming the linear step inside double hashing: the stride is h₂(k), key-dependent — Chinmay strides 10 while Bhaskar strides 19, which is the whole point of the second hash. And forgetting the refusal: asked whether the fifteenth key can be inserted into a seven-slot probed table, the answer is that it cannot — the table fills at the seventh insert, and open addressing demands α < 1.',
+    text: 'Standing families in the Section 4 register: given the hash, the modulus and the discipline, trace a named key’s landing. Name the home, then the walk, then the landing, hop by hop. The traps are structural. Trap one: forgetting the wrap. Omkar’s linear landing is 0, not 31 — the walk is (h + i) mod m, and the cells form a ring. Trap two: assuming the linear step inside double hashing. The stride is h₂(k), key-dependent — Chinmay strides 10 while Bhaskar strides 19, and that is the whole point of the second hash. Trap three: forgetting the refusal. Asked whether the fifteenth key can be inserted into a seven-slot probed table, the answer is that it cannot — the table fills at the seventh insert, and open addressing demands α < 1.',
   },
 
   {
     kind: 'para',
-    text: 'The lesson’s censuses all reduce, in the end, to one variable. The chaining average 1 + α, the probing bound 1/(1 − α) ≈ 1.94 at α = 0.48, the growth decision that moved the roster from the refused seven slots to the honest half-full thirty-one — these are the laws of α, and they belong to lesson 7.3, which derives them, pays the rehash census, and closes the unit’s honest account: the one-probe promise, priced. What this lesson owns is the mechanism underneath every one of those laws — where the colliding passenger lives: in a chain that tolerates any crowd, or on a walk whose shape decides whether the table clusters.',
+    text: 'The lesson’s censuses all reduce, in the end, to one variable. The chaining average 1 + α. The probing bound 1/(1 − α) ≈ 1.94 at α = 0.48. The growth decision that moved the roster from the refused seven slots to the honest half-full thirty-one. These are the laws of α, and they belong to lesson 7.3. That lesson derives them, pays the rehash census, and closes the unit’s honest account: the one-probe promise, priced. What this lesson owns is the mechanism underneath every one of those laws. Where does the colliding passenger live? In a chain that tolerates any crowd, or on a walk whose shape decides whether the table clusters. The next lesson prices it all.',
   },
 
   {
@@ -1785,7 +1785,7 @@ export const blocks72c: Block[] = [
         ],
         answer: 1,
         explain:
-          'Option 1 is the refusal witnessed: Gauri’s six-probe walk takes the last free cell at the seventh insert, and Harsh’s walk then visits all seven occupied cells before repeating the lap — the discipline can seat at most m = 7 passengers, so 15 > 7 is impossible, not merely slow. Option 0 claims chaining’s privilege for probing: a walk can pass a key along occupied cells, but it cannot create a cell to pass to — the probe sequence is a permutation of the m cells and nothing more. Option 2 loses a passenger outright; no resolution discipline overwrites, because the table’s first duty is to find every seated key again. Option 3 names the honest fix but hides it in the wrong place: growth is the desk’s separate decision — the rehash of lesson 7.3 — not a step the probe loop takes by itself. Option 4 confuses the stride with a rescue: re-hashing changes the walk’s shape, but with all seven cells occupied, every walk of every stride finds only occupied cells — the refusal is arithmetic, not routing.',
+          'Option 1 is the refusal witnessed. Gauri’s six-probe walk takes the last free cell at the seventh insert. Harsh’s walk then visits all seven occupied cells before repeating the lap. The discipline can seat at most m = 7 passengers, so 15 > 7 is impossible, not merely slow. Option 0 claims chaining’s privilege for probing. A walk can pass a key along occupied cells, but it cannot create a cell to pass to — the probe sequence is a permutation of the m cells and nothing more. Option 2 loses a passenger outright. No resolution discipline overwrites, because the table’s first duty is to find every seated key again. Option 3 names the honest fix but hides it in the wrong place: growth is the desk’s separate decision — the rehash of lesson 7.3 — not a step the probe loop takes by itself. Option 4 confuses the stride with a rescue. Re-hashing changes the walk’s shape, but with all seven cells occupied, every walk of every stride finds only occupied cells. The refusal is arithmetic, not routing.',
       },
       {
         q: 'On the seven-slot chained table — fifteen passengers, α = 15/7 ≈ 2.14 — what is the honest bill: the average law and the worst walk?',
@@ -1798,7 +1798,7 @@ export const blocks72c: Block[] = [
         ],
         answer: 2,
         explain:
-          'Option 2 is the register’s law: the average chained search bills 1 + α — the leading 1 for the hash, α for the expected traffic of the chain holding the key — so 1 + 2.14 ≈ 3.14, and the worst walk is the chain of 3, Kiran third at slot 0; the over-full state is legal because the passengers live in nodes outside the table. Option 0 projects the probing family’s existence condition onto chaining — chaining has none; it is exactly the discipline that tolerates α > 1. Option 1 forgets the walk entirely: the slot is found in one hash, but the passenger sits in a chain that must be walked node by node. Option 3 prices the degenerate case as the average — only if all fifteen shared one home would a search scan the whole roster, and the birthday arithmetic makes that far end improbable while the law prices the honest middle. Option 4 mangles the law’s bookkeeping: the leading 1 is the hash computation, paid on every search regardless of empty slots; α alone is the traffic term.',
+          'Option 2 is the register’s law. The average chained search bills 1 + α — the leading 1 for the hash, α for the expected traffic of the chain holding the key. So the bill is 1 + 2.14 ≈ 3.14, and the worst walk is the chain of 3, Kiran third at slot 0. The over-full state is legal because the passengers live in nodes outside the table. Option 0 projects the probing family’s existence condition onto chaining. Chaining has none — it is exactly the discipline that tolerates α > 1. Option 1 forgets the walk entirely. The slot is found in one hash, but the passenger sits in a chain that must be walked node by node. Option 3 prices the degenerate case as the average. Only if all fifteen shared one home would a search scan the whole roster — the birthday arithmetic makes that far end improbable, while the law prices the honest middle. Option 4 mangles the law’s bookkeeping. The leading 1 is the hash computation, paid on every search regardless of empty slots; α alone is the traffic term.',
       },
       {
         q: 'Omkar 49751 books onto the linear-probed table of m = 31 after the fourteen earlier arrivals. Name his home, his walk and his landing.',
@@ -1811,7 +1811,7 @@ export const blocks72c: Block[] = [
         ],
         answer: 0,
         explain:
-          'Option 0 is the census’s longest bill, walked lawfully: the home is 49751 mod 31 = 27; cells 28, 29 and 30 hold Lalita, Bhaskar and Chinmay; the fifth hop wraps past the right edge by (27 + 4) mod 31 = 0, and slot 0 — free — is the landing. Option 1 denies the census: slot 27 holds Indrayani, whose home-25 walk stacked the very cluster Omkar now pays for. Option 2 stops the walk a hop early — 28 holds Lalita, so the walk must continue. Option 3 reverses the discipline: linear probing steps right, (h + i) mod m, never left — a downward walk is not among the family’s moves. Option 4 invents a departure: nothing in an insert-only census leaves the table, and cell 29 holds Bhaskar in any case.',
+          'Option 0 is the census’s longest bill, walked lawfully. The home is 49751 mod 31 = 27. Cells 28, 29 and 30 hold Lalita, Bhaskar and Chinmay. The fifth hop wraps past the right edge by (27 + 4) mod 31 = 0, and slot 0 — free — is the landing. Option 1 denies the census: slot 27 holds Indrayani, whose home-25 walk stacked the very cluster Omkar now pays for. Option 2 stops the walk a hop early — 28 holds Lalita, so the walk must continue. Option 3 reverses the discipline. Linear probing steps right, (h + i) mod m, never left — a downward walk is not among the family’s moves. Option 4 invents a departure. Nothing in an insert-only census leaves the table, and cell 29 holds Bhaskar in any case.',
       },
       {
         q: 'The register names quadratic probing honestly. Which statement is the true one?',
@@ -1824,7 +1824,7 @@ export const blocks72c: Block[] = [
         ],
         answer: 4,
         explain:
-          'Option 4 states the honest trade: the growing step carries a colliding key out of the home’s vicinity — the first hop jumps c + d cells, the second 2c + 4d — but the initial probe still determines the entire sequence: h(k, 0) equal implies h(k, i) equal for every i, so home-sharers walk together and the count of distinct sequences stays at m. Option 0 overclaims: the second clustering is precisely the residual disease the step cannot touch. Option 1 inverts the register: the quadratic table owns m probe sequences, one per home, while the double-hashed table pairs m homes with m − 1 strides — 930 on this table. Option 2 misstates the mechanism: home-sharers, not different-homers, are the ones who coincide — different homes give different ladders from the very first hop. Option 3 confuses the families: every probing discipline demands α < 1 — the refusal belongs to the family — and tolerating over-fullness is chaining’s distinction alone.',
+          'Option 4 states the honest trade. The growing step carries a colliding key out of the home’s vicinity — the first hop jumps c + d cells, the second 2c + 4d. But the initial probe still determines the entire sequence: h(k, 0) equal implies h(k, i) equal for every i. So home-sharers walk together, and the count of distinct sequences stays at m. Option 0 overclaims. The second clustering is precisely the residual disease the step cannot touch. Option 1 inverts the register: the quadratic table owns m probe sequences, one per home, while the double-hashed table pairs m homes with m − 1 strides — 930 on this table. Option 2 misstates the mechanism. Home-sharers, not different-homers, are the ones who coincide — different homes give different ladders from the very first hop. Option 3 confuses the families. Every probing discipline demands α < 1 — the refusal belongs to the family — and tolerating over-fullness is chaining’s distinction alone.',
       },
       {
         q: 'Chinmay 42189 walks by double hashing on m = 31. Name his home, his stride and his landing.',
@@ -1837,7 +1837,7 @@ export const blocks72c: Block[] = [
         ],
         answer: 0,
         explain:
-          'Option 0 is the engine’s trace: the home is 42189 mod 31 = 29, Bhaskar’s occupied cell; the stride is 1 + (42189 mod 30) = 1 + 9 = 10, Chinmay’s own second verdict; the hops run (29 + 10) mod 31 = 8 — Anaya’s cell — and (8 + 10) mod 31 = 18, free, the landing on the third probe. Option 1 invents a minimum-stride rule: the stride is a hash, not a choice, and it is key-dependent. Option 2 is linear thinking — sharing a home does not mean sharing a stride; Bhaskar’s stride 19 belongs to Bhaskar alone, and home-sharers walking apart is the whole point of the second hash. Option 3 demotes the second hash to a fallback: both hashes are computed before any walk begins, and the home stays 29. Option 4 borrows linear probing’s step: the walk advances by h₂ = 10 per hop, not by 1, so it never touches 30 or 0.',
+          'Option 0 is the engine’s trace. The home is 42189 mod 31 = 29, Bhaskar’s occupied cell. The stride is 1 + (42189 mod 30) = 1 + 9 = 10, Chinmay’s own second verdict. The hops run (29 + 10) mod 31 = 8 — Anaya’s cell — and (8 + 10) mod 31 = 18, free, the landing on the third probe. Option 1 invents a minimum-stride rule. The stride is a hash, not a choice, and it is key-dependent. Option 2 is linear thinking. Sharing a home does not mean sharing a stride: Bhaskar’s stride 19 belongs to Bhaskar alone, and home-sharers walking apart is the whole point of the second hash. Option 3 demotes the second hash to a fallback. Both hashes are computed before any walk begins, and the home stays 29. Option 4 borrows linear probing’s step. The walk advances by h₂ = 10 per hop, not by 1, so it never touches 30 or 0.',
       },
     ],
   },
@@ -1850,25 +1850,25 @@ export const blocks72c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'The chained audit. On the seven-slot chained table — lesson 7.1’s census — the desk searches Kiran 47187. Name her hash, her chain in order, the node reads her search pays, and the two numbers the register attaches to this table: the worst chained walk and the law’s average 1 + α.',
+            q: 'The chained audit. Go back to the seven-slot chained table of lesson 7.1’s census. The desk searches Kiran 47187. Name her hash, her chain in order, and the node reads her search pays. Then name the two numbers the register attaches to this table: the worst chained walk and the law’s average 1 + α.',
             solution: [
               'Take the chained table as the census printed it: slot 0 owns the chain Bhaskar → Chinmay → Kiran, and Kiran books third in that chain of three.',
               'So, the hash: 47187 mod 7 = 0 — the desk follows slot 0’s chain head.',
-              'Now, the walk: Bhaskar’s node is read and mismatched (1), Chinmay’s node is read and mismatched (2), Kiran’s node is read and found (3) — three node reads, the roster’s worst chained walk.',
-              'Check the average law: α = n/m = 15/7 ≈ 2.14, so the register bills the average search at 1 + α ≈ 3.14 — the hash’s leading 1 plus the chain traffic.',
-              'Hence the two numbers the register attaches: the worst walk is the chain of 3 — Kiran, third at slot 0 — and the average bill is 1 + α ≈ 3.14 at α = 2.14, a state chaining tolerates and open addressing cannot.',
+              'Now, the walk: Bhaskar’s node is read and mismatched (1). Chinmay’s node is read and mismatched (2). Kiran’s node is read and found (3). Three node reads — the roster’s worst chained walk.',
+              'Check the average law: α = n/m = 15/7 ≈ 2.14. So the register bills the average search at 1 + α ≈ 3.14 — the hash’s leading 1 plus the chain traffic.',
+              'Hence the two numbers the register attaches. The worst walk is the chain of 3 — Kiran, third at slot 0. And the average bill is 1 + α ≈ 3.14 at α = 2.14 — a state chaining tolerates and open addressing cannot.',
             ],
             answer:
               'Kiran hashes to slot 0 and walks three nodes — Bhaskar, then Chinmay, then Kiran — the roster’s worst chained walk; the table’s average bill is 1 + α ≈ 3.14 at α = 15/7 ≈ 2.14.',
           },
           {
-            q: 'The refusal, witnessed end to end. The desk attempts open addressing with the fifteen-passenger roster on the seven-slot table. Name which insert fills the table, the walk that insert pays, and what the eighth arrival does — then state the law the experiment witnesses.',
+            q: 'The refusal, witnessed end to end. The desk tries open addressing with the fifteen-passenger roster on the seven-slot table. Name which insert fills the table, the walk that insert pays, and what the eighth arrival does. Then state the law the experiment witnesses.',
             solution: [
-              'Take the seven-slot table empty and the roster arriving in order: Anaya home 5, Bhaskar home 0, Chinmay home 0, Divya home 3, Esha home 2, Farid home 6 — six arrivals and six occupied cells, after Chinmay’s single-step walk to slot 1.',
-              'So, the seventh insert: Gauri 44603 hashes home to 6 — Farid’s cell — and walks 6 → 0 → 1 → 2 → 3 → 4, six probes, landing at slot 4, the last empty cell on the table: α = 7/7 = 1.',
-              'Now, the eighth arrival: Harsh 45264 hashes to 2 — Esha’s cell — and walks 2 → 3 → 4 → 5 → 6 → 0 → 1, seven probes, every cell occupied.',
-              'Check the wrap: the sequence (2 + i) mod 7 has now visited every cell exactly once, and the second lap repeats the first — no empty cell exists for the walk to find, so the unguarded loop never ends.',
-              'Hence the law the experiment witnesses: open addressing demands α < 1, and 15 > 7 is the refusal — the table must grow to m = 31 (lesson 7.3’s rehash) before the probing family can seat this roster at all.',
+              'Take the seven-slot table empty, with the roster arriving in order: Anaya home 5, Bhaskar home 0, Chinmay home 0, Divya home 3, Esha home 2, Farid home 6. Six arrivals and six occupied cells — after Chinmay’s single-step walk to slot 1.',
+              'So, the seventh insert. Gauri 44603 hashes home to 6 — Farid’s cell — and walks 6 → 0 → 1 → 2 → 3 → 4. Six probes. She lands at slot 4, the last empty cell on the table: α = 7/7 = 1.',
+              'Now, the eighth arrival. Harsh 45264 hashes to 2 — Esha’s cell — and walks 2 → 3 → 4 → 5 → 6 → 0 → 1. Seven probes. Every cell is occupied.',
+              'Check the wrap: the sequence (2 + i) mod 7 has now visited every cell exactly once. The second lap repeats the first. No empty cell exists for the walk to find, so the unguarded loop never ends.',
+              'Hence the law the experiment witnesses: open addressing demands α < 1, and 15 > 7 is the refusal. The table must grow to m = 31 (lesson 7.3’s rehash) before the probing family can seat this roster at all.',
             ],
             answer:
               'Gauri’s six-probe walk — 6 → 0 → 1 → 2 → 3 → 4 — fills the last cell at the seventh insert; Harsh, the eighth, walks 2 → 3 → 4 → 5 → 6 → 0 → 1 and then repeats the lap forever: open addressing demands α < 1.',
@@ -1886,12 +1886,12 @@ export const blocks72c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'The wrap, traced. On the linear-probed m = 31 table after the fourteen earlier inserts, Omkar 49751 books. Name his home, each hop with its occupant, the arithmetic of the wrap, and his landing — then set his bill against the census average.',
+            q: 'The wrap, traced. On the linear-probed m = 31 table, after the fourteen earlier inserts, Omkar 49751 books. Name his home, each hop with its occupant, the arithmetic of the wrap, and his landing. Then set his bill against the census average.',
             solution: [
               'Take the table’s right edge as the fourteen inserts left it: 25 Farid, 26 Gauri, 27 Indrayani, 28 Lalita, 29 Bhaskar, 30 Chinmay — and slot 0 free across the wrap.',
               'So, the hash: 49751 mod 31 = 27 — Indrayani’s occupied cell, and the walk begins inside occupied territory.',
               'Now, hop by hop: 28 — Lalita; 29 — Bhaskar; 30 — Chinmay; the next hop is (27 + 4) mod 31 = 0, which re-enters at the table’s left edge — free, and Omkar lands at slot 0.',
-              'Check the bill: 5 probes, the census’s longest, against the average of 30/15 = 2.0 — Omkar pays two and a half times the average insert of his own roster.',
+              'Check the bill: 5 probes, the census’s longest, against the average of 30/15 = 2.0. Omkar pays two and a half times the average insert of his own roster.',
               'Hence the reading: his home 27 sits inside the run of six at slots 25 – 30, and the walk he pays is that cluster’s bill — the disease the next discipline must cure.',
             ],
             answer:
@@ -1904,7 +1904,7 @@ export const blocks72c: Block[] = [
               'So, Gauri: h₁ = 44603 mod 31 = 25, occupied by Farid; her stride is h₂ = 1 + (44603 mod 30) = 1 + 23 = 24.',
               'Now, her walk: (25 + 24) mod 31 = 18 — occupied by Chinmay; (18 + 24) mod 31 = 42 mod 31 = 11 — free, and Gauri lands at slot 11 on the third probe.',
               'Check Indrayani: the same home h₁ = 25, but her stride is h₂ = 1 + (45905 mod 30) = 1 + 5 = 6; the walk (25 + 6) mod 31 = 0 — free — and she lands at slot 0 on the second probe.',
-              'Hence the scatter: the same three homes that linear probing stacked at 25, 26 and 27 land at 25, 11 and 0 under double hashing — the run never forms, Omkar’s later home 27 sits free for his first-probe landing, and the table’s average falls to 23/15 ≈ 1.53 with no walker above 3 probes.',
+              'Hence the scatter: the same three homes that linear probing stacked at 25, 26 and 27 land at 25, 11 and 0 under double hashing. The run never forms. Omkar’s later home 27 sits free for his first-probe landing. And the table’s average falls to 23/15 ≈ 1.53, with no walker above 3 probes.',
             ],
             answer:
               'Gauri strides 24: 25 → 18 → 11, three probes; Indrayani strides 6: 25 → 0, two probes — the home-25 trio scatters to 25, 11 and 0, and the cluster never forms.',
@@ -1915,13 +1915,13 @@ export const blocks72c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'The cluster audit. After the fifteen linear inserts on m = 31, give the census of runs of consecutive occupied cells, name the longest run and its members, price Omkar’s walk as its bill, and state the mechanism that makes runs grow.',
+            q: 'The cluster audit. After the fifteen linear inserts on m = 31, give the census of runs of consecutive occupied cells. Name the longest run and its members. Price Omkar’s walk as its bill. And state the mechanism that makes runs grow.',
             solution: [
               'Take the occupied cells as the ledger left them: 0; 4 through 8; 15 through 17; 25 through 30 — fifteen passengers in four runs.',
               'So, the census of runs: a run of 1 (slot 0, Omkar’s wrapped landing), a run of 5 (slots 4 – 8: Esha, Harsh, Kiran, Niraja, Anaya), a run of 3 (slots 15 – 17: Divya, Jayant, Mandar) and the run of 6 (slots 25 – 30: Farid, Gauri, Indrayani, Lalita, Bhaskar, Chinmay) — and 1 + 5 + 3 + 6 = 15 accounts for every passenger.',
-              'Now, the longest run: 6, the primary cluster, and Omkar’s home 27 sits inside it — his walk 27 → 28 → 29 → 30 → 0 pays 5 probes, the census’s longest bill, which is why the register calls his walk the cluster’s bill.',
-              'Check the mechanism: an empty cell preceded by i occupied cells receives the next landing with probability (i + 1)/m — the run of 6 collects 7/31 of all future homes, so it grows faster than its share of the table.',
-              'Hence the diagnosis: at α = 0.48 the table is half empty — the cluster is not fullness but geometry, collisions converted into adjacency — and the repair must change the walk’s shape, which double hashing’s stride does: average ≈ 1.53 and no run of six.',
+              'Now, the longest run: 6, the primary cluster. Omkar’s home 27 sits inside it. His walk 27 → 28 → 29 → 30 → 0 pays 5 probes, the census’s longest bill — which is why the register calls his walk the cluster’s bill.',
+              'Check the mechanism: an empty cell preceded by i occupied cells receives the next landing with probability (i + 1)/m. The run of 6 collects 7/31 of all future homes. So it grows faster than its share of the table.',
+              'Hence the diagnosis: at α = 0.48 the table is half empty. The cluster is not fullness but geometry — collisions converted into adjacency. And the repair must change the walk’s shape, which double hashing’s stride does: average ≈ 1.53 and no run of six.',
             ],
             answer:
               'The runs are 1, 5, 3 and 6 — the longest at slots 25 – 30, Farid through Chinmay — and Omkar’s five-probe walk is its bill; runs grow because an empty cell preceded by i occupied cells receives the next landing with probability (i + 1)/m.',
@@ -1934,13 +1934,13 @@ export const blocks72c: Block[] = [
             ],
           },
           {
-            q: 'The comparison plate, written out. For the same fifteen-passenger roster, give the average search bill under chaining on the seven-slot table, under chaining on the grown table, under linear probing and under double hashing on the grown table — and state honestly which of the four numbers are comparable and which are not.',
+            q: 'The comparison plate, written out. For the same fifteen-passenger roster, give the average search bill under chaining on the seven-slot table, under chaining on the grown table, under linear probing, and under double hashing on the grown table. Then state honestly which of the four numbers are comparable and which are not.',
             solution: [
-              'Take the four states: the chained seven-slot table at α = 15/7 ≈ 2.14, the chained thirty-one-slot table at α = 15/31 ≈ 0.48, and the linear- and double-probed thirty-one-slot tables, both at α = 0.48.',
-              'So, the chained bills: the law is 1 + α — the seven-slot table bills 1 + 2.14 ≈ 3.14, the honest over-full price; the grown chained table bills 1 + 0.48 ≈ 1.48.',
-              'Now, the probed bills: linear probing pays 30 probes over 15 inserts — an average of 2.0 with the 6-cluster’s disease; double hashing pays 23 — an average of ≈ 1.53, no walk above three probes.',
-              'Check the comparability: the two probing bills and the grown chained bill sit on the same table and the same α = 0.48 — 1.48 against 2.0 against 1.53 — while the 3.14 belongs to the over-full state that only chaining can occupy at all.',
-              'Hence the honest reading: on the same table chaining bills the least on average but pays a node and a pointer per passenger outside the array; double hashing bills ≈ 1.53 with no auxiliary memory and no cluster; linear probing bills 2.0 with the cheapest arithmetic of the three. The plate is a trade, not a winner — and the α laws of lesson 7.3 are its derivation.',
+              'Take the four states. The chained seven-slot table sits at α = 15/7 ≈ 2.14. The chained thirty-one-slot table sits at α = 15/31 ≈ 0.48. And the linear- and double-probed thirty-one-slot tables both sit at α = 0.48.',
+              'So, the chained bills. The law is 1 + α. The seven-slot table bills 1 + 2.14 ≈ 3.14 — the honest over-full price. The grown chained table bills 1 + 0.48 ≈ 1.48.',
+              'Now, the probed bills. Linear probing pays 30 probes over 15 inserts — an average of 2.0, with the 6-cluster’s disease. Double hashing pays 23 — an average of ≈ 1.53, no walk above three probes.',
+              'Check the comparability. The two probing bills and the grown chained bill sit on the same table and the same α = 0.48 — 1.48 against 2.0 against 1.53. The 3.14 belongs to the over-full state that only chaining can occupy at all.',
+              'Hence the honest reading. On the same table chaining bills the least on average, but it pays a node and a pointer per passenger outside the array. Double hashing bills ≈ 1.53, with no auxiliary memory and no cluster. Linear probing bills 2.0, with the cheapest arithmetic of the three. The plate is a trade, not a winner — and the α laws of lesson 7.3 are its derivation.',
             ],
             answer:
               'Chaining: 1 + α ≈ 3.14 on the over-full seven-slot table and ≈ 1.48 on the grown table; linear probing: 2.0 with the 6-cluster; double hashing: ≈ 1.53 — the last three share α = 0.48, while the 3.14 prices the over-full state only chaining tolerates.',
@@ -2094,69 +2094,69 @@ function ds73LoadFactorSvg(): string {
 export const blocks73a: Block[] = [
   {
     kind: 'para',
-    text: 'Lesson 7.2 closed with the collision disciplines priced by measurement: chaining on the seven-slot table walking its chains of three, linear probing on the thirty-one-slot table averaging 2.0 probes with the 6-cluster named as its disease, double hashing averaging 1.53 with the second hash spreading the walk. Every one of those numbers was counted — the engine seated the roster, hop by hop, and read the census back. But a census is not a law. A table whose cost is known only by measurement is a table whose cost arrives as a surprise, and a railway cannot budget on surprises. This lesson is where the chapter keeps its deepest promise: the numbers of the last lesson are not accidents of this roster. They are instances of arithmetic — one small division that predicts them all, a bound that caps them, and a growth move that resets the whole register when the fill runs high. The one-probe promise of the chapter’s opening now gets its price tag, and the tag is honest: it names what it assumes.',
+    text: 'Think back to how lesson 7.2 ended. It priced the collision rules by measuring them. Chaining on the seven-slot table walked its chains of three. Linear probing on the thirty-one-slot table averaged 2.0 probes, with the 6-cluster named as its disease. Double hashing averaged 1.53, with the second hash spreading the walk. Every one of those numbers was counted. The engine seated the roster, hop by hop, and read the census back. But a census is not a law. Can you see the problem? A table priced only by measurement is a table whose cost arrives as a surprise later. And a railway cannot budget on surprises. This lesson is where the chapter keeps its deepest promise. The numbers of the last lesson are not accidents of this roster. They are instances of arithmetic — one small division that predicts them all, a bound that caps them, and a growth move that resets the whole register when the fill runs high. The one-probe promise of the chapter’s opening now gets its price tag. And the tag is honest: it names what it assumes.',
   },
   {
     kind: 'para',
-    text: 'The plan runs in five stops. First the load factor α — the one number, n over m, that measures how full the table is, with the honest readings of both of our registers: 15/7 ≈ 2.14, over-full, on the seven-slot table, and 15/31 ≈ 0.48, just under half, on the grown table. Second the probe-cost formula — open addressing’s unsuccessful search priced at 1/(1 − α), derived honestly with its assumption named as an assumption, and the two censuses of lesson 7.2 read against the bound. Third the chaining bill, 1 + α, priced on both registers — 3.14 before the growth, 1.48 after. Fourth rehashing itself: the table grown 7 → 31, every key re-seated by the same division hash, walked key by key, and the after-census read with the birthday honesty it demands. Fifth the growth law — the amortized argument that charges the O(n) rehash across the inserts that caused it, and the doubling ladder that keeps every insert O(1) on average. The examination thread is the α arithmetic throughout: given n and m, the expected probes — the standing GATE family this lesson drills cold.',
+    text: 'The plan runs in five stops, like a little train down the valley. Stop one: the **load factor** α. That is the one number, n over m, that measures how full the table is. Our two registers read it honestly: 15/7 ≈ 2.14, **over-full**, on the seven-slot table, and 15/31 ≈ 0.48, just under half, on the grown table. Stop two: the probe-cost formula. Open addressing’s unsuccessful search is priced at 1/(1 − α). We derive it honestly, with its assumption named as an assumption. Then the two censuses of lesson 7.2 are read against the bound. Stop three: the chaining bill, 1 + α, priced on both registers — 3.14 before the growth, 1.48 after. Stop four: **rehashing** itself. The table grows 7 → 31, and every key is re-seated by the same division hash, walked key by key. Then the after-census is read with the birthday honesty it demands. Stop five: the growth law. That is the **amortized** argument — the reading that charges the O(n) rehash across the inserts that caused it. The doubling ladder keeps every insert O(1) on average. Keep the map in view — each stop is a small one. The examination thread is the α arithmetic throughout: given n and m, the expected probes. That is the standing GATE family this lesson drills cold.',
   },
   {
     kind: 'para',
-    text: 'Set the standing state before any arithmetic begins. The roster is the fifteen PNRs of the Amba Valley Railway, Anaya 41207 through Omkar 49751, each passenger named for their booking. Lesson 7.1 seated them by the division method h(k) = k mod 7, and the census has stood since: slots 0, 2 and 6 hold chains of three — Bhaskar, Chinmay and Kiran on slot 0; Esha, Harsh and Omkar on slot 2; Farid, Gauri and Indrayani on slot 6 — slots 3 and 5 hold the pairs Divya with Jayant and Anaya with Niraja, and slots 1 and 4 hold the lone keys Mandar and Lalita: five of seven slots collide. Lesson 7.2 then grew the substrate to thirty-one slots for the probing disciplines — the refusal demanded it, since fifteen keys cannot live in seven cells — and the engine’s censuses there, linear probing’s 2.0 with the 6-cluster and double hashing’s 1.53, are the witnesses this lesson will read against the law. Nothing here invents a number: every census was computed in the earlier seats, and the arithmetic of this lesson predicts what they measured.',
+    text: 'Before any arithmetic begins, set the standing state. The roster is the fifteen PNRs of the Amba Valley Railway, Anaya 41207 through Omkar 49751. Each passenger is named for their booking. Lesson 7.1 seated them by the division method h(k) = k mod 7. The census has stood since. Slots 0, 2 and 6 hold chains of three: Bhaskar, Chinmay and Kiran on slot 0; Esha, Harsh and Omkar on slot 2; Farid, Gauri and Indrayani on slot 6. Slots 3 and 5 hold the pairs Divya with Jayant and Anaya with Niraja. Slots 1 and 4 hold the lone keys Mandar and Lalita. So five of seven slots collide. Lesson 7.2 then grew the substrate to thirty-one slots for the probing disciplines. **The refusal** — open addressing’s flat no when every cell is taken — demanded it, since fifteen keys cannot live in seven cells. And the engine’s censuses there are the witnesses this lesson will read against the law: linear probing’s 2.0 with the 6-cluster, and double hashing’s 1.53. Nothing here invents a number. Every census was computed in the earlier seats. The arithmetic of this lesson predicts what they measured. Read the census once more; it is the ground every law of this chapter stands on.',
   },
 
-  { kind: 'heading', text: 'The load factor — the table’s density gauge' },
+  { kind: 'heading', text: 'The load factor — how full the table is' },
 
   {
     kind: 'para',
-    text: 'Every cost law in this chapter is written in one variable, and the variable is a single division. The load factor α of a hash table with m slots holding n keys is α = n/m: the average number of keys per slot. That is the whole definition, and it deserves a slow reading. If the fifteen-passenger roster sits in a thirty-one-slot table, each slot answers for 15/31 ≈ 0.48 keys on average — not quite half a key a slot, the honest half-full register. If the same roster crowds the seven-slot table, each slot answers for 15/7 ≈ 2.14 keys — more than two keys a slot, a register that is over-full in the strict sense that there are more keys than slots. The load factor is a density: it says nothing about which key sits where, and everything about how hard the average slot is working. Under the uniform-hashing ideal of lesson 7.1 — each key equally likely to land in any slot, independently of the others — the expected length of the chain hanging off a given slot is exactly α, and that is the bridge from density to search cost: both disciplines’ bills will come out as functions of α and of nothing else.',
+    text: 'Every cost law in this chapter is written in one variable. And the variable is a single division. Think of cookies shared out among plates. How many cookies does each plate hold? That one little number tells you how crowded the jar was. The load factor α of a hash table with m slots holding n keys is α = n/m: the average number of keys per slot. That is the whole definition, and it deserves a slow reading. Suppose the fifteen-passenger roster sits in a thirty-one-slot table. Then each slot answers for 15/31 ≈ 0.48 keys on average. That is not quite half a key a slot — the honest **half-full register**. Now suppose the same roster crowds the seven-slot table. Each slot answers for 15/7 ≈ 2.14 keys. That is more than two keys a slot — a register that is over-full in the strict sense that there are more keys than slots. So the load factor is a density. It says nothing about which key sits where. It says everything about how hard the average slot is working. Under **the uniform-hashing ideal** of lesson 7.1 — each key equally likely to land in any slot, independently of the others — the chain hanging off a given slot holds exactly α keys in expectation. That is the bridge from density to search cost. Both disciplines’ bills will come out as functions of α, and of nothing else.',
   },
   {
     kind: 'formula',
     name: 'The load factor',
     latex: '\\alpha = \\dfrac{n}{m}',
-    note: 'n keys seated in m slots — the average number of keys a slot answers for; every search-cost law in the chapter is written in this one number.',
+    note: 'n keys seated in m slots — the average number of keys one slot answers for. Every search-cost law in the chapter is written in this one little number.',
   },
   {
     kind: 'para',
-    text: 'Why thirty-one slots, and why is the honest reading 0.48 rather than exactly one half? Because the modulus law of lesson 7.1 still stands: the division method wants a prime, and not a power of two nor its next-door neighbour, since a power-of-two modulus keeps only the low bits of the key and the PNR’s leading digits would vanish from the slot. A thirty-slot table would seat the roster at exactly α = 0.5 — but 30 is composite and sits right beside 32, a power of two, and the good-modulus honesty skips it; 31 is prime, honest under division, and seats the same fifteen keys at 15/31 ≈ 0.48. The chapter’s witnesses were chosen once, in lesson 7.1, and this lesson inherits them: seven slots for the over-full chain register, thirty-one for the grown one, and no third modulus appears. The half-full language is honest arithmetic, not a rounding — 0.48 is what fifteen keys in thirty-one prime slots actually weigh.',
+    text: 'Why thirty-one slots? And why is the honest reading 0.48, not exactly one half? Here is the reason. The modulus law of lesson 7.1 still stands. The division method wants a prime. Not a power of two. Not a power-of-two’s next-door neighbour either. Why? A power-of-two modulus keeps only the low bits of the key. The PNR’s leading digits would vanish from the slot. Now, a thirty-slot table would seat the roster at exactly α = 0.5. But 30 is composite. And it sits right beside 32, a power of two. The good-modulus honesty skips it. 31 is prime, honest under division, and seats the same fifteen keys at 15/31 ≈ 0.48. The chapter’s witnesses were chosen once, in lesson 7.1. This lesson inherits them: seven slots for the over-full chain register, thirty-one for the grown one. No third modulus appears. And the half-full language is honest arithmetic, not a rounding. 0.48 is what fifteen keys in thirty-one prime slots actually weigh.',
   },
   {
     kind: 'callout',
     tone: 'definition',
-    title: 'THE LOAD FACTOR — the register’s density, one division',
-    text: 'α = n/m, where n is the number of keys stored and m the number of slots. Read it as keys per slot. Three readings, three honest registers: the seven-slot table at 15/7 ≈ 2.14 is over-full — more keys than slots, a state only chaining can tolerate, since a chain may be as long as it pleases while a cell holds exactly one key; the grown table at 15/31 ≈ 0.48 is the chapter’s working register, just under half full; and any open-addressed table demands α under 1 on principle — lesson 7.2’s refusal witnessed it, the table filling at the seventh insert and the eighth probing forever. Under the uniform-hashing ideal the expected chain length at any slot is α, which is the bridge from density to cost.',
+    title: 'THE LOAD FACTOR — how full the register is, one division',
+    text: 'The load factor of a hash table is said to be α = n/m, where n is the number of keys stored and m the number of slots. In five-year-old words: it is keys per slot — how many cookies each plate carries. Three readings, three honest registers. The seven-slot table at 15/7 ≈ 2.14 is over-full — more keys than slots. That is a state only chaining can tolerate, since a chain may be as long as it pleases while a cell holds exactly one key. The grown table at 15/31 ≈ 0.48 is the chapter’s working register, just under half full. And any open-addressed table demands α under 1 on principle — lesson 7.2’s refusal witnessed it: the table filled at the seventh insert, and the eighth probed forever. Under the uniform-hashing ideal the expected chain length at any slot is α. That is the bridge from density to cost.',
   },
   {
     kind: 'figure',
-    caption: 'The α plate: the grown thirty-one-slot table with its fifteen occupied cells marked — the open-addressing census, one key a cell — six one-probe keys named at their seats; the fill meter prices n = 15 over m = 31 at α = 15/31 ≈ 0.48; the two search bills of the next sections are previewed as pills, and the seven-slot over-full register stands in the contrast strip with the refusal named.',
+    caption: 'The α plate: the grown thirty-one-slot table, with its fifteen occupied cells marked — the open-addressing census, one key a cell. Six one-probe keys are named at their seats. The fill meter prices n = 15 over m = 31 at α = 15/31 ≈ 0.48. The two search bills of the next sections are previewed as pills. And the seven-slot over-full register stands in the contrast strip, with the refusal named.',
     svg: ds73LoadFactorSvg(),
   },
   {
     kind: 'para',
-    text: 'Read the plate in three passes, because each pass is one of the lesson’s claims. First the cells: fifteen of thirty-one are occupied, and under open addressing that occupancy is the load factor drawn literally — every cell holds one key at most, so the fraction of filled cells is exactly n/m, and the drawing and the division agree by construction. Six keys are named, each a one-probe passenger of the double-hashing census — Esha at 4, Kiran at 5, Anaya at 8, Divya at 15, Farid at 25, Omkar at 27 — and the nine unnamed occupied cells hold the rest of the roster; which discipline seated them matters not at all to α, which is the point. Second the meter: fifteen keys fill 15/31 of the bar, and the number 0.48 is that fraction read as a decimal — the density, nothing more mystical. Third the pills and the strip: the two bills previewed there — chaining at 1 + α ≈ 1.48, open addressing at 1/(1 − α) ≈ 1.94 — are the laws of the next two stops, and the seven-slot strip is the register those laws refuse: over-full, tolerated by chains alone.',
+    text: 'Read the plate in three passes. Each pass is one of the lesson’s claims. First, the cells. Fifteen of thirty-one are occupied. Under open addressing, that occupancy is the load factor drawn literally: every cell holds one key at most. So the fraction of filled cells is exactly n/m. The drawing and the division agree by construction. Six keys are named. Each is a one-probe passenger of the double-hashing census: Esha at 4, Kiran at 5, Anaya at 8, Divya at 15, Farid at 25, Omkar at 27. The nine unnamed occupied cells hold the rest of the roster. Which discipline seated them matters not at all to α — and that is the point. Second, the meter. Fifteen keys fill 15/31 of the bar. The number 0.48 is that fraction read as a decimal. It is the density, nothing more mystical. Third, the pills and the strip. The two bills previewed there — chaining at 1 + α ≈ 1.48, open addressing at 1/(1 − α) ≈ 1.94 — are the laws of the next two stops. And the seven-slot strip is the register those laws refuse: over-full, tolerated by chains alone. That is the whole plate, read honestly.',
   },
   {
     kind: 'terms',
     items: [
-      { term: 'load factor', def: 'α = n/m — the average number of keys a slot answers for; the density gauge every search bill in the chapter is written in terms of, and the examination register’s favourite one-step division.' },
-      { term: 'over-full register', def: 'a table with α above 1 — more keys than slots. Chaining tolerates it, since a chain may be as long as it pleases; open addressing cannot live there at all, and lesson 7.2’s refusal witnessed the eighth insert probing forever.' },
-      { term: 'the half-full register', def: 'this chapter’s working register: fifteen keys in thirty-one slots, α = 15/31 ≈ 0.48 — just under one key per two slots, and priced under two probes a walk by both disciplines’ laws.' },
-      { term: 'the uniform-hashing ideal', def: 'the assumption that a key’s probe sequence is equally likely to be any ordering of the m slots — open addressing’s share of lesson 7.1’s simple uniform hashing; named as an assumption, kept by no implementable discipline, approximated best by double hashing.' },
-      { term: 'the refusal', def: 'open addressing’s survival demand α under 1: with every cell holding at most one key, a full table has nowhere left to probe — the fifteen keys into seven slots fill the table at the seventh insert, and the eighth never lands.' },
-      { term: 'rehash', def: 'the growth move: allocate the bigger table, keep the same division hash under the new modulus, re-seat every key once — O(n), fifteen re-seats on this roster — and retire the old table.' },
-      { term: 'the amortized reading', def: 'the cost view that prices a sequence rather than a single operation — the total divided by the count; the reading under which the doubling table’s inserts stay O(1) on average despite their occasional census-sized spikes.' },
+      { term: 'load factor', def: 'α = n/m — the average number of keys one slot answers for, like cookies per plate. It is the density gauge every search bill in the chapter is written in terms of, and the examination register’s favourite one-step division.' },
+      { term: 'over-full register', def: 'a table with α above 1 — more keys than slots. Chaining tolerates it, since a chain may be as long as it pleases. Open addressing cannot live there at all — lesson 7.2’s refusal witnessed the eighth insert probing forever.' },
+      { term: 'the half-full register', def: 'this chapter’s working register: fifteen keys in thirty-one slots, α = 15/31 ≈ 0.48 — just under one key per two slots, with walks priced under two probes by both disciplines’ laws.' },
+      { term: 'the uniform-hashing ideal', def: 'the assumption — say it slowly, it is an assumption — that a key’s probe sequence is equally likely to be any ordering of the m slots. It is open addressing’s share of lesson 7.1’s simple uniform hashing. No implementable discipline keeps it. Double hashing approximates it best.' },
+      { term: 'the refusal', def: 'open addressing’s survival demand: α under 1. With every cell holding at most one key, a full table has nowhere left to probe. Fifteen keys into seven slots fill the table at the seventh insert — and the eighth never lands.' },
+      { term: 'rehash', def: 'the growth move: build the bigger table, keep the same division hash under the new modulus, re-seat every key once — O(n), fifteen re-seats on this roster — and retire the old table.' },
+      { term: 'the amortized reading', def: 'the cost view that prices a whole sequence, not one operation — the total divided by the count, like one big bill split across many meals. Under this reading, the doubling table’s inserts stay O(1) on average despite their occasional census-sized spikes.' },
     ],
   },
   {
     kind: 'example',
     title: 'Illustration 1. The load factor, computed on both registers',
     steps: [
-      'Take the seven-slot register first: n = 15 keys — the full PNR roster, Anaya 41207 through Omkar 49751 — and m = 7 slots, the division table whose census lesson 7.1 pinned.',
-      'So, divide: α = n/m = 15/7 = 2.1428… ≈ 2.14 — each slot answers for just over two keys, and the census agrees in the mean: three slots hold chains of three, two hold pairs, two hold lone keys, and the average of that census is exactly the 2.14 the division prints.',
-      'Now, the grown register: the same n = 15 keys, m = 31 slots — α = 15/31 = 0.4838… ≈ 0.48, just under one key per two slots: the honest half-full register the rest of the chapter prices.',
-      'Check the discipline tolerance: chaining lives on both — chains may be as long as they like, and the 2.14 register’s chains of three are the standing proof; open addressing lives only on the second — its cells hold one key each, so n no more than m is survival and α under 1 is the demand, the refusal of lesson 7.2 witnessed at the eighth insert.',
-      'Hence the one-line summary the desk keeps on the wall: the load factor is the table’s density, and density decides the bill — 2.14 buys a 3.14-deep average walk on the chains (the third stop prices it), 0.48 buys walks under two probes.',
+      'Take the seven-slot register first. Here n = 15 keys — the full PNR roster, Anaya 41207 through Omkar 49751. And m = 7 slots: the division table whose census lesson 7.1 pinned.',
+      'So, divide. α = n/m = 15/7 = 2.1428… ≈ 2.14. Each slot answers for just over two keys. And the census agrees in the mean: three slots hold chains of three, two hold pairs, two hold lone keys. The average of that census is exactly the 2.14 the division prints.',
+      'Now, the grown register: the same n = 15 keys, m = 31 slots. Then α = 15/31 = 0.4838… ≈ 0.48 — just under one key per two slots. That is the honest half-full register the rest of the chapter prices.',
+      'Check the discipline tolerance. Chaining lives on both registers — chains may be as long as they like, and the 2.14 register’s chains of three are the standing proof. Open addressing lives only on the second. Its cells hold one key each. So n no more than m is survival, and α under 1 is the demand — the refusal of lesson 7.2, witnessed at the eighth insert.',
+      'Hence the one-line summary the desk keeps on the wall: the load factor is the table’s density, and density decides the bill. 2.14 buys a 3.14-deep average walk on the chains — the third stop prices it. 0.48 buys walks under two probes.',
     ],
     answer: 'α = 15/7 ≈ 2.14 on the seven-slot register — over-full, chaining’s country alone; α = 15/31 ≈ 0.48 on the grown register — the honest half-full working table both disciplines can live on.',
   },
@@ -2164,17 +2164,17 @@ export const blocks73a: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'One number prices the whole chapter — the exchange rate',
-    text: 'Here is the structural fact that makes α worth a lesson of its own. Every search cost in this chapter — chaining successful, chaining unsuccessful, open addressing unsuccessful, open-addressed insert — is a function of α alone, and of nothing else. Not of the roster’s names, not of the PNRs’ digits, not of which slots happened to collide: given n and m, the bills are decided before a single key is hashed. That is why the examination register loves the arithmetic — given n and m, compute the expected probes is a standing family precisely because it has a one-step answer — and it is why the implementer’s only lever is growth policy: the bills cannot be argued with, but α can be changed, and at fixed n the only way to change α is to grow m. The rehash of this lesson’s second half is that lever, pulled once, at a cost this lesson will price honestly.',
+    text: 'Here is the structural fact that makes α worth a lesson of its own. Every search cost in this chapter is a function of α alone, and of nothing else. That means: chaining successful, chaining unsuccessful, open addressing unsuccessful, open-addressed insert. Not the roster’s names. Not the PNRs’ digits. Not which slots happened to collide. Given n and m, the bills are decided before a single key is hashed. That is why the examination register loves this arithmetic. “Given n and m, compute the expected probes” is a standing family precisely because it has a one-step answer. And it is why the implementer’s only lever is growth policy. The bills cannot be argued with. But α can be changed. And at fixed n, the only way to change α is to grow m. The rehash of this lesson’s second half is that lever, pulled once, at a cost this lesson will price honestly.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'Three α misreads, named before they cost marks',
-    text: 'First, α is n/m — keys per slot — never m/n: the seven-slot register’s α is 15/7 ≈ 2.14, not 7/15; an inverted reading calls the over-full register two-thirds empty and misses the refusal entirely. Second, α is not a collision probability: at α = 0.48 the grown table still collided all over — lesson 7.2’s probe walks began at homes that were taken — because the birthday arithmetic of lesson 7.1 promises collisions at far lower densities than half; α counts keys per slot, never the chance of a clash. Third, α under 1 promises nothing about any individual search: it is an average, the guarantees ride the uniform-hashing assumption and speak in expectation, and the longest chain on the grown register will prove, in this lesson’s own census, to be exactly as long as it was before the growth. The honest slogan: α decides the average, never the walk.',
+    text: 'First: α is n/m — keys per slot — never m/n. The seven-slot register’s α is 15/7 ≈ 2.14, not 7/15. An inverted reading calls the over-full register two-thirds empty. It misses the refusal entirely. Second: α is not a collision probability. At α = 0.48 the grown table still collided all over — lesson 7.2’s probe walks began at homes that were taken. The birthday arithmetic of lesson 7.1 promises collisions at far lower densities than half. α counts keys per slot, never the chance of a clash. Third: α under 1 promises nothing about any individual search. It is an average. The guarantees ride the uniform-hashing assumption and speak in expectation. And the longest chain on the grown register will prove, in this lesson’s own census, to be exactly as long as it was before the growth. The honest slogan: α decides the average, never the walk. Each of the three misreads is easy to avoid, once you can name it.',
   },
   {
     kind: 'para',
-    text: 'The gauge is set and the misreads are fenced. What remains is the law the gauge feeds. If the average chain holds α keys, what does a search cost? The two disciplines answer with two formulas — 1/(1 − α) for the probe walk, 1 + α for the chain walk — and both answers keep the chapter’s honesty: the derivation names its assumption before it counts, and the witnesses of lesson 7.2 are read against the bound rather than swallowed by it. The probe walk comes first.',
+    text: 'The gauge is set, and the misreads are fenced. What remains is the law the gauge feeds. Ask the tiny question: if the average chain holds α keys, what does a search cost? The two disciplines answer with two formulas. The probe walk gets 1/(1 − α). The chain walk gets 1 + α. Both answers keep the chapter’s honesty. The derivation names its assumption before it counts. And the witnesses of lesson 7.2 are read against the bound, not swallowed by it. The probe walk comes first, and it is smaller than it looks.',
   },
 ]
 
@@ -2193,70 +2193,70 @@ export const blocks73b: Block[] = [
 
   {
     kind: 'para',
-    text: 'State the claim before deriving it, and state its terms with care. In an open-addressed table with load factor α under 1, under the uniform-hashing assumption, an unsuccessful search — the walk that looks for a key the table does not hold and stops at the first empty cell — examines at most 1/(1 − α) slots on average. At the chapter’s working register, α = 15/31 ≈ 0.48, that is 1/(1 − 0.48) ≈ 1.94 probes: under two probes for a search that fails. The number deserves suspicion, and the suspicion is the lesson. The 1.94 is not a fact about our roster; it is a fact about an idealized table — one whose probe sequences behave like random orderings of the slots — and the honest derivation shows exactly where the idealism enters. Name the assumption now, once, plainly: uniform hashing says each key’s probe sequence is equally likely to be any of the orderings of the m slots. No implementable discipline achieves it — linear probing has one step and builds clusters, double hashing comes closest — and the formula’s honest use is as a bound that the real censuses are read against, never as a cap they are promised to fit under.',
+    text: 'State the claim before deriving it. And state its terms with care. In an open-addressed table with load factor α under 1, under the uniform-hashing assumption, an unsuccessful search examines at most 1/(1 − α) slots on average. What is an unsuccessful search? It is the walk that looks for a key the table does not hold. It stops at the first empty cell. At the chapter’s working register, α = 15/31 ≈ 0.48, that is 1/(1 − 0.48) ≈ 1.94 probes. Under two probes, for a search that fails. The number deserves suspicion — and the suspicion is the lesson. The 1.94 is not a fact about our roster. It is a fact about an idealized table, one whose probe sequences behave like random orderings of the slots. The honest derivation shows exactly where the idealism enters. So name the assumption now, once, plainly. Keep that flag in view through the whole derivation. **Uniform hashing** says each key’s probe sequence is equally likely to be any of the orderings of the m slots. No implementable discipline achieves it. Linear probing has one step and builds clusters. Double hashing comes closest. And the formula’s honest use is as a bound the real censuses are read against — never as a cap they are promised to fit under.',
   },
   {
     kind: 'equation',
     latex: '\\text{probes}_{\\text{unsuccessful}} \\;\\le\\; \\frac{1}{1-\\alpha}',
-    note: 'open addressing under uniform hashing — at the working register α = 15/31 the bound prices a failing search at 31/16 = 1.9375 ≈ 1.94 probes.',
+    note: 'open addressing under uniform hashing. At the working register α = 15/31, the bound prices a failing search at 31/16 = 1.9375 ≈ 1.94 probes.',
   },
   {
     kind: 'derivation',
     title: 'Why 1/(1 − α) — the geometric sketch, with the idealism on the label',
-    statement: 'An unsuccessful search probes cells until it finds an empty one. Price the walk probe by probe under the uniform-hashing assumption, and keep every overcount honest.',
+    statement: 'An unsuccessful search probes cells until it finds an empty one. Price the walk probe by probe, under the uniform-hashing assumption. Keep every overcount honest.',
     steps: [
       {
         label: 'The first probe is certain',
         formula: '1',
-        explanation: 'Every search, successful or not, makes the first probe: the hash is computed and its cell read. The bill opens at exactly 1, always.',
+        explanation: 'Every search, successful or not, makes the first probe. The hash is computed and its cell read. The bill opens at exactly 1, always.',
       },
       {
         label: 'The second probe fires with probability α',
         formula: '1 \\cdot \\alpha',
-        explanation: 'The first cell is occupied with probability n/m = α — with fifteen keys in thirty-one slots, just under half — and only an occupied cell forces the walk onward. So the expected second probe costs α.',
+        explanation: 'The first cell is occupied with probability n/m = α. With fifteen keys in thirty-one slots, that is just under half. Only an occupied cell forces the walk onward. So the expected second probe costs α.',
       },
       {
         label: 'Each further probe costs at most another α',
         formula: '1 \\cdot \\alpha \\cdot \\alpha \\cdot \\;\\cdots',
-        explanation: 'After j occupied cells, the next probe fires with probability (n − j)/(m − j), and each of these shrinking fractions is at most n/m = α. Bounding every step by α is where the estimate becomes an overcount — the bound form of the law is the honesty, not a slip.',
+        explanation: 'After j occupied cells, the next probe fires with probability (n − j)/(m − j). Each of these shrinking fractions is at most n/m = α. Bounding every step by α is where the estimate becomes an overcount. The bound form of the law is the honesty, not a slip.',
       },
       {
         label: 'Sum the geometric series',
         formula: '1 + \\alpha + \\alpha^{2} + \\cdots \\;=\\; \\frac{1}{1-\\alpha}',
-        explanation: 'The probe count is at most the geometric sum with ratio α, and a geometric series sums to 1/(1 − α). The walk is priced by its ratio, and the ratio is the density.',
+        explanation: 'The probe count is at most the geometric sum with ratio α. And a **geometric series** — each term a fixed ratio times the one before — sums to 1/(1 − α). The walk is priced by its ratio. The ratio is the density.',
       },
       {
         label: 'Read it at the register',
         formula: '\\frac{1}{1-\\frac{15}{31}} = \\frac{31}{16} = 1.9375',
-        explanation: 'At α = 15/31 the bound is 31/16 = 1.9375 ≈ 1.94 — the working register’s failing search, priced under two probes.',
+        explanation: 'At α = 15/31 the bound is 31/16 = 1.9375 ≈ 1.94. That is the working register’s failing search, priced under two probes.',
       },
     ],
     result: 'An unsuccessful open-addressed search examines at most 1/(1 − α) slots on average under uniform hashing — at the chapter’s register, $\\frac{31}{16} = 1.9375 \\approx 1.94$ probes.',
   },
   {
     kind: 'para',
-    text: 'Now read the bound against the two censuses the engine already measured — this is where the honesty pays its keep. Double hashing averaged 1.53 probes on the fifteen inserts: comfortably under the 1.94 bound, exactly as it should be, because the second hash’s step is the closest practical approximation to uniform hashing the chapter has met. Linear probing averaged 2.0 — a touch over the bound — and the overage is not mathematics broken but an assumption broken: linear probing’s single step builds the primary cluster, the 6-run of consecutive occupied cells that lesson 7.2 named, and inside a cluster the walk’s next cell is more likely to be occupied than α says. The assumption of an unbiased walk is precisely what clustering violates, and the violation prices itself at roughly a quarter of a probe on this register. So the bound is a promise made to tables that keep the assumption, and the witnesses are the display case: a discipline that approximates the assumption rides under, a discipline that breaks it pays a small premium over. That is the honest reading of every number in the comparison, and it is why the chapter carries linear probing with a caution label rather than a verdict.',
+    text: 'Now read the bound against the two censuses the engine already measured. This is where the honesty pays its keep. Double hashing averaged 1.53 probes on the fifteen inserts. That is comfortably under the 1.94 bound — exactly as it should be. Why? The second hash’s step is the closest practical approximation to uniform hashing the chapter has met. Linear probing averaged 2.0 — a touch over the bound. And the overage is not mathematics broken. It is an assumption broken. Linear probing’s single step builds the **primary cluster** — the 6-run of consecutive occupied cells that lesson 7.2 named. Inside a cluster, the walk’s next cell is more likely to be occupied than α says. The assumption of an unbiased walk is precisely what clustering violates. And the violation prices itself at roughly a quarter of a probe on this register. So the bound is a promise made to tables that keep the assumption. The witnesses are the display case. A discipline that approximates the assumption rides under. A discipline that breaks it pays a small premium over. That is the honest reading of every number in the comparison. Hold the two censuses and the bound together; the comparison is the lesson. And it is why the chapter carries linear probing with a caution label rather than a verdict.',
   },
   {
     kind: 'table',
-    caption: 'The bound against the witnesses — all on the grown table at α = 15/31 ≈ 0.48',
+    caption: 'The bound against the witnesses — every row on the grown table at α = 15/31 ≈ 0.48, the honest half-full register',
     head: ['The walk', 'The bill', 'Against the bound 1.94', 'The honest reading'],
     rows: [
-      ['open addressing, unsuccessful — the bound', 'at most 1/(1 − α) = 31/16 ≈ 1.94', 'the bound itself', 'under uniform hashing — an assumption, named as one'],
-      ['linear probing — the engine census', '2.0 probes on average', 'just over, by 0.06', 'clustering breaks the assumption — the 6-run is the premium'],
-      ['double hashing — the engine census', '1.53 probes on average', 'well under, by 0.41', 'the second hash’s step approximates uniform hashing'],
-      ['chaining — the next section’s law', '1 + α ≈ 1.48', 'a different discipline, its own law', 'the chain walk, not the probe walk'],
+      ['open addressing, unsuccessful — the bound', 'at most 1/(1 − α) = 31/16 ≈ 1.94', 'the bound itself', 'under uniform hashing — an assumption, and it is named as one, right on the label'],
+      ['linear probing — the engine census', '2.0 probes on average', 'just over, by 0.06', 'clustering breaks the assumption — the 6-run is the measured premium'],
+      ['double hashing — the engine census', '1.53 probes on average', 'well under, by 0.41', 'the second hash’s step approximates uniform hashing, and rides under'],
+      ['chaining — the next section’s law', '1 + α ≈ 1.48', 'a different discipline, its own law', 'the chain walk, not the probe walk — priced by its own bill'],
     ],
   },
   {
     kind: 'example',
     title: 'Illustration 2. The bound computed at three fill points',
     steps: [
-      'Take the working register and keep it as a fraction: α = 15/31, so 1 − α = 16/31, and the bound is 1/(16/31) = 31/16 = 1.9375 ≈ 1.94 probes for a failing search.',
-      'So, at half full — the theory’s idealized register, α = 0.5 — the same division gives 1/(1 − 0.5) = 1/0.5 = 2 probes: the classic half-full bill, and the reason half-full tables are the textbook’s favourite exhibit.',
-      'Now, push the fill and watch the shape: at α = 0.8 the bound is 1/0.2 = 5 probes; at α = 0.9 it is 1/0.1 = 10 — the bill has quintupled from half full while the table gained less than half again its fill.',
-      'Check the limit honestly: the bound is a geometric sum, 1 + α + α² + ⋯, flat and friendly while α is small and walling upward as α climbs to 1 — where it divides by zero, which is the refusal itself in arithmetic form: a completely full open-addressed table has no empty cell at which a failing search could stop.',
-      'Hence the desk’s rule, stated without magic: rehash while the register is comfortable. The chapter’s rung lands at 0.48, where the bound is under two probes, and no table of this book is ever allowed near 0.9, where the bill is ten.',
+      'Take the working register and keep it as a fraction. α = 15/31, so 1 − α = 16/31. Then the bound is 1/(16/31) = 31/16 = 1.9375 ≈ 1.94 probes for a failing search.',
+      'So, at half full — the theory’s idealized register, α = 0.5 — the same division gives 1/(1 − 0.5) = 1/0.5 = 2 probes. That is the classic half-full bill, and the reason half-full tables are the textbook’s favourite exhibit.',
+      'Now, push the fill and watch the shape. At α = 0.8 the bound is 1/0.2 = 5 probes. At α = 0.9 it is 1/0.1 = 10. The bill has quintupled from half full, while the table gained less than half again its fill.',
+      'Check the limit honestly. The bound is a geometric sum, 1 + α + α² + ⋯ — flat and friendly while α is small, walling upward as α climbs to 1. At α = 1 it divides by zero. That is the refusal itself in arithmetic form: a completely full open-addressed table has no empty cell at which a failing search could stop.',
+      'Hence the desk’s rule, stated without magic: rehash while the register is comfortable. The chapter’s rung lands at 0.48, where the bound is under two probes. And no table of this book is ever allowed near 0.9, where the bill is ten.',
     ],
     answer: '31/16 = 1.9375 ≈ 1.94 at α = 0.48; 2 at α = 0.5; 5 at α = 0.8; 10 at α = 0.9 — the geometric wall: the fuller the table, the steeper the bill, and the refusal at α = 1 is a division by zero.',
   },
@@ -2264,50 +2264,50 @@ export const blocks73b: Block[] = [
     kind: 'callout',
     tone: 'theorem',
     title: 'THE PROBE-COST LAW — 1/(1 − α), with its assumption on the label',
-    text: 'Under uniform hashing — each key’s probe sequence equally likely to be any ordering of the slots — an unsuccessful open-addressed search at load factor α under 1 examines at most 1/(1 − α) slots on average, and so does an insert, which is a failing search followed by one write. The bound is written in α alone: at the chapter’s register it prices both walks at 31/16 = 1.9375 ≈ 1.94 probes. Two honest footnotes ride the law. First, the assumption is an idealization: no implementable discipline is truly uniform, and linear probing’s census (2.0, just over) against double hashing’s (1.53, well under) is the chapter’s measured display of what breaking or keeping the assumption costs. Second, the successful-search version of the law carries a gentler logarithmic form — its derivation belongs to the Algorithms book’s register, cross-referenced at this lesson’s close and never re-derived here.',
+    text: 'Under uniform hashing — each key’s probe sequence equally likely to be any ordering of the slots — an unsuccessful open-addressed search at load factor α under 1 examines at most 1/(1 − α) slots on average. And so does an insert. Why? An insert is a failing search followed by one write. The bound is written in α alone. At the chapter’s register it prices both walks at 31/16 = 1.9375 ≈ 1.94 probes. Two honest footnotes ride the law. First, the assumption is an idealization. No implementable discipline is truly uniform. Linear probing’s census (2.0, just over) against double hashing’s (1.53, well under) is the chapter’s measured display of what breaking or keeping the assumption costs. Second, the successful-search version of the law carries a gentler logarithmic form. Its derivation belongs to the Algorithms book’s register — cross-referenced at this lesson’s close, and never re-derived here.',
   },
   {
     kind: 'para',
-    text: 'The shape of the formula deserves one more look, because it is the reason this lesson exists at all. Between α = 0.48 and α = 0.9 the bound multiplies by more than five — from 1.94 to 10 — while the table has not even doubled its fill. The bill is not proportional to the crowd; it is proportional to the crowd’s squeeze on the empty cells, and the last empty tenth of a table is the most expensive real estate in the structure. That asymmetry is the whole argument for rehashing early: the desk does not wait for the table to fill, it waits for the bound to climb — and the bound climbs gently at half full and violently near full. Before the rehash itself, one more law must be priced, and it behaves quite differently: the chain walk’s bill grows gently, linearly, and can even live where α passes 1. That is the chaining formula, and it is the plainest arithmetic in the chapter.',
+    text: 'The shape of the formula deserves one more look. It is the reason this lesson exists at all. Between α = 0.48 and α = 0.9 the bound multiplies by more than five — from 1.94 to 10. And the table has not even doubled its fill. So the bill is not proportional to the crowd. It is proportional to the crowd’s squeeze on the empty cells. The last empty tenth of a table is the most expensive real estate in the structure. That asymmetry is the whole argument for rehashing early. The desk does not wait for the table to fill. It waits for the bound to climb. And the bound climbs gently at half full, violently near full. Before the rehash itself, one more law must be priced. It behaves quite differently. The chain walk’s bill grows gently, linearly. It can even live where α passes 1. That is the chaining formula, and it is the plainest arithmetic in the chapter.',
   },
 
   { kind: 'heading', text: 'The chaining bill — 1 + α on both registers' },
 
   {
     kind: 'para',
-    text: 'Chaining’s walk is a chain walk, and the price is correspondingly plain. To find a key, the search computes the hash — one step, the division itself — and then walks the chain at the hashed slot, comparing keys as it goes. Under the uniform-hashing ideal the chain at any slot holds α keys in expectation, so the unsuccessful search — which must walk the whole chain to its end before concluding the key is absent — examines α expected keys plus the one hash step: the bill 1 + α. The successful search carries the same classical form: the law prices it at 1 + α as well, one step for the hash and a walk averaged over the chain’s depth, and one honest footnote belongs beside the equality — with keys inserted at the chain’s head, the tight average-case walk works out to about half the expected chain, so the 1 + α the register pins is the coarse classical statement, deliberately kept because it is the form the examination world expects and the bound the over-full register must pay in the worst honest reading. The chapter prices both walks at 1 + α and keeps the footnote where it can be seen.',
+    text: 'Chaining’s walk is a chain walk. The price is just as plain. To find a key, the search computes the hash — one step, the division itself. Then it walks the chain at the hashed slot, comparing keys as it goes. Under the uniform-hashing ideal the chain at any slot holds α keys in expectation. So the unsuccessful search — which must walk the whole chain to its end before concluding the key is absent — examines α expected keys, plus the one hash step. The bill is 1 + α. The successful search carries the same classical form. The law prices it at 1 + α as well: one step for the hash, and a walk averaged over the chain’s depth. One honest footnote belongs beside the equality. With keys inserted at the chain’s head, the tight average-case walk works out to about half the expected chain. So the 1 + α the register pins is the coarse classical statement — kept deliberately, because it is the form the examination world expects, and the bound the over-full register must pay in the worst honest reading. The chapter prices both walks at 1 + α, and keeps the footnote where it can be seen.',
   },
   {
     kind: 'equation',
     latex: '\\text{probes}_{\\text{chaining}} \\;\\approx\\; 1 + \\alpha',
-    note: 'the chaining bill, successful and unsuccessful alike in the classical statement — one hash step plus a walk of expected depth α: 3.14 on the seven-slot register, 1.48 on the grown one.',
+    note: 'the chaining bill — successful and unsuccessful alike in the classical statement. One hash step plus a walk of expected depth α: 3.14 on the seven-slot register, 1.48 on the grown one.',
   },
   {
     kind: 'para',
-    text: 'Price it on the over-full register first, because that register is where the formula earns its honesty. With α = 15/7 ≈ 2.14, the chaining bill is 1 + 2.14 ≈ 3.14: three-plus steps for an average find on a table that holds more than twice as many keys as slots. The census said as much before the formula did — three chains of three are real walking distance from an average of 3.14, and the worst walk is worse still: Kiran 47187 rides slot 0 third in his chain, behind Bhaskar and Chinmay, so the unlucky search for Kiran walks the whole chain of three before the find. Nothing about the 3.14 is a failure: chaining tolerates α above 1 precisely because its chains may be as long as they please, and a 3.14 average on an over-full table is the honest bill for the crowding. But the desk reads a 3.14 and asks the implementer’s question: can the number be improved without improving the roster? The formula answers: only through α — and α moves only when m moves.',
+    text: 'Price it on the over-full register first. That register is where the formula earns its honesty. With α = 15/7 ≈ 2.14, the chaining bill is 1 + 2.14 ≈ 3.14. Three-plus steps for an average find, on a table that holds more than twice as many keys as slots. The census said as much before the formula did. Three chains of three are real walking distance from an average of 3.14. And the worst walk is worse still. Kiran 47187 rides slot 0 third in his chain, behind Bhaskar and Chinmay. So the unlucky search for Kiran walks the whole chain of three before the find. Nothing about the 3.14 is a failure. Chaining tolerates α above 1 precisely because its chains may be as long as they please. A 3.14 average on an over-full table is the honest bill for the crowding. But the desk reads a 3.14 and asks the implementer’s question: can the number be improved without improving the roster? The formula answers: only through α. And α moves only when m moves.',
   },
   {
     kind: 'para',
-    text: 'On the grown register the same law reads 1 + 0.48 ≈ 1.48 — one hash step and, on average, under half a comparison past it. The arithmetic is a straight subtraction of crowding: the walk component fell from 2.14 expected keys to 0.48 expected keys because the seats went from seven to thirty-one while the roster stood still. This is the first glimpse of what the rehash buys, and it deserves a careful phrasing: the 1.48 is the expected bill on a chaining table of thirty-one slots holding the roster — the register this lesson will actually build in its second half, walked key by key, with an honest census of its own. The comparison table below sets the two registers side by side, and the last row of the table is the deepest row: the worst walk. On the seven-slot register the longest chain is 3; on the grown register the engine’s census — computed in the next section, and worth the walk — finds the longest chain still 3. The average fell by more than half; the extreme did not fall at all. Both numbers are honest, and holding them together without flinching is what this chapter means by O(1)-honest.',
+    text: 'On the grown register the same law reads 1 + 0.48 ≈ 1.48. One hash step, and on average under half a comparison past it. The arithmetic is a straight subtraction of crowding. The walk component fell from 2.14 expected keys to 0.48 expected keys. Why? The seats went from seven to thirty-one, while the roster stood still. This is the first glimpse of what the rehash buys. And it deserves a careful phrasing. The 1.48 is the expected bill on a chaining table of thirty-one slots holding the roster — the register this lesson will actually build in its second half, walked key by key, with an honest census of its own. The comparison table below sets the two registers side by side. Its last row is the deepest row: the worst walk. On the seven-slot register the longest chain is 3. On the grown register the engine’s census — computed in the next section, and worth the walk — finds the longest chain still 3. The average fell by more than half. The extreme did not fall at all. Both numbers are honest. And holding them together without flinching is what this chapter means by O(1)-honest.',
   },
   {
     kind: 'table',
-    caption: 'The chaining bill on both registers — the law 1 + α, the census, the worst walk',
+    caption: 'The chaining bill on both registers — the law 1 + α, the census, and the worst walk, side by side',
     head: ['The register', 'α', 'The bill 1 + α', 'The worst walk', 'The honest reading'],
     rows: [
-      ['seven slots, fifteen keys', '15/7 ≈ 2.14', '1 + 2.14 ≈ 3.14', 'the chain of 3 — Kiran, third at slot 0', 'over-full and tolerated: chains may grow, and the average pays for the crowding'],
-      ['thirty-one slots, fifteen keys', '15/31 ≈ 0.48', '1 + 0.48 ≈ 1.48', 'still a chain of 3 — slot 25, the next section’s census', 'the grown register: the average halves twice over, the extreme keeps its length'],
+      ['seven slots, fifteen keys', '15/7 ≈ 2.14', '1 + 2.14 ≈ 3.14', 'the chain of 3 — Kiran, third at slot 0', 'over-full and tolerated: chains may grow as they please, and the average pays for the crowding'],
+      ['thirty-one slots, fifteen keys', '15/31 ≈ 0.48', '1 + 0.48 ≈ 1.48', 'still a chain of 3 — slot 25, the next section’s census', 'the grown register: the average halves twice over, while the extreme keeps its length'],
     ],
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The exchange rate, read in one line — four bills, one variable',
-    text: 'Set the chapter’s four walks side by side at the working register and the O(1) promise becomes four numbers on one line: the chaining search 1 + α ≈ 1.48; the open-addressing unsuccessful search and the insert at most 1/(1 − α) ≈ 1.94; the measured double-hashing census 1.53 riding under its bound; the measured linear census 2.0 riding just over. Every number is a function of α and of the discipline’s distance from the uniform-hashing ideal — nothing else enters. On the over-full register the same line reads: chaining 1 + 2.14 ≈ 3.14, tolerated; open addressing refused outright, the bound dividing by a negative number that has no meaning because the table has no empty cells. The implementer’s lever follows immediately: the only variable in every bill is α, the only way to move α at a fixed roster is to grow m, and the only question left is what growth costs. That question is the rehash — and it is answered with a walk, a census and an amortized ledger in the second half of this lesson.',
+    text: 'Set the chapter’s four walks side by side at the working register. The O(1) promise becomes four numbers on one line. The chaining search: 1 + α ≈ 1.48. The open-addressing unsuccessful search and the insert: at most 1/(1 − α) ≈ 1.94. The measured double-hashing census: 1.53, riding under its bound. The measured linear census: 2.0, riding just over. Every number is a function of α, and of the discipline’s distance from the uniform-hashing ideal. Nothing else enters. On the over-full register the same line reads: chaining 1 + 2.14 ≈ 3.14, tolerated; open addressing refused outright — the bound divides by a negative number that has no meaning, because the table has no empty cells. The implementer’s lever follows immediately. The only variable in every bill is α. The only way to move α at a fixed roster is to grow m. And the only question left is what growth costs. That question is the rehash. It is answered with a walk, a census and an amortized ledger in the second half of this lesson.',
   },
   {
     kind: 'para',
-    text: 'The gauge is priced, the bound is derived with its assumption on the label, and the chain walk has its bill on both registers. What no law in this section can do is change α — the laws describe the register, they do not improve it. The improvement is a move: allocate the bigger table, keep the same division hash under the bigger modulus, and re-seat every key. That move is the rehash; it costs O(n) and it is walked key by key in the next section; and the register it leaves behind — 2.14 fallen to 0.48 — is the one every bill in this chapter has been quietly pricing all along.',
+    text: 'The gauge is priced. The bound is derived, with its assumption on the label. The chain walk has its bill on both registers. Now notice what no law in this section can do: change α. The laws describe the register. They do not improve it. The improvement is a move. Allocate the bigger table. Keep the same division hash under the bigger modulus. Re-seat every key. That move is the rehash. It costs O(n), and it is walked key by key in the next section. And the register it leaves behind — 2.14 fallen to 0.48 — is the one every bill in this chapter has been quietly pricing all along. The next section pulls the lever.',
   },
 ]
 
@@ -2596,7 +2596,7 @@ export const blocks73c: Block[] = [
 
   {
     kind: 'para',
-    text: 'The move is almost embarrassingly plain to state. Allocate a new table of thirty-one slots; keep the division method; change the modulus from 7 to 31; walk the old table’s chains in order and re-seat every key into the new table by h(k) = k mod 31; retire the old seven-slot array. No key changes, no hash family changes — only the modulus, and therefore only the seats. The cost is honest and linear: one re-seat per key, fifteen re-seats, once — O(n) in the census, with n = 15. The payoff is the whole point: the load factor falls from α = 15/7 ≈ 2.14 to α = 15/31 ≈ 0.48, the chaining bill falls from 3.14 to 1.48, and the open-addressing refusal is lifted — at α under 1, the probing disciplines of lesson 7.2 become legal on this roster, which is exactly why that lesson grew the table before it probed. This section walks the re-seating key by key — the walk law holds for growth as it held for probes — and then reads the after-census with the birthday honesty it demands.',
+    text: 'The move is almost embarrassingly plain to state. It is like adding a bigger coach to the train: same passengers, new seat numbers. Build a new table of thirty-one slots. Keep the division method. Change the modulus from 7 to 31. Walk the old table’s chains in order, and re-seat every key into the new table by h(k) = k mod 31. Then retire the old seven-slot array. No key changes. No hash family changes. Only the modulus changes — and therefore only the seats. The cost is honest and linear: one re-seat per key, fifteen re-seats, once — O(n) in the census, with n = 15. And the payoff is the whole point. The load factor falls from α = 15/7 ≈ 2.14 to α = 15/31 ≈ 0.48. The chaining bill falls from 3.14 to 1.48. And the open-addressing refusal is lifted: at α under 1, the probing disciplines of lesson 7.2 become legal on this roster. That is exactly why that lesson grew the table before it probed. This section walks the re-seating key by key — the walk law holds for growth as it held for probes. Then it reads the after-census with the birthday honesty it demands.',
   },
   {
     kind: 'algorithm',
@@ -2612,11 +2612,11 @@ export const blocks73c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Walk one re-seat slowly, because the walk is the whole move. Take Farid, PNR 43952. The old register hashed him to 43952 mod 7 = 6 — the head of slot 6’s chain of three, with Gauri and Indrayani behind him. The new register hashes the same key to 43952 mod 31 = 25: thirty-one goes 1417 times into 43952 with 25 over, since 31 × 1417 = 43927 and 43952 − 43927 = 25. One division, one append: Farid re-seats at slot 25, first of the new chain there. Gauri follows — 44603 mod 31 = 25 again, because 31 × 1438 = 44578 and the remainder is 25 — and then Indrayani — 45905 mod 31 = 25 a third time, since 31 × 1480 = 45880 with 25 over. The entire chain that shared slot 6 under modulus 7 shares slot 25 under modulus 31, and that is not luck, as the arithmetic below will show: their PNRs differ by multiples of a number that both moduli divide. Every one of the fifteen re-seats is exactly this walk — one division, one append — and the ledger below prints all of them.',
+    text: 'Walk one re-seat slowly. The walk is the whole move. Take Farid, PNR 43952. The old register hashed him to 43952 mod 7 = 6 — the head of slot 6’s chain of three, with Gauri and Indrayani behind him. The new register hashes the same key to 43952 mod 31 = 25. How? Thirty-one goes 1417 times into 43952 with 25 over, since 31 × 1417 = 43927 and 43952 − 43927 = 25. One division, one append: Farid re-seats at slot 25, first of the new chain there. Gauri follows — 44603 mod 31 = 25 again, because 31 × 1438 = 44578 and the remainder is 25. Then Indrayani — 45905 mod 31 = 25 a third time, since 31 × 1480 = 45880 with 25 over. So the entire chain that shared slot 6 under modulus 7 shares slot 25 under modulus 31. And that is not luck, as the arithmetic below will show: their PNRs differ by multiples of a number that both moduli divide. Every one of the fifteen re-seats is exactly this walk — one division, one append. The ledger below prints all of them.',
   },
   {
     kind: 'table',
-    caption: 'The re-seating ledger — every key walked from its mod-7 seat to its mod-31 seat',
+    caption: 'The re-seating ledger — every one of the fifteen keys walked from its mod-7 seat to its mod-31 seat',
     head: ['Passenger', 'PNR', 'k mod 7 — old seat', 'k mod 31 — new seat', 'The new chain at the seat'],
     rows: [
       ['Anaya', '41207', '5', '8', 'rides alone at 8'],
@@ -2638,73 +2638,73 @@ export const blocks73c: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'The rehash: the seven-slot register with its three chains of three, two pairs and two lone keys (α = 15/7 ≈ 2.14) grown into the thirty-one-slot register (α = 15/31 ≈ 0.48) by re-seating every key under k mod 31 — ten slots used, six lone keys, four colliding, and slot 25’s chain of three riding intact — the growth arrow naming the move: fifteen re-seats, once, O(n).',
+    caption: 'The rehash: the seven-slot register — three chains of three, two pairs, two lone keys, α = 15/7 ≈ 2.14 — grown into the thirty-one-slot register, α = 15/31 ≈ 0.48, by re-seating every key under k mod 31. Ten slots used, six lone keys, four colliding. And slot 25’s chain of three rides intact. The growth arrow names the move: fifteen re-seats, once, O(n).',
     svg: ds73RehashSvg(),
   },
   {
     kind: 'para',
-    text: 'Count the grown table once the dust settles — the engine’s honest census, and the lesson’s most counter-intuitive number. Ten of the thirty-one slots are used: 4, 5, 6, 8, 15, 16, 25, 26, 27 and 29. Six keys ride alone — Kiran at 5, Niraja at 6, Anaya at 8, Mandar at 16, Lalita at 26 and Omkar at 27. Four slots collide — Esha with Harsh at 4, Divya with Jayant at 15, Farid, Gauri and Indrayani at 25, Bhaskar with Chinmay at 29. And the longest chain is still 3: slot 25’s chain of three rode the growth intact. The average fell from 2.14 keys a slot to 0.48; the longest chain did not fall at all. Both facts are honest, and together they are the birthday honesty of lesson 7.1 spoken in censuses — the load factor’s promise is an expectation, each slot answers for 0.48 keys on average, and no individual slot ever signed the contract. The partnerships moved without asking permission, too: Anaya and Niraja shared slot 5 for the whole seven-slot era and now sit apart at 8 and 6; Bhaskar and Chinmay shared slot 0 and still share 29; Kiran left them and rides alone at 5; Omkar left Esha and Harsh and rides alone at 27.',
+    text: 'Count the grown table once the dust settles. This is the engine’s honest census, and the lesson’s most counter-intuitive number. Ten of the thirty-one slots are used: 4, 5, 6, 8, 15, 16, 25, 26, 27 and 29. Six keys ride alone — Kiran at 5, Niraja at 6, Anaya at 8, Mandar at 16, Lalita at 26 and Omkar at 27. Four slots collide — Esha with Harsh at 4, Divya with Jayant at 15, Farid, Gauri and Indrayani at 25, Bhaskar with Chinmay at 29. And the longest chain is still 3. Slot 25’s chain of three rode the growth intact. The average fell from 2.14 keys a slot to 0.48. The longest chain did not fall at all. Both facts are honest. Together they are the birthday honesty of lesson 7.1, spoken in censuses: the load factor’s promise is an expectation. Each slot answers for 0.48 keys on average. No individual slot ever signed the contract. The partnerships moved without asking permission, too. Anaya and Niraja shared slot 5 for the whole seven-slot era, and now sit apart at 8 and 6. Bhaskar and Chinmay shared slot 0 and still share 29. Kiran left them and rides alone at 5. Omkar left Esha and Harsh and rides alone at 27.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'THE FATED PAIRS — why some collisions ride the growth intact',
-    text: 'The survivors are not luck; they are divisibility. Two keys collide under a modulus m exactly when m divides their difference. Bhaskar and Chinmay differ by 42189 − 41538 = 651 — and 651 = 93 × 7 = 21 × 31, a multiple of both the old modulus and the new: the pair that shared slot 0 was fated to share slot 29. Divya and Jayant differ by 3906 = 6 × 651, Esha and Harsh by 1953 = 3 × 651 — also multiples of both moduli, also fated. And the slot-6 chain — Farid, Gauri and Indrayani — differs pairwise by 651 and 1302 = 2 × 651: the whole chain of three was destined to ride together into slot 25. What split, split for the same reason: Kiran differs from Bhaskar by 5649, which is 807 × 7 but not a multiple of 31 — thirty-one goes in 182 times with 7 over — so the partnership the modulus 7 forced, the modulus 31 dissolves. The rehash is not a reshuffle; it is the same arithmetic under a stricter modulus, and the census it prints was decided the day the PNRs were issued.',
+    text: 'The survivors are not luck. They are divisibility. Two keys collide under a modulus m exactly when m divides their difference. Bhaskar and Chinmay differ by 42189 − 41538 = 651. And 651 = 93 × 7 = 21 × 31 — a multiple of both the old modulus and the new. So the pair that shared slot 0 was fated to share slot 29. Divya and Jayant differ by 3906 = 6 × 651. Esha and Harsh differ by 1953 = 3 × 651. Those are also multiples of both moduli — also fated. And the slot-6 chain — Farid, Gauri and Indrayani — differs pairwise by 651 and 1302 = 2 × 651. The whole chain of three was destined to ride together into slot 25. What split, split for the same reason. Kiran differs from Bhaskar by 5649, which is 807 × 7 but not a multiple of 31 — thirty-one goes in 182 times with 7 over. So the partnership the modulus 7 forced, the modulus 31 dissolves. The rehash is not a reshuffle. It is the same arithmetic under a stricter modulus. And the census it prints was decided the day the PNRs were issued.',
   },
   {
     kind: 'example',
     title: 'Illustration 3. The after-census, verified like an examiner',
     steps: [
-      'Take the ledger row by row and count the used seats: the distinct new seats are 4, 5, 6, 8, 15, 16, 25, 26, 27 and 29 — ten of thirty-one slots used, twenty-one empty.',
-      'So, count the lone keys: Kiran at 5, Niraja at 6, Anaya at 8, Mandar at 16, Lalita at 26 and Omkar at 27 — six slots hold exactly one key each.',
-      'Now, count the collisions: slot 4 holds Esha and Harsh, slot 15 holds Divya and Jayant, slot 29 holds Bhaskar and Chinmay, and slot 25 holds Farid, Gauri and Indrayani — four colliding slots.',
-      'Check the extreme: the longest chain is slot 25’s three — the same length as the old register’s longest, though the average fell from 2.14 to 0.48; the birthday honesty stands, because the guarantee was always about the average and never about a named slot.',
-      'Hence the census the engine prints: 10 of 31 used, 6 lone, 4 colliding, longest chain 3 — at α = 15/31 ≈ 0.48 the bills read 1 + 0.48 ≈ 1.48 on the chains and at most 1/(1 − 0.48) ≈ 1.94 on the probes.',
+      'Take the ledger row by row and count the used seats. The distinct new seats are 4, 5, 6, 8, 15, 16, 25, 26, 27 and 29 — ten of thirty-one slots used, twenty-one empty.',
+      'So, count the lone keys: Kiran at 5, Niraja at 6, Anaya at 8, Mandar at 16, Lalita at 26 and Omkar at 27. Six slots hold exactly one key each.',
+      'Now, count the collisions. Slot 4 holds Esha and Harsh. Slot 15 holds Divya and Jayant. Slot 29 holds Bhaskar and Chinmay. And slot 25 holds Farid, Gauri and Indrayani — four colliding slots.',
+      'Check the extreme. The longest chain is slot 25’s three — the same length as the old register’s longest, though the average fell from 2.14 to 0.48. The birthday honesty stands: the guarantee was always about the average, never about a named slot.',
+      'Hence the census the engine prints: 10 of 31 used, 6 lone, 4 colliding, longest chain 3. At α = 15/31 ≈ 0.48 the bills read 1 + 0.48 ≈ 1.48 on the chains, and at most 1/(1 − 0.48) ≈ 1.94 on the probes.',
     ],
     answer: '10 of 31 slots used · 6 lone keys · 4 colliding slots · the longest chain still 3, at slot 25 — the average fell 2.14 → 0.48, and the longest chain kept its length.',
   },
   {
     kind: 'para',
-    text: 'The desk’s ledger after the move reads like a promotion notice. The chaining bill fell from 1 + 2.14 ≈ 3.14 to 1 + 0.48 ≈ 1.48 — the average find now costs one hash step and under half a comparison past it. The open-addressing disciplines, refused on the seven-slot register at α = 2.14, are now legal and priced: an unsuccessful search or an insert costs at most 1/(1 − 0.48) ≈ 1.94 probes under uniform hashing, and lesson 7.2’s measured censuses on this very table — linear probing’s 2.0, double hashing’s 1.53 — are the witnesses riding that bound. One O(n) move bought every future search a cheaper register, and the only question left is whether the move itself breaks the one-probe promise — whether a table that must occasionally spend a whole census on growing can still honestly be called O(1). That question is the growth law, and it closes the lesson.',
+    text: 'The desk’s ledger after the move reads like a promotion notice. The chaining bill fell from 1 + 2.14 ≈ 3.14 to 1 + 0.48 ≈ 1.48. The average find now costs one hash step, and under half a comparison past it. The open-addressing disciplines — refused on the seven-slot register at α = 2.14 — are now legal and priced. An unsuccessful search or an insert costs at most 1/(1 − 0.48) ≈ 1.94 probes under uniform hashing. And lesson 7.2’s measured censuses on this very table — linear probing’s 2.0, double hashing’s 1.53 — are the witnesses riding that bound. One O(n) move bought every future search a cheaper register. The only question left: does the move itself break the one-probe promise? Can a table that must sometimes spend a whole census on growing still be honestly called O(1)? That question is the growth law, and it closes the lesson.',
   },
 
   { kind: 'heading', text: 'The growth law — the amortized honesty' },
 
   {
     kind: 'para',
-    text: 'Here is the fear, stated plainly so it can be answered plainly. A rehash is O(n): fifteen re-seats on this roster, and at railway scale a re-seating is not fifteen divisions but a whole night’s census. If the desk rehashed on every insert, the structure would be O(n) per insert and the one-probe promise a fraud. The salvation is that a sane growth policy makes the rehash rare, and the arithmetic of its rarity is the last law of the chapter. Grow the table by a constant factor — doubling is the classic rule — and after a rehash at census n the table must fill to roughly twice that census before the next rehash is owed: about n more inserts must arrive, each paying its own constant seat, before the O(n) bill comes due again. Charge the rehash’s n re-seats across the n inserts that accumulated since the last growth, and the bill is n/n = O(1) an insert. The average cost of an insert stays constant even though the occasional insert carries a census-sized spike — the same honesty the heap’s bottom-up build wore in chapter 6, where the whole list was repaired once in a linear pass rather than per arrival.',
+    text: 'Here is the fear, stated plainly so it can be answered plainly. A rehash is O(n). Fifteen re-seats on this roster — and at railway scale, a re-seating is not fifteen divisions but a whole night’s census. If the desk rehashed on every insert, the structure would be O(n) per insert, and the one-probe promise a fraud. The salvation: a sane growth policy makes the rehash rare. And the arithmetic of its rarity is the last law of the chapter. Grow the table by a constant factor — doubling is the classic rule. Then after a rehash at census n, the table must fill to roughly twice that census before the next rehash is owed. About n more inserts must arrive — each paying its own constant seat — before the O(n) bill comes due again. Now charge the rehash’s n re-seats across the n inserts that piled up since the last growth. The bill is n/n = O(1) an insert. The average cost of an insert stays constant, even though the occasional insert carries a census-sized spike. It is the same honesty the heap’s bottom-up build wore in chapter 6: the whole list was repaired once in a linear pass, rather than per arrival.',
   },
   {
     kind: 'para',
-    text: 'The complexity contract of chapter 1 has a name for this reading, and the name deserves its sentence. An amortized bound prices a sequence, not an operation: instead of asking what one insert costs, it asks what n inserts cost together, and divides. The worst single insert on a doubling table costs O(n) — the one that triggers the rehash — but the amortized cost, the total divided by the count, is O(1). Both statements are true at once, and neither rescues the other: the honest answer to how much an insert costs is O(n) worst case, O(1) amortized, and the sentence that holds both is the honesty this chapter trades in. The examination register cares about the phrasing, because the multiple-choice family loves to set the worst case and the amortized bound against each other as if one of them must be false — they are both true, they answer different questions, and the question being asked is the first thing to read.',
+    text: 'The complexity contract of chapter 1 has a name for this reading. The name deserves its sentence. An amortized bound prices a sequence, not one operation. Instead of asking what one insert costs, it asks what n inserts cost together — and divides. Think of one big dinner bill split across many meals. The worst single insert on a doubling table costs O(n) — the one that triggers the rehash. But the amortized cost — the total divided by the count — is O(1). Both statements are true at once. Neither rescues the other. The honest answer to how much an insert costs is: O(n) worst case, O(1) amortized. The sentence that holds both is the honesty this chapter trades in. The examination register cares about the phrasing. The multiple-choice family loves to set the worst case and the amortized bound against each other, as if one of them must be false. They are both true. They answer different questions. And the question being asked is the first thing to read.',
   },
   {
     kind: 'callout',
     tone: 'theorem',
     title: 'THE GROWTH LAW — O(1) amortized, the doubling ladder underneath',
-    text: 'If the table grows by a constant factor — doubling, classically — then the total re-seating work across a whole ladder of growths is a geometric sum, and a geometric sum stays smaller than the census it serves: growing from one seat to thirty-two costs 1 + 2 + 4 + 8 + 16 = 31 re-seats in all, less than the 32 inserts they accompanied. Charge the ladder to the inserts and the amortized bill is under two writes an insert — O(1) — though the single growth-triggering insert pays the spike. The chapter’s witnessed rung is bigger than a doubling and honest about it: 7 → 31, fifteen re-seats, once — more than double the seating, since 31 beats 2 × 7 = 14, and prime besides, per the modulus law. Any constant factor at or above two keeps the ladder geometric and the amortized bill constant; the exact factor is policy, the arithmetic is the law.',
+    text: 'If the table grows by a constant factor — doubling, classically — then the total re-seating work across a whole ladder of growths is a geometric sum. And a geometric sum stays smaller than the census it serves. Growing from one seat to thirty-two costs 1 + 2 + 4 + 8 + 16 = 31 re-seats in all — less than the 32 inserts they accompanied. Charge the ladder to the inserts, and the amortized bill is under two writes an insert. That is O(1). The single growth-triggering insert still pays the spike. The chapter’s witnessed rung is bigger than a doubling, and honest about it: 7 → 31, fifteen re-seats, once — more than double the seating, since 31 beats 2 × 7 = 14, and prime besides, per the modulus law. Any constant factor at or above two keeps the ladder geometric and the amortized bill constant. The exact factor is policy. The arithmetic is the law.',
   },
   {
     kind: 'example',
     title: 'Illustration 4. The amortized ladder, walked on a small table',
     steps: [
-      'Take a table that starts at one seat and doubles whenever an insert finds it full, with each growth’s re-seating charged to the insert that triggered it.',
-      'So, the spike census: the first insert seats at cost 1; the second pays 2 — re-seat the one key into the two-seat table, then write; the third pays 3 — re-seat two into four seats, then write; the fifth pays 5 — re-seat four into eight; the ninth pays 9 — re-seat eight into sixteen; the seventeenth pays 17 — re-seat sixteen into thirty-two.',
-      'Now, sum the re-seating work alone: 1 + 2 + 4 + 8 + 16 = 31 re-seats across the whole climb from one seat to thirty-two — the geometric ladder, one less than the census it serves, since 32 − 1 = 31.',
-      'Check the total: thirty-two inserts, each with its own write, plus 31 re-seats = 63 slot-writes for the first thirty-two bookings — and 63 is under 2 × 32, so the average sits under two writes an insert.',
-      'Hence the law read honestly: most inserts cost one write, the rare growth insert costs a spike, and the average across the ladder is constant — O(1) amortized, the promise kept by charging the bill where it was caused.',
+      'Take a table that starts at one seat. It doubles whenever an insert finds it full. Each growth’s re-seating is charged to the insert that triggered it.',
+      'So, the spike census. The first insert seats at cost 1. The second pays 2 — re-seat the one key into the two-seat table, then write. The third pays 3 — re-seat two into four seats, then write. The fifth pays 5 — re-seat four into eight. The ninth pays 9 — re-seat eight into sixteen. The seventeenth pays 17 — re-seat sixteen into thirty-two.',
+      'Now, sum the re-seating work alone: 1 + 2 + 4 + 8 + 16 = 31 re-seats across the whole climb from one seat to thirty-two. That is the geometric ladder — one less than the census it serves, since 32 − 1 = 31.',
+      'Check the total. Thirty-two inserts, each with its own write, plus 31 re-seats, equal 63 slot-writes for the first thirty-two bookings. And 63 is under 2 × 32, so the average sits under two writes an insert.',
+      'Hence the law read honestly. Most inserts cost one write. The rare growth insert costs a spike. And the average across the ladder is constant — O(1) amortized, the promise kept by charging the bill where it was caused.',
     ],
     answer: 'The ladder: spikes of 2, 3, 5, 9 and 17 at the growth inserts; re-seating work 1 + 2 + 4 + 8 + 16 = 31; total 32 + 31 = 63 writes for 32 inserts — under two a booking, O(1) on average.',
   },
   {
     kind: 'para',
-    text: 'The chapter’s promise can now be read in full, and it is more honest than the slogan. A hash table finds a stored key in O(1) expected probes — not by magic, but because the search bills are functions of α alone, because the growth policy holds α in a comfortable band, and because the rehash that does the holding is amortized away. The costs, named: the unsuccessful probe walk at most 1/(1 − α) ≈ 1.94 at the working register; the chain walk 1 + α, 3.14 over-full and 1.48 grown; the rehash O(n), fifteen re-seats, once; the insert O(1) amortized under the doubling ladder. The worst cases stand unhushed beside them: the longest chain is still 3 on the grown register, a cluster still formed under linear probing, and a table run to α = 0.9 would bill ten probes a failing search. This is the O(1)-honest chapter’s ledger — every average named with its assumption, every spike named with its cause. The shelf keeps its division of labour to the end: the Database Management Systems book carries the disk-scale indexes this register hands off to, the Algorithms book owns the hash families’ deeper analysis, and the review lesson that closes the unit re-runs every witness on one plate.',
+    text: 'The chapter’s promise can now be read in full. And it is more honest than the slogan. A hash table finds a stored key in O(1) expected probes. Not by magic. Three reasons hold it up. The search bills are functions of α alone. The growth policy holds α in a comfortable band. And the rehash that does the holding is amortized away. The costs, named: the unsuccessful probe walk, at most 1/(1 − α) ≈ 1.94 at the working register; the chain walk 1 + α — 3.14 over-full, 1.48 grown; the rehash O(n), fifteen re-seats, once; the insert O(1) amortized under the doubling ladder. And the worst cases stand unhushed beside them. The longest chain is still 3 on the grown register. A cluster still formed under linear probing. A table run to α = 0.9 would bill ten probes a failing search. This is the O(1)-honest chapter’s ledger: every average named with its assumption, every spike named with its cause. The shelf keeps its division of labour to the end. The Database Management Systems book carries the disk-scale indexes this register hands off to. The Algorithms book owns the hash families’ deeper analysis. And the review lesson that closes the unit re-runs every witness on one plate.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'THE GATE S4 LENS — the α arithmetic, drilled cold',
-    text: 'The standing family is one line: given n and m, compute the expected probes. Its three formulas and their traps. α = n/m — never m/n, the inverted reading is the favourite distractor. The open-addressing unsuccessful bound 1/(1 − α) — at 15/31, work it as a fraction, 31/16 = 1.9375 ≈ 1.94, because the decimal 0.48 alone invites slips. The chaining bill 1 + α — 3.14 on the over-full register, 1.48 on the grown one. The second-order traps: read the discipline before the formula, since chaining tolerates α above 1 and open addressing refuses it; read the assumption before the bound, since 1/(1 − α) is a uniform-hashing promise and a census just over it — linear probing’s 2.0 — is a broken assumption, not a broken theorem; and read the search type, since failing walks and finding walks are priced differently. The register also loves the census question: after a rehash, count the used slots, the lone keys and the colliding slots straight from the keys’ moduli — one-step arithmetic, and this lesson’s own ledger is the template.',
+    text: 'The standing family is one line: given n and m, compute the expected probes. Here are its three formulas and their traps. First, α = n/m — never m/n. The inverted reading is the favourite distractor. Second, the open-addressing unsuccessful bound 1/(1 − α). At 15/31, work it as a fraction: 31/16 = 1.9375 ≈ 1.94. The decimal 0.48 alone invites slips. Third, the chaining bill 1 + α — 3.14 on the over-full register, 1.48 on the grown one. Now the second-order traps. Read the discipline before the formula: chaining tolerates α above 1, and open addressing refuses it. Read the assumption before the bound: 1/(1 − α) is a uniform-hashing promise, and a census just over it — linear probing’s 2.0 — is a broken assumption, not a broken theorem. And read the search type: failing walks and finding walks are priced differently. The register also loves the census question. After a rehash, count the used slots, the lone keys and the colliding slots straight from the keys’ moduli. That is one-step arithmetic — and this lesson’s own ledger is the template.',
   },
 
   {
@@ -2712,7 +2712,7 @@ export const blocks73c: Block[] = [
     title: 'Check yourself',
     items: [
       {
-        q: 'The desk’s grown table seats the fifteen-PNR roster into thirty-one slots. What is the load factor α, and what does it count?',
+        q: 'The desk’s grown table seats the fifteen-PNR roster into thirty-one slots. What is the load factor α — and what exactly does the number count?',
         options: [
           'α = 31/15 ≈ 2.07 — the slots each key may claim, the table’s spare-capacity gauge',
           'α = 15/31 ≈ 0.48 — the fraction of slots that collide, since ten of the thirty-one slots are used and four of them hold more than one key',
@@ -2722,10 +2722,10 @@ export const blocks73c: Block[] = [
         ],
         answer: 2,
         explain:
-          'The load factor is n/m — keys per slot: 15 keys over 31 slots is 15/31 ≈ 0.48, the average number of keys a slot answers for, and under uniform hashing the expected chain length at any slot — the variable every cost law of this chapter is written in. Option 2. Option 0 inverts the division: 31/15 would be slots per key, and the chapter never prices anything in that coin. Option 1 has the right number and the wrong definition — the fraction of slots that collide is not α; ten slots are used and only four collide, and neither 10/31 nor 4/31 is 0.48; α counts keys per slot, not colliding slots. Option 3 multiplies where the law divides: a pair count is not a density, and no bill in the chapter is a product of the roster and the modulus. Option 4 counts the empty seats — a capacity fact, not a density, and it moves the wrong way when keys arrive.',
+          'The load factor is n/m — keys per slot. 15 keys over 31 slots is 15/31 ≈ 0.48. That is the average number of keys a slot answers for. And under uniform hashing it is the expected chain length at any slot — the variable every cost law of this chapter is written in. So option 2. Option 0 inverts the division: 31/15 would be slots per key, and the chapter never prices anything in that coin. Option 1 has the right number and the wrong definition. The fraction of slots that collide is not α. Ten slots are used and only four collide. Neither 10/31 nor 4/31 is 0.48. α counts keys per slot, not colliding slots. Option 3 multiplies where the law divides: a pair count is not a density, and no bill in the chapter is a product of the roster and the modulus. Option 4 counts the empty seats — a capacity fact, not a density, and it moves the wrong way when keys arrive.',
       },
       {
-        q: 'Open addressing, uniform hashing assumed, the grown register at α = 15/31 ≈ 0.48. What is the expected number of probes in an unsuccessful search?',
+        q: 'Open addressing, uniform hashing assumed, the grown register at α = 15/31 ≈ 0.48. How many probes does an unsuccessful search pay, in expectation?',
         options: [
           'at most 1/(1 − α) = 31/16 = 1.9375 ≈ 1.94 — the first probe always, then a geometric tail of retries at roughly α each',
           'exactly 1 — the hash computes the slot in one arithmetic step, so every search is one probe',
@@ -2735,10 +2735,10 @@ export const blocks73c: Block[] = [
         ],
         answer: 0,
         explain:
-          'Under uniform hashing the failing search pays 1 for the first probe, then a retry with probability about α, then about α² for the third, and the geometric sum is 1/(1 − α): at α = 15/31 that is 31/16 = 1.9375 ≈ 1.94 — option 0. Option 1 forgets the collision: the hash computes a home, not a seat, and an occupied home forces the walk onward. Option 2 quotes the chaining law at the probe discipline — 1 + α is the chain walk’s bill, and it never capped a probe walk in this chapter. Option 4 caps the walk at the empty-cell count — that is a worst-case visit bound, not the expectation the theorem prices, and the bound speaks in averages under its assumption. Option 3 is not even a legal bill — a search cannot cost a fraction of a probe, since the first probe is always paid in full.',
+          'Under uniform hashing the failing search pays 1 for the first probe, then a retry with probability about α, then about α² for the third. The geometric sum is 1/(1 − α). At α = 15/31 that is 31/16 = 1.9375 ≈ 1.94 — option 0. Option 1 forgets the collision: the hash computes a home, not a seat, and an occupied home forces the walk onward. Option 2 quotes the chaining law at the probe discipline — 1 + α is the chain walk’s bill, and it never capped a probe walk in this chapter. Option 4 caps the walk at the empty-cell count — that is a worst-case visit bound, not the expectation the theorem prices, and the bound speaks in averages under its assumption. Option 3 is not even a legal bill — a search cannot cost a fraction of a probe, since the first probe is always paid in full.',
       },
       {
-        q: 'The engine’s censuses on the grown table: linear probing averages 2.0 probes, double hashing 1.53, and the bound reads 1/(1 − α) ≈ 1.94 at α = 0.48. Which reading is honest?',
+        q: 'The engine’s censuses on the grown table: linear probing averages 2.0 probes, double hashing 1.53, and the bound reads 1/(1 − α) ≈ 1.94 at α = 0.48. Which reading of the three numbers is honest?',
         options: [
           'linear’s 2.0 proves the bound false — a census above the theorem means the mathematics failed',
           'the bound is a hard per-search cap: no search on this table may ever exceed 1.94 probes',
@@ -2748,10 +2748,10 @@ export const blocks73c: Block[] = [
         ],
         answer: 3,
         explain:
-          'The bound is a theorem about an idealized table — probe sequences like random orderings — and it prices the expectation, not each walk: 1.94 at this register. Linear probing is not uniform: its one-step walk builds the primary cluster, the 6-run of lesson 7.2, and clustering biases the walk toward occupied cells, so the measured 2.0 rides just over the bound — the assumption is broken, not the mathematics. Double hashing’s second hash spreads the walk, approximates uniformity, and its 1.53 rides comfortably under — option 3. Option 0 has it exactly backwards: a violated assumption prices a premium, and 2.0 against 1.94 is the premium measured, not a refutation. Option 1 turns an average into a cap — the theorem never promised any single search its bound, and the census Omkar walked at 5 probes in lesson 7.2 already sat far above 1.94. Option 2 overclaims the looseness: linear’s 2.0 is over, not under, which is the whole point of the comparison. Option 4 turns averages into worst cases — a census of 2.0 means the fifteen inserts averaged 2.0, and Omkar’s 5-probe walk was real.',
+          'The bound is a theorem about an idealized table — probe sequences like random orderings — and it prices the expectation, not each walk: 1.94 at this register. Linear probing is not uniform. Its one-step walk builds the primary cluster, the 6-run of lesson 7.2. Clustering biases the walk toward occupied cells, so the measured 2.0 rides just over the bound — the assumption is broken, not the mathematics. Double hashing’s second hash spreads the walk and approximates uniformity, so its 1.53 rides comfortably under — option 3. Option 0 has it exactly backwards: a violated assumption prices a premium, and 2.0 against 1.94 is the premium measured, not a refutation. Option 1 turns an average into a cap — the theorem never promised any single search its bound, and the census Omkar walked at 5 probes in lesson 7.2 already sat far above 1.94. Option 2 overclaims the looseness: linear’s 2.0 is over, not under, which is the whole point of the comparison. Option 4 turns averages into worst cases — a census of 2.0 means the fifteen inserts averaged 2.0, and Omkar’s 5-probe walk was real.',
       },
       {
-        q: 'The table is rehashed 7 → 31: every key re-seated by the same division hash, h(k) = k mod 31. Which census does the engine print for the grown table?',
+        q: 'The table is rehashed 7 → 31: every key re-seated by the same division hash, h(k) = k mod 31. Which census does the engine print for the grown table — used slots, lone keys, collisions and all?',
         options: [
           '10 of 31 slots used, 6 lone keys, 4 colliding slots, and the longest chain still 3 — slot 25 holds Farid, Gauri and Indrayani, the old slot-6 chain intact: the average falls to 0.48, the longest chain need not fall',
           'all 15 slots hold exactly one key each — the growth evens the hash out, and collisions vanish at α = 0.48',
@@ -2761,10 +2761,10 @@ export const blocks73c: Block[] = [
         ],
         answer: 0,
         explain:
-          'The re-seating ledger sums exactly as option 0 says: ten seats used (4, 5, 6, 8, 15, 16, 25, 26, 27, 29), six lone keys, four colliding slots, and slot 25 still holding a chain of three — Farid, Gauri and Indrayani differ pairwise by multiples of 651, which both 7 and 31 divide, so the old slot-6 chain was fated to ride intact. The average fell 2.14 → 0.48; the longest chain kept its length — the birthday honesty in one census. Option 1 dreams of a perfect spread: fifteen keys into thirty-one slots still promise collisions by the birthday arithmetic, and four slots collide here. Option 2 counts the open-addressed table — a probing discipline seats each key in its own cell — but this rehash re-seats by the direct division hash, and chains form; 10, not 15, slots are used. Option 3 claims the extreme follows the average — the census’s whole point is that it does not: slot 25 kept all three keys. Option 4 imagines the modulus re-indexes the same seats — no key keeps its seat when the modulus changes, and ten seats are used, not seven.',
+          'The re-seating ledger sums exactly as option 0 says. Ten seats used: 4, 5, 6, 8, 15, 16, 25, 26, 27, 29. Six lone keys. Four colliding slots. And slot 25 still holds a chain of three — Farid, Gauri and Indrayani differ pairwise by multiples of 651, which both 7 and 31 divide, so the old slot-6 chain was fated to ride intact. The average fell 2.14 → 0.48. The longest chain kept its length — the birthday honesty in one census. Option 1 dreams of a perfect spread: fifteen keys into thirty-one slots still promise collisions by the birthday arithmetic, and four slots collide here. Option 2 counts the open-addressed table — a probing discipline seats each key in its own cell — but this rehash re-seats by the direct division hash, and chains form; 10, not 15, slots are used. Option 3 claims the extreme follows the average — the census’s whole point is that it does not: slot 25 kept all three keys. Option 4 imagines the modulus re-indexes the same seats — no key keeps its seat when the modulus changes, and ten seats are used, not seven.',
       },
       {
-        q: 'The rehash is an O(n) move — fifteen re-seats, once. Why does the desk not fear the bill when it books passengers all day?',
+        q: 'The rehash is an O(n) move — fifteen re-seats, once. Why does the desk not fear that bill when it books passengers all day long?',
         options: [
           'the rehash is free — the same division hash is reused, and reuse costs nothing',
           'the rehash is O(1) — only the table’s size register changes; the keys never move',
@@ -2774,7 +2774,7 @@ export const blocks73c: Block[] = [
         ],
         answer: 4,
         explain:
-          'The amortized reading is the answer. Under constant-factor growth — doubling, classically — a rehash at census n is followed by about n more inserts before the next rehash is owed, so charging the n re-seats across those inserts prices each at O(1): the ladder 1 + 2 + 4 + 8 + 16 = 31 re-seats serves 32 inserts, and the total 63 writes stays under two an insert — option 4. Option 0 confuses hash reuse with free movement — the divisions are cheap, but fifteen keys are still re-seated, and the census is the bill. Option 1 denies the movement outright — every key moves to a new seat; the size register is the cheapest line of the whole move. Option 2 charges the wrong customer — searches reimburse nothing in the accounting; the inserts that caused the growth pay, and only they. Option 3 inverts the policy — rehashing on every insert is precisely the O(n)-per-insert fraud the growth law exists to avoid; the rarity of the rehash is what saves it.',
+          'The amortized reading is the answer. Under constant-factor growth — doubling, classically — a rehash at census n is followed by about n more inserts before the next rehash is owed. So charging the n re-seats across those inserts prices each at O(1). The ladder 1 + 2 + 4 + 8 + 16 = 31 re-seats serves 32 inserts, and the total 63 writes stays under two an insert — option 4. Option 0 confuses hash reuse with free movement — the divisions are cheap, but fifteen keys are still re-seated, and the census is the bill. Option 1 denies the movement outright — every key moves to a new seat; the size register is the cheapest line of the whole move. Option 2 charges the wrong customer — searches reimburse nothing in the accounting; the inserts that caused the growth pay, and only they. Option 3 inverts the policy — rehashing on every insert is precisely the O(n)-per-insert fraud the growth law exists to avoid; the rarity of the rehash is what saves it.',
       },
     ],
   },
@@ -2787,24 +2787,24 @@ export const blocks73c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'The α arithmetic, cold. (a) Compute the load factor of the seven-slot register (n = 15, m = 7) and of the grown register (n = 15, m = 31). (b) Which disciplines tolerate each register, and why? (c) A thirty-slot table would seat the same roster at exactly half full — why does the desk still pick 31?',
+            q: 'The α arithmetic, cold — one little division per register. (a) Compute the load factor of the seven-slot register (n = 15, m = 7) and of the grown register (n = 15, m = 31). (b) Which disciplines tolerate each register, and why? (c) A thirty-slot table would seat the same roster at exactly half full — so why does the desk still pick 31? Answer with the good-modulus law.',
             solution: [
-              'Take the definition first: α = n/m, keys per slot — the average number of keys a slot answers for, and nothing else.',
-              'So, the seven-slot register: α = 15/7 = 2.1428… ≈ 2.14 — over-full, more keys than slots.',
-              'Now, the grown register: α = 15/31 = 0.4838… ≈ 0.48 — the honest half-full register, just under one key per two slots.',
-              'Check the tolerances: chaining rides both — its chains may be as long as they please, and the 2.14 register’s chains of three are the standing proof; open addressing rides only the second, since its cells hold one key each, so α under 1 is a survival demand — the refusal of lesson 7.2, the table full at the seventh insert and the eighth probing forever.',
-              'Hence the prime honesty of (c): a thirty-slot table would read α = 15/30 = 0.5 exactly, but 30 is composite and sits right beside 32, a power of two, and the good-modulus law of lesson 7.1 sends the division method to primes instead — 31 seats the roster at 0.48 and keeps the division honest.',
+              'Take the definition first: α = n/m, keys per slot. It is the average number of keys a slot answers for — and nothing else.',
+              'So, the seven-slot register: α = 15/7 = 2.1428… ≈ 2.14. Over-full — more keys than slots.',
+              'Now, the grown register: α = 15/31 = 0.4838… ≈ 0.48. That is the honest half-full register, just under one key per two slots.',
+              'Check the tolerances. Chaining rides both registers — its chains may be as long as they please, and the 2.14 register’s chains of three are the standing proof. Open addressing rides only the second. Its cells hold one key each, so α under 1 is a survival demand — the refusal of lesson 7.2: the table full at the seventh insert, the eighth probing forever.',
+              'Hence the prime honesty of (c). A thirty-slot table would read α = 15/30 = 0.5 exactly. But 30 is composite, and it sits right beside 32, a power of two. The good-modulus law of lesson 7.1 sends the division method to primes instead. 31 seats the roster at 0.48 and keeps the division honest.',
             ],
             answer: 'α = 15/7 ≈ 2.14 (chaining only — over-full) and α = 15/31 ≈ 0.48 (both disciplines); the desk skips the exact half of 15/30 = 0.5 because 30 is a power-of-two neighbour, and 31 is the honest prime.',
           },
           {
-            q: 'The bound at three fill points. (a) At the working register α = 15/31, compute 1/(1 − α) exactly and approximately. (b) At half full. (c) At ninety percent full — and state the one-line lesson the three numbers teach the desk.',
+            q: 'The bound at three fill points — watch the wall build. (a) At the working register α = 15/31, compute 1/(1 − α) exactly and approximately. (b) At half full. (c) At ninety percent full — and state the one-line lesson the three numbers teach the desk about waiting too long.',
             solution: [
-              'Take the working register as a fraction, not a decimal: α = 15/31, so 1 − α = 16/31, and the bound is 1/(16/31) = 31/16 = 1.9375 ≈ 1.94 probes for a failing search.',
-              'So, at half full, α = 0.5: the complement is 0.5, and the bound is 1/0.5 = 2 probes — the classic half-full bill.',
-              'Now, at ninety percent, α = 0.9: the complement is 0.1, and the bound is 1/0.1 = 10 probes — five times the half-full bill on a table not even twice as full.',
-              'Check the shape across the three readings: 1.94, 2 and 10 sit on a curve that walls upward as α climbs to 1 — the bill is priced by the squeeze on the empty cells, not by the size of the crowd.',
-              'Hence the lesson: rehash while the register is comfortable — the chapter’s rung lands at 0.48, where the bound is under two probes, and no honest desk lets a table near 0.9, where the bill is ten.',
+              'Take the working register as a fraction, not a decimal. α = 15/31, so 1 − α = 16/31. The bound is 1/(16/31) = 31/16 = 1.9375 ≈ 1.94 probes for a failing search.',
+              'So, at half full, α = 0.5: the complement is 0.5, and the bound is 1/0.5 = 2 probes. That is the classic half-full bill.',
+              'Now, at ninety percent, α = 0.9: the complement is 0.1, and the bound is 1/0.1 = 10 probes. Five times the half-full bill, on a table not even twice as full.',
+              'Check the shape across the three readings. The numbers 1.94, 2 and 10 sit on a curve that walls upward as α climbs to 1. The bill is priced by the squeeze on the empty cells, not by the size of the crowd.',
+              'Hence the lesson: rehash while the register is comfortable. The chapter’s rung lands at 0.48, where the bound is under two probes. And no honest desk lets a table near 0.9, where the bill is ten.',
             ],
             answer: '31/16 = 1.9375 ≈ 1.94 at α = 0.48; 2 at α = 0.5; 10 at α = 0.9 — the geometric wall, and the reason the desk rehashes early.',
           },
@@ -2814,24 +2814,24 @@ export const blocks73c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'The chaining bill on both registers. (a) State the law and price the search on the seven-slot register. (b) Price it on the grown register. (c) Name the worst-case walk on the seven-slot table — the passenger and the chain. (d) Why is the worst case not the average?',
+            q: 'The chaining bill on both registers — one hash step plus the walk. (a) State the law and price the search on the seven-slot register. (b) Price it on the grown register. (c) Name the worst-case walk on the seven-slot table — the passenger and the chain. (d) Why is the worst case not the average? Say it with the birthday honesty.',
             solution: [
-              'Take the law: the chaining search costs 1 + α — one step for the hash plus a walk of expected depth α, the classical average-case bill the register pins for the chain discipline, successful and unsuccessful alike.',
-              'So, the seven-slot register: 1 + 15/7 = 1 + 2.14 ≈ 3.14 — the honest over-full bill, three-plus steps for an average find on a table holding more than twice as many keys as slots.',
-              'Now, the grown register: 1 + 15/31 = 1 + 0.48 ≈ 1.48 — one hash step and, on average, under half a comparison past it.',
-              'Check the worst case: the longest chain on the seven-slot table holds three — Kiran 47187 rides slot 0, third in the chain behind Bhaskar and Chinmay — so the search for Kiran walks three comparisons, and no law of this chapter forbids it.',
-              'Hence the honesty of (d): the 3.14 average is an expectation under the uniform-hashing ideal, and the worst walk is a fact of the census — the birthday honesty again, guarantees on the average, never on the named slot.',
+              'Take the law: the chaining search costs 1 + α. That is one step for the hash, plus a walk of expected depth α — the classical average-case bill the register pins for the chain discipline, successful and unsuccessful alike.',
+              'So, the seven-slot register: 1 + 15/7 = 1 + 2.14 ≈ 3.14. The honest over-full bill — three-plus steps for an average find on a table holding more than twice as many keys as slots.',
+              'Now, the grown register: 1 + 15/31 = 1 + 0.48 ≈ 1.48. One hash step, and on average under half a comparison past it.',
+              'Check the worst case. The longest chain on the seven-slot table holds three — Kiran 47187 rides slot 0, third in the chain behind Bhaskar and Chinmay. So the search for Kiran walks three comparisons, and no law of this chapter forbids it.',
+              'Hence the honesty of (d). The 3.14 average is an expectation under the uniform-hashing ideal. The worst walk is a fact of the census. That is the birthday honesty again: guarantees on the average, never on the named slot.',
             ],
             answer: '1 + 2.14 ≈ 3.14 on the seven-slot register; 1 + 0.48 ≈ 1.48 on the grown one; the worst case walks the chain of 3 — Kiran, third at slot 0 — and the average never promised otherwise.',
           },
           {
-            q: 'The rehash, walked and counted. The table grows 7 → 31 and every key re-seats by h(k) = k mod 31. (a) Re-seat Anaya 41207, Farid 43952 and Omkar 49751 — show the arithmetic. (b) Give the engine’s after-census. (c) Which collision families survive the growth, and which split? (d) What happens to α?',
+            q: 'The rehash, walked and counted, key by key. The table grows 7 → 31 and every key re-seats by h(k) = k mod 31. (a) Re-seat Anaya 41207, Farid 43952 and Omkar 49751 — show the arithmetic. (b) Give the engine’s after-census. (c) Which collision families survive the growth, and which split? (d) What happens to α — and what does not happen to the longest chain?',
             solution: [
-              'Take Anaya: 41207 mod 31 — thirty-one goes 1329 times into 41207 (31 × 1329 = 41199), and the remainder is 8 — she re-seats at slot 8, riding alone.',
-              'So, Farid: 31 × 1417 = 43927, and 43952 − 43927 = 25 — slot 25, first of a chain; and Omkar: 31 × 1604 = 49724, and 49751 − 49724 = 27 — slot 27, riding alone.',
+              'Take Anaya: 41207 mod 31. Thirty-one goes 1329 times into 41207 (31 × 1329 = 41199), and the remainder is 8. She re-seats at slot 8, riding alone.',
+              'So, Farid: 31 × 1417 = 43927, and 43952 − 43927 = 25 — slot 25, first of a chain. And Omkar: 31 × 1604 = 49724, and 49751 − 49724 = 27 — slot 27, riding alone.',
               'Now, the census: 10 of 31 slots used (4, 5, 6, 8, 15, 16, 25, 26, 27 and 29), 6 lone keys (Kiran at 5, Niraja at 6, Anaya at 8, Mandar at 16, Lalita at 26, Omkar at 27), 4 colliding slots (4, 15, 29 and 25), and the longest chain still 3 — slot 25’s Farid, Gauri and Indrayani.',
-              'Check the families: the slot-6 chain rode intact into 25, because their PNRs differ by multiples of 651, which both 7 and 31 divide; Divya and Jayant stayed together at 15, Esha and Harsh at 4, Bhaskar and Chinmay at 29; Anaya and Niraja split — 8 and 6; Kiran left Bhaskar and Chinmay — alone at 5; Omkar left Esha and Harsh — alone at 27.',
-              'Hence the register: α fell from 15/7 ≈ 2.14 to 15/31 ≈ 0.48 — the average more than halved, while the longest chain kept its length: the birthday honesty in one census.',
+              'Check the families. The slot-6 chain rode intact into 25, because their PNRs differ by multiples of 651, which both 7 and 31 divide. Divya and Jayant stayed together at 15, Esha and Harsh at 4, Bhaskar and Chinmay at 29. Anaya and Niraja split — 8 and 6. Kiran left Bhaskar and Chinmay — alone at 5. Omkar left Esha and Harsh — alone at 27.',
+              'Hence the register: α fell from 15/7 ≈ 2.14 to 15/31 ≈ 0.48. The average more than halved, while the longest chain kept its length — the birthday honesty in one census.',
             ],
             answer: 'Anaya → 8, Farid → 25 (first of three), Omkar → 27; the census: 10 used, 6 lone, 4 colliding, longest chain still 3 at slot 25; α falls 2.14 → 0.48.',
           },
@@ -2841,37 +2841,37 @@ export const blocks73c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'The examination register — all four walks priced. The grown table holds the roster at α = 15/31 ≈ 0.48. (a) Bound an unsuccessful open-addressing search. (b) Read the two engine censuses — linear 2.0, double 1.53 — against that bound. (c) Price a chaining search on the grown register. (d) State the assumption honestly, in one sentence.',
+            q: 'The examination register — all four walks priced on one line. The grown table holds the roster at α = 15/31 ≈ 0.48. (a) Bound an unsuccessful open-addressing search. (b) Read the two engine censuses — linear 2.0, double 1.53 — against that bound. (c) Price a chaining search on the grown register. (d) State the assumption honestly, in one sentence, naming the ideal.',
             solution: [
-              'Take the bound first: 1/(1 − α) with α = 15/31 — so 1 − α = 16/31, and the bound is 31/16 = 1.9375 ≈ 1.94 probes at most.',
-              'So, the censuses against it: linear probing averaged 2.0, a touch over the bound, because its one-step walk builds the primary cluster — the 6-run of lesson 7.2 — and clustering is exactly what the uniform-hashing assumption forbids; double hashing averaged 1.53, comfortably under, because the second hash’s step is the closest practical approximation to a uniform walk.',
+              'Take the bound first: 1/(1 − α) with α = 15/31. So 1 − α = 16/31, and the bound is 31/16 = 1.9375 ≈ 1.94 probes at most.',
+              'So, the censuses against it. Linear probing averaged 2.0 — a touch over the bound — because its one-step walk builds the primary cluster, the 6-run of lesson 7.2, and clustering is exactly what the uniform-hashing assumption forbids. Double hashing averaged 1.53, comfortably under, because the second hash’s step is the closest practical approximation to a uniform walk.',
               'Now, the chain walk on the same register: 1 + α = 1 + 0.48 ≈ 1.48 — one hash step plus a walk of expected depth under half a key.',
-              'Check the four bills on one line: 1.94 the bound, 2.0 linear just over — assumption broken; 1.53 double under — assumption approximated; 1.48 chaining by its own law — all four under two probes and a half at the half-full register, which is the O(1) promise in numbers.',
-              'Hence the honest sentence: the bound is a promise made to tables whose probe sequences behave like random orderings — uniform hashing is an assumption, no implementable discipline fully keeps it, and the censuses are the chapter’s measured display of what breaking or approximating it costs.',
+              'Check the four bills on one line. 1.94 the bound. 2.0 linear, just over — assumption broken. 1.53 double, under — assumption approximated. 1.48 chaining, by its own law. All four under two probes and a half at the half-full register — that is the O(1) promise in numbers.',
+              'Hence the honest sentence: the bound is a promise made to tables whose probe sequences behave like random orderings. Uniform hashing is an assumption. No implementable discipline fully keeps it. And the censuses are the chapter’s measured display of what breaking or approximating it costs.',
             ],
             answer: 'At most 31/16 = 1.9375 ≈ 1.94 (unsuccessful, uniform hashing); linear 2.0 rides just over — clustering breaks the assumption; double 1.53 rides under; chaining 1.48 by its own 1 + α; and the assumption is uniform hashing, named as one.',
             figures: [
               {
                 caption:
-                  'The cost curve for this solution: the open-addressing unsuccessful bound 1/(1 − α) climbing from one probe at empty to 2 at half full, 5 at 80% and 10 at 90%, with the working register’s vertical line at α = 0.48 carrying the four bills — the bound 1.94 and double hashing’s 1.53 on the left, linear probing’s 2.0 just over and chaining’s 1.48 on the right — and the dashed chaining line 1 + α riding the gentle slope.',
+                  'The cost curve for this solution, drawn end to end: the open-addressing unsuccessful bound 1/(1 − α) climbing from one probe at empty to 2 at half full, 5 at 80% and 10 at 90%, with the working register’s vertical line at α = 0.48 carrying the four bills — the bound 1.94 and double hashing’s 1.53 on the left, linear probing’s 2.0 just over and chaining’s 1.48 on the right — and the dashed chaining line 1 + α riding the gentle slope below it.',
                 svg: ds73CostFormulaSvg(),
               },
             ],
           },
           {
-            q: 'The amortized ledger, built and summed. A table starts at one seat and doubles whenever an insert finds it full; each growth’s re-seating is charged to the insert that triggered it. (a) List the growth inserts and their bills. (b) Sum the re-seating work alone. (c) Sum everything. (d) State the growth law, and price the chapter’s witnessed rung on it.',
+            q: 'The amortized ledger, built and summed, rung by rung. A table starts at one seat and doubles whenever an insert finds it full; each growth’s re-seating is charged to the insert that triggered it. (a) List the growth inserts and their bills. (b) Sum the re-seating work alone. (c) Sum everything — inserts and re-seats together. (d) State the growth law, and price the chapter’s witnessed rung on it.',
             solution: [
-              'Take the ladder: the one-seat table seats the first insert at cost 1; insert 2 grows the table to 2 seats — re-seat 1 key, then write, bill 2; insert 3 grows to 4 — re-seat 2, write, bill 3; insert 5 grows to 8 — re-seat 4, write, bill 5; insert 9 grows to 16 — bill 9; insert 17 grows to 32 — re-seat 16, write, bill 17.',
+              'Take the ladder. The one-seat table seats the first insert at cost 1. Insert 2 grows the table to 2 seats — re-seat 1 key, then write; bill 2. Insert 3 grows to 4 — re-seat 2, write; bill 3. Insert 5 grows to 8 — re-seat 4, write; bill 5. Insert 9 grows to 16 — bill 9. Insert 17 grows to 32 — re-seat 16, write; bill 17.',
               'So, the re-seating work alone is the geometric sum 1 + 2 + 4 + 8 + 16 = 31 — one less than the census of 32 the ladder serves.',
-              'Now, the total: thirty-two inserts’ own writes plus 31 re-seats = 63 slot-writes for the first thirty-two bookings — under 2 × 32, so under two writes an insert on average.',
-              'Check the law: charge each spike to the inserts that caused it and the average is constant — most inserts pay 1, the growth inserts pay a census, and the geometric ladder keeps the total linear: O(1) amortized, O(n) worst case on the single growth insert, both true at once because they answer different questions.',
-              'Hence the chapter’s rung priced: 7 → 31, fifteen re-seats, once — more than a doubling, since 31 beats 2 × 7 = 14, and prime by the modulus law — and the fifteen bookings that filled the seven-slot register are exactly the inserts the bill is charged across; every insert stays O(1) on average.',
+              'Now, the total: thirty-two inserts’ own writes plus 31 re-seats = 63 slot-writes for the first thirty-two bookings. That is under 2 × 32, so under two writes an insert on average.',
+              'Check the law. Charge each spike to the inserts that caused it, and the average is constant. Most inserts pay 1. The growth inserts pay a census. The geometric ladder keeps the total linear: O(1) amortized, O(n) worst case on the single growth insert — both true at once, because they answer different questions.',
+              'Hence the chapter’s rung priced: 7 → 31, fifteen re-seats, once — more than a doubling, since 31 beats 2 × 7 = 14, and prime by the modulus law. And the fifteen bookings that filled the seven-slot register are exactly the inserts the bill is charged across. Every insert stays O(1) on average.',
             ],
             answer: 'Growth inserts 2, 3, 5, 9 and 17 with bills 2, 3, 5, 9 and 17; re-seating work 1 + 2 + 4 + 8 + 16 = 31; total 32 + 31 = 63 writes — under two an insert; the law: O(1) amortized under any constant-factor growth, and the witnessed rung 7 → 31 costs fifteen re-seats, once.',
             figures: [
               {
                 caption:
-                  'The doubling ladder for this solution: on the left, the rungs — the re-seating at each growth of a doubling table, 1 + 2 + 4 + 8 + 16 = 31 re-seats in all, less than the 32 inserts they serve; on the right, the per-insert bill across the census 1 to 32 — plain inserts at one write, the growth inserts spiking at 2, 3, 5, 9 and 17, and the amortized line under two writes an insert — with the chapter’s witnessed rung, 7 → 31 at fifteen re-seats, named in the footer.',
+                  'The doubling ladder for this solution, rung by rung: on the left, the rungs — the re-seating at each growth of a doubling table, 1 + 2 + 4 + 8 + 16 = 31 re-seats in all, less than the 32 inserts they serve; on the right, the per-insert bill across the census 1 to 32 — plain inserts at one write each, the growth inserts spiking at 2, 3, 5, 9 and 17, and the amortized line under two writes an insert — with the chapter’s witnessed rung, 7 → 31 at fifteen re-seats, named in the footer.',
                 svg: ds73DoublingLadderSvg(),
               },
             ],
@@ -3251,46 +3251,46 @@ function ds7RSlotDrillSvg(): string {
 }
 
 export const blocks7Ra: Block[] = [
-  { kind: 'heading', text: 'The unit recited — the O(1)-honest unit' },
+  { kind: 'heading', text: 'The unit recited — the unit that keeps its O(1) honest' },
 
   {
     kind: 'para',
-    text: 'Unit 6’s completion review closed at a signed door, and the sign read: chapter 7 will find the roster in one probe, honestly priced. This unit is the other side of that door, and it closes the book’s second act: three content seats plus this review make four lessons — 7.1 gave the hash its function, 7.2 gave the collision its discipline, 7.3 gave the cost its dial and its growth, and 7.R — this review — makes you recite all three until the witnesses answer before you think. Where chapter 5 refined one structure six times and chapter 6 paid a standing debt in three moves, chapter 7 builds the book’s boldest promise out of three honest confessions: the direct address wastes memory, the compressed table collides, and the collision’s price is written in one Greek letter. The unit is short the way a proof is short — every seat exists because the seat before it left a question the promise could not survive unanswered.',
+    text: 'Unit 6’s completion review closed at a signed door. The sign read: chapter 7 will find the roster in one probe, honestly priced. This unit is the other side of that door. And it closes the book’s second act. Count the lessons with me. Three content seats plus this review make four. Lesson 7.1 gave the hash its function. Lesson 7.2 gave the collision its discipline. Lesson 7.3 gave the cost its dial and its growth. And lesson 7.R — this review — makes you recite all three, until the witnesses answer before you think. Chapter 5 refined one structure six times. Chapter 6 paid a standing debt in three moves. Chapter 7 is different again. It builds the book’s boldest promise out of three honest confessions: the direct address wastes memory, the compressed table collides, and the collision’s price is written in one Greek letter. Is the unit thin because it is short? No. The unit is short the way a proof is short. Every seat exists because the seat before it left a question the promise could not survive unanswered. Read this review slowly, and aloud where you can. A recital sticks best in the ear. Four lessons, one promise — that is the count to keep in your pocket.',
   },
 
   {
     kind: 'para',
-    text: 'The world is the Amba Valley Railway’s reservation desk, and one paragraph can name its three carriers. The roster: fifteen passengers, each booked under a PNR number — Anaya 41207 the lowest, Omkar 49751 the highest — and the desk’s standing question is membership: is this PNR on the list? The seven-slot table: the division method $h(k) = k \\bmod 7$ seats the fifteen PNRs into seven slots, and the census is not gentle — three chains of three, two pairs, two lone keys, five of seven slots colliding. The thirty-one-slot ledger: the grown table, $m = 31$, where the same roster walked under two probing disciplines and one honest rehash. Every witness this review re-runs rides one of those three carriers, and no number below is borrowed from any textbook: the valley computed them first.',
+    text: 'The world is the Amba Valley Railway’s reservation desk. One short paragraph can name its three carriers. Carrier one is the roster. Fifteen passengers, each booked under a PNR number — Anaya 41207 the lowest, Omkar 49751 the highest. And the desk’s standing question is membership: is this PNR on the list? Carrier two is the seven-slot table. The division method $h(k) = k \\bmod 7$ seats the fifteen PNRs into seven slots. And the census is not gentle — three chains of three, two pairs, two lone keys, five of seven slots colliding. Carrier three is the thirty-one-slot ledger. That is the grown table, $m = 31$, where the same roster walked under two probing disciplines and one honest rehash. Every witness this review re-runs rides one of those three carriers. And no number below is borrowed from any textbook. The valley computed them first. Three carriers, one desk. Every drill below rides one of them. Keep the three carriers in mind; they carry every number below.',
   },
 
   {
     kind: 'para',
-    text: 'Recite the unit’s debts precisely, because a review that cannot name what it owes is a summary. The direct-address promise is chapter 2’s array with the key as the index — one read, worst case, no asterisk — and its honest bill is 49,752 slots to seat 15 passengers, the waste the first seat priced. The compressed promise keeps the one-probe hope but pays for it twice: once in collisions — the birthday census says 23 keys among 365 slots already share at 50.7% — and once in the discipline that answers them, chaining on the seven-slot table, probing on the thirty-one. The load factor $\\alpha = n/m$ is the dial the whole price schedule hangs on: $\\alpha = 15/7 \\approx 2.14$ over-full on seven slots, $\\alpha = 15/31 \\approx 0.48$ honest on thirty-one, with the unsuccessful-search bound $1/(1-\\alpha) \\approx 1.94$ riding above the witnesses. And the growth is the amortized close: the rehash 7 → 31 re-seats all fifteen keys once, O(n), charged across the inserts that caused it — the insert stays O(1) on average. Four receipts, three seats, one promise: the roster found in one probe.',
+    text: 'Now recite the unit’s debts out loud, and recite them exactly. A review that cannot name what it owes is only a summary. Debt one is the direct-address promise. It is chapter 2’s array with the key as the index — one read, worst case, no asterisk. And its honest bill is 49,752 slots to seat 15 passengers, the waste the first seat priced. Debt two is the compressed promise. It keeps the one-probe hope, but it pays for it twice. Once in collisions — the birthday census says 23 keys among 365 slots already share at 50.7%. And once in the discipline that answers them: chaining on the seven-slot table, probing on the thirty-one. Debt three is the load factor $\\alpha = n/m$, the dial the whole price schedule hangs on. $\\alpha = 15/7 \\approx 2.14$ over-full on seven slots. $\\alpha = 15/31 \\approx 0.48$ honest on thirty-one. And the unsuccessful-search bound $1/(1-\\alpha) \\approx 1.94$ rides above the witnesses. Debt four is the growth, the amortized close. The rehash 7 → 31 re-seats all fifteen keys once, O(n), charged across the inserts that caused it — so the insert stays O(1) on average. Four receipts, three seats, one promise: the roster found in one probe. Say each debt out loud once more before you read on.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'hash table', def: 'the array re-hired for membership: a hash function maps each key to one of m slots, and the named key’s question — present, absent, which slot — is answered in O(1) probes on average, the cost honestly written in α' },
-      { term: 'direct addressing', def: 'the promise before compression: one cell reserved for every possible key, the key itself the index — one read in the worst case, at the price of the whole key universe in memory' },
-      { term: 'hash function', def: 'the compressor h mapping the key universe into the m slots — the division method $h(k) = k \\bmod m$ and the multiplication method with its constant A ≈ 0.618 are the chapter’s two' },
-      { term: 'division method', def: '$h(k) = k \\bmod m$ — the remainder of the key on the modulus; honest when m is a prime not close to a power of two, the chapter’s witnesses m = 7 and m = 31' },
-      { term: 'multiplication method', def: 'hash by the fractional multiply — take the fractional part of kA with A ≈ 0.618, the golden ratio’s neighbour, multiply by m, floor: the partner practice, named honestly' },
-      { term: 'collision', def: 'two keys claiming one slot — the birthday arithmetic made flesh: 23 keys among 365 slots already share at 50.7%, so the collision is a promise, not an accident' },
-      { term: 'separate chaining', def: 'the first discipline: every slot owns a linked chain, and collided keys queue on it — tolerates α > 1, the seven-slot census ran at α = 15/7 ≈ 2.14' },
-      { term: 'open addressing', def: 'the second discipline: all keys live in the table itself, a collided insert walks the probe sequence — demands α < 1, and 15 keys into 7 slots is the refusal witnessed' },
-      { term: 'linear probing', def: 'the probe sequence h(k), h(k) + 1, h(k) + 2 … — simple, cache-kind, and cluster-prone: the m = 31 census averaged 2.0 probes with a primary cluster of 6' },
-      { term: 'primary cluster', def: 'the linear probe’s disease — a run of consecutive occupied cells that grows by attraction, since every walk that touches it lengthens it; the ledger’s longest run was 6, and Omkar’s 5-probe bill was its price' },
-      { term: 'double hashing', def: 'the probe sequence stepped by a second hash of the key — the walk leaves the crowded lane; the same census averaged 1.53 probes with Omkar found at 1' },
-      { term: 'load factor', def: '$\\alpha = n/m$ — keys over slots, the price dial: the unsuccessful probe bound $1/(1-\\alpha)$, the chaining price $1 + \\alpha$, and the refusal line α < 1 all read off it' },
-      { term: 'rehashing', def: 'the growth move — build a larger table, m from 7 to 31, and re-seat every key by the same division hash: 15 re-seats, once, O(n)' },
-      { term: 'amortized honesty', def: 'the growth law — the O(n) rehash charged across the O(n) inserts that caused it leaves every insert O(1) on average; the doubling ladder’s arithmetic stays light' },
+      { term: 'hash table', def: 'the array re-hired for membership. A hash function maps each key to one of m slots. And the named key’s question — present, absent, which slot — is answered in O(1) probes on average, the cost honestly written in α' },
+      { term: 'direct addressing', def: 'the promise before compression. One cell is reserved for every possible key, and the key itself is the index. One read in the worst case — at the price of the whole key universe in memory' },
+      { term: 'hash function', def: 'the compressor h mapping the key universe into the m slots. The division method $h(k) = k \\bmod m$ and the multiplication method with its constant A ≈ 0.618 are the chapter’s two' },
+      { term: 'division method', def: '$h(k) = k \\bmod m$ — the remainder of the key on the modulus. Honest when m is a prime not close to a power of two. The chapter’s witnesses are m = 7 and m = 31' },
+      { term: 'multiplication method', def: 'hash by the fractional multiply. Take the fractional part of kA with A ≈ 0.618, the golden ratio’s neighbour. Multiply by m, then take the floor. The partner practice, named honestly' },
+      { term: 'collision', def: 'two keys claiming one slot — the birthday arithmetic made flesh. 23 keys among 365 slots already share at 50.7%. So the collision is a promise, not an accident' },
+      { term: 'separate chaining', def: 'the first discipline. Every slot owns a linked chain, and collided keys queue on it. It tolerates α > 1 — the seven-slot census ran at α = 15/7 ≈ 2.14' },
+      { term: 'open addressing', def: 'the second discipline. All keys live in the table itself, and a collided insert walks the probe sequence. It demands α < 1 — and 15 keys into 7 slots is the refusal witnessed' },
+      { term: 'linear probing', def: 'the probe sequence h(k), h(k) + 1, h(k) + 2 … — simple, cache-kind, and cluster-prone. The m = 31 census averaged 2.0 probes, with a primary cluster of 6' },
+      { term: 'primary cluster', def: 'the linear probe’s disease — a run of consecutive occupied cells that grows by attraction, because every walk that touches it lengthens it. The ledger’s longest run was 6. And Omkar’s 5-probe bill was its price' },
+      { term: 'double hashing', def: 'the probe sequence stepped by a second hash of the key — the walk leaves the crowded lane. The same census averaged 1.53 probes, with Omkar found at 1' },
+      { term: 'load factor', def: '$\\alpha = n/m$ — keys over slots, the price dial. The unsuccessful probe bound $1/(1-\\alpha)$, the chaining price $1 + \\alpha$, and the refusal line α < 1 all read off it' },
+      { term: 'rehashing', def: 'the growth move. Build a larger table, m from 7 to 31, and re-seat every key by the same division hash: 15 re-seats, once, O(n)' },
+      { term: 'amortized honesty', def: 'the growth law. The O(n) rehash is charged across the O(n) inserts that caused it, so every insert stays O(1) on average. The doubling ladder’s arithmetic stays light' },
     ],
   },
 
   {
     kind: 'table',
-    caption: 'The unit census — four seats, each with its flagship witnesses and its one-line law. Every number reappears in this review’s witness section, re-walked hop by hop.',
+    caption: 'The unit census — four seats. Each seat brings its flagship witnesses and its one-line law. Every number comes back in this review’s witness section, re-walked hop by hop.',
     head: ['Seat', 'The seat’s name', 'Its flagship witnesses', 'Its one-line law'],
     rows: [
       ['7.1', 'Hash Functions: the Direct-Address Growth', 'the 49,752-slot direct-address waste; the m = 7 census — chains of three at slots 0, 2 and 6, pairs at 3 and 5, lone keys at 1 and 4, 5 of 7 colliding; Kiran 47187 third at slot 0; the birthday 50.7%; A ≈ 0.618', 'the direct address is the array with the key as the index — the promise and its 49,752-slot bill; the hash function compresses the universe, and the compression is the collision'],
@@ -3302,25 +3302,25 @@ export const blocks7Ra: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the table the way an auditor would, column by column. The seat names are the unit’s table of contents verbatim. The witnesses are concrete — not “a table of n keys” but fifteen named PNRs, a 49,752-slot bill, a census where 5 of 7 slots collide, a birthday coin already past half, a probe ledger that averages 2.0 against 1.53, a rehash that re-seats fifteen keys once — and every count was computed, not asserted, by the seat that owns it. And the law column is the unit’s spine in four sentences, each standing on the one below it: the promise is priced, the compression collides, the collision is disciplined, the discipline’s price is dialed and grown. Drop any rung and everything above it collapses — which is the concept map’s whole point, one heading below.',
+    text: 'Read the table the way an auditor would. Go column by column. The seat names are the unit’s table of contents, word for word. The witnesses are concrete. Not “a table of n keys” — fifteen named PNRs, a 49,752-slot bill, a census where 5 of 7 slots collide, a birthday coin already past half, a probe ledger that averages 2.0 against 1.53, a rehash that re-seats fifteen keys once. And every count was computed, not asserted, by the seat that owns it. Now read the law column as the unit’s spine, in four sentences. Each sentence stands on the one below it. The promise is priced. The compression collides. The collision is disciplined. The discipline’s price is dialed and grown. Drop any rung, and everything above it collapses. That is the concept map’s whole point, one heading below. You will meet each edge twice here: once in words, once in the drawing. Five stations, four doors — count them on the drawing below.',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Why this unit closes the book’s second act',
-    text: 'The book’s first act — chapters 1 through 4 — built the foundations: the complexity contract, the array, the linked list, the two disciplined ends. The second act — chapters 5 through 7 — gave that array three laws: chapter 5 gave it order (the search trees, log n walks), chapter 6 gave it priority (the heap, the extreme in one read), and chapter 7 gives it address — the named key found in one probe. The hash closes the act because it is the promise with nothing underneath: no order law, no shape law, no heap property inside the cells — just the computed address and the honesty about what the address costs. The Algorithms book owns the hash-based families’ analysis beyond this register; the Database Management Systems book owns the disk-scale indexes (the B+ hand-off from lesson 5.6 named); the GATE CSE Section 4 register carries this unit’s three craft families as standing questions. Chapter 8 opens the third act with graphs and sets — structures with neither a key nor a cell, connected instead by edges — and this review’s last section stands on that doorstep.',
+    text: 'Count the acts first — the count is a clue. The book’s first act — chapters 1 through 4 — built the foundations: the complexity contract, the array, the linked list, the two disciplined ends. The second act — chapters 5 through 7 — gave that array three laws. Chapter 5 gave it order, with the search trees and their log n walks. Chapter 6 gave it priority, with the heap and the extreme in one read. And chapter 7 gives it address — the named key found in one probe. The hash closes the act for one reason: it is the promise with nothing underneath. No order law. No shape law. No heap property inside the cells. Just the computed address, and the honesty about what the address costs. The neighbours stand at their own doors. The Algorithms book owns the hash-based families’ analysis beyond this register. The Database Management Systems book owns the disk-scale indexes — the B+ hand-off from lesson 5.6, named. And the GATE CSE Section 4 register carries this unit’s three craft families as standing questions. Chapter 8 opens the third act with graphs and sets — structures with neither a key nor a cell, connected instead by edges. This review’s last section stands on that doorstep.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 1. The unit census, read aloud',
     steps: [
-      'Take 7.1 first: the direct-address witness — fifteen PNRs running 41207 to 49751 — demands 49,752 slots with the key as the index, 49,737 of them empty; the division method $h(k) = k \\bmod 7$ compresses the roster into seven slots, and the census finds chains of three at slots 0, 2 and 6 (Bhaskar-Chinmay-Kiran; Esha-Harsh-Omkar; Farid-Gauri-Indrayani), pairs at 3 and 5 (Divya-Jayant; Anaya-Niraja), lone keys at 1 and 4 (Mandar; Lalita) — 5 of 7 slots collide, and Kiran 47187 rides slot 0, third in the chain: the worst-case walk.',
-      'So, 7.1 closes with the collision’s arithmetic: among 23 people on 365 birthdays, two share at 50.7% — the engine’s product $1 - \\prod(1 - i/365) = 0.5073$ — and hashing is that same arithmetic on keys and slots; the good-modulus honesty (a prime not close to a power of two — a power-of-two modulus keeps only the low bits, and the PNRs’ leading digits would vanish) and the multiplication constant A ≈ 0.618 are named beside it.',
-      'Now, 7.2 walks the disciplines: chaining seats the same census with every slot owning a chain — the worst search walks the chain of 3, the average $1 + \\alpha$ with $\\alpha = 15/7 \\approx 2.14$; open addressing refuses the same roster outright — the table fills at the seventh insert and the eighth key probes forever, because 15 > 7 and the discipline demands α < 1.',
-      'Check the grown ledger: on m = 31 the linear census — Anaya 1, Bhaskar 1, Chinmay 2, Divya 1, Esha 1, Farid 1, Gauri 2, Harsh 2, Indrayani 3, Jayant 2, Kiran 2, Lalita 3, Mandar 2, Niraja 2, Omkar 5 — averages exactly 2.0 with a primary cluster of 6; the double census on the same keys averages 1.53 with Omkar found at 1; and the load factor $\\alpha = 15/31 \\approx 0.48$ prices the unsuccessful search at the bound $1/(1-\\alpha) \\approx 1.94$.',
-      'Hence 7.3’s close and the census in one breath: the rehash 7 → 31 re-seats all fifteen keys once — O(n), charged across the inserts — the load factor falls 2.14 → 0.48, and the honest census still finds 10 of 31 slots used and a chain of three standing at slot 25: the birthday honesty again, on average, not per slot.',
+      'Take 7.1 first: the direct-address witness. Fifteen PNRs running 41207 to 49751 demand 49,752 slots with the key as the index, and 49,737 of them are empty. Then the division method $h(k) = k \\bmod 7$ compresses the roster into seven slots. And the census finds chains of three at slots 0, 2 and 6 (Bhaskar-Chinmay-Kiran; Esha-Harsh-Omkar; Farid-Gauri-Indrayani), pairs at 3 and 5 (Divya-Jayant; Anaya-Niraja), lone keys at 1 and 4 (Mandar; Lalita). 5 of 7 slots collide. And Kiran 47187 rides slot 0, third in the chain: the worst-case walk.',
+      'So, 7.1 closes with the collision’s arithmetic. Among 23 people on 365 birthdays, two share at 50.7% — the engine’s product $1 - \\prod(1 - i/365) = 0.5073$. And hashing is that same arithmetic on keys and slots. The good-modulus honesty is named beside it — a prime not close to a power of two, because a power-of-two modulus keeps only the low bits, and the PNRs’ leading digits would vanish. And the multiplication constant A ≈ 0.618 is named beside it too.',
+      'Now, 7.2 walks the disciplines. Chaining seats the same census, with every slot owning a chain. The worst search walks the chain of 3. The average is $1 + \\alpha$ with $\\alpha = 15/7 \\approx 2.14$. Open addressing refuses the same roster outright. The table fills at the seventh insert, and the eighth key probes forever — because 15 > 7, and the discipline demands α < 1.',
+      'Check the grown ledger. On m = 31 the linear census — Anaya 1, Bhaskar 1, Chinmay 2, Divya 1, Esha 1, Farid 1, Gauri 2, Harsh 2, Indrayani 3, Jayant 2, Kiran 2, Lalita 3, Mandar 2, Niraja 2, Omkar 5 — averages exactly 2.0, with a primary cluster of 6. The double census on the same keys averages 1.53, with Omkar found at 1. And the load factor $\\alpha = 15/31 \\approx 0.48$ prices the unsuccessful search at the bound $1/(1-\\alpha) \\approx 1.94$.',
+      'Hence 7.3’s close and the census in one breath. The rehash 7 → 31 re-seats all fifteen keys once — O(n), charged across the inserts. The load factor falls 2.14 → 0.48. And the honest census still finds 10 of 31 slots used, with a chain of three standing at slot 25: the birthday honesty again, on average, not per slot.',
     ],
     answer: 'The unit’s receipts: 49,752 slots for 15 passengers; the m = 7 census with 5 of 7 colliding and Kiran third at slot 0; the birthday 50.7%; the refusal at the eighth key; the linear 2.0 with the 6-cluster; the double 1.53; α = 0.48 with the bound 1.94; the rehash 7 → 31 with slot 25’s chain of three — and the roster found in one probe.',
   },
@@ -3329,35 +3329,35 @@ export const blocks7Ra: Block[] = [
 
   {
     kind: 'para',
-    text: 'A review’s honest map is a dependency audit, not a decoration, so fix the grammar before the drawing. A station is a concept, and it exists in the map exactly because the station before it left a door open. An edge is the door itself: the precise, nameable reason the next concept had to exist — the question the previous structure could receive but could not answer. This unit owns five stations — the direct-address promise, the hash function, the collision discipline, the load-factor law, the growth — joined by four named edges. And because no unit starts from nothing, the map has an inherited door at its entry: chapter 2’s array, the substrate itself, feeds the first station through the promise the array already carries — the key as the index. One exit arrow leaves the far end, for chapter 8’s graphs and sets. Learn the four named edges and you can rebuild the whole chapter’s plot from an empty page.',
+    text: 'An honest review map is not a decoration. It is a check of which idea needs which. So fix the grammar before the drawing. A station is a concept. It is in the map for one reason: the station before it left a door open. An edge is that door. It is the precise, nameable reason the next concept had to exist — the question the previous structure could receive, but could not answer. This unit owns five stations — the direct-address promise, the hash function, the collision discipline, the load-factor law, the growth — joined by four named edges. And no unit starts from nothing. So the map has an inherited door at its entry: chapter 2’s array, the substrate itself, feeds the first station through the promise the array already carries — the key as the index. One exit arrow leaves the far end, for chapter 8’s graphs and sets. Learn the four named edges, and you can rebuild the whole chapter’s plot from an empty page.',
   },
 
   {
     kind: 'para',
-    text: 'Name the four edges now, before any drawing, because each name is a sentence of chapter history. **The promise compressed** runs from the direct-address promise to the hash function: the 49,752-slot bill is the promise’s honest price, and the hash function exists to shrink it — but the moment the universe is folded into m slots, two keys must be able to claim one, and the birthday census (23 among 365 already at 50.7%) says the collision is a certainty of arithmetic, not a run of bad luck. **The collision answered** runs from the hash function to the collision discipline: once collisions are promised, the table needs a policy for where the second key goes — chaining’s queues, probing’s walks — and the policy is the structure. **The cost priced** runs from the collision discipline to the load-factor law: the discipline’s price is not a mystery but a dial, α = n/m, and every witnessed average — 2.0 linear, 1.53 double, the bound 1.94, the chaining 3.14 and 1.48 — is a reading on that one dial. **The law kept honest** runs from the load-factor law to the growth: when α climbs past the comfort line, the table is rehashed larger — 7 → 31 — and the amortized arithmetic keeps the insert at O(1) on average, which is the promise’s last defence. Four edges, four sentences, and the unit in one line: a promise, compressed, answered, priced, grown.',
+    text: 'Name the four edges now, before any drawing. Each name is a sentence of chapter history. **The promise compressed** runs from the direct-address promise to the hash function. The 49,752-slot bill is the promise’s honest price, and the hash function exists to shrink it. But the moment the universe is folded into m slots, two keys must be able to claim one. And the birthday census (23 among 365 already at 50.7%) says the collision is a certainty of arithmetic, not a run of bad luck. **The collision answered** runs from the hash function to the collision discipline. Once collisions are promised, the table needs a policy for where the second key goes — chaining’s queues, probing’s walks. And the policy is the structure. **The cost priced** runs from the collision discipline to the load-factor law. The discipline’s price is not a mystery. It is a dial, α = n/m, and every witnessed average — 2.0 linear, 1.53 double, the bound 1.94, the chaining 3.14 and 1.48 — is a reading on that one dial. **The law kept honest** runs from the load-factor law to the growth. When α climbs past the comfort line, the table is rehashed larger — 7 → 31. And the amortized arithmetic keeps the insert at O(1) on average, which is the promise’s last defence. Four edges, four sentences, and the unit in one line: a promise, compressed, answered, priced, grown. Learn the names, and the chapter writes itself.',
   },
 
   {
     kind: 'figure',
-    caption: 'The unit’s concept map, drawn as the valley’s own five-station line: chapter 2’s array stands at the door as the inherited substrate — the key as the index, one read worst case, the 49,752-slot waste named — feeding the direct-address promise station; inside the dashed unit boundary, five stations read down the line — the direct-address promise (49,752 slots for 15 PNRs), the hash function (h(k) = k mod m, A ≈ 0.618), the collision discipline (chaining tolerates α > 1, probing α < 1; linear 2.0, double 1.53, the refusal), the load-factor law (the bound 1/(1−α) ≈ 1.94 at α = 0.48; 1 + α: 3.14 and 1.48), and the growth (the rehash 7 → 31, 15 re-seats once, amortized O(1)) — joined by the four named edges: the promise compressed, the collision answered, the cost priced, the law kept honest; one exit arrow leaves for chapter 8’s graphs and sets, where the traversal law O(V+E) and the near-constant union-find wait.',
+    caption: 'The unit’s concept map, drawn as the valley’s own five-station line. Chapter 2’s array stands at the door as the inherited substrate — the key as the index, one read worst case, the 49,752-slot waste named — feeding the direct-address promise station. Inside the dashed unit boundary, five stations read down the line: the direct-address promise (49,752 slots for 15 PNRs); the hash function (h(k) = k mod m, A ≈ 0.618); the collision discipline (chaining tolerates α > 1, probing α < 1; linear 2.0, double 1.53, the refusal); the load-factor law (the bound 1/(1−α) ≈ 1.94 at α = 0.48; 1 + α: 3.14 and 1.48); and the growth (the rehash 7 → 31, 15 re-seats once, amortized O(1)). They are joined by the four named edges: the promise compressed, the collision answered, the cost priced, the law kept honest. And one exit arrow leaves for chapter 8’s graphs and sets, where the traversal law O(V+E) and the near-constant union-find wait.',
     svg: ds7RConceptMapSvg(),
   },
 
   {
     kind: 'para',
-    text: 'Now read the drawing edge by edge, with the numbers riding each one. The substrate inherited is visible in the first station’s wording: direct addressing IS chapter 2’s array, the key as the index, one read in the worst case — the promise the array always carried and the 49,752-slot bill it always hid. The promise compressed is visible in the arithmetic: 49,752 slots become 7 on the small table and 31 on the grown one, and the birthday’s 50.7% rides the fold — the compression is the collision, which is why the second station cannot stand alone. The collision answered is visible in the third station’s three readings: chaining at 1 + α ≈ 3.14 on the over-full seven-slot census, linear probing at 2.0 with the 6-cluster, double hashing at 1.53 — and the refusal standing behind them, α < 1 or the eighth key probes forever. The cost priced is visible in the fourth station’s dial: α = 15/7 ≈ 2.14 or α = 15/31 ≈ 0.48, and the prices follow — the bound 1.94 above the witnesses, the chaining 3.14 and 1.48. The law kept honest is visible in the fifth station’s receipt: 7 → 31, fifteen re-seats once, the insert still O(1) on average. And the exit is visible in the question the hash cannot answer: what connects Anaya to Omkar? — a graph’s question, and chapter 8’s door.',
+    text: 'Now read the drawing edge by edge, with the numbers riding each one. The substrate inherited is visible in the first station’s wording. Direct addressing IS chapter 2’s array, the key as the index, one read in the worst case — the promise the array always carried, and the 49,752-slot bill it always hid. The promise compressed is visible in the arithmetic. 49,752 slots become 7 on the small table, and 31 on the grown one. And the birthday’s 50.7% rides the fold — the compression is the collision, which is why the second station cannot stand alone. The collision answered is visible in the third station’s three readings. Chaining at 1 + α ≈ 3.14 on the over-full seven-slot census. Linear probing at 2.0 with the 6-cluster. Double hashing at 1.53. And the refusal standing behind them: α < 1, or the eighth key probes forever. The cost priced is visible in the fourth station’s dial. α = 15/7 ≈ 2.14, or α = 15/31 ≈ 0.48 — and the prices follow: the bound 1.94 above the witnesses, the chaining 3.14 and 1.48. The law kept honest is visible in the fifth station’s receipt: 7 → 31, fifteen re-seats once, the insert still O(1) on average. And the exit is visible in the question the hash cannot answer: what connects Anaya to Omkar? That is a graph’s question, and chapter 8’s door. One drawing, four edges, and every number on it true.',
   },
 
   {
     kind: 'callout',
     tone: 'warn',
     title: 'Do not read the unit as three unrelated tricks',
-    text: 'The standing misreading of a promise-shaped unit is to file its seats as three separable tricks — “the mod, the probing, the rehash” — and then to reach for the right file by memory. The map refuses the filing cabinet: this is one promise under three honest confessions, and each station is meaningless without the one before it. A load factor you cannot trace to the collision discipline is just a ratio — α is interesting only because a discipline’s probe count hangs on it. A probe census you cannot trace to the hash function is just a list of numbers — the walks exist only because two keys claimed one slot. And a rehash you cannot price in α is just a bigger table — the growth exists only because the dial’s readings went past honest. The register’s questions are built the other way round: given n and m, the expected probes — the dial first, then the discipline. Drop a rung and the ladder above it is decoration.',
+    text: 'The standing misreading of a promise-shaped unit is to file its seats as three separable tricks — “the mod, the probing, the rehash” — and then to reach for the right file by memory. The map refuses the filing cabinet. This is one promise under three honest confessions, and each station is meaningless without the one before it. A load factor you cannot trace to the collision discipline is just a ratio. α is interesting only because a discipline’s probe count hangs on it. A probe census you cannot trace to the hash function is just a list of numbers. The walks exist only because two keys claimed one slot. And a rehash you cannot price in α is just a bigger table. The growth exists only because the dial’s readings went past honest. The register’s questions are built the other way round: given n and m, the expected probes — the dial first, then the discipline. Drop a rung, and the ladder above it is decoration.',
   },
 
   {
     kind: 'table',
-    caption: 'The edges of the concept map — the inherited entry, the unit’s own four named edges, and the exit — each with the exact hand-off it carries and the number that rides it.',
+    caption: 'The edges of the concept map — the inherited entry, the unit’s own four named edges, and the exit. Each row carries the exact hand-off, and the number that rides it.',
     head: ['The edge', 'Runs', 'The exact hand-off', 'The number that rides it'],
     rows: [
       ['the substrate inherited — entry', 'ch.2 → the direct-address promise', 'the array with the key as the index: one read, worst case — the promise the substrate always carried', '15 PNRs, 41207 to 49751 — the 49,752-slot bill named'],
@@ -3373,11 +3373,11 @@ export const blocks7Ra: Block[] = [
     kind: 'example',
     title: 'Illustration 2. Ride the map — the four hand-offs in numbers',
     steps: [
-      'Take the first station: the direct-address promise — chapter 2’s array with the key as the index — seats Anaya 41207 through Omkar 49751 at their own cells, and any named PNR’s question is one read, worst case O(1); the bill is 49,752 slots for 15 passengers, and the promise is honest but unaffordable.',
-      'So, cross the promise compressed: the division method $h(k) = k \\bmod 7$ folds the universe into seven slots — the bill falls from 49,752 to 7 — and the fold’s price is the collision: 5 of 7 slots now share, three of them with chains of three, exactly the birthday arithmetic (23 among 365 share at 50.7%) that 7.1 computed.',
-      'Now, cross the collision answered: chaining queues the collided keys — the census runs at α = 15/7 ≈ 2.14, average $1 + \\alpha \\approx 3.14$, worst chain 3; probing walks them — the m = 31 linear census averages 2.0 with the 6-cluster and Omkar’s 5-probe bill, the double census 1.53 with Omkar found at 1; and the refusal stands behind both: 15 keys into 7 slots, the eighth probes forever.',
-      'Check the cost priced: the dial reads α = 15/31 ≈ 0.48 on the grown ledger, and the prices follow off it — the unsuccessful-search bound $1/(1-\\alpha) = 31/16 \\approx 1.94$ riding above the linear 2.0 and the double 1.53, the chaining price $1 + \\alpha \\approx 1.48$ — one Greek letter, four witnessed numbers.',
-      'Hence the law kept honest and the exit: the rehash 7 → 31 re-seats the fifteen keys once, α falls 2.14 → 0.48, the amortized ledger keeps the insert O(1) on average — and the hash’s one-probe membership stands at chapter 8’s door, where the graph’s O(V+E) traversals and the near-constant union-find wait for the connection questions the hash cannot hear.',
+      'Take the first station: the direct-address promise — chapter 2’s array with the key as the index. It seats Anaya 41207 through Omkar 49751 at their own cells. And any named PNR’s question is one read, worst case O(1). The bill is 49,752 slots for 15 passengers. The promise is honest — but unaffordable.',
+      'So, cross the promise compressed. The division method $h(k) = k \\bmod 7$ folds the universe into seven slots, and the bill falls from 49,752 to 7. But the fold’s price is the collision: 5 of 7 slots now share, three of them with chains of three. That is exactly the birthday arithmetic (23 among 365 share at 50.7%) that 7.1 computed.',
+      'Now, cross the collision answered. Chaining queues the collided keys — the census runs at α = 15/7 ≈ 2.14, average $1 + \\alpha \\approx 3.14$, worst chain 3. Probing walks them — the m = 31 linear census averages 2.0 with the 6-cluster and Omkar’s 5-probe bill, and the double census 1.53 with Omkar found at 1. And the refusal stands behind both: 15 keys into 7 slots, the eighth probes forever.',
+      'Check the cost priced. The dial reads α = 15/31 ≈ 0.48 on the grown ledger, and the prices follow off it. The unsuccessful-search bound $1/(1-\\alpha) = 31/16 \\approx 1.94$ rides above the linear 2.0 and the double 1.53. The chaining price is $1 + \\alpha \\approx 1.48$. One Greek letter, four witnessed numbers.',
+      'Hence the law kept honest, and the exit. The rehash 7 → 31 re-seats the fifteen keys once, and α falls 2.14 → 0.48. The amortized ledger keeps the insert O(1) on average. And the hash’s one-probe membership stands at chapter 8’s door — where the graph’s O(V+E) traversals and the near-constant union-find wait, for the connection questions the hash cannot hear.',
     ],
     answer: 'The ride in one line: the substrate (the key as the index, 49,752 slots) → the compression (k mod 7, 5 of 7 colliding, birthday 50.7%) → the answer (chaining 3.14 · linear 2.0 · double 1.53 · the refusal) → the price (α = 0.48, the bound 1.94, chaining 1.48) → the growth (7 → 31, 15 re-seats once, amortized) → the exit (membership O(1) against the graph’s O(V+E) — chapter 8).',
   },
@@ -3405,42 +3405,42 @@ export const blocks7Rb: Block[] = [
 
   {
     kind: 'para',
-    text: 'A review that merely lists its numbers would be a table of contents wearing a hat, so this section re-runs the unit’s witnesses the way the seats first ran them: slot by slot, probe by probe, census by census. Treat each witness as a drill. Cover the paragraph beneath its name with your hand, recite what you believe the numbers were, then check — the recital you get wrong is the seat to reopen tonight, and the recital you get right costs thirty seconds. Every number below was first computed in a content seat of this chapter; nothing new is derived here except by one honest step, and nothing is asserted that the seats did not walk.',
+    text: 'A review that merely lists its numbers would be a table of contents wearing a hat. So this section re-runs the unit’s witnesses the way the seats first ran them: slot by slot, probe by probe, census by census. Treat each witness as a drill. Cover the paragraph beneath its name with your hand. Recite what you believe the numbers were. Then check. The recital you get wrong is the seat to reopen tonight. The recital you get right costs thirty seconds. Every number below was first computed in a content seat of this chapter. Nothing new is derived here except by one honest step. And nothing is asserted that the seats did not walk. Cover, recite, check — that is the drill’s whole rhythm.',
   },
 
   {
     kind: 'para',
-    text: 'The witnesses are the unit’s receipts, in the accountant’s sense: proof that the one-probe promise was not merely stated but executed against the railway’s own data. The waste proves the direct-address bill. The census proves the compression’s price. The birthday proves the collision is arithmetic. The refusal proves the probing law. The two ledgers prove the disciplines’ prices, the dial proves why they differ, and the rehash proves the growth keeps the promise honest. Eight receipts, and the review walks them in dependency order — the bill first, because every walk below exists to shrink it.',
+    text: 'The witnesses are the unit’s receipts, in the accountant’s sense: proof that the one-probe promise was not merely stated, but executed against the railway’s own data. The waste proves the direct-address bill. The census proves the compression’s price. The birthday proves the collision is arithmetic. The refusal proves the probing law. The two ledgers prove the disciplines’ prices. The dial proves why they differ. And the rehash proves the growth keeps the promise honest. Eight receipts. The review walks them in dependency order — the bill first, because every walk below exists to shrink it. One promise, eight receipts, and every receipt below has a number you can check.',
   },
 
   {
     kind: 'para',
-    text: '**Witness one — the direct-address waste.** The founding witness is the promise itself, priced. Chapter 2’s array addressed a cell by computing its index — and direct addressing takes that law literally: the key IS the index, one cell reserved for every key the roster could ever hold. The Amba Valley roster runs fifteen PNRs, Anaya 41207 the lowest to Omkar 49751 the highest, and the key-as-index demand is brutal: the array must span every possible index from 0 to 49751, whether or not anyone ever books. That is 49,752 cells to seat 15 passengers — 49,737 of them empty, a stadium built for a birthday party. The promise is honest — one read, worst case, no average-case asterisk — and the waste is equally honest: the one-probe promise, bought at the direct address, is bought in memory.',
+    text: '**Witness one — the direct-address waste.** The founding witness is the promise itself, priced. Chapter 2’s array addressed a cell by computing its index. Direct addressing takes that law literally: the key IS the index, and one cell is reserved for every key the roster could ever hold. The Amba Valley roster runs fifteen PNRs, Anaya 41207 the lowest to Omkar 49751 the highest. And the key-as-index demand is brutal. The array must span every possible index from 0 to 49751, whether or not anyone ever books. That is 49,752 cells to seat 15 passengers — 49,737 of them empty. A stadium built for a birthday party. The promise is honest — one read, worst case, no average-case asterisk. And the waste is equally honest: the one-probe promise, bought at the direct address, is bought in memory. Two numbers to keep: 49,752 cells, 15 passengers.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 3. The 49,752-slot bill, computed cold',
     steps: [
-      'Take the roster’s span: fifteen booked PNRs, the lowest Anaya’s 41207 and the highest Omkar’s 49751 — the desk’s whole key universe in residence.',
-      'So, read the demand literally: with the key as the index, a search for PNR k reads cell k — so the array must have a cell for every index the desk might ever be handed, from 0 up to the top of the PNR range, 49751.',
-      'Now, count: cells 0 through 49751 is 49751 + 1 = 49,752 slots — the direct-address demand, computed in one step from the roster’s own top key.',
-      'Check the waste against the use: 15 passengers seated, 49,752 − 15 = 49,737 cells standing empty forever — the honest cost of the one-read worst case.',
-      'Hence the compression’s whole motive: the hash function exists to fold the 49,752-cell universe into m slots — 7 on the small table, 31 on the grown one — and the price of that fold is the collision, which is every witness below.',
+      'Take the roster’s span. Fifteen booked PNRs, the lowest Anaya’s 41207 and the highest Omkar’s 49751 — the desk’s whole key universe in residence.',
+      'So, read the demand literally. With the key as the index, a search for PNR k reads cell k. So the array must have a cell for every index the desk might ever be handed — from 0 up to the top of the PNR range, 49751.',
+      'Now, count. Cells 0 through 49751 is 49751 + 1 = 49,752 slots — the direct-address demand, computed in one step from the roster’s own top key.',
+      'Check the waste against the use. 15 passengers seated. 49,752 − 15 = 49,737 cells standing empty forever — the honest cost of the one-read worst case.',
+      'Hence the compression’s whole motive. The hash function exists to fold the 49,752-cell universe into m slots — 7 on the small table, 31 on the grown one. And the price of that fold is the collision, which is every witness below.',
     ],
     answer: 'Direct addressing demands 49,752 slots (cells 0 through 49751) to seat 15 passengers — 49,737 cells empty. One read, worst case — and the memory bill that drives the whole chapter toward compression.',
   },
 
   {
     kind: 'para',
-    text: '**Witness two — the m = 7 division census.** The compression witness seats the whole roster by the division method, $h(k) = k \\bmod 7$, and the engine’s census is the chapter’s most-quoted table. Three slots hold chains of three: slot 0 queues Bhaskar, Chinmay and Kiran; slot 2 queues Esha, Harsh and Omkar; slot 6 queues Farid, Gauri and Indrayani. Two slots hold pairs: Divya with Jayant at slot 3, Anaya with Niraja at slot 5. Two slots hold lone keys: Mandar at slot 1, Lalita at slot 4. Count the collisions the way the register does — a slot collides when it holds more than one key — and the census says 5 of 7 slots collide. And the worst-case walk has a name and a number: Kiran 47187, whose $47187 = 7 \\times 6741$ exactly, rides slot 0, third in a chain of three behind Bhaskar and Chinmay.',
+    text: '**Witness two — the m = 7 division census.** The compression witness seats the whole roster by the division method, $h(k) = k \\bmod 7$. And the engine’s census is the chapter’s most-quoted table. Three slots hold chains of three. Slot 0 queues Bhaskar, Chinmay and Kiran. Slot 2 queues Esha, Harsh and Omkar. Slot 6 queues Farid, Gauri and Indrayani. Two slots hold pairs: Divya with Jayant at slot 3, Anaya with Niraja at slot 5. Two slots hold lone keys: Mandar at slot 1, Lalita at slot 4. Now count the collisions the way the register does — a slot collides when it holds more than one key. The census says 5 of 7 slots collide. And the worst-case walk has a name and a number: Kiran 47187, whose $47187 = 7 \\times 6741$ exactly, rides slot 0, third in a chain of three behind Bhaskar and Chinmay. Recite the census by slot — chain, lone, chain, pair, lone, pair, chain — until it answers before you think.',
   },
 
   {
     kind: 'formula',
     name: 'The division method',
     latex: 'h(k) = k \\bmod m',
-    note: 'The chapter’s primary hash: the remainder of the key on the modulus m. On the roster: m = 7 for the small table, m = 31 for the grown one — Kiran 47187 = 7 × 6741 exactly, so h(47187) = 0: third in slot 0’s chain of three.',
+    note: 'The chapter’s primary hash: the remainder of the key on the modulus m. On the roster: m = 7 for the small table, and m = 31 for the grown one. Kiran 47187 = 7 × 6741 exactly, so h(47187) = 0 — third in slot 0’s chain of three.',
   },
 
   {
@@ -3462,11 +3462,11 @@ export const blocks7Rb: Block[] = [
     kind: 'example',
     title: 'Illustration 4. The census recited, hop by hop',
     steps: [
-      'Take the chains of three first, in slot order: slot 0 queues Bhaskar, then Chinmay, then Kiran — $47187 = 7 \\times 6741$, so Kiran’s home is slot 0 and he is third in the queue; slot 2 queues Esha, Harsh, Omkar; slot 6 queues Farid, Gauri, Indrayani.',
-      'So, the pairs: slot 3 holds Divya with Jayant, slot 5 holds Anaya with Niraja — two slots where exactly two PNRs claim one home.',
-      'Now, the lone keys: Mandar rides slot 1 alone and Lalita rides slot 4 alone — the census’s two peaceful slots.',
-      'Check the arithmetic of the census: 3 + 3 + 3 + 2 + 2 + 1 + 1 = 15 keys seated, and the colliding slots are 0, 2, 3, 5 and 6 — five of seven, the collision count the register asks for.',
-      'Hence the two readings the census forces: the load factor $\\alpha = 15/7 \\approx 2.14$ — the table is over-full before any policy is chosen — and the worst-case walk is the longest chain, 3, with Kiran third in slot 0’s queue: one probe to the slot, then three chain steps.',
+      'Take the chains of three first, in slot order. Slot 0 queues Bhaskar, then Chinmay, then Kiran — $47187 = 7 \\times 6741$, so Kiran’s home is slot 0, and he is third in the queue. Slot 2 queues Esha, Harsh, Omkar. Slot 6 queues Farid, Gauri, Indrayani.',
+      'So, the pairs. Slot 3 holds Divya with Jayant. Slot 5 holds Anaya with Niraja. Those are the two slots where exactly two PNRs claim one home.',
+      'Now, the lone keys. Mandar rides slot 1 alone, and Lalita rides slot 4 alone — the census’s two peaceful slots.',
+      'Check the arithmetic of the census. 3 + 3 + 3 + 2 + 2 + 1 + 1 = 15 keys seated. And the colliding slots are 0, 2, 3, 5 and 6 — five of seven, the collision count the register asks for.',
+      'Hence the two readings the census forces. The load factor $\\alpha = 15/7 \\approx 2.14$ — the table is over-full before any policy is chosen. And the worst-case walk is the longest chain, 3, with Kiran third in slot 0’s queue: one probe to the slot, then three chain steps.',
     ],
     answer: 'Chains of three at 0 (Bhaskar, Chinmay, Kiran 47187), 2 (Esha, Harsh, Omkar) and 6 (Farid, Gauri, Indrayani); pairs at 3 (Divya, Jayant) and 5 (Anaya, Niraja); lone keys at 1 (Mandar) and 4 (Lalita). 15 keys, 5 of 7 slots colliding, longest chain 3, α = 15/7 ≈ 2.14.',
   },
@@ -3475,37 +3475,37 @@ export const blocks7Rb: Block[] = [
     kind: 'callout',
     tone: 'definition',
     title: 'The two hash functions, and the good modulus',
-    text: 'The chapter taught two compressors, and the review recites both. The division method, $h(k) = k \\bmod m$, is the workhorse — and its honesty lives in the modulus: a prime not close to a power of two, because a power-of-two modulus keeps only the low bits of the key, and with the PNRs the leading digits would vanish — the census would be an accident of low bits. The chapter’s witnesses are the primes 7 and 31. The multiplication method is the partner practice: hash by the fractional multiply — take the fractional part of kA with the constant A ≈ 0.618, the golden ratio’s neighbour, multiply by m, take the floor — and the leading digits do their share of the work. Two functions, one census each: the register’s identification questions are answered by reading which function produced which slot.',
+    text: 'The chapter taught two compressors, and the review recites both. The division method, $h(k) = k \\bmod m$, is the workhorse — and its honesty lives in the modulus: a prime not close to a power of two, because a power-of-two modulus keeps only the low bits of the key, and with the PNRs the leading digits would vanish. The chapter’s witnesses are the primes 7 and 31. The multiplication method is the partner practice: hash by the fractional multiply — take the fractional part of kA with the constant A ≈ 0.618, the golden ratio’s neighbour, multiply by m, take the floor. And the leading digits do their share of the work. Two functions, one census each: the register’s identification questions are answered by reading which function produced which slot. In five-year-old words: the division method cuts the key’s remainder off the end, like counting what is left after sharing sweets into m equal bags. The multiplication method stirs the key first — a golden-ratio sprinkle — so every digit of the key helps choose the slot. And a good modulus is a prime far from a round power-of-two size, so no part of the key gets ignored.',
   },
 
   {
     kind: 'para',
-    text: '**Witness three — the birthday census.** Why is the collision a promise rather than bad luck? Because the arithmetic of shared birthdays says crowds collide early. Among 23 people spread over 365 possible birthdays, the probability that two share one is 50.7% — the engine’s product is exact: each newcomer fails to collide with the i people already seated with probability $1 - i/365$, the failures multiply, and the complement crosses half at 23. Hashing is the same arithmetic with keys for people and slots for days, and the moral is the compression’s own: the table does not need to be full for collisions to be likely — 23 is barely 6% of 365. The collision discipline is therefore not an afterthought bolted onto the hash function; it is the hash function’s shadow, present from the first insert.',
+    text: '**Witness three — the birthday census.** Why is the collision a promise rather than bad luck? Because the arithmetic of shared birthdays says crowds collide early. Among 23 people spread over 365 possible birthdays, the probability that two share one is 50.7%. The engine’s product is exact. Each newcomer fails to collide with the i people already seated with probability $1 - i/365$. The failures multiply. And the complement crosses half at 23. Hashing is the same arithmetic, with keys for people and slots for days. And the moral is the compression’s own: the table does not need to be full for collisions to be likely — 23 is barely 6% of 365. So the collision discipline is not an afterthought bolted onto the hash function. It is the hash function’s shadow, present from the first insert. Crowds collide early — say it twice.',
   },
 
   {
     kind: 'formula',
     name: 'The birthday census',
     latex: 'P = 1 - \\prod_{i=1}^{22}\\left(1 - \\frac{i}{365}\\right) \\approx 0.5073',
-    note: 'Twenty-three people, 365 days: each of the 22 newcomers avoids all earlier birthdays with probability 1 − i/365; the product of avoidances is 0.4927, and the complement — at least one shared birthday — is 50.7%. The hash table runs the identical arithmetic with keys and slots.',
+    note: 'Twenty-three people, 365 days. Each of the 22 newcomers avoids all earlier birthdays with probability 1 − i/365. The product of avoidances is 0.4927, and the complement — at least one shared birthday — is 50.7%. The hash table runs the identical arithmetic, with keys and slots.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 5. The birthday arithmetic, walked',
     steps: [
-      'Take the crowd in order: the first person takes any of the 365 days — no collision is possible yet; the second avoids the first with probability $1 - 1/365$; the third avoids both with probability $1 - 2/365$.',
-      'So, the pattern holds for the i-th newcomer: they avoid all i earlier people with probability $1 - i/365$ — the avoidance gets harder exactly as the crowd grows.',
-      'Now, multiply the avoidances for 23 people — the 22 factors from $1 - 1/365$ to $1 - 22/365$ — and the product, the chance that nobody shares anything with anybody, is about 0.4927: the crowd’s peace is already a coin flip past half.',
-      'Check the complement: $1 - 0.4927 = 0.5073$ — a 50.7% chance of at least one shared birthday, at only 23 people among 365 days, barely 6% of the calendar.',
-      'Hence the hashing translation: keys are people, slots are days, and the roster of 15 into 31 slots is the same arithmetic — collisions arrive long before the table is crowded, which is why the grown ledger’s honest census still finds a chain of three standing at slot 25.',
+      'Take the crowd in order. The first person takes any of the 365 days — no collision is possible yet. The second avoids the first with probability $1 - 1/365$. The third avoids both with probability $1 - 2/365$.',
+      'So, the pattern holds for the i-th newcomer: they avoid all i earlier people with probability $1 - i/365$. The avoidance gets harder exactly as the crowd grows.',
+      'Now, multiply the avoidances for 23 people — the 22 factors from $1 - 1/365$ to $1 - 22/365$. The product, the chance that nobody shares anything with anybody, is about 0.4927. The crowd’s peace is already a coin flip past half.',
+      'Check the complement: $1 - 0.4927 = 0.5073$. That is a 50.7% chance of at least one shared birthday — at only 23 people among 365 days, barely 6% of the calendar.',
+      'Hence the hashing translation. Keys are people, and slots are days. The roster of 15 into 31 slots is the same arithmetic: collisions arrive long before the table is crowded. That is why the grown ledger’s honest census still finds a chain of three standing at slot 25.',
     ],
     answer: 'P(shared birthday among 23) = 1 − 0.4927 = 0.5073 — 50.7%, at 23 people on 365 days. The hash table promises its collisions just as early: the discipline is load-bearing from the first insert.',
   },
 
   {
     kind: 'para',
-    text: '**Witness four — the open-addressing refusal.** The chaining census above runs at α = 15/7 ≈ 2.14, over-full, and chaining does not care: chains grow past their slots, and the discipline has no capacity ceiling — that tolerance is chaining’s signature. Open addressing has the opposite signature: all keys live in the table’s own cells, so a free cell must exist for every arrival, which demands α < 1 before the first insert is attempted. Seat the roster’s first seven keys into seven slots under any probing discipline and the table is full at the seventh insert — every cell occupied. The eighth key computes its home slot, probes, and finds it occupied; steps to the next, occupied; the next, occupied — and with all seven cells taken, the probe sequence cycles the table forever. The insert cannot land: this is the refusal witnessed, the discipline’s law in one walk — 15 keys into 7 slots is not slow, it is impossible.',
+    text: '**Witness four — the open-addressing refusal.** The chaining census above runs at α = 15/7 ≈ 2.14, over-full — and chaining does not care. Chains grow past their slots, and the discipline has no capacity ceiling. That tolerance is chaining’s signature. Open addressing has the opposite signature. All keys live in the table’s own cells, so a free cell must exist for every arrival. That demands α < 1, before the first insert is even attempted. Seat the roster’s first seven keys into seven slots under any probing discipline, and the table is full at the seventh insert — every cell occupied. Now the eighth key arrives. It computes its home slot, probes, and finds it occupied. It steps to the next — occupied. The next — occupied. And with all seven cells taken, the probe sequence cycles the table forever. The insert cannot land. This is the refusal witnessed, the discipline’s law in one walk: 15 keys into 7 slots is not slow. It is impossible. No free cell, no landing — that is the whole law.',
   },
 
   {
@@ -3525,18 +3525,18 @@ export const blocks7Rb: Block[] = [
     kind: 'example',
     title: 'Illustration 6. The refusal, walked to its end',
     steps: [
-      'Take the table’s state: seven slots, seven keys already seated by the probing discipline — the census is full, α = 1, and no cell anywhere is free.',
-      'So, the eighth key arrives: compute the home slot $h(k)$ — probe 1 — occupied; step to $h(k) + 1$ — probe 2 — occupied; the walk has begun, and every step finds what the last one found.',
-      'Now, count the cycle: the walk visits $h(k), h(k)+1, \\ldots, h(k)+6$, then wraps by the modulus to $h(k)$ again — all seven probes exhausted, no free cell found, the sequence repeating.',
-      'Check the law the walk names: open addressing demands α < 1 — a free cell for every arrival — and the roster’s 15 keys into 7 slots violates it by more than double: the insert is not slow, it is impossible.',
-      'Hence the two disciplines’ signatures in one line: chaining tolerated the same census at α = 15/7 ≈ 2.14 with the price 1 + α ≈ 3.14; open addressing refuses it at the door — the tolerance is the first fork of every collision-policy question.',
+      'Take the table’s state. Seven slots, seven keys already seated by the probing discipline. The census is full, α = 1, and no cell anywhere is free.',
+      'So, the eighth key arrives. Compute the home slot $h(k)$ — probe 1 — occupied. Step to $h(k) + 1$ — probe 2 — occupied. The walk has begun, and every step finds what the last one found.',
+      'Now, count the cycle. The walk visits $h(k), h(k)+1, \\ldots, h(k)+6$, then wraps by the modulus to $h(k)$ again. All seven probes exhausted, no free cell found, the sequence repeating.',
+      'Check the law the walk names. Open addressing demands α < 1 — a free cell for every arrival. And the roster’s 15 keys into 7 slots violates it by more than double. The insert is not slow. It is impossible.',
+      'Hence the two disciplines’ signatures in one line. Chaining tolerated the same census at α = 15/7 ≈ 2.14, with the price 1 + α ≈ 3.14. Open addressing refuses it at the door. And that tolerance is the first fork of every collision-policy question.',
     ],
     answer: 'The eighth key probes h(k), h(k)+1 … h(k)+6, wraps, and cycles forever — the table filled at the seventh insert. Open addressing demands α < 1; 15 > 7 is the refusal. Chaining’s tolerance (α = 2.14, price 3.14) is the contrasting signature.',
   },
 
   {
     kind: 'para',
-    text: '**Witness five — the linear probe census.** On the grown ledger, m = 31, the same fifteen keys arrive in roster order and probe linearly: home slot first, then home + 1, home + 2, each occupied cell one more probe. The engine’s census is the unit’s price list: Anaya 1, Bhaskar 1, Chinmay 2, Divya 1, Esha 1, Farid 1, Gauri 2, Harsh 2, Indrayani 3, Jayant 2, Kiran 2, Lalita 3, Mandar 2, Niraja 2, and Omkar 5. The total is 30 probes across 15 keys — the average exactly 2.0. Two readings matter more than the list. First, the early keys ride free: seven of the fifteen pay a single probe, because an empty table gives every home slot away. Second, the last key pays the most: Omkar, arriving fifteenth into a table that has been filling for fourteen inserts, walks five probes — his home slot and three neighbours occupied, the landing at the fifth — and his bill is not personal but structural.',
+    text: '**Witness five — the linear probe census.** On the grown ledger, m = 31, the same fifteen keys arrive in roster order and probe linearly. Home slot first, then home + 1, home + 2 — each occupied cell is one more probe. The engine’s census is the unit’s price list: Anaya 1, Bhaskar 1, Chinmay 2, Divya 1, Esha 1, Farid 1, Gauri 2, Harsh 2, Indrayani 3, Jayant 2, Kiran 2, Lalita 3, Mandar 2, Niraja 2, and Omkar 5. The total is 30 probes across 15 keys — the average exactly 2.0. Two readings matter more than the list. First, the early keys ride free: seven of the fifteen pay a single probe, because an empty table gives every home slot away. Second, the last key pays the most. Omkar, arriving fifteenth into a table that has been filling for fourteen inserts, walks five probes — his home slot and three neighbours occupied, the landing at the fifth. And his bill is not personal. It is structural. Read the list aloud once; the average is the number the register wants.',
   },
 
   {
@@ -3579,23 +3579,23 @@ export const blocks7Rb: Block[] = [
     kind: 'example',
     title: 'Illustration 7. Omkar’s bill and the cluster’s disease',
     steps: [
-      'Take the census total: 30 probes across 15 keys — the average $30/15 = 2.0$ exactly, the linear discipline’s price on this roster.',
-      'So, find the outlier: Omkar’s 5 — the top bill, triple the average — and read it as a walk: probe 1 the home slot, occupied; probes 2, 3 and 4 the three neighbours, occupied; probe 5 the next cell, free — the landing.',
-      'Now, name the structure his walk crossed: the primary cluster — the longest run of consecutive occupied cells after the fifteen inserts, which the engine measured at exactly 6.',
-      'Check the disease’s mechanism: linear probing steps every collided key to the very next cell, so keys sharing a home share the whole walk, and every landing lengthens the run — the cluster grows by attraction, and Omkar, arriving last, paid the grown cluster’s price.',
-      'Hence the honest average: 2.0 looks comfortable, but the census hides a structural disease — the cluster’s 6 — and the cure is witness six’s second hash, not a bigger table.',
+      'Take the census total. 30 probes across 15 keys — the average $30/15 = 2.0$ exactly, the linear discipline’s price on this roster.',
+      'So, find the outlier: Omkar’s 5 — the top bill, triple the average. Read it as a walk. Probe 1, the home slot: occupied. Probes 2, 3 and 4, the three neighbours: occupied. Probe 5, the next cell: free — the landing.',
+      'Now, name the structure his walk crossed: the primary cluster. That is the longest run of consecutive occupied cells after the fifteen inserts, and the engine measured it at exactly 6.',
+      'Check the disease’s mechanism. Linear probing steps every collided key to the very next cell. So keys sharing a home share the whole walk, and every landing lengthens the run. The cluster grows by attraction. And Omkar, arriving last, paid the grown cluster’s price.',
+      'Hence the honest average. 2.0 looks comfortable, but the census hides a structural disease — the cluster’s 6. And the cure is witness six’s second hash, not a bigger table.',
     ],
     answer: 'Omkar 49751: probes 1–4 on the home slot and three neighbours, landing at probe 5 — the primary cluster’s bill (the longest run of consecutive occupied cells is 6). Census: 30 probes, average exactly 2.0 — the cluster hidden inside the comfortable average.',
   },
 
   {
     kind: 'para',
-    text: 'Quadratic probing is named honestly here because the register will offer it as the middle road. Its step is not +1 but $c \\cdot i + d \\cdot i^{2}$ — the first jump aside, the second jump further, the third further still — and the widening steps do scatter the immediate neighbourhood that linear probing clogs. But the trade is real, and its name is the second clustering: keys that share a home slot still share the whole walk, because the step sequence depends only on the probe number, never on the key. The primary cluster dissolves; its ghost — a run of keys marching the same widening lane — remains. The chapter’s honest cure is the discipline of the next witness, which makes the step itself a function of the key.',
+    text: 'Quadratic probing is named honestly here, because the register will offer it as the middle road. Its step is not +1 but $c \\cdot i + d \\cdot i^{2}$ — the first jump aside, the second jump further, the third further still. And the widening steps do scatter the immediate neighbourhood that linear probing clogs. But the trade is real, and its name is the second clustering: keys that share a home slot still share the whole walk, because the step sequence depends only on the probe number, never on the key. The primary cluster dissolves. Its ghost — a run of keys marching the same widening lane — remains. The chapter’s honest cure is the discipline of the next witness, which makes the step itself a function of the key. A cure with a ghost in it — named honestly, never hidden.',
   },
 
   {
     kind: 'para',
-    text: '**Witness six — the double-hash census.** Double hashing gives the walk a second hash: the first computes the home slot, and the second — a hash of the same key — computes the step, so two keys with one home leave in different directions. The engine re-ran the identical census, the same fifteen keys in the same arrival order on the same m = 31: Anaya 1, Bhaskar 1, Chinmay 3, Divya 1, Esha 1, Farid 1, Gauri 3, Harsh 3, Indrayani 2, Jayant 2, Kiran 1, Lalita 1, Mandar 1, Niraja 1, Omkar 1. The total is 23 probes — the average 1.53 — and the shape of the improvement matters as much as its size. The top bill vanished: Omkar, linear probing’s 5-probe casualty, is found at the first probe. But the discipline buys the average, not every bill: Chinmay pays 3 under double hashing against 2 under linear — a key-hashed step can land a walk on a busier lane than +1 would have. On one roster, three disciplines, three prices: chaining at 1 + α ≈ 3.14 on the over-full table, linear at 2.0 with the 6-cluster, double at 1.53.',
+    text: '**Witness six — the double-hash census.** Double hashing gives the walk a second hash. The first computes the home slot. The second — a hash of the same key — computes the step. So two keys with one home leave in different directions. The engine re-ran the identical census: the same fifteen keys, in the same arrival order, on the same m = 31. Here is the bill: Anaya 1, Bhaskar 1, Chinmay 3, Divya 1, Esha 1, Farid 1, Gauri 3, Harsh 3, Indrayani 2, Jayant 2, Kiran 1, Lalita 1, Mandar 1, Niraja 1, Omkar 1. The total is 23 probes — the average 1.53. And the shape of the improvement matters as much as its size. The top bill vanished: Omkar, linear probing’s 5-probe casualty, is found at the first probe. But the discipline buys the average, not every bill. Chinmay pays 3 under double hashing, against 2 under linear — a key-hashed step can land a walk on a busier lane than +1 would have. On one roster, three disciplines, three prices: chaining at 1 + α ≈ 3.14 on the over-full table, linear at 2.0 with the 6-cluster, double at 1.53. Omkar’s cure is the story to remember.',
   },
 
   {
@@ -3611,7 +3611,7 @@ export const blocks7Rb: Block[] = [
 
   {
     kind: 'para',
-    text: '**Witness seven — the load-factor law.** Both probing censuses ran on the same ledger — same keys, same m — so why did the average fall from 2.0 to 1.53? Nothing in the table changed; everything is written in $\\alpha = n/m$. On the grown ledger, $\\alpha = 15/31 \\approx 0.48$ — the honest half-full register — and the law of the unsuccessful search says the expected probes are at most $1/(1-\\alpha)$: the reciprocal of the empty share. The derivation is two moves and lands on an exact fraction, and the witnesses straddle it: the linear census, 2.0, rides the bound from above — clustering’s honest excess — while the double census, 1.53, stays under it. Chaining reads the same dial through its own formula, $1 + \\alpha$: on the seven-slot table $1 + 2.14 \\approx 3.14$ (the over-full bill), on the grown table $1 + 0.48 \\approx 1.48$. One Greek letter, four witnessed numbers — the dial the whole unit turns.',
+    text: '**Witness seven — the load-factor law.** Both probing censuses ran on the same ledger — same keys, same m. So why did the average fall from 2.0 to 1.53? Nothing in the table changed. Everything is written in $\\alpha = n/m$. On the grown ledger, $\\alpha = 15/31 \\approx 0.48$ — the honest half-full register. And the law of the unsuccessful search says the expected probes are at most $1/(1-\\alpha)$: the reciprocal of the empty share. The derivation is two moves, and it lands on an exact fraction. And the witnesses straddle it. The linear census, 2.0, rides the bound from above — clustering’s honest excess. The double census, 1.53, stays under it. Chaining reads the same dial through its own formula, $1 + \\alpha$: on the seven-slot table $1 + 2.14 \\approx 3.14$ (the over-full bill), and on the grown table $1 + 0.48 \\approx 1.48$. One Greek letter, four witnessed numbers — the dial the whole unit turns. Compute α first; that is the register’s own first move.',
   },
 
   {
@@ -3633,10 +3633,10 @@ export const blocks7Rb: Block[] = [
     title: 'The bound on the grown ledger — 31/16 in two moves',
     statement: 'The grown ledger holds 15 keys in 31 slots under open addressing. Derive the unsuccessful-search bound at this load factor, and place the two witnessed averages against it.',
     steps: [
-      { label: 'Read the dial', formula: '\\alpha = \\frac{15}{31} \\approx 0.48', explanation: 'Fifteen keys, thirty-one slots — the honest half-full register: the table is just under half used, which is where the probing prices live.' },
-      { label: 'Take the empty share', formula: '1 - \\alpha = 1 - \\frac{15}{31} = \\frac{16}{31}', explanation: 'Sixteen of the thirty-one cells stand empty — the empty share is 16/31, and the bound is its reciprocal.' },
-      { label: 'Invert', formula: '\\frac{1}{1-\\alpha} = \\frac{31}{16} = 1.9375', explanation: 'The expected probes of an unsuccessful search are at most 31/16 ≈ 1.94 — a successful search typically cheaper still, and the witnesses land on both sides.' },
-      { label: 'Check against the witnesses', explanation: 'The linear census averaged exactly 2.0 — riding the bound from above, the primary cluster’s honest excess over the uniform-hashing law; the double census averaged 1.53 — under the bound, the second hash’s step spending the walk more honestly. Chaining on the same ledger reads 1 + α ≈ 1.48.' },
+      { label: 'Read the dial', formula: '\\alpha = \\frac{15}{31} \\approx 0.48', explanation: 'Fifteen keys, thirty-one slots — the honest half-full register. The table is just under half used, and that is where the probing prices live.' },
+      { label: 'Take the empty share', formula: '1 - \\alpha = 1 - \\frac{15}{31} = \\frac{16}{31}', explanation: 'Sixteen of the thirty-one cells stand empty. The empty share is 16/31, and the bound is its reciprocal.' },
+      { label: 'Invert', formula: '\\frac{1}{1-\\alpha} = \\frac{31}{16} = 1.9375', explanation: 'The expected probes of an unsuccessful search are at most 31/16 ≈ 1.94. A successful search is typically cheaper still. And the witnesses land on both sides.' },
+      { label: 'Check against the witnesses', explanation: 'The linear census averaged exactly 2.0 — riding the bound from above, the primary cluster’s honest excess over the uniform-hashing law. The double census averaged 1.53 — under the bound, the second hash’s step spending the walk more honestly. And chaining on the same ledger reads 1 + α ≈ 1.48.' },
     ],
     result: 'The unsuccessful-search bound at α = 15/31 is 31/16 = 1.9375 ≈ 1.94 — the linear census 2.0 rides it, the double census 1.53 stays under it, and the chaining price on the same ledger is 1 + 0.48 ≈ 1.48.',
   },
@@ -3645,18 +3645,18 @@ export const blocks7Rb: Block[] = [
     kind: 'example',
     title: 'Illustration 8. The dial read twice, cold',
     steps: [
-      'Take the first reading — the seven-slot census: $\\alpha = n/m = 15/7 \\approx 2.14$, the table over-full before any policy is chosen.',
-      'So, price it: chaining reads $1 + \\alpha \\approx 3.14$ — the over-full bill, honestly paid because chains grow past their slots — while the open-addressing bound $1/(1-\\alpha)$ refuses to exist at all: $1 - \\alpha$ is negative, and the refusal witness (the eighth key’s infinite walk) is exactly that reading made flesh.',
-      'Now, take the second reading — the grown ledger: $\\alpha = 15/31 \\approx 0.48$, the honest half-full register, sixteen of thirty-one cells empty.',
-      'Check the prices it writes: the unsuccessful-search bound $1/(1-\\alpha) = 31/16 \\approx 1.94$, straddled by the linear census 2.0 and the double census 1.53; the chaining price $1 + 0.48 \\approx 1.48$; and the refusal line crossed nowhere — 15 < 31, the discipline can seat every arrival.',
-      'Hence the register’s method in one line: compute α first, then the discipline’s price — $1 + \\alpha$ for chaining, $1/(1-\\alpha)$ for probing — and the refusal line α < 1 sorts which prices exist at all.',
+      'Take the first reading — the seven-slot census. $\\alpha = n/m = 15/7 \\approx 2.14$: the table is over-full before any policy is chosen.',
+      'So, price it. Chaining reads $1 + \\alpha \\approx 3.14$ — the over-full bill, honestly paid, because chains grow past their slots. But the open-addressing bound $1/(1-\\alpha)$ refuses to exist at all: $1 - \\alpha$ is negative. And the refusal witness — the eighth key’s infinite walk — is exactly that reading made flesh.',
+      'Now, take the second reading — the grown ledger. $\\alpha = 15/31 \\approx 0.48$: the honest half-full register, with sixteen of thirty-one cells empty.',
+      'Check the prices it writes. The unsuccessful-search bound $1/(1-\\alpha) = 31/16 \\approx 1.94$, straddled by the linear census 2.0 and the double census 1.53. The chaining price $1 + 0.48 \\approx 1.48$. And the refusal line crossed nowhere — 15 < 31, so the discipline can seat every arrival.',
+      'Hence the register’s method in one line. Compute α first, then the discipline’s price — $1 + \\alpha$ for chaining, $1/(1-\\alpha)$ for probing. And the refusal line α < 1 sorts which prices exist at all.',
     ],
     answer: 'Seven slots: α ≈ 2.14 — chaining 3.14, the probing bound refused (the eighth key’s infinite walk). Thirty-one slots: α ≈ 0.48 — the bound 31/16 ≈ 1.94 (linear 2.0 above it, double 1.53 below it), chaining 1.48. The dial first, the price second, the refusal line α < 1 always.',
   },
 
   {
     kind: 'para',
-    text: '**Witness eight — the rehash walk.** When the dial’s readings stop being honest, the table grows. The rehash takes the seven-slot census and re-seats every key by the same division hash on the new modulus: m = 31. The walk is exactly fifteen re-seats — each key hashed once into the new table, chains rebuilt from scratch — and the cost is O(n), once: not per insert, not per search, once. The dial falls from 2.14 to 0.48, and the chaining price from 3.14 to 1.48. But the honest census keeps the birthday’s warning in view: of the thirty-one slots, 10 are used and 21 stand empty; the used slots hold 6 lone keys and 4 colliding slots; and the longest direct-hash chain is still 3, standing at slot 25. The growth did not abolish the collision — no growth ever does — it moved the average to where the average is honest, and the guarantees remain on average, not per slot.',
+    text: '**Witness eight — the rehash walk.** When the dial’s readings stop being honest, the table grows. The rehash takes the seven-slot census and re-seats every key by the same division hash on the new modulus: m = 31. The walk is exactly fifteen re-seats — each key hashed once into the new table, chains rebuilt from scratch. And the cost is O(n), once. Not per insert. Not per search. Once. The dial falls from 2.14 to 0.48, and the chaining price from 3.14 to 1.48. But the honest census keeps the birthday’s warning in view. Of the thirty-one slots, 10 are used and 21 stand empty. The used slots hold 6 lone keys and 4 colliding slots. And the longest direct-hash chain is still 3, standing at slot 25. The growth did not abolish the collision — no growth ever does. It moved the average to where the average is honest. And the guarantees remain on average, not per slot. Once means once — say it before the register asks.',
   },
 
   {
@@ -3689,18 +3689,18 @@ export const blocks7Rb: Block[] = [
     kind: 'example',
     title: 'Illustration 9. The re-seating walked, and priced',
     steps: [
-      'Take the trigger: the seven-slot census runs at α = 15/7 ≈ 2.14 with the average chaining price 3.14 — the dial’s readings have stopped being honest, so the desk grows the table to the next honest prime, m = 31.',
-      'So, walk the re-seating: every one of the fifteen keys is hashed afresh by the division method on the new modulus — $h_{\\text{new}}(k) = k \\bmod 31$ — and seated in the new table; the chains are rebuilt from scratch, not carried over.',
-      'Now, count the walk: fifteen re-seats, each one hash computation and one seating — the rehash costs O(n), once, and nothing in the table’s later life pays it again.',
-      'Check the honest census on the far side: 10 of 31 slots used — 6 lone keys and 4 colliding slots — with 21 cells standing empty; and the longest direct-hash chain is still 3, standing at slot 25 — the birthday honesty again, on average, not per slot.',
-      'Hence the amortized close: the O(n) rehash is charged across the O(n) inserts that caused it, and the doubling ladder’s arithmetic stays light — the total re-seat work over n inserts sums like a geometric series, so each insert pays O(1) on average, the growth included.',
+      'Take the trigger. The seven-slot census runs at α = 15/7 ≈ 2.14, with the average chaining price 3.14. The dial’s readings have stopped being honest. So the desk grows the table to the next honest prime, m = 31.',
+      'So, walk the re-seating. Every one of the fifteen keys is hashed afresh by the division method on the new modulus — $h_{\\text{new}}(k) = k \\bmod 31$ — and seated in the new table. The chains are rebuilt from scratch, not carried over.',
+      'Now, count the walk. Fifteen re-seats, each one hash computation and one seating. The rehash costs O(n), once — and nothing in the table’s later life pays it again.',
+      'Check the honest census on the far side. 10 of 31 slots used — 6 lone keys and 4 colliding slots — with 21 cells standing empty. And the longest direct-hash chain is still 3, standing at slot 25 — the birthday honesty again, on average, not per slot.',
+      'Hence the amortized close. The O(n) rehash is charged across the O(n) inserts that caused it, and the doubling ladder’s arithmetic stays light. The total re-seat work over n inserts sums like a geometric series, so each insert pays O(1) on average, the growth included.',
     ],
     answer: 'Fifteen re-seats by k mod 31, once — O(n). The dial falls 2.14 → 0.48; the chaining price 3.14 → 1.48; the census: 10 of 31 used, 6 lone, 4 colliding, 21 empty — and the longest chain still 3 at slot 25. Amortized: each insert stays O(1) on average.',
   },
 
   {
     kind: 'para',
-    text: 'The amortized honesty deserves its own recital, because it is the promise’s last defence and the register’s least-understood line. The rehash is expensive — fifteen re-seats, O(n) — and a naive accounting would say the insert that triggered it paid fifteen prices for one booking. The amortized ledger refuses that accounting: the growth happened because many inserts filled the table, so the walk is charged across them all. Better, the growth multiplies the room — 7 → 31 — so the next rehash is far away and far cheaper per key: the total re-seat work over n inserts behaves like a geometric series, which sums to O(n) — a constant per insert. That is the doubling ladder’s arithmetic, kept deliberately light here: the Algorithms book owns the full analysis. The bookkeeping honesty is the point — O(1) on average per insert, with the growth included, is a promise about a ledger, not about any single walk.',
+    text: 'The amortized honesty deserves its own recital. It is the promise’s last defence, and the register’s least-understood line. The rehash is expensive — fifteen re-seats, O(n). A naive accounting would say the insert that triggered it paid fifteen prices for one booking. The amortized ledger refuses that accounting. The growth happened because many inserts filled the table, so the walk is charged across them all. Better still, the growth multiplies the room — 7 → 31 — so the next rehash is far away, and far cheaper per key. The total re-seat work over n inserts behaves like a geometric series, which sums to O(n) — a constant per insert. That is the doubling ladder’s arithmetic, kept deliberately light here: the Algorithms book owns the full analysis. The bookkeeping honesty is the point. O(1) on average per insert, with the growth included, is a promise about a ledger — not about any single walk. Spread the bill, keep the average — that is the whole trick.',
   },
 ]
 
@@ -3722,7 +3722,7 @@ export const blocks7Rc: Block[] = [
 
   {
     kind: 'para',
-    text: 'The GATE CSE Section 4 register does not examine this unit as history; it examines it as craft, and the hash table’s craft arrives in five standing families. Every one of them is answered by a witness this review has just re-run, which is the point of re-running them: the register’s questions are the witnesses with the names changed. Learn the family, recognise the question, reach for the matching drill — the five families, with the drill that owns each, are the census below.',
+    text: 'The GATE CSE Section 4 register does not examine this unit as history. It examines it as craft. And the hash table’s craft arrives in five standing families. Every one of them is answered by a witness this review has just re-run. That is the point of re-running them: the register’s questions are the witnesses, with the names changed. So learn the family, recognise the question, and reach for the matching drill. The five families, with the drill that owns each, are the census below. History asks who and when. Craft asks how and why. This unit is craft. Five families, five drills — count them.',
   },
 
   {
@@ -3741,28 +3741,28 @@ export const blocks7Rc: Block[] = [
     kind: 'callout',
     tone: 'exam',
     title: 'The register’s favourites, named',
-    text: 'Four forms dominate the hash questions the register asks, and all four are censuses. Identification appears as “key k hashes to which slot?” — answered in one line of remainder arithmetic, with Kiran 47187 → slot 0 the standing example and the modulus trap as the follow-up. Probe traces appear as “where does the key land under linear probing?” — answered by the walk, home and step named, never by a memorised landing. The refusal appears as “why can this insert not terminate?” — answered by α < 1 and a full table. And the α arithmetic appears as “given n = 15 and m = 31, the expected probes of an unsuccessful search” — answered by the dial: 1/(1−α) = 31/16 ≈ 1.94, with 1 + α ≈ 1.48 the chaining companion. Practise the censuses; the laws will keep themselves.',
+    text: 'Four forms dominate the hash questions the register asks. And all four are censuses. Identification appears as “key k hashes to which slot?” — answered in one line of remainder arithmetic, with Kiran 47187 → slot 0 the standing example, and the modulus trap as the follow-up. Probe traces appear as “where does the key land under linear probing?” — answered by the walk, home and step named, never by a memorised landing. The refusal appears as “why can this insert not terminate?” — answered by α < 1 and a full table. And the α arithmetic appears as “given n = 15 and m = 31, the expected probes of an unsuccessful search” — answered by the dial: 1/(1−α) = 31/16 ≈ 1.94, with 1 + α ≈ 1.48 the chaining companion. So practise the censuses. The laws will keep themselves.',
   },
 
   {
     kind: 'para',
-    text: 'The second half of the craft census is the book’s one-page ledger of prices, updated for the last time this unit: ten structures, everything the book has shipped, each priced on find-or-peek, on insert-or-build, and named with the law behind the price. Read it the way an engineer reads a catalogue: not as a ranking but as a menu whose columns are questions. The structure you want is the one whose cheap column is the verb you actually perform — and the hash’s row is printed at the foot for exactly one reason: it is the row that answers the desk’s standing question, membership, in one probe.',
+    text: 'The second half of the craft census is the book’s one-page ledger of prices, updated for the last time this unit. Ten structures — everything the book has shipped — each priced on find-or-peek, on insert-or-build, and named with the law behind the price. Read it the way an engineer reads a catalogue. Not as a ranking — as a menu whose columns are questions. The structure you want is the one whose cheap column is the verb you actually perform. And the hash’s row is printed at the foot for exactly one reason: it is the row that answers the desk’s standing question, membership, in one probe. Ten prices, one page — the whole shelf in one look.',
   },
 
   {
     kind: 'figure',
-    caption: 'The cost table — every structure priced so far: the array (O(log n) sorted search, 4 probes at 15; O(n) insert — the ripple), the linked list (O(n) search walking the couplings; the two-write insert), the stack (peek O(1) at the one open end), the queue ring (dequeue O(1) — and 4.2’s waitlist, served by the O(n) scan, its debt paid), the BST (O(h) — 4 balanced, 11 on the spine), the AVL (O(log n) guaranteed, at most 5 hops at 15), the threaded tree (the successor in one hop; inorder O(n), no stack), the B-family (3 node reads at 1,000,000 — the fan-out flattening the tree), the heap (peek O(1); extract-max O(log n) — 2 swaps; build O(n) — 7 against 8), and the hash, this unit’s row in emerald: find O(1) — one probe at α = 0.48 with the bound 1.94 above it; insert O(1) amortized — 15 re-seats charged across the inserts; no order kept — membership the whole promise, the birthday honesty priced.',
+    caption: 'The cost table — every structure priced so far. The array: O(log n) sorted search, 4 probes at 15; O(n) insert — the ripple. The linked list: O(n) search walking the couplings; the two-write insert. The stack: peek O(1) at the one open end. The queue ring: dequeue O(1) — and 4.2’s waitlist, served by the O(n) scan, its debt paid. The BST: O(h) — 4 balanced, 11 on the spine. The AVL: O(log n) guaranteed, at most 5 hops at 15. The threaded tree: the successor in one hop; inorder O(n), no stack. The B-family: 3 node reads at 1,000,000 — the fan-out flattening the tree. The heap: peek O(1); extract-max O(log n) — 2 swaps; build O(n) — 7 against 8. And the hash, this unit’s row in emerald: find O(1) — one probe at α = 0.48 with the bound 1.94 above it; insert O(1) amortized — 15 re-seats charged across the inserts; no order kept — membership the whole promise, the birthday honesty priced.',
     svg: ds7RCostTableSvg(),
   },
 
   {
     kind: 'para',
-    text: 'Read the table row by row and each row is a chapter’s honest confession. The array confesses that computed addresses and the ripple are one contract — and the hash is the array’s own promise rescued from that contract’s memory bill. The linked list confesses the mirror, and its chain is the hash’s first collision discipline. The stack and the ring confess nothing — their disciplines are their speeds. The BST confesses that order without shape is arrival-order roulette; the AVL confesses the price of the guarantee; the threaded tree confesses the waste it recycled; the B-family confesses the medium it serves; the heap confesses that its find is not a search at all. And the hash’s row — the newest — confesses the most interesting limit of all: it keeps no order, so it cannot answer the tree’s question (rank, successor) and it cannot answer the heap’s question (the extreme); what it buys is the named key, in one probe, honestly priced in α. A specialist’s row — and membership is exactly a specialist’s question.',
+    text: 'Read the table row by row. Each row is a chapter’s honest confession. The array confesses that computed addresses and the ripple are one contract — and the hash is the array’s own promise, rescued from that contract’s memory bill. The linked list confesses the mirror, and its chain is the hash’s first collision discipline. The stack and the ring confess nothing — their disciplines are their speeds. The BST confesses that order without shape is arrival-order roulette. The AVL confesses the price of the guarantee. The threaded tree confesses the waste it recycled. The B-family confesses the medium it serves. The heap confesses that its find is not a search at all. And the hash’s row — the newest — confesses the most interesting limit of all. It keeps no order, so it cannot answer the tree’s question (rank, successor), and it cannot answer the heap’s question (the extreme). What it buys is the named key, in one probe, honestly priced in α. A specialist’s row — and membership is exactly a specialist’s question. Ten rows, and each one honest.',
   },
 
   {
     kind: 'para',
-    text: 'A review owes you one honest forecast besides: nothing in this unit decays at the same rate, so the re-practice plan should not treat it as one subject. The census-shaped laws — the division method, the two formulas, the refusal line — are single-glance sentences with receipts, and they keep themselves. What decays fastest is the procedures: the probe traces and the census recitals, which must run under pressure with no intermediate receipt until the last cell lands. Schedule the procedures, not the laws.',
+    text: 'A review owes you one honest forecast besides. Nothing in this unit decays at the same rate, so the re-practice plan should not treat it as one subject. The census-shaped laws — the division method, the two formulas, the refusal line — are single-glance sentences with receipts. They keep themselves. What decays fastest is the procedures: the probe traces and the census recitals, which must run under pressure, with no intermediate receipt, until the last cell lands. So schedule the procedures, not the laws. Little and often beats one long cram — that is how procedures are kept.',
   },
 
   {
@@ -3779,12 +3779,12 @@ export const blocks7Rc: Block[] = [
 
   {
     kind: 'para',
-    text: 'Stand on the doorstep and look back at the act one last time. The second act gave the array three laws: chapter 5 gave it order and the search trees walked logarithms; chapter 6 gave it priority and the heap pinned the extreme to cell 1; chapter 7 gave it address and the desk finds any named PNR in one probe, the cost honestly written in α. That was the act’s project — to make the array answer questions it could not answer as a plain ledger of cells — and the hash closes it because the hash is the array with nothing added: no order law inside the nodes, no heap property, no shape at all. Just the computed address, the collision policy, and the Greek letter that prices them. The promise the whole unit built is exactly the promise the direct address made in the first paragraph — one read — kept honest at a memory bill the desk can actually pay.',
+    text: 'Stand on the doorstep, and look back at the act one last time. The second act gave the array three laws. Chapter 5 gave it order, and the search trees walked logarithms. Chapter 6 gave it priority, and the heap pinned the extreme to cell 1. Chapter 7 gave it address, and the desk finds any named PNR in one probe, the cost honestly written in α. That was the act’s project — to make the array answer questions it could not answer as a plain ledger of cells. And the hash closes it, because the hash is the array with nothing added. No order law inside the nodes. No heap property. No shape at all. Just the computed address, the collision policy, and the Greek letter that prices them. The promise the whole unit built is exactly the promise the direct address made in the first paragraph — one read — kept honest, at a memory bill the desk can actually pay. One read, one price — that is the act’s close.',
   },
 
   {
     kind: 'para',
-    text: 'The third act opens with structures the array cannot host: graphs and sets. A graph is vertices joined by edges — stations joined by track, passengers joined by bookings in common — and its questions are connection questions: is Omkar reachable from Anaya’s booking? what is the shortest route? is the network connected? The hash cannot hear these questions: nothing in a hashed cell knows which other cells it connects to, so the connection answer costs a full scan at best. The graph’s two representations trade cells for speed the way the whole book has traded: the adjacency matrix reserves a cell for every possible edge — V² cells — and answers “is there an edge between these two?” in one read, the direct-address instinct one last time; the adjacency list reserves a cell only for each edge that exists — V + E cells — and gives up the one-read edge test to the traversal’s economy.',
+    text: 'The third act opens with structures the array cannot host: graphs and sets. A graph is vertices joined by edges — stations joined by track, passengers joined by bookings in common. And its questions are connection questions. Is Omkar reachable from Anaya’s booking? What is the shortest route? Is the network connected? The hash cannot hear these questions. Nothing in a hashed cell knows which other cells it connects to, so the connection answer costs a full scan at best. The graph’s two representations trade cells for speed, the way the whole book has traded. The adjacency matrix reserves a cell for every possible edge — V² cells — and answers “is there an edge between these two?” in one read. That is the direct-address instinct, one last time. The adjacency list reserves a cell only for each edge that exists — V + E cells — and gives up the one-read edge test to the traversal’s economy.',
   },
 
   {
@@ -3796,25 +3796,25 @@ export const blocks7Rc: Block[] = [
 
   {
     kind: 'para',
-    text: 'The traversals are the graph’s structure discipline, the counterpart of the heap’s sift and the hash’s probe walk: depth-first search dives along edges and backs out when the track ends; breadth-first search ripples outward in rings of increasing distance. Both touch each vertex once and each edge once on the list representation, which is the traversal law — O(V+E) — the price every graph question rides. And the third structure at the door is the disjoint set — the union-find — which answers “are these two in the same component?” and merges components with a near-constant amortized craft: the same amortized honesty the rehash taught, at the graph’s own door. Named forward, the standing comparison the shelf will build: the hash’s O(1) membership against the graph’s O(V+E) traversal — two different promises about two different question shapes, and the systems that need both keep both.',
+    text: 'The traversals are the graph’s structure discipline — the counterpart of the heap’s sift and the hash’s probe walk. Depth-first search dives along edges, and backs out when the track ends. Breadth-first search ripples outward, in rings of increasing distance. Both touch each vertex once and each edge once on the list representation. That is the traversal law — O(V+E) — the price every graph question rides. And the third structure at the door is the disjoint set — the union-find. It answers “are these two in the same component?” and merges components with a near-constant amortized craft: the same amortized honesty the rehash taught, at the graph’s own door. Named forward, the standing comparison the shelf will build: the hash’s O(1) membership against the graph’s O(V+E) traversal — two different promises about two different question shapes, and the systems that need both keep both. Two walks, one law — each vertex once, each edge once.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 10. The doorstep — the two costs, named forward',
     steps: [
-      'Take the hash’s one probe: the desk asks “is this PNR on the roster?” — one probe at α = 0.48, the bound 1.94 riding above, the double census’s 1.53 under it — membership, the promise this whole unit priced.',
-      'So, ask the hash the graph’s question: “which bookings connect Anaya to Omkar?” — the hash has no edges; nothing in a hashed cell knows about connection, and the answer degrades to scanning everything the desk ever hashed.',
-      'Now, take the graph’s ledger: the adjacency matrix owns V² cells and answers the edge question in one read — the direct-address instinct one last time; the adjacency list owns V + E cells and answers the connection questions in O(V+E), the law both traversals obey.',
-      'Check the discipline named: DFS and BFS, the graph’s traversals — each vertex once, each edge once, the structure discipline the third act rides; and the disjoint-set’s near-constant merges stand beside them, the amortized honesty the rehash taught.',
-      'Hence the forward comparison in one line: the hash’s O(1) answers membership; the graph’s O(V+E) answers connection; the union-find answers component questions in near-constant amortized time — three promises, three structures, and chapter 8 opens by building the second and third.',
+      'Take the hash’s one probe. The desk asks “is this PNR on the roster?” — one probe at α = 0.48, the bound 1.94 riding above, the double census’s 1.53 under it. Membership: the promise this whole unit priced.',
+      'So, ask the hash the graph’s question: “which bookings connect Anaya to Omkar?” The hash has no edges. Nothing in a hashed cell knows about connection. And the answer degrades to scanning everything the desk ever hashed.',
+      'Now, take the graph’s ledger. The adjacency matrix owns V² cells, and answers the edge question in one read — the direct-address instinct one last time. The adjacency list owns V + E cells, and answers the connection questions in O(V+E), the law both traversals obey.',
+      'Check the discipline named. DFS and BFS, the graph’s traversals — each vertex once, each edge once, the structure discipline the third act rides. And the disjoint-set’s near-constant merges stand beside them, the amortized honesty the rehash taught.',
+      'Hence the forward comparison in one line. The hash’s O(1) answers membership. The graph’s O(V+E) answers connection. The union-find answers component questions in near-constant amortized time. Three promises, three structures — and chapter 8 opens by building the second and third.',
     ],
     answer: 'The hash: membership in one probe, no edges, no extremes. The graph: connection in O(V+E) — the matrix’s V² one-read edge test against the list’s V + E traversal economy. The union-find: near-constant components, amortized. Three promises named forward; chapter 8 builds the connection structures.',
   },
 
   {
     kind: 'para',
-    text: 'That is the unit, complete: a promise inherited from the array, compressed by the hash function, answered by two collision disciplines, priced on one dial, and kept honest by amortized growth — four lessons, eight receipts, and a register of witnesses you can now recite cold. The Algorithms book owns the hash-based families’ analysis beyond this register; the Database Management Systems book owns the disk-scale indexes the B+ hand-off named; the Operating Systems book keeps its own hashed tables at the scheduler’s door. The review’s last act is below: five questions to check yourself against, and thirteen drills — the census — to take cold. The valley’s roster is found in one probe; go prove it.',
+    text: 'That is the unit, complete. A promise inherited from the array, compressed by the hash function, answered by two collision disciplines, priced on one dial, and kept honest by amortized growth. Four lessons, eight receipts, and a register of witnesses you can now recite cold. The neighbours stand at their own doors. The Algorithms book owns the hash-based families’ analysis beyond this register. The Database Management Systems book owns the disk-scale indexes the B+ hand-off named. And the Operating Systems book keeps its own hashed tables at the scheduler’s door. The review’s last act is below: five questions to check yourself against, and thirteen drills — the census — to take cold. The valley’s roster is found in one probe. Go prove it.',
   },
 
   {
@@ -3822,7 +3822,7 @@ export const blocks7Rc: Block[] = [
     title: 'Check yourself',
     items: [
       {
-        q: 'The engine seats the fifteen PNRs by the division method, h(k) = k mod 7. Recite the census: which slots hold chains of three, which hold pairs, which hold lone keys — and how many slots collide?',
+        q: 'The engine seats the fifteen PNRs by the division method, h(k) = k mod 7. Recite the census. Which slots hold chains of three? Which hold pairs? Which hold lone keys? And how many slots collide?',
         options: [
           'Slots 0, 2 and 6 hold pairs; slots 3 and 5 hold the chains of three, Bhaskar-Chinmay-Kiran among them; slots 1 and 4 hold lone keys — 4 of 7 slots collide.',
           'Slots 1, 3 and 5 hold the chains of three; slots 0, 2, 4 and 6 hold pairs; no slot holds a lone key — 6 of 7 slots collide.',
@@ -3832,10 +3832,10 @@ export const blocks7Rc: Block[] = [
         ],
         answer: 3,
         explain:
-          'The engine’s census, verbatim: the three-of-a-kind slots are 0, 2 and 6 (Bhaskar-Chinmay-Kiran; Esha-Harsh-Omkar; Farid-Gauri-Indrayani), the pairs sit at 3 (Divya-Jayant) and 5 (Anaya-Niraja), the lone keys at 1 (Mandar) and 4 (Lalita) — and a slot collides whenever it holds more than one key, so the colliding slots are 0, 2, 3, 5 and 6: five of seven — option 3, complete. Option 0 swaps the chains and the pairs — the census’s queues of three stand at 0, 2 and 6 — and then miscounts its own collisions: the pairs’ slots collide too, making 5, not 4. Option 1 moves the chains to the odd slots and abolishes the lone keys — Mandar rides slot 1 and Lalita slot 4, two of the census’s seven facts gone. Option 2 flattens the census to at-most-two — three slots hold queues of three, so the longest chain is 3, not 2 — and its count of 3 misses both pairs and two of the three chains. Option 4 recites the census correctly and then refuses its own arithmetic: five slots hold more than one key, so the colliding count is 5, never 2.',
+          'The engine’s census, verbatim. The three-of-a-kind slots are 0, 2 and 6 (Bhaskar-Chinmay-Kiran; Esha-Harsh-Omkar; Farid-Gauri-Indrayani). The pairs sit at 3 (Divya-Jayant) and 5 (Anaya-Niraja). The lone keys sit at 1 (Mandar) and 4 (Lalita). And a slot collides whenever it holds more than one key. So the colliding slots are 0, 2, 3, 5 and 6: five of seven — option 3, complete. Option 0 swaps the chains and the pairs — the census’s queues of three stand at 0, 2 and 6 — and then miscounts its own collisions: the pairs’ slots collide too, making 5, not 4. Option 1 moves the chains to the odd slots and abolishes the lone keys — Mandar rides slot 1 and Lalita slot 4, two of the census’s seven facts gone. Option 2 flattens the census to at-most-two. But three slots hold queues of three, so the longest chain is 3, not 2 — and its count of 3 misses both pairs and two of the three chains. Option 4 recites the census correctly, and then refuses its own arithmetic: five slots hold more than one key, so the colliding count is 5, never 2.',
       },
       {
-        q: 'The grown ledger holds all fifteen keys in thirty-one slots under open addressing. State the load factor and the unsuccessful-search bound, and place the witnessed averages.',
+        q: 'The grown ledger holds all fifteen keys in thirty-one slots, under open addressing. State the load factor and the unsuccessful-search bound. Then place the witnessed averages against it.',
         options: [
           'α = 31/15 ≈ 2.07 — the ledger is over-full, and the bound 1/(1−α) is negative, so the probing prices are void.',
           'α = 15/31 ≈ 0.48 — the honest half-full register; the bound 1/(1−α) = 31/16 ≈ 1.94, with the linear census 2.0 riding it and the double census 1.53 under it.',
@@ -3845,10 +3845,10 @@ export const blocks7Rc: Block[] = [
         ],
         answer: 1,
         explain:
-          'Read the dial first: α = n/m = 15/31 ≈ 0.48, sixteen of thirty-one cells standing empty; the unsuccessful-search bound is the reciprocal of that empty share, 1/(1−α) = 31/16 = 1.9375 ≈ 1.94 — and the witnesses straddle it: the linear census averaged 2.0, riding the bound from above with clustering’s honest excess, the double census 1.53, staying under it — option 1. Option 0 inverts the ratio (α is keys over slots, not slots over keys) and then reports its own absurdity: a negative bound is the refusal’s signature on an over-full table, not a reading of this half-full ledger. Option 2 quotes the chaining price 1 + α ≈ 1.48 — the successful-search line for the chaining discipline — as if it were open addressing’s bound; the two formulas live on different disciplines. Option 3 hands back the seven-slot table’s α — the reading before the growth, 15/7, not the grown ledger’s. Option 4 confuses witness with law: the linear census’s 2.0 is an engine measurement that happens to sit just above 1.94; the bound is a law under uniform hashing, not a promise that every census equals it.',
+          'Read the dial first: α = n/m = 15/31 ≈ 0.48, with sixteen of thirty-one cells standing empty. The unsuccessful-search bound is the reciprocal of that empty share, 1/(1−α) = 31/16 = 1.9375 ≈ 1.94. And the witnesses straddle it. The linear census averaged 2.0, riding the bound from above with clustering’s honest excess. The double census 1.53 stays under it — option 1. Option 0 inverts the ratio (α is keys over slots, not slots over keys), and then reports its own absurdity: a negative bound is the refusal’s signature on an over-full table, not a reading of this half-full ledger. Option 2 quotes the chaining price 1 + α ≈ 1.48 — the successful-search line for the chaining discipline — as if it were open addressing’s bound. The two formulas live on different disciplines. Option 3 hands back the seven-slot table’s α — the reading before the growth, 15/7, not the grown ledger’s. Option 4 confuses witness with law: the linear census’s 2.0 is an engine measurement that happens to sit just above 1.94. The bound is a law under uniform hashing, not a promise that every census equals it.',
       },
       {
-        q: 'The comparison census: the same fifteen keys, the same m = 31 ledger, linear probing against double hashing. Recite the averages, the cluster, and Omkar’s two bills.',
+        q: 'The comparison census: the same fifteen keys, the same m = 31 ledger — linear probing against double hashing. Recite the averages, the cluster, and Omkar’s two bills.',
         options: [
           'Both disciplines average 2.0 probes — the second hash evens out the individual walks but cannot move the average.',
           'Linear averages 1.53 and double averages 2.0 — the second hash concentrates the walks onto busy lanes.',
@@ -3858,7 +3858,7 @@ export const blocks7Rc: Block[] = [
         ],
         answer: 4,
         explain:
-          'The engine ran both disciplines on identical keys, order and modulus: linear probing spent 30 probes — average exactly 2.0 — with the primary cluster of 6 consecutive occupied cells, and Omkar’s 5 the top bill; double hashing spent 23 — average 1.53 — and found Omkar at the first probe, the key-hashed step moving his walk off the lane the cluster clogged — option 4. Option 0 denies the measured difference: 30 probes against 23 on the same roster is the whole point of the comparison. Option 1 swaps the averages — the improvement belongs to the second hash, whose step depends on the key rather than on the probe number. Option 2 reassigns the cluster: the primary cluster is linear probing’s disease, born of the +1 step that grafts every collided walk onto the same lane; the second hash’s varying step is precisely the cure that breaks the graft. Option 3 keeps half the census and then denies the other half: Omkar’s cure is the engine’s own reading — under double hashing he pays 1, not 5.',
+          'The engine ran both disciplines on identical keys, order and modulus. Linear probing spent 30 probes — average exactly 2.0 — with the primary cluster of 6 consecutive occupied cells, and Omkar’s 5 the top bill. Double hashing spent 23 — average 1.53 — and found Omkar at the first probe, the key-hashed step moving his walk off the lane the cluster clogged — option 4. Option 0 denies the measured difference: 30 probes against 23, on the same roster, is the whole point of the comparison. Option 1 swaps the averages — the improvement belongs to the second hash, whose step depends on the key rather than on the probe number. Option 2 reassigns the cluster: the primary cluster is linear probing’s disease, born of the +1 step that grafts every collided walk onto the same lane. The second hash’s varying step is precisely the cure that breaks the graft. Option 3 keeps half the census, and then denies the other half: Omkar’s cure is the engine’s own reading — under double hashing he pays 1, not 5.',
       },
       {
         q: 'The refusal witness: fifteen keys, seven slots, open addressing. What happens, and what law does the walk name?',
@@ -3871,7 +3871,7 @@ export const blocks7Rc: Block[] = [
         ],
         answer: 0,
         explain:
-          'Seven slots seat seven keys — the table is full at the seventh insert — and the eighth key’s walk never ends: home slot occupied, every neighbour occupied, the modulus wrapping the probe sequence back to the start, cycling forever — the insert cannot land, and the walk names the law: open addressing demands α < 1, a free cell for every arrival, and 15 > 7 refuses it by more than double, while chaining seated the same census at α = 15/7 ≈ 2.14 with the price 1 + α ≈ 3.14 — option 0. Option 1 invents a landing the arithmetic forbids: wrapping returns to cells already occupied, and the modulus only cycles the walk, it never frees a cell. Option 2 names a cost, not a refusal — 3.14 is the chaining price of an over-full table, honestly paid because chains grow past their slots. Option 3 invents a tolerance law open addressing does not have: every cell holds at most one key, so the line is α < 1, not α ≤ 2. Option 4 blames the modulus — 7 is prime and shares no factor with the census; the refusal is about capacity, 15 keys against 7 cells, not about the hash values repeating.',
+          'Seven slots seat seven keys — the table is full at the seventh insert. And the eighth key’s walk never ends. Home slot occupied. Every neighbour occupied. The modulus wraps the probe sequence back to the start, cycling forever. The insert cannot land — and the walk names the law: open addressing demands α < 1, a free cell for every arrival, and 15 > 7 refuses it by more than double. Chaining seated the same census at α = 15/7 ≈ 2.14, with the price 1 + α ≈ 3.14 — option 0. Option 1 invents a landing the arithmetic forbids: wrapping returns to cells already occupied, and the modulus only cycles the walk — it never frees a cell. Option 2 names a cost, not a refusal. 3.14 is the chaining price of an over-full table, honestly paid, because chains grow past their slots. Option 3 invents a tolerance law open addressing does not have: every cell holds at most one key, so the line is α < 1, not α ≤ 2. Option 4 blames the modulus — 7 is prime and shares no factor with the census. The refusal is about capacity, 15 keys against 7 cells, not about the hash values repeating.',
       },
       {
         q: 'The rehash witness: the seven-slot table grows to thirty-one. What does the walk cost, what does the dial do, and what does the honest census find?',
@@ -3884,7 +3884,7 @@ export const blocks7Rc: Block[] = [
         ],
         answer: 0,
         explain:
-          'The growth walk re-seats every key by the same division method on the new modulus — h(k) = k mod 31 — fifteen re-seats, once, O(n); the dial falls 2.14 → 0.48, the chaining price 3.14 → 1.48; and the honest census on the far side: 10 of 31 slots used, 6 lone keys, 4 colliding slots, 21 cells empty, and the longest direct-hash chain still 3, standing at slot 25 — the birthday honesty again, on average, not per slot — option 0. Option 1 promises the growth cannot keep: 21 slots stand empty (only 10 used), and slot 25 still queues three keys — growth moves the average, never the birthday. Option 2 is backwards twice — the keys cannot keep their seats, because k mod 7 and k mod 31 disagree on nearly every key, and α falls as m grows, it does not rise. Option 3 mischarges the ledger: the amortized honesty divides the O(n) walk across all the inserts that filled the table, not onto the one insert that triggered it — that spreading is exactly what keeps every insert O(1) on average. Option 4 swaps the hash: the rehash keeps the division method; the multiplication constant A ≈ 0.618 names the other function the chapter taught, not a rehash replacement.',
+          'The growth walk re-seats every key by the same division method on the new modulus — h(k) = k mod 31 — fifteen re-seats, once, O(n). The dial falls 2.14 → 0.48, and the chaining price 3.14 → 1.48. And the honest census on the far side: 10 of 31 slots used, 6 lone keys, 4 colliding slots, 21 cells empty, and the longest direct-hash chain still 3, standing at slot 25 — the birthday honesty again, on average, not per slot — option 0. Option 1 promises the growth cannot keep: 21 slots stand empty (only 10 used), and slot 25 still queues three keys. Growth moves the average, never the birthday. Option 2 is backwards twice. The keys cannot keep their seats, because k mod 7 and k mod 31 disagree on nearly every key. And α falls as m grows — it does not rise. Option 3 mischarges the ledger: the amortized honesty divides the O(n) walk across all the inserts that filled the table, not onto the one insert that triggered it. That spreading is exactly what keeps every insert O(1) on average. Option 4 swaps the hash: the rehash keeps the division method. The multiplication constant A ≈ 0.618 names the other function the chapter taught, not a rehash replacement.',
       },
     ],
   },
@@ -3897,61 +3897,61 @@ export const blocks7Rc: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'R1 (7.1). Hash-function identification, cold. The engine hashes by h(k) = k mod 7. Recite the full slot census — which slots hold chains of three, which hold pairs, which hold lone keys — then place Kiran 47187 exactly, and say why his position is the worst-case walk.',
+            q: 'R1 (7.1). Hash-function identification, cold. The engine hashes by h(k) = k mod 7. Recite the full slot census — which slots hold chains of three, which hold pairs, which hold lone keys. Then place Kiran 47187 exactly, and say why his position is the worst-case walk.',
             solution: [
-              'Take the roster: fifteen PNRs, Anaya 41207 the lowest and Omkar 49751 the highest, all hashed by the division method $h(k) = k \\bmod 7$ into seven slots.',
+              'Take the roster. Fifteen PNRs — Anaya 41207 the lowest and Omkar 49751 the highest — all hashed by the division method $h(k) = k \\bmod 7$ into seven slots.',
               'So, recite the chains of three: slot 0 queues Bhaskar, Chinmay, Kiran; slot 2 queues Esha, Harsh, Omkar; slot 6 queues Farid, Gauri, Indrayani.',
-              'Now, the pairs and the lone keys: slot 3 holds Divya with Jayant; slot 5 holds Anaya with Niraja; slot 1 holds Mandar alone; slot 4 holds Lalita alone — 3 + 3 + 3 + 2 + 2 + 1 + 1 = 15 keys seated.',
-              'Check Kiran: $47187 = 7 \\times 6741$ exactly, so $h(47187) = 0$ — Kiran rides slot 0, third in the queue of three behind Bhaskar and Chinmay.',
-              'Hence the worst-case walk: a chaining search for Kiran probes the slot once, then walks the chain — Bhaskar, Chinmay, Kiran — three chain steps, the census’s longest chain and the unit’s standing worst case.',
+              'Now, the pairs and the lone keys. Slot 3 holds Divya with Jayant. Slot 5 holds Anaya with Niraja. Slot 1 holds Mandar alone. Slot 4 holds Lalita alone. And 3 + 3 + 3 + 2 + 2 + 1 + 1 = 15 keys seated.',
+              'Check Kiran. $47187 = 7 \\times 6741$ exactly, so $h(47187) = 0$ — Kiran rides slot 0, third in the queue of three, behind Bhaskar and Chinmay.',
+              'Hence the worst-case walk. A chaining search for Kiran probes the slot once, then walks the chain — Bhaskar, Chinmay, Kiran — three chain steps. That is the census’s longest chain, and the unit’s standing worst case.',
             ],
             answer:
               'Chains of three at 0 (Bhaskar, Chinmay, Kiran), 2 (Esha, Harsh, Omkar) and 6 (Farid, Gauri, Indrayani); pairs at 3 (Divya, Jayant) and 5 (Anaya, Niraja); lone keys at 1 (Mandar) and 4 (Lalita) — 5 of 7 slots collide. Kiran 47187 = 7 × 6741, slot 0, third in the chain: the worst-case walk of three.',
           },
           {
-            q: 'R2 (7.2). The chaining arithmetic, cold. On the seven-slot census, state the load factor, the average chaining price, and the worst-case walk — then say why chaining tolerates an over-full table where open addressing cannot.',
+            q: 'R2 (7.2). The chaining arithmetic, cold. On the seven-slot census, state the load factor, the average chaining price, and the worst-case walk. Then say why chaining tolerates an over-full table, where open addressing cannot.',
             solution: [
-              'Take the counts: n = 15 keys, m = 7 slots — the table is over-full before any policy is even chosen.',
+              'Take the counts. n = 15 keys, m = 7 slots — the table is over-full before any policy is even chosen.',
               'So, read the dial: $\\alpha = n/m = 15/7 \\approx 2.14$ — more keys than slots, α above 1.',
               'Now, price the discipline: the chaining search costs $1 + \\alpha \\approx 3.14$ — one probe to the slot, then the chain’s share of the walking.',
               'Check the worst case: the longest chain in the census is 3 — Kiran’s queue at slot 0 — so the worst walk costs one probe plus three chain steps.',
-              'Hence the tolerance: a chain is a linked list and grows past its slot without limit, so α > 1 merely lengthens the queues; open addressing seats every key in a table cell, so a free cell must exist for every arrival — α < 1 — and 15 > 7 is the refusal witnessed.',
+              'Hence the tolerance. A chain is a linked list, and it grows past its slot without limit — so α > 1 merely lengthens the queues. Open addressing seats every key in a table cell, so a free cell must exist for every arrival — α < 1. And 15 > 7 is the refusal witnessed.',
             ],
             answer:
               'α = 15/7 ≈ 2.14; the chaining price 1 + α ≈ 3.14; the worst walk 3 (Kiran, slot 0). Chaining tolerates α > 1 because chains grow past their slots; open addressing demands α < 1 — a free cell per arrival — and refuses 15 keys into 7.',
           },
           {
-            q: 'R3 (7.3). The load-factor arithmetic, cold. The grown ledger holds 15 keys in 31 slots. Compute α, the unsuccessful-search bound, and set the two witnessed averages against the bound — then price the chaining search on the same ledger.',
+            q: 'R3 (7.3). The load-factor arithmetic, cold. The grown ledger holds 15 keys in 31 slots. Compute α and the unsuccessful-search bound. Set the two witnessed averages against the bound. Then price the chaining search on the same ledger.',
             solution: [
               'Take the counts: n = 15 keys, m = 31 slots — the honest half-full register.',
               'So, read the dial: $\\alpha = 15/31 \\approx 0.48$ — sixteen of thirty-one cells standing empty.',
               'Now, take the bound: $1/(1-\\alpha) = 1/(1-15/31) = 1/(16/31) = 31/16 = 1.9375 \\approx 1.94$ — the unsuccessful search’s at-most price.',
-              'Check the witnesses against it: the linear census averaged exactly 2.0 — riding the bound from above, the primary cluster’s honest excess; the double census averaged 1.53 — under the bound, the second hash spending the walk more honestly.',
+              'Check the witnesses against it. The linear census averaged exactly 2.0 — riding the bound from above, the primary cluster’s honest excess. The double census averaged 1.53 — under the bound, the second hash spending the walk more honestly.',
               'Hence the chaining companion on the same ledger: $1 + \\alpha = 1 + 0.48 \\approx 1.48$ — four numbers off one dial: 1.48, 1.53, 1.94, 2.0.',
             ],
             answer:
               'α = 15/31 ≈ 0.48; the bound 31/16 = 1.9375 ≈ 1.94. Linear 2.0 rides the bound; double 1.53 stays under it; chaining on the same ledger reads 1 + 0.48 ≈ 1.48.',
           },
           {
-            q: 'R4 (7.2). The linear census, cold. Recite the fifteen probe bills on the m = 31 linear table, compute the average, name the three most expensive walks — and explain Omkar’s bill as the cluster’s price.',
+            q: 'R4 (7.2). The linear census, cold. Recite the fifteen probe bills on the m = 31 linear table. Compute the average. Name the three most expensive walks. And explain Omkar’s bill as the cluster’s price.',
             solution: [
               'Take the census in arrival order: Anaya 1, Bhaskar 1, Chinmay 2, Divya 1, Esha 1, Farid 1, Gauri 2, Harsh 2, Indrayani 3, Jayant 2, Kiran 2, Lalita 3, Mandar 2, Niraja 2, Omkar 5.',
-              'So, total and average: the bills sum to 30 probes across 15 keys — $30/15 = 2.0$ exactly, the linear discipline’s price on this roster.',
-              'Now, the expensive walks: Omkar’s 5, then Indrayani’s 3 and Lalita’s 3 — the three bills above the average, all paid late in the arrival order as the table filled.',
-              'Check the structure behind the top bill: the primary cluster — the longest run of consecutive occupied cells after the fifteen inserts — measures exactly 6, and Omkar’s walk crossed it: home slot occupied, three neighbours occupied, the landing at the fifth probe.',
-              'Hence the mechanism: the +1 step grafts every collided walk onto the same lane, keys sharing a home share the whole walk, and each landing lengthens the run — Omkar, arriving last, paid the cluster the fourteen earlier arrivals built.',
+              'So, total and average. The bills sum to 30 probes across 15 keys — $30/15 = 2.0$ exactly, the linear discipline’s price on this roster.',
+              'Now, the expensive walks. Omkar’s 5, then Indrayani’s 3 and Lalita’s 3 — the three bills above the average, all paid late in the arrival order as the table filled.',
+              'Check the structure behind the top bill. The primary cluster — the longest run of consecutive occupied cells after the fifteen inserts — measures exactly 6. And Omkar’s walk crossed it: home slot occupied, three neighbours occupied, the landing at the fifth probe.',
+              'Hence the mechanism. The +1 step grafts every collided walk onto the same lane, so keys sharing a home share the whole walk — and each landing lengthens the run. Omkar, arriving last, paid the cluster the fourteen earlier arrivals built.',
             ],
             answer:
               'Bills: Anaya 1, Bhaskar 1, Chinmay 2, Divya 1, Esha 1, Farid 1, Gauri 2, Harsh 2, Indrayani 3, Jayant 2, Kiran 2, Lalita 3, Mandar 2, Niraja 2, Omkar 5 — total 30, average 2.0. Dearest: Omkar 5, Indrayani 3, Lalita 3. The primary cluster of 6 priced Omkar’s walk: home and three neighbours taken, landing at probe 5.',
           },
           {
-            q: 'R5 (7.1). The direct-address bill, cold. State what direct addressing promises for the fifteen-PNR roster, compute the array it demands, and name the honest waste — then say what the hash function does to the bill.',
+            q: 'R5 (7.1). The direct-address bill, cold. State what direct addressing promises for the fifteen-PNR roster. Compute the array it demands. Name the honest waste. Then say what the hash function does to the bill.',
             solution: [
-              'Take the promise: chapter 2’s array with the key as the index — a cell reserved for every possible key, and any named key’s question answered in one read, worst case O(1), no average-case asterisk.',
-              'So, compute the demand: the roster’s PNRs run 41207 (Anaya) to 49751 (Omkar); key-as-index addressing must span cells 0 through 49751 — that is $49751 + 1 = 49{,}752$ slots.',
-              'Now, name the waste: 15 passengers seated against 49,752 cells — $49{,}752 - 15 = 49{,}737$ standing empty forever.',
-              'Check the compression: the division hash $h(k) = k \\bmod 7$ folds the same roster into 7 slots — the bill falls from 49,752 cells to 7 — and the fold’s price is the collision: 5 of 7 slots now share, three of them with chains of three.',
-              'Hence the trade the whole unit prices: the one-read promise is bought either with memory (the direct address, 49,752 slots) or with a collision policy (the hash table, 7 slots and the birthday honesty) — the hash table is the second purchase.',
+              'Take the promise. Chapter 2’s array, with the key as the index — a cell reserved for every possible key, and any named key’s question answered in one read, worst case O(1), no average-case asterisk.',
+              'So, compute the demand. The roster’s PNRs run 41207 (Anaya) to 49751 (Omkar). Key-as-index addressing must span cells 0 through 49751 — that is $49751 + 1 = 49{,}752$ slots.',
+              'Now, name the waste. 15 passengers seated against 49,752 cells — $49{,}752 - 15 = 49{,}737$ standing empty forever.',
+              'Check the compression. The division hash $h(k) = k \\bmod 7$ folds the same roster into 7 slots, and the bill falls from 49,752 cells to 7. But the fold’s price is the collision: 5 of 7 slots now share, three of them with chains of three.',
+              'Hence the trade the whole unit prices. The one-read promise is bought either with memory (the direct address, 49,752 slots) or with a collision policy (the hash table, 7 slots and the birthday honesty). The hash table is the second purchase.',
             ],
             answer:
               'Direct addressing: one read, worst case — at 49,752 slots for 15 passengers, 49,737 of them empty. The hash function compresses to 7 slots at the price of the collision: 5 of 7 slots colliding, chains of three — the promise kept, the bill restructured.',
@@ -3962,56 +3962,56 @@ export const blocks7Rc: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'R6 (7.1). The birthday census, cold. Compute the probability that among 23 people two share a birthday across 365 days — name the engine’s product — and state the hashing moral in one clause.',
+            q: 'R6 (7.1). The birthday census, cold. Compute the probability that, among 23 people, two share a birthday across 365 days. Name the engine’s product. And state the hashing moral in one clause.',
             solution: [
-              'Take the complement: no two of the 23 share a day — the first person takes any of 365 days, and the i-th newcomer then avoids all earlier people with probability $1 - i/365$.',
-              'So, multiply the avoidances — the 22 factors from $1 - 1/365$ up to $1 - 22/365$ — and the product, the chance that nobody shares anything with anybody, is about 0.4927.',
-              'Now, take the complement of that: $1 - 0.4927 = 0.5073$ — a 50.7% chance of at least one shared birthday, at only 23 people.',
-              'Check the scale: 23 people is barely 6% of the 365 days — the crowd is nowhere near filling the calendar, yet the collision coin has already flipped past half.',
-              'Hence the hashing moral: keys are people and slots are days, the same arithmetic runs on every insert — collisions arrive long before the table fills, so the collision policy is load-bearing from the first key.',
+              'Take the complement: no two of the 23 share a day. The first person takes any of 365 days. And the i-th newcomer then avoids all earlier people with probability $1 - i/365$.',
+              'So, multiply the avoidances — the 22 factors from $1 - 1/365$ up to $1 - 22/365$. The product, the chance that nobody shares anything with anybody, is about 0.4927.',
+              'Now, take the complement of that: $1 - 0.4927 = 0.5073$. A 50.7% chance of at least one shared birthday, at only 23 people.',
+              'Check the scale. 23 people is barely 6% of the 365 days — the crowd is nowhere near filling the calendar, yet the collision coin has already flipped past half.',
+              'Hence the hashing moral. Keys are people, and slots are days. The same arithmetic runs on every insert — collisions arrive long before the table fills. So the collision policy is load-bearing from the first key.',
             ],
             answer:
               'P(shared birthday among 23) = 1 − ∏(1 − i/365) = 1 − 0.4927 = 0.5073 — 50.7%, at 23 people on 365 days. The moral: the hash table collides early by arithmetic, not by bad luck — the policy must exist from the first insert.',
           },
           {
-            q: 'R7 (7.2). The refusal witnessed, cold. Fifteen keys, seven slots, open addressing. Walk the eighth key’s insert, state the law the walk names, and price the same census under chaining instead.',
+            q: 'R7 (7.2). The refusal witnessed, cold. Fifteen keys, seven slots, open addressing. Walk the eighth key’s insert. State the law the walk names. And price the same census under chaining instead.',
             solution: [
               'Take the state: seven slots, seven keys already seated — the table is full at the seventh insert, α = 1, no free cell anywhere.',
-              'So, walk the eighth key: probe 1 the home slot — occupied; the linear step to the next — occupied; and so on through all seven cells, each probe finding what the last one found.',
-              'Now, watch the wrap: after the seventh cell the modulus returns the walk to the home slot — the probe sequence cycles, and the insert can never land: the loop does not terminate.',
-              'Check the law: open addressing demands α < 1 — a free cell must exist for every arrival — and the roster’s 15 > 7 refuses it by more than double.',
-              'Hence the chaining price of the same census: chains grow past their slots, so α = 15/7 ≈ 2.14 is tolerated at $1 + \\alpha \\approx 3.14$ average, the worst walk 3 — over-full, honest, no refusal.',
+              'So, walk the eighth key. Probe 1, the home slot — occupied. The linear step to the next — occupied. And so on through all seven cells, each probe finding what the last one found.',
+              'Now, watch the wrap. After the seventh cell, the modulus returns the walk to the home slot. The probe sequence cycles, and the insert can never land: the loop does not terminate.',
+              'Check the law. Open addressing demands α < 1 — a free cell must exist for every arrival. And the roster’s 15 > 7 refuses it by more than double.',
+              'Hence the chaining price of the same census. Chains grow past their slots, so α = 15/7 ≈ 2.14 is tolerated at $1 + \\alpha \\approx 3.14$ average, the worst walk 3 — over-full, honest, no refusal.',
             ],
             answer:
               'Fills at the seventh insert; the eighth key probes h(k), h(k)+1 … h(k)+6, wraps, and cycles forever — the law is α < 1, refused by 15 > 7. Chaining prices the same census: α = 15/7 ≈ 2.14, average 1 + α ≈ 3.14, worst chain 3.',
           },
           {
-            q: 'R8 (7.2). The two probe censuses side by side, cold. On the same m = 31 ledger, recite the double-hashing census, compute its average, and set it against the linear census — then explain why one key pays more under the better discipline.',
+            q: 'R8 (7.2). The two probe censuses side by side, cold. On the same m = 31 ledger, recite the double-hashing census and compute its average. Set it against the linear census. Then explain why one key pays more under the better discipline.',
             solution: [
               'Take the double census in arrival order: Anaya 1, Bhaskar 1, Chinmay 3, Divya 1, Esha 1, Farid 1, Gauri 3, Harsh 3, Indrayani 2, Jayant 2, Kiran 1, Lalita 1, Mandar 1, Niraja 1, Omkar 1.',
-              'So, total and average: the bills sum to 23 probes across 15 keys — $23/15 \\approx 1.53$, against the linear census’s 30 probes and 2.0.',
-              'Now, the per-key honesty: Chinmay pays 3 under double hashing against 2 under linear probing — a key-hashed step can land a walk on a busier lane than +1 would have; the discipline buys the average, not every bill.',
-              'Check the cured extreme: Omkar’s bill falls from 5 to 1 — the second hash’s step moved his walk off the crowded lane, and the primary cluster’s graft (keys sharing a home sharing the whole walk) is exactly what the varying step breaks.',
-              'Hence the comparison census on one plate: chaining at $1 + \\alpha \\approx 3.14$ on the over-full seven-slot table, linear at 2.0 with the 6-cluster, double at 1.53 — one roster, three disciplines, the costs named.',
+              'So, total and average. The bills sum to 23 probes across 15 keys — $23/15 \\approx 1.53$, against the linear census’s 30 probes and 2.0.',
+              'Now, the per-key honesty. Chinmay pays 3 under double hashing, against 2 under linear probing — a key-hashed step can land a walk on a busier lane than +1 would have. The discipline buys the average, not every bill.',
+              'Check the cured extreme. Omkar’s bill falls from 5 to 1 — the second hash’s step moved his walk off the crowded lane. And the primary cluster’s graft (keys sharing a home sharing the whole walk) is exactly what the varying step breaks.',
+              'Hence the comparison census on one plate. Chaining at $1 + \\alpha \\approx 3.14$ on the over-full seven-slot table; linear at 2.0 with the 6-cluster; double at 1.53 — one roster, three disciplines, the costs named.',
             ],
             answer:
               'Double census: 23 probes, average ≈ 1.53 (linear: 30, 2.0). Chinmay pays 3 against linear’s 2 — the average is bought, not every bill; Omkar falls 5 → 1, the key-hashed step moving his walk off the crowded lane. Chaining 3.14 · linear 2.0 · double 1.53 — the comparison census.',
             figures: [
               {
                 caption:
-                  'The fresh probe drill plate for this solution: Omkar 49751’s two walks on the thirty-one-slot ledger. Above, the linear walk — home slot and three neighbours occupied, badges 1 to 5, the landing at the fifth probe, the walk crossing the primary cluster whose longest run of consecutive occupied cells is 6. Below, the double walk — the home slot free at the first probe, the second hash’s step having moved him off the crowded lane. The census panel prices both disciplines: linear average 2.0 with Omkar’s 5 the top bill; double average 1.53 with Omkar at 1.',
+                  'The fresh probe drill plate for this solution: Omkar 49751’s two walks on the thirty-one-slot ledger. Above, the linear walk — home slot and three neighbours occupied, badges 1 to 5, the landing at the fifth probe, the walk crossing the primary cluster whose longest run of consecutive occupied cells is 6. Below, the double walk — the home slot free at the first probe, with the second hash’s step having moved him off the crowded lane. The census panel prices both disciplines: linear average 2.0, with Omkar’s 5 the top bill; double average 1.53, with Omkar at 1.',
                 svg: ds7RProbeDrillSvg(),
               },
             ],
           },
           {
-            q: 'R9 (7.1). The slot census, drawn and covered. Cover the plate and recite: the chain at slot 0, the two other chains of three, the pairs, the lone keys — then read the collision count, the load factor, and the worst-case walk off the drawing.',
+            q: 'R9 (7.1). The slot census, drawn and covered. Cover the plate and recite: the chain at slot 0, the two other chains of three, the pairs, the lone keys. Then read the collision count, the load factor, and the worst-case walk off the drawing.',
             solution: [
               'Take the plate: the seven-slot table, every chain drawn as a linked list — slot 0’s queue first.',
-              'So, recite slot 0: Bhaskar → Chinmay → Kiran 47187 — a chain of three, Kiran third; the other chains of three stand at slot 2 (Esha → Harsh → Omkar) and slot 6 (Farid → Gauri → Indrayani).',
+              'So, recite slot 0: Bhaskar → Chinmay → Kiran 47187 — a chain of three, Kiran third. The other chains of three stand at slot 2 (Esha → Harsh → Omkar) and slot 6 (Farid → Gauri → Indrayani).',
               'Now, the pairs and the lone keys: slot 3 holds Divya → Jayant; slot 5 holds Anaya → Niraja; slot 1 holds Mandar alone; slot 4 holds Lalita alone.',
-              'Check the census arithmetic: 15 keys seated — 3 + 3 + 3 + 2 + 2 + 1 + 1 — with slots 0, 2, 3, 5 and 6 holding more than one key: 5 of 7 collide, and $\\alpha = 15/7 \\approx 2.14$.',
-              'Hence the worst-case walk off the drawing: the longest chain is 3 at slot 0, with Kiran third — one probe to the slot, three chain steps — and the average chaining price $1 + \\alpha \\approx 3.14$.',
+              'Check the census arithmetic. 15 keys seated — 3 + 3 + 3 + 2 + 2 + 1 + 1 — with slots 0, 2, 3, 5 and 6 holding more than one key: 5 of 7 collide, and $\\alpha = 15/7 \\approx 2.14$.',
+              'Hence the worst-case walk off the drawing. The longest chain is 3 at slot 0, with Kiran third — one probe to the slot, three chain steps. And the average chaining price is $1 + \\alpha \\approx 3.14$.',
             ],
             answer:
               'Slot 0: Bhaskar, Chinmay, Kiran 47187 (Kiran third). Chains of three also at 2 (Esha, Harsh, Omkar) and 6 (Farid, Gauri, Indrayani); pairs at 3 (Divya, Jayant) and 5 (Anaya, Niraja); lone keys at 1 (Mandar) and 4 (Lalita). 5 of 7 collide; α = 15/7 ≈ 2.14; worst walk 3; 1 + α ≈ 3.14.',
@@ -4029,25 +4029,25 @@ export const blocks7Rc: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'R10 (7.3). The rehash, cold and priced. Walk the growth 7 → 31: what is re-seated and by what hash, what does the walk cost, what does the honest census find — and why does the O(n) bill leave the insert at O(1) on average?',
+            q: 'R10 (7.3). The rehash, cold and priced. Walk the growth 7 → 31. What is re-seated, and by what hash? What does the walk cost? What does the honest census find? And why does the O(n) bill leave the insert at O(1) on average?',
             solution: [
-              'Take the trigger: the seven-slot census runs at α = 15/7 ≈ 2.14 — over-full, chains of three, the average 3.14 — so the desk grows the table to the next honest modulus, m = 31.',
-              'So, walk the re-seating: every one of the fifteen keys is hashed afresh by the same division method on the new modulus, $h_{\\text{new}}(k) = k \\bmod 31$, and seated in the new table — the chains are rebuilt from scratch, not carried over.',
-              'Now, count and read the far side: fifteen re-seats, each one hash and one seating — O(n), once — and the honest census finds 10 of 31 slots used (6 lone keys, 4 colliding slots, 21 empty) with the longest direct-hash chain still 3, standing at slot 25.',
-              'Check the dial: α falls 2.14 → 0.48, and the chaining price falls 3.14 → 1.48 — the growth bought exactly that reading.',
-              'Hence the amortized honesty: the O(n) walk is charged across the O(n) inserts that caused it, and because the ladder grows m geometrically, the total re-seat work over n inserts sums like a geometric series to O(n) — a constant per insert, the growth included.',
+              'Take the trigger. The seven-slot census runs at α = 15/7 ≈ 2.14 — over-full, chains of three, the average 3.14. So the desk grows the table to the next honest modulus, m = 31.',
+              'So, walk the re-seating. Every one of the fifteen keys is hashed afresh by the same division method on the new modulus, $h_{\\text{new}}(k) = k \\bmod 31$, and seated in the new table. The chains are rebuilt from scratch, not carried over.',
+              'Now, count and read the far side. Fifteen re-seats, each one hash and one seating — O(n), once. And the honest census finds 10 of 31 slots used (6 lone keys, 4 colliding slots, 21 empty), with the longest direct-hash chain still 3, standing at slot 25.',
+              'Check the dial. α falls 2.14 → 0.48, and the chaining price falls 3.14 → 1.48 — the growth bought exactly that reading.',
+              'Hence the amortized honesty. The O(n) walk is charged across the O(n) inserts that caused it. And because the ladder grows m geometrically, the total re-seat work over n inserts sums like a geometric series to O(n) — a constant per insert, the growth included.',
             ],
             answer:
               'Fifteen re-seats by k mod 31, once — O(n). Census: 10 of 31 used, 6 lone keys, 4 colliding slots, longest chain still 3 at slot 25; α falls 2.14 → 0.48, the chaining price 3.14 → 1.48. Amortized across the inserts that filled the table, every insert stays O(1) on average.',
           },
           {
-            q: 'R11 (7.3). The α arithmetic, the register’s standing form. Given (a) n = 15, m = 7 with chaining, and (b) n = 15, m = 31 with open addressing — compute α, the chaining price 1 + α, and the unsuccessful-search bound 1/(1−α) where it exists; state where the bound refuses to exist and why.',
+            q: 'R11 (7.3). The α arithmetic, the register’s standing form. Given (a) n = 15, m = 7 with chaining, and (b) n = 15, m = 31 with open addressing — compute α, the chaining price 1 + α, and the unsuccessful-search bound 1/(1−α) where it exists. State where the bound refuses to exist, and why.',
             solution: [
-              'Take (a): $\\alpha = 15/7 \\approx 2.14$ — the chaining price $1 + \\alpha \\approx 3.14$; and the bound $1/(1-\\alpha)$ does not exist here, because $1 - \\alpha$ is negative — the open-addressing prices are void on an over-full table.',
-              'So, read that refusal arithmetically: the bound is the reciprocal of the empty share, and on a table with more keys than slots the empty share is negative — the eighth key’s infinite walk is this sign made flesh.',
+              'Take (a). $\\alpha = 15/7 \\approx 2.14$ — the chaining price $1 + \\alpha \\approx 3.14$. And the bound $1/(1-\\alpha)$ does not exist here, because $1 - \\alpha$ is negative: the open-addressing prices are void on an over-full table.',
+              'So, read that refusal arithmetically. The bound is the reciprocal of the empty share. On a table with more keys than slots, the empty share is negative — and the eighth key’s infinite walk is this sign made flesh.',
               'Now, take (b): $\\alpha = 15/31 \\approx 0.48$ — the empty share is $16/31$, so the bound is $1/(1-\\alpha) = 31/16 = 1.9375 \\approx 1.94$.',
-              'Check the witnesses on the dial: the linear census 2.0 rides the bound from above (the primary cluster’s excess over the uniform-hashing law); the double census 1.53 stays under it; the chaining companion on the same ledger is $1 + 0.48 \\approx 1.48$.',
-              'Hence the method in one line: compute α first, then the discipline’s price — $1 + \\alpha$ for chaining, $1/(1-\\alpha)$ for probing — and the refusal line α < 1 sorts which prices exist at all.',
+              'Check the witnesses on the dial. The linear census 2.0 rides the bound from above (the primary cluster’s excess over the uniform-hashing law). The double census 1.53 stays under it. And the chaining companion on the same ledger is $1 + 0.48 \\approx 1.48$.',
+              'Hence the method in one line. Compute α first, then the discipline’s price — $1 + \\alpha$ for chaining, $1/(1-\\alpha)$ for probing. And the refusal line α < 1 sorts which prices exist at all.',
             ],
             answer:
               '(a) α ≈ 2.14: chaining 3.14; the bound refused — 1 − α is negative, the over-full table’s signature. (b) α ≈ 0.48: the bound 31/16 ≈ 1.94, chaining 1.48. The bound exists exactly while α < 1; the refusal line sorts the disciplines before any price is quoted.',
@@ -4055,23 +4055,23 @@ export const blocks7Rc: Block[] = [
           {
             q: 'R12 (7.1). Identification and the modulus trap. (a) Place Kiran 47187 under h(k) = k mod 7, showing the arithmetic. (b) Name the chapter’s two hash methods and their constants. (c) State the good-modulus law, and say what a power-of-two modulus would do to the PNRs.',
             solution: [
-              'Take (a): $47187 = 7 \\times 6741$ exactly — the division is clean, so $h(47187) = 0$: Kiran rides slot 0, third in the queue behind Bhaskar and Chinmay, the census’s worst-case walk.',
-              'So, take (b): the division method, $h(k) = k \\bmod m$ — the chapter’s witnesses m = 7 and m = 31 — and the multiplication method, the fractional multiply with the constant A ≈ 0.618, the golden ratio’s neighbour.',
-              'Now, take (c): the good modulus is a prime not close to a power of two — the chapter’s 7 and 31 are the honest witnesses.',
-              'Check the trap: a power-of-two modulus keeps only the low bits of the key — with the PNRs, the leading digits would vanish from the hash, and the census would become an accident of whatever the low bits happened to hold.',
-              'Hence the register’s two standing forms answered: “given h and k, the slot” — one division with remainder — and “which modulus, and why” — prime, not close to a power of two, so every part of the key does its share of the work.',
+              'Take (a). $47187 = 7 \\times 6741$ exactly — the division is clean, so $h(47187) = 0$: Kiran rides slot 0, third in the queue behind Bhaskar and Chinmay, the census’s worst-case walk.',
+              'So, take (b). The division method, $h(k) = k \\bmod m$ — the chapter’s witnesses m = 7 and m = 31. And the multiplication method, the fractional multiply with the constant A ≈ 0.618, the golden ratio’s neighbour.',
+              'Now, take (c). The good modulus is a prime not close to a power of two — and the chapter’s 7 and 31 are the honest witnesses.',
+              'Check the trap. A power-of-two modulus keeps only the low bits of the key. With the PNRs, the leading digits would vanish from the hash — and the census would become an accident of whatever the low bits happened to hold.',
+              'Hence the register’s two standing forms answered. “Given h and k, the slot” — one division with remainder. And “which modulus, and why” — prime, not close to a power of two, so every part of the key does its share of the work.',
             ],
             answer:
               '(a) 47187 = 7 × 6741, so slot 0 — Kiran third in the chain. (b) Division, k mod m (witnesses 7 and 31); multiplication, the fractional multiply with A ≈ 0.618. (c) A prime not close to a power of two — a power-of-two modulus keeps only the low bits, and the PNRs’ leading digits would vanish.',
           },
           {
-            q: 'R13 (the doorstep). Chapter 8, named forward. State what the hash answers in one probe that the graph cannot, set the adjacency matrix against the adjacency list with their cell counts, name the two traversals and their law, and state the disjoint-set’s craft.',
+            q: 'R13 (the doorstep). Chapter 8, named forward. State what the hash answers in one probe that the graph cannot. Set the adjacency matrix against the adjacency list, with their cell counts. Name the two traversals and their law. And state the disjoint-set’s craft.',
             solution: [
-              'Take the hash’s specialty: membership — the named PNR found in one probe at α = 0.48, the promise this whole unit priced; a graph answers no named-key question in one step, because its questions are connections, priced by traversal.',
-              'So, set the representations: the adjacency matrix reserves a cell for every possible edge — V² cells, the edge test one read, the direct-address instinct one last time; the adjacency list reserves a cell only for each existing edge — V + E cells — and gives up the one-read test to the traversal’s economy.',
-              'Now, name the traversals: depth-first search, diving and backing out; breadth-first search, rippling outward in rings — both touch each vertex once and each edge once on the list, which is the law O(V+E).',
-              'Check the third structure: the disjoint-set — union-find — answers “same component?” and merges components in near-constant amortized time, the same amortized honesty the rehash taught, at the graph’s own door.',
-              'Hence the forward comparison named: the hash’s O(1) membership against the graph’s O(V+E) traversal — two promises about two different question shapes, and the systems that need both keep both.',
+              'Take the hash’s specialty: membership — the named PNR found in one probe at α = 0.48, the promise this whole unit priced. A graph answers no named-key question in one step, because its questions are connections, priced by traversal.',
+              'So, set the representations. The adjacency matrix reserves a cell for every possible edge — V² cells, the edge test one read, the direct-address instinct one last time. The adjacency list reserves a cell only for each existing edge — V + E cells — and gives up the one-read test to the traversal’s economy.',
+              'Now, name the traversals. Depth-first search, diving and backing out. Breadth-first search, rippling outward in rings. Both touch each vertex once and each edge once on the list — which is the law O(V+E).',
+              'Check the third structure. The disjoint-set — union-find — answers “same component?” and merges components in near-constant amortized time: the same amortized honesty the rehash taught, at the graph’s own door.',
+              'Hence the forward comparison named. The hash’s O(1) membership, against the graph’s O(V+E) traversal — two promises about two different question shapes. And the systems that need both keep both.',
             ],
             answer:
               'Hash: membership in one probe; no edges, no connection answers. Matrix: V² cells, the edge test one read; list: V + E cells, the traversal O(V+E) — DFS and BFS both. Union-find: near-constant amortized components. The hash’s O(1) against the graph’s O(V+E): the shelf’s next standing comparison.',
@@ -4095,11 +4095,11 @@ const lesson7R: Lesson = {
           'The cost table updated: ten structures priced, array through hash',
   ],
   objectives: [
-          'Re-run the direct-address waste and the m = 7 census',
-          'Re-run the birthday census and the open-addressing refusal',
-          'Re-run both probe ledgers: the 2.0 cluster against the 1.53 spread',
-          'Re-run the α arithmetic and the rehash walk',
-          'Name the ch.8 doorstep: graphs — the matrix against the list, DFS/BFS, union-find',
+          'You can re-run the direct-address waste and the m = 7 census',
+          'You can re-run the birthday census and the open-addressing refusal',
+          'You can re-run both probe ledgers: the 2.0 cluster against the 1.53 spread',
+          'You can re-run the α arithmetic and the rehash walk',
+          'You can name the ch.8 doorstep: graphs — the matrix against the list, DFS/BFS, union-find',
   ],
   prerequisites: ['ds-hash-functions-direct-address', 'ds-collision-resolution-chaining-probing', 'ds-load-factor-arithmetic-rehashing'],
   sources: ['cs-ds-clrs3e', 'cs-ds-gate-s4'],
@@ -4114,7 +4114,7 @@ export const chapter7: Chapter = {
   number: 7,
   slug: 'hash-tables',
   title: 'Hash Tables',
-  summary: 'Direct addressing grown up: hash functions and the division/multiplication practice, collision resolution (separate chaining versus open addressing — linear and quadratic probing, double hashing), the load-factor arithmetic with the probe-cost formulas, and rehashing as honest growth.',
+  summary: 'One number picks one slot. That is the hash idea. The chapter meets the division and multiplication ways to pick. Then two plans for crowded slots: chains that hang, or probes that walk — linear, quadratic, double hashing. The load factor counts how full the table is. Its formulas price every probe. And when the table fills, rehashing moves every key to a bigger home.',
   status: 'complete',
   lessons: [
   lesson71,
