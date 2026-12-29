@@ -1,0 +1,100 @@
+lesson_5.1
+{
+ "number": "5.1",
+ "title": "Checked versus Unchecked, Priced",
+ "id": "jav-checked-unchecked-priced",
+ "prereq": [],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ej3e"
+ ],
+ "concepts": [
+  "the van leaves at dawn: a member cancels the day of departure \u2014 the return-code world priced honestly (return -1? a null? the ambiguity when -1 is a legal fee) \u2192 Java\u2019s alternative exit path: the method throws; the mission: transfer control from where the error occurred to a handler that can deal with it",
+  "THE HIERARCHY: Throwable \u2192 Error + Exception; Exception \u2192 RuntimeException + the checked rest; Error = the runtime\u2019s internal failures; RuntimeException = YOUR fault (bad cast, out-of-bounds, null dereference); the checked rest = a bad thing happened to an otherwise good program; the JLS verdict: Error + RuntimeException unchecked, everything else checked",
+  "CHECKED, PRICED: the club\u2019s own class RefundDeniedException extends Exception; the header advertises it \u2014 public int refund(int daysBefore) throws RefundDeniedException; THE COMPILER\u2019S RULE: catch or declare; the refund walk on a Kalsubai seat (500): 8 days \u2192 100 percent \u2192 500 back; 3 days \u2192 50 percent \u2192 250 back; 0 days \u2192 REFUSED (the van leaves, the seat released, no rupees back)",
+  "UNCHECKED, PRICED: class RatingBugException extends RuntimeException \u2014 a programming error, the fix is code not a handler; the ratings census {4, 5, 4, 5, 3} sum 21 mean 4.2; the index-5 walk on a length-5 array refused: ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5",
+  "the craft close: the multi-catch (one handler, two unrelated types); the exception chaining with getCause(); the EJ verdicts \u2014 item 69 exceptions only for exceptional conditions, item 70 checked for recoverable / runtime for programming errors, item 72 favor the standard exceptions (the five doors), item 75 failure-capture information in the message, item 77 never ignore (the empty catch block priced)"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>algorithm>callout>para>terms>para>list>heading>para>para>figure>table>callout>para>terms>callout>para>heading>para>algorithm>para>algorithm>para>figure>equation>example>table>callout>terms>para>heading>para>derivation>para>algorithm>table>para>para>algorithm>para>para>table>figure>table>para>heading>para>algorithm>para>algorithm>table>para>para>algorithm>terms>example>callout>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 25,
+  "algorithm": 8,
+  "callout": 6,
+  "terms": 4,
+  "list": 1,
+  "figure": 3,
+  "table": 6,
+  "equation": 1,
+  "example": 2,
+  "derivation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "58230d9b6129e790",
+  "10894fc2d8a5e2a3",
+  "8a676b11f6bee2b8"
+ ],
+ "quizKeys": [
+  3,
+  2,
+  0,
+  4,
+  1
+ ],
+ "exerciseAnswers": [
+  "refund(8) returns 500; refund(3) returns 250; refund(0) throws the checked RefundDeniedException \u2014 the van leaves, the seat released, no rupees back \u2014 and every caller must catch or declare it.",
+  "Throwable \u2014 the root; Error \u2014 child of Throwable, unchecked, the runtime\u2019s own; Exception \u2014 child of Throwable, the code\u2019s branch; RuntimeException \u2014 child of Exception, unchecked, your fault; RefundDeniedException \u2014 checked, recoverable; RatingBugException \u2014 unchecked, a programming error.",
+  "(a) Compile error \u2014 unhandled checked exception. (b) Compiles; the handler waits but refund(3) returns 250 without incident. (c) Compiles; any refusal travels upward to the caller. (d) Compiles \u2014 but the empty catch is the item 77 failure: caught, silenced, never answered.",
+  "Sum 21, honest mean 4.2; the index-5 walk throws ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5 \u2014 unchecked, so it compiled and died at run time; the fix is the condition i < 5.",
+  "catch (RefundDeniedException | RatingBugException e) \u2014 one handler, the pipe joining types that are not subclasses of one another; the wrap is new RefundDeniedException(\"seat 500 lost: the van is full\", cause), read up top through e.getMessage() and e.getCause().getMessage().",
+  "IllegalArgumentException for the negative seats; IllegalStateException for the unopened ledger; NullPointerException for the prohibited null; IndexOutOfBoundsException for index 5 on length 5; UnsupportedOperationException for the append-only delete; all five are unchecked \u2014 RuntimeException branch."
+ ],
+ "termNames": [
+  "Exception",
+  "Throw",
+  "Exception handler",
+  "Uncaught exception",
+  "Stack trace",
+  "Checked exception",
+  "Unchecked exception",
+  "Error",
+  "Throws clause",
+  "Catch-or-declare rule",
+  "Recoverable condition",
+  "Detail message",
+  "Multi-catch clause",
+  "Exception chaining",
+  "Cause",
+  "Standard exceptions"
+ ],
+ "tableShapes": [
+  [
+   4,
+   6
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   3,
+   5
+  ]
+ ],
+ "words": 10511
+}

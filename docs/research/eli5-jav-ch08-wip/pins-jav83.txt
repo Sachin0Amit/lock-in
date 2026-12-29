@@ -1,0 +1,94 @@
+lesson_8.3
+{
+ "number": "8.3",
+ "title": "The Pitfalls Census and the Ecosystem",
+ "id": "jav-pitfalls-census-ecosystem",
+ "prereq": [
+  "jav-creation-idioms",
+  "jav-immutability-playbook"
+ ],
+ "sources": [
+  "cs-jav-ej3e",
+  "cs-jav-tij4e"
+ ],
+ "concepts": [
+  "THE NULL-RETURN PITFALL (EJ item 54, 6.3 cashed): find returning null forces the check on every caller \u2014 one forgotten check is the 3.3 NPE; the Optional door makes the absence visible in the type; THE EMPTY-RETURN CENSUS: return an empty collection, never null \u2014 the empty roster is a 0-row list; the caller\u2019s for-each rides empty cleanly",
+  "THE BOXED-COMPARISON PITFALL: == on boxed types compares REFERENCES \u2014 two Integer 200s are false (the 8.1 cache again), two 100s true; the honest == for primitives, equals for boxes; THE CONCATENATION VERDICT (EJ item 63): a loop building one String from thousands of appends re-copies the growing buffer \u2014 the quadratic cost; the StringBuilder the linear answer",
+  "THE FLOAT-EXACTNESS ECHO (EJ item 60, ch.2 cashed): never float or double for exact answers \u2014 0.1 + 0.2 = 0.30000000000000004; the rupee ledger priced in integers",
+  "THE INTERFACE-REFERENCE VERDICT (EJ item 64): refer to objects by their interfaces \u2014 the List variable declared as List whatever the implementation; THE VARARGS HONESTY (EJ item 53): the hidden array creation behind every call \u2014 no varargs on the performance-critical path",
+  "THE ECOSYSTEM TOUR: the build census \u2014 Maven (the pom.xml, convention over configuration, 2004) and Gradle (the build.gradle, incremental builds, the Kotlin/Groovy DSL, 2012) named as the two standard doors; the dependency coordinates (the group / artifact / version triple); the test census \u2014 JUnit the standard frame: @Test (the 5.3 annotation cashed), the assertion census, the arrange-act-assert discipline, the red-green-refactor cycle; the coverage honesty (what ran is not what was checked); the assert verdict (the \u2212ea debug door versus the test frame)"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>figure>callout>terms>example>heading>para>algorithm>para>callout>para>algorithm>table>para>algorithm>para>para>heading>para>algorithm>table>para>para>callout>para>algorithm>derivation>equation>para>para>algorithm>table>para>callout>para>heading>para>algorithm>para>para>algorithm>para>callout>heading>para>para>para>figure>para>table>para>heading>para>algorithm>para>algorithm>example>para>para>figure>para>callout>para>callout>para>callout>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 32,
+  "figure": 3,
+  "callout": 8,
+  "terms": 2,
+  "example": 2,
+  "algorithm": 10,
+  "table": 4,
+  "derivation": 1,
+  "equation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "8d25eb8985962dfb",
+  "2379c6c7ad80ed1f",
+  "9381b717cbd74892"
+ ],
+ "quizKeys": [
+  0,
+  3,
+  4,
+  1,
+  1
+ ],
+ "exerciseAnswers": [
+  "(a) The NPE \u2014 the dereference of the null. (b) The null-return pitfall. (c) Optional for the single value; the empty list, never null, for the collection.",
+  "(a) false, then true. (b) The cache \u2212128 to 127 shares the one object for 100; 200 is fresh twice \u2014 two objects. (c) == for primitives, equals for boxes; a box against a primitive unboxes to a value comparison.",
+  "(a) 12,497,500 line-copies. (b) 5,000 line-writes. (c) Quadratic against linear \u2014 the StringBuilder is the fix; doubling the rows quadruples the draft\u2019s work.",
+  "(a) 8,400 rupees \u2014 6,000 + 2,400, exact. (b) 0.1 + 0.2 = 0.30000000000000004 \u2014 never exactly 0.3. (c) Paise as integers, or the exact decimal class \u2014 never double.",
+  "(a) (ii). (b) One word changes at the construction; every caller, having believed only the List contract, is untouched. (c) String is a value class with no interface to prefer \u2014 the declaration stands.",
+  "(a) Arrange the two-trekker roster; act with the guidesIn call; assert the empty verdict. (b) It marks the method as a test for the frame to find and run. (c) assert is gated behind the -ea flag \u2014 off in production \u2014 the frame is the always-armed door.",
+  "(a) A three-element array; the total 4,386. (b) An empty array \u2014 the allocation happens anyway. (c) The overloading ladder for the hot path; the required-parameter-first pattern for one-or-more."
+ ],
+ "termNames": [
+  "Pitfalls census",
+  "Null-return pitfall",
+  "Empty collection (the fix)",
+  "Boxed-comparison pitfall",
+  "Quadratic concatenation",
+  "Float exactness",
+  "Hidden varargs array",
+  "Maven",
+  "Gradle",
+  "Dependency coordinates",
+  "JUnit",
+  "Arrange-act-assert",
+  "Red-green-refactor",
+  "Coverage (the honesty)",
+  "The assert debug door"
+ ],
+ "tableShapes": [
+  [
+   4,
+   2
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   4,
+   2
+  ]
+ ],
+ "words": 10850
+}

@@ -1,0 +1,88 @@
+lesson_2.R
+{
+ "number": "2.R",
+ "title": "Unit 2 Completion Review",
+ "id": "jav-unit-2-completion-review",
+ "prereq": [
+  "jav-primitives-versus-references",
+  "jav-selection-iteration-census",
+  "jav-string-immutability",
+  "jav-arrays-io-census",
+  "jav-search-sort-recursion"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ap-csa"
+ ],
+ "concepts": [
+  "the unit census: six lessons, one vocabulary \u2014 types (8 primitives, the wrap, the casts, the pool), control flow (5 + 4 forms, the short-circuit), strings (immutability, == vs equals, the builder), arrays (the fence, the grid, the IO census), the algorithmic spine (probes, passes, the recursion stack)",
+  "every number recited from the pins: int max 2,147,483,647; 0.1 + 0.2 = 0.30000000000000004; the fee sum 10,400; the km census 1,520/304.0/412/154; the trips grid 12 + 11 = 23; the 1-probe binary hit; the 3-swap selection walk; the 5-call recursive sum; 5! = 120",
+  "the concept map walked edge by edge: types \u2192 variables \u2192 control flow \u2192 strings (references, the pool) \u2192 arrays (the value/reference echo) \u2192 algorithms (the loops on the arrays)",
+  "the exam craft: the predict-the-output (the wrap, the mutation ignored, the loop off-by-one, the recursion trace), the find-the-bug (== on strings, km[5], the missing base case), the count-the-work (probes, passes) \u2014 AP Units 2/3/4/6/7/10 + OCA named as the unit\u2019s map",
+  "the week plan: one seat per day (5 days), the map redrawn from memory, the doorstep on day 7",
+  "the doorstep: chapter 3 Objects and Classes \u2014 the constructor census, equals and hashCode PROVED inseparable, records, packages and JARs; the roster becomes objects"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>para>callout>para>para>para>para>table>algorithm>callout>terms>example>figure>heading>para>para>para>para>table>callout>heading>para>algorithm>example>callout>list>para>example>para>example>para>heading>para>figure>para>para>para>callout>algorithm>terms>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 4,
+  "para": 21,
+  "callout": 5,
+  "table": 2,
+  "algorithm": 3,
+  "terms": 2,
+  "example": 4,
+  "figure": 2,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "66b7046a3a8dceb7",
+  "e6d1bbc7bece5a96"
+ ],
+ "quizKeys": [
+  1,
+  4,
+  2,
+  0,
+  2
+ ],
+ "exerciseAnswers": [
+  "3 \u00b7 1 \u00b7 0.30000000000000004 \u00b7 \u221256 \u2014 each line one pinned law of lesson 2.1.",
+  "10,400 \u2014 traced 0 \u2192 2,400 \u2192 4,200 \u2192 6,200 \u2192 8,000 \u2192 10,400.",
+  "The trap prints Rajgad; only re-pointing t to the returned new string prints RAJGAD.",
+  "Sum 1,520 \u00b7 mean 304.0 \u00b7 max 412 (Asha) \u00b7 min 154 (Divya).",
+  "Row sums 12, 6, 5; column sums 11 (2025) and 12 (2026); grand total 23 either road.",
+  "a == b is true \u00b7 a == c is false \u00b7 a.equals(c) is true \u2014 the pool interns literals, new String does not.",
+  "Binary 1 comparison \u00b7 linear 4 \u2014 and binary search is legal only on a sorted array.",
+  "km[5] throws ArrayIndexOutOfBoundsException on the sixth pass; the fix is the strict test i < km.length.",
+  "3 comparisons \u00b7 1 probe \u00b7 4 passes with 3 swaps \u00b7 5 calls.",
+  "34 characters \u2014 five appends on one builder against 5 discarded temporaries in the naive + loop.",
+  "Constructors \u00b7 equals and hashCode \u00b7 records \u00b7 packages \u2014 each anticipated by a pinned witness, each exam shape with its strategy."
+ ],
+ "termNames": [
+  "unit census",
+  "the two worlds",
+  "short-circuit",
+  "the index law",
+  "the base-case law",
+  "doorstep",
+  "concept map",
+  "predict-the-output",
+  "find-the-bug",
+  "count-the-work",
+  "the doorstep"
+ ],
+ "tableShapes": [
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   6
+  ]
+ ],
+ "words": 9028
+}

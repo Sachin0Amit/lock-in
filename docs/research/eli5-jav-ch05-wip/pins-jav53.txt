@@ -1,0 +1,100 @@
+lesson_5.3
+{
+ "number": "5.3",
+ "title": "Annotations: the Wiring Layer",
+ "id": "jav-annotations-wiring-layer",
+ "prereq": [
+  "jav-checked-unchecked-priced",
+  "jav-try-with-resources-io-census"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ej3e"
+ ],
+ "concepts": [
+  "the roster tool\u2019s old answer was a naming convention: any method spelled lead-something means lead-capable \u2014 THE NAMING-PATTERN LIE: the old roster carried 3 methods spelled lead-something (leadKalsubai, leadRajgad, leadCleanup) but only 2 meant it; a misspelled convention fails SILENTLY",
+  "THE STANDING CENSUS CASHED: @Override (the typo-catcher), @FunctionalInterface (the one-abstract-method verifier), @SuppressWarnings (the raw-type silencer), @Deprecated (the sunset marker \u2014 the compiler warns at every use) \u2014 four standing annotations, each doing work the naming convention cannot",
+  "THE DECLARATION: @interface LedCapable { int maxSeats() default 24; } \u2014 the annotation TYPE declared like an interface with an @; the elements look like methods with defaults; the use @LedCapable(maxSeats = 24) on class Guide",
+  "THE WIRING: reflection reads runtime annotations \u2014 Guide.class.isAnnotationPresent(LedCapable.class) true; the ordinary Trekker false; LedCapable led = Guide.class.getAnnotation(LedCapable.class); led.maxSeats() == 24; THE RETENTION CENSUS: SOURCE / CLASS / RUNTIME; THE TARGETS census: @Target({ElementType.METHOD, ElementType.TYPE}) \u2014 the misplaced use a compile error",
+  "the craft close: the EJ verdicts \u2014 item 39 prefer annotations to naming patterns; item 40 consistently use @Override; item 41 marker interfaces (Serializable) versus annotations \u2014 both keep their jobs; the ecosystem wiring named as doorsteps only: @Test, @Entity / @Table, @Component"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>algorithm>figure>para>list>callout>terms>example>equation>table>heading>para>para>para>algorithm>table>callout>para>heading>para>algorithm>para>para>algorithm>para>list>terms>callout>para>heading>para>para>figure>algorithm>table>para>example>equation>callout>para>heading>para>figure>para>algorithm>terms>table>callout>para>list>callout>para>para>para>algorithm>table>callout>para>list>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 25,
+  "algorithm": 7,
+  "figure": 3,
+  "list": 4,
+  "callout": 7,
+  "terms": 3,
+  "example": 2,
+  "equation": 2,
+  "table": 5,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "4310934555a230ca",
+  "2572c9b9357f59a7",
+  "c9b8945af3c553b7"
+ ],
+ "quizKeys": [
+  4,
+  3,
+  2,
+  0,
+  1
+ ],
+ "exerciseAnswers": [
+  "3 spelled, 2 meant \u2014 leadCleanup is the liar; the re-spelled line failed silently because a misspelled name just is not the pattern, and no tool ever complains.",
+  "@interface LedCapable { int maxSeats() default 24; } \u2014 the @ declares the annotation type, the element is method-like, and the default 24 answers every bare use; RUNTIME retention and a TYPE target make the plate tool-readable.",
+  "Guide true, Trekker false; the plate instance versus null; led.maxSeats() answers 24 \u2014 and the bare use answers the same 24 by its default.",
+  "SOURCE \u2014 @Override, discarded after the compile; CLASS \u2014 the unseen default; RUNTIME \u2014 LedCapable, the tool\u2019s shelf; forgotten, the declaration lands on CLASS and the tool reads nothing.",
+  "Methods and types \u2014 yes; fields and parameters \u2014 no, a compile error; and the convention, having no compiler behind it, could never refuse anything.",
+  "6 with the slip \u2014 the inherited reference-equality refuses nothing; 5 with the true override; and @Override turns the slip into a compile error on the spot.",
+  "The archive door takes a marker interface \u2014 a compiler-checked type, as Serializable witnesses; the discovery tool takes a RUNTIME annotation \u2014 tool-read metadata; both keep their jobs."
+ ],
+ "termNames": [
+  "Naming pattern",
+  "Silent failure",
+  "Lead duty",
+  "Annotation",
+  "Metadata",
+  "Wiring layer",
+  "Annotation type",
+  "Element",
+  "Default value",
+  "Marker annotation",
+  "Reflection",
+  "Class object and class literal",
+  "Meta-annotation",
+  "Retention policy",
+  "ElementType",
+  "Marker interface",
+  "Serializable"
+ ],
+ "tableShapes": [
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   3,
+   3
+  ]
+ ],
+ "words": 9439
+}

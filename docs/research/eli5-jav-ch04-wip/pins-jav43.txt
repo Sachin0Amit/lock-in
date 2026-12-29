@@ -1,0 +1,97 @@
+lesson_4.3
+{
+ "number": "4.3",
+ "title": "Generics: the Type-Erasure Honesty",
+ "id": "jav-generics-type-erasure",
+ "prereq": [
+  "jav-constructor-chain-traced",
+  "jav-interfaces-default-methods"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ej3e"
+ ],
+ "concepts": [
+  "the club wants a shelf of trails: an ArrayList of Trail holding 3 trails, an ArrayList of Member holding 5 \u2014 the pre-generics world (a shelf of Object, every read a cast, the runtime ClassCastException) priced honestly",
+  "the parameterized world: the compiler knows the difference \u2014 adding a Member to the List of Trail is a compile error naming the type at the line; the reads need no cast (Trail t = trails.get(0))",
+  "THE ERASURE VERDICT: at runtime both lists print the same class \u2014 java.util.ArrayList \u2014 the type argument erased; the two-sided honesty (the COMPILER adds the checks, the JVM forgets the parameter; the erased class carries Object, the compiler inserts the cast at the boundary); the raw type\u2019s warning (the pre-generics 2004 form)",
+  "wildcards + the generic method: List of ? extends Trip accepts a List of DayTrip AND a List of Expedition (the producer side); List of ? super DayTrip writes (the consumer side) \u2014 the PECS mnemonic; <T> T firstOf(List of T) returns a Trail without a cast",
+  "the honesty close: the heap pollution (a lying cast on a raw list surfaces LATER at an unrelated read); erasure keeps the FIRST bound; the bridge method named; ch.6\u2019s collections receive this ground"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>algorithm>table>para>list>para>callout>terms>figure>para>heading>para>algorithm>para>para>algorithm>table>callout>para>heading>para>algorithm>table>para>example>figure>para>para>para>algorithm>para>terms>para>algorithm>para>table>callout>callout>para>heading>para>para>para>example>equation>figure>para>para>terms>para>algorithm>para>heading>para>algorithm>callout>para>algorithm>formula>para>algorithm>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 30,
+  "algorithm": 10,
+  "table": 4,
+  "list": 1,
+  "callout": 6,
+  "terms": 3,
+  "figure": 3,
+  "example": 2,
+  "equation": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "0d47db0eecd74910",
+  "4b4fd10a07b7f3a9",
+  "1b4b35aa8efc9f7c"
+ ],
+ "quizKeys": [
+  1,
+  3,
+  4,
+  0,
+  1
+ ],
+ "exerciseAnswers": [
+  "Both shelves print class java.util.ArrayList \u2014 the type argument is erased. The compiler knows the difference; the runtime does not, and cannot.",
+  "A compile error \u2014 no suitable method found for add(Member), the type named at the line. The 2004 shelf would have compiled it and crashed a reader instead.",
+  "The read hands back a Trail at the desk; the erased class returns Object; the compiler writes the checked cast at the boundary.",
+  "6,000 rupees from the day-trip shelf, 7,000 from the expedition shelf, 13,000 across both \u2014 through one producer door, with every write through the door refused.",
+  "The compiler infers the type from the argument \u2014 Trail for the trail shelf, Member for the member shelf \u2014 and the cast lives at the boundary, inserted by the compiler at each call site.",
+  "Both adds accepted; the cast compiles with an unchecked warning; read 0 survives by luck; read 1 throws the ClassCastException \u2014 at the read, far from the crime, because the inserted boundary cast meets the Member.",
+  "Erasure keeps the first bound \u2014 Member \u2014 and crosses to Permitted by an inserted cast; the broken override is repaired by a compiler-generated bridge method with the erased signature, forwarding with a cast."
+ ],
+ "termNames": [
+  "Generic programming",
+  "Object (the root type)",
+  "Type argument",
+  "Parameterized type",
+  "Cast",
+  "ClassCastException",
+  "Type erasure",
+  "Raw type",
+  "Unchecked warning",
+  "Boundary cast",
+  "Compile-time overlay",
+  "Wildcard",
+  "Bounded wildcard",
+  "Producer (PECS)",
+  "Consumer (PECS)",
+  "Invariance",
+  "Generic method"
+ ],
+ "tableShapes": [
+  [
+   3,
+   5
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   4,
+   3
+  ]
+ ],
+ "words": 10223
+}

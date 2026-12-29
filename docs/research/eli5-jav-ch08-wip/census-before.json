@@ -1,0 +1,367 @@
+{
+ "chapter": {
+  "number": 8,
+  "slug": "the-effective-craft",
+  "title": "The Effective Craft",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_8.1": {
+  "number": "8.1",
+  "title": "The Creation Idioms",
+  "id": "jav-creation-idioms",
+  "prereq": [],
+  "sources": [
+   "cs-jav-ej3e",
+   "cs-jav-tij4e"
+  ],
+  "concepts": [
+   "the creation census: how objects come into being, priced door by door; THE STATIC FACTORY (EJ item 1, the 3.1 cash deepened): from / of / valueOf / getInstance the conventional names; THE FIVE WINS priced against the constructor \u2014 a NAME (unlike any constructor), no new-object obligation (caching possible), any return TYPE (an interface), instance CONTROL, the provider door; Trail.of building the 3-trail roster (the 4,386-meter census again)",
+   "THE TELESCOPING PROBLEM (EJ item 2): the Trip constructor growing 2 \u2192 4 \u2192 6 parameters; the 4-arg call cannot say which number is the fee and which the seats \u2014 the ambiguity the compiler cannot catch (the 7.1 silent-wrong-number echo)",
+   "THE BUILDER WALK (EJ item 3): every parameter NAMED at its call site, the object immutable at the end, the invalid states unrepresentable; THE ITINERARY ARITHMETIC: the trail fee 500 \u00d7 12 = 6,000 plus the guide fee 2,400 = 8,400 the honest total",
+   "the craft close: the utility verdict (EJ item 4: a private constructor for the static-method class \u2014 RosterMath, the instantiation refusal at the door); the DI verdict (EJ item 5: pass the resource in, do not reach out); the unnecessary-object census (EJ item 6: the loop-cached box, the concatenation, the autoboxing tax); the obsolete-reference verdict (EJ item 7: a leak the GC cannot see); the cleaner verdict (EJ item 8: finalizers dangerous and slow \u2014 the 5.2 try-with-resources was always the answer)",
+   "THE INTEGER CACHE PIN: valueOf caches \u2212128 to 127 \u2014 two boxed 100s compare true (cached), two boxed 200s compare false (fresh); the honest == for primitives, equals for boxes"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>terms>callout>heading>para>algorithm>algorithm>figure>para>para>table>callout>para>equation>example>para>callout>heading>para>para>algorithm>para>para>callout>figure>para>table>callout>heading>para>algorithm>algorithm>para>example>equation>table>para>para>callout>para>figure>heading>para>para>algorithm>para>algorithm>callout>para>algorithm>para>para>algorithm>para>callout>para>algorithm>table>callout>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 26,
+   "terms": 1,
+   "callout": 10,
+   "algorithm": 10,
+   "figure": 3,
+   "table": 4,
+   "equation": 2,
+   "example": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "f5ee53be941869ef",
+   "516508fcd286dace",
+   "63590013d7f9786c"
+  ],
+  "quizKeys": [
+   1,
+   4,
+   2,
+   2,
+   0
+  ],
+  "exerciseAnswers": [
+   "The 3-trail roster totals 1,646 + 1,422 + 1,318 = 4,386 metres \u2014 the census pin, riding the factory door unchanged.",
+   "The honest total is 500 \u00d7 12 + 2,400 = 8,400 rupees.",
+   "Both calls total 8,400 rupees \u2014 500 \u00d7 12 = 12 \u00d7 500 = 6,000, plus 2,400 \u2014 which is exactly why the money check cannot catch the swap; only named parameters can.",
+   "Rajgad: 400 \u00d7 12 + 2,400 = 7,200 rupees; Harishchandragad: 450 \u00d7 12 + 2,400 = 7,800 rupees.",
+   "a == b is true; c == d is false; e == f is true \u2014 the cache spans \u2212128 to 127, and equals is the honest door for boxes.",
+   "The hardwired tool answers \"which ledger?\" with a weld; the injected tool asks \u2014 the constructor parameter is the door, and tests walk through it.",
+   "The popped trips survive because the array keeps referencing them after size moves past them; nulling the cell at pop \u2014 elements[size] = null \u2014 turns a leak the GC cannot see into a cell the GC can collect."
+  ],
+  "termNames": [
+   "Static factory method",
+   "Conventional factory names",
+   "Telescoping constructor pattern",
+   "Builder pattern",
+   "Instance control",
+   "Dependency injection",
+   "Obsolete reference",
+   "The Integer cache"
+  ],
+  "tableShapes": [
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ "lesson_8.2": {
+  "number": "8.2",
+  "title": "The Immutability Playbook",
+  "id": "jav-immutability-playbook",
+  "prereq": [
+   "jav-creation-idioms"
+  ],
+  "sources": [
+   "cs-jav-ej3e",
+   "cs-jav-tij4e"
+  ],
+  "concepts": [
+   "THE RECIPE CASHED (EJ item 17 promoted from 7.3 into the creation craft): (1) no setters; (2) all fields final; (3) the class final OR private constructors + factories; (4) defensive copies for any mutable interior",
+   "THE BENEFITS CENSUS: immutable objects are SIMPLE (one state, forever), THREAD-SAFE (the 7.3 verdict), FREELY SHARED (no defensive copies needed on read) \u2014 and the design cost priced honestly (a new object per change)",
+   "THE EXPOSURE BUG: a Trip carrying a mutable List of 3 trails exposed through its getter; a caller adds a 4th \u2014 the census reads 4 where the construction pinned 3; the silent corruption priced; THE DEFENSIVE-COPY FIX (EJ item 50): the getter returns List.of(trails) \u2014 the caller\u2019s add refused with an exception (the loud refusal preferred); the constructor-side copy too (copy in, copy out \u2014 both doors guarded)",
+   "THE EQUALS/HASHCODE CRAFT DEEPENED (EJ items 10-11, the 3.2 proof cashed): the 5 laws + the hashCode law; the recipe \u2014 the SAME fields both sides, Objects.hash for the composite, getClass for the strict; equals on (name, altitude) for Trail \u2014 two Kalsubai 1,646 trails equal",
+   "THE RECORD VERDICT (3.3 cashed): a record IS the playbook in one line (final components, no setters, equals/hashCode generated free); THE WITH-PATTERN: itinerary.withSeats(14) returns a NEW itinerary 500 \u00d7 14 + 2,400 = 9,400, the old 8,400 untouched"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>callout>figure>para>para>algorithm>callout>example>terms>heading>para>para>table>para>para>callout>equation>heading>para>algorithm>para>figure>table>example>para>algorithm>callout>para>heading>para>callout>table>para>algorithm>para>callout>terms>heading>para>algorithm>para>figure>algorithm>derivation>formula>table>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 19,
+   "callout": 7,
+   "figure": 3,
+   "algorithm": 6,
+   "example": 2,
+   "terms": 2,
+   "table": 4,
+   "equation": 1,
+   "derivation": 1,
+   "formula": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "4564f7a0320b7d7e",
+   "c71b07f2ce85fb73",
+   "fc50d89e0d579385"
+  ],
+  "quizKeys": [
+   4,
+   3,
+   1,
+   0,
+   2
+  ],
+  "exerciseAnswers": [
+   "Rule 1 removes the write door, Rule 2 removes reassignment, Rule 3 removes the subclass door, Rule 4 removes the leak \u2014 four doors closed, one state forever.",
+   "The broken Trip counts 4 where the construction pinned 3, the change arriving through the legal getter; the frozen getter turns the silent corruption into a loud refusal, and copying in at the constructor makes the interior unreachable \u2014 both doors guarded.",
+   "Each reader sees 8,400 with no synchronization owed; the 14-seat change is a fresh 9,400 sibling, the original untouched.",
+   "a.equals(b) is true \u2014 one logical value in two objects; all five laws hold, the hash law holds, and the HashSet census holds one Kalsubai, not two.",
+   "Rules 1-3 and the equals/hashCode craft come free; Rule 4 \u2014 the interior discipline \u2014 remains the author\u2019s; the total reads 8,400.",
+   "The constructor stored the caller\u2019s List and the getter returned the interior \u2014 both doors; the fixes are copy in (List.copyOf at the constructor) and the frozen interior at the getter, and the caller now meets a loud exception instead of a silent 4.",
+   "After both calls the objects read 8,400, 9,400 and 8,400; the original never changed; and a generated equals says the original and the final sibling are one logical value \u2014 true."
+  ],
+  "termNames": [
+   "Immutable object",
+   "Mutator (setter)",
+   "Defensive copy",
+   "Unmodifiable list",
+   "With-method",
+   "Equivalence relation",
+   "Significant field",
+   "Logical equality",
+   "Value class",
+   "Record"
+  ],
+  "tableShapes": [
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    3
+   ]
+  ]
+ },
+ "lesson_8.3": {
+  "number": "8.3",
+  "title": "The Pitfalls Census and the Ecosystem",
+  "id": "jav-pitfalls-census-ecosystem",
+  "prereq": [
+   "jav-creation-idioms",
+   "jav-immutability-playbook"
+  ],
+  "sources": [
+   "cs-jav-ej3e",
+   "cs-jav-tij4e"
+  ],
+  "concepts": [
+   "THE NULL-RETURN PITFALL (EJ item 54, 6.3 cashed): find returning null forces the check on every caller \u2014 one forgotten check is the 3.3 NPE; the Optional door makes the absence visible in the type; THE EMPTY-RETURN CENSUS: return an empty collection, never null \u2014 the empty roster is a 0-row list; the caller\u2019s for-each rides empty cleanly",
+   "THE BOXED-COMPARISON PITFALL: == on boxed types compares REFERENCES \u2014 two Integer 200s are false (the 8.1 cache again), two 100s true; the honest == for primitives, equals for boxes; THE CONCATENATION VERDICT (EJ item 63): a loop building one String from thousands of appends re-copies the growing buffer \u2014 the quadratic cost; the StringBuilder the linear answer",
+   "THE FLOAT-EXACTNESS ECHO (EJ item 60, ch.2 cashed): never float or double for exact answers \u2014 0.1 + 0.2 = 0.30000000000000004; the rupee ledger priced in integers",
+   "THE INTERFACE-REFERENCE VERDICT (EJ item 64): refer to objects by their interfaces \u2014 the List variable declared as List whatever the implementation; THE VARARGS HONESTY (EJ item 53): the hidden array creation behind every call \u2014 no varargs on the performance-critical path",
+   "THE ECOSYSTEM TOUR: the build census \u2014 Maven (the pom.xml, convention over configuration, 2004) and Gradle (the build.gradle, incremental builds, the Kotlin/Groovy DSL, 2012) named as the two standard doors; the dependency coordinates (the group / artifact / version triple); the test census \u2014 JUnit the standard frame: @Test (the 5.3 annotation cashed), the assertion census, the arrange-act-assert discipline, the red-green-refactor cycle; the coverage honesty (what ran is not what was checked); the assert verdict (the \u2212ea debug door versus the test frame)"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>figure>callout>terms>example>heading>para>algorithm>para>callout>para>algorithm>table>para>algorithm>para>para>heading>para>algorithm>table>para>para>callout>para>algorithm>derivation>equation>para>para>algorithm>table>para>callout>para>heading>para>algorithm>para>para>algorithm>para>callout>heading>para>para>para>figure>para>table>para>heading>para>algorithm>para>algorithm>example>para>para>figure>para>callout>para>callout>para>callout>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 32,
+   "figure": 3,
+   "callout": 8,
+   "terms": 2,
+   "example": 2,
+   "algorithm": 10,
+   "table": 4,
+   "derivation": 1,
+   "equation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "8d25eb8985962dfb",
+   "2379c6c7ad80ed1f",
+   "9381b717cbd74892"
+  ],
+  "quizKeys": [
+   0,
+   3,
+   4,
+   1,
+   1
+  ],
+  "exerciseAnswers": [
+   "(a) The NPE \u2014 the dereference of the null. (b) The null-return pitfall. (c) Optional for the single value; the empty list, never null, for the collection.",
+   "(a) false, then true. (b) The cache \u2212128 to 127 shares the one object for 100; 200 is fresh twice \u2014 two objects. (c) == for primitives, equals for boxes; a box against a primitive unboxes to a value comparison.",
+   "(a) 12,497,500 line-copies. (b) 5,000 line-writes. (c) Quadratic against linear \u2014 the StringBuilder is the fix; doubling the rows quadruples the draft\u2019s work.",
+   "(a) 8,400 rupees \u2014 6,000 + 2,400, exact. (b) 0.1 + 0.2 = 0.30000000000000004 \u2014 never exactly 0.3. (c) Paise as integers, or the exact decimal class \u2014 never double.",
+   "(a) (ii). (b) One word changes at the construction; every caller, having believed only the List contract, is untouched. (c) String is a value class with no interface to prefer \u2014 the declaration stands.",
+   "(a) Arrange the two-trekker roster; act with the guidesIn call; assert the empty verdict. (b) It marks the method as a test for the frame to find and run. (c) assert is gated behind the -ea flag \u2014 off in production \u2014 the frame is the always-armed door.",
+   "(a) A three-element array; the total 4,386. (b) An empty array \u2014 the allocation happens anyway. (c) The overloading ladder for the hot path; the required-parameter-first pattern for one-or-more."
+  ],
+  "termNames": [
+   "Pitfalls census",
+   "Null-return pitfall",
+   "Empty collection (the fix)",
+   "Boxed-comparison pitfall",
+   "Quadratic concatenation",
+   "Float exactness",
+   "Hidden varargs array",
+   "Maven",
+   "Gradle",
+   "Dependency coordinates",
+   "JUnit",
+   "Arrange-act-assert",
+   "Red-green-refactor",
+   "Coverage (the honesty)",
+   "The assert debug door"
+  ],
+  "tableShapes": [
+   [
+    4,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    4,
+    2
+   ]
+  ]
+ },
+ "lesson_8.R": {
+  "number": "8.R",
+  "title": "Unit 8 Completion Review",
+  "id": "jav-unit-8-completion-review",
+  "prereq": [
+   "jav-creation-idioms",
+   "jav-immutability-playbook",
+   "jav-pitfalls-census-ecosystem"
+  ],
+  "sources": [
+   "cs-jav-ej3e",
+   "cs-jav-tij4e"
+  ],
+  "concepts": [
+   "the unit census: the creation doors (the five factory wins, the telescoping problem 2 \u2192 4 \u2192 6, the builder walk with the 8,400 itinerary, the utility private door, the DI verdict, the Integer cache \u2212128 to 127), the immutable design (the 4-rule recipe, the benefits census, the exposure bug 3 + 1 = 4 with the defensive-copy fix, the equals craft with the 5 laws + the hash law, the with-pattern 9,400), the professional traps (the six traps with their fixes, the build census Maven 2004 / Gradle 2012, the JUnit discipline, the coverage honesty)",
+   "the concept map walked edge by edge: the constructor \u2192 the factory \u2192 the cache \u2192 the builder \u2192 the immutable result \u2192 the exposure guarded \u2192 the equals contract \u2192 the pitfalls trapped \u2192 the ecosystem; the map redrawn as a table: seat | the law it taught | the pinned witness",
+   "the exam craft: the recognition (which creation door for which job), the predict-the-output (the Integer cache 100 true / 200 false; the boxed comparison), the find-the-bug (the exposure bug; the telescoping ambiguity; the null-returning find) \u2014 the OCA/OCP registers named",
+   "the week plan: one seat per day (3 days), the map redrawn, the doorstep on day 5",
+   "the doorstep: ch.9 The Synthesis and the Doorstep \u2014 the platform on one page (types \u2192 objects \u2192 the type machinery \u2192 the library \u2192 concurrency with the disciplines beside), the craft census at exam level, the doorsteps \u2014 Backend Engineering\u2019s Spring ecosystem and the JVM\u2019s modern language family named"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>para>equation>para>para>para>para>equation>para>para>equation>para>callout>table>algorithm>table>callout>terms>example>figure>heading>para>para>para>para>para>para>para>para>table>callout>heading>para>algorithm>example>callout>para>example>para>algorithm>example>list>heading>para>figure>para>para>para>para>callout>algorithm>terms>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 4,
+   "para": 28,
+   "equation": 3,
+   "callout": 5,
+   "table": 3,
+   "algorithm": 4,
+   "terms": 2,
+   "example": 4,
+   "figure": 2,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "cb0cb836a943f0b5",
+   "93ac0af9e30f6f82"
+  ],
+  "quizKeys": [
+   4,
+   3,
+   1,
+   2,
+   0
+  ],
+  "exerciseAnswers": [
+   "The telescoping problem \u2014 the 4-arg call cannot say which number is the fee and which the seats; the builder names every parameter, and the itinerary totals 500 \u00d7 12 + 2,400 = 8,400.",
+   "The census reads 4 \u2014 3 + 1 = 4; the bug is the mutable interior leaking through the getter; the repair is copy in (the constructor-side copy) plus copy out (List.of), both doors guarded.",
+   "Null returns become Optional; empty comes back as a 0-row list, never null; boxes compare through equals; the loop\u2019s concatenation becomes a StringBuilder; the rupee ledger lives in integers; the hot path drops varargs for named parameters.",
+   "The static-factory door \u2014 five wins (a name, no new-object obligation, any return type, instance control, the provider door) \u2014 and the 3-trail roster totalling 4,386 metres.",
+   "true \u00b7 false \u00b7 true \u00b7 true \u2014 the cache from \u2212128 to 127 decides the == lines, equals decides by value; boxes compare honestly only through equals.",
+   "No setters, all fields final, the class final, defensive copies \u2014 simple, thread-safe, freely shared, at the cost of a new object per change; withSeats(14) returns the fresh 9,400 sibling while the 8,400 original stands.",
+   "Maven 2004 (the pom.xml, convention over configuration) and Gradle 2012 (the build.gradle, incremental builds, the Kotlin/Groovy DSL); the group / artifact / version triple; @Test with assertEquals, assertTrue and assertThrows, walking arrange-act-assert in the red-green-refactor cycle.",
+   "RosterMath\u2019s private constructor refuses instantiation of a static-only class; dependency injection demands the resource as a constructor parameter \u2014 the tool handed the ledger, never building its own.",
+   "true \u00b7 false \u00b7 8400 \u00b7 8400 \u00b7 9400 \u2014 the cache splits the comparisons; the with-pattern rebirths rather than mutates, so the original totals 8,400 both times and the fresh 14-seat sibling totals 9,400.",
+   "A: the exposure \u2014 repair: copy in and copy out. B: the telescoping ambiguity \u2014 repair: the builder\u2019s named call sites. C: the null-returning find \u2014 repair: the Optional door. The symptoms: the census reading 4, the compilable swap, the NullPointerException.",
+   "Trail.of the factory, the builder walk, RosterMath\u2019s private door, the handed-in ledger, and valueOf\u2019s cached box \u2014 each job matched to its door and its verdict.",
+   "The platform on one page (with the disciplines beside), the craft census at exam level, and the two doorsteps \u2014 the Spring ecosystem and the JVM\u2019s modern language family (Kotlin, Groovy) \u2014 grown from the whole book\u2019s arc and this unit\u2019s craft."
+  ],
+  "termNames": [
+   "unit census",
+   "static factory",
+   "telescoping problem",
+   "builder",
+   "dependency injection (DI)",
+   "Integer cache",
+   "defensive copy",
+   "with-pattern",
+   "concept map",
+   "recognition",
+   "predict-the-output",
+   "find-the-bug",
+   "coverage",
+   "doorstep"
+  ],
+  "tableShapes": [
+   [
+    3,
+    4
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "8.1": 10111,
+  "8.2": 9641,
+  "8.3": 10850,
+  "8.R": 11414
+ }
+}

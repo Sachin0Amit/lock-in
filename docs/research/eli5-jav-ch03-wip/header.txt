@@ -1,0 +1,87 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Java Programming - chapter 3 "Objects and Classes" (whole-chapter
+ * 4-of-4: CS RUN 48, 2026-12-10). The pins engine ALL GREEN 49/49 before
+ * any prose: the roster becomes objects (class Member with 6 fields name
+ * age city tier fee km, the roster Asha 34 Pune G 2,400 412 / Bala 28
+ * Nashik T 1,800 265 / Chetan 41 Pune M 2,000 388 / Divya 25 Delhi T
+ * 1,800 154 / Esha 31 Delhi G 2,400 301; class Trail name/altitude/fee
+ * with Kalsubai 1,646 m fee 500 / Harishchandragad 1,422 m fee 450 /
+ * Rajgad 1,318 m fee 400). The constructor census (three constructors
+ * with this(...) chaining, the initialization ladder static once ->
+ * instance fields -> body, the static counter reaching 5, static
+ * factories named from Effective Java item 1, encapsulation, the null
+ * reference and NPE, the toString discipline); equals and hashCode
+ * PROVED inseparable on the HashSet census (the 5 equals laws + the
+ * hashCode law; 1 entry with the override, 2 without - the identity-hash
+ * bucket separation, the contains() lie, EJ items 10-11); and records
+ * with the package census (the record's 6 generated artifacts, the
+ * compact constructor, package stc.roster, the 4 access levels, the JAR
+ * and javadoc walks, the 8-object closing census). The palette is the
+ * DLD slate scheme - the library-wide standard since 2284c81f.)
+ *
+ * PROVENANCE: ground = cs-jav-cj12e (Horstmann, Core Java 12e vol 1
+ * ch.4 'Objects and Classes' + ch.5 §5.2 Object the cosmic superclass -
+ * the jav-src extracts) + cs-jav-ej3e (Bloch, Effective Java 3e items
+ * 1-11 - static factories, builders, equals, hashCode). STUDY-NEVER-
+ * REPRODUCE absolute: every class, roster, program, output, figure,
+ * quiz item and exercise below is OUR OWN, engine-pinned in
+ * scripts/pins_jav3.py and closed per-lesson by the Z census
+ * (verify-cs-jav-ch03.ts).
+ */
+// ---------------------------------------------------------------------------
+// seat 31 part part-jav31-a.ts
+// ---------------------------------------------------------------------------
+
+/* ------------------------------------------------------------------ */
+/* Body figure 1 — THE BLUEPRINT AND ITS INSTANCES: one class Member,  */
+/* the blueprint with six instance fields, stamping the five roster   */
+/* objects — one per member, each carrying its own six values.        */
+/* ------------------------------------------------------------------ */
+
+function jav31BlueprintSvg(): string {
+  const parts: string[] = []
+  parts.push(`<svg viewBox="0 0 800 470" role="img" aria-label="The blueprint and its instances. One class Member, the blueprint, holds six instance fields: name String, age int, city String, tier char, fee int, km int. The new operator stamps five objects of that one class, one per roster member. Asha: 34, Pune, tier G, fee 2,400, km 412. Bala: 28, Nashik, tier T, fee 1,800, km 265. Chetan: 41, Pune, tier M, fee 2,000, km 388. Divya: 25, Delhi, tier T, fee 1,800, km 154. Esha: 31, Delhi, tier G, fee 2,400, km 301. A Member variable holds a reference to a heap object — new stamps a fresh one each time.">`)
+  parts.push(`<defs><marker id="jav31aArrow" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/></marker></defs>`)
+  parts.push(`<text x="400" y="26" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#64748b">the blueprint and its five instances</text>`)
+  // the blueprint plate
+  parts.push(`<rect x="150" y="44" width="500" height="116" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`)
+  parts.push(`<text x="400" y="70" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#2563eb">class Member — the blueprint (one)</text>`)
+  parts.push(`<text x="400" y="94" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">name String · age int · city String</text>`)
+  parts.push(`<text x="400" y="114" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">tier char · fee int · km int</text>`)
+  parts.push(`<text x="400" y="140" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">six instance fields — the shape of every member</text>`)
+  // stamping arrows
+  const origins = [200, 300, 400, 500, 600]
+  const targets = [95, 247, 399, 551, 703]
+  for (let i = 0; i < 5; i++) {
+    parts.push(`<line x1="${origins[i]}" y1="160" x2="${targets[i]}" y2="247" stroke="#2563eb" stroke-width="1.5" marker-end="url(#jav31aArrow)"/>`)
+  }
+  parts.push(`<text x="400" y="205" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="4">new stamps one object per construction — five times</text>`)
+  // the five instance cards
+  const roster = [
+    { name: 'Asha', l1: '34 · Pune', l2: 'G · fee 2,400', l3: 'km 412' },
+    { name: 'Bala', l1: '28 · Nashik', l2: 'T · fee 1,800', l3: 'km 265' },
+    { name: 'Chetan', l1: '41 · Pune', l2: 'M · fee 2,000', l3: 'km 388' },
+    { name: 'Divya', l1: '25 · Delhi', l2: 'T · fee 1,800', l3: 'km 154' },
+    { name: 'Esha', l1: '31 · Delhi', l2: 'G · fee 2,400', l3: 'km 301' },
+  ]
+  for (let i = 0; i < roster.length; i++) {
+    const x = 24 + i * 152
+    const cx = x + 71
+    parts.push(`<rect x="${x}" y="250" width="142" height="140" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>`)
+    parts.push(`<text x="${cx}" y="276" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#1e293b">${roster[i].name}</text>`)
+    parts.push(`<line x1="${x + 14}" y1="286" x2="${x + 128}" y2="286" stroke="#94a3b8" stroke-width="1.0"/>`)
+    parts.push(`<text x="${cx}" y="310" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">${roster[i].l1}</text>`)
+    parts.push(`<text x="${cx}" y="332" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">${roster[i].l2}</text>`)
+    parts.push(`<text x="${cx}" y="354" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">${roster[i].l3}</text>`)
+    parts.push(`<text x="${cx}" y="378" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">one object</text>`)
+  }
+  // the law strip
+  parts.push(`<rect x="24" y="408" width="752" height="52" rx="8" fill="#1e293b"/>`)
+  parts.push(`<text x="400" y="430" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#ffffff">one class — the blueprint · five objects — the instances</text>`)
+  parts.push(`<text x="400" y="450" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#ffffff">a Member variable holds a reference to a heap object — new stamps a fresh one</text>`)
+  parts.push(`</svg>`)
+  return parts.join('')
+}
+

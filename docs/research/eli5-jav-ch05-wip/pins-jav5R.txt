@@ -1,0 +1,91 @@
+lesson_5.R
+{
+ "number": "5.R",
+ "title": "Unit 5 Completion Review",
+ "id": "jav-unit-5-completion-review",
+ "prereq": [
+  "jav-checked-unchecked-priced",
+  "jav-try-with-resources-io-census",
+  "jav-annotations-wiring-layer"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ej3e"
+ ],
+ "concepts": [
+  "the unit census: the failure doors (the hierarchy, the checked RefundDeniedException / unchecked RatingBugException, the refund walk 500 / 250 / refused, the multi-catch, the EJ verdicts 69/70/72/75/77), the resource discipline (the roster file 5 lines, the fee sum 10,400 / mean 2,080, the door census, the reverse close order, the suppressed exception, the Files short doors), the wiring layer (the 4 standing annotations, @interface LedCapable maxSeats 24, the reflection read, the retention census, the naming-pattern lie)",
+  "the concept map walked edge by edge: the trip goes wrong \u2192 the throw \u2192 the hierarchy \u2192 the checked verdict \u2192 the unchecked verdict \u2192 the handler \u2192 the resource \u2192 the automatic close \u2192 the suppressed rider \u2192 the metadata \u2192 the wiring; the map redrawn as a table: seat | the law it taught | the pinned witness",
+  "the exam craft: the predict-the-compile (five unhandled calls; the close-order walk; the retention question), the find-the-bug (the empty catch block; the forgotten close; the misspelled naming pattern), the recognition trivia (the five standard doors; SOURCE vs RUNTIME; byte vs character) \u2014 the OCA/OCP registers named",
+  "the week plan: one seat per day (3 days), the map redrawn, the doorstep on day 5",
+  "the doorstep: ch.6 The Collections and Streams \u2014 the List/Set/Map census with cost tables (Data Structures cross-referenced), iterators and the fail-fast discipline, streams as declarative pipelines (Files.lines already streaming), Optional named honestly"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>para>para>table>para>equation>para>para>para>table>terms>callout>algorithm>callout>example>heading>para>figure>para>para>para>para>para>table>callout>heading>para>algorithm>example>callout>algorithm>algorithm>para>example>para>example>list>heading>para>figure>para>para>para>table>callout>algorithm>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 4,
+  "para": 23,
+  "table": 4,
+  "equation": 1,
+  "terms": 1,
+  "callout": 5,
+  "algorithm": 5,
+  "example": 4,
+  "figure": 2,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "7899aec70303382a",
+  "c5a8f02fd86556a1"
+ ],
+ "quizKeys": [
+  3,
+  4,
+  2,
+  1,
+  0
+ ],
+ "exerciseAnswers": [
+  "Throwable \u2192 Error + Exception; Exception \u2192 RuntimeException + the checked rest \u2014 RefundDeniedException checked (catch or declare), RatingBugException unchecked (the compiler trusts, the run time does not).",
+  "500 at 8 days \u00b7 250 at 3 days \u00b7 refused at 0 days (RefundDeniedException, checked) \u00b7 the paying windows total 750.",
+  "5 lines \u00b7 fees 10,400 \u00b7 mean 2,080 \u00b7 IOException checked on every door, FileNotFoundException its subclass catching the missing file first.",
+  "SOURCE \u2014 @Override, discarded after the compile \u00b7 CLASS \u2014 the invisible default \u00b7 RUNTIME \u2014 @LedCapable, the shelf reflection reads; forgotten retention defaults to CLASS and the read finds nothing.",
+  "IllegalArgumentException \u2014 the bad argument \u00b7 IllegalStateException \u2014 the wrong state \u00b7 NullPointerException \u2014 the empty reference \u00b7 IndexOutOfBoundsException \u2014 the past-the-end index \u00b7 UnsupportedOperationException \u2014 the refused operation.",
+  "Byte doors InputStream / OutputStream (raw 8-bit, binary) \u00b7 character doors Reader / Writer (text, charset applied) \u00b7 2 families, 4 abstract roots \u00b7 roster.txt reads text \u2014 IOException checked above them all, FileNotFoundException the missing-file arm.",
+  "Closed B then A (the reverse of creation) \u00b7 the body\u2019s IOException is the primary \u00b7 the close\u2019s exception rides suppressed in getSuppressed()[0] \u00b7 the handler reads one primary and one rider.",
+  "Guide true \u00b7 Trekker false \u00b7 maxSeats() reads 24 \u00b7 the lie: 3 spelled lead-something, only 2 meant it \u2014 leadCleanup is housekeeping \u2014 and the annotation turns the silent failure into a compile-time event.",
+  "Calls 3 and 4 compile (unchecked \u2014 the index-5 walk and the RatingBugException throw); calls 1, 2 and 5 are refused (IOException and RefundDeniedException, checked \u2014 catch or declare).",
+  "The empty catch violates item 77 \u2014 log or rethrow \u00b7 the forgotten close leaks the door \u2014 try-with-resources closes it automatically \u00b7 the misspelled pattern lies silently \u2014 @LedCapable turns the failure into a compile-time event.",
+  "Predict-the-compile: ask the gate\u2019s one question, call by call \u00b7 find-the-bug: name the discipline each line relies on \u00b7 recognition trivia: recite the census, then match \u2014 witnessed by the battery\u2019s two-and-three split, the reverse close order and the 3-spelled-2-meant lie.",
+  "List/Set/Map with cost tables (from the typed carriers, Data Structures cross-referenced) \u00b7 iterators and fail-fast (from the index-5 walk\u2019s discipline) \u00b7 streams with Optional honest (from Files.lines, the 5.2 doorstep already streaming)."
+ ],
+ "termNames": [
+  "unit census",
+  "catch-or-declare",
+  "try-with-resources",
+  "suppressed exception",
+  "retention",
+  "naming-pattern lie",
+  "reflection read"
+ ],
+ "tableShapes": [
+  [
+   3,
+   5
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "words": 11002
+}

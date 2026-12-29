@@ -1,0 +1,390 @@
+{
+ "chapter": {
+  "number": 6,
+  "slug": "the-collections-and-streams",
+  "title": "The Collections and Streams",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_6.1": {
+  "number": "6.1",
+  "title": "The Collections Census with Costs",
+  "id": "jav-collections-census-costs",
+  "prereq": [],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-ej3e"
+  ],
+  "concepts": [
+   "the roster outgrows the array: the library\u2019s answer to which container for which job; the TWO-FAMILY SPLIT \u2014 the Collection family (List / Set / Queue) and the separate Map family (a Map is NOT a Collection; its keys arrive only through views)",
+   "the List census: ArrayList (O(1) indexed get, O(n) middle insert, the grown-at-the-end array) versus LinkedList (O(1) at the ends, O(n) indexed access); the insertion order law (Asha, Bala, Chetan, Divya, Esha survives every ArrayList walk); the autoboxing warning (a List of Integer, never a List of int \u2014 the 4.3 two-worlds echo)",
+   "the Set census: HashSet (O(1) contains, hash order) versus LinkedHashSet (insertion order) versus TreeSet (O(log n), the NavigableSet sorted walk); the 3.2 HashSet proof CASHED \u2014 equals/hashCode is the contract the sets ride, the two Kalsubai copies collapse to 1 entry with the override",
+   "the Map census: HashMap (O(1) with the bucket story) versus TreeMap (O(log n), sorted keys) versus LinkedHashMap (insertion order); THE SORTED TRAIL WALK \u2014 a TreeMap keyed on altitude walks Rajgad 1,318 \u2192 Harishchandragad 1,422 \u2192 Kalsubai 1,646 (the 4,386-meter census; firstKey Rajgad, lastKey Kalsubai)",
+   "the discipline close: the O-TABLE census (ArrayList get O(1) / middle-insert O(n); LinkedList ends O(1) / get O(n); HashSet contains O(1); TreeSet/TreeMap O(log n)); THE FAIL-FAST TRAP \u2014 a for-each remove throws ConcurrentModificationException, the Iterator\u2019s own remove() the legal door; Iterable + for-each (the ch.2 loop was the iterator in disguise); the legacy doors (Vector, Stack, Hashtable \u2014 kept, never chosen new)"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>terms>callout>para>para>algorithm>figure>example>heading>para>para>algorithm>para>algorithm>table>para>para>algorithm>callout>terms>para>heading>para>para>algorithm>callout>para>algorithm>table>para>terms>para>heading>para>para>algorithm>para>algorithm>figure>example>equation>table>para>algorithm>terms>para>heading>para>figure>table>para>callout>para>algorithm>para>para>algorithm>callout>para>terms>para>table>callout>para>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 28,
+   "terms": 5,
+   "callout": 7,
+   "algorithm": 11,
+   "figure": 3,
+   "example": 2,
+   "table": 5,
+   "equation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "8e53a5b62962a9ad",
+   "971223fc17cf3812",
+   "933d6dd9ea2862a9"
+  ],
+  "quizKeys": [
+   0,
+   3,
+   1,
+   1,
+   4
+  ],
+  "exerciseAnswers": [
+   "(a) ArrayList \u2014 order kept, indexed get O(1). (b) HashSet \u2014 duplicates collapse to 1, contains O(1). (c) HashMap (or TreeMap for the sorted keys) \u2014 get by key O(1), the sorted door O(log n). (d) A Queue door \u2014 both ends O(1), first in first out.",
+   "(a) Hash order \u2014 no promise. (b) Kalsubai 1,646, Rajgad 1,318, Harishchandragad 1,422 \u2014 insertion order. (c) Rajgad 1,318, Harishchandragad 1,422, Kalsubai 1,646 \u2014 ascending; firstKey 1,318, lastKey 1,646; the census totals 4,386 metres.",
+   "The draft compiles and dies mid-walk with ConcurrentModificationException \u2014 the iterator\u2019s count and the roster\u2019s count disagree after the container\u2019s own remove. The legal doors are the Iterator\u2019s own remove and removeIf. After the legal removal: Asha, Chetan, Divya, Esha \u2014 4 members, fees 8,600 rupees.",
+   "The adds return true, true, true, false; size reads 3 \u2014 the two Kalsubais collapsed in one bucket with equals confirming. Without the hashCode override the set holds 4 and contains lies. The day register keeps arrival order on a LinkedHashSet; a TreeSet of the names walks Harishchandragad, Kalsubai, Rajgad.",
+   "(a) ArrayList \u2014 indexed get O(1). (b) ArrayList at O(n) for the slide, and the LinkedList\u2019s O(1) only at held positions \u2014 the ends. (c) A Queue door \u2014 both ends O(1). (d) A List of Integer, never a List of int \u2014 five boxes totalling 10,400, mean 2,080.",
+   "(a) A Map is not a Collection. (b) Through a view \u2014 keySet or entrySet. (c) null \u2014 the problem 6.3\u2019s Optional carries. (d) Vector \u2192 ArrayList, Stack \u2192 the ArrayDeque door, Hashtable \u2192 HashMap \u2014 synchronized taxes and the wrong bloodline, kept but never chosen. (e) keySet a Set of keys, values a Collection with duplicates welcome, entrySet the pairs."
+  ],
+  "termNames": [
+   "Collections framework",
+   "Collection",
+   "List",
+   "Set",
+   "Queue",
+   "Map",
+   "View",
+   "ArrayList",
+   "LinkedList",
+   "Insertion order law",
+   "Autoboxing",
+   "HashSet",
+   "LinkedHashSet",
+   "TreeSet",
+   "Hash order",
+   "Map",
+   "Key and value",
+   "HashMap",
+   "TreeMap",
+   "LinkedHashMap",
+   "Iterator",
+   "Iterable",
+   "Fail-fast",
+   "ConcurrentModificationException",
+   "Legacy collections"
+  ],
+  "tableShapes": [
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    3
+   ]
+  ]
+ },
+ "lesson_6.2": {
+  "number": "6.2",
+  "title": "Streams: Declarative Pipelines",
+  "id": "jav-streams-declarative-pipelines",
+  "prereq": [
+   "jav-collections-census-costs"
+  ],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-ej3e"
+  ],
+  "concepts": [
+   "the external loop priced: the for-each census of ch.2 was US walking the container; the stream hands the walk to the library; THE PIPELINE CENSUS: source \u2192 intermediate operations (filter, map, sorted \u2014 LAZY) \u2192 terminal operation (collect, forEach, count \u2014 the switch that runs everything)",
+   "THE LAZINESS VERDICT: intermediates do NOTHING until the terminal runs \u2014 the pipeline is a recipe, not a computation; the recipe priced on the roster",
+   "the roster priced the pipeline way: the guides filter \u2014 tier-G \u2192 2 of 5 (Asha, Esha), fees 2,400 and 2,400, sum 4,800; the whole-roster terminals \u2014 count 5, fee sum 10,400 (the 5.2 file census reborn), honest mean 2,080; the ratings pipeline \u2014 mapToInt on {4, 5, 4, 5, 3} \u2192 sum 21, average 4.2",
+   "the collectors: toList (an immutable List), joining (one String with a delimiter), groupingBy (a Map of lists), counting (a Long); THE GROUPING CENSUS: groupingBy city \u2192 Pune 2 (Asha, Chetan), Delhi 2 (Divya, Esha), Nashik 1 (Bala); Files.lines cashed from 5.2 (the roster file IS a stream source, lazy and close-managed)",
+   "the craft close: the lambda cash from 4.2 (a one-abstract-method test per element); the sorted-versus-order verdict (sorted() pays O(n log n) once; a TreeSet pays O(log n) on every insert); parallelStream named with the item 48 caution; the EJ verdicts \u2014 item 45 use streams judiciously, item 46 prefer side-effect-free functions"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>table>terms>figure>para>algorithm>algorithm>para>callout>heading>para>para>algorithm>table>para>callout>heading>para>para>algorithm>example>derivation>para>algorithm>equation>table>para>algorithm>heading>para>algorithm>table>terms>callout>figure>para>para>algorithm>example>para>heading>para>para>algorithm>para>algorithm>figure>para>para>table>para>callout>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 23,
+   "table": 5,
+   "terms": 2,
+   "figure": 3,
+   "algorithm": 10,
+   "callout": 5,
+   "example": 2,
+   "derivation": 1,
+   "equation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "e7d583d7c11cfa28",
+   "23d96afe868b5ec9",
+   "decd06b18e65ca3e"
+  ],
+  "quizKeys": [
+   2,
+   1,
+   4,
+   0,
+   0
+  ],
+  "exerciseAnswers": [
+   "guides 2 \u00b7 guide fees 4,800 \u00b7 roster count 5 \u00b7 fee total 10,400 \u00b7 honest mean 2,080 \u2014 the pipeline lands the census cold.",
+   "sum 21 \u00b7 average 4.2 \u2014 and the primitive door is the honest one because no rating is boxed on its way to the fold.",
+   "nothing at build; then the five names in roster order \u2014 Asha, Bala, Chetan, Divya, Esha; the count hands back 2; a second terminal on the same stream is refused, because the first terminal spent it.",
+   "count 5 \u00b7 fee total 10,400 \u00b7 honest mean 2,080 \u2014 the 5.2 census reborn, the running sum verified rung by rung.",
+   "the map lands Pune 2, Delhi 2, Nashik 1; the try-with-resources header closes the door; the file is read only when the terminal pulls it.",
+   "the first is the item 46 masquerade \u2014 right numbers, wrong paradigm; the second lands a Map with Long values 2, 2 and 1 on Pune, Delhi and Nashik \u2014 the collector computes, the forEach reports."
+  ],
+  "termNames": [
+   "Stream",
+   "Stream pipeline",
+   "Source",
+   "Intermediate operation",
+   "Terminal operation",
+   "Laziness",
+   "Declarative style",
+   "Collector",
+   "Reduction",
+   "Classifier",
+   "Primitive stream door"
+  ],
+  "tableShapes": [
+   [
+    3,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    3
+   ]
+  ]
+ },
+ "lesson_6.3": {
+  "number": "6.3",
+  "title": "Optional, Named Honestly",
+  "id": "jav-optional-named-honestly",
+  "prereq": [
+   "jav-collections-census-costs",
+   "jav-streams-declarative-pipelines"
+  ],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-ej3e"
+  ],
+  "concepts": [
+   "the null problem priced: the old find-returns force every caller to remember the check; the forgotten check is the 3.3 NPE; the search that returns null is a contract the type system cannot see",
+   "THE OPTIONAL VERDICT: a container that either holds a value or is empty \u2014 the type system carries the absence so the caller CANNOT forget; THE THREE FACTORIES: Optional.of (never null \u2014 the NPE at the factory door), Optional.ofNullable (the honest one), Optional.empty (the explicit absence)",
+   "THE FINDFIRST WALKS: the first tier-G guide is Asha (the roster order holds); the first member from Delhi is Divya (the fourth is first); the first tier-M member is Chetan; a tier-Z search finds nothing \u2014 Optional.empty (NOT null, NOT an exception)",
+   "the consumption census: isPresent / isEmpty (Java 11), ifPresent (the consumer rides the presence), orElse / orElseGet (the fallback priced on the tier-Z walk), orElseThrow (the exception door \u2014 the 5.1 classes reborn); the chaining: map (the transform rides the presence) and flatMap (the nested Optional collapses one level)",
+   "the honesty close: the anti-pattern census \u2014 never .get() without the check, never a field, never a parameter; the EJ item 55 verdict: return optionals judiciously \u2014 never for fields, never for parameters, never as map keys; the primitives honesty: OptionalInt / OptionalDouble / OptionalLong (an Optional of Integer is a box)"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>terms>para>figure>callout>algorithm>para>heading>para>para>terms>para>algorithm>table>callout>para>para>algorithm>callout>para>heading>para>algorithm>para>para>para>figure>example>table>callout>para>heading>para>algorithm>para>para>algorithm>terms>para>figure>para>algorithm>example>para>para>algorithm>callout>heading>para>table>para>callout>para>algorithm>equation>terms>para>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 28,
+   "terms": 4,
+   "figure": 3,
+   "callout": 6,
+   "algorithm": 9,
+   "table": 3,
+   "example": 2,
+   "equation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "0f2f3cee83942bd0",
+   "735571d676e7b0b4",
+   "354c79021750a1f4"
+  ],
+  "quizKeys": [
+   4,
+   0,
+   3,
+   2,
+   2
+  ],
+  "exerciseAnswers": [
+   "of refuses null at the door; ofNullable absorbs null into the empty box; empty takes nothing and is the explicit absence \u2014 the desk\u2019s maybe-null lookup belongs to ofNullable.",
+   "Present boxes holding Asha (guide, fee 2,400), Divya (Delhi, fee 1,800) and Chetan (tier M, fee 2,000) \u2014 and the tier-Z hunt returns the empty box, honestly.",
+   "false and true on the asking doors; the consumer skipped; the fallback doors both hand back a value; the exception door throws the chosen refusal \u2014 the fallbacks are the doors that leave a usable value.",
+   "Tier-M with orElse: report built and discarded, Chetan received. Tier-M with orElseGet: report never built, Chetan received. Tier-Z with either: report built and received. The saving is orElseGet on a present box \u2014 and nothing else.",
+   "map nests \u2014 a box holding the desk\u2019s box; flatMap collapses one level \u2014 the desk\u2019s box becomes the caller\u2019s box; an empty desk rides through as one empty box either way.",
+   "Refused: the field, the parameter, the map key \u2014 the box belongs to the return type alone. The fee pipeline\u2019s findFirst returns an OptionalInt holding 2,400, its average an OptionalDouble holding the mean 2,080."
+  ],
+  "termNames": [
+   "Null return",
+   "The forgotten check",
+   "NullPointerException",
+   "Optional",
+   "Present",
+   "Empty",
+   "Factory",
+   "findFirst",
+   "Encounter order",
+   "ifPresent",
+   "orElse",
+   "orElseGet",
+   "Blind unwrap",
+   "orElseThrow",
+   "flatMap",
+   "OptionalInt \u00b7 OptionalLong \u00b7 OptionalDouble"
+  ],
+  "tableShapes": [
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    3
+   ]
+  ]
+ },
+ "lesson_6.R": {
+  "number": "6.R",
+  "title": "Unit 6 Completion Review",
+  "id": "jav-unit-6-completion-review",
+  "prereq": [
+   "jav-collections-census-costs",
+   "jav-streams-declarative-pipelines",
+   "jav-optional-named-honestly"
+  ],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-ej3e"
+  ],
+  "concepts": [
+   "the unit census: the collections spine (the two-family split, the censuses with their orders, the sorted walk Rajgad 1,318 \u2192 Harishchandragad 1,422 \u2192 Kalsubai 1,646 with the 4,386-meter census, the O-table, the fail-fast trap), the pipelines (the lazy census, the guides 2 of 5 / 4,800, the terminals 5 / 10,400 / 2,080, the grouping Pune 2 / Delhi 2 / Nashik 1, the ratings 21 / 4.2), the honesty box (the three factories, the findFirst walks Asha / Divya / Chetan, the anti-pattern census, EJ 55)",
+   "the concept map walked edge by edge: the container \u2192 the order \u2192 the cost \u2192 the contract (the 3.2 cash) \u2192 the walk (Iterable) \u2192 the recipe (the stream) \u2192 the laziness \u2192 the collector \u2192 the absence (the Optional box) \u2192 the honesty; the map redrawn as a table: seat | the law it taught | the pinned witness",
+   "the exam craft: the recognition (which collection for which job \u2014 five jobs priced), the predict-the-output (the pipeline: what runs, how many times; the laziness: a filter without a terminal does nothing), the find-the-bug (the for-each remove; the Optional.get blind; the mutable key) \u2014 the OCA/OCP registers named",
+   "the week plan: one seat per day (3 days), the map redrawn, the doorstep on day 5",
+   "the doorstep: ch.7 Concurrency: the JVM Craft \u2014 atomicity and visibility priced on a broken counter, the memory model\u2019s happens-before, immutability and safe publication, the executors, the concurrent collections (this chapter\u2019s census made thread-safe)"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>table>para>para>table>para>table>para>para>para>para>callout>equation>algorithm>callout>terms>example>figure>heading>para>para>para>para>para>table>callout>heading>para>para>list>table>algorithm>example>callout>para>algorithm>example>para>list>heading>para>figure>para>para>algorithm>para>para>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 4,
+   "para": 23,
+   "table": 5,
+   "callout": 4,
+   "equation": 1,
+   "algorithm": 4,
+   "terms": 2,
+   "example": 3,
+   "figure": 2,
+   "list": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "9a0a359747b55a3d",
+   "009e805a05b9fa55"
+  ],
+  "quizKeys": [
+   3,
+   4,
+   0,
+   1,
+   2
+  ],
+  "exerciseAnswers": [
+   "The roster: insertion order Asha, Bala, Chetan, Divya, Esha, kept forever; the trails: sorted key order Rajgad 1,318 \u2192 Harishchandragad 1,422 \u2192 Kalsubai 1,646 \u2014 firstKey Rajgad, lastKey Kalsubai.",
+   "ArrayList get O(1) \u00b7 middle insert O(n) \u00b7 LinkedList ends O(1) \u00b7 indexed get O(n) \u00b7 HashSet contains O(1) \u00b7 TreeSet and TreeMap O(log n).",
+   "5 tests \u00b7 2 passes (Asha and Esha) \u00b7 count 2 \u00b7 fees 4,800.",
+   "of \u2014 refuses null at the door; ofNullable \u2014 the honest wrap; empty \u2014 the explicit absence; the club\u2019s searches ride ofNullable or findFirst\u2019s own empty.",
+   "Rajgad 1,318 \u2192 Harishchandragad 1,422 \u2192 Kalsubai 1,646 \u00b7 firstKey Rajgad \u00b7 lastKey Kalsubai \u00b7 4,386 metres together \u00b7 the Iterator\u2019s remove() the legal door.",
+   "count 5 \u00b7 sum 10,400 \u00b7 mean 2,080 \u00b7 Pune 2 (Asha, Chetan) / Delhi 2 (Divya, Esha) / Nashik 1 (Bala).",
+   "Asha the first guide \u00b7 Divya the first Delhi member \u00b7 Chetan the tier-M member \u00b7 tier Z: Optional.empty, answered by the orElse fallback.",
+   "ArrayList \u00b7 HashSet \u00b7 TreeMap \u00b7 groupingBy \u00b7 findFirst \u2014 priced get O(1) / middle insert O(n), contains O(1), O(log n), one collector pass, one honest box.",
+   "recipe built \u00b7 2 \u00b7 done \u2014 the fired pipeline tests 5 and passes 2; the terminal-less recipe tests nothing at all.",
+   "The for-each remove \u2192 ConcurrentModificationException \u2192 the Iterator\u2019s remove(); the blind get() \u2192 NoSuchElementException \u2192 ifPresent or orElse; the mutated key \u2192 stranded in the wrong bucket \u2192 the immutable record key.",
+   "Atomicity and visibility \u00b7 happens-before \u00b7 immutability and safe publication \u00b7 the executors \u00b7 the concurrent collections \u2014 grown from the shared field, the contract discipline, the record\u2019s immutability, and this chapter\u2019s own census."
+  ],
+  "termNames": [
+   "unit census",
+   "two-family split",
+   "O-table",
+   "fail-fast discipline",
+   "laziness",
+   "Optional",
+   "concept map",
+   "recognition",
+   "predict-the-output",
+   "find-the-bug",
+   "happens-before",
+   "doorstep"
+  ],
+  "tableShapes": [
+   [
+    5,
+    5
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "6.1": 11392,
+  "6.2": 9474,
+  "6.3": 9651,
+  "6.R": 9387
+ }
+}

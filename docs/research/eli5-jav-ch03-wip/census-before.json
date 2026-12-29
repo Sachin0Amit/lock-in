@@ -1,0 +1,375 @@
+{
+ "chapter": {
+  "number": 3,
+  "slug": "objects-and-classes",
+  "title": "Objects and Classes",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_3.1": {
+  "number": "3.1",
+  "title": "The Constructor Census",
+  "id": "jav-constructor-census",
+  "prereq": [],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-ej3e"
+  ],
+  "concepts": [
+   "the roster becomes a type: class Member with 6 fields (name, age, city, tier, fee, km) \u2014 5 roster objects from one blueprint; a Member variable holds a reference to a heap object (the ch.2 two-worlds echo)",
+   "the THREE-constructor census: the full 6-arg, the 3-arg convenience (fee 0, km 0 honest defaults), the no-arg \u2014 this(...) chaining keeps ONE initialization path; the compiler\u2019s free no-arg vanishes the moment you declare any constructor",
+   "the initialization ladder: static field initializers + static blocks ONCE per class \u2192 instance field initializers every object \u2192 the constructor body; the static member counter: 5 constructions leave Member.count == 5",
+   "static factories (EJ item 1): Trail.of(\"Kalsubai\", 1646) names what it builds; from/of/valueOf the conventional names; the wins priced (names, caching, instance control); the EJ builder named with its full treatment at ch.8",
+   "encapsulation: private fields + public accessors + constructors \u2014 the fee-corruption priced at the boundary; the null reference and NullPointerException; the toString discipline (the honest \"Asha (G, Pune, 412 km)\" against Member@1b6d3586)",
+   "the fee census 10,400 held through the object world (the ch.2 pin riding the constructors)"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>table>para>para>terms>figure>callout>algorithm>para>heading>para>algorithm>callout>para>algorithm>para>example>equation>table>para>para>table>para>callout>para>callout>table>heading>para>algorithm>para>figure>para>callout>example>table>para>table>callout>para>para>figure>heading>para>algorithm>table>para>para>callout>algorithm>para>heading>para>algorithm>para>para>table>para>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 26,
+   "table": 8,
+   "terms": 1,
+   "figure": 3,
+   "callout": 8,
+   "algorithm": 7,
+   "example": 2,
+   "equation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "a512c8af9428aba9",
+   "ce69ed075a0cc681",
+   "042ca7e7e6e81282"
+  ],
+  "quizKeys": [
+   3,
+   0,
+   4,
+   2,
+   3
+  ],
+  "exerciseAnswers": [
+   "Farid: \"Farid\", 26, \"Pune\", trekker tier, fee 0, km 0. Blank form: \"Newcomer\", 18, \"Pune\", trekker tier, fee 0, km 0. The five roster fees total 10,400 rupees \u2014 the pin rides the constructors unchanged.",
+   "(a) A compile-time failure \u2014 the free no-arg constructor vanished with the first declaration. (b) It set every field to the language defaults: numbers 0, booleans false, references null. (c) Declare TripLog() by hand \u2014 the blank-form door, restored.",
+   "(a) Rung 1 \u2014 the static initializers \u2014 runs once, at class load, triggered by the first construction. (b) 7: five roster increments (the pinned 5) plus Farid and the blank form. (c) Every door chains into the 6-arg body, where the single increment lives.",
+   "(a) A public fee admits unvetted writes \u2014 one assignment drops the census 10,400 \u2192 8,000. (b) Reads, through getFee(). (c) The constructor body \u2014 the one room \u2014 and any validating mutator the club writes.",
+   "(a) Names \u2014 of names its product where a constructor cannot; instance control \u2014 a factory may return a cached instance. (b) true \u2014 both calls name the one cached object, and == compares references. (c) new always allocates: two constructions are two objects, so == reads false.",
+   "class loaded \u00b7 born: Divya \u00b7 born: Asha \u00b7 Divya (T, Delhi, 154 km) \u00b7 Asha (G, Pune, 412 km) \u00b7 count: 2 \u00b7 then NullPointerException at the getFee() call on the null reference."
+  ],
+  "termNames": [
+   "Class",
+   "Object (instance)",
+   "Instance field",
+   "State",
+   "Constructor",
+   "new operator",
+   "Constructor census"
+  ],
+  "tableShapes": [
+   [
+    6,
+    5
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    2
+   ]
+  ]
+ },
+ "lesson_3.2": {
+  "number": "3.2",
+  "title": "equals and hashCode, Proved Inseparable",
+  "id": "jav-equals-hashcode-inseparable",
+  "prereq": [
+   "jav-constructor-census"
+  ],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-ej3e"
+  ],
+  "concepts": [
+   "the meeting: t1 = new Trail(\"Kalsubai\", 1646, 500) and t2 = new Trail(\"Kalsubai\", 1646, 500) \u2014 identical content, two objects; t1 == t2 is false (references compared); Object\u2019s default equals IS identity",
+   "the equals contract: 5 laws \u2014 reflexive, symmetric, transitive, consistent, x.equals(null) false \u2014 each priced on a Trail walk (the symmetry break shown honestly)",
+   "the hashCode contract: equal objects MUST have equal hash codes \u2014 the law that unlocks HashSet and HashMap; hash picks the bucket, equals confirms: two questions, both must agree",
+   "THE PROOF: the HashSet census both ways \u2014 WITH hashCode overridden, two \"Kalsubai 1,646\" Trails collapse to 1 entry; WITHOUT it the identity hash separates them into different buckets \u2192 2 entries, the silent bug until contains() lies (EJ item 11)",
+   "the craft: the good hashCode uses the SAME fields equals uses (Objects.hash(name, altitude)); the cheap constant hashCode priced at O(n); the instanceof vs getClass debate (EJ item 10); the mutable-key stranding hazard",
+   "the record verdict: records get equals/hashCode generated free and correct \u2014 the whole bug class cannot happen on a record"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>algorithm>algorithm>para>table>para>para>figure>terms>callout>para>callout>para>heading>list>para>para>para>para>para>callout>para>heading>para>callout>equation>para>para>figure>para>algorithm>para>algorithm>para>table>para>example>callout>callout>terms>heading>para>para>para>algorithm>table>para>para>para>para>callout>example>heading>para>algorithm>algorithm>table>para>terms>callout>para>figure>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 30,
+   "algorithm": 7,
+   "table": 4,
+   "figure": 3,
+   "terms": 3,
+   "callout": 8,
+   "list": 1,
+   "equation": 1,
+   "example": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "6d88789ad53291d7",
+   "71b74185ec32c2d7",
+   "ee4ccb5980278586"
+  ],
+  "quizKeys": [
+   0,
+   4,
+   3,
+   1,
+   0
+  ],
+  "exerciseAnswers": [
+   "t1 == t2 false; t1.equals(t2) false; t1.equals(t1) true; t1.equals(null) false \u2014 2 objects on the heap.",
+   "WITH hashCode: size() 1, contains(t3) true. WITHOUT hashCode: size() 2, contains(t3) false \u2014 the two numbers of the proof.",
+   "The hash is consulted first: t3\u2019s identity code names an empty bucket, so equals is never asked \u2014 contains(t3) is false although t1.equals(t3) is true.",
+   "(a) is correct. (b) breaks the contract \u2014 equal trails with fees 500 and 450 hash differently. (c) is legal but collapses all objects into one bucket \u2014 the O(n) set. (d) is legal but weak \u2014 same-named trails collide.",
+   "size() stays 1 and iteration still shows the trail, but contains() answers false for both probes \u2014 present, counted, unreachable: the mutable-key hazard.",
+   "(a) The final fields, the canonical constructor, the accessors, equals, hashCode and toString. (b) equals true, hash codes match, size 1. (c) The final components cannot change, so the code can never drift from its bucket \u2014 no stranding."
+  ],
+  "termNames": [
+   "Identity",
+   "Content equality",
+   "Override",
+   "Contract",
+   "Equivalence relation",
+   "Equivalence class",
+   "Hash code",
+   "Bucket",
+   "Hash-based collection",
+   "Collision",
+   "Objects.hash",
+   "Record",
+   "Component"
+  ],
+  "tableShapes": [
+   [
+    3,
+    5
+   ],
+   [
+    6,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    3
+   ]
+  ]
+ },
+ "lesson_3.3": {
+  "number": "3.3",
+  "title": "Records and the Package Census",
+  "id": "jav-records-package-census",
+  "prereq": [
+   "jav-constructor-census",
+   "jav-equals-hashcode-inseparable"
+  ],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-ej3e"
+  ],
+  "concepts": [
+   "the honest data carrier: record Trail(String name, int altitude, int fee) {} \u2014 one line writes fields, accessors, equals, hashCode, toString, deconstruction",
+   "the record census: SIX generated artifacts \u2014 the constructor, the component-style accessors (name(), altitude(), fee() \u2014 NOT getters), equals, hashCode, toString \"Trail[name=Kalsubai, altitude=1646, fee=500]\"; the 3.2 verdict cashed: the bug class is dead on a record",
+   "the compact constructor: validation without a parameter list \u2014 if (altitude <= 0) throw new IllegalArgumentException; the implicitly final components (records are immutable data carriers)",
+   "the package census: package stc.roster with the matching directory; the import census (single-type and on-demand, the ambiguity trap); the FOUR access levels (private, package-private, protected, public)",
+   "the JAR census: jar cvf roster.jar stc/roster/*.class, the manifest, the classpath walk java -cp roster.jar stc.roster.RosterMain; javadoc from the /** ... */ doc comments",
+   "the 8-object closing census: 5 Member objects + 3 Trail records walking the chapter"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>algorithm>terms>callout>para>heading>para>list>figure>para>table>para>algorithm>para>table>para>equation>example>callout>para>heading>para>para>algorithm>figure>table>para>para>callout>para>callout>heading>para>para>algorithm>para>table>para>callout>para>callout>para>table>figure>para>callout>heading>para>para>example>algorithm>para>algorithm>table>para>para>para>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 28,
+   "algorithm": 6,
+   "terms": 1,
+   "callout": 8,
+   "list": 1,
+   "figure": 3,
+   "table": 6,
+   "equation": 1,
+   "example": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "1080a9bba7e2c179",
+   "ccb492dba74b3f14",
+   "1c488f9f22b7495b"
+  ],
+  "quizKeys": [
+   4,
+   1,
+   0,
+   2,
+   4
+  ],
+  "exerciseAnswers": [
+   "record Trail(String name, int altitude, int fee) { }; the six artifacts: canonical constructor, accessors name() \u00b7 altitude() \u00b7 fee(), equals, hashCode, toString, deconstruction; toString prints Trail[name=Kalsubai, altitude=1646, fee=500]; component-style accessors because there are no setters to pair with.",
+   "private \u2014 the declaring class (Member\u2019s fee); package-private, no modifier \u2014 the package only (the season helper); protected \u2014 the package plus subclasses anywhere (the extension hook); public \u2014 everyone (the record Trail).",
+   "equals is true; the hashCodes match; the HashSet holds 1 entry (the hand-written class without hashCode held 2). The record cannot have equals without hashCode \u2014 both are generated together from the header.",
+   "The compact form: Trail { if (altitude <= 0) throw new IllegalArgumentException(\"altitude must be positive\"); }. All three real trails pass (1,646, 1,422, 1,318); the sign error \u22121,646 is refused at construction \u2014 no object. The compact body may not touch this.altitude because the fields do not exist until the compiler assigns them after the prelude.",
+   "jar cvf roster.jar stc/roster/*.class; java -cp roster.jar stc.roster.RosterMain; the manifest META-INF/MANIFEST.MF with Manifest-Version: 1.0; the directory stc/roster mirrors the package stc.roster so the loader can find stc/roster/RosterMain.class inside the archive; files take slashes, classes take dots.",
+   "5 Member objects + 3 Trail records = 8 club objects. The trails: Kalsubai 1,646 m fee 500 \u00b7 Harishchandragad 1,422 m fee 450 \u00b7 Rajgad 1,318 m fee 400; fees sum 1,350 rupees. Five class instances and three record instances \u2014 the records\u2019 six artifacts were generated, not written."
+  ],
+  "termNames": [
+   "Record",
+   "Component",
+   "Data carrier",
+   "Immutable",
+   "Canonical constructor"
+  ],
+  "tableShapes": [
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ "lesson_3.R": {
+  "number": "3.R",
+  "title": "Unit 3 Completion Review",
+  "id": "jav-unit-3-completion-review",
+  "prereq": [
+   "jav-constructor-census",
+   "jav-equals-hashcode-inseparable",
+   "jav-records-package-census"
+  ],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-ej3e"
+  ],
+  "concepts": [
+   "the unit census: constructors (the 3-door census, the ladder, the counter 5, static factories), equality (the 5 laws + the hashCode law, the HashSet proof 1-with/2-without), records and packages (6 artifacts, the compact constructor, the 4 access levels, the JAR/javadoc walks, the 8-object census)",
+   "every number recited from the pins: 6 fields; 3 constructors; the counter 5; the fee census 10,400; the proof (1 entry with, 2 without); the 6 record artifacts; the 4 access levels; the 8 objects",
+   "the concept map walked edge by edge: class \u2192 constructor \u2192 object (references) \u2192 equality (== vs equals) \u2192 hashCode (the collections\u2019 key) \u2192 the record (equality generated) \u2192 the package (the access boundary)",
+   "the exam craft: the predict-the-output (the ladder with a static counter; the set cardinality with/without hashCode), the find-the-bug (equals without hashCode; the mutable key; the broken symmetry), the contract trivia \u2014 the OCA/OCP registers named",
+   "the week plan: one seat per day (3 days), the map redrawn, the doorstep on day 5",
+   "the doorstep: chapter 4 Inheritance, Interfaces, Generics \u2014 the constructor chain through super, abstract classes vs interfaces, default methods, and generics\u2019 type-erasure honesty"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>para>para>para>para>para>para>callout>table>algorithm>callout>terms>example>figure>heading>para>para>para>para>table>callout>heading>para>algorithm>algorithm>example>callout>list>para>example>para>example>heading>para>figure>para>para>para>callout>algorithm>terms>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 4,
+   "para": 21,
+   "callout": 5,
+   "table": 2,
+   "algorithm": 4,
+   "terms": 2,
+   "example": 4,
+   "figure": 2,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "4deda3660112ed83",
+   "d3045d2fc2ec9269"
+  ],
+  "quizKeys": [
+   2,
+   0,
+   1,
+   4,
+   1
+  ],
+  "exerciseAnswers": [
+   "The 3-arg convenience door \u2192 this(...) \u2192 the 6-arg constructor, with fee 0 and km 0.",
+   "\"Asha (G, Pune, 412 km)\" \u2014 against the default Member@1b6d3586, the class name plus the identity hash in hex.",
+   "== false \u00b7 equals true \u00b7 matching hashCodes \u00b7 prints \"Trail[name=Kalsubai, altitude=1646, fee=500]\".",
+   "private: the class \u00b7 package-private (no modifier): stc.roster \u00b7 protected: the package plus subclasses \u00b7 public: everyone.",
+   "Static rung once (the counter born at 0); instance rungs on each of the 5 births; Member.count == 5.",
+   "WITH hashCode: size 1, contains true \u00b7 WITHOUT: size 2, contains false \u2014 the hash is consulted first, always.",
+   "Symmetry breaks \u2014 asha.equals(bala) true while bala.equals(asha) false; the reflexive, transitive, consistent and null laws survive.",
+   "Directory stc/roster \u00b7 jar cvf roster.jar stc/roster/*.class \u00b7 java -cp roster.jar stc.roster.RosterMain \u00b7 javadoc from the doc comments.",
+   "boot \u00b7 Asha 2400 \u00b7 Bala 1800 \u00b7 Chetan 2000 \u00b7 Divya 1800 \u00b7 Esha 2400 \u00b7 5 \u2014 seven lines, every number pinned.",
+   "Bug 1: equals without hashCode \u2014 2 entries and the contains() lie; repair: Objects.hash(name, altitude). Bug 2: the mutated key \u2014 stranded, unreachable; repair: the immutable record carrier.",
+   "Predict: walk every line \u00b7 find-the-bug: name the law \u00b7 trivia: recite the five laws \u2014 witnessed by the counter 5, the cardinality 1-or-2, and the 412-against-265 symmetry break.",
+   "Super chain, abstract versus interfaces, default methods, type erasure \u2014 grown from the ladder, the access census, the record\u2019s carrier and the typed collection, in that order."
+  ],
+  "termNames": [
+   "unit census",
+   "constructor census",
+   "initialization ladder",
+   "the equals contract",
+   "the hashCode law",
+   "record",
+   "concept map",
+   "predict-the-output",
+   "find-the-bug",
+   "contract trivia",
+   "doorstep"
+  ],
+  "tableShapes": [
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "3.1": 9598,
+  "3.2": 8833,
+  "3.3": 9396,
+  "3.R": 9839
+ }
+}

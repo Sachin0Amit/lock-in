@@ -1,0 +1,19 @@
+// ---------------------------------------------------------------------------
+// Chapter 5 export
+// ---------------------------------------------------------------------------
+
+export const chapter7: Chapter = {
+  number: 7,
+  slug: 'concurrency-the-jvm-craft',
+  title: 'Concurrency: the JVM Craft',
+  summary: 'The concurrency craft: the atomicity/visibility lesson priced on a broken counter (the lost-update walk, the silent wrong number, the lock and CAS doors, the volatile verdict), the memory model\'s happens-before contract (the five rules, the data race defined, the half-built publication, the final-field guarantee), immutability and safe publication (the recipe, the four doors, the this-escape, the three treatments), and the executors with the concurrent collections census (the pool of 2, the Futures merging 6,000 and 7,000 into 13,000, the deadlock warning, the thread-safe library).',
+  status: 'complete',
+  lessons: [
+  lesson71,
+  lesson72,
+  lesson73,
+  lesson74,
+  lesson7R
+  ],
+  plannedLessons: [],
+}

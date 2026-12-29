@@ -1,0 +1,96 @@
+lesson_4.1
+{
+ "number": "4.1",
+ "title": "The Constructor Chain Traced",
+ "id": "jav-constructor-chain-traced",
+ "prereq": [],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ej3e"
+ ],
+ "concepts": [
+  "the roster grows its first subtype: class Guide extends Member \u2014 the two tier-G members Asha and Esha become Guide objects (2 of 5); one bloodline, fields and methods inherited, the private fields inherited but not directly reachable (the ch.1 single-inheritance bet cashed)",
+  "THE CHAIN TRACED: new Guide(\"Asha\", 34, \"Pune\", 2400, 412) \u2192 super(\"Asha\", 34, \"Pune\", \u2019G\u2019, 2400, 412) FIRST \u2014 the ch.3 ladder gains its parent rungs, the parent fields set before the child body adds leadCount 3; the compiler\u2019s free super() call when you write none",
+  "OVERRIDING AND DISPATCH: the Guide discount \u2014 annualFee() overridden at 20 percent (2,400 \u00d7 0.8 = 1,920, both guides); overriding vs overloading (same signature = the contract re-priced, different = a new door); @Override the typo-catcher; THE DISPATCH VERDICT \u2014 Member m = new Guide(...); m.annualFee() runs the GUIDE override (dynamic dispatch on the actual object)",
+  "THE ABSTRACT WALK: abstract class Trip declares abstract int cost(); DayTrip computes fee \u00d7 seats (Kalsubai 500 \u00d7 12 = 6,000); Expedition adds the 2,500 base (Harishchandragad 450 \u00d7 10 + 2,500 = 7,000); abstract = shape without body, instantiation refused",
+  "the craft close: instanceof and the checked downcast (the ClassCastException refusal priced); Guide.equals calls super.equals FIRST then adds the Guide fields; the protected level\u2019s reason (the ch.3 four-level census cashed); the final class named"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>terms>para>algorithm>callout>para>callout>table>para>heading>para>algorithm>para>para>figure>example>table>para>para>para>callout>para>table>callout>heading>para>algorithm>equation>para>para>table>callout>para>figure>terms>para>para>algorithm>table>example>callout>para>heading>para>algorithm>para>figure>para>derivation>algorithm>table>callout>heading>para>algorithm>para>para>algorithm>para>para>callout>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 28,
+  "terms": 2,
+  "algorithm": 8,
+  "callout": 9,
+  "table": 6,
+  "figure": 3,
+  "example": 2,
+  "equation": 1,
+  "derivation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "439eb2346dbc1915",
+  "eb072a24106a3e39",
+  "c5e6745c9ee70042"
+ ],
+ "quizKeys": [
+  1,
+  0,
+  3,
+  4,
+  4
+ ],
+ "exerciseAnswers": [
+  "Esha is born 31 \u00b7 Delhi \u00b7 G \u00b7 fee 2,400 \u00b7 km 301 with leadCount 3; the fee field holds 2,400 and annualFee() returns 1,920 \u2014 the same discount as Asha\u2019s.",
+  "(a) super() runs Member(), the blank form. (b) \"Newcomer\" \u00b7 18 \u00b7 \"Pune\" \u00b7 tier T \u00b7 fee 0 \u00b7 km 0 \u00b7 leadCount 3. (c) The parent fields are private \u2014 the child cannot write them; the fix is the explicit super(...) call.",
+  "Asha 1920, Bala 1800, Chetan 2000, Divya 1800, Esha 1920; the total is 9,440, the combined saving 960, and each Guide\u2019s fee field still holds 2,400.",
+  "(a) An override \u2014 the same signature. (b) An overload \u2014 a new door. (c) A compile error \u2014 same signature, different return type. (d) A silent new method by name difference; with @Override it fails the compile instead.",
+  "(a) Asha and Esha \u2014 2 of 5. (b) The instanceof gate with the downcast inside the true branch \u2014 leadCount 3 for both; the else branch handles the other three. (c) It compiles and throws ClassCastException at run time \u2014 the cast is checked against the actual object.",
+  "member: Bala \u00b7 member: Asha \u00b7 guide: Asha \u00b7 1920 \u2014 the parent body always prints before the child body, and the Member-typed call still runs the Guide override.",
+  "(a) true \u2014 the six parent fields compared first through super.equals, then leadCount 3 against 3. (b) false in both directions \u2014 the exact-class rule refuses the mixed pair. (c) The chain-built hash keeps equal objects equally coded \u2014 the 3.2 contract intact."
+ ],
+ "termNames": [
+  "Superclass (parent class)",
+  "Subclass (child class)",
+  "extends",
+  "Inheritance hierarchy",
+  "Substitution principle (the is-a rule)",
+  "The inherited-but-untouchable law",
+  "Override",
+  "Overload",
+  "Dynamic dispatch (late binding)",
+  "Polymorphism",
+  "Method table",
+  "Declared type vs actual type"
+ ],
+ "tableShapes": [
+  [
+   4,
+   5
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   2
+  ]
+ ],
+ "words": 11142
+}

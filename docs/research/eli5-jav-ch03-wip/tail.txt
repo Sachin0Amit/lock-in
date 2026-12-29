@@ -1,0 +1,18 @@
+// ---------------------------------------------------------------------------
+// Chapter 3 export
+// ---------------------------------------------------------------------------
+
+export const chapter3: Chapter = {
+  number: 3,
+  slug: 'objects-and-classes',
+  title: 'Objects and Classes',
+  summary: 'The objects chapter: the roster becomes classes — the constructor census (three constructors with this(...) chaining, the initialization ladder, the static counter, static factories named from Effective Java, encapsulation, the null reference), equals and hashCode proved inseparable on the HashSet census (the five equals laws, the hashCode law, the one-entry/two-entry proof, the contains() lie), and records as the honest data carrier with the package census (the six generated artifacts, the compact constructor, the four access levels, the JAR and javadoc walks).',
+  status: 'complete',
+  lessons: [
+  lesson31,
+  lesson32,
+  lesson33,
+  lesson3R
+  ],
+  plannedLessons: [],
+}

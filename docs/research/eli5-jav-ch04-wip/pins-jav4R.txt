@@ -1,0 +1,102 @@
+lesson_4.R
+{
+ "number": "4.R",
+ "title": "Unit 4 Completion Review",
+ "id": "jav-unit-4-completion-review",
+ "prereq": [
+  "jav-constructor-chain-traced",
+  "jav-interfaces-default-methods",
+  "jav-generics-type-erasure"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ej3e"
+ ],
+ "concepts": [
+  "the unit census: the chain (super first, the Guide discount 1,920 both \u2014 sum 3,840; the dispatch verdict; the abstract Trip census DayTrip 6,000 / Expedition 7,000 \u2014 13,000), the contracts (2 interfaces, refundPercent(8) = 100 and (3) = 50, the diamond of defaults must be overridden, the functional census, sealed permits, MAX_SEATS 24), the type parameters (the compiler checks + the JVM forgets, the raw-type warning, the PECS census, the generic method, the heap pollution)",
+  "the concept map walked edge by edge: class \u2192 extends (one bloodline, the parent rungs) \u2192 overriding (same signature) \u2192 dispatch (the actual object decides) \u2192 the abstract shape \u2192 the interfaces (many contracts, defaults) \u2192 the diamond resolved \u2192 the sealed gate \u2192 the type parameters (the compiler\u2019s checks) \u2192 the erasure (the JVM\u2019s forgetting)",
+  "the exam craft: the predict-the-output (the constructor order with super and a static counter; the dispatch through a parent variable; the default method\u2019s verdict), the find-the-bug (the override typo without @Override; the missing diamond override; the raw type), the recognition trivia (override vs overload; PECS) \u2014 the OCA/OCP registers named",
+  "the week plan: one seat per day (3 days), the map redrawn, the doorstep on day 5",
+  "the doorstep: ch.5 Exceptions, IO and Annotations \u2014 the checked/unchecked debate priced both ways, try-with-resources, the modern IO census, the annotation wiring layer"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>para>para>para>para>para>para>para>callout>table>equation>derivation>algorithm>figure>terms>example>callout>heading>para>para>para>para>table>callout>callout>para>heading>para>algorithm>algorithm>table>example>para>example>para>example>para>callout>list>heading>para>figure>para>heading>para>para>para>callout>algorithm>table>terms>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 25,
+  "callout": 6,
+  "table": 4,
+  "equation": 1,
+  "derivation": 1,
+  "algorithm": 4,
+  "figure": 2,
+  "terms": 2,
+  "example": 4,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "2f05e3ee4dea2f1c",
+  "b872eab1ca349d2b"
+ ],
+ "quizKeys": [
+  0,
+  2,
+  4,
+  1,
+  4
+ ],
+ "exerciseAnswers": [
+  "super first \u2014 the six parent facts, tier G included \u2014 then the Guide body adds leadCount 3.",
+  "Permitted \u2014 canLead(); Refundable \u2014 the refund policy with its default; fields implicitly public static final \u2014 MAX_SEATS = 24.",
+  "The compiler knows Trail from Member; the wrong add is a compile-time refusal; both shelves print java.util.ArrayList at runtime.",
+  "20 percent off: 1,920 each, sum 3,840 \u2014 while Bala\u2019s call answers 1,800, the trekker fee.",
+  "The compiler refuses the ambiguity \u2014 the class must override, either picking a body or delegating through the interface\u2019s own name; the policy answers 100 at 8 days, 50 at 3.",
+  "Compiles with a warning; every add accepted; every read needs a cast \u2014 repair: the parameterized List of Trail.",
+  "The abstract cost; DayTrip 500 \u00d7 12 = 6,000; Expedition 450 \u00d7 10 + 2,500 = 7,000; the census 13,000; Trip itself refuses instantiation.",
+  "Functional: exactly one abstract method \u2014 Runnable, Comparator, Permitted \u2014 verified by @FunctionalInterface. Sealed: permits Guide, Trekker; the unlisted subclass is a compile-time refusal.",
+  "roster boot \u00b7 Asha G \u00b7 guide 1 \u00b7 Esha G \u00b7 guide 2 \u00b7 2 \u2014 six lines, every number pinned.",
+  "The typo: a silent new method, dispatch answers 2,400 \u2014 repair @Override. The diamond: refused at compile \u2014 repair the override or the delegation. The raw type: warning, unguarded adds, cast reads \u2014 repair the parameterized form.",
+  "Predict: walk every line \u00b7 find-the-bug: name the law \u00b7 trivia: recite then match \u2014 witnessed by the counter 2, the dispatch 1,920, and the refunds 100 and 50.",
+  "Exceptions, IO and Annotations \u2014 the debate, try-with-resources, the IO census, the annotation layer \u2014 grown from the compiler\u2019s refusals, the chain\u2019s honesty, the ledgers\u2019 carriers and the annotations already met."
+ ],
+ "termNames": [
+  "unit census",
+  "constructor chain",
+  "dynamic dispatch",
+  "diamond of defaults",
+  "functional interface",
+  "sealed interface",
+  "type erasure",
+  "PECS",
+  "heap pollution",
+  "abstract class",
+  "the raw type",
+  "bridge method",
+  "concept map",
+  "predict-the-output",
+  "find-the-bug",
+  "recognition trivia",
+  "doorstep"
+ ],
+ "tableShapes": [
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "words": 11789
+}

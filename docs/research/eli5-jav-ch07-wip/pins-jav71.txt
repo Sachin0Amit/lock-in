@@ -1,0 +1,93 @@
+lesson_7.1
+{
+ "number": "7.1",
+ "title": "The Atomicity/Visibility Lesson",
+ "id": "jav-atomicity-visibility",
+ "prereq": [],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-jcip"
+ ],
+ "concepts": [
+  "the club year opens two registration desks: two desks (threads) sharing ONE sign-up counter; the Thread object, the Runnable contract (the 4.2 one-abstract-method echo), start() versus run() (run is an ordinary call; start creates the concurrency); processes own their variables, threads share them",
+  "THE BROKEN COUNTER: each desk stamps 1,000 sign-ups, the honest total 2,000; the naive counter++ observes FEWER \u2014 the number varies run to run, and that variance IS the lesson (no fixed broken number exists); the atomicity census: counter++ is THREE operations (read, add, write), and between any two of them the other desk can interleave",
+  "THE TINY LOST-UPDATE WALK: both desks read 41, desk A writes 42, desk B writes 42 \u2014 the counter holds 42 though 2 sign-ups happened past 41, ONE registration lost (the honest 43 never arrives); the lost update is SILENT \u2014 no exception, no warning, just a wrong number (the 5.1 contrast: those exceptions at least announced themselves)",
+  "THE LOCK DOOR: synchronized \u2014 the intrinsic lock, one lock per object; a desk holding the lock excludes the other entirely; the serialised total 2,000 EXACT every run; THE CAS DOOR: AtomicLong / AtomicInteger riding compare-and-swap \u2014 the hardware conditional write, 2,000 exact without a lock",
+  "the visibility lesson and the craft close: a write by one desk may sit un-seen by the other (caching, thread-local copies) \u2014 the stale loop; THE VOLATILE VERDICT: volatile guarantees visibility and ordering but NEVER atomicity for compound operations (volatile counter++ still breaks); the stop-flag walk (the un-seen false looping forever); the EJ item 78 verdict: synchronize access to shared mutable data"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>algorithm>callout>para>terms>figure>para>table>callout>heading>para>equation>algorithm>para>table>para>para>algorithm>para>heading>para>para>table>figure>example>equation>para>para>callout>para>terms>callout>heading>para>algorithm>para>para>table>para>para>heading>para>algorithm>para>figure>para>heading>para>para>algorithm>para>algorithm>callout>algorithm>para>example>table>para>callout>callout>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 28,
+  "algorithm": 8,
+  "callout": 7,
+  "terms": 3,
+  "figure": 3,
+  "table": 5,
+  "equation": 2,
+  "example": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "a2df03170e7ebf1d",
+  "7bc9e0d4eee903c8",
+  "04f842321c57ba8c"
+ ],
+ "quizKeys": [
+  2,
+  2,
+  0,
+  4,
+  1
+ ],
+ "exerciseAnswers": [
+  "Three operations \u2014 READ, ADD, WRITE \u2014 with a gap between READ and ADD and a second gap between ADD and WRITE; the other desk\u2019s steps can slip through either gap.",
+  "Both batches run serially on the main thread; the counter always prints the honest 2,000 \u2014 no concurrency exists to break it.",
+  "The field holds 42 though two sign-ups happened past 41 \u2014 the honest 43 is one sign-up late; one registration is silently lost, and the ledger stays one short forever.",
+  "A holds the lock, B blocks at the door until release, and the total prints 2,000 exact on every run.",
+  "A\u2019s swap 41 to 42 succeeds; B\u2019s first swap fails because the field reads 42; B re-reads, computes 43, and succeeds \u2014 the honest 43 arrives, lock-free, at the cost of one retry.",
+  "A visibility failure \u2014 the un-seen false; volatile is the fix, because every read then sees the latest write. No lock on the counter helps, and volatile on the counter would fix nothing: the increments would still interleave."
+ ],
+ "termNames": [
+  "Thread",
+  "Runnable",
+  "start()",
+  "run()",
+  "Scheduler",
+  "Shared state",
+  "Race condition",
+  "Atomicity",
+  "Lost update",
+  "Intrinsic lock",
+  "compare-and-swap (CAS)",
+  "AtomicLong",
+  "volatile",
+  "Visibility",
+  "Thread-local copy"
+ ],
+ "tableShapes": [
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   4
+  ]
+ ],
+ "words": 8904
+}

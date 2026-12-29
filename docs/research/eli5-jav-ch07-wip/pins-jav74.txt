@@ -1,0 +1,90 @@
+lesson_7.4
+{
+ "number": "7.4",
+ "title": "Executors and the Concurrent Census",
+ "id": "jav-executors-concurrent-census",
+ "prereq": [
+  "jav-atomicity-visibility",
+  "jav-happens-before",
+  "jav-immutability-safe-publication"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-jcip"
+ ],
+ "concepts": [
+  "THE EXECUTOR VERDICT: tasks, not threads \u2014 the Executor owns the lifecycle; the task census (Runnable the fire-and-forget, Callable the value-returning); the pool census: newFixedThreadPool(2) \u2014 two desks, two workers; the submit census (submit, invokeAll)",
+  "THE FUTURE CENSUS: submit returns a Future \u2014 the receipt for an in-flight result; get() blocks until the answer exists; THE TWO-CALLABLE WALK: the trip costs computed in parallel \u2014 the Kalsubai DayTrip 500 \u00d7 12 = 6,000 and the Harishchandragad Expedition 450 \u00d7 10 + 2,500 = 7,000 arrive as two Futures, the merged census 13,000",
+  "the lifecycle discipline: submit while open; shutdown refuses new work; isTerminated the all-done verdict; awaitTermination the honest close; 2,000 tasks through the pool of 2 drain in order of completion, not submission; THE DEADLOCK WARNING: two locks taken in opposite orders \u2014 each holds one, each waits, neither moves; the all-or-nothing lock ordering rule",
+  "THE CONCURRENT COLLECTIONS CENSUS: ConcurrentHashMap (the lock-striped map \u2014 get lock-free; putIfAbsent the atomic compound a plain HashMap cannot promise; size an ESTIMATE under concurrency), CopyOnWriteArrayList (mutations copy, readers never lock \u2014 the subscriber list), BlockingQueue (offer/poll/take \u2014 the registration queue)",
+  "the modern doorsteps: CompletableFuture (thenApply the map, thenCombine the merge \u2014 the 6.2 pipeline echo); the virtual threads named (Java 21: Thread.ofVirtual \u2014 the platform\u2019s direction, the LTS honesty); the fail-fast echo: 6.1\u2019s ConcurrentModificationException priced again \u2014 the plain HashMap iterated while written throws, the ConcurrentHashMap iterates WITHOUT throwing (weakly consistent); Collections.synchronizedMap the legacy door"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>callout>para>terms>algorithm>table>para>figure>para>algorithm>callout>para>heading>para>para>algorithm>example>figure>equation>formula>table>heading>para>algorithm>table>para>para>algorithm>callout>para>heading>para>para>para>para>figure>algorithm>algorithm>table>para>para>table>example>heading>para>algorithm>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 21,
+  "callout": 4,
+  "terms": 1,
+  "algorithm": 8,
+  "table": 5,
+  "figure": 3,
+  "example": 2,
+  "equation": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "aa5ecebc9806c099",
+  "69c3d9c4b3725bc7",
+  "47239c78859611a0"
+ ],
+ "quizKeys": [
+  3,
+  0,
+  1,
+  1,
+  4
+ ],
+ "exerciseAnswers": [
+  "The Kalsubai receipt carries 6,000, the Harishchandragad receipt carries 7,000, and the merged census prints 13,000.",
+  "At most 2 run at a time; all 2,000 submitted tasks complete; the late task is rejected; the finishes arrive in completion order, never submission order.",
+  "The plain HashMap loses the first claim to a silent overwrite; putIfAbsent installs exactly one claim and tells the loser \u2014 the atomic compound is the promise.",
+  "Each desk holds one lock and waits forever for the other, silently; the JVM neither detects nor rescues; the fix is one fixed global lock order, taken by every desk without exception.",
+  "The plain HashMap throws ConcurrentModificationException; the ConcurrentHashMap iterates weakly consistently without throwing; the synchronized wrapper still needs the manual synchronized block around the iteration.",
+  "The merged census is 13,000 \u2014 thenApply echoes the pipeline\u2019s map stage, thenCombine the terminal merge."
+ ],
+ "termNames": [
+  "Executor",
+  "ExecutorService",
+  "Runnable",
+  "Callable",
+  "Thread pool",
+  "Worker",
+  "Execution policy"
+ ],
+ "tableShapes": [
+  [
+   5,
+   2
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "words": 8401
+}

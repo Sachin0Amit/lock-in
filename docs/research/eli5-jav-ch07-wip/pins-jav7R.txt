@@ -1,0 +1,98 @@
+lesson_7.R
+{
+ "number": "7.R",
+ "title": "Unit 7 Completion Review",
+ "id": "jav-unit-7-completion-review",
+ "prereq": [
+  "jav-atomicity-visibility",
+  "jav-happens-before",
+  "jav-immutability-safe-publication",
+  "jav-executors-concurrent-census"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-jcip",
+  "cs-jav-ej3e"
+ ],
+ "concepts": [
+  "the unit census \u2014 five lessons, one arc: the broken counter (the honest 2,000 against the broken fewer; the tiny walk 41 \u2192 42/42 with one lost; the 3-step census; the lock door; the CAS door; the volatile verdict; the stop-flag), the memory contract (the JMM, the reordering honesty, the FIVE happens-before rules, the piggy-back transitivity, the data race defined, the half-built publication, the final-field guarantee), the immutable answer (the 4-rule recipe, the four publication doors, the this-escape, the record cash, the three treatments confine/guard/remove), the executor craft (the pool of 2, the Futures carrying 6,000 and 7,000 to the 13,000 merge, the shutdown discipline, the deadlock warning, the concurrent census)",
+  "the concept map walked edge by edge: the shared counter \u2192 the interleave \u2192 the atomicity break \u2192 the visibility break \u2192 the lock \u2192 the memory model \u2192 the happens-before rules \u2192 the immutable escape \u2192 the safe publication \u2192 the executor \u2192 the concurrent collections; the map redrawn as a table: seat | the law it taught | the pinned witness",
+  "the exam craft: the predict-the-output (the interleaved counter walk \u2014 which interleavings lose the update; the happens-before rule recognition; the volatile counter verdict), the find-the-bug (the this-escape; the opposite lock orders; the un-synchronised shared mutable data \u2014 EJ 78), the recognition trivia (the five rules; putIfAbsent; the three concurrent collections) \u2014 the OCA/OCP registers named",
+  "the week plan: one seat per day (4 days), the map redrawn, the doorstep on day 5",
+  "the doorstep: ch.8 The Effective Craft \u2014 the creation idioms (static factories, builders), the equals/hashCode craft deepened, the immutability playbook (7.3 cashed), the common pitfalls census, the ecosystem tour (the build tools and the test discipline named)"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>table>para>para>table>para>list>para>para>callout>equation>algorithm>callout>terms>example>figure>heading>para>para>para>para>para>para>table>callout>heading>para>para>algorithm>table>example>callout>para>algorithm>example>para>list>list>heading>para>figure>para>para>para>algorithm>para>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 4,
+  "para": 22,
+  "table": 4,
+  "list": 3,
+  "callout": 4,
+  "equation": 1,
+  "algorithm": 4,
+  "terms": 2,
+  "example": 3,
+  "figure": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "894512756752beda",
+  "696c059c640c18b2"
+ ],
+ "quizKeys": [
+  4,
+  2,
+  3,
+  0,
+  3
+ ],
+ "exerciseAnswers": [
+  "counter++ is read \u00b7 add \u00b7 write; the naive total lands under the honest 2,000, varying run to run; the tiny walk 41 \u2192 42 / 42 with the honest 43 never arriving; the lock and the CAS door each land 2,000 exact.",
+  "Program order \u00b7 unlock-lock \u00b7 volatile write-read \u00b7 start \u00b7 join \u2014 chained transitively by the piggy-back; the data race is two conflicting accesses unordered by the relation.",
+  "No setters \u00b7 all fields final \u00b7 class final \u00b7 defensive copies; published through the static initializer, a volatile field, a final field or a lock-guarded field \u2014 and this never leaves a running constructor.",
+  "6,000 and 7,000 as two Futures \u2014 get() blocking until each exists \u2014 merged to 13,000; then shutdown, awaitTermination, isTerminated.",
+  "The un-seen false loops forever; volatile makes every read see the latest write and the loop ends; volatile counter++ still breaks \u2014 visibility is not atomicity, so the compound needs the lock or the CAS door.",
+  "An unsafe publication \u2014 desk B may see the half-built object; the final fields keep their guarantee; the race is removed by the volatile rule or the unlock-lock rule.",
+  "Confinement for the notepad \u2014 never shared; the lock or CAS guard for the counter \u2014 2,000 exact; removal for the roster \u2014 the immutable record, no lock anywhere.",
+  "The fee ledger \u2014 ConcurrentHashMap with putIfAbsent; the subscriber list \u2014 CopyOnWriteArrayList; the registration queue \u2014 BlockingQueue \u2014 with size an estimate and iteration weakly consistent.",
+  "I: A reads 41, A writes 42, B reads 42, B writes 43 \u2014 the honest 43; II and III: both read 41, both write 42 \u2014 the counter 42, one lost either way; volatile changes nothing.",
+  "The this-escape \u2192 register outside the constructor; the opposite lock orders \u2192 one agreed order, all-or-nothing; the un-synchronised shared field \u2192 EJ 78\u2019s sentence, with the lock, the CAS door, or volatile as the door fits.",
+  "The creation idioms \u00b7 equals and hashCode deepened \u00b7 the immutability playbook \u00b7 the pitfalls census \u00b7 the ecosystem tour (Maven, Gradle, JUnit) \u2014 grown from 3.1\u2019s births, 3.2\u2019s contract, 7.3\u2019s recipe, and this chapter\u2019s own traps."
+ ],
+ "termNames": [
+  "unit census",
+  "atomicity census",
+  "happens-before",
+  "data race",
+  "safe publication",
+  "executor service",
+  "concurrent census",
+  "concept map",
+  "predict-the-output",
+  "find-the-bug",
+  "recognition trivia",
+  "the redraw",
+  "doorstep"
+ ],
+ "tableShapes": [
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   3,
+   3
+  ]
+ ],
+ "words": 11276
+}

@@ -1,0 +1,121 @@
+lesson_2.2
+{
+ "number": "2.2",
+ "title": "Selection and Iteration: the Control-Flow Census",
+ "id": "jav-selection-iteration-census",
+ "prereq": [
+  "jav-primitives-versus-references"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ap-csa"
+ ],
+ "concepts": [
+  "the selection census: if, if/else, the else-if ladder, switch (statement + arrow form), the ternary \u2014 the threshold walk age >= 30 giving Asha, Chetan, Esha (3 of 5)",
+  "the boolean craft: && and || short-circuit (tier G && km > 350 \u2192 Asha only, Esha\u2019s 301 fails the second test), ! negation, boolean variables carrying conditions honestly",
+  "the loop census: while, do-while (the body-first honesty \u2014 runs at least once), the classic for (init/test/update as three slots), for-each (no index)",
+  "break and continue; the labeled break named; the infinite-loop and off-by-one traps priced",
+  "the worked spine: the fee-sum loop 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400 traced variable by variable; the city census Pune 2 / Delhi 2 / Nashik 1; the nested 5 \u00d7 3 pair walk (15 lines)",
+  "the switch fall-through trap in the old form and the default as the honest else"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>callout>table>terms>para>algorithm>algorithm>example>table>para>para>heading>para>para>algorithm>figure>para>para>algorithm>para>algorithm>callout>para>algorithm>table>para>algorithm>table>para>algorithm>table>callout>algorithm>para>terms>heading>para>algorithm>para>table>para>example>table>para>algorithm>callout>para>para>heading>para>algorithm>para>algorithm>para>algorithm>figure>para>algorithm>table>para>algorithm>algorithm>para>algorithm>callout>para>terms>heading>para>figure>para>para>algorithm>table>para>algorithm>table>para>algorithm>callout>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 34,
+  "callout": 7,
+  "table": 10,
+  "terms": 3,
+  "algorithm": 21,
+  "example": 2,
+  "figure": 3,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "0c969dfa448e944e",
+  "c6c0ffe9db83b155",
+  "8c4654ef29fb18fd"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  4,
+  2,
+  4
+ ],
+ "exerciseAnswers": [
+  "The senior cohort: Asha (34), Chetan (41), Esha (31) \u2014 3 of 5; under 30: Bala (28), Divya (25) \u2014 2 of 5.",
+  "Asha fit \u00b7 Bala training \u00b7 Chetan fit \u00b7 Divya training \u00b7 Esha fit \u2014 3 fit, 2 training.",
+  "True for Asha alone (1 of 5); the right-hand side runs exactly twice \u2014 for Asha and Esha.",
+  "The while walks 0 segments; the do-while walks exactly 1 \u2014 the test\u2019s position decides, and that is each form\u2019s guarantee.",
+  "15 lines, row-major; Bala \u00d7 Rajgad is line 6 \u2014 3 + 3 = 6.",
+  "The sixth pass reads fees[5] and throws ArrayIndexOutOfBoundsException; the fix is i < 5 (or i < fees.length); the fixed loop prints 10,400."
+ ],
+ "termNames": [
+  "Control flow",
+  "Selection statement",
+  "Iteration statement (loop)",
+  "Condition",
+  "Block (compound statement)",
+  "Accumulator",
+  "if statement",
+  "if/else",
+  "else-if chain",
+  "switch statement",
+  "Case label",
+  "Default clause",
+  "Fall-through",
+  "Ternary operator",
+  "Short-circuit evaluation",
+  "Guard",
+  "Negation (!)",
+  "Pass (iteration)",
+  "Index variable",
+  "Infinite loop",
+  "Labeled break"
+ ],
+ "tableShapes": [
+  [
+   6,
+   5
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   5,
+   5
+  ],
+  [
+   5,
+   4
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   4,
+   8
+  ]
+ ],
+ "words": 11844
+}

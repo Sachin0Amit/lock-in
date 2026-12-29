@@ -1,0 +1,89 @@
+lesson_6.3
+{
+ "number": "6.3",
+ "title": "Optional, Named Honestly",
+ "id": "jav-optional-named-honestly",
+ "prereq": [
+  "jav-collections-census-costs",
+  "jav-streams-declarative-pipelines"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ej3e"
+ ],
+ "concepts": [
+  "the null problem priced: the old find-returns force every caller to remember the check; the forgotten check is the 3.3 NPE; the search that returns null is a contract the type system cannot see",
+  "THE OPTIONAL VERDICT: a container that either holds a value or is empty \u2014 the type system carries the absence so the caller CANNOT forget; THE THREE FACTORIES: Optional.of (never null \u2014 the NPE at the factory door), Optional.ofNullable (the honest one), Optional.empty (the explicit absence)",
+  "THE FINDFIRST WALKS: the first tier-G guide is Asha (the roster order holds); the first member from Delhi is Divya (the fourth is first); the first tier-M member is Chetan; a tier-Z search finds nothing \u2014 Optional.empty (NOT null, NOT an exception)",
+  "the consumption census: isPresent / isEmpty (Java 11), ifPresent (the consumer rides the presence), orElse / orElseGet (the fallback priced on the tier-Z walk), orElseThrow (the exception door \u2014 the 5.1 classes reborn); the chaining: map (the transform rides the presence) and flatMap (the nested Optional collapses one level)",
+  "the honesty close: the anti-pattern census \u2014 never .get() without the check, never a field, never a parameter; the EJ item 55 verdict: return optionals judiciously \u2014 never for fields, never for parameters, never as map keys; the primitives honesty: OptionalInt / OptionalDouble / OptionalLong (an Optional of Integer is a box)"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>terms>para>figure>callout>algorithm>para>heading>para>para>terms>para>algorithm>table>callout>para>para>algorithm>callout>para>heading>para>algorithm>para>para>para>figure>example>table>callout>para>heading>para>algorithm>para>para>algorithm>terms>para>figure>para>algorithm>example>para>para>algorithm>callout>heading>para>table>para>callout>para>algorithm>equation>terms>para>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 28,
+  "terms": 4,
+  "figure": 3,
+  "callout": 6,
+  "algorithm": 9,
+  "table": 3,
+  "example": 2,
+  "equation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "0f2f3cee83942bd0",
+  "735571d676e7b0b4",
+  "354c79021750a1f4"
+ ],
+ "quizKeys": [
+  4,
+  0,
+  3,
+  2,
+  2
+ ],
+ "exerciseAnswers": [
+  "of refuses null at the door; ofNullable absorbs null into the empty box; empty takes nothing and is the explicit absence \u2014 the desk\u2019s maybe-null lookup belongs to ofNullable.",
+  "Present boxes holding Asha (guide, fee 2,400), Divya (Delhi, fee 1,800) and Chetan (tier M, fee 2,000) \u2014 and the tier-Z hunt returns the empty box, honestly.",
+  "false and true on the asking doors; the consumer skipped; the fallback doors both hand back a value; the exception door throws the chosen refusal \u2014 the fallbacks are the doors that leave a usable value.",
+  "Tier-M with orElse: report built and discarded, Chetan received. Tier-M with orElseGet: report never built, Chetan received. Tier-Z with either: report built and received. The saving is orElseGet on a present box \u2014 and nothing else.",
+  "map nests \u2014 a box holding the desk\u2019s box; flatMap collapses one level \u2014 the desk\u2019s box becomes the caller\u2019s box; an empty desk rides through as one empty box either way.",
+  "Refused: the field, the parameter, the map key \u2014 the box belongs to the return type alone. The fee pipeline\u2019s findFirst returns an OptionalInt holding 2,400, its average an OptionalDouble holding the mean 2,080."
+ ],
+ "termNames": [
+  "Null return",
+  "The forgotten check",
+  "NullPointerException",
+  "Optional",
+  "Present",
+  "Empty",
+  "Factory",
+  "findFirst",
+  "Encounter order",
+  "ifPresent",
+  "orElse",
+  "orElseGet",
+  "Blind unwrap",
+  "orElseThrow",
+  "flatMap",
+  "OptionalInt \u00b7 OptionalLong \u00b7 OptionalDouble"
+ ],
+ "tableShapes": [
+  [
+   4,
+   3
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   3
+  ]
+ ],
+ "words": 9651
+}

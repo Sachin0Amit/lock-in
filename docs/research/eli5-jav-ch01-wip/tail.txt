@@ -1,0 +1,18 @@
+// ---------------------------------------------------------------------------
+// Chapter 1 export
+// ---------------------------------------------------------------------------
+
+export const chapter1: Chapter = {
+  number: 1,
+  slug: 'the-java-idea',
+  title: 'The Java Idea',
+  summary: 'The platform chapter prices the promise: the JVM\'s contract walked on the club\'s own first program (the compile-run pipeline, bytecode and its magic number, the stack-machine honesty, write-once-run-anywhere on three machines, the five runtime services with the tiered JIT inside), the language\'s design bets priced on a two-column ledger (the white-paper buzzwords, the six removals against C++, GC on the club\'s abandoned records, single inheritance with stateless interfaces against the diamond, checked exceptions both ways, the release cadence and the LTS line), and the first program through the real toolchain (the main signature priced keyword by keyword, the file-name law, the six-tool bench, jshell, and the honest diagnostics read like sentences), closed by the unit review.',
+  status: 'complete',
+  lessons: [
+  lesson11,
+  lesson12,
+  lesson13,
+  lesson1R
+  ],
+  plannedLessons: [],
+}

@@ -1,0 +1,92 @@
+lesson_3.3
+{
+ "number": "3.3",
+ "title": "Records and the Package Census",
+ "id": "jav-records-package-census",
+ "prereq": [
+  "jav-constructor-census",
+  "jav-equals-hashcode-inseparable"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ej3e"
+ ],
+ "concepts": [
+  "the honest data carrier: record Trail(String name, int altitude, int fee) {} \u2014 one line writes fields, accessors, equals, hashCode, toString, deconstruction",
+  "the record census: SIX generated artifacts \u2014 the constructor, the component-style accessors (name(), altitude(), fee() \u2014 NOT getters), equals, hashCode, toString \"Trail[name=Kalsubai, altitude=1646, fee=500]\"; the 3.2 verdict cashed: the bug class is dead on a record",
+  "the compact constructor: validation without a parameter list \u2014 if (altitude <= 0) throw new IllegalArgumentException; the implicitly final components (records are immutable data carriers)",
+  "the package census: package stc.roster with the matching directory; the import census (single-type and on-demand, the ambiguity trap); the FOUR access levels (private, package-private, protected, public)",
+  "the JAR census: jar cvf roster.jar stc/roster/*.class, the manifest, the classpath walk java -cp roster.jar stc.roster.RosterMain; javadoc from the /** ... */ doc comments",
+  "the 8-object closing census: 5 Member objects + 3 Trail records walking the chapter"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>algorithm>terms>callout>para>heading>para>list>figure>para>table>para>algorithm>para>table>para>equation>example>callout>para>heading>para>para>algorithm>figure>table>para>para>callout>para>callout>heading>para>para>algorithm>para>table>para>callout>para>callout>para>table>figure>para>callout>heading>para>para>example>algorithm>para>algorithm>table>para>para>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 28,
+  "algorithm": 6,
+  "terms": 1,
+  "callout": 8,
+  "list": 1,
+  "figure": 3,
+  "table": 6,
+  "equation": 1,
+  "example": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "1080a9bba7e2c179",
+  "ccb492dba74b3f14",
+  "1c488f9f22b7495b"
+ ],
+ "quizKeys": [
+  4,
+  1,
+  0,
+  2,
+  4
+ ],
+ "exerciseAnswers": [
+  "record Trail(String name, int altitude, int fee) { }; the six artifacts: canonical constructor, accessors name() \u00b7 altitude() \u00b7 fee(), equals, hashCode, toString, deconstruction; toString prints Trail[name=Kalsubai, altitude=1646, fee=500]; component-style accessors because there are no setters to pair with.",
+  "private \u2014 the declaring class (Member\u2019s fee); package-private, no modifier \u2014 the package only (the season helper); protected \u2014 the package plus subclasses anywhere (the extension hook); public \u2014 everyone (the record Trail).",
+  "equals is true; the hashCodes match; the HashSet holds 1 entry (the hand-written class without hashCode held 2). The record cannot have equals without hashCode \u2014 both are generated together from the header.",
+  "The compact form: Trail { if (altitude <= 0) throw new IllegalArgumentException(\"altitude must be positive\"); }. All three real trails pass (1,646, 1,422, 1,318); the sign error \u22121,646 is refused at construction \u2014 no object. The compact body may not touch this.altitude because the fields do not exist until the compiler assigns them after the prelude.",
+  "jar cvf roster.jar stc/roster/*.class; java -cp roster.jar stc.roster.RosterMain; the manifest META-INF/MANIFEST.MF with Manifest-Version: 1.0; the directory stc/roster mirrors the package stc.roster so the loader can find stc/roster/RosterMain.class inside the archive; files take slashes, classes take dots.",
+  "5 Member objects + 3 Trail records = 8 club objects. The trails: Kalsubai 1,646 m fee 500 \u00b7 Harishchandragad 1,422 m fee 450 \u00b7 Rajgad 1,318 m fee 400; fees sum 1,350 rupees. Five class instances and three record instances \u2014 the records\u2019 six artifacts were generated, not written."
+ ],
+ "termNames": [
+  "Record",
+  "Component",
+  "Data carrier",
+  "Immutable",
+  "Canonical constructor"
+ ],
+ "tableShapes": [
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "words": 9396
+}

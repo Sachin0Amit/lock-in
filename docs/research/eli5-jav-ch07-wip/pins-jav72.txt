@@ -1,0 +1,92 @@
+lesson_7.2
+{
+ "number": "7.2",
+ "title": "The Memory Model\u2019s Happens-Before",
+ "id": "jav-happens-before",
+ "prereq": [
+  "jav-atomicity-visibility"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-jcip"
+ ],
+ "concepts": [
+  "the JMM verdict: the Java Memory Model is the CONTRACT that says which reads may see which writes \u2014 without it the compiler and the CPU may reorder freely and the program has no promises; the broken counter was not bad luck, the machine was ALLOWED",
+  "the reordering honesty: the compiler may reorder, the CPU may reorder, the caches may delay \u2014 the single-threaded illusion is preserved, the multi-threaded program sees through it; a single thread never notices, two desks do",
+  "THE HAPPENS-BEFORE CENSUS, five rules: (1) program order within one thread; (2) a monitor UNLOCK happens-before every subsequent LOCK of the same monitor; (3) a volatile WRITE happens-before every subsequent read of that field; (4) Thread.start happens-before everything in the started thread; (5) everything in a thread happens-before the join that returns; the piggy-back rule: A before B before C chains \u2014 the rules are transitive",
+  "THE DATA RACE DEFINED: two conflicting accesses (at least one a write) to the same variable, unordered by happens-before \u2014 a correctly synchronised program has NONE; THE PUBLICATION WALK: a freshly constructed object published through a non-volatile, non-synchronised field may be seen HALF-BUILT (a default observed before the constructor ran) \u2014 an improperly published object",
+  "the two-desk ledger and the close: the unlock-lock edge carries EVERYTHING desk A did before the release; the final-field guarantee (a properly constructed object with final fields is seen with its final fields set \u2014 even through a data race on the publication); the OS cross-reference: Operating Systems owns the scheduling theory, this chapter owns the Java memory contract"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>terms>callout>para>figure>para>callout>heading>para>table>para>algorithm>para>table>callout>para>para>heading>para>para>list>figure>table>para>para>para>algorithm>para>example>para>derivation>callout>heading>para>callout>para>para>terms>para>algorithm>para>figure>callout>para>algorithm>example>heading>para>algorithm>table>para>para>algorithm>para>callout>para>callout>para>callout>para>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 30,
+  "terms": 3,
+  "callout": 9,
+  "figure": 3,
+  "table": 4,
+  "algorithm": 6,
+  "list": 1,
+  "example": 2,
+  "derivation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "665c09bd7d7a230c",
+  "a89819c218adc58a",
+  "f276dd3055f09824"
+ ],
+ "quizKeys": [
+  1,
+  3,
+  3,
+  0,
+  4
+ ],
+ "exerciseAnswers": [
+  "Edge a \u2014 rule 1; edge b \u2014 rule 2; edge c \u2014 rule 3; edge d \u2014 rule 4; edge e \u2014 rule 5. Every inter-thread guarantee in Java is one of the five rules or a chain of them.",
+  "Rule 3 guarantees every read the latest write \u2014 nothing more. signups++ remains read-add-write, two desks may interleave between any two of the three steps, and the total can fall below the honest 2,000.",
+  "The three outcomes: fee = 500 (lucky timing, never guaranteed); fee = 0 (the open write overtook the fee write); no print at all (the open read never sees true \u2014 hoisted or cached). All three are legal, because no edge orders the pair.",
+  "Both reads are guaranteed: batch = 1000 by rule 1 feeding rule 4, and total = 1000 by rule 5 feeding rule 1. The guarantees exist only at the exact edges \u2014 reads before join() returns and writes after start() has are unordered.",
+  "Desk B is guaranteed Kalsubai \u2014 the edge carries every pre-release write, plain fields included. Desk C gets no guarantee at all, because no edge reaches a lock-free reader.",
+  "Volatile \u2014 rule 3 plus the piggy-back chain; lock \u2014 rule 2\u2019s edge carries all pre-release writes; final \u2014 the final-field guarantee forgives the racy publication. Each door removes the half-built read; only immutability, next lesson, removes the shared mutable state itself.",
+  "The seats print is guaranteed 12 (rule 1 \u2192 rule 3 \u2192 rule 1); the total read is guaranteed 6,000 (rule 1 \u2192 rule 2 \u2192 rule 1). Certify reads by walking the chain backwards; a gap is the race."
+ ],
+ "termNames": [
+  "Java Memory Model (JMM)",
+  "Action",
+  "Sequential consistency",
+  "As-if-serial illusion",
+  "Memory barrier",
+  "Happens-before",
+  "Program order",
+  "Conflicting accesses",
+  "Data race",
+  "Correctly synchronised program",
+  "Publication",
+  "Improperly published object",
+  "Final-field guarantee",
+  "The carrying edge"
+ ],
+ "tableShapes": [
+  [
+   4,
+   3
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "words": 10981
+}

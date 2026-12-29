@@ -1,0 +1,89 @@
+lesson_5.2
+{
+ "number": "5.2",
+ "title": "try-with-resources and the IO Census",
+ "id": "jav-try-with-resources-io-census",
+ "prereq": [
+  "jav-checked-unchecked-priced"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ej3e"
+ ],
+ "concepts": [
+  "the roster graduates to a file: roster.txt carries 5 lines, one per member; the read-back census: the fee sum 10,400, the honest mean 2,080; the IO door census: the BYTE doors (InputStream / OutputStream \u2014 raw 8-bit, binary) versus the CHARACTER doors (Reader / Writer \u2014 text, the charset applied)",
+  "THE CHECKED IO VERDICT: IOException is checked \u2014 every file door declares it; FileNotFoundException its subclass (the missing roster.txt caught by its own arm first); the ch.2 Scanner cashed: new Scanner(Path.of(\"roster.txt\")) walking hasNextLine / nextLine / nextInt",
+  "THE OLD WAY PRICED: try { open } finally { close } \u2014 three honest failures: the close can be forgotten (the leak), the close itself throws (the masked exception), two resources need two nested try blocks; the leak walked on the roster read",
+  "TRY-WITH-RESOURCES: the resource declared in the header, AutoCloseable implemented, the close called AUTOMATICALLY even on exception; THE CLOSE-ORDER LAW: opened A then B then C, closed C then B then A (the reverse of creation); THE SUPPRESSED EXCEPTION: the body throws the primary and the close throws too \u2014 the close\u2019s exception rides alongside as suppressed; ex.getSuppressed()[0] carries it",
+  "THE MODERN SHORT DOORS: Path.of the modern name (the File class the legacy door); Files.readString returns the WHOLE file as one String; Files.writeString writes it back; Files.lines streams it lazily (the ch.6 streams doorstep); Files.exists; the printf census cashed from ch.2"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>table>para>derivation>equation>terms>figure>heading>para>para>table>callout>para>heading>para>para>algorithm>para>algorithm>para>example>para>heading>para>algorithm>para>para>para>table>callout>heading>para>algorithm>list>para>figure>callout>terms>para>algorithm>para>example>para>heading>para>para>algorithm>para>algorithm>table>figure>para>callout>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 25,
+  "table": 4,
+  "derivation": 1,
+  "equation": 1,
+  "terms": 2,
+  "figure": 3,
+  "callout": 5,
+  "algorithm": 7,
+  "example": 2,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "2b275900efbce7bb",
+  "ae7f106987784411",
+  "891b90c7f8d3049a"
+ ],
+ "quizKeys": [
+  4,
+  3,
+  0,
+  1,
+  2
+ ],
+ "exerciseAnswers": [
+  "The read-back census prints the fee census 10,400 and the honest mean 2,080 \u2014 five members, five fees, and the door closed by the header without a single hand-written close.",
+  "Byte family \u2014 InputStream and OutputStream, raw 8-bit: the photo and the zip. Character family \u2014 Reader and Writer, the charset applied: roster.txt and the letterhead.",
+  "out closes first, then in; after the swap, in closes first, then out \u2014 the close order is always the exact reverse of the header order.",
+  "The leak (the forgotten close), the masked exception (the close\u2019s throw replaces the body\u2019s) and the nested-try pyramid (one more block per resource) \u2014 all three removed by declaring the resource in the try-with-resources header.",
+  "The body\u2019s exception is the primary and propagates; the close\u2019s rides alongside as suppressed \u2014 the arm prints read failed, then close failed via getSuppressed()[0].",
+  "exists: true \u00b7 lines: 5 \u00b7 the fee census 10,400 \u00b7 the honest mean 2,080 \u2014 and backup.txt written back with the same five lines."
+ ],
+ "termNames": [
+  "File",
+  "Line",
+  "Field",
+  "Resource",
+  "Read-back census",
+  "try-with-resources statement",
+  "AutoCloseable",
+  "Close-order law",
+  "Leak",
+  "Masked exception",
+  "Suppressed exception"
+ ],
+ "tableShapes": [
+  [
+   6,
+   5
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "words": 9189
+}

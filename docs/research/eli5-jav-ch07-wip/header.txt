@@ -1,0 +1,82 @@
+
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Java Programming - chapter 7 "Concurrency: the JVM Craft" (
+ * whole-chapter 5-of-5: CS RUN 52, 2026-12-11). The pins engine ALL
+ * GREEN 61/61 before any prose: the two-desk world on the trek club.
+ * The atomicity/visibility lesson (the broken counter - two
+ * registration desks sharing one sign-up counter, each stamping 1,000,
+ * the honest 2,000 against the broken fewer-that-varies; counter++ as
+ * THREE operations; the tiny lost-update walk 41 -> 42/42 with one
+ * lost of the honest 43; the silent wrong number; the synchronized
+ * lock door and the CAS door both landing 2,000 exact; the volatile
+ * verdict - visibility yes, atomicity never; the stop-flag walk; EJ
+ * item 78). The memory model's happens-before (the JMM contract; the
+ * compiler/CPU/cache reordering honesty; the FIVE rules - program
+ * order, unlock-lock, volatile write-read, start, join; the
+ * piggy-back transitivity; the data race defined; the half-built
+ * improperly published object; the final-field guarantee). The
+ * immutable answer (the EJ item 17 recipe; the List.of walk; the
+ * record cash; the four safe-publication doors; the this-escape; the
+ * three treatments confine/guard/remove; ThreadLocal named; the
+ * 2,000-row snapshot merge). The executor craft (tasks not threads;
+ * the pool of 2; the Futures carrying the Kalsubai DayTrip 500 x 12 =
+ * 6,000 and the Harishchandragad Expedition 450 x 10 + 2,500 = 7,000
+ * to the 13,000 merge; the shutdown discipline; the deadlock warning;
+ * the concurrent census ConcurrentHashMap / CopyOnWriteArrayList /
+ * BlockingQueue with putIfAbsent and size-is-an-estimate; the
+ * fail-fast echo; the CompletableFuture and virtual-thread
+ * doorsteps). The palette is the DLD slate scheme - the library-wide
+ * standard since 2284c81f.)
+ *
+ * PROVENANCE: ground = cs-jav-cj12e (Horstmann, Core Java 12e vol 1
+ * ch.12 'Concurrency' - the jav-src extract) + cs-jav-jcip (Goetz et
+ * al., Java Concurrency in Practice - the jcip-full extract) + EJ
+ * items 17 + 78. STUDY-NEVER-REPRODUCE absolute: every roster,
+ * program, output, figure, quiz item and exercise below is OUR OWN,
+ * engine-pinned in scripts/pins_jav7.py and closed per-lesson by the
+ * Z census (verify-cs-jav-ch07.ts).
+ */
+// ---------------------------------------------------------------------------
+// seat 71 part part-jav71-a.ts
+// ---------------------------------------------------------------------------
+
+/* ------------------------------------------------------------------ */
+/* Body figure 1 — THE TWO DESKS: two registration desks (threads)     */
+/* stamping one shared sign-up counter, the interleaving arrows        */
+/* crossing at the counter.                                            */
+/* ------------------------------------------------------------------ */
+
+function jav71DesksSvg(): string {
+  const parts: string[] = []
+  parts.push(`<svg viewBox="0 0 800 470" role="img" aria-label="The two desks and one counter. Desk A and desk B, two threads each stamping 1,000 sign-ups, both reaching the same shared counter object, so their read, add and write steps interleave on one field. A top strip reads: the scheduler decides the order. A bottom strip reads: processes own their variables, threads share them.">`)
+  parts.push(`<defs><marker id="jav71daArrowA" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/></marker></defs>`)
+  parts.push(`<defs><marker id="jav71daArrowB" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#7c3aed"/></marker></defs>`)
+  parts.push(`<text x="400" y="24" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#64748b">two desks · one shared counter — the 2026 registration morning</text>`)
+  parts.push(`<rect x="150" y="40" width="500" height="38" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.0"/>`)
+  parts.push(`<text x="400" y="64" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">the scheduler decides the order — the two desks’ steps interleave</text>`)
+  parts.push(`<rect x="60" y="100" width="250" height="112" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`)
+  parts.push(`<text x="185" y="126" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#2563eb">Desk A — thread one</text>`)
+  parts.push(`<text x="185" y="150" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">stamps 1,000 sign-ups</text>`)
+  parts.push(`<text x="185" y="170" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">read · add · write on the counter</text>`)
+  parts.push(`<text x="185" y="192" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">a Thread started on a Runnable</text>`)
+  parts.push(`<rect x="490" y="100" width="250" height="112" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>`)
+  parts.push(`<text x="615" y="126" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#7c3aed">Desk B — thread two</text>`)
+  parts.push(`<text x="615" y="150" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">stamps 1,000 sign-ups</text>`)
+  parts.push(`<text x="615" y="170" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">read · add · write on the counter</text>`)
+  parts.push(`<text x="615" y="192" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">a Thread started on a Runnable</text>`)
+  parts.push(`<line x1="185" y1="212" x2="447" y2="312" stroke="#2563eb" stroke-width="1.5" marker-end="url(#jav71daArrowA)"/>`)
+  parts.push(`<line x1="615" y1="212" x2="353" y2="312" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#jav71daArrowB)"/>`)
+  parts.push(`<text x="400" y="258" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="4">the steps interleave</text>`)
+  parts.push(`<rect x="300" y="316" width="200" height="82" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>`)
+  parts.push(`<text x="400" y="340" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#d97706">the shared counter</text>`)
+  parts.push(`<text x="400" y="360" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">one object · one int field</text>`)
+  parts.push(`<text x="400" y="382" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">the honest total: 2,000</text>`)
+  parts.push(`<rect x="40" y="412" width="720" height="48" rx="8" fill="#1e293b"/>`)
+  parts.push(`<text x="400" y="432" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#ffffff">processes own their variables — threads share them</text>`)
+  parts.push(`<text x="400" y="450" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#ffffff">both desks read, add and write the SAME count field — the sharing is the risk</text>`)
+  parts.push(`</svg>`)
+  return parts.join('')
+}
+

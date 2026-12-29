@@ -1,0 +1,5 @@
+part-eli5-jav71.ts 71 lesson71 blocks 83-991, lesson 4485-4514 95
+part-eli5-jav72.ts 72 lesson72 blocks 992-1961, lesson 4515-4546 100
+part-eli5-jav73.ts 73 lesson73 blocks 1962-2880, lesson 4547-4580 100
+part-eli5-jav74.ts 74 lesson74 blocks 2881-3742, lesson 4581-4614 90
+part-eli5-jav7R.ts 7R lesson7R blocks 3743-4484, lesson 4615-4650 88

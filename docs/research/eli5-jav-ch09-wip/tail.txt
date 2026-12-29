@@ -1,0 +1,17 @@
+// ---------------------------------------------------------------------------
+// Chapter 5 export
+// ---------------------------------------------------------------------------
+
+export const chapter9: Chapter = {
+  number: 9,
+  slug: 'the-synthesis-and-the-doorstep',
+  title: 'The Synthesis and the Doorstep',
+  summary: 'The synthesis: the platform on one page (the nine-chapter arc recited with every pinned witness, the disciplines beside it), the craft census at exam level (the 22-row table — eight predict-the-output shapes, eight find-the-bug traps, six recognition families — mapped onto the OCA/OCP registers), and the doorsteps — Spring\'s ecosystem, the JVM\'s language family, and the shelf\'s resumption. The book closes at 9 of 9 chapters, 38 lessons.',
+  status: 'complete',
+  lessons: [
+  lesson91,
+  lesson92,
+  lesson9R
+  ],
+  plannedLessons: [],
+}

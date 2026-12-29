@@ -1,0 +1,387 @@
+{
+ "chapter": {
+  "number": 5,
+  "slug": "exceptions-and-io",
+  "title": "Exceptions, IO and Annotations",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_5.1": {
+  "number": "5.1",
+  "title": "Checked versus Unchecked, Priced",
+  "id": "jav-checked-unchecked-priced",
+  "prereq": [],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-ej3e"
+  ],
+  "concepts": [
+   "the van leaves at dawn: a member cancels the day of departure \u2014 the return-code world priced honestly (return -1? a null? the ambiguity when -1 is a legal fee) \u2192 Java\u2019s alternative exit path: the method throws; the mission: transfer control from where the error occurred to a handler that can deal with it",
+   "THE HIERARCHY: Throwable \u2192 Error + Exception; Exception \u2192 RuntimeException + the checked rest; Error = the runtime\u2019s internal failures; RuntimeException = YOUR fault (bad cast, out-of-bounds, null dereference); the checked rest = a bad thing happened to an otherwise good program; the JLS verdict: Error + RuntimeException unchecked, everything else checked",
+   "CHECKED, PRICED: the club\u2019s own class RefundDeniedException extends Exception; the header advertises it \u2014 public int refund(int daysBefore) throws RefundDeniedException; THE COMPILER\u2019S RULE: catch or declare; the refund walk on a Kalsubai seat (500): 8 days \u2192 100 percent \u2192 500 back; 3 days \u2192 50 percent \u2192 250 back; 0 days \u2192 REFUSED (the van leaves, the seat released, no rupees back)",
+   "UNCHECKED, PRICED: class RatingBugException extends RuntimeException \u2014 a programming error, the fix is code not a handler; the ratings census {4, 5, 4, 5, 3} sum 21 mean 4.2; the index-5 walk on a length-5 array refused: ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5",
+   "the craft close: the multi-catch (one handler, two unrelated types); the exception chaining with getCause(); the EJ verdicts \u2014 item 69 exceptions only for exceptional conditions, item 70 checked for recoverable / runtime for programming errors, item 72 favor the standard exceptions (the five doors), item 75 failure-capture information in the message, item 77 never ignore (the empty catch block priced)"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>algorithm>callout>para>terms>para>list>heading>para>para>figure>table>callout>para>terms>callout>para>heading>para>algorithm>para>algorithm>para>figure>equation>example>table>callout>terms>para>heading>para>derivation>para>algorithm>table>para>para>algorithm>para>para>table>figure>table>para>heading>para>algorithm>para>algorithm>table>para>para>algorithm>terms>example>callout>para>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 25,
+   "algorithm": 8,
+   "callout": 6,
+   "terms": 4,
+   "list": 1,
+   "figure": 3,
+   "table": 6,
+   "equation": 1,
+   "example": 2,
+   "derivation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "58230d9b6129e790",
+   "10894fc2d8a5e2a3",
+   "8a676b11f6bee2b8"
+  ],
+  "quizKeys": [
+   3,
+   2,
+   0,
+   4,
+   1
+  ],
+  "exerciseAnswers": [
+   "refund(8) returns 500; refund(3) returns 250; refund(0) throws the checked RefundDeniedException \u2014 the van leaves, the seat released, no rupees back \u2014 and every caller must catch or declare it.",
+   "Throwable \u2014 the root; Error \u2014 child of Throwable, unchecked, the runtime\u2019s own; Exception \u2014 child of Throwable, the code\u2019s branch; RuntimeException \u2014 child of Exception, unchecked, your fault; RefundDeniedException \u2014 checked, recoverable; RatingBugException \u2014 unchecked, a programming error.",
+   "(a) Compile error \u2014 unhandled checked exception. (b) Compiles; the handler waits but refund(3) returns 250 without incident. (c) Compiles; any refusal travels upward to the caller. (d) Compiles \u2014 but the empty catch is the item 77 failure: caught, silenced, never answered.",
+   "Sum 21, honest mean 4.2; the index-5 walk throws ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5 \u2014 unchecked, so it compiled and died at run time; the fix is the condition i < 5.",
+   "catch (RefundDeniedException | RatingBugException e) \u2014 one handler, the pipe joining types that are not subclasses of one another; the wrap is new RefundDeniedException(\"seat 500 lost: the van is full\", cause), read up top through e.getMessage() and e.getCause().getMessage().",
+   "IllegalArgumentException for the negative seats; IllegalStateException for the unopened ledger; NullPointerException for the prohibited null; IndexOutOfBoundsException for index 5 on length 5; UnsupportedOperationException for the append-only delete; all five are unchecked \u2014 RuntimeException branch."
+  ],
+  "termNames": [
+   "Exception",
+   "Throw",
+   "Exception handler",
+   "Uncaught exception",
+   "Stack trace",
+   "Checked exception",
+   "Unchecked exception",
+   "Error",
+   "Throws clause",
+   "Catch-or-declare rule",
+   "Recoverable condition",
+   "Detail message",
+   "Multi-catch clause",
+   "Exception chaining",
+   "Cause",
+   "Standard exceptions"
+  ],
+  "tableShapes": [
+   [
+    4,
+    6
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    5
+   ]
+  ]
+ },
+ "lesson_5.2": {
+  "number": "5.2",
+  "title": "try-with-resources and the IO Census",
+  "id": "jav-try-with-resources-io-census",
+  "prereq": [
+   "jav-checked-unchecked-priced"
+  ],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-ej3e"
+  ],
+  "concepts": [
+   "the roster graduates to a file: roster.txt carries 5 lines, one per member; the read-back census: the fee sum 10,400, the honest mean 2,080; the IO door census: the BYTE doors (InputStream / OutputStream \u2014 raw 8-bit, binary) versus the CHARACTER doors (Reader / Writer \u2014 text, the charset applied)",
+   "THE CHECKED IO VERDICT: IOException is checked \u2014 every file door declares it; FileNotFoundException its subclass (the missing roster.txt caught by its own arm first); the ch.2 Scanner cashed: new Scanner(Path.of(\"roster.txt\")) walking hasNextLine / nextLine / nextInt",
+   "THE OLD WAY PRICED: try { open } finally { close } \u2014 three honest failures: the close can be forgotten (the leak), the close itself throws (the masked exception), two resources need two nested try blocks; the leak walked on the roster read",
+   "TRY-WITH-RESOURCES: the resource declared in the header, AutoCloseable implemented, the close called AUTOMATICALLY even on exception; THE CLOSE-ORDER LAW: opened A then B then C, closed C then B then A (the reverse of creation); THE SUPPRESSED EXCEPTION: the body throws the primary and the close throws too \u2014 the close\u2019s exception rides alongside as suppressed; ex.getSuppressed()[0] carries it",
+   "THE MODERN SHORT DOORS: Path.of the modern name (the File class the legacy door); Files.readString returns the WHOLE file as one String; Files.writeString writes it back; Files.lines streams it lazily (the ch.6 streams doorstep); Files.exists; the printf census cashed from ch.2"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>table>para>derivation>equation>terms>figure>heading>para>para>table>callout>para>heading>para>para>algorithm>para>algorithm>para>example>para>heading>para>algorithm>para>para>para>table>callout>heading>para>algorithm>list>para>figure>callout>terms>para>algorithm>para>example>para>heading>para>para>algorithm>para>algorithm>table>figure>para>callout>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 25,
+   "table": 4,
+   "derivation": 1,
+   "equation": 1,
+   "terms": 2,
+   "figure": 3,
+   "callout": 5,
+   "algorithm": 7,
+   "example": 2,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "2b275900efbce7bb",
+   "ae7f106987784411",
+   "891b90c7f8d3049a"
+  ],
+  "quizKeys": [
+   4,
+   3,
+   0,
+   1,
+   2
+  ],
+  "exerciseAnswers": [
+   "The read-back census prints the fee census 10,400 and the honest mean 2,080 \u2014 five members, five fees, and the door closed by the header without a single hand-written close.",
+   "Byte family \u2014 InputStream and OutputStream, raw 8-bit: the photo and the zip. Character family \u2014 Reader and Writer, the charset applied: roster.txt and the letterhead.",
+   "out closes first, then in; after the swap, in closes first, then out \u2014 the close order is always the exact reverse of the header order.",
+   "The leak (the forgotten close), the masked exception (the close\u2019s throw replaces the body\u2019s) and the nested-try pyramid (one more block per resource) \u2014 all three removed by declaring the resource in the try-with-resources header.",
+   "The body\u2019s exception is the primary and propagates; the close\u2019s rides alongside as suppressed \u2014 the arm prints read failed, then close failed via getSuppressed()[0].",
+   "exists: true \u00b7 lines: 5 \u00b7 the fee census 10,400 \u00b7 the honest mean 2,080 \u2014 and backup.txt written back with the same five lines."
+  ],
+  "termNames": [
+   "File",
+   "Line",
+   "Field",
+   "Resource",
+   "Read-back census",
+   "try-with-resources statement",
+   "AutoCloseable",
+   "Close-order law",
+   "Leak",
+   "Masked exception",
+   "Suppressed exception"
+  ],
+  "tableShapes": [
+   [
+    6,
+    5
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ]
+ },
+ "lesson_5.3": {
+  "number": "5.3",
+  "title": "Annotations: the Wiring Layer",
+  "id": "jav-annotations-wiring-layer",
+  "prereq": [
+   "jav-checked-unchecked-priced",
+   "jav-try-with-resources-io-census"
+  ],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-ej3e"
+  ],
+  "concepts": [
+   "the roster tool\u2019s old answer was a naming convention: any method spelled lead-something means lead-capable \u2014 THE NAMING-PATTERN LIE: the old roster carried 3 methods spelled lead-something (leadKalsubai, leadRajgad, leadCleanup) but only 2 meant it; a misspelled convention fails SILENTLY",
+   "THE STANDING CENSUS CASHED: @Override (the typo-catcher), @FunctionalInterface (the one-abstract-method verifier), @SuppressWarnings (the raw-type silencer), @Deprecated (the sunset marker \u2014 the compiler warns at every use) \u2014 four standing annotations, each doing work the naming convention cannot",
+   "THE DECLARATION: @interface LedCapable { int maxSeats() default 24; } \u2014 the annotation TYPE declared like an interface with an @; the elements look like methods with defaults; the use @LedCapable(maxSeats = 24) on class Guide",
+   "THE WIRING: reflection reads runtime annotations \u2014 Guide.class.isAnnotationPresent(LedCapable.class) true; the ordinary Trekker false; LedCapable led = Guide.class.getAnnotation(LedCapable.class); led.maxSeats() == 24; THE RETENTION CENSUS: SOURCE / CLASS / RUNTIME; THE TARGETS census: @Target({ElementType.METHOD, ElementType.TYPE}) \u2014 the misplaced use a compile error",
+   "the craft close: the EJ verdicts \u2014 item 39 prefer annotations to naming patterns; item 40 consistently use @Override; item 41 marker interfaces (Serializable) versus annotations \u2014 both keep their jobs; the ecosystem wiring named as doorsteps only: @Test, @Entity / @Table, @Component"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>algorithm>figure>para>list>callout>terms>example>equation>table>heading>para>para>para>algorithm>table>callout>para>heading>para>algorithm>para>para>algorithm>para>list>terms>callout>para>heading>para>para>figure>algorithm>table>para>example>equation>callout>para>heading>para>figure>para>algorithm>terms>table>callout>para>list>callout>para>para>para>algorithm>table>callout>para>list>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 25,
+   "algorithm": 7,
+   "figure": 3,
+   "list": 4,
+   "callout": 7,
+   "terms": 3,
+   "example": 2,
+   "equation": 2,
+   "table": 5,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "4310934555a230ca",
+   "2572c9b9357f59a7",
+   "c9b8945af3c553b7"
+  ],
+  "quizKeys": [
+   4,
+   3,
+   2,
+   0,
+   1
+  ],
+  "exerciseAnswers": [
+   "3 spelled, 2 meant \u2014 leadCleanup is the liar; the re-spelled line failed silently because a misspelled name just is not the pattern, and no tool ever complains.",
+   "@interface LedCapable { int maxSeats() default 24; } \u2014 the @ declares the annotation type, the element is method-like, and the default 24 answers every bare use; RUNTIME retention and a TYPE target make the plate tool-readable.",
+   "Guide true, Trekker false; the plate instance versus null; led.maxSeats() answers 24 \u2014 and the bare use answers the same 24 by its default.",
+   "SOURCE \u2014 @Override, discarded after the compile; CLASS \u2014 the unseen default; RUNTIME \u2014 LedCapable, the tool\u2019s shelf; forgotten, the declaration lands on CLASS and the tool reads nothing.",
+   "Methods and types \u2014 yes; fields and parameters \u2014 no, a compile error; and the convention, having no compiler behind it, could never refuse anything.",
+   "6 with the slip \u2014 the inherited reference-equality refuses nothing; 5 with the true override; and @Override turns the slip into a compile error on the spot.",
+   "The archive door takes a marker interface \u2014 a compiler-checked type, as Serializable witnesses; the discovery tool takes a RUNTIME annotation \u2014 tool-read metadata; both keep their jobs."
+  ],
+  "termNames": [
+   "Naming pattern",
+   "Silent failure",
+   "Lead duty",
+   "Annotation",
+   "Metadata",
+   "Wiring layer",
+   "Annotation type",
+   "Element",
+   "Default value",
+   "Marker annotation",
+   "Reflection",
+   "Class object and class literal",
+   "Meta-annotation",
+   "Retention policy",
+   "ElementType",
+   "Marker interface",
+   "Serializable"
+  ],
+  "tableShapes": [
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    3,
+    3
+   ]
+  ]
+ },
+ "lesson_5.R": {
+  "number": "5.R",
+  "title": "Unit 5 Completion Review",
+  "id": "jav-unit-5-completion-review",
+  "prereq": [
+   "jav-checked-unchecked-priced",
+   "jav-try-with-resources-io-census",
+   "jav-annotations-wiring-layer"
+  ],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-ej3e"
+  ],
+  "concepts": [
+   "the unit census: the failure doors (the hierarchy, the checked RefundDeniedException / unchecked RatingBugException, the refund walk 500 / 250 / refused, the multi-catch, the EJ verdicts 69/70/72/75/77), the resource discipline (the roster file 5 lines, the fee sum 10,400 / mean 2,080, the door census, the reverse close order, the suppressed exception, the Files short doors), the wiring layer (the 4 standing annotations, @interface LedCapable maxSeats 24, the reflection read, the retention census, the naming-pattern lie)",
+   "the concept map walked edge by edge: the trip goes wrong \u2192 the throw \u2192 the hierarchy \u2192 the checked verdict \u2192 the unchecked verdict \u2192 the handler \u2192 the resource \u2192 the automatic close \u2192 the suppressed rider \u2192 the metadata \u2192 the wiring; the map redrawn as a table: seat | the law it taught | the pinned witness",
+   "the exam craft: the predict-the-compile (five unhandled calls; the close-order walk; the retention question), the find-the-bug (the empty catch block; the forgotten close; the misspelled naming pattern), the recognition trivia (the five standard doors; SOURCE vs RUNTIME; byte vs character) \u2014 the OCA/OCP registers named",
+   "the week plan: one seat per day (3 days), the map redrawn, the doorstep on day 5",
+   "the doorstep: ch.6 The Collections and Streams \u2014 the List/Set/Map census with cost tables (Data Structures cross-referenced), iterators and the fail-fast discipline, streams as declarative pipelines (Files.lines already streaming), Optional named honestly"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>para>para>table>para>equation>para>para>para>table>terms>callout>algorithm>callout>example>heading>para>figure>para>para>para>para>para>table>callout>heading>para>algorithm>example>callout>algorithm>algorithm>para>example>para>example>list>heading>para>figure>para>para>para>table>callout>algorithm>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 4,
+   "para": 23,
+   "table": 4,
+   "equation": 1,
+   "terms": 1,
+   "callout": 5,
+   "algorithm": 5,
+   "example": 4,
+   "figure": 2,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "7899aec70303382a",
+   "c5a8f02fd86556a1"
+  ],
+  "quizKeys": [
+   3,
+   4,
+   2,
+   1,
+   0
+  ],
+  "exerciseAnswers": [
+   "Throwable \u2192 Error + Exception; Exception \u2192 RuntimeException + the checked rest \u2014 RefundDeniedException checked (catch or declare), RatingBugException unchecked (the compiler trusts, the run time does not).",
+   "500 at 8 days \u00b7 250 at 3 days \u00b7 refused at 0 days (RefundDeniedException, checked) \u00b7 the paying windows total 750.",
+   "5 lines \u00b7 fees 10,400 \u00b7 mean 2,080 \u00b7 IOException checked on every door, FileNotFoundException its subclass catching the missing file first.",
+   "SOURCE \u2014 @Override, discarded after the compile \u00b7 CLASS \u2014 the invisible default \u00b7 RUNTIME \u2014 @LedCapable, the shelf reflection reads; forgotten retention defaults to CLASS and the read finds nothing.",
+   "IllegalArgumentException \u2014 the bad argument \u00b7 IllegalStateException \u2014 the wrong state \u00b7 NullPointerException \u2014 the empty reference \u00b7 IndexOutOfBoundsException \u2014 the past-the-end index \u00b7 UnsupportedOperationException \u2014 the refused operation.",
+   "Byte doors InputStream / OutputStream (raw 8-bit, binary) \u00b7 character doors Reader / Writer (text, charset applied) \u00b7 2 families, 4 abstract roots \u00b7 roster.txt reads text \u2014 IOException checked above them all, FileNotFoundException the missing-file arm.",
+   "Closed B then A (the reverse of creation) \u00b7 the body\u2019s IOException is the primary \u00b7 the close\u2019s exception rides suppressed in getSuppressed()[0] \u00b7 the handler reads one primary and one rider.",
+   "Guide true \u00b7 Trekker false \u00b7 maxSeats() reads 24 \u00b7 the lie: 3 spelled lead-something, only 2 meant it \u2014 leadCleanup is housekeeping \u2014 and the annotation turns the silent failure into a compile-time event.",
+   "Calls 3 and 4 compile (unchecked \u2014 the index-5 walk and the RatingBugException throw); calls 1, 2 and 5 are refused (IOException and RefundDeniedException, checked \u2014 catch or declare).",
+   "The empty catch violates item 77 \u2014 log or rethrow \u00b7 the forgotten close leaks the door \u2014 try-with-resources closes it automatically \u00b7 the misspelled pattern lies silently \u2014 @LedCapable turns the failure into a compile-time event.",
+   "Predict-the-compile: ask the gate\u2019s one question, call by call \u00b7 find-the-bug: name the discipline each line relies on \u00b7 recognition trivia: recite the census, then match \u2014 witnessed by the battery\u2019s two-and-three split, the reverse close order and the 3-spelled-2-meant lie.",
+   "List/Set/Map with cost tables (from the typed carriers, Data Structures cross-referenced) \u00b7 iterators and fail-fast (from the index-5 walk\u2019s discipline) \u00b7 streams with Optional honest (from Files.lines, the 5.2 doorstep already streaming)."
+  ],
+  "termNames": [
+   "unit census",
+   "catch-or-declare",
+   "try-with-resources",
+   "suppressed exception",
+   "retention",
+   "naming-pattern lie",
+   "reflection read"
+  ],
+  "tableShapes": [
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    2,
+    3
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "5.1": 10511,
+  "5.2": 9189,
+  "5.3": 9439,
+  "5.R": 11002
+ }
+}

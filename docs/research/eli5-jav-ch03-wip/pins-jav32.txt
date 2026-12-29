@@ -1,0 +1,91 @@
+lesson_3.2
+{
+ "number": "3.2",
+ "title": "equals and hashCode, Proved Inseparable",
+ "id": "jav-equals-hashcode-inseparable",
+ "prereq": [
+  "jav-constructor-census"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ej3e"
+ ],
+ "concepts": [
+  "the meeting: t1 = new Trail(\"Kalsubai\", 1646, 500) and t2 = new Trail(\"Kalsubai\", 1646, 500) \u2014 identical content, two objects; t1 == t2 is false (references compared); Object\u2019s default equals IS identity",
+  "the equals contract: 5 laws \u2014 reflexive, symmetric, transitive, consistent, x.equals(null) false \u2014 each priced on a Trail walk (the symmetry break shown honestly)",
+  "the hashCode contract: equal objects MUST have equal hash codes \u2014 the law that unlocks HashSet and HashMap; hash picks the bucket, equals confirms: two questions, both must agree",
+  "THE PROOF: the HashSet census both ways \u2014 WITH hashCode overridden, two \"Kalsubai 1,646\" Trails collapse to 1 entry; WITHOUT it the identity hash separates them into different buckets \u2192 2 entries, the silent bug until contains() lies (EJ item 11)",
+  "the craft: the good hashCode uses the SAME fields equals uses (Objects.hash(name, altitude)); the cheap constant hashCode priced at O(n); the instanceof vs getClass debate (EJ item 10); the mutable-key stranding hazard",
+  "the record verdict: records get equals/hashCode generated free and correct \u2014 the whole bug class cannot happen on a record"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>algorithm>algorithm>para>table>para>para>figure>terms>callout>para>callout>para>heading>list>para>para>para>para>para>callout>para>heading>para>callout>equation>para>para>figure>para>algorithm>para>algorithm>para>table>para>example>callout>callout>terms>heading>para>para>para>algorithm>table>para>para>para>para>callout>example>heading>para>algorithm>algorithm>table>para>terms>callout>para>figure>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 30,
+  "algorithm": 7,
+  "table": 4,
+  "figure": 3,
+  "terms": 3,
+  "callout": 8,
+  "list": 1,
+  "equation": 1,
+  "example": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "6d88789ad53291d7",
+  "71b74185ec32c2d7",
+  "ee4ccb5980278586"
+ ],
+ "quizKeys": [
+  0,
+  4,
+  3,
+  1,
+  0
+ ],
+ "exerciseAnswers": [
+  "t1 == t2 false; t1.equals(t2) false; t1.equals(t1) true; t1.equals(null) false \u2014 2 objects on the heap.",
+  "WITH hashCode: size() 1, contains(t3) true. WITHOUT hashCode: size() 2, contains(t3) false \u2014 the two numbers of the proof.",
+  "The hash is consulted first: t3\u2019s identity code names an empty bucket, so equals is never asked \u2014 contains(t3) is false although t1.equals(t3) is true.",
+  "(a) is correct. (b) breaks the contract \u2014 equal trails with fees 500 and 450 hash differently. (c) is legal but collapses all objects into one bucket \u2014 the O(n) set. (d) is legal but weak \u2014 same-named trails collide.",
+  "size() stays 1 and iteration still shows the trail, but contains() answers false for both probes \u2014 present, counted, unreachable: the mutable-key hazard.",
+  "(a) The final fields, the canonical constructor, the accessors, equals, hashCode and toString. (b) equals true, hash codes match, size 1. (c) The final components cannot change, so the code can never drift from its bucket \u2014 no stranding."
+ ],
+ "termNames": [
+  "Identity",
+  "Content equality",
+  "Override",
+  "Contract",
+  "Equivalence relation",
+  "Equivalence class",
+  "Hash code",
+  "Bucket",
+  "Hash-based collection",
+  "Collision",
+  "Objects.hash",
+  "Record",
+  "Component"
+ ],
+ "tableShapes": [
+  [
+   3,
+   5
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   3
+  ]
+ ],
+ "words": 8833
+}

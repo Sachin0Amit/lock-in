@@ -1,0 +1,95 @@
+lesson_1.3
+{
+ "number": "1.3",
+ "title": "The First Program and the Toolchain",
+ "id": "jav-first-program-toolchain",
+ "prereq": [
+  "jav-the-jvm-contract",
+  "jav-design-bets-priced"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ap-csa"
+ ],
+ "concepts": [
+  "the smallest honest Java program: 1 class, 1 method, 1 statement \u2014 the 40-char banner on the screen",
+  "the main signature priced keyword by keyword: public (the JVM calls from outside), static (no object first), void (nothing returns), main (the agreed name), String[] args (the command line: args[0] is \"kalsubai\", args.length 1)",
+  "the file-name law: the public class WelcomeStc lives in WelcomeStc.java \u2014 the names match exactly, case included",
+  "the toolchain census: 6 tools (javac, java, javadoc, jar, jshell, jdb) + the two-command walk and the Java 11+ single-file launch that compiles in memory",
+  "the honest diagnostics: the case law (java welcomestc \u2192 NoClassDefFoundError, the classpath miss), the semicolon law (1 deletion \u2192 exactly 1 error, pointing at the NEXT line), the brace discipline",
+  "jshell the REPL (Java 9+): 2 + 2 \u2192 4, no class shell needed, /exit closes the session"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>algorithm>para>para>para>para>callout>table>para>heading>para>para>para>para>para>para>figure>table>para>callout>terms>para>heading>para>para>para>table>para>example>para>figure>para>para>para>para>para>algorithm>para>table>para>algorithm>callout>para>heading>para>para>para>algorithm>para>para>list>example>figure>table>callout>heading>para>para>para>para>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 37,
+  "algorithm": 4,
+  "callout": 4,
+  "table": 5,
+  "figure": 3,
+  "terms": 2,
+  "example": 2,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "b9ebc0fb6fe6af7c",
+  "175f915778cd783e",
+  "ab473c0d39ff76dc"
+ ],
+ "quizKeys": [
+  4,
+  2,
+  0,
+  3,
+  2
+ ],
+ "exerciseAnswers": [
+  "40 characters, occupying exactly 1 line of output.",
+  "The compile refuses the mismatch; rename the file to WelcomeStc.java.",
+  "Two files after the walk (source plus class); one file after the single-file launch (source only) \u2014 Java 11 approved the shortcut.",
+  "args[0] \"kalsubai\", args[1] \"rajgad\", args.length 2.",
+  "javac the compiler, java the launcher, javadoc the doc generator, jar the packager, jshell the REPL, jdb the debugger \u2014 javac and java on the walk.",
+  "Exactly 1 error \u2014 the missing-semicolon diagnostic \u2014 with the caret on line 4, the next line.",
+  "The session shows 2 + 2 evaluating to 4 and \"Kalsubai\" + \" trail\" evaluating to \"Kalsubai trail\", closed by /exit \u2014 with no class shell needed."
+ ],
+ "termNames": [
+  "source file",
+  "class",
+  "method",
+  "statement",
+  "signature",
+  "launcher",
+  "bytecode",
+  "class file",
+  "classpath",
+  "REPL",
+  "diagnostic",
+  "toolchain"
+ ],
+ "tableShapes": [
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   4,
+   4
+  ]
+ ],
+ "words": 8969
+}

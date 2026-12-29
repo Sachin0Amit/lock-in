@@ -1,0 +1,81 @@
+lesson_1.1
+{
+ "number": "1.1",
+ "title": "The JVM\u2019s Contract",
+ "id": "jav-the-jvm-contract",
+ "prereq": [],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ap-csa"
+ ],
+ "concepts": [
+  "the charter census: the Sahyadri Trek Club \u2014 5 members, 3 trails (Kalsubai 1,646 m, Harishchandragad 1,422 m, Rajgad 1,318 m), founded 2016, the club year 2026, 12 trips with the honest even mean 4 per trail",
+  "the compile-run walk: WelcomeStc.java \u2192 javac \u2192 WelcomeStc.class \u2192 java \u2192 the 40-char banner \u2014 1 source, 1 class file, 1 output line",
+  "the class-file census: the magic number 0xCAFEBABE over the first 4 bytes (JVM spec \u00a74.1), bytecode as the JVM\u2019s instruction set \u2014 not machine code, the stack-machine honesty (getstatic / ldc / invokevirtual)",
+  "javac the COMPILER and java the LAUNCHER (spins one JVM instance, loads the main class, calls main); write-once-run-anywhere priced: compiled once, the same bytes run on 3 machines with 1 identical output",
+  "the runtime-services census: 5 services (class loading + verification, garbage collection, JIT compilation with the 3-tier ladder interpreter \u2192 C1 \u2192 C2, thread scheduling, security) \u2014 each cross-referenced to the OS book that owns its theory",
+  "the contract\u2019s two sides: the compiler promises only bytecode; the JVM promises to run any valid class file, the verifier checking it BEFORE the first instruction executes"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>list>callout>terms>heading>para>algorithm>para>algorithm>table>para>figure>para>callout>para>callout>para>algorithm>example>para>heading>para>callout>para>table>para>para>para>para>figure>para>example>para>para>para>callout>table>terms>para>heading>para>figure>para>para>para>para>para>para>callout>heading>para>para>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 31,
+  "list": 1,
+  "callout": 6,
+  "terms": 2,
+  "algorithm": 3,
+  "table": 3,
+  "figure": 3,
+  "example": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "579506c57926ec3c",
+  "3e7c63710fdaa7a5",
+  "63a1ffcbf1990a4a"
+ ],
+ "quizKeys": [
+  3,
+  4,
+  0,
+  2,
+  1
+ ],
+ "exerciseAnswers": [
+  "Spread $328$ m; honest mean $4$ trips per trail \u2014 an exactly even average the ledger records as a first pin, not a prophecy.",
+  "Compiler \u2014 bytecode only; class file \u2014 the courier of those bytes; JVM \u2014 runs any valid class file. The banner executes inside the JVM, launched by java.",
+  "getstatic pushes the receiver; ldc pushes the banner constant; invokevirtual pops both and println returns void \u2014 maximum stack depth 2.",
+  "1 compile \u00b7 1 class file (three identical copies) \u00b7 3 runs \u00b7 1 identical 40-character output \u00b7 0 bytes of machine code in the file \u2014 each machine\u2019s JIT writes its own code, in memory.",
+  "(ii) magic bytes first; then the loading-and-verifying gate phase \u2014 (iv) resolving, (iii) certifying; then (i) the first fetch; then (v) the banner. A failing file never runs.",
+  "(a) 7 instructions \u2014 two getstatic/ldc/invokevirtual trios plus one return; (b) maximum operand-stack depth 2; (c) tier 0, the interpreter \u2014 a run-once program never gets hot enough to climb to C1 or C2."
+ ],
+ "termNames": [
+  "Compiler",
+  "Class file",
+  "Bytecode",
+  "Java Virtual Machine (JVM)",
+  "Launcher",
+  "Verifier",
+  "Class loader",
+  "Architecture-neutral",
+  "Write-once-run-anywhere",
+  "Just-in-time (JIT) compiler"
+ ],
+ "tableShapes": [
+  [
+   5,
+   3
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   3
+  ]
+ ],
+ "words": 8580
+}

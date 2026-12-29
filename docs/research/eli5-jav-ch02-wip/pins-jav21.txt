@@ -1,0 +1,93 @@
+lesson_2.1
+{
+ "number": "2.1",
+ "title": "Primitives versus References: the Two Worlds",
+ "id": "jav-primitives-versus-references",
+ "prereq": [],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ap-csa"
+ ],
+ "concepts": [
+  "the 8 primitive types with their widths (byte 8, short 16, int 32, long 64, float 32, double 64, char 16 Unicode, boolean) \u2014 the value world",
+  "int range \u22122,147,483,648 to 2,147,483,647 and the 32-bit wrap: max + 1 lands at the min; the cast law: (byte) 200 = \u221256, (int) 3.99 = 3",
+  "the binary floating-point honesty: 0.1 + 0.2 == 0.30000000000000004 (never test doubles with ==); integer division 7 / 2 = 3, 7 % 2 = 1, 7.0 / 2 = 3.5",
+  "the reference world: a variable holding the ADDRESS of a heap object; the literal pool; == comparing references; the null reference; assignment copying the address",
+  "the roster priced as types: ages sum 159 mean 31.8, fees sum 10,400, km sum 1,520 mean 304.0 \u2014 every column a type decision",
+  "var since Java 10: local type inference \u2014 the type is still there, the compiler writes it"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>table>para>para>para>figure>terms>callout>example>algorithm>heading>para>table>para>para>callout>para>equation>para>callout>para>table>para>para>para>callout>para>table>para>para>callout>para>example>figure>para>algorithm>para>algorithm>callout>para>heading>para>para>para>algorithm>para>para>callout>terms>heading>para>figure>table>para>para>algorithm>heading>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 31,
+  "table": 5,
+  "figure": 3,
+  "terms": 2,
+  "callout": 8,
+  "example": 2,
+  "algorithm": 5,
+  "equation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "68ff4bbaabbc7977",
+  "48c2481938c80b19",
+  "319c98a25885acb3"
+ ],
+ "quizKeys": [
+  0,
+  3,
+  0,
+  4,
+  4
+ ],
+ "exerciseAnswers": [
+  "member and city are String (references); age, fee, km are int; tier is char. Fee total 10,400 rupees; ages total 159; four value columns, two reference columns.",
+  "159 / 5 = 31, 159 % 5 = 4, 159.0 / 5 = 31.8; 7 / 2 = 3, 7 % 2 = 1, 7.0 / 2 = 3.5. Int over int truncates toward zero; the double world must be asked for by name.",
+  "(a) The sum is 0.30000000000000004, one bit pattern away from the literal 0.3 \u2014 the test is false. (b) Whole rupees are exactly representable in double, so the totals stay exact. (c) Keep int paisa or BigDecimal, and compare with a tolerance in words, never ==.",
+  "(a) 2 objects \u2014 the pooled literal and the new one. (b) a == b is true, a == c is false, a == d is true \u2014 == compares addresses. (c) NullPointerException at run time: null dereferenced.",
+  "(a) 2,147,483,647 + 1 = \u22122,147,483,648 \u2014 the carry lands in the sign bit. (b) (byte) 200 = \u221256, since 200 is 1100 1000 in eight bits and 200 \u2212 256 = \u221256. (c) The wrap is defined behaviour: exact bits, silent meaning.",
+  "ages: int 159, double 31.8 (the int mean would truncate to 31 \u2014 the trap); fees: int 10,400, int 2,080 exact; km: int 1,520, double 304.0, int max 412 (Asha), int min 154 (Divya)."
+ ],
+ "termNames": [
+  "Primitive type",
+  "Reference type",
+  "Heap",
+  "Variable",
+  "Declaration",
+  "Literal",
+  "Strongly typed language",
+  "Object",
+  "String pool",
+  "Interning",
+  "Aliasing",
+  "null",
+  "Dereference",
+  "Type inference"
+ ],
+ "tableShapes": [
+  [
+   6,
+   5
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   4,
+   9
+  ]
+ ],
+ "words": 9776
+}

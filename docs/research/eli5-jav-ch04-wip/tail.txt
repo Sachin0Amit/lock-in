@@ -1,0 +1,18 @@
+// ---------------------------------------------------------------------------
+// Chapter 4 export
+// ---------------------------------------------------------------------------
+
+export const chapter4: Chapter = {
+  number: 4,
+  slug: 'inheritance-interfaces-generics',
+  title: 'Inheritance, Interfaces, Generics',
+  summary: 'The type machinery: the roster grows its first subtype with the constructor chain traced through super (the parent rungs first, the Guide discount 1,920 on both guides, the dispatch verdict on the actual object, the abstract Trip with DayTrip 6,000 and Expedition 7,000), the contracts census (interfaces with implicit public abstract methods and public static final fields, default methods and the diamond resolved, the functional census, the sealed permits gate), and generics with the type-erasure honesty — the compiler checks what the JVM forgets, the raw-type warning, the PECS wildcards, the generic method and the heap pollution priced honestly.',
+  status: 'complete',
+  lessons: [
+  lesson41,
+  lesson42,
+  lesson43,
+  lesson4R
+  ],
+  plannedLessons: [],
+}

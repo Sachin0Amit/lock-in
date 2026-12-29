@@ -1,0 +1,115 @@
+lesson_2.3
+{
+ "number": "2.3",
+ "title": "Strings\u2019 Immutability Discipline",
+ "id": "jav-string-immutability",
+ "prereq": [
+  "jav-primitives-versus-references",
+  "jav-selection-iteration-census"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ap-csa"
+ ],
+ "concepts": [
+  "the immutability contract: every String method RETURNS a new string, the original untouched \u2014 \"Rajgad\".toUpperCase() \u2192 \"RAJGAD\", the original stays",
+  "the design bet and its price: the pool can exist, sharing is safe, hash codes cache \u2014 but a loop of + manufactures discarded temporaries",
+  "the pool and the equality trap: literals intern (\"Kalsubai\" used twice is one object), new String never interns, == compares references while equals compares content \u2014 the classic predict-the-output",
+  "the method census on the trail names: length 8/6/16, charAt the two ends, substring(0, 10) = \"Harishchan\" (0-inclusive, 10-exclusive), indexOf(\"chandra\") = 6, equalsIgnoreCase",
+  "the parse and format walks: Integer.parseInt(\"412\") = 412 (the NumberFormatException risk), String.format with %s %d, printf with %.2f \u2192 304.00",
+  "StringBuilder: 5 trail appends on ONE builder (34 chars joined) against 5 discarded temporaries \u2014 when the builder wins (loops) and when + is fine (one expression)"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>callout>para>para>algorithm>table>para>terms>para>algorithm>table>para>callout>heading>para>algorithm>table>para>para>figure>para>para>callout>para>algorithm>table>para>para>list>para>para>para>callout>para>heading>para>para>terms>algorithm>table>figure>para>example>para>callout>para>para>heading>para>algorithm>table>para>para>table>para>derivation>para>figure>example>para>algorithm>table>para>algorithm>table>para>heading>para>algorithm>table>para>para>algorithm>table>para>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 39,
+  "callout": 6,
+  "algorithm": 10,
+  "table": 11,
+  "terms": 2,
+  "figure": 3,
+  "list": 1,
+  "example": 2,
+  "derivation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "940c58db103524c4",
+  "cbea56648fb39cf5",
+  "438c650f229790c0"
+ ],
+ "quizKeys": [
+  1,
+  3,
+  3,
+  0,
+  3
+ ],
+ "exerciseAnswers": [
+  "Rajgad, then RAJGAD, then Rajgad \u2014 the third line proves the original never changed.",
+  "Kalsubai, 8, false, true \u2014 the runtime join is a new object, so only equals reports a match.",
+  "\"Harishchan\", 6, \"chandra\", and window length 7 (13 \u2212 6).",
+  "412, \"km 412\", \"304.00\"; \"412 km\" throws NumberFormatException \u2014 parsing is strict.",
+  "The builder: one object grown by five appends. The + loop: five discarded temporaries (t1\u2013t5) and t6, the 34-character survivor.",
+  "It prints kalsubai 8; the fix label = label.toUpperCase(); prints KALSUBAI 8."
+ ],
+ "termNames": [
+  "String",
+  "immutable",
+  "string literal",
+  "reference variable",
+  "string pool",
+  "interning",
+  "== (reference equality)",
+  "equals (content equality)"
+ ],
+ "tableShapes": [
+  [
+   2,
+   3
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   3,
+   6
+  ]
+ ],
+ "words": 7952
+}

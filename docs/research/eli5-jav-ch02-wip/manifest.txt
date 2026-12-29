@@ -1,0 +1,6 @@
+part-eli5-jav21.ts 21 lesson21 blocks 85-929, lesson 5632-5662 87
+part-eli5-jav22.ts 22 lesson22 blocks 930-2119, lesson 5663-5695 103
+part-eli5-jav23.ts 23 lesson23 blocks 2120-3080, lesson 5696-5729 74
+part-eli5-jav24.ts 24 lesson24 blocks 3081-4029, lesson 5730-5763 89
+part-eli5-jav25.ts 25 lesson25 blocks 4030-4914, lesson 5764-5796 77
+part-eli5-jav2R.ts 2R lesson2R blocks 4915-5631, lesson 5797-5833 71

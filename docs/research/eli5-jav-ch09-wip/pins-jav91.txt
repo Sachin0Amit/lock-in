@@ -1,0 +1,98 @@
+lesson_9.1
+{
+ "number": "9.1",
+ "title": "The Platform on One Page",
+ "id": "jav-platform-one-page",
+ "prereq": [],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ej3e",
+  "cs-jav-jcip",
+  "cs-jav-tij4e"
+ ],
+ "concepts": [
+  "the book census: 9 chapters, 38 lessons (35 shipped + these three), the four-pole home complete; THE PLATFORM ARC RECITED: the JVM contract (ch.1) \u2192 the fundamental structures (ch.2) \u2192 the objects (ch.3) \u2192 the type machinery (ch.4) \u2192 the robustness machinery (ch.5) \u2192 the library spine (ch.6) \u2192 the concurrency craft (ch.7) \u2192 the effective craft (ch.8) \u2192 the synthesis (ch.9)",
+  "the world census recited: 5 members, 3 trails (Kalsubai 1,646 m / Harishchandragad 1,422 m / Rajgad 1,318 m), the 4,386-meter roster; the fees 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400, the honest mean 2,080 \u2014 the numbers that carried every chapter",
+  "the type machinery and the robustness recited: the Guide discount 2,400 \u00d7 0.8 = 1,920 both guides (sum 3,840); the abstract Trip census DayTrip 500 \u00d7 12 = 6,000, Expedition 450 \u00d7 10 + 2,500 = 7,000, together 13,000; the refund walk 8 days \u2192 500, 3 days \u2192 250, day-of-departure refused; the ratings {4, 5, 4, 5, 3} sum 21 mean 4.2; the roster file 5 lines",
+  "the library spine and the concurrency recited: the sorted walk Rajgad 1,318 \u2192 Harishchandragad 1,422 \u2192 Kalsubai 1,646 (firstKey Rajgad, lastKey Kalsubai); the guides filter 2 of 5 with fees 4,800; the grouping Pune 2 / Delhi 2 / Nashik 1; the broken counter (each desk 1,000, the honest 2,000, the broken fewer-that-varies); the tiny walk 41 \u2192 42/42 with one lost of the honest 43; the Futures merging 6,000 + 7,000 = 13,000",
+  "the craft and the disciplines beside: the builder itinerary 500 \u00d7 12 + 2,400 = 8,400 with the with-pattern sibling 9,400; the Integer cache \u2212128 to 127 (100 true, 200 false); the six disciplines on one strip \u2014 catch or declare; the reverse close order; the 5 equals laws + the hash law; the five happens-before rules; the recipe; red-green-refactor. The platform on one page, honestly: what the reader now owns"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>list>figure>para>callout>callout>para>example>terms>table>para>heading>para>para>equation>equation>derivation>table>para>callout>figure>para>heading>para>equation>para>table>derivation>para>table>para>equation>callout>heading>para>table>algorithm>para>para>callout>para>para>table>para>heading>para>para>equation>equation>figure>para>example>terms>para>list>para>para>para>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 28,
+  "list": 2,
+  "figure": 3,
+  "callout": 6,
+  "example": 2,
+  "terms": 2,
+  "table": 6,
+  "equation": 6,
+  "derivation": 2,
+  "algorithm": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "a52ca4f997175e70",
+  "4e42ab7375b6efcd",
+  "b6933c4b196098da"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  1,
+  2,
+  3
+ ],
+ "exerciseAnswers": [
+  "The fees sum to 10,400 rupees; the honest mean is 2,080.",
+  "9 days \u2192 500; 3 days \u2192 250; the day of departure \u2192 refused.",
+  "The guides pay 1,920 each, 3,840 together; the trips pay 6,000 and 7,000, totalling 13,000.",
+  "Rajgad 1,318 \u2192 Harishchandragad 1,422 \u2192 Kalsubai 1,646; the guides filter 4,800; the grouping Pune 2 / Delhi 2 / Nashik 1.",
+  "The counter: honest 2,000, raced fewer-and-varies; the walk: honest 43, raced 42; the merge: 13,000.",
+  "8,400 for the built itinerary; 9,400 for the 14-seat sibling; the cache spans \u2212128 to 127."
+ ],
+ "termNames": [
+  "Platform",
+  "The JVM contract",
+  "Census",
+  "Witness",
+  "The arc",
+  "Synthesis",
+  "Telescoping constructor",
+  "Builder",
+  "The with-pattern",
+  "The Integer cache",
+  "Immutable object",
+  "Discipline"
+ ],
+ "tableShapes": [
+  [
+   4,
+   10
+  ],
+  [
+   5,
+   5
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   3
+  ]
+ ],
+ "words": 7838
+}

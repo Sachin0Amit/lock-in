@@ -1,0 +1,85 @@
+lesson_7.3
+{
+ "number": "7.3",
+ "title": "Immutability and Safe Publication",
+ "id": "jav-immutability-safe-publication",
+ "prereq": [
+  "jav-atomicity-visibility",
+  "jav-happens-before"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-jcip",
+  "cs-jav-ej3e"
+ ],
+ "concepts": [
+  "the lock is a tax every reader pays; the design escape: THE IMMUTABLE VERDICT \u2014 an object whose state cannot change after construction is thread-safe by CONSTRUCTION (no locks needed, no races possible, every desk reads the same truth forever)",
+  "THE RECIPE CENSUS (EJ item 17 cashed for the concurrency craft): (1) no setters; (2) all fields final; (3) the class final OR the constructors private + factories; (4) defensive copies for any mutable interior; THE IMMUTABLE TRIP LEDGER \u2014 a final List wrapped at construction (List.of, Java 9), no mutation doors; the record cash from 3.3 (a record IS the immutable carrier)",
+  "THE SAFE-PUBLICATION VERDICT \u2014 the four doors: (1) the static initializer; (2) a volatile field; (3) a final field correctly constructed (the JMM guarantee of 7.2); (4) a lock-guarded field; THE THIS-ESCAPE: publishing this (or an inner instance) from inside the constructor leaks a HALF-BUILT object \u2014 the listener-registration-in-constructor the classic bug",
+  "the local-variable verdict (locals and parameters are NEVER shared \u2014 the desk\u2019s own notepad is safe by confinement); THE MUTABLE-STATE CENSUS: confine it (thread-local / one thread \u2014 the ThreadLocal door named with its misuse priced), guard it (locks), or remove it (immutability) \u2014 the best is the third",
+  "THE SNAPSHOT WALK: each desk builds its own 1,000-row immutable batch list, publishes it once; the merge (List.of(a, b)) is a fresh immutable \u2014 2,000 rows total, no lock anywhere"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>callout>para>para>terms>figure>para>heading>para>list>para>algorithm>para>algorithm>para>callout>algorithm>equation>example>table>para>heading>para>algorithm>para>callout>para>algorithm>para>callout>heading>para>figure>table>algorithm>para>callout>para>algorithm>para>algorithm>callout>para>heading>para>list>figure>para>algorithm>para>callout>para>example>para>algorithm>table>para>equation>para>callout>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 26,
+  "callout": 8,
+  "terms": 2,
+  "figure": 3,
+  "list": 2,
+  "algorithm": 10,
+  "equation": 2,
+  "example": 2,
+  "table": 3,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "f7a6426c2ec71c1b",
+  "041d767ee22782ee",
+  "aef789431c65f186"
+ ],
+ "quizKeys": [
+  0,
+  1,
+  4,
+  2,
+  2
+ ],
+ "exerciseAnswers": [
+  "Rule 1 removes the mutator (the front door); rule 2 removes reassignment and carries the final-field guarantee; rule 3 removes the subclass door; rule 4 removes the aliasing door. All four closed \u2014 the ledger is thread-safe by construction.",
+  "(a) UnsupportedOperationException \u2014 the List.of list refuses every mutation attempt. (b) 4,386 m. (c) The roster is immutable, so no conflicting write exists: thread-safe by construction, no lock needed.",
+  "(a) Safe absolutely \u2014 a primitive local cannot be reached from another thread. (b) Safe \u2014 the variable is language-confined, the object discipline-confined while it never escapes. (c) Not safe \u2014 publication through the shared field breaks confinement and opens the race window. (d) Safe \u2014 a confined reference to an immutable object.",
+  "(a) Door 1 \u2014 the static initializer; the JVM\u2019s class-init machinery carries the safety. (b) Door 2 \u2014 a volatile field; the write happens-before every subsequent read. (c) Door 4 \u2014 the lock-guarded field; the unlock-lock edge carries every prior write. (d) Door 4 again \u2014 the collection\u2019s internal synchronisation is the lock.",
+  "(a) The default \u2014 the fee field\u2019s pre-assignment value \u2014 because the callback can run between the constructor\u2019s lines. (b) The this-escape: the listener\u2019s hidden enclosing reference leaks a half-built object. (c) Private constructor plus factory: construct completely, then register.",
+  "(a) No shared mutable state survives publication \u2014 only reads of immutables remain, so no conflict, no race. (b) 2 entries, 2,000 rows total, identical for every reader. (c) The counter was one mutable field raced by both desks \u2014 the walk publishes only sealed batches, so there is no write left to lose an update with."
+ ],
+ "termNames": [
+  "Immutable object",
+  "Mutation door",
+  "Thread-safe by construction",
+  "Publication",
+  "Defensive copy",
+  "Safe publication",
+  "This-escape",
+  "Thread confinement",
+  "ThreadLocal",
+  "Snapshot publication"
+ ],
+ "tableShapes": [
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   4
+  ]
+ ],
+ "words": 10624
+}

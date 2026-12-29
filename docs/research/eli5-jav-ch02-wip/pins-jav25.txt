@@ -1,0 +1,94 @@
+lesson_2.5
+{
+ "number": "2.5",
+ "title": "Searching, Sorting and Recursion in Java",
+ "id": "jav-search-sort-recursion",
+ "prereq": [
+  "jav-arrays-io-census"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ap-csa"
+ ],
+ "concepts": [
+  "the standing division of labor: the Algorithms shelf owns the theory (the O proofs, the merge proof); this seat owns the JAVA of the loops on the km array",
+  "linear search: 388 found at index 2 after 3 comparisons; 154 at index 3 after 4; 412 the best case at 1; O(n)",
+  "binary search on the sorted ledger: 301 found at mid 2 with 1 comparison, 154 in 2 probes; O(log n) \u2014 on 1,000,000 sorted entries at most 20 probes; the sorted precondition as the law",
+  "the sorting census: selection sort on {412, 265, 388, 154, 301} in 4 passes with 3 swaps \u2192 {154, 265, 301, 388, 412}; insertion sort the swap-adjacent walk to the same result; merge sort named with its split census (5 \u2192 2 + 3 \u2192 singles, 3 levels) with the proof left to Algorithms; Arrays.sort the industrial answer",
+  "recursion: the 5-call sum (412 + 265 + 388 + 154 + 301 = 1,520 with the base case + 4 unwinds) drawn as a call stack; 5! = 120 down the ladder",
+  "the base-case law: without a floor, StackOverflowError; the Fibonacci caution (the naive tree recomputes fib(2) three times \u2014 the exponential honesty)"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>callout>table>para>algorithm>para>heading>para>algorithm>para>para>table>para>figure>para>callout>algorithm>para>formula>example>para>callout>terms>heading>para>para>algorithm>para>para>figure>table>example>para>algorithm>para>table>para>callout>para>algorithm>callout>terms>para>heading>para>para>algorithm>para>figure>para>para>algorithm>para>callout>para>algorithm>para>terms>heading>para>para>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 31,
+  "callout": 6,
+  "table": 4,
+  "algorithm": 9,
+  "figure": 3,
+  "formula": 1,
+  "example": 2,
+  "terms": 3,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "dc791e8ba3b47258",
+  "8d7564686732593b",
+  "34a0011cd161aae0"
+ ],
+ "quizKeys": [
+  4,
+  4,
+  0,
+  3,
+  1
+ ],
+ "exerciseAnswers": [
+  "Found at index 4 with 5 comparisons \u2014 the worst case for a five-cell walk: one comparison per cell, the target last.",
+  "Pass 3 scans cells 2 to 4, finds the minimum 301 at index 4, trades it with 388 at cell 2, and leaves {154, 265, 301, 412, 388} \u2014 the sort\u2019s second real swap.",
+  "412 is found at index 4 after 3 probes \u2014 mid 2 reads 301, mid 3 reads 388, mid 4 reads 412 \u2014 the band\u2019s ceiling.",
+  "5! = 120 \u2014 five frames down (fact(5) to fact(1), the base case) and four products up (2, 6, 24, 120).",
+  "At most 20 probes, because each probe halves the window and the base-2 logarithm of 1,000,000 is about 19.93; linear search could need all 1,000,000 comparisons.",
+  "The countdown runs past 1 and 0 into the negatives, frames pile until the budget is spent, and StackOverflowError ends the run; the fix is the base case \u2014 return 1 when n reaches 1."
+ ],
+ "termNames": [
+  "linear search",
+  "probe",
+  "binary search",
+  "the sorted precondition",
+  "best case, worst case",
+  "selection sort",
+  "pass",
+  "sorted prefix",
+  "insertion sort",
+  "in-place sort",
+  "merge sort",
+  "recursion",
+  "base case",
+  "call stack",
+  "frame",
+  "unwind",
+  "StackOverflowError"
+ ],
+ "tableShapes": [
+  [
+   6,
+   5
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   5,
+   4
+  ],
+  [
+   4,
+   4
+  ]
+ ],
+ "words": 9185
+}

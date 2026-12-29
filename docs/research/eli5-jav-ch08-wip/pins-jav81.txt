@@ -1,0 +1,83 @@
+lesson_8.1
+{
+ "number": "8.1",
+ "title": "The Creation Idioms",
+ "id": "jav-creation-idioms",
+ "prereq": [],
+ "sources": [
+  "cs-jav-ej3e",
+  "cs-jav-tij4e"
+ ],
+ "concepts": [
+  "the creation census: how objects come into being, priced door by door; THE STATIC FACTORY (EJ item 1, the 3.1 cash deepened): from / of / valueOf / getInstance the conventional names; THE FIVE WINS priced against the constructor \u2014 a NAME (unlike any constructor), no new-object obligation (caching possible), any return TYPE (an interface), instance CONTROL, the provider door; Trail.of building the 3-trail roster (the 4,386-meter census again)",
+  "THE TELESCOPING PROBLEM (EJ item 2): the Trip constructor growing 2 \u2192 4 \u2192 6 parameters; the 4-arg call cannot say which number is the fee and which the seats \u2014 the ambiguity the compiler cannot catch (the 7.1 silent-wrong-number echo)",
+  "THE BUILDER WALK (EJ item 3): every parameter NAMED at its call site, the object immutable at the end, the invalid states unrepresentable; THE ITINERARY ARITHMETIC: the trail fee 500 \u00d7 12 = 6,000 plus the guide fee 2,400 = 8,400 the honest total",
+  "the craft close: the utility verdict (EJ item 4: a private constructor for the static-method class \u2014 RosterMath, the instantiation refusal at the door); the DI verdict (EJ item 5: pass the resource in, do not reach out); the unnecessary-object census (EJ item 6: the loop-cached box, the concatenation, the autoboxing tax); the obsolete-reference verdict (EJ item 7: a leak the GC cannot see); the cleaner verdict (EJ item 8: finalizers dangerous and slow \u2014 the 5.2 try-with-resources was always the answer)",
+  "THE INTEGER CACHE PIN: valueOf caches \u2212128 to 127 \u2014 two boxed 100s compare true (cached), two boxed 200s compare false (fresh); the honest == for primitives, equals for boxes"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>terms>callout>heading>para>algorithm>algorithm>figure>para>para>table>callout>para>equation>example>para>callout>heading>para>para>algorithm>para>para>callout>figure>para>table>callout>heading>para>algorithm>algorithm>para>example>equation>table>para>para>callout>para>figure>heading>para>para>algorithm>para>algorithm>callout>para>algorithm>para>para>algorithm>para>callout>para>algorithm>table>callout>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 26,
+  "terms": 1,
+  "callout": 10,
+  "algorithm": 10,
+  "figure": 3,
+  "table": 4,
+  "equation": 2,
+  "example": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "f5ee53be941869ef",
+  "516508fcd286dace",
+  "63590013d7f9786c"
+ ],
+ "quizKeys": [
+  1,
+  4,
+  2,
+  2,
+  0
+ ],
+ "exerciseAnswers": [
+  "The 3-trail roster totals 1,646 + 1,422 + 1,318 = 4,386 metres \u2014 the census pin, riding the factory door unchanged.",
+  "The honest total is 500 \u00d7 12 + 2,400 = 8,400 rupees.",
+  "Both calls total 8,400 rupees \u2014 500 \u00d7 12 = 12 \u00d7 500 = 6,000, plus 2,400 \u2014 which is exactly why the money check cannot catch the swap; only named parameters can.",
+  "Rajgad: 400 \u00d7 12 + 2,400 = 7,200 rupees; Harishchandragad: 450 \u00d7 12 + 2,400 = 7,800 rupees.",
+  "a == b is true; c == d is false; e == f is true \u2014 the cache spans \u2212128 to 127, and equals is the honest door for boxes.",
+  "The hardwired tool answers \"which ledger?\" with a weld; the injected tool asks \u2014 the constructor parameter is the door, and tests walk through it.",
+  "The popped trips survive because the array keeps referencing them after size moves past them; nulling the cell at pop \u2014 elements[size] = null \u2014 turns a leak the GC cannot see into a cell the GC can collect."
+ ],
+ "termNames": [
+  "Static factory method",
+  "Conventional factory names",
+  "Telescoping constructor pattern",
+  "Builder pattern",
+  "Instance control",
+  "Dependency injection",
+  "Obsolete reference",
+  "The Integer cache"
+ ],
+ "tableShapes": [
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "words": 10111
+}

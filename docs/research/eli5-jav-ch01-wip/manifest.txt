@@ -1,0 +1,4 @@
+part-eli5-jav11.ts 11 lesson11 blocks 90-899, lesson 3571-3601 83
+part-eli5-jav12.ts 12 lesson12 blocks 900-1943, lesson 3602-3634 83
+part-eli5-jav13.ts 13 lesson13 blocks 1944-2825, lesson 3635-3668 79
+part-eli5-jav1R.ts 1R lesson1R blocks 2826-3570, lesson 3669-3702 80

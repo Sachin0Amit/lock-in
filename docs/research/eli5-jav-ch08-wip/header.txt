@@ -1,0 +1,107 @@
+
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Java Programming - chapter 8 "The Effective Craft" (whole-chapter
+ * 4-of-4: CS RUN 53, 2026-12-11). The pins engine ALL GREEN 49/49
+ * before any prose: the professional idioms on the trek-club world.
+ * The creation idioms (EJ item 1's five static-factory wins with
+ * Trail.of on the 4,386 roster; the telescoping problem priced - the
+ * Trip constructor 2 -> 4 -> 6 with the 4-arg ambiguity the compiler
+ * cannot catch; THE BUILDER WALK with the named call sites and the
+ * itinerary arithmetic 500 x 12 = 6,000 + the guide 2,400 = 8,400;
+ * the with-pattern sibling 500 x 14 + 2,400 = 9,400; the utility
+ * private door RosterMath; the DI verdict; the unnecessary-object
+ * census; the obsolete reference; the cleaner verdict; the Integer
+ * cache -128 to 127 with two boxed 100s true and two boxed 200s
+ * false). The immutability playbook (the EJ item 17 recipe promoted
+ * from 7.3 into the creation craft; the benefits census - simple,
+ * thread-safe, freely shared, a new object per change; THE EXPOSURE
+ * BUG - the mutable 3-trail list leaking through the getter, the
+ * caller's 4th silently corrupting the census - with the
+ * defensive-copy fix copy-in copy-out; the equals/hashCode craft
+ * deepened with the 5 laws + the hash law; the record verdict; the
+ * with-pattern). The pitfalls census and the ecosystem (the null
+ * return vs the Optional door; empty never null; the boxed
+ * comparison; the quadratic concatenation vs the linear
+ * StringBuilder; the float exactness echo 0.1 + 0.2 =
+ * 0.30000000000000004; the hidden varargs array; the
+ * interface-reference verdict; Maven 2004 / Gradle 2012 the build
+ * doors; the JUnit @Test census with arrange-act-assert and
+ * red-green-refactor; the -ea debug door; the coverage honesty). The
+ * palette is the DLD slate scheme - the library-wide standard since
+ * 2284c81f.)
+ *
+ * PROVENANCE: ground = cs-jav-ej3e (Bloch, Effective Java 3e items
+ * 1-11 + 17 + 50 + 53-54 + 60 + 63-64 - the ej3e-full extract) +
+ * cs-jav-tij4e (Eckel, Thinking in Java 4e - the WHY pole).
+ * STUDY-NEVER-REPRODUCE absolute: every roster, program, output,
+ * figure, quiz item and exercise below is OUR OWN, engine-pinned in
+ * scripts/pins_jav8.py and closed per-lesson by the Z census
+ * (verify-cs-jav-ch08.ts).
+ */
+// ---------------------------------------------------------------------------
+// seat 81 part part-jav81-a.ts
+// ---------------------------------------------------------------------------
+
+/* ------------------------------------------------------------------ */
+/* Body figure 1 — THE CREATION DOORS: the constructor door beside    */
+/* the static-factory door, one class Trail above both, the five      */
+/* wins priced on the factory side.                                   */
+/* ------------------------------------------------------------------ */
+
+function jav81DoorsSvg(): string {
+  const parts: string[] = []
+  parts.push(`<svg viewBox="0 0 800 520" role="img" aria-label="The creation doors. One class Trail, the blueprint holding name and altitude, offers two doors. The constructor door, left: new Trail Kalsubai 1646 — the name is fixed to the class name, every call must allocate a fresh object, the return type is exactly Trail, one signature per parameter list — safe but silent about what it builds. The static factory door, right: Trail.of Kalsubai 1646, with five wins: a name unlike any constructor; no new-object obligation, caching possible; any return type including an interface; instance control over which objects exist; the provider door, where the returned class may not exist when the factory is written. The strip below: the same object either way — the choice is about the door.">`)
+  parts.push(`<defs><marker id="jav81dArrow" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker></defs>`)
+  parts.push(`<text x="400" y="26" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#64748b">the creation doors — one blueprint, two ways to ask for an object</text>`)
+  // the blueprint plate
+  parts.push(`<rect x="250" y="42" width="300" height="64" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`)
+  parts.push(`<text x="400" y="66" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#2563eb">class Trail — the one blueprint</text>`)
+  parts.push(`<text x="400" y="88" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">name String · altitude int</text>`)
+  // arrows from the plate down to both doors
+  parts.push(`<line x1="270" y1="106" x2="206" y2="140" stroke="#64748b" stroke-width="1.5" marker-end="url(#jav81dArrow)"/>`)
+  parts.push(`<line x1="530" y1="106" x2="594" y2="140" stroke="#64748b" stroke-width="1.5" marker-end="url(#jav81dArrow)"/>`)
+  // the constructor door
+  parts.push(`<rect x="24" y="144" width="360" height="298" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>`)
+  parts.push(`<text x="204" y="168" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#334155">the constructor door</text>`)
+  parts.push(`<text x="204" y="194" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">new Trail("Kalsubai", 1646)</text>`)
+  const ctorFacts = [
+    'the name is fixed — the class name only',
+    'every call must allocate a fresh object',
+    'the return type is exactly Trail',
+    'one signature per parameter list',
+  ]
+  for (let i = 0; i < ctorFacts.length; i++) {
+    parts.push(`<circle cx="52" cy="${224 + i * 36}" r="2.5" fill="#64748b"/>`)
+    parts.push(`<text x="66" y="${228 + i * 36}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">${ctorFacts[i]}</text>`)
+  }
+  parts.push(`<line x1="44" y1="374" x2="364" y2="374" stroke="#94a3b8" stroke-width="1.0"/>`)
+  parts.push(`<text x="204" y="400" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">safe — but silent about what it builds</text>`)
+  parts.push(`<text x="204" y="422" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">the reader counts positions, not names</text>`)
+  // the static factory door
+  parts.push(`<rect x="416" y="144" width="360" height="298" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`)
+  parts.push(`<text x="596" y="168" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#2563eb">the static factory door</text>`)
+  parts.push(`<text x="596" y="194" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">Trail.of("Kalsubai", 1646)</text>`)
+  const wins = [
+    'a NAME — of names what it builds',
+    'no new-object obligation — caching possible',
+    'any return TYPE — an interface allowed',
+    'instance CONTROL — which objects exist',
+    'the provider door — a class not yet written',
+  ]
+  for (let i = 0; i < wins.length; i++) {
+    const y = 222 + i * 36
+    parts.push(`<circle cx="444" cy="${y - 4}" r="9" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>`)
+    parts.push(`<text x="444" y="${y}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#059669">${i + 1}</text>`)
+    parts.push(`<text x="462" y="${y}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">${wins[i]}</text>`)
+  }
+  parts.push(`<text x="596" y="414" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#2563eb">five wins, one door — the same Trail comes out</text>`)
+  // the law strip
+  parts.push(`<rect x="24" y="456" width="752" height="48" rx="8" fill="#1e293b"/>`)
+  parts.push(`<text x="400" y="477" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#ffffff">the same object either way — the choice is about the door, not the result</text>`)
+  parts.push(`<text x="400" y="496" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#ffffff">the five wins: a name · no new-object obligation · any return type · instance control · the provider door</text>`)
+  parts.push(`</svg>`)
+  return parts.join('')
+}
+

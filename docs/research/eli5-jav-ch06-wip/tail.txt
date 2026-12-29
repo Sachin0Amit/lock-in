@@ -1,0 +1,18 @@
+// ---------------------------------------------------------------------------
+// Chapter 5 export
+// ---------------------------------------------------------------------------
+
+export const chapter6: Chapter = {
+  number: 6,
+  slug: 'the-collections-and-streams',
+  title: 'The Collections and Streams',
+  summary: 'The library spine: the collections census with costs (the two-family split, the List/Set/Map censuses with their orders, the sorted trail walk, the O-table, the fail-fast trap, the equals/hashCode contract cashed), the streams as declarative pipelines (the lazy census, the roster priced with its terminals and groupings, the collectors, the EJ judgement), and the Optional honesty (the three factories, the findFirst walks, the consumption census, the anti-pattern census).',
+  status: 'complete',
+  lessons: [
+  lesson61,
+  lesson62,
+  lesson63,
+  lesson6R
+  ],
+  plannedLessons: [],
+}

@@ -1,0 +1,120 @@
+
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Java Programming - chapter 6 "The Collections and Streams" (
+ * whole-chapter 4-of-4: CS RUN 51, 2026-12-11). The pins engine ALL GREEN
+ * 50/50 before any prose: the library spine on the trek-club world. The
+ * collections census with costs (the two-family split; the List census
+ * ArrayList versus LinkedList; the Set census with the 3.2 equals/hashCode
+ * proof cashed; the Map census with the sorted trail walk Rajgad 1,318 ->
+ * Harishchandragad 1,422 -> Kalsubai 1,646, the 4,386-meter census;
+ * the O-table; the fail-fast trap with the Iterator's legal remove;
+ * Iterable and the for-each in disguise; the legacy doors). The streams as
+ * declarative pipelines (the lazy census; the guides filter 2 of 5 with
+ * fees 4,800; the whole-roster terminals count 5 / sum 10,400 / mean
+ * 2,080; the grouping census Pune 2 / Delhi 2 / Nashik 1; the ratings
+ * pipeline 21 / 4.2; the collect census; Files.lines cashed; EJ items
+ * 45/46/48). The Optional honesty (the three factories; findFirst Asha /
+ * Divya / Chetan; the tier-Z empty verdict; the consumption census; the
+ * anti-pattern census; EJ item 55; the primitive Optionals). The palette
+ * is the DLD slate scheme - the library-wide standard since 2284c81f.)
+ *
+ * PROVENANCE: ground = cs-jav-cj12e (Horstmann, Core Java 12e vol 1
+ * ch.9 'Collections' - the jav-src extract) + cs-jav-ej3e (Bloch,
+ * Effective Java 3e ch.7 items 42-48 + item 55). STUDY-NEVER-REPRODUCE
+ * absolute: every roster, program, output, figure, quiz item and
+ * exercise below is OUR OWN, engine-pinned in scripts/pins_jav6.py and
+ * closed per-lesson by the Z census (verify-cs-jav-ch06.ts).
+ */
+// ---------------------------------------------------------------------------
+// seat 61 part part-jav61-a.ts
+// ---------------------------------------------------------------------------
+
+/* ------------------------------------------------------------------ */
+/* Body figure 1 — THE TWO FAMILIES: the Collection family (List /      */
+/* Set / Queue under one root) beside the separate Map family (a Map   */
+/* is NOT a Collection — its keys reach the for-each world only        */
+/* through the keySet, values and entrySet views); the club's own      */
+/* containers placed on their doors.                                   */
+/* ------------------------------------------------------------------ */
+
+function jav61FamiliesSvg(): string {
+  const parts: string[] = []
+  parts.push(`<svg viewBox="0 0 800 464" role="img" aria-label="The two families of the container library. Left panel, the Collection family under one root: the interface Collection splits into List, Set and Queue; under List the concrete doors ArrayList and LinkedList; under Set the doors HashSet, LinkedHashSet and TreeSet; under Queue the doors ArrayDeque and LinkedList again, because LinkedList wears a Queue face too. The panel notes that List keeps order, Set rejects duplicates, and Queue serves first in first out. Right panel, the separate Map family: a Map is not a Collection. Under Map the doors HashMap, LinkedHashMap and TreeMap; the keys of a map reach the for-each world only through the views keySet, values and entrySet. Four cards below place the club's own containers: the roster in an ArrayList of 5, order Asha through Esha kept; the trail catalog in a HashSet, duplicates collapsed; the trails by altitude in a TreeMap, the sorted walk; the cancellation waiting list at a Queue door, first in first out.">`)
+  parts.push(`<defs><marker id="jav61aArrow" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#334155"/></marker></defs>`)
+  parts.push(`<text x="400" y="22" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#64748b">the two families of the container library</text>`)
+  // left panel — the Collection family
+  parts.push(`<rect x="20" y="40" width="460" height="280" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`)
+  parts.push(`<text x="250" y="62" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#2563eb">THE COLLECTION FAMILY</text>`)
+  parts.push(`<text x="250" y="80" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">one root — three shapes</text>`)
+  parts.push(`<rect x="160" y="92" width="180" height="34" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`)
+  parts.push(`<text x="250" y="114" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#1e293b">Collection</text>`)
+  parts.push(`<line x1="250" y1="126" x2="102" y2="150" stroke="#334155" stroke-width="1.0"/>`)
+  parts.push(`<line x1="250" y1="126" x2="250" y2="150" stroke="#334155" stroke-width="1.0"/>`)
+  parts.push(`<line x1="250" y1="126" x2="398" y2="150" stroke="#334155" stroke-width="1.0"/>`)
+  const children = [
+    { x: 40, label: 'List' },
+    { x: 188, label: 'Set' },
+    { x: 336, label: 'Queue' },
+  ]
+  for (const c of children) {
+    parts.push(`<rect x="${c.x}" y="150" width="124" height="32" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>`)
+    parts.push(`<text x="${c.x + 62}" y="171" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1e293b">${c.label}</text>`)
+  }
+  const leaves: { x: number; y: number; label: string }[] = [
+    { x: 42, y: 194, label: 'ArrayList' },
+    { x: 42, y: 220, label: 'LinkedList' },
+    { x: 190, y: 194, label: 'HashSet' },
+    { x: 190, y: 220, label: 'LinkedHashSet' },
+    { x: 190, y: 246, label: 'TreeSet' },
+    { x: 348, y: 194, label: 'ArrayDeque' },
+    { x: 348, y: 220, label: 'LinkedList' },
+  ]
+  for (const l of leaves) {
+    parts.push(`<rect x="${l.x}" y="${l.y}" width="120" height="20" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.0"/>`)
+    parts.push(`<text x="${l.x + 60}" y="${l.y + 14}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">${l.label}</text>`)
+  }
+  parts.push(`<text x="250" y="286" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">List keeps order · Set rejects duplicates · Queue is FIFO</text>`)
+  parts.push(`<text x="250" y="306" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">LinkedList wears two faces — a List and a Queue</text>`)
+  // the divider — the two families are separate
+  parts.push(`<line x1="492" y1="48" x2="492" y2="312" stroke="#94a3b8" stroke-width="1.0" stroke-dasharray="5 4"/>`)
+  // right panel — the Map family
+  parts.push(`<rect x="505" y="40" width="275" height="280" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>`)
+  parts.push(`<text x="642" y="62" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#7c3aed">THE MAP FAMILY</text>`)
+  parts.push(`<text x="642" y="80" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">separate — NOT a Collection</text>`)
+  parts.push(`<rect x="565" y="92" width="155" height="34" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>`)
+  parts.push(`<text x="642" y="114" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#1e293b">Map</text>`)
+  const mapLeaves: { y: number; name: string; note: string }[] = [
+    { y: 140, name: 'HashMap', note: 'hash order · get and put O(1)' },
+    { y: 186, name: 'LinkedHashMap', note: 'insertion order kept' },
+    { y: 232, name: 'TreeMap', note: 'sorted keys · O(log n)' },
+  ]
+  for (const m of mapLeaves) {
+    parts.push(`<rect x="525" y="${m.y}" width="235" height="40" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.0"/>`)
+    parts.push(`<text x="642" y="${m.y + 17}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1e293b">${m.name}</text>`)
+    parts.push(`<text x="642" y="${m.y + 33}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">${m.note}</text>`)
+  }
+  parts.push(`<text x="642" y="288" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">keys arrive only through views</text>`)
+  parts.push(`<text x="642" y="306" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">keySet · values · entrySet</text>`)
+  // the club's own placements
+  const cards: { x: number; t: string; d: string; n: string }[] = [
+    { x: 20, t: 'the roster', d: 'an ArrayList of 5', n: 'order kept: Asha → Esha' },
+    { x: 216, t: 'the trail catalog', d: 'a HashSet of Trail', n: 'duplicates collapse to 1' },
+    { x: 412, t: 'the trails by altitude', d: 'a TreeMap', n: 'the sorted walk' },
+    { x: 608, t: 'the waiting list', d: 'a Queue door', n: 'first in, first out' },
+  ]
+  for (const c of cards) {
+    parts.push(`<rect x="${c.x}" y="336" width="184" height="66" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.0"/>`)
+    parts.push(`<text x="${c.x + 92}" y="358" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1e293b">${c.t}</text>`)
+    parts.push(`<text x="${c.x + 92}" y="376" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">${c.d}</text>`)
+    parts.push(`<text x="${c.x + 92}" y="394" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">${c.n}</text>`)
+  }
+  // the law strip
+  parts.push(`<rect x="20" y="414" width="760" height="42" rx="8" fill="#1e293b"/>`)
+  parts.push(`<text x="400" y="431" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#ffffff">a Map is NOT a Collection — its keys reach the for-each world only through a view</text>`)
+  parts.push(`<text x="400" y="450" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#ffffff">choose by family first, door second, price third — the census of this lesson</text>`)
+  parts.push(`</svg>`)
+  return parts.join('')
+}
+

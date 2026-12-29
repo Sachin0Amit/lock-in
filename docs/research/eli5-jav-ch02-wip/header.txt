@@ -1,0 +1,84 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Java Programming - chapter 2 "The Fundamental Structures" (the
+ * language's vocabulary chapter, whole-chapter 6-of-6: CS RUN 47,
+ * 2026-12-10). The pins engine ALL GREEN 85/85 before any prose: the
+ * trek-club world gets its numbers (the roster Asha 34 Pune G 2,400 412,
+ * Bala 28 Nashik T 1,800 265, Chetan 41 Pune M 2,000 388, Divya 25
+ * Delhi T 1,800 154, Esha 31 Delhi G 2,400 301; the km array {412, 265,
+ * 388, 154, 301} with sum 1,520 / mean 304.0 / max 412 / min 154; the
+ * trips matrix 3 trails x 2 years {{7, 5}, {2, 4}, {2, 3}} holding
+ * ch.1's 2026 pin of 12 with 2025 at 11, rows 12/6/5, grand 23). The
+ * two worlds (8 primitives with their widths, the 32-bit wrap, 0.1 + 0.2
+ * = 0.30000000000000004, the references and the pool); the control-flow
+ * census (5 selection forms, 4 loop forms, the short-circuit, the
+ * ternary, the fee sum 10,400 traced); strings' immutability discipline
+ * (the chain, the pool, == vs equals, the method census on the trail
+ * names, the builder); arrays, 2D arrays and the IO census (the index
+ * law, the fence, the grid read both ways, Scanner and printf); and the
+ * algorithmic spine in Java (linear 3 comparisons, binary 1 probe and
+ * the 20-probe bound on a million, selection sort 4 passes 3 swaps, the
+ * recursive 5-call sum, 5! = 120, the base-case law) with the theory
+ * owned by the Algorithms shelf. The palette is the DLD slate scheme
+ * authored from the start - the library-wide standard since 2284c81f.)
+ *
+ * PROVENANCE: ground = cs-jav-cj12e (Horstmann, Core Java 12e vol 1 ch.3
+ * 'Fundamental Programming Structures in Java' - the jav-src extract) +
+ * cs-jav-ap-csa (the AP CS A unit census: types Units 1-2, control Units
+ * 3-4, strings Unit 2, arrays Units 6-7 incl. 2D, recursion Unit 10; the
+ * OCA/OCP registers). STUDY-NEVER-REPRODUCE absolute: every roster,
+ * program, output, figure, quiz item and exercise below is OUR OWN,
+ * engine-pinned in scripts/pins_jav2.py and closed per-lesson by the Z
+ * census (verify-cs-jav-ch02.ts).
+ */
+// ---------------------------------------------------------------------------
+// seat 21 part part-jav21-a.ts
+// ---------------------------------------------------------------------------
+
+/* ------------------------------------------------------------------ */
+/* Body figure 1 — THE TWO-WORLDS PANEL: the value world (a variable   */
+/* holding 412 itself) beside the reference world (a variable holding */
+/* an address that names a heap object). Bottom strip: the law.        */
+/* ------------------------------------------------------------------ */
+
+function jav21WorldsSvg(): string {
+  const parts: string[] = []
+  parts.push(`<svg viewBox="0 0 800 430" role="img" aria-label="The two worlds. Left panel, the value world: a primitive variable of type int named km holds the number 412 directly — the bits of the value sit in the variable itself — and the census of the eight primitive types, byte, short, int, long, float, double, char, boolean, is its whole country. Right panel, the reference world: a reference variable of type String named trail holds an address, and the address names an object, the string Kalsubai, which lives on the heap; assignment copies the address, never the object. The bottom strip states the law: a primitive variable holds its value directly; a reference variable holds the address of an object — the object lives on the heap.">`)
+  parts.push(`<defs><marker id="jav21wViolet" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#7c3aed"/></marker></defs>`)
+  parts.push(`<text x="400" y="26" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#64748b">the two worlds — what a variable actually holds</text>`)
+  // left card — the value world
+  parts.push(`<rect x="24" y="52" width="364" height="272" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>`)
+  parts.push(`<text x="206" y="78" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#2563eb">THE VALUE WORLD</text>`)
+  parts.push(`<text x="206" y="98" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">a primitive variable holds its value</text>`)
+  parts.push(`<text x="206" y="126" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#1e293b">the declaration: int km</text>`)
+  parts.push(`<rect x="136" y="138" width="140" height="56" rx="6" fill="#1e293b"/>`)
+  parts.push(`<text x="206" y="173" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#ffffff">412</text>`)
+  parts.push(`<text x="206" y="218" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">the number itself sits inside the variable</text>`)
+  parts.push(`<text x="206" y="244" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">its whole country — the eight primitive types:</text>`)
+  parts.push(`<text x="206" y="264" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">byte · short · int · long · float · double</text>`)
+  parts.push(`<text x="206" y="284" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">char · boolean — no ninth exists</text>`)
+  // right card — the reference world
+  parts.push(`<rect x="412" y="52" width="364" height="272" rx="10" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>`)
+  parts.push(`<text x="594" y="78" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#7c3aed">THE REFERENCE WORLD</text>`)
+  parts.push(`<text x="594" y="98" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">a reference variable holds an address</text>`)
+  parts.push(`<text x="511" y="120" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#1e293b">the declaration: String trail</text>`)
+  parts.push(`<rect x="436" y="126" width="150" height="56" rx="6" fill="#334155"/>`)
+  parts.push(`<text x="511" y="160" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#ffffff">address</text>`)
+  parts.push(`<line x1="560" y1="182" x2="664" y2="194" stroke="#7c3aed" stroke-width="2" marker-end="url(#jav21wViolet)"/>`)
+  parts.push(`<text x="546" y="216" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">the reference names the object</text>`)
+  parts.push(`<text x="679" y="268" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">the object — on the heap</text>`)
+  parts.push(`<rect x="604" y="196" width="150" height="56" rx="6" fill="#1e293b"/>`)
+  parts.push(`<text x="679" y="230" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#ffffff">Kalsubai</text>`)
+  parts.push(`<text x="594" y="288" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">assignment copies the address — never the object</text>`)
+  parts.push(`<text x="594" y="308" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">every type beyond the eight lives here</text>`)
+  // centre divider
+  parts.push(`<text x="400" y="196" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#94a3b8">vs</text>`)
+  // bottom law strip
+  parts.push(`<rect x="24" y="344" width="752" height="62" rx="8" fill="#1e293b"/>`)
+  parts.push(`<text x="400" y="369" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#ffffff">a primitive variable holds its value directly</text>`)
+  parts.push(`<text x="400" y="391" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#ffffff">a reference variable holds the address of an object — the object lives on the heap</text>`)
+  parts.push(`</svg>`)
+  return parts.join('')
+}
+

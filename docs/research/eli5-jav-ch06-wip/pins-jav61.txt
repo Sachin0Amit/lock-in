@@ -1,0 +1,103 @@
+lesson_6.1
+{
+ "number": "6.1",
+ "title": "The Collections Census with Costs",
+ "id": "jav-collections-census-costs",
+ "prereq": [],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ej3e"
+ ],
+ "concepts": [
+  "the roster outgrows the array: the library\u2019s answer to which container for which job; the TWO-FAMILY SPLIT \u2014 the Collection family (List / Set / Queue) and the separate Map family (a Map is NOT a Collection; its keys arrive only through views)",
+  "the List census: ArrayList (O(1) indexed get, O(n) middle insert, the grown-at-the-end array) versus LinkedList (O(1) at the ends, O(n) indexed access); the insertion order law (Asha, Bala, Chetan, Divya, Esha survives every ArrayList walk); the autoboxing warning (a List of Integer, never a List of int \u2014 the 4.3 two-worlds echo)",
+  "the Set census: HashSet (O(1) contains, hash order) versus LinkedHashSet (insertion order) versus TreeSet (O(log n), the NavigableSet sorted walk); the 3.2 HashSet proof CASHED \u2014 equals/hashCode is the contract the sets ride, the two Kalsubai copies collapse to 1 entry with the override",
+  "the Map census: HashMap (O(1) with the bucket story) versus TreeMap (O(log n), sorted keys) versus LinkedHashMap (insertion order); THE SORTED TRAIL WALK \u2014 a TreeMap keyed on altitude walks Rajgad 1,318 \u2192 Harishchandragad 1,422 \u2192 Kalsubai 1,646 (the 4,386-meter census; firstKey Rajgad, lastKey Kalsubai)",
+  "the discipline close: the O-TABLE census (ArrayList get O(1) / middle-insert O(n); LinkedList ends O(1) / get O(n); HashSet contains O(1); TreeSet/TreeMap O(log n)); THE FAIL-FAST TRAP \u2014 a for-each remove throws ConcurrentModificationException, the Iterator\u2019s own remove() the legal door; Iterable + for-each (the ch.2 loop was the iterator in disguise); the legacy doors (Vector, Stack, Hashtable \u2014 kept, never chosen new)"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>terms>callout>para>para>algorithm>figure>example>heading>para>para>algorithm>para>algorithm>table>para>para>algorithm>callout>terms>para>heading>para>para>algorithm>callout>para>algorithm>table>para>terms>para>heading>para>para>algorithm>para>algorithm>figure>example>equation>table>para>algorithm>terms>para>heading>para>figure>table>para>callout>para>algorithm>para>para>algorithm>callout>para>terms>para>table>callout>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 28,
+  "terms": 5,
+  "callout": 7,
+  "algorithm": 11,
+  "figure": 3,
+  "example": 2,
+  "table": 5,
+  "equation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "8e53a5b62962a9ad",
+  "971223fc17cf3812",
+  "933d6dd9ea2862a9"
+ ],
+ "quizKeys": [
+  0,
+  3,
+  1,
+  1,
+  4
+ ],
+ "exerciseAnswers": [
+  "(a) ArrayList \u2014 order kept, indexed get O(1). (b) HashSet \u2014 duplicates collapse to 1, contains O(1). (c) HashMap (or TreeMap for the sorted keys) \u2014 get by key O(1), the sorted door O(log n). (d) A Queue door \u2014 both ends O(1), first in first out.",
+  "(a) Hash order \u2014 no promise. (b) Kalsubai 1,646, Rajgad 1,318, Harishchandragad 1,422 \u2014 insertion order. (c) Rajgad 1,318, Harishchandragad 1,422, Kalsubai 1,646 \u2014 ascending; firstKey 1,318, lastKey 1,646; the census totals 4,386 metres.",
+  "The draft compiles and dies mid-walk with ConcurrentModificationException \u2014 the iterator\u2019s count and the roster\u2019s count disagree after the container\u2019s own remove. The legal doors are the Iterator\u2019s own remove and removeIf. After the legal removal: Asha, Chetan, Divya, Esha \u2014 4 members, fees 8,600 rupees.",
+  "The adds return true, true, true, false; size reads 3 \u2014 the two Kalsubais collapsed in one bucket with equals confirming. Without the hashCode override the set holds 4 and contains lies. The day register keeps arrival order on a LinkedHashSet; a TreeSet of the names walks Harishchandragad, Kalsubai, Rajgad.",
+  "(a) ArrayList \u2014 indexed get O(1). (b) ArrayList at O(n) for the slide, and the LinkedList\u2019s O(1) only at held positions \u2014 the ends. (c) A Queue door \u2014 both ends O(1). (d) A List of Integer, never a List of int \u2014 five boxes totalling 10,400, mean 2,080.",
+  "(a) A Map is not a Collection. (b) Through a view \u2014 keySet or entrySet. (c) null \u2014 the problem 6.3\u2019s Optional carries. (d) Vector \u2192 ArrayList, Stack \u2192 the ArrayDeque door, Hashtable \u2192 HashMap \u2014 synchronized taxes and the wrong bloodline, kept but never chosen. (e) keySet a Set of keys, values a Collection with duplicates welcome, entrySet the pairs."
+ ],
+ "termNames": [
+  "Collections framework",
+  "Collection",
+  "List",
+  "Set",
+  "Queue",
+  "Map",
+  "View",
+  "ArrayList",
+  "LinkedList",
+  "Insertion order law",
+  "Autoboxing",
+  "HashSet",
+  "LinkedHashSet",
+  "TreeSet",
+  "Hash order",
+  "Map",
+  "Key and value",
+  "HashMap",
+  "TreeMap",
+  "LinkedHashMap",
+  "Iterator",
+  "Iterable",
+  "Fail-fast",
+  "ConcurrentModificationException",
+  "Legacy collections"
+ ],
+ "tableShapes": [
+  [
+   4,
+   2
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   3
+  ]
+ ],
+ "words": 11392
+}

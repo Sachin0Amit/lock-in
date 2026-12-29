@@ -1,0 +1,96 @@
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Java Programming - chapter 4 "Inheritance, Interfaces, Generics" (
+ * whole-chapter 4-of-4: CS RUN 49, 2026-12-11). The pins engine ALL GREEN
+ * 46/46 before any prose: the type machinery on the trek-club world. The
+ * roster grows its first subtype — class Guide extends Member (Asha and
+ * Esha, 2 of 5, tier G at fee 2,400), the constructor chain traced
+ * super("Asha", 34, "Pune", 'G', 2400, 412) FIRST, the Guide body adding
+ * leadCount 3; the 20-percent discount 2,400 x 0.8 = 1,920 on both guides;
+ * THE DISPATCH VERDICT — Member m = new Guide(...); m.annualFee() runs the
+ * Guide override on the actual object; the abstract Trip with DayTrip
+ * Kalsubai 500 x 12 = 6,000 and Expedition Harishchandragad 450 x 10 +
+ * 2,500 = 7,000. The contracts: Permitted (canLead) and Refundable (the
+ * default refundPercent — days 8 giving 100, days 3 giving 50), the
+ * diamond of defaults resolved, the functional census (exactly one
+ * abstract method), sealed interface Permitted permits Guide, Trekker,
+ * MAX_SEATS = 24. Generics with the type-erasure honesty: the ArrayList
+ * of Trail (3 trails) and of Member (5 members), THE ERASURE VERDICT (both
+ * java.util.ArrayList at runtime — the compiler checks, the JVM forgets),
+ * the raw-type warning, PECS, the generic method, the heap pollution. The
+ * palette is the DLD slate scheme - the library-wide standard since
+ * 2284c81f.)
+ *
+ * PROVENANCE: ground = cs-jav-cj12e (Horstmann, Core Java 12e vol 1
+ * ch.5 'Inheritance' + ch.6 'Interfaces, Lambda Expressions, and Inner
+ * Classes' + ch.8 'Generic Programming' - the jav-src extracts) +
+ * cs-jav-ej3e (Bloch, Effective Java 3e ch.4-5) + the Eckel polymorphism
+ * WHY pole (tij4e ch.8-9). STUDY-NEVER-REPRODUCE absolute: every class,
+ * roster, program, output, figure, quiz item and exercise below is OUR
+ * OWN, engine-pinned in scripts/pins_jav4.py and closed per-lesson by
+ * the Z census (verify-cs-jav-ch04.ts).
+ */
+// ---------------------------------------------------------------------------
+// seat 41 part part-jav41-a.ts
+// ---------------------------------------------------------------------------
+
+/* ------------------------------------------------------------------ */
+/* Body figure 1 — THE PARENT RUNGS: the ch.3 construction ladder      */
+/* drawn with the parent rungs inserted — a Guide construction        */
+/* climbs the bloodline first (Object, then Member's field rungs and   */
+/* its one room) and only then runs the Guide body.                    */
+/* ------------------------------------------------------------------ */
+
+function jav41RungsSvg(): string {
+  const parts: string[] = []
+  parts.push(`<svg viewBox="0 0 800 470" role="img" aria-label="The parent rungs — the construction ladder of a Guide object with the parent rungs inserted. Rung zero, Object, the silent ancestor: the implicit super call runs the Object constructor before any Member code. Rung one, Member fields, every object: language defaults, then the field initializers in declaration order — city equals Pune before any room runs. Rung two, the one room, the Member body: the six assignments — name Asha, age 34, city Pune, tier G, fee 2,400, km 412. Rung three, the Guide body, the child runs last, adding leadCount 3. The witness panel traces one construction: the call new Guide with Asha, 34, Pune, 2400, 412 hands its facts to super with the same facts plus the tier letter G, then the Guide body adds leadCount 3 — born, one Guide object with seven fields. The census: 2 of 5 members are Guide objects — Asha and Esha. The law: super first — the parent fields are set before the child body runs; this chains within the class, super chains up the bloodline.">`)
+  parts.push(`<defs><marker id="jav41aArrow" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#94a3b8"/></marker></defs>`)
+  parts.push(`<text x="400" y="26" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#64748b">the construction ladder — the parent rungs inserted</text>`)
+  // rung 0 — Object, the silent ancestor
+  parts.push(`<rect x="24" y="44" width="400" height="72" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>`)
+  parts.push(`<text x="224" y="68" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#64748b">RUNG 0 · OBJECT — the silent ancestor</text>`)
+  parts.push(`<text x="224" y="90" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">the implicit super() — every chain climbs here first</text>`)
+  parts.push(`<text x="224" y="108" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">no class code runs above it</text>`)
+  parts.push(`<line x1="44" y1="118" x2="44" y2="132" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#jav41aArrow)"/>`)
+  // rung 1 — Member fields
+  parts.push(`<rect x="24" y="136" width="400" height="72" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`)
+  parts.push(`<text x="224" y="160" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#2563eb">RUNG 1 · MEMBER FIELDS — every object</text>`)
+  parts.push(`<text x="224" y="182" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">language defaults, then the field initializers in order</text>`)
+  parts.push(`<text x="224" y="200" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">city = "Pune" before any room — the 3.1 rung</text>`)
+  parts.push(`<line x1="44" y1="210" x2="44" y2="224" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#jav41aArrow)"/>`)
+  // rung 2 — the one room
+  parts.push(`<rect x="24" y="228" width="400" height="72" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`)
+  parts.push(`<text x="224" y="252" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#2563eb">RUNG 2 · THE ONE ROOM — Member’s body</text>`)
+  parts.push(`<text x="224" y="274" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">the six-argument room: name · age · city · tier · fee · km</text>`)
+  parts.push(`<text x="224" y="292" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">Asha · 34 · Pune · G · 2,400 · 412</text>`)
+  parts.push(`<line x1="44" y1="302" x2="44" y2="316" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#jav41aArrow)"/>`)
+  // rung 3 — the Guide body
+  parts.push(`<rect x="24" y="320" width="400" height="72" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>`)
+  parts.push(`<text x="224" y="344" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#7c3aed">RUNG 3 · THE GUIDE BODY — the child, last</text>`)
+  parts.push(`<text x="224" y="366" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">runs only after super(...) returns</text>`)
+  parts.push(`<text x="224" y="384" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">leadCount = 3 — the training rule</text>`)
+  // the witness panel
+  parts.push(`<rect x="444" y="44" width="332" height="348" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>`)
+  parts.push(`<text x="610" y="70" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#1e293b">the witness — one Guide construction</text>`)
+  parts.push(`<text x="610" y="92" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">new Guide("Asha", 34, "Pune", 2400, 412)</text>`)
+  parts.push(`<text x="610" y="112" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#7c3aed">first statement: super(...) — the climb</text>`)
+  parts.push(`<text x="464" y="142" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">1 · rung 0: the Object constructor runs</text>`)
+  parts.push(`<text x="464" y="166" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">2 · rung 1: Member defaults, city = "Pune"</text>`)
+  parts.push(`<text x="464" y="190" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">3 · rung 2: the room assigns all six fields</text>`)
+  parts.push(`<text x="464" y="214" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">4 · rung 3: the Guide body adds leadCount 3</text>`)
+  parts.push(`<text x="464" y="238" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">5 · born — one Guide object, seven fields</text>`)
+  parts.push(`<line x1="464" y1="258" x2="756" y2="258" stroke="#94a3b8" stroke-width="1.0"/>`)
+  parts.push(`<text x="610" y="282" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1e293b">the Guide census</text>`)
+  parts.push(`<text x="610" y="304" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#7c3aed">2 of 5 members are Guide objects</text>`)
+  parts.push(`<text x="610" y="326" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">Asha · Esha — the tier-G pair</text>`)
+  parts.push(`<text x="610" y="356" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">the fee field holds 2,400 in both —</text>`)
+  parts.push(`<text x="610" y="374" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">the discount is an override, not a mutation</text>`)
+  // the law strip
+  parts.push(`<rect x="24" y="404" width="752" height="52" rx="8" fill="#1e293b"/>`)
+  parts.push(`<text x="400" y="426" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#ffffff">super FIRST — the parent fields are set before the child body runs</text>`)
+  parts.push(`<text x="400" y="446" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#ffffff">this(...) chains within the class · super(...) chains up the bloodline</text>`)
+  parts.push(`</svg>`)
+  return parts.join('')
+}
+

@@ -1,0 +1,89 @@
+lesson_8.2
+{
+ "number": "8.2",
+ "title": "The Immutability Playbook",
+ "id": "jav-immutability-playbook",
+ "prereq": [
+  "jav-creation-idioms"
+ ],
+ "sources": [
+  "cs-jav-ej3e",
+  "cs-jav-tij4e"
+ ],
+ "concepts": [
+  "THE RECIPE CASHED (EJ item 17 promoted from 7.3 into the creation craft): (1) no setters; (2) all fields final; (3) the class final OR private constructors + factories; (4) defensive copies for any mutable interior",
+  "THE BENEFITS CENSUS: immutable objects are SIMPLE (one state, forever), THREAD-SAFE (the 7.3 verdict), FREELY SHARED (no defensive copies needed on read) \u2014 and the design cost priced honestly (a new object per change)",
+  "THE EXPOSURE BUG: a Trip carrying a mutable List of 3 trails exposed through its getter; a caller adds a 4th \u2014 the census reads 4 where the construction pinned 3; the silent corruption priced; THE DEFENSIVE-COPY FIX (EJ item 50): the getter returns List.of(trails) \u2014 the caller\u2019s add refused with an exception (the loud refusal preferred); the constructor-side copy too (copy in, copy out \u2014 both doors guarded)",
+  "THE EQUALS/HASHCODE CRAFT DEEPENED (EJ items 10-11, the 3.2 proof cashed): the 5 laws + the hashCode law; the recipe \u2014 the SAME fields both sides, Objects.hash for the composite, getClass for the strict; equals on (name, altitude) for Trail \u2014 two Kalsubai 1,646 trails equal",
+  "THE RECORD VERDICT (3.3 cashed): a record IS the playbook in one line (final components, no setters, equals/hashCode generated free); THE WITH-PATTERN: itinerary.withSeats(14) returns a NEW itinerary 500 \u00d7 14 + 2,400 = 9,400, the old 8,400 untouched"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>callout>figure>para>para>algorithm>callout>example>terms>heading>para>para>table>para>para>callout>equation>heading>para>algorithm>para>figure>table>example>para>algorithm>callout>para>heading>para>callout>table>para>algorithm>para>callout>terms>heading>para>algorithm>para>figure>algorithm>derivation>formula>table>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 19,
+  "callout": 7,
+  "figure": 3,
+  "algorithm": 6,
+  "example": 2,
+  "terms": 2,
+  "table": 4,
+  "equation": 1,
+  "derivation": 1,
+  "formula": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "4564f7a0320b7d7e",
+  "c71b07f2ce85fb73",
+  "fc50d89e0d579385"
+ ],
+ "quizKeys": [
+  4,
+  3,
+  1,
+  0,
+  2
+ ],
+ "exerciseAnswers": [
+  "Rule 1 removes the write door, Rule 2 removes reassignment, Rule 3 removes the subclass door, Rule 4 removes the leak \u2014 four doors closed, one state forever.",
+  "The broken Trip counts 4 where the construction pinned 3, the change arriving through the legal getter; the frozen getter turns the silent corruption into a loud refusal, and copying in at the constructor makes the interior unreachable \u2014 both doors guarded.",
+  "Each reader sees 8,400 with no synchronization owed; the 14-seat change is a fresh 9,400 sibling, the original untouched.",
+  "a.equals(b) is true \u2014 one logical value in two objects; all five laws hold, the hash law holds, and the HashSet census holds one Kalsubai, not two.",
+  "Rules 1-3 and the equals/hashCode craft come free; Rule 4 \u2014 the interior discipline \u2014 remains the author\u2019s; the total reads 8,400.",
+  "The constructor stored the caller\u2019s List and the getter returned the interior \u2014 both doors; the fixes are copy in (List.copyOf at the constructor) and the frozen interior at the getter, and the caller now meets a loud exception instead of a silent 4.",
+  "After both calls the objects read 8,400, 9,400 and 8,400; the original never changed; and a generated equals says the original and the final sibling are one logical value \u2014 true."
+ ],
+ "termNames": [
+  "Immutable object",
+  "Mutator (setter)",
+  "Defensive copy",
+  "Unmodifiable list",
+  "With-method",
+  "Equivalence relation",
+  "Significant field",
+  "Logical equality",
+  "Value class",
+  "Record"
+ ],
+ "tableShapes": [
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   3
+  ]
+ ],
+ "words": 9641
+}

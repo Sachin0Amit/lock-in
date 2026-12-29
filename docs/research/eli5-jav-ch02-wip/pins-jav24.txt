@@ -1,0 +1,93 @@
+lesson_2.4
+{
+ "number": "2.4",
+ "title": "Arrays, 2D Arrays and the IO Census",
+ "id": "jav-arrays-io-census",
+ "prereq": [
+  "jav-primitives-versus-references",
+  "jav-selection-iteration-census"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ap-csa"
+ ],
+ "concepts": [
+  "the 1D walk: int[] km = {412, 265, 388, 154, 301} \u2014 fixed size at creation (the honest size law), 0-based indexing, km[5] \u2192 ArrayIndexOutOfBoundsException (the fence)",
+  "the aggregate walk: sum 1,520, mean 304.0, max 412 (Asha), min 154 (Divya); the enhanced for-each; Arrays.toString and Arrays.sort (the utility bench)",
+  "the two-worlds echo: an int[] holds VALUES, a String[] holds REFERENCES \u2014 the null slot priced",
+  "the 2D walk (the AP craft): trips[3][2] = {{7, 5}, {2, 4}, {2, 3}} \u2014 trips[0][1] = 5 (Kalsubai 2026); the 2026 column 12 (ch.1\u2019s pin held), the 2025 column 11, rows 12/6/5, grand 23",
+  "row-major vs column-major traversal (the same 6 values, two orders); the row-length honesty trips[r].length; jagged rows legal",
+  "the IO census: Scanner on System.in (nextInt, nextLine, the newline trap), println, printf with %d %s %.2f"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>callout>para>algorithm>para>para>callout>figure>para>terms>heading>para>algorithm>table>para>example>formula>para>para>algorithm>para>para>algorithm>callout>para>para>callout>heading>para>para>algorithm>table>figure>example>equation>terms>para>heading>para>algorithm>algorithm>figure>para>para>callout>heading>para>algorithm>table>para>callout>para>table>callout>heading>para>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 25,
+  "callout": 7,
+  "algorithm": 8,
+  "figure": 3,
+  "terms": 2,
+  "table": 4,
+  "example": 2,
+  "formula": 1,
+  "equation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "a8c037cee73d4f9c",
+  "44b4a14e5ed0c826",
+  "47ac1f7fb98c7b1c"
+ ],
+ "quizKeys": [
+  2,
+  0,
+  3,
+  3,
+  2
+ ],
+ "exerciseAnswers": [
+  "Length 5; km[0] = 412 (Asha); km[4] = 301 (Esha); km[5] throws ArrayIndexOutOfBoundsException; sum 1,520 \u00b7 mean 304.0 \u00b7 max 412 \u00b7 min 154.",
+  "The for-each visits 412, 265, 388, 154, 301 in slot order; the indexed loop alone can print each position and steer the walk \u2014 backwards, partial, or by steps.",
+  "[154, 265, 301, 388, 412] \u2014 Divya\u2019s 154 at index 0, Asha\u2019s 412 at index 4; the sum stays 1,520, because sorting re-seats values without changing them.",
+  "trips[0][1] = 5 (Kalsubai, 2026) \u00b7 2026 column 12 (the ch.1 pin held) \u00b7 2025 column 11 \u00b7 row sums 12, 6, 5 \u00b7 grand 23 \u2014 and 12 + 6 + 5 = 23 = 11 + 12.",
+  "The ledger\u2019s slots hold the values themselves; the name array\u2019s slots hold references \u2014 two aimed at String objects, the third still null, so a call through it throws NullPointerException; an int array has no references to dereference, so it cannot fail that way.",
+  "Row-major prints 7 5 2 4 2 3; column-major prints 7 2 2 5 4 3; both sum to 23. The row sums (12, 6, 5) fall out of row-major inner sweeps; in column-major a row\u2019s values are scattered across different passes.",
+  "The empty string \u2014 the number call stopped before the newline, and the first line call consumed only that leftover; the fix is one clearing line call after the number; the report prints Roster: Asha \u00b7 34 \u00b7 mean 304.00."
+ ],
+ "termNames": [
+  "Array",
+  "Element",
+  "Index",
+  "Length (the field)",
+  "Default value",
+  "ArrayIndexOutOfBoundsException",
+  "Parallel arrays",
+  "Two-dimensional array",
+  "Row",
+  "Column",
+  "Row-major traversal",
+  "Column-major traversal",
+  "Jagged array"
+ ],
+ "tableShapes": [
+  [
+   3,
+   6
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   4
+  ]
+ ],
+ "words": 8971
+}

@@ -1,0 +1,87 @@
+lesson_3.R
+{
+ "number": "3.R",
+ "title": "Unit 3 Completion Review",
+ "id": "jav-unit-3-completion-review",
+ "prereq": [
+  "jav-constructor-census",
+  "jav-equals-hashcode-inseparable",
+  "jav-records-package-census"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ej3e"
+ ],
+ "concepts": [
+  "the unit census: constructors (the 3-door census, the ladder, the counter 5, static factories), equality (the 5 laws + the hashCode law, the HashSet proof 1-with/2-without), records and packages (6 artifacts, the compact constructor, the 4 access levels, the JAR/javadoc walks, the 8-object census)",
+  "every number recited from the pins: 6 fields; 3 constructors; the counter 5; the fee census 10,400; the proof (1 entry with, 2 without); the 6 record artifacts; the 4 access levels; the 8 objects",
+  "the concept map walked edge by edge: class \u2192 constructor \u2192 object (references) \u2192 equality (== vs equals) \u2192 hashCode (the collections\u2019 key) \u2192 the record (equality generated) \u2192 the package (the access boundary)",
+  "the exam craft: the predict-the-output (the ladder with a static counter; the set cardinality with/without hashCode), the find-the-bug (equals without hashCode; the mutable key; the broken symmetry), the contract trivia \u2014 the OCA/OCP registers named",
+  "the week plan: one seat per day (3 days), the map redrawn, the doorstep on day 5",
+  "the doorstep: chapter 4 Inheritance, Interfaces, Generics \u2014 the constructor chain through super, abstract classes vs interfaces, default methods, and generics\u2019 type-erasure honesty"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>para>para>para>para>para>para>callout>table>algorithm>callout>terms>example>figure>heading>para>para>para>para>table>callout>heading>para>algorithm>algorithm>example>callout>list>para>example>para>example>heading>para>figure>para>para>para>callout>algorithm>terms>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 4,
+  "para": 21,
+  "callout": 5,
+  "table": 2,
+  "algorithm": 4,
+  "terms": 2,
+  "example": 4,
+  "figure": 2,
+  "list": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "4deda3660112ed83",
+  "d3045d2fc2ec9269"
+ ],
+ "quizKeys": [
+  2,
+  0,
+  1,
+  4,
+  1
+ ],
+ "exerciseAnswers": [
+  "The 3-arg convenience door \u2192 this(...) \u2192 the 6-arg constructor, with fee 0 and km 0.",
+  "\"Asha (G, Pune, 412 km)\" \u2014 against the default Member@1b6d3586, the class name plus the identity hash in hex.",
+  "== false \u00b7 equals true \u00b7 matching hashCodes \u00b7 prints \"Trail[name=Kalsubai, altitude=1646, fee=500]\".",
+  "private: the class \u00b7 package-private (no modifier): stc.roster \u00b7 protected: the package plus subclasses \u00b7 public: everyone.",
+  "Static rung once (the counter born at 0); instance rungs on each of the 5 births; Member.count == 5.",
+  "WITH hashCode: size 1, contains true \u00b7 WITHOUT: size 2, contains false \u2014 the hash is consulted first, always.",
+  "Symmetry breaks \u2014 asha.equals(bala) true while bala.equals(asha) false; the reflexive, transitive, consistent and null laws survive.",
+  "Directory stc/roster \u00b7 jar cvf roster.jar stc/roster/*.class \u00b7 java -cp roster.jar stc.roster.RosterMain \u00b7 javadoc from the doc comments.",
+  "boot \u00b7 Asha 2400 \u00b7 Bala 1800 \u00b7 Chetan 2000 \u00b7 Divya 1800 \u00b7 Esha 2400 \u00b7 5 \u2014 seven lines, every number pinned.",
+  "Bug 1: equals without hashCode \u2014 2 entries and the contains() lie; repair: Objects.hash(name, altitude). Bug 2: the mutated key \u2014 stranded, unreachable; repair: the immutable record carrier.",
+  "Predict: walk every line \u00b7 find-the-bug: name the law \u00b7 trivia: recite the five laws \u2014 witnessed by the counter 5, the cardinality 1-or-2, and the 412-against-265 symmetry break.",
+  "Super chain, abstract versus interfaces, default methods, type erasure \u2014 grown from the ladder, the access census, the record\u2019s carrier and the typed collection, in that order."
+ ],
+ "termNames": [
+  "unit census",
+  "constructor census",
+  "initialization ladder",
+  "the equals contract",
+  "the hashCode law",
+  "record",
+  "concept map",
+  "predict-the-output",
+  "find-the-bug",
+  "contract trivia",
+  "doorstep"
+ ],
+ "tableShapes": [
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "words": 9839
+}

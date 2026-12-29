@@ -1,0 +1,464 @@
+{
+ "chapter": {
+  "number": 7,
+  "slug": "concurrency-the-jvm-craft",
+  "title": "Concurrency: the JVM Craft",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_7.1": {
+  "number": "7.1",
+  "title": "The Atomicity/Visibility Lesson",
+  "id": "jav-atomicity-visibility",
+  "prereq": [],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-jcip"
+  ],
+  "concepts": [
+   "the club year opens two registration desks: two desks (threads) sharing ONE sign-up counter; the Thread object, the Runnable contract (the 4.2 one-abstract-method echo), start() versus run() (run is an ordinary call; start creates the concurrency); processes own their variables, threads share them",
+   "THE BROKEN COUNTER: each desk stamps 1,000 sign-ups, the honest total 2,000; the naive counter++ observes FEWER \u2014 the number varies run to run, and that variance IS the lesson (no fixed broken number exists); the atomicity census: counter++ is THREE operations (read, add, write), and between any two of them the other desk can interleave",
+   "THE TINY LOST-UPDATE WALK: both desks read 41, desk A writes 42, desk B writes 42 \u2014 the counter holds 42 though 2 sign-ups happened past 41, ONE registration lost (the honest 43 never arrives); the lost update is SILENT \u2014 no exception, no warning, just a wrong number (the 5.1 contrast: those exceptions at least announced themselves)",
+   "THE LOCK DOOR: synchronized \u2014 the intrinsic lock, one lock per object; a desk holding the lock excludes the other entirely; the serialised total 2,000 EXACT every run; THE CAS DOOR: AtomicLong / AtomicInteger riding compare-and-swap \u2014 the hardware conditional write, 2,000 exact without a lock",
+   "the visibility lesson and the craft close: a write by one desk may sit un-seen by the other (caching, thread-local copies) \u2014 the stale loop; THE VOLATILE VERDICT: volatile guarantees visibility and ordering but NEVER atomicity for compound operations (volatile counter++ still breaks); the stop-flag walk (the un-seen false looping forever); the EJ item 78 verdict: synchronize access to shared mutable data"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>algorithm>callout>para>terms>figure>para>table>callout>heading>para>equation>algorithm>para>table>para>para>algorithm>para>heading>para>para>table>figure>example>equation>para>para>callout>para>terms>callout>heading>para>algorithm>para>para>table>para>para>heading>para>algorithm>para>figure>para>heading>para>para>algorithm>para>algorithm>callout>algorithm>para>example>table>para>callout>callout>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 28,
+   "algorithm": 8,
+   "callout": 7,
+   "terms": 3,
+   "figure": 3,
+   "table": 5,
+   "equation": 2,
+   "example": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "a2df03170e7ebf1d",
+   "7bc9e0d4eee903c8",
+   "04f842321c57ba8c"
+  ],
+  "quizKeys": [
+   2,
+   2,
+   0,
+   4,
+   1
+  ],
+  "exerciseAnswers": [
+   "Three operations \u2014 READ, ADD, WRITE \u2014 with a gap between READ and ADD and a second gap between ADD and WRITE; the other desk\u2019s steps can slip through either gap.",
+   "Both batches run serially on the main thread; the counter always prints the honest 2,000 \u2014 no concurrency exists to break it.",
+   "The field holds 42 though two sign-ups happened past 41 \u2014 the honest 43 is one sign-up late; one registration is silently lost, and the ledger stays one short forever.",
+   "A holds the lock, B blocks at the door until release, and the total prints 2,000 exact on every run.",
+   "A\u2019s swap 41 to 42 succeeds; B\u2019s first swap fails because the field reads 42; B re-reads, computes 43, and succeeds \u2014 the honest 43 arrives, lock-free, at the cost of one retry.",
+   "A visibility failure \u2014 the un-seen false; volatile is the fix, because every read then sees the latest write. No lock on the counter helps, and volatile on the counter would fix nothing: the increments would still interleave."
+  ],
+  "termNames": [
+   "Thread",
+   "Runnable",
+   "start()",
+   "run()",
+   "Scheduler",
+   "Shared state",
+   "Race condition",
+   "Atomicity",
+   "Lost update",
+   "Intrinsic lock",
+   "compare-and-swap (CAS)",
+   "AtomicLong",
+   "volatile",
+   "Visibility",
+   "Thread-local copy"
+  ],
+  "tableShapes": [
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    4
+   ]
+  ]
+ },
+ "lesson_7.2": {
+  "number": "7.2",
+  "title": "The Memory Model\u2019s Happens-Before",
+  "id": "jav-happens-before",
+  "prereq": [
+   "jav-atomicity-visibility"
+  ],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-jcip"
+  ],
+  "concepts": [
+   "the JMM verdict: the Java Memory Model is the CONTRACT that says which reads may see which writes \u2014 without it the compiler and the CPU may reorder freely and the program has no promises; the broken counter was not bad luck, the machine was ALLOWED",
+   "the reordering honesty: the compiler may reorder, the CPU may reorder, the caches may delay \u2014 the single-threaded illusion is preserved, the multi-threaded program sees through it; a single thread never notices, two desks do",
+   "THE HAPPENS-BEFORE CENSUS, five rules: (1) program order within one thread; (2) a monitor UNLOCK happens-before every subsequent LOCK of the same monitor; (3) a volatile WRITE happens-before every subsequent read of that field; (4) Thread.start happens-before everything in the started thread; (5) everything in a thread happens-before the join that returns; the piggy-back rule: A before B before C chains \u2014 the rules are transitive",
+   "THE DATA RACE DEFINED: two conflicting accesses (at least one a write) to the same variable, unordered by happens-before \u2014 a correctly synchronised program has NONE; THE PUBLICATION WALK: a freshly constructed object published through a non-volatile, non-synchronised field may be seen HALF-BUILT (a default observed before the constructor ran) \u2014 an improperly published object",
+   "the two-desk ledger and the close: the unlock-lock edge carries EVERYTHING desk A did before the release; the final-field guarantee (a properly constructed object with final fields is seen with its final fields set \u2014 even through a data race on the publication); the OS cross-reference: Operating Systems owns the scheduling theory, this chapter owns the Java memory contract"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>terms>callout>para>figure>para>callout>heading>para>table>para>algorithm>para>table>callout>para>para>heading>para>para>list>figure>table>para>para>para>algorithm>para>example>para>derivation>callout>heading>para>callout>para>para>terms>para>algorithm>para>figure>callout>para>algorithm>example>heading>para>algorithm>table>para>para>algorithm>para>callout>para>callout>para>callout>para>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 30,
+   "terms": 3,
+   "callout": 9,
+   "figure": 3,
+   "table": 4,
+   "algorithm": 6,
+   "list": 1,
+   "example": 2,
+   "derivation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "665c09bd7d7a230c",
+   "a89819c218adc58a",
+   "f276dd3055f09824"
+  ],
+  "quizKeys": [
+   1,
+   3,
+   3,
+   0,
+   4
+  ],
+  "exerciseAnswers": [
+   "Edge a \u2014 rule 1; edge b \u2014 rule 2; edge c \u2014 rule 3; edge d \u2014 rule 4; edge e \u2014 rule 5. Every inter-thread guarantee in Java is one of the five rules or a chain of them.",
+   "Rule 3 guarantees every read the latest write \u2014 nothing more. signups++ remains read-add-write, two desks may interleave between any two of the three steps, and the total can fall below the honest 2,000.",
+   "The three outcomes: fee = 500 (lucky timing, never guaranteed); fee = 0 (the open write overtook the fee write); no print at all (the open read never sees true \u2014 hoisted or cached). All three are legal, because no edge orders the pair.",
+   "Both reads are guaranteed: batch = 1000 by rule 1 feeding rule 4, and total = 1000 by rule 5 feeding rule 1. The guarantees exist only at the exact edges \u2014 reads before join() returns and writes after start() has are unordered.",
+   "Desk B is guaranteed Kalsubai \u2014 the edge carries every pre-release write, plain fields included. Desk C gets no guarantee at all, because no edge reaches a lock-free reader.",
+   "Volatile \u2014 rule 3 plus the piggy-back chain; lock \u2014 rule 2\u2019s edge carries all pre-release writes; final \u2014 the final-field guarantee forgives the racy publication. Each door removes the half-built read; only immutability, next lesson, removes the shared mutable state itself.",
+   "The seats print is guaranteed 12 (rule 1 \u2192 rule 3 \u2192 rule 1); the total read is guaranteed 6,000 (rule 1 \u2192 rule 2 \u2192 rule 1). Certify reads by walking the chain backwards; a gap is the race."
+  ],
+  "termNames": [
+   "Java Memory Model (JMM)",
+   "Action",
+   "Sequential consistency",
+   "As-if-serial illusion",
+   "Memory barrier",
+   "Happens-before",
+   "Program order",
+   "Conflicting accesses",
+   "Data race",
+   "Correctly synchronised program",
+   "Publication",
+   "Improperly published object",
+   "Final-field guarantee",
+   "The carrying edge"
+  ],
+  "tableShapes": [
+   [
+    4,
+    3
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ "lesson_7.3": {
+  "number": "7.3",
+  "title": "Immutability and Safe Publication",
+  "id": "jav-immutability-safe-publication",
+  "prereq": [
+   "jav-atomicity-visibility",
+   "jav-happens-before"
+  ],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-jcip",
+   "cs-jav-ej3e"
+  ],
+  "concepts": [
+   "the lock is a tax every reader pays; the design escape: THE IMMUTABLE VERDICT \u2014 an object whose state cannot change after construction is thread-safe by CONSTRUCTION (no locks needed, no races possible, every desk reads the same truth forever)",
+   "THE RECIPE CENSUS (EJ item 17 cashed for the concurrency craft): (1) no setters; (2) all fields final; (3) the class final OR the constructors private + factories; (4) defensive copies for any mutable interior; THE IMMUTABLE TRIP LEDGER \u2014 a final List wrapped at construction (List.of, Java 9), no mutation doors; the record cash from 3.3 (a record IS the immutable carrier)",
+   "THE SAFE-PUBLICATION VERDICT \u2014 the four doors: (1) the static initializer; (2) a volatile field; (3) a final field correctly constructed (the JMM guarantee of 7.2); (4) a lock-guarded field; THE THIS-ESCAPE: publishing this (or an inner instance) from inside the constructor leaks a HALF-BUILT object \u2014 the listener-registration-in-constructor the classic bug",
+   "the local-variable verdict (locals and parameters are NEVER shared \u2014 the desk\u2019s own notepad is safe by confinement); THE MUTABLE-STATE CENSUS: confine it (thread-local / one thread \u2014 the ThreadLocal door named with its misuse priced), guard it (locks), or remove it (immutability) \u2014 the best is the third",
+   "THE SNAPSHOT WALK: each desk builds its own 1,000-row immutable batch list, publishes it once; the merge (List.of(a, b)) is a fresh immutable \u2014 2,000 rows total, no lock anywhere"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>callout>para>para>terms>figure>para>heading>para>list>para>algorithm>para>algorithm>para>callout>algorithm>equation>example>table>para>heading>para>algorithm>para>callout>para>algorithm>para>callout>heading>para>figure>table>algorithm>para>callout>para>algorithm>para>algorithm>callout>para>heading>para>list>figure>para>algorithm>para>callout>para>example>para>algorithm>table>para>equation>para>callout>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 26,
+   "callout": 8,
+   "terms": 2,
+   "figure": 3,
+   "list": 2,
+   "algorithm": 10,
+   "equation": 2,
+   "example": 2,
+   "table": 3,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "f7a6426c2ec71c1b",
+   "041d767ee22782ee",
+   "aef789431c65f186"
+  ],
+  "quizKeys": [
+   0,
+   1,
+   4,
+   2,
+   2
+  ],
+  "exerciseAnswers": [
+   "Rule 1 removes the mutator (the front door); rule 2 removes reassignment and carries the final-field guarantee; rule 3 removes the subclass door; rule 4 removes the aliasing door. All four closed \u2014 the ledger is thread-safe by construction.",
+   "(a) UnsupportedOperationException \u2014 the List.of list refuses every mutation attempt. (b) 4,386 m. (c) The roster is immutable, so no conflicting write exists: thread-safe by construction, no lock needed.",
+   "(a) Safe absolutely \u2014 a primitive local cannot be reached from another thread. (b) Safe \u2014 the variable is language-confined, the object discipline-confined while it never escapes. (c) Not safe \u2014 publication through the shared field breaks confinement and opens the race window. (d) Safe \u2014 a confined reference to an immutable object.",
+   "(a) Door 1 \u2014 the static initializer; the JVM\u2019s class-init machinery carries the safety. (b) Door 2 \u2014 a volatile field; the write happens-before every subsequent read. (c) Door 4 \u2014 the lock-guarded field; the unlock-lock edge carries every prior write. (d) Door 4 again \u2014 the collection\u2019s internal synchronisation is the lock.",
+   "(a) The default \u2014 the fee field\u2019s pre-assignment value \u2014 because the callback can run between the constructor\u2019s lines. (b) The this-escape: the listener\u2019s hidden enclosing reference leaks a half-built object. (c) Private constructor plus factory: construct completely, then register.",
+   "(a) No shared mutable state survives publication \u2014 only reads of immutables remain, so no conflict, no race. (b) 2 entries, 2,000 rows total, identical for every reader. (c) The counter was one mutable field raced by both desks \u2014 the walk publishes only sealed batches, so there is no write left to lose an update with."
+  ],
+  "termNames": [
+   "Immutable object",
+   "Mutation door",
+   "Thread-safe by construction",
+   "Publication",
+   "Defensive copy",
+   "Safe publication",
+   "This-escape",
+   "Thread confinement",
+   "ThreadLocal",
+   "Snapshot publication"
+  ],
+  "tableShapes": [
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    4
+   ]
+  ]
+ },
+ "lesson_7.4": {
+  "number": "7.4",
+  "title": "Executors and the Concurrent Census",
+  "id": "jav-executors-concurrent-census",
+  "prereq": [
+   "jav-atomicity-visibility",
+   "jav-happens-before",
+   "jav-immutability-safe-publication"
+  ],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-jcip"
+  ],
+  "concepts": [
+   "THE EXECUTOR VERDICT: tasks, not threads \u2014 the Executor owns the lifecycle; the task census (Runnable the fire-and-forget, Callable the value-returning); the pool census: newFixedThreadPool(2) \u2014 two desks, two workers; the submit census (submit, invokeAll)",
+   "THE FUTURE CENSUS: submit returns a Future \u2014 the receipt for an in-flight result; get() blocks until the answer exists; THE TWO-CALLABLE WALK: the trip costs computed in parallel \u2014 the Kalsubai DayTrip 500 \u00d7 12 = 6,000 and the Harishchandragad Expedition 450 \u00d7 10 + 2,500 = 7,000 arrive as two Futures, the merged census 13,000",
+   "the lifecycle discipline: submit while open; shutdown refuses new work; isTerminated the all-done verdict; awaitTermination the honest close; 2,000 tasks through the pool of 2 drain in order of completion, not submission; THE DEADLOCK WARNING: two locks taken in opposite orders \u2014 each holds one, each waits, neither moves; the all-or-nothing lock ordering rule",
+   "THE CONCURRENT COLLECTIONS CENSUS: ConcurrentHashMap (the lock-striped map \u2014 get lock-free; putIfAbsent the atomic compound a plain HashMap cannot promise; size an ESTIMATE under concurrency), CopyOnWriteArrayList (mutations copy, readers never lock \u2014 the subscriber list), BlockingQueue (offer/poll/take \u2014 the registration queue)",
+   "the modern doorsteps: CompletableFuture (thenApply the map, thenCombine the merge \u2014 the 6.2 pipeline echo); the virtual threads named (Java 21: Thread.ofVirtual \u2014 the platform\u2019s direction, the LTS honesty); the fail-fast echo: 6.1\u2019s ConcurrentModificationException priced again \u2014 the plain HashMap iterated while written throws, the ConcurrentHashMap iterates WITHOUT throwing (weakly consistent); Collections.synchronizedMap the legacy door"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>callout>para>terms>algorithm>table>para>figure>para>algorithm>callout>para>heading>para>para>algorithm>example>figure>equation>formula>table>heading>para>algorithm>table>para>para>algorithm>callout>para>heading>para>para>para>para>figure>algorithm>algorithm>table>para>para>table>example>heading>para>algorithm>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 21,
+   "callout": 4,
+   "terms": 1,
+   "algorithm": 8,
+   "table": 5,
+   "figure": 3,
+   "example": 2,
+   "equation": 1,
+   "formula": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "aa5ecebc9806c099",
+   "69c3d9c4b3725bc7",
+   "47239c78859611a0"
+  ],
+  "quizKeys": [
+   3,
+   0,
+   1,
+   1,
+   4
+  ],
+  "exerciseAnswers": [
+   "The Kalsubai receipt carries 6,000, the Harishchandragad receipt carries 7,000, and the merged census prints 13,000.",
+   "At most 2 run at a time; all 2,000 submitted tasks complete; the late task is rejected; the finishes arrive in completion order, never submission order.",
+   "The plain HashMap loses the first claim to a silent overwrite; putIfAbsent installs exactly one claim and tells the loser \u2014 the atomic compound is the promise.",
+   "Each desk holds one lock and waits forever for the other, silently; the JVM neither detects nor rescues; the fix is one fixed global lock order, taken by every desk without exception.",
+   "The plain HashMap throws ConcurrentModificationException; the ConcurrentHashMap iterates weakly consistently without throwing; the synchronized wrapper still needs the manual synchronized block around the iteration.",
+   "The merged census is 13,000 \u2014 thenApply echoes the pipeline\u2019s map stage, thenCombine the terminal merge."
+  ],
+  "termNames": [
+   "Executor",
+   "ExecutorService",
+   "Runnable",
+   "Callable",
+   "Thread pool",
+   "Worker",
+   "Execution policy"
+  ],
+  "tableShapes": [
+   [
+    5,
+    2
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ]
+ },
+ "lesson_7.R": {
+  "number": "7.R",
+  "title": "Unit 7 Completion Review",
+  "id": "jav-unit-7-completion-review",
+  "prereq": [
+   "jav-atomicity-visibility",
+   "jav-happens-before",
+   "jav-immutability-safe-publication",
+   "jav-executors-concurrent-census"
+  ],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-jcip",
+   "cs-jav-ej3e"
+  ],
+  "concepts": [
+   "the unit census \u2014 five lessons, one arc: the broken counter (the honest 2,000 against the broken fewer; the tiny walk 41 \u2192 42/42 with one lost; the 3-step census; the lock door; the CAS door; the volatile verdict; the stop-flag), the memory contract (the JMM, the reordering honesty, the FIVE happens-before rules, the piggy-back transitivity, the data race defined, the half-built publication, the final-field guarantee), the immutable answer (the 4-rule recipe, the four publication doors, the this-escape, the record cash, the three treatments confine/guard/remove), the executor craft (the pool of 2, the Futures carrying 6,000 and 7,000 to the 13,000 merge, the shutdown discipline, the deadlock warning, the concurrent census)",
+   "the concept map walked edge by edge: the shared counter \u2192 the interleave \u2192 the atomicity break \u2192 the visibility break \u2192 the lock \u2192 the memory model \u2192 the happens-before rules \u2192 the immutable escape \u2192 the safe publication \u2192 the executor \u2192 the concurrent collections; the map redrawn as a table: seat | the law it taught | the pinned witness",
+   "the exam craft: the predict-the-output (the interleaved counter walk \u2014 which interleavings lose the update; the happens-before rule recognition; the volatile counter verdict), the find-the-bug (the this-escape; the opposite lock orders; the un-synchronised shared mutable data \u2014 EJ 78), the recognition trivia (the five rules; putIfAbsent; the three concurrent collections) \u2014 the OCA/OCP registers named",
+   "the week plan: one seat per day (4 days), the map redrawn, the doorstep on day 5",
+   "the doorstep: ch.8 The Effective Craft \u2014 the creation idioms (static factories, builders), the equals/hashCode craft deepened, the immutability playbook (7.3 cashed), the common pitfalls census, the ecosystem tour (the build tools and the test discipline named)"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>table>para>para>table>para>list>para>para>callout>equation>algorithm>callout>terms>example>figure>heading>para>para>para>para>para>para>table>callout>heading>para>para>algorithm>table>example>callout>para>algorithm>example>para>list>list>heading>para>figure>para>para>para>algorithm>para>terms>quiz>exercises",
+  "blockCounts": {
+   "heading": 4,
+   "para": 22,
+   "table": 4,
+   "list": 3,
+   "callout": 4,
+   "equation": 1,
+   "algorithm": 4,
+   "terms": 2,
+   "example": 3,
+   "figure": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "894512756752beda",
+   "696c059c640c18b2"
+  ],
+  "quizKeys": [
+   4,
+   2,
+   3,
+   0,
+   3
+  ],
+  "exerciseAnswers": [
+   "counter++ is read \u00b7 add \u00b7 write; the naive total lands under the honest 2,000, varying run to run; the tiny walk 41 \u2192 42 / 42 with the honest 43 never arriving; the lock and the CAS door each land 2,000 exact.",
+   "Program order \u00b7 unlock-lock \u00b7 volatile write-read \u00b7 start \u00b7 join \u2014 chained transitively by the piggy-back; the data race is two conflicting accesses unordered by the relation.",
+   "No setters \u00b7 all fields final \u00b7 class final \u00b7 defensive copies; published through the static initializer, a volatile field, a final field or a lock-guarded field \u2014 and this never leaves a running constructor.",
+   "6,000 and 7,000 as two Futures \u2014 get() blocking until each exists \u2014 merged to 13,000; then shutdown, awaitTermination, isTerminated.",
+   "The un-seen false loops forever; volatile makes every read see the latest write and the loop ends; volatile counter++ still breaks \u2014 visibility is not atomicity, so the compound needs the lock or the CAS door.",
+   "An unsafe publication \u2014 desk B may see the half-built object; the final fields keep their guarantee; the race is removed by the volatile rule or the unlock-lock rule.",
+   "Confinement for the notepad \u2014 never shared; the lock or CAS guard for the counter \u2014 2,000 exact; removal for the roster \u2014 the immutable record, no lock anywhere.",
+   "The fee ledger \u2014 ConcurrentHashMap with putIfAbsent; the subscriber list \u2014 CopyOnWriteArrayList; the registration queue \u2014 BlockingQueue \u2014 with size an estimate and iteration weakly consistent.",
+   "I: A reads 41, A writes 42, B reads 42, B writes 43 \u2014 the honest 43; II and III: both read 41, both write 42 \u2014 the counter 42, one lost either way; volatile changes nothing.",
+   "The this-escape \u2192 register outside the constructor; the opposite lock orders \u2192 one agreed order, all-or-nothing; the un-synchronised shared field \u2192 EJ 78\u2019s sentence, with the lock, the CAS door, or volatile as the door fits.",
+   "The creation idioms \u00b7 equals and hashCode deepened \u00b7 the immutability playbook \u00b7 the pitfalls census \u00b7 the ecosystem tour (Maven, Gradle, JUnit) \u2014 grown from 3.1\u2019s births, 3.2\u2019s contract, 7.3\u2019s recipe, and this chapter\u2019s own traps."
+  ],
+  "termNames": [
+   "unit census",
+   "atomicity census",
+   "happens-before",
+   "data race",
+   "safe publication",
+   "executor service",
+   "concurrent census",
+   "concept map",
+   "predict-the-output",
+   "find-the-bug",
+   "recognition trivia",
+   "the redraw",
+   "doorstep"
+  ],
+  "tableShapes": [
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    3
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "7.1": 8904,
+  "7.2": 10981,
+  "7.3": 10624,
+  "7.4": 8401,
+  "7.R": 11276
+ }
+}

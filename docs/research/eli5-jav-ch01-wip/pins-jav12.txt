@@ -1,0 +1,76 @@
+lesson_1.2
+{
+ "number": "1.2",
+ "title": "The Design Bets Priced",
+ "id": "jav-design-bets-priced",
+ "prereq": [
+  "jav-the-jvm-contract"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-tij4e"
+ ],
+ "concepts": [
+  "every language is a ledger of bets: the 1995 Sun white paper\u2019s 11 buzzwords (Simple, Object-Oriented, Distributed, Robust, Secure, Architecture-Neutral, Portable, Interpreted, High-Performance, Multithreaded, Dynamic) as the design-goal census",
+  "the removal ledger \u2014 6 bets against C++: no pointer arithmetic, no operator overloading (the + on String the one sanctioned exception), no unsigned types, no goto, no header files, no manual memory management",
+  "the GC bet priced on the club: a 12-record ledger with 3 abandoned needs no free calls \u2014 what GC solves (leaks, dangling pointers, double frees) and what it charges (pauses, overhead)",
+  "the single-inheritance bet + the interface invention: the diamond of state cannot form when one superclass and many stateless interfaces rule",
+  "the checked-exceptions bet priced both ways (the compiler demands a recovery list; RuntimeException and Error the unchecked escape) and the threads bet (the booking-counter race named as the ch.7 preview)",
+  "the release ledger: Oak 1991 \u2192 Java 1995, the six-month cadence since 2018, the LTS line 8, 11, 17, 21, 25 \u2014 every third release, Java 25 (September 2025) the current LTS in the club year 2026"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>callout>para>terms>para>table>para>callout>heading>para>list>para>para>para>algorithm>para>para>para>para>callout>figure>para>heading>para>callout>para>para>algorithm>example>para>callout>para>heading>para>figure>para>para>example>terms>heading>para>algorithm>para>para>callout>heading>para>para>figure>terms>list>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 29,
+  "callout": 7,
+  "terms": 3,
+  "table": 1,
+  "list": 2,
+  "algorithm": 3,
+  "figure": 3,
+  "example": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "f028292a8b068db6",
+  "322b1894c7f0e7f1",
+  "2224bbc5559d3106"
+ ],
+ "quizKeys": [
+  3,
+  4,
+  1,
+  2,
+  0
+ ],
+ "exerciseAnswers": [
+  "priced here: Simple, Robust, Multithreaded \u2014 3 of the 11; the other 8 forwarded to their owning seats.",
+  "six removals: pointer arithmetic, operator overloading (except + on String), unsigned types, goto, header files, manual memory management.",
+  "C: 12 malloc, 9 free, 3 leaked. Java: 12 objects, 0 free calls, 3 reclaimed, 9 kept.",
+  "one superclass (TrailEvent, owning headcount once) + many interfaces (GuidedWalk, FundRaiser) \u2014 zero ambiguity; the price is indirection.",
+  "two non-LTS releases between consecutive LTS stops; Java 25 (September 2025) is the current LTS in the club year 2026.",
+  "the applet died with the browser plug-ins; the platform bets (bytecode, GC, safety) stayed, because they live in the JVM, not the browser."
+ ],
+ "termNames": [
+  "design bet",
+  "problem solved",
+  "price charged",
+  "buzzword census",
+  "superclass",
+  "interface",
+  "diamond of state",
+  "indirection",
+  "cadence",
+  "LTS (long-term support)",
+  "module"
+ ],
+ "tableShapes": [
+  [
+   3,
+   11
+  ]
+ ],
+ "words": 8053
+}

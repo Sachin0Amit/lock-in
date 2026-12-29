@@ -1,0 +1,91 @@
+
+import type { Block, Chapter, Lesson } from '../../../types'
+
+/**
+ * Java Programming - chapter 9 "The Synthesis and the Doorstep" (
+ * whole-chapter 3-of-3: CS RUN 54, 2026-12-11 — THE BOOK CLOSE). The
+ * pins engine ALL GREEN 32/32 before any prose: the full eight-chapter
+ * arc recited with every pinned witness. The platform on one page (the
+ * arc ch.1-9; the world census 4,386 / 10,400 / 2,080; the type
+ * machinery 1,920 / 3,840 / 6,000 / 7,000 / 13,000; the robustness
+ * 500 / 250 / refused / 21 / 4.2; the library spine the sorted walk /
+ * 4,800 / Pune 2 Delhi 2 Nashik 1; the concurrency the counter 2,000
+ * / the tiny walk the honest 43 / the Futures 13,000; the craft 8,400
+ * / 9,400 / the Integer cache -128 to 127; the six disciplines beside
+ * the arc). The craft census (the eight predict-the-output shapes,
+ * the eight find-the-bug traps, the six recognition families - 22
+ * rows; the registers OCA chs 1-6 / OCP chs 4-8 / AP CS A chs 1-4).
+ * The review and the book close (the census 4+6+4+4+4+4+5+4+3 = 38
+ * lessons; the four poles recited; the synthesis strip summing the
+ * twelve witnesses to 52,400; the doorsteps Spring / Kotlin / Groovy
+ * / Scala; the DBMS resumption 2 of 10 with the ch.3 bank standing).
+ * The palette is the DLD slate scheme - the library-wide standard
+ * since 2284c81f.)
+ *
+ * PROVENANCE: ground = all four poles - cs-jav-cj12e (Horstmann,
+ * Core Java 12e vol 1), cs-jav-ej3e (Bloch, Effective Java 3e),
+ * cs-jav-jcip (Goetz et al.), cs-jav-tij4e (Eckel, Thinking in Java
+ * 4e) - the jav-src extracts. STUDY-NEVER-REPRODUCE absolute: every
+ * roster, program, output, figure, quiz item and exercise below is
+ * OUR OWN, engine-pinned in scripts/pins_jav9.py and closed
+ * per-lesson by the Z census (verify-cs-jav-ch09.ts).
+ */
+// ---------------------------------------------------------------------------
+// seat 91 part part-jav91-a.ts
+// ---------------------------------------------------------------------------
+
+/* ------------------------------------------------------------------ */
+/* Body figure 1 — THE PLATFORM ON ONE PAGE: the nine chapters stacked */
+/* as one tower — the JVM contract as the ink base, the synthesis as   */
+/* the blue top — each floor carrying its name and one pinned          */
+/* witness, with the six disciplines drawn as a violet side rail.      */
+/* ------------------------------------------------------------------ */
+
+function jav91PlatformSvg(): string {
+  const parts: string[] = []
+  parts.push(`<svg viewBox="0 0 880 648" role="img" aria-label="The platform on one page: nine chapter layers stacked as one tower, with the six disciplines as a side rail. From the base upward: chapter 1, the JVM contract — one compiled class file, any JVM; chapter 2, the fundamental structures — the fee census 10,400, the mean 2,080; chapter 3, the objects — one blueprint, five instances; chapter 4, the type machinery — the discount 1,920, the trips 6,000 and 7,000; chapter 5, the robustness machinery — the refund ladder 500 and 250; chapter 6, the library spine — the sorted walk, firstKey Rajgad; chapter 7, the concurrency craft — the honest 2,000, the Futures 13,000; chapter 8, the effective craft — the itinerary 8,400, the cache −128 to 127; chapter 9, the synthesis — 9 chapters, 38 lessons. The violet rail lists the six disciplines: catch or declare; the reverse close order; the 5 equals laws plus the hash law; the five happens-before rules; the recipe; red-green-refactor.">`)
+  parts.push(`<defs><marker id="jav91pArrow" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker></defs>`)
+  parts.push(`<text x="450" y="24" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#64748b">the platform on one page — nine chapters as one tower, the disciplines beside</text>`)
+  parts.push(`<line x1="26" y1="562" x2="26" y2="82" stroke="#64748b" stroke-width="1.5" marker-end="url(#jav91pArrow)"/>`)
+  const layers = [
+    { tag: 'ch.9', name: 'the synthesis', wit: 'this page — 9 chapters · 38 lessons', fill: '#2563eb', ink: '#ffffff', sub: '#ffffff' },
+    { tag: 'ch.8', name: 'the effective craft', wit: 'the itinerary 8,400 · the cache −128 to 127', fill: '#e2e8f0', ink: '#1e293b', sub: '#334155' },
+    { tag: 'ch.7', name: 'the concurrency craft', wit: 'the honest counter 2,000 · the Futures 13,000', fill: '#e2e8f0', ink: '#1e293b', sub: '#334155' },
+    { tag: 'ch.6', name: 'the library spine', wit: 'the sorted walk · firstKey Rajgad · guides 4,800', fill: '#e2e8f0', ink: '#1e293b', sub: '#334155' },
+    { tag: 'ch.5', name: 'the robustness machinery', wit: 'the refund ladder 500 / 250 · the ratings 4.2', fill: '#e2e8f0', ink: '#1e293b', sub: '#334155' },
+    { tag: 'ch.4', name: 'the type machinery', wit: 'the discount 1,920 · the trips 6,000 / 7,000 / 13,000', fill: '#e2e8f0', ink: '#1e293b', sub: '#334155' },
+    { tag: 'ch.3', name: 'the objects', wit: 'the blueprint Member · five living instances', fill: '#e2e8f0', ink: '#1e293b', sub: '#334155' },
+    { tag: 'ch.2', name: 'the fundamental structures', wit: 'the fee census 10,400 · the mean 2,080', fill: '#e2e8f0', ink: '#1e293b', sub: '#334155' },
+    { tag: 'ch.1', name: 'the JVM contract', wit: 'one compiled class file · any JVM runs it', fill: '#1e293b', ink: '#ffffff', sub: '#ffffff' },
+  ]
+  for (let i = 0; i < 9; i++) {
+    const y = 56 + i * 60
+    parts.push(`<rect x="44" y="${y}" width="520" height="52" rx="8" fill="${layers[i].fill}" stroke="#64748b" stroke-width="1.5"/>`)
+    parts.push(`<text x="304" y="${y + 22}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="${layers[i].ink}">${layers[i].tag} · ${layers[i].name}</text>`)
+    parts.push(`<text x="304" y="${y + 41}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="${layers[i].sub}">${layers[i].wit}</text>`)
+  }
+  parts.push(`<rect x="588" y="56" width="268" height="532" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>`)
+  parts.push(`<text x="722" y="80" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#7c3aed">the six disciplines</text>`)
+  parts.push(`<text x="722" y="98" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">beside the arc, not inside it</text>`)
+  const rail = [
+    { n: 'catch or declare', d: 'the exception discipline · ch.5' },
+    { n: 'the reverse close order', d: 'the resource discipline · ch.5' },
+    { n: 'the 5 equals laws + the hash law', d: 'the equality discipline · ch.8' },
+    { n: 'the five happens-before rules', d: 'the memory discipline · ch.7' },
+    { n: 'the recipe', d: 'the creation discipline · ch.8' },
+    { n: 'red-green-refactor', d: 'the test discipline · ch.8' },
+  ]
+  for (let i = 0; i < 6; i++) {
+    const yb = 112 + i * 79
+    if (i > 0) {
+      parts.push(`<line x1="604" y1="${yb - 10}" x2="840" y2="${yb - 10}" stroke="#94a3b8" stroke-width="1.0"/>`)
+    }
+    parts.push(`<rect x="598" y="${yb + 8}" width="8" height="8" fill="#7c3aed"/>`)
+    parts.push(`<text x="612" y="${yb + 20}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1e293b">${rail[i].n}</text>`)
+    parts.push(`<text x="612" y="${yb + 38}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">${rail[i].d}</text>`)
+  }
+  parts.push(`<text x="450" y="618" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">the arc rises — the JVM contract at the base, the synthesis at the top, the disciplines beside the whole climb</text>`)
+  parts.push(`</svg>`)
+  return parts.join('')
+}
+

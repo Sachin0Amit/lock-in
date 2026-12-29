@@ -1,0 +1,382 @@
+{
+ "chapter": {
+  "number": 4,
+  "slug": "inheritance-interfaces-generics",
+  "title": "Inheritance, Interfaces, Generics",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_4.1": {
+  "number": "4.1",
+  "title": "The Constructor Chain Traced",
+  "id": "jav-constructor-chain-traced",
+  "prereq": [],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-ej3e"
+  ],
+  "concepts": [
+   "the roster grows its first subtype: class Guide extends Member \u2014 the two tier-G members Asha and Esha become Guide objects (2 of 5); one bloodline, fields and methods inherited, the private fields inherited but not directly reachable (the ch.1 single-inheritance bet cashed)",
+   "THE CHAIN TRACED: new Guide(\"Asha\", 34, \"Pune\", 2400, 412) \u2192 super(\"Asha\", 34, \"Pune\", \u2019G\u2019, 2400, 412) FIRST \u2014 the ch.3 ladder gains its parent rungs, the parent fields set before the child body adds leadCount 3; the compiler\u2019s free super() call when you write none",
+   "OVERRIDING AND DISPATCH: the Guide discount \u2014 annualFee() overridden at 20 percent (2,400 \u00d7 0.8 = 1,920, both guides); overriding vs overloading (same signature = the contract re-priced, different = a new door); @Override the typo-catcher; THE DISPATCH VERDICT \u2014 Member m = new Guide(...); m.annualFee() runs the GUIDE override (dynamic dispatch on the actual object)",
+   "THE ABSTRACT WALK: abstract class Trip declares abstract int cost(); DayTrip computes fee \u00d7 seats (Kalsubai 500 \u00d7 12 = 6,000); Expedition adds the 2,500 base (Harishchandragad 450 \u00d7 10 + 2,500 = 7,000); abstract = shape without body, instantiation refused",
+   "the craft close: instanceof and the checked downcast (the ClassCastException refusal priced); Guide.equals calls super.equals FIRST then adds the Guide fields; the protected level\u2019s reason (the ch.3 four-level census cashed); the final class named"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>terms>para>algorithm>callout>para>callout>table>para>heading>para>algorithm>para>para>figure>example>table>para>para>para>callout>para>table>callout>heading>para>algorithm>equation>para>para>table>callout>para>figure>terms>para>para>algorithm>table>example>callout>para>heading>para>algorithm>para>figure>para>derivation>algorithm>table>callout>heading>para>algorithm>para>para>algorithm>para>para>callout>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 28,
+   "terms": 2,
+   "algorithm": 8,
+   "callout": 9,
+   "table": 6,
+   "figure": 3,
+   "example": 2,
+   "equation": 1,
+   "derivation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "439eb2346dbc1915",
+   "eb072a24106a3e39",
+   "c5e6745c9ee70042"
+  ],
+  "quizKeys": [
+   1,
+   0,
+   3,
+   4,
+   4
+  ],
+  "exerciseAnswers": [
+   "Esha is born 31 \u00b7 Delhi \u00b7 G \u00b7 fee 2,400 \u00b7 km 301 with leadCount 3; the fee field holds 2,400 and annualFee() returns 1,920 \u2014 the same discount as Asha\u2019s.",
+   "(a) super() runs Member(), the blank form. (b) \"Newcomer\" \u00b7 18 \u00b7 \"Pune\" \u00b7 tier T \u00b7 fee 0 \u00b7 km 0 \u00b7 leadCount 3. (c) The parent fields are private \u2014 the child cannot write them; the fix is the explicit super(...) call.",
+   "Asha 1920, Bala 1800, Chetan 2000, Divya 1800, Esha 1920; the total is 9,440, the combined saving 960, and each Guide\u2019s fee field still holds 2,400.",
+   "(a) An override \u2014 the same signature. (b) An overload \u2014 a new door. (c) A compile error \u2014 same signature, different return type. (d) A silent new method by name difference; with @Override it fails the compile instead.",
+   "(a) Asha and Esha \u2014 2 of 5. (b) The instanceof gate with the downcast inside the true branch \u2014 leadCount 3 for both; the else branch handles the other three. (c) It compiles and throws ClassCastException at run time \u2014 the cast is checked against the actual object.",
+   "member: Bala \u00b7 member: Asha \u00b7 guide: Asha \u00b7 1920 \u2014 the parent body always prints before the child body, and the Member-typed call still runs the Guide override.",
+   "(a) true \u2014 the six parent fields compared first through super.equals, then leadCount 3 against 3. (b) false in both directions \u2014 the exact-class rule refuses the mixed pair. (c) The chain-built hash keeps equal objects equally coded \u2014 the 3.2 contract intact."
+  ],
+  "termNames": [
+   "Superclass (parent class)",
+   "Subclass (child class)",
+   "extends",
+   "Inheritance hierarchy",
+   "Substitution principle (the is-a rule)",
+   "The inherited-but-untouchable law",
+   "Override",
+   "Overload",
+   "Dynamic dispatch (late binding)",
+   "Polymorphism",
+   "Method table",
+   "Declared type vs actual type"
+  ],
+  "tableShapes": [
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    2
+   ]
+  ]
+ },
+ "lesson_4.2": {
+  "number": "4.2",
+  "title": "Interfaces and Default Methods",
+  "id": "jav-interfaces-default-methods",
+  "prereq": [
+   "jav-constructor-chain-traced"
+  ],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-ej3e"
+  ],
+  "concepts": [
+   "the club\u2019s contracts: Permitted (boolean canLead()) and Refundable (the refund policy); the implements walk \u2014 class Guide extends Member implements Permitted, ONE bloodline, MANY contracts (the ch.1 diamond bet cashed in code)",
+   "the interface shape: methods implicitly public abstract; fields implicitly public static final (MAX_SEATS = 24 in the contract); the abstract-class-vs-interface census (state + one bloodline vs no state + many contracts + defaults since Java 8)",
+   "DEFAULT METHODS: the Java 8 evolution problem (adding a method to a published interface would break every implementor) solved by the default keyword; the walk refundPercent(8) = 100 (full), refundPercent(3) = 50 (half)",
+   "THE DIAMOND OF DEFAULTS: two interfaces both default refundPercent \u2192 the implementing class MUST override (the compiler refuses the ambiguity); the resolution walk (the class picks, or delegates as Refundable.super.refundPercent(days)); the ch.1 diamond-of-state contrast \u2014 interfaces carry no state, so only the method diamond exists and it is resolved explicitly",
+   "the functional + sealed census: exactly ONE abstract method (Runnable, Comparator, the club\u2019s Permitted; @FunctionalInterface verifies); sealed interface Permitted permits Guide, Trekker (Java 17 \u2014 the subtypes enumerated, the surprise subclass refused at compile time); the roster implements census (Guide: 2 contracts; the ordinary Trekker: Refundable only)"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>algorithm>para>terms>algorithm>para>para>para>figure>para>para>callout>heading>para>para>para>table>para>callout>para>heading>para>callout>para>algorithm>para>formula>para>example>derivation>para>heading>para>algorithm>figure>para>algorithm>example>para>para>callout>para>heading>para>para>algorithm>para>terms>heading>para>algorithm>figure>para>para>table>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 31,
+   "algorithm": 7,
+   "terms": 2,
+   "figure": 3,
+   "callout": 5,
+   "table": 2,
+   "formula": 1,
+   "example": 2,
+   "derivation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "09d3cd38aa748423",
+   "ba1be4b0c9fa90c9",
+   "67fcd0a7b08d0be2"
+  ],
+  "quizKeys": [
+   3,
+   4,
+   2,
+   1,
+   2
+  ],
+  "exerciseAnswers": [
+   "refundPercent(8) = 100 and refundPercent(3) = 50; the refunds are 6,000 rupees for the Kalsubai DayTrip and 3,500 rupees for the Harishchandragad Expedition.",
+   "Methods are implicitly public abstract; fields are implicitly public static final; an implementor body missing public is a compile error for weakening access.",
+   "Guide signs 2 contracts (Permitted, Refundable); the ordinary Trekker signs Refundable only; the permit-holders are Asha and Esha \u2014 2 of 5 members; the cap is MAX_SEATS = 24, declared in the contract.",
+   "Before the repair it does not compile \u2014 the clash must be overridden; after the Refundable.super delegation the answers are 100 and 50; after the MonsoonRefundable.super delegation both answers are 100.",
+   "Runnable (run), Comparator (compare) and Permitted (canLead) each pass with one abstract method; Refundable fails with zero; the equals redeclaration never counts.",
+   "Porter does not compile \u2014 it is not in the permits list; Trekker stays legal with Refundable only, its seat reserved; each named subtype must declare final, sealed or non-sealed \u2014 non-sealed reopens subclassing below it."
+  ],
+  "termNames": [
+   "Interface",
+   "Contract method",
+   "implements",
+   "Implementor",
+   "Bloodline (extends)",
+   "Constant",
+   "Functional interface",
+   "@FunctionalInterface",
+   "Sealed interface",
+   "permits clause",
+   "non-sealed"
+  ],
+  "tableShapes": [
+   [
+    3,
+    6
+   ],
+   [
+    5,
+    3
+   ]
+  ]
+ },
+ "lesson_4.3": {
+  "number": "4.3",
+  "title": "Generics: the Type-Erasure Honesty",
+  "id": "jav-generics-type-erasure",
+  "prereq": [
+   "jav-constructor-chain-traced",
+   "jav-interfaces-default-methods"
+  ],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-ej3e"
+  ],
+  "concepts": [
+   "the club wants a shelf of trails: an ArrayList of Trail holding 3 trails, an ArrayList of Member holding 5 \u2014 the pre-generics world (a shelf of Object, every read a cast, the runtime ClassCastException) priced honestly",
+   "the parameterized world: the compiler knows the difference \u2014 adding a Member to the List of Trail is a compile error naming the type at the line; the reads need no cast (Trail t = trails.get(0))",
+   "THE ERASURE VERDICT: at runtime both lists print the same class \u2014 java.util.ArrayList \u2014 the type argument erased; the two-sided honesty (the COMPILER adds the checks, the JVM forgets the parameter; the erased class carries Object, the compiler inserts the cast at the boundary); the raw type\u2019s warning (the pre-generics 2004 form)",
+   "wildcards + the generic method: List of ? extends Trip accepts a List of DayTrip AND a List of Expedition (the producer side); List of ? super DayTrip writes (the consumer side) \u2014 the PECS mnemonic; <T> T firstOf(List of T) returns a Trail without a cast",
+   "the honesty close: the heap pollution (a lying cast on a raw list surfaces LATER at an unrelated read); erasure keeps the FIRST bound; the bridge method named; ch.6\u2019s collections receive this ground"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>algorithm>table>para>list>para>callout>terms>figure>para>heading>para>algorithm>para>para>algorithm>table>callout>para>heading>para>algorithm>table>para>example>figure>para>para>para>algorithm>para>terms>para>algorithm>para>table>callout>callout>para>heading>para>para>para>example>equation>figure>para>para>terms>para>algorithm>para>heading>para>algorithm>callout>para>algorithm>formula>para>algorithm>para>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 30,
+   "algorithm": 10,
+   "table": 4,
+   "list": 1,
+   "callout": 6,
+   "terms": 3,
+   "figure": 3,
+   "example": 2,
+   "equation": 1,
+   "formula": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "0d47db0eecd74910",
+   "4b4fd10a07b7f3a9",
+   "1b4b35aa8efc9f7c"
+  ],
+  "quizKeys": [
+   1,
+   3,
+   4,
+   0,
+   1
+  ],
+  "exerciseAnswers": [
+   "Both shelves print class java.util.ArrayList \u2014 the type argument is erased. The compiler knows the difference; the runtime does not, and cannot.",
+   "A compile error \u2014 no suitable method found for add(Member), the type named at the line. The 2004 shelf would have compiled it and crashed a reader instead.",
+   "The read hands back a Trail at the desk; the erased class returns Object; the compiler writes the checked cast at the boundary.",
+   "6,000 rupees from the day-trip shelf, 7,000 from the expedition shelf, 13,000 across both \u2014 through one producer door, with every write through the door refused.",
+   "The compiler infers the type from the argument \u2014 Trail for the trail shelf, Member for the member shelf \u2014 and the cast lives at the boundary, inserted by the compiler at each call site.",
+   "Both adds accepted; the cast compiles with an unchecked warning; read 0 survives by luck; read 1 throws the ClassCastException \u2014 at the read, far from the crime, because the inserted boundary cast meets the Member.",
+   "Erasure keeps the first bound \u2014 Member \u2014 and crosses to Permitted by an inserted cast; the broken override is repaired by a compiler-generated bridge method with the erased signature, forwarding with a cast."
+  ],
+  "termNames": [
+   "Generic programming",
+   "Object (the root type)",
+   "Type argument",
+   "Parameterized type",
+   "Cast",
+   "ClassCastException",
+   "Type erasure",
+   "Raw type",
+   "Unchecked warning",
+   "Boundary cast",
+   "Compile-time overlay",
+   "Wildcard",
+   "Bounded wildcard",
+   "Producer (PECS)",
+   "Consumer (PECS)",
+   "Invariance",
+   "Generic method"
+  ],
+  "tableShapes": [
+   [
+    3,
+    5
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    4,
+    3
+   ]
+  ]
+ },
+ "lesson_4.R": {
+  "number": "4.R",
+  "title": "Unit 4 Completion Review",
+  "id": "jav-unit-4-completion-review",
+  "prereq": [
+   "jav-constructor-chain-traced",
+   "jav-interfaces-default-methods",
+   "jav-generics-type-erasure"
+  ],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-ej3e"
+  ],
+  "concepts": [
+   "the unit census: the chain (super first, the Guide discount 1,920 both \u2014 sum 3,840; the dispatch verdict; the abstract Trip census DayTrip 6,000 / Expedition 7,000 \u2014 13,000), the contracts (2 interfaces, refundPercent(8) = 100 and (3) = 50, the diamond of defaults must be overridden, the functional census, sealed permits, MAX_SEATS 24), the type parameters (the compiler checks + the JVM forgets, the raw-type warning, the PECS census, the generic method, the heap pollution)",
+   "the concept map walked edge by edge: class \u2192 extends (one bloodline, the parent rungs) \u2192 overriding (same signature) \u2192 dispatch (the actual object decides) \u2192 the abstract shape \u2192 the interfaces (many contracts, defaults) \u2192 the diamond resolved \u2192 the sealed gate \u2192 the type parameters (the compiler\u2019s checks) \u2192 the erasure (the JVM\u2019s forgetting)",
+   "the exam craft: the predict-the-output (the constructor order with super and a static counter; the dispatch through a parent variable; the default method\u2019s verdict), the find-the-bug (the override typo without @Override; the missing diamond override; the raw type), the recognition trivia (override vs overload; PECS) \u2014 the OCA/OCP registers named",
+   "the week plan: one seat per day (3 days), the map redrawn, the doorstep on day 5",
+   "the doorstep: ch.5 Exceptions, IO and Annotations \u2014 the checked/unchecked debate priced both ways, try-with-resources, the modern IO census, the annotation wiring layer"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>para>para>para>para>para>para>para>callout>table>equation>derivation>algorithm>figure>terms>example>callout>heading>para>para>para>para>table>callout>callout>para>heading>para>algorithm>algorithm>table>example>para>example>para>example>para>callout>list>heading>para>figure>para>heading>para>para>para>callout>algorithm>table>terms>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 25,
+   "callout": 6,
+   "table": 4,
+   "equation": 1,
+   "derivation": 1,
+   "algorithm": 4,
+   "figure": 2,
+   "terms": 2,
+   "example": 4,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "2f05e3ee4dea2f1c",
+   "b872eab1ca349d2b"
+  ],
+  "quizKeys": [
+   0,
+   2,
+   4,
+   1,
+   4
+  ],
+  "exerciseAnswers": [
+   "super first \u2014 the six parent facts, tier G included \u2014 then the Guide body adds leadCount 3.",
+   "Permitted \u2014 canLead(); Refundable \u2014 the refund policy with its default; fields implicitly public static final \u2014 MAX_SEATS = 24.",
+   "The compiler knows Trail from Member; the wrong add is a compile-time refusal; both shelves print java.util.ArrayList at runtime.",
+   "20 percent off: 1,920 each, sum 3,840 \u2014 while Bala\u2019s call answers 1,800, the trekker fee.",
+   "The compiler refuses the ambiguity \u2014 the class must override, either picking a body or delegating through the interface\u2019s own name; the policy answers 100 at 8 days, 50 at 3.",
+   "Compiles with a warning; every add accepted; every read needs a cast \u2014 repair: the parameterized List of Trail.",
+   "The abstract cost; DayTrip 500 \u00d7 12 = 6,000; Expedition 450 \u00d7 10 + 2,500 = 7,000; the census 13,000; Trip itself refuses instantiation.",
+   "Functional: exactly one abstract method \u2014 Runnable, Comparator, Permitted \u2014 verified by @FunctionalInterface. Sealed: permits Guide, Trekker; the unlisted subclass is a compile-time refusal.",
+   "roster boot \u00b7 Asha G \u00b7 guide 1 \u00b7 Esha G \u00b7 guide 2 \u00b7 2 \u2014 six lines, every number pinned.",
+   "The typo: a silent new method, dispatch answers 2,400 \u2014 repair @Override. The diamond: refused at compile \u2014 repair the override or the delegation. The raw type: warning, unguarded adds, cast reads \u2014 repair the parameterized form.",
+   "Predict: walk every line \u00b7 find-the-bug: name the law \u00b7 trivia: recite then match \u2014 witnessed by the counter 2, the dispatch 1,920, and the refunds 100 and 50.",
+   "Exceptions, IO and Annotations \u2014 the debate, try-with-resources, the IO census, the annotation layer \u2014 grown from the compiler\u2019s refusals, the chain\u2019s honesty, the ledgers\u2019 carriers and the annotations already met."
+  ],
+  "termNames": [
+   "unit census",
+   "constructor chain",
+   "dynamic dispatch",
+   "diamond of defaults",
+   "functional interface",
+   "sealed interface",
+   "type erasure",
+   "PECS",
+   "heap pollution",
+   "abstract class",
+   "the raw type",
+   "bridge method",
+   "concept map",
+   "predict-the-output",
+   "find-the-bug",
+   "recognition trivia",
+   "doorstep"
+  ],
+  "tableShapes": [
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "4.1": 11142,
+  "4.2": 8602,
+  "4.3": 10223,
+  "4.R": 11789
+ }
+}

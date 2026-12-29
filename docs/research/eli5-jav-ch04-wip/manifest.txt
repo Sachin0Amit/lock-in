@@ -1,0 +1,4 @@
+part-eli5-jav41.ts 41 lesson41 blocks 97-1065, lesson 3603-3632 111
+part-eli5-jav42.ts 42 lesson42 blocks 1066-1879, lesson 3633-3664 89
+part-eli5-jav43.ts 43 lesson43 blocks 1880-2824, lesson 3665-3697 97
+part-eli5-jav4R.ts 4R lesson4R blocks 2825-3602, lesson 3698-3731 90

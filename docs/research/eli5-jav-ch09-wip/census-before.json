@@ -1,0 +1,303 @@
+{
+ "chapter": {
+  "number": 9,
+  "slug": "the-synthesis-and-the-doorstep",
+  "title": "The Synthesis and the Doorstep",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_9.1": {
+  "number": "9.1",
+  "title": "The Platform on One Page",
+  "id": "jav-platform-one-page",
+  "prereq": [],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-ej3e",
+   "cs-jav-jcip",
+   "cs-jav-tij4e"
+  ],
+  "concepts": [
+   "the book census: 9 chapters, 38 lessons (35 shipped + these three), the four-pole home complete; THE PLATFORM ARC RECITED: the JVM contract (ch.1) \u2192 the fundamental structures (ch.2) \u2192 the objects (ch.3) \u2192 the type machinery (ch.4) \u2192 the robustness machinery (ch.5) \u2192 the library spine (ch.6) \u2192 the concurrency craft (ch.7) \u2192 the effective craft (ch.8) \u2192 the synthesis (ch.9)",
+   "the world census recited: 5 members, 3 trails (Kalsubai 1,646 m / Harishchandragad 1,422 m / Rajgad 1,318 m), the 4,386-meter roster; the fees 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400, the honest mean 2,080 \u2014 the numbers that carried every chapter",
+   "the type machinery and the robustness recited: the Guide discount 2,400 \u00d7 0.8 = 1,920 both guides (sum 3,840); the abstract Trip census DayTrip 500 \u00d7 12 = 6,000, Expedition 450 \u00d7 10 + 2,500 = 7,000, together 13,000; the refund walk 8 days \u2192 500, 3 days \u2192 250, day-of-departure refused; the ratings {4, 5, 4, 5, 3} sum 21 mean 4.2; the roster file 5 lines",
+   "the library spine and the concurrency recited: the sorted walk Rajgad 1,318 \u2192 Harishchandragad 1,422 \u2192 Kalsubai 1,646 (firstKey Rajgad, lastKey Kalsubai); the guides filter 2 of 5 with fees 4,800; the grouping Pune 2 / Delhi 2 / Nashik 1; the broken counter (each desk 1,000, the honest 2,000, the broken fewer-that-varies); the tiny walk 41 \u2192 42/42 with one lost of the honest 43; the Futures merging 6,000 + 7,000 = 13,000",
+   "the craft and the disciplines beside: the builder itinerary 500 \u00d7 12 + 2,400 = 8,400 with the with-pattern sibling 9,400; the Integer cache \u2212128 to 127 (100 true, 200 false); the six disciplines on one strip \u2014 catch or declare; the reverse close order; the 5 equals laws + the hash law; the five happens-before rules; the recipe; red-green-refactor. The platform on one page, honestly: what the reader now owns"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>list>figure>para>callout>callout>para>example>terms>table>para>heading>para>para>equation>equation>derivation>table>para>callout>figure>para>heading>para>equation>para>table>derivation>para>table>para>equation>callout>heading>para>table>algorithm>para>para>callout>para>para>table>para>heading>para>para>equation>equation>figure>para>example>terms>para>list>para>para>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 28,
+   "list": 2,
+   "figure": 3,
+   "callout": 6,
+   "example": 2,
+   "terms": 2,
+   "table": 6,
+   "equation": 6,
+   "derivation": 2,
+   "algorithm": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "a52ca4f997175e70",
+   "4e42ab7375b6efcd",
+   "b6933c4b196098da"
+  ],
+  "quizKeys": [
+   0,
+   1,
+   1,
+   2,
+   3
+  ],
+  "exerciseAnswers": [
+   "The fees sum to 10,400 rupees; the honest mean is 2,080.",
+   "9 days \u2192 500; 3 days \u2192 250; the day of departure \u2192 refused.",
+   "The guides pay 1,920 each, 3,840 together; the trips pay 6,000 and 7,000, totalling 13,000.",
+   "Rajgad 1,318 \u2192 Harishchandragad 1,422 \u2192 Kalsubai 1,646; the guides filter 4,800; the grouping Pune 2 / Delhi 2 / Nashik 1.",
+   "The counter: honest 2,000, raced fewer-and-varies; the walk: honest 43, raced 42; the merge: 13,000.",
+   "8,400 for the built itinerary; 9,400 for the 14-seat sibling; the cache spans \u2212128 to 127."
+  ],
+  "termNames": [
+   "Platform",
+   "The JVM contract",
+   "Census",
+   "Witness",
+   "The arc",
+   "Synthesis",
+   "Telescoping constructor",
+   "Builder",
+   "The with-pattern",
+   "The Integer cache",
+   "Immutable object",
+   "Discipline"
+  ],
+  "tableShapes": [
+   [
+    4,
+    10
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    3
+   ]
+  ]
+ },
+ "lesson_9.2": {
+  "number": "9.2",
+  "title": "The Craft Census",
+  "id": "jav-craft-census",
+  "prereq": [
+   "jav-platform-one-page"
+  ],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-ej3e",
+   "cs-jav-jcip",
+   "cs-jav-tij4e"
+  ],
+  "concepts": [
+   "the exam census: everything the book taught, priced the way the registers ask it; THE EIGHT QUESTION SHAPES: the constructor order (chs 3-4), the dispatch (ch.4), the erasure verdict (ch.4), the close order + suppressed (ch.5), the pipeline laziness (ch.6), the lost update (ch.7), the Integer cache (ch.8), the boxed comparison (ch.8)",
+   "THE PREDICT-THE-OUTPUT BATTERY: the constructor-order walk (the static counter to 5, the super rungs first); the dispatch verdict (a Member variable holding a Guide answering 1,920 through the override); the erasure verdict (both lists java.util.ArrayList at runtime); the close-order walk (two resources closed reverse, the suppressed rider)",
+   "THE FIND-THE-BUG BATTERY: the empty catch (EJ 77); the forgotten close; the for-each remove (the ConcurrentModificationException); the blind Optional get; the null-returning find; the mutable key; the exposure bug; the this-escape \u2014 eight traps with their one-line fixes",
+   "THE RECOGNITION BATTERY: override vs overload; checked vs unchecked; the O-table (ArrayList get O(1), HashSet contains O(1), TreeMap O(log n)); PECS; the five happens-before rules; the three concurrent collections; THE CENSUS TABLE: 8 shapes + 8 traps + 6 families = 22 rows, every row carrying its unit and its pinned witness",
+   "the close: the OCA/OCP registers named for the whole book (the Java SE Programmer I covers chs 1-6; the Programmer II covers chs 4-8; the AP CS A units ride chs 1-4); the study method recited (the week plans of the eight reviews); the doorstep to the final review"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>callout>table>para>figure>terms>heading>para>para>algorithm>algorithm>example>table>callout>para>para>algorithm>table>para>para>algorithm>table>para>para>algorithm>table>callout>heading>para>figure>para>algorithm>para>algorithm>para>algorithm>para>algorithm>para>table>example>heading>para>para>list>para>table>para>list>para>list>callout>para>equation>table>para>derivation>table>formula>heading>para>para>figure>para>para>callout>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 29,
+   "callout": 5,
+   "table": 9,
+   "figure": 3,
+   "terms": 1,
+   "algorithm": 9,
+   "example": 2,
+   "list": 3,
+   "equation": 1,
+   "derivation": 1,
+   "formula": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "e88abc946656d678",
+   "280457c6806bc707",
+   "c3aa502eb7d25dac"
+  ],
+  "quizKeys": [
+   3,
+   0,
+   0,
+   1,
+   2
+  ],
+  "exerciseAnswers": [
+   "Closed B then A \u2014 the reverse of creation; the caller catches the primary ledger torn; log jam rides alongside as suppressed, carried out by getSuppressed()[0].",
+   "Nothing runs and zero passes happen with no terminal; with .count() appended, one pass runs, count answers 2 (Asha and Esha), and the two guides\u2019 fees total 4,800.",
+   "The trap is the for-each remove; the hidden iterator detects the mid-loop structural change and throws on the next ask; the fix is roster.removeIf(m -> m.getTier() == 'M'); and 4 of 5 members remain.",
+   "Asha\u2019s newborn carries name Asha, age 34, city Pune, tier G, fee 2,400, km 412, leadCount 3 \u2014 the six parent fields assigned in the Member room before the Guide body ran. The console prints the two Guide constructions parent-line-first; count ends at 5.",
+   "The failed sequence is the non-atomic read-modify-write; the counter holds 42 with the honest 43 never arriving; the lock door and the CAS door both restore honesty, and at scale the two desks\u2019 1,000-each totals land as the honest 2,000.",
+   "8 + 8 + 6 = 22 rows. The ratings: {4, 5, 4, 5, 3}, sum 21, average 4.2. The whole roster: count 5, sum 10,400, mean 2,080. The OCP bills chs 4-8; the OCA chs 1-6; the AP units chs 1-4 \u2014 so chs 4-6 are billed on two registers at once."
+  ],
+  "termNames": [
+   "Question shape",
+   "Pinned witness",
+   "The census table",
+   "Predict-the-output battery",
+   "Find-the-bug battery",
+   "Recognition battery",
+   "The registers (OCA / OCP)",
+   "AP CS A"
+  ],
+  "tableShapes": [
+   [
+    3,
+    8
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    22
+   ],
+   [
+    4,
+    2
+   ]
+  ]
+ },
+ "lesson_9.R": {
+  "number": "9.R",
+  "title": "Unit 9 Completion Review \u2014 and the Book Closes",
+  "id": "jav-unit-9-completion-review",
+  "prereq": [
+   "jav-platform-one-page",
+   "jav-craft-census"
+  ],
+  "sources": [
+   "cs-jav-cj12e",
+   "cs-jav-ej3e",
+   "cs-jav-jcip",
+   "cs-jav-tij4e"
+  ],
+  "concepts": [
+   "the unit census: 2 content seats + review = 3 lessons; THE BOOK CLOSES at 9 of 9 / 38 lessons; the book census recited: the platform chapter (4 lessons), the vocabulary chapter (6), the objects chapter (4), the type machinery (4), the robustness machinery (4), the library spine (4), the concurrency craft (5), the effective craft (4), the synthesis (3)",
+   "THE FOUR POLES CASHED: Core Java 12e (the reference arc), Thinking in Java 4e (the WHY pole), Effective Java 3e (the idioms), Java Concurrency in Practice (the craft) \u2014 the book\u2019s provenance recited; THE SYNTHESIS STRIP: the whole book\u2019s most-quoted witnesses on one bar \u2014 4,386 the roster; 10,400 / 2,080 the fees; 1,920 the discount; 6,000 / 7,000 / 13,000 the trips; 500 / 250 the refunds; 21 / 4.2 the ratings; 2,000 / 43 the counter; 8,400 / 9,400 the itineraries \u2014 the strip\u2019s sum 52,400",
+   "the unit review: the platform-on-one-page walk and the craft census recited; the exam craft: one worked predict-the-output, one find-the-bug, one recognition \u2014 each a 4+ step chain; the OCA/OCP registers named",
+   "THE DOORSTEPS: Backend Engineering\u2019s Spring ecosystem (the dependency-injection world of 8.1 cashed into the framework; the annotations of 5.3 cashed into the wiring); the JVM\u2019s modern language family named \u2014 Kotlin, Groovy, Scala (the same bytecode, the same platform)",
+   "THE CLOSE: the shelf resumes \u2014 the DBMS book waits at 2 of 10 with its ch.3 bank standing (the SKS 7e arc); the CS shelf\u2019s remaining planned books continue per the standing never-stop directive; the reader\u2019s hand-off \u2014 the server doorstep, the idioms in production, the next book; the book\u2019s last word priced on the world that carried it"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>para>example>figure>table>callout>terms>heading>para>para>para>callout>heading>para>para>para>equation>table>heading>para>para>list>list>list>para>algorithm>list>para>algorithm>list>para>list>callout>heading>para>para>para>figure>example>heading>para>para>para>callout>terms>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 22,
+   "example": 2,
+   "figure": 2,
+   "table": 2,
+   "callout": 4,
+   "terms": 2,
+   "equation": 1,
+   "list": 6,
+   "algorithm": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "e4d307bed8e8a675",
+   "5999daf3165b0591"
+  ],
+  "quizKeys": [
+   1,
+   2,
+   2,
+   0,
+   4
+  ],
+  "exerciseAnswers": [
+   "Nine chapters \u2014 4, 6, 4, 4, 4, 4, 5, 4, 3 \u2014 total 38 lessons; the book closes at 9 of 9, every chapter carrying its standing witness.",
+   "The twelve witnesses \u2014 4,386; 10,400; 2,080; 1,920; 13,000; 500; 250; 21; 2,000; 43; 8,400; 9,400 \u2014 sum 52,400; the ratings\u2019 mean 4.2 rides as a label and the trips\u2019 6,000 and 7,000 as components of the counted 13,000.",
+   "Five members (fees 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400, mean 2,080); three trails (1,646 + 1,422 + 1,318 = 4,386 metres) \u2014 the club census whole.",
+   "8 + 8 + 6 = 22 rows \u2014 the shapes from the constructor order to the boxed comparison, the bugs from the empty catch to the this-escape, the families from override versus overload to the three concurrent collections.",
+   "member 1 \u00b7 member 2 \u00b7 guide 2 \u00b7 member 3 \u00b7 member 4 \u00b7 guide 4 \u00b7 member 5 \u2014 the static counter ends at 5, the super rung printing before each Guide line.",
+   "1920 \u00b7 true \u00b7 false \u00b7 8400 9400 \u2014 the override\u2019s discount, the cache\u2019s range \u2212128 to 127, and the builder\u2019s two totals, the original untouched by its sibling\u2019s rebirth.",
+   "500 (8 days out), 250 (3 days out), refused on the day \u2014 the honoured refunds sum 750; the ratings sum 21 with the mean 4.2.",
+   "The honest counter 2,000 (the broken run lands fewer, varying); the tiny walk from 41 lands 42 / 42 against the honest 43; the Futures merge 6,000 + 7,000 = 13,000.",
+   "The Spring ecosystem (the DI of 8.1, the annotations of 5.3); the JVM language family \u2014 Kotlin, Groovy, Scala \u2014 sharing the same bytecode and platform; and the shelf\u2019s next book, the DBMS volume at 2 of 10 with its ch.3 bank standing.",
+   "Recognition (name the family), predict-the-output (walk every line), find-the-bug (name the law, write the repair); the OCA covers chs 1-6, the OCP chs 4-8, and the AP CS A units ride chs 1-4.",
+   "The DBMS book waits at 2 of 10 with its ch.3 bank standing (the SKS 7e arc); the shelf continues per the never-stop directive; the hand-off runs the server doorstep, the idioms in production and the next book.",
+   "The strip sums 52,400 over its twelve witnesses; the six disciplines \u2014 catch or declare, the reverse close order, the 5 equals laws plus the hash law, the five happens-before rules, the creation recipe, red-green-refactor \u2014 walked the whole arc; the book closes priced on the world that carried it."
+  ],
+  "termNames": [
+   "unit census",
+   "book census",
+   "completion review",
+   "provenance",
+   "the four poles",
+   "the synthesis strip",
+   "the doorstep",
+   "the registers",
+   "the never-stop directive",
+   "the hand-off",
+   "the SKS 7e arc"
+  ],
+  "tableShapes": [
+   [
+    4,
+    9
+   ],
+   [
+    4,
+    13
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "9.1": 7838,
+  "9.2": 10995,
+  "9.R": 10332
+ }
+}

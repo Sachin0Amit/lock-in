@@ -1,0 +1,83 @@
+lesson_1.R
+{
+ "number": "1.R",
+ "title": "Unit 1 Completion Review",
+ "id": "jav-unit-1-completion-review",
+ "prereq": [
+  "jav-the-jvm-contract",
+  "jav-design-bets-priced",
+  "jav-first-program-toolchain"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ap-csa"
+ ],
+ "concepts": [
+  "the unit census: the contract (1 source \u2192 1 class \u2192 1 banner; 3 machines one banner; 0xCAFEBABE 4 bytes; 3 JIT tiers; 5 services), the bets (11 buzzwords, 6 removals + 3 additions), the first program (the signature priced, 6 tools, the honest diagnostics)",
+  "the concept map walked edge by edge (8 edges: javac, .class, the verifier, the class loader, the JIT, the GC, main, println) \u2014 the banner\u2019s journey told as pipeline then as bets",
+  "the exam craft: the role question (compiler vs launcher vs verifier vs JIT), the signature question (which keyword missing \u2192 which break), the diagnostic question \u2014 each with its answer strategy",
+  "the week plan: one seat per day (4 days), the map redrawn from memory on day 5, the doorstep on day 6",
+  "the doorstep: chapter 2 The Fundamental Structures \u2014 types (the primitives/references two worlds), operators, selection and iteration, strings\u2019 immutability, arrays incl. the AP-style 2D craft, and the algorithmic spine (searching, sorting, recursion)"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>para>para>algorithm>list>callout>example>heading>para>figure>para>para>table>callout>para>terms>heading>para>callout>para>example>para>para>table>para>heading>para>figure>para>para>para>callout>para>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 4,
+  "para": 20,
+  "algorithm": 1,
+  "list": 1,
+  "callout": 4,
+  "example": 2,
+  "figure": 2,
+  "table": 2,
+  "terms": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "c1dfc8fa58c69862",
+  "be52efa06abf8b93"
+ ],
+ "quizKeys": [
+  2,
+  0,
+  4,
+  3,
+  2
+ ],
+ "exerciseAnswers": [
+  "5 services: class loading + verification (the verifier, the class loader), garbage collection (the GC), JIT compilation (the JIT, 3 tiers: interpreter \u2192 C1 \u2192 C2), thread scheduling, security.",
+  "11 buzzwords (Simple first, Architecture-Neutral sixth, Dynamic eleventh) \u00b7 6 removals (pointers, operator overloading, unsigned types, goto, header files, malloc/free) \u00b7 3 additions (the GC, interfaces, checked exceptions).",
+  "javac compiles \u00b7 java launches \u00b7 javadoc documents \u00b7 jar packages \u00b7 jshell reads-evaluates-prints (2 + 2 \u2192 4, /exit) \u00b7 jdb debugs; the walk uses javac then java.",
+  "1 class \u00b7 1 method (main) \u00b7 1 statement \u00b7 a 40-character banner \u2014 Sahyadri Trek Club - 5 members, 3 trails.",
+  "The two-command walk leaves WelcomeStc.class on disk; the single-file launch (Java 11+) compiles in memory and leaves no class file in the directory.",
+  "(a) exactly 1 error, pointing at the NEXT line \u00b7 (b) the public-class/file-name mismatch refuses to compile \u00b7 (c) NoClassDefFoundError \u2014 the runtime classpath miss.",
+  "Platform: the verifier, the GC, the JIT, thread scheduling, the launcher\u2019s spin-and-call. Language: the pointer ban, checked exceptions\u2019 recovery list, the reserved goto, the file-name law, one superclass + many interfaces.",
+  "Each machine needs a JVM; the class file carries no machine code (0xCAFEBABE first, then bytecode); the JIT translates per machine on the interpreter \u2192 C1 \u2192 C2 ladder; 3 runs, 1 identical 40-character banner.",
+  "(a) the verifier checks first; the JIT translates hot methods \u00b7 (b) static \u00b7 (c) the java welcomestc launch \u2014 the other two never reach the JVM.",
+  "GC \u2014 solves: leaks (the 3 abandoned of 12 records reclaimed, zero free calls); charges: pauses and the collector\u2019s own overhead. Checked exceptions \u2014 solve: forgotten recovery; charge: ceremony, with RuntimeException and Error the unchecked escape.",
+  "Died: the applet, the browser plug-in launcher. Stayed: bytecode (0xCAFEBABE), the GC, the verifier\u2019s safety \u2014 from Oak 1991 through the 1995 SunWorld launch to Java 25 (September 2025), the current LTS, on the six-month cadence held since 2018."
+ ],
+ "termNames": [
+  "census",
+  "load-bearing sentence",
+  "the contract",
+  "bytecode",
+  "the magic number",
+  "the bets",
+  "the signature",
+  "the diagnostics read",
+  "the doorstep"
+ ],
+ "tableShapes": [
+  [
+   4,
+   8
+  ],
+  [
+   3,
+   3
+  ]
+ ],
+ "words": 8523
+}

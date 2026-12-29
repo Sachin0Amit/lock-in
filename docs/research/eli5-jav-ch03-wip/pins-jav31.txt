@@ -1,0 +1,98 @@
+lesson_3.1
+{
+ "number": "3.1",
+ "title": "The Constructor Census",
+ "id": "jav-constructor-census",
+ "prereq": [],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ej3e"
+ ],
+ "concepts": [
+  "the roster becomes a type: class Member with 6 fields (name, age, city, tier, fee, km) \u2014 5 roster objects from one blueprint; a Member variable holds a reference to a heap object (the ch.2 two-worlds echo)",
+  "the THREE-constructor census: the full 6-arg, the 3-arg convenience (fee 0, km 0 honest defaults), the no-arg \u2014 this(...) chaining keeps ONE initialization path; the compiler\u2019s free no-arg vanishes the moment you declare any constructor",
+  "the initialization ladder: static field initializers + static blocks ONCE per class \u2192 instance field initializers every object \u2192 the constructor body; the static member counter: 5 constructions leave Member.count == 5",
+  "static factories (EJ item 1): Trail.of(\"Kalsubai\", 1646) names what it builds; from/of/valueOf the conventional names; the wins priced (names, caching, instance control); the EJ builder named with its full treatment at ch.8",
+  "encapsulation: private fields + public accessors + constructors \u2014 the fee-corruption priced at the boundary; the null reference and NullPointerException; the toString discipline (the honest \"Asha (G, Pune, 412 km)\" against Member@1b6d3586)",
+  "the fee census 10,400 held through the object world (the ch.2 pin riding the constructors)"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>table>para>para>terms>figure>callout>algorithm>para>heading>para>algorithm>callout>para>algorithm>para>example>equation>table>para>para>table>para>callout>para>callout>table>heading>para>algorithm>para>figure>para>callout>example>table>para>table>callout>para>para>figure>heading>para>algorithm>table>para>para>callout>algorithm>para>heading>para>algorithm>para>para>table>para>callout>quiz>exercises",
+ "blockCounts": {
+  "heading": 5,
+  "para": 26,
+  "table": 8,
+  "terms": 1,
+  "figure": 3,
+  "callout": 8,
+  "algorithm": 7,
+  "example": 2,
+  "equation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "a512c8af9428aba9",
+  "ce69ed075a0cc681",
+  "042ca7e7e6e81282"
+ ],
+ "quizKeys": [
+  3,
+  0,
+  4,
+  2,
+  3
+ ],
+ "exerciseAnswers": [
+  "Farid: \"Farid\", 26, \"Pune\", trekker tier, fee 0, km 0. Blank form: \"Newcomer\", 18, \"Pune\", trekker tier, fee 0, km 0. The five roster fees total 10,400 rupees \u2014 the pin rides the constructors unchanged.",
+  "(a) A compile-time failure \u2014 the free no-arg constructor vanished with the first declaration. (b) It set every field to the language defaults: numbers 0, booleans false, references null. (c) Declare TripLog() by hand \u2014 the blank-form door, restored.",
+  "(a) Rung 1 \u2014 the static initializers \u2014 runs once, at class load, triggered by the first construction. (b) 7: five roster increments (the pinned 5) plus Farid and the blank form. (c) Every door chains into the 6-arg body, where the single increment lives.",
+  "(a) A public fee admits unvetted writes \u2014 one assignment drops the census 10,400 \u2192 8,000. (b) Reads, through getFee(). (c) The constructor body \u2014 the one room \u2014 and any validating mutator the club writes.",
+  "(a) Names \u2014 of names its product where a constructor cannot; instance control \u2014 a factory may return a cached instance. (b) true \u2014 both calls name the one cached object, and == compares references. (c) new always allocates: two constructions are two objects, so == reads false.",
+  "class loaded \u00b7 born: Divya \u00b7 born: Asha \u00b7 Divya (T, Delhi, 154 km) \u00b7 Asha (G, Pune, 412 km) \u00b7 count: 2 \u00b7 then NullPointerException at the getFee() call on the null reference."
+ ],
+ "termNames": [
+  "Class",
+  "Object (instance)",
+  "Instance field",
+  "State",
+  "Constructor",
+  "new operator",
+  "Constructor census"
+ ],
+ "tableShapes": [
+  [
+   6,
+   5
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   2
+  ]
+ ],
+ "words": 9598
+}

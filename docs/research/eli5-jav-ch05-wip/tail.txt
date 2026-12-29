@@ -1,0 +1,18 @@
+// ---------------------------------------------------------------------------
+// Chapter 5 export
+// ---------------------------------------------------------------------------
+
+export const chapter5: Chapter = {
+  number: 5,
+  slug: 'exceptions-and-io',
+  title: 'Exceptions, IO and Annotations',
+  summary: 'The robustness machinery: the exception hierarchy with the checked/unchecked divide priced on the club\'s own RefundDeniedException and RatingBugException (the catch-or-declare rule, the refund walk 500/250/refused, the multi-catch, the chaining, the EJ verdicts with the five standard doors), try-with-resources and the IO census (the roster file, the byte/character doors, the old way\'s three failures, the reverse close order, the suppressed exception, the Files/Path modern short doors), and the annotation wiring layer (the standing census cashed, the @interface declaration, the reflection read, the retention ladder, the naming-pattern lie priced).',
+  status: 'complete',
+  lessons: [
+  lesson51,
+  lesson52,
+  lesson53,
+  lesson5R
+  ],
+  plannedLessons: [],
+}

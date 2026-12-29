@@ -1,0 +1,99 @@
+lesson_6.R
+{
+ "number": "6.R",
+ "title": "Unit 6 Completion Review",
+ "id": "jav-unit-6-completion-review",
+ "prereq": [
+  "jav-collections-census-costs",
+  "jav-streams-declarative-pipelines",
+  "jav-optional-named-honestly"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ej3e"
+ ],
+ "concepts": [
+  "the unit census: the collections spine (the two-family split, the censuses with their orders, the sorted walk Rajgad 1,318 \u2192 Harishchandragad 1,422 \u2192 Kalsubai 1,646 with the 4,386-meter census, the O-table, the fail-fast trap), the pipelines (the lazy census, the guides 2 of 5 / 4,800, the terminals 5 / 10,400 / 2,080, the grouping Pune 2 / Delhi 2 / Nashik 1, the ratings 21 / 4.2), the honesty box (the three factories, the findFirst walks Asha / Divya / Chetan, the anti-pattern census, EJ 55)",
+  "the concept map walked edge by edge: the container \u2192 the order \u2192 the cost \u2192 the contract (the 3.2 cash) \u2192 the walk (Iterable) \u2192 the recipe (the stream) \u2192 the laziness \u2192 the collector \u2192 the absence (the Optional box) \u2192 the honesty; the map redrawn as a table: seat | the law it taught | the pinned witness",
+  "the exam craft: the recognition (which collection for which job \u2014 five jobs priced), the predict-the-output (the pipeline: what runs, how many times; the laziness: a filter without a terminal does nothing), the find-the-bug (the for-each remove; the Optional.get blind; the mutable key) \u2014 the OCA/OCP registers named",
+  "the week plan: one seat per day (3 days), the map redrawn, the doorstep on day 5",
+  "the doorstep: ch.7 Concurrency: the JVM Craft \u2014 atomicity and visibility priced on a broken counter, the memory model\u2019s happens-before, immutability and safe publication, the executors, the concurrent collections (this chapter\u2019s census made thread-safe)"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>table>para>para>table>para>table>para>para>para>para>callout>equation>algorithm>callout>terms>example>figure>heading>para>para>para>para>para>table>callout>heading>para>para>list>table>algorithm>example>callout>para>algorithm>example>para>list>heading>para>figure>para>para>algorithm>para>para>terms>quiz>exercises",
+ "blockCounts": {
+  "heading": 4,
+  "para": 23,
+  "table": 5,
+  "callout": 4,
+  "equation": 1,
+  "algorithm": 4,
+  "terms": 2,
+  "example": 3,
+  "figure": 2,
+  "list": 2,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "9a0a359747b55a3d",
+  "009e805a05b9fa55"
+ ],
+ "quizKeys": [
+  3,
+  4,
+  0,
+  1,
+  2
+ ],
+ "exerciseAnswers": [
+  "The roster: insertion order Asha, Bala, Chetan, Divya, Esha, kept forever; the trails: sorted key order Rajgad 1,318 \u2192 Harishchandragad 1,422 \u2192 Kalsubai 1,646 \u2014 firstKey Rajgad, lastKey Kalsubai.",
+  "ArrayList get O(1) \u00b7 middle insert O(n) \u00b7 LinkedList ends O(1) \u00b7 indexed get O(n) \u00b7 HashSet contains O(1) \u00b7 TreeSet and TreeMap O(log n).",
+  "5 tests \u00b7 2 passes (Asha and Esha) \u00b7 count 2 \u00b7 fees 4,800.",
+  "of \u2014 refuses null at the door; ofNullable \u2014 the honest wrap; empty \u2014 the explicit absence; the club\u2019s searches ride ofNullable or findFirst\u2019s own empty.",
+  "Rajgad 1,318 \u2192 Harishchandragad 1,422 \u2192 Kalsubai 1,646 \u00b7 firstKey Rajgad \u00b7 lastKey Kalsubai \u00b7 4,386 metres together \u00b7 the Iterator\u2019s remove() the legal door.",
+  "count 5 \u00b7 sum 10,400 \u00b7 mean 2,080 \u00b7 Pune 2 (Asha, Chetan) / Delhi 2 (Divya, Esha) / Nashik 1 (Bala).",
+  "Asha the first guide \u00b7 Divya the first Delhi member \u00b7 Chetan the tier-M member \u00b7 tier Z: Optional.empty, answered by the orElse fallback.",
+  "ArrayList \u00b7 HashSet \u00b7 TreeMap \u00b7 groupingBy \u00b7 findFirst \u2014 priced get O(1) / middle insert O(n), contains O(1), O(log n), one collector pass, one honest box.",
+  "recipe built \u00b7 2 \u00b7 done \u2014 the fired pipeline tests 5 and passes 2; the terminal-less recipe tests nothing at all.",
+  "The for-each remove \u2192 ConcurrentModificationException \u2192 the Iterator\u2019s remove(); the blind get() \u2192 NoSuchElementException \u2192 ifPresent or orElse; the mutated key \u2192 stranded in the wrong bucket \u2192 the immutable record key.",
+  "Atomicity and visibility \u00b7 happens-before \u00b7 immutability and safe publication \u00b7 the executors \u00b7 the concurrent collections \u2014 grown from the shared field, the contract discipline, the record\u2019s immutability, and this chapter\u2019s own census."
+ ],
+ "termNames": [
+  "unit census",
+  "two-family split",
+  "O-table",
+  "fail-fast discipline",
+  "laziness",
+  "Optional",
+  "concept map",
+  "recognition",
+  "predict-the-output",
+  "find-the-bug",
+  "happens-before",
+  "doorstep"
+ ],
+ "tableShapes": [
+  [
+   5,
+   5
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   5
+  ]
+ ],
+ "words": 9387
+}

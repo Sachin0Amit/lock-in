@@ -1,0 +1,80 @@
+lesson_4.2
+{
+ "number": "4.2",
+ "title": "Interfaces and Default Methods",
+ "id": "jav-interfaces-default-methods",
+ "prereq": [
+  "jav-constructor-chain-traced"
+ ],
+ "sources": [
+  "cs-jav-cj12e",
+  "cs-jav-ej3e"
+ ],
+ "concepts": [
+  "the club\u2019s contracts: Permitted (boolean canLead()) and Refundable (the refund policy); the implements walk \u2014 class Guide extends Member implements Permitted, ONE bloodline, MANY contracts (the ch.1 diamond bet cashed in code)",
+  "the interface shape: methods implicitly public abstract; fields implicitly public static final (MAX_SEATS = 24 in the contract); the abstract-class-vs-interface census (state + one bloodline vs no state + many contracts + defaults since Java 8)",
+  "DEFAULT METHODS: the Java 8 evolution problem (adding a method to a published interface would break every implementor) solved by the default keyword; the walk refundPercent(8) = 100 (full), refundPercent(3) = 50 (half)",
+  "THE DIAMOND OF DEFAULTS: two interfaces both default refundPercent \u2192 the implementing class MUST override (the compiler refuses the ambiguity); the resolution walk (the class picks, or delegates as Refundable.super.refundPercent(days)); the ch.1 diamond-of-state contrast \u2014 interfaces carry no state, so only the method diamond exists and it is resolved explicitly",
+  "the functional + sealed census: exactly ONE abstract method (Runnable, Comparator, the club\u2019s Permitted; @FunctionalInterface verifies); sealed interface Permitted permits Guide, Trekker (Java 17 \u2014 the subtypes enumerated, the surprise subclass refused at compile time); the roster implements census (Guide: 2 contracts; the ordinary Trekker: Refundable only)"
+ ],
+ "objectivesCount": 5,
+ "blockKindSeq": "heading>para>para>para>algorithm>para>terms>algorithm>para>para>para>figure>para>para>callout>heading>para>para>para>table>para>callout>para>heading>para>callout>para>algorithm>para>formula>para>example>derivation>para>heading>para>algorithm>figure>para>algorithm>example>para>para>callout>para>heading>para>para>algorithm>para>terms>heading>para>algorithm>figure>para>para>table>callout>para>quiz>exercises",
+ "blockCounts": {
+  "heading": 6,
+  "para": 31,
+  "algorithm": 7,
+  "terms": 2,
+  "figure": 3,
+  "callout": 5,
+  "table": 2,
+  "formula": 1,
+  "example": 2,
+  "derivation": 1,
+  "quiz": 1,
+  "exercises": 1
+ },
+ "svgAndImageHashes": [
+  "09d3cd38aa748423",
+  "ba1be4b0c9fa90c9",
+  "67fcd0a7b08d0be2"
+ ],
+ "quizKeys": [
+  3,
+  4,
+  2,
+  1,
+  2
+ ],
+ "exerciseAnswers": [
+  "refundPercent(8) = 100 and refundPercent(3) = 50; the refunds are 6,000 rupees for the Kalsubai DayTrip and 3,500 rupees for the Harishchandragad Expedition.",
+  "Methods are implicitly public abstract; fields are implicitly public static final; an implementor body missing public is a compile error for weakening access.",
+  "Guide signs 2 contracts (Permitted, Refundable); the ordinary Trekker signs Refundable only; the permit-holders are Asha and Esha \u2014 2 of 5 members; the cap is MAX_SEATS = 24, declared in the contract.",
+  "Before the repair it does not compile \u2014 the clash must be overridden; after the Refundable.super delegation the answers are 100 and 50; after the MonsoonRefundable.super delegation both answers are 100.",
+  "Runnable (run), Comparator (compare) and Permitted (canLead) each pass with one abstract method; Refundable fails with zero; the equals redeclaration never counts.",
+  "Porter does not compile \u2014 it is not in the permits list; Trekker stays legal with Refundable only, its seat reserved; each named subtype must declare final, sealed or non-sealed \u2014 non-sealed reopens subclassing below it."
+ ],
+ "termNames": [
+  "Interface",
+  "Contract method",
+  "implements",
+  "Implementor",
+  "Bloodline (extends)",
+  "Constant",
+  "Functional interface",
+  "@FunctionalInterface",
+  "Sealed interface",
+  "permits clause",
+  "non-sealed"
+ ],
+ "tableShapes": [
+  [
+   3,
+   6
+  ],
+  [
+   5,
+   3
+  ]
+ ],
+ "words": 8602
+}
