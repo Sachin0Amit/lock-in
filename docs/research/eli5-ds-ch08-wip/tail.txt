@@ -3,7 +3,7 @@ export const chapter8: Chapter = {
   number: 8,
   slug: 'graphs-and-sets',
   title: 'Graphs and Sets',
-  summary: 'The graph idea with its vocabulary (cross-referenced to Discrete Mathematics’ theory), the representation census (adjacency matrix versus list priced on space and degree queries), depth-first and breadth-first traversals as structure discipline, and the disjoint-set/union-find structure with its near-constant craft.',
+  summary: 'A graph is dots joined by lines. Stations and tracks. The chapter learns its words: vertex, edge, degree, path, cycle. Then two homes for a graph: a big square matrix, or a short list of neighbours. Each has a price. Then two ways to walk it: breadth-first with a queue, depth-first with a stack. Last comes union-find. It answers one question fast: are these two dots already connected?',
   status: 'complete',
   lessons: [
   lesson81,

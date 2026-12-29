@@ -526,50 +526,50 @@ function ds81ComponentSvg(): string {
 export const blocks81a: Block[] = [
   {
     kind: 'para',
-    text: 'Every structure this book has built so far has carried a line or a tree inside it. Chapter 2’s array was a line of numbered slots; chapter 3’s linked list was a line of pointers; chapter 4’s queue and stack were lines with service laws; chapter 5’s binary search tree was a hierarchy — every node one parent, no child pointing back, the tree law $n - 1$ holding the edge count down; chapter 6’s heap was that tree flattened into an array; chapter 7’s hash table scattered its keys and chained its collisions into little lines again. Seven chapters, and never once did the data point backwards: every arrow ran strictly forward or strictly down, and the loop — the most natural shape in the world — was forbidden by law. This chapter lifts the ban. The structure that arrives with the monsoon is a **network**: anything joined to anything, cycles welcome, and it is the most general shape the book owns. So general, in fact, that every earlier structure is a special case of it — which is exactly why it had to come last.',
+    text: 'Every structure this book has built so far has carried a line or a tree inside it. Chapter 2’s array was a line of numbered slots. Chapter 3’s linked list was a line of pointers. Chapter 4’s queue and stack were lines with service laws. Chapter 5’s binary search tree was a hierarchy — every node one parent, no child pointing back, the tree law $n - 1$ holding the edge count down. Chapter 6’s heap was that same tree flattened into an array. Chapter 7’s hash table scattered its keys and chained its collisions into little lines again. That is seven chapters — seven chapters of straight lines and tidy trees. And never once did the data point backwards. Every arrow ran strictly forward or strictly down. The loop — the most natural shape in the world — was forbidden by law. This chapter lifts the ban. The structure that arrives with the monsoon is a **network** — anything joined to anything, and cycles are welcome. It is the most general shape the book owns. So general, in fact, that every earlier structure is a special case of it. That is exactly why it had to come last.',
   },
   {
     kind: 'para',
-    text: 'The world is one the book has ridden before, seen now from a new side. The Amba Valley Railway — whose booking desk filled chapter 7’s tables and whose freight yard stacked chapter 6’s heaps — runs eight stations through the valley, and every monsoon the maintenance gangs walk the line and bring the same artefact back to the office: the maintenance map. This year’s map holds eight stations — Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan and Hadshi — joined by eleven two-way tracks. The map is a drawing on paper, and it is also, unchanged, a piece of data: nothing must be added, removed or re-encoded to make it this chapter’s structure. That one fact — **the drawing is the data** — is the graph idea, and it deserves a slow walk, because everything the chapter will later do to the network — store it, walk it, ask whether it survived the flood — is already sitting in the map as drawn.',
+    text: 'The world is one the book has ridden before, seen now from a new side. The Amba Valley Railway — whose booking desk filled chapter 7’s tables and whose freight yard stacked chapter 6’s heaps — runs eight stations through the valley. Every monsoon the maintenance gangs walk the line. They bring the same artefact back to the office: the maintenance map. This year’s map holds eight stations — Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan and Hadshi — joined by eleven two-way tracks. The map is a drawing on paper. It is also, unchanged, a piece of data. Two things at once — a picture and the data itself. Nothing must be added, removed or re-encoded to make it this chapter’s structure. Say that fact once more, slowly, because it is the big one: **the drawing is the data**. That is the graph idea, and it deserves a slow walk. Everything the chapter will later do to the network — store it, walk it, ask whether it survived the flood — is already sitting in the map as drawn.',
   },
   {
     kind: 'para',
-    text: 'The lesson’s road runs in five stops, worth naming before boarding. First, the network arrives: the map read as a structure — the stations become vertices, the tracks become edges, and the census of 8 and 11 is taken once and for all. Second, the vocabulary census: the eight words the whole chapter rides — vertex, edge, degree, adjacency, path, cycle, connected, component — each defined at its first use and each witnessed immediately on this map, never in the abstract. Third, the handshake: the degree census summed to 22, and the reason that sum is always exactly twice the track count. Fourth, the cycle witness: the ring of five stations — the walk chapter 5’s tree law forbids — and the honest accounting of the four surplus tracks the ring announces. Fifth, the connectivity census: the whole network shown to be one component, seven tracks doing the joining while four are refused as redundant — and the door that opens on lesson 8.2’s question of how such a map should be stored at all.',
+    text: 'The lesson’s road runs in five stops, and they are worth naming before boarding. First, the network arrives: the map read as a structure. The stations become vertices, the tracks become edges, and the census of 8 and 11 is taken once and for all. Second, the vocabulary census: the eight words the whole chapter rides — vertex, edge, degree, adjacency, path, cycle, connected, component. Each word is defined at its first use. Each is witnessed immediately on this map, never in the abstract. Third, the handshake: the degree census summed to 22, and the reason that sum is always exactly twice the track count. Fourth, the cycle witness: the ring of five stations — the walk chapter 5’s tree law forbids — and the honest accounting of the four surplus tracks the ring announces. Fifth, the connectivity census: the whole network shown to be one component. Seven tracks do the joining, four are refused as redundant — and the door opens on lesson 8.2’s question of how such a map should be stored at all.',
   },
 
   { kind: 'heading', text: 'The network arrives — the map IS the drawing' },
 
   {
     kind: 'para',
-    text: 'Unroll the map the way the gangs drew it. Eight stations: Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan and Hadshi. Eleven two-way tracks join them, and the office keeps the tracks in a **register**, alphabetical by the first-named station: Ambavane–Bhorgiri, Ambavane–Cheladi, Ambavane–Fagane, Bhorgiri–Dhamane, Cheladi–Ekveera, Cheladi–Hadshi, Dhamane–Ekveera, Dhamane–Ghodegoan, Ekveera–Fagane, Fagane–Ghodegoan, Hadshi–Ghodegoan. That register order is not decoration. The lesson returns to it twice — once to count degrees off it, once to walk the closing connectivity census along it — so it is fixed here, once, in one place, and trusted afterwards. And the register is honest in two negative ways worth saying at the door: no track names one station twice, and no two tracks name the same pair of stations — the map has no self-tracks and no doubled tracks, which is exactly why a track can be named by its two ends alone.',
+    text: 'Unroll the map the way the gangs drew it. Eight stations: Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan and Hadshi. Eleven two-way tracks join them. The office keeps the tracks in a **register** — a written list, alphabetical by the first-named station: Ambavane–Bhorgiri, Ambavane–Cheladi, Ambavane–Fagane, Bhorgiri–Dhamane, Cheladi–Ekveera, Cheladi–Hadshi, Dhamane–Ekveera, Dhamane–Ghodegoan, Ekveera–Fagane, Fagane–Ghodegoan, Hadshi–Ghodegoan. That register order is not decoration. The lesson returns to it twice. Once to count degrees off it. Once to walk the closing connectivity census along it. So it is fixed here, once, in one place, and trusted afterwards. And the register is honest in two negative ways, worth saying at the door. No track names one station twice. And no two tracks name the same pair of stations. The map has no self-tracks and no doubled tracks. That is exactly why a track can be named by its two ends alone. Keep the register close — it is the lesson’s backbone.',
   },
   {
     kind: 'para',
-    text: 'Now make the move that defines the structure. Rub away the valley, the monsoon, the rails and the gang names, and keep only what the register records: eight named points, and eleven pairs of them joined. The points are **vertices** (the stations); the joins are **edges** (the tracks); and the whole artefact — vertices, edges, nothing else — is a **graph**. Nothing was abstracted away and nothing needs to be added back: the maintenance map, as drawn, with its ink and its fold lines, IS the graph. The drawing and the data are the same object. This deserves a slow sentence, because it is the founding move of the chapter. An array was never a picture of anything — it was a rule for storage. A tree was a picture of a relation, parent to child, that still had to be stored somehow. A graph is the first structure in this book whose drawing carries the entire content: which vertices, which edges — there is nothing more to know, and the paper knows it all.',
+    text: 'Now make the move that defines the structure. Rub away the valley, the monsoon, the rails and the gang names. Keep only what the register records: eight named points, and eleven pairs of them joined. The points are **vertices** — the grown-up word for stations. The joins are **edges** — the grown-up word for tracks. And the whole artefact — vertices, edges, nothing else — is a **graph**. Nothing was rubbed away that the data needed. Nothing has to be added back. The maintenance map, as drawn, with its ink and its fold lines, IS the graph. The drawing and the data are the same object. This deserves a slow sentence, because it is the founding move of the chapter. An array was never a picture of anything — it was a rule for storage. A tree was a picture of a relation, parent to child, and that relation still had to be stored somehow. A graph is the first structure in this book whose drawing carries the entire content. Which vertices? Which edges? There is nothing more to know, and the paper knows it all.',
   },
   {
     kind: 'para',
-    text: 'The drawing deserves two conventions fixed here, because the whole chapter reuses this map and both conventions will be leaned on. First: where two tracks cross in the drawing — as Ekveera–Fagane crosses Cheladi–Hadshi in the middle of the map — the crossing is a crossing of ink, never a junction. No station sits at it, no track ends there, and the small hop in the drawing marks the pass-over honestly. Second: a track whose two ends sit far apart in the drawing — Dhamane to Ghodegoan, with Ekveera and Hadshi standing between — is drawn as an arc running beneath the band, joining its two ends and nobody else. The curve is the paper’s business; the track is still one track with two ends. With those two conventions the map can be drawn once and trusted forever, and the figure below is that drawing — the one every later lesson walks on.',
+    text: 'The drawing deserves two conventions fixed here, because the whole chapter reuses this map. First: where two tracks cross in the drawing, the crossing is a crossing of ink — never a junction. Ekveera–Fagane crosses Cheladi–Hadshi in the middle of the map. No station sits at that crossing. No track ends there. The small hop in the drawing marks the pass-over honestly. Second: a track whose two ends sit far apart in the drawing is drawn as an arc running beneath the band. Dhamane to Ghodegoan is that track, with Ekveera and Hadshi standing between. The arc joins its two ends and nobody else. The curve is the paper’s business. The track is still one track with two ends. With those two conventions the map can be drawn once and trusted forever. The figure below is that drawing — the one every later lesson walks on.',
   },
   {
     kind: 'figure',
-    caption: 'The monsoon maintenance map drawn as the graph it already is: the eight labelled stations as vertices — Ambavane at the top; Bhorgiri, Cheladi and Fagane across the middle; Dhamane, Ekveera, Hadshi and Ghodegoan along the bottom — joined by the eleven tracks as edges, the ring of five (Ambavane → Cheladi → Hadshi → Ghodegoan → Fagane → Ambavane) drawn blue. The Ekveera–Fagane track hops over Cheladi–Hadshi at a marked crossing — a crossing, never a junction — and the Dhamane–Ghodegoan track runs as the under-band arc. Census strip: 8 stations · 11 tracks · one component.',
+    caption: 'The monsoon maintenance map drawn as the graph it already is. The eight labelled stations are the vertices — Ambavane at the top; Bhorgiri, Cheladi and Fagane across the middle; Dhamane, Ekveera, Hadshi and Ghodegoan along the bottom. The eleven tracks are the edges, and the ring of five (Ambavane → Cheladi → Hadshi → Ghodegoan → Fagane → Ambavane) is drawn blue. The Ekveera–Fagane track hops over Cheladi–Hadshi at a marked crossing — a crossing, never a junction. The Dhamane–Ghodegoan track runs as the under-band arc. Census strip: 8 stations · 11 tracks · one component.',
     svg: ds81NetworkSvg(),
   },
   {
     kind: 'terms',
     items: [
-      { term: 'graph', def: 'A structure made of two sets and nothing else: a set V of vertices and a set E of edges, each edge an unordered pair of vertices. The maintenance map is a graph with 8 vertices and 11 edges — and the map IS the drawing: the paper carries the whole structure.' },
-      { term: 'vertex', def: 'A station of the network — one of the eight named points. The words station and vertex are interchangeable in this chapter; the census reads |V| = 8.' },
-      { term: 'edge', def: 'A track of the network — a join between exactly two vertices, unordered: the track Ambavane–Bhorgiri and the track Bhorgiri–Ambavane are the same edge. The census reads |E| = 11.' },
-      { term: 'undirected graph', def: 'A graph whose edges carry no direction — every track can be ridden both ways, and adjacency runs equally in both directions. The maintenance map is undirected; a one-way system would need directed edges, a door this chapter names but does not walk through.' },
-      { term: 'self-track (loop)', def: 'An edge joining a vertex to itself — a track from a station back to the same station. The maintenance map has none: no station is its own neighbour, a fact lesson 8.2 will meet again as the empty diagonal of the map’s square-table storage.' },
-      { term: 'parallel edges', def: 'Two edges joining the same pair of vertices — a doubled track. The map has none: each pair of stations shares at most one track, which is why the register can name a track by its two ends alone.' },
+      { term: 'graph', def: 'A structure made of two sets and nothing else: a set V of vertices and a set E of edges, each edge an unordered pair of vertices. In five-year-old words: dots joined by lines in pairs. The maintenance map is a graph with 8 vertices and 11 edges — and the map IS the drawing: the paper carries the whole structure.' },
+      { term: 'vertex', def: 'A station of the network — one of the eight named points. The words station and vertex mean the same thing in this chapter; the census reads |V| = 8.' },
+      { term: 'edge', def: 'A track of the network — a join between exactly two vertices, unordered: the track Ambavane–Bhorgiri and the track Bhorgiri–Ambavane are the same edge. Ride it either way; it is still one edge. The census reads |E| = 11.' },
+      { term: 'undirected graph', def: 'A graph whose edges carry no direction. Every track can be ridden both ways, and adjacency runs equally in both directions. The maintenance map is undirected; a one-way system would need directed edges — a door this chapter names but does not walk through.' },
+      { term: 'self-track (loop)', def: 'An edge joining a vertex to itself — a track from a station back to the same station. The maintenance map has none: no station is its own neighbour. Lesson 8.2 will meet that fact again as the empty diagonal of the map’s square-table storage.' },
+      { term: 'parallel edges', def: 'Two edges joining the same pair of vertices — a doubled track. The map has none: each pair of stations shares at most one track. That is why the register can name a track by its two ends alone.' },
     ],
   },
   {
     kind: 'table',
-    caption: 'The track register — the maintenance map’s eleven tracks in register order (alphabetical by first-named station, then by second). This order returns twice: the degree census counts off it, and the closing section’s union census walks it end to end. The initials column is the chip notation the handshake plate will reuse.',
+    caption: 'The track register — the maintenance map’s eleven tracks in register order (alphabetical by first-named station, then by second). This order returns twice: the degree census counts off it, and the closing section’s union census walks it end to end. The initials column is the chip notation the handshake plate will reuse — A for Ambavane through H for Hadshi.',
     head: ['#', 'The track in register order', 'Ends (initials)'],
     rows: [
       ['1', 'Ambavane–Bhorgiri', 'A · B'],
@@ -589,11 +589,11 @@ export const blocks81a: Block[] = [
     kind: 'example',
     title: 'Illustration 1. Take the map’s census',
     steps: [
-      'Take the register as printed — eleven tracks, each named by its two ends — and count the stations the names span: Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan and Hadshi, eight distinct names, so the vertex census is |V| = 8.',
-      'So, count the tracks themselves: the register runs 1 through 11, Ambavane–Bhorgiri through Hadshi–Ghodegoan, so the edge census is |E| = 11, and the map’s one-line summary is the pair (8, 11).',
-      'Now, check the no-duplication laws on the register: no track names one station twice (no self-tracks), and no two tracks name the same pair of stations (no parallel tracks) — all eleven pairs are distinct, which is exactly why a track can be named by its ends alone.',
-      'Check the register order itself: alphabetical by the first-named station and, where one station leads several tracks, alphabetical by the second — Ambavane’s three tracks run Bhorgiri, Cheladi, Fagane in exactly that order.',
-      'Hence the map IS the drawing: 8 vertices, 11 edges, no more and no less — every later census in the chapter (degrees, levels, components) is a new way of counting this same pair (8, 11).',
+      'Take the register as printed — eleven tracks, each named by its two ends. Count the stations the names span: Ambavane, Bhorgiri, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan and Hadshi — eight distinct names. So the vertex census is |V| = 8.',
+      'So, count the tracks themselves: the register runs 1 through 11, Ambavane–Bhorgiri through Hadshi–Ghodegoan. The edge census is |E| = 11, and the map’s one-line summary is the pair (8, 11).',
+      'Now, check the no-duplication laws on the register. No track names one station twice — no self-tracks. No two tracks name the same pair of stations — no parallel tracks. All eleven pairs are distinct, which is exactly why a track can be named by its ends alone.',
+      'Check the register order itself: alphabetical by the first-named station and, where one station leads several tracks, alphabetical by the second — Ambavane’s three tracks run Bhorgiri, Cheladi and Fagane, in exactly that order.',
+      'Hence the map IS the drawing: 8 vertices, 11 edges, no more and no less. Every later census in the chapter (degrees, levels, components) is a new way of counting this same pair (8, 11).',
     ],
     answer: 'The maintenance map as a graph: |V| = 8 stations, |E| = 11 tracks, no self-tracks and no parallel tracks — the register order is alphabetical and returns for the degree census and the union census.',
   },
@@ -601,33 +601,33 @@ export const blocks81a: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'THE DRAWING IS THE DATA — the graph’s one luxury',
-    text: 'Every structure before this needed a translation step between the picture and the storage: the array’s sketch was never the array, and the tree’s diagram still had to become pointers. The graph needs no translation — the drawing, crossings and arcs included, carries exactly the two sets V and E. The price of the luxury is honesty about what the drawing does NOT carry: position, distance and straightness are properties of the ink, not of the graph — the Ekveera–Fagane crossing is not a station, and a shorter-looking edge is not a faster track. Which drawings count as the same graph — the isomorphism question — is a real and deep question, and the Mathematics shelf’s Discrete Mathematics volume owns it; this book borrows the vocabulary and leaves the theorems on their shelf.',
+    text: 'Every structure before this one needed a translation step between the picture and the storage. The array’s sketch was never the array. The tree’s diagram still had to become pointers. The graph needs no translation — the drawing, crossings and arcs included, carries exactly the two sets V and E. The picture and the storage are one and the same. The price of that luxury is honesty about what the drawing does NOT carry. Position, distance and straightness belong to the ink, not to the graph. The Ekveera–Fagane crossing is not a station. A shorter-looking edge is not a faster track. Which drawings count as the same graph — the isomorphism question — is a real and deep question. The Mathematics shelf’s Discrete Mathematics volume owns it. This book borrows the vocabulary and leaves the theorems on their shelf.',
   },
 
   { kind: 'heading', text: 'The vocabulary census — eight words the chapter rides' },
 
   {
     kind: 'para',
-    text: 'A structure this general earns its keep only if its words are exact, so the census is taken once, here, on the fixed map — every term defined at its first use and witnessed immediately. Begin with the word the office uses daily without naming it. The **degree** of a station is the number of tracks that touch it: Ambavane’s degree is 3, because tracks 1, 2 and 3 of the register touch it; Bhorgiri’s is 2; Hadshi’s is 2; and the full census is a column of the ledger two sections ahead. Hand in hand with degree walks **adjacency**: two stations are adjacent — each is the other’s neighbour — when some track joins them. Adjacency is the graph’s fundamental relation, the everything-else-is-built-from-this of the whole chapter, and on an undirected map it is symmetric to the letter: the track Ambavane–Bhorgiri makes Bhorgiri adjacent to Ambavane exactly as much as it makes Ambavane adjacent to Bhorgiri. Degree and adjacency determine one another — the degree is simply the number of neighbours — so a census of adjacency is already a census of degree, read one way or the other.',
+    text: 'A structure this general earns its keep only if its words are exact. So the census is taken once, here, on the fixed map. Every term is defined at its first use and witnessed immediately. Begin with the word the office uses daily without naming it. How many tracks touch Ambavane? Three — tracks 1, 2 and 3 of the register. That count is the station’s **degree** — the number of tracks that touch it. Bhorgiri’s degree is 2. Hadshi’s is 2. The full census is a column of the ledger two sections ahead. Hand in hand with degree walks **adjacency** — the neighbour relation. Two stations are adjacent — each is the other’s neighbour — when some track joins them. Adjacency is the graph’s fundamental relation: the everything-else-is-built-from-this of the whole chapter. On an undirected map it is symmetric to the letter. The track Ambavane–Bhorgiri makes Bhorgiri adjacent to Ambavane exactly as much as it makes Ambavane adjacent to Bhorgiri. Degree and adjacency determine one another. The degree is simply the number of neighbours. So a census of adjacency is already a census of degree, read one way or the other.',
   },
   {
     kind: 'para',
-    text: 'Travel needs three words, and their differences are the examination register’s favourite trap. A **walk** is any ride at all: a sequence of tracks in which each track begins where the previous one ended — Bhorgiri → Ambavane → Cheladi → Ekveera is a walk of three tracks. A **path** is a walk that repeats no station — that same ride is a path, its four stations all distinct, and its length is its track count: 3. A **cycle** is a path that closes, returning to the station it left: distinct stations, distinct tracks, and the last track delivering the rider home. The maintenance map owns a perfect one, and it is this lesson’s witness: Ambavane → Cheladi → Hadshi → Ghodegoan → Fagane → Ambavane — five tracks, five stations, closing. The distinctions bite on real rides: Ambavane → Cheladi → Ekveera → Cheladi is a legal walk, because the tracks exist, but not a path, because Cheladi repeats; and the ring above is a cycle precisely because it repeats only its first station, at the end, on purpose.',
+    text: 'Travel needs three words, and their differences are the examination register’s favourite trap. A **walk** is any ride at all: a sequence of tracks in which each track begins where the previous one ended. Bhorgiri → Ambavane → Cheladi → Ekveera is a walk of three tracks. A **path** is a walk that repeats no station. That same ride is a path — its four stations are all distinct. Its length is its track count: 3. Short and simple so far. The trap comes with the next word. A **cycle** is a path that closes, returning to the station it left. Distinct stations, distinct tracks, and the last track delivers the rider home. The maintenance map owns a perfect one, and it is this lesson’s witness: Ambavane → Cheladi → Hadshi → Ghodegoan → Fagane → Ambavane — five tracks, five stations, closing. The distinctions bite on real rides. Ambavane → Cheladi → Ekveera → Cheladi is a legal walk, because the tracks exist. But it is not a path, because Cheladi repeats. And the ring above is a cycle precisely because it repeats only its first station — at the end, on purpose.',
   },
   {
     kind: 'para',
-    text: 'The last pair of words answers the network’s own first question — can the parcels get through? Two stations are **connected** when some path runs from one to the other; a graph is connected when every pair of its stations is. A **component** is a maximal connected piece — maximal in the plain sense that no further station can be added while leaving it connected: either a station has a path into the piece, and then it is already in it, or it has none, and it belongs to some other component. The office’s claim about this year’s map is strong: all eight stations, all eleven tracks, one component. It is not obvious from the ink — the drawing crosses itself once and swings one track beneath the band — and proving it cleanly is the closing section’s whole job, where the eleven tracks are read in register order and each is made to answer one question: does this join two pieces, or does it merely rejoin what is already one?',
+    text: 'The last pair of words answers the network’s own first question — can the parcels get through? Two stations are **connected** when some path runs from one to the other. A graph is connected when every pair of its stations is. A **component** is a maximal connected piece — a family of stations that can all reach one another. Maximal in the plain sense: no further station can be added while it stays connected. Either a station has a path into the piece, and then it is already in it. Or it has none, and it belongs to some other component. A family that cannot grow any further — that is what maximal means. The office’s claim about this year’s map is strong: all eight stations, all eleven tracks, one component. It is not obvious from the ink. The drawing crosses itself once and swings one track beneath the band. Proving it cleanly is the closing section’s whole job. There, the eleven tracks are read in register order, and each is made to answer one question: does this join two pieces, or does it merely rejoin what is already one?',
   },
   {
     kind: 'terms',
     items: [
-      { term: 'degree', def: 'The number of tracks touching a station. Ambavane’s degree is 3; Bhorgiri’s and Hadshi’s are 2; the whole census sums to 22 — the handshake of the next section.' },
-      { term: 'adjacency', def: 'The symmetric relation “some track joins them”: Ambavane and Cheladi are adjacent; Ambavane and Hadshi are not, though a two-track path runs between them. The degree is the number of a station’s neighbours.' },
-      { term: 'walk', def: 'Any ride at all: a sequence of tracks in which each begins where the previous ended. Ambavane → Cheladi → Ekveera → Cheladi is a walk — legal to ride, but Cheladi repeats, so it is neither path nor cycle.' },
+      { term: 'degree', def: 'The number of tracks touching a station. In five-year-old words: how many tracks touch this station. Ambavane’s degree is 3; Bhorgiri’s and Hadshi’s are 2; the whole census sums to 22 — the handshake of the next section.' },
+      { term: 'adjacency', def: 'The symmetric relation “some track joins them”: Ambavane and Cheladi are adjacent; Ambavane and Hadshi are not, though a two-track path runs between them. The degree is simply the number of a station’s neighbours.' },
+      { term: 'walk', def: 'Any ride at all: a sequence of tracks in which each begins where the previous ended. In five-year-old words: any ride you like. Ambavane → Cheladi → Ekveera → Cheladi is a walk — legal to ride, but Cheladi repeats, so it is neither path nor cycle.' },
       { term: 'path', def: 'A walk that repeats no station. Bhorgiri → Dhamane → Ekveera is a path of length 2; its length is its track count. Ambavane reaches every station on this map by some path — that is the connected claim.' },
-      { term: 'cycle', def: 'A path that closes: distinct stations, distinct tracks, the last returning to the first. The ring of five — Ambavane → Cheladi → Hadshi → Ghodegoan → Fagane → Ambavane — is the map’s pinned witness.' },
+      { term: 'cycle', def: 'A path that closes: distinct stations, distinct tracks, the last returning to the first. In five-year-old words: a circle ride that ends where it began. The ring of five — Ambavane → Cheladi → Hadshi → Ghodegoan → Fagane → Ambavane — is the map’s pinned witness.' },
       { term: 'connected', def: 'The property that some path joins the stations in question; a graph is connected when every pair of its stations is so joined. Whether the maintenance map is connected is the closing section’s census.' },
-      { term: 'component', def: 'A maximal connected piece of the graph. The map’s census is one component; the flood of lesson 8.4 will split it into two, and the parcels question will turn on the split.' },
+      { term: 'component', def: 'A maximal connected piece of the graph. In five-year-old words: one island of stations that can all reach one another. The map’s census is one component; the flood of lesson 8.4 will split it into two, and the parcels question will turn on the split.' },
       { term: 'vertex and edge, once more', def: 'The census’s anchor pair: the stations are the 8 vertices, the tracks the 11 edges, and every other word in this lesson is defined from these two.' },
     ],
   },
@@ -649,11 +649,11 @@ export const blocks81a: Block[] = [
 export const blocks81b: Block[] = [
   {
     kind: 'para',
-    text: 'Take the census as a table, because a table is vocabulary made countable. Read each station’s neighbours off the register — the track numbers that touch it, in register order — and the whole relation lands on one plate. The count column is worth a second look before moving on: it is the degree census in disguise, one row per station, and two sections ahead it gets summed into the single most useful number in graph work. Notice also what the table does not say: nothing about distance, nothing about drawing, nothing about which neighbour is nearer — adjacency is a yes-or-no relation, eight rows of it, and that austerity is the graph’s whole personality.',
+    text: 'Take the census as a table, because a table is vocabulary made countable. Read each station’s neighbours off the register — the track numbers that touch it, in register order — and the whole relation lands on one plate. The count column is worth a second look before moving on. It is the degree census in disguise, one row per station. Two sections ahead it gets summed into the single most useful number in graph work. Notice also what the table does not say. Nothing about distance. Nothing about drawing. Nothing about which neighbour is nearer. Adjacency is a yes-or-no relation, eight rows of it, and that austerity is the graph’s whole personality. That is the whole table: who, and how many.',
   },
   {
     kind: 'table',
-    caption: 'The adjacency census — each station’s neighbours, read off the register in register order. The count column is the degree census in disguise: adjacency and degree are one data read two ways, and the next section sums that column into the handshake (A03).',
+    caption: 'The adjacency census — each station’s neighbours, read off the register in register order. The count column is the degree census in disguise: adjacency and degree are one set of facts read two ways. The next section sums that column into the handshake (A03).',
     head: ['Station', 'Its neighbours, in register order', 'The count'],
     rows: [
       ['Ambavane', 'Bhorgiri · Cheladi · Fagane', '3'],
@@ -668,15 +668,15 @@ export const blocks81b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The travel words earn a second witness round, because a fixed map is where their differences become checkable. From Bhorgiri to Fagane, two paths: Bhorgiri → Ambavane → Fagane, two tracks; and Bhorgiri → Dhamane → Ekveera → Fagane, three. Both are paths — no station repeats; neither is a cycle — neither closes; and the shorter one is the shortest, for no single track runs Bhorgiri to Fagane and no other two-track ride exists: Bhorgiri’s only neighbours are Ambavane and Dhamane, and of those only Ambavane owns a track to Fagane. A fact the office can check by eye on eight stations becomes a discipline on eight thousand — the walks of lesson 8.3 exist for exactly that promotion. And one longer circuit deserves the name it earns: Ambavane → Bhorgiri → Dhamane → Ekveera → Cheladi → Hadshi → Ghodegoan → Fagane → Ambavane — eight tracks, all eight stations exactly once, closing home. A cycle of length 8, riding the whole map. The ring of five and this grand tour of eight are both cycles inside the same eleven tracks: the network is rich enough to hold several loops at once — a richness the tree law would have forbidden entirely.',
+    text: 'The travel words earn a second witness round, because a fixed map is where their differences become checkable. From Bhorgiri to Fagane there are two paths. Bhorgiri → Ambavane → Fagane, two tracks. And Bhorgiri → Dhamane → Ekveera → Fagane, three. Both are paths — no station repeats. Neither is a cycle — neither closes. And the shorter one is the shortest, because no single track runs Bhorgiri to Fagane, and no other two-track ride exists. Bhorgiri’s only neighbours are Ambavane and Dhamane, and of those only Ambavane owns a track to Fagane. A fact the office can check by eye on eight stations becomes a discipline on eight thousand — the walks of lesson 8.3 exist for exactly that promotion. And one longer circuit deserves the name it earns: Ambavane → Bhorgiri → Dhamane → Ekveera → Cheladi → Hadshi → Ghodegoan → Fagane → Ambavane — eight tracks, all eight stations exactly once, closing home. A cycle of length 8, riding the whole map. The ring of five and this grand tour of eight are both cycles inside the same eleven tracks. The network is rich enough to hold several loops at once — a richness the tree law would have forbidden entirely.',
   },
   {
     kind: 'example',
     title: 'Illustration 2. Read the vocabulary off the map',
     steps: [
-      'Take the census questions one word at a time on the fixed map. Ambavane’s neighbours — read track by track off the register, tracks 1, 2 and 3 — are Bhorgiri, Cheladi and Fagane, so its degree is 3.',
-      'So, find the even-degree pair: Bhorgiri, touched only by tracks 1 and 4, and Hadshi, touched only by tracks 6 and 11 — degree 2 each; every other station runs degree 3.',
-      'Now, the travel words: a path from Bhorgiri to Fagane — Bhorgiri → Ambavane → Fagane, length 2 — and a longer one, Bhorgiri → Dhamane → Ekveera → Fagane, length 3; both repeat no station, and neither closes, so neither is a cycle.',
+      'Take the census questions one word at a time on the fixed map. Ambavane’s neighbours — read track by track off the register, tracks 1, 2 and 3 — are Bhorgiri, Cheladi and Fagane. So its degree is 3.',
+      'So, find the even-degree pair: Bhorgiri, touched only by tracks 1 and 4, and Hadshi, touched only by tracks 6 and 11 — degree 2 each. Every other station runs degree 3.',
+      'Now, the travel words: a path from Bhorgiri to Fagane — Bhorgiri → Ambavane → Fagane, length 2 — and a longer one, Bhorgiri → Dhamane → Ekveera → Fagane, length 3. Both repeat no station. Neither closes. So neither is a cycle.',
       'Check the cycle witnesses: the ring of five — Ambavane → Cheladi → Hadshi → Ghodegoan → Fagane → Ambavane, tracks 2, 6, 11, 10 and 3 — and the grand tour of all eight stations, tracks 1, 4, 7, 5, 6, 11, 10 and 3, closing home.',
       'Hence the component question stands live: every station named so far reached every other by some path, and the closing section’s census will turn that impression into a checked fact.',
     ],
@@ -686,18 +686,18 @@ export const blocks81b: Block[] = [
     kind: 'callout',
     tone: 'definition',
     title: 'THE GRAPH, FORMALLY',
-    text: 'A graph is a pair G = (V, E): a set V of vertices and a set E of edges, each edge an unordered pair {u, w} of distinct vertices. Unordered — the map is undirected, every track rides both ways, and adjacency is symmetric. Distinct — the map is simple: no self-tracks (no edge {u, u}) and no parallel tracks (no edge twice), which is why the register can name each track by its two ends alone. On the maintenance map the pair is fixed for the whole chapter: |V| = 8 stations, |E| = 11 tracks. Every block that follows — tables, walks, censuses — is this one pair of sets, read in a different direction.',
+    text: 'A graph is a pair G = (V, E): a set V of vertices and a set E of edges, each edge an unordered pair {u, w} of distinct vertices. In five-year-old words: some dots, and some lines joining the dots in pairs — no dot joined to itself, and no pair joined twice. Unordered — the map is undirected, every track rides both ways, and adjacency is symmetric. Distinct — the map is simple: no self-tracks (no edge {u, u}) and no parallel tracks (no edge twice), which is why the register can name each track by its two ends alone. On the maintenance map the pair is fixed for the whole chapter: |V| = 8 stations, |E| = 11 tracks. Every block that follows — tables, walks, censuses — is this one pair of sets, read in a different direction.',
   },
 
   { kind: 'heading', text: 'The handshake — every track counted at both ends' },
 
   {
     kind: 'para',
-    text: 'Now sum the degree census, and watch a companion number arrive with the sum. Reading the adjacency table’s count column downwards: 3 + 2 + 3 + 3 + 3 + 3 + 3 + 2 = 22. And 22 comes with a partner already standing beside it — twice eleven, the register’s length. The coincidence is not a coincidence. It is the single most useful arithmetic fact in graph work, it holds for every undirected graph that has ever been drawn or will be, and it deserves the full treatment: its own ledger, its own algorithm, its own derivation, and a name — the **handshake** — because of how it counts: every track shaking hands with a station at each of its two ends.',
+    text: 'Now sum the degree census, and watch a companion number arrive with the sum. Read the adjacency table’s count column downwards: 3 + 2 + 3 + 3 + 3 + 3 + 3 + 2 = 22. And 22 comes with a partner already standing beside it — twice eleven, the register’s length. The coincidence is not a coincidence. Something simple is forcing it, and the next paragraph names it. It is the single most useful arithmetic fact in graph work. It holds for every undirected graph that has ever been drawn or will be. And it deserves the full treatment: its own ledger, its own algorithm, its own derivation, and a name. The name is the **handshake**, and it comes from how it counts: every track shakes hands with a station at each of its two ends.',
   },
   {
     kind: 'table',
-    caption: 'The degree census with its running total — the handshake’s ledger. Each station’s tracks are named by register number; the total column climbs to 22, which is exactly twice the register’s 11 tracks (A02).',
+    caption: 'The degree census with its running total — the handshake’s ledger. Each station’s tracks are named by register number. The total column climbs to 22, which is exactly twice the register’s 11 tracks (A02).',
     head: ['Station', 'Its tracks (register numbers)', 'Degree', 'Running total'],
     rows: [
       ['Ambavane', '1, 2, 3', '3', '3'],
@@ -712,7 +712,7 @@ export const blocks81b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Why must the sum be twice the edge count? Count the census the other way around. Instead of asking each station how many tracks it touches, ask each track how many stations it touches — and the answer is always two: one at each end. The ledger’s 22 degree entries are therefore 11 tracks × 2 sightings each. Every track is sighted once at each of its two ends and never anywhere else, so summing the degrees counts sightings, and sightings count tracks twice. The register never even needs opening: whatever the eleven tracks are, the census must total 22; and on a map with a twelfth track, the census would total 24 — the sum follows the track count the way a shadow follows its object, whatever the map’s shape.',
+    text: 'Why must the sum be twice the edge count? Count the census the other way around. Instead of asking each station how many tracks it touches, ask each track how many stations it touches. The answer is always two: one at each end. Every track, no exceptions. So the ledger’s 22 degree entries are 11 tracks × 2 sightings each. Every track is sighted once at each of its two ends, and never anywhere else. So summing the degrees counts sightings, and sightings count tracks twice. The register never even needs opening. Whatever the eleven tracks are, the census must total 22. And on a map with a twelfth track, the census would total 24. The sum follows the track count the way a shadow follows its object, whatever the map’s shape.',
   },
   {
     kind: 'algorithm',
@@ -731,7 +731,7 @@ export const blocks81b: Block[] = [
     kind: 'formula',
     name: 'The handshake lemma',
     latex: '\\sum_{v \\in V} \\deg(v) = 2\\,|E|',
-    note: 'The degree census of any undirected graph sums to exactly twice the edge count: every edge is counted once at each of its two ends. On the maintenance map: 3 + 2 + 3 + 3 + 3 + 3 + 3 + 2 = 22 = 2 × 11.',
+    note: 'A lemma is a small proved helper fact — a stepping stone you can lean on. The degree census of any undirected graph sums to exactly twice the edge count: every edge is counted once at each of its two ends. On the maintenance map: 3 + 2 + 3 + 3 + 3 + 3 + 3 + 2 = 22 = 2 × 11.',
   },
   {
     kind: 'derivation',
@@ -741,29 +741,29 @@ export const blocks81b: Block[] = [
       {
         label: 'Count the sightings by station',
         formula: '\\sum_{v \\in V} \\deg(v)',
-        explanation: 'The census sums, station by station, the number of tracks each touches — 22 sightings on the maintenance map, read straight off the ledger’s degree column.',
+        explanation: 'The census sums, station by station, the number of tracks each touches. That is 22 sightings on the maintenance map, read straight off the ledger’s degree column.',
       },
       {
         label: 'Count the same sightings by track',
         formula: '\\sum_{e \\in E} 2 = 2\\,|E|',
-        explanation: 'Each track, asked how many sightings it contributes, answers exactly 2 — one at each end. Eleven tracks, two sightings each: 22 again, with the register never opened.',
+        explanation: 'Each track, asked how many sightings it gives, answers exactly 2 — one at each end. Eleven tracks, two sightings each: 22 again. And the register was never even opened.',
       },
       {
         label: 'Match the two counts',
         formula: '\\sum_{v \\in V} \\deg(v) = \\sum_{e \\in E} 2',
-        explanation: 'Both sums count the same set: the incidences, the station-touches-a-track pairs. Counting a set by stations or by tracks cannot change its size, so the two totals must agree.',
+        explanation: 'Both sums count the same set: the incidences — the station-touches-a-track pairs. Counting one set by stations or by tracks cannot change its size. So the two totals must agree.',
       },
       {
         label: 'Read the identity backwards',
         formula: '|E| = \\tfrac{1}{2} \\sum_{v \\in V} \\deg(v)',
-        explanation: 'Divide by 2 and the edge count falls out of the degree census: on this map E = 22 / 2 = 11 — the register recovered from the degrees alone.',
+        explanation: 'Divide by 2, and the edge count falls out of the degree census: on this map E = 22 / 2 = 11 — the register recovered from the degrees alone.',
       },
     ],
     result: 'The degree census is the register counted twice: Σ deg(v) = 2E, and E = Σ deg(v) / 2 — the handshake, an identity of every undirected graph, witnessed here as 22 = 2 × 11.',
   },
   {
     kind: 'figure',
-    caption: 'The degree census as a bar plate: each row is a station, each chip one track-sighting labelled with the neighbour at the track’s other end (A Ambavane · B Bhorgiri · C Cheladi · D Dhamane · E Ekveera · F Fagane · G Ghodegoan · H Hadshi). The running total climbs 3, 5, 8, 11, 14, 17, 20, 22; the right panel draws the counting argument — one track, two sightings — and the strip states the law: Σ deg(v) = 2E, 22 = 2 × 11.',
+    caption: 'The degree census as a bar plate: each row is a station, and each chip is one track-sighting labelled with the neighbour at the track’s other end (A Ambavane · B Bhorgiri · C Cheladi · D Dhamane · E Ekveera · F Fagane · G Ghodegoan · H Hadshi). The running total climbs 3, 5, 8, 11, 14, 17, 20, 22. The right panel draws the counting argument — one track, two sightings — and the strip states the law: Σ deg(v) = 2E, 22 = 2 × 11.',
     svg: ds81HandshakeSvg(),
   },
   {
@@ -782,7 +782,7 @@ export const blocks81b: Block[] = [
     kind: 'callout',
     tone: 'theorem',
     title: 'THE HANDSHAKE LEMMA — and its parity corollary',
-    text: 'For every undirected graph, Σ deg(v) = 2E: each edge contributes exactly 1 to the degree of each of its two ends, so the census is the register counted twice. The corollary is immediate and beloved of examiners: the number of odd-degree vertices is even. The sum is even, because it is 2E; the even-degree vertices contribute even amounts to it; so the odd degrees must cancel in pairs — six odd-degree stations here, never five, never seven. On the maintenance map: 22 = 2 × 11, six odd (Ambavane, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan), two even (Bhorgiri, Hadshi).',
+    text: 'For every undirected graph, Σ deg(v) = 2E: each edge contributes exactly 1 to the degree of each of its two ends, so the census is the register counted twice. The corollary is immediate, and examiners love it: the number of odd-degree vertices is even. Why? The sum is even, because it is 2E. The even-degree vertices contribute even amounts to it. So the odd degrees must cancel in pairs — six odd-degree stations here, never five, never seven. On the maintenance map: 22 = 2 × 11, six odd (Ambavane, Cheladi, Dhamane, Ekveera, Fagane, Ghodegoan), two even (Bhorgiri, Hadshi).',
   },
   {
     kind: 'callout',
@@ -806,12 +806,12 @@ export const blocks81c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Chapter 5 drew the zone hierarchy and immediately imposed a law on it: a tree with n nodes carries exactly n − 1 edges, because every node except the root owns exactly one parent link. The maintenance map answers that law with a shrug. Eight stations and eleven tracks: the arithmetic leaves 11 − 8 + 1 = 4 edges beyond the seven a spanning tree would need. Those four are not waste — they are the four independent loops of the network, and every one of them is a detour a parcels inspector could ride home by two different roads.',
+    text: 'Chapter 5 drew the zone hierarchy and immediately imposed a law on it: a tree with n nodes carries exactly n − 1 edges, because every node except the root owns exactly one parent link. The maintenance map answers that law with a shrug. Eight stations and eleven tracks. The arithmetic leaves 11 − 8 + 1 = 4 edges beyond the seven a spanning tree would need. Those four are not waste. They are the four independent loops of the network. Every one of them is a detour — a parcels inspector could ride home by two different roads. Choice is the whole point of a network.',
   },
 
   {
     kind: 'figure',
-    caption: 'The ring of five drawn alone: Ambavane → Cheladi → Hadshi → Ghodegoan → Fagane → Ambavane, walk-numbered 1 through 5, each hop a track from the register, the closing hop returning to the start — the walk the tree forbids.',
+    caption: 'The ring of five drawn alone: Ambavane → Cheladi → Hadshi → Ghodegoan → Fagane → Ambavane, walk-numbered 1 through 5. Each hop is a track from the register, and the closing hop returns to the start — the walk the tree forbids.',
     svg: ds81CycleRingSvg(),
   },
 
@@ -830,32 +830,32 @@ export const blocks81c: Block[] = [
 
   {
     kind: 'para',
-    text: 'The tree-vs-graph honesty deserves its own paragraph, because the whole chapter turns on it. A tree is a graph with the loop dial turned to zero: connected, and no cycle anywhere — the two properties together force the single-path shape that chapter 5 exploited for its O(h) search census. The moment the fourth spare edge arrives, that census breaks: with two roads home, “the path from A to B” is no longer unique, and a search structure built on path uniqueness (the BST, the heap’s array) loses its guarantee. This is not a defect of the map. It is the map’s promise: the network exists precisely so that the valley has a choice of routes, and the structures of this chapter are built to keep their guarantees in the presence of choice — the traversals of 8.3 by refusing to revisit, the union-find of 8.4 by refusing to merge what is already merged.',
+    text: 'The tree-vs-graph honesty deserves its own paragraph, because the whole chapter turns on it. A tree is a graph with the loop dial turned to zero: connected, and no cycle anywhere. Those two properties together force the single-path shape that chapter 5 exploited for its O(h) search census. The moment the fourth spare edge arrives, that census breaks. With two roads home, “the path from A to B” is no longer unique. A search structure built on path uniqueness — the BST, the heap’s array — loses its guarantee. This is not a defect of the map. It is the map’s promise. One road home is a promise. Two roads home is a choice. The network exists precisely so that the valley has a choice of routes. And the structures of this chapter are built to keep their guarantees in the presence of choice. The traversals of 8.3 keep theirs by refusing to revisit. The union-find of 8.4 keeps its by refusing to merge what is already merged.',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Why the graph is not a failing tree',
-    text: 'Read the newcomer’s temptation plainly: “the graph is just a tree with errors.” The truer sentence runs the other way — the tree is a graph with a promise added. Connectivity is the shared property; acyclicity is the tree’s extra vow, and the vow is what costs. On eight stations, the tree may lay at most seven tracks; the map’s eleven would be a violation if the vow still held. Every structure of chapter 5 bought its speed with that vow — the BST’s sorted inorder, the heap’s array address. When the data genuinely loops — the track register does — the vow cannot honestly be made, and this chapter’s structures are the ones that stay honest without it.',
+    text: 'Read the newcomer’s temptation plainly: “the graph is just a tree with errors.” The truer sentence runs the other way — the tree is a graph with a promise added. Connectivity is the shared property. Acyclicity is the tree’s extra vow, and the vow is what costs. On eight stations, the tree may lay at most seven tracks. The map’s eleven would be a violation if the vow still held. Every structure of chapter 5 bought its speed with that vow — the BST’s sorted inorder, the heap’s array address. When the data genuinely loops — and the track register does — the vow cannot honestly be made. This chapter’s structures are the ones that stay honest without it.',
   },
 
   { kind: 'heading', text: 'The connectivity census — one component standing' },
 
   {
     kind: 'para',
-    text: 'Ask the map its last vocabulary question: how many pieces is it in? A component is a maximal family of stations that can reach one another — the “island” census of the network. The engine’s way of counting islands is to process the register track by track, each one merging the islands of its two ends, and to refuse nothing until the register runs out. The ledger below walks all eleven tracks in the engine’s pinned order and shows the island count falling from eight singletons to one.',
+    text: 'Ask the map its last vocabulary question: how many pieces is it in? A component is a maximal family of stations that can reach one another — the “island” census of the network. The engine’s way of counting islands is simple. Process the register track by track. Each track merges the islands of its two ends. Refuse nothing until the register runs out. Watch the island count as you go. The ledger below walks all eleven tracks in the engine’s pinned order, and it shows the island count falling from eight singletons to one.',
   },
 
   {
     kind: 'figure',
-    caption: 'The union census ledger beside the map: the 7 merging tracks drawn emerald, the 4 refused tracks dashed amber, the component count falling 8 → 1. The refused tracks are the ring’s own closings — each finds its two ends already in the same island, and the census refuses to double-count the merge.',
+    caption: 'The union census ledger beside the map: the 7 merging tracks drawn emerald, the 4 refused tracks dashed amber, the component count falling 8 → 1. The refused tracks are the ring’s own closings — each one finds its two ends already in the same island, and the census refuses to double-count the merge.',
     svg: ds81ComponentSvg(),
   },
 
   {
     kind: 'table',
-    caption: 'The connectivity ledger — all eleven tracks walked in the engine’s pinned order. Seven unions merge; four are refused because both ends already stand in the same component. The island count falls 8 → 7 → 6 → 5 → 4 → 3 → 2 → 1 and holds.',
+    caption: 'The connectivity ledger — all eleven tracks walked in the engine’s pinned order. Seven unions merge. Four are refused, because both ends already stand in the same component. The island count falls 8 → 7 → 6 → 5 → 4 → 3 → 2 → 1, and then it holds.',
     head: ['Step', 'Track (register order)', 'Islands before', 'Verdict', 'Islands after'],
     rows: [
       ['1', 'Ambavane — Bhorgiri', '8', 'merge', '7'],
@@ -889,26 +889,26 @@ export const blocks81c: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'The refused union, met early',
-    text: 'File this moment away: a track whose two ends are already connected arrives, and the census refuses it. That refusal is the entire idea of the union-find structure of lesson 8.4 — there it will be the engine of the flood story, refusing the four cross-zone tracks the monsoon spares and answering the parcels question. The connectivity ledger above is a union-find walked slowly; lesson 8.4 is the same walk made near-constant by two pieces of pointer craft (path compression and union by rank). Meeting the refusal here, on the full map, is deliberate: the vocabulary lesson earns the word component by watching the count fall.',
+    text: 'File this moment away. A track arrives whose two ends are already connected, and the census refuses it. That refusal is the entire idea of the union-find structure of lesson 8.4. There it will be the engine of the flood story — refusing the four cross-zone tracks the monsoon spares, and answering the parcels question. The connectivity ledger above is a union-find walked slowly. Lesson 8.4 is the same walk made near-constant by two pieces of pointer craft (path compression and union by rank). Meeting the refusal here, on the full map, is deliberate: the vocabulary lesson earns the word component by watching the count fall.',
   },
 
   { kind: 'heading', text: 'Where the theory lives — the shelf’s division of labour' },
 
   {
     kind: 'para',
-    text: 'This book owns the engineering of graphs: how to store them (next lesson’s two storages), how to walk them (8.3), how to answer connectivity questions on them (8.4). The mathematics of graphs — isomorphism, planarity, colourings, the theorems of Euler and Kuratowski — is the Mathematics shelf’s Discrete Mathematics book’s subject, and this lesson has deliberately touched none of it. The boundary is the shelf’s no-duplication contract, and it runs precisely: when an exercise needs the handshake lemma or the cycle rank, it is ours; when one needs the proof that a planar graph obeys E ≤ 3V − 6, it belongs across the shelf and this book will say so. The register, the degree census, the ring of five, the island count — these are the map’s own arithmetic, and the four lessons of this unit walk them on the valley’s own ground.',
+    text: 'This book owns the engineering of graphs. How to store them — next lesson’s two storages. How to walk them — 8.3. How to answer connectivity questions on them — 8.4. The mathematics of graphs — isomorphism, planarity, colourings, the theorems of Euler and Kuratowski — is the Mathematics shelf’s Discrete Mathematics book’s subject, and this lesson has deliberately touched none of it. The boundary is the shelf’s no-duplication contract, and it runs precisely. When an exercise needs the handshake lemma or the cycle rank, it is ours. When one needs the proof that a planar graph obeys E ≤ 3V − 6, it belongs across the shelf, and this book will say so. The register, the degree census, the ring of five, the island count — these are the map’s own arithmetic, and the four lessons of this unit walk them on the valley’s own ground.',
   },
 
   {
     kind: 'para',
-    text: 'The chapter’s plan now stands plainly. Lesson 8.2 asks the storage question — the same register in an eight-by-eight matrix of cells or in eight linked lists of neighbours — and prices the two storages on space and on the two standing queries. Lesson 8.3 asks the walk question — in what order a single inspector, holding one storage, can visit every station — and finds two disciplines, the queue’s breadth-first frontier and the stack’s depth-first dive. Lesson 8.4 asks the resilience question — which islands stand after the monsoon severs tracks — and answers it with the union-find’s near-constant craft. The vocabulary is now on the table; the engineering begins.',
+    text: 'The chapter’s plan now stands plainly. Lesson 8.2 asks the storage question — the same register in an eight-by-eight matrix of cells, or in eight linked lists of neighbours — and prices the two storages on space and on the two standing queries. Lesson 8.3 asks the walk question — in what order a single inspector, holding one storage, can visit every station — and finds two disciplines: the queue’s breadth-first frontier and the stack’s depth-first dive. Lesson 8.4 asks the resilience question — which islands stand after the monsoon severs tracks — and answers it with the union-find’s near-constant craft. The vocabulary is now on the table. The engineering begins.',
   },
 
   {
     kind: 'callout',
     tone: 'exam',
     title: 'THE GATE S4 LENS — the cycle and component families',
-    text: 'Two more standing families join the register’s register. The cycle-rank census: given V and E, the count of independent loops is E − V + C with C the number of components — on this map 11 − 8 + 1 = 4, and every variant of the question (“a connected graph with 8 vertices and 11 edges carries how many independent cycles?”) is the same subtraction. The component census: given a drawn graph, name the components — and its trap is the false island, two clusters that look separate but are joined by one long edge that the eye skips. The refused-union count is the bridge between the families: refusals = E − (V − C), and an examination favourite asks for it without ever saying the word union.',
+    text: 'Two more standing families join the register’s register. The cycle-rank census: given V and E, the count of independent loops is E − V + C, with C the number of components — on this map 11 − 8 + 1 = 4. Every variant of the question (“a connected graph with 8 vertices and 11 edges carries how many independent cycles?”) is the same subtraction. The component census: given a drawn graph, name the components — and its trap is the false island, two clusters that look separate but are joined by one long edge that the eye skips. The refused-union count is the bridge between the families: refusals = E − (V − C), and an examination favourite asks for it without ever saying the word union.',
   },
 
   {
@@ -925,7 +925,7 @@ export const blocks81c: Block[] = [
           'Three — the three cross-zone tracks are the only merges that matter',
         ],
         answer: 0,
-        explain: 'Connectivity costs exactly one merging edge per station beyond the first: V − 1 = 7, and the ledger above falls 8 → 1 in seven steps. Eight double-counts the start (the first station needs no entry), eleven ignores the four refusals that close cycles, four is the loop count (the refusals, not the merges), and three names only the cross-zone tracks — the merges are spread across the whole register.',
+        explain: 'Connectivity costs exactly one merging edge per station beyond the first: V − 1 = 7, and the ledger above falls 8 → 1 in seven steps. Eight double-counts the start — the first station needs no entry. Eleven ignores the four refusals that close cycles. Four is the loop count — the refusals, not the merges. And three names only the cross-zone tracks — the merges are spread across the whole register.',
       },
       {
         q: 'A colleague claims the degree census of some network sums to 25. Without seeing the map, what do you say?',
@@ -937,7 +937,7 @@ export const blocks81c: Block[] = [
           'Possible — the sum is even only for connected networks',
         ],
         answer: 1,
-        explain: 'The handshake lemma makes the sum even for every undirected graph, connected or not: each edge is counted twice, once at each end, so the sum is exactly 2E. The correct option is the impossible-verdict; option 2 is the tempting escape hatch, but this lesson’s register carries no self-tracks and the lemma as stated holds for loop-free graphs (a self-loop contributes 2 to its own degree, preserving evenness — the claim still dies); option 3 invents a parity rule the lemma flatly contradicts; option 4 ties the impossibility to the wrong cause (a small graph can easily have a degree sum exceeding 2V and still be even); option 5 adds a connectedness condition the lemma never needs.',
+        explain: 'The handshake lemma makes the sum even for every undirected graph, connected or not. Each edge is counted twice, once at each end, so the sum is exactly 2E. The correct option is the impossible-verdict. Option 2 is the tempting escape hatch, but this lesson’s register carries no self-tracks, and the lemma as stated holds for loop-free graphs (a self-loop contributes 2 to its own degree, preserving evenness — the claim still dies). Option 3 invents a parity rule the lemma flatly contradicts. Option 4 ties the impossibility to the wrong cause (a small graph can easily have a degree sum exceeding 2V and still be even). Option 5 adds a connectedness condition the lemma never needs.',
       },
       {
         q: 'Walk the ring: which of these five sequences is a cycle of the maintenance map?',
@@ -1059,7 +1059,7 @@ export const blocks81c: Block[] = [
           {
             q: 'The general ledger law. Prove in three sentences that a connectivity ledger on any loop-free connected graph with V vertices and E edges always spends exactly V − 1 merges and E − V + 1 refusals — then price the two facts on the maintenance map and on the Junnar variant (14 edges, 9 vertices) of the earlier exercise.',
             solution: [
-              'Take the merge count first: every merge lowers the island count by exactly one, the ledger starts at V islands and a connected graph ends at 1, so exactly V − 1 merges are spent — no merge can be skipped (connectivity demands the count reach 1) and none can be extra (merges are never redundant on separate islands).',
+              'Take the merge count first: every merge lowers the island count by exactly one. The ledger starts at V islands, and a connected graph ends at 1, so exactly V − 1 merges are spent — no merge can be skipped (connectivity demands the count reach 1) and none can be extra (merges are never redundant on separate islands).',
               'So, the refusal count follows by exhaustion: every edge is processed exactly once and each is either a merge or a refusal, so refusals = E − (V − 1) = E − V + 1.',
               'Now, tie the refusals to the loops: a refusal happens exactly when its edge’s ends are already connected, which is exactly when adding it would close a cycle — so the refusal count is the cycle rank, the number of independent loops.',
               'Check on the maintenance map: 11 − 8 + 1 = 4 refusals, matching the four-loop derivation of this lesson’s derivation block.',
@@ -1074,7 +1074,7 @@ export const blocks81c: Block[] = [
               'So, the component law: a ledger on C components spends V − C merges (each island of size k needs k − 1 of them, and the sizes sum to V), here 12 − 3 = 9 merges.',
               'Now, the refusals: E − (V − C) = 15 − 9 = 6 — six tracks close cycles across the three islands, two loops’ worth per island on average.',
               'Check with the single-component counterfactual: were it one component, the splits would be 11 merges and 4 refusals — the two-edges-fewer-in-refusals difference is the price of the two extra islands.',
-              'Hence the added-track answer: a track joining two different components spends a merge instead of a refusal — merges rise to 10, refusals fall to 5, components fall to 2 — and C drops by one; only a cross-component track changes the census, a within-island track never does.',
+              'Hence the added-track answer: a track joining two different components spends a merge instead of a refusal — merges rise to 10, refusals fall to 5, components fall to 2 — and C drops by one. Only a cross-component track changes the census; a within-island track never does.',
             ],
             answer: 'E = 15 confirmed; 9 merges and 6 refusals on three components (V − C and E − V + C); any cross-component track flips one refusal into a merge and drops C to 2.',
             figures: [
