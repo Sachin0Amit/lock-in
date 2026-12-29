@@ -3490,3 +3490,6 @@ CS RUN 78 push record — attempt 1 REJECTED non-fast-forward (ENG RUN 51's ledg
 
 ## 2026-12-29 — ENG RUN 52 PUSH RECORD — recorded post-push (attempt synced the ship + ledger-sync commits; anonymous ls-remote via the one-time URL pattern confirms refs/heads/main == local HEAD at this record; the PAT lived only inside the single-use HTTPS push URLs, never written to any file, config, log, message or commit; origin stays token-free; no verbose/trace git flags). No token in any file.
 
+
+## 2026-12-29 — ENG RUN 52 PUSH RECORD — attempt 1 rejected non-fast-forward (a sibling lane landed mid-run: 08f9666e..c34c14c2); the FIRST-SHIPPED-STANDS rebase ridden — the ship commit replayed clean (a432ab4c → 3dae20e1) on the fetched base; attempt 2 synced c34c14c2..3dae20e1; anonymous ls-remote via the one-time URL pattern confirms refs/heads/main == 3dae20e1 == local HEAD at this record; tree clean, no lesson in flight, ch.9 CLOSED COMPLETE 3 of 3, the pointer at RUN 53 (ch.10 'Vibrations' whole, no riders outstanding). The PAT lived only inside the single-use HTTPS push/fetch/ls-remote URLs (never written to any file, config, log, message or commit; origin stays token-free; no verbose/trace git flags). No token in any file.
+
