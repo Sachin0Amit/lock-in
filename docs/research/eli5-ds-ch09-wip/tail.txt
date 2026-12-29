@@ -3,7 +3,7 @@ export const chapter9: Chapter = {
   number: 9,
   slug: 'the-synthesis-and-the-doorstep',
   title: 'The Synthesis and the Doorstep',
-  summary: 'The structure map (one page from array to union-find with the costs beside), the craft census (tracing questions at gate-exam level — infix-to-postfix conversions, rotations, probing, searching and sorting traced on the structures), and the doorstep — Algorithms rides these structures into its families, and Database Management Systems grows them onto disk.',
+  summary: 'The last chapter lays the whole book on one plate. Every structure, array to union-find, priced side by side. Then the craft census: trace questions at gate-exam level. Convert infix to postfix. Turn rotations. Trace probes. Search and sort on the right structure. Then the doorstep. Algorithms rides these structures into its families. Database Management Systems grows them onto disk. The door stands open.',
   status: 'complete',
   lessons: [
   lesson91,

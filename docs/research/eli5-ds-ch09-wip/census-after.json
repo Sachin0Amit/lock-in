@@ -1,0 +1,341 @@
+{
+ "chapter": {
+  "number": 9,
+  "slug": "the-synthesis-and-the-doorstep",
+  "title": "The Synthesis and the Doorstep",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_9.1": {
+  "number": "9.1",
+  "title": "The Structure Map with Costs",
+  "id": "ds-structure-map-costs",
+  "prereq": [
+   "ds-unit-8-completion-review"
+  ],
+  "sources": [
+   "cs-ds-clrs3e",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "THE COST PLATE: every structure re-priced with its own shipped witnesses",
+   "THE TWO PRICES named honestly: the array buys its berth with the ripple, the list buys its insert with the walk",
+   "THE CHOICE TABLE: given the workload, name the structure — the nine-row census",
+   "The growth census: the logarithm as the book’s second most-purchased price",
+   "The synthesis law: every number a shipped witness — the book priced on one plate"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>table>terms>callout>heading>para>figure>para>para>example>para>para>example>callout>heading>para>para>derivation>example>para>para>para>table>callout>heading>para>para>figure>example>callout>para>heading>para>table>para>example>callout>heading>para>para>para>equation>formula>example>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 22,
+   "table": 3,
+   "terms": 1,
+   "callout": 6,
+   "figure": 2,
+   "example": 6,
+   "derivation": 1,
+   "equation": 1,
+   "formula": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "0bc6ee782f9f19bf",
+   "d12a42dd974a2cef"
+  ],
+  "quizKeys": [
+   0,
+   0,
+   1,
+   3,
+   2
+  ],
+  "exerciseAnswers": [
+   "Read: one computed fetch at base + 144, O(1). Insert at berth 5: 67 shifts (72 − 5), O(n); at the head: 71 = 72 − 1. The cheap verb is paid for in the other verb.",
+   "Push and pop: one touch each (top = 4 → 2, witnessed). Enqueue and dequeue: one touch each, the wrap (7 + 1) mod 8 = 0. The false-full trap costs one slot of capacity (7 riders in 8 slots looking full) — a dialect closes it, and no verb ever pays more than O(1).",
+   "The bound reads 1.44 · log₂ 16 ≈ 5.75 at n = 15; the shipped AVL build of the sorted fifteen lands at height 4, searches capped at 5 nodes; the perfect minimum is 3 (15 = 2⁴ − 1, the median-first shape). The AVL’s slack over perfect is one level — its margin under the bound, two.",
+   "Direct addressing: 49,752 cells for 15 passengers, 49,737 empty forever. Linear probing: 30 probes, average 2.0, the 6-cluster and Omkar’s 5 beneath it. Double hashing: 23 probes, average 1.53, the top bill erased but Chinmay’s 3 the honest cost. The average is a ledger managed by α and the rehash 7 → 31 — not a guarantee.",
+   "The waitlist pays 10 reads per serve, O(n); the heap pays one read at the root plus Jayant’s 2-swap re-seat, O(log n) — walking 2 of the height’s 3 levels. The yard law makes the maximum a position instead of a search, which is the whole conversion.",
+   "Array (base + 144, ripple 67), list (one redirect, 4 hops), stack (104 and 64, top = 4 → 2), queue ((7 + 1) mod 8 = 0), BST (median-first 3, Kiran 4), AVL (height 4 under ≈ 5.75), heap (one read, 2 swaps vs 10 reads), hash (one probe vs 49,752 slots), graph (19 touches, 22 = 2E) — the census of choices, witnessed.",
+   "The ladder: 60 → 6, 120 → 7, 240 → 8, 480 → 9, 960 → 10, 1,920 → 11 — one probe per doubling. On the fifteen: the constant (one probe, one root read), the logarithm (4 probes; heights 3 and 4 under ≈ 5.75), the linear (the spine’s 14, Kiran’s 11, the ripple’s 67). The AVL’s three pointer writes per rotation are the cheapest purchase on the ladder: constant work revoking the linear risk."
+  ],
+  "termNames": [
+   "the structure map with costs",
+   "the cost plate",
+   "the two prices",
+   "the choice table",
+   "the growth census",
+   "the synthesis law",
+   "hot verbs",
+   "a witness"
+  ],
+  "tableShapes": [
+   [
+    3,
+    9
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    9
+   ]
+  ]
+ },
+ "lesson_9.2": {
+  "number": "9.2",
+  "title": "The Craft Census",
+  "id": "ds-craft-census",
+  "prereq": [
+   "ds-structure-map-costs"
+  ],
+  "sources": [
+   "cs-ds-clrs3e",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "THE TRACE FAMILIES re-censed by family with their chapter of origin",
+   "THE FRESH DRILLS LAW: the census names the family, the exercises drilled it",
+   "THE WEEK PLAN: the four-week revision ladder",
+   "The university-implementation register named alongside the GATE traces",
+   "The two registers as one census: the multiple-choice face and the laboratory face"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>callout>terms>para>para>figure>heading>para>table>para>derivation>para>para>example>para>para>para>callout>heading>para>table>para>para>callout>example>para>equation>para>para>formula>example>para>para>heading>para>callout>para>callout>heading>para>list>algorithm>para>figure>para>heading>para>para>para>callout>example>para>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 29,
+   "callout": 6,
+   "terms": 1,
+   "figure": 2,
+   "table": 2,
+   "derivation": 1,
+   "example": 4,
+   "equation": 1,
+   "formula": 1,
+   "list": 1,
+   "algorithm": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "84286abca59fa810",
+   "39cdd04e3d599188"
+  ],
+  "quizKeys": [
+   1,
+   0,
+   3,
+   2,
+   0
+  ],
+  "exerciseAnswers": [
+   "Chapters 1, 2, 3, 4 and 4; the witnesses as pinned above; the ring arithmetic and the expression conversions share chapter 4, and chapters 1 and 5 share Indrayani 45905 and Jayant 46546 — the gap’s two ends and the tree’s parting pair.",
+   "Week 1 chapters 2 to 4 opened by chapter 1’s walk; week 2 chapters 5 and 6; week 3 chapters 7 and 8; week 4 chapter 9. The trees hold a week for their four-family depth, and week 4 alone owns the whole map at once.",
+   "The twelve rows as pinned; the law as stated, with week 4 re-censused rather than re-walked; and 47187 riding the halving walk, the BST walk and the division hash — three rows, one booking.",
+   "30 / 15 = 2.0 with Omkar paying 5; 23 / 15 ≈ 1.53 with no bill over three; the second hash’s stride breaks the cluster; the retired waste is the 49,752-slot register, and the growth is the rehash 7 → 31.",
+   "The GATE face: name the one-turn repair of the RR chain (41207-43952-46546, BF −2 to every BF 0, O(1) pointer work); the laboratory face: implement and regression-test the four cases; each face assumes what the other supplies — recognition against construction — and one census holds both.",
+   "(i) the expression conversions, ch. 4; (ii) the ring arithmetic, ch. 4; (iii) the binary search walk’s absence proof, ch. 1, and the BST walk’s delete, ch. 5; (iv) the BFS order, ch. 8; (v) the union ledger, ch. 8; and 45905 — with 46546 — counts twice: the manifest’s gap and the tree’s parting and successor."
+  ],
+  "termNames": [
+   "Trace family",
+   "Craft census",
+   "Flagship witness",
+   "Chapter of origin",
+   "Fresh drill",
+   "Register"
+  ],
+  "tableShapes": [
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    7
+   ]
+  ]
+ },
+ "lesson_9.3": {
+  "number": "9.3",
+  "title": "The Doorstep: Algorithms Rides the Structures",
+  "id": "ds-the-doorstep-algorithms",
+  "prereq": [
+   "ds-craft-census"
+  ],
+  "sources": [
+   "cs-ds-clrs3e",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "THE DOORSTEP NAMED: heapsort, the array sorts, Dijkstra’s frontier, Kruskal’s refusal, the red-black cousin — cross-referenced, never duplicated",
+   "The cross-shelf hand-offs re-cited: Discrete Mathematics, DBMS, Operating Systems, CS:APP",
+   "THE ENGINEERING CENSUS: the nine-chapter arc recited as one sentence",
+   "The quietest exam family: which structure does algorithm X ride?",
+   "The book’s close: the doorstep stands open — Algorithms rides these structures"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "para>para>para>heading>para>para>callout>para>heading>para>figure>algorithm>para>para>para>terms>table>example>heading>para>para>para>para>para>figure>callout>example>heading>para>para>callout>para>table>example>heading>para>para>para>example>callout>heading>para>para>para>callout>quiz>exercises",
+  "blockCounts": {
+   "para": 24,
+   "heading": 6,
+   "callout": 5,
+   "figure": 2,
+   "algorithm": 1,
+   "terms": 1,
+   "table": 2,
+   "example": 4,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "fd8f04b92de74bc7",
+   "7e6d1f144dcaf8a2"
+  ],
+  "quizKeys": [
+   2,
+   0,
+   0,
+   1,
+   4
+  ],
+  "exerciseAnswers": [
+   "heapsort → the max-form heap (ch. 6): build once, serve n − 1 times · the array sorts → the slab (ch. 2): in-place reads, writes, shifts · Dijkstra → the min-form priority queue (ch. 6): extract-min + decrease-key · Kruskal → the union-find (ch. 8): unions on sorted tracks, refusals dodge cycles · the red-black → the balanced craft (ch. 5): logarithmic verbs, whatever arrives.",
+   "The build: 7 swaps. The serves: at most 3 + 3 + 2 + 2 + 2 + 2 + 1 + 1 + 0 = 16 sift swaps; total at most 23. The landing register: 8, 19, 26, 31, 42, 53, 65, 74, 87, 96 — ascending, in place, on the heap’s own array.",
+   "Discrete Mathematics: the graph theory (22 = 2E) and the log algebra (⌈log₂ 15⌉ = 4). DBMS: the B+ on disk (1,000,000 bookings, height 3 against ≈ 20). Operating Systems: the scheduler on the min-form priority queue (the root’s one read, the 2-swap sift). CS:APP: the machine’s memory view (base + 144, the slab, the couplings as pointers). All five doors share the no-duplication contract.",
+   "(a) The min-heap priority queue — extract-min and decrease-key both priced at the heap’s height. (b) Kruskal rides the union-find (sorted tracks, refusals dodging cycles); Prim rides the min priority queue (a frontier grown nearest-first) — the pair shares a goal and splits its machinery. (c) The inverse family asks which algorithms ride a given structure, and its trap is the dialect: min form for Dijkstra, Prim and the scheduler; max form for heapsort and the waitlist.",
+   "(a) The arc: organisation beats brute force · the contract names the verbs · the array and the list trade their prices · the disciplines fence the ends · the tree branches and balances · the heap serves the urgent · the hash finds in one probe · the graph carries the relationships — and the doorstep hands each to its rider. (b) The parcels’ evening: a relational reachability ask → the graph with the union-find (five origins through, two cut off, roots Fagane and Dhamane) → inherited by Kruskal. (c) Backward, the sentence is the engineer’s decision ladder — the workload names the verbs, the verbs name the prices, the prices name the structure, the doorstep names the rider.",
+   "(a) The 4 probes → binary insertion and every halving rider · the 67 shifts → the array sorts (insertion sort IS the ripple) · the wrap → the OS buffers · the RR rotation → the red-black · Harsh’s promotion → Dijkstra’s decrease-key and the scheduler’s priority change · the 7-swap build and 2-swap serve → heapsort, whole · the flood’s 6 + 1 → Kruskal. (b) Heapsort adds the serve loop; Dijkstra adds relaxation; Kruskal adds the weight sort. (c) The no-duplication contract — the machinery stays here, the ride’s analysis lives at its door, and both sides hold the same list of prerequisites."
+  ],
+  "termNames": [
+   "riding",
+   "heapsort",
+   "Dijkstra’s shortest path",
+   "Kruskal’s minimum spanning tree",
+   "the red-black tree",
+   "the no-duplication contract",
+   "the door-step family"
+  ],
+  "tableShapes": [
+   [
+    5,
+    5
+   ],
+   [
+    4,
+    8
+   ]
+  ]
+ },
+ "lesson_9.R": {
+  "number": "9.R",
+  "title": "Unit 9 Completion Review",
+  "id": "ds-unit-9-completion-review",
+  "prereq": [
+   "ds-structure-map-costs",
+   "ds-craft-census",
+   "ds-the-doorstep-algorithms"
+  ],
+  "sources": [
+   "cs-ds-clrs3e",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "The unit recited: 3 + 1 = 4 — the book’s closing chapter",
+   "THE CONCEPT MAP OF THE WHOLE BOOK: nine stations, eight named edges",
+   "THE BOOK CENSUS re-run: every flagship witness from the 9-probe walk to the union ledger",
+   "THE CRAFT CENSUS at book scale and THE CLOSE: the status flips to complete",
+   "The final review census: twelve families, the whole arc, the doorstep handed over"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>terms>table>para>callout>example>heading>para>para>figure>para>callout>table>example>heading>para>para>para>para>para>para>para>figure>para>para>example>table>example>formula>formula>callout>heading>para>list>para>table>callout>algorithm>heading>para>para>derivation>example>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 21,
+   "terms": 1,
+   "table": 4,
+   "callout": 5,
+   "example": 5,
+   "figure": 2,
+   "formula": 2,
+   "list": 1,
+   "algorithm": 1,
+   "derivation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "3fac4546cf90e173",
+   "764bd0dc38cd02d2"
+  ],
+  "quizKeys": [
+   4,
+   0,
+   0,
+   1,
+   3
+  ],
+  "exerciseAnswers": [
+   "Nine stations — brute force, organisation, the contract, the array/list trade, the disciplines, the trees, the heap, the hash, the graph — joined by: the sort paid once (9 vs 4, 360 probe-units), the verbs named (the five verbs), the verbs embodied (base + 144 vs the 67 shifts; one redirect vs the 4-hop walk), the ends fenced ((7 + 1) mod 8 = 0; the fares 104 and 64), the order branched (14 vs 3; height 4), the extreme served (one read + 2 swaps vs 10 reads), the address compressed (one probe vs 49,752 slots), the relation carried (22 = 2E; V + E; 6 + 1).",
+   "Indrayani 9 by name, Omkar 15, absent 15; Kiran 4 by PNR (8, 12, 10, 11), the absent 46000 4 in the gap 45905–46546; ⌈log₂ 15⌉ = 4. The scale: 60 / 30.5 / 6 on the Diwali, 1,200 / 11 on the Mela — the ladder 60 → 6 … 1,920 → 11, the sort at 360 probe-units.",
+   "The array: read O(1) at base + 144 (dialects 168 vs 194); insert 67 shifts at berth 5, 71 at the head. The list: head insert one redirect, two writes; insert at a known node two re-couplings; access 4 hops to C5; the reversal M4-M3-M2-M1 in four turns.",
+   "The stack: top = 4, two pops to top = 2. The fares: 104 against 64, the postfix forms 40 12 + 2 × and 40 12 2 × +. The ring: (7 + 1) mod 8 = 0; the false-full trap — 7 riders, one free slot, front 2, rear 1.",
+   "The census 3 · 2 · 3 · 3 · 3 · 3 · 3 · 2 = 22 = 2E; the matrix 64 / 22 / 42 with an empty diagonal against the list’s 22 entries; the flood severs 4, leaving 7; the ledger: 6 merges (8 → 2) + 1 refused (Ambavane–Fagane); the after-state — the East pair isolated, the West+North six one component, at α(n).",
+   "The spine 14 (Kiran 11, the absent 10) against the median-first 3 (Kiran 4: 45264 → 47828 → 46546 → 47187); the AVL height 4 under ≈ 5.75, the RR rotation 41207-43952-46546 in 3 writes; the successor swap 45905; the 16 nulls recycled; the B-family’s 3 reads at a million (100³).",
+   "The build: 7 swaps landing [96, 87, 74, 65, 26, 53, 19, 31, 42, 8]. The serve: Indrayani 96 in one read, Jayant 26 re-seated in 2 swaps. The insert: Kiran 91 riding 11 → 5 → 2 in two swaps. The comparison: 2 swaps against the waitlist’s 10 reads a serve.",
+   "m = 7 with chains of three at α ≈ 2.14; the 49,752-slot direct-address waste (49,737 empty) refused; the ledgers 2.0 (the 6-cluster, Omkar’s 5) against 1.53; the rehash 7 → 31, α to 15/31 ≈ 0.48 under 1/(1 − α) ≈ 1.94.",
+   "The hot-read desk: the array (base + 144, the ripple 67). The head arrivals: the list (one redirect, the 4-hop price). The urgent serve: the heap (one read + 2 swaps against 10 reads); adversarial arrival: the AVL (height 4 under ≈ 5.75). The by-key lookup: the hash (one probe, the rehash 7 → 31). The relationship question: the graph (V + E = 19; the edge test O(1) on the square; components at α(n)).",
+   "The twelve: the binary search walk (1), the address arithmetic (2), the pointer walks (3), the ring arithmetic (4), the expression conversions (4), the traversal censuses (5), the BST walks (5), the rotations (5), the heapify traces (6), the hash censuses (7), the BFS/DFS orders (8), the union ledger (8) — flagship witnesses from Kiran’s 4 probes to the 6 merges + 1 refused.",
+   "Constants: base + 144, top = 4, (7 + 1) mod 8 = 0, the one-read serve, the one probe. Logarithms: 4 probes (⌈log₂ 15⌉ = 4), height 4 under ≈ 5.75, the 2-swap sift, the rehash 7 → 31. Linears: 67 shifts, 4 hops, 10 reads, V + E = 19 — plus the one quadratic, V² = 64. The ladder: 60 → 6 … 1,920 → 11.",
+   "Heapsort on the heap; Dijkstra on the priority queue (the heap’s min form); Kruskal on the union-find (the refused ring track); the red-black as the AVL’s cousin; the array sorts on the array’s trade. The doors: Discrete Mathematics (graphs, logarithms), DBMS (the B+ on disk), Operating Systems (the scheduler), CS:APP (the machine’s memory). The family: “which structure does algorithm X ride?”",
+   "The arc: organisation beats brute force · the contract names the verbs · the array and the list trade · the disciplines fence · the tree branches and balances · the heap serves · the hash finds · the graph carries — the doorstep hands each to its rider. The fold: 9 chapters, 40 lessons (36 + 4), ~460,000 words — the status flips to complete."
+  ],
+  "termNames": [
+   "the synthesis law",
+   "the census fold",
+   "the cost plate",
+   "the choice table",
+   "the growth census",
+   "the two prices",
+   "the trace family",
+   "the fresh drills law",
+   "the week plan",
+   "the two registers",
+   "the doorstep",
+   "the no-duplication contract",
+   "the engineering census",
+   "the flagship witness",
+   "the concept map",
+   "the census re-run",
+   "the doubling ladder",
+   "the price census"
+  ],
+  "tableShapes": [
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    9
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    4,
+    4
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "9.1": 12518,
+  "9.2": 10844,
+  "9.3": 11568,
+  "9.R": 16438
+ }
+}
