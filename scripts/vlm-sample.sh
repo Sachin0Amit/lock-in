@@ -8,7 +8,7 @@ TAG=$2
 OUT=/tmp/vlm-reshoot
 mkdir -p "$OUT"
 pkill -f "standalone/server.js" 2>/dev/null; sleep 2
-node --max-old-space-size=1800 .next/standalone/server.js > server.log 2>&1 &
+node --max-old-space-size=1900 .next/standalone/server.js > server.log 2>&1 &
 SRV=$!
 CODE=000
 for i in $(seq 1 50); do

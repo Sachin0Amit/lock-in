@@ -1,0 +1,377 @@
+{
+ "chapter": {
+  "number": 6,
+  "slug": "heaps-and-priority-queues",
+  "title": "Heaps and Priority Queues",
+  "status": "complete",
+  "planned": 0
+ },
+ "lesson_6.1": {
+  "number": "6.1",
+  "title": "The Heap Property and Array Encoding",
+  "id": "ds-heap-property-array-encoding",
+  "prereq": [
+   "ds-unit-5-completion-review"
+  ],
+  "sources": [
+   "cs-ds-clrs3e",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "The debt recited: ch.4’s priority waitlist scanned O(n) per serve — this chapter’s promise",
+   "The monsoon waitlist census: 10 passengers with priorities, arrival order pinned",
+   "THE HEAP PROPERTY (max form): every node ≥ its children — the root holds the most urgent; the min form mirrors",
+   "THE ARRAY ENCODING (ch.5’s B07 kept): parent ⌊i/2⌋, children 2i and 2i + 1",
+   "The leaf band ⌊n/2⌋ + 1 … n and the height law ⌊log₂ n⌋",
+   "The root found in one read — O(1)"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "para>para>para>heading>para>para>terms>para>figure>example>para>callout>para>heading>para>para>callout>terms>callout>derivation>para>example>table>para>para>list>callout>para>heading>para>formula>example>figure>algorithm>para>formula>para>equation>example>table>para>heading>para>para>para>example>callout>heading>para>callout>quiz>exercises",
+  "blockCounts": {
+   "para": 22,
+   "heading": 5,
+   "terms": 2,
+   "figure": 2,
+   "example": 5,
+   "callout": 6,
+   "derivation": 1,
+   "table": 2,
+   "list": 1,
+   "formula": 2,
+   "algorithm": 1,
+   "equation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "c50360e99db76479",
+   "e7f6f2f35bba2278"
+  ],
+  "quizKeys": [
+   0,
+   0,
+   1,
+   2,
+   4
+  ],
+  "exerciseAnswers": [
+   "Node 4 → children at cells 8 (Harsh) and 9 (Indrayani); node 9 → parent at cell 4 (Divya); node 5 → parent at cell 2 (Bhaskar), left child at cell 10 (Jayant), right child absent (2 · 5 + 1 = 11 > 10); node 10 → parent at cell 5 (Esha).",
+   "Leaves at cells 6-10 — Farid, Gauri, Harsh, Indrayani, Jayant; internal nodes at cells 1-5 — Anaya, Bhaskar, Chinmay, Divya, Esha; Farid is a leaf because 2 · 6 = 12 > 10: his children are unborn, whatever his level.",
+   "Levels 0/1/2/3 hold 1, 2, 4 and 3 nodes — levels 0 through 2 full (1 + 2 + 4 = 7), level 3 holding Harsh, Indrayani and Jayant in its leftmost three berths; height ⌊log₂ 10⌋ = 3, since 2³ = 8 ≤ 10 < 16 = 2⁴.",
+   "Max form: only Bhaskar’s family (cell 2) passes — fails at cells 1, 3, 4 and 5. Min form: Chinmay’s (cell 3) and Esha’s (cell 5) pass — fails at cells 1, 2 and 4. The array is neither heap.",
+   "Max form: 96 ≥ 87 and 96 ≥ 74 at the built heap’s root — Indrayani, the maximum, one read away; min form: 19 ≤ 53 and 19 ≤ 74 under Chinmay in the arrival tree. The machinery is identical, the comparison flipped — the max form for the waitlist, the min form for schedulers’ deadlines and Dijkstra’s distances.",
+   "Arrival: cell 9, found by the scan of all 10 — O(n). Built: cell 1, one read — O(1), because the strict maximum must sit at the root of a max-heap with distinct scores. The serve’s repair walks at most ⌊log₂ 10⌋ = 3 levels — the O(log n) discipline of lesson 6.2."
+  ],
+  "termNames": [
+   "the monsoon waitlist",
+   "priority score",
+   "arrival order",
+   "the medical emergency",
+   "priority queue (recalled)",
+   "heap",
+   "max-heap",
+   "min-heap",
+   "heap property",
+   "subtree maximum law"
+  ],
+  "tableShapes": [
+   [
+    5,
+    5
+   ],
+   [
+    4,
+    4
+   ]
+  ]
+ },
+ "lesson_6.2": {
+  "number": "6.2",
+  "title": "Sift Up, Sift Down, Build-Heap",
+  "id": "ds-sift-up-down-build-heap",
+  "prereq": [
+   "ds-heap-property-array-encoding"
+  ],
+  "sources": [
+   "cs-ds-clrs3e",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "THE SIFT-UP WITNESS: Kiran 91 rides 2 swaps up — over Jayant 26, then over Bhaskar 87 — stopping under Indrayani 96",
+   "THE EXTRACT-MAX WITNESS: serving Indrayani 96 moves Jayant 26 to the root and sifts 2 swaps — Kiran landing at the root",
+   "THE BUILD-HEAP WITNESS: the scrambled arrival heapified bottom-up costs exactly 7 swaps",
+   "The honest O(n) build bound against the naive insert’s 8",
+   "The heapsort hand-off: the sorting families live in the Algorithms book"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>terms>callout>list>para>heading>para>para>table>example>figure>para>algorithm>para>formula>callout>para>heading>para>para>para>para>table>example>algorithm>callout>para>formula>heading>para>para>para>table>example>figure>para>algorithm>callout>heading>para>table>para>derivation>equation>example>table>callout>heading>para>para>callout>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 6,
+   "para": 23,
+   "terms": 1,
+   "callout": 6,
+   "list": 1,
+   "table": 5,
+   "example": 4,
+   "figure": 2,
+   "algorithm": 3,
+   "formula": 2,
+   "derivation": 1,
+   "equation": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "774047adbe87ef12",
+   "d264b9908c814c1e"
+  ],
+  "quizKeys": [
+   1,
+   0,
+   0,
+   2,
+   3
+  ],
+  "exerciseAnswers": [
+   "Kiran appends at index 11, swaps over Jayant 26 (11 → 5), then over Bhaskar 87 (5 → 2), and stops under Indrayani 96 — the heap of eleven reads [96, 91, 74, 65, 87, 53, 19, 31, 42, 8, 26].",
+   "Jayant 26 falls to index 11, Bhaskar 87 to index 5, Kiran 91 rests at index 2 — and the touched seats all pass: 96 over 91; 91 over 65 and 87; 87 over 8 and 26.",
+   "One read, one promotion (Jayant 11 → 1), two swaps — with Kiran 91 (1 → 2), then with Bhaskar 87 (2 → 5) — and Jayant rests at index 5: [91, 87, 74, 65, 26, 53, 19, 31, 42, 8], the pre-insert shape with Kiran at the root.",
+   "i = ⌊10/2⌋ = 5 down to 1: Esha, Divya, Chinmay and Bhaskar at one swap each, Anaya at three — seven in all — landing [96, 87, 74, 65, 26, 53, 19, 31, 42, 8]; the leaves 6…10 are skipped: no children, no possible violation.",
+   "0, 1, 0, 1, 0, 1, 1, 0, 3, 1 — eight sift-up swaps against the build’s seven; the naive path pays the height at every arrival (O(n log n)), the build pays each seat only its own height (O(n)).",
+   "Heights 5 · 3 · 1 · 1 against ceilings 5 · 3 · 2 · 1; the budget 3·1 + 1·2 + 1·3 = 8 swaps; the build spent 7 and the naive path 8 — the general bill Σ ⌈n/2ᵏ⁺¹⌉ · O(k) = O(n).",
+   "Four swaps in all — two up, two down — plus one read and two single writes; the landing heap is the pre-insert shape with Kiran 91 at the root where Indrayani 96 stood: [91, 87, 74, 65, 26, 53, 19, 31, 42, 8]."
+  ],
+  "termNames": [
+   "sift up",
+   "sift down",
+   "the chosen child",
+   "the promotion",
+   "extract-max",
+   "build-heap",
+   "heapify",
+   "swap ledger"
+  ],
+  "tableShapes": [
+   [
+    5,
+    4
+   ],
+   [
+    6,
+    5
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    4,
+    2
+   ]
+  ]
+ },
+ "lesson_6.3": {
+  "number": "6.3",
+  "title": "The Priority Queue in Practice",
+  "id": "ds-priority-queue-practice",
+  "prereq": [
+   "ds-sift-up-down-build-heap"
+  ],
+  "sources": [
+   "cs-ds-clrs3e",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "The ADT census: insert, extract-max, peek, isEmpty — and the change-priority verb",
+   "THE IMPROVEMENT PROMISE KEPT: the scan 10 against the heap’s 2 swaps on Indrayani’s serve",
+   "THE CHANGE-PRIORITY WITNESS: Harsh 31 re-scored 92 rides 2 swaps to index 2",
+   "The scheduler and Dijkstra cross-references (cross-referenced, never duplicated)",
+   "The two dialects named honestly: max form and min form — the comparison flipped"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "para>para>para>heading>para>callout>para>figure>para>terms>para>table>callout>algorithm>example>callout>para>heading>para>derivation>para>table>formula>para>callout>para>example>heading>para>para>figure>table>algorithm>para>callout>para>example>para>heading>para>table>para>para>callout>list>para>heading>para>table>callout>example>para>para>quiz>exercises",
+  "blockCounts": {
+   "para": 24,
+   "heading": 5,
+   "callout": 7,
+   "figure": 2,
+   "terms": 1,
+   "table": 5,
+   "algorithm": 2,
+   "example": 4,
+   "derivation": 1,
+   "formula": 1,
+   "list": 1,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "2ac71e193e7e28f4",
+   "a9340bad5093d526"
+  ],
+  "quizKeys": [
+   2,
+   0,
+   0,
+   1,
+   3
+  ],
+  "exerciseAnswers": [
+   "insert: array O(1), heap O(log n); extract-max: array O(n), heap O(log n); peek: array O(n), heap O(1); isEmpty: both O(1); change-priority: array O(1), heap O(log n) — the heap wins the serve verbs, the array the arrival verbs, and the desk serves far more often than it books.",
+   "The scan walks all 10 candidates — 10 reads, every serve; the heap’s witnessed serve reads the root once and repairs in 2 swaps, inside the ⌊log₂ 10⌋ = 3-level bound — 10 against 2, the promise kept.",
+   "Two swaps — over Divya 65 (seat 8 → 4), then over Bhaskar 87 (seat 4 → 2) — stopping under the root Indrayani 96; the register reads [96, 92, 74, 87, 26, 53, 19, 65, 42, 8].",
+   "(a) [96, 91, 74, 65, 87, 53, 19, 31, 42, 8, 26]; (b) [91, 87, 74, 65, 26, 53, 19, 31, 42, 8]; (c) [96, 92, 74, 87, 26, 53, 19, 65, 42, 8] — each operation exactly 2 swaps.",
+   "The array’s drain: 10 + 9 + ⋯ + 1 = 55 reads, quadratic in general. The heap’s drain: one read a serve plus at most 3 levels of repair — at most 30 level-walks, O(n log n) in general. The scan grows with the census, the sift with the height: the gap widens by construction.",
+   "The waitlist: max form, extract-max, raised keys promote. The ready queue: extract-max on the priority coat, extract-min on the deadline coat — lowered deadlines promote. Dijkstra: min form, extract-min, decrease-key promotes. One machinery, the comparison flipped — and the applications stay in their own books."
+  ],
+  "termNames": [
+   "priority queue",
+   "insert",
+   "extract-max",
+   "peek",
+   "isEmpty",
+   "change-priority",
+   "the max form",
+   "the min form"
+  ],
+  "tableShapes": [
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    3
+   ]
+  ]
+ },
+ "lesson_6.R": {
+  "number": "6.R",
+  "title": "Unit 6 Completion Review",
+  "id": "ds-unit-6-completion-review",
+  "prereq": [
+   "ds-heap-property-array-encoding",
+   "ds-sift-up-down-build-heap",
+   "ds-priority-queue-practice"
+  ],
+  "sources": [
+   "cs-ds-clrs3e",
+   "cs-ds-gate-s4"
+  ],
+  "concepts": [
+   "The unit recited: 3 content seats + the review — the debt-paying unit",
+   "The concept map: the complete tree → the array encoding → the heap property → the sift discipline → the priority queue",
+   "The witnesses re-run: every engine-pinned number walked again",
+   "The craft census: the after-state register — the GATE S4 lens",
+   "The cost table updated: every structure priced so far, the O(n) waitlist debt paid"
+  ],
+  "objectivesCount": 5,
+  "blockKindSeq": "heading>para>para>para>terms>table>para>callout>example>heading>para>para>figure>para>callout>table>example>heading>para>para>para>formula>formula>example>table>callout>para>algorithm>table>para>example>derivation>para>table>para>para>algorithm>example>para>example>para>para>example>para>table>para>heading>para>list>callout>table>para>figure>para>para>list>callout>heading>para>para>para>formula>example>para>quiz>exercises",
+  "blockCounts": {
+   "heading": 5,
+   "para": 28,
+   "terms": 1,
+   "table": 7,
+   "callout": 5,
+   "example": 8,
+   "figure": 2,
+   "formula": 3,
+   "algorithm": 2,
+   "derivation": 1,
+   "list": 2,
+   "quiz": 1,
+   "exercises": 1
+  },
+  "svgAndImageHashes": [
+   "e40d54ece873130d",
+   "efd3edbea635d748"
+  ],
+  "quizKeys": [
+   4,
+   0,
+   0,
+   1,
+   2
+  ],
+  "exerciseAnswers": [
+   "Arrival order: 42, 87, 19, 65, 8, 53, 74, 31, 96, 26. Node 4 → children 8 and 9; node 9 → parent 4; node 5 → parent 2 (and one child: cell 10). Leaves: cells 6…10; internal cells: 1…5.",
+   "Ten passengers: levels 1 + 2 + 4 = 7 full, 3 on level 3, height ⌊log₂ 10⌋ = 3, leaves 6…10. Sixteen: 1 + 2 + 4 + 8 = 15 full, 1 alone on level 4, height ⌊log₂ 16⌋ = 4, leaves 9…16, internal 1…8 — node 8 owning exactly one child, cell 16.",
+   "Kiran: swap with Jayant 26 (11 → 5), swap with Bhaskar 87 (5 → 2), stop under Indrayani 96 — exactly 2 swaps; after-array [96, 91, 74, 65, 87, 53, 19, 31, 42, 8, 26], Kiran at cell 2, under the root beside Gauri 74.",
+   "i = 5, 4, 3, 2, 1 with swaps 1, 1, 1, 1, 3 — total exactly 7, landing [96, 87, 74, 65, 26, 53, 19, 31, 42, 8]. Anaya 42 spends the three: the root sifts the tallest subtree.",
+   "insert O(log n) — 2 swaps witnessed; extract-max O(log n) — 2 swaps witnessed; peek O(1); isEmpty O(1); change-priority O(log n) — 2 swaps witnessed. The caller never learns a heap is underneath.",
+   "(a) Not a max-heap — convicted at cell 1: 42 < 87. (b) A max-heap — 96 ≥ 87, 74; 87 ≥ 65, 26; 74 ≥ 53, 19; 65 ≥ 31, 42; 26 ≥ 8. The test: one pass over cells 1…⌊n/2⌋, parent against children, first failure convicts.",
+   "Jayant to the root; with Kiran 91 (Jayant 1 → 2), with Bhaskar 87 (Jayant 2 → 5), stop over Esha 8 — 2 swaps; the heap reads [91, 87, 74, 65, 26, 53, 19, 31, 42, 8], with Kiran at the root where Indrayani stood.",
+   "Naive per-arrival swaps: 0, 1, 0, 1, 0, 1, 1, 0, 3, 1 — total 8, landing [96, 87, 74, 65, 26, 19, 53, 31, 42, 8]. Bottom-up: 7 swaps, landing [96, 87, 74, 65, 26, 53, 19, 31, 42, 8]. Bounds: O(n log n) naive against the honest O(n).",
+   "(a) [96, 91, 74, 65, 87, 53, 19, 31, 42, 8, 26]; (b) [91, 87, 74, 65, 26, 53, 19, 31, 42, 8]; (c) [96, 92, 74, 87, 26, 53, 19, 65, 42, 8]. All three: exactly 2 swaps, one level inside the height’s 3.",
+   "Harsh 92: swap over Divya 65 (8 → 4), swap over Bhaskar 87 (4 → 2), stop under Indrayani 96 — 2 swaps; the heap reads [96, 92, 74, 87, 26, 53, 19, 65, 42, 8]. The walk goes up because the score rose; a demotion sifts down instead, same bound.",
+   "The follow-up 96: over Jayant 26 (11 → 5), over Bhaskar 87 (5 → 2), over Kiran 91 (2 → 1) — 3 swaps, the root taken; after-array [96, 91, 74, 65, 87, 53, 19, 31, 42, 8, 26] — the insert witness’s heap, restored cell for cell.",
+   "Max form: every parent ≥ children, Indrayani 96 at the root — the waitlist, the ready queue’s highest-first serve. Min form: every parent ≤ children, Esha 8 at the root — Dijkstra’s frontier, extract-min. Same machinery, comparison flipped.",
+   "4.2: insert O(1), serve the O(n) scan — 10 reads a serve, 100 reads over ten serves. The heap: peek O(1); insert, extract-max and change-priority O(log n) — 2 swaps witnessed, at most 3 levels; build O(n) once — 7 against the naive 8. The closing row: the heap, the debt paid.",
+   "Direct address: one cell per possible key, the named key found in one probe — O(1) honest; the bill is memory, and the birthday problem rides any economised table, demanding chapter 7’s collision policy. The heap answers the extreme in one read and membership in a walk; the hash answers membership in one probe and the extreme in a scan."
+  ],
+  "termNames": [
+   "heap",
+   "array encoding",
+   "heap property",
+   "sift up",
+   "sift down",
+   "build-heap",
+   "leaf band",
+   "priority queue ADT",
+   "after-state",
+   "the two dialects"
+  ],
+  "tableShapes": [
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    5,
+    10
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    3
+   ]
+  ]
+ },
+ "_wordCounts": {
+  "6.1": 10547,
+  "6.2": 11600,
+  "6.3": 12150,
+  "6.R": 15709
+ }
+}

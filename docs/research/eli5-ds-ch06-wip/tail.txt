@@ -3,7 +3,7 @@ export const chapter6: Chapter = {
   number: 6,
   slug: 'heaps-and-priority-queues',
   title: 'Heaps and Priority Queues',
-  summary: 'The heap property and its array encoding (the parent-child index arithmetic), insertion and extraction with their sift discipline, build-heap\u2019s honest linear cost, heapsort cross-referenced to Algorithms, and the priority queue as the structure every scheduler and Dijkstra ride.',
+  summary: 'A heap is a tree that lives in an array. Parent and child sit at easy index spots. The biggest value always floats to the root. Insert lifts it up with swaps. Extract serves the root, then sifts down. Building the whole heap costs a straight line of work, not a curve. Heapsort itself waits in the Algorithms book. The chapter ends with the priority queue. Every scheduler and Dijkstra ride it.',
   status: 'complete',
   lessons: [
   lesson61,

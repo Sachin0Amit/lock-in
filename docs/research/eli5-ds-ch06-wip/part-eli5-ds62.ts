@@ -424,34 +424,34 @@ function ds62NaiveVsBottomSvg(): string {
 }
 
 export const blocks62a: Block[] = [
-  { kind: 'heading', text: 'The repair pair — one seat breaks, one walk heals' },
+  { kind: 'heading', text: 'The repair pair — one seat breaks, one small walk heals it' },
 
   {
     kind: 'para',
-    text: 'Lesson 6.1 ended with a structure and a suspicion. The structure: the Amba Valley Railway’s monsoon waitlist, seated in an array as a complete binary tree, with every parent holding a priority score at least as high as both children — the max-heap property — so that the most urgent passenger of the morning sits at index 1, found in a single read. The suspicion: a waiting list is a living thing, not a museum exhibit. Passengers arrive without warning, the desk must serve the front of the queue over and over, and every arrival and every serve is a small act of vandalism committed against the heap property. This lesson is the repair manual. It names the two walks — one upward, one downward — that restore the property after each operation, and then it asks the deeper question the desk actually faces each morning: how do you build a heap from a scrambled arrival list in the first place?',
+    text: 'Lesson 6.1 left us with a structure and a suspicion. First, the structure. The Amba Valley Railway’s monsoon waitlist sits in an array. The array looks like a complete binary tree. Every parent holds a priority score at least as high as both children. That rule is the **max-heap property**. So the most urgent passenger of the morning sits at index 1. One read finds her. That is the whole prize of the heap shape. Now the suspicion. A waiting list is a living thing, not a museum exhibit. Passengers arrive without warning. The desk must serve the front of the queue over and over. And every arrival, and every serve, is a small act of vandalism against the heap property. This lesson is the repair manual. It names the two walks that restore the property after each operation. One walk goes up. One walk goes down. Then it asks the deeper question the desk really faces each morning: how do you build a heap from a scrambled arrival list in the first place?',
   },
 
   {
     kind: 'para',
-    text: 'The two repairs are mirror images, and each is a walk along a single path. When a fresh passenger appends at the end of the array — cell n + 1, the next free berth — the property can break in exactly one place: the new leaf may outrank its parent at ⌊i/2⌋. The **sift up** repairs that. Compare the fresh leaf with its parent, and while the child outranks the parent, swap the pair and step up one level; the walk ends at the first parent that holds, or at the root.',
+    text: 'The two repairs are mirror images of each other. Each one is a walk along a single path. Picture a fresh passenger joining the end of the array. She takes cell n + 1, the next free berth. Now the property can break in exactly one place. The new leaf may outrank her parent at ⌊i/2⌋. The **sift up** is the repair for that. Here is the whole trick. Compare the fresh leaf with her parent. While the child outranks the parent, swap the pair. Then step up one level. Compare, swap, step up. That is the whole dance. The walk ends at the first parent that holds. Or it ends at the root.',
   },
 
   {
     kind: 'para',
-    text: 'The mirror repair works downward. When a serve empties the root and the last leaf is promoted into the vacant seat, the property can likewise break in exactly one place: the promoted passenger may be outranked by a child. The **sift down** repairs that. Compare the walker with the larger of its two children at 2i and 2i + 1, and while a child outranks the walker, swap the pair and step down one level. Both walks touch one root-to-leaf path and nothing else, and both are capped by the height law of lesson 5.2 — at most ⌊log₂ n⌋ levels, which is 3 on the ten-passenger list.',
+    text: 'The mirror repair works the other way: downward. A serve empties the root. The last leaf is promoted into the vacant seat. Now the property can break in exactly one place again. The promoted passenger may be outranked by a child. The **sift down** is the repair for that. Compare the walker with the larger of its two children at 2i and 2i + 1. While a child outranks the walker, swap the pair and step down one level. Both walks touch one root-to-leaf path, and nothing else. Both are capped by the height law of lesson 5.2. A walk is at most ⌊log₂ n⌋ levels long. On the ten-passenger list, that is 3. Three levels, so at most three swaps. The tree is short, so every repair is short.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'sift up', def: 'The insert’s repair: a fresh leaf at index i is compared with its parent at ⌊i/2⌋ and swapped upward while it outranks that parent — one comparison, at most one swap, per level.' },
-      { term: 'sift down', def: 'The extract’s repair: a walker at index i is compared with the larger of its children at 2i and 2i + 1 and swapped downward while that child outranks it — the walk ends at a seat no child disputes.' },
-      { term: 'the chosen child', def: 'The larger of the walker’s two children — the only child whose promotion keeps the sibling edge lawful as well as the parent edge.' },
-      { term: 'the promotion', def: 'The extract’s first move: the array’s last passenger moves into the vacated root seat — one write that keeps the complete shape gap-free.' },
-      { term: 'extract-max', def: 'The serve: read the root, remove it, promote the last leaf into the root, sift down — the most urgent passenger returned at logarithmic cost.' },
-      { term: 'build-heap', def: 'The morning repair: heapify a scrambled array by sifting each internal node down, walking i from ⌊n/2⌋ to 1 — linear time, as this lesson’s last section proves.' },
-      { term: 'heapify', def: 'The register’s name for a sift-down pass over one node — “heapify the subtree at i” — used loosely for the whole build as well.' },
-      { term: 'swap ledger', def: 'This lesson’s bookkeeping: a table row per hop naming the two passengers swapped, the index arithmetic and the verdict — the walk made auditable.' },
+      { term: 'sift up', def: 'The insert’s repair. A fresh leaf at index i is compared with its parent at ⌊i/2⌋. While it outranks that parent, it is swapped upward. One comparison per level, and at most one swap per level.' },
+      { term: 'sift down', def: 'The extract’s repair. A walker at index i is compared with the larger of its children at 2i and 2i + 1. While that child outranks it, the walker is swapped downward. The walk ends at a seat no child disputes.' },
+      { term: 'the chosen child', def: 'The larger of the walker’s two children. Only this child’s promotion keeps the sibling edge lawful, as well as the parent edge. In this lesson’s walk, that is Kiran first, then Bhaskar.' },
+      { term: 'the promotion', def: 'The extract’s first move. The array’s last passenger moves into the vacated root seat. One write — and the complete shape stays gap-free.' },
+      { term: 'extract-max', def: 'The serve. Read the root, remove it, promote the last leaf into the root, then sift down. The most urgent passenger comes back at logarithmic cost.' },
+      { term: 'build-heap', def: 'The morning repair. Heapify a scrambled array by sifting each internal node down. The loop walks i from ⌊n/2⌋ to 1. Linear time — this lesson’s last section proves it.' },
+      { term: 'heapify', def: 'The register’s name for a sift-down pass over one node — “heapify the subtree at i”. It is also used loosely for the whole build.' },
+      { term: 'swap ledger', def: 'This lesson’s bookkeeping. One table row per hop, naming the two passengers swapped, the index arithmetic and the verdict. The walk, made auditable.' },
     ],
   },
 
@@ -459,7 +459,7 @@ export const blocks62a: Block[] = [
     kind: 'callout',
     tone: 'definition',
     title: 'The sift discipline — repair along one path',
-    text: 'An operation on a heap may break the heap property at exactly one seat: the insert at the fresh leaf, the extract at the promoted root. The repair is therefore local — a sequence of swaps along the single path from the broken seat toward the root (sift up) or toward the leaves (sift down). Nothing outside that path is read, and nothing outside it changes. This locality is the heap’s whole economy: a structure that can be broken at one seat is repaired along one path of length at most ⌊log₂ n⌋, which is why every verb the desk performs on a heap will price at O(log n).',
+    text: 'An operation on a heap may break the heap property at exactly one seat: the insert at the fresh leaf, the extract at the promoted root. The repair is therefore local — a sequence of swaps along the single path from the broken seat toward the root (sift up) or toward the leaves (sift down). Nothing outside that path is read, and nothing outside it changes. In five-year-old words: the heap broke in one spot, so you fix it along one path. You never read anything else. You never move anything else. The heap breaks small, so the repair stays small. This locality is the heap’s whole economy. A structure that can break at one seat is repaired along one path of length at most ⌊log₂ n⌋. That is why every verb the desk performs on a heap prices at O(log n).',
   },
 
   {
@@ -475,19 +475,19 @@ export const blocks62a: Block[] = [
 
   {
     kind: 'para',
-    text: 'The world gives the walks their passengers. The monsoon morning list holds ten waitlisted passengers, each with a priority score — the higher, the more urgent — and the desk’s heap stands as the bottom-up build of section four left it, engine-verified as a max-heap: [Indrayani 96, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8]. How that heap came to be built from the scrambled arrival list, and why the build costs what it costs, is this lesson’s third act; for now it is simply the desk’s morning state. Into that state walks an emergency. Kiran, score 91, is a medical case the valley doctor has flagged for the 11:40 service — a booking whose urgency outranks almost the whole list at once. The desk appends her; the heap must absorb her; the sift-up witness is the story of that absorption.',
+    text: 'The world gives the walks their passengers. The monsoon morning list holds ten waitlisted passengers. Each one carries a priority score. The higher the score, the more urgent the passenger. The scores are small numbers, but they decide everything at this desk. The desk’s heap stands as the bottom-up build of section four left it, engine-verified as a max-heap: [Indrayani 96, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8]. How was that heap built from the scrambled arrival list? Why does the build cost what it costs? That is this lesson’s third act. For now, it is simply the desk’s morning state. Into that state walks an emergency. Kiran, score 91, is a medical case. The valley doctor has flagged her for the 11:40 service. Her booking’s urgency outranks almost the whole list at once. The desk appends her. The heap must absorb her. The sift-up witness is the story of that absorption.',
   },
 
   { kind: 'heading', text: 'The sift-up witness — Kiran books the 11:40' },
 
   {
     kind: 'para',
-    text: 'The append is deliberately dull, and its dullness is the point. The heap holds ten passengers in cells 1 through 10, so the next free berth is cell 11, and the array grows by one write at its tail — the one place an array accepts a new element without moving anything else. The complete shape survives by construction: cell 11 is the right child of cell 5, the last berth of the bottom level, filled strictly left to right exactly as the complete-tree law of chapter 5 demands. The leaf band widens with it: lesson 6.1’s law put the leaves at ⌊n/2⌋ + 1 … n, and with n = 11 that is 6…11 — Kiran enters as a leaf, the freshest of six. Her parent computes in one step, ⌊11/2⌋ = 5, and that seat holds Jayant 26. The heap property is now broken in exactly one place — if it is broken at all — and the walk to repair it has begun before the clerk’s hand leaves the keyboard.',
+    text: 'The append is deliberately dull. Its dullness is the point. The heap holds ten passengers in cells 1 through 10. So the next free berth is cell 11. The array grows by one write at its tail. That is the one place an array accepts a new element without moving anything else. The complete shape survives by construction. Cell 11 is the right child of cell 5. It is the last berth of the bottom level, filled strictly left to right — exactly as the complete-tree law of chapter 5 demands. The leaf band widens with it. Lesson 6.1’s law put the leaves at ⌊n/2⌋ + 1 … n. With n = 11, that is 6…11. Kiran enters as a leaf — the freshest of six. Her parent computes in one step: ⌊11/2⌋ = 5. That seat holds Jayant 26. A 91 sitting under a 26. You can already feel the swap coming. The heap property is now broken in exactly one place — if it is broken at all. And the walk to repair it begins before the clerk’s hand leaves the keyboard.',
   },
 
   {
     kind: 'para',
-    text: 'The walk is two comparisons long, and each is a parent against a child. First: Kiran 91 against Jayant 26 at index 5. The child outranks the parent, 91 > 26, so the pair swaps — Kiran rises to index 5, and Jayant falls to index 11, taking the fresh leaf’s own berth. Second: her new parent computes as ⌊5/2⌋ = 2, the seat Bhaskar 87 holds, and again the child outranks the parent, 91 > 87, so the pair swaps — Kiran rises to index 2, beside Gauri 74 at index 3, and Bhaskar falls to index 5. Third: the parent of 2 is ⌊2/2⌋ = 1, the root, where Indrayani 96 sits — and 91 < 96. The comparison fails, the walk stops, and Kiran settles one seat under the root: two swaps, three comparisons, and the heap of eleven reads [Indrayani 96, Kiran 91, Gauri 74, Divya 65, Bhaskar 87, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8, Jayant 26].',
+    text: 'The walk is two comparisons long. Each one is a parent against a child. First: Kiran 91 against Jayant 26 at index 5. The child outranks the parent — 91 > 26 — so the pair swaps. Kiran rises to index 5. Jayant falls to index 11, taking the fresh leaf’s own berth. Second: her new parent computes as ⌊5/2⌋ = 2. That seat holds Bhaskar 87. Again the child outranks the parent — 91 > 87 — so the pair swaps. Kiran rises to index 2, beside Gauri 74 at index 3. Bhaskar falls to index 5. Third: the parent of 2 is ⌊2/2⌋ = 1 — the root, where Indrayani 96 sits. And 91 < 96. The comparison fails. The walk stops. Kiran settles one seat under the root. Two swaps, three comparisons — and the heap of eleven reads [Indrayani 96, Kiran 91, Gauri 74, Divya 65, Bhaskar 87, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8, Jayant 26]. Every seat now passes the parent test.',
   },
 
   {
@@ -506,11 +506,11 @@ export const blocks62a: Block[] = [
     kind: 'example',
     title: 'Illustration 1. Kiran’s emergency rides two hops',
     steps: [
-      'Take the built heap as the morning left it — [Indrayani 96, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8] — and the medical call: Kiran, score 91, booked for the 11:40.',
-      'So, the append: the heap holds ten, so Kiran takes cell 11, the next free berth — n becomes 11, the leaf band widens to 6…11, and her parent computes as ⌊11/2⌋ = 5, the seat Jayant 26 holds.',
-      'Now, the first comparison: 91 > 26, so the pair swaps — Kiran rises to index 5, and Jayant falls to index 11, the fresh leaf’s own berth.',
-      'Check the second: the parent of 5 is ⌊5/2⌋ = 2, the seat Bhaskar 87 holds, and 91 > 87 — swap again: Kiran rises to index 2, Bhaskar falls to index 5. Then the parent of 2 is ⌊2/2⌋ = 1, the root Indrayani 96, and 91 < 96: the walk stops.',
-      'Hence the landing: [Indrayani 96, Kiran 91, Gauri 74, Divya 65, Bhaskar 87, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8, Jayant 26] — two swaps of a possible ⌊log₂ 11⌋ = 3, and the property holds at every seat touched: Kiran 91 above Divya 65 and Bhaskar 87; Bhaskar 87 above Esha 8 and Jayant 26; Indrayani 96 above Kiran 91 and Gauri 74.',
+      'Take the built heap as the morning left it — [Indrayani 96, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8]. Now take the medical call too: Kiran, score 91, booked for the 11:40.',
+      'So, the append. The heap holds ten. Kiran takes cell 11, the next free berth. n becomes 11. The leaf band widens to 6…11. And her parent computes as ⌊11/2⌋ = 5 — the seat Jayant 26 holds. A big score under a small one — the walk will fix that.',
+      'Now, the first comparison. 91 > 26, so the pair swaps. Kiran rises to index 5. Jayant falls to index 11 — the fresh leaf’s own berth.',
+      'Check the second. The parent of 5 is ⌊5/2⌋ = 2 — the seat Bhaskar 87 holds. And 91 > 87, so swap again. Kiran rises to index 2. Bhaskar falls to index 5. Then the parent of 2 is ⌊2/2⌋ = 1, the root Indrayani 96. And 91 < 96: the walk stops.',
+      'Hence the landing: [Indrayani 96, Kiran 91, Gauri 74, Divya 65, Bhaskar 87, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8, Jayant 26] — two swaps of a possible ⌊log₂ 11⌋ = 3. And the property holds at every seat touched. Kiran 91 sits above Divya 65 and Bhaskar 87. Bhaskar 87 sits above Esha 8 and Jayant 26. Indrayani 96 sits above Kiran 91 and Gauri 74.',
     ],
     answer: 'Two swaps — over Jayant 26 (11 → 5), then over Bhaskar 87 (5 → 2) — and the stop under Indrayani 96 at the root: the heap of eleven reads [96, 91, 74, 65, 87, 53, 19, 31, 42, 8, 26].',
   },
@@ -523,7 +523,7 @@ export const blocks62a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the two panels against each other, because they hold one event in two notations. Every node of the tree carries its array index on a small disc — Kiran enters at 11 — and the amber path is exactly the index arithmetic made visible: 11 to 5 is “parent of 11”, 5 to 2 is “parent of 5”, and the blue note at the root marks the comparison the root won. The strip below reads the same heap in array notation: Kiran 91 at index 2, Bhaskar 87 displaced to index 5, Jayant 26 fallen to index 11. The tree and the array are one structure wearing two coats, and a swap in one is a swap in the other — a discipline every register trace will demand, since the examiner may hand you either coat and ask you to read the other.',
+    text: 'Read the two panels against each other. They hold one event in two notations. Every node of the tree carries its array index on a small disc. Kiran enters at 11. Nothing else in the tree moves. The amber path is the index arithmetic made visible. 11 to 5 is “parent of 11”. 5 to 2 is “parent of 5”. And the blue note at the root marks the comparison the root won. The strip below reads the same heap in array notation. Kiran 91 at index 2. Bhaskar 87 displaced to index 5. Jayant 26 fallen to index 11. The tree and the array are one structure wearing two coats. A swap in one is a swap in the other. Every register trace will demand this discipline. The examiner may hand you either coat, and ask you to read the other.',
   },
 
   {
@@ -540,26 +540,26 @@ export const blocks62a: Block[] = [
 
   {
     kind: 'para',
-    text: 'The cost accounting is short because the path is short. Kiran’s walk made two swaps and three comparisons — one comparison per level met, including the one that refused — and the height law caps the whole bill: a complete tree of eleven passengers stands ⌊log₂ 11⌋ = 3 levels tall, so no sift-up on this heap can exceed three swaps. The worst case is the fresh maximum: had the morning’s emergency scored above Indrayani’s 96, the same walk would have continued past the root comparison and seated the newcomer at index 1 after three swaps. In general the insert costs at most ⌊log₂ n⌋ swaps — O(log n) — and that is the whole reason the heap can absorb a booking without re-sorting anything: the repair is priced by the height, and the height is priced by the logarithm.',
+    text: 'The cost accounting is short, because the path is short. Kiran’s walk made two swaps and three comparisons. That is one comparison per level met, including the one that refused. And the height law caps the whole bill. A complete tree of eleven passengers stands ⌊log₂ 11⌋ = 3 levels tall. So no sift-up on this heap can exceed three swaps. Kiran paid two of the three. The worst case is the fresh maximum. Suppose the morning’s emergency had scored above Indrayani’s 96. The same walk would have continued past the root comparison. The newcomer would sit at index 1 after three swaps. In general, the insert costs at most ⌊log₂ n⌋ swaps — O(log n). And that is the whole reason the heap can absorb a booking without re-sorting anything. The repair is priced by the height. And the height is priced by the logarithm.',
   },
 
   {
     kind: 'formula',
     name: 'The insert’s price',
     latex: '\\text{sift-up swaps} \\le \\lfloor \\log_2 n \\rfloor = O(\\log n)',
-    note: 'One parent comparison per level, at most one swap per level: Kiran’s insert paid 2 swaps of a possible ⌊log₂ 11⌋ = 3 — and a fresh maximum would have paid all 3, riding to the root.',
+    note: 'One parent comparison per level. At most one swap per level. Kiran’s insert paid 2 swaps of a possible ⌊log₂ 11⌋ = 3. And a fresh maximum would have paid all 3, riding to the root.',
   },
 
   {
     kind: 'callout',
     tone: 'warn',
     title: 'No sibling is ever compared',
-    text: 'Kiran’s walk never once looked at Gauri 74, though the two end the morning side by side at indices 2 and 3. This is not an omission but the law: the heap property is vertical — parent against child — and two siblings impose no obligation on each other whatsoever. A trace that “fixes” a sibling pair has misunderstood the structure; a candidate who compares Kiran with Gauri before comparing her with Bhaskar has invented a horizontal heap property that does not exist. The register’s heapify traces test exactly this: every comparison in a lawful sift is between a seat and its parent, or between two children for the purpose of choosing the larger — never a sibling pair compared to repair each other.',
+    text: 'Kiran’s walk never once looked at Gauri 74. Yet the two end the morning side by side, at indices 2 and 3. This is not an omission. It is the law. The heap property is vertical — parent against child. Two siblings impose no obligation on each other whatsoever. A trace that “fixes” a sibling pair has misunderstood the structure. And a candidate who compares Kiran with Gauri, before comparing her with Bhaskar, has invented a horizontal heap property. That property does not exist. The register’s heapify traces test exactly this. Every comparison in a lawful sift is between a seat and its parent. Or it is between two children, for the purpose of choosing the larger. Never a sibling pair compared to repair each other.',
   },
 
   {
     kind: 'para',
-    text: 'So the insert is priced, witnessed and closed: one append, two swaps, three comparisons, and the property holds everywhere — read the touched chain and it says 96 over 91, 91 over 87 and 65, 87 over 8 and 26. But the desk’s day runs in both directions, and the more surprising walk is the other one. Serving the root removes the most urgent passenger — the heap’s entire purpose — and the repair that follows promotes the least prepared passenger in the structure into its most demanding seat. The next section watches that promotion and the two swaps that tame it.',
+    text: 'So the insert is priced, witnessed and closed. One append. Two swaps. Three comparisons. And the property holds everywhere. Read the touched chain, and it says 96 over 91, 91 over 87 and 65, 87 over 8 and 26. But the desk’s day runs in both directions. The more surprising walk is the other one. Ready? Let us serve the root. Serving the root removes the most urgent passenger. That is the heap’s entire purpose. And the repair that follows promotes the least prepared passenger in the structure into its most demanding seat. The next section watches that promotion. And it watches the two swaps that tame it.',
   },
 ]
 
@@ -574,26 +574,26 @@ export const blocks62a: Block[] = [
    pseudocode, and the build-ledger body figure. */
 
 export const blocks62b: Block[] = [
-  { kind: 'heading', text: 'The extract-max witness — the root served, the last leaf promoted' },
+  { kind: 'heading', text: 'The extract-max witness — the root is served, the last leaf is promoted' },
 
   {
     kind: 'para',
-    text: 'The serve is the point of the whole structure. Chapter 4’s reservation desk kept a priority waitlist and served it by scanning all ten candidates for the highest score — an O(n) walk per serve that this chapter explicitly promised to retire, a debt the next lesson collects in full. The heap replaces the scan with a single read: the most urgent passenger is always at index 1, because the heap property forces the maximum to the root. But a serve is not only a read. It empties the root seat, and an empty cell in the middle of the array is a wound, because every kinship computation — parent ⌊i/2⌋, children 2i and 2i + 1 — presumes the tree occupies cells 1 through n with no gaps, the doorstep law lesson 5.2 laid down and lesson 6.1 kept. The extract-max therefore repairs in two moves: read the root, Indrayani 96, and hand her the 11:40; then close the wound with one write.',
+    text: 'The serve is the point of the whole structure. Think back to chapter 4. That reservation desk kept a priority waitlist. To serve it, the clerk scanned all ten candidates for the highest score. That is an O(n) walk per serve. This chapter explicitly promised to retire it. The next lesson collects that debt in full. The heap replaces the scan with a single read. The most urgent passenger is always at index 1. Why? The heap property forces the maximum to the root. The root always holds the winner. That is the desk’s dream come true. But a serve is not only a read. It empties the root seat. And an empty cell in the middle of the array is a wound. Every kinship computation — parent ⌊i/2⌋, children 2i and 2i + 1 — presumes the tree occupies cells 1 through n with no gaps. That is the doorstep law lesson 5.2 laid down, and lesson 6.1 kept. So the extract-max repairs in two moves. First, read the root, Indrayani 96, and hand her the 11:40. Then close the wound with one write.',
   },
 
   {
     kind: 'para',
-    text: 'The passenger moved by that write is Jayant 26 — the last leaf, at index 11 — and the choice is forced by the shape, not by his score. Promote anyone else and the array gaps somewhere in its middle, breaking the address arithmetic; promote the last leaf and the array simply shrinks by one, cells 1 through 10 occupied, complete and gap-free, with n = 10 and the height still ⌊log₂ 10⌋ = 3. But the write is a demotion in disguise. Jayant held the newest leaf of the eleven-passenger heap — the quietest seat in the structure, a child of index 5 with nothing below him — and he wakes up in the root seat, the most demanding chair the railway owns, with the whole list beneath him and a score of 26 to defend it. The heap property is now broken in exactly one place, and everyone can see where: at the root. What follows is the walk that repairs it.',
+    text: 'The passenger moved by that write is Jayant 26 — the last leaf, at index 11. The choice is forced by the shape, not by his score. Promote anyone else, and the array gaps somewhere in its middle. That breaks the address arithmetic. Promote the last leaf, and the array simply shrinks by one. Cells 1 through 10 stay occupied — complete and gap-free, with n = 10 and the height still ⌊log₂ 10⌋ = 3. But the write is a demotion in disguise. Jayant held the newest leaf of the eleven-passenger heap. That was the quietest seat in the structure — a child of index 5, with nothing below him. Now he wakes up in the root seat. That is the most demanding chair the railway owns. The whole list sits beneath him. And he has a score of 26 to defend it. The heap property is now broken in exactly one place. Everyone can see where: at the root. The quietest passenger now sits in the loudest chair. What follows is the walk that repairs it.',
   },
 
   {
     kind: 'para',
-    text: 'The sift down chooses its swaps by a stricter rule than the sift up, and the rule has a name: the **chosen child**. At each seat the walker meets his children at 2i and 2i + 1, and the comparison is not merely “does a child outrank me” but “which child outranks me most” — only the larger of the two children may be swapped in. The reason is the sibling edge: promoting the larger child settles the parent edge and the sibling edge in one move, because the promoted child outranks its sibling as well as the walker. Promoting the smaller child can leave the sibling above the new parent — a violation planted by the repair itself.',
+    text: 'The sift down chooses its swaps by a stricter rule than the sift up. The rule has a name: the **chosen child**. At each seat, the walker meets his children at 2i and 2i + 1. The question is not merely “does a child outrank me?” The question is “which child outranks me most?” Only the larger of the two children may be swapped in. The reason is the sibling edge. Promoting the larger child settles the parent edge and the sibling edge in one move. The promoted child outranks its sibling, as well as the walker. Promoting the smaller child can leave the sibling above the new parent. That would be a violation planted by the repair itself.',
   },
 
   {
     kind: 'para',
-    text: 'So Jayant walks. At index 1 the children are Kiran 91 at 2 and Gauri 74 at 3: the chosen child is Kiran 91, he outranks 26, and the pair swaps — Kiran takes the root, Jayant falls to index 2. At index 2 the children are Divya 65 at 4 and Bhaskar 87 at 5: the chosen child is Bhaskar 87, he outranks 26, and the pair swaps — Bhaskar rises to index 2, Jayant falls to index 5. At index 5 the only child is Esha 8 at index 10 — the right-hand berth 11 no longer exists, because n = 10 — and 26 > 8: no child outranks the walker, and the walk stops. Two swaps, and Jayant rests at index 5, a parent at last.',
+    text: 'So Jayant walks. At index 1, the children are Kiran 91 at 2 and Gauri 74 at 3. The chosen child is Kiran 91. She outranks 26, and the pair swaps. Kiran takes the root. Jayant falls to index 2. At index 2, the children are Divya 65 at 4 and Bhaskar 87 at 5. The chosen child is Bhaskar 87. He outranks 26, and the pair swaps. Bhaskar rises to index 2. Jayant falls to index 5. At index 5, the only child is Esha 8 at index 10. The right-hand berth 11 no longer exists, because n = 10. And 26 > 8. No child outranks the walker. The walk stops. His fall is over. Two swaps — and Jayant rests at index 5, a parent at last.',
   },
 
   {
@@ -613,11 +613,11 @@ export const blocks62b: Block[] = [
     kind: 'example',
     title: 'Illustration 2. Jayant’s promotion and two falls',
     steps: [
-      'Take the heap of eleven as the insert left it — [Indrayani 96, Kiran 91, Gauri 74, Divya 65, Bhaskar 87, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8, Jayant 26] — and serve the root: Indrayani 96 leaves in one read, and the seat at index 1 stands empty.',
-      'So, the promotion: the last leaf, Jayant 26 at index 11, moves into the root seat — one write — and the array reads [26, 91, 74, 65, 87, 53, 19, 31, 42, 8] with n = 10: complete, gap-free, and unlawful at exactly one seat, the root.',
-      'Now, hop 1: the children at 2 · 1 = 2 and 2 · 1 + 1 = 3 are Kiran 91 and Gauri 74; the chosen child is Kiran 91, since 91 outranks both 26 and 74, and the swap seats Kiran at the root — Jayant falls to index 2.',
-      'Check hop 2: the children at 2 · 2 = 4 and 2 · 2 + 1 = 5 are Divya 65 and Bhaskar 87; the chosen child is Bhaskar 87, and the swap seats Bhaskar at index 2 — Jayant falls to index 5.',
-      'Hence the stop and the landing: at index 5 the only child is Esha 8 at 2 · 5 = 10 — the seat 11 is gone with n = 10 — and 26 > 8 ends the walk. The heap reads [Kiran 91, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8].',
+      'Take the heap of eleven as the insert left it — [Indrayani 96, Kiran 91, Gauri 74, Divya 65, Bhaskar 87, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8, Jayant 26]. Now serve the root. Indrayani 96 leaves in one read. The seat at index 1 stands empty.',
+      'So, the promotion. The last leaf, Jayant 26 at index 11, moves into the root seat — one write. The array reads [26, 91, 74, 65, 87, 53, 19, 31, 42, 8] with n = 10. Complete. Gap-free. And unlawful at exactly one seat — the root.',
+      'Now, hop 1. The children at 2 · 1 = 2 and 2 · 1 + 1 = 3 are Kiran 91 and Gauri 74. The chosen child is Kiran 91, since 91 outranks both 26 and 74. The swap seats Kiran at the root. With Indrayani gone, 91 is now the top score present. Jayant falls to index 2.',
+      'Check hop 2. The children at 2 · 2 = 4 and 2 · 2 + 1 = 5 are Divya 65 and Bhaskar 87. The chosen child is Bhaskar 87. The swap seats Bhaskar at index 2. Jayant falls to index 5.',
+      'Hence the stop and the landing. At index 5 the only child is Esha 8 at 2 · 5 = 10. The seat 11 is gone with n = 10. And 26 > 8 ends the walk. The heap reads [Kiran 91, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8].',
     ],
     answer: 'One read, one promotion, two swaps — with Kiran 91 (1 → 2), then with Bhaskar 87 (2 → 5) — and Jayant rests at index 5: the pre-insert shape with Kiran at the root where Indrayani stood.',
   },
@@ -642,36 +642,36 @@ export const blocks62b: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'Why the larger child — the trap the rule exists to close',
-    text: 'Suppose hop 1 had promoted the smaller child instead: Gauri 74 rises to the root, and Kiran 91 stays at index 2. The parent edge the swap meant to repair — root against index 2 — now reads 74 against 91, a parent smaller than its child: the repair itself planted the violation it was called out to fix. Promoting the larger child is not a preference but a necessity: the chosen child must dominate both the walker and its sibling, or the sibling edge breaks the moment the swap lands. The register’s standing trap is exactly this — an option that swaps with “either child”, or with the left child by habit; only the larger child’s promotion keeps every touched edge lawful.',
+    text: 'Suppose hop 1 had promoted the smaller child instead. Gauri 74 rises to the root. Kiran 91 stays at index 2. Now the parent edge the swap meant to repair — root against index 2 — reads 74 against 91. A parent smaller than its child. The repair itself planted the violation it was called out to fix. Promoting the larger child is not a preference. It is a necessity. Half a fix is not a fix here. The chosen child must dominate both the walker and its sibling. Otherwise the sibling edge breaks the moment the swap lands. The register’s standing trap is exactly this. One option swaps with “either child”. Another swaps with the left child by habit. Only the larger child’s promotion keeps every touched edge lawful.',
   },
 
   {
     kind: 'para',
-    text: 'Now read the landing array slowly, because it is quietly perfect: [Kiran 91, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8]. Set it beside the heap as the morning build left it — [Indrayani 96, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8] — and the two agree, seat for seat, except at the root: Kiran 91 stands exactly where Indrayani 96 stood. The extract has returned the pre-insert shape. The round trip makes sense as bookkeeping: the serve removed Indrayani, and the two sift-down swaps re-seated precisely the passengers the two sift-up swaps had moved — Kiran from index 2 to the root, Bhaskar from 5 back to 2, Jayant from 11 back to 5. An insert followed by a serve is a net change of one passenger, paid for in four swaps — two up, two down — and the structure ends where it began, minus the passenger served, plus the passenger booked.',
+    text: 'Now read the landing array slowly. It is quietly perfect: [Kiran 91, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8]. Set it beside the heap as the morning build left it — [Indrayani 96, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8]. The two agree, seat for seat, except at the root. Kiran 91 stands exactly where Indrayani 96 stood. The extract has returned the pre-insert shape. That is a lovely surprise, and it is not an accident. The round trip makes sense as bookkeeping. The serve removed Indrayani. And the two sift-down swaps re-seated precisely the passengers the two sift-up swaps had moved. Kiran, from index 2 to the root. Bhaskar, from 5 back to 2. Jayant, from 11 back to 5. An insert followed by a serve is a net change of one passenger. It is paid for in four swaps — two up, two down. And the structure ends where it began: minus the passenger served, plus the passenger booked.',
   },
 
   {
     kind: 'formula',
     name: 'The extract’s price',
     latex: '\\text{sift-down swaps} \\le \\lfloor \\log_2 n \\rfloor = O(\\log n)',
-    note: 'Two comparisons per level — child against child, winner against the walker — and at most one swap per level: Jayant’s walk paid 2 swaps of a possible ⌊log₂ 10⌋ = 3, stopping one level early above Esha 8.',
+    note: 'Two comparisons per level — child against child, then winner against the walker. At most one swap per level. Jayant’s walk paid 2 swaps of a possible ⌊log₂ 10⌋ = 3, stopping one level early above Esha 8.',
   },
 
   { kind: 'heading', text: 'The build-heap witness — the scrambled morning repaired bottom-up' },
 
   {
     kind: 'para',
-    text: 'The morning did not start with a heap. The waitlist printed the ten passengers in arrival order — [Anaya 42, Bhaskar 87, Chinmay 19, Divya 65, Esha 8, Farid 53, Gauri 74, Harsh 31, Indrayani 96, Jayant 26] — a sequence with no heap discipline in it at all: seat the list in the array and the implied tree already breaks the property at its very first comparison, Anaya’s 42 at the root with Bhaskar’s 87 below her. Two builds suggest themselves. The naive one inserts the passengers one by one, sifting each up as it lands — the discipline of this lesson’s first section, applied ten times — and on this list it costs 8 sift-up swaps. The bottom-up one, the one this section walks, starts from a different observation: the array already is a complete tree, and most of it is already lawful.',
+    text: 'The morning did not start with a heap. The waitlist printed the ten passengers in arrival order — [Anaya 42, Bhaskar 87, Chinmay 19, Divya 65, Esha 8, Farid 53, Gauri 74, Harsh 31, Indrayani 96, Jayant 26]. That sequence has no heap discipline in it at all. Seat the list in the array, and the implied tree already breaks the property at its very first comparison. Anaya’s 42 sits at the root, with Bhaskar’s 87 below her. Two builds suggest themselves. The naive one inserts the passengers one by one. Each one sifts up as it lands. That is the discipline of this lesson’s first section, applied ten times. On this list it costs 8 sift-up swaps. The bottom-up one — the one this section walks — starts from a different observation. The array already is a complete tree. And most of it is already lawful. Most of the morning’s work is already done for free.',
   },
 
   {
     kind: 'para',
-    text: 'The observation is lesson 6.1’s leaf band. The leaves sit at indices ⌊n/2⌋ + 1 through n — on the ten-list, 6…10 — and a leaf cannot violate the heap property, because it has no children to wrong: every leaf is already a perfect one-passenger heap. So the repair only needs to visit the internal nodes, indices 1 through ⌊n/2⌋ = 5, and the order that makes the repair work is bottom-up: i runs from 5 down to 1.',
+    text: 'The observation is lesson 6.1’s leaf band. The leaves sit at indices ⌊n/2⌋ + 1 through n. On the ten-list, that is 6…10. And a leaf cannot violate the heap property. Why? It has no children to wrong. Every leaf is already a perfect one-passenger heap. One passenger alone cannot break any promise. So the repair only needs to visit the internal nodes. Those are indices 1 through ⌊n/2⌋ = 5. And the order that makes the repair work is bottom-up: i runs from 5 down to 1.',
   },
 
   {
     kind: 'para',
-    text: 'The reason for that order is the loop’s invariant. When the walk reaches node i, both of its subtrees have already been heapified — the nodes below were repaired on earlier passes — so the sift-down at i meets exactly the situation it was built for: two lawful heaps under one possibly-unlawful root. Run the loop the other way, from the top down, and the invariant dies — a sift at the root descends into still-scrambled subtrees and repairs nothing the later passes will not break again. The build walks i = 5, 4, 3, 2, 1, and the whole repair costs seven swaps.',
+    text: 'The reason for that order is the loop’s invariant. An invariant is a promise that stays true while the loop runs. Here is this one. When the walk reaches node i, both of its subtrees have already been heapified. The nodes below were repaired on earlier passes. So the sift-down at i meets exactly the situation it was built for: two lawful heaps under one possibly-unlawful root. Now run the loop the other way, from the top down. The invariant dies. A sift at the root descends into still-scrambled subtrees. It repairs nothing the later passes will not break again. The build walks i = 5, 4, 3, 2, 1. And the whole repair costs seven swaps.',
   },
 
   {
@@ -692,11 +692,11 @@ export const blocks62b: Block[] = [
     kind: 'example',
     title: 'Illustration 3. The scrambled morning, repaired in five passes',
     steps: [
-      'Take the arrival array as printed — [Anaya 42, Bhaskar 87, Chinmay 19, Divya 65, Esha 8, Farid 53, Gauri 74, Harsh 31, Indrayani 96, Jayant 26] — and start the loop at the last internal node, i = ⌊10/2⌋ = 5: Esha 8’s seat, whose only child is Jayant 26 at index 10.',
-      'So, i = 5 — Esha 8: the child Jayant 26 outranks the seat, one swap, and Esha falls 5 → 10 to rest as a leaf. The array reads 42 · 87 · 19 · 65 · 26 · 53 · 74 · 31 · 96 · 8.',
-      'Now, i = 4 — Divya 65: the children are Harsh 31 at 8 and Indrayani 96 at 9; the chosen child is Indrayani 96, one swap, and Divya falls 4 → 9. Then i = 3 — Chinmay 19: the children are Farid 53 at 6 and Gauri 74 at 7; the chosen child is Gauri 74, one swap, and Chinmay falls 3 → 7.',
-      'Check i = 2 — Bhaskar 87: the children are Indrayani 96 at 4 and Jayant 26 at 5; the chosen child is 96, one swap, and Bhaskar falls 2 → 4 — where the children Harsh 31 and Divya 65 both sit under him, so his walk stops one level short.',
-      'Hence the last pass, i = 1 — Anaya 42: the chosen child 96 at index 2 swaps her down to 2; the chosen child 87 at index 4 swaps her down to 4; the chosen child 65 at index 9 swaps her down to 9, a leaf — three swaps — and the build closes at exactly 7, landing [Indrayani 96, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8].',
+      'Take the arrival array as printed — [Anaya 42, Bhaskar 87, Chinmay 19, Divya 65, Esha 8, Farid 53, Gauri 74, Harsh 31, Indrayani 96, Jayant 26]. Start the loop at the last internal node, i = ⌊10/2⌋ = 5. That is Esha 8’s seat. Its only child is Jayant 26 at index 10.',
+      'So, i = 5 — Esha 8. The child Jayant 26 outranks the seat. One swap. Esha falls 5 → 10 to rest as a leaf. The array reads 42 · 87 · 19 · 65 · 26 · 53 · 74 · 31 · 96 · 8.',
+      'Now, i = 4 — Divya 65. The children are Harsh 31 at 8 and Indrayani 96 at 9. The chosen child is Indrayani 96. One swap. Divya falls 4 → 9. Then i = 3 — Chinmay 19. The children are Farid 53 at 6 and Gauri 74 at 7. The chosen child is Gauri 74. One swap. Chinmay falls 3 → 7.',
+      'Check i = 2 — Bhaskar 87. The children are Indrayani 96 at 4 and Jayant 26 at 5. The chosen child is 96. One swap. Bhaskar falls 2 → 4. There the children Harsh 31 and Divya 65 both sit under him, so his walk stops one level short.',
+      'Hence the last pass, i = 1 — Anaya 42. The chosen child 96 at index 2 swaps her down to 2. The chosen child 87 at index 4 swaps her down to 4. The chosen child 65 at index 9 swaps her down to 9, a leaf. That is three swaps — the longest walk of the morning. And the build closes at exactly 7, landing [Indrayani 96, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8].',
     ],
     answer: 'Five passes — 1, 1, 1, 1 and 3 swaps, seven in all: Esha, Divya, Chinmay and Bhaskar fall one level each, Anaya falls three, and the scrambled morning lands the heap with Indrayani 96 at the root.',
   },
@@ -709,7 +709,7 @@ export const blocks62b: Block[] = [
 
   {
     kind: 'para',
-    text: 'The ledger rewards a second reading, because its shape is the whole point of the section after this one. Four of the five passes cost one swap and stopped — Bhaskar’s pass at i = 2 even stopped a level early, both of his new children sitting under him once Indrayani rose. Only the root’s pass paid in full: Anaya fell all three levels of the height law, 1 → 2 → 4 → 9, the longest walk the tree can offer. The cheap passes outnumber the expensive one four to one, and that is not luck on this list — it is the shape of every heap: most nodes stand low, where walks are short, and the build visits each node exactly once. Hold that fact against the naive insert path, which paid 8 swaps for the same morning, and the next section’s question is already on the table: why does the bottom-up build stay linear while the insert path cannot?',
+    text: 'The ledger rewards a second reading. Its shape is the whole point of the section after this one. Four of the five passes cost one swap and stopped. Bhaskar’s pass at i = 2 even stopped a level early. Both of his new children sat under him once Indrayani rose. Only the root’s pass paid in full. Anaya fell all three levels of the height law, 1 → 2 → 4 → 9 — the longest walk the tree can offer. The cheap passes outnumber the expensive one four to one. And that is not luck on this list. It is the shape of every heap. Most nodes stand low, where walks are short. The build is kind to the many and strict with the few. And the build visits each node exactly once. Hold that fact against the naive insert path, which paid 8 swaps for the same morning. The next section’s question is already on the table. Why does the bottom-up build stay linear, while the insert path cannot?',
   },
 
   {
@@ -727,7 +727,7 @@ export const blocks62b: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'The invariant — lawful subtrees below, one doubtful seat above',
-    text: 'The build loop’s correctness is an induction in plain clothes. Base: the leaf band is a row of one-passenger heaps, so the loop starts with its work already half done. Step: when the loop reaches seat i, every seat below it has been repaired — the passes ran from ⌊n/2⌋ downward — so the sift-down at i merges two lawful heaps under one possibly-unlawful root, which is precisely the situation SIFT-DOWN was built for. When the loop ends at i = 1, the root’s own pass has run, and the whole array is a heap — engine-verified on the ten-list, every parent at least as urgent as both children. Break the order — sift the root before its subtrees are heaps — and the induction’s premise fails: the walk still terminates, but it does not build.',
+    text: 'The build loop’s correctness is an induction in plain clothes. An induction is a ladder of promises: the first step is true, and each step makes the next one true. Base: the leaf band is a row of one-passenger heaps. The loop starts with its work already half done. Step: when the loop reaches seat i, every seat below it has been repaired — the passes ran from ⌊n/2⌋ downward. So the sift-down at i merges two lawful heaps under one possibly-unlawful root. That is precisely the situation SIFT-DOWN was built for. When the loop ends at i = 1, the root’s own pass has run. The whole array is a heap — engine-verified on the ten-list, every parent at least as urgent as both children. Break the order — sift the root before its subtrees are heaps — and the induction’s premise fails. The walk still terminates. But it does not build.',
   },
 ]
 
@@ -747,7 +747,7 @@ export const blocks62c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Price the naive build first, because the comparison is this section’s engine. Insert the ten passengers in arrival order, sifting each up as it lands. Anaya 42 roots the empty heap for free; Bhaskar 87 beats Anaya and rises 2 → 1; Chinmay 19 sits under Bhaskar at once; Divya 65 beats only Anaya, rising 4 → 2; Esha 8 sits under Divya at once; Farid 53 beats Chinmay, 6 → 3; Gauri 74 beats Farid, 7 → 3; Harsh 31 sits under Divya at once; Indrayani 96 beats Anaya, then Divya, then Bhaskar — 9 → 4 → 2 → 1, three swaps in a single insert; and Jayant 26 beats Esha, 10 → 5. The census: 0 + 1 + 0 + 1 + 0 + 1 + 1 + 0 + 3 + 1 = 8 sift-up swaps, against the bottom-up build’s 7 on the same list. One swap of difference on ten passengers — honest, and almost misleadingly small.',
+    text: 'Price the naive build first. The comparison is this section’s engine. Insert the ten passengers in arrival order. Each one sifts up as it lands. Ten tiny repairs, one per arrival. Anaya 42 roots the empty heap for free. Bhaskar 87 beats Anaya and rises 2 → 1. Chinmay 19 sits under Bhaskar at once. Divya 65 beats only Anaya, rising 4 → 2. Esha 8 sits under Divya at once. Farid 53 beats Chinmay, 6 → 3. Gauri 74 beats Farid, 7 → 3. Harsh 31 sits under Divya at once. Indrayani 96 beats Anaya, then Divya, then Bhaskar — 9 → 4 → 2 → 1. Three swaps in a single insert. And Jayant 26 beats Esha, 10 → 5. Now the census: 0 + 1 + 0 + 1 + 0 + 1 + 1 + 0 + 3 + 1 = 8 sift-up swaps. That stands against the bottom-up build’s 7 on the same list. One swap of difference on ten passengers. Honest — and almost misleadingly small.',
   },
 
   {
@@ -770,7 +770,7 @@ export const blocks62c: Block[] = [
 
   {
     kind: 'para',
-    text: 'The near-tie is the small end of a growing gap, and the complexity classes say so. Every insert can be asked to pay the full height of the heap it meets — a fresh maximum rides from the newest leaf all the way to the root, ⌊log₂ n⌋ swaps — so n one-by-one inserts bill O(n log n) in the worst case. The bottom-up build pays differently: it visits each of the ⌊n/2⌋ internal nodes exactly once, and the node at seat i pays only its own height — the length of the walk from that seat down to its deepest leaf. Most seats are low. Half the array is leaves that never enter the loop at all; a quarter stands one level above them; and each doubling of height halves the population that can pay it. The bottom-up census is a budget of small numbers, and the sum of it all is linear — O(n) — which the derivation below states honestly rather than asserts.',
+    text: 'The near-tie is the small end of a growing gap. The complexity classes say so. Every insert can be asked to pay the full height of the heap it meets. A fresh maximum rides from the newest leaf all the way to the root. That is ⌊log₂ n⌋ swaps. So n one-by-one inserts bill O(n log n) in the worst case. The bottom-up build pays differently. It visits each of the ⌊n/2⌋ internal nodes exactly once. And the node at seat i pays only its own height — the length of the walk from that seat down to its deepest leaf. Most seats are low. That single sentence is the whole proof in miniature. Half the array is leaves that never enter the loop at all. A quarter stands one level above them. And each doubling of height halves the population that can pay it. The bottom-up census is a budget of small numbers. And the sum of it all is linear — O(n). The derivation below states that honestly, rather than just asserting it.',
   },
 
   {
@@ -780,21 +780,21 @@ export const blocks62c: Block[] = [
     steps: [
       {
         label: 'The census by height',
-        explanation: 'On the ten-list, counted by seat: five nodes at height 0 (the leaf band 6…10), three at height 1 (indices 3, 4 and 5), one at height 2 (index 2) and the root at height 3 — 5 + 3 + 1 + 1 = 10, every node accounted for. The pattern is general: at most ⌈n/2ᵏ⁺¹⌉ nodes stand at height k, because each level up halves the seats available.',
+        explanation: 'Count the ten-list by seat. Five nodes stand at height 0 — the leaf band 6…10. Three stand at height 1 — indices 3, 4 and 5. One stands at height 2 — index 2. And the root stands at height 3. That is 5 + 3 + 1 + 1 = 10, every node accounted for. Nothing is counted twice, and nothing is missed. The pattern is general. At most ⌈n/2ᵏ⁺¹⌉ nodes stand at height k. Why? Each level up halves the seats available.',
       },
       {
         label: 'The per-node cost',
         formula: '\\text{sift at height } k \\le k \\text{ swaps}',
-        explanation: 'A sift-down can descend at most its own height. On the ten-list the walk agreed: Bhaskar’s pass at the height-2 seat stopped after 1 swap, Anaya’s pass at the height-3 root spent all 3.',
+        explanation: 'A sift-down can descend at most its own height. The ten-list’s walk agreed. Bhaskar’s pass at the height-2 seat stopped after 1 swap. Anaya’s pass at the height-3 root spent all 3.',
       },
       {
         label: 'The sum, honestly',
         formula: '\\sum_{k=0}^{\\lfloor \\log_2 n \\rfloor} \\left\\lceil \\frac{n}{2^{k+1}} \\right\\rceil \\cdot O(k) = O\\!\\left(n \\sum_{k \\ge 1} \\frac{k}{2^{k}}\\right) = O(n)',
-        explanation: 'Pull the n out and the remaining series is a constant: each doubling of k halves the population that can pay k, and Σ k/2ᵏ settles to 2 — the series algebra belongs to the Mathematics shelf, but the shape is visible even at n = 10, where the budget already reads 8 against a census of 10 seats.',
+        explanation: 'Pull the n out, and the remaining series is a constant. Each doubling of k halves the population that can pay k. And Σ k/2ᵏ settles to 2. The series algebra belongs to the Mathematics shelf. But the shape is visible even at n = 10. There the budget already reads 8, against a census of 10 seats.',
       },
       {
         label: 'The audit on the ten-list',
-        explanation: 'The budget: the three height-1 seats at one swap each, the height-2 seat at two, the root at three — 3 · 1 + 1 · 2 + 1 · 3 = 8. The actual walk spent 7, one under budget, because Bhaskar’s pass stopped early; the naive insert path spent all 8. The bound is honest on both sides of the spend.',
+        explanation: 'Here is the budget. The three height-1 seats cost one swap each. The height-2 seat costs two. The root costs three. That is 3 · 1 + 1 · 2 + 1 · 3 = 8. The actual walk spent 7 — one under budget — because Bhaskar’s pass stopped early. The naive insert path spent all 8. The bound is honest on both sides of the spend.',
       },
     ],
     result: 'The bottom-up build’s cost is Σ ⌈n/2ᵏ⁺¹⌉ · O(k) = O(n) — most nodes stand low and sift short — against the naive insert path’s O(n log n), where every arrival can be billed the full height.',
@@ -803,18 +803,18 @@ export const blocks62c: Block[] = [
   {
     kind: 'equation',
     latex: '\\sum_{k=0}^{\\lfloor \\log_2 n \\rfloor} \\left\\lceil \\frac{n}{2^{k+1}} \\right\\rceil \\cdot O(k) = O(n)',
-    note: 'The build’s honest price: at most ⌈n/2ᵏ⁺¹⌉ nodes of height k, each costing at most O(k) swaps — on the ten-list the budget is 8 and the walk spent 7, against the naive path’s 8.',
+    note: 'The build’s honest price. At most ⌈n/2ᵏ⁺¹⌉ nodes stand at height k, each costing at most O(k) swaps. On the ten-list the budget is 8 and the walk spent 7 — against the naive path’s 8.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 4. Audit the build’s budget on the ten-list',
     steps: [
-      'Take the complete tree of ten seats by index, not by passenger: the leaves sit at 6…10 — five nodes at height 0; indices 3, 4 and 5 each rule only leaves — three nodes at height 1; index 2 rules the height-1 pair at 4 and 5 — one node at height 2; the root rules all — height 3.',
-      'So, check each count against its ceiling: ⌈10/2⌉ = 5 at height 0, exact; ⌈10/4⌉ = 3 at height 1, exact; ⌈10/8⌉ = 2 at height 2, one seat spare; ⌈10/16⌉ = 1 at height 3, exact — and 5 + 3 + 1 + 1 = 10 accounts for every node.',
-      'Now, the budget: the loop sifts only the internal seats — the three height-1 seats at one swap each, the height-2 seat at two, the root at three: 3 · 1 + 1 · 2 + 1 · 3 = 8 swaps at the worst.',
-      'Check the spend: the build bought the heap for 7 — Bhaskar’s pass at the height-2 seat stopped one swap short, both children sitting under him — and the naive insert path spent all 8 on the same passengers.',
-      'Hence the two censuses on one list: 7 against 8, with the budget 8 named — and the classes, O(n) against O(n log n), are the honest gap that keeps growing as the lists grow.',
+      'Take the complete tree of ten seats by index, not by passenger. The leaves sit at 6…10 — five nodes at height 0. Indices 3, 4 and 5 each rule only leaves — three nodes at height 1. Index 2 rules the height-1 pair at 4 and 5 — one node at height 2. The root rules all — height 3.',
+      'So, check each count against its ceiling. ⌈10/2⌉ = 5 at height 0 — exact. ⌈10/4⌉ = 3 at height 1 — exact. ⌈10/8⌉ = 2 at height 2 — one seat spare. ⌈10/16⌉ = 1 at height 3 — exact. And 5 + 3 + 1 + 1 = 10 accounts for every node.',
+      'Now, the budget. The loop sifts only the internal seats. The three height-1 seats cost one swap each. The height-2 seat costs two. The root costs three. That is 3 · 1 + 1 · 2 + 1 · 3 = 8 swaps at the worst. Worst means worst. The morning itself was kinder.',
+      'Check the spend. The build bought the heap for 7. Bhaskar’s pass at the height-2 seat stopped one swap short, both children sitting under him. And the naive insert path spent all 8 on the same passengers.',
+      'Hence the two censuses on one list: 7 against 8, with the budget 8 named. And the classes — O(n) against O(n log n) — are the honest gap that keeps growing as the lists grow.',
     ],
     answer: 'Heights 5 · 3 · 1 · 1 against ceilings 5 · 3 · 2 · 1; the budget 3·1 + 1·2 + 1·3 = 8 swaps; the build spent 7, the naive path 8 — the general bill Σ ⌈n/2ᵏ⁺¹⌉ · O(k) = O(n).',
   },
@@ -833,31 +833,31 @@ export const blocks62c: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'Half the tree is free',
-    text: 'The build’s linearity begins with an exclusion: the leaf band ⌊n/2⌋ + 1 … n never enters the loop, because a leaf cannot violate a property it has no children to wrong. On the ten-list that is five seats — half the structure — repaired by being ignored. The naive path cannot ignore them: every arrival must be appended and walked even when the walk stops at once, and every insert into the growing heap stands on a structure whose height keeps rising — by the end, Indrayani’s insert paid three swaps for a seat nine indices of travel away from where she landed. The build’s economy is structural: it repairs where violations can live, and violations can only live above the leaf band.',
+    text: 'The build’s linearity begins with an exclusion. The leaf band ⌊n/2⌋ + 1 … n never enters the loop. Why? A leaf cannot violate a property it has no children to wrong. On the ten-list that is five seats — half the structure — repaired by being ignored. The naive path cannot ignore them. Every arrival must be appended and walked, even when the walk stops at once. And every insert into the growing heap stands on a structure whose height keeps rising. By the end, Indrayani’s insert paid three swaps for a seat nine indices of travel away from where she landed. The build’s economy is structural. It repairs where violations can live. And violations can only live above the leaf band.',
   },
 
   { kind: 'heading', text: 'The heapsort hand-off and the register’s lens' },
 
   {
     kind: 'para',
-    text: 'There is a fourth witness hiding inside the extract, and naming it is this book’s duty. Lay the heap sideways — build it, serve the root, swap the last leaf into the root, sift down, serve again, on a shrinking prefix of the array — and the serves pop the passengers out in descending score order: the array sorts itself. That is heapsort, and the two walks of this lesson are its entire engine: BUILD-HEAP to turn the scrambled list into a heap, then repeated extract-max with each served passenger parked at the array’s tail. The sorting families — the analysis, the comparisons against this shelf’s other sorts, the in-place discipline — live in the Algorithms book, and the no-duplication contract of this shelf sends you there for them. This book’s business is the structure: the heap that makes the engine turn, and the two repairs that keep it lawful at every step of the turning.',
+    text: 'There is a fourth witness hiding inside the extract. Naming it is this book’s duty. Lay the heap sideways, step by step. Build it. Serve the root. Swap the last leaf into the root. Sift down. Serve again. Each serve works on a shrinking prefix of the array. The serves pop the passengers out in descending score order. The array sorts itself. That is **heapsort**. And the two walks of this lesson are its entire engine. BUILD-HEAP turns the scrambled list into a heap. Then repeated extract-max serves the root again and again, with each served passenger parked at the array’s tail. The sorting families live in the Algorithms book — the analysis, the comparisons against this shelf’s other sorts, the in-place discipline. The no-duplication contract of this shelf sends you there for them. This book’s business is the structure: the heap that makes the engine turn, and the two repairs that keep it lawful at every step of the turning.',
   },
 
   {
     kind: 'para',
-    text: 'The register’s lens on this lesson is the heapify trace: the swap walk after one insert or one extract, asked as a standing family. The examiner hands you a drawn array — the heap of eleven, say, as Kiran’s insert left it — and asks for the array after one extract-max; or hands you the scrambled morning list and asks for the build’s swap count; or names a seat and asks which children it outranks. The traces this lesson has walked are exactly the wanted answers: the insert’s 2 swaps over Jayant and Bhaskar; the extract’s 2 swaps with the chosen children Kiran and Bhaskar named; the build’s 7 across the five passes with the per-pass costs 1, 1, 1, 1 and 3. Learn the walks as ledgers — every hop named, every index computed — and the family holds no surprises.',
+    text: 'The register’s lens on this lesson is the heapify trace. That means the swap walk after one insert or one extract, asked as a standing family. The examiner hands you a drawn array. Say, the heap of eleven as Kiran’s insert left it. Then she asks for the array after one extract-max. Or she hands you the scrambled morning list, and asks for the build’s swap count. Or she names a seat, and asks which children it outranks. The traces this lesson has walked are exactly the wanted answers. The insert’s 2 swaps, over Jayant and Bhaskar. The extract’s 2 swaps, with the chosen children Kiran and Bhaskar named. The build’s 7 across the five passes, with the per-pass costs 1, 1, 1, 1 and 3. Learn the walks as ledgers. Every hop named. Every index computed. Then the family holds no surprises.',
   },
 
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The GATE S4 register on this lesson',
-    text: 'Four drills cover the standing families. One: the after-state census — what the array reads after one insert or one extract; this lesson’s landing arrays are the model answers. Two: the chosen-child rule — the larger child is the only lawful promotion, and the wrong-child option is the planted trap. Three: the build’s loop bounds — i from ⌊n/2⌋ down to 1, with the leaf band skipped — and the swap census, 7 on the ten-list against the naive 8. Four: the price classes — insert and extract at O(log n), the bottom-up build at O(n) against the naive path’s O(n log n). Each drill is a walk you have already taken in this lesson; the register only changes the passengers.',
+    text: 'Four drills cover the standing families. One: the after-state census. What does the array read after one insert or one extract? This lesson’s landing arrays are the model answers. Two: the chosen-child rule. The larger child is the only lawful promotion. The wrong-child option is the planted trap. Three: the build’s loop bounds — i from ⌊n/2⌋ down to 1, with the leaf band skipped — and the swap census, 7 on the ten-list against the naive 8. Four: the price classes. Insert and extract sit at O(log n). The bottom-up build sits at O(n), against the naive path’s O(n log n). Each drill is a walk you have already taken in this lesson. The register only changes the passengers.',
   },
 
   {
     kind: 'para',
-    text: 'The debt is now structurally paid, even though its full collection belongs to the next lesson. Chapter 4’s desk scanned ten candidates per serve; the heap of this chapter reads the root in one probe and repairs in two swaps — and the morning heap exists at all only because the bottom-up build can heapify a scrambled list in linear time. What remains is the practice: the priority queue as an abstract data type with its full census of verbs, the change-priority walk, the two dialects — max and min — and the scheduler and shortest-path structures that ride them. Lesson 6.3 collects all of it, with Kiran’s insert and Indrayani’s serve as its opening witnesses. The sift discipline is in hand; the structure can now be used.',
+    text: 'The debt is now structurally paid. Its full collection belongs to the next lesson. Chapter 4’s desk scanned ten candidates per serve. The heap of this chapter reads the root in one probe. And it repairs in two swaps. The morning heap exists at all only because the bottom-up build can heapify a scrambled list in linear time. What remains is the practice. The priority queue as an abstract data type, with its full census of verbs. The change-priority walk. The two dialects — max and min. And the scheduler and shortest-path structures that ride them. Lesson 6.3 collects all of it, with Kiran’s insert and Indrayani’s serve as its opening witnesses. The sift discipline is in hand. You built it, you repaired it, you priced it. The structure can now be used.',
   },
 
   {
@@ -865,7 +865,7 @@ export const blocks62c: Block[] = [
     title: 'Check yourself',
     items: [
       {
-        q: 'Kiran 91 joins the desk’s heap — the built ten, root Indrayani 96 — as the morning’s eleventh booking. What does the sift-up cost, and where does Kiran land?',
+        q: 'Kiran 91 joins the desk’s heap — the built ten, with Indrayani 96 at the root — as the morning’s eleventh booking. What does the sift-up cost? And where does Kiran land?',
         options: [
           'One swap — over Jayant 26 only — and Kiran rests at index 5, still under Bhaskar 87.',
           'Two swaps — over Jayant 26 (11 → 5), then over Bhaskar 87 (5 → 2) — landing at index 2, beside Gauri 74, under the root Indrayani 96.',
@@ -875,10 +875,10 @@ export const blocks62c: Block[] = [
         ],
         answer: 1,
         explain:
-          'The walk compares the fresh leaf with its parent only: ⌊11/2⌋ = 5 holds Jayant 26, and 91 > 26 swaps Kiran to index 5 with Jayant falling to 11; ⌊5/2⌋ = 2 holds Bhaskar 87, and 91 > 87 swaps Kiran to index 2 with Bhaskar falling to 5; ⌊2/2⌋ = 1 holds Indrayani 96, and 91 < 96 stops the walk — two swaps, index 2, under the root (option 1). Option 0 stops a level early: 91 also outranks Bhaskar 87, so the walk must continue past index 5. Option 2 overcharges: 91 < 96 means the root holds, and a sift-up stops at the first parent it cannot beat. Option 3 confuses the stop rule — the walk halts at a smaller key, not at the list’s maximum; Kiran beats Jayant and Bhaskar without being the top score. Option 4 invents a sibling comparison: Gauri 74 at index 3 is never read — the heap property is vertical, and no lawful sift ever looks sideways.',
+          'The walk compares the fresh leaf with its parent only. ⌊11/2⌋ = 5 holds Jayant 26, and 91 > 26 swaps Kiran to index 5, with Jayant falling to 11. ⌊5/2⌋ = 2 holds Bhaskar 87, and 91 > 87 swaps Kiran to index 2, with Bhaskar falling to 5. ⌊2/2⌋ = 1 holds Indrayani 96, and 91 < 96 stops the walk. Two swaps, index 2, under the root (option 1). Option 0 stops a level early. 91 also outranks Bhaskar 87, so the walk must continue past index 5. Option 2 overcharges. 91 < 96 means the root holds, and a sift-up stops at the first parent it cannot beat. Option 3 confuses the stop rule. The walk halts at a smaller key, not at the list’s maximum. Kiran beats Jayant and Bhaskar without being the top score. Option 4 invents a sibling comparison. Gauri 74 at index 3 is never read. The heap property is vertical, and no lawful sift ever looks sideways.',
       },
       {
-        q: 'The desk serves the root — extract-max on the eleven-passenger heap. What is the machine’s first repair move, and why that one?',
+        q: 'The desk serves the root — extract-max on the eleven-passenger heap. What is the machine’s first repair move? And why that one?',
         options: [
           'Promote the last leaf — Jayant 26 moves from index 11 into the vacated index 1 — then sift him down; the complete shape never gaps.',
           'Shift every passenger below the root up one berth — the array ripples, as the sorted array’s insert did in chapter 2.',
@@ -888,10 +888,10 @@ export const blocks62c: Block[] = [
         ],
         answer: 0,
         explain:
-          'The serve reads the root and empties index 1; the one-write repair moves the array’s last passenger, Jayant 26 at index 11, into the root seat, so the tree stays complete — cells 1 through 10 occupied, no gaps, the doorstep arithmetic intact — and the sift-down then repairs the property along one path (option 0). Option 1 imports chapter 2’s ripple: the heap never shifts a block of passengers, and that Θ(n) slide is exactly the debt this structure exists to retire. Option 2 leaves the array gapped at its tail — the child arithmetic 2i and 2i + 1 would point past the count — and it moves two passengers where one move suffices. Option 3 wastes a swap serving nobody: the root is already the maximum, and sinking it first only adds work. Option 4 pays seven swaps for a two-swap job: the heap below the root is still lawful, and only the promoted leaf’s path needs repair.',
+          'The serve reads the root and empties index 1. The one-write repair moves the array’s last passenger — Jayant 26 at index 11 — into the root seat. So the tree stays complete: cells 1 through 10 occupied, no gaps, the doorstep arithmetic intact. Then the sift-down repairs the property along one path (option 0). Option 1 imports chapter 2’s ripple. The heap never shifts a block of passengers. And that Θ(n) slide is exactly the debt this structure exists to retire. Option 2 leaves the array gapped at its tail. The child arithmetic 2i and 2i + 1 would point past the count. And it moves two passengers where one move suffices. Option 3 wastes a swap serving nobody. The root is already the maximum. Sinking it first only adds work. Option 4 pays seven swaps for a two-swap job. The heap below the root is still lawful. Only the promoted leaf’s path needs repair.',
       },
       {
-        q: 'During that same extract, Jayant 26 sifts down from the root. How is the child chosen at each hop?',
+        q: 'During that same extract, Jayant 26 sifts down from the root. How is the child chosen at each hop? Watch the two hops closely.',
         options: [
           'The larger of the two children — at index 1 Kiran 91 is chosen over Gauri 74, and at index 2 Bhaskar 87 over Divya 65.',
           'The smaller of the two children — the walk stays gentle and the heap settles sooner.',
@@ -901,10 +901,10 @@ export const blocks62c: Block[] = [
         ],
         answer: 0,
         explain:
-          'The chosen child must outrank both the walker and its sibling, or the sibling edge breaks the moment the swap lands: at index 1 the children are Kiran 91 and Gauri 74, so Kiran rises and dominates Gauri by the same comparison; at index 2 the children are Divya 65 and Bhaskar 87, so Bhaskar rises (option 0). Option 1 plants the violation it is repairing: swapping Jayant with Gauri 74 would leave the root at 74 under Kiran 91 — a parent smaller than its child. Option 2 is arithmetic without law: the left child wins only when it is the larger, and at index 2 the larger child, Bhaskar 87, sits on the right. Option 3 confuses the heap with a balancing tree — the walk follows urgency, never depth. Option 4 is the classic trap: only the larger child’s promotion keeps every touched edge lawful.',
+          'The chosen child must outrank both the walker and its sibling. Otherwise the sibling edge breaks the moment the swap lands. At index 1 the children are Kiran 91 and Gauri 74. So Kiran rises, and she dominates Gauri by the same comparison. At index 2 the children are Divya 65 and Bhaskar 87. So Bhaskar rises (option 0). Option 1 plants the violation it is repairing. Swapping Jayant with Gauri 74 would leave the root at 74 under Kiran 91 — a parent smaller than its child. Option 2 is arithmetic without law. The left child wins only when it is the larger. And at index 2 the larger child, Bhaskar 87, sits on the right. Option 3 confuses the heap with a balancing tree. The walk follows urgency, never depth. Option 4 is the classic trap. Only the larger child’s promotion keeps every touched edge lawful.',
       },
       {
-        q: 'BUILD-HEAP meets the scrambled morning list — [Anaya 42, Bhaskar 87, Chinmay 19, Divya 65, Esha 8, Farid 53, Gauri 74, Harsh 31, Indrayani 96, Jayant 26]. Which loop repairs it, and at what swap cost?',
+        q: 'BUILD-HEAP meets the scrambled morning list — [Anaya 42, Bhaskar 87, Chinmay 19, Divya 65, Esha 8, Farid 53, Gauri 74, Harsh 31, Indrayani 96, Jayant 26]. Which loop repairs it? And at what swap cost?',
         options: [
           'Walk i = 1 up to ⌊10/2⌋ = 5 — the same seats in the opposite order — and the build still costs seven swaps.',
           'Walk i = 1 to 10, sifting every node down — the leaves need repair too — for ten swaps.',
@@ -914,10 +914,10 @@ export const blocks62c: Block[] = [
         ],
         answer: 2,
         explain:
-          'The bottom-up loop starts at the last internal node — ⌊10/2⌋ = 5, Esha 8’s seat — and sifts down through i = 1, because the leaf band 6…10 is already a row of one-passenger heaps; the five passes cost 1, 1, 1, 1 and 3 swaps — seven in all — landing the pinned heap (option 2). Option 0 reverses the loop and with it the invariant: a sift at the root descends into still-scrambled subtrees, so the passes repair nothing that lasts — the ascending order does not build a heap at all. Option 1 charges ten passes: a leaf cannot violate the property — it has no children — so the leaf passes are pure waste. Option 3 miscounts the census: the build spends seven, one fewer than the naive eight. Option 4 names the honest runner-up but the wrong winner: the insert path costs eight on this list, and its O(n log n) class only widens the gap as the list grows.',
+          'The bottom-up loop starts at the last internal node — ⌊10/2⌋ = 5, Esha 8’s seat — and sifts down through i = 1. Why start there? The leaf band 6…10 is already a row of one-passenger heaps. The five passes cost 1, 1, 1, 1 and 3 swaps — seven in all — landing the pinned heap (option 2). Option 0 reverses the loop, and with it the invariant. A sift at the root descends into still-scrambled subtrees. So the passes repair nothing that lasts. The ascending order does not build a heap at all. Option 1 charges ten passes. A leaf cannot violate the property — it has no children — so the leaf passes are pure waste. Option 3 miscounts the census. The build spends seven, one fewer than the naive eight. Option 4 names the honest runner-up but the wrong winner. The insert path costs eight on this list. And its O(n log n) class only widens the gap as the list grows.',
       },
       {
-        q: 'On the ten-passenger list the bottom-up build spent 7 swaps and the one-by-one insert path spent 8. Why does the register call the bottom-up build O(n) while the insert path is O(n log n)?',
+        q: 'On the ten-passenger list, the bottom-up build spent 7 swaps. The one-by-one insert path spent 8. Why does the register call the bottom-up build O(n), while the insert path is O(n log n)?',
         options: [
           'Because the bottom-up build’s comparisons are cheaper — a parent read against a child costs less than a child read against a parent.',
           'Because ten is small — with the gap at a single swap, the two builds are equivalent in the limit.',
@@ -927,7 +927,7 @@ export const blocks62c: Block[] = [
         ],
         answer: 3,
         explain:
-          'The census that matters is vertical: half the nodes are leaves at height 0 and never enter the loop, a quarter stand at height 1, and each doubling of height halves the population — at most ⌈n/2ᵏ⁺¹⌉ nodes of height k, each costing O(k) swaps, and the sum Σ ⌈n/2ᵏ⁺¹⌉ · O(k) collapses to O(n) because Σ k/2ᵏ converges (option 3). Option 0 invents a hardware story: a comparison is a comparison, and the savings lie in how many are made. Option 1 reads the ten-list as the whole world — one swap of difference at n = 10 is precisely how an O(n)-against-O(n log n) gap begins, and the classes, not the counts, are the register’s answer. Option 2 has the order backwards: the leaves are never processed at all; their zero cost is a skipped pass, not a subsidy to later ones. Option 4 denies the arithmetic: the near-tie is the small end of a growing gap — the insert path pays the height at every arrival, the build pays each seat only its own small height.',
+          'The census that matters is vertical. Half the nodes are leaves at height 0, and they never enter the loop. A quarter stand at height 1. And each doubling of height halves the population. At most ⌈n/2ᵏ⁺¹⌉ nodes stand at height k, each costing O(k) swaps. And the sum Σ ⌈n/2ᵏ⁺¹⌉ · O(k) collapses to O(n), because Σ k/2ᵏ converges (option 3). Option 0 invents a hardware story. A comparison is a comparison. The savings lie in how many are made. Option 1 reads the ten-list as the whole world. One swap of difference at n = 10 is precisely how an O(n)-against-O(n log n) gap begins. And the classes, not the counts, are the register’s answer. Option 2 has the order backwards. The leaves are never processed at all. Their zero cost is a skipped pass, not a subsidy to later ones. Option 4 denies the arithmetic. The near-tie is the small end of a growing gap. The insert path pays the height at every arrival. The build pays each seat only its own small height.',
       },
     ],
   },
@@ -940,25 +940,25 @@ export const blocks62c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'The insert ledger, read aloud. The desk’s heap stands as the build left it — [Indrayani 96, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8] — and Kiran 91, the medical emergency booked for the 11:40, joins. Give the append’s index, each hop’s parent arithmetic, the two swapped pairs, and the landing array.',
+            q: 'The insert ledger, read aloud. The desk’s heap stands as the build left it — [Indrayani 96, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8] — and Kiran 91, the medical emergency booked for the 11:40, joins the list. Give the append’s index. Give each hop’s parent arithmetic. Name the two swapped pairs. And give the landing array.',
             solution: [
-              'Take the append first: the heap holds ten passengers, so Kiran takes the next free cell, index 11 — the complete shape is kept by construction, and n becomes 11.',
-              'So, the first parent: ⌊11/2⌋ = 5, the seat Jayant 26 holds; the comparison 91 > 26 says swap, and Kiran rises to index 5 while Jayant falls to index 11 — the fresh leaf’s own berth.',
-              'Now, the second parent: ⌊5/2⌋ = 2, the seat Bhaskar 87 holds; 91 > 87 says swap again, and Kiran rises to index 2 while Bhaskar falls to index 5.',
-              'Check the stop: ⌊2/2⌋ = 1 holds the root Indrayani 96, and 91 < 96 — the parent holds, the walk ends, and Kiran settles at index 2 beside Gauri 74 at index 3.',
-              'Hence the landing array: [Indrayani 96, Kiran 91, Gauri 74, Divya 65, Bhaskar 87, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8, Jayant 26] — two swaps, one comparison per level, and the property intact at every seat touched.',
+              'Take the append first. The heap holds ten passengers. So Kiran takes the next free cell, index 11. The complete shape is kept by construction. And n becomes 11.',
+              'So, the first parent. ⌊11/2⌋ = 5, the seat Jayant 26 holds. The comparison 91 > 26 says swap. Kiran rises to index 5, while Jayant falls to index 11 — the fresh leaf’s own berth.',
+              'Now, the second parent. ⌊5/2⌋ = 2, the seat Bhaskar 87 holds. And 91 > 87 says swap again. The pattern repeats, one level higher. Kiran rises to index 2, while Bhaskar falls to index 5.',
+              'Check the stop. ⌊2/2⌋ = 1 holds the root Indrayani 96, and 91 < 96. The parent holds. The walk ends. And Kiran settles at index 2, beside Gauri 74 at index 3.',
+              'Hence the landing array: [Indrayani 96, Kiran 91, Gauri 74, Divya 65, Bhaskar 87, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8, Jayant 26]. Two swaps. One comparison per level. And the property intact at every seat touched.',
             ],
             answer:
               'Kiran appends at index 11, swaps over Jayant 26 (11 → 5), then over Bhaskar 87 (5 → 2), and stops under Indrayani 96 — the heap of eleven reads [96, 91, 74, 65, 87, 53, 19, 31, 42, 8, 26].',
           },
           {
-            q: 'The fall’s arithmetic. After Kiran’s insert, where do Jayant 26 and Bhaskar 87 sit, and why is the heap property still true at every seat the walk touched? Check the three seats explicitly.',
+            q: 'The fall’s arithmetic. After Kiran’s insert, where do Jayant 26 and Bhaskar 87 sit? And why is the heap property still true at every seat the walk touched? Check the three seats, one by one.',
             solution: [
-              'Take the landing array: [Indrayani 96, Kiran 91, Gauri 74, Divya 65, Bhaskar 87, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8, Jayant 26] — Kiran 91 at index 2, Bhaskar 87 at index 5, Jayant 26 at index 11.',
-              'So, check Kiran’s seat: index 2’s children sit at 2 · 2 = 4 and 2 · 2 + 1 = 5 — Divya 65 and Bhaskar 87 — and 91 holds over both.',
-              'Now, check Bhaskar’s new seat: index 5’s children sit at 10 and 11 — Esha 8 and Jayant 26 — and 87 holds over both; no sibling comparison is ever needed, the parent test does all the work.',
-              'Check the vertical chain above: Kiran 91 sits under Indrayani 96 at the root, 96 ≥ 91 — and the two edges the swaps rebuilt are lawful by construction, since each swap traded a larger child into a smaller parent’s seat.',
-              'Hence the walk’s honesty: a sift-up touches only one root-to-leaf path — the seats 11, 5 and 2 — and every seat it left behind passes the parent test.',
+              'Take the landing array: [Indrayani 96, Kiran 91, Gauri 74, Divya 65, Bhaskar 87, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8, Jayant 26]. Kiran 91 sits at index 2. Bhaskar 87 sits at index 5. Jayant 26 sits at index 11.',
+              'So, check Kiran’s seat. Index 2’s children sit at 2 · 2 = 4 and 2 · 2 + 1 = 5 — Divya 65 and Bhaskar 87. And 91 holds over both.',
+              'Now, check Bhaskar’s new seat. Index 5’s children sit at 10 and 11 — Esha 8 and Jayant 26. And 87 holds over both. No sibling comparison is ever needed. The parent test does all the work.',
+              'Check the vertical chain above. Kiran 91 sits under Indrayani 96 at the root — 96 ≥ 91. And the two edges the swaps rebuilt are lawful by construction. Each swap traded a larger child into a smaller parent’s seat.',
+              'Hence the walk’s honesty. A sift-up touches only one root-to-leaf path — the seats 11, 5 and 2. And every seat it left behind passes the parent test.',
             ],
             answer:
               'Jayant 26 falls to index 11, Bhaskar 87 to index 5, Kiran 91 rests at index 2 — and the touched seats all pass: 96 over 91; 91 over 65 and 87; 87 over 8 and 26.',
@@ -969,13 +969,13 @@ export const blocks62c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'The serve, traced for the register. With Kiran’s booking in place, the desk serves the root. Give the promotion, each hop’s chosen child, the two swapped pairs, the stop, and the landing heap — and say in one sentence why the landing is the pre-insert shape with Kiran at the root.',
+            q: 'The serve, traced for the register. With Kiran’s booking in place, the desk serves the root. Give the promotion. Give each hop’s chosen child. Name the two swapped pairs and the stop. Give the landing heap. And say in one sentence why the landing is the pre-insert shape with Kiran at the root.',
             solution: [
-              'Take the eleven-passenger heap [96, 91, 74, 65, 87, 53, 19, 31, 42, 8, 26]: the serve reads the root Indrayani 96 — the most urgent passenger, in one read — and the seat at index 1 empties.',
-              'So, the promotion: the last leaf, Jayant 26 at index 11, moves into the root seat — one write — and n falls to 10 with the complete shape gap-free.',
-              'Now, hop 1: the children at 2 · 1 = 2 and 2 · 1 + 1 = 3 are Kiran 91 and Gauri 74; the chosen child is Kiran 91, he outranks 26, and the pair swaps — Jayant falls to index 2, Kiran takes the root seat.',
-              'Check hop 2: the children at 4 and 5 are Divya 65 and Bhaskar 87; the chosen child is Bhaskar 87, he outranks 26, and the pair swaps — Bhaskar rises to index 2, Jayant falls to index 5.',
-              'Hence the stop and the landing: at index 5 the only child is Esha 8 at index 10 — the right-hand berth 11 no longer exists with n = 10 — and 26 > 8 ends the walk. The heap reads [Kiran 91, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8]: the pre-insert heap with Kiran at the root exactly where Indrayani stood, because the serve removed Indrayani and the two walks re-seated every passenger the insert had moved.',
+              'Take the eleven-passenger heap [96, 91, 74, 65, 87, 53, 19, 31, 42, 8, 26]. The serve reads the root Indrayani 96 — the most urgent passenger, in one read. And the seat at index 1 empties.',
+              'So, the promotion. The last leaf, Jayant 26 at index 11, moves into the root seat — one write. And n falls to 10, with the complete shape gap-free.',
+              'Now, hop 1. The children at 2 · 1 = 2 and 2 · 1 + 1 = 3 are Kiran 91 and Gauri 74. The chosen child is Kiran 91 — she outranks 26. The pair swaps. Jayant falls to index 2. Kiran takes the root seat.',
+              'Check hop 2. The children at 4 and 5 are Divya 65 and Bhaskar 87. The chosen child is Bhaskar 87 — he outranks 26. The pair swaps. Bhaskar rises to index 2. Jayant falls to index 5.',
+              'Hence the stop and the landing. At index 5 the only child is Esha 8 at index 10 — the right-hand berth 11 no longer exists with n = 10. And 26 > 8 ends the walk. The heap reads [Kiran 91, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8]. That is the pre-insert heap, with Kiran at the root exactly where Indrayani stood. Why? The serve removed Indrayani, and the two walks re-seated every passenger the insert had moved.',
             ],
             answer:
               'One read, one promotion (Jayant 11 → 1), two swaps — with Kiran 91 (1 → 2), then with Bhaskar 87 (2 → 5) — and Jayant rests at index 5: [91, 87, 74, 65, 26, 53, 19, 31, 42, 8], the pre-insert shape with Kiran at the root.',
@@ -988,25 +988,25 @@ export const blocks62c: Block[] = [
             ],
           },
           {
-            q: 'The build, pass by pass. The morning list arrives scrambled — [Anaya 42, Bhaskar 87, Chinmay 19, Divya 65, Esha 8, Farid 53, Gauri 74, Harsh 31, Indrayani 96, Jayant 26]. Give the loop’s bounds, the sift at each pass with its swap count, and the landing heap; then say why the leaves are never visited.',
+            q: 'The build, pass by pass. The morning list arrives scrambled — [Anaya 42, Bhaskar 87, Chinmay 19, Divya 65, Esha 8, Farid 53, Gauri 74, Harsh 31, Indrayani 96, Jayant 26]. Give the loop’s bounds. Give the sift at each pass, with its swap count. Give the landing heap. Then say why the leaves are never visited.',
             solution: [
-              'Take the bounds first: the internal nodes run 1…⌊10/2⌋ = 5, so the loop walks i = 5 down to 1 — and the leaf band ⌊10/2⌋ + 1 … 10 = 6…10 is skipped, because a leaf has no children and cannot violate the property.',
-              'So, i = 5 — Esha 8: the only child, Jayant 26 at index 10, outranks the seat; one swap, Esha falls 5 → 10, and the array reads 42 · 87 · 19 · 65 · 26 · 53 · 74 · 31 · 96 · 8.',
-              'Now, i = 4 — Divya 65: the children Harsh 31 at 8 and Indrayani 96 at 9; the larger child wins, one swap, Divya falls 4 → 9. Then i = 3 — Chinmay 19: the children Farid 53 at 6 and Gauri 74 at 7; one swap, Chinmay falls 3 → 7.',
-              'Check i = 2 — Bhaskar 87: the children Indrayani 96 at 4 and Jayant 26 at 5; the larger wins, one swap, Bhaskar falls 2 → 4 and stops over Harsh 31 and Divya 65. Then i = 1 — Anaya 42: the chosen children 96, 87 and 65 swap her down 1 → 2 → 4 → 9 — three swaps.',
-              'Hence the census — 1 + 1 + 1 + 1 + 3 = 7 swaps — and the landing heap [Indrayani 96, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8], engine-verified as a max-heap.',
+              'Take the bounds first. The internal nodes run 1…⌊10/2⌋ = 5. So the loop walks i = 5 down to 1. And the leaf band ⌊10/2⌋ + 1 … 10 = 6…10 is skipped. Why? A leaf has no children, so it cannot violate the property.',
+              'So, i = 5 — Esha 8. The only child, Jayant 26 at index 10, outranks the seat. One swap. Esha falls 5 → 10. And the array reads 42 · 87 · 19 · 65 · 26 · 53 · 74 · 31 · 96 · 8.',
+              'Now, i = 4 — Divya 65. The children are Harsh 31 at 8 and Indrayani 96 at 9. The larger child wins. One swap. Divya falls 4 → 9. Then i = 3 — Chinmay 19. The children are Farid 53 at 6 and Gauri 74 at 7. One swap. Chinmay falls 3 → 7.',
+              'Check i = 2 — Bhaskar 87. The children are Indrayani 96 at 4 and Jayant 26 at 5. The larger wins. One swap. Bhaskar falls 2 → 4, and stops over Harsh 31 and Divya 65. Then i = 1 — Anaya 42. The chosen children 96, 87 and 65 swap her down 1 → 2 → 4 → 9. Three swaps.',
+              'Hence the census — 1 + 1 + 1 + 1 + 3 = 7 swaps. And the landing heap [Indrayani 96, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8], engine-verified as a max-heap.',
             ],
             answer:
               'i = ⌊10/2⌋ = 5 down to 1: Esha, Divya, Chinmay and Bhaskar at one swap each, Anaya at three — seven in all — landing [96, 87, 74, 65, 26, 53, 19, 31, 42, 8]; the leaves 6…10 are skipped: no children, no possible violation.',
           },
           {
-            q: 'Two builds, one census. Build the same scrambled list the naive way — insert one by one, sifting up. Give each arrival’s sift-up cost, the total, and set it against the bottom-up seven; then say why the gap grows with n.',
+            q: 'Two builds, one census. Build the same scrambled list the naive way — insert one by one, sifting up. Give each arrival’s sift-up cost. Give the total. Set it against the bottom-up seven. Then say why the gap grows with n.',
             solution: [
-              'Take the arrivals in order: Anaya 42 roots the empty heap (0 swaps); Bhaskar 87 beats Anaya and rises 2 → 1 (1); Chinmay 19 sits under Bhaskar at once (0); Divya 65 beats only Anaya, 4 → 2 (1); Esha 8 sits under Divya at once (0).',
-              'So, the second half: Farid 53 beats Chinmay, 6 → 3 (1); Gauri 74 beats Farid, 7 → 3 (1); Harsh 31 sits under Divya at once (0); Indrayani 96 beats Anaya, then Divya, then Bhaskar — 9 → 4 → 2 → 1 (3); Jayant 26 beats Esha, 10 → 5 (1).',
-              'Now, the census: 0 + 1 + 0 + 1 + 0 + 1 + 1 + 0 + 3 + 1 = 8 sift-up swaps — against the bottom-up build’s 7 on the same list.',
-              'Check the shape of the two bills: every insert pays up to the height of the heap it meets — ⌊log₂ n⌋ hops at the worst — so n inserts bill O(n log n); the build pays each seat only its own height, and most seats stand low.',
-              'Hence the growing gap: on ten passengers it is one swap; the classes — O(n log n) against O(n) — say it widens without bound, because the insert path’s per-arrival cost keeps rising while the build’s per-seat cost stays small.',
+              'Take the arrivals in order. Anaya 42 roots the empty heap (0 swaps). Bhaskar 87 beats Anaya and rises 2 → 1 (1). Chinmay 19 sits under Bhaskar at once (0). Divya 65 beats only Anaya, 4 → 2 (1). Esha 8 sits under Divya at once (0).',
+              'So, the second half. Farid 53 beats Chinmay, 6 → 3 (1). Gauri 74 beats Farid, 7 → 3 (1). Harsh 31 sits under Divya at once (0). Indrayani 96 beats Anaya, then Divya, then Bhaskar — 9 → 4 → 2 → 1 (3). Jayant 26 beats Esha, 10 → 5 (1).',
+              'Now, the census: 0 + 1 + 0 + 1 + 0 + 1 + 1 + 0 + 3 + 1 = 8 sift-up swaps. That stands against the bottom-up build’s 7 on the same list.',
+              'Check the shape of the two bills. Every insert pays up to the height of the heap it meets — ⌊log₂ n⌋ hops at the worst. So n inserts bill O(n log n). The build pays each seat only its own height. And most seats stand low.',
+              'Hence the growing gap. On ten passengers it is one swap. The classes — O(n log n) against O(n) — say it widens without bound. Why? The insert path’s per-arrival cost keeps rising, while the build’s per-seat cost stays small.',
             ],
             answer:
               '0, 1, 0, 1, 0, 1, 1, 0, 3, 1 — eight sift-up swaps against the build’s seven; the naive path pays the height at every arrival (O(n log n)), the build pays each seat only its own height (O(n)).',
@@ -1024,25 +1024,25 @@ export const blocks62c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'The height-census audit. For the ten-node heap — counted by seat, not by passenger — give the nodes at each height, check each count against its ceiling ⌈n/2ᵏ⁺¹⌉, compute the build’s swap budget, and compare it with what the walk actually spent.',
+            q: 'The height-census audit. For the ten-node heap — counted by seat, not by passenger — give the nodes at each height. Check each count against its ceiling ⌈n/2ᵏ⁺¹⌉. Compute the build’s swap budget. And compare it with what the walk actually spent.',
             solution: [
-              'Take the complete tree of ten seats by index: the leaves sit at 6…10 — five nodes at height 0; indices 3, 4 and 5 each rule only leaves — three nodes at height 1; index 2 rules the height-1 pair at 4 and 5 — one node at height 2; the root rules all — height 3.',
-              'So, the ceilings: ⌈10/2⌉ = 5 at height 0, exact; ⌈10/4⌉ = 3 at height 1, exact; ⌈10/8⌉ = 2 at height 2, one seat spare; ⌈10/16⌉ = 1 at height 3, exact — and 5 + 3 + 1 + 1 = 10 accounts for every seat.',
-              'Now, the budget: the loop sifts only the internal seats — the three height-1 seats at one swap each, the height-2 seat at two, the root at three: 3 · 1 + 1 · 2 + 1 · 3 = 8 swaps at the worst.',
-              'Check the spend: the build bought the heap for 7 — Bhaskar’s pass at the height-2 seat stopped one swap short, both of his children sitting under him — and the naive insert path spent all 8 on the same passengers.',
-              'Hence the honest bound: Σ ⌈n/2ᵏ⁺¹⌉ · O(k) = O(n) — the budget averages a constant per node, because each doubling of height halves the population that can pay it; the ten-list’s 8-against-7 is the small end of that arithmetic.',
+              'Take the complete tree of ten seats by index. The leaves sit at 6…10 — five nodes at height 0. Indices 3, 4 and 5 each rule only leaves — three nodes at height 1. Index 2 rules the height-1 pair at 4 and 5 — one node at height 2. The root rules all — height 3.',
+              'So, the ceilings. ⌈10/2⌉ = 5 at height 0 — exact. ⌈10/4⌉ = 3 at height 1 — exact. ⌈10/8⌉ = 2 at height 2 — one seat spare. ⌈10/16⌉ = 1 at height 3 — exact. And 5 + 3 + 1 + 1 = 10 accounts for every seat.',
+              'Now, the budget. The loop sifts only the internal seats. The three height-1 seats cost one swap each. The height-2 seat costs two. The root costs three. That is 3 · 1 + 1 · 2 + 1 · 3 = 8 swaps at the worst.',
+              'Check the spend. The build bought the heap for 7. Bhaskar’s pass at the height-2 seat stopped one swap short, with both of his children sitting under him. And the naive insert path spent all 8 on the same passengers.',
+              'Hence the honest bound: Σ ⌈n/2ᵏ⁺¹⌉ · O(k) = O(n). The budget averages a constant per node, because each doubling of height halves the population that can pay it. The ten-list’s 8-against-7 is the small end of that arithmetic.',
             ],
             answer:
               'Heights 5 · 3 · 1 · 1 against ceilings 5 · 3 · 2 · 1; the budget 3·1 + 1·2 + 1·3 = 8 swaps; the build spent 7 and the naive path 8 — the general bill Σ ⌈n/2ᵏ⁺¹⌉ · O(k) = O(n).',
           },
           {
-            q: 'The day’s round trip. Kiran 91 inserts — two swaps — and then the desk serves the root — one read, one promotion, two swaps. Give the total bill, show the landing heap, and explain why it is the pre-insert shape with Kiran at the root where Indrayani stood.',
+            q: 'The day’s round trip. Kiran 91 inserts — two swaps. Then the desk serves the root — one read, one promotion, two swaps. Give the total bill. Show the landing heap. And explain why it is the pre-insert shape, with Kiran at the root where Indrayani stood.',
             solution: [
-              'Take the round trip’s first leg: the append at index 11, then two swaps — over Jayant 26 (11 → 5), then over Bhaskar 87 (5 → 2) — landing [Indrayani 96, Kiran 91, Gauri 74, Divya 65, Bhaskar 87, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8, Jayant 26].',
-              'So, the second leg: the serve reads Indrayani 96, promotes Jayant 26 from index 11 to the root, and sifts him down — with the chosen child Kiran 91 (1 → 2), then with the chosen child Bhaskar 87 (2 → 5) — before the stop above Esha 8 at index 10.',
-              'Now, read the landing: [Kiran 91, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8] — index for index the pre-insert heap [Indrayani 96, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8], with Kiran 91 at the root where Indrayani 96 stood.',
-              'Check why: the multiset is preserved — the serve removed Indrayani alone — and the extract’s two swaps re-seated exactly the passengers the insert’s two swaps had moved: Kiran from 2 to the root, Bhaskar from 5 back to 2, Jayant from 11 back to 5.',
-              'Hence the bill: one append write, 2 sift-up swaps, one read, one promotion write, 2 sift-down swaps — four swaps in all, O(log n) per leg — and the structure ends where the morning began, minus the passenger served, plus the passenger booked.',
+              'Take the round trip’s first leg. The append at index 11. Then two swaps — over Jayant 26 (11 → 5), then over Bhaskar 87 (5 → 2). The landing: [Indrayani 96, Kiran 91, Gauri 74, Divya 65, Bhaskar 87, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8, Jayant 26].',
+              'So, the second leg. The serve reads Indrayani 96. It promotes Jayant 26 from index 11 to the root. Then it sifts him down — with the chosen child Kiran 91 (1 → 2), then with the chosen child Bhaskar 87 (2 → 5) — before the stop above Esha 8 at index 10.',
+              'Now, read the landing: [Kiran 91, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8]. Index for index, that is the pre-insert heap [Indrayani 96, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8] — with Kiran 91 at the root where Indrayani 96 stood.',
+              'Check why. The multiset is preserved — the serve removed Indrayani alone. And the extract’s two swaps re-seated exactly the passengers the insert’s two swaps had moved. Kiran, from 2 to the root. Bhaskar, from 5 back to 2. Jayant, from 11 back to 5.',
+              'Hence the bill. One append write. 2 sift-up swaps. One read. One promotion write. 2 sift-down swaps. Four swaps in all — O(log n) per leg. And the structure ends where the morning began: minus the passenger served, plus the passenger booked.',
             ],
             answer:
               'Four swaps in all — two up, two down — plus one read and two single writes; the landing heap is the pre-insert shape with Kiran 91 at the root where Indrayani 96 stood: [91, 87, 74, 65, 26, 53, 19, 31, 42, 8].',

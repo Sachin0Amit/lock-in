@@ -5,7 +5,7 @@ cd /home/z/my-project
 BASE=http://localhost:3000/book/data-structures/lesson
 SLUG=$1
 KEYS=$2
-node --max-old-space-size=1400 .next/standalone/server.js > server.log 2>&1 &
+node --max-old-space-size=1900 .next/standalone/server.js > server.log 2>&1 &
 SRV=$!
 CODE=000
 for i in $(seq 1 50); do
