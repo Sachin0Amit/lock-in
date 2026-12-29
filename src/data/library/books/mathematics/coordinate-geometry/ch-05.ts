@@ -115,17 +115,20 @@ const cg501Plate = (x: number, y: number, s: string, size = 11, pad = 5): string
 
 /* BOTH branches of y² = 12x as one path, mapped by (x0 + scale·x, y0 − scale·y).
  * Sweep x from 0.05 to xmax; upper branch first (y positive), then lower reversed. */
-const cg501Parab = (x0: number, y0: number, scale: number, xmax: number, color = cg501C.blue, w = 3): string => {
+const cg501Parab = (x0: number, y0: number, scale: number, xmax: number, color = cg501C.blue, w = 3, ymax = Infinity): string => {
   const pts: string[] = []
   const upper: Array<[number, number]> = []
   const lower: Array<[number, number]> = []
   for (let x = 0.05; x <= xmax + 1e-9; x += Math.max(0.08, xmax / 90)) {
     const y = Math.sqrt(12 * x)
+    if (scale * y > ymax) break // keep both branches inside the frame — no viewBox overflow
     upper.push([x0 + scale * x, y0 - scale * y])
     lower.push([x0 + scale * x, y0 + scale * y])
   }
+  /* the lower branch starts its OWN subpath — never a straight connector chord
+   * between the two branch tips (the RUN 161 audit's TEXT/PATH artifact) */
   const d = upper.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ') +
-    ' ' + lower.reverse().map((p) => `L ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ')
+    ' ' + lower.reverse().map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ')
   pts.push(`<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>`)
   return pts.join('')
 }
@@ -200,7 +203,7 @@ export const cg501FourFormsSvg = (ariaLabel: string, description: string): strin
     return d + cg501Txt(lx, ly, lab, 12.5, color, anch, '700') + cg501Txt(lx, ly + 16, focusLab, 10.5, cg501C.sec, anch)
   }
   const body = cg501Rect(0, 0, 480, 380, cg501C.white) +
-    cg501Line(240, 24, 240, 356, cg501C.light, 1.6, '6 5') +
+    cg501Line(240, 42, 240, 356, cg501C.light, 1.6, '6 5') +
     cg501Line(24, 190, 456, 190, cg501C.light, 1.6, '6 5') +
     cg501Dot(240, 190, cg501C.ink, 3.5) +
     arm(240, 190, 'r', cg501C.blue, 'y² = 4ax', 'focus (a, 0)') +
@@ -217,7 +220,7 @@ export const cg501LatusRectumSvg = (ariaLabel: string, description: string): str
   const Y = (y: number) => 240 - 16 * y
   const body = cg501Rect(0, 0, 520, 400, cg501C.white) +
     cg501Axes(X(0), Y(0), 150, 160) +
-    cg501Parab(X(0), Y(0), 16, 14) +
+    cg501Parab(X(0), Y(0), 16, 14, cg501C.blue, 3, 152) +
     cg501Line(X(3), Y(6), X(3), Y(-6), cg501C.teal, 3) +
     cg501Dot(X(3), Y(0), cg501C.teal, 5) +
     cg501Dot(X(3), Y(6), cg501C.teal, 4.5) +
@@ -236,21 +239,21 @@ export const cg501LatusRectumSvg = (ariaLabel: string, description: string): str
 export const cg501ShiftedSvg = (ariaLabel: string, description: string): string => {
   const X = (x: number) => 204 + 18 * x
   const Y = (y: number) => 260 - 18 * y
-  const ghost = cg501Parab(X(0), Y(0), 18, 12, cg501C.light, 2)
+  const ghost = cg501Parab(X(0), Y(0), 18, 12, cg501C.light, 2, 136)
   /* shifted curve: sweep the shifted coordinate */
   const pts: string[] = []
   const up: Array<[number, number]> = []
   const dn: Array<[number, number]> = []
-  for (let t = 0.05; t <= 9.5; t += 0.1) {
+  for (let t = 0.05; t <= 4.27; t += 0.1) {
     const yy = Math.sqrt(12 * t)
     up.push([X(2 + t), Y(1 - yy)])
     dn.push([X(2 + t), Y(1 + yy)])
   }
   const d = up.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ') +
-    ' ' + dn.reverse().map((p) => `L ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ')
+    ' ' + dn.reverse().map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ')
   const shifted = `<path d="${d}" fill="none" stroke="${cg501C.violet}" stroke-width="3" stroke-linecap="round"/>`
   const body = cg501Rect(0, 0, 560, 400, cg501C.white) +
-    cg501Axes(X(0), Y(0), 190, 150) +
+    cg501Axes(X(0), Y(0), 190, 136) +
     ghost + shifted +
     cg501Line(X(-1), 60, X(-1), 380, cg501C.red, 2.4, '7 5') +
     cg501Txt(X(-1), 50, 'directrix x = −1', 12, cg501C.red) +
@@ -276,18 +279,15 @@ export const cg501RegionsSvg = (ariaLabel: string, description: string): string 
     cg501Axes(X(0), Y(0), 160, 160) +
     /* concave region tint: the area left of the parabola (toward the focus) */
     cg501Rect(20, 40, 170, 320, cg501C.panel, 6, 0.5) +
-    cg501Parab(X(0), Y(0), 14, 14) +
+    cg501Parab(X(0), Y(0), 14, 14, cg501C.blue, 3, 152) +
     cg501Dot(X(3), Y(0), cg501C.teal, 5) +
     cg501Halo(X(3) + 6, Y(0) - 10, 'focus inside', 11, cg501C.teal, 'start') +
     cg501Dot(X(1), Y(3), cg501C.green, 5) +
-    cg501Plate(X(1) + 6, Y(3) - 14, '(1, 3): S₁ = −3 inside', 10.5) +
-    cg501Txt(X(1) + 6, Y(3) - 14, '(1, 3): S₁ = −3 inside', 10.5, cg501C.ink) +
+    cg501Halo(X(1) + 8, Y(3) - 12, '(1, 3): S₁ = −3 inside', 10.5, cg501C.ink, 'start') +
     cg501Dot(X(0), Y(5), cg501C.red, 5) +
-    cg501Plate(X(0) + 92, Y(5), '(0, 5): S₁ = 25 outside', 10.5) +
-    cg501Txt(X(0) + 92, Y(5), '(0, 5): S₁ = 25 outside', 10.5, cg501C.ink) +
+    cg501Halo(X(0) + 92, Y(5) + 4, '(0, 5): S₁ = 25 outside', 10.5, cg501C.ink, 'middle') +
     cg501Dot(X(10), Y(4), cg501C.green, 5) +
-    cg501Plate(X(10), Y(4) - 18, '(10, 4): S₁ = −104 inside', 10.5) +
-    cg501Txt(X(10), Y(4) - 18, '(10, 4): S₁ = −104 inside', 10.5, cg501C.ink) +
+    cg501Halo(X(10), Y(4) + 26, '(10, 4): S₁ = −104 inside', 10.5, cg501C.ink, 'middle') +
     cg501Txt(430, 366, 'S₁ = y₁² − 4ax₁', 12, cg501C.ink, 'middle', '700') +
     cg501Txt(430, 384, 'negative → concave side', 10.5, cg501C.sec)
   return cg501Svg(520, 400, ariaLabel, description, body)
@@ -296,12 +296,12 @@ export const cg501RegionsSvg = (ariaLabel: string, description: string): string 
 /* ---------- figure 7: the bisected chord 2y − 3x = 2 on y² = 12x ---------- */
 export const cg501BisectedSvg = (ariaLabel: string, description: string): string => {
   const X = (x: number) => 210 + 26 * x
-  const Y = (y: number) => 235 - 26 * y
+  const Y = (y: number) => 210 - 26 * y
   const e1x = 2 + (4 * Math.SQRT2) / 3, e1y = 4 + 2 * Math.SQRT2
   const e2x = 2 - (4 * Math.SQRT2) / 3, e2y = 4 - 2 * Math.SQRT2
   const body = cg501Rect(0, 0, 560, 400, cg501C.white) +
     cg501Axes(X(0), Y(0), 170, 160) +
-    cg501Parab(X(0), Y(0), 26, 7.6) +
+    cg501Parab(X(0), Y(0), 26, 7.6, cg501C.blue, 3, 186) +
     cg501Line(X(e2x), Y(e2y), X(e1x), Y(e1y), cg501C.amber, 2.8) +
     cg501Dot(X(e1x), Y(e1y), cg501C.amber, 4.5) +
     cg501Dot(X(e2x), Y(e2y), cg501C.amber, 4.5) +
@@ -893,16 +893,19 @@ const cg502Plate = (x: number, y: number, s: string, size = 11, pad = 5): string
 }
 
 /* BOTH branches of y² = 12x as one path */
-const cg502Parab = (x0: number, y0: number, scale: number, xmax: number, color = cg502C.blue, w = 3): string => {
+const cg502Parab = (x0: number, y0: number, scale: number, xmax: number, color = cg502C.blue, w = 3, ymax = Infinity): string => {
   const upper: Array<[number, number]> = []
   const lower: Array<[number, number]> = []
   for (let x = 0.05; x <= xmax + 1e-9; x += Math.max(0.08, xmax / 90)) {
     const y = Math.sqrt(12 * x)
+    if (scale * y > ymax) break // keep both branches inside the frame — no viewBox overflow
     upper.push([x0 + scale * x, y0 - scale * y])
     lower.push([x0 + scale * x, y0 + scale * y])
   }
+  /* the lower branch starts its OWN subpath — never a straight connector chord
+   * between the two branch tips (the RUN 161 audit's TEXT/PATH artifact) */
   const d = upper.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ') +
-    ' ' + lower.reverse().map((p) => `L ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ')
+    ' ' + lower.reverse().map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ')
   return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>`
 }
 
@@ -1645,16 +1648,19 @@ const cg503Bracket = (x1: number, x2: number, y: number, color: string, label: s
 }
 
 /* BOTH branches of y² = 12x as one path */
-const cg503Parab = (x0: number, y0: number, scale: number, xmax: number, color = cg503C.blue, w = 3): string => {
+const cg503Parab = (x0: number, y0: number, scale: number, xmax: number, color = cg503C.blue, w = 3, ymax = Infinity): string => {
   const upper: Array<[number, number]> = []
   const lower: Array<[number, number]> = []
   for (let x = 0.05; x <= xmax + 1e-9; x += Math.max(0.08, xmax / 90)) {
     const y = Math.sqrt(12 * x)
+    if (scale * y > ymax) break // keep both branches inside the frame — no viewBox overflow
     upper.push([x0 + scale * x, y0 - scale * y])
     lower.push([x0 + scale * x, y0 + scale * y])
   }
+  /* the lower branch starts its OWN subpath — never a straight connector chord
+   * between the two branch tips (the RUN 161 audit's TEXT/PATH artifact) */
   const d = upper.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ') +
-    ' ' + lower.reverse().map((p) => `L ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ')
+    ' ' + lower.reverse().map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ')
   return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>`
 }
 
