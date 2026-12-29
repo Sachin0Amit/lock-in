@@ -79,11 +79,11 @@ const tomGF1 = (): string => {
   g.push(tomGHalo(400, 168, 'k = 6000 N·m⁻¹ (the bend)', 10, c515.tealInk))
   // geometric points S, O, G
   g.push(tomGDot(400, 226, c515.mid, 5))
-  g.push(tomGHalo(416, 274, 'S — shaft centre (on the static curve)', 10.5, c515.mid, 'start'))
+  g.push(tomGHalo(470, 274, 'S — shaft centre (on the static curve)', 10.5, c515.mid, 'start'))
   g.push(tomGDot(400, 238, c515.orange, 5))
-  g.push(tomGHalo(416, 292, 'O — disc centre (bent with the shaft)', 10.5, c515.orange, 'start'))
+  g.push(tomGHalo(470, 292, 'O — disc centre (bent with the shaft)', 10.5, c515.orange, 'start'))
   g.push(tomGDot(412, 252, c515.red, 5))
-  g.push(tomGHalo(416, 310, 'G — centre of mass (e = 0.0002 m off O)', 10.5, c515.red, 'start'))
+  g.push(tomGHalo(470, 310, 'G — centre of mass (e = 0.0002 m off O)', 10.5, c515.red, 'start'))
   g.push(tomGArrow(400, 238, 412, 252, c515.red, 1.8))
   g.push(tomGHalo(300, 320, 'e — the eccentricity: nobody builds a perfect disc', 10.5, c515.ink, 'end'))
   // whirl arrow
@@ -107,13 +107,13 @@ const tomGF2 = (): string => {
   const ptsL: [number, number][] = []
   for (let i = 0; i <= 120; i++) {
     const r = 0.02 + (i / 120) * (0.968 - 0.02)
-    ptsL.push([x0 + (r / 3) * (x1 - x0), yMid - Math.min((r * r) / (1 - r * r), 5.6) * scale])
+    ptsL.push([x0 + (r / 3) * (x1 - x0), yMid - Math.min((r * r) / (1 - r * r), 5.0) * scale])
   }
   g.push(tomGPoly(ptsL, c515.teal, 2.8))
   // above resonance branch
   const ptsR: [number, number][] = []
   for (let i = 0; i <= 150; i++) {
-    const r = 1.032 + (i / 150) * (3 - 1.032)
+    const r = 1.25 + (i / 150) * (3 - 1.25)
     ptsR.push([x0 + (r / 3) * (x1 - x0), yMid - (r * r) / (1 - r * r) * scale])
   }
   g.push(tomGPoly(ptsR, c515.orange, 2.8))
@@ -162,7 +162,6 @@ const tomGF3 = (): string => {
   }
   panel(24, 'r = 0.5 → y = +e/3', 'BELOW: heavy side out', c515.teal, 26)
   panel(288, 'r = 1 → the pole', 'AT: the bow runs away', c515.amber, 0)
-  g.push(tomGHalo(401, 214, 'y → ∞ (damped: 10.012523 e)', 10, c515.amber))
   panel(552, 'r = 2 → y = −4/3 e', 'ABOVE: G between O and S', c515.orange, 40)
   g.push(tomGHalo(401, 250, 'the sign flip: G crosses the shaft axis at resonance', 10.5, c515.ink))
   g.push(tomGPill(400, 300, 'below, the heavy side leads the bow; above, the bow chases the light side — the rotor swings about its own G', 11))
@@ -176,29 +175,29 @@ const tomGF3 = (): string => {
 const tomGF4 = (): string => {
   const g: string[] = []
   g.push(tomGTxt(400, 20, 'THE SELF-CENTERING ASYMPTOTE — |y|/e SETTLES TO 1', 11.5, c515.ink))
-  const x0 = 90, x1 = 720, yBase = 300, scale = 220
+  const x0 = 90, x1 = 720, yBase = 300, scale = 90
   g.push(tomGLine(x0, yBase, x1, yBase, c515.ink, 2))
   // asymptote |y|/e = 1
   g.push(tomGLine(x0, yBase - scale, x1, yBase - scale, c515.red, 1.8, '5 4'))
-  g.push(tomGHalo(716, yBase - scale - 8, 'the e-ring: |y| = e', 10.5, c515.red, 'end'))
+  g.push(tomGHalo(100, yBase - scale + 18, 'the e-ring: |y| = e', 10.5, c515.red, 'start'))
   const pts: [number, number][] = []
   for (let i = 0; i <= 220; i++) {
-    const r = 1.05 + (i / 220) * 9
+    const r = 1.35 + (i / 220) * 9
     pts.push([x0 + ((r - 1.05) / 9) * (x1 - x0), yBase - Math.min((r * r) / (r * r - 1), 3.2) * scale])
   }
   g.push(tomGPoly(pts, c515.orange, 2.8))
   // register points
   const mark = (r: number, label: string) => {
-    const x = x0 + ((r - 1.05) / 9) * (x1 - x0)
+    const x = x0 + ((r - 1.35) / 9) * (x1 - x0)
     const v = (r * r) / (r * r - 1)
     g.push(tomGDot(x, yBase - v * scale, c515.teal, 5))
-    g.push(tomGHalo(x + 6, yBase - v * scale - 12, label, 10, c515.tealInk, 'start'))
+    g.push(tomGHalo(x + 6, yBase - v * scale + 18, label, 10, c515.tealInk, 'start'))
   }
   mark(2, 'r = 2: 1.333333 e')
   mark(5, 'r = 5: 1.041667 e')
   mark(10, 'r = 10: 1.010101 e')
   for (const r of [2, 5, 10]) {
-    const x = x0 + ((r - 1.05) / 9) * (x1 - x0)
+    const x = x0 + ((r - 1.35) / 9) * (x1 - x0)
     g.push(tomGLine(x, yBase, x, yBase + 6, c515.mid, 1.4))
     g.push(tomGHalo(x, yBase + 22, `r = ${r}`, 10, c515.mid))
   }
@@ -232,11 +231,11 @@ const tomGF5 = (): string => {
   const safeX = x0 + ((0.00981 - 0.004) / 0.036) * (x1 - x0)
   g.push(tomGRect(x0, yBase - ((23.717082 - 15) / 40) * (yBase - 80) - 4, safeX - x0, (yBase - 80) * (8.717082 / 40) + 8, '#e7f6f1', c515.teal, 1.2, 4))
   g.push(tomGHalo((x0 + safeX) / 2, yBase - ((23.717082 - 15) / 40) * (yBase - 80) + 22, 'the 75% safe zone', 10.5, c515.tealInk, 'middle', '700'))
-  g.push(tomGHalo(safeX - 4, regY + 30, 'safe ceiling 0.75·ω_c = 23.717082 → 226.481454 rpm', 10, c515.teal, 'end'))
+  g.push(tomGHalo(300, 150, '75% ceiling: 23.717082 rad·s⁻¹ = 226.481454 rpm', 10, c515.teal, 'start'))
   // stiff variant
   const stX = x0 + ((0.004905 - 0.004) / 0.036) * (x1 - x0)
   g.push(tomGDot(stX, yBase - ((44.721360 - 15) / 40) * (yBase - 80), c515.amber, 5))
-  g.push(tomGHalo(stX - 10, yBase - ((44.721360 - 15) / 40) * (yBase - 80) - 8, 'k doubled: 44.721360 (δ_st 0.004905)', 10, c515.amber, 'end'))
+  g.push(tomGHalo(stX + 10, yBase - ((44.721360 - 15) / 40) * (yBase - 80) - 8, 'k doubled: 44.721360 (δ_st 0.004905)', 10, c515.amber, 'start'))
   // heavy variant
   const hX = regX + (x1 - x0) * 0.22
   g.push(tomGDot(hX, yBase - ((22.360680 - 15) / 40) * (yBase - 80), c515.orange, 5))
@@ -291,7 +290,6 @@ const tomGS1 = (): string => {
       g.push(tomGTxt(300, y, r[1], 10.5, c515.mid, 'start'))
       g.push(tomGTxt(560, y, r[2], 10.5, c515.mid, 'start'))
     } else {
-      g.push(tomGBadge(54, y - 4, String(i)))
       g.push(tomGTxt(66, y, r[0], 10.5, c515.ink, 'start'))
       g.push(tomGTxt(300, y, r[1], 10.5, c515.ink, 'start'))
       g.push(tomGTxt(560, y, r[2], 10.5, i >= 3 ? c515.amber : c515.tealInk, 'start', '700'))

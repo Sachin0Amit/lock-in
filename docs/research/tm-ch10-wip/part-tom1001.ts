@@ -159,8 +159,8 @@ const tomDF3 = (): string => {
     if (hKE > 0) g.push(tomDRect(x + bw / 2, base - hKE, bw / 2 - 2, hKE, c512.orange, c512.orange, 1.2))
     g.push(tomDLine(x, base, x + bw, base, c512.ink, 2))
     g.push(tomDHalo(x + bw / 2, base + 22, b[0], 10, c512.ink))
-    g.push(tomDHalo(x + bw / 2, base - scale - 12, b[3], 10, b[4]))
-    g.push(tomDBadge(x + bw / 2, base - 14, i === 3 ? 'K' : i === 0 ? 'P' : 'P+K'))
+    g.push(tomDHalo(x + bw / 2, base - scale - 24, b[3], 10, b[4]))
+    
   })
   g.push(tomDLine(100, base - scale, 720, base - scale, c512.red, 1.6, '6 4'))
   g.push(tomDHalo(716, base - scale - 8, 'the 1 J EXACT total line', 10.5, c512.red, 'end'))
@@ -234,7 +234,7 @@ const tomDF6 = (): string => {
   // panel 1: the bouncer
   g.push(tomDRect(40, 44, 170, 200, c512.cream, c512.sep, 1.5, 8))
   g.push(tomDCirc(125, 110, 26, c512.panel, c512.ink, 2))
-  g.push(tomDHalo(125, 114, 'baby', 10, c512.ink))
+  g.push(tomDHalo(125, 114, 'baby', 11.5, c512.ink))
   g.push(tomDZig(125, 136, 125, 196, 4, c512.teal, 2))
   g.push(tomDHalo(125, 222, 'the door bouncer', 10.5, c512.ink))
   g.push(tomDHalo(125, 60, 'spring: the elastic strap', 9.8, c512.mid))
@@ -289,7 +289,6 @@ const tomDS1 = (): string => {
       g.push(tomDTxt(250, y, r[1], 10.5, c512.mid, 'start'))
       g.push(tomDTxt(660, y, r[2], 10.5, c512.mid, 'start'))
     } else {
-      g.push(tomDBadge(58, y - 4, String(i)))
       g.push(tomDTxt(70, y, r[0], 10.5, c512.ink, 'start'))
       g.push(tomDTxt(250, y, r[1], 10.5, c512.ink, 'start'))
       g.push(tomDTxt(660, y, r[2], 10.5, i === 3 ? c512.amber : c512.tealInk, 'start', '700'))

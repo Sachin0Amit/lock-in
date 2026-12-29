@@ -86,7 +86,7 @@ const tomFF1 = (): string => {
   g.push(tomFHalo(160, 384, 'the floor (what we protect)', 10.5, c514.ink))
   // the machine block
   g.push(tomFRect(280, 160, 240, 90, c514.panel, c514.ink, 2.4, 6))
-  g.push(tomFHalo(400, 200, 'compressor m = 50 kg', 11.5, c514.ink))
+  g.push(tomFHalo(400, 208, 'compressor m = 50 kg', 11.5, c514.ink))
   g.push(tomFHalo(400, 222, 'unbalance F₀·cos(ωt) = 400·cos(ωt) N', 10, c514.red))
   // unbalance arrow rotating inside
   g.push(tomFCirc(340, 180, 14, 'none', c514.red, 1.6))
@@ -113,7 +113,7 @@ const tomFF1 = (): string => {
 const tomFF2 = (): string => {
   const g: string[] = []
   g.push(tomFTxt(400, 20, 'THE MAGNIFIER — HOW BIG THE ANSWER SWINGS FOR A GIVEN PUSH', 11.5, c514.ink))
-  const x0 = 80, x1 = 740, yBase = 300, scale = 46
+  const x0 = 80, x1 = 740, yBase = 300, scale = 22
   g.push(tomFLine(x0, yBase, x1, yBase, c514.ink, 2))
   g.push(tomFLine(x0, yBase, x0, 60, c514.mid, 1.6))
   const curve = (z: number, col: string, w: number) => {
@@ -137,8 +137,7 @@ const tomFF2 = (): string => {
   g.push(tomFDot(x0 + (1 / 2.6) * (x1 - x0), yBase - 5 * scale, c514.amber, 5))
   g.push(tomFHalo(x0 + (1 / 2.6) * (x1 - x0) + 8, yBase - 5 * scale + 14, 'M ≈ 1/(2ζ) = 5 EXACT at r = 1', 10, c514.amber, 'start'))
   // far field
-  g.push(tomFDot(x0 + (7.592182 / 2.6) * (x1 - x0), yBase, c514.teal, 5))
-  g.push(tomFHalo(640, 278, 'the run point: M = 0.017649 (~1/r²)', 10, c514.tealInk))
+  g.push(tomFHalo(640, 278, 'the tail: M = 0.017649 at the run ratio (~1/r²)', 10, c514.tealInk))
   // axis labels
   for (const r of [1, 2]) {
     const x = x0 + (r / 2.6) * (x1 - x0)
@@ -160,28 +159,28 @@ const tomFF3 = (): string => {
   // T = 1 line
   const y1line = yBase - 1 * scale
   g.push(tomFLine(x0, y1line, x1, y1line, c514.sep, 1.6, '4 4'))
-  g.push(tomFHalo(710, y1line - 8, 'T = 1: no benefit, no harm', 10.5, c514.mid, 'end'))
+  g.push(tomFHalo(600, 120, 'T = 1: no benefit, no harm', 10.5, c514.mid, 'start'))
   const pts: [number, number][] = []
   for (let i = 0; i <= 280; i++) {
-    const r = 0.05 + (i / 280) * 2.4
+    const r = 0.05 + (i / 280) * 7.85
     const T = Math.sqrt(1 + (0.2 * r) ** 2) / Math.sqrt((1 - r * r) ** 2 + (0.2 * r) ** 2)
-    pts.push([x0 + (r / 2.6) * (x1 - x0), yBase - Math.min(T, 5.6) * scale])
+    pts.push([x0 + (r / 8) * (x1 - x0), yBase - Math.min(T, 5.6) * scale])
   }
   g.push(tomFPoly(pts, c514.teal, 2.8))
   // the corner
-  const cornerX = x0 + (1.414214 / 2.6) * (x1 - x0)
+  const cornerX = x0 + (1.414214 / 8) * (x1 - x0)
   g.push(tomFDot(cornerX, y1line, c514.red, 6))
   g.push(tomFHalo(cornerX + 10, y1line - 14, 'the corner: T = 1 EXACT at r = √2', 10.5, c514.red, 'start'))
   // resonance hill mark
-  const rX = x0 + (1 / 2.6) * (x1 - x0)
+  const rX = x0 + (1 / 8) * (x1 - x0)
   g.push(tomFDot(rX, yBase - 5.09902 * scale, c514.amber, 5))
   g.push(tomFHalo(rX - 8, yBase - 5.09902 * scale - 10, 'T_res = 5.099020 at r = 1: the hill', 10, c514.amber, 'end'))
   // run point
-  const runX = x0 + (7.592182 / 2.6) * (x1 - x0)
+  const runX = x0 + (7.592182 / 8) * (x1 - x0)
   g.push(tomFDot(runX, yBase - 0.032088 * scale, c514.teal, 5))
-  g.push(tomFHalo(runX - 10, yBase - 0.032088 * scale - 12, 'the run point: T = 0.032088 → 96.791% isolated', 10, c514.tealInk, 'end'))
-  for (const r of [1, 2]) {
-    const x = x0 + (r / 2.6) * (x1 - x0)
+  g.push(tomFHalo(runX - 10, yBase - 0.032088 * scale - 14, 'the run point: T = 0.032088 → 96.791% isolated', 10, c514.tealInk, 'end'))
+  for (const r of [1, 2, 4, 8]) {
+    const x = x0 + (r / 8) * (x1 - x0)
     g.push(tomFLine(x, yBase, x, yBase + 6, c514.mid, 1.4))
     g.push(tomFHalo(x, yBase + 22, `r = ${r}`, 10, c514.mid))
   }
@@ -211,7 +210,7 @@ const tomFF4 = (): string => {
   curve(0, c514.mid, 1.6)
   curve(0.1, c514.teal, 2.6)
   curve(0.25, c514.orange, 2.2)
-  const cornerX = x0 + (1.414214 / 2.6) * (x1 - x0)
+  const cornerX = x0 + (1.414214 / 8) * (x1 - x0)
   g.push(tomFDot(cornerX, y1line, c514.red, 7))
   g.push(tomFHalo(cornerX + 12, y1line - 16, 'all ζ cross here: T = 1 EXACT at r = √2', 10.5, c514.red, 'start'))
   g.push(tomFHalo(150, 108, 'ζ = 0 (undamped)', 10.5, c514.mid))
@@ -314,7 +313,6 @@ const tomFS1 = (): string => {
       g.push(tomFTxt(220, y, r[1], 10.5, c514.mid, 'start'))
       g.push(tomFTxt(470, y, r[2], 10.5, c514.mid, 'start'))
     } else {
-      g.push(tomFBadge(54, y - 4, String(i)))
       g.push(tomFTxt(66, y, r[0], 10.5, c514.ink, 'start'))
       g.push(tomFTxt(220, y, r[1], 10.5, c514.ink, 'start'))
       g.push(tomFTxt(470, y, r[2], 10.5, c514.tealInk, 'start', '700'))

@@ -219,8 +219,8 @@ const tomDF3 = (): string => {
     if (hKE > 0) g.push(tomDRect(x + bw / 2, base - hKE, bw / 2 - 2, hKE, c512.orange, c512.orange, 1.2))
     g.push(tomDLine(x, base, x + bw, base, c512.ink, 2))
     g.push(tomDHalo(x + bw / 2, base + 22, b[0], 10, c512.ink))
-    g.push(tomDHalo(x + bw / 2, base - scale - 12, b[3], 10, b[4]))
-    g.push(tomDBadge(x + bw / 2, base - 14, i === 3 ? 'K' : i === 0 ? 'P' : 'P+K'))
+    g.push(tomDHalo(x + bw / 2, base - scale - 24, b[3], 10, b[4]))
+    
   })
   g.push(tomDLine(100, base - scale, 720, base - scale, c512.red, 1.6, '6 4'))
   g.push(tomDHalo(716, base - scale - 8, 'the 1 J EXACT total line', 10.5, c512.red, 'end'))
@@ -294,7 +294,7 @@ const tomDF6 = (): string => {
   // panel 1: the bouncer
   g.push(tomDRect(40, 44, 170, 200, c512.cream, c512.sep, 1.5, 8))
   g.push(tomDCirc(125, 110, 26, c512.panel, c512.ink, 2))
-  g.push(tomDHalo(125, 114, 'baby', 10, c512.ink))
+  g.push(tomDHalo(125, 114, 'baby', 11.5, c512.ink))
   g.push(tomDZig(125, 136, 125, 196, 4, c512.teal, 2))
   g.push(tomDHalo(125, 222, 'the door bouncer', 10.5, c512.ink))
   g.push(tomDHalo(125, 60, 'spring: the elastic strap', 9.8, c512.mid))
@@ -349,7 +349,6 @@ const tomDS1 = (): string => {
       g.push(tomDTxt(250, y, r[1], 10.5, c512.mid, 'start'))
       g.push(tomDTxt(660, y, r[2], 10.5, c512.mid, 'start'))
     } else {
-      g.push(tomDBadge(58, y - 4, String(i)))
       g.push(tomDTxt(70, y, r[0], 10.5, c512.ink, 'start'))
       g.push(tomDTxt(250, y, r[1], 10.5, c512.ink, 'start'))
       g.push(tomDTxt(660, y, r[2], 10.5, i === 3 ? c512.amber : c512.tealInk, 'start', '700'))
@@ -863,12 +862,12 @@ const tomEF5 = (): string => {
   g.push(tomELine(x0 + (x1 - x0) * 0.5, yMid - 30, x0 + (x1 - x0) * 0.5, yMid + 30, c513.amber, 2.4))
   g.push(tomEHalo(660, yMid - 34, 'c_c = 2m·ωₙ = 80 EXACT', 10.5, c513.amber, 'end'))
   // the register dots
-  g.push(tomEDot(x0 + (x1 - x0) * 0.125, yMid, c513.teal, 6))
-  g.push(tomEHalo(x0 + (x1 - x0) * 0.125, yMid + 44, 'ζ = 0.05', 10, c513.teal))
-  g.push(tomEDot(x0 + (x1 - x0) * 0.375, yMid, c513.teal, 6))
-  g.push(tomEHalo(x0 + (x1 - x0) * 0.375, yMid + 44, 'ζ = 0.25', 10, c513.teal))
-  g.push(tomEDot(x0 + (x1 - x0) * 0.875, yMid, c513.red, 6))
-  g.push(tomEHalo(x0 + (x1 - x0) * 0.875, yMid + 44, 'ζ = 2', 10, c513.red))
+  g.push(tomEDot(x0 + (x1 - x0) * 0.125, yMid + 44, c513.teal, 6))
+  g.push(tomEHalo(x0 + (x1 - x0) * 0.125, yMid + 62, 'ζ = 0.05', 10, c513.teal))
+  g.push(tomEDot(x0 + (x1 - x0) * 0.375, yMid + 44, c513.teal, 6))
+  g.push(tomEHalo(x0 + (x1 - x0) * 0.375, yMid + 62, 'ζ = 0.25', 10, c513.teal))
+  g.push(tomEDot(x0 + (x1 - x0) * 0.875, yMid + 44, c513.red, 6))
+  g.push(tomEHalo(x0 + (x1 - x0) * 0.875, yMid + 62, 'ζ = 2', 10, c513.red))
   g.push(tomEPill(400, 300, 'heavier heads need fatter dashpots: m = 8 on k = 800 lifts c_c to 160 EXACT', 11))
   g.push(tomETxt(400, 424, 'below 1 the system swings under a shrinking ceiling; at 1 it glides; above 1 it crawls', 10, c513.ink))
   return tomESvg(800, 456, 'The regime map: one dial, the damping ratio zeta measured against the critical value of exactly 80 newton-seconds per metre, splits the underdamped world of decaying swings, the critical point of the fastest clean return, and the overdamped world of sluggish crawls; the register dots sit at 0.05, 0.25 and 2.', g)
@@ -932,7 +931,6 @@ const tomES1 = (): string => {
       g.push(tomETxt(300, y, r[1], 10.5, c513.mid, 'start'))
       g.push(tomETxt(560, y, r[2], 10.5, c513.mid, 'start'))
     } else {
-      g.push(tomEBadge(54, y - 4, String(i)))
       g.push(tomETxt(66, y, r[0], 10.5, c513.ink, 'start'))
       g.push(tomETxt(300, y, r[1], 10.5, c513.ink, 'start'))
       g.push(tomETxt(560, y, r[2], 10.5, c513.tealInk, 'start', '700'))
@@ -1302,7 +1300,7 @@ const tomFF1 = (): string => {
   g.push(tomFHalo(160, 384, 'the floor (what we protect)', 10.5, c514.ink))
   // the machine block
   g.push(tomFRect(280, 160, 240, 90, c514.panel, c514.ink, 2.4, 6))
-  g.push(tomFHalo(400, 200, 'compressor m = 50 kg', 11.5, c514.ink))
+  g.push(tomFHalo(400, 208, 'compressor m = 50 kg', 11.5, c514.ink))
   g.push(tomFHalo(400, 222, 'unbalance F₀·cos(ωt) = 400·cos(ωt) N', 10, c514.red))
   // unbalance arrow rotating inside
   g.push(tomFCirc(340, 180, 14, 'none', c514.red, 1.6))
@@ -1329,7 +1327,7 @@ const tomFF1 = (): string => {
 const tomFF2 = (): string => {
   const g: string[] = []
   g.push(tomFTxt(400, 20, 'THE MAGNIFIER — HOW BIG THE ANSWER SWINGS FOR A GIVEN PUSH', 11.5, c514.ink))
-  const x0 = 80, x1 = 740, yBase = 300, scale = 46
+  const x0 = 80, x1 = 740, yBase = 300, scale = 22
   g.push(tomFLine(x0, yBase, x1, yBase, c514.ink, 2))
   g.push(tomFLine(x0, yBase, x0, 60, c514.mid, 1.6))
   const curve = (z: number, col: string, w: number) => {
@@ -1353,8 +1351,7 @@ const tomFF2 = (): string => {
   g.push(tomFDot(x0 + (1 / 2.6) * (x1 - x0), yBase - 5 * scale, c514.amber, 5))
   g.push(tomFHalo(x0 + (1 / 2.6) * (x1 - x0) + 8, yBase - 5 * scale + 14, 'M ≈ 1/(2ζ) = 5 EXACT at r = 1', 10, c514.amber, 'start'))
   // far field
-  g.push(tomFDot(x0 + (7.592182 / 2.6) * (x1 - x0), yBase, c514.teal, 5))
-  g.push(tomFHalo(640, 278, 'the run point: M = 0.017649 (~1/r²)', 10, c514.tealInk))
+  g.push(tomFHalo(640, 278, 'the tail: M = 0.017649 at the run ratio (~1/r²)', 10, c514.tealInk))
   // axis labels
   for (const r of [1, 2]) {
     const x = x0 + (r / 2.6) * (x1 - x0)
@@ -1376,28 +1373,28 @@ const tomFF3 = (): string => {
   // T = 1 line
   const y1line = yBase - 1 * scale
   g.push(tomFLine(x0, y1line, x1, y1line, c514.sep, 1.6, '4 4'))
-  g.push(tomFHalo(710, y1line - 8, 'T = 1: no benefit, no harm', 10.5, c514.mid, 'end'))
+  g.push(tomFHalo(600, 120, 'T = 1: no benefit, no harm', 10.5, c514.mid, 'start'))
   const pts: [number, number][] = []
   for (let i = 0; i <= 280; i++) {
-    const r = 0.05 + (i / 280) * 2.4
+    const r = 0.05 + (i / 280) * 7.85
     const T = Math.sqrt(1 + (0.2 * r) ** 2) / Math.sqrt((1 - r * r) ** 2 + (0.2 * r) ** 2)
-    pts.push([x0 + (r / 2.6) * (x1 - x0), yBase - Math.min(T, 5.6) * scale])
+    pts.push([x0 + (r / 8) * (x1 - x0), yBase - Math.min(T, 5.6) * scale])
   }
   g.push(tomFPoly(pts, c514.teal, 2.8))
   // the corner
-  const cornerX = x0 + (1.414214 / 2.6) * (x1 - x0)
+  const cornerX = x0 + (1.414214 / 8) * (x1 - x0)
   g.push(tomFDot(cornerX, y1line, c514.red, 6))
   g.push(tomFHalo(cornerX + 10, y1line - 14, 'the corner: T = 1 EXACT at r = √2', 10.5, c514.red, 'start'))
   // resonance hill mark
-  const rX = x0 + (1 / 2.6) * (x1 - x0)
+  const rX = x0 + (1 / 8) * (x1 - x0)
   g.push(tomFDot(rX, yBase - 5.09902 * scale, c514.amber, 5))
   g.push(tomFHalo(rX - 8, yBase - 5.09902 * scale - 10, 'T_res = 5.099020 at r = 1: the hill', 10, c514.amber, 'end'))
   // run point
-  const runX = x0 + (7.592182 / 2.6) * (x1 - x0)
+  const runX = x0 + (7.592182 / 8) * (x1 - x0)
   g.push(tomFDot(runX, yBase - 0.032088 * scale, c514.teal, 5))
-  g.push(tomFHalo(runX - 10, yBase - 0.032088 * scale - 12, 'the run point: T = 0.032088 → 96.791% isolated', 10, c514.tealInk, 'end'))
-  for (const r of [1, 2]) {
-    const x = x0 + (r / 2.6) * (x1 - x0)
+  g.push(tomFHalo(runX - 10, yBase - 0.032088 * scale - 14, 'the run point: T = 0.032088 → 96.791% isolated', 10, c514.tealInk, 'end'))
+  for (const r of [1, 2, 4, 8]) {
+    const x = x0 + (r / 8) * (x1 - x0)
     g.push(tomFLine(x, yBase, x, yBase + 6, c514.mid, 1.4))
     g.push(tomFHalo(x, yBase + 22, `r = ${r}`, 10, c514.mid))
   }
@@ -1427,7 +1424,7 @@ const tomFF4 = (): string => {
   curve(0, c514.mid, 1.6)
   curve(0.1, c514.teal, 2.6)
   curve(0.25, c514.orange, 2.2)
-  const cornerX = x0 + (1.414214 / 2.6) * (x1 - x0)
+  const cornerX = x0 + (1.414214 / 8) * (x1 - x0)
   g.push(tomFDot(cornerX, y1line, c514.red, 7))
   g.push(tomFHalo(cornerX + 12, y1line - 16, 'all ζ cross here: T = 1 EXACT at r = √2', 10.5, c514.red, 'start'))
   g.push(tomFHalo(150, 108, 'ζ = 0 (undamped)', 10.5, c514.mid))
@@ -1530,7 +1527,6 @@ const tomFS1 = (): string => {
       g.push(tomFTxt(220, y, r[1], 10.5, c514.mid, 'start'))
       g.push(tomFTxt(470, y, r[2], 10.5, c514.mid, 'start'))
     } else {
-      g.push(tomFBadge(54, y - 4, String(i)))
       g.push(tomFTxt(66, y, r[0], 10.5, c514.ink, 'start'))
       g.push(tomFTxt(220, y, r[1], 10.5, c514.ink, 'start'))
       g.push(tomFTxt(470, y, r[2], 10.5, c514.tealInk, 'start', '700'))
@@ -1893,11 +1889,11 @@ const tomGF1 = (): string => {
   g.push(tomGHalo(400, 168, 'k = 6000 N·m⁻¹ (the bend)', 10, c515.tealInk))
   // geometric points S, O, G
   g.push(tomGDot(400, 226, c515.mid, 5))
-  g.push(tomGHalo(416, 274, 'S — shaft centre (on the static curve)', 10.5, c515.mid, 'start'))
+  g.push(tomGHalo(470, 274, 'S — shaft centre (on the static curve)', 10.5, c515.mid, 'start'))
   g.push(tomGDot(400, 238, c515.orange, 5))
-  g.push(tomGHalo(416, 292, 'O — disc centre (bent with the shaft)', 10.5, c515.orange, 'start'))
+  g.push(tomGHalo(470, 292, 'O — disc centre (bent with the shaft)', 10.5, c515.orange, 'start'))
   g.push(tomGDot(412, 252, c515.red, 5))
-  g.push(tomGHalo(416, 310, 'G — centre of mass (e = 0.0002 m off O)', 10.5, c515.red, 'start'))
+  g.push(tomGHalo(470, 310, 'G — centre of mass (e = 0.0002 m off O)', 10.5, c515.red, 'start'))
   g.push(tomGArrow(400, 238, 412, 252, c515.red, 1.8))
   g.push(tomGHalo(300, 320, 'e — the eccentricity: nobody builds a perfect disc', 10.5, c515.ink, 'end'))
   // whirl arrow
@@ -1921,13 +1917,13 @@ const tomGF2 = (): string => {
   const ptsL: [number, number][] = []
   for (let i = 0; i <= 120; i++) {
     const r = 0.02 + (i / 120) * (0.968 - 0.02)
-    ptsL.push([x0 + (r / 3) * (x1 - x0), yMid - Math.min((r * r) / (1 - r * r), 5.6) * scale])
+    ptsL.push([x0 + (r / 3) * (x1 - x0), yMid - Math.min((r * r) / (1 - r * r), 5.0) * scale])
   }
   g.push(tomGPoly(ptsL, c515.teal, 2.8))
   // above resonance branch
   const ptsR: [number, number][] = []
   for (let i = 0; i <= 150; i++) {
-    const r = 1.032 + (i / 150) * (3 - 1.032)
+    const r = 1.25 + (i / 150) * (3 - 1.25)
     ptsR.push([x0 + (r / 3) * (x1 - x0), yMid - (r * r) / (1 - r * r) * scale])
   }
   g.push(tomGPoly(ptsR, c515.orange, 2.8))
@@ -1976,7 +1972,6 @@ const tomGF3 = (): string => {
   }
   panel(24, 'r = 0.5 → y = +e/3', 'BELOW: heavy side out', c515.teal, 26)
   panel(288, 'r = 1 → the pole', 'AT: the bow runs away', c515.amber, 0)
-  g.push(tomGHalo(401, 214, 'y → ∞ (damped: 10.012523 e)', 10, c515.amber))
   panel(552, 'r = 2 → y = −4/3 e', 'ABOVE: G between O and S', c515.orange, 40)
   g.push(tomGHalo(401, 250, 'the sign flip: G crosses the shaft axis at resonance', 10.5, c515.ink))
   g.push(tomGPill(400, 300, 'below, the heavy side leads the bow; above, the bow chases the light side — the rotor swings about its own G', 11))
@@ -1990,29 +1985,29 @@ const tomGF3 = (): string => {
 const tomGF4 = (): string => {
   const g: string[] = []
   g.push(tomGTxt(400, 20, 'THE SELF-CENTERING ASYMPTOTE — |y|/e SETTLES TO 1', 11.5, c515.ink))
-  const x0 = 90, x1 = 720, yBase = 300, scale = 220
+  const x0 = 90, x1 = 720, yBase = 300, scale = 90
   g.push(tomGLine(x0, yBase, x1, yBase, c515.ink, 2))
   // asymptote |y|/e = 1
   g.push(tomGLine(x0, yBase - scale, x1, yBase - scale, c515.red, 1.8, '5 4'))
-  g.push(tomGHalo(716, yBase - scale - 8, 'the e-ring: |y| = e', 10.5, c515.red, 'end'))
+  g.push(tomGHalo(100, yBase - scale + 18, 'the e-ring: |y| = e', 10.5, c515.red, 'start'))
   const pts: [number, number][] = []
   for (let i = 0; i <= 220; i++) {
-    const r = 1.05 + (i / 220) * 9
+    const r = 1.35 + (i / 220) * 9
     pts.push([x0 + ((r - 1.05) / 9) * (x1 - x0), yBase - Math.min((r * r) / (r * r - 1), 3.2) * scale])
   }
   g.push(tomGPoly(pts, c515.orange, 2.8))
   // register points
   const mark = (r: number, label: string) => {
-    const x = x0 + ((r - 1.05) / 9) * (x1 - x0)
+    const x = x0 + ((r - 1.35) / 9) * (x1 - x0)
     const v = (r * r) / (r * r - 1)
     g.push(tomGDot(x, yBase - v * scale, c515.teal, 5))
-    g.push(tomGHalo(x + 6, yBase - v * scale - 12, label, 10, c515.tealInk, 'start'))
+    g.push(tomGHalo(x + 6, yBase - v * scale + 18, label, 10, c515.tealInk, 'start'))
   }
   mark(2, 'r = 2: 1.333333 e')
   mark(5, 'r = 5: 1.041667 e')
   mark(10, 'r = 10: 1.010101 e')
   for (const r of [2, 5, 10]) {
-    const x = x0 + ((r - 1.05) / 9) * (x1 - x0)
+    const x = x0 + ((r - 1.35) / 9) * (x1 - x0)
     g.push(tomGLine(x, yBase, x, yBase + 6, c515.mid, 1.4))
     g.push(tomGHalo(x, yBase + 22, `r = ${r}`, 10, c515.mid))
   }
@@ -2046,11 +2041,11 @@ const tomGF5 = (): string => {
   const safeX = x0 + ((0.00981 - 0.004) / 0.036) * (x1 - x0)
   g.push(tomGRect(x0, yBase - ((23.717082 - 15) / 40) * (yBase - 80) - 4, safeX - x0, (yBase - 80) * (8.717082 / 40) + 8, '#e7f6f1', c515.teal, 1.2, 4))
   g.push(tomGHalo((x0 + safeX) / 2, yBase - ((23.717082 - 15) / 40) * (yBase - 80) + 22, 'the 75% safe zone', 10.5, c515.tealInk, 'middle', '700'))
-  g.push(tomGHalo(safeX - 4, regY + 30, 'safe ceiling 0.75·ω_c = 23.717082 → 226.481454 rpm', 10, c515.teal, 'end'))
+  g.push(tomGHalo(300, 150, '75% ceiling: 23.717082 rad·s⁻¹ = 226.481454 rpm', 10, c515.teal, 'start'))
   // stiff variant
   const stX = x0 + ((0.004905 - 0.004) / 0.036) * (x1 - x0)
   g.push(tomGDot(stX, yBase - ((44.721360 - 15) / 40) * (yBase - 80), c515.amber, 5))
-  g.push(tomGHalo(stX - 10, yBase - ((44.721360 - 15) / 40) * (yBase - 80) - 8, 'k doubled: 44.721360 (δ_st 0.004905)', 10, c515.amber, 'end'))
+  g.push(tomGHalo(stX + 10, yBase - ((44.721360 - 15) / 40) * (yBase - 80) - 8, 'k doubled: 44.721360 (δ_st 0.004905)', 10, c515.amber, 'start'))
   // heavy variant
   const hX = regX + (x1 - x0) * 0.22
   g.push(tomGDot(hX, yBase - ((22.360680 - 15) / 40) * (yBase - 80), c515.orange, 5))
@@ -2105,7 +2100,6 @@ const tomGS1 = (): string => {
       g.push(tomGTxt(300, y, r[1], 10.5, c515.mid, 'start'))
       g.push(tomGTxt(560, y, r[2], 10.5, c515.mid, 'start'))
     } else {
-      g.push(tomGBadge(54, y - 4, String(i)))
       g.push(tomGTxt(66, y, r[0], 10.5, c515.ink, 'start'))
       g.push(tomGTxt(300, y, r[1], 10.5, c515.ink, 'start'))
       g.push(tomGTxt(560, y, r[2], 10.5, i >= 3 ? c515.amber : c515.tealInk, 'start', '700'))
