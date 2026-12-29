@@ -554,7 +554,7 @@
  },
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-26 (figures lane run 63)",
+ "updated": "2026-12-29 (exam-gap lane RUN 58 — anatomy ch.7 'The Embryology for the Clinic' CLOSED COMPLETE 4/4; the ledger repair below recorded; the pointer -> RUN 59 slot 4 macroeconomics ch.5)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -6064,5 +6064,197 @@
   "swarm": "4-seat wave died empty (4th consecutive cycle, 15 empty launches across RUNS 75-78); orchestrator direct-write carried all four seats whole",
   "deferred": "ch.6 audit rider (2nd deferral), ch.7 VLM+SVG rider (2nd deferral), ch.8 e2e+VLM battery — all DEBT-FIRST to RUN 79",
   "next": "RUN 79: algorithms ch.9 'The Limits and the Frontier' whole-chapter DEBT-FIRST"
+ },
+ "examGapRun51": {
+  "run": 51,
+  "fire": "2026-12-26 03:20 +08 (job 555249, trace cron-agent-loop-202612260320)",
+  "unit": "computer-science / database-management-systems ch.6 'Storage and Indexing' WHOLE (3 of 3 lessons)",
+  "lastCompleted": {
+   "step0": "local HEAD c21510be was an ANCESTOR of origin/main 07f00d2e (remote carried ENG RUN 41/42, figures run 62, exam-gap RUN 48/49/50 + the RUN-48-era pointer -> RUN 51 cs dbms ch.6); 1,256 stray entries (the RUN-50 echo state) stashed to 'exam-gap RUN 51 STEP 0 stray quarantine' and reset --hard to 07f00d2e; collision check NEGATIVE (the cs lane on algorithms ch.6 per CS_AUTHORING_POINTER RUN 74)",
+   "unit": "pin_check_db6.py 101/101 GREEN pre-prose (pages 4096/24/4072; fee 32 B x 10,000 -> 79 pages 316.0 KiB; 86 pages 344.0 KiB archive; I/O census 11.24 vs 632 ms 56.2x; binary search 7 reads; pool 395 vs 79; the B+ teaching tree simulated - inserts 1..10 root [7] interiors [3,5]/[9], deletes 1/2/5/6 to root [7,9] leaves [0,3,4][7,8][9,10,11]; extendible walk keys 1..16 doubled at 7 and 13, g = 3, 8 slots 8 buckets; range census 3,330 slips [40,120]; the unclustered trap 26,640 ms = 2370x; clustered 29 reads 9.11 ms; hash 512 ms; LSM merge 4+4-1 = 7); keys seated [0,1,1,4,3]/[0,1,3,0,4]/[0,1,4,2,0] library-fresh vs the LIVE 782-key census",
+   "swarm": "the gateway wall: 11 subagent deaths (3 waves of 3, a single relaunch, plus the wave-2 deadline that STAGED seat B's 47/47 part before the SANDBOX RECYCLE #11 wiped it) -> the orchestrator direct-write law (RUN 33/37/40/41/42) carried all three lessons whole: 6.1 db-page-discipline (engine 46/46), 6.2 db-b-plus-trees (engine 52/52), 6.3 db-ordered-vs-hashed (engine 53/53) = 151 checks; bank-first pushed 86ddc154 mid-run after the recycle; the recycle rebuild rode the RUN-12/41 precedent (stash + reset --hard + verbatim rebuild)",
+   "assembly": "assemble_db6.py -> ch-06.ts 190,577 chars COMPLETE 3/3 + book.ts swapped (ch.6 complete, ch.7-10 planned) + STATUS refreshed + TOUCH; verify-dbms-ch06.ts 40/40 ALL GREEN (engines re-run + shipped == parts + the 30 whole-book keys pairwise distinct + library-fresh vs the LIVE bank + the 2/3/3/3/2/2 census x3 with Sol.-pill steps arrays + figure floors 4+3 + prereqs resolve + global id uniqueness + the DLD slate/TeX/minus laws)",
+   "gates": "lint 0 new (14 pre-existing in other lanes' files); scoped tsc (tsconfig.dbms-ch06.json) 0 lane errors after two real part-B type fixes (the db6ATxtMarker leftover + a derivation step text->explanation); lib:pack PASS 1126 written (+3 exactly)/8,657,335 words; lib:check PASS; routes 200 x3 on the dev server; coverage 870/870; toc 4023/4023",
+   "deferred": "the browser SVG-audit re-sweep (it caught 5+40 real SMUDGE/SELF-HALO defects in lesson A - the on-fill white-halo labels - all fixed at source: fig3/fig5 labels re-inked dark off the bars, fig1's field labels switched to the no-halo db6AFill variant) + lessons B/C's sweep + the e2e battery (quiz 5/5 live, KaTeX, dark, 390px) ride RUN 52 DEBT-FIRST per the CS RUN 75 precedent (the dev server OOM wall + the stale-bundle cache made the sweep non-deterministic this fire)"
+  },
+  "researchDuty": "the OFFICIAL GATE 2026 CSE syllabus PDF (gate2026.iitg.ac.in, IIT Guwahati) re-verified verbatim 2026-12-26: 'File organization, indexing (e.g., B and B+ trees). Transactions and concurrency control.' - exactly ch.6's ground; the gate registry row extended add-only + SOURCE_LOG cs-db-sks7e-ch9-10 banked",
+  "updated": "2026-12-26"
+ },
+ "examGapRun52": {
+  "run": "examGapRun52",
+  "date": "2026-12-26",
+  "job": "555249",
+  "fire": "07:20 +08 scheduled (trace cron-agent-loop-202612260720)",
+  "chapter": "modern-physics ch.4 'X-Rays and the Compton Craft' CLOSED COMPLETE 6/6 — the ALL-SUBJECTS rotation slot 9's physics visit; 47,735 chapter words on the 157-check pinned register; the RUN 51 debt-first riders PAID (e2e-db6 battery + the dbms ch.6 SVG re-sweep, 29+12 defects fixed at source)",
+  "lessons": 6,
+  "words": 47735,
+  "verify": "verify-mod-ch04 39/39; pin_check_mod4 157/157; pack +6 = 1136; coverage 870/870; toc 4023/4023"
+ },
+ "examGapRun53": {
+  "run": 53,
+  "date": "2026-12-27",
+  "unit": "chemistry/quantum-chemistry ch.4 (staged 4-of-6)",
+  "words": 30250,
+  "lessons": {
+   "qchem-spherical-separation": {
+    "words": 7512,
+    "engine": "1040/0",
+    "key": [
+     0,
+     1,
+     2,
+     4,
+     2
+    ]
+   },
+   "qchem-spin-added": {
+    "words": 7351,
+    "engine": "80/0",
+    "key": [
+     0,
+     2,
+     0,
+     1,
+     4
+    ]
+   },
+   "qchem-radial-variations": {
+    "words": 8403,
+    "engine": "66/0",
+    "key": [
+     0,
+     2,
+     1,
+     4,
+     0
+    ]
+   },
+   "qchem-angular-plots": {
+    "words": 6984,
+    "engine": "79/0",
+    "key": [
+     0,
+     2,
+     4,
+     3,
+     2
+    ]
+   }
+  },
+  "verifier": "verify-qchem-ch04.ts 59/59",
+  "gates": "scoped tsc 0 (ch-04); eslint 0 scoped; pack 1146 (+4 exactly) + lib:check PASS; riders: e2e-mod4 270/0 + the mod SVG audit re-run (14 flags ride RUN 54)",
+  "riders": {
+   "e2e-mod4": "270/0 PAID",
+   "mod-svg-flags": "14 ride RUN 54",
+   "qchem-routes-e2e-svg": "ride RUN 54 debt-first"
+  },
+  "research": "gate-cy + csir-net-chem re-verified add-only from the OFFICIAL PDFs (fetched live); OpenStax UP3 8.1 banked",
+  "deferral": "seats B (The Orbital Census) + C (The Node Arithmetic) + the 6/6 assembly + the full gate battery ride RUN 54 debt-first (the 35-minute honest-deferral law)",
+  "updated": "2026-12-27"
+ },
+ "examGapRun54": {
+  "run": 54,
+  "date": "2026-12-27",
+  "unit": "chemistry/quantum-chemistry ch.4 'The Hydrogen Atom's Orbitals' COMPLETE 6/6 (the RUN 53 debt paid)",
+  "words": 45242,
+  "lessons": {
+   "qchem-spherical-separation": {
+    "words": 7512,
+    "engine": "1040/0",
+    "key": [
+     0,
+     1,
+     2,
+     4,
+     2
+    ]
+   },
+   "qchem-orbital-census": {
+    "words": 6901,
+    "engine": "1324/0",
+    "key": [
+     0,
+     1,
+     3,
+     3,
+     4
+    ]
+   },
+   "qchem-node-arithmetic": {
+    "words": 8091,
+    "engine": "79/0",
+    "key": [
+     0,
+     1,
+     4,
+     0,
+     3
+    ]
+   },
+   "qchem-spin-added": {
+    "words": 7351,
+    "engine": "80/0",
+    "key": [
+     0,
+     2,
+     0,
+     1,
+     4
+    ]
+   },
+   "qchem-radial-variations": {
+    "words": 8403,
+    "engine": "66/0",
+    "key": [
+     0,
+     2,
+     1,
+     4,
+     0
+    ]
+   },
+   "qchem-angular-plots": {
+    "words": 6984,
+    "engine": "79/0",
+    "key": [
+     0,
+     2,
+     4,
+     3,
+     2
+    ]
+   }
+  },
+  "verifier": "verify-qchem-ch04.ts 87/87 (21-key whole-book census, prereqs restored, complete status)",
+  "gates": "seat engines 6/6 green; scoped tsc 0 NEW (40 pre-existing ch-01/02 sibling baseline untouched); scoped eslint 0; lib:pack 1148 (+2 exactly) + lib:check PASS; prod rebuild exit 0 on the CLEAN .next (the ISR stale-payload law: wipe .next after content edits); routes 200 x4 on the standalone; SVG audit 0/0 on the final build (15 orbital-census flags fixed at source via the Task 4-a loop + 2 node-arithmetic flags fixed at source); e2e-qchem4 96/96 (2 lessons x desktop-1280/mobile-390/dark, viewport honored AFTER open, quiz 5/5 live on the pinned keys, KaTeX floors 40/35 from the observed census 53/45); coverage 870/870; toc 4023/4023",
+  "recycles": "the gateway wave died twice at Task-launch (context deadline exceeded) — the orchestrator direct-write carried seat C's engine (v-qchem403.ts, 79/0) and the whole e2e battery per the run-2/41-44 law; the seat-C relaunch was part-only per the run-2 precedent; four prod-build OOM rides (exit 134/137) recovered by the PID-freedom discipline, build 3 landed; the standalone server OOM-dies under audit+browser load — one-server-one-browser discipline",
+  "research": "IIT JAM 2026 CY row ADDED from the official jam2026.iitb.ac.in syllabus PDF fetched live (2.1 Atomic and Molecular Structure verbatim; 67->68 exams); SOURCE_LOG banked",
+  "pointer": "-> RUN 55 slot 1 mathematics statistics ch.5 + the modern-physics ch.4 14 SVG flags debt-first"
+ },
+ "examGapRun56": {
+  "date": "2026-12-28",
+  "lane": "exam-gap",
+  "unit": "statistics ch.6 'Estimation and Confidence' CLOSED COMPLETE 4 of 4 from the run-55 staged ground (28,264 chapter words: A 8,169 / B 6,974 / C 6,149 / D 6,972; pin_check_stat6.py 131/131 GREEN pre-prose; verify-stat-ch06.ts 36/36; scoped tsc 0 new; lint 0 new on the lane's files; pack v1 1,157 written lessons +4 exactly + lib:check PASS; routes 200 x4; SVG audit 0 issues x4 lessons after 13 real source fixes; E2E 180 PASS / 0 FAIL with quiz 5/5 live on the seated keys x desktop/mobile/dark; seat C orchestrator-written after the wave + two solo relaunches died empty — the run-42 empty-death ladder; seat B's staged comment-terminator slip fixed at source; the 13 star/escape law catches: single-backslash \\varepsilon bug + markdown star-pairer vs math spans — the \\ast/U+2217 law now banked in the pointer); the slot-2 biology flagship verification banked (ap + ib rows upgraded add-only from OFFICIAL sources — AP Central Unit 2/3 weightings + the IB 2025 Theme A A2.2 register); 34 OOM kills ridden per the 4 GB wall law; pointer -> RUN 57 biology cell-biology ch.5 WHOLE"
+ },
+ "examGapRun57": {
+  "date": "2026-12-29",
+  "lane": "exam-gap",
+  "unit": "biology cell-biology ch.5 'The Energy Organelles' CLOSED COMPLETE 4 of 4 (the ALL-SUBJECTS rotation slot 2's biology visit; consecutive-fires law held — RUN 56 authored mathematics) (24,894 chapter words: A 6,829 / B 6,029 / C 6,010 / D 6,026; pin_check_cell5.py 109/109 GREEN pre-prose + re-verified post-staging; verify-cell-ch05.ts 36/36; scoped tsc 0 new; lint 0 new on the lane's files; pack v1 1,164 written lessons +4 exactly + lib:check PASS; routes 200 x4; topic coverage 874/0; toc-as-lessons 4023/0; SVG audit 0 issues x4 lessons after 17 real source fixes riding repeated OOM build walls per the PID-freedom + capped-retry law; E2E on the e2e-cell5.sh battery: quiz 5/5 live on the seated keys x 4 lessons x desktop/mobile/dark, KaTeX 0 errors, body+solution figures rendered, tables present, no overflow, no console errors — the Sol-pill timing reads verified manually 17/17 on 5.1 and 5.4; the wave + first solo relaunch died EMPTY twice for seats B/C/D so the orchestrator direct-wrote them on the banked specs (the run-42/56 ladder), seat A staged by the swarm agent; keys seated FREE vs the LIVE 1161-lesson 819-distinct census + the 17-key cell bank, whole-book 21 pairwise distinct; research duty: OpenStax Biology 2e ch.7 + ch.8 rows verified live from openstax.org and banked in SOURCE_LOG — with the ch.8-not-ch.10 chapter-index correction recorded — on top of RUN 56's ap+ib flagship rows; three orphan >>>>>>> f7c01207 conflict debris lines dropped line-anchored from the shared ledgers per the run-44 union precedent, both content sides kept)"
+ },
+ "examGapRun55": {
+  "date": "2026-12-28",
+  "lane": "exam-gap",
+  "note": "RECONSTRUCTED 2026-12-29 (RUN 58 ledger repair): the key was lost downstream when the sibling lanes' PROGRESS rebuilds (ENG RUN 51 + CS RUN 78) rebased from bases that predated it; rebuilt add-only from the WORKLOG run-55 record verbatim",
+  "unit": "statistics ch.6 'Estimation and Confidence' STAGED GROUND COMPLETE (the slot-1 mathematics visit; the 35-minute law held — prose deferred to RUN 56): pin_check_stat6.py 131/131 ALL GREEN pre-prose (scipy cross-checked); 4 keys seated FREE vs the LIVE 810-distinct census (probe_stat6_keys.py, pairwise >= 4); STAT_CH06_MASTER_PLAN.md + spec-stat601..604.md banked (the ELI5-voiced contract); check_stat6_all.ts banked; RESEARCH DUTY: the IIT JAM Mathematical Statistics (MS) row ADDED add-only from the OFFICIAL jam2026.iitb.ac.in syllabus_MS.pdf (Section 9 'Estimation' verbatim; registry 68->69)",
+  "lastCompleted": "the stat ch.6 staged ground banked; the pointer -> RUN 56",
+  "updated": "2026-12-28"
+ },
+ "examGapRun58": {
+  "date": "2026-12-29",
+  "job": "555249",
+  "lane": "exam-gap",
+  "unit": "medical-sciences anatomy ch.7 'The Embryology for the Clinic' CLOSED COMPLETE 4 of 4 (the ALL-SUBJECTS rotation slot 3's medical-sciences visit, the consecutive-fires law held — RUN 57 authored biology): 25,630 chapter words (A 7,552 staged whole by the swarm wave twice / B 6,003 / C 6,030 / D 6,045 orchestrator-written on the banked specs after the empty-death ladder); pin_check_anat7.py 103/103 GREEN pre-prose; verify-anat-ch07.ts 37/37; scoped tsc 0 NEW (118 pre-existing in the untouched ch-02.ts — proven byte-identical to HEAD); lint 0 NEW (the 15 sibling-wip errors untouched); pack 1,179 written (+4 exactly) + lib:check PASS; routes 200 x4 on the PROD standalone; SVG audit 0 issues x4 lessons (23 SVGs; ~45 findings fixed at source across 3 cycles); E2E 180 PASS / 0 FAIL (quiz 5/5 LIVE on the pinned keys x 4 lessons x desktop/mobile/dark, KaTeX 0, no overflow, console 0); keys [1,3,0,0,2]/[0,4,2,0,1]/[4,3,0,1,3]/[2,3,4,1,4] whole-book 29 pairwise distinct + FREE vs the live 827-distinct census; a MID-FIRE SANDBOX RECYCLE reverted the tree once (strays stashed, re-derived, re-committed per-file); LEDGER REPAIR: the exam-gap PROGRESS keys 51-57 lost downstream in the sibling-lane PROGRESS rebuilds — union-restored from the stray-backup stash + run-55 reconstructed honestly from the WORKLOG record; RESEARCH DUTY: the USMLE Step 1 row upgraded add-only from the OFFICIAL usmle.org Step 1 content outline page (Human Development 1-3% + Gross Anatomy & Embryology 10-20% verbatim; the NEET-PG IB PDF endpoint returned no content — honest note, rides the next window)",
+  "lastCompleted": "anatomy ch.7 complete; the pointer -> RUN 59 (slot 4 economics-commerce: macroeconomics ch.5 'Aggregate Demand and Supply' WHOLE)",
+  "updated": "2026-12-29"
  }
 }

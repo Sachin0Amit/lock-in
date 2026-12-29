@@ -98,7 +98,7 @@ function f73Fig1(): string {
   for (let i = 0; i < 5; i++) {
     parts.push(f73Rrect(60, ys[i], 170, 40, 10, i % 2 === 0 ? a73.tintA : a73.tintB, a73.structure, 1.8))
     parts.push(f73Txt(76, ys[i] + 25, `arch ${[1, 2, 3, 4, 6][i]}`, { size: 11.5, fill: a73.tealInk, anchor: 'start', bold: true }))
-    parts.push(f73Label(250, ys[i] + 25, `nerve ${archNerve[i]}`, a73.conn))
+    parts.push(f73Label(252, ys[i] + 25, archNerve[i], a73.conn))
   }
   parts.push(f73Txt(45, 350, 'the fifth arch never forms in humans', { size: 11.5, fill: a73.warn, anchor: 'start' }))
   parts.push(f73Line(60, 298, 230, 298, a73.warn, 1.4, '5 4'))
@@ -110,7 +110,7 @@ function f73Fig1(): string {
   }
   parts.push(f73Rrect(330, 284, 230, 24, 8, a73.paper, a73.warn, 1.2))
   parts.push(f73Txt(445, 300, 'pouch five — vestigial, dashes only', { size: 9.5, fill: a73.warn, anchor: 'middle' }))
-  parts.push(f73Txt(230, 396, 'five bars contribute; five pockets are numbered; four pockets work', { size: 11.5, fill: a73.tealInk, anchor: 'middle' }))
+  parts.push(f73Txt(300, 396, 'five bars contribute; five pockets numbered; four pockets work', { size: 11.5, fill: a73.tealInk, anchor: 'middle' }))
   return f73Svg(600, 420, 'The pharyngeal arch bars with their nerves and the pouch pockets', parts.join(''))
 }
 
@@ -130,7 +130,7 @@ function f73Fig2(): string {
     parts.push(f73Txt(50, y + 22, drops[i][0], { size: 11, fill: a73.inkOnPaper, anchor: 'start', bold: true }))
     parts.push(f73Line(115, y + 34, 115, y + 50, drops[i][2], 1.6))
     parts.push(f73Arrow(115, y + 50, 115, y + 56, drops[i][2], 1.6))
-    parts.push(f73Txt(190, y + 22, drops[i][1], { size: 10.5, fill: a73.ink, anchor: 'start' }))
+    parts.push(f73Txt(198, y + 22, drops[i][1], { size: 10.5, fill: a73.ink, anchor: 'start' }))
   }
   parts.push(f73Txt(220, 386, 'the drop ends in bone and cartilage — the ladder the ward names', { size: 11.5, fill: a73.tealInk, anchor: 'middle' }))
   return f73Svg(560, 404, 'Each arch bar and its skeletal derivatives as a vertical drop', parts.join(''))
@@ -142,11 +142,11 @@ function f73Fig3(): string {
   parts.push(f73Rrect(40, 50, 130, 46, 8, a73.tintA, a73.accent, 1.8))
   parts.push(f73Txt(105, 70, 'pouch 3', { size: 11.5, fill: a73.accent, anchor: 'middle', bold: true }))
   parts.push(f73Txt(105, 86, 'inf. parathyroids + thymus', { size: 9, fill: a73.inkOnPaper, anchor: 'middle' }))
-  parts.push(f73Rrect(230, 50, 130, 46, 8, a73.tintB, a73.structure, 1.8))
-  parts.push(f73Txt(295, 70, 'pouch 4', { size: 11.5, fill: a73.tealInk, anchor: 'middle', bold: true }))
-  parts.push(f73Txt(295, 86, 'sup. parathyroids + C-cell body', { size: 9, fill: a73.inkOnPaper, anchor: 'middle' }))
+  parts.push(f73Rrect(222, 50, 148, 46, 8, a73.tintB, a73.structure, 1.8))
+  parts.push(f73Txt(296, 70, 'pouch 4', { size: 11.5, fill: a73.tealInk, anchor: 'middle', bold: true }))
+  parts.push(f73Txt(296, 86, 'sup. parathyroids + C cells', { size: 8.5, fill: a73.inkOnPaper, anchor: 'middle' }))
   parts.push(f73Arrow(105, 100, 105, 220, a73.accent, 2.4))
-  parts.push(f73Txt(112, 150, 'the thymus drags its partners down', { size: 10.5, fill: a73.accent, anchor: 'start' }))
+  parts.push(f73Txt(24, 190, 'the thymus drags its partners down', { size: 10.5, fill: a73.accent, anchor: 'start' }))
   parts.push(f73Arrow(295, 100, 295, 150, a73.structure, 1.6))
   parts.push(f73Rrect(60, 230, 90, 36, 8, a73.white, a73.accent, 2))
   parts.push(f73Txt(105, 252, 'inferior glands', { size: 9.5, fill: a73.inkOnPaper, anchor: 'middle', bold: true }))
@@ -156,7 +156,7 @@ function f73Fig3(): string {
   parts.push(f73Txt(485, 212, 'the irony', { size: 11, fill: a73.warn, anchor: 'middle', bold: true }))
   parts.push(f73Txt(485, 232, 'pouch 3 (lower number', { size: 9.5, fill: a73.inkOnPaper, anchor: 'middle' }))
   parts.push(f73Txt(485, 248, 'of the pair) ends LOWER', { size: 9.5, fill: a73.inkOnPaper, anchor: 'middle' }))
-  parts.push(f73Txt(220, 306, 'the thymus rides the same drag — the gland names are receipts, not addresses', { size: 11.5, fill: a73.tealInk, anchor: 'middle' }))
+  parts.push(f73Txt(220, 306, 'the drag writes the gland names', { size: 11.5, fill: a73.tealInk, anchor: 'middle' }))
   return f73Svg(600, 330, 'The descent of pouch three and four derivatives', parts.join(''))
 }
 
@@ -171,7 +171,7 @@ function f73Fig4(): string {
   parts.push(f73Rrect(60, 196, 50, 40, 6, a73.tintB, a73.accent, 1.8))
   parts.push(f73Txt(85, 220, 'ear canal', { size: 9.5, fill: a73.inkOnPaper, anchor: 'middle', bold: true }))
   parts.push(f73Rrect(140, 84, 60, 60, 6, a73.paper, a73.warn, 1.4))
-  parts.push(f73Txt(170, 118, 'grooves 2 to 4', { size: 9, fill: a73.warn, anchor: 'middle', bold: true }))
+  parts.push(f73Txt(170, 118, 'grooves 2-4', { size: 9, fill: a73.warn, anchor: 'middle', bold: true }))
   parts.push(f73Arrow(170, 150, 170, 185, a73.warn, 1.6))
   parts.push(f73Txt(170, 205, 'buried as the', { size: 9.5, fill: a73.warn, anchor: 'middle' }))
   parts.push(f73Txt(170, 219, 'cervical sinus', { size: 9.5, fill: a73.warn, anchor: 'middle', bold: true }))
@@ -195,7 +195,7 @@ function f73Sol1(): string {
     parts.push(f73Txt(30, 32 + i * 26, `arch ${[1, 2, 3, 4, 6][i]}`, { size: 10, fill: a73.inkOnPaper, anchor: 'start', bold: true }))
     parts.push(f73Label(130, 32 + i * 26, nerves[i], a73.conn))
   }
-  parts.push(f73Txt(120, 158, 'five bars, five nerve pairs — the throat’s wiring map', { size: 11, fill: a73.tealInk, anchor: 'middle' }))
+  parts.push(f73Txt(120, 158, 'five bars, five nerve pairs', { size: 11, fill: a73.tealInk, anchor: 'middle' }))
   return f73Svg(300, 172, 'The arch nerve ladder mini', parts.join(''))
 }
 
@@ -224,7 +224,7 @@ function f73Sol3(): string {
   parts.push(f73Txt(60, 166, 'ends INFERIOR', { size: 10, fill: a73.accent, anchor: 'middle', bold: true }))
   parts.push(f73Dot(180, 110, 8, a73.structure))
   parts.push(f73Txt(180, 136, 'ends SUPERIOR', { size: 10, fill: a73.tealInk, anchor: 'middle', bold: true }))
-  parts.push(f73Txt(120, 196, 'the thymus drags pouch three the longer way down', { size: 11, fill: a73.tealInk, anchor: 'middle' }))
+  parts.push(f73Txt(120, 196, 'the thymus drags pouch three down', { size: 11, fill: a73.tealInk, anchor: 'middle' }))
   return f73Svg(240, 210, 'The descent irony mini panel', parts.join(''))
 }
 

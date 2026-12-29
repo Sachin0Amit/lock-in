@@ -93,7 +93,7 @@ function f72Fig1(): string {
   const parts: string[] = []
   parts.push(f72Txt(200, 24, 'The heart tube and its loop', { size: 15, fill: a72.ink, anchor: 'middle', bold: true }))
   const names = ['truncus', 'bulbus', 'ventricle', 'atrium', 'sinus']
-  const xs = [30, 108, 186, 264, 342]
+  const xs = [24, 102, 180, 258, 336]
   for (let i = 0; i < 5; i++) {
     parts.push(f72Rrect(xs[i], 46, 64, 40, 8, i % 2 === 0 ? a72.tintA : a72.tintB, a72.structure, 1.6))
     parts.push(f72Txt(xs[i] + 32, 70, names[i], { size: 10.5, fill: a72.tealInk, anchor: 'middle', bold: true }))
@@ -108,7 +108,7 @@ function f72Fig1(): string {
   parts.push(f72Txt(122, 205, 'ventricle', { size: 11.5, fill: a72.warn, anchor: 'start', bold: true }))
   parts.push(f72Txt(30, 205, 'atrium', { size: 11.5, fill: a72.tealInk, anchor: 'start' }))
   parts.push(f72Txt(196, 300, 'the ventricle swings left and down', { size: 11.5, fill: a72.mid, anchor: 'start' }))
-  parts.push(f72Txt(200, 372, 'day 18 to 19: cords — day 22: one tube — day 22 to 23: the first beats', { size: 11.5, fill: a72.tealInk, anchor: 'middle' }))
+  parts.push(f72Txt(200, 376, 'cords day 18-19 — tube day 22 — first beats day 22-23', { size: 11.5, fill: a72.tealInk, anchor: 'middle' }))
   return f72Svg(400, 396, 'The heart tube segments and the U loop with day windows', parts.join(''))
 }
 
@@ -146,16 +146,19 @@ function f72Fig3(): string {
   parts.push(f72Txt(325, 66, 'left atrium', { size: 11.5, fill: a72.accent, anchor: 'middle', bold: true }))
   parts.push(f72Line(210, 44, 210, 184, a72.teal, 2.6))
   parts.push(f72Dot(210, 96, 7, a72.conn, a72.ink))
-  parts.push(f72Label(120, 100, 'primum or secundum ASD', a72.conn))
+  parts.push(f72Line(210, 103, 110, 183, a72.conn, 1.3, '3 3'))
+  parts.push(f72Label(20, 201, 'primum or secundum ASD', a72.conn))
   parts.push(f72Rrect(60, 210, 150, 150, 10, a72.tintA, a72.structure, 2))
   parts.push(f72Rrect(250, 210, 150, 150, 10, a72.tintB, a72.accent, 2))
   parts.push(f72Txt(135, 232, 'right ventricle', { size: 11.5, fill: a72.tealInk, anchor: 'middle', bold: true }))
   parts.push(f72Txt(325, 232, 'left ventricle', { size: 11.5, fill: a72.accent, anchor: 'middle', bold: true }))
   parts.push(f72Line(210, 210, 210, 360, a72.teal, 2.6))
   parts.push(f72Dot(210, 236, 7, a72.warn, a72.ink))
-  parts.push(f72Label(246, 240, 'membranous VSD', a72.warn))
+  parts.push(f72Line(210, 243, 300, 205, a72.warn, 1.3, '3 3'))
+  parts.push(f72Label(228, 201, 'membranous VSD', a72.warn))
   parts.push(f72Dot(210, 330, 6, a72.conn, a72.ink))
-  parts.push(f72Label(120, 334, 'muscular VSD', a72.conn))
+  parts.push(f72Line(210, 336, 130, 362, a72.conn, 1.3, '3 3'))
+  parts.push(f72Label(60, 381, 'muscular VSD', a72.conn))
   parts.push(f72Rrect(430, 60, 210, 130, 10, a72.white, a72.warn, 2))
   parts.push(f72Txt(535, 84, 'tetralogy of Fallot — four', { size: 11.5, fill: a72.warn, anchor: 'middle', bold: true }))
   const tof = ['pulmonary stenosis', 'overriding aorta', 'ventricular septal defect', 'right ventricle muscle grows']
@@ -166,8 +169,8 @@ function f72Fig3(): string {
   parts.push(f72Txt(535, 240, 'AVSD — the cushions fail', { size: 11.5, fill: a72.tealInk, anchor: 'middle', bold: true }))
   parts.push(f72Txt(535, 262, 'a hole at the crossing', { size: 11, fill: a72.ink, anchor: 'middle' }))
   parts.push(f72Txt(535, 282, 'Down syndrome link', { size: 11, fill: a72.ink, anchor: 'middle' }))
-  parts.push(f72Txt(400, 396, 'CHD touches about one in a hundred newborns — VSD is the most common single defect', { size: 11.5, fill: a72.tealInk, anchor: 'middle' }))
-  return f72Svg(660, 420, 'The septation defect map on a four chambered heart', parts.join(''))
+  parts.push(f72Txt(400, 408, 'CHD touches about one in a hundred newborns — VSD is the most common single defect', { size: 11.5, fill: a72.tealInk, anchor: 'middle' }))
+  return f72Svg(660, 426, 'The septation defect map on a four chambered heart', parts.join(''))
 }
 
 function f72Fig4(): string {
@@ -183,16 +186,16 @@ function f72Fig4(): string {
   parts.push(f72Txt(315, 74, 'after birth', { size: 12, fill: a72.accent, anchor: 'middle', bold: true }))
   parts.push(f72Line(260, 110, 310, 110, a72.warn, 3, '5 4'))
   parts.push(f72Txt(285, 96, 'the tube closes', { size: 10.5, fill: a72.warn, anchor: 'middle' }))
-  parts.push(f72Txt(285, 140, 'becomes a ligament', { size: 10.5, fill: a72.warn, anchor: 'middle' }))
+  parts.push(f72Txt(285, 140, 'the cord forms', { size: 10.5, fill: a72.warn, anchor: 'middle' }))
   parts.push(f72Line(105, 180, 345, 180, a72.structure, 1.6))
   parts.push(f72Dot(105, 180, 5, a72.teal))
   parts.push(f72Dot(345, 180, 5, a72.warn))
   parts.push(f72Txt(105, 200, 'birth', { size: 11, fill: a72.tealInk, anchor: 'middle', bold: true }))
   parts.push(f72Txt(345, 200, 'week 3', { size: 11, fill: a72.warn, anchor: 'middle', bold: true }))
-  parts.push(f72Rrect(140, 170, 40, 20, 6, a72.conn, a72.ink, 1.4))
-  parts.push(f72Txt(160, 184, '10 to 15 h', { size: 9.5, fill: a72.inkOnPaper, anchor: 'middle', bold: true }))
+  parts.push(f72Rrect(128, 170, 62, 20, 6, a72.conn, a72.ink, 1.4))
+  parts.push(f72Txt(159, 184, '10 to 15 h', { size: 9.5, fill: a72.inkOnPaper, anchor: 'middle', bold: true }))
   parts.push(f72Line(255, 170, 75, 170, a72.accent, 1.4))
-  parts.push(f72Txt(300, 166, 'weeks 1 to 3', { size: 10.5, fill: a72.accent, anchor: 'middle' }))
+  parts.push(f72Txt(300, 172, 'weeks 1 to 3', { size: 10.5, fill: a72.accent, anchor: 'middle' }))
   parts.push(f72Txt(210, 236, 'function shuts fast — anatomy seals slow', { size: 12, fill: a72.ink, anchor: 'middle', bold: true }))
   parts.push(f72Txt(210, 262, 'three fetal shunts: ductus venosus, foramen ovale, ductus arteriosus', { size: 11.5, fill: a72.tealInk, anchor: 'middle' }))
   return f72Svg(420, 286, 'The ductus arteriosus closing timeline', parts.join(''))
@@ -218,8 +221,8 @@ function f72Sol2(): string {
   parts.push(f72Line(30, 110, 370, 110, a72.structure, 1.6))
   parts.push(f72Dot(30, 110, 5, a72.teal))
   parts.push(f72Txt(30, 130, 'birth', { size: 11, fill: a72.tealInk, anchor: 'middle', bold: true }))
-  parts.push(f72Rrect(60, 96, 45, 28, 6, a72.conn, a72.ink, 1.4))
-  parts.push(f72Txt(82, 114, '10 to 15 h', { size: 9.5, fill: a72.inkOnPaper, anchor: 'middle', bold: true }))
+  parts.push(f72Rrect(50, 96, 62, 28, 6, a72.conn, a72.ink, 1.4))
+  parts.push(f72Txt(81, 114, '10 to 15 h', { size: 9.5, fill: a72.inkOnPaper, anchor: 'middle', bold: true }))
   parts.push(f72Rrect(140, 96, 150, 28, 6, a72.tintB, a72.accent, 1.6))
   parts.push(f72Txt(215, 114, 'weeks 1 to 3: 168 to 504 h', { size: 9.5, fill: a72.inkOnPaper, anchor: 'middle', bold: true }))
   parts.push(f72Txt(340, 130, 'sealed', { size: 11, fill: a72.warn, anchor: 'middle', bold: true }))

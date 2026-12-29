@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": [
+    "src/data/library/types.ts",
+    "src/data/library/books/medical-sciences/anatomy/book.ts",
+    "src/data/library/books/medical-sciences/anatomy/ch-07.ts",
+    "scripts/verify-anat-ch07.ts"
+  ]
+}

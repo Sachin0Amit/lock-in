@@ -95,13 +95,13 @@ function f74Fig1(): string {
   parts.push(f74Rrect(50, 50, 130, 220, 10, a74.tintA, a74.structure, 2))
   parts.push(f74Txt(115, 76, 'dizygotic', { size: 12.5, fill: a74.tealInk, anchor: 'middle', bold: true }))
   parts.push(f74Txt(115, 94, 'two eggs, two houses', { size: 10, fill: a74.inkOnPaper, anchor: 'middle' }))
-  parts.push(f74Rrect(70, 150, 90, 100, 8, a74.white, a74.teal, 2))
-  parts.push(f74Txt(115, 205, 'about two thirds', { size: 11, fill: a74.tealInk, anchor: 'middle', bold: true }))
+  parts.push(f74Rrect(58, 150, 114, 100, 8, a74.white, a74.teal, 2))
+  parts.push(f74Txt(115, 205, 'about two thirds', { size: 10, fill: a74.tealInk, anchor: 'middle', bold: true }))
   parts.push(f74Rrect(220, 50, 130, 110, 10, a74.tintB, a74.accent, 2))
   parts.push(f74Txt(285, 76, 'monozygotic', { size: 12.5, fill: a74.accent, anchor: 'middle', bold: true }))
   parts.push(f74Txt(285, 94, 'one egg, split late', { size: 10, fill: a74.inkOnPaper, anchor: 'middle' }))
   parts.push(f74Rrect(240, 110, 90, 50, 8, a74.white, a74.accent, 2))
-  parts.push(f74Txt(285, 140, 'about one third', { size: 11, fill: a74.accent, anchor: 'middle', bold: true }))
+  parts.push(f74Txt(285, 140, 'about one third', { size: 10, fill: a74.accent, anchor: 'middle', bold: true }))
   parts.push(f74Txt(285, 205, 'risk rises with maternal age', { size: 10.5, fill: a74.ink, anchor: 'middle' }))
   parts.push(f74Txt(285, 222, 'and with assisted reproduction', { size: 10.5, fill: a74.ink, anchor: 'middle' }))
   parts.push(f74Txt(200, 306, 'the census: roughly two thirds dizygotic, one third monozygotic', { size: 11.5, fill: a74.tealInk, anchor: 'middle' }))
@@ -132,8 +132,8 @@ function f74Fig2(): string {
   parts.push(f74Line(335, 136, 335, 166, a74.accent, 1.4))
   parts.push(f74Txt(335, 190, 'one house, one room', { size: 10, fill: a74.warn, anchor: 'middle', bold: true }))
   parts.push(f74Rrect(310, 198, 50, 30, 5, a74.white, a74.warn, 1.6))
-  parts.push(f74Txt(335, 250, 'the most common rung is days 3 to 8', { size: 10.5, fill: a74.accent, anchor: 'middle', bold: true }))
-  parts.push(f74Txt(210, 316, 'four rungs, ordered by the day the split began — the calendar decides the address', { size: 11.5, fill: a74.tealInk, anchor: 'middle' }))
+  parts.push(f74Txt(320, 290, 'the 3-to-8 rung: most common', { size: 10.5, fill: a74.accent, anchor: 'middle', bold: true }))
+  parts.push(f74Txt(210, 316, 'four rungs — the calendar decides the address', { size: 11.5, fill: a74.tealInk, anchor: 'middle' }))
   parts.push(f74Txt(210, 338, 'the ladder finishes before the band begins — twinning is pre-band business', { size: 10.5, fill: a74.mid, anchor: 'middle' }))
   return f74Svg(420, 358, 'The monozygotic split ladder with house drawings', parts.join(''))
 }
@@ -143,8 +143,8 @@ function f74Fig3(): string {
   parts.push(f74Txt(210, 24, 'The sensitivity curve and the fragile band', { size: 15, fill: a74.ink, anchor: 'middle', bold: true }))
   parts.push(f74Line(40, 230, 380, 230, a74.structure, 2))
   parts.push(f74Line(40, 230, 40, 50, a74.structure, 2))
-  parts.push(f74Txt(30, 60, 'sensitivity', { size: 10.5, fill: a74.ink, anchor: 'start' }))
-  parts.push(f74Txt(390, 244, 'weeks', { size: 10.5, fill: a74.tealInk, anchor: 'end' }))
+  parts.push(f74Txt(44, 62, 'sensitivity', { size: 10, fill: a74.ink, anchor: 'start' }))
+  parts.push(f74Txt(395, 224, 'weeks', { size: 10.5, fill: a74.tealInk, anchor: 'end' }))
   parts.push(f74Rrect(140, 50, 150, 180, 6, a74.tintA, a74.warn, 1.6))
   parts.push(f74Txt(215, 44, 'weeks 3 to 8 — the fragile band', { size: 10.5, fill: a74.warn, anchor: 'middle', bold: true }))
   const pts: [number, number][] = [
@@ -156,8 +156,8 @@ function f74Fig3(): string {
   }
   parts.push(f74Dot(pts[pts.length - 1][0], pts[pts.length - 1][1], 3, a74.accent))
   parts.push(f74Label(70, 260, 'all-or-none', a74.conn))
-  parts.push(f74Label(215, 268, 'structure', a74.warn))
-  parts.push(f74Label(330, 262, 'growth + function', a74.teal))
+  parts.push(f74Label(185, 268, 'structure', a74.warn))
+  parts.push(f74Label(275, 262, 'growth + function', a74.teal))
   parts.push(f74Txt(215, 300, 'the band spans days 15 to 56 — organogenesis lives here', { size: 11.5, fill: a74.tealInk, anchor: 'middle' }))
   return f74Svg(420, 324, 'The teratogen sensitivity curve with the weeks 3 to 8 band', parts.join(''))
 }
@@ -192,7 +192,7 @@ function f74Sol1(): string {
     parts.push(f74Rrect(20, 20 + i * 30, 250, 24, 6, i % 2 === 0 ? a74.tintA : a74.tintB, a74.accent, 1.6))
     parts.push(f74Txt(32, 37 + i * 30, rows[i], { size: 10.5, fill: a74.inkOnPaper, anchor: 'start', bold: true }))
   }
-  parts.push(f74Txt(145, 156, 'the ladder, walked top to bottom — one calendar, four addresses', { size: 10.5, fill: a74.tealInk, anchor: 'middle' }))
+  parts.push(f74Txt(145, 156, 'the ladder walked top to bottom', { size: 10.5, fill: a74.tealInk, anchor: 'middle' }))
   return f74Svg(290, 170, 'The split ladder strip mini', parts.join(''))
 }
 
@@ -203,11 +203,11 @@ function f74Sol2(): string {
   parts.push(f74Txt(215, 128, 'week 8', { size: 10, fill: a74.warn, anchor: 'middle', bold: true }))
   parts.push(f74Rrect(115, 92, 200, 18, 5, a74.tintA, a74.warn, 1.6))
   parts.push(f74Txt(215, 105, 'days 15 to 56: the fragile band', { size: 9.5, fill: a74.inkOnPaper, anchor: 'middle', bold: true }))
-  parts.push(f74Rrect(135, 92, 45, 18, 5, a74.conn, a74.ink, 1.4))
-  parts.push(f74Txt(157, 105, '20 to 36', { size: 8.5, fill: a74.inkOnPaper, anchor: 'middle', bold: true }))
-  parts.push(f74Txt(60, 70, 'thalidomide’s window sits INSIDE the band', { size: 10.5, fill: a74.tealInk, anchor: 'middle' }))
-  parts.push(f74Arrow(157, 90, 157, 60, a74.conn, 1.6))
-  parts.push(f74Txt(200, 160, 'the receipt: an exposure is judged by its CALENDAR', { size: 11, fill: a74.tealInk, anchor: 'middle' }))
+  parts.push(f74Rrect(115, 130, 52, 18, 5, a74.conn, a74.ink, 1.4))
+  parts.push(f74Txt(141, 143, '20 to 36', { size: 9.5, fill: a74.inkOnPaper, anchor: 'middle', bold: true }))
+  parts.push(f74Txt(210, 66, 'thalidomide: inside the band', { size: 10.5, fill: a74.tealInk, anchor: 'middle' }))
+  parts.push(f74Arrow(141, 112, 141, 128, a74.conn, 1.6))
+  parts.push(f74Txt(200, 164, 'the receipt: an exposure is judged by its CALENDAR', { size: 11, fill: a74.tealInk, anchor: 'middle' }))
   return f74Svg(400, 174, 'The band with the thalidomide window mini', parts.join(''))
 }
 

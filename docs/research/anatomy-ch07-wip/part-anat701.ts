@@ -112,7 +112,7 @@ function f71Fig1(o: { aria: string }): string {
   p.push(f71Txt(220, 192, 'AT PUBERTY · about 400,000', { size: 12, fill: a71.teal, anchor: 'middle', bold: true }))
   p.push(f71Txt(220, 214, 'the pool the grown body keeps', { size: 9.5, fill: a71.tealInk, anchor: 'middle' }))
   p.push(f71Arrow(220, 240, 220, 262, a71.conn, 2))
-  p.push(f71Txt(236, 256, 'the 0.001 share · 0.1% ever ovulate', { size: 10, fill: a71.accent, bold: true }))
+  p.push(f71Txt(245, 254, 'the 0.001 share ovulates', { size: 10, fill: a71.accent, bold: true }))
   p.push(f71Rrect(140, 268, 160, 70, 10, a71.tintB, a71.accent, 1.8))
   p.push(f71Txt(220, 296, 'OVULATED · about 400', { size: 12, fill: a71.accent, anchor: 'middle', bold: true }))
   p.push(f71Txt(220, 318, 'in a whole lifetime', { size: 9.5, fill: a71.tealInk, anchor: 'middle' }))
@@ -361,7 +361,7 @@ export const lessonAnat701: Lesson = {
       tone: 'definition',
       title: 'Definition — the neural tube',
       text:
-        '*The neural tube* is said to be the embryonic structure formed when the neural plate — a flat slab of ectoderm on the back of the embryo — folds, fuses along its top, and closes into a hollow tube; it is the whole ancestor of the brain and the spinal cord. Thus, the plate closes rostrally about day 25 and caudally about day 27–28, and every name in neuroanatomy — cord, brainstem, cortex — is a later address inside this one tube. In five-year-old words: imagine a flat strip of dough. You curl its two long edges up until they kiss, and the strip becomes a little sealed pipe. That pipe is the neural tube — and the pipe’s sealed-ness is what folate is for.',
+        '**the neural tube** is said to be the embryonic structure formed when the neural plate — a flat slab of ectoderm on the back of the embryo — folds, fuses along its top, and closes into a hollow tube; it is the whole ancestor of the brain and the spinal cord. Thus, the plate closes rostrally about day 25 and caudally about day 27–28, and every name in neuroanatomy — cord, brainstem, cortex — is a later address inside this one tube. In five-year-old words: imagine a flat strip of dough. You curl its two long edges up until they kiss, and the strip becomes a little sealed pipe. That pipe is the neural tube — and the pipe’s sealed-ness is what folate is for.',
     },
     { kind: 'heading', text: 'The gamete registers: the census halves' },
     {
@@ -552,7 +552,7 @@ export const lessonAnat701: Lesson = {
       tone: 'definition',
       title: 'Definition — neural tube defect',
       text:
-        '*A neural tube defect* is said to be any congenital malformation caused by incomplete closure of the neural tube: failure at the rostral neuropore produces anencephaly, and failure at the caudal neuropore produces spina bifida, of which myelomeningocele is the open and most examined form. Thus, the defect’s name and level are read straight off the closure map — rostral failure up, caudal failure down — at a population incidence of about 1 per 1000 births. In five-year-old words: remember the dough strip that becomes a sealed pipe? If the pipe’s top end never gets sealed, the brain’s roof is missing — that is anencephaly. If the bottom end never gets sealed, the back stays open in a little sac — that is spina bifida. One zip, two ways to fail.',
+        '**a neural tube defect** is said to be any congenital malformation caused by incomplete closure of the neural tube: failure at the rostral neuropore produces anencephaly, and failure at the caudal neuropore produces spina bifida, of which myelomeningocele is the open and most examined form. Thus, the defect’s name and level are read straight off the closure map — rostral failure up, caudal failure down — at a population incidence of about 1 per 1000 births. In five-year-old words: remember the dough strip that becomes a sealed pipe? If the pipe’s top end never gets sealed, the brain’s roof is missing — that is anencephaly. If the bottom end never gets sealed, the back stays open in a little sac — that is spina bifida. One zip, two ways to fail.',
     },
     {
       kind: 'para',

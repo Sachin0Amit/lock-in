@@ -2731,3 +2731,25 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/scripts/e2e-cell5.sh
 !/scripts/e2e-cell5-lesson.page.js
 !/tsconfig.cell-ch05.json
+
+# exam-gap lane RUN 58 (anatomy ch.7) — whitelisted 2026-12-29
+!/scripts/assemble_anat7.py
+!/scripts/verify-anat-ch07.ts
+!/scripts/e2e-anat7.sh
+!/scripts/e2e-anat7-lesson.page.js
+!/tsconfig.anat-ch07.json
+!/docs/research/anatomy-ch07-wip/
+!/docs/research/anatomy-ch07-wip/pin_check_anat7.py
+!/docs/research/anatomy-ch07-wip/probe_anat7_keys.py
+!/docs/research/anatomy-ch07-wip/quiz_census.json
+!/docs/research/anatomy-ch07-wip/seated_keys.json
+!/docs/research/anatomy-ch07-wip/SPEC-CORE.md
+!/docs/research/anatomy-ch07-wip/BRIEF-anat701.md
+!/docs/research/anatomy-ch07-wip/BRIEF-anat702.md
+!/docs/research/anatomy-ch07-wip/BRIEF-anat703.md
+!/docs/research/anatomy-ch07-wip/BRIEF-anat704.md
+!/docs/research/anatomy-ch07-wip/check_anat7_all.ts
+!/docs/research/anatomy-ch07-wip/part-anat701.ts
+!/docs/research/anatomy-ch07-wip/part-anat702.ts
+!/docs/research/anatomy-ch07-wip/part-anat703.ts
+!/docs/research/anatomy-ch07-wip/part-anat704.ts

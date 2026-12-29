@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-29 04:00:34 (Asia/Kolkata)",
+  "generated": "2026-12-29 07:09:35 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -106078,7 +106078,7 @@
         "description": "The medical anatomical discipline: the language and planes first (the anatomical position, the directional terms, the planes and the imaging cross-sections); the regional register — the upper limb from the shoulder’s brachial plexus to the hand’s thenar eminence; the thorax with its walls, the pleural cavities, the mediastinum and the heart’s surface anatomy; the abdomen’s nine-region map with the peritoneal reflections and the retroperitoneal organs; the pelvis and lower limb with the pelvic diaphragm and the femoral triangle; the head and neck with the triangles, the cranial nerves’ exits and the cervical fascia; the neuroanatomy core (the spinal cord’s tracts, the brainstem’s levels, the basal ganglia, the ventricles and the cortical lobes with the internal capsule’s honesty); the embryological view cross-referenced for the congenital register; the sectional-and-imaging correlate (the CT and MRI planes read with the landmarks); and the living-and-clinical craft — the surface projections, the percussion-and-auscultation landmarks and the common nerve-injury registers priced for the ward.",
         "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 6,
+        "chaptersWritten": 7,
         "chapters": [
           {
             "number": 1,
@@ -107686,16 +107686,281 @@
             "slug": "embryology-clinical",
             "title": "The Embryology for the Clinic",
             "summary": "The congenital register (the arc cross-referenced to developmental-biology — the clinic owns the malformation’s consequences): the gametogenesis-and-fertilisation preview; the first three weeks’ arc (the gastrulation-and-neurulation craft with the neural-tube defect’s folate honesty priced straight); the organogenesis highlights (the heart’s septation with the congenital-heart registers — the septal-and-ductal defects priced for the paediatric clinic; the pharyngeal arches-and-pouches with the branchial consequence; the urogenital-and-palatal crafts); the twinning register (the monozygotic’s dizygotic honesty with the chorion-and-amnion consequence); and the teratology register (the critical-period honesty with the classic agents — the thalidomide receipt priced straight).",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Neural-Tube and the Folate Honesty",
-              "The Heart’s Septation Registers",
-              "The Arch-and-Pouch Craft",
-              "The Critical-Period Receipt Priced Straight"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "anat-the-neural-tube-and-the-folate-honesty",
+                "number": "7.1",
+                "title": "The Neural-Tube and the Folate Honesty",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7552,
+                "readMins": 38,
+                "concepts": [
+                  "gamete census",
+                  "blastocyst",
+                  "bilaminar disc",
+                  "primitive streak",
+                  "gastrulation",
+                  "neural plate",
+                  "neuropore closure",
+                  "neural tube defect"
+                ],
+                "objectives": [
+                  "Recompute the gamete census — 46 halves to 23 — and price the oocyte ladder: about 2,000,000 at birth, about 400,000 at puberty (the 0.20 share), about 400 ovulated in a lifetime (the 0.001 share).",
+                  "Walk week one from the ampulla to the implantation window — morula about day 3 at 12–16 cells, blastocyst about day 5, implantation day 6–7 to day 11–12, a window of 5.0 days.",
+                  "Count the week of twos — 2 trophoblast layers, 2 disc layers, 2 cavities, $2 + 2 + 2 = 6$ — and trace gastrulation from the primitive streak to the three germ layers.",
+                  "Recompute the closure window: fusion about day 22, the rostral neuropore about day 25, the caudal about day 27–28 — a spread of 2.5 days — and map each failure to its named defect.",
+                  "Price the folate receipt straight: the MRC trial gave 4 mg/day and a 72% recurrence cut; the public register gives 400 µg/day and up to about 70% for first occurrences — and keep the two registers honest."
+                ],
+                "prerequisites": [
+                  "anat-the-circle-and-the-stroke-register"
+                ],
+                "sources": [
+                  "moore-developing-human-register",
+                  "langman-embryology-register",
+                  "mrc-vitamin-study-1991",
+                  "cdc-folic-acid-register",
+                  "openstax-anatomy-development"
+                ],
+                "blockCounts": {
+                  "para": 16,
+                  "callout": 8,
+                  "heading": 7,
+                  "list": 2,
+                  "equation": 2,
+                  "derivation": 3,
+                  "figure": 4,
+                  "terms": 2,
+                  "table": 1,
+                  "formula": 3,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 3,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "anat-the-hearts-septation-registers",
+                "number": "7.2",
+                "title": "The Heart’s Septation Registers",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6003,
+                "readMins": 30,
+                "concepts": [
+                  "heart tube",
+                  "looping",
+                  "endocardial cushions",
+                  "septum primum",
+                  "foramen ovale",
+                  "aorticopulmonary septum",
+                  "tetralogy of Fallot",
+                  "ductus arteriosus"
+                ],
+                "objectives": [
+                  "Recount the heart-tube census: five segments, the fusion day, the first-beat window and the looping days.",
+                  "Explain the two-door craft of the atrial septum and the foramen ovale’s birth flip.",
+                  "Place each septation defect on the finished four-chambered heart and price the CHD census.",
+                  "Walk the spiral outflow septum and name the four features of tetralogy of Fallot.",
+                  "Convert the ductus arteriosus closure into hours and weeks and name the three fetal shunts."
+                ],
+                "prerequisites": [
+                  "anat-the-neural-tube-and-the-folate-honesty"
+                ],
+                "sources": [
+                  "moore-developing-human-register",
+                  "langman-embryology-register",
+                  "statpearls-cardiac-septation",
+                  "cdc-chd-register"
+                ],
+                "blockCounts": {
+                  "para": 21,
+                  "heading": 8,
+                  "callout": 7,
+                  "figure": 4,
+                  "example": 5,
+                  "table": 2,
+                  "terms": 1,
+                  "derivation": 1,
+                  "formula": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 1,
+                  "warn": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "anat-the-arch-and-pouch-craft",
+                "number": "7.3",
+                "title": "The Arch-and-Pouch Craft",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6030,
+                "readMins": 30,
+                "concepts": [
+                  "pharyngeal arch",
+                  "Meckel cartilage",
+                  "Reichert cartilage",
+                  "arch-nerve pairs",
+                  "pharyngeal pouch",
+                  "ultimobranchial body",
+                  "DiGeorge syndrome",
+                  "first-arch syndrome"
+                ],
+                "objectives": [
+                  "Recount the census: six arches numbered, five that contribute; five pouches numbered, four that work.",
+                  "Name all five arch-nerve pairs and walk each arch’s skeletal derivatives as a vertical drop.",
+                  "List the four working pouches’ products and price the descent irony of the parathyroids.",
+                  "Assemble the failure receipts: DiGeorge’s triad and the first-arch syndromes.",
+                  "Trace the grooves and membranes — the one survivor and the tympanic membrane."
+                ],
+                "prerequisites": [
+                  "anat-the-hearts-septation-registers"
+                ],
+                "sources": [
+                  "moore-developing-human-register",
+                  "langman-embryology-register",
+                  "teachmeanatomy-pharyngeal-arches",
+                  "statpearls-digeorge"
+                ],
+                "blockCounts": {
+                  "para": 29,
+                  "heading": 9,
+                  "callout": 6,
+                  "figure": 4,
+                  "table": 2,
+                  "example": 3,
+                  "terms": 2,
+                  "derivation": 2,
+                  "formula": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "anat-the-critical-period-receipt-priced",
+                "number": "7.4",
+                "title": "The Critical-Period Receipt Priced Straight",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6045,
+                "readMins": 30,
+                "concepts": [
+                  "dizygotic",
+                  "monozygotic",
+                  "chorionicity",
+                  "amnionicity",
+                  "critical period",
+                  "teratogen",
+                  "thalidomide",
+                  "fetal alcohol spectrum"
+                ],
+                "objectives": [
+                  "State the twin census and the dizygotic risk register honestly.",
+                  "Walk the four-rung monozygotic split ladder and its chorion-and-amnion consequences.",
+                  "Convert weeks to days and place the critical period at weeks 3 to 8 (days 15 to 56).",
+                  "Price the classic teratogens against the band — thalidomide’s receipt included.",
+                  "Close the chapter: four lessons, one map, the ch.8 hand-off."
+                ],
+                "prerequisites": [
+                  "anat-the-arch-and-pouch-craft"
+                ],
+                "sources": [
+                  "moore-developing-human-register",
+                  "langman-embryology-register",
+                  "cdc-fasd-register",
+                  "thalidomide-trust-register"
+                ],
+                "blockCounts": {
+                  "para": 29,
+                  "heading": 6,
+                  "callout": 5,
+                  "figure": 4,
+                  "derivation": 2,
+                  "example": 3,
+                  "table": 2,
+                  "terms": 1,
+                  "formula": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 25630
           },
           {
             "number": 8,
@@ -113313,13 +113578,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 742,
-      "totalLines": 924518,
+      "totalLines": 924516,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 879623,
+        "src/data/library (content model + books)": 879621,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -220691,34 +220956,206 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "fe9bdaf79018bc12caebdfb4a7fa1cb101ad79a5",
+      "short": "fe9bdaf7",
+      "date": "2026-12-28 22:30",
+      "message": "CS RUN 78 push record — attempt 1 rejected by ENG RUN 51 mid-run -> FIRST-SHIPPED-STANDS rebase (ledgers union-resolved, PROGRESS rebuilt from eng-close base + csRun78) -> re-gated verify 92/92 + tsc 0 + pack 1175/lib:check PASS on the merged line -> attempt 2 synced 7360db44..8f5ac33a; ls-remote == HEAD == 8f5ac33a; WORK_INVENTORY regenerated on the closed tree; no token",
+      "filesChanged": 3,
+      "insertions": 253,
+      "deletions": 427,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 247,
+          "del": 427
+        }
+      ]
+    },
+    {
+      "sha": "926834e55ee45482dbf199f71904ae2e73111e22",
+      "short": "926834e5",
+      "date": "2026-12-29 00:07",
+      "message": "exam-gap RUN 58 bank: anatomy ch.7 'The Embryology for the Clinic' ground — pin_check_anat7.py 103/103 GREEN pre-prose + probe_anat7_keys.py seated keys [1,3,0,0,2]/[0,4,2,0,1]/[4,3,0,1,3]/[2,3,4,1,4] FREE vs the live 827-distinct census + the 25-key anat bank (census re-dumped post-recycle; keys deterministic); no token in any file",
+      "filesChanged": 4,
+      "insertions": 251,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/anatomy-ch07-wip/pin_check_anat7.py",
+          "add": 169,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch07-wip/probe_anat7_keys.py",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch07-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch07-wip/seated_keys.json",
+          "add": 30,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5aeb34df5bd6ac49a2ac65e943427dda878b8560",
+      "short": "5aeb34df",
+      "date": "2026-12-29 00:08",
+      "message": "exam-gap RUN 58 bank: the four seat specs + SPEC-CORE banked (the wave-1 files lost in the mid-fire sandbox recycle; re-derived from the orchestrator's context, keys deterministic)",
+      "filesChanged": 5,
+      "insertions": 144,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/anatomy-ch07-wip/BRIEF-anat701.md",
+          "add": 26,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch07-wip/BRIEF-anat702.md",
+          "add": 26,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch07-wip/BRIEF-anat703.md",
+          "add": 27,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch07-wip/BRIEF-anat704.md",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch07-wip/SPEC-CORE.md",
+          "add": 40,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "da6b779bebbb7933bed2f3ac43f2508f5eeb1c6c",
+      "short": "da6b779b",
+      "date": "2026-12-29 00:33",
+      "message": "exam-gap RUN 58: seat A staged whole (engine 96/96, 7,552 w) + seat B orchestrator-written whole on the banked spec (census key [0,4,2,0,1] pinned-correct; the wave+relaunch ladder recorded in-file); no token",
+      "filesChanged": 4,
+      "insertions": 1918,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/anatomy-ch07-wip/check_anat7_all.ts",
+          "add": 38,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch07-wip/part-anat701.ts",
+          "add": 958,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch07-wip/part-anat702.ts",
+          "add": 413,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch07-wip/v-anat701.ts",
+          "add": 509,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "609f8ca3b79d3396b4d13b41ad2b8e5f1772eae0",
+      "short": "609f8ca3",
+      "date": "2026-12-29 00:39",
+      "message": "exam-gap RUN 58: seat C orchestrator-written whole (groove/membrane + muscle-craft sections; 3 sol figs wired; census green)",
+      "filesChanged": 1,
+      "insertions": 410,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/anatomy-ch07-wip/part-anat703.ts",
+          "add": 410,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "88ee6dd58330b1e41faf96c5060e6061e9a975a9",
+      "short": "88ee6dd5",
+      "date": "2026-12-29 00:39",
+      "message": "exam-gap RUN 58: seat C fixes — drops typing + the one-breath walk (+words over the 6,000 floor)",
+      "filesChanged": 1,
+      "insertions": 3,
+      "deletions": 2,
+      "files": [
+        {
+          "path": "docs/research/anatomy-ch07-wip/part-anat703.ts",
+          "add": 3,
+          "del": 2
+        }
+      ]
+    },
+    {
+      "sha": "2cc7dd1ab1e5b5f40a9485e0bfa39fa8e1404005",
+      "short": "2cc7dd1a",
+      "date": "2026-12-29 00:45",
+      "message": "exam-gap RUN 58: seat D orchestrator-written whole (ladder + band + interlock; 4 body + 3 sol figs; census green; keys pinned)",
+      "filesChanged": 1,
+      "insertions": 391,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/anatomy-ch07-wip/part-anat704.ts",
+          "add": 391,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 263,
+    "chaptersWritten": 264,
     "chaptersInProgress": 0,
-    "lessonsWritten": 1175,
-    "wordsAuthored": 9001769,
-    "termsDefined": 10421,
-    "quizItems": 5875,
-    "exerciseQuestions": 13599,
+    "lessonsWritten": 1179,
+    "wordsAuthored": 9027399,
+    "termsDefined": 10457,
+    "quizItems": 5895,
+    "exerciseQuestions": 13659,
     "blockTotals": {
-      "para": 27359,
-      "callout": 7277,
-      "heading": 7799,
-      "list": 1013,
-      "terms": 1492,
+      "para": 27454,
+      "callout": 7303,
+      "heading": 7829,
+      "list": 1015,
+      "terms": 1498,
       "image": 157,
-      "equation": 1335,
-      "figure": 4454,
-      "derivation": 1825,
-      "table": 2382,
-      "example": 3938,
-      "quiz": 1175,
-      "exercises": 1179,
-      "formula": 3269,
+      "equation": 1337,
+      "figure": 4470,
+      "derivation": 1833,
+      "table": 2389,
+      "example": 3952,
+      "quiz": 1179,
+      "exercises": 1183,
+      "formula": 3279,
       "algorithm": 587,
       "definition": 3,
       "theorem": 1,

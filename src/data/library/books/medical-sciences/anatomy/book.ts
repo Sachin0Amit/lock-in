@@ -3,11 +3,14 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Anatomy — the first book of the Medical Sciences shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane run 44, 2026-12-23) — ch.1 'The
+ * STATUS: IN-PROGRESS (exam-gap lane RUN 58, 2026-12-29) — ch.1 'The
  * Language and the Planes' + ch.2 'The Upper Limb' + ch.3 'The Thorax'
  * + ch.4 'The Abdomen and the Pelvis' + ch.5 'The Head and Neck'
  * + ch.6 'The Neuroanatomy Core' COMPLETE (25 written lessons in 6
- * written chapters); chapters 7-8 planned. Lesson ids use the
+ * chapters) and ch.7 'The Embryology for the Clinic' COMPLETE (4/4
+ * lessons, the ALL-SUBJECTS rotation slot 3's medical-sciences visit; the
+ * STATE-time sibling collision checks NEGATIVE — no dedicated medical lane
+ * exists). Chapter 8 planned. Lesson ids use the
  * `anat-` prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Anatomy owns the human regional-and-clinical register. The general-and-comparative architecture belongs to the biology shelf’s animal-anatomy (the sibling views — the general there, the human clinic here); the embryology’s full arc to developmental-biology with the congenital-abnormality register priced here for the clinic; the physiology belongs to medical-physiology; the histology to histology; the NEET-and-FMGE lines are priced here.
@@ -23,6 +26,7 @@ import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
+import { chapter7 } from './ch-07'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -37,14 +41,8 @@ const chapters: Chapter[] = [
     title: 'The Embryology for the Clinic',
     summary:
       'The congenital register (the arc cross-referenced to developmental-biology — the clinic owns the malformation\u2019s consequences): the gametogenesis-and-fertilisation preview; the first three weeks\u2019 arc (the gastrulation-and-neurulation craft with the neural-tube defect\u2019s folate honesty priced straight); the organogenesis highlights (the heart\u2019s septation with the congenital-heart registers — the septal-and-ductal defects priced for the paediatric clinic; the pharyngeal arches-and-pouches with the branchial consequence; the urogenital-and-palatal crafts); the twinning register (the monozygotic\u2019s dizygotic honesty with the chorion-and-amnion consequence); and the teratology register (the critical-period honesty with the classic agents — the thalidomide receipt priced straight).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Neural-Tube and the Folate Honesty',
-      'The Heart\u2019s Septation Registers',
-      'The Arch-and-Pouch Craft',
-      'The Critical-Period Receipt Priced Straight',
-    ],
+    status: 'complete',
+    lessons: chapter7.lessons,
   },
   {
     number: 8,
