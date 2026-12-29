@@ -1,0 +1,28 @@
+{
+ "dumpedAt": "2026-12-29T02:16:16.877Z",
+ "keys": {
+  "tom901": [
+   4,
+   0,
+   3,
+   1,
+   1
+  ],
+  "tom902": [
+   3,
+   1,
+   3,
+   4,
+   2
+  ],
+  "tom903": [
+   1,
+   4,
+   0,
+   3,
+   3
+  ]
+ },
+ "vs_live_min_spread": 1,
+ "laws": "pairwise spread >= 3, >= 4 distinct digits, disjoint from LIVE census + tm bank + chs 1-8 seated keys"
+}

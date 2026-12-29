@@ -1,0 +1,381 @@
+Gyroscopic couple and Precession Motion
+Introduction
+We have already discussed that.
+1.
+When a body moves along a curved path with a uniform linear velocity, a
+force in the direction of centripetal acceleration (known as centripetal force) has
+to be applied externally over the body, so that it moves along the required curved
+path. This external force applied is known as active force.
+2.
+When a body, itself, is moving with uniform linear velocity along a circular
+path, it is subjected to the centrifugal force radially outwards. This centrifugal
+force is called reactive force. The action of the reactive or centrifugal force is to
+tilt or move the body along radially outward direction.
+Note: Whenever the effect of any force or couple over a moving or rotating body
+is to be considered, it should be with respect to the reactive force or couple and
+not with respect to active force or couple.
+*Centrifugal force is equal in magnitude to centripetal force but opposite in
+direction.
+Precessional Angular Motion
+We have already discussed that the angular acceleration is the rate of change of
+angular velocity with respect to time. It is a vector quantity and may be
+represented by drawing a vector diagram with the help of right-hand screw rule.
+
+Consider a disc, as shown in Fig. (a), revolving or spinning about the axis OX
+(known as axis of spin) in anticlockwise when seen from the front, with an
+angular velocity ω in a plane at right angles to the paper.
+After a short interval time δt, let the disc be spinning about the new axis of spin
+OX' (at an angle δθ) with an angular velocity (ω+ δω). Using the right-hand screw
+rule, initial angular velocity of the disc (ω) is represented by vector ox; and the
+final angular velocity of the disc (ω+ δω) is represented by vector ox' as shown
+in Fig. b. The vector xx' represents the change of angular velocity in time δt i.e.
+the angular acceleration of the disc. This may be resolved into two components.
+one parallel to ox and the other perpendicular to ox.
+
+Component of angular acceleration in the direction of ox:
+𝑥 ∙ 𝑟 𝑜𝑟 − 𝑜𝑥 𝑜𝑥́ ∙ cos 𝛿𝜃 − 𝑜𝑥 (𝜔 + 𝛿𝜔) ∙ 𝑐𝑜𝑠 𝛿𝜃 − 𝜔
+𝛼𝑡 =
+=
+=
+=
+𝛿𝑡
+𝛿𝑡
+𝛿𝑡
+𝛿𝑡
+𝜔 ∙ 𝑐𝑜𝑠 𝛿𝜃 + 𝛿𝜔 ∙ 𝑐𝑜𝑠 𝛿𝜃 − 𝜔
+=
+𝛿𝑡
+Since δθ is very small, therefore substituting cosδθ=1, we have:
+𝑦𝑖𝑒𝑙𝑑𝑠
+𝜔 + 𝛿𝜔 − 𝜔 𝛿𝜔
+𝛼𝑡 =
+=
+; 𝑖𝑛𝑡ℎ𝑒 𝑙𝑖𝑚𝑖𝑡 𝑤ℎ𝑒𝑛 𝛿𝑡 →
+0
+𝛿𝑡
+𝛿𝑡
+𝛿𝜔
+𝑑𝜔
+𝛼𝑡 = lim ( ) =
+𝛿𝑡→0 𝛿𝑡
+𝑑𝑡
+Component of angular acceleration in direction perpendicular to ox:
+𝑟 𝑥́ 𝑜𝑥́ ∙ sin 𝛿𝜃 (𝜔 + 𝛿𝜔) ∙ 𝑠𝑖𝑛 𝛿𝜃 𝜔 ∙ 𝑠𝑖𝑛 𝛿𝜃 + 𝛿𝜔 ∙ 𝑠𝑖𝑛 𝛿𝜃
+𝛼𝑐 =
+=
+=
+=
+𝛿𝑡
+𝛿𝑡
+𝛿𝑡
+𝛿𝑡
+Since δθ is very small therefore substituting sin δθ= δθ and neglecting δωδθ, we
+have:
+𝜔 ∙ 𝛿𝜃 + 𝛿𝜔 ∙ 𝛿𝜃 𝜔 ∙ 𝛿𝜃
+𝛼𝑐 =
+=
+𝛿𝑡
+𝛿𝑡
+In the limit when δt→0:
+𝜔 ∙ 𝛿𝜃
+𝑑𝜃
+𝑑𝜃
+𝛼𝑐 = lim
+=𝜔∙
+= 𝜔 ∙ 𝜔𝑝 ; 𝑠𝑢𝑏𝑠𝑡𝑖𝑡𝑢𝑡𝑖𝑛𝑔 𝜔𝑝 =
+𝛿𝑡
+𝑑𝑡
+𝑑𝑡
+𝛿𝑡→0
+⸫ Total angular acceleration of the disc:
+𝑑𝜔
+𝑑𝜃 𝑑𝜔
+𝛼𝑡𝑜𝑡𝑎𝑙 = 𝑣𝑒𝑐𝑡𝑜𝑟 𝑠𝑢𝑚 𝑜𝑓 𝛼𝑡 + 𝛼𝑐 =
++𝜔∙
+=
++ 𝜔 ∙ 𝜔𝑝
+𝑑𝑡
+𝑑𝑡
+𝑑𝑡
+where dθ/dt is the angular velocity of the axis of spin about a certain axis, which
+is perpendicular to the plane in which the axis of spin is going to rotate. This
+angular velocity of the axis of spin (i.e. dθ/dt) is known as angular velocity of
+precession and is denoted by ωp. The axis, about which the axis of spin is to turn,
+is known as axis of precession. The angular motion of the axis of spin about the
+axis of precession is known as precessional angular motion.
+Notes:
+1.
+The axis of precession is perpendicular to the plane in which the axis of
+spin is going to rotate.
+
+2.
+If the angular velocity of the disc remains constant at all positions of the
+axis of spin, then dθ/dt is zero, and thus αc is zero.
+3.
+If the angular velocity of the disc changes the direction, but remains
+constant in magnitude, then angular acceleration of the disc is given by
+The angular acceleration ac is known as gyroscopic acceleration.
+𝑑𝜃
+𝛼𝑐 = 𝜔 ∙
+= 𝜔 ∙ 𝜔𝑝
+𝑑𝑡
+Gyroscopic Couple
+Consider a disc spinning with an angular velocity ω rad/s about the axis of spin
+OX, in anticlockwise direction when seen from the front, as shown in Fig. (a)
+
+Since the plane in which the disc is rotating is parallel to the plane YOZ, therefore
+it is called plane of spinning. The plane XOZ is a horizontal plane and the axis
+of spin rotates in a plane parallel to the horizontal plane about an axis OY In other
+words, the axis of spin is said to be rotating or processing about an axis OY.
+(which is perpendicular to both the axes OX and OZ) at an angular velocity ωp
+rad/s. This horizontal plane XOZ is called plane of precession and OY is the axis
+of precession.
+Let
+
+I= Mass moment of inertia of the disc about OX, and, ω = Angular velocity of
+the disc
+∴ 𝐴𝑛𝑔𝑢𝑙𝑎𝑟 𝑚𝑜𝑚𝑒𝑛𝑡𝑢𝑚 𝑜𝑓 𝑡ℎ𝑒 𝑑𝑖𝑠𝑐 = 𝐼 ∙ 𝜔
+Since the angular momentum is a vector quantity, therefore it may be represented
+by the vector ox, as shown in Fig. (b) The axis of spin OX is also rotating
+anticlockwise when seen from the top about the axis OY. Let the axis OX is turned
+in the plane XOZ through a small angle δθ radians to the position OX', in time δt
+seconds. Assuming the angular velocity ω to be constant, the angular momentum
+will now be represented by vector ox'.
+∴ 𝑐ℎ𝑎𝑛𝑔𝑒 𝑖𝑛 𝑎𝑛𝑔𝑢𝑙𝑎𝑟 𝑚𝑜𝑚𝑒𝑚𝑡𝑢𝑚 = ⃗⃗⃗⃗
+𝑜𝑥́ − 𝑜𝑥
+⃗⃗⃗⃗ = ⃗⃗⃗⃗
+𝑥𝑥́ =
+⃗⃗⃗⃗ ∙ 𝛿𝜃 = 𝐼 ∙ 𝜔 ∙ 𝛿𝜃 (𝑖𝑛 𝑡ℎ𝑒 𝑑𝑖𝑟𝑒𝑐𝑡𝑖𝑜𝑛 𝑜𝑓 ⃗⃗⃗⃗
+𝑜𝑥
+𝑥𝑥́ )
+𝛿𝜃
+𝛿𝑡
+Since the rate of change of angular momentum will result by the application of a
+couple to the disc, therefore the couple applied to the disc causing precession:
+𝛿𝜃
+𝑑𝜃
+𝑑𝜃
+∴ 𝐶 = lim 𝐼 ∙ 𝜔 ∙
+=𝐼∙𝜔∙
+= 𝐼 ∙ 𝜔 ∙ 𝜔𝑝 ; ∵
+= 𝜔𝑝
+𝛿𝑡→0
+𝛿𝑡
+𝑑𝑡
+𝑑𝑡
+where ωp = Angular velocity of precession of the axis of spin or the speed of
+rotation of the axis of spin about the axis of precession OY.in S.I. units of C is
+Nm when I is in Kgm2
+It may be noted that:
+The couple Iωωp in the direction of the vector xx' (representing the change in
+angular momentum) is the active gyroscopic couple, which has to be applied over
+the disc when the axis of spin is made to rotate with angular velocity ωp about the
+axis of precession. The vector xx' lies in the plane XOZ or the horizontal plane.
+In case of a very small displacement δθ, the vector xx' will be perpendicular to
+the vertical plane XOY. Therefore, the couple causing this change in the angular
+momentum will lie in the plane XOY. The vector xx' as shown in Fig. b.
+represents an anticlockwise couple in the plane XOY. Therefore, the plane XOY
+is called the plane of active gyroscopic couple and the axis OZ perpendicular to
+the plane XOY, about which the couple acts, is called the axis of active gyroscopic
+couple.
+1.
+When the axis of spin itself moves with angular velocity ωp. the disc is
+subjected to reactive couple whose magnitude is same (i.e. Iωωp) but opposite
+in direction to that of active couple. This reactive couple to which the disc is
+subjected when the axis of spin rotates about the axis of precession is known as
+∴ 𝑎𝑛𝑑 𝑟𝑎𝑡𝑒 𝑜𝑓 𝑐ℎ𝑎𝑛𝑔𝑒 𝑜𝑓 𝑎𝑛𝑔𝑢𝑙𝑎𝑟 𝑚𝑜𝑚𝑒𝑛𝑡𝑢𝑚 𝐶 = 𝐼 ∙ 𝜔 ∙
+
+reactive gyroscopic couple. The axis of the reactive gyroscopic couple is
+represented by OZ' in Fig. (a).
+2.
+The gyroscopic couple is usually applied through the bearings which
+support the shaft. The bearings will resist equal and opposite couple.
+3.
+The gyroscopic principle is used in an instrument or toy known as
+gyroscope. The gyroscopes are installed in ships in order to minimize the rolling
+and pitching effects of waves. They are also used in aero planes, monorail cars,
+gyrocompasses etc.
+Example 1
+A uniform disc of diameter 300 mm and of mass 5 kg is mounted on one end of an
+arm of length 600 mm. The other end of the arm is free to rotate in a universal
+bearing. If the disc rotates about the arm with a speed of 300 r.p.m. clockwise,
+looking from the front, with what speed will it precess about the vertical axis?
+
+Solution.
+Given: d = 300 mm or r= 150 mm = 0.15 m; m = 5 kg ; l= 600 mm = 0.6 m ; N
+= 300 r.p.m. or ω = 2π x 300/60 = 31.42 rad/s
+We know that the mass moment of initial of the disc, about an axis through its
+centre of gravity and perpendicular to the plane of disc.
+𝑚 ∙ 𝑟 2 5 ∙ 0.152
+𝐼=
+=
+= 0.056 𝐾𝑔 ∙ 𝑚2
+2
+2
+and torque or couple due to mass of disc
+𝐶 = 𝑚 ∙ 𝑔 ∙ 𝑙 = 5 ∙ 9.8 ∙ 0.6 = 29.43 𝑁𝑚
+Let ωp is speed precession, we know that couple (C):
+𝑦𝑖𝑒𝑙𝑑𝑠
+
+𝐶 = 𝐼 ∙ 𝜔 ∙ 𝜔𝑝 →
+
+29.43 = 0.056 ∙ 31.42 ∙ 𝜔𝑝
+29.43
+∴ 𝜔𝑝 =
+= 16.7 𝑟𝑎𝑑⁄𝑠
+1.76
+
+Example 2
+A uniform disc of 150 mm diameter has a mass of 5 kg. It is mounted centrally in
+bearings which maintain its axle in a horizontal plane. The disc spins about its
+
+axle with a constant speed of 1000 r.p.m. while the axle precesses uniformly about
+the vertical at 60 r.p.m. The directions of rotation are as shown in figure below.
+If the distance between the bearings is 100 mm, find the resultant reaction at each
+bearing due to the mass and gyroscopic effects.
+
+Solution.
+Given: d = 150 mm or r =75 mm = 0.075 m; m = 5 kg; N = 1000 r.p.m. or ω=
+2πx 1000/60 = 104.7 rad/s (anticlockwise); Np = 60 r.p.m. ωp = 2π x 60/60 = 6.284
+rad/s (anticlockwise); x = 100 mm = 0.1 m
+We know that mass moment of inertia of the disc, about an axis through its centre
+of gravity and perpendicular to the plane of disc.
+𝑚 ∙ 𝑟 2 5 ∙ 0.0752
+𝐼=
+=
+= 0.014 𝐾𝑔 ∙ 𝑚2
+2
+2
+Gyroscopic couple acting on the disc.
+𝐶 = 𝐼 ∙ 𝜔 ∙ 𝜔𝑝 = 0.014 ∙ 104.7 ∙ 6.284 = 9.2𝑁𝑚
+The direction of the reactive gyroscopic couple is shown in Fig (b). Let .F be the
+force at each bearing due to the gyroscopic couple.
+𝐶 9.2
+𝐹= =
+= 92𝑁
+𝑥 0.1
+
+The force F will act in opposite directions at the bearings as shown in Fig.(a).
+Now let RA and RB be the reaction at the bearing A and B respectively due to the
+weight of the disc. Since the disc is mounted centrally in bearings, therefore.
+
+𝑅𝐴 = 𝑅𝐵 =
+
+5
+∙ 9.8 = 24.5 𝑁
+2
+
+Resultant reaction at each bearing
+Let RA and RB Resultant reaction at the bearings A and B respectively. Since the
+reactive gyroscopic couple acts in clockwise direction when seen from the front,
+therefore its effect is to increase the reaction on the left hand side bearing (i.e. A)
+and to decrease the reaction on the right hand side bearing (i.e. B).
+𝑅𝐴1 = 𝐹 + 𝑅𝐴 = 92 + 24.5 = 116.5 𝑁
+𝑅𝐵1 = 𝐹 − 𝑅𝐵 = 92 − 24.5 = 67.5 𝑁
+Example 3
+A ship has its turbine engine mounted with its axis of rotation lengthways in the
+ship. The engine rotates clockwise at 6000 rev/min when viewed from the back.
+The effective rotating mass of the engine is 900 kg with a radius of gyration of
+0.5 m.
+Calculate the magnitude of the gyroscopic couple produced when the ship turns
+right on a radius of 300 m with a velocity of 2.2 m/s. Explain clearly the effect of
+the couple on the ships motion.
+SOLUTION
+Given:
+N = 6000 rev/min; m = 900 kg; r = 0.5 m v = 2.2 m/s R = 300 m.
+First calculate the angular velocity about the x axis.
+2 ∙ 𝜋 ∙ 𝑁 2 ∙ 𝜋 ∙ 6000
+𝜔𝑥 =
+=
+= 628.3 𝑟𝑎𝑑 ⁄𝑠
+60
+60
+Next calculate the angular velocity of the precession. This is found from the linear
+velocity:
+𝑣
+2.2
+𝜔𝑝 = =
+= 7.33 ∙ 10−3 𝑟𝑎𝑑⁄𝑠
+𝑅 300
+Next find the moment of inertia:
+𝐼 = 𝑚 ∙ 𝑟 2 = 900 ∙ 0.52 = 225Kg𝑚2
+Now find the gyroscopic torque.
+𝐶 = 𝐼 ∙ 𝜔 ∙ 𝜔𝑝 = 225 ∙ 628.37.33 ∙ 10−3 = 1036.7𝑁𝑚
+Now sketch the motion of the ship taking a right turn. Draw the vectors for the
+angular momentum using the corkscrew rule. The rotation is clockwise viewed
+from the back so the vector must point forward as shown.
+
+Now deduce the effect of the torque.
+
+The vectors for the angular momentum are drawn as shown, and the direction of
+the change is deduced (from the tip of the first to the tip of the second). The
+reaction torque is the opposite direction as shown (up on the diagram). From this
+we apply the corkscrew rule and deduce that the torque produces a rotation such
+that the bow of the ship dips down and the stern comes up. The magnitude of the
+torque is 1036.7 Nm.
+Example 4
+An airplane makes a complete half circle of 50 meters radius, towards left, when
+flying at 200 km/h. The rotary engine and the propeller of the plane has a mass
+of 400 kg and a radius of gyration of 0.3 m. The engine rotate at 2400 r.p.m.
+anticlockwise when viewed from the rear. Find the gyroscopic couple on the
+airplane and state its effect on it.
+Solution:
+Given: R=50 m , v=200 km/h=200/3.6= 55.6 m/s; m=400 Kg; r=0.3m; N=2400
+rpm.
+2 ∙ 𝜋 ∙ 𝑛 2 ∙ 𝜋 ∙ 2400
+𝜔𝑥 =
+=
+= 251 𝑟𝑎𝑑 ⁄𝑠
+60
+60
+𝐼 = 𝑚 ∙ 𝑟 2 = 400 ∙ 0.32 = 36𝐾𝑔𝑚2
+𝑣 55.6
+𝜔𝑦 = =
+= 1.11 𝑟𝑎𝑑⁄𝑠
+𝑅
+50
+𝐶 = 𝐼 ∙ 𝜔𝑥 ∙ 𝜔𝑦 = 36 ∙ 251 ∙ 1.11 = 10𝐾𝑁𝑚
+
+Example 5
+A top consists of a spinning disc of radius 50 mm and mass 0.8 kg mounted at
+the end of a light rod as shown in the figute below. If the disc rests on a pivot
+with its axis of spin horizontal as shown, and the distance X is 30 mm. calculate
+the velocity of the precession when its spins at 40 rev/min.
+
+Solution
+o
+
+The angle Ф is 90 so:
+𝑇 = 𝐿 ∙ sin 𝜙 ∙ 𝜔𝑝 = 𝐿 ∙ 𝜔𝑝
+𝐿 =𝐼∙𝜔
+For a plain disc :
+𝑚 ∙ 𝑟 2 0.8 ∙ 0.052
+𝐼=
+=
+= 0.004𝐾𝑔𝑚2
+2
+2
+𝜔=
+
+2 ∙ 𝜋 ∙ 𝑛 2 ∙ 𝜋 ∙ 40
+=
+= 4.2
+60
+60
+
+T is due to the weight acting at 30 mm from the rest point:
+𝑇 = 𝑚 ∙ 𝑔 ∙ 𝑋 = 0.8 ∙ 9.8 ∙ 0.03 = 0.235 𝑁 ∙ 𝑚;
+𝑇=𝐶
+
+𝑦𝑖𝑒𝑙𝑑𝑠
+
+𝐶 = 𝐼 ∙ 𝜔 ∙ 𝜔𝑝 →
+𝜔𝑝 =
+
+0.235 = 0.004 ∙ 4.2 ∙ 𝜔𝑝
+
+0.235
+= 19.99 𝑟𝑎𝑑⁄𝑠
+0.0168
+
+
