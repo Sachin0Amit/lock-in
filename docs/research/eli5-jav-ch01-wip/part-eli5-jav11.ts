@@ -2,56 +2,56 @@ import type { Block, Lesson } from '../../src/data/library/types'
 export const blocks11a: Block[] = [
   {
     kind: 'heading',
-    text: 'The club, the ledger, and the question',
+    text: 'A club, a ledger, and one question',
   },
   {
     kind: 'para',
-    text: 'The Sahyadri Trek Club keeps honest books. Founded in Pune in 2016, the club has spent a decade walking the same three trails in the Western Ghats: Kalsubai at 1,646 metres — the highest point the club touches — Harishchandragad at 1,422 metres, and Rajgad at 1,318 metres. The club year 2026 closed with five members on the rolls — Asha, Bala, Chetan, Divya and Esha — and a season census the ledger records without decoration: 12 trips spread over the 3 trails. Divide honestly and the mean is 4 trips per trail, a number the club treats as a first pin rather than a prophecy, because real rosters are never this even. The 328-metre spread between Kalsubai and Rajgad is the same kind of number — measured, written down, and used.',
+    text: 'Meet a small walking club in Pune. Its name is the **Sahyadri Trek Club**, and it was born in 2016, so it has been walking for about a decade. It loves the same three trails in the Western Ghats, over and over. Kalsubai is the highest — 1,646 metres up, the highest point the club touches. Harishchandragad comes next at 1,422 metres. Then Rajgad at 1,318 metres. The club keeps a **ledger** — a little book where every count is written down honestly, with no decoration. The club year 2026 closed with five members on the rolls: Asha, Bala, Chetan, Divya and Esha. And the ledger wrote a plain season census: 12 trips, spread over the 3 trails. Now divide honestly: 12 trips shared by 3 trails gives a **mean** of 4 trips per trail — an even share. Does the club believe the world will always be this even? No. It calls that 4 a first pin, not a prophecy, because real rosters are never this even. It is a number to start from, not a promise from the sky. One more number: the 328-metre spread between Kalsubai and Rajgad. That is the same kind of number — measured, written down, and used. That is how this club treats every number, and it is how this book will treat every number too.',
   },
   {
     kind: 'para',
-    text: 'Divya keeps the ledger and Esha plans the routes, but the ledger itself wants to be a program. Every trip is a record — who walked, which trail, what the weather did — and the members want one small program that opens each season report by printing a census banner: Sahyadri Trek Club - 5 members, 3 trails. Forty characters, one line, printed at the top of every report the club files. Writing that line is not the trouble. The trouble is that the members keep different machines, and the three that matter for this lesson are truly different: Asha drafts the ledger on a Linux laptop with an x64 processor, Bala keeps the accounts on a Windows desktop, also x64, and Chetan logs the trails in the field on a small Linux ARM handheld. One program, three kinds of machine — and no member is willing to maintain three versions of anything.',
+    text: 'Divya keeps the ledger. Esha plans the routes. But the ledger itself wants to be a program. Every trip is a record — who walked, which trail, what the weather did. And the members want one small program that opens each season report by printing a census banner: Sahyadri Trek Club - 5 members, 3 trails. Forty characters, one line, printed at the top of every report the club files. Writing that line is not the trouble. Here is the trouble. The members keep different machines, and the three that matter for this lesson are truly different. Asha drafts the ledger on a Linux laptop with an x64 processor. Bala keeps the accounts on a Windows desktop, also x64. Chetan logs the trails in the field, on a small Linux ARM handheld. One program, three kinds of machine. Can you guess what the club refuses to do? It refuses to keep three versions of anything. No member is willing to maintain three copies of one program. Not one.',
   },
   {
     kind: 'para',
-    text: 'So this chapter asks one question and answers it slowly. What must a machine promise so that one program runs everywhere — so that Asha compiles the ledger opener once, and the very same file runs on Bala’s Windows box and Chetan’s ARM handheld without a single change? Java’s answer, the platform answer this whole book walks, is a three-party contract. The three parties are the compiler, the class file, and the Java Virtual Machine — the JVM. Each party holds exactly one promise. This lesson, 1.1, reads the contract clause by clause; lesson 1.2 then prices the design bets that made the contract affordable, and lesson 1.3 walks your first program through the real toolchain, every file-name law and diagnostic included.',
+    text: 'So this chapter asks one question, and answers it slowly. What must a machine promise so that one program runs everywhere? Picture it. Asha compiles the ledger opener once, on her laptop. Then the very same file runs on Bala’s Windows box and on Chetan’s ARM handheld — without a single change, not one letter different. Java’s answer — the platform answer this whole book walks — is a three-party **contract**. A contract is a set of promises that every party signs. The three parties are the **compiler**, the **class file**, and the **Java Virtual Machine** — the **JVM** for short. Each party holds exactly one promise, and no party may break it. This lesson, 1.1, reads the contract clause by clause. Lesson 1.2 then prices the design bets that made the contract affordable — every bet costs something, and that lesson counts the cost. Lesson 1.3 walks your first program through the real toolchain, with every file-name law and every diagnostic included.',
   },
   {
     kind: 'list',
     items: [
-      'The compiler — the program javac. It reads source code, the Java you write, and promises only bytecode: a file of instructions for a machine that does not exist in silicon.',
-      'The class file — WelcomeStc.class. The compiled artifact: one file per class, carrying bytecode, its constants, and a famous four-byte signature, and nothing that belongs to any one operating system.',
-      'The Java Virtual Machine — the JVM. A program, installed on the real machine, that promises to execute any valid class file: it checks, loads, interprets, compiles, schedules and polices.',
+      'The compiler — the program **javac**. It reads source code, the Java you write, and promises only one thing: **bytecode**, a file of instructions for a machine that does not exist in silicon. An imaginary machine, if you like — the real one comes later.',
+      'The class file — WelcomeStc.class. The thing the compiler leaves behind: one file per class, carrying bytecode, its constants, and a famous four-byte signature. It carries nothing that belongs to any one operating system.',
+      'The Java Virtual Machine — the JVM. A program, installed on the real machine, that promises to run any valid class file. It checks, loads, interprets, compiles, schedules and polices — six honest verbs, all its own.',
     ],
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'A platform, not just a language',
-    text: 'Why does a whole lesson go to the machine and not the language? Because Java was never only a language. A language gives you syntax; a platform gives you an execution environment — the engineering that turns files into running programs — plus the libraries that make the programs useful. The JVM is the heart of that environment, and it is the reason one file can cross three machines. The language matters, and this book teaches it from chapter 2 onward; but the promise the club needs — run anywhere — is made by the platform, and the platform’s promises are what this lesson reads.',
+    text: 'Why does a whole lesson go to the machine, and not to the language? Here is the honest answer. Java was never only a language. A language gives you **syntax** — the rules for writing the words down. A **platform** gives you much more: an execution environment, the engineering that turns files into running programs, plus the libraries that make the programs useful. The JVM is the heart of that environment, and it is the reason one file can cross three machines. The language matters, and this book teaches it from chapter 2 onward. But the promise the club needs — run anywhere — is made by the platform. And the platform’s promises are exactly what this lesson reads.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'Compiler',
-        def: 'The program javac. It reads .java source files, checks them against the language’s rules, and emits bytecode — one .class file per class. It never runs the program it compiles.',
+        def: 'The program javac. It reads .java source files, checks them against the language’s rules, and emits bytecode — one .class file for every class. It never runs the program it compiles. It only builds the file.',
       },
       {
         term: 'Class file',
-        def: 'The compiled unit the JVM consumes. It carries bytecode, a constant pool of names and literals, and a fixed four-byte header beginning 0xCAFEBABE. It carries no machine code.',
+        def: 'The finished unit the JVM consumes. It carries bytecode, a constant pool — the warehouse of names and literals — and a fixed four-byte header beginning 0xCAFEBABE. It carries no machine code. None at all.',
       },
       {
         term: 'Bytecode',
-        def: 'The JVM’s instruction set: compact, stack-oriented operations such as getstatic and ldc. Bytecode is not machine code — no processor executes it directly.',
+        def: 'The JVM’s instruction set — its list of small jobs, such as getstatic and ldc. Compact, stack-oriented operations. Bytecode is not machine code — no processor on earth runs it directly.',
       },
       {
         term: 'Java Virtual Machine (JVM)',
-        def: 'The program that executes class files. One JVM instance is created per run; it verifies, loads, interprets and just-in-time compiles bytecode while providing memory, thread and security services.',
+        def: 'The program that runs class files. One JVM instance is created for each run. It verifies, loads, interprets and just-in-time compiles bytecode, and while it works it also provides memory, thread and security services. A very busy program — and an ordinary one.',
       },
       {
         term: 'Launcher',
-        def: 'The java command. It spins up one JVM instance, loads the main class, and calls its main method — the doorway through which every Java application begins.',
+        def: 'The java command. It spins up one JVM instance, loads the main class, and calls its main method. That method is the doorway — every Java application begins by walking through it.',
       },
     ],
   },
@@ -61,7 +61,7 @@ export const blocks11a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Start with the artifact, not the syntax — the full syntactic walk is lesson 1.3’s ground. The smallest honest club program is a census card: one class, one method, one statement. A class is the object-oriented unit of packaging; the concepts belong to the object-oriented programming course, and this book owns the language that implements them, from chapter 3 onward. Asha writes the card in a file whose name must match its public class exactly: WelcomeStc.java. The statement prints the banner — the forty-character line that heads every season report. In code, the banner is a string: a run of characters between double quotes, counted once at write time and printed verbatim ever after.',
+    text: 'Start with the artifact, not the syntax — the full syntax walk is lesson 1.3’s ground. The smallest honest club program is a census card. Count its pieces: one class, one method, one statement. A **class** is the object-oriented unit of packaging — a named box that holds program pieces. The ideas belong to the object-oriented programming course, and this book owns the language that builds them, from chapter 3 onward. Asha writes the card in a file whose name must match its public class exactly: WelcomeStc.java. Match it to the letter, case included. The statement prints the banner — the forty-character line that heads every season report. And in code, the banner is a **string**: a run of characters between double quotes. You count the characters once, when you write it. After that, the computer prints it verbatim — letter for letter, every time, forever.',
   },
   {
     kind: 'algorithm',
@@ -79,7 +79,7 @@ export const blocks11a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Compilation and execution are two commands run by two different programs, and confusing the two is the classic beginner’s error. The first command, javac WelcomeStc.java, invokes the compiler: it reads the source, applies the language’s checks, and writes exactly one new file, WelcomeStc.class. The second command, java WelcomeStc, invokes the launcher — note the class name, with no extension. The launcher is not a compiler and it is not your program; it is the doorman. It spins up one JVM instance, hands that instance the class WelcomeStc, and the JVM calls the method main. Only then does the banner exist, on a terminal, as one line of output.',
+    text: 'Two commands. Two different programs. Mixing them up is the classic beginner’s error, so let us walk slowly. The first command is javac WelcomeStc.java. It calls the compiler. The compiler reads the source, applies the language’s checks, and writes exactly one new file: WelcomeStc.class. That is all it does. The second command is java WelcomeStc. It calls the **launcher** — note the class name, with no extension. The launcher is not a compiler, and it is not your program. Think of it as the doorman. It spins up one JVM instance, hands that instance the class WelcomeStc, and the JVM calls the method main. Only then does the banner exist — on a terminal, as one line of output. Two commands, and one honest line of text.',
   },
   {
     kind: 'algorithm',
@@ -102,36 +102,36 @@ export const blocks11a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'It is worth looking at Asha’s directory while the two commands run, because the census is visible on disk. Before anything: one file, WelcomeStc.java. After the compile: two files — the source and the new WelcomeStc.class, and nothing else; the compiler leaves no temporary machine-specific debris, because it made nothing machine-specific. After the run: still two files — the launch is a read, not a write, and the program’s whole effect on the world is one line of text on a terminal. That is the honest shape of the walk: 1 source, 1 class file, 1 output line, and the run leaves no trace behind it.',
+    text: 'Now look at Asha’s folder while the two commands run. The census is right there on the disk, and you can count it. Before anything: one file, WelcomeStc.java. After the compile: two files — the source and the new WelcomeStc.class, and nothing else. The compiler leaves no temporary debris, nothing half-built. Why so clean? Because it made nothing machine-specific in the first place. After the run: still two files. The launch is a read, not a write, and the program’s whole effect on the world is one line of text on a terminal. That is the honest shape of the walk: 1 source, 1 class file, 1 output line — and the run leaves no trace behind it.',
   },
   {
     kind: 'figure',
-    caption: 'The compile–run pipeline as three stations. Left: the source card WelcomeStc.java — one class, one method, one println statement, written by Asha once. Centre: the compiler javac feeding the class file WelcomeStc.class, whose dark header strip shows the first four bytes CA FE BA BE — the magic number 0xCAFEBABE — above the reminder that the file carries bytecode, never machine code. Right: the launcher java spinning one JVM instance, which prints the 40-character banner as one output line. Each station carries its promise tag: honest source once, bytecode only, any valid class file runs.',
+    caption: 'The compile–run pipeline drawn as three stations, left to right. Left: the source card WelcomeStc.java — one class, one method, one println statement, written by Asha once. Centre: the compiler javac, feeding the class file WelcomeStc.class. Its dark header strip shows the first four bytes CA FE BA BE — the magic number 0xCAFEBABE — with the reminder underneath: the file carries bytecode, never machine code. Right: the launcher java, spinning one JVM instance, which prints the 40-character banner as one output line. Each station carries its promise tag: honest source once, bytecode only, any valid class file runs.',
     svg: jav11PipeSvg(),
   },
   {
     kind: 'para',
-    text: 'Look inside WelcomeStc.class — with a hex dump, not a text editor, because it is not text — and the first thing you meet is fixed by specification. The four bytes CA FE BA BE — the magic number 0xCAFEBABE — occupy the first four bytes of every class file ever produced, a fact the Java Virtual Machine specification pins in its section 4.1. A JVM reads those bytes before it reads anything else, and a file without them is not a class file, whatever its name claims. After the header comes the real cargo: bytecode, the JVM’s instruction set, compact operations designed for a machine that exists only as a program. The file also carries a constant pool — the warehouse where the compiler parks the names and literals the program will need, including the banner string itself.',
+    text: 'Now peek inside WelcomeStc.class. Use a **hex dump** — a viewer that shows a file’s raw bytes, one by one — not a text editor, because the file is not text. And the first thing you meet inside is fixed by specification. The four bytes CA FE BA BE — the **magic number** 0xCAFEBABE — sit at the front of every class file ever produced. That is not a habit. It is a rule, pinned in the Java Virtual Machine specification, section 4.1. A JVM reads those four bytes before it reads anything else. A file without them is not a class file, whatever its name claims. After the header comes the real cargo: bytecode, the JVM’s instruction set — small, compact operations, designed for a machine that exists only as a program. The file also carries a **constant pool** — a warehouse where the compiler parks the names and literals the program will need. The banner string itself is parked there, waiting for its turn.',
   },
   {
     kind: 'callout',
     tone: 'historical',
     title: 'Four bytes with a joke in them',
-    text: 'Read the bytes as letters — C, A, F, E, then B, A, B, E — and the file format’s header spells café babe. It is a joke, and the joke is load-bearing: a magic number is how a file format says what it is before anything trusts it, and this one is among the most recognisable signatures in computing. Every JVM ever shipped checks these four bytes first; the specification’s section 4.1 fixes them. Nothing about the joke makes the check soft — a file that fails it never becomes a class, never loads, never runs.',
+    text: 'Read the bytes as letters: C, A, F, E, then B, A, B, E. Say them out loud — café babe. It is a joke, and the joke is load-bearing. A magic number is how a file format says what it is before anything trusts it — like a badge on a uniform. And this badge is one of the most recognisable signatures in all of computing. Every JVM ever shipped checks these four bytes first. The specification’s section 4.1 fixes them. Nothing about the joke makes the check soft. A file that fails it never becomes a class, never loads, never runs. The joke is friendly. The gate is not.',
   },
   {
     kind: 'para',
-    text: 'The division of labour deserves a warning label, because three misconceptions travel with every beginner. First: the class file is not machine code. It contains no instruction for any processor — none for Asha’s x64, none for Chetan’s ARM; it is written for the JVM, and the JVM is a program that must itself be installed, per machine, like any other. Second: java does not interpret your source. The launcher never reads WelcomeStc.java; it consumes class files. Third: javac does not run your program. It only checks and emits — compile it and see no banner is not an error, it is the design. The compiler’s promise is bytecode, full stop; running is the other side of the contract.',
+    text: 'The division of labour needs a warning label, because three misconceptions travel with every beginner. Meet them now, and you are safe. First: the class file is not machine code. It holds no instruction for any processor. None for Asha’s x64. None for Chetan’s ARM. It is written for the JVM — and the JVM is a program that must itself be installed, per machine, like any other program. Second: java does not interpret your source. The launcher never reads WelcomeStc.java. Not once. It consumes class files. Third: javac does not run your program. It only checks and emits. Compile it, see no banner, and do not worry — that is not an error, it is the design. The compiler’s promise is bytecode, full stop. Running is the other side of the contract.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The launcher is not the compiler',
-    text: 'Two commands, two programs, and the exam boards know that students swap them. javac takes a file name and produces a file: javac WelcomeStc.java. java takes a class name and produces a run: java WelcomeStc — no .java, no .class, case included. Give the launcher the wrong case — java welcomestc — and the JVM cannot find the class; that classpath miss and its error are lesson 1.3’s walk. The one-line memory hook: javac carries the c of compile; java is simply the door.',
+    text: 'Two commands, two programs — and the exam boards know that students swap them. So hold them apart, gently but firmly. javac takes a file name and produces a file: javac WelcomeStc.java. java takes a class name and produces a run: java WelcomeStc. No .java. No .class. Case included. Give the launcher the wrong case — java welcomestc — and the JVM cannot find the class. That classpath miss, and its error, are lesson 1.3’s walk. And here is the one-line memory hook: javac carries the c of compile; java is simply the door.',
   },
   {
     kind: 'para',
-    text: 'One more census item before the walk itself: the JVM is a stack machine. The processors you meet in a hardware course are register machines — their instructions name storage slots. The JVM’s bytecode is stack-oriented: its instructions push values onto, and pop values from, an operand stack — a last-in-first-out workbench attached to every method call, defined at first use here and walked in full below. The JDK ships a disassembler, javap, whose -c flag prints a class file’s bytecode as readable mnemonics. Run it on WelcomeStc and the banner statement appears as three instructions — getstatic, ldc, invokevirtual — plus one closing return. That trio is worth walking slowly, because everything else in this lesson is a consequence of it.',
+    text: 'One more census item before the walk itself: the JVM is a **stack machine**. The processors you meet in a hardware course are **register machines** — their instructions name storage slots directly. The JVM’s bytecode does something gentler. It is stack-oriented: its instructions push values onto, and pop values from, an **operand stack** — a last-in-first-out workbench attached to every method call. Last in, first out — like a stack of plates. The term is defined here at first use, and walked in full below. Now, the JDK ships a tool called javap — a **disassembler**, which turns a class file back into readable instructions. Its -c flag prints a class file’s bytecode as short, human-friendly mnemonics. Run it on WelcomeStc, and the banner statement appears as three instructions — getstatic, ldc, invokevirtual — plus one closing return. That trio is worth walking slowly. Everything else in this lesson is a consequence of it.',
   },
   {
     kind: 'algorithm',
@@ -149,19 +149,19 @@ export const blocks11a: Block[] = [
   },
   {
     kind: 'example',
-    title: 'Illustration 1. Walk the banner’s bytecode on the operand stack',
+    title: 'Illustration 1. The banner’s bytecode, walked on the operand stack',
     steps: [
-      'Take the census card’s single statement — one println carrying the forty-character banner. The compiler has turned it into three instructions plus a return, and the JVM will execute them one at a time, each one touching the operand stack, the last-in-first-out workbench that belongs to this method call alone.',
-      'So, instruction one: getstatic reads the field System.out — an object of the class PrintStream, the program’s channel to the terminal — and pushes that object onto the operand stack. The stack now holds one value: the receiver of the call that is coming.',
-      'Now, instruction two: ldc — load constant — lifts the banner string from the class file’s constant pool, where the compiler parked it, and pushes it on top of the receiver. The stack now holds two values: receiver below, argument above.',
-      'Check the call itself: invokevirtual pops the argument and the receiver — two values, in that order — and hands them to println. The method prints the banner and terminates the line; it returns void, which means it pushes nothing back. The stack is empty again.',
-      'Hence the walk’s honest census: three instructions, one line of output, and the operand stack never holds more than two values at any moment. The closing return does nothing but end main. That is the whole executable life of the club’s census card.',
+      'Take the census card’s single statement — one println carrying the forty-character banner. The compiler turned it into three instructions plus a return. The JVM will run them one at a time, and each one touches the operand stack — the last-in-first-out workbench that belongs to this method call alone.',
+      'So, instruction one. getstatic reads the field System.out — an object of the class PrintStream, the program’s channel to the terminal — and pushes that object onto the operand stack. The stack now holds one value. It is the receiver of the call that is coming.',
+      'Now, instruction two. ldc means load constant. It lifts the banner string from the class file’s constant pool — where the compiler parked it — and pushes it on top of the receiver. The stack now holds two values: receiver below, argument above.',
+      'Check the call itself. invokevirtual pops the argument and the receiver — two values, in that order — and hands them to println. The method prints the banner and terminates the line. It returns void, which means it pushes nothing back. The stack is empty again.',
+      'Hence the walk’s honest census: three instructions, one line of output, and the operand stack never holds more than two values at any moment. The closing return does one thing only — it ends main. That is the whole executable life of the club’s census card.',
     ],
-    answer: 'getstatic pushes the receiver, ldc pushes the 40-character constant, invokevirtual pops both and prints — the JVM’s stack machine in one walk.',
+    answer: 'getstatic pushes the receiver, ldc pushes the 40-character constant, invokevirtual pops both and prints — the JVM’s stack machine, walked in one small round.',
   },
   {
     kind: 'para',
-    text: 'Hold on to that walk, because it is not a curiosity to forget before the next page. The stack discipline is the reason the contract in the next section can be enforced at all. A verifier can check a stack machine’s future: it can prove, before a single instruction runs, that no instruction will ever pop an empty stack or push a value of the wrong type, because the rules are small and local. The same walk on a register machine with arbitrary memory addressing would be far harder to certify up front. The JVM is a stack machine partly because stacks are checkable — and checkable is exactly what the next section needs.',
+    text: 'Hold on to that walk. It is not a curiosity to forget before the next page. The stack discipline is the reason the contract in the next section can be enforced at all. A verifier can check a stack machine’s future — really. Before a single instruction runs, it can prove that no instruction will ever pop an empty stack, or push a value of the wrong type. Why is that possible? Because the rules are small and local, like the rules of a board game. The same walk on a register machine, with its free memory addressing, would be far harder to certify up front. The JVM is a stack machine partly because stacks are checkable — and checkable is exactly what the next section needs.',
   },
 ]
 
@@ -210,17 +210,17 @@ export const blocks11b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'A contract has sides, and the JVM’s has exactly two. On one side stands the compiler: javac promises bytecode — only bytecode. It does not promise Windows code, or Linux code, or ARM code; it promises a file that names no operating system and no processor at all. On the other side stands the JVM: it promises to run any valid class file, whatever compiler produced it, whatever machine it lands on. Between the two sits the file itself, carrying bytecode from the one side to the other. The word doing all the heavy lifting is valid — and the JVM does not take that word on faith from anyone.',
+    text: 'A contract has sides, and the JVM’s has exactly two. On one side stands the compiler. javac promises bytecode — only bytecode. It does not promise Windows code. It does not promise Linux code. It does not promise ARM code. It promises a file that names no operating system and no processor at all. On the other side stands the JVM. It promises to run any valid class file — whatever compiler produced it, whatever machine it lands on. Between the two sits the file itself, carrying bytecode from one side to the other, like a letter between two friends. And the word doing all the heavy lifting is valid. The JVM does not take that word on faith from anyone. It checks.',
   },
   {
     kind: 'callout',
     tone: 'definition',
     title: 'The JVM’s contract',
-    text: 'Two promises, one file. First, the compiler promises to turn conforming source into a valid class file — bytecode and nothing else. Second, every JVM promises to execute any valid class file: same file, same behaviour, on every implementation of the virtual machine. The clause that makes the second promise enforceable rather than hopeful is the verifier, which checks the file before the first instruction executes. A JVM may be slow or fast, interpreted or compiled, but it may not run bytes it has not checked.',
+    text: 'Two promises, one file. First, the compiler promises to turn conforming source into a valid class file — bytecode and nothing else. Second, every JVM promises to execute any valid class file: same file, same behaviour, on every implementation of the virtual machine. In five-year-old words: the writer’s helper (the compiler) fills one box (the class file) with one special stuff (bytecode) — never with anyone’s machine code. And every JVM, on every machine, promises to open that box and run it the same way, every time. A JVM may be slow or fast, interpreted or compiled — but it may not run bytes it has not checked. The clause that makes the second promise enforceable rather than hopeful is the **verifier**, which checks the file before the first instruction executes.',
   },
   {
     kind: 'para',
-    text: 'The timing clause is the contract’s spine: the verifier checks a class file before the first instruction of any of its methods executes. Not during a warm-up, not after the first crash, not the first time a suspicious branch is taken — before. The JVM reads the whole method’s future before it runs any of its present. The check itself is traditionally described as four passes, and each one can be stated honestly in a single line:',
+    text: 'The timing clause is the contract’s spine. Say it slowly: the verifier checks a class file before the first instruction of any of its methods executes. Not during a warm-up. Not after the first crash. Not the first time a suspicious branch is taken. Before. The JVM reads the whole method’s future before it runs any of its present. The check itself is traditionally described as four passes, and each one can be said honestly in a single line:',
   },
   {
     kind: 'table',
@@ -235,58 +235,58 @@ export const blocks11b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Pass 4 deserves one extra sentence, because it is the deepest defence and the least visible. Dataflow analysis walks every path through a method — loops, branches, and the points where paths merge — and proves the operand stack and the local variables hold consistent types wherever control arrives. For the banner walk of Illustration 1, pass 4 is the proof that when invokevirtual pops its two values, a String sits above a PrintStream, exactly the types println expects. That is why the walk is a walk and not a gamble: the verifier certified every pop before the interpreter performed the first push.',
+    text: 'Pass 4 deserves one extra sentence, because it is the deepest defence and the least visible. **Dataflow analysis** walks every path through a method — loops, branches, and the points where paths merge — and proves that the operand stack and the local variables hold consistent types wherever control arrives. For the banner walk of Illustration 1, pass 4 is the proof that when invokevirtual pops its two values, a String sits above a PrintStream — exactly the types println expects. That is why the walk is a walk and not a gamble. The verifier certified every pop before the interpreter performed the first push.',
   },
   {
     kind: 'para',
-    text: 'Why insist on before? Because an unchecked byte stream is an attack surface. A forged class file could jump into the middle of an instruction, treat a PrintStream as a String, or overflow the operand stack — the classic moves of hostile code, and precisely the moves the four passes close. By the time the interpreter fetches instruction zero — the getstatic of the banner walk — every instruction it will ever fetch has already been certified. The club’s census card is tiny, so the gate seems ceremonial; for a class file downloaded from a stranger, the gate is the whole reason the platform can accept it at all.',
+    text: 'Why insist on before? Because an unchecked byte stream is an attack surface — a door a stranger could walk through. A forged class file could jump into the middle of an instruction. It could treat a PrintStream as a String. It could overflow the operand stack. Those are the classic moves of hostile code, and they are precisely the moves the four passes close. By the time the interpreter fetches instruction zero — the getstatic of the banner walk — every instruction it will ever fetch has already been certified. The club’s census card is tiny, so the gate can seem ceremonial. But for a class file downloaded from a stranger, the gate is the whole reason the platform can accept it at all.',
   },
   {
     kind: 'para',
-    text: 'Before verification there is arrival, and arrival is the class loader’s business. A loader finds class files, reads them into the JVM, and links them into a running program — and Java’s loaders work by a strict etiquette called delegation: ask your parent first. The application loader, the one that knows the classpath and finds the club’s own classes, receives the request for WelcomeStc and immediately hands it upward: to the platform loader, which hands it to the bootstrap loader deep inside, the loader that owns java.lang itself. A parent answers only if it can find the class; the bootstrap finds System, PrintStream and String, finds no WelcomeStc, and the request falls back down until the application loader reads the club’s file from disk. Parent-first delegation is why no club class can ever quietly shadow the platform’s own classes — the parents get asked first, and the parents own the core names.',
+    text: 'Before verification there is arrival, and arrival is the **class loader**’s business. A loader finds class files, reads them into the JVM, and links them into a running program. And Java’s loaders work by a strict etiquette called **delegation**: ask your parent first. Watch the walk. The application loader — the one that knows the classpath and finds the club’s own classes — receives the request for WelcomeStc. Does it grab the file right away? Not yet. It hands the request upward, to the platform loader. The platform loader hands it higher still, to the bootstrap loader deep inside — the loader that owns java.lang itself. A parent answers only if it can find the class. The bootstrap finds System, PrintStream and String. It finds no WelcomeStc. So the request falls back down, step by step, until the application loader reads the club’s file from disk. Parent-first delegation is why no club class can ever quietly shadow the platform’s own classes. The parents get asked first — and the parents own the core names.',
   },
   {
     kind: 'para',
-    text: 'Notice what the delegation walk quietly assumes: the promise covers more than the file format. When the banner prints on Chetan’s ARM handheld, the class WelcomeStc is the club’s, but System, PrintStream and String come from the platform installed on that machine — and they must behave there exactly as they behave on Asha’s laptop. The contract therefore has a second, quieter half: the JVM plus its platform libraries are one product, specified together, so that ldc pushes the same 40 characters and println terminates the line on every implementation. This is why a JVM is installed per machine, per architecture — one Linux x64 build, one Windows x64 build, one Linux ARM build — while the class file stays exactly one file.',
+    text: 'Notice what the delegation walk quietly assumes: the promise covers more than the file format. When the banner prints on Chetan’s ARM handheld, the class WelcomeStc is the club’s. But System, PrintStream and String come from the platform installed on that machine — and they must behave there exactly as they behave on Asha’s laptop. Same words, same work, same line. So the contract has a second, quieter half: the JVM plus its platform libraries are one product, specified together. That is why ldc pushes the same 40 characters, and println terminates the line, on every implementation. And it is why a JVM is installed per machine, per architecture — one Linux x64 build, one Windows x64 build, one Linux ARM build — while the class file stays exactly one file.',
   },
   {
     kind: 'figure',
-    caption: 'Write-once-run-anywhere, drawn. Top: the single class plate — WelcomeStc.class, header CA FE BA BE, compiled once by one javac run. The same bytes feed three machines: Asha’s Linux x64 laptop, Bala’s Windows x64 desktop and Chetan’s Linux ARM handheld, each running one JVM instance whose JIT emits that machine’s own code in memory only. Each machine prints the identical 40-character banner. The census strip: 1 compile · 1 class file · 3 machines · 3 runs · 1 identical output.',
+    caption: 'Write-once-run-anywhere, drawn as one picture. Top: the single class plate — WelcomeStc.class, header CA FE BA BE, compiled once by one javac run, then only ever copied. The same bytes feed three machines: Asha’s Linux x64 laptop, Bala’s Windows x64 desktop and Chetan’s Linux ARM handheld. Each machine runs one JVM instance, and each JVM’s JIT emits that machine’s own code in memory only. Each machine prints the identical 40-character banner. The census strip counts it all: 1 compile · 1 class file · 3 machines · 3 runs · 1 identical output.',
     svg: jav11MachinesSvg(),
   },
   {
     kind: 'para',
-    text: 'Now price the famous phrase. Write once, run anywhere — the 1995 marketing line — is, in this book’s terms, a census: the club compiles once, on Asha’s laptop; the resulting class file is copied — not recompiled, not adapted, byte for byte the same file — onto Bala’s Windows x64 desktop and Chetan’s Linux ARM handheld; and the three machines print three identical 40-character banners. One compile. One file. Three machines. Three runs. One output. No member ever installs a compiler on Bala’s or Chetan’s machines, because there is nothing left to compile.',
+    text: 'Now price the famous phrase. Write once, run anywhere — the 1995 marketing line — is, in this book’s terms, a census. Count it with me. The club compiles once, on Asha’s laptop. The class file is then copied to Bala’s Windows x64 desktop and to Chetan’s Linux ARM handheld — not recompiled, not adapted, byte for byte the same file. And the three machines print three identical 40-character banners. One compile. One file. Three machines. Three runs. One output. Now notice what is missing from this story: no member ever installs a compiler on Bala’s or Chetan’s machines. Why not? Because there is nothing left to compile.',
   },
   {
     kind: 'example',
     title: 'Illustration 2. The three-machine run census',
     steps: [
-      'Take the starting census: one source file, WelcomeStc.java, one run of the compiler javac, and one class file, WelcomeStc.class, whose bytes name no processor and no operating system anywhere in them.',
-      'So, copy that one file to the other two machines — to Bala’s Windows x64 desktop and Chetan’s Linux ARM handheld. The copy is trivial and total: a copy is a copy, and nothing about the file knows or cares which machine it lands on.',
-      'Now, run the same command shape everywhere — java WelcomeStc — and watch each launcher do the same job: spin one JVM instance of its own, verify the same bytes, load the same class, call the same main.',
-      'Check the outputs side by side: three terminals, three lines reading Sahyadri Trek Club - 5 members, 3 trails — 40 characters on each, identical character for character, including the hyphen and the comma.',
-      'Hence the census the platform pins: 3 runs, 1 identical output. The machine code that actually moved each processor’s pins was never in the file at all — each machine’s JIT wrote its own, in memory, during the run.',
+      'Take the starting census: one source file, WelcomeStc.java; one run of the compiler javac; and one class file, WelcomeStc.class. Its bytes name no processor and no operating system anywhere in them.',
+      'So, copy that one file to the other two machines — to Bala’s Windows x64 desktop and Chetan’s Linux ARM handheld. The copy is small and total. A copy is a copy: nothing in the file knows or cares which machine it lands on.',
+      'Now, run the same command shape everywhere — java WelcomeStc — and watch each launcher do the same job. It spins one JVM instance of its own, verifies the same bytes, loads the same class, calls the same main.',
+      'Check the outputs side by side: three terminals, three lines reading Sahyadri Trek Club - 5 members, 3 trails. That is 40 characters on each, identical character for character — including the hyphen and the comma.',
+      'Hence the census the platform pins: 3 runs, 1 identical output. And the machine code that actually moved each processor’s pins? It was never in the file at all. Each machine’s JIT wrote its own, in memory, during the run.',
     ],
-    answer: 'Compiled once, copied as the same bytes to three architectures — Linux x64, Windows x64, Linux ARM — the one class file prints the same 40-character banner on all three: 3 runs, 1 identical output.',
+    answer: 'Compiled once, then copied as the same bytes to three architectures — Linux x64, Windows x64, Linux ARM — the one class file prints the same 40-character banner on all three: 3 runs, 1 identical output.',
   },
   {
     kind: 'para',
-    text: 'Where the famous phrase earned its skeptics was not the file format but the layers above it. In the platform’s early years, the graphical libraries were the honest weak spot: a window that looked right on one host looked barely acceptable on another, and portability across user interfaces remained a running complaint. The class file itself kept its promise throughout — one file, three architectures, one output — and the census keeps the two claims apart. For the club’s banner, which never opens a window, the skeptic’s complaint never arrives: text on a terminal is the portable case, and the 40 characters print identically every time.',
+    text: 'Where did the famous phrase earn its skeptics? Not in the file format — in the layers above it. In the platform’s early years, the graphical libraries were the honest weak spot. A window that looked right on one host looked barely acceptable on another. Portability across user interfaces stayed a running complaint for years. But the class file itself kept its promise throughout — one file, three architectures, one output — and the census keeps the two claims apart. For the club’s banner, the skeptic’s complaint never even arrives. The banner never opens a window. Text on a terminal is the portable case, and the 40 characters print identically every time.',
   },
   {
     kind: 'para',
-    text: 'The property that lets one file serve three processors has a name: architecture neutrality. The class file carries no machine code — zero bytes of it — because machine code is exactly the part of a program that cannot travel: x86-64 code is gibberish to an ARM chip, and vice versa. So javac emits instructions for an architecture that is neutral by not existing, and each JVM supplies the missing machine-specific code itself, at load and run time, through its just-in-time compiler — the JIT — which translates hot bytecode into the host processor’s own instructions, in memory, while the program runs. The idea was not new even in the 1990s — Lisp, Smalltalk and Pascal systems had compiled to virtual machines for years — but Java carried it to the mainstream. And the bet is priced both ways, as every bet in this book will be: the file gains the ability to run anywhere, and loses the ability to do anything at all without a JVM to host it.',
+    text: 'The property that lets one file serve three processors has a name: **architecture neutrality**. The class file carries no machine code — zero bytes of it. Why? Because machine code is exactly the part of a program that cannot travel. x86-64 code is gibberish to an ARM chip. ARM code is gibberish right back. So javac emits instructions for an architecture that is neutral by not existing, and each JVM supplies the missing machine-specific code itself, at load and run time, through its **just-in-time compiler** — the **JIT** — which translates hot bytecode into the host processor’s own instructions, in memory, while the program runs. Was the idea new? Not even in the 1990s — Lisp, Smalltalk and Pascal systems had compiled to virtual machines for years. Java carried it to the mainstream. And the bet is priced both ways, as every bet in this book will be. The file gains the ability to run anywhere. It loses the ability to do anything at all without a JVM to host it.',
   },
   {
     kind: 'para',
-    text: 'The contract’s honest edges should be stated now, before the services census oversells them. The JVM promises that a valid class file runs and runs identically; it does not promise that it runs fast, or that memory is reclaimed at any particular moment, or that two threads see events in the order you happened to write them. Performance is a service, not a promise — the JIT ladder of the next section is engineering effort spent making the promise affordable. None of those caveats weaken the contract; they locate it. The guarantees are about meaning and safety, and the machinery that provides them is what the next section counts.',
+    text: 'The contract’s honest edges should be stated now, before the services census oversells them. The JVM promises that a valid class file runs, and runs identically. It does not promise that it runs fast. It does not promise that memory is reclaimed at any particular moment. It does not promise that two threads see events in the order you happened to write them. Performance is a service, not a promise — the JIT ladder of the next section is engineering effort spent making the promise affordable. Do those caveats weaken the contract? No. They locate it. The guarantees are about meaning and safety, and the machinery that provides them is what the next section counts.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The contract’s division of labour',
-    text: 'Three jobs, three parties, no overlaps. The compiler checks the language: is this source legal Java? The verifier checks the bytes: is this file a legal class? The JIT supplies the machine: what code should this processor actually run? When the banner prints on three machines, nobody did all three jobs — javac did the first once, and each JVM does the other two on every run. Exam questions live exactly on these seams: which party catches which error, and when. The compiler catches illegal source at compile time; the JVM catches invalid bytes at load time; the hardware never sees either.',
+    text: 'Three jobs, three parties, no overlaps. The compiler checks the language: is this source legal Java? The verifier checks the bytes: is this file a legal class? The JIT supplies the machine: what code should this processor actually run? Now watch the banner print on three machines. Nobody did all three jobs. javac did the first job once. Each JVM does the other two on every run. Exam questions live exactly on these seams: which party catches which error, and when? Here is the answer key. The compiler catches illegal source at compile time. The JVM catches invalid bytes at load time. The hardware never sees either.',
   },
   {
     kind: 'table',
@@ -303,29 +303,29 @@ export const blocks11b: Block[] = [
     items: [
       {
         term: 'Verifier',
-        def: 'The JVM’s gatekeeper: four ordered passes — file shape, pool and hierarchy, bytecode structure, dataflow — that check a class file before the first instruction executes. A file that fails any pass never runs.',
+        def: 'The JVM’s gatekeeper. It runs four passes in order — file shape, pool and hierarchy, bytecode structure, dataflow — and it checks a class file before the first instruction executes. A file that fails any pass never runs. Never.',
       },
       {
         term: 'Class loader',
-        def: 'The JVM subsystem that finds, reads and links class files. Under parent delegation, a loader asks its parent first; the application loader, which reads your classpath, is the last to try.',
+        def: 'The JVM’s part that finds, reads and links class files. Under parent delegation, a loader asks its parent first. The application loader — the one that reads your classpath — is the last to try, and that order keeps the platform’s own classes safe.',
       },
       {
         term: 'Architecture-neutral',
-        def: 'The class file’s property of naming no processor: it contains bytecode only, never machine code, so the same bytes are at home on any architecture — provided a JVM is installed there.',
+        def: 'The class file’s property of naming no processor. It contains bytecode only, never machine code, so the same bytes are at home on any architecture — provided a JVM is installed there to host them.',
       },
       {
         term: 'Write-once-run-anywhere',
-        def: 'The priced marketing phrase for the contract: compile once to a class file, and every JVM — on any architecture — runs those same bytes with identical output.',
+        def: 'The priced marketing phrase for the contract. Compile once to a class file, and every JVM — on any architecture — runs those same bytes with identical output. The price: without a JVM, the file does nothing at all.',
       },
       {
         term: 'Just-in-time (JIT) compiler',
-        def: 'The JVM service that translates bytecode into the host machine’s own instructions at load and run time, in memory, favouring hot methods. The class file stays free of machine code precisely because the JIT exists.',
+        def: 'The JVM service that translates bytecode into the host machine’s own instructions at load and run time, in memory, favouring hot methods — the ones that run again and again. The class file stays free of machine code precisely because the JIT exists.',
       },
     ],
   },
   {
     kind: 'para',
-    text: 'That is the contract read end to end: two promises, four gate passes, one delegation walk, three machines, one banner. What remains of lesson 1.1 is the question a census naturally raises. If the JVM is checking and loading and compiling and scheduling and policing, what exactly is the full list of services it performs while the club’s program runs? That list — the runtime services census — is the next section, and it is five items long.',
+    text: 'That is the contract, read end to end: two promises, four gate passes, one delegation walk, three machines, one banner. What remains of lesson 1.1 is the question a census naturally raises. If the JVM is checking and loading and compiling and scheduling and policing — what exactly is the full list of services it performs while the club’s program runs? That list is the runtime services census. It is the next section, and it is five items long.',
   },
 ]
 
@@ -446,42 +446,42 @@ export const blocks11c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'A JVM at work is not a single act but a bench of services, and the bench’s census is pinned at five: class loading plus verification, garbage collection, just-in-time compilation, thread scheduling, and security. You have already queued at the first window as the contract’s machinery; the other four are what the JVM is doing while your code runs, whether or not you asked. Walk the bench window by window. For each service, one paragraph says what the JVM does for the club’s program — and names the theory owner, because in every case the theory belongs to the Operating Systems book, and this book owns only the exercise of it.',
+    text: 'A JVM at work is not a single act. It is a bench of services — like a counter with five windows — and the bench’s census is pinned at five: class loading plus verification, garbage collection, just-in-time compilation, thread scheduling, and security. You have already queued at the first window; that window was the contract’s machinery. The other four are what the JVM is doing while your code runs, whether or not you asked. So let us walk the bench, window by window. For each service, one paragraph says what the JVM does for the club’s program. And each paragraph names the theory owner, because in every case the theory belongs to the Operating Systems book. This book owns only the exercise of it.',
   },
   {
     kind: 'figure',
-    caption: 'The JVM as a bench of five service windows. Window 1 — class loading + verification: the delegation walk and the four passes before the first instruction. Window 2 — garbage collection: abandoned records reclaimed, no free calls. Window 3 — JIT compilation, with the three-tier ladder inside, interpreter → C1 → C2, hot methods promoted. Window 4 — thread scheduling: many Java threads onto few cores. Window 5 — security: verified bytecode, loader walls, permission checks. Each window carries a dashed tag naming the Operating Systems book as the theory owner.',
+    caption: 'The JVM drawn as a bench of five service windows. Window 1 — class loading + verification: the delegation walk, and the four passes before the first instruction. Window 2 — garbage collection: abandoned records reclaimed automatically, with no free calls. Window 3 — JIT compilation, with the three-tier ladder inside: interpreter → C1 → C2, hot methods promoted. Window 4 — thread scheduling: many Java threads mapped onto few cores. Window 5 — security: verified bytecode, loader walls, permission checks. Every window carries a dashed tag naming the Operating Systems book as the theory owner.',
     svg: jav11BenchSvg(),
   },
   {
     kind: 'para',
-    text: 'Window one, class loading and verification, is the contract made visible. The loader’s delegation walk finds and links every class the program names — and the census card names more than itself before it prints anything: through the walk of Illustration 1 it touches String, System and PrintStream from the platform, each found by a parent loader, each gated by the same four passes as the club’s own class. The theory owner is the Operating Systems book: its process material owns what a loader is and what linking means, and the JVM does not reinvent that theory — it exercises it, in its own house, on its own file format.',
+    text: 'Window one, class loading and verification, is the contract made visible. The loader’s delegation walk finds and links every class the program names. And look — the census card names more than itself before it prints anything. Through the walk of Illustration 1 it touches String, System and PrintStream from the platform. Each is found by a parent loader. Each is gated by the same four passes as the club’s own class. No favourites. The theory owner is the Operating Systems book: its process material owns what a loader is and what linking means. The JVM does not reinvent that theory. It exercises it — in its own house, on its own file format.',
   },
   {
     kind: 'para',
-    text: 'Window two is garbage collection. Every object the program creates lives on the heap — the JVM’s managed memory — and when nothing references an object any more, the object is garbage, and the collector reclaims its space automatically. The ledger picture: over the 2026 season the club’s booking program builds 12 trip records, and when a trip is cancelled and its record is dropped, no member writes a line to free it — the collector notices the abandonment and sweeps. The theory owner is Operating Systems again, whose memory material owns allocation and reclamation. The honest price column — collectors charge pauses, and the C comparison that makes automatic reclamation a bet worth pricing — is lesson 1.2’s ledger, walked there with two columns.',
+    text: 'Window two is **garbage collection**. Every object the program creates lives on the **heap** — the JVM’s managed memory, its own tidy storeroom. When nothing references an object any more, the object is garbage, and the collector reclaims its space automatically. Here is the ledger picture. Over the 2026 season, the club’s booking program builds 12 trip records. A trip is cancelled; its record is dropped. Does any member write a line to free it? No. The collector notices the abandonment and sweeps. The theory owner is Operating Systems again — its memory material owns allocation and reclamation. And the honest price column? Collectors charge pauses, and the C comparison that makes automatic reclamation a bet worth pricing is lesson 1.2’s ledger, walked there with two columns.',
   },
   {
     kind: 'para',
-    text: 'Window three is just-in-time compilation, and it has a ladder inside. Tier zero is the interpreter — the executor of Illustration 1’s walk, fetching bytecode instructions one at a time and doing what they say. Interpretation is correct and slow, so the JVM watches. A method that runs hot — a booking loop that processes every trip of a season, not a banner that prints once — is promoted: first to C1, a fast, conservative compiler, and then, if the heat persists, to C2, the deep optimiser. Three tiers, promotions upward, hot methods the currency. This window is also where the platform’s performance claim honestly lives: a compiler that watches running code knows things a compile-time compiler cannot — it can see which methods stay hot, and it can inline a call it observes is never overridden, undoing that optimisation later if a new class arrives. And the theory owner is, once more, the OS book: the JIT’s compiler threads are themselves threads the operating system schedules.',
+    text: 'Window three is just-in-time compilation, and it has a ladder inside. Tier zero is the **interpreter** — the executor of Illustration 1’s walk. It fetches bytecode instructions one at a time and does what they say. Interpretation is correct, and slow. So the JVM watches. A method that runs **hot** — a booking loop that processes every trip of a season, not a banner that prints once — is promoted. First to C1, a fast, conservative compiler. Then, if the heat persists, to C2, the deep optimiser. Three tiers. Promotions go upward, and hot methods are the currency. This window is also where the platform’s performance claim honestly lives. A compiler that watches running code knows things a compile-time compiler cannot. It can see which methods stay hot. It can inline a call it observes is never overridden — and undo that optimisation later if a new class arrives. And the theory owner is, once more, the OS book: the JIT’s compiler threads are themselves threads the operating system schedules.',
   },
   {
     kind: 'para',
-    text: 'Window four is thread scheduling. Java exposes threads — independent flows of execution inside one program — in the language and in its library, and a JVM typically maps many Java threads onto the few cores the operating system grants the process, coordinating who runs when. The club’s booking counter is the standing preview: two members confirming the same tent allocation from two phones is exactly the race this service makes possible, and chapter 7 prices it in full. But the algorithm that chooses which thread runs on which core is not this book’s to teach: CPU scheduling is Operating Systems ground, cross-referenced there and exercised here. The JVM is a heavy, permanent client of the OS scheduler; it is never a replacement for it.',
+    text: 'Window four is thread scheduling. A **thread** is an independent flow of work inside one program — one more pair of hands at the same table. Java exposes threads in the language and in its library, and a JVM typically maps many Java threads onto the few cores the operating system grants the process, coordinating who runs when. The club’s booking counter is the standing preview: two members confirming the same tent allocation from two phones is exactly the race this service makes possible, and chapter 7 prices it in full. But the algorithm that chooses which thread runs on which core is not this book’s to teach. CPU scheduling is Operating Systems ground — cross-referenced there, exercised here. The JVM is a heavy, permanent client of the OS scheduler. It is never a replacement for it.',
   },
   {
     kind: 'para',
-    text: 'Window five is security — the bench’s police, built entirely from walls this lesson has already raised. Bytecode the verifier has certified cannot jump mid-instruction, forge a type, or overflow the operand stack; the loader hierarchy means application code cannot quietly replace the platform’s own classes; and file or network access goes through the platform’s permission checks, not around them. The classic moves of hostile code — overrunning the runtime stack, corrupting memory outside its process space, reading or writing files without permission — are exactly the moves these walls close. Honest history keeps the census clean: the browser-sandbox era that first made these checks famous died with the browser plug-ins, and lesson 1.2 walks that history — but the in-JVM checks themselves stayed, and they are what the fifth window still staffs.',
+    text: 'Window five is security — the bench’s police, built entirely from walls this lesson has already raised. Bytecode the verifier has certified cannot jump mid-instruction. It cannot forge a type. It cannot overflow the operand stack. The loader hierarchy means application code cannot quietly replace the platform’s own classes. And file or network access goes through the platform’s permission checks, not around them. The classic moves of hostile code — overrunning the runtime stack, corrupting memory outside its process space, reading or writing files without permission — are exactly the moves these walls close. Honest history keeps the census clean: the browser-sandbox era that first made these checks famous died with the browser plug-ins, and lesson 1.2 walks that history. But the in-JVM checks themselves stayed. They are what the fifth window still staffs.',
   },
   {
     kind: 'para',
-    text: 'Read the banner’s walk once more, now as a bench customer. The loader found and linked the classes; the verifier passed the file through its gate; the interpreter — tier zero — fetched getstatic, then ldc, then invokevirtual, pushing and popping the operand stack exactly as Illustration 1 traced; the printed line went out through platform code that was itself loaded, verified and, by then, compiled. Nothing in that sentence required a second program, a superuser, or any ceremony at all. That is the platform’s quietest promise: the machinery is there before you ask for it, and it is the same machinery on every machine.',
+    text: 'Now read the banner’s walk once more — this time as a bench customer. The loader found and linked the classes. The verifier passed the file through its gate. The interpreter, tier zero, fetched getstatic, then ldc, then invokevirtual, pushing and popping the operand stack exactly as Illustration 1 traced. And the printed line went out through platform code that was itself loaded, verified and, by then, compiled. Notice what that sentence never needed: a second program, a superuser, or any ceremony at all. That is the platform’s quietest promise. The machinery is there before you ask for it, and it is the same machinery on every machine.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'What the exams pin from this seat',
-    text: 'The platform census is standing exam ground on every register this book serves. The AP CS A course asks less about the JVM’s interior than about the compile–run distinction — what javac produces, what java consumes — and that distinction anchors its unit on program building. The OCA/OCP registers go further: the roles of compiler, bytecode and JVM, the magic number, architecture neutrality, and the services census appear as pinned facts, and role questions — which party checks what, and when — are routine. Predict-the-output questions begin in chapter 2 with types and operators; find-the-bug questions land later, at equality and concurrency. Know the census cold: three parties, four magic bytes, five services, three tiers.',
+    text: 'The platform census is standing exam ground on every register this book serves. The AP CS A course asks less about the JVM’s interior than about the compile–run distinction — what javac produces, what java consumes — and that distinction anchors its unit on program building. The OCA/OCP registers go further. The roles of compiler, bytecode and JVM, the magic number, architecture neutrality, and the services census appear as pinned facts. Role questions — which party checks what, and when — are routine. Predict-the-output questions begin in chapter 2, with types and operators. Find-the-bug questions land later, at equality and concurrency. Know the census cold: three parties, four magic bytes, five services, three tiers.',
   },
   {
     kind: 'heading',
@@ -489,15 +489,15 @@ export const blocks11c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Strip the reverence and say plainly what the JVM is: a program. A large, careful, ordinary program, installed per machine like any other, written by engineers who eat and sleep. Its promise is kept by doing work — parse the file, check the bytes, link the classes, interpret the instructions, compile the hot paths, schedule the threads, collect the garbage, police the walls — and every one of those verbs costs something somewhere. That is the honest shape of the contract: not magic, but an engineering ledger with entries on both sides. Write once, run anywhere is true the way a bridge is true — because somebody paid for it, and keeps paying, every run.',
+    text: 'Strip away the reverence and say it plainly: the JVM is a program. A large, careful, ordinary program, installed per machine like any other, written by engineers who eat and sleep. Its promise is kept by doing work. Parse the file. Check the bytes. Link the classes. Interpret the instructions. Compile the hot paths. Schedule the threads. Collect the garbage. Police the walls. Every one of those verbs costs something somewhere. That is the honest shape of the contract: not magic, but an engineering ledger with entries on both sides. Write once, run anywhere is true the way a bridge is true — because somebody paid for it, and keeps paying, every run.',
   },
   {
     kind: 'para',
-    text: 'Where the chapter goes next. The contract had to be bought, and the buyers left a ledger: the design bets — the removals from C++, the collector, the interfaces, the checked exceptions — are lesson 1.2’s price list, walked bet by bet with two columns each, problem solved and price charged. Your first program through the real toolchain — every file-name law, every diagnostic, the six-tool census — is lesson 1.3’s walk, and the unit review redraws the whole map from memory. Beyond this chapter waits chapter 2 and the language proper: types with fixed sizes and honest two-worlds behaviour — where the digital-logic book’s two-worlds honesty echoes in every primitive — operators, control flow, strings, arrays. That is the ground the AP CS A course builds on, and the doorstep to everything else in this book.',
+    text: 'Where does the chapter go next? The contract had to be bought, and the buyers left a ledger. The design bets — the removals from C++, the collector, the interfaces, the checked exceptions — are lesson 1.2’s price list, walked bet by bet with two columns each: problem solved, price charged. Your first program through the real toolchain — every file-name law, every diagnostic, the six-tool census — is lesson 1.3’s walk, and the unit review redraws the whole map from memory. Beyond this chapter waits chapter 2 and the language proper: types with fixed sizes and honest two-worlds behaviour — the digital-logic book’s two-worlds honesty echoing in every primitive — then operators, control flow, strings, arrays. That is the ground the AP CS A course builds on, and the doorstep to everything else in this book.',
   },
   {
     kind: 'para',
-    text: 'Carry away the census, because the rest of the book assumes it without repeating it. One banner, 40 characters. One compile, one class file, one output line. Four magic bytes, 0xCAFEBABE, checked before anything else in the file is trusted. Two promises: the compiler’s — bytecode only — and the JVM’s — any valid class file runs. Three machines, Linux x64, Windows x64 and Linux ARM, and one identical output across all three. Five runtime services. Three JIT tiers, hot methods climbing. And one operand stack that never, in the banner walk, holds more than two values.',
+    text: 'Carry away the census, because the rest of the book assumes it without repeating it. One banner, 40 characters. One compile, one class file, one output line. Four magic bytes, 0xCAFEBABE, checked before anything else in the file is trusted. Two promises: the compiler’s — bytecode only — and the JVM’s — any valid class file runs. Three machines — Linux x64, Windows x64 and Linux ARM — and one identical output across all three. Five runtime services. Three JIT tiers, hot methods climbing. And one operand stack that never, in the banner walk, holds more than two values. That is the whole map. Keep it in your pocket.',
   },
   {
     kind: 'quiz',
@@ -513,7 +513,7 @@ export const blocks11c: Block[] = [
           'It asks the compiler to verify the source file before the class file is read.',
         ],
         answer: 3,
-        explain: 'java is the launcher, and the launcher’s whole job is the doorway: spin up one JVM instance, hand it the main class WelcomeStc, and have the JVM call main — that is option 3, the pinned wording. Option 0 confuses the launcher with the compiler: javac already produced the class file, and nothing recompiles it at run time. Option 1 invents a disk artifact: the JIT does translate bytecode into machine code, but in memory, during the run — nothing machine-specific is ever written back. Option 2 is the source-interpretation misconception: the launcher never reads the .java file at all. Option 4 swaps the parties’ duties: it is the JVM’s verifier that checks the class file’s bytes, not the compiler re-checking source at launch time.',
+        explain: 'java is the launcher, and the launcher’s whole job is the doorway. It spins up one JVM instance, hands it the main class WelcomeStc, and the JVM calls main — that is option 3, the pinned wording. Option 0 swaps the launcher for the compiler: javac already produced the class file, and nothing recompiles it at run time. Option 1 invents a disk artifact. The JIT does translate bytecode into machine code — but in memory, during the run, and nothing machine-specific is ever written back. Option 2 is the classic misconception: the launcher never reads the .java file at all. Option 4 swaps the parties’ duties. It is the JVM’s verifier that checks the class file’s bytes, not the compiler re-checking source at launch time.',
       },
       {
         q: 'Which statement about the file WelcomeStc.class is true?',
@@ -525,7 +525,7 @@ export const blocks11c: Block[] = [
           'Its first four bytes are the magic number 0xCAFEBABE, and the rest of the file is bytecode — the JVM’s instructions, never the host’s machine code.',
         ],
         answer: 4,
-        explain: 'Option 4 states the pinned census: the JVM specification fixes 0xCAFEBABE as the first four bytes of every class file, and the file’s executable content is bytecode — the JVM’s stack-oriented instruction set — with zero bytes of any processor’s machine code in it. Option 0 fails because machine code is exactly what the file must not contain if one file is to run on three architectures. Option 1 fails because the class file carries no source and the launcher never recompiles: the compiled bytes travel alone. Option 2 fails because a copy is a copy — the same bytes run unchanged on Linux x64, Windows x64 and Linux ARM. Option 3 fails because the instructions live in the file: the getstatic, ldc, invokevirtual trio is right there in the bytecode, and javac keeps nothing back.',
+        explain: 'Option 4 states the pinned census. The JVM specification fixes 0xCAFEBABE as the first four bytes of every class file, and the file’s executable content is bytecode — the JVM’s stack-oriented instruction set — with zero bytes of any processor’s machine code in it. Option 0 fails because machine code is exactly what the file must not contain, if one file is to run on three architectures. Option 1 fails because the class file carries no source, and the launcher never recompiles: the compiled bytes travel alone. Option 2 fails because a copy is a copy — the same bytes run unchanged on Linux x64, Windows x64 and Linux ARM. Option 3 fails because the instructions live in the file: the getstatic, ldc, invokevirtual trio is right there in the bytecode, and javac keeps nothing back.',
       },
       {
         q: 'When does the verifier examine a class file’s bytecode?',
@@ -537,7 +537,7 @@ export const blocks11c: Block[] = [
           'Never at run time — the compiler already checked everything, so the JVM trusts the file.',
         ],
         answer: 0,
-        explain: 'The contract’s timing clause pins it: the verifier checks the file before the first instruction executes, and pass 4’s dataflow analysis proves the whole method’s future before the interpreter fetches instruction zero — that is why option 0 is right. Option 1 inverts the design: there is no learning run, and skipping checks on later runs would reopen exactly the attack surface the verifier exists to close. Option 2 ties verification to an optional profile, but the gate is unconditional for every loaded class. Option 3 misunderstands portability: each JVM verifies the bytes itself, whatever any other machine concluded. Option 4 trusts a party the contract deliberately does not trust: the labour is divided — javac checks source, the JVM checks bytes — precisely because a class file may come from anywhere.',
+        explain: 'The contract’s timing clause pins it. The verifier checks the file before the first instruction executes, and pass 4’s dataflow analysis proves the whole method’s future before the interpreter fetches instruction zero — that is why option 0 is right. Option 1 turns the design upside down: there is no learning run, and skipping checks on later runs would reopen exactly the attack surface the verifier exists to close. Option 2 ties verification to an optional profile, but the gate is unconditional for every loaded class. Option 3 misunderstands portability: each JVM verifies the bytes itself, whatever any other machine concluded. Option 4 trusts a party the contract deliberately does not trust. The labour is divided — javac checks source, the JVM checks bytes — precisely because a class file may come from anywhere.',
       },
       {
         q: 'A method runs so often that the JIT promotes it. What is the promotion ladder, and what travels up it?',
@@ -549,7 +549,7 @@ export const blocks11c: Block[] = [
           'C1 → C2 → C3, three native compilers, with cold methods starting in C3.',
         ],
         answer: 2,
-        explain: 'The pinned tier census is three rungs: tier zero, the interpreter; then C1, the fast, conservative compiler; then C2, the deep optimiser — and what climbs is a hot method, promoted tier by tier, which makes option 2 correct. Option 0 stands the ladder upside down: promotion goes up from interpreter to C1 to C2, and the pinned census describes promotions, not demotions. Option 1 describes the compile–run pipeline of lesson 1.1’s second section, not the JIT ladder, and the ladder’s work happens at run time, not compile time. Option 3 confuses services: the verifier gates code and the collector reclaims memory, but neither is a compilation tier. Option 4 invents a third compiler and inverts the cold start: every method, cold or hot, begins interpreted, in tier zero.',
+        explain: 'The pinned tier census is three rungs: tier zero, the interpreter; then C1, the fast, conservative compiler; then C2, the deep optimiser. And what climbs is a hot method, promoted tier by tier — which makes option 2 correct. Option 0 stands the ladder upside down: promotion goes up, from interpreter to C1 to C2, and the pinned census describes promotions, not demotions. Option 1 describes the compile–run pipeline of lesson 1.1’s second section, not the JIT ladder — and the ladder’s work happens at run time, not compile time. Option 3 confuses services: the verifier gates code and the collector reclaims memory, but neither is a compilation tier. Option 4 invents a third compiler and flips the cold start: every method, cold or hot, begins interpreted, in tier zero.',
       },
       {
         q: 'The club compiles WelcomeStc once on Asha’s Linux x64 laptop and copies only the class file to Bala’s Windows x64 desktop and Chetan’s Linux ARM handheld. What happens on all three machines?',
@@ -561,7 +561,7 @@ export const blocks11c: Block[] = [
           'Windows refuses the file, because 0xCAFEBABE is a Linux-specific marker.',
         ],
         answer: 1,
-        explain: 'The write-once census is pinned: one compile, one class file whose bytes name no processor, and the same bytes running on Linux x64, Windows x64 and Linux ARM — three runs, one identical 40-character output — so option 1 is right, and its second clause names the mechanism: architecture neutrality is affordable because each JVM’s JIT translates the bytecode into that machine’s own instructions in memory during the run. Option 0 fails on the pinned census: no recompilation happens, and no compiler is ever installed on the visiting machines. Option 2 fails because the banner’s 40 characters print identically, character for character, on every machine — that is the contract, not a hope. Option 3 contradicts the file’s neutrality: the class file is never rewritten. Option 4 misreads the magic number: 0xCAFEBABE is the platform-wide signature of a class file, fixed by the JVM specification for every operating system.',
+        explain: 'The write-once census is pinned. One compile; one class file whose bytes name no processor; and the same bytes running on Linux x64, Windows x64 and Linux ARM — three runs, one identical 40-character output. So option 1 is right, and its second clause names the mechanism: architecture neutrality is affordable because each JVM’s JIT translates the bytecode into that machine’s own instructions, in memory, during the run. Option 0 fails on the pinned census: no recompilation happens, and no compiler is ever installed on the visiting machines. Option 2 fails because the banner’s 40 characters print identically, character for character, on every machine — that is the contract, not a hope. Option 3 contradicts the file’s neutrality: the class file is never rewritten. Option 4 misreads the magic number: 0xCAFEBABE is the platform-wide signature of a class file, fixed by the JVM specification for every operating system.',
       },
     ],
   },
@@ -573,23 +573,23 @@ export const blocks11c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'The 2026 season ledger records 12 trips over the club’s 3 trails, and the heights file lists Kalsubai at 1,646 m and Rajgad at 1,318 m, with Harishchandragad at 1,422 m between them. (a) What is the spread between the club’s highest and lowest trails? (b) What is the honest mean number of trips per trail, and why does the club call it a first pin rather than a prophecy about rosters?',
+            q: 'The 2026 season ledger records 12 trips over the club’s 3 trails. The heights file lists Kalsubai at 1,646 m and Rajgad at 1,318 m, with Harishchandragad at 1,422 m between them. (a) What is the spread between the club’s highest and lowest trails? (b) What is the honest mean number of trips per trail — and why does the club call it a first pin rather than a prophecy about rosters?',
             solution: [
-              'Take the three pinned elevations in order: Kalsubai at 1,646 m — the highest point the club touches — Harishchandragad at 1,422 m, and Rajgad at 1,318 m, the lowest of the three.',
+              'Take the three pinned heights in order: Kalsubai at 1,646 m — the highest point the club touches — then Harishchandragad at 1,422 m, then Rajgad at 1,318 m, the lowest of the three.',
               'So, the spread between highest and lowest is $1{,}646 - 1{,}318 = 328$ m — the vertical census of the club’s trail set, with Harishchandragad’s 1,422 m sitting inside it.',
               'Now, the season mean: 12 trips shared over 3 trails gives $12 \\div 3 = 4$ trips per trail — an exactly even average.',
-              'Check the honesty clause: an even mean is what the arithmetic says, not what the world says, because real rosters are not even — the club records the mean as a first pin, a number to revise, not a law.',
-              'Hence: spread 328 m, mean 4 trips per trail — both numbers pinned, and both one step from the ledger that produced them.',
+              'Check the honesty clause: an even mean is what the arithmetic says, not what the world says — real rosters are not even. The club records the mean as a first pin, a number to revise, not a law.',
+              'Hence: spread 328 m, mean 4 trips per trail. Both numbers pinned, and both one step from the ledger that produced them.',
             ],
             answer: 'Spread $328$ m; honest mean $4$ trips per trail — an exactly even average the ledger records as a first pin, not a prophecy.',
           },
           {
-            q: 'Name the three parties of the JVM’s contract and state each party’s single promise. Which party actually executes the banner statement — and inside which of the two commands?',
+            q: 'Name the three parties of the JVM’s contract, and state each party’s single promise. Which party actually executes the banner statement — and inside which of the two commands?',
             solution: [
               'Take the three parties in walk order: the compiler (javac), the class file (WelcomeStc.class), and the Java Virtual Machine.',
-              'So, the compiler’s promise is the narrowest: from conforming source it emits bytecode — and nothing else; no machine code, no operating system’s dialect, no processor’s instructions.',
+              'So, the compiler’s promise is the narrowest: from conforming source it emits bytecode, and nothing else — no machine code, no operating system’s dialect, no processor’s instructions.',
               'Now, the class file is the courier rather than a promiser: it carries the bytecode, its constant pool, and its four header bytes (CA FE BA BE) from the compiler’s side to the JVM’s side, unchanged.',
-              'Check the JVM’s promise: it runs any valid class file, verifying the file before the first instruction executes — and it is therefore the JVM, never javac, that executes the banner statement.',
+              'Check the JVM’s promise: it runs any valid class file, verifying the file before the first instruction executes. So it is the JVM — never javac — that executes the banner statement.',
               'Hence the command split: javac WelcomeStc.java only produces the file; java WelcomeStc spins one JVM instance, loads the main class, calls main — and the banner exists only inside the second command’s run.',
             ],
             answer: 'Compiler — bytecode only; class file — the courier of those bytes; JVM — runs any valid class file. The banner executes inside the JVM, launched by java.',
@@ -600,30 +600,30 @@ export const blocks11c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'For the banner statement, javap -c shows the trio getstatic, ldc, invokevirtual followed by a closing return. Trace the operand stack through the trio: what does each instruction push or pop, and what is the stack’s maximum depth during the walk?',
+            q: 'For the banner statement, javap -c shows the trio getstatic, ldc, invokevirtual, then a closing return. Trace the operand stack through the trio: what does each instruction push or pop, and what is the stack’s maximum depth during the walk?',
             solution: [
               'Take the trio in stream order, each with its stack effect: getstatic fetches a field, ldc loads a constant, invokevirtual calls a method.',
-              'So, getstatic reads the field System.out — a PrintStream object, the receiver of the call to come — and pushes it: the stack holds one value.',
-              'Now, ldc lifts the 40-character banner string from the class file’s constant pool and pushes it on top of the receiver: the stack holds two values, receiver below, argument above.',
-              'Check the call: invokevirtual pops both — the argument and the receiver — and hands them to println, which prints the banner, terminates the line, and returns void, pushing nothing back; the stack is empty before return runs.',
-              'Hence the maximum depth is 2 values, reached between ldc and invokevirtual — the walk touches the stack three times and never holds more than two values at once.',
+              'So, getstatic reads the field System.out — a PrintStream object, the receiver of the call to come — and pushes it. The stack holds one value.',
+              'Now, ldc lifts the 40-character banner string from the class file’s constant pool and pushes it on top of the receiver. The stack holds two values: receiver below, argument above.',
+              'Check the call: invokevirtual pops both — the argument and the receiver — and hands them to println. println prints the banner, terminates the line, and returns void, pushing nothing back; the stack is empty before return runs.',
+              'Hence the maximum depth is 2 values, reached between ldc and invokevirtual. The walk touches the stack three times, and never holds more than two values at once.',
             ],
             answer: 'getstatic pushes the receiver; ldc pushes the banner constant; invokevirtual pops both and println returns void — maximum stack depth 2.',
             figures: [
               {
-                caption: 'The operand stack in three snapshots: after getstatic, one value (the PrintStream receiver); after ldc, two values (receiver below, banner constant above); at invokevirtual, both popped, the line printed, the stack empty.',
+                caption: 'The operand stack in three snapshots: after getstatic, one value (the PrintStream receiver); after ldc, two values (the receiver below, the banner constant above); at invokevirtual, both popped — the line printed, the stack empty.',
                 svg: jav11StackSvg(),
               },
             ],
           },
           {
-            q: 'The club compiles WelcomeStc once on Asha’s Linux x64 laptop and copies the class file — the same bytes — to Bala’s Windows x64 desktop and Chetan’s Linux ARM handheld. Count the compiles, the class files, the runs, the distinct outputs, and the bytes of machine code in the file. Where does each machine’s machine code come from?',
+            q: 'The club compiles WelcomeStc once on Asha’s Linux x64 laptop, then copies the class file — the same bytes — to Bala’s Windows x64 desktop and Chetan’s Linux ARM handheld. Count the compiles, the class files, the runs, the distinct outputs, and the bytes of machine code in the file. Where does each machine’s machine code come from?',
             solution: [
               'Take the census as pinned: one source file, one run of javac, one class file — WelcomeStc.class — produced on Asha’s machine.',
               'So, the copies are copies: the same bytes on three machines means one class file in three physical places, identical to the byte, with zero recompiles — Bala and Chetan never run javac at all.',
               'Now, the runs: each machine executes java WelcomeStc — three launchers, three JVM instances, three runs of the same verified bytes.',
-              'Check the outputs side by side: three terminals, three lines reading Sahyadri Trek Club - 5 members, 3 trails — 40 characters each, identical character for character — so 3 runs yield 1 identical output.',
-              'Hence the machine-code census: the file contains 0 bytes of machine code — that is architecture neutrality — and each machine’s code is supplied by its own JVM’s JIT, in memory, during the run: x86-64 code on Asha’s and Bala’s machines, ARM code on Chetan’s.',
+              'Check the outputs side by side: three terminals, three lines reading Sahyadri Trek Club - 5 members, 3 trails — 40 characters each, identical character for character. So 3 runs yield 1 identical output.',
+              'Hence the machine-code census: the file contains 0 bytes of machine code — that is architecture neutrality. Each machine’s code is supplied by its own JVM’s JIT, in memory, during the run: x86-64 code on Asha’s and Bala’s machines, ARM code on Chetan’s.',
             ],
             answer: '1 compile · 1 class file (three identical copies) · 3 runs · 1 identical 40-character output · 0 bytes of machine code in the file — each machine’s JIT writes its own code, in memory.',
           },
@@ -635,28 +635,28 @@ export const blocks11c: Block[] = [
           {
             q: 'A JVM loads WelcomeStc.class. Put these five events in honest order, and justify the placement of the first: (i) the interpreter fetches instruction zero of main; (ii) the file’s first four bytes are checked; (iii) the dataflow of main is proven consistent; (iv) the class loader’s delegation walk resolves the platform classes the program names; (v) the banner prints. What happens to a file that fails any pass?',
             solution: [
-              'Take the contract’s timing clause first, because it fixes the whole frame: the verifier checks a class file before the first instruction executes — so every checking event precedes the first fetch.',
-              'So, the earliest event is (ii): the file’s first four bytes — CA FE BA BE, the magic number 0xCAFEBABE — are checked by the file-shape pass before anything else in the file is trusted.',
-              'Now, order the gate work: the delegation walk (iv) brings in WelcomeStc and the platform classes it names — String, System, PrintStream — and the verifier’s passes (iii), ending in the dataflow proof, certify the class; these two are neighbours in one loading-and-verifying phase, and both finish while instruction zero is still waiting.',
+              'Take the contract’s timing clause first, because it fixes the whole frame: the verifier checks a class file before the first instruction executes — so every checking event comes before the first fetch.',
+              'So, the earliest event is (ii): the file’s first four bytes — CA FE BA BE, the magic number 0xCAFEBABE — are checked by the file-shape pass, before anything else in the file is trusted.',
+              'Now, order the gate work: the delegation walk (iv) brings in WelcomeStc and the platform classes it names — String, System, PrintStream — and the verifier’s passes (iii), ending in the dataflow proof, certify the class. The two are neighbours in one loading-and-verifying phase, and both finish while instruction zero is still waiting.',
               'Check the execution boundary: only then does (i) happen — the interpreter, tier zero, fetches instruction zero, the getstatic of Illustration 1 — and the walk runs to its close, printing the banner, (v).',
-              'Hence the honest order is (ii), then the (iv)-and-(iii) gate phase, then (i), then (v); and a file that fails any pass never reaches tier zero — the class never runs at all.',
+              'Hence the honest order is (ii), then the (iv)-and-(iii) gate phase, then (i), then (v). And a file that fails any pass never reaches tier zero — the class never runs at all.',
             ],
             answer: '(ii) magic bytes first; then the loading-and-verifying gate phase — (iv) resolving, (iii) certifying; then (i) the first fetch; then (v) the banner. A failing file never runs.',
             figures: [
               {
-                caption: 'The verifier’s gate: the class file arrives, passes four ordered checks — file shape with the magic number 0xCAFEBABE, pool and hierarchy, each method’s bytecode structure, dataflow — and only then does the first instruction execute in tier 0; a failing file never reaches tier zero.',
+                caption: 'The verifier’s gate: the class file arrives and passes four ordered checks — file shape with the magic number 0xCAFEBABE, pool and hierarchy, each method’s bytecode structure, dataflow. Only then does the first instruction execute, in tier 0; a failing file never reaches tier zero.',
                 svg: jav11VerifySvg(),
               },
             ],
           },
           {
-            q: 'The club upgrades the program to print two banner lines — the members line and a new trails line — using two println statements in main. (a) What does javap -c now show, in instructions? (b) What is the operand stack’s maximum depth? (c) Which JIT tier executes both statements in a program that runs once, and why?',
+            q: 'The club upgrades the program to print two banner lines — the members line and a new trails line — using two println statements in main. (a) What does javap -c now show, in instructions? (b) What is the operand stack’s maximum depth? (c) Which JIT tier executes both statements in a program that runs once — and why?',
             solution: [
-              'Take the pattern from Illustration 1: each println statement compiles to the same trio — getstatic, ldc, invokevirtual — because the statement shape is identical; only the constant differs.',
+              'Take the pattern from Illustration 1: each println statement compiles to the same trio — getstatic, ldc, invokevirtual — because the statement shape is identical. Only the constant differs.',
               'So, two statements give two trios — getstatic, ldc, invokevirtual, getstatic, ldc, invokevirtual — and main still closes with exactly one return: $3 + 3 + 1 = 7$ instructions in all.',
-              'Now, the stack: each trio runs its own push–push–pop cycle, and because invokevirtual empties the stack before the next getstatic pushes, the maximum depth is still 2 — the second statement begins on an empty stack, exactly as the first did.',
-              'Check the tier census: the JIT ladder is interpreter → C1 → C2, promotions earned by heat, and a program that prints two lines and exits never runs any method hot — two executions are not heat.',
-              'Hence: (a) 7 instructions, two trios plus one return; (b) maximum stack depth 2; (c) tier zero, the interpreter, executes both statements — promotion is earned by frequency, and a run-once banner never earns it.',
+              'Now, the stack: each trio runs its own push–push–pop cycle. Because invokevirtual empties the stack before the next getstatic pushes, the maximum depth is still 2 — the second statement begins on an empty stack, exactly as the first did.',
+              'Check the tier census: the JIT ladder is interpreter → C1 → C2, promotions earned by heat — and a program that prints two lines and exits never runs any method hot. Two executions are not heat.',
+              'Hence: (a) 7 instructions — two trios plus one return; (b) maximum stack depth 2; (c) tier zero, the interpreter, executes both statements. Promotion is earned by frequency, and a run-once banner never earns it.',
             ],
             answer: '(a) 7 instructions — two getstatic/ldc/invokevirtual trios plus one return; (b) maximum operand-stack depth 2; (c) tier 0, the interpreter — a run-once program never gets hot enough to climb to C1 or C2.',
           },
@@ -827,10 +827,10 @@ export const lesson11: Lesson = {
     'the contract’s two sides: the compiler promises only bytecode; the JVM promises to run any valid class file, the verifier checking it BEFORE the first instruction executes',
   ],
   objectives: [
-    'walk the banner’s compile-run pipeline and name every artifact it produces',
+    'walk the banner’s compile–run pipeline and name every artifact it leaves behind',
     'read the class file’s opening bytes and say what the magic number certifies',
-    'tell javac and java apart by what each one does to the same file',
-    'recite the five runtime services and name the OS theory behind each',
+    'tell javac and java apart by what each one does with the same file',
+    'recite the five runtime services and name the OS-book theory behind each',
     'price write-once-run-anywhere on the three-machine census',
   ],
   prerequisites: [],

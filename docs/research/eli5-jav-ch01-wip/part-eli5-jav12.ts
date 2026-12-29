@@ -2,54 +2,54 @@ import type { Block, Lesson } from '../../src/data/library/types'
 export const blocks12a: Block[] = [
   {
     kind: 'heading',
-    text: 'Every language is a ledger of bets',
+    text: 'Every language makes bets — and every bet has a price',
   },
   {
     kind: 'para',
-    text: 'Every programming language is a ledger of bets. Its designers held beliefs about how programs actually break — which mistakes programmers make in a hurry, which machine limits bite hardest, who ends up paying for the repair — and they wrote those beliefs directly into the language. Asha, the Sahyadri Trek Club treasurer, prices the club’s 2026 season the same way: every decision on her ledger gets two columns, one for the problem it solves and one for the price it charges, and a line with an empty price column is a line she refuses to trust. This lesson reads Java the way Asha reads a season. A language advertised only through its benefit column is a brochure; a language read honestly is a ledger.',
+    text: 'Watch Asha work. She is the treasurer of the Sahyadri Trek Club, and she prices the club’s 2026 season on a ledger — a big book of choices, written line by line. Every line on her ledger gets two columns. One column names the problem the choice solves. The other names the price it charges. And a line with an empty price column? That is a line Asha refuses to trust. Every programming language is a ledger of bets too. Its designers held beliefs about how programs actually break — which mistakes programmers make in a hurry, which machine limits bite hardest, who ends up paying for the repair — and they wrote those beliefs directly into the language. This lesson reads Java the way Asha reads a season. A language advertised only through its benefit column is a brochure. A language read honestly is a ledger.',
   },
   {
     kind: 'para',
-    text: 'Java’s bets were written in 1995, and they were priced against one specific opponent: C++, the dominant systems language of that world. The designers at Sun believed that large programs break most often through memory misuse — pointers walked off the ends of arrays, memory freed while references to it still exist, leaks that grow quietly until the machine kneels — and that the people who pay are the maintainers, the programmers who arrive after the original author has moved on. Nearly every design decision priced in this lesson follows from that one belief. Lesson 1.1 covered the platform side of the story: the promises the compiler and the JVM each make about class files and bytecode. This lesson prices the language side — what the 1995 designers deleted, what they added in its place, and what each move cost.',
+    text: 'Java’s bets were written down in 1995. They were priced against one specific opponent: **C++**, the dominant systems language of that world. The designers at Sun believed that large programs break most often through memory misuse. Pointers walked off the ends of arrays. Memory freed while references to it still exist. Leaks that grow quietly until the machine kneels. And they believed the people who pay are the maintainers — the programmers who arrive after the original author has moved on. Nearly every design decision priced in this lesson follows from that one belief. Lesson 1.1 covered the platform side of the story: the promises the compiler and the JVM each make about class files and bytecode. This lesson prices the language side. What did the 1995 designers delete? What did they add in its place? And what did each move cost?',
   },
   {
     kind: 'para',
-    text: 'Who pays decides how a bet is priced. A language that believes programmers pay prices for convenience; a language that believes maintainers pay prices for legibility and safety, even when the original author must write a little more. Java priced almost everything for the maintainer: the recovery list a caller must write, the exception that cannot be quietly ignored, the array access that cannot be skipped are all bills sent to the author to spare the reader. Keep that asymmetry in mind through the whole ledger. It is the clearest signature of the 1995 design, and it explains both why Java programs read so uniformly and why Java code is so often accused of ceremony.',
+    text: 'Who pays decides how a bet is priced. If you pay for your own messes, you can write quickly. If strangers pay for your messes, you must write carefully. A language that believes programmers pay will price for convenience. A language that believes maintainers pay will price for legibility and safety — even when the original author must write a little more. Java priced almost everything for the maintainer. The recovery list a caller must write. The exception that cannot be quietly ignored. The array access that cannot be skipped. These are all bills sent to the author, to spare the reader. Keep that asymmetry in mind through the whole ledger. It is the clearest signature of the 1995 design. It explains why Java programs read so uniformly. And it explains why Java code is so often accused of **ceremony** — extra written steps, kept for safety, not for fun.',
   },
   {
     kind: 'callout',
     tone: 'historical',
     title: 'Oak, 1991 — the four-year road to Java',
-    text: 'The language that became Java was born at Sun Microsystems in 1991, where a group led by James Gosling set out to build a language for consumer electronics — set-top boxes and remote controls, machines with little memory and, worse for a language writer, no agreement on which processor would sit inside them. Small code and no architecture allegiance pushed the team toward a language that compiled to intermediate code for a virtual machine. Gosling called the language Oak. It was renamed Java, and the renamed language was shown to the world at the SunWorld gathering in 1995 — four years from first sketch to launch, with a good part of the middle spent failing to sell the original consumer-electronics idea. The name changed; the architecture-neutral bet underneath it never did.',
+    text: 'The language that became Java was born at Sun Microsystems in 1991. A group led by James Gosling set out to build a language for consumer electronics — set-top boxes and remote controls. Those machines had little memory. And worse, for a language writer, nobody could agree which processor would sit inside them. Small code and no architecture allegiance pushed the team toward one clever trick. The language would compile to intermediate code — a half-way code, between source and machine — for a virtual machine, a pretend computer done in software. Gosling called the language Oak. It was renamed Java. And the renamed language was shown to the world at the SunWorld gathering in 1995 — four years from first sketch to launch, with a good part of the middle spent failing to sell the original consumer-electronics idea. The name changed. The architecture-neutral bet underneath it never did.',
   },
   {
     kind: 'para',
-    text: 'The first business plan died, and this book will not pretend otherwise. Java’s 1995 launcher was the applet — a small program shipped inside a web page and executed by the browser itself, so that a visitor needed no installation, only a Java-enabled browser. Had our club existed then, a live trail-map applet on the club page would have been the obvious use. The applet bet died with the browser plug-ins: browser vendors, burned by a long run of security incidents, removed the machinery that executed downloaded code, and delivering Java programs through a browser is now a distant memory. What survived is the interesting part. The platform bets — bytecode, garbage collection, memory safety — never depended on the browser, and they are the reason the language is still with us as the club year 2026 runs.',
+    text: 'The first business plan died, and this book will not pretend otherwise. Java’s 1995 launcher was the **applet** — a small program shipped inside a web page and run by the browser itself. A visitor needed no installation. Only a Java-enabled browser. Had our club existed then, a live trail-map applet on the club page would have been the obvious use. The applet bet died with the browser plug-ins. Browser vendors, burned by a long run of security incidents, removed the machinery that ran downloaded code. Delivering Java programs through a browser is now a distant memory. What survived is the interesting part. The platform bets — bytecode, garbage collection, memory safety — never depended on the browser. They are the reason the language is still with us as the club year 2026 runs.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'design bet',
-        def: 'a decision written into a language that trades a real problem for a real price; every bet in this lesson carries both columns, and a claim with no price column is marketing.',
+        def: 'a decision written into a language that trades a real problem for a real price; every bet in this lesson carries both columns, and a claim with no price column is just marketing.',
       },
       {
         term: 'problem solved',
-        def: 'the first ledger column — the failure mode the bet deletes or prevents; for the removals, the C++ failure mode the deleted feature made possible.',
+        def: 'the first ledger column — the way the program fails, which the bet deletes or prevents; for the removals, the C++ failure mode the deleted feature made possible.',
       },
       {
         term: 'price charged',
-        def: 'the second ledger column — what the bet costs: performance, control, ceremony, or expressiveness surrendered to buy the first column.',
+        def: 'the second ledger column — what the bet costs: speed, control, ceremony (extra written steps), or the power to say things compactly, all surrendered to buy the first column.',
       },
       {
         term: 'buzzword census',
-        def: 'the eleven-word list from the 1995 Sun white-paper overview, kept in the Horstmann order as this course’s census of design goals.',
+        def: 'the eleven-word list from the 1995 Sun white-paper overview, kept in the Horstmann order as this course’s count of the design goals.',
       },
     ],
   },
   {
     kind: 'para',
-    text: 'In the year of the launch, Sun also published a white paper stating the design goals of the new language, together with a short overview organized around eleven buzzwords. The order used here is the canonical one from Horstmann’s overview: Simple, Object-Oriented, Distributed, Robust, Secure, Architecture-Neutral, Portable, Interpreted, High-Performance, Multithreaded, Dynamic. Read as marketing, several of the words sound embarrassing — Interpreted and High-Performance even sit next to each other, promising opposite things. Read as bets, each word names a problem the designers believed was worth paying to solve, and each hides a price that this lesson or a later chapter will print. That is exactly how we will read them: as a census of design bets, not as a slogan.',
+    text: 'In the year of the launch, Sun also published a white paper stating the design goals of the new language. Its short overview was organized around eleven buzzwords. The order used here is the canonical one from Horstmann’s overview: Simple, Object-Oriented, Distributed, Robust, Secure, Architecture-Neutral, Portable, Interpreted, High-Performance, Multithreaded, Dynamic. Read as marketing, several of the words sound embarrassing. Interpreted and High-Performance even sit next to each other, promising opposite things. Read as bets, each word names a problem the designers believed was worth paying to solve. And each hides a price that this lesson or a later chapter will print. That is exactly how we will read them: as a census of design bets, not as a slogan.',
   },
   {
     kind: 'table',
@@ -71,21 +71,21 @@ export const blocks12a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Two reading notes before the census becomes a ledger. First, the table is a map of promises, not a ranking: every word is a design goal the 1995 paper claimed, and the honest work — which claims aged well, which did not — is exactly the pricing exercise this lesson performs on Simple, Robust and Multithreaded. Second, the forward references are real: when a buzzword is forwarded to chapter 5 or to the Object-Oriented Programming book, that is not a shrug but a receipt saying the bet is priced elsewhere in the curriculum. Interpreted is the cautionary example — the 1995 claim promised rapid, exploratory development, and the honest repair only arrived with the jshell read-eval-print loop in Java 9 (2017). A census that admits which claims needed years of repair is worth more than one that admits nothing.',
+    text: 'Two reading notes before the census becomes a ledger. First, the table is a map of promises, not a ranking. Every word is a design goal the 1995 paper claimed. The honest work — which claims aged well, which did not — is exactly the pricing exercise this lesson performs on Simple, Robust and Multithreaded. Second, the forward references are real. When a buzzword is forwarded to chapter 5 or to the Object-Oriented Programming book, that is not a shrug. It is a receipt, saying the bet is priced elsewhere in the curriculum. Interpreted is the cautionary example. The 1995 claim promised rapid, exploratory development. The honest repair only arrived with the jshell read-eval-print loop in Java 9 (2017) — a window where you type Java and it answers at once. A census that admits which claims needed years of repair is worth more than one that admits nothing.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The AP and OCA registers',
-    text: 'Buzzword identification and the removal census are standing trivia ground on the OCA and OCP certification registers — expect an item that names a buzzword and asks which design decision served it. On the AP CS A side, nothing quizzes the history directly; what AP questions do reward is fluency in the consequences, because predict-the-output items from ch.2 onward quietly assume the removals — no pointer arithmetic, no unsigned tricks, no goto. The priced bets then become the find-the-bug spine of ch.3 and beyond: when an exam fragment misbehaves, ask which bet’s price column you have just met.',
+    text: 'Buzzword identification and the removal census are standing trivia ground on the OCA and OCP certification registers. Expect an item that names a buzzword and asks which design decision served it. On the AP CS A side, nothing quizzes the history directly. What AP questions do reward is fluency in the consequences, because predict-the-output items from ch.2 onward quietly assume the removals — no pointer arithmetic, no unsigned tricks, no goto. The priced bets then become the find-the-bug spine of ch.3 and beyond. When an exam fragment misbehaves, ask which bet’s price column you have just met.',
   },
   {
     kind: 'heading',
-    text: 'The removal ledger — the simple bet priced',
+    text: 'The removal ledger — how the Simple bet was priced',
   },
   {
     kind: 'para',
-    text: 'The first buzzword, Simple, was priced almost entirely as deletion. The designers counted the rarely used, poorly understood, confusing corners of C++ and removed them wholesale — six removals in the census. Each of the six names a C++ feature, the failure mode it enabled, and what Java charges in exchange. The removals are not six independent opinions but one argument: the failure modes were expensive enough that whole mechanisms, not just warnings, had to go.',
+    text: 'The first buzzword, Simple, was priced almost entirely as deletion — things thrown away. The designers counted the rarely used, poorly understood, confusing corners of C++, and removed them wholesale. Six removals in the census. Each of the six names a C++ feature, the failure mode it enabled, and what Java charges in exchange. And the removals are not six independent opinions. They are one argument: the failure modes were expensive enough that whole mechanisms, not just warnings, had to go.',
   },
   {
     kind: 'list',
@@ -101,15 +101,15 @@ export const blocks12a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'One fairness note before the walk. C++ did not include these features to cause harm; each was an engineering answer to a real problem, and C++ programmers of 1995 — our own Divya among them, who wrote C++ for years before joining the club — will defend several to this day. The Java claim was never that the features were worthless. It was that in the programs Java wanted — large, long-lived, maintained by people who did not write them — the failure modes cost more than the features earned. That is a bet about programs and their readers, not an insult to a neighboring language, and it is exactly the kind of claim a two-column ledger can price honestly.',
+    text: 'One fairness note before the walk. C++ did not include these features to cause harm. Each was an engineering answer to a real problem. And C++ programmers of 1995 will defend several of them to this day. Our own Divya is one of them — she wrote C++ for years before joining the club. The Java claim was never that the features were worthless. The claim was this: in the programs Java wanted — large, long-lived, maintained by people who did not write them — the failure modes cost more than the features earned. That is a bet about programs and their readers. It is not an insult to a neighboring language. And it is exactly the kind of claim a two-column ledger can price honestly.',
   },
   {
     kind: 'para',
-    text: 'The first removal is the deepest. In C and C++, a pointer is a raw address, and the language lets you do arithmetic on it: add one and step past the end of an array, and you are reading whatever bytes live there — the neighboring variable, or a region no object owns. Java replaces the pointer with a reference: a handle that points at an object without exposing the object’s address. References cannot be added to, subtracted from, or pushed past an array’s end; every array access is checked against the array’s length, so a reference cannot be walked off an array. The problem column is enormous — whole families of memory-corruption bugs become unwriteable. The price column is real too: the bounds check costs a little at every access, and the address-level tricks that systems programmers legitimately need are simply gone. Java is not the language for writing a device driver.',
+    text: 'The first removal is the deepest. In C and C++, a **pointer** is a raw address — a house number for a byte. And the language lets you do arithmetic on it. Add one, and you step past the end of an array. Now you are reading whatever bytes live there. The neighboring variable, perhaps. Or a region no object owns. Java replaces the pointer with a **reference** — a handle that points at an object without telling you the object’s address. References cannot be added to. They cannot be subtracted from. They cannot be pushed past an array’s end. Every array access is checked against the array’s length, so a reference cannot be walked off an array. The problem column is enormous: whole families of memory-corruption bugs become unwriteable. The price column is real too. The bounds check costs a little at every access. And the address-level tricks that systems programmers legitimately need are simply gone. Java is not the language for writing a device driver.',
   },
   {
     kind: 'para',
-    text: 'The second removal: C++ lets a class redefine what +, −, == and friends mean for its own types, which reads beautifully in the class’s home file and opaquely everywhere else. Java removed operator overloading entirely — every operator means exactly one thing — with a single sanctioned exception: + concatenates String values. The club meets the exception every week, when the banner line for a trail report is stitched together from a name and a suffix. The exception is sanctioned precisely because its meaning is fixed by the language rather than chosen by each class: nobody gets to make + mean subtraction on their own type.',
+    text: 'The second removal: C++ lets a class redefine what +, −, == and friends mean for its own types. That reads beautifully in the class’s home file. It reads opaquely everywhere else. **Operator overloading** — letting each class pick its own meanings for the operator signs — was removed from Java entirely. Every operator means exactly one thing. Well, almost. One sanctioned exception survives: + concatenates String values, meaning it glues text pieces together. The club meets the exception every week. The banner line for a trail report is stitched together from a name and a suffix. Why is this exception safe? Because its meaning is fixed by the language rather than chosen by each class. Nobody gets to make + mean subtraction on their own type.',
   },
   {
     kind: 'algorithm',
@@ -132,35 +132,35 @@ export const blocks12a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The third removal is quieter: C and C++ offer unsigned integer flavors, in which the top bit means magnitude instead of sign, and a single operand of the wrong flavor silently changes what comparison and division mean. Java’s answer is the honest int: every integer type is signed, the signed world is the only world, and the meaning of arithmetic does not change between flavors. When a protocol or a hash computation genuinely needs unsigned arithmetic, the standard library serves it — methods such as Integer.compareUnsigned and Integer.toUnsignedString do the work in plain method calls. The price is a little verbosity where C was terse. The dividend lands under the Portable buzzword: because the language specification fixes the size and behavior of every primitive type rather than letting compiler vendors choose, the same program computes the same answers everywhere. Chapter 2 prices the types in full, and the DLD book’s two-worlds honesty echoes there — a number is a pattern of bits until a type says what the pattern means.',
+    text: 'The third removal is quieter. C and C++ offer unsigned integer flavors — flavors where the top bit means size, not sign. A single operand of the wrong flavor silently changes what comparison and division mean. Java’s answer is the honest int: every integer type is signed — it can go below zero — the signed world is the only world, and the meaning of arithmetic does not change between flavors. When a protocol or a hash computation genuinely needs unsigned arithmetic, the standard library serves it. Methods such as Integer.compareUnsigned and Integer.toUnsignedString do the work in plain method calls. The price is a little verbosity where C was terse. The dividend lands under the Portable buzzword. Because the language specification fixes the size and behavior of every primitive type — rather than letting compiler vendors choose — the same program computes the same answers everywhere. Chapter 2 prices the types in full, and the DLD book’s two-worlds honesty echoes there: a number is a pattern of bits until a type says what the pattern means.',
   },
   {
     kind: 'para',
-    text: 'The fourth removal looks like a joke until you price it. The word goto is a reserved word in Java: the grammar sets the token aside, no program may use it as a name, and yet no goto statement exists in the language. Removing unrestricted jumps preserves structured control flow — every loop and every branch in chapter 2 has one way in and one way out, which is what makes programs teachable and testable at all. The rare disciplined jump that a big loop genuinely wants is written as a labeled break: a jump with a named destination and no way to land in the middle of an unrelated block. The price column is nearly empty, which is the point — this is the one removal the C++ heritage could not defend.',
+    text: 'The fourth removal looks like a joke until you price it. The word goto is a reserved word in Java. The grammar sets the token aside. No program may use it as a name. And yet no goto statement exists in the language. Removing unrestricted jumps preserves **structured control flow** — every loop and every branch in chapter 2 has one way in and one way out. That is what makes programs teachable and testable at all. The rare disciplined jump that a big loop genuinely wants is written as a labeled break: a jump with a named destination, and no way to land in the middle of an unrelated block. The price column is nearly empty. That is the point. This is the one removal the C++ heritage could not defend.',
   },
   {
     kind: 'para',
-    text: 'The fifth removal reorganizes the file cabinet. In C and C++ a type is described twice — once in a header file that other files read, once in the implementation file that owns the code — and the two copies drift apart. That is the classic double-maintenance bug: the header says one thing, the code does another, and the linker believes the header. Java has no header files: the class is the unit. One declaration carries both shape and code, and the compiler reads exactly what it needs from compiled class files. The package — a named group of classes, the boundary that decides what is visible outside — takes over the header’s job of saying what the world may see. The price was felt on 1995-era machines: to see a class’s shape, the compiler must read a whole compiled unit rather than a one-line declaration. On this side of history, that price rounds to zero.',
+    text: 'The fifth removal reorganizes the file cabinet. In C and C++, a type is described twice. Once in a **header file** — a card that tells other files what the type looks like. Once in the implementation file that owns the code. And the two copies drift apart. That is the classic double-maintenance bug. The header says one thing. The code does another. And the linker believes the header. Java has no header files: the class is the unit. One declaration carries both shape and code, and the compiler reads exactly what it needs from compiled class files. The **package** — a named group of classes, the boundary that decides what is visible outside — takes over the header’s job of saying what the world may see. The price was felt on 1995-era machines. To see a class’s shape, the compiler must read a whole compiled unit rather than a one-line declaration. On this side of history, that price rounds to zero.',
   },
   {
     kind: 'para',
-    text: 'The sixth removal is the one the platform actually cashes. C’s malloc asks the system for a block of memory; C’s free hands the block back; and correct C code must return every block exactly once — no more, no less, no early. Java banishes both calls. Objects are created on the heap, the pool of memory the runtime owns, and nothing in the language hands that memory back. What reclaims it is the garbage collector, and the collector is the first of the three additions priced in the sections ahead. The removal and the addition are two ends of one bet.',
+    text: 'The sixth removal is the one the platform actually cashes. C’s malloc asks the system for a block of memory. C’s free hands the block back. And correct C code must return every block exactly once — no more, no less, no early. Java banishes both calls. Objects are created on the **heap**, the pool of memory the runtime owns. And nothing in the language hands that memory back. What reclaims it is the **garbage collector** — the cleaner that finds forgotten objects and sweeps their memory away. The collector is the first of the three additions priced in the sections ahead. The removal and the addition are two ends of one bet.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Deletion is only half the simple bet',
-    text: 'The six removals are not a claim that the C++ features were useless; they are a claim that in the programs Java was designed for, the failure modes outweighed the features. Notice the pattern in the ledger so far: every removal is paired with something the platform does on your behalf — bounds checks for pointer arithmetic, one fixed meaning for operators, library methods for unsigned arithmetic, structured statements for goto, the class file for headers, the collector for free. A bet takes the scissors out of your hand and assigns a machine to do the cutting. The next sections price the machines.',
+    text: 'The six removals are not a claim that the C++ features were useless. They are a claim that in the programs Java was designed for, the failure modes outweighed the features. Notice the pattern in the ledger so far. Every removal is paired with something the platform does on your behalf. Bounds checks for pointer arithmetic. One fixed meaning for operators. Library methods for unsigned arithmetic. Structured statements for goto. The class file for headers. The collector for free. A bet takes the scissors out of your hand. Then it assigns a machine to do the cutting. The next sections price the machines.',
   },
   {
     kind: 'figure',
     caption:
-      'The design ledger, club style: the six removals (blue) and the three additions (emerald) priced in two columns — problem solved against price charged, with no row leaving the price column empty.',
+      'The design ledger, club style: the six removals (blue) and the three additions (emerald), each priced in two columns — problem solved against price charged — and no row leaves the price column empty.',
     svg: jav12LedgerSvg(),
   },
   {
     kind: 'para',
-    text: 'The ledger plate above is the whole lesson in one picture, and the sections that follow walk its rows in full. We start with the addition that stands behind the sixth removal, because it is the one the 1995 audience argued about most: the garbage collector, priced on the club’s own season ledger.',
+    text: 'The ledger plate above is the whole lesson in one picture. The sections that follow walk its rows in full. We start with the addition that stands behind the sixth removal. Why that one? Because it is the one the 1995 audience argued about most: the garbage collector, priced on the club’s own season ledger.',
   },
 ]
 
@@ -308,25 +308,25 @@ function jav12DiamondSvg(): string {
 export const blocks12b: Block[] = [
   {
     kind: 'heading',
-    text: 'The GC bet — the leak ledger priced',
+    text: 'The GC bet — pricing the club’s leak ledger',
   },
   {
     kind: 'para',
-    text: 'The sixth removal left a hole with an obvious question in it: if no free call exists, who returns memory to the machine? The answer is the garbage collector — the runtime component that discovers which objects are unreachable, meaning no chain of references from anywhere the program can still act reaches them, and reclaims their memory automatically. Lesson 1.1 counted the collector among the JVM’s five runtime services, alongside class loading and verification, JIT compilation, thread scheduling, and security; this section prices it. As with every bet in this lesson, the price is only legible against the world the bet replaced, so we start with a walk of C’s manual ledger.',
+    text: 'The sixth removal left a hole with an obvious question in it. If no free call exists, who returns memory to the machine? The answer is the garbage collector — the runtime component that discovers which objects are unreachable, meaning no chain of references from anywhere the program can still act reaches them, and reclaims their memory automatically. Lesson 1.1 counted the collector among the JVM’s five runtime services, alongside class loading and verification, JIT compilation, thread scheduling, and security. This section prices it. As with every bet in this lesson, the price is only readable against the world the bet replaced. So we start with a walk of C’s manual ledger.',
   },
   {
     kind: 'callout',
     tone: 'definition',
     title: 'The garbage collector, defined',
-    text: 'A garbage collector is the JVM component that reclaims the memory of unreachable objects — objects no live reference chain reaches — on its own schedule, without any statement in the program. It rests on two assumptions: allocation is frequent and cheap, and reachability, not intent, is the signal for liveness. Everything the collector does follows from the second assumption — including both its benefits and its prices.',
+    text: 'A garbage collector is the JVM component that reclaims the memory of unreachable objects — objects no live reference chain reaches — on its own schedule, without any statement in the program. In five-year-old words: the collector is the tidy-up machine. It finds objects nobody can reach anymore, and it takes their memory back — by itself, on its own clock. It rests on two assumptions: allocation is frequent and cheap, and reachability, not intent, is the signal for liveness — whether the program can still touch an object is what decides whether the object stays. Everything the collector does follows from the second assumption — including both its benefits and its prices.',
   },
   {
     kind: 'para',
-    text: 'Price the C side first. In C, every dynamic record is a malloc, and every malloc must be matched by a free, and the discipline has exactly three ways to fail. The leak: the last reference to a block is lost before the block is returned, and the memory is simply gone for the life of the process — pages pile up like a ledger nobody reconciles. The dangling pointer: the block is returned while a reference to it still exists, and the reference now points into memory the allocator has already handed to someone else. The double free: the same block is returned twice, and the allocator’s bookkeeping corrupts. Each failure mode is silent: the program keeps running, wrongly, until it does not. C++ inherited the same trio; Java priced the whole family out of the language.',
+    text: 'Price the C side first. In C, every dynamic record is a malloc. Every malloc must be matched by a free. And the discipline has exactly three ways to fail. The **leak**: the last reference to a block is lost before the block is returned. The memory is simply gone for the life of the process — pages pile up like a ledger nobody reconciles. The **dangling pointer**: the block is returned while a reference to it still exists, and the reference now points into memory the allocator has already handed to someone else. The **double free**: the same block is returned twice, and the allocator’s bookkeeping corrupts. Each failure mode is silent. The program keeps running, wrongly, until it does not. C++ inherited the same trio. Java priced the whole family out of the language.',
   },
   {
     kind: 'para',
-    text: 'Now price the same season on the club. Divya keeps the 2026 ledger in working memory while she reconciles it: twelve trip records, the club’s twelve trips over its three trails. At the end of the season, three of the twelve records are abandoned — superseded drafts whose references were dropped during cleanup, reachable by nobody. In C, those three abandoned records are the trap. A disciplined C programmer must free a record before dropping the last reference to it — that is the discipline the whole culture of manual memory management exists to enforce — and the honest bad case on a tired Friday is nine frees, three leaks. In Java the ledger needs no such discipline, because the language has no free to forget to call. The shape of the walk, in code, is almost anticlimactic.',
+    text: 'Now price the same season on the club. Divya keeps the 2026 ledger in working memory while she reconciles it: twelve trip records, the club’s twelve trips over its three trails. At the end of the season, three of the twelve records are abandoned. They are superseded drafts whose references were dropped during cleanup — reachable by nobody. In C, those three abandoned records are the trap. A disciplined C programmer must free a record before dropping the last reference to it. That is the discipline the whole culture of manual memory management exists to enforce. And the honest bad case on a tired Friday is nine frees, three leaks. In Java the ledger needs no such discipline, because the language has no free to forget to call. The shape of the walk, in code, is almost anticlimactic.',
   },
   {
     kind: 'algorithm',
@@ -355,57 +355,57 @@ export const blocks12b: Block[] = [
     kind: 'example',
     title: 'Illustration 1. Price the GC bet on the club ledger',
     steps: [
-      'Take the season census: 12 trip records in memory — the club’s 12 trips over its 3 trails — and 3 of the records abandoned, superseded drafts no reference reaches.',
+      'Take the season census: 12 trip records in memory — the club’s 12 trips over its 3 trails — and 3 of the records abandoned: superseded drafts no reference reaches.',
       'So the live ledger holds 9 records; the abandoned 3 are unreachable by definition.',
       'Now price the C walk: 12 malloc calls owed, 12 free calls demanded, and the abandoned 3 cannot be freed after the fact — the honest tired-Friday exit is 9 frees and 3 leaks.',
       'Price the Java walk: 12 objects on the heap and 0 free calls, because the language offers none; the collector’s reachability walk finds the 3 abandoned records unreachable and reclaims them.',
       'Check the columns: solved — leaks, dangling pointers, and double frees become unwriteable, because the call that triggers each failure does not exist.',
-      'Hence the charge: the collector’s own overhead, its pauses, and the control surrendered — the ledger no longer decides when memory returns.',
+      'Hence the charge: the collector’s own overhead, its pauses, and the control given up — the ledger no longer decides when memory returns.',
     ],
     answer: '0 free calls needed; 3 abandoned records reclaimed by the collector; 9 live records kept.',
   },
   {
     kind: 'para',
-    text: 'The price column deserves its own reading, because the 1995 brochure did not print it. The collector charges three things. First, pauses: to walk the heap coherently, the collector must at times stop program threads — the stop-the-world pause that early JVMs made notorious and modern collectors have spent careers shrinking. Second, overhead: the collector’s bookkeeping consumes memory and processor cycles the program never asked to spend, because reachability is not free to compute. Third, the unreachable-but-not-useless trap: the collector’s only liveness signal is reachability, not intent, so an object the program still wants but has quietly stopped referencing — a cache whose last handle was dropped, a listener nobody unregistered — is reclaimed as eagerly as any garbage. The bet says these prices are worth paying for the average program, and the server world has spent decades voting yes. The betting stays honest only if the price column is printed anyway.',
+    text: 'The price column deserves its own reading, because the 1995 brochure did not print it. The collector charges three things. First, pauses. To walk the heap coherently, the collector must at times stop program threads. That is the stop-the-world pause — every program line freezes while the collector looks around. Early JVMs made it notorious; modern collectors have spent careers shrinking it. Second, overhead. The collector’s bookkeeping eats memory and processor cycles the program never asked to spend. Reachability is not free to compute. Third, the unreachable-but-not-useless trap. The collector’s only liveness signal is reachability, not intent. So an object the program still wants — but has quietly stopped referencing — is reclaimed as eagerly as any garbage. A cache whose last handle was dropped. A listener nobody unregistered. Gone. The bet says these prices are worth paying for the average program, and the server world has spent decades voting yes. But the betting stays honest only if the price column is printed anyway.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Where the books split the ground',
-    text: 'The GC bet is where three books meet, and the borders are deliberate. Operating Systems owns the theory of memory management — what a heap is for, how allocation strategies differ, what an allocator must guarantee; this book never re-derives that theory, it exercises it through the JVM’s collector. The DLD book’s two-worlds honesty returns in ch.2, when a reference turns out to be a pattern of bits whose meaning the type system supplies. And the Object-Oriented Programming book owns the design consequence: once the collector owns object lifetimes, object design stops being about lifetimes and starts being about responsibilities.',
+    text: 'The GC bet is where three books meet, and the borders are deliberate. Operating Systems owns the theory of memory management — what a heap is for, how allocation strategies differ, what an allocator must guarantee. This book never re-derives that theory. It exercises it through the JVM’s collector. The DLD book’s two-worlds honesty returns in ch.2, when a reference turns out to be a pattern of bits whose meaning the type system supplies. And the Object-Oriented Programming book owns the design consequence. Once the collector owns object lifetimes, object design stops being about lifetimes and starts being about responsibilities.',
   },
   {
     kind: 'para',
-    text: 'Notice what the collector bet shares with the removals: it moves a failure mode out of the program and into the machine. The next bet makes the same move in the world of types — and its price, indirection, is the one Java programmers feel every working day.',
+    text: 'Notice what the collector bet shares with the removals. It moves a failure mode out of the program and into the machine. The next bet makes the same move in the world of types. And its price — indirection — is the one Java programmers feel every working day.',
   },
   {
     kind: 'heading',
-    text: 'One superclass, many interfaces — the diamond priced',
+    text: 'One superclass, many interfaces — the diamond, priced',
   },
   {
     kind: 'para',
-    text: 'The second buzzword, Object-Oriented, hides the hardest problem in the ledger. C++ allows multiple inheritance: one class may inherit state and behavior from two parents at once. The power is real — a club event genuinely is both a guided walk and a fund-raiser — and so is the trap. Suppose both parent classes carry a field named headcount, each holding its own copy of the count. The child class now holds two headcounts, and the phrase “the event’s headcount” has two candidate answers. Draw the family tree — one shared ancestor above, two parents in the middle, one child below — and the shape is a diamond; because the ambiguity is about state, the literature calls it the diamond of state. C++ priced its own repair — virtual inheritance, which promises the child a single shared copy of the ancestor — and the repair is itself priced: one more mechanism to learn, with rules subtle enough that whole style guides forbid the combination.',
+    text: 'The second buzzword, Object-Oriented, hides the hardest problem in the ledger. C++ allows **multiple inheritance**: one class may inherit state and behavior from two parents at once. The power is real. A club event genuinely is both a guided walk and a fund-raiser. And so is the trap. Suppose both parent classes carry a field named headcount. Each holds its own copy of the count. The child class now holds two headcounts. And the phrase “the event’s headcount” has two candidate answers. Try this: draw the family tree. One shared ancestor above. Two parents in the middle. One child below. The shape you drew is a diamond. Because the ambiguity is about state, the literature calls it the **diamond of state** — the same field arriving twice. C++ priced its own repair. It is called virtual inheritance, and it promises the child a single shared copy of the ancestor. But the repair is itself priced: one more mechanism to learn, with rules subtle enough that whole style guides forbid the combination.',
   },
   {
     kind: 'figure',
     caption:
-      'The diamond priced, two panels. Left — C++ multiple inheritance: two parents each carrying their own headcount field, so the child’s state is ambiguous. Right — Java’s answer: one superclass carrying the state once, many interfaces carrying contracts and no fields — the diamond of state cannot form, but the contracts multiply.',
+      'The diamond priced, two panels. Left — C++ multiple inheritance: two parents each carrying their own headcount field, so the child’s state is ambiguous. Right — Java’s answer: one superclass carries the state once; many interfaces carry contracts and no fields — so the diamond of state cannot form, but the contracts multiply.',
     svg: jav12DiamondSvg(),
   },
   {
     kind: 'para',
-    text: 'Java’s answer is structural rather than mechanical. A class in Java has exactly one superclass — the single class it extends, from which it inherits state and behavior — and as many interfaces as its designer finds useful. An interface is a named contract: a list of method promises, carrying no object state and no instance fields. Later chapters add nuances — an interface may hold constants, and recent Java lets a contract grow default behavior — but the state law does not change: no interface ever carries an object’s fields. Because state arrives on exactly one path, the two-parent headcount situation is unwriteable; because contracts carry no state, they may multiply without collision. The columns follow directly. Solved: the diamond of state cannot form. Charged: indirection — every promise made through an interface is honored by way of the contract rather than through the concrete class, and the reader must open more than one file to see the whole shape of a design.',
+    text: 'Java’s answer is structural rather than mechanical. A class in Java has exactly one **superclass** — the single class it extends, the one parent it inherits state and behavior from. And it may have as many **interfaces** as its designer finds useful. An interface is a named contract: a list of method promises, carrying no object state and no instance fields. Later chapters add nuances. An interface may hold constants. Recent Java lets a contract grow default behavior. But the state law does not change: no interface ever carries an object’s fields. Because state arrives on exactly one path, the two-parent headcount situation is unwriteable. Because contracts carry no state, they may multiply without collision. The columns follow directly. Solved: the diamond of state cannot form. Charged: **indirection** — every promise made through an interface is honored by way of the contract rather than through the concrete class, and the reader must open more than one file to see the whole shape of a design.',
   },
   {
     kind: 'para',
-    text: 'On the club’s terms: a ClubEvent extends TrailEvent — the one superclass, which owns headcount and every other piece of shared state exactly once — and implements GuidedWalk and FundRaiser, two contracts that promise behavior without carrying fields. Ask for the event’s headcount and there is exactly one answer; ask whether the event can lead a walk or collect donations, and two separate promises answer. The rule of thumb that the Object-Oriented Programming book will defend at length: inherit state once, promise behavior many times, and when you are tempted to inherit twice, compose instead — put a second object inside and delegate to it. Chapter 3 implements the rule in Java syntax; the doctrine belongs to the OOP book, and this book owns only the language.',
+    text: 'On the club’s terms: a ClubEvent extends TrailEvent — the one superclass, which owns headcount and every other piece of shared state exactly once — and implements GuidedWalk and FundRaiser, two contracts that promise behavior without carrying fields. Ask for the event’s headcount. There is exactly one answer. Ask whether the event can lead a walk or collect donations. Two separate promises answer. The rule of thumb that the Object-Oriented Programming book will defend at length: inherit state once, promise behavior many times. And when you are tempted to inherit twice, compose instead — put a second object inside, and delegate to it. Chapter 3 implements the rule in Java syntax. The doctrine belongs to the OOP book. This book owns only the language.',
   },
   {
     kind: 'example',
     title: 'Illustration 2. Walk the diamond both ways',
     steps: [
       'Take the club’s event: one ClubEvent that must be both a guided walk and a fund-raiser, and both roles plausibly need a headcount.',
-      'Walk it the C++ way: ClubEvent inherits GuidedWalk and FundRaiser, each carrying its own headcount field, and the event now holds two headcounts — the diamond of state.',
+      'Walk it the C++ way: ClubEvent inherits GuidedWalk and FundRaiser. Each parent carries its own headcount field. The event now holds two headcounts — the diamond of state.',
       'So the question “which headcount?” is ambiguous, and C++’s own repair, virtual inheritance, is priced as one more mechanism with subtle rules.',
       'Now walk it the Java way: ClubEvent extends TrailEvent, which owns headcount exactly once, and implements GuidedWalk and FundRaiser, two stateless contracts.',
       'Check the paths: state arrives on one path, so the diamond of state cannot form; the two promises arrive on two paths, so the contracts multiply.',
@@ -436,11 +436,11 @@ export const blocks12b: Block[] = [
   },
   {
     kind: 'heading',
-    text: 'Two more bets priced: checked exceptions and threads',
+    text: 'Two more bets: checked exceptions and threads',
   },
   {
     kind: 'para',
-    text: 'The Robust buzzword hides the most argued bet in the language. In C, error signaling is convention: return a sentinel value, set a flag, hope the caller checks — nothing in the language enforces the hope. The 1995 designers bet that programmers forget, especially in a hurry, so the compiler demands a recovery list. A Java method that can fail in a named, foreseeable way must say so in its signature with a throws clause, and every caller must either handle that named failure or redeclare it for its own callers. These are checked exceptions: failures the compiler refuses to let you ignore. The columns price cleanly. Solved: forgotten recovery is no longer a runtime surprise but a compile-time error, and the failure path is visible in the signature, in the documentation, and in the review. Charged: ceremony — every caller in the chain writes the recovery list even when the sensible recovery is to pass the failure upward unchanged, and some failures turn out not to be worth naming.',
+    text: 'The Robust buzzword hides the most argued bet in the language. In C, error signalling is convention. Return a sentinel value — a special number that means “it failed”. Set a flag. Hope the caller checks. Nothing in the language enforces the hope. The 1995 designers bet that programmers forget, especially in a hurry. So the compiler demands a recovery list. A Java method that can fail in a named, foreseeable way must say so in its signature with a **throws clause** — a posted note on the method, saying how it can fail. And every caller must either handle that named failure or redeclare it for its own callers. These are **checked exceptions**: failures the compiler refuses to let you ignore. The columns price cleanly. Solved: forgotten recovery is no longer a runtime surprise but a compile-time error. The failure path is visible — in the signature, in the documentation, in the review. Charged: ceremony. Every caller in the chain writes the recovery list, even when the sensible recovery is to pass the failure upward unchanged. And some failures turn out not to be worth naming.',
   },
   {
     kind: 'algorithm',
@@ -466,17 +466,17 @@ export const blocks12b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The bet comes with an explicit escape hatch, priced both ways. RuntimeException and Error are the unchecked exceptions: the compiler demands no recovery list for them, because they name failures no reasonable caller can be expected to repair on the spot — a null where an object was required, the runtime out of memory. The hatch is genuinely double-edged. Read generously, it keeps the ceremony for failures a caller can plan for and spares the program boilerplate for the ones it cannot. Read cynically, it is a loophole through which a tired designer reclassifies every foreseeable failure as a runtime surprise and quietly deletes the bet’s whole benefit. The argument is old, honest, and deliberately unfinished in this course: chapter 5 implements exceptions properly and delivers the verdict we will keep. What chapter 1 can already price is the shape — a language containing one promise the compiler enforces and one escape the compiler ignores, with every Java programmer since 1995 obliged to decide which side of that line each failure belongs on.',
+    text: 'The bet comes with an explicit escape hatch, priced both ways. **RuntimeException** and **Error** are the **unchecked exceptions**. The compiler demands no recovery list for them. Why not? Because they name failures no reasonable caller can be expected to repair on the spot. A null where an object was required. The runtime out of memory. The hatch is genuinely double-edged. Read generously, it keeps the ceremony for failures a caller can plan for. And it spares the program boilerplate for the ones it cannot. Read cynically, it is a loophole. A tired designer reclassifies every foreseeable failure as a runtime surprise — and quietly deletes the bet’s whole benefit. The argument is old, honest, and deliberately unfinished in this course. Chapter 5 implements exceptions properly and delivers the verdict we will keep. What chapter 1 can already price is the shape: a language containing one promise the compiler enforces, and one escape the compiler ignores. Every Java programmer since 1995 has had to decide which side of that line each failure belongs on.',
   },
   {
     kind: 'para',
-    text: 'The tenth buzzword, Multithreaded, prices a bet the census keeps separate from the three additions: concurrency is built into the language and the library, not bolted on afterward. A thread is an independent stream of execution through the same program, and the 1995 motivation was responsiveness — a program that waits on the network or the user need not freeze everything else while it waits. The named preview belongs to the club. The booking counter: Bala and Chetan both tap to claim the last seat on the Kalsubai trip at the same moment; two threads both read one seat remaining, both decide, and the club overbooks. That is the race condition, and it is the ch.7 preview — the language supplies the tools (synchronized blocks, locks, atomic classes), but the correctness remains the programmer’s. The price column is subtle and worth stating precisely: a language that makes concurrency look easy invites programs that assume it is. The Operating Systems book owns the scheduling theory — what a thread is to an operating system, how a scheduler interleaves them; this book exercises that theory through the JVM’s thread scheduler, one of the five runtime services counted in lesson 1.1.',
+    text: 'The tenth buzzword, Multithreaded, prices a bet the census keeps separate from the three additions: concurrency is built into the language and the library, not bolted on afterward. A **thread** is an independent stream of execution through the same program — one more walker on a trail that many walkers share. The 1995 motivation was responsiveness. A program that waits on the network or the user need not freeze everything else while it waits. The named preview belongs to the club. The booking counter. Bala and Chetan both tap to claim the last seat on the Kalsubai trip at the same moment. Two threads both read one seat remaining. Both decide. The club overbooks. That is the **race condition** — two streams racing for one answer — and it is the ch.7 preview. The language supplies the tools: synchronized blocks, locks, atomic classes. But the correctness remains the programmer’s. The price column is subtle and worth stating precisely. A language that makes concurrency look easy invites programs that assume it is. The Operating Systems book owns the scheduling theory — what a thread is to an operating system, how a scheduler interleaves them. This book exercises that theory through the JVM’s thread scheduler, one of the five runtime services counted in lesson 1.1.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The additions ledger, recited',
-    text: 'The removals deleted six failure modes; the additions priced three machines to stand behind them, with the threads bet priced beside them. Garbage collection: solves leaks, dangling pointers and double frees; charges pauses, overhead, and a reachability-only notion of usefulness. Interfaces: solve the diamond of state; charge indirection on every promised call. Checked exceptions: solve forgotten recovery; charge ceremony on every caller — with RuntimeException and Error priced as the unchecked escape. Threads: solve frozen waiting; charge a standing invitation to the race condition. Read the two lists together and the 1995 design comes into focus: the program is smaller, and the machine around it is larger.',
+    text: 'The removals deleted six failure modes. The additions priced three machines to stand behind them, with the threads bet priced beside them. Garbage collection: solves leaks, dangling pointers and double frees; charges pauses, overhead, and a reachability-only notion of usefulness. Interfaces: solve the diamond of state; charge indirection on every promised call. Checked exceptions: solve forgotten recovery; charge ceremony on every caller — with RuntimeException and Error priced as the unchecked escape. Threads: solve frozen waiting; charge a standing invitation to the race condition. Read the two lists together and the 1995 design comes into focus. The program is smaller. The machine around it is larger.',
   },
 ]
 
@@ -777,16 +777,16 @@ export const blocks12c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'A language’s bets are not priced once; Java keeps a release ledger, and two breaks in it matter for reading any version number you will meet. The first is Java 9, in 2017 — the module-system break: the platform, which had grown into a single monolith, was split into modules, self-contained units of code with declared boundaries, a redesign that changed how large applications are organized and how the platform itself is shipped. The second is the cadence: since 2018, a release ships every six months, in March and September. The cadence changed what a version number means — no single release is allowed to be an occasion anymore. Features arrive in the release that is ready, and the world stops bracing for them.',
+    text: 'A language’s bets are not priced once. Java keeps a release ledger, and two breaks in it matter for reading any version number you will meet. The first is Java 9, in 2017 — the module-system break. The platform had grown into a single monolith: one giant block. It was split into **modules**: self-contained units of code with declared boundaries. That redesign changed how large applications are organized, and how the platform itself is shipped. The second break is the cadence. Since 2018, a release ships every six months, in March and September. The cadence changed what a version number means. No single release is allowed to be an occasion anymore. Features arrive in the release that is ready. And the world stops bracing for them.',
   },
   {
     kind: 'para',
-    text: 'Not every release is meant to be lived on. Every third release is designated a long-term-support release — the LTS line reads 8, 11, 17, 21, 25 — and the designation is a promise about maintenance, not about features: an LTS release receives fixes for years, while the six-month releases between the LTS stops serve as the proving ground where features mature in public. The arithmetic of the line follows from the cadence: with a release every six months and every third one designated, two non-LTS releases stand between consecutive LTS stops. As the club year 2026 runs, the current LTS is Java 25, from September 2025. The club’s own tooling policy, which Esha the archivist enforces every January, is to pin the season’s tools to the current LTS and let the proving-ground releases prove things on somebody else’s machine — and in December 2026, when this chapter was priced, that policy still said 25.',
+    text: 'Not every release is meant to be lived on. Every third release is designated a **long-term-support** release — the **LTS** line reads 8, 11, 17, 21, 25. The designation is a promise about maintenance, not about features. An LTS release receives fixes for years. The six-month releases between the LTS stops serve as the proving ground, where features mature in public. The arithmetic of the line follows from the cadence. A release every six months, every third one designated: two non-LTS releases stand between consecutive LTS stops. As the club year 2026 runs, the current LTS is Java 25, from September 2025. The club’s own tooling policy — which Esha the archivist enforces every January — is to pin the season’s tools to the current LTS, and let the proving-ground releases prove things on somebody else’s machine. In December 2026, when this chapter was priced, that policy still said 25.',
   },
   {
     kind: 'figure',
     caption:
-      'The release ledger: Oak 1991, the rename and the 1995 SunWorld launch, Java 9 (2017) the module-system break, the six-month cadence since 2018 (March · September), and the LTS line 8 · 11 · 17 · 21 · 25 — every third release — with Java 25, from September 2025, the current LTS as the club year 2026 runs. Spacing not to scale.',
+      'The release ledger, start to now: Oak 1991; the rename and the 1995 SunWorld launch; Java 9 (2017) the module-system break; the six-month cadence since 2018 (March · September); and the LTS line 8 · 11 · 17 · 21 · 25 — every third release — with Java 25, from September 2025, the current LTS as the club year 2026 runs. Spacing not to scale.',
     svg: jav12TimelineSvg(),
   },
   {
@@ -822,20 +822,20 @@ export const blocks12c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'This lesson priced the bets; the next seat cashes them. Lesson 1.3 walks the first program through the real toolchain — javac the compiler, java the launcher, and the banner the club prints — and every promise priced here becomes a command you can run. Beyond the unit, chapter 2 begins the language proper: types, operators, control flow, strings, arrays — the AP CS A ground, and the place where the removals stop being history and start being the shape of every program you write. The reading discipline to carry forward is the ledger itself: when a Java program surprises you, ask which bet’s price column you have just met, and the surprise becomes a receipt.',
+    text: 'This lesson priced the bets. The next seat cashes them. Lesson 1.3 walks the first program through the real toolchain — javac the compiler, java the launcher, and the banner the club prints — and every promise priced here becomes a command you can run. Beyond the unit, chapter 2 begins the language proper: types, operators, control flow, strings, arrays — the AP CS A ground, and the place where the removals stop being history and start being the shape of every program you write. The reading discipline to carry forward is the ledger itself. When a Java program surprises you, ask which bet’s price column you have just met. The surprise becomes a receipt.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'What the registers want from this lesson',
-    text: 'OCA and OCP trivia ground: the eleven buzzwords and their order, the six removals, the one sanctioned overloading, the single-inheritance rule, and the cadence-LTS line — all standing multiple-choice fare. AP CS A does not quiz the history; it silently assumes the consequences, and predict-the-output items from ch.2 onward reward exactly the removals priced here. The find-the-bug spine begins in ch.3, when you will be handed fragments whose bug is a bet’s price misread as a defect — a String + that surprised someone, an interface call that cost indirection, a checked exception someone tried to ignore. Price the bug before you fix it.',
+    text: 'OCA and OCP trivia ground: the eleven buzzwords and their order, the six removals, the one sanctioned overloading, the single-inheritance rule, and the cadence-LTS line — all standing multiple-choice fare. AP CS A does not quiz the history. It silently assumes the consequences. Predict-the-output items from ch.2 onward reward exactly the removals priced here. The find-the-bug spine begins in ch.3. You will be handed fragments whose bug is a bet’s price misread as a defect — a String + that surprised someone, an interface call that cost indirection, a checked exception someone tried to ignore. Price the bug before you fix it.',
   },
   {
     kind: 'quiz',
     title: 'Check yourself',
     items: [
       {
-        q: 'The 1995 Sun white-paper overview listed Java’s design goals as a census of buzzwords. Which statement is exactly right?',
+        q: 'The 1995 Sun white paper listed Java’s design goals as a census of buzzwords. Which statement is exactly right?',
         options: [
           'The census has nine buzzwords, with Simple first and Dynamic ninth.',
           'The census has ten buzzwords, with Architecture-Neutral sixth and Dynamic tenth.',
@@ -845,7 +845,7 @@ export const blocks12c: Block[] = [
         ],
         answer: 3,
         explain:
-          'The white-paper census is eleven words in the Horstmann order, and the anchors are the ones to memorise: Simple first, Architecture-Neutral sixth, Dynamic eleventh. Option 0 undercounts (nine) and misplaces Dynamic; option 1 undercounts (ten); option 2 has the count right but swaps the anchors — Architecture-Neutral is sixth, not first, and Simple is first, not sixth; option 4 overcounts (twelve) and puts Portable where Dynamic belongs.',
+          'The white-paper census is eleven words in the Horstmann order, and the anchors are the ones to memorise: Simple first, Architecture-Neutral sixth, Dynamic eleventh. Option 0 undercounts (nine) and misplaces Dynamic. Option 1 undercounts (ten). Option 2 has the count right but swaps the anchors — Architecture-Neutral is sixth, not first, and Simple is first, not sixth. Option 4 overcounts (twelve) and puts Portable where Dynamic belongs.',
       },
       {
         q: 'Which statement prices the one sanctioned overloading exception exactly right?',
@@ -858,7 +858,7 @@ export const blocks12c: Block[] = [
         ],
         answer: 4,
         explain:
-          'The removal is general — no class may redefine any operator — and the single exception belongs to the language, not to any class: + joins String values, so "Kalsubai" + " trail" is "Kalsubai trail". Option 0 invents a license nobody has; option 1 denies the exception every banner program uses; option 2 invents a comparison license that does not exist; option 3 confuses casting (a conversion between types) with overloading (redefining an operator’s meaning).',
+          'The removal is general — no class may redefine any operator — and the single exception belongs to the language, not to any class: + joins String values, so "Kalsubai" + " trail" is "Kalsubai trail". Option 0 invents a license nobody has. Option 1 denies the exception every banner program uses. Option 2 invents a comparison license that does not exist. Option 3 confuses casting (a conversion between types) with overloading (redefining an operator’s meaning).',
       },
       {
         q: 'The club’s season ledger holds 12 trip records in memory, and 3 of them are abandoned — no reference reaches them. Under Java’s GC bet, how many free calls does the ledger need, and what happens to the 3 abandoned records?',
@@ -871,7 +871,7 @@ export const blocks12c: Block[] = [
         ],
         answer: 1,
         explain:
-          'The bet deletes the call, not the bookkeeping: Java has no free, so the honest count is 0 free calls, and the collector’s reachability walk reclaims exactly the 3 abandoned records while the 9 live ones stay. Option 0 prices the collector as a spectator; option 2 invents a per-abandonment call and a self-freeing trick; option 3 restores C’s discipline halfway, and the bet does not work halfway; option 4 invents a bulk release call that does not exist.',
+          'The bet deletes the call, not the bookkeeping. Java has no free, so the honest count is 0 free calls. The collector’s reachability walk reclaims exactly the 3 abandoned records, while the 9 live ones stay. Option 0 prices the collector as a spectator. Option 2 invents a per-abandonment call and a self-freeing trick. Option 3 restores C’s discipline halfway — and the bet does not work halfway. Option 4 invents a bulk release call that does not exist.',
       },
       {
         q: 'Why can the diamond of state not form in Java?',
@@ -884,7 +884,7 @@ export const blocks12c: Block[] = [
         ],
         answer: 2,
         explain:
-          'The rule is one superclass, many interfaces: state flows down a single path, and interfaces are contracts with no instance fields, so however many a class implements, no field can arrive twice — and “which headcount?” can never be asked. Option 0 inverts the rule; option 1 bans the very mechanism that solves the problem; option 3 drags in a control-flow removal that has nothing to do with inheritance; option 4 invents a collector duty — the collector reclaims unreachable objects, it does not referee inheritance.',
+          'The rule is one superclass, many interfaces. State flows down a single path, and interfaces are contracts with no instance fields. So however many a class implements, no field can arrive twice — and “which headcount?” can never be asked. Option 0 inverts the rule. Option 1 bans the very mechanism that solves the problem. Option 3 drags in a control-flow removal that has nothing to do with inheritance. Option 4 invents a collector duty — the collector reclaims unreachable objects; it does not referee inheritance.',
       },
       {
         q: 'Which line of the release ledger is exactly right?',
@@ -897,7 +897,7 @@ export const blocks12c: Block[] = [
         ],
         answer: 0,
         explain:
-          'Three pinned facts compose the correct line: the cadence (since 2018, every six months, March and September), the every-third designation (the LTS line 8, 11, 17, 21, 25), and the current LTS (Java 25, from September 2025) as 2026 runs. Option 1 turns the six months into three years; option 2 invents a yearly cadence since 2010 and the wrong LTS pair; option 3 puts the cadence’s start at Java 9 — the module break was 2017, the cadence is since 2018 — and lists odd-numbered stops; option 4 has the line right but the current LTS wrong — 25, not 21.',
+          'Three pinned facts compose the correct line. The cadence: since 2018, every six months, March and September. The every-third designation: the LTS line 8, 11, 17, 21, 25. And the current LTS: Java 25, from September 2025, as 2026 runs. Option 1 turns the six months into three years. Option 2 invents a yearly cadence since 2010 and the wrong LTS pair. Option 3 puts the cadence’s start at Java 9 — the module break was 2017, the cadence is since 2018 — and lists odd-numbered stops. Option 4 has the line right but the current LTS wrong — 25, not 21.',
       },
     ],
   },
@@ -947,7 +947,7 @@ export const blocks12c: Block[] = [
             q: 'Price the GC bet on the season ledger: 12 trip records, 3 abandoned. Give the C walk and the Java walk, with every count named.',
             solution: [
               'Take the census: 12 trip records in memory — the club’s 12 trips over its 3 trails — and 3 abandoned, no reference reaching them, so 9 records stay live.',
-              'So, the C walk owes 12 malloc calls and demands 12 free calls; the abandoned 3 cannot be freed once their last references are gone, and the honest tired-Friday exit is 9 frees and 3 leaks.',
+              'So, the C walk owes 12 malloc calls and demands 12 free calls. The abandoned 3 cannot be freed once their last references are gone. The honest tired-Friday exit is 9 frees and 3 leaks.',
               'Now, the Java walk: 12 objects on the heap and 0 free calls, because the language has no free to forget.',
               'Check the collector’s side: the reachability walk finds the 3 abandoned records unreachable and reclaims them; the 9 live records are still referenced and stay.',
               'Hence the two columns: solved — leaks, dangling pointers and double frees become unwriteable because the failing call does not exist; charged — pauses, the collector’s overhead, and reachability-only usefulness, since the collector cannot read intent.',
@@ -965,7 +965,7 @@ export const blocks12c: Block[] = [
             q: 'Walk the diamond both ways for a ClubEvent that must be both a guided walk and a fund-raiser. Why can the diamond of state not form in Java, and what does the answer charge?',
             solution: [
               'Take the club’s event: one ClubEvent that must carry a headcount limit and collect donations — both roles plausibly want a headcount.',
-              'So, the C++ walk lets ClubEvent inherit GuidedWalk and FundRaiser, each carrying its own headcount field, and the event holds two headcounts — the diamond of state; C++’s own repair, virtual inheritance, is priced as extra mechanism with subtle rules.',
+              'So, the C++ walk lets ClubEvent inherit GuidedWalk and FundRaiser, each carrying its own headcount field. The event holds two headcounts — the diamond of state. C++’s own repair, virtual inheritance, is priced as extra mechanism with subtle rules.',
               'Now, the Java walk: ClubEvent extends TrailEvent — the one superclass, which owns headcount exactly once — and implements GuidedWalk and FundRaiser, two contracts that carry no state.',
               'Check the paths: state arrives on exactly one path, so no field can arrive twice; the promises arrive on two paths, so the contracts multiply freely.',
               'Hence the rule and its price: one superclass, many interfaces — the diamond of state cannot form, and the charge is indirection, since every promised call is honored by way of the contract.',
@@ -993,7 +993,7 @@ export const blocks12c: Block[] = [
           {
             q: 'Price the applet bet honestly: what died, what stayed, and why does the census keep them apart?',
             solution: [
-              'Take the 1995 launcher: the applet — a program shipped inside a web page and executed by the browser’s plug-in machinery, needing no installation on the visitor’s machine.',
+              'Take the 1995 launcher: the applet — a program shipped inside a web page and run by the browser’s plug-in machinery, needing no installation on the visitor’s machine.',
               'So, when browser vendors removed the plug-ins after years of security incidents, the delivery channel died with them — the applet bet failed with its launcher.',
               'Now, the platform bets — bytecode, garbage collection, memory safety — never depended on the browser: they live in the JVM, which servers and desktops run regardless of what browsers do.',
               'Check the lesson of the split: the eleven-buzzword census is a list of design goals, not market positions — the goals priced in this lesson survived the launcher’s death.',
@@ -1061,11 +1061,11 @@ export const lesson12: Lesson = {
     'the release ledger: Oak 1991 → Java 1995, the six-month cadence since 2018, the LTS line 8, 11, 17, 21, 25 — every third release, Java 25 (September 2025) the current LTS in the club year 2026',
   ],
   objectives: [
-    'recite the 11-buzzword census in the white paper’s order',
+    'recite the 11-buzzword census in the white paper’s order, Simple first to Dynamic last',
     'price each removal on its two-column ledger: the problem solved and the price charged',
-    'walk the GC ledger and say what the collector reclaims and at what cost',
-    'draw the diamond of state both ways and say why Java’s answer forbids it',
-    'read the release timeline: the cadence, the LTS line, the current LTS',
+    'walk the club’s 12-record GC ledger and say what the collector reclaims and at what cost',
+    'draw the diamond of state both ways and say why Java’s one-superclass answer forbids it',
+    'read the release timeline: the six-month cadence, the LTS line, the current LTS',
   ],
   prerequisites: [
     'jav-the-jvm-contract',
