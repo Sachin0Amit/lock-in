@@ -3,14 +3,15 @@ import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
 
 /**
  * Macroeconomics — the third book of the Economics, Commerce & Finance shelf.
  *
-  * STATUS: IN-PROGRESS (exam-gap lane RUN 46, 2026-12-24) — ch.1 'National Income
+  * STATUS: IN-PROGRESS (exam-gap lane RUN 59, 2026-12-30) — ch.1 'National Income
  * Accounting' + ch.2 'Money and the Economy: The Macro View' + ch.3 'The Keynesian
- * Cross' + ch.4 'The IS-LM Machinery' COMPLETE (18 written lessons in 4 written
- * chapters); chapters 5-10 planned.
+ * Cross' + ch.4 'The IS-LM Machinery' + ch.5 'Aggregate Demand and Supply' COMPLETE
+ * (22 written lessons in 5 written chapters); chapters 6-10 planned.
  * Lesson ids use the `macro-` prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Macroeconomics owns the aggregate register (UGC NET Economics unit 2 read this pass). Monetary-economics owns the money-and-banking deep side; public-economics owns the government-budget deep side; international-economics owns the open-economy deep side; each is previewed here, never duplicated.
@@ -25,21 +26,7 @@ const chapters: Chapter[] = [
   chapter2,
   chapter3,
   chapter4,
-  {
-    number: 5,
-    slug: 'aggregate-demand-and-supply',
-    title: 'Aggregate Demand and Supply',
-    summary:
-      'The AD curve assembled from IS-LM; the AS register — the classical vertical, the Keynesian horizontal and the modern expectations-graded curve; the Phillips-curve arithmetic with the NAIRU name; disinflation\u2019s sacrifice ratio priced; and the two-regime honesty told.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'AD Assembled',
-      'The AS Register',
-      'The Phillips Arithmetic',
-      'The Sacrifice Ratio',
-    ],
-  },
+  chapter5,
   {
     number: 6,
     slug: 'inflation-and-unemployment',

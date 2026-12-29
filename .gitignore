@@ -2769,3 +2769,24 @@ docs/research/tm-ch05-wip/*.expanded.json
 !/scripts/e2e-eli5-ds-debt-run9.sh
 !/scripts/vlm-review-debt-run9.sh
 !/scripts/e2e-eli5-jav-perlesson.sh
+
+# exam-gap lane: RUN 59 instruments (macroeconomics ch.5)
+!/docs/research/macro-ch05-wip/pin_check_macro5.py
+!/docs/research/macro-ch05-wip/SPEC-CORE.md
+!/docs/research/macro-ch05-wip/spec-macro5A.md
+!/docs/research/macro-ch05-wip/spec-macro5B.md
+!/docs/research/macro-ch05-wip/spec-macro5C.md
+!/docs/research/macro-ch05-wip/spec-macro5D.md
+!/docs/research/macro-ch05-wip/part-macro5A.ts
+!/docs/research/macro-ch05-wip/part-macro5B.ts
+!/docs/research/macro-ch05-wip/part-macro5C.ts
+!/docs/research/macro-ch05-wip/part-macro5D.ts
+!/docs/research/macro-ch05-wip/v-macro5A.ts
+!/docs/research/macro-ch05-wip/v-macro5B.ts
+!/docs/research/macro-ch05-wip/v-macro5C.ts
+!/docs/research/macro-ch05-wip/v-macro5D.ts
+!/scripts/assemble_macro5.py
+!/scripts/verify-macro-ch05.ts
+!/scripts/e2e-macro5.sh
+!/scripts/e2e-macro5-lesson.page.js
+!/tsconfig.macro-ch05.json

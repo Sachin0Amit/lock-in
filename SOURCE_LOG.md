@@ -38,4 +38,27 @@ ENG RUN 51 authored on the ch.8 reference ground BANKED at the RUN 50 pre-prose 
 - `eng-tm-ch10-isolation-web` — the transmissibility ground (Vibromera + Parker NHV isolation theory + NovaSolver/handcalcs formula pages, live 2026-12-29): T = √(1+(2ζr)²)/√((1−r²)²+(2ζr)²), isolation begins at r > √2, T = 1 at r = √2 for every ζ.
 
 STUDY-NEVER-REPRODUCE absolute: every register, construction, figure and exercise is OUR OWN from scripts/pin_check_tm10.py's engine-computed registers (R10a/S10b/S10c/R10b/R10c/R10d); no book figure, example or number appears in the shipped lessons.
+## 2026-12-30 — EXAM-GAP RUN 59 — macroeconomics ch.5 'Aggregate Demand and Supply' (the slot-4 economics-commerce visit's research duty)
 
+- **phillips-1958-economica** (OFFICIAL publisher record, fetched LIVE this fire): A. W. Phillips, "The Relation
+  Between Unemployment and the Rate of Change of Money Wage Rates in the United Kingdom, 1861–1957", Economica,
+  Vol. 25 (100), pp. 283-299, November 1958, DOI 10.1111/j.1468-0335.1958.tb00003.x (Wiley record + RePEc handle
+  RePEc:bla:econom:v25:y1958:i100:p283-299 + JSTOR 2550759). The lesson-5.3 honesty anchor: the ORIGINAL curve
+  plotted WAGE inflation, UK data 1861-1957. Cited as GROUND, reproduced nowhere.
+- **friedman-1968-aea** (OFFICIAL publisher PDF, fetched LIVE): Milton Friedman, "The Role of Monetary Policy",
+  The American Economic Review, Vol. LVIII (58), No. 1, March 1968, pp. 1-17 (aeaweb.org/aer/top20/58.1.1-17.pdf;
+  JSTOR i331921). The natural-rate critique — no long-run menu. Lesson-5.3/5.4 citation key.
+- **samuelson-solow-1960** (OFFICIAL publisher record, fetched LIVE): Paul A. Samuelson & Robert M. Solow,
+  "Analytical Aspects of Anti-Inflation Policy", The American Economic Review, Vol. 50, No. 2 (May 1960),
+  pp. 177-194 (JSTOR 1815021). The US price-level adaptation of the Phillips menu. Lesson-5.3 historical callout.
+- **volcker-disinflation-register** (research-verified across corroborating sources, fetched LIVE): US CPI
+  inflation 13.5% (1980 annual average) -> 3.2% (1983), a 10.3-point disinflation; unemployment peak 10.8%
+  (December 1982); corroborated by the Federal Reserve history essay (federalreservehistory.org, "The Great
+  Inflation") + multiple independent money-and-banking registers. Lesson-5.4's Figure-4 register, labelled
+  research-verified facts; the sacrifice ratio for the episode is an ESTIMATE: Blinder's 1980-84 accounting
+  prices it at ~2.1 (as cited in **ball-1993-sacrifice** — L. Ball, "What Determines the Sacrifice Ratio?",
+  NBER Working Paper 4306, 1993, nber.org/system/files/working_papers/w4306/w4306.pdf) — estimates labelled,
+  never presented as pins.
+- **ugc-net** (registry row add-only extension): the Economics paper-II unit-2 inflation-unemployment register
+  now maps to the WRITTEN macro ch.5 lessons (the AD-AS assembly, the AS register, the Phillips arithmetic with
+  the NAIRU name, the sacrifice ratio at SR = 1/β) — no topic gap; the bibliographic anchors above banked.

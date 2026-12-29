@@ -6440,5 +6440,63 @@
    "vlm": "dark CLEAN x4"
   },
   "notes": "the wave died empty 4-for-4 + the solo relaunch died empty (degraded-gateway law, 7th cycle) — all four seats orchestrator direct-write on the banked specs; the duplicate planned ch.9 stub RUN 52 left behind repaired out of book.ts; the book status flipped to complete"
+ },
+ "examGapRun59": {
+  "run": "examGapRun59",
+  "date": "2026-12-30",
+  "job": "555249",
+  "unit": "economics-commerce/macroeconomics ch.5 'Aggregate Demand and Supply' (the ALL-SUBJECTS rotation slot 4's economics-commerce visit; consecutive-fires law held — RUN 58 authored medical-sciences; the slot's standingBook microeconomics was COMPLETE (0 planned chapters), so the slot advanced to the in-progress macro book per the STATE-time re-derivation; sibling-lane collision check NEGATIVE at STATE time — no lane touches economics-commerce)",
+  "lessons": {
+   "macro-ad-assembled": {
+    "words": 7511,
+    "engine": 87,
+    "key": [
+     2,
+     4,
+     1,
+     3,
+     0
+    ]
+   },
+   "macro-as-register": {
+    "words": 6453,
+    "engine": 97,
+    "key": [
+     3,
+     1,
+     4,
+     2,
+     0
+    ]
+   },
+   "macro-phillips-arithmetic": {
+    "words": 8064,
+    "engine": 111,
+    "key": [
+     4,
+     2,
+     0,
+     3,
+     1
+    ]
+   },
+   "macro-sacrifice-ratio": {
+    "words": 6309,
+    "engine": 79,
+    "key": [
+     1,
+     0,
+     3,
+     4,
+     2
+    ]
+   }
+  },
+  "chapterWords": 28337,
+  "pinEngine": "pin_check_macro5.py ALL GREEN pre-prose (142 checks, RUN 59)",
+  "verifier": "verify-macro-ch05.ts 99/99 GREEN (engines re-run + shipped==parts + the Z census)",
+  "gates": "lint 0 NEW; scoped tsc 0 NEW (tsconfig.macro-ch05.json — the full-repo tsc OOM wall honest); lib:pack 1,186 (+4 exactly) + lib:check PASS; routes 200 x4 on the PROD standalone under NODE --max-old-space-size=2200; audit-svg-overlaps.sh 0 issues x4 lessons (22 source fixes across 2 cycles); E2E 180 PASS / 0 FAIL (15 x 3 viewports x 4 lessons, quiz 5/5 LIVE on the pinned keys, KaTeX 0, console 0, overflow 0 at 390+1280, dark clean); verify_topic_coverage 874/0; verify_toc_as_lessons 4023/0",
+  "research": "Phillips 1958 (Economica 25(100) 283-299, DOI 10.1111/j.1468-0335.1958.tb00003.x), Friedman 1968 (AER 58(1) 1-17, the AEA official PDF), Samuelson-Solow 1960 (AER 50(2) 177-194), the Volcker register (CPI 13.5% 1980 -> 3.2% 1983, u peak 10.8% Dec 1982) and Ball 1993 (NBER w4306, the SR ~2.1 Blinder-dating estimate) verified from OFFICIAL/web sources for the ch.5 historical honesty anchors; SOURCE_LOG keys phillips-1958-economica + friedman-1968-aea + samuelson-solow-1960 + volcker-disinflation-register",
+  "next": "pointer -> RUN 60 slot 5 languages: hindi ch.6 'The Reading and Writing' WHOLE (4 planned lessons) — the rotation's fifth discipline; consecutive-fires law held"
  }
 }
