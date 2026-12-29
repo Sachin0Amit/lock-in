@@ -63,11 +63,11 @@ const chapters: Chapter[] = [
 export const dataStructures: Book = {
   id: 'data-structures',
   title: 'Data Structures',
-  subtitle: 'Organisation as an engineering discipline — the structures algorithms ride',
+  subtitle: 'How data takes its seat — the structures algorithms ride',
   discipline: 'computer-science',
   level: 'First data-structures course → structure-choice fluency',
   description:
-    'The engineering home for organising data in memory. The ADT contract; arrays and their address arithmetic; the linked idea with its pointer craft and the polynomial/sparse application census; the stack and queue families with expression/call/frontier applications; trees — traversals, BSTs, the deletion craft and AVL\u2019s balance; heaps and priority queues with sift and build-heap; hash tables — functions, chaining versus probing, load-factor arithmetic; graphs\u2019 representation census with DFS/BFS and union-find; and the synthesis map with costs. Cross-references Discrete Mathematics (the graph/set theory) and Algorithms (the families that ride these structures — red-black trees live there); hands off to Database Management Systems for the disk-scale structures.',
+    'A book about giving every piece of data a good seat. It starts with one question. How should we hold things? The ADT contract says what a structure must do. Arrays sit side by side and find any seat fast. Linked lists join like coaches and insert fast. Stacks pile plates. Queues line up at the tea stall. Trees branch and stay balanced. Heaps float the biggest to the top. Hash tables jump straight to a slot. Graphs join stations with tracks. Each structure is priced honestly, and the last chapter lays every price on one plate. The book cross-references Discrete Mathematics for the graph and set theory, hands the red-black trees to Algorithms, and grows the disk-scale trees in Database Management Systems.',
   status: 'complete',
   accent: ['#7c3aed', '#5b21b6'],
   chapters,

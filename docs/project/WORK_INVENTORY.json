@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-29 09:16:28 (Asia/Kolkata)",
+  "generated": "2026-12-29 11:10:51 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -32692,10 +32692,10 @@
       {
         "id": "data-structures",
         "title": "Data Structures",
-        "subtitle": "Organisation as an engineering discipline — the structures algorithms ride",
+        "subtitle": "How data takes its seat — the structures algorithms ride",
         "discipline": "computer-science",
         "level": "First data-structures course → structure-choice fluency",
-        "description": "The engineering home for organising data in memory. The ADT contract; arrays and their address arithmetic; the linked idea with its pointer craft and the polynomial/sparse application census; the stack and queue families with expression/call/frontier applications; trees — traversals, BSTs, the deletion craft and AVL’s balance; heaps and priority queues with sift and build-heap; hash tables — functions, chaining versus probing, load-factor arithmetic; graphs’ representation census with DFS/BFS and union-find; and the synthesis map with costs. Cross-references Discrete Mathematics (the graph/set theory) and Algorithms (the families that ride these structures — red-black trees live there); hands off to Database Management Systems for the disk-scale structures.",
+        "description": "A book about giving every piece of data a good seat. It starts with one question. How should we hold things? The ADT contract says what a structure must do. Arrays sit side by side and find any seat fast. Linked lists join like coaches and insert fast. Stacks pile plates. Queues line up at the tea stall. Trees branch and stay balanced. Heaps float the biggest to the top. Hash tables jump straight to a slot. Graphs join stations with tracks. Each structure is priced honestly, and the last chapter lays every price on one plate. The book cross-references Discrete Mathematics for the graph and set theory, hands the red-black trees to Algorithms, and grows the disk-scale trees in Database Management Systems.",
         "status": "complete",
         "chaptersPlanned": 9,
         "chaptersWritten": 9,
@@ -33216,7 +33216,7 @@
             "number": 3,
             "slug": "linked-lists",
             "title": "Linked Lists",
-            "summary": "The linked idea versus the array contract (insertion at the price of access), singly and doubly linked lists with their pointer craft (the header node, the traversal discipline, the reversal), and the application census — polynomial arithmetic and sparse matrices as the classic pair.",
+            "summary": "Coaches join by couplings. That is the linked idea. It buys cheap inserts. It pays with slow hops. The chapter walks singly and doubly linked lists. It trains the pointer craft: the header node, the two hands, the big reversal. Then it counts two classic jobs: adding polynomials and taming sparse matrices.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -33228,8 +33228,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9752,
-                "readMins": 49,
+                "words": 10106,
+                "readMins": 51,
                 "concepts": [
                   "The coupling: each coach carries its berths and one next link",
                   "The insert witness: two re-couplings against the array’s 67 shifts",
@@ -33289,8 +33289,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9266,
-                "readMins": 46,
+                "words": 9541,
+                "readMins": 48,
                 "concepts": [
                   "The header node: the engine owns the first coupling, head inserts uniform",
                   "The two-pointer discipline: prev and curr, never lose the head",
@@ -33299,11 +33299,11 @@
                   "The circular variant: the loop service couples the van back to the engine"
                 ],
                 "objectives": [
-                  "Insert after the engine uniformly and never re-couple the head pointer",
-                  "Walk the maintenance rake reversal M1-M2-M3-M4 to M4-M3-M2-M1 hop by hop",
-                  "Delete with the prev.next = curr.next re-direction on the two-pointer walk",
-                  "Walk the doubly linked rake backward: seven hops from C8 to C1",
-                  "Name the circular variant with the stop-at-head termination discipline"
+                  "Insert after the engine with one uniform spelling, and never re-couple the head pointer",
+                  "Walk the maintenance rake reversal from M1-M2-M3-M4 to M4-M3-M2-M1, hop by hop",
+                  "Delete a coach with the prev.next = curr.next re-direction on the two-pointer walk",
+                  "Walk the doubly linked rake backward: seven hops from C8 home to C1",
+                  "Name the circular variant, with its stop-at-head termination discipline"
                 ],
                 "prerequisites": [
                   "ds-the-linked-idea"
@@ -33348,8 +33348,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9745,
-                "readMins": 49,
+                "words": 10035,
+                "readMins": 50,
                 "concepts": [
                   "Sparse in the index: most exponents absent, most cells empty",
                   "The sum walk: 6 + 3x + 6x², both lists walked once",
@@ -33411,8 +33411,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10066,
-                "readMins": 50,
+                "words": 10372,
+                "readMins": 52,
                 "concepts": [
                   "The unit recited: the coupling, the craft, the census",
                   "The concept map: three stations, three named edges",
@@ -33469,13 +33469,13 @@
                 "termsDefined": 8
               }
             ],
-            "words": 38829
+            "words": 40054
           },
           {
             "number": 4,
             "slug": "stacks-and-queues",
             "title": "Stacks and Queues",
-            "summary": "The last-in-first-out discipline (LIFO — push, pop, the peek) and the first-in-first-out family (FIFO — the linear queue, the circular ring, the deque, the priority queue), each priced on its honest cost table, and the application census — infix, prefix and postfix expressions converted and evaluated on a stack, function calls, parsing, and BFS’s frontier.",
+            "summary": "One door in, the same door out. That is the stack: last in, first out. Push, pop, peek. Then the other family: first in, first out. The plain queue, the ring, the two-ended deque, the priority line. Each gets an honest price table. Then the chapter puts stacks to work. Infix, prefix and postfix expressions get converted and solved on a stack. Function calls, parsing and BFS ride the same law.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -33487,8 +33487,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10963,
-                "readMins": 55,
+                "words": 11311,
+                "readMins": 57,
                 "concepts": [
                   "The one-open-end discipline: LIFO, last in first out",
                   "The four verbs: push, pop, peek, isEmpty — all O(1)",
@@ -33497,11 +33497,11 @@
                   "The application census: the reversal, the call stack, the bracket gate"
                 ],
                 "objectives": [
-                  "Walk the plate dispenser: push t1 t2 t3 t4, pop four serves t4 first",
-                  "Read the peek law: t4 without removing, the length unchanged",
-                  "Price the top-index arithmetic: 4 after four pushes, 2 after two pops",
-                  "Name the refusals: the 7th plate on a 6-plate dispenser, the empty pop",
-                  "Re-run the siding reversal: the rake M1-M4 reversed in 8 moves"
+                  "After this lesson you can walk the plate dispenser: push t1 t2 t3 t4, pop four serves t4 first",
+                  "After this lesson you can read the peek law: t4 without removing, the length unchanged",
+                  "After this lesson you can price the top-index arithmetic: 4 after four pushes, 2 after two pops",
+                  "After this lesson you can name the refusals: the 7th plate on a 6-plate dispenser, the empty pop",
+                  "After this lesson you can re-run the siding reversal: the rake M1-M4 reversed in 8 moves"
                 ],
                 "prerequisites": [
                   "ds-the-linked-idea",
@@ -33546,8 +33546,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 12653,
-                "readMins": 63,
+                "words": 13030,
+                "readMins": 65,
                 "concepts": [
                   "The two-ended discipline: enqueue at the rear, dequeue at the front",
                   "The ring: the circular array queue and the wrap arithmetic",
@@ -33609,8 +33609,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9377,
-                "readMins": 47,
+                "words": 9744,
+                "readMins": 49,
                 "concepts": [
                   "The notation question: same numbers, different fares (104 against 64)",
                   "The three forms: infix, postfix, prefix",
@@ -33671,8 +33671,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11727,
-                "readMins": 59,
+                "words": 12132,
+                "readMins": 61,
                 "concepts": [
                   "The unit recited: the stack, the family, the expressions",
                   "The concept map: three stations, three named edges",
@@ -33728,13 +33728,13 @@
                 "termsDefined": 8
               }
             ],
-            "words": 44720
+            "words": 46217
           },
           {
             "number": 5,
             "slug": "trees",
             "title": "Trees",
-            "summary": "The tree idea and its vocabulary (root, height, depth, the traversal census pre/in/post/level), binary trees and their properties (the threaded variant named — threads replacing null pointers for predecessor/successor walks), the binary search tree — search organised as structure with the deletion craft, the balance problem that AVL answers (red-black hands off to Algorithms), and the external balance the disk demands — B, B+ and B* trees (Database Management Systems grows them onto disk).",
+            "summary": "Trees branch. One root, many children, no loops. The chapter learns their words: root, height, depth, and the four walks — preorder, inorder, postorder, level order. Then binary trees: two children each, counted level by level. The BST turns search into a shape. AVL keeps that shape standing straight with rotations. Threads replace empty links so walks need no stack. And when the disk reads whole blocks, the tree fans out into B, B+ and B* trees.",
             "status": "complete",
             "lessonsWritten": 7,
             "plannedLessons": [],
@@ -33746,8 +33746,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10553,
-                "readMins": 53,
+                "words": 10819,
+                "readMins": 54,
                 "concepts": [
                   "The branching idea: a node may own many children — the hierarchy arrives",
                   "The tree law: n nodes carry exactly n − 1 edges (one parent each, no cycles)",
@@ -33809,8 +33809,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10314,
-                "readMins": 52,
+                "words": 10623,
+                "readMins": 53,
                 "concepts": [
                   "The binary constraint: at most two named children, left and right",
                   "The level census: level i holds at most 2ⁱ nodes (1/2/4/8)",
@@ -33820,11 +33820,11 @@
                   "The skew witness: a chain of n nodes has height n − 1 — the linked list in disguise"
                 ],
                 "objectives": [
-                  "Count the levels: 1/2/4/8 at levels 0-3",
-                  "Seat the roster: the perfect 15-node tree = 1+2+4+8",
-                  "Apply the height law: 15 nodes force height 3; the 8 stations force 3",
-                  "Map the array representation: parent ⌊i/2⌋, children 2i and 2i+1 (node 4 to 8 and 9)",
-                  "Walk pre/in/post on a binary tree: the same recursion, the visit moved"
+                  "You can count the levels: 1/2/4/8 at levels 0-3",
+                  "You can seat the roster: the perfect 15-node tree = 1+2+4+8",
+                  "You can apply the height law: 15 nodes force height 3; the 8 stations force 3",
+                  "You can map the array representation: parent ⌊i/2⌋, children 2i and 2i+1 (node 4 to 8 and 9)",
+                  "You can walk pre/in/post on a binary tree: the same recursion, the visit moved"
                 ],
                 "prerequisites": [
                   "ds-tree-idea-traversal-census"
@@ -33872,8 +33872,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 12340,
-                "readMins": 62,
+                "words": 12716,
+                "readMins": 64,
                 "concepts": [
                   "The BST law: left < node < right, recursively — ch.1’s binary search standing upright",
                   "The degenerate witness: sorted insertion builds a right spine (height 14, Kiran at 11 hops)",
@@ -33935,8 +33935,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9737,
-                "readMins": 49,
+                "words": 10011,
+                "readMins": 50,
                 "concepts": [
                   "The balance problem: the degenerate spine is the linked list",
                   "The balance factor census: height(left) − height(right), legal −1/0/+1",
@@ -33946,11 +33946,11 @@
                   "The red-black hand-off: the exam’s other balanced tree lives in Algorithms"
                 ],
                 "objectives": [
-                  "Read the BF census at every node of a drawn tree",
-                  "Run the RR rotation: 43952 promoted, height 1, every BF 0",
-                  "Identify the four cases from the node → child → grandchild directions",
-                  "Price the AVL build: the sorted 15-key spine keeps height 4 (against the spine’s 14)",
-                  "Price every rotation O(1): pointer re-directions, no data moves"
+                  "After this lesson you can read the BF census at every node of a drawn tree",
+                  "After this lesson you can run the RR rotation: 43952 promoted, height 1, every BF 0",
+                  "After this lesson you can identify the four cases from the node → child → grandchild directions",
+                  "After this lesson you can price the AVL build: the sorted 15-key spine keeps height 4 (against the spine’s 14)",
+                  "After this lesson you can price every rotation O(1): pointer re-directions, no data moves"
                 ],
                 "prerequisites": [
                   "ds-bst-search-as-structure"
@@ -33998,8 +33998,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10586,
-                "readMins": 53,
+                "words": 11060,
+                "readMins": 55,
                 "concepts": [
                   "The null-link census: a binary tree with n nodes carries n + 1 null links",
                   "The thread idea: null right → inorder successor, null left → predecessor",
@@ -34008,11 +34008,11 @@
                   "The representation cost named honestly: memory against the recursion’s walk cost"
                 ],
                 "objectives": [
-                  "Count the nulls on the balanced 15-node tree: 16 = 15 + 1",
-                  "Convert the 16 nulls to 16 threads",
-                  "Walk the threaded inorder hop by hop: the successor always one hop away",
-                  "Read the tags: which links are children, which are threads",
-                  "Identify threaded trees on the exam register: where each thread points"
+                  "After this lesson you can count the nulls on the balanced 15-node tree: 16 = 15 + 1",
+                  "After this lesson you can convert the 16 nulls to 16 threads",
+                  "After this lesson you can walk the threaded inorder hop by hop, the successor always one hop away",
+                  "After this lesson you can read the tags — which links are children, which are threads",
+                  "After this lesson you can identify threaded trees on the exam register: where each thread points"
                 ],
                 "prerequisites": [
                   "ds-avl-balance-problem"
@@ -34061,8 +34061,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10420,
-                "readMins": 52,
+                "words": 10829,
+                "readMins": 54,
                 "concepts": [
                   "The disk demand: disk reads blocks, the tree must fan out (the 3-probe archive)",
                   "The B-tree census: degree t, t−1..2t−1 keys, t..2t children per node",
@@ -34123,8 +34123,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 14393,
-                "readMins": 72,
+                "words": 14759,
+                "readMins": 74,
                 "concepts": [
                   "The unit recited: six content seats + the review, the book’s biggest chapter",
                   "The concept map: idea → binary census → BST → AVL → threads → disk",
@@ -34133,12 +34133,12 @@
                   "The cost table: every structure priced so far"
                 ],
                 "objectives": [
-                  "Re-run the zone tree’s three traversals",
-                  "Re-run the height laws: the perfect 15 and the 8 stations at 3",
-                  "Re-run the two BST builds: Kiran at 11 hops against 4",
-                  "Re-run the RR rotation and the null census 16 = 15 + 1",
-                  "Re-run the 3-probe archive and the t-census",
-                  "Name the ch.6 doorstep: heaps — the waitlist’s O(n) scan improved to O(log n)"
+                  "You can re-run the zone tree’s three traversals",
+                  "You can re-run the height laws: the perfect 15 and the 8 stations at 3",
+                  "You can re-run the two BST builds: Kiran at 11 hops against 4",
+                  "You can re-run the RR rotation and the null census 16 = 15 + 1",
+                  "You can re-run the 3-probe archive and the t-census",
+                  "You can name the ch.6 doorstep: heaps — the waitlist’s O(n) scan improved to O(log n)"
                 ],
                 "prerequisites": [
                   "ds-tree-idea-traversal-census",
@@ -34183,13 +34183,13 @@
                 "termsDefined": 0
               }
             ],
-            "words": 78343
+            "words": 80817
           },
           {
             "number": 6,
             "slug": "heaps-and-priority-queues",
             "title": "Heaps and Priority Queues",
-            "summary": "The heap property and its array encoding (the parent-child index arithmetic), insertion and extraction with their sift discipline, build-heap’s honest linear cost, heapsort cross-referenced to Algorithms, and the priority queue as the structure every scheduler and Dijkstra ride.",
+            "summary": "A heap is a tree that lives in an array. Parent and child sit at easy index spots. The biggest value always floats to the root. Insert lifts it up with swaps. Extract serves the root, then sifts down. Building the whole heap costs a straight line of work, not a curve. Heapsort itself waits in the Algorithms book. The chapter ends with the priority queue. Every scheduler and Dijkstra ride it.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -34201,8 +34201,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10229,
-                "readMins": 51,
+                "words": 10547,
+                "readMins": 53,
                 "concepts": [
                   "The debt recited: ch.4’s priority waitlist scanned O(n) per serve — this chapter’s promise",
                   "The monsoon waitlist census: 10 passengers with priorities, arrival order pinned",
@@ -34264,8 +34264,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11261,
-                "readMins": 56,
+                "words": 11600,
+                "readMins": 58,
                 "concepts": [
                   "THE SIFT-UP WITNESS: Kiran 91 rides 2 swaps up — over Jayant 26, then over Bhaskar 87 — stopping under Indrayani 96",
                   "THE EXTRACT-MAX WITNESS: serving Indrayani 96 moves Jayant 26 to the root and sifts 2 swaps — Kiran landing at the root",
@@ -34325,8 +34325,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11725,
-                "readMins": 59,
+                "words": 12150,
+                "readMins": 61,
                 "concepts": [
                   "The ADT census: insert, extract-max, peek, isEmpty — and the change-priority verb",
                   "THE IMPROVEMENT PROMISE KEPT: the scan 10 against the heap’s 2 swaps on Indrayani’s serve",
@@ -34335,11 +34335,11 @@
                   "The two dialects named honestly: max form and min form — the comparison flipped"
                 ],
                 "objectives": [
-                  "Price the verbs: peek O(1), insert/extract O(log n) at the height ⌊log₂ 10⌋ = 3",
-                  "Walk Harsh’s promotion: over Divya 65 (8 → 4), then over Bhaskar 87 (4 → 2)",
-                  "Read the after-state register: what the array reads after one operation",
-                  "Name the riders: the OS ready queue and Dijkstra’s frontier",
-                  "Answer the O(n) vs O(log n) census: the scan 10 against the serve’s 2 swaps"
+                  "Price the verbs: you can charge peek O(1) and insert/extract O(log n) at the height ⌊log₂ 10⌋ = 3",
+                  "Walk Harsh’s promotion: you can ride over Divya 65 (8 → 4), then over Bhaskar 87 (4 → 2)",
+                  "Read the after-state register: you can say what the array reads after one operation",
+                  "Name the riders: you can point at the OS ready queue and Dijkstra’s frontier",
+                  "Answer the O(n) vs O(log n) census: you can set the scan 10 against the serve’s 2 swaps"
                 ],
                 "prerequisites": [
                   "ds-sift-up-down-build-heap"
@@ -34386,8 +34386,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 15210,
-                "readMins": 76,
+                "words": 15709,
+                "readMins": 79,
                 "concepts": [
                   "The unit recited: 3 content seats + the review — the debt-paying unit",
                   "The concept map: the complete tree → the array encoding → the heap property → the sift discipline → the priority queue",
@@ -34396,11 +34396,11 @@
                   "The cost table updated: every structure priced so far, the O(n) waitlist debt paid"
                 ],
                 "objectives": [
-                  "Re-run the arrival census and the index arithmetic at nodes 4, 5, 9",
-                  "Re-run the build: 7 swaps bottom-up against the naive 8",
-                  "Re-run Kiran’s insert and Indrayani’s serve — Kiran landing at the root",
-                  "Re-run Harsh’s promotion to 92",
-                  "Name the ch.7 doorstep: hash tables — the roster found in one probe, the birthday collision problem"
+                  "You can re-run the arrival census and the index arithmetic at nodes 4, 5, 9",
+                  "You can re-run the build: 7 swaps bottom-up against the naive 8",
+                  "You can re-run Kiran’s insert and Indrayani’s serve — Kiran landing at the root",
+                  "You can re-run Harsh’s promotion to 92",
+                  "You can name the ch.7 doorstep: hash tables — the roster found in one probe, the birthday collision problem"
                 ],
                 "prerequisites": [
                   "ds-heap-property-array-encoding",
@@ -34443,13 +34443,13 @@
                 "termsDefined": 10
               }
             ],
-            "words": 48425
+            "words": 50006
           },
           {
             "number": 7,
             "slug": "hash-tables",
             "title": "Hash Tables",
-            "summary": "Direct addressing grown up: hash functions and the division/multiplication practice, collision resolution (separate chaining versus open addressing — linear and quadratic probing, double hashing), the load-factor arithmetic with the probe-cost formulas, and rehashing as honest growth.",
+            "summary": "One number picks one slot. That is the hash idea. The chapter meets the division and multiplication ways to pick. Then two plans for crowded slots: chains that hang, or probes that walk — linear, quadratic, double hashing. The load factor counts how full the table is. Its formulas price every probe. And when the table fills, rehashing moves every key to a bigger home.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -34461,8 +34461,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11128,
-                "readMins": 56,
+                "words": 11441,
+                "readMins": 57,
                 "concepts": [
                   "The direct-address promise: the key as the index — one read, O(1)",
                   "THE DIRECT-ADDRESS WITNESS: 49,752 slots for 15 passengers — the honest waste priced",
@@ -34523,8 +34523,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10919,
-                "readMins": 55,
+                "words": 11213,
+                "readMins": 56,
                 "concepts": [
                   "SEPARATE CHAINING on the seven-slot table — the worst walk 3, the average 1 + α",
                   "THE OPEN-ADDRESSING REFUSAL: the eighth key probes forever — the α < 1 law witnessed",
@@ -34584,8 +34584,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10997,
-                "readMins": 55,
+                "words": 11303,
+                "readMins": 57,
                 "concepts": [
                   "THE LOAD FACTOR α = n/m — 15/31 ≈ 0.48, the honest half-full register",
                   "THE PROBE-COST FORMULA 1/(1 − α) ≈ 1.94 — the witnesses ride the bound",
@@ -34645,8 +34645,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 15158,
-                "readMins": 76,
+                "words": 15605,
+                "readMins": 78,
                 "concepts": [
                   "The unit recited: 3 content seats + the review — the O(1)-honest unit",
                   "The concept map: the promise → the hash function → the collision discipline → the load-factor law → the growth",
@@ -34655,11 +34655,11 @@
                   "The cost table updated: ten structures priced, array through hash"
                 ],
                 "objectives": [
-                  "Re-run the direct-address waste and the m = 7 census",
-                  "Re-run the birthday census and the open-addressing refusal",
-                  "Re-run both probe ledgers: the 2.0 cluster against the 1.53 spread",
-                  "Re-run the α arithmetic and the rehash walk",
-                  "Name the ch.8 doorstep: graphs — the matrix against the list, DFS/BFS, union-find"
+                  "You can re-run the direct-address waste and the m = 7 census",
+                  "You can re-run the birthday census and the open-addressing refusal",
+                  "You can re-run both probe ledgers: the 2.0 cluster against the 1.53 spread",
+                  "You can re-run the α arithmetic and the rehash walk",
+                  "You can name the ch.8 doorstep: graphs — the matrix against the list, DFS/BFS, union-find"
                 ],
                 "prerequisites": [
                   "ds-hash-functions-direct-address",
@@ -34701,13 +34701,13 @@
                 "termsDefined": 14
               }
             ],
-            "words": 48202
+            "words": 49562
           },
           {
             "number": 8,
             "slug": "graphs-and-sets",
             "title": "Graphs and Sets",
-            "summary": "The graph idea with its vocabulary (cross-referenced to Discrete Mathematics’ theory), the representation census (adjacency matrix versus list priced on space and degree queries), depth-first and breadth-first traversals as structure discipline, and the disjoint-set/union-find structure with its near-constant craft.",
+            "summary": "A graph is dots joined by lines. Stations and tracks. The chapter learns its words: vertex, edge, degree, path, cycle. Then two homes for a graph: a big square matrix, or a short list of neighbours. Each has a price. Then two ways to walk it: breadth-first with a queue, depth-first with a stack. Last comes union-find. It answers one question fast: are these two dots already connected?",
             "status": "complete",
             "lessonsWritten": 5,
             "plannedLessons": [],
@@ -34719,8 +34719,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9111,
-                "readMins": 46,
+                "words": 9369,
+                "readMins": 47,
                 "concepts": [
                   "The network arrives: the 8 stations as vertices, the 11 tracks as edges — the map IS the drawing",
                   "The vocabulary census: vertex, edge, degree, adjacency, path, cycle, connected, component",
@@ -34779,8 +34779,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10944,
-                "readMins": 55,
+                "words": 11282,
+                "readMins": 56,
                 "concepts": [
                   "THE MATRIX: the 8 × 8 adjacency matrix — 64 cells, 22 non-zero, 42 zero, the diagonal empty",
                   "THE LIST: the adjacency list — 22 entries, the eight pinned chains, ch.3’s pointer craft riding",
@@ -34839,8 +34839,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10176,
-                "readMins": 51,
+                "words": 10450,
+                "readMins": 52,
                 "concepts": [
                   "THE BFS: the queue’s discipline — from Ambavane the pinned order with the frontier levels 1/3/4",
                   "THE DFS: the stack’s discipline — from Ambavane the pinned deepest-first order",
@@ -34849,11 +34849,11 @@
                   "The traversals as structure discipline: BFS’s frontier IS the level census, DFS’s walk IS the recursion"
                 ],
                 "objectives": [
-                  "Trace the BFS from Ambavane: the queue trace and the frontier levels",
-                  "Trace the DFS from Ambavane: the deepest-first order with the dive and the back-outs",
-                  "Compare the two orders on one plate: the same 8 stations, two disciplines",
-                  "Price both walks at O(V + E): every station and track once",
-                  "Read the level census off a BFS trace — the GATE register"
+                  "trace the BFS from Ambavane: the queue’s walk, step by step, and the frontier levels",
+                  "trace the DFS from Ambavane: the deepest-first order, with the dive and the back-outs",
+                  "compare the two orders on one plate: the same 8 stations, two disciplines",
+                  "price both walks at O(V + E): every station and every track touched once",
+                  "read the level census off a BFS trace — the GATE register"
                 ],
                 "prerequisites": [
                   "ds-representations-matrix-list"
@@ -34900,8 +34900,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10909,
-                "readMins": 55,
+                "words": 11244,
+                "readMins": 56,
                 "concepts": [
                   "THE FLOOD: 4 cross-zone tracks severed, 7 survive — the connectivity question named",
                   "THE UNION-FIND: FIND and UNION — each station starts its own component",
@@ -34961,8 +34961,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 15278,
-                "readMins": 76,
+                "words": 15735,
+                "readMins": 79,
                 "concepts": [
                   "The unit recited: 4 content seats + the review — the connectivity unit",
                   "The concept map: the idea → the representation → the walk → the connectivity question",
@@ -34971,11 +34971,11 @@
                   "The cost table updated: eleven structures priced, array through graph"
                 ],
                 "objectives": [
-                  "Re-run the handshake census and the cycle rank",
-                  "Re-run the matrix and list censuses with the queries priced",
-                  "Re-run both walks: the BFS levels and the DFS order",
-                  "Re-run the flood: the union ledger and the after-state",
-                  "Name the ch.9 doorstep: the synthesis — the structure map with costs, the Algorithms families"
+                  "You can re-run the handshake census and the cycle rank",
+                  "You can re-run the matrix and list censuses with the queries priced",
+                  "You can re-run both walks: the BFS levels and the DFS order",
+                  "You can re-run the flood: the union ledger and the after-state",
+                  "You can name the ch.9 doorstep: the synthesis — the structure map with costs, the Algorithms families"
                 ],
                 "prerequisites": [
                   "ds-graph-idea-vocabulary",
@@ -35018,13 +35018,13 @@
                 "termsDefined": 18
               }
             ],
-            "words": 56418
+            "words": 58080
           },
           {
             "number": 9,
             "slug": "the-synthesis-and-the-doorstep",
             "title": "The Synthesis and the Doorstep",
-            "summary": "The structure map (one page from array to union-find with the costs beside), the craft census (tracing questions at gate-exam level — infix-to-postfix conversions, rotations, probing, searching and sorting traced on the structures), and the doorstep — Algorithms rides these structures into its families, and Database Management Systems grows them onto disk.",
+            "summary": "The last chapter lays the whole book on one plate. Every structure, array to union-find, priced side by side. Then the craft census: trace questions at gate-exam level. Convert infix to postfix. Turn rotations. Trace probes. Search and sort on the right structure. Then the doorstep. Algorithms rides these structures into its families. Database Management Systems grows them onto disk. The door stands open.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -35036,8 +35036,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 12192,
-                "readMins": 61,
+                "words": 12518,
+                "readMins": 63,
                 "concepts": [
                   "THE COST PLATE: every structure re-priced with its own shipped witnesses",
                   "THE TWO PRICES named honestly: the array buys its berth with the ripple, the list buys its insert with the walk",
@@ -35046,11 +35046,11 @@
                   "The synthesis law: every number a shipped witness — the book priced on one plate"
                 ],
                 "objectives": [
-                  "Re-price the array: the O(1) berth at base + 144, the 67-shift ripple",
-                  "Re-price the list: the O(1) head insert, the 4-hop access",
-                  "Re-price the BST: the spine 14 against the median-first 3, Kiran 11 vs 4",
-                  "Re-price the heap and the hash: the 2-swap serve, the one-probe promise",
-                  "Read the choice table: the workload names the structure"
+                  "You can re-price the array: the O(1) berth at base + 144, the 67-shift ripple",
+                  "You can re-price the list: the O(1) head insert, the 4-hop access",
+                  "You can re-price the BST: the spine 14 against the median-first 3, Kiran 11 vs 4",
+                  "You can re-price the heap and the hash: the 2-swap serve, the one-probe promise",
+                  "You can read the choice table: the workload names the structure"
                 ],
                 "prerequisites": [
                   "ds-unit-8-completion-review"
@@ -35095,8 +35095,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10553,
-                "readMins": 53,
+                "words": 10844,
+                "readMins": 54,
                 "concepts": [
                   "THE TRACE FAMILIES re-censed by family with their chapter of origin",
                   "THE FRESH DRILLS LAW: the census names the family, the exercises drilled it",
@@ -35157,8 +35157,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 11256,
-                "readMins": 56,
+                "words": 11568,
+                "readMins": 58,
                 "concepts": [
                   "THE DOORSTEP NAMED: heapsort, the array sorts, Dijkstra’s frontier, Kruskal’s refusal, the red-black cousin — cross-referenced, never duplicated",
                   "The cross-shelf hand-offs re-cited: Discrete Mathematics, DBMS, Operating Systems, CS:APP",
@@ -35167,11 +35167,11 @@
                   "The book’s close: the doorstep stands open — Algorithms rides these structures"
                 ],
                 "objectives": [
-                  "Name the riders: what each structure lends its family in the Algorithms book",
+                  "Name the riders, one by one: what each structure lends its family in the Algorithms book",
                   "Walk the four cross-shelf doors: the graph theory, the B+ on disk, the scheduler, the machine’s memory",
-                  "Recite the arc: organisation through the doorstep",
+                  "Recite the arc in one sentence: organisation through the doorstep",
                   "Answer the door-step family: the rider of each named algorithm",
-                  "Close the book: the doorstep stands open"
+                  "Close the book: the doorstep stands open — the machinery is the luggage"
                 ],
                 "prerequisites": [
                   "ds-craft-census"
@@ -35214,8 +35214,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 15995,
-                "readMins": 80,
+                "words": 16438,
+                "readMins": 82,
                 "concepts": [
                   "The unit recited: 3 + 1 = 4 — the book’s closing chapter",
                   "THE CONCEPT MAP OF THE WHOLE BOOK: nine stations, eight named edges",
@@ -35224,11 +35224,11 @@
                   "The final review census: twelve families, the whole arc, the doorstep handed over"
                 ],
                 "objectives": [
-                  "Re-run the whole book’s flagship witnesses on the synthesis plate",
-                  "Walk the whole-book concept map: nine stations, eight edges",
-                  "Census the twelve trace families by chapter",
-                  "Name the riders and the cross-shelf doors one last time",
-                  "Close the book: the doorstep stands open — Algorithms rides these structures"
+                  "By the end of this lesson, you can re-run the whole book’s flagship witnesses on the synthesis plate",
+                  "You can walk the whole-book concept map: nine stations, eight named edges",
+                  "You can census the twelve trace families by chapter",
+                  "You can name the riders and the cross-shelf doors one last time",
+                  "You can close the book: the doorstep stands open — Algorithms rides these structures"
                 ],
                 "prerequisites": [
                   "ds-structure-map-costs",
@@ -35270,7 +35270,7 @@
                 "termsDefined": 18
               }
             ],
-            "words": 49996
+            "words": 51368
           }
         ]
       },
@@ -113763,14 +113763,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 743,
-      "totalLines": 926771,
+      "srcFilesTracked": 744,
+      "totalLines": 928561,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 881876,
+        "src/data/library (content model + books)": 883666,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -114006,374 +114006,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -222933,6 +222571,525 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "03f393bfd2620bde05c09ac362e2bbf32da9b6ab",
+      "short": "03f393bf",
+      "date": "2026-12-29 02:36",
+      "message": "eli5 retrofit lane: RUN 8 ch.3 'Linked Lists' CLOSED COMPLETE 4/4 — ds31/ds32/ds33/ds3R ALL agents first-try 4-for-4 (+354/+275/+290/+306); seat checkers ALL CHECKS PASS x4; chapter census ZERO DRIFT +1,225 words (38,829->40,054, every lesson grew); scoped tsc 0 + eslint 0; lib:pack v8 9,030,238 words (+1,225 exact) + lib:check PASS; the battery scripts/e2e-eli5-ds3-perlesson.sh PASS (quiz 5/5 on the seated keys x4, KaTeX 25-174, overflow 0 at 1280+390, console 0; ds-application-census boot wall ridden down on a focused retry) + VLM 3.1 light+dark PASS; chapter summary re-voiced; pushed at the chapter checkpoint per amendment 20; no token",
+      "filesChanged": 8,
+      "insertions": 1167,
+      "deletions": 700,
+      "files": [
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/census-after.json",
+          "add": 367,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/part-eli5-ds31.ts",
+          "add": 75,
+          "del": 75
+        },
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/part-eli5-ds32.ts",
+          "add": 124,
+          "del": 124
+        },
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/part-eli5-ds33.ts",
+          "add": 82,
+          "del": 82
+        },
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/part-eli5-ds3R.ts",
+          "add": 68,
+          "del": 68
+        },
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/tail.txt",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/e2e-eli5-ds3-perlesson.sh",
+          "add": 100,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/ch-03.ts",
+          "add": 350,
+          "del": 350
+        }
+      ]
+    },
+    {
+      "sha": "b129f8e095ee3e89b01d0805291b18fee01d9948",
+      "short": "b129f8e0",
+      "date": "2026-12-29 03:00",
+      "message": "eli5 retrofit lane: RUN 8 ch.4 'Stacks and Queues' CLOSED COMPLETE 4/4 — ds41/ds42/ds43/ds4R ALL agents first-try 4-for-4 (+348/+377/+367/+405); seat checkers ALL CHECKS PASS x4; chapter census ZERO DRIFT +1,497 words (44,720->46,217, every lesson grew); scoped tsc 0 + eslint 0; lib:pack + lib:check PASS; battery scripts/e2e-eli5-ds4-perlesson.sh PASS (quiz 5/5 on the seated keys x4, KaTeX 68-149, overflow 0 at 1280+390, console 0; ds-unit-4 boot wall ridden down on a focused retry) + VLM 4.1 light+dark PASS; chapter summary re-voiced; pushed at the chapter checkpoint per amendment 20; no token",
+      "filesChanged": 8,
+      "insertions": 1275,
+      "deletions": 758,
+      "files": [
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/census-after.json",
+          "add": 417,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/part-eli5-ds41.ts",
+          "add": 97,
+          "del": 97
+        },
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/part-eli5-ds42.ts",
+          "add": 118,
+          "del": 118
+        },
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/part-eli5-ds43.ts",
+          "add": 102,
+          "del": 102
+        },
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/part-eli5-ds4R.ts",
+          "add": 61,
+          "del": 61
+        },
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/tail.txt",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/e2e-eli5-ds4-perlesson.sh",
+          "add": 100,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/ch-04.ts",
+          "add": 379,
+          "del": 379
+        }
+      ]
+    },
+    {
+      "sha": "c34c14c210d53bb993f469a1ce35a3e1de88aaa4",
+      "short": "c34c14c2",
+      "date": "2026-12-29 03:31",
+      "message": "eli5 retrofit lane: RUN 8 ch.5 'Trees' CLOSED COMPLETE 7/7 (the book's biggest chapter) — ds51/ds52/ds53/ds54/ds55/ds56/ds5R ALL agents first-try 7-for-7 (+266/+309/+376/+274/+474/+409/+366); seat checkers ALL CHECKS PASS x7; chapter census ZERO DRIFT +2,474 words (78,343->80,817, every lesson grew); scoped tsc 0 + eslint 0; lib:pack + lib:check PASS; battery 5.1/5.2/5.3 PASS live (quiz 5/5 on the seated keys, KaTeX, overflow 0 at 1280+390, console 0); 5.R e2e DEFERRED DEBT-FIRST (the 4GB OOM wall held through standalone 2200/1800/1400 + dev-server compile — next fire clears it first); VLM 5.1 light+dark PASS genuine (the ch.3/4/5 VLM samples re-shot on the correct lessons after a slug-sed defect in the battery's VLM section was caught — vlm-sample.sh born; 3.1/4.1/5.1 all verified by title in both themes); chapter summary re-voiced; pushed at the chapter checkpoint per amendment 20; no token",
+      "filesChanged": 13,
+      "insertions": 2584,
+      "deletions": 1776,
+      "files": [
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/census-after.json",
+          "add": 641,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/part-eli5-ds51.ts",
+          "add": 121,
+          "del": 121
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/part-eli5-ds52.ts",
+          "add": 137,
+          "del": 137
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/part-eli5-ds53.ts",
+          "add": 96,
+          "del": 96
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/part-eli5-ds54.ts",
+          "add": 108,
+          "del": 108
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/part-eli5-ds55.ts",
+          "add": 123,
+          "del": 123
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/part-eli5-ds56.ts",
+          "add": 119,
+          "del": 119
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/part-eli5-ds5R.ts",
+          "add": 183,
+          "del": 183
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/tail.txt",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/e2e-eli5-ds5-perlesson.sh",
+          "add": 100,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-focused-retry.sh",
+          "add": 32,
+          "del": 0
+        },
+        {
+          "path": "scripts/vlm-sample.sh",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/ch-05.ts",
+          "add": 888,
+          "del": 888
+        }
+      ]
+    },
+    {
+      "sha": "3dae20e14232a26f3209ceb29923e95a57d60d46",
+      "short": "3dae20e1",
+      "date": "2026-12-29 03:48",
+      "message": "eng lane: RUN 52 — theory-of-machines ch.9 'The Gyroscopic Couple' CLOSED COMPLETE 3 of 3 — tom901 'The Couple Derived' (6,274 w, key [4,0,3,1,1]), tom902 'Ships, Aircraft and Turning Vehicles' (6,013 w, key [3,1,3,4,2]), tom903 'Gyroscopic Stability Priced' (6,090 w, key [1,4,0,3,3]) — all three BORN ELI5 (amendment 17), ALL THREE orchestrator direct-write on the banked specs (spec-tom901/902/903.md) after the swarm wave died empty three-for-three across the fast tier (the degraded-gateway law, fifth cycle; the RUN 47-51 precedent); the verify-first ground: pin_check_tm9.py 134/134 pre-prose (registers R9a the spun disc G = 100.530965 N·m = 32π EXACT at ωₚ = 2 EXACT, R9c ship stabilizer 5473.911040 = 1742.4π EXACT, R9d aircraft 2261.946710, R9e four-wheel ledger outer 4290.5/inner 1595.5 with the net −7.5 EXACT engine-sense cancellation and v_tip = 22.147690 m·s⁻¹, R9b disc-on-arm ωₚ = 3.238273 with the exact spin-doubling and forged-rotor 9/16 laws, R9f two-wheeler θ_exact = 15.105601° vs textbook 15.077764°, the S1b/S2e direction and axis laws as engine cross products — 16 hand-constant slips caught before any prose); 3 keys seated FREE vs the fresh 1,179-lesson LIVE census with the prev-key spread constraint added after ch.8 key 2 caught a Hamming-2 collision; ch-09.ts assembled 200,779+ bytes (assemble_tm9.py, plannedLessons FOLLED, chapter status complete); book.ts seated ch.9 (census comment + STATUS → ENG RUN 52, 4 planned lessons remaining); verify-tm-ch09.ts 52/52 ALL GREEN (word floors 6274/6013/6090, seated keys live, quiz 5×5 explains ≥ 60, census 3/3/3/3/2/1 × 3, figure floors 6+2 × 3, aria parity, caret law, raw-$ law, pinned witnesses, prereq chain 8.3→9.1→9.2→9.3, closed-state integration); scoped tsc 0 (tsconfig.tm-ch09.json); eslint 0; lib:pack v161 1,182 written lessons (+3 exactly) + lib:check PASS; BUILD 0; e2e-tm9 battery 3/3 LESSON OK (desktop 1280 + mobile 390 + dark, quiz 5/5 LIVE on the seated keys x3, KaTeX 0, console 0, overflow 0, raw-$ 0, caret 0); amendment-16 SVG audit 0 issues ×3 after five at-source fix rounds (the reader-serves-packed-payloads law learned: every fix rode assemble→pack→build→e2e); VLM sample 9.1 dark render CLEAN; reference ground: eng-tm-ch09-gyro-ground (Mustansiriya 10 pp) + eng-tm-ch09-gyro-feynman-book (Feynman Lectures Vol. I §20-3, REAL BOOK from the Drive library) + eng-tm-ch09-vehicle-register (Coventry live) — SOURCE_LOG both twins; ledgers appended both twins (WORKLOG/PROGRESS engRun52/SOURCE_LOG/DETAILED_LOG); WORK_INVENTORY regenerated with three committed conflict-marker blocks repaired (another lane's leftover, union-regenerated nothing lost); the ENG pointer → RUN 53 (ch.10 'Vibrations' whole, 4 planned lessons, no riders); chapter PUSHED at the gate per amendment 20 (protocol v9.10); no token",
+      "filesChanged": 16,
+      "insertions": 5605,
+      "deletions": 65,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 1
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 91,
+          "del": 1
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 1
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 91,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 1844,
+          "del": 54
+        },
+        {
+          "path": "docs/research/tm-ch09-wip/part-tom901.ts",
+          "add": 587,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch09-wip/part-tom902.ts",
+          "add": 579,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch09-wip/part-tom903.ts",
+          "add": 547,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/book.ts",
+          "add": 6,
+          "del": 3
+        },
+        {
+          "path": "src/data/library/books/engineering/theory-of-machines/ch-09.ts",
+          "add": 1789,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.tm-ch09.json",
+          "add": 11,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "2f88e6a90b86dbc49af237b8e9c728bd9a1b119a",
+      "short": "2f88e6a9",
+      "date": "2026-12-29 03:49",
+      "message": "eng lane: RUN 52 push record — attempt 1 rejected non-fast-forward (a sibling lane landed mid-run: 08f9666e..c34c14c2) -> FIRST-SHIPPED-STANDS rebase ridden, the ship commit replayed clean (a432ab4c -> 3dae20e1); attempt 2 synced c34c14c2..3dae20e1; ls-remote == HEAD == 3dae20e1; tree clean, no lesson in flight, ch.9 CLOSED COMPLETE 3 of 3, the pointer at RUN 53; no token",
+      "filesChanged": 2,
+      "insertions": 6,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 3,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "9a7982f820bda5c8c6a2040cbb7c3e7fab632714",
+      "short": "9a7982f8",
+      "date": "2026-12-29 04:06",
+      "message": "eli5 retrofit lane: RUN 8 ch.6 'Heaps and Priority Queues' CLOSED COMPLETE 4/4 — ds61/ds62/ds63/ds6R ALL agents first-try 4-for-4 (+318/+339/+425/+499); seat checkers ALL CHECKS PASS x4; chapter census ZERO DRIFT +1,581 words (48,425->50,006, every lesson grew); scoped tsc 0 + eslint 0; lib:pack + lib:check PASS; batteries: 6.1 + 6.2 PASS live (quiz 5/5 on the seated keys, KaTeX, overflow 0 at 1280+390, console 0 — the chrome-swarm kill + 1900 boot rode the wall down); 6.3 + 6.R route 200 + fresh-content PROVEN on curl-only probes, their quiz-play + the ch.6 VLM DEFERRED DEBT-FIRST (the 4GB OOM wall held through every variant — next fire clears first); chapter summary re-voiced; pushed at the chapter checkpoint per amendment 20; no token",
+      "filesChanged": 11,
+      "insertions": 1630,
+      "deletions": 1130,
+      "files": [
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/census-after.json",
+          "add": 377,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/part-eli5-ds61.ts",
+          "add": 113,
+          "del": 113
+        },
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/part-eli5-ds62.ts",
+          "add": 118,
+          "del": 118
+        },
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/part-eli5-ds63.ts",
+          "add": 129,
+          "del": 129
+        },
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/part-eli5-ds6R.ts",
+          "add": 203,
+          "del": 203
+        },
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/tail.txt",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/e2e-eli5-ds6-perlesson.sh",
+          "add": 100,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-focused-retry.sh",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/route-probe.sh",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "scripts/vlm-sample.sh",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/ch-06.ts",
+          "add": 564,
+          "del": 564
+        }
+      ]
+    },
+    {
+      "sha": "938a90a037e5ffdd258ce76da57475df13adae11",
+      "short": "938a90a0",
+      "date": "2026-12-29 04:37",
+      "message": "eli5 retrofit lane: RUN 8 ch.7 'Hash Tables' CLOSED COMPLETE 4/4 — ds71/ds72/ds73/ds7R all landed (ds71/ds73/ds7R first-try +313/+306/+447; ds72 on the orchestrator fallback relaunch +294 after the first agent died mid-write — the direct-write law held); seat checkers ALL CHECKS PASS x4; chapter census ZERO DRIFT +1,360 words (48,202->49,562, every lesson grew); scoped tsc 0 + eslint 0; lib:pack + lib:check PASS; battery 7.1 PASS live (quiz 5/5, KaTeX 128, overflow 0, console 0); 7.2/7.3/7.R route 200 + fresh-content PROVEN on curl-only probes, their quiz-play + ch.7 VLM DEFERRED DEBT-FIRST (the OOM wall now kills every chrome+node combo; next fire clears first); chapter summary re-voiced; pushed at the chapter checkpoint per amendment 20; no token",
+      "filesChanged": 8,
+      "insertions": 1378,
+      "deletions": 904,
+      "files": [
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/census-after.json",
+          "add": 374,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/part-eli5-ds71.ts",
+          "add": 54,
+          "del": 54
+        },
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/part-eli5-ds72.ts",
+          "add": 91,
+          "del": 91
+        },
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/part-eli5-ds73.ts",
+          "add": 123,
+          "del": 123
+        },
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/part-eli5-ds7R.ts",
+          "add": 183,
+          "del": 183
+        },
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/tail.txt",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/e2e-eli5-ds7-perlesson.sh",
+          "add": 100,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/ch-07.ts",
+          "add": 452,
+          "del": 452
+        }
+      ]
+    },
+    {
+      "sha": "b7f3963a29597953722491cee7bdb5842a21fe70",
+      "short": "b7f3963a",
+      "date": "2026-12-29 05:12",
+      "message": "eli5 retrofit lane: RUN 8 ch.8 'Graphs and Sets' CLOSED COMPLETE 5/5 — ds81/ds82/ds83/ds84/ds8R ALL agents first-try 5-for-5 (+258/+338/+274/+335/+457); seat checkers ALL CHECKS PASS x5; chapter census ZERO DRIFT +1,662 words (56,418->58,080, every lesson grew); scoped tsc 0 + eslint 0; lib:pack + lib:check PASS; ALL 5 lesson routes 200 + fresh-content PROVEN (the 1600-heap window found after the wall killed 1900/1700 boots); 8.1 live battery PASS (quiz 5/5 on the seated keys, KaTeX, overflow 0 at 1280+390, console 0); 8.2-8.R quiz-play + ch.8 VLM DEFERRED DEBT-FIRST (chrome+node combos die on the 4GB wall); chapter summary re-voiced; pushed at the chapter checkpoint per amendment 20; no token",
+      "filesChanged": 8,
+      "insertions": 1556,
+      "deletions": 1090,
+      "files": [
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/census-after.json",
+          "add": 466,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/part-eli5-ds81.ts",
+          "add": 60,
+          "del": 60
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/part-eli5-ds82.ts",
+          "add": 129,
+          "del": 129
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/part-eli5-ds83.ts",
+          "add": 100,
+          "del": 100
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/part-eli5-ds84.ts",
+          "add": 114,
+          "del": 114
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/part-eli5-ds8R.ts",
+          "add": 141,
+          "del": 141
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/tail.txt",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/ch-08.ts",
+          "add": 545,
+          "del": 545
+        }
+      ]
+    },
+    {
+      "sha": "f424cd4c27a868bf0820dc81eb63d2c150a22aad",
+      "short": "f424cd4c",
+      "date": "2026-12-29 05:37",
+      "message": "eli5 retrofit lane: RUN 8 ch.9 'The Synthesis and the Doorstep' CLOSED COMPLETE 4/4 — THE BOOK'S LAST CHAPTER — ds91/ds92/ds93/ds9R ALL agents first-try 4-for-4 (+326/+291/+312/+443); seat checkers ALL CHECKS PASS x4; chapter census ZERO DRIFT +1,372 words (49,996->51,368, every lesson grew); scoped tsc 0 + eslint 0; lib:pack + lib:check PASS; ch.9 route smokes + e2e + VLM DEFERRED DEBT-FIRST (the 4GB wall now kills every boot through 1600/1750 — the box exhausted through the whole-book fire; RUN 9 clears them FIRST); chapter summary re-voiced; pushed at the chapter checkpoint per amendment 20; no token",
+      "filesChanged": 10,
+      "insertions": 1100,
+      "deletions": 759,
+      "files": [
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/census-after.json",
+          "add": 341,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/part-eli5-ds91.ts",
+          "add": 83,
+          "del": 83
+        },
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/part-eli5-ds92.ts",
+          "add": 58,
+          "del": 58
+        },
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/part-eli5-ds93.ts",
+          "add": 114,
+          "del": 114
+        },
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/part-eli5-ds9R.ts",
+          "add": 122,
+          "del": 122
+        },
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/tail.txt",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/e2e-focused-retry.sh",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/route-probe.sh",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/vlm-sample.sh",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/ch-09.ts",
+          "add": 378,
+          "del": 378
+        }
+      ]
     }
   ],
   "totals": {
@@ -222942,7 +223099,7 @@
     "chaptersWritten": 265,
     "chaptersInProgress": 0,
     "lessonsWritten": 1182,
-    "wordsAuthored": 9047308,
+    "wordsAuthored": 9058479,
     "termsDefined": 10478,
     "quizItems": 5910,
     "exerciseQuestions": 13704,

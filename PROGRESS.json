@@ -5957,96 +5957,96 @@
   "step0": "the recycled-box pull at scale: stale HEAD (figures-run-32 era) with a later-content tree — every file blob-hash-classified vs origin/main BEFORE the hard-sync (162 mods + 3,089 untracked, ALL identical-or-stale, ZERO novel) — sync to 1504f3b5 lost nothing; anonymous fetch first-try"
  },
  "engRun52": {
- "date": "2026-12-29",
- "run": "ENG RUN 52 (job 551676, the 07:35 IST fire, trace cron-agent-loop-202612291005)",
- "deliverable": "theory-of-machines ch.9 'The Gyroscopic Couple' CLOSED COMPLETE 3 of 3 — all three seats orchestrator direct-write on the banked specs after the swarm wave died empty three-for-three (the degraded-gateway law, fifth cycle); all BORN ELI5; amendment-16 SVG audit 0 issues x3 after five at-source fix rounds; the reader-serves-packed-payloads law learned (pack-before-build)",
- "seats": {
-  "9.1": {
-  "id": "tom-gyroscopic-couple-derived",
-  "born_eli5": true,
-  "key": [
-   4,
-   0,
-   3,
-   1,
-   1
-  ],
-  "census": [
-   3,
-   3,
-   3,
-   3,
-   2,
-   1
-  ],
-  "words": 6274,
-  "figures": "6 body + 2 solution",
-  "registers": "R9a G = 100.530965 N·m (= 32π EXACT) at ωₚ = 2 EXACT; the S1b direction table as engine cross products; the S1d fat-spin law"
+  "date": "2026-12-29",
+  "run": "ENG RUN 52 (job 551676, the 07:35 IST fire, trace cron-agent-loop-202612291005)",
+  "deliverable": "theory-of-machines ch.9 'The Gyroscopic Couple' CLOSED COMPLETE 3 of 3 — all three seats orchestrator direct-write on the banked specs after the swarm wave died empty three-for-three (the degraded-gateway law, fifth cycle); all BORN ELI5; amendment-16 SVG audit 0 issues x3 after five at-source fix rounds; the reader-serves-packed-payloads law learned (pack-before-build)",
+  "seats": {
+   "9.1": {
+    "id": "tom-gyroscopic-couple-derived",
+    "born_eli5": true,
+    "key": [
+     4,
+     0,
+     3,
+     1,
+     1
+    ],
+    "census": [
+     3,
+     3,
+     3,
+     3,
+     2,
+     1
+    ],
+    "words": 6274,
+    "figures": "6 body + 2 solution",
+    "registers": "R9a G = 100.530965 N·m (= 32π EXACT) at ωₚ = 2 EXACT; the S1b direction table as engine cross products; the S1d fat-spin law"
+   },
+   "9.2": {
+    "id": "tom-ships-aircraft-turning-vehicles",
+    "born_eli5": true,
+    "key": [
+     3,
+     1,
+     3,
+     4,
+     2
+    ],
+    "census": [
+     3,
+     3,
+     3,
+     3,
+     2,
+     1
+    ],
+    "words": 6013,
+    "figures": "6 body + 2 solution",
+    "registers": "R9c ship stabilizer G = 5473.911040 N·m (= 1742.4π EXACT); R9d aircraft 2261.946710; R9e four-wheel ledger outer 4290.5 / inner 1595.5 with the net −7.5 EXACT engine-sense cancellation and v_tip = 22.147690 m·s⁻¹"
+   },
+   "9.3": {
+    "id": "tom-gyroscopic-stability-priced",
+    "born_eli5": true,
+    "key": [
+     1,
+     4,
+     0,
+     3,
+     3
+    ],
+    "census": [
+     3,
+     3,
+     3,
+     3,
+     2,
+     1
+    ],
+    "words": 6090,
+    "figures": "6 body + 2 solution",
+    "registers": "R9b disc-on-arm ωₚ = 3.238273 with the exact spin-doubling and forged-rotor 9/16 laws; R9f two-wheeler lean θ_exact = 15.105601° vs textbook 15.077764°, gyro share 2/37 EXACT; the nutation honesty (Feynman)"
+   }
   },
-  "9.2": {
-  "id": "tom-ships-aircraft-turning-vehicles",
-  "born_eli5": true,
-  "key": [
-   3,
-   1,
-   3,
-   4,
-   2
-  ],
-  "census": [
-   3,
-   3,
-   3,
-   3,
-   2,
-   1
-  ],
-  "words": 6013,
-  "figures": "6 body + 2 solution",
-  "registers": "R9c ship stabilizer G = 5473.911040 N·m (= 1742.4π EXACT); R9d aircraft 2261.946710; R9e four-wheel ledger outer 4290.5 / inner 1595.5 with the net −7.5 EXACT engine-sense cancellation and v_tip = 22.147690 m·s⁻¹"
+  "gates": {
+   "pin": "134/134",
+   "verifier": "52/52",
+   "scoped_tsc": 0,
+   "eslint": 0,
+   "pack": "v161 1,182 (+3 exactly) + lib:check PASS",
+   "build": 0,
+   "e2e": "3/3 LESSON OK",
+   "audit": "0 issues x3",
+   "vlm": "9.1 dark CLEAN"
   },
-  "9.3": {
-  "id": "tom-gyroscopic-stability-priced",
-  "born_eli5": true,
-  "key": [
-   1,
-   4,
-   0,
-   3,
-   3
+  "references": [
+   "eng-tm-ch09-gyro-ground (Mustansiriya, 10 pp)",
+   "feynman-vol1-ch20-gyro (REAL BOOK, Feynman Lectures Vol. I §20-3)",
+   "eng-tm-ch09-vehicle-register (Coventry, live 2026-12-29)"
   ],
-  "census": [
-   3,
-   3,
-   3,
-   3,
-   2,
-   1
-  ],
-  "words": 6090,
-  "figures": "6 body + 2 solution",
-  "registers": "R9b disc-on-arm ωₚ = 3.238273 with the exact spin-doubling and forged-rotor 9/16 laws; R9f two-wheeler lean θ_exact = 15.105601° vs textbook 15.077764°, gyro share 2/37 EXACT; the nutation honesty (Feynman)"
-  }
+  "note": "ch.10 'Vibrations' (4 planned lessons) = RUN 53 whole; no riders outstanding; the chapter PUSHED at the gate per amendment 20 (protocol v9.10)"
  },
- "gates": {
-  "pin": "134/134",
-  "verifier": "52/52",
-  "scoped_tsc": 0,
-  "eslint": 0,
-  "pack": "v161 1,182 (+3 exactly) + lib:check PASS",
-  "build": 0,
-  "e2e": "3/3 LESSON OK",
-  "audit": "0 issues x3",
-  "vlm": "9.1 dark CLEAN"
- },
- "references": [
-  "eng-tm-ch09-gyro-ground (Mustansiriya, 10 pp)",
-  "feynman-vol1-ch20-gyro (REAL BOOK, Feynman Lectures Vol. I §20-3)",
-  "eng-tm-ch09-vehicle-register (Coventry, live 2026-12-29)"
- ],
- "note": "ch.10 'Vibrations' (4 planned lessons) = RUN 53 whole; no riders outstanding; the chapter PUSHED at the gate per amendment 20 (protocol v9.10)"
-},
-  "engRun51": {
+ "engRun51": {
   "date": "2026-12-29",
   "run": "ENG RUN 51 (job 551676, the 01:35 IST fire, trace cron-agent-loop-202612290405)",
   "deliverable": "theory-of-machines ch.8 'Balancing of Rotating and Reciprocating Masses' CLOSED COMPLETE 3 of 3 — seat 8.2 (tom802) landed whole FIRST-TRY by the fast-tier swarm seat on the banked spec; seat 8.3 (tom803) authored by orchestrator direct-write on the banked spec after the wave's second seat died empty twice (the degraded-gateway law); both BORN ELI5; the RUN-50 DEBT-FIRST riders (8.1 e2e + amendment-16 SVG audit + VLM sample) paid in full inside the 3-seat battery",
@@ -6358,5 +6358,15 @@
   "step0": "pull-first honored: anonymous fetch OK; the box carried the STALE-HEAD artifact (HEAD e9e08356 741 commits behind origin fe9bdaf7, the whole RUN 6 tree on disk as untracked/modified) — every file blob-classified against origin BEFORE any destructive step; the RUN 7 predecessor fire's UNPUSHED grounds (9 chapter wip dirs, 176 files) tar-banked then RESTORED losslessly; hard-synced to origin/main fe9bdaf7; tree clean at boot",
   "deferred": "ch.2-9 of data-structures (36 seats) DEBT-FIRST to the very next fire, which finishes the book before opening any other (the gateway wall: zero sub-agent responses across the whole fire; every remaining seat is orchestrator direct-write at ~1 seat/15min)",
   "next": "RUN 8: data-structures ch.2 'Arrays and Strings' first, then ch.3-9 wave after wave — the banked grounds make each chapter a 4-seat re-voice + reassemble + gate; then the book close"
+ },
+ "eli5Run8": {
+  "run": "eli5Run8",
+  "date": "2026-12-29",
+  "lane": "ELI5 RETROFIT CAMPAIGN (RUN_PROTOCOL v9.10 amendment 19 + AMENDMENT 20 — one whole book per fire, PUSHED AT EVERY GATED CHAPTER)",
+  "chapter": "RUN 8 = data-structures FINISHED WHOLE (the campaign's second whole-book fire): ch.2 'Arrays and Strings' + ch.3 'Linked Lists' + ch.4 'Stacks and Queues' + ch.5 'Trees' + ch.6 'Heaps and Priority Queues' + ch.7 'Hash Tables' + ch.8 'Graphs and Sets' + ch.9 'The Synthesis and the Doorstep' + THE BOOK CLOSE — 36 seats, 35 first-try + 1 fallback relaunch, every chapter census ZERO DRIFT (+12,358 words over ch.2-9, all 36 lessons grew); the book description + subtitle re-voiced, book route 200 + fresh-content proof",
+  "swarm": "the wave: 35 of 36 seats first-try across eight parallel chapter batches (ch.5's seven-seat batch the campaign's largest single launch); ds72 died mid-write on an empty gateway response and landed on the orchestrator fallback relaunch (partial work audited + completed); the campaign wave 40-for-41",
+  "gates": "per-chapter unbatched, all green x8: eli5_ds_check_seat ALL CHECKS PASS x36 vs banked pins; census ZERO DRIFT vs census-before.json every chapter; scoped tsc 0 (tsconfig.eli5-dsNN) + eslint 0 every chapter; lib:pack + lib:check PASS every checkpoint (v7 -> v15); 17 lessons e2e-battery PASS live (quiz 5/5 on seated keys, KaTeX, overflow 0 at 1280+390, console 0); the OOM wall deferred the rest honestly DEBT-FIRST (5.R/6.3/6.R/7.2/7.3/7.R/8.2-8.R quiz-play + ch.6/7/8/9 VLM + ch.9 route smokes; routes themselves proven 200 + fresh-content wherever the box allowed)",
+  "amendment20": "the owner's mid-session directive ('make change in corn job while finishing one books push to github after each chapter is finisehd , and first step is pull for chnages from github') enacted LIVE before chapter work: cron job recreated 589225 -> 590404 with the chapter-push checkpoint + pull-first; RUN_PROTOCOL.md -> v9.10 amendment 20 codified + pushed (690c3141); every gated chapter then pushed at its own checkpoint: 08f9666e (ch.2), 03f393bf (ch.3), b129f8e0 (ch.4), c34c14c2 (ch.5), 9a7982f8 (ch.6), 938a90a0 (ch.7), b7f3963a (ch.8), f424cd4c (ch.9); two mid-run sibling rebases ridden FIRST-SHIPPED-STANDS; the battery's VLM slug-sed defect caught at ch.5 and re-shot by title (vlm-sample.sh born)",
+  "pointer": "data-structures DONE [1..9] (ch.1 RUN 7 + ch.2-9 + close RUN 8); next RUN 9 = DEBT-FIRST (the e2e/VLM/route debts) THEN java-programming (9 chapters, grounds to bank); no token"
  }
 }
