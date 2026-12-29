@@ -6,11 +6,11 @@ export const blocks21a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Chapter 1 built the machine and read its contract: the compiler promises bytecode, the class file promises neutrality, the JVM promises to run anything valid — and the club’s banner printed identically on three kinds of processor. Now the book turns to the language itself, and a language is first of all a way of holding facts. The Sahyadri Trek Club’s facts are small and honest — five members, three trails, one season of walking — and this chapter walks the whole of Java’s fundamental structures on those facts alone. Lesson by lesson the roster becomes a program: types in this lesson, decisions next, then strings, then arrays, then the algorithms that walk them. It begins with the club’s own data, exactly as Divya keeps it.',
+    text: 'Chapter 1 built the machine. It also read the machine’s promises. The compiler promises **bytecode** — the halfway language any processor can carry. The class file promises neutrality: it fits every machine the same way. The JVM promises to run anything valid. And the club’s banner printed identically on three kinds of processor. Now the book turns to the language itself. A language is, first of all, a way of holding facts. The Sahyadri Trek Club’s facts are small and honest. Five members. Three trails. One season of walking. This chapter walks the whole of Java’s fundamental structures on those facts alone. Lesson by lesson, the roster becomes a program. Types come in this lesson. Decisions come next. Then strings. Then arrays. Then the algorithms that walk them. It begins with the club’s own data, exactly as Divya keeps it.',
   },
   {
     kind: 'para',
-    text: 'Here is the 2026 roster, six columns wide. The columns were not decoration when Divya designed the ledger, and they will not be decoration when the roster becomes a program either — every column is a decision.',
+    text: 'Here is the 2026 roster, six columns wide. Were the columns just decoration when Divya designed the ledger? No — they were decisions. And they will not be decoration when the roster becomes a program either. Every column is a decision. Before Java arrives, try a little game. Cover the numbers. Can you say what kind of thing each column keeps? That game is this whole lesson.',
   },
   {
     kind: 'table',
@@ -26,19 +26,19 @@ export const blocks21a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Walk the columns one at a time, because they do not all hold the same kind of thing. Age is a whole number of years — 34, 28, 41, 25, 31 — and so is the annual fee in rupees (1,800 to 2,400) and the distance each member logged (154 to 412 kilometres): three columns of whole counts, none of them fractional, none of them negative. The member and city columns hold text — Asha, Pune, Nashik, Delhi — sequences of characters, not numbers, and nobody would add two names. The tier column is different again: exactly one letter per member, drawn from a three-letter alphabet, G for guide, T for trekker, M for maintenance. So the six columns fall into three kinds: whole numbers, text, and single letters. Three kinds — and Java will insist on knowing which is which.',
+    text: 'Look at the table the way Divya does — column by column. Let us walk the columns one at a time. Why? Because they do not all hold the same kind of thing. Age is a whole number of years: 34, 28, 41, 25, 31. The annual fee in rupees is whole too: 1,800 to 2,400. So is the distance each member logged: 154 to 412 kilometres. That is three columns of whole counts. None of them fractional. None of them negative. Now the member and city columns hold text: Asha, Pune, Nashik, Delhi. Text is sequences of characters, not numbers — and nobody would add two names. The tier column is different again. Exactly one letter per member, drawn from a three-letter alphabet: G for guide, T for trekker, M for maintenance. So the six columns fall into three kinds. Whole numbers. Text. Single letters. Three kinds — and Java will insist on knowing which is which.',
   },
   {
     kind: 'para',
-    text: 'A type is the kind of value a variable may hold, together with the operations that make sense on it. Whole counts can be added and averaged; single letters can be compared; text can be searched and joined. Java is a strongly typed language, which means every variable must be declared with a type before it is used, and the compiler checks every assignment against that declaration before the program ever runs. When the roster becomes a program, the club must price every column with a type first — and that pricing is not bureaucracy. It decides what the arithmetic does, what comparisons mean, and where the surprises live.',
+    text: 'Think of a **variable** first: a named box a program reads and writes. A **type** is the kind of value that box may hold, together with the operations that make sense on it. Whole counts can be added and averaged. Single letters can be compared. Text can be searched and joined. Java is a **strongly typed language**. Every variable must be declared with a type before it is used. And the compiler checks every assignment against that declaration before the program ever runs. So when the roster becomes a program, the club must price every column with a type first. Is that pricing just bureaucracy? No. It decides what the arithmetic does. It decides what comparisons mean. It even decides where the surprises live. You will feel that seatbelt click many more times in this chapter.',
   },
   {
     kind: 'para',
-    text: 'So this lesson asks the smallest question in the chapter and answers it slowly: when a program says a variable holds 412, or holds "Pune", what does the variable actually hold? Java’s answer splits the entire universe of values into two worlds. A variable of a primitive type holds its value directly — the number is in the box, full stop. A variable of a reference type holds the address of an object; the value lives elsewhere, in a region of memory called the heap, and the variable holds its location. Eight primitive types carry the first world; everything else in the language — String, arrays, every class you will ever write — carries the second. The split is the single most load-bearing fact in Java: the equals-versus-double-equals surprise on strings, aliasing, the null failure — all of them trace back to this one distinction.',
+    text: 'So this lesson asks the smallest question in the chapter, and answers it slowly. When a program says a variable holds 412, or holds "Pune" — what does the variable actually hold? Java’s answer splits the entire universe of values into two worlds. A variable of a **primitive type** holds its value directly. The number is in the box, full stop. A variable of a **reference type** holds the address of an **object**. An object is a bundle of data living elsewhere. That elsewhere is a region of memory called the **heap**. The variable is a little note saying where the thing lives. Eight primitive types carry the first world. Everything else in the language — **String** (the text type), arrays, every class you will ever write — carries the second. This split is the single most load-bearing fact in Java. The equals-versus-double-equals surprise on strings? Trace it back here. Aliasing? Here. The null failure? Here too. All of them trace back to this one distinction. Keep the little-note picture. It never changes again.',
   },
   {
     kind: 'figure',
-    caption: 'The two worlds. Left: a primitive variable — int km holds the value 412 itself, and the eight primitive types are its entire country. Right: a reference variable — String trail holds an address, and the address names an object, Kalsubai, that lives on the heap. The bottom strip states the law the whole lesson keeps returning to.',
+    caption: 'The two worlds, side by side. Left: a primitive variable — int km holds the value 412 itself, and the eight primitive types are its entire country. Right: a reference variable — String trail holds an address, and the address names an object, Kalsubai, that lives on the heap. The bottom strip states the law the whole lesson keeps returning to.',
     svg: jav21WorldsSvg(),
   },
   {
@@ -46,27 +46,27 @@ export const blocks21a: Block[] = [
     items: [
       {
         term: 'Primitive type',
-        def: 'One of the eight value types — byte, short, int, long, float, double, char, boolean. A variable of such a type holds its value directly; there is no object and no address between the variable and its bits.',
+        def: 'One of the eight value types — byte, short, int, long, float, double, char, boolean. A variable of such a type holds its value directly. No object. No address. Nothing sits between the variable and its bits. That is why the eight are called the value world.',
       },
       {
         term: 'Reference type',
-        def: 'Every type that is not primitive. A variable of such a type holds the address of an object on the heap — or the special value null, which names no object at all.',
+        def: 'Every type that is not primitive. A variable of such a type holds the address of an object on the heap. Or it holds the special value null, which names no object at all.',
       },
       {
         term: 'Heap',
-        def: 'The JVM’s pool of objects, the memory region ch. 1 met as the garbage collector’s beat. Objects live there; variables hold addresses that name them; the collector reclaims any object no reference names.',
+        def: 'The JVM’s pool of objects — the memory region ch. 1 met as the garbage collector’s beat. Objects live there. Variables hold addresses that name them. The collector reclaims any object no reference names. Think of it as the club’s big store-room.',
       },
       {
         term: 'Variable',
-        def: 'A named slot a program reads and writes. In Java every variable has one fixed type, written at its declaration, that governs what it may hold forever after.',
+        def: 'A named box a program reads and writes. In Java every variable has one fixed type, written at its declaration, and that type governs what it may hold forever after.',
       },
       {
         term: 'Declaration',
-        def: 'The statement that brings a variable into being: a type, a name, an optional initializer, a semicolon — as in int km — and nothing else.',
+        def: 'The statement that brings a variable into being. It carries a type, a name, an optional initializer, a semicolon — as in int km — and nothing else.',
       },
       {
         term: 'Literal',
-        def: 'A value written directly in source: 34, 2400, the letter G in single quotes, the word "Pune" in double quotes. Literals are the raw material declarations are paid with.',
+        def: 'A value written directly in the source: 34, 2400, the letter G in single quotes, the word "Pune" in double quotes. Literals are the raw material declarations are paid with.',
       },
       {
         term: 'Strongly typed language',
@@ -78,17 +78,17 @@ export const blocks21a: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'The DLD echo — two worlds all the way down',
-    text: 'This shelf’s Digital Logic volume draws the same honesty for circuits: some values are levels present on a wire, in place, right there; others are addresses into memory, naming a place rather than holding a thing. Java’s split is that distinction returned at the level of variables. The value world is the wire — the number is where the variable is. The reference world is the address — the variable names a place, and the thing lives there. Once you see the two worlds, you cannot unsee them: every surprising Java behaviour in the next four lessons is one of these two worlds behaving exactly as advertised.',
+    text: 'This shelf’s Digital Logic volume draws the same honesty for circuits. Some values are levels present on a wire — in place, right there. Others are addresses into memory — naming a place rather than holding a thing. Java’s split is that distinction, come back at the level of variables. The value world is the wire. The number is where the variable is. The reference world is the address. The variable names a place, and the thing lives there. Once you see the two worlds, you cannot unsee them. Every surprising Java behaviour in the next four lessons is one of these two worlds behaving exactly as advertised.',
   },
   {
     kind: 'example',
     title: 'Illustration 1. Price every roster column as a type',
     steps: [
-      'Take the six columns in order — member, age, city, tier, fee, km — and ask of each the same two questions: what kind of value lives here, and what must the program be able to do with it?',
-      'So, the three count columns price as int: age in whole years (34, 28, 41, 25, 31), fee in whole rupees (1,800 to 2,400), km in whole kilometres (154 to 412) — none needs a fraction, none goes negative, and none comes within a factor of a million of int’s ceiling.',
-      'Now, the two text columns — member and city — hold names like Asha and Pune, and names are sequences of characters rather than numbers: they price as String, our first reference type, met properly two sections below.',
-      'Check the tier column: exactly one letter per member, from the three-letter alphabet G, T, M — which is precisely what the char type exists to hold: one 16-bit character, stored as the code unit 71 for G, 84 for T, 77 for M.',
-      'Hence the roster in one breath: three int columns, two String columns, one char column — with the honest mean questions (31.8 years, 304.0 km) quietly waiting for the double world further down.',
+      'Take the six columns in order — member, age, city, tier, fee, km. Ask each one the same two questions. What kind of value lives here? And what must the program be able to do with it?',
+      'So, the three count columns price as int: age in whole years (34, 28, 41, 25, 31), fee in whole rupees (1,800 to 2,400), km in whole kilometres (154 to 412). None needs a fraction. None goes negative. And none comes within a factor of a million of int’s ceiling.',
+      'Now, the two text columns. Member and city hold names like Asha and Pune. Names are sequences of characters, not numbers. So they price as String — our first reference type, met properly two sections below.',
+      'Check the tier column. Exactly one letter per member, from the three-letter alphabet G, T, M. That is precisely what the char type exists to hold: one 16-bit character, stored as the code unit 71 for G, 84 for T, 77 for M.',
+      'Hence the roster in one breath: three int columns, two String columns, one char column. And the honest mean questions (31.8 years, 304.0 km) are quietly waiting for the double world further down.',
     ],
     answer: 'Age, fee and km are int; member and city are String; tier is char — six columns, three types, two worlds.',
   },
@@ -111,11 +111,11 @@ export const blocks21a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The value world has exactly eight citizens, and their names are worth reciting as a census: byte, short, int, long — four integer kinds; float, double — two floating-point kinds; char — the character kind; boolean — the truth kind. No ninth primitive exists. Everything else in the language is a reference type, and the boundary between the eight and everything else is the boundary between the two worlds. Each primitive is a fixed number of bits wide, and the widths matter: they decide the ranges, the ranges decide what fits, and what fits decides whether the club’s arithmetic comes out honest.',
+    text: 'The value world has exactly eight citizens. Their names are worth reciting, like a roll call. byte, short, int, long — four integer kinds. float, double — two floating-point kinds. char — the character kind. boolean — the truth kind. No ninth primitive exists. Everything else in the language is a reference type. The boundary between the eight and everything else is exactly the boundary between the two worlds. Each primitive is a fixed number of bits wide. Do the widths matter? Very much. The widths decide the ranges. The ranges decide what fits. And what fits decides whether the club’s arithmetic comes out honest.',
   },
   {
     kind: 'table',
-    caption: 'The primitive census — four integer kinds, two floating-point kinds, one character kind, one truth kind. The widths are fixed by the language, not by the machine.',
+    caption: 'The primitive census — four integer kinds, two floating-point kinds, one character kind, one truth kind. The widths are fixed by the language, not by the machine. Say the widths out loud until they stick.',
     head: ['Type', 'Kind', 'Width', 'What it holds'],
     rows: [
       ['byte', 'integer', '8 bits', '−128 to 127'],
@@ -130,44 +130,44 @@ export const blocks21a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Why fixed widths? Because ch. 1’s write-once promise runs all the way down to the bits. In C and C++ the size of an int depends on the target processor — a program that runs correctly on a 32-bit machine can overflow on a 16-bit one, because the language let the machine choose. Java chose instead: every width is fixed in the language specification, so 2,400 means 2,400 — the same 32 bits, the same range — on Asha’s Linux laptop, Bala’s Windows desktop and Chetan’s ARM handheld. In practice int is the workhorse type; long serves counts too wide for int, such as a planet’s population; byte and short exist for specialised work — low-level file handling, or very large arrays where storage is at a premium. The club’s ledger will never need either one, and this book will rarely say their names again.',
+    text: 'Why fixed widths? Because ch. 1’s write-once promise runs all the way down to the bits. In C and C++, the size of an int depends on the target processor. A program that runs correctly on a 32-bit machine can overflow on a 16-bit one. Why? The language let the machine choose. Java chose instead. Every width is fixed in the language specification. So 2,400 means 2,400 — the same 32 bits, the same range — everywhere. On Asha’s Linux laptop. On Bala’s Windows desktop. On Chetan’s ARM handheld. In practice, int is the workhorse type. long serves counts too wide for int, such as a planet’s population. byte and short exist for specialised work: low-level file handling, or very large arrays where storage is at a premium. The club’s ledger will never need either one. This book will rarely say their names again.',
   },
   {
     kind: 'para',
-    text: 'Values are written as literals, and Java gives the club more than one way to write a large one. A plain 2400 is decimal. A long literal takes the suffix L, as in 4000000000L. Hexadecimal literals carry the prefix 0x — the class file’s magic number 0xCAFEBABE from ch. 1 is exactly such a literal — and binary literals carry 0b. The language also allows underscores inside numeric literals, so the int maximum may be written 2_147_483_647 and read at a glance: the underscores are for human eyes only, and the compiler simply removes them. On the floating side, a literal like 3.14 is a double by default; asking for float means writing the suffix F, as in 3.14F. And the two quote shapes are two different worlds: G in single quotes is a char value, while "G" in double quotes is a String — a reference naming an object that happens to contain one letter.',
+    text: 'Values are written as **literals** — values spelled out right in the source. Java gives the club more than one way to write a large one. A plain 2400 is decimal. A long literal takes the suffix L, as in 4000000000L. Hexadecimal literals carry the prefix 0x — the class file’s magic number 0xCAFEBABE from ch. 1 is exactly such a literal. Binary literals carry 0b. The language also allows underscores inside numeric literals. So the int maximum may be written 2_147_483_647 and read at a glance. The underscores are for human eyes only. The compiler simply removes them. On the floating side, a literal like 3.14 is a double by default. Asking for float means writing the suffix F, as in 3.14F. And the two quote shapes are two different worlds. G in single quotes is a char value. "G" in double quotes is a String — a reference naming an object that happens to hold one letter.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The width census is standing exam trivia',
-    text: 'AP CS A asks which type can hold what; the OCA and OCP registers ask the ranges and the cast rules. Recite the ladder until it is automatic: the integers 8, 16, 32, 64 bits (byte, short, int, long), the fractions 32 and 64 (float, double), and char at 16 — a Unicode code unit, which is also the answer to "what exactly does char hold?" boolean is the odd one out: the language does not promise it a width at all, only its two values. Every one of these numbers has appeared as a multiple-choice option on some exam paper; the trap is usually byte at 8 and char at 16 — the two people guess wrong.',
+    text: 'Exams love this little table. AP CS A asks which type can hold what. The OCA and OCP registers ask the ranges and the cast rules. Recite the ladder until it is automatic. The integers: 8, 16, 32, 64 bits (byte, short, int, long). The fractions: 32 and 64 (float, double). And char at 16 — a Unicode code unit, which is also the answer to "what exactly does char hold?" boolean is the odd one out. The language does not promise it a width at all, only its two values. Every one of these numbers has appeared as a multiple-choice option on some exam paper. The trap is usually byte at 8 and char at 16 — the two people guess wrong.',
   },
   {
     kind: 'para',
-    text: 'Meet the workhorse properly. An int is 32 bits read in two’s complement — the encoding in which the top bit acts as the sign, so half the room is negative — and its range is therefore −2,147,483,648 to 2,147,483,647. That is a room of about 4.29 billion codes, half of them negative, and it dwarfs the club’s data: Asha’s 412 logged kilometres uses the same int that a national census would. The ages (25 to 41), the fees (1,800 to 2,400), the kilometres (154 to 412) — every count the club keeps fits with two billion of room to spare. The lesson of the room is not that it is small; it is that it is a room — with walls, exactly located.',
+    text: 'Meet the workhorse properly. An int is 32 bits read in **two’s complement**. That is the encoding where the top bit acts as the sign, so half the room is negative. Its range is therefore −2,147,483,648 to 2,147,483,647. That is a room of about 4.29 billion codes. Half of them are negative. And it dwarfs the club’s data. Asha’s 412 logged kilometres uses the same int that a national census would. Take the ages (25 to 41). Take the fees (1,800 to 2,400). Take the kilometres (154 to 412). Every count the club keeps fits with two billion of room to spare. The lesson of the room is not that it is small. It is that it is a room — with walls, exactly located. That is a big room. The club’s numbers rattle around in it like pebbles in a drum.',
   },
   {
     kind: 'equation',
     latex: '\\left(2^{31} - 1\\right) + 1 = -2^{31}',
-    note: 'The int odometer: the maximum 2,147,483,647 plus one lands at the minimum −2,147,483,648. No exception is raised and no warning printed — the arithmetic simply wraps.',
+    note: 'The int odometer. The maximum 2,147,483,647 plus one lands at the minimum −2,147,483,648. No exception is raised. No warning is printed. The arithmetic simply wraps.',
   },
   {
     kind: 'para',
-    text: 'And here is the first hard edge of the value world: the wrap. Push the maximum past itself and the value does not saturate, does not error, does not warn — it falls to the minimum, like a car odometer at 999,999 rolling one more kilometre to 000,000. Count up through 2,147,483,645, 2,147,483,646, 2,147,483,647, and the next step reads −2,147,483,648. The bits are honest — 31 ones plus a carried one into the sign position is exactly the minimum’s pattern — but the meaning is lost, silently. The club will never walk four billion kilometres; a program totalling a season’s distance across ten thousand members still would not come close. The wrap matters anyway, because it is the same law that the cast law below demonstrates at eight bits, where 200 does overflow — and both walks are standing exam questions.',
+    text: 'And here is the first hard edge of the value world: the wrap. Push the maximum past itself. What happens? The value does not saturate. It does not error. It does not warn. It falls to the minimum — like a car odometer at 999,999 rolling one more kilometre to 000,000. Count up through 2,147,483,645, 2,147,483,646, 2,147,483,647. The next step reads −2,147,483,648. The bits are honest. 31 ones plus a carried one into the sign position is exactly the minimum’s pattern. But the meaning is lost — silently. The club will never walk four billion kilometres. A program totalling a season’s distance across ten thousand members still would not come close. The wrap matters anyway. It is the same law the **cast** — the forced move between rooms, met properly below — demonstrates at eight bits, where 200 does overflow. And both walks are standing exam questions. Nothing is broken. The counter simply ran out of digits.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'Overflow is silent',
-    text: 'The compiler does not warn about the wrap, and the JVM does not stop it — integer overflow in Java is defined, quiet behaviour, not an error. If a ledger would rather fail loudly than wrap silently, the Math class sells loudness: methods such as Math.addExact and Math.multiplyExact raise an exception instead of returning a wrapped result. The club’s rule of thumb: ordinary counts use plain arithmetic; totals that must be provably right use the exact variants.',
+    text: 'The compiler does not warn about the wrap. The JVM does not stop it. Integer overflow in Java is defined, quiet behaviour — not an error. Would a ledger rather fail loudly than wrap silently? The Math class sells loudness. Methods such as Math.addExact and Math.multiplyExact raise an exception instead of returning a wrapped result. The club’s rule of thumb is simple. Ordinary counts use plain arithmetic. Totals that must be provably right use the exact variants.',
   },
   {
     kind: 'para',
-    text: 'The second hard edge is the slash. When both operands of / are integers, Java performs integer division: the fractional part is truncated — cut off toward zero, never rounded. So 7 / 2 is 3, not 3.5 and not 4; the remainder operator % reports what truncation discarded, and 7 % 2 is 1. Change one operand to a double and the whole arithmetic widens: 7.0 / 2 is 3.5. Price this on the roster immediately. The five ages sum to $34 + 28 + 41 + 25 + 31 = 159$; divide in int and 159 / 5 is 31 — the honest mean, 31.8, discarded by the slash. The program that wants the honest mean must ask for the double world by name: 159.0 / 5 is 31.8. Truncation is not rounding — 31.8 would truncate to 31, and so would 31.99; the cast law below repeats this at (int) 3.99 = 3.',
+    text: 'The second hard edge is the slash. When both operands of / are integers, Java performs **integer division**: the fractional part is truncated — cut off toward zero, never rounded. So 7 / 2 is 3. Not 3.5, and not 4. The **remainder operator** % reports what truncation threw away, and 7 % 2 is 1. Change one operand to a double and the whole arithmetic widens: 7.0 / 2 is 3.5. Price this on the roster right now. The five ages sum to $34 + 28 + 41 + 25 + 31 = 159$. Divide in int and 159 / 5 is 31. The honest mean, 31.8, was discarded by the slash. The program that wants the honest mean must ask for the double world by name: 159.0 / 5 is 31.8. And note: truncation is not rounding. 31.8 would truncate to 31. So would 31.99. The cast law below repeats this at (int) 3.99 = 3.',
   },
   {
     kind: 'table',
-    caption: 'The three divisions — one slash, three honest answers, and the roster’s mean question priced both ways.',
+    caption: 'The three divisions — one slash, three honest answers, and the roster’s mean question priced both ways. Read one row at a time and say the law out loud.',
     head: ['Expression', 'Value', 'The law'],
     rows: [
       ['7 / 2', '3', 'int over int truncates toward zero — never rounds'],
@@ -179,7 +179,7 @@ export const blocks21a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'That is the integer country: exact, whole, and unforgiving about fractions — a world where the remainder exists precisely because the fraction is not allowed to. What the club’s means want (31.8 years, 304.0 kilometres) lives in the next country over: the binary floating-point world, whose arithmetic is honest in a stranger way and whose famous trap — 0.1 + 0.2 failing to equal 0.3 — is a standing exam question. That walk continues below: first double, then char, then boolean, then the cast law that moves a value between rooms by force.',
+    text: 'That is the integer country. Exact. Whole. Unforgiving about fractions. In that world the remainder exists precisely because the fraction is not allowed to. What the club’s means want — 31.8 years, 304.0 kilometres — lives in the next country over. That country is the binary floating-point world. Its arithmetic is honest in a stranger way. Its famous trap — 0.1 + 0.2 failing to equal 0.3 — is a standing exam question. The walk continues below. First double. Then char. Then boolean. Then the cast law that moves a value between rooms by force.',
   },
 ]
 
@@ -252,25 +252,25 @@ function jav21WrapSvg(): string {
 export const blocks21b: Block[] = [
   {
     kind: 'para',
-    text: 'Fractions live in the binary floating-point world, and Java keeps two doors into it: float at 32 bits and double at 64. The name double means double precision — twice the bits, roughly twice the trustworthy digits, and float’s 6–7 significant digits are simply not enough for most work, so the language makes double the default: a literal such as 3.14 is a double unless you write the F suffix and ask for float. Every floating-point computation in Java follows the IEEE 754 specification, the same standard the world’s numerical software is built on — the arithmetic is not sloppy, and it is not machine-dependent; it is a precisely defined approximation discipline. The club’s means (31.8 years, 304.0 kilometres) and every average this book computes live here.',
+    text: 'Fractions live in the binary floating-point world. Java keeps two doors into it: float at 32 bits, and double at 64. The name double means double precision — twice the bits, and roughly twice the trustworthy digits. float’s 6–7 significant digits are simply not enough for most work. So the language makes double the default. A literal such as 3.14 is a double — unless you write the F suffix and ask for float. Every floating-point computation in Java follows the **IEEE 754** specification, the same standard the world’s numerical software is built on. So the arithmetic is not sloppy. It is not machine-dependent. It is a precisely defined approximation discipline. The club’s means (31.8 years, 304.0 kilometres) and every average this book computes live here.',
   },
   {
     kind: 'para',
-    text: 'The honesty of this world is strange at first meeting, and it deserves to be met head on. One-tenth has no finite binary expansion — for exactly the reason one-third has no finite decimal expansion — so the literal 0.1 cannot be stored exactly; it is stored as the nearest double, a hair off the mark. The literal 0.2 is likewise the nearest double to two-tenths. Add the two approximations and the pinned engine verdict is 0.1 + 0.2 == 0.30000000000000004 — a value a fraction of a hair away from three-tenths. Meanwhile the literal 0.3 is the nearest double to three-tenths, which is a different bit pattern from the sum. So the test 0.1 + 0.2 == 0.3 compares two unequal doubles and answers false. The arithmetic never lies about what it did; it merely did what it said on a number line made of powers of two.',
+    text: 'The honesty of this world is strange at first meeting. It deserves to be met head on. Try a tiny thought. One-tenth has no finite binary expansion — for exactly the reason one-third has no finite decimal expansion. So the literal 0.1 cannot be stored exactly. It is stored as the nearest double, a hair off the mark. The literal 0.2 is likewise the nearest double to two-tenths. Now add the two approximations. The pinned engine verdict is 0.1 + 0.2 == 0.30000000000000004 — a value a fraction of a hair away from three-tenths. Meanwhile the literal 0.3 is the nearest double to three-tenths. That is a different bit pattern from the sum. So the test 0.1 + 0.2 == 0.3 compares two unequal doubles and answers false. Did the arithmetic lie? Never. It did exactly what it said — on a number line made of powers of two. You can almost hear the machine shrug. It stored what it could.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'Never test doubles with ==',
-    text: 'The 0.1 + 0.2 trap is a standing exam question on AP papers and OCA-style registers alike, and the discipline it teaches is house law: never test computed doubles with ==. If the club asks whether two results agree, it asks how close they are — a tolerance, in words — rather than whether they are the same bits. And money that must be exact does not live in double at all: keep it in int paisa (one fee of 2,400 rupees is 240,000 paisa) or use the BigDecimal class, which the language provides precisely for computations that cannot tolerate roundoff. Whole rupees happen to be exactly representable, which is why the club’s int ledger has never met this trap — it meets it the moment fractions of a rupee enter the books.',
+    text: 'The 0.1 + 0.2 trap is a standing exam question on AP papers and OCA-style registers alike. The discipline it teaches is house law: never test computed doubles with ==. If the club asks whether two results agree, it asks how close they are. How close is a tolerance, asked for in words — not whether they are the same bits. And money that must be exact does not live in double at all. Keep it in int paisa (one fee of 2,400 rupees is 240,000 paisa). Or use the BigDecimal class, which the language provides precisely for computations that cannot tolerate roundoff. Whole rupees happen to be exactly representable. That is why the club’s int ledger has never met this trap. It meets it the moment fractions of a rupee enter the books.',
   },
   {
     kind: 'para',
-    text: 'The char type is the census’s quiet surprise: a char is a 16-bit UTF-16 code unit — one building block of the Unicode text encoding — which means a char is a number you can see. The letter G in single quotes is the code unit 71; T is 84; M is 77. The tier column is therefore an int column in costume: char values compare and even add like the small whole numbers they are, so G + 1 is 72, the letter H. This is why the two quote shapes matter so much: G in single quotes is a char value in the primitive world, while "G" in double quotes is a String reference — an address naming an object that contains one letter. Same glyph, different worlds, and confusing them is the classic beginner type error.',
+    text: 'The char type is the census’s quiet surprise. A char is a 16-bit **UTF-16 code unit** — one building block of the Unicode text encoding. Which means: a char is a number you can see. The letter G in single quotes is the code unit 71. T is 84. M is 77. So the tier column is really an int column in costume. char values compare, and even add, like the small whole numbers they are. G + 1 is 72 — the letter H. This is why the two quote shapes matter so much. G in single quotes is a char value in the primitive world. "G" in double quotes is a String reference — an address naming an object that contains one letter. Same glyph. Different worlds. Confusing them is the classic beginner type error. A number wearing a costume — that is the whole trick.',
   },
   {
     kind: 'table',
-    caption: 'The tier column decoded — one char, one number, one duty. The code units are pinned: G is 71, T is 84, M is 77.',
+    caption: 'The tier column decoded — one char, one number, one duty. The code units are pinned: G is 71, T is 84, M is 77. One letter, one number — never two meanings.',
     head: ['Tier', 'Code unit', 'Meaning', 'Members'],
     rows: [
       ['G', '71', 'guide', 'Asha, Esha'],
@@ -280,42 +280,42 @@ export const blocks21b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'One chapter of history explains why char is 16 bits wide and slightly uneasy about it. Unicode was designed when 16 bits — 65,536 values — looked like more than enough for every character in every language, and Java was built on that bet from the start, which was a genuine advance over the 8-bit characters of its contemporaries. Then Unicode grew past 65,536, driven above all by the large character sets of Chinese, Japanese and Korean, and the honest consequence is terminology: a code point is a character’s true number in the Unicode standard, while a code unit — what char holds — is one 16-bit block of its UTF-16 encoding. Characters beyond the original 65,536 are encoded as two code units working in pairs. The practical counsel follows: treat text as String, not as char arithmetic, and let the library classes do the encoding work; the club’s tiers G, T and M are plain ASCII and occupy one char each, which is exactly why they are honest data for this lesson.',
+    text: 'One chapter of history explains why char is 16 bits wide — and slightly uneasy about it. Unicode was designed when 16 bits — 65,536 values — looked like more than enough for every character in every language. Java was built on that bet from the start. That was a genuine advance over the 8-bit characters of its contemporaries. Then Unicode grew past 65,536, driven above all by the large character sets of Chinese, Japanese and Korean. The honest consequence is terminology. A **code point** is a character’s true number in the Unicode standard. A **code unit** — what char holds — is one 16-bit block of its UTF-16 encoding. Characters beyond the original 65,536 are encoded as two code units working in pairs. The practical counsel follows. Treat text as String, not as char arithmetic. Let the library classes do the encoding work. The club’s tiers G, T and M are plain ASCII. They occupy one char each. That is exactly why they are honest data for this lesson.',
   },
   {
     kind: 'para',
-    text: 'The boolean type is the census’s smallest room and its strictest: exactly two values, true and false, and no others. There are no 1/0 aliases — boolean is not a numeric type, and no numeric type converts to it. Java inherited this strictness deliberately. In C and C++, numbers and even pointers stand in for truth: zero is false, anything nonzero is true, and a whole family of accidents follows. The classic one is writing if (x = 0) when if (x == 0) was meant — in C++ the single equals assigns, the 0 is false, and the test always fails silently. In Java the same line does not compile at all: x = 0 is an int expression, an int is not a boolean, and the compiler refuses the mismatch before the program ever runs. The type system, used as a seatbelt, catches the accident the language designers knew programmers would write.',
+    text: 'The boolean type is the census’s smallest room, and its strictest. Exactly two values: true and false. No others. There are no 1/0 aliases. boolean is not a numeric type. No numeric type converts to it. Java chose this strictness on purpose. In C and C++, numbers and even pointers stand in for truth. Zero is false. Anything nonzero is true. A whole family of accidents follows. The classic one is writing if (x = 0) when if (x == 0) was meant. In C++ the single equals assigns, the 0 is false, and the test always fails silently. In Java the same line does not compile at all. x = 0 is an int expression. An int is not a boolean. The compiler refuses the mismatch before the program ever runs. The type system, worn as a seatbelt, catches the accident the designers knew programmers would write.',
   },
   {
     kind: 'callout',
     tone: 'historical',
     title: 'The C honesty — truth was a number once',
-    text: 'In C, truth was any number: zero meant false and everything else meant true, a rule cheap on hardware that had no separate boolean type to spare. Java’s designers cut that inheritance from the first release: boolean got its own two values and a hard wall against the numbers. The wall is what turns a typo into a compile error instead of a silently wrong branch. When an exam asks "is 1 true in Java?", the answer is the wall: 1 is an int, true is a boolean, and neither converts to the other by any cast.',
+    text: 'In C, truth was any number. Zero meant false. Everything else meant true. That rule was cheap on hardware that had no separate boolean type to spare. Java’s designers cut that inheritance from the first release. boolean got its own two values and a hard wall against the numbers. The wall is what turns a typo into a compile error instead of a silently wrong branch. When an exam asks "is 1 true in Java?", the answer is the wall. 1 is an int. true is a boolean. Neither converts to the other by any cast.',
   },
   {
     kind: 'para',
-    text: 'Moving values between the primitive rooms is governed by one law: widening is free, narrowing must be demanded. Widening — a value moving into a wider room, as byte to short, short to int, int to long, or int to double — loses nothing, so the compiler inserts it silently: an int flows into a double variable without ceremony, and every int fits a double exactly. Narrowing may lose information, so Java insists you sign for it, in writing, with the target type in parentheses: the cast. And the cast never rounds: it truncates toward zero, discarding the fraction. The pinned witness is (int) 3.99 = 3 — not 4, never 4; rounding is a different operation entirely (Math.round would send 3.99 to 4). The cast is a permission slip with the risk printed on it: the programmer tells the compiler I know this may lose information; do it anyway.',
+    text: 'Moving values between the primitive rooms follows one law. **Widening** — moving into a wider room — is free. **Narrowing** — moving into a narrower room — must be demanded. Widening loses nothing. byte to short, short to int, int to long, int to double: the compiler inserts such moves silently. An int flows into a double variable without ceremony, and every int fits a double exactly. Narrowing may lose information. So Java insists you sign for it, in writing, with the target type in parentheses. That signature is the **cast**. And the cast never rounds. It truncates toward zero, discarding the fraction. The pinned witness is (int) 3.99 = 3. Not 4. Never 4. Rounding is a different operation entirely — Math.round would send 3.99 to 4. Think of the cast as a permission slip with the risk printed on it. The programmer tells the compiler: I know this may lose information; do it anyway. Small rooms, big rooms — the law is the same.',
   },
   {
     kind: 'example',
     title: 'Illustration 2. Walk the (byte) 200 wrap arithmetic',
     steps: [
-      'Take the room first: a byte is 8 bits in two’s complement, so its values run −128 to 127 — and the candidate value, 200, does not fit.',
-      'So, write 200 in binary: $200 = 128 + 64 + 8$, the pattern 1100 1000 — the literal 0b11001000, with a 1 sitting in the sign position.',
-      'Now, narrowing to byte keeps the low eight bits of that pattern, and a leading 1 in two’s complement names the negative half of the room: the value read back is $200 - 256$.',
-      'Check the arithmetic: $256 - 200 = 56$, so the stored value is $-56$ — and the pinned engine verdict agrees: (byte) 200 is −56.',
-      'Hence the law, stated once for every width: the cast does not fail and does not warn — the byte’s odometer wrapped exactly as int’s maximum-plus-one wrapped to its minimum. Narrowing casts are the wrap made small enough to watch, which is why this walk is beloved by examiners.',
+      'Take the room first. A byte is 8 bits in two’s complement, so its values run −128 to 127. And the candidate value, 200, does not fit.',
+      'So, write 200 in binary: $200 = 128 + 64 + 8$. That is the pattern 1100 1000 — the literal 0b11001000, with a 1 sitting in the sign position.',
+      'Now, narrowing to byte keeps the low eight bits of that pattern. A leading 1 in two’s complement names the negative half of the room. So the value read back is $200 - 256$.',
+      'Check the arithmetic: $256 - 200 = 56$. So the stored value is $-56$. And the pinned engine verdict agrees: (byte) 200 is −56.',
+      'Hence the law, stated once for every width. The cast does not fail. It does not warn. The byte’s odometer wrapped exactly as int’s maximum-plus-one wrapped to its minimum. Narrowing casts are the wrap made small enough to watch. That is why examiners love this walk.',
     ],
     answer: '(byte) 200 = −56 — 200 is the eight-bit pattern 1100 1000; the sign bit is set, the value read back is 200 − 256 = −56. The same odometer law as the int wrap, eight bits small.',
   },
   {
     kind: 'figure',
-    caption: 'The wrap circle. Left: the 32-bit int odometer — counting up through 2,147,483,645 and 2,147,483,646 to the maximum 2,147,483,647, then one more step over the top lands at the minimum −2,147,483,648, and the count continues. Right: the same law at eight bits — 200 as the pattern 1100 1000, the sign bit set, the value read back as −56 because 200 sits past the room’s edge at 127.',
+    caption: 'The wrap circle. Left: the 32-bit int odometer. Counting up through 2,147,483,645 and 2,147,483,646 to the maximum 2,147,483,647. One more step over the top lands at the minimum −2,147,483,648 — and the count continues. Right: the same law at eight bits. 200 as the pattern 1100 1000, the sign bit set, the value read back as −56 — because 200 sits past the room’s edge at 127. Watch the top of each circle — that is where the surprise lives.',
     svg: jav21WrapSvg(),
   },
   {
     kind: 'para',
-    text: 'The full cast law in one paragraph, then the bench that proves it. Widening conversions are inserted by the compiler where needed, without loss. Narrowing conversions require the parenthesised type: (int) 3.99 is 3, (byte) 200 is −56, and every one truncates rather than rounds. char and int convert in both directions — (int) tier on the letter T yields 84, and (char) 84 yields T again — because a char is a code unit, a small whole number wearing a glyph. And boolean converts to nothing: no cast exists between boolean and any numeric type, which is the same seatbelt that rejected if (x = 0), worn on the other wrist.',
+    text: 'Here is the full cast law in one paragraph. Then comes the bench that proves it. Widening conversions are inserted by the compiler where needed, without loss. Narrowing conversions require the parenthesised type. (int) 3.99 is 3. (byte) 200 is −56. Every one truncates rather than rounds. char and int convert in both directions. (int) tier on the letter T yields 84. (char) 84 yields T again. Why? A char is a code unit — a small whole number wearing a glyph. And boolean converts to nothing. No cast exists between boolean and any numeric type. That is the same seatbelt that rejected if (x = 0), worn on the other wrist.',
   },
   {
     kind: 'algorithm',
@@ -333,7 +333,7 @@ export const blocks21b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'One more piece of notation, and the primitive tour is complete. Since Java 10, a local variable whose type is obvious from its initializer may be declared with var instead of the type name — the compiler reads the initializer and writes the type in. The bench below pins the witness: the fee line there is exactly fifteen characters of source, and by the end of that line fee is an int. This is local type inference, and the crucial word is local: var works only for local variables with an initializer, never for fields, never for parameters, never without a right-hand side. And the type is still THERE — var is not dynamic typing. Once inferred, int is fee’s type forever; a later attempt to store "Pune" in it does not compile. The compiler merely relieves the writer of typing what it can already read.',
+    text: 'One more piece of notation, and the primitive tour is complete. Since Java 10, a local variable whose type is obvious from its initializer may be declared with **var** instead of the type name. The compiler reads the initializer and writes the type in. The bench below pins the witness. The fee line there is exactly fifteen characters of source. By the end of that line, fee is an int. This is local **type inference** — the compiler deduces the type for you. And the crucial word is local. var works only for local variables with an initializer. Never for fields. Never for parameters. Never without a right-hand side. And the type is still THERE. var is not dynamic typing. Once inferred, int is fee’s type forever. A later attempt to store "Pune" in it does not compile. The compiler merely saves the writer from typing what it can already read.',
   },
   {
     kind: 'algorithm',
@@ -350,11 +350,11 @@ export const blocks21b: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'var is a filled-in blank, not a blank cheque',
-    text: 'Read var as a signature the compiler completes from the initializer’s type: the blank is real, the completion is fixed. If the club writes a var declaration whose initializer is the whole-rupee literal 2400, the machine writes int; if the initializer is the quoted trail name, the machine writes String — and from that line onward the two variables behave exactly as if the club had written the types out. The rule of thumb in this book: use var when the right-hand side announces the type at a glance (a literal, a constructor), and write the type out when the reader would otherwise have to hunt for it. Java did not become dynamically typed; it became less repetitive.',
+    text: 'Read var as a blank the compiler fills in from the initializer’s type. The blank is real. The filling-in is fixed. If the club writes a var declaration whose initializer is the whole-rupee literal 2400, the machine writes int. If the initializer is the quoted trail name, the machine writes String. From that line onward, the two variables behave exactly as if the club had written the types out. The rule of thumb in this book: use var when the right-hand side announces the type at a glance — a literal, a constructor. Write the type out when the reader would otherwise have to hunt for it. Java did not become dynamically typed. It became less repetitive.',
   },
   {
     kind: 'para',
-    text: 'The primitive census now stands complete, with both hard edges walked honestly: eight types, fixed widths, exact whole-number arithmetic, and two traps set in plain sight — the silent wrap and the binary fraction. What none of the eight can hold is everything else the roster is made of. A trail name like Kalsubai is not a number; a member’s row is not a single value; a ledger of five members is a structure. These live as objects on the heap, and the variables that name them are of reference types — citizens of the second world. That world is next, and its law is already on the table: a reference variable holds the address of an object, and everything surprising about ==, aliasing and null follows from that one sentence.',
+    text: 'The primitive census now stands complete, with both hard edges walked honestly. Eight types. Fixed widths. Exact whole-number arithmetic. And two traps set in plain sight: the silent wrap and the binary fraction. But what none of the eight can hold is everything else the roster is made of. A trail name like Kalsubai is not a number. A member’s row is not a single value. A ledger of five members is a structure. These live as objects on the heap. The variables that name them are of reference types — citizens of the second world. That world is next. And its law is already on the table. A reference variable holds the address of an object. Everything surprising about ==, aliasing and null follows from that one sentence.',
   },
 ]
 
@@ -492,15 +492,15 @@ export const blocks21c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Everything in Java that is not one of the eight primitives is a reference type, and its variables obey the second world’s law: a reference variable holds the address of an object, and the object itself lives on the heap — ch. 1’s memory region, the garbage collector’s beat. A variable of type String does not hold the letters of a name; it holds the address of an object that holds the letters. The distinction sounds philosophical until the first time it decides a program’s behaviour, which in this chapter it does three times: in what == compares, in what assignment copies, and in what null means. Each of those is a different outfit on the same fact.',
+    text: 'Everything in Java that is not one of the eight primitives is a reference type. Its variables obey the second world’s law. A reference variable holds the address of an object. The object itself lives on the heap — ch. 1’s memory region, the garbage collector’s beat. So a variable of type String does not hold the letters of a name. It holds the address of an object that holds the letters. Does the distinction sound philosophical? It did — until the first time it decides a program’s behaviour. In this chapter it decides three times. It decides what == compares. It decides what assignment copies. It decides what null means. Each of those is a different outfit on the same fact.',
   },
   {
     kind: 'para',
-    text: 'Divya’s route book gives the club its metaphor. Each line in the book names a trailhead — Kalsubai via Bari, Rajgad from the Pabal side — but the line is not the mountain. Copying the line gives you a second name for the same peak, not a second peak. Two members may hold lines naming the same trailhead, and neither of them owns anything. Erase a line and no mountain disappears — but once the last line naming a peak is erased, the club has lost the peak, and the collector may reclaim it. So it is with references: assignment copies the line, never the mountain; two variables may name one object; and an object no reference names is garbage. This one metaphor prices all three surprises at once.',
+    text: 'Divya’s route book gives the club its metaphor. Each line in the book names a trailhead — Kalsubai via Bari, Rajgad from the Pabal side. But the line is not the mountain. Copy the line. What do you get? A second name for the same peak — not a second peak. Two members may hold lines naming the same trailhead. Neither of them owns anything. Erase a line, and no mountain disappears. But once the last line naming a peak is erased, the club has lost the peak. The collector may reclaim it. So it is with references. Assignment copies the line, never the mountain. Two variables may name one object. And an object no reference names is garbage. This one metaphor prices all three surprises at once. The route book is the picture to keep.',
   },
   {
     kind: 'para',
-    text: 'The first reference type every Java program meets is String, because string literals are built into the language itself: the quoted text "Kalsubai" is a String object. And the moment literals exist, the language makes a cost-saving promise called the string pool: identical literals are interned — kept as one shared object — so two occurrences of "Kalsubai" in a program name ONE object, not two. The new operator, by contrast, is an explicit demand: new String("Kalsubai") builds a fresh object with the same letters, outside the pool, every time it runs. Three variables can therefore hold the letters of Kalsubai with only two objects in play — and which variable points where decides what == says.',
+    text: 'The first reference type every Java program meets is String. Why? Because string literals are built into the language itself. The quoted text "Kalsubai" is a String object. And the moment literals exist, the language makes a cost-saving promise. It is called the **string pool** — a shelf where identical literals are kept as one shared object. That sharing is called **interning**. So two occurrences of "Kalsubai" in a program name ONE object, not two. The **new** operator, by contrast, is an explicit demand. new String("Kalsubai") builds a fresh object with the same letters, outside the pool, every time it runs. So three variables can hold the letters of Kalsubai with only two objects in play. And which variable points where decides what == says.',
   },
   {
     kind: 'algorithm',
@@ -516,48 +516,48 @@ export const blocks21c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'What == really compares, then, depends entirely on the world its operands live in. On primitives, == compares values — 412 == 412 is true because both sides hold the same number, and there is nothing else to compare. On references, == compares addresses: a == b is true because both variables hold the address of the one pooled object, while a == c is false because new built a second object at a different address. Neither verdict is about the letters, and that is the point — == is honest address comparison, nothing more. When the club wants to ask do these two hold the same letters, it calls equals instead; that method, and the discipline of overriding it, is lesson 2.3’s opening business. The Object-Oriented Programming volume owns the concept; chapter 3 of this book builds it in Java.',
+    text: 'What == really compares depends entirely on which world its operands live in. On primitives, == compares values. 412 == 412 is true because both sides hold the same number — and there is nothing else to compare. On references, == compares addresses. a == b is true because both variables hold the address of the one pooled object. a == c is false because new built a second object at a different address. Notice something. Neither verdict is about the letters. That is the point. == is honest address comparison, nothing more. When the club wants to ask do these two hold the same letters, it calls **equals** — the method that compares the letters — instead. That method, and the discipline of overriding it, is lesson 2.3’s opening business. The Object-Oriented Programming volume owns the concept. Chapter 3 of this book builds it in Java. Remember: == asks where. equals asks what.',
   },
   {
     kind: 'para',
-    text: 'Every reference type also has one special value: null — a reference that points nowhere. Holding null is legal (assigning it, testing against it — e == null answers true); using it is not: calling a method on null fails at run time with NullPointerException, the error of asking a nameless trailhead for its trail. Java polices the road to null in two stages. A local variable must be initialized before it is read — the compiler enforces that, so an unattached local cannot sneak into a program; but a variable explicitly set to null, or a class field left unset (fields get defaults: zero for the numeric kinds, false for boolean, null for references — locals get nothing), can reach the failure at run time. The exception is honest: ch. 1 promised the JVM’s runtime diagnostics would name the trouble, and this one names the exact line.',
+    text: 'Every reference type also has one special value: **null** — a reference that points nowhere. Holding null is legal. You may assign it. You may test against it — e == null answers true. But using it is not legal. Call a method on null, and the program fails at run time with **NullPointerException**. It is the error of asking a nameless trailhead for its trail. Java polices the road to null in two stages. Stage one: a local variable must be initialized before it is read. The compiler enforces that, so an unattached local cannot sneak into a program. Stage two: a variable explicitly set to null, or a class field left unset, can still reach the failure at run time. Fields get defaults — zero for the numeric kinds, false for boolean, null for references. Locals get nothing. And the exception is honest. Ch. 1 promised the JVM’s runtime diagnostics would name the trouble. This one names the exact line. Holding nothing is fine. Asking nothing for something is not.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'Aliasing — assignment copies the address',
-    text: 'Assign one reference variable to another — d receiving a — and no second string comes into existence: d receives a’s address, and two names now alias one object. Aliasing is harmless while objects cannot change under you — and String objects cannot, a property called immutability that lesson 2.3 walks in full. It is not harmless in general: an array of int holds values, but an array of String holds references (lesson 2.4’s census), and objects that change state — chapter 3’s business — show every change through every alias. When a program "mysteriously" changes a value it never touched, the two-worlds law is the first suspect: ask which world the variable lives in, and whether the address was copied.',
+    text: 'Assign one reference variable to another — d receiving a — and no second string comes into existence. d receives a’s address. Two names now alias one object. **Aliasing** — two names, one object — is harmless while objects cannot change under you. And String objects cannot. That property is called **immutability** — fixed at creation, never changed after — and lesson 2.3 walks it in full. But aliasing is not harmless in general. An array of int holds values. An array of String holds references (lesson 2.4’s census). And objects that change state — chapter 3’s business — show every change through every alias. When a program "mysteriously" changes a value it never touched, the two-worlds law is the first suspect. Ask which world the variable lives in. Ask whether the address was copied. Two names on one box — that is all aliasing ever is.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'Object',
-        def: 'A bundle of state on the heap, created at run time. Strings, arrays and every instance of every class are objects; variables never hold objects, only addresses of them.',
+        def: 'A bundle of state on the heap, created at run time. Strings, arrays, and every instance of every class are objects. Variables never hold objects — only addresses of them.',
       },
       {
         term: 'String pool',
-        def: 'The JVM’s area of interned string literals: each distinct literal is kept as one shared object, so two occurrences of "Kalsubai" in a program name ONE object.',
+        def: 'The JVM’s shelf of interned string literals. Each distinct literal is kept as one shared object, so two occurrences of "Kalsubai" in a program name ONE object.',
       },
       {
         term: 'Interning',
-        def: 'The act of putting a string into the pool so it is shared. Literals are interned automatically; the new operator never interns — new String("Kalsubai") always builds a fresh object.',
+        def: 'The act of putting a string into the pool so it is shared. Literals are interned automatically. The new operator never interns — new String("Kalsubai") always builds a fresh object.',
       },
       {
         term: 'Aliasing',
-        def: 'Two or more variables holding the address of one object, so that each name "sees" the same state. Assignment between reference variables creates aliases; it never copies objects.',
+        def: 'Two or more variables holding the address of one object, so each name "sees" the same state. Assignment between reference variables creates aliases; it never copies objects.',
       },
       {
         term: 'null',
-        def: 'The one value a reference variable may hold that points to no object at all — legal to assign, legal to compare against, and a NullPointerException at the moment of dereference.',
+        def: 'The one value a reference variable may hold that points to no object at all. Legal to assign. Legal to compare against. And a NullPointerException at the moment of dereference.',
       },
       {
         term: 'Dereference',
-        def: 'To use a reference to reach its object — calling a method on it, reading a field through it. Dereferencing null is the run-time failure null exists to make visible.',
+        def: 'To use a reference to reach its object — calling a method on it, reading a field through it. Dereferencing null is the run-time failure that null exists to make visible.',
       },
       {
         term: 'Type inference',
-        def: 'The compiler’s practice of deducing a local variable’s type from its initializer when var is written — static typing unchanged, the type merely written by the machine.',
+        def: 'The compiler’s practice of deducing a local variable’s type from its initializer when var is written. Static typing is unchanged; the type is merely written by the machine.',
       },
     ],
   },
@@ -567,16 +567,16 @@ export const blocks21c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Now the spine of the lesson: the whole roster, walked as arithmetic, every answer typed before it is computed. The ages are 34, 28, 41, 25, 31 — their sum is $34 + 28 + 41 + 25 + 31 = 159$, an int answer to an int question. But the mean divides, and the slash is world-bound: 159 / 5 in int truncates to 31, so the honest mean of 31.8 must be asked for in double, 159.0 / 5. The fees are 2,400, 1,800, 2,000, 1,800, 2,400 — sum $10{,}400$ rupees, int, exact, and even the mean 10,400 / 5 = 2,080 lands whole, so this column never meets the truncation. The kilometres are 412, 265, 388, 154, 301 — sum $1{,}520$, mean 304.0 in double, maximum 412 (Asha’s year), minimum 154 (Divya’s). One table now carries the whole discipline.',
+    text: 'Now the spine of the lesson. The whole roster, walked as arithmetic — every answer typed before it is computed. The ages are 34, 28, 41, 25, 31. Their sum is $34 + 28 + 41 + 25 + 31 = 159$, an int answer to an int question. But the mean divides, and the slash is world-bound. 159 / 5 in int truncates to 31. So the honest mean of 31.8 must be asked for in double: 159.0 / 5. The fees are 2,400, 1,800, 2,000, 1,800, 2,400. Their sum is $10{,}400$ rupees — int, exact. Even the mean 10,400 / 5 = 2,080 lands whole, so this column never meets the truncation. The kilometres are 412, 265, 388, 154, 301. Sum $1{,}520$. Mean 304.0 in double. Maximum 412 (Asha’s year). Minimum 154 (Divya’s). One table now carries the whole discipline. The roster is small, but every rule is already here.',
   },
   {
     kind: 'figure',
-    caption: 'The roster as types. Each column carries its Java type on the band under the header — int for the three count columns, String for the two text columns, char for the tier letters. The value columns hold their contents in the row itself; the two String columns hold addresses naming objects on the heap; and the mean questions wait for the double world.',
+    caption: 'The roster as types. Each column carries its Java type on the band under the header. int for the three count columns. String for the two text columns. char for the tier letters. The value columns hold their contents in the row itself. The two String columns hold addresses naming objects on the heap. And the mean questions wait for the double world. The green band is Java naming its price for every column.',
     svg: jav21RosterSvg(),
   },
   {
     kind: 'table',
-    caption: 'The roster aggregates — every answer typed before it is computed, and the one truncation trap named.',
+    caption: 'The roster aggregates — every answer typed before it is computed, and the one truncation trap named. Type first, value second — every single line.',
     head: ['Quantity', 'Computation', 'Type', 'Value'],
     rows: [
       ['ages sum', '34 + 28 + 41 + 25 + 31', 'int', '159'],
@@ -592,11 +592,11 @@ export const blocks21c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'What breaks if the fee ledger goes double? Whole rupees happen to sit exactly on the double number line — 2,400 and the 10,400 total are stored without error — so the club’s totals would still print, as 10,400.0. The break arrives with any fraction of a rupee. A levy of 0.1 plus a levy of 0.2 sums to 0.30000000000000004, which fails the test against the literal 0.3; a ledger that checks its own lines with == begins disagreeing with itself by a paisa’s shadow, one line at a time. This is why the 0.1 + 0.2 witness is priced on money: exact money belongs to int paisa or BigDecimal, never to == on doubles, and a fee ledger in double is a program that is wrong only occasionally — the worst kind of wrong.',
+    text: 'What breaks if the fee ledger goes double? Whole rupees happen to sit exactly on the double number line. 2,400 and the 10,400 total are stored without error. So the club’s totals would still print, as 10,400.0. The break arrives with any fraction of a rupee. A levy of 0.1 plus a levy of 0.2 sums to 0.30000000000000004. That fails the test against the literal 0.3. A ledger that checks its own lines with == begins disagreeing with itself by a paisa’s shadow, one line at a time. This is why the 0.1 + 0.2 witness is priced on money. Exact money belongs to int paisa or BigDecimal — never to == on doubles. And a fee ledger in double is a program that is wrong only occasionally. That is the worst kind of wrong.',
   },
   {
     kind: 'para',
-    text: 'The tier column closes the spine with the char world’s quiet lesson. G is 71, M is 77, T is 84 — so if the club sorts tiers as chars, guide sorts before maintenance, which sorts before trekker, an ordering nobody chose and nobody can argue with, inherited straight from Unicode’s number line. The ordering is honest arithmetic — 71 comes before 77 before 84 — and that is precisely the caution: a char is a number you can see, so comparisons believe the number, not the meaning the club attached to the letter. And when the club wants the fifteenth character of "Harishchandragad", it is indexing code units — lesson 2.3 will have to say what that means for letters that need two of them.',
+    text: 'The tier column closes the spine with the char world’s quiet lesson. G is 71. M is 77. T is 84. So if the club sorts tiers as chars, guide sorts before maintenance, which sorts before trekker. Nobody chose that ordering. Nobody can argue with it. It is inherited straight from Unicode’s number line. The ordering is honest arithmetic — 71 comes before 77 before 84. And that is precisely the caution. A char is a number you can see. So comparisons believe the number, not the meaning the club attached to the letter. And when the club wants the fifteenth character of "Harishchandragad", it is indexing code units. Lesson 2.3 will have to say what that means for letters that need two of them. Numbers do not care about meanings. That is their honesty.',
   },
   {
     kind: 'algorithm',
@@ -617,17 +617,17 @@ export const blocks21c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Collect the lesson into one discipline, because the rest of the chapter stands on it. Eight primitive types hold values directly; every other type holds addresses naming objects on the heap. From that single sentence the surprises unfold in order: == on strings surprises because == on references compares addresses (2.3); the pool makes two literals one object, so a == b can be true while a == c is false (the exercises below); aliasing surprises because assignment copies the address, never the object (2.4’s arrays, chapter 3’s objects); null surprises because a reference may legally point nowhere, and the failure arrives only at the moment of use. Every one of these is the two-worlds law behaving exactly as advertised — the surprise is ours, not the language’s.',
+    text: 'Collect the lesson into one discipline. The rest of the chapter stands on it. Eight primitive types hold values directly. Every other type holds addresses naming objects on the heap. From that single sentence the surprises unfold in order. == on strings surprises because == on references compares addresses (2.3). The pool makes two literals one object, so a == b can be true while a == c is false (the exercises below). Aliasing surprises because assignment copies the address, never the object (2.4’s arrays, chapter 3’s objects). null surprises because a reference may legally point nowhere, and the failure arrives only at the moment of use. Every one of these is the two-worlds law behaving exactly as advertised. The surprise is ours — not the language’s. Keep that sentence in your pocket. It answers four lessons of surprises.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'Predict-the-output craft: type first, value second',
-    text: 'This chapter’s signature exam genre — AP CS A and the OCA/OCP registers both — is the predict-the-output question, and the two-worlds law is its method. When a question prints x / y, first ask the operands’ types: int over int truncates, one double widens. When it compares with ==, first ask which world: primitives compare values, references compare addresses. When it casts, first ask the direction: widening is free, narrowing truncates or wraps — (int) 3.99 is 3, (byte) 200 is −56. When it prints a char, remember you are looking at a code unit: G is 71. The value is the last thing you compute, not the first; the type decides the arithmetic before any number moves.',
+    text: 'This chapter’s signature exam genre — AP CS A and the OCA/OCP registers both — is the predict-the-output question. The two-worlds law is its method. When a question prints x / y, first ask the operands’ types. Int over int truncates. One double widens. When it compares with ==, first ask which world. Primitives compare values. References compare addresses. When it casts, first ask the direction. Widening is free. Narrowing truncates or wraps — (int) 3.99 is 3, (byte) 200 is −56. When it prints a char, remember you are looking at a code unit: G is 71. The value is the last thing you compute, not the first. The type decides the arithmetic before any number moves. Type first. Value second. Every time.',
   },
   {
     kind: 'para',
-    text: 'Forward, then. The club’s data now has a place to live — ages in int, tiers in char, names in String references — and living data is only useful if the program can act on it. Lesson 2.2 gives the club its decisions: if, else, switch, the ternary, and the four loop forms that walk the roster member by member. From there the chapter map runs as the AP census lists it — types, control flow, strings, arrays, then the searching, sorting and recursion seats, where the Algorithms shelf owns the theory and this book owns the Java. The two worlds travel with every step, so fix them now: the value world holds its numbers in place; the reference world holds lines that name mountains. Everything else this chapter says is commentary on those two sentences.',
+    text: 'Forward, then. The club’s data now has a place to live. Ages in int. Tiers in char. Names in String references. But living data is only useful if the program can act on it. Lesson 2.2 gives the club its decisions: if, else, switch, the ternary, and the four loop forms that walk the roster member by member. From there the chapter map runs as the AP census lists it. Types. Control flow. Strings. Arrays. Then the searching, sorting and recursion seats, where the Algorithms shelf owns the theory and this book owns the Java. The two worlds travel with every step, so fix them now. The value world holds its numbers in place. The reference world holds lines that name mountains. Everything else this chapter says is commentary on those two sentences. You are ready for decisions.',
   },
   {
     kind: 'quiz',
@@ -643,7 +643,7 @@ export const blocks21c: Block[] = [
           'It depends on the object’s size: small objects live inside the variable, large ones on the heap.',
         ],
         answer: 0,
-        explain: 'Option 0 is the pinned law: a primitive variable holds its value; a reference variable holds the address of an object, and the object lives on the heap — assignment, == and null all follow from that. Option 1 describes the value world and would make aliasing impossible; objects are never copied into variables. Option 2 invents a field-splitting scheme no Java implementation offers. Option 3 confuses an implementation detail with the language’s law — the language says address, and no cast converts a reference to a number for you. Option 4 invents a size rule — the one you must refuse — no object, however small, ever lives inside a variable.',
+        explain: 'Option 0 is the pinned law. A primitive variable holds its value. A reference variable holds the address of an object, and the object lives on the heap. Assignment, == and null all follow from that. Option 1 describes the value world — and it would make aliasing impossible. Objects are never copied into variables. Option 2 invents a field-splitting scheme no Java implementation offers. Option 3 confuses an implementation detail with the language’s law. The language says address, and no cast converts a reference to a number for you. Option 4 invents a size rule — the one you must refuse. No object, however small, ever lives inside a variable. Keep the note-and-thing picture, and every option falls into place.',
       },
       {
         q: 'The club sums the five ages — 34, 28, 41, 25, 31 — into an int variable, then divides by the int member count 5. What is that division’s value, and why?',
@@ -655,7 +655,7 @@ export const blocks21c: Block[] = [
           'The program does not compile, because 159 is not evenly divisible by 5.',
         ],
         answer: 3,
-        explain: 'Option 3 is the law: int over int truncates toward zero, so 159 / 5 is 31, with the honest mean 31.8 discarded — the .8 must be asked for by name, as 159.0 / 5. Option 0 fails because widening needs a double operand: 7.0 / 2 is 3.5 only because the left side is double; both-int operands keep the arithmetic whole. Option 1 fails because int division never rounds — 7 / 2 is 3, not 4, and 7 % 2 is 1, the discarded part made visible. Option 2 fails because an int/int expression is an int — no silent double typing appears after truncation. Option 4 fails because divisibility is not a requirement: 159 % 5 is 4, the remainder the division lawfully discards.',
+        explain: 'Option 3 is the law. Int over int truncates toward zero, so 159 / 5 is 31. The honest mean 31.8 is discarded. The .8 must be asked for by name, as 159.0 / 5. Option 0 fails because widening needs a double operand. 7.0 / 2 is 3.5 only because the left side is double; both-int operands keep the arithmetic whole. Option 1 fails because int division never rounds. 7 / 2 is 3, not 4 — and 7 % 2 is 1, the discarded part made visible. Option 2 fails because an int/int expression is an int. No silent double typing appears after truncation. Option 4 fails because divisibility is not a requirement. 159 % 5 is 4 — the remainder the division lawfully discards. Ask for the world you want — the slash will not guess.',
       },
       {
         q: 'What does the expression 0.1 + 0.2 == 0.3 evaluate to, and why?',
@@ -667,7 +667,7 @@ export const blocks21c: Block[] = [
           'It depends on the machine — true on some processors, false on others.',
         ],
         answer: 0,
-        explain: 'Option 0 is the pinned trap in its full form: one-tenth has no finite binary expansion, so 0.1 + 0.2 lands on 0.30000000000000004, a bit pattern different from the nearest double to the literal 0.3, and the test answers false — the standing witness behind the rule never to test doubles with ==. Option 1 fails because no silent rounding exists anywhere in this family — the cast law’s sibling (int) 3.99 = 3 shows truncation, never rounding. Option 2 fails because the compiler compares stored doubles, not written decimals — the writing is gone by run time. Option 3 fails because == on doubles is defined and perfectly legal; it simply answers false. Option 4 fails because Java’s floating-point follows IEEE 754 with fixed widths, so the answer is the same on every machine.',
+        explain: 'Option 0 is the pinned trap in its full form. One-tenth has no finite binary expansion, so 0.1 + 0.2 lands on 0.30000000000000004 — a bit pattern different from the nearest double to the literal 0.3. The test answers false. That is the standing witness behind the rule never to test doubles with ==. Option 1 fails because no silent rounding exists anywhere in this family. The cast law’s sibling (int) 3.99 = 3 shows truncation, never rounding. Option 2 fails because the compiler compares stored doubles, not written decimals. The writing is gone by run time. Option 3 fails because == on doubles is defined and perfectly legal. It simply answers false. Option 4 fails because Java’s floating-point follows IEEE 754 with fixed widths. The answer is the same on every machine. The trap is famous. Now it is yours.',
       },
       {
         q: 'The tier column stores char values. What is (int) tier for Chetan, whose tier letter is M?',
@@ -679,7 +679,7 @@ export const blocks21c: Block[] = [
           '77 — a char is a UTF-16 code unit, and M is code unit 77.',
         ],
         answer: 4,
-        explain: 'Option 4 is the pinned census: G is 71, T is 84, M is 77 — a char is a code unit, a small whole number wearing a glyph, and the widening char to int is free, silent and exact. Option 0 fails because a cast to int never produces text; strings are the other world, made with double quotes. Options 1 and 2 are the off-by-one traps the exam plants: 76 is L’s code unit and 78 is N’s, one step on either side of M’s 77. Option 3 inverts the law — narrowing needs the parenthesised type, but widening from char to int is inserted by the compiler, as the cast bench showed with tier reading 84 for T.',
+        explain: 'Option 4 is the pinned census. G is 71, T is 84, M is 77. A char is a code unit — a small whole number wearing a glyph. And the widening from char to int is free, silent and exact. Option 0 fails because a cast to int never produces text. Strings are the other world, made with double quotes. Options 1 and 2 are the off-by-one traps the exam plants. 76 is L’s code unit and 78 is N’s — one step on either side of M’s 77. Option 3 inverts the law. Narrowing needs the parenthesised type. But widening from char to int is inserted by the compiler — as the cast bench showed with tier reading 84 for T. Code units never lie. Meanings are ours to attach.',
       },
       {
         q: 'The club declares a and b with the literal "Kalsubai", and declares c with new String("Kalsubai"). Which statement is true?',
@@ -691,7 +691,7 @@ export const blocks21c: Block[] = [
           'a == b is true — the two literals are one interned object — while a == c is false, because new built a distinct object.',
         ],
         answer: 4,
-        explain: 'Option 4 is the pool law: literals are interned, so two occurrences of "Kalsubai" name ONE pooled object (a == b is true), while new never interns — new String built a second object at a different address, so a == c is false. Option 0 fails because == does compare references — that is the only thing it does compare on the reference side. Option 1 fails because == on references ignores the letters entirely: same spelling at two addresses is still two addresses, and asking about the letters is equals’ business, lesson 2.3’s first move. Option 2 fails by half: the first clause is right and the second ignores what new means — a fresh object, every time. Option 3 fails because assigning equal literals to two variables is ordinary, legal, everyday Java.',
+        explain: 'Option 4 is the pool law. Literals are interned, so two occurrences of "Kalsubai" name ONE pooled object (a == b is true). And new never interns — new String built a second object at a different address, so a == c is false. Option 0 fails because == does compare references. That is the only thing it does compare on the reference side. Option 1 fails because == on references ignores the letters entirely. Same spelling at two addresses is still two addresses. Asking about the letters is equals’ business — lesson 2.3’s first move. Option 2 fails by half. The first clause is right. The second ignores what new means: a fresh object, every time. Option 3 fails because assigning equal literals to two variables is ordinary, legal, everyday Java. Addresses first, letters later.',
       },
     ],
   },
@@ -703,24 +703,24 @@ export const blocks21c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'Price each column of the 2026 roster with its Java type — member, age, city, tier, fee, km — then compute the fee total and the ages total by hand. Which columns live in the value world, and which in the reference world?',
+            q: 'Price each column of the 2026 roster with its Java type — member, age, city, tier, fee, km. Then compute the fee total and the ages total by hand. Which columns live in the value world, and which in the reference world?',
             solution: [
-              'Take the six columns in order and ask of each what kind of value it holds: names are text, ages and fees and kilometres are whole counts, a tier is one letter.',
-              'So, the text columns price as String — member and city hold sequences of characters — while the count columns price as int and the single-letter column prices as char.',
-              'Now, the fee total by hand: 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400 rupees — an int answer, exact.',
-              'Check the ages the same way: 34 + 28 + 41 + 25 + 31 = 159 years — int again, and every total stayed whole, so int truncated nothing.',
-              'Hence four columns live in the value world — age, tier, fee, km, holding their values directly — and two in the reference world — member and city, each cell holding an address that names a String object on the heap.',
+              'Take the six columns in order. Ask each one what kind of value it holds. Names are text. Ages, fees and kilometres are whole counts. A tier is one letter.',
+              'So, the text columns price as String — member and city hold sequences of characters. The count columns price as int, and the single-letter column prices as char.',
+              'Now, the fee total by hand: 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400 rupees. An int answer, exact.',
+              'Check the ages the same way: 34 + 28 + 41 + 25 + 31 = 159 years. Int again — and every total stayed whole, so int truncated nothing.',
+              'Hence four columns live in the value world — age, tier, fee, km, holding their values directly. And two live in the reference world — member and city, each cell holding an address that names a String object on the heap.',
             ],
             answer: 'member and city are String (references); age, fee, km are int; tier is char. Fee total 10,400 rupees; ages total 159; four value columns, two reference columns.',
           },
           {
-            q: 'Predict each expression and name the law behind it: 159 / 5, 159 % 5, 159.0 / 5, and the trio 7 / 2, 7 % 2, 7.0 / 2. Why does the roster program print 31 for the mean age unless it asks for the double world?',
+            q: 'Predict each expression and name the law behind it. The list: 159 / 5, 159 % 5, 159.0 / 5. And the trio 7 / 2, 7 % 2, 7.0 / 2. Why does the roster program print 31 for the mean age unless it asks for the double world?',
             solution: [
-              'Take the operands’ types first — the two-worlds discipline: every slash below sees two int operands unless a .0 appears on one side.',
-              'So, 159 / 5 is int division truncating toward zero: 31, with the honest mean’s .8 discarded — never rounded.',
+              'Take the operands’ types first — the two-worlds discipline. Every slash below sees two int operands unless a .0 appears on one side.',
+              'So, 159 / 5 is int division truncating toward zero: 31. The honest mean’s .8 is discarded — never rounded.',
               'Now, the discarded part is exactly what % reports: 159 % 5 is 4, because 159 = 31 × 5 + 4.',
-              'Check the double world and the pinned trio: 159.0 / 5 is 31.8, just as 7 / 2 is 3 while 7.0 / 2 is 3.5, with 7 % 2 = 1 showing what the first slash threw away.',
-              'Hence the program prints 31 because sum / n is int over int; the honest mean must be asked for by name — sum / 5.0, or a cast — and the .0 is the asking.',
+              'Check the double world and the pinned trio. 159.0 / 5 is 31.8, just as 7 / 2 is 3 while 7.0 / 2 is 3.5 — and 7 % 2 = 1 shows what the first slash threw away.',
+              'Hence the program prints 31 because sum / n is int over int. The honest mean must be asked for by name — sum / 5.0, or a cast. The .0 is the asking.',
             ],
             answer: '159 / 5 = 31, 159 % 5 = 4, 159.0 / 5 = 31.8; 7 / 2 = 3, 7 % 2 = 1, 7.0 / 2 = 3.5. Int over int truncates toward zero; the double world must be asked for by name.',
           },
@@ -732,33 +732,33 @@ export const blocks21c: Block[] = [
           {
             q: 'The club experiments with a double fee ledger. (a) Show why 0.1 + 0.2 fails the test == 0.3, and state what the sum actually is. (b) Why do the whole-rupee totals stay exact anyway? (c) What is the counsel for money that must be exact?',
             solution: [
-              'Take the two worlds’ honesty first: a double stores a binary fraction, and one-tenth has no finite binary expansion — exactly as one-third has no finite decimal one.',
-              'So, the literal 0.1 becomes the nearest double to one-tenth, and 0.2 the nearest double to two-tenths; the machine adds those two approximations and gets 0.30000000000000004 — the pinned engine verdict.',
-              'Now, compare: the literal 0.3 is itself the nearest double to three-tenths — a different bit pattern from the sum — so 0.1 + 0.2 == 0.3 compares two unequal doubles and answers false.',
-              'Check the whole-rupee side: 2,400 is an integer, and integers well inside double’s whole-number room are stored exactly, so 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400 is still exact — the ledger only drifts when fractions of a rupee appear.',
-              'Hence the counsel: never test doubles with ==; money that must be exact lives in int paisa (240,000 for a 2,400-rupee fee) or in BigDecimal — and 0.1 + 0.2 stands as the standing warning, never as a ledger line.',
+              'Take the two worlds’ honesty first. A double stores a binary fraction, and one-tenth has no finite binary expansion — exactly as one-third has no finite decimal one.',
+              'So, the literal 0.1 becomes the nearest double to one-tenth, and 0.2 the nearest double to two-tenths. The machine adds those two approximations and gets 0.30000000000000004 — the pinned engine verdict.',
+              'Now, compare. The literal 0.3 is itself the nearest double to three-tenths — a different bit pattern from the sum. So 0.1 + 0.2 == 0.3 compares two unequal doubles and answers false.',
+              'Check the whole-rupee side. 2,400 is an integer, and integers well inside double’s whole-number room are stored exactly. So 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400 is still exact. The ledger only drifts when fractions of a rupee appear.',
+              'Hence the counsel: never test doubles with ==. Money that must be exact lives in int paisa (240,000 for a 2,400-rupee fee) or in BigDecimal. And 0.1 + 0.2 stands as the standing warning — never as a ledger line.',
             ],
             answer: '(a) The sum is 0.30000000000000004, one bit pattern away from the literal 0.3 — the test is false. (b) Whole rupees are exactly representable in double, so the totals stay exact. (c) Keep int paisa or BigDecimal, and compare with a tolerance in words, never ==.',
             figures: [
               {
-                caption: 'The binary ladder: the decimal one-tenth and two-tenths are stored as the nearest doubles; their honest sum is 0.30000000000000004 — a different bit pattern from the nearest double to the literal 0.3, so the equality test answers false.',
+                caption: 'The binary ladder. The decimal one-tenth and two-tenths are stored as the nearest doubles. Their honest sum is 0.30000000000000004 — a different bit pattern from the nearest double to the literal 0.3. So the equality test answers false.',
                 svg: jav21FloatSvg(),
               },
             ],
           },
           {
-            q: 'A program declares five String variables: a and b are each assigned the literal "Kalsubai"; c is assigned new String("Kalsubai"); d is assigned a; e is assigned null. (a) How many String objects exist? (b) What do a == b, a == c and a == d evaluate to, and why? (c) What happens if the program calls e.length()?',
+            q: 'A program declares five String variables. a and b are each assigned the literal "Kalsubai". c is assigned new String("Kalsubai"). d is assigned a. e is assigned null. (a) How many String objects exist? (b) What do a == b, a == c and a == d evaluate to, and why? (c) What happens if the program calls e.length()?',
             solution: [
-              'Take the creation events one by one: the literal "Kalsubai" is interned — one object in the pool — whether it is written twice or twenty times.',
-              'So, a and b both name that single pooled object; new String("Kalsubai") demands a fresh object outside the pool — the second object; d = a copies an address and creates nothing; e = null creates nothing either.',
-              'Now, count: two String objects exist, named by four references — a, b and d on the pooled one, c on the new one — while e names none.',
-              'Check the comparisons: a == b is true (one pooled address); a == c is false (new never interns — two addresses); a == d is true (assignment copied the address, so both name the pooled object).',
-              'Hence e.length() is the one failure: e points nowhere, and asking a nowhere for its length fails at run time with NullPointerException — while the question do a and c spell the same letters belongs to equals, lesson 2.3’s first order of business.',
+              'Take the creation events one by one. The literal "Kalsubai" is interned — one object in the pool — whether it is written twice or twenty times.',
+              'So, a and b both name that single pooled object. new String("Kalsubai") demands a fresh object outside the pool — the second object. d = a copies an address and creates nothing. e = null creates nothing either.',
+              'Now, count. Two String objects exist, named by four references — a, b and d on the pooled one, c on the new one — while e names none.',
+              'Check the comparisons. a == b is true (one pooled address). a == c is false (new never interns — two addresses). a == d is true (assignment copied the address, so both name the pooled object).',
+              'Hence e.length() is the one failure. e points nowhere, and asking a nowhere for its length fails at run time with NullPointerException. Meanwhile the question do a and c spell the same letters belongs to equals — lesson 2.3’s first order of business.',
             ],
             answer: '(a) 2 objects — the pooled literal and the new one. (b) a == b is true, a == c is false, a == d is true — == compares addresses. (c) NullPointerException at run time: null dereferenced.',
             figures: [
               {
-                caption: 'The pool plate: the literal variables a and b — and d, which copied a’s address — point at ONE interned object; c, built with new, points at a second object with the same letters; e holds null and points nowhere.',
+                caption: 'The pool plate. The literal variables a and b — and d, which copied a’s address — point at ONE interned object. The variable c, built with new, points at a second object with the same letters. And e holds null and points nowhere.',
                 svg: jav21PoolSvg(),
               },
             ],
@@ -771,22 +771,22 @@ export const blocks21c: Block[] = [
           {
             q: 'Walk the wrap arithmetic completely, both widths. (a) Start from the int maximum 2,147,483,647 and show what +1 produces and why. (b) Then narrow the same law to eight bits: what is (byte) 200, worked from first principles? (c) Why does neither wrap raise an exception?',
             solution: [
-              'Take the room first: int is 32 bits in two’s complement, so the values run from −2,147,483,648 to 2,147,483,647 — half the room negative, half minus one positive, the sign in the top bit.',
-              'So, the maximum is $2^{31} - 1$: in binary, 31 ones. Adding one carries a 1 through all of them into the sign position, producing the minimum’s pattern, $-2^{31}$ — which reads −2,147,483,648, the odometer over the top.',
-              'Now, the byte: its room is −128 to 127, and 200 = 128 + 64 + 8, the pattern 1100 1000 — a 1 in the sign position.',
-              'Check the read-back: a leading 1 in two’s complement names the negative half, so the stored value is 200 − 256 = −56 — the pinned verdict, the same law eight bits smaller.',
-              'Hence neither wrap raises anything because both are defined behaviour, not errors: the language fixed the widths and fixed the wrap, the bits stay honest and only the meaning is lost — silently, which is why examiners love the walk and why Math.addExact exists for ledgers that would rather fail loudly.',
+              'Take the room first. int is 32 bits in two’s complement, so the values run from −2,147,483,648 to 2,147,483,647. Half the room negative, half minus one positive, the sign in the top bit.',
+              'So, the maximum is $2^{31} - 1$: in binary, 31 ones. Adding one carries a 1 through all of them into the sign position. That produces the minimum’s pattern, $-2^{31}$ — which reads −2,147,483,648. The odometer went over the top.',
+              'Now, the byte. Its room is −128 to 127, and 200 = 128 + 64 + 8 — the pattern 1100 1000, with a 1 in the sign position.',
+              'Check the read-back. A leading 1 in two’s complement names the negative half, so the stored value is 200 − 256 = −56. The pinned verdict — the same law, eight bits smaller.',
+              'Hence neither wrap raises anything, because both are defined behaviour, not errors. The language fixed the widths and fixed the wrap. The bits stay honest; only the meaning is lost — silently. That is why examiners love the walk, and why Math.addExact exists for ledgers that would rather fail loudly.',
             ],
             answer: '(a) 2,147,483,647 + 1 = −2,147,483,648 — the carry lands in the sign bit. (b) (byte) 200 = −56, since 200 is 1100 1000 in eight bits and 200 − 256 = −56. (c) The wrap is defined behaviour: exact bits, silent meaning.',
           },
           {
             q: 'The 2026 season ledger wants one line per aggregate: ages sum and mean, fees sum and mean, km sum, mean, maximum and minimum. Give each answer its type before its value, and say where each truncation would hide. (Roster: ages 34, 28, 41, 25, 31; fees 2,400, 1,800, 2,000, 1,800, 2,400; km 412, 265, 388, 154, 301.)',
             solution: [
-              'Take the columns one at a time and price each answer’s type before computing anything — the discipline that says the type decides the arithmetic.',
-              'So, the ages: 34 + 28 + 41 + 25 + 31 = 159, an int sum; the int mean 159 / 5 truncates to 31, so the honest mean is the double 159.0 / 5 = 31.8.',
-              'Now, the fees: 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400, an int sum, and the mean 10,400 / 5 = 2,080 lands whole — the one column where the truncation trap is empty.',
-              'Check the km: 412 + 265 + 388 + 154 + 301 = 1,520, an int sum; the int mean would be exactly 304, but the honest ledger asks for double and prints 1,520.0 / 5 = 304.0 — means belong to the double world even when they land whole; the maximum 412 is Asha’s year and the minimum 154 is Divya’s, both int picks.',
-              'Hence the ledger reads: ages 159 and 31.8; fees 10,400 and 2,080; km 1,520, 304.0, max 412, min 154 — with exactly one live truncation trap (the ages mean) and one mean that lands whole by luck (the fees), which is precisely why the .0 habit is worth keeping.',
+              'Take the columns one at a time. Price each answer’s type before computing anything — the discipline that says the type decides the arithmetic.',
+              'So, the ages: 34 + 28 + 41 + 25 + 31 = 159, an int sum. The int mean 159 / 5 truncates to 31, so the honest mean is the double 159.0 / 5 = 31.8.',
+              'Now, the fees: 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400, an int sum. The mean 10,400 / 5 = 2,080 lands whole — the one column where the truncation trap is empty.',
+              'Check the km: 412 + 265 + 388 + 154 + 301 = 1,520, an int sum. The int mean would be exactly 304. But the honest ledger asks for double and prints 1,520.0 / 5 = 304.0 — means belong to the double world even when they land whole. The maximum 412 is Asha’s year; the minimum 154 is Divya’s; both are int picks.',
+              'Hence the ledger reads: ages 159 and 31.8; fees 10,400 and 2,080; km 1,520, 304.0, max 412, min 154. Exactly one live truncation trap (the ages mean). One mean lands whole by luck (the fees). And that is precisely why the .0 habit is worth keeping.',
             ],
             answer: 'ages: int 159, double 31.8 (the int mean would truncate to 31 — the trap); fees: int 10,400, int 2,080 exact; km: int 1,520, double 304.0, int max 412 (Asha), int min 154 (Divya).',
           },
@@ -862,11 +862,11 @@ export const lesson21: Lesson = {
     'var since Java 10: local type inference — the type is still there, the compiler writes it',
   ],
   objectives: [
-    'recite the 8 primitive types with their widths',
+    'recite the 8 primitive types and say how wide each one is',
     'predict the wrap: what (byte) 200 and int max + 1 print',
     'explain why 0.1 + 0.2 fails the == test and what to use instead',
     'tell the two worlds apart on the roster table: which columns hold values, which hold references',
-    'trace assignment between two reference variables and say what each one holds afterwards',
+    'trace assignment between two reference variables and say what each holds afterwards',
   ],
   prerequisites: [],
   sources: [

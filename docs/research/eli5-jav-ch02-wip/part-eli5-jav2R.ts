@@ -2,49 +2,49 @@ import type { Block, Lesson } from '../../src/data/library/types'
 export const blocks2Ra: Block[] = [
   {
     kind: 'heading',
-    text: 'The Unit Census — Six Lessons, One Vocabulary'
+    text: 'The Unit Census — Six Lessons, One Trail'
   },
   {
     kind: 'para',
-    text: 'Unit 2 is complete: five content lessons plus this review make six, and together they teach one vocabulary — the fundamental structures every Java program is built from. The spine of the unit reads types → control flow → strings → arrays → algorithms, and every station answered the same question in a different costume: what does a variable hold, how does a program decide and repeat, how does text behave, where do many values live, and how do loops set those values to work. The trek club carried the whole unit: the roster of five members — Asha, Bala, Chetan, Divya and Esha — and the trails of chapter 1, Kalsubai at 1,646 m, Harishchandragad at 1,422 m and Rajgad at 1,318 m, stayed the standing world from lesson 2.1 to lesson 2.5, so every law was witnessed on the same numbers. This review recites the census, walks the concept map edge by edge, drills the exam craft, and ends at the doorstep of chapter 3.'
+    text: 'Unit 2 is complete. Five content lessons plus this review make six. Together they teach one vocabulary — the fundamental structures every Java program is built from. Picture the unit the way the trek club pictures a trek: one trail, five stations. The trail reads types → control flow → strings → arrays → algorithms. Every station asked the same question in a different costume. What does a variable hold? How does a program decide and repeat? How does text behave? Where do many values live? And how do loops set those values to work? The trek club carried the whole unit. The roster of five members — Asha, Bala, Chetan, Divya and Esha — never changed. The trails of chapter 1 never changed either: Kalsubai at 1,646 m, Harishchandragad at 1,422 m and Rajgad at 1,318 m. That was the standing world from lesson 2.1 to lesson 2.5. So every law was witnessed on the same numbers. This review does four things. It recites the **unit census** — the counted list of what the six lessons taught. It walks the **concept map** — the five stations drawn as one trail — station by station. It drills the exam craft. And it ends at the **doorstep** of chapter 3 — the step right before the next door.'
   },
   {
     kind: 'para',
-    text: 'The review runs in four moves, and the order is the pedagogy. First the census: every lesson recited with its pinned witnesses — the specific numbers the unit verified — so that anything unfamiliar is flagged for a re-read. Second the concept map: the lessons drawn as stations on one trail and then walked edge by edge, because the connections are the curriculum; types feed control flow, control flow carries references, references fill arrays, and arrays carry algorithms. Third the exam craft: the three question shapes this unit is tested by, each drilled with a worked chain. Fourth the plan and the doorstep: a six-day schedule for making the unit permanent, and the census of chapter 3 waiting on the other side. Read with a pencil — every number below is one you have already met.'
+    text: 'The review runs in four moves, and the order is the pedagogy — trust it. First, the census. Every lesson gets recited with its pinned witnesses. A witness is a specific number the unit verified and wrote down. Anything unfamiliar is flagged for a re-read. Second, the concept map. The lessons are drawn as stations on one trail, and then we walk that trail station by station. The connections are the curriculum: types feed control flow, control flow carries references, references fill arrays, and arrays carry algorithms. Third, the exam craft. This unit is tested by three question shapes. Each shape gets a worked chain you can copy. Fourth, the plan and the doorstep. A six-day schedule makes the unit permanent, and the census of chapter 3 waits on the other side. Read with a pencil in your hand. Every number below is one you have already met.'
   },
   {
     kind: 'para',
-    text: 'Lesson 2.1 established the two worlds — the honesty this book echoes from the DLD shelf. A **primitive variable holds its value directly**; a **reference variable holds the address of an object** living on the heap. The primitive census counts exactly 8 types — byte, short, int, long, float, double, char and boolean — with widths of 8, 16, 32, 64, 32, 64 and 16 bits respectively. The int range runs from $-2^{31}$, which is −2,147,483,648, up to $2^{31} - 1$, which is 2,147,483,647; the wrap is the odometer law — add 1 to the maximum and you land on the minimum. Integer division truncates: 7 / 2 is 3 with remainder 7 % 2 = 1, while 7.0 / 2 gives 3.5 in the double world. The binary floating-point honesty pinned 0.1 + 0.2 printing 0.30000000000000004 — the standing reason never to test doubles with ==. The char type is a UTF-16 code unit you can see: the tier letters are G at code 71, T at 84 and M at 77. The cast law both wraps and truncates: (byte) 200 lands at −56, and (int) 3.99 cuts to 3 — casting never rounds.'
+    text: 'Lesson 2.1 established the two worlds — the honesty this book echoes from the DLD shelf. Picture it at home first. One lunchbox holds the cookie itself. Another lunchbox holds only a little note: the cookie is in the jar on the third shelf. **A primitive variable holds its value directly** — cookie in the box. **A reference variable holds the address of an object** living on the heap — the note, not the cookie. The primitive census counts exactly 8 types: byte, short, int, long, float, double, char and boolean. Their widths are 8, 16, 32, 64, 32, 64 and 16 bits respectively. The int range runs from $-2^{31}$, which is −2,147,483,648, up to $2^{31} - 1$, which is 2,147,483,647. The wrap is the odometer law. Add 1 to the maximum and you land on the minimum. Integer division cuts, never rounds: 7 / 2 is 3, with remainder 7 % 2 = 1. But 7.0 / 2 gives 3.5 in the double world. The binary floating-point honesty pinned 0.1 + 0.2 printing 0.30000000000000004. That is the standing reason never to test doubles with ==. The char type is a UTF-16 code unit you can see: the tier letters are G at code 71, T at 84 and M at 77. And the cast law both wraps and truncates: (byte) 200 lands at −56, and (int) 3.99 cuts to 3. Casting never rounds.'
   },
   {
     kind: 'para',
-    text: 'The roster arrived as data, one type decision per column. The ages 34, 28, 41, 25 and 31 are int values summing to 159 with mean 31.8; the annual fees 2,400, 1,800, 2,000, 1,800 and 2,400 sum to 10,400; the km ledger 412, 265, 388, 154, 301 sums to 1,520 with mean 304.0 — a mean that only exists if the division 1,520 / 5 runs in the double world. The tier letters are char values; the names are String references into the object world, measuring 4, 4, 6, 5 and 4 characters from Asha to Esha. And since Java 10 the var keyword lets the compiler write a local variable’s type itself — the type is still there, statically checked, only inferred.'
+    text: 'Then the roster arrived as data, one type decision per column. Open the club notebook and look. The ages 34, 28, 41, 25 and 31 are int values. They sum to 159, with mean 31.8. The annual fees 2,400, 1,800, 2,000, 1,800 and 2,400 sum to 10,400. The km ledger 412, 265, 388, 154, 301 sums to 1,520 with mean 304.0. And that mean only exists if the division 1,520 / 5 runs in the double world. The tier letters are char values. The names are String references into the object world, measuring 4, 4, 6, 5 and 4 characters from Asha to Esha. And since Java 10 the var keyword lets the compiler write a local variable’s type itself. Do not worry — the type is still there, statically checked. It is only inferred.'
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The unit in one sentence',
-    text: 'Every surprise this unit taught — == on strings, the discarded return, the null slot in a reference array, two names for one object — is one of the two worlds wearing a costume. Ask first what the variable holds, and half of the exam is won before any output is predicted.'
+    text: 'Every surprise this unit taught — == on strings, the discarded return, the null slot in a reference array, two names for one object — is one of the two worlds wearing a costume. So ask one question first: what does this variable hold? Answer that, and half the exam is won before any output is predicted.'
   },
   {
     kind: 'para',
-    text: "Lesson 2.2 counted the control census: 5 selection forms and 4 loop forms. The selections are if, if/else, else-if chains, the switch in both its classic statement form and its modern arrow form, and the ternary operator, which compressed (km >= 300) ? \"fit\" : \"training\" onto one line and split the roster into Asha fit at 412 and Bala training at 265. The loops are while, do-while, the classic for and the for-each; the do-while is the body-first honesty — it runs at least once, the trek that starts before the weather check. The boolean craft taught && and || as short-circuit gates: the condition tier == 'G' && km > 350 selects Asha alone, because Esha the guide fails the second test at 301 while the three non-guides are rejected at the first, their km never consulted. The worked spine traced the fee-sum loop to 10,400, the city census to Pune 2, Delhi 2 and Nashik 1, and the nested 5 × 3 name-trail walk to 15 printed lines. break exits a loop; continue skips to the next iteration — both priced on the same ledger."
+    text: "Lesson 2.2 counted the control census: 5 selection forms and 4 loop forms. Selection means choosing, and the selections are if, if/else, else-if chains, the switch in both its classic statement form and its modern arrow form, and the ternary operator. The ternary is the one-line chooser. It compressed (km >= 300) ? \"fit\" : \"training\" onto one line and split the roster into Asha fit at 412 and Bala training at 265. The loops are while, do-while, the classic for and the for-each. The do-while is the body-first honesty — it runs at least once, the trek that starts walking before the weather check. The boolean craft taught && and || as **short-circuit** gates — gates that may stop early. Try the pinned condition: tier == 'G' && km > 350 selects Asha alone. Why not Esha? She is a guide, so her first test passes. Then she fails the second test at 301. The three non-guides are rejected at the first test — their km never even consulted. The worked spine traced the fee-sum loop to 10,400, the city census to Pune 2, Delhi 2 and Nashik 1, and the nested 5 × 3 name-trail walk to 15 printed lines. break exits a loop. continue skips to the next iteration. Both are priced on the same ledger."
   },
   {
     kind: 'para',
-    text: 'Lesson 2.3 taught the strings. The three trail names measure 8, 6 and 16 characters — Kalsubai, Rajgad, Harishchandragad — and the immutability contract ruled every method: toUpperCase on Rajgad returns a brand-new RAJGAD and leaves the original untouched, which is why the ignored return became this unit’s most-planted trap. The pool interns literals, so one Kalsubai literal used twice is one object, while new String builds off the pool; == compares references and equals compares content — the classic split. The method census walked substring(0, 10) producing Harishchan under the 0-inclusive, 10-exclusive law, indexOf finding chandra at 6, charAt reading K at index 0 and i at index 7, equalsIgnoreCase accepting kalsubai, and Integer.parseInt turning "412" into the int 412 with the NumberFormatException risk priced. The format walk pinned %s with %d — printing km 412 — and %.2f printing 304.00; the builder discipline joined the three trails into 34 characters on one StringBuilder instead of a rail of discarded temporaries.'
+    text: 'Lesson 2.3 taught the strings. The three trail names measure 8, 6 and 16 characters — Kalsubai, Rajgad, Harishchandragad. One law ruled every method: the immutability contract, the promise that a string never changes. toUpperCase on Rajgad returns a brand-new RAJGAD and leaves the original untouched. That is why the ignored return became this unit’s most-planted trap. The pool interns literals. Use one Kalsubai literal twice and you hold one object. But new String builds off the pool — a fresh object every time. And the classic split: == compares references, equals compares content. The method census walked substring(0, 10) producing Harishchan under the 0-inclusive, 10-exclusive law. indexOf found chandra at 6. charAt read K at index 0 and i at index 7. equalsIgnoreCase accepted kalsubai. Integer.parseInt turned "412" into the int 412 — with the NumberFormatException risk priced. The format walk pinned %s with %d, printing km 412, and %.2f printing 304.00. And the builder discipline joined the three trails into 34 characters on one StringBuilder — instead of a rail of discarded temporaries.'
   },
   {
     kind: 'para',
-    text: 'Lesson 2.4 gave the numbers a home. An array is a fixed-length, same-type sequence: the km array has length 5, created once, with legal indices 0 through 4 — km[0] is Asha’s 412 and km[4] is Esha’s 301, while km[5] throws ArrayIndexOutOfBoundsException, the fence-post honesty. The aggregate walk computed the census — sum 1,520, mean 304.0, maximum 412, minimum 154 — and the for-each walked all five values with no index at all. The 2D law built the trips matrix, 3 trails by 2 years, with rows {7, 5}, {2, 4} and {2, 3}: row sums 12, 6 and 5, column sums 11 for 2025 and 12 for 2026, grand total 23 — the chapter 1 pin held. The IO census covered Scanner on System.in with the nextInt-then-nextLine newline trap, println, and printf with its format codes. And the two-worlds echo returned in force: an int[] holds values, a String[] holds references, and an unfilled reference slot is not empty but null.'
+    text: 'Lesson 2.4 gave the numbers a home. An array is a fixed-length, same-type sequence — think of a row of labelled boxes, built once. The km array has length 5, created once, with legal indices 0 through 4. km[0] is Asha’s 412. km[4] is Esha’s 301. And km[5] throws ArrayIndexOutOfBoundsException — the fence-post honesty. You can lean on the last fence post. You cannot lean past it. The aggregate walk computed the census: sum 1,520, mean 304.0, maximum 412, minimum 154. The for-each then walked all five values with no index at all. The 2D law built the trips matrix: 3 trails by 2 years, with rows {7, 5}, {2, 4} and {2, 3}. The row sums are 12, 6 and 5. The column sums are 11 for 2025 and 12 for 2026. The grand total is 23 — the chapter 1 pin held. The IO census covered Scanner on System.in with the nextInt-then-nextLine newline trap, plus println and printf with its format codes. And the two-worlds echo returned in force. An int[] holds values. A String[] holds references. An unfilled reference slot is not empty. It is null.'
   },
   {
     kind: 'para',
-    text: 'Lesson 2.5 set the loops to work — with the theory owned by the Algorithms shelf and the Java owned here. Linear search found Chetan’s 388 at index 2 after 3 comparisons, found Divya’s 154 at index 3 after 4, and found Asha’s 412 on the very first comparison — the best case. Binary search demanded the sorted precondition and paid for it: 301 fell to the first midpoint in 1 comparison, 154 needed 2 probes, and on 1,000,000 sorted entries the honest bound is 20 probes, because halving a million about twenty times leaves less than one cell. Selection sort ordered the ledger in 4 passes with 3 swaps — pass 2 found its minimum already in place; insertion sort reached the same result by the swap-adjacent walk; merge sort split 5 into 2 + 3 on its way to singles across 3 levels, the logarithm $\\log_2 5 \\approx 2.32$ rounded up. Recursion totalled the ledger at 1,520 with 5 calls, factorial counted 5! = 120 down the ladder 5 × 4 × 3 × 2 × 1, and the base-case law priced the missing floor at StackOverflowError.'
+    text: 'Lesson 2.5 set the loops to work. The theory is owned by the Algorithms shelf. The Java is owned here. Linear search found Chetan’s 388 at index 2 after 3 comparisons. It found Divya’s 154 at index 3 after 4. And it found Asha’s 412 on the very first comparison — the best case. Binary search demanded the sorted precondition, and it paid for the demand. 301 fell to the first midpoint in 1 comparison. 154 needed 2 probes. And on 1,000,000 sorted entries the honest bound is 20 probes. Why? Halving a million about twenty times leaves less than one cell. Selection sort ordered the ledger in 4 passes with 3 swaps. Pass 2 found its minimum already in place. Insertion sort reached the same result by the swap-adjacent walk. Merge sort split 5 into 2 + 3 on its way to singles across 3 levels — the logarithm $\\log_2 5 \\approx 2.32$ rounded up. Recursion totalled the ledger at 1,520 with 5 calls. Factorial counted 5! = 120 down the ladder 5 × 4 × 3 × 2 × 1. And the base-case law priced the missing floor at StackOverflowError.'
   },
   {
     kind: 'table',
-    caption: 'The unit census at a glance — six lessons, one vocabulary, every witness pinned.',
+    caption: 'The unit census at a glance — six lessons, one trail of ideas, every witness pinned.',
     head: ['Seat', 'The vocabulary it owns', 'The pinned witnesses'],
     rows: [
       ['2.1 The two worlds', '8 primitives and widths, the wrap, the casts, references, the pool', 'int max 2,147,483,647 · (byte) 200 = −56 · 0.1 + 0.2 = 0.30000000000000004 · ages 159 / 31.8 · fees 10,400'],
@@ -76,16 +76,16 @@ export const blocks2Ra: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'The review’s three temptations',
-    text: 'Reciting a census is not knowing it. The three temptations are: nodding at the wrap without doing the arithmetic — (byte) 200 is −56 because 200 exceeds the byte range, not because it is negative; reading == on strings as “equals with a typo” — it compares references, and the pool decides when it accidentally works; and calling the base case “the last call” when it is the call that never recurses. Every one of these collapses an active law into a slogan, and the exam tests the law, not the slogan.'
+    text: 'Saying a list out loud is not the same as knowing it. Be honest about three temptations. One: nodding at the wrap without doing the arithmetic. (byte) 200 is −56 because 200 exceeds the byte range — not because it is negative. Two: reading == on strings as “equals with a typo”. It compares references, and the pool decides when it accidentally works. Three: calling the base case “the last call”. It is not the last call. It is the call that never recurses. Each temptation squashes a live law into a slogan. And the exam tests the law, not the slogan.'
   },
   {
     kind: 'terms',
     items: [
-      { term: 'unit census', def: 'The recital of a unit’s lessons as one counted list — here 5 content seats plus the review, on the spine types → control flow → strings → arrays → algorithms.' },
-      { term: 'the two worlds', def: 'The value world, where a primitive variable holds its number or letter directly, and the object world, where a reference variable holds the address of an object on the heap.' },
-      { term: 'short-circuit', def: 'The promise that && stops at the first false operand and || stops at the first true one, so the right-hand test may never run.' },
-      { term: 'the index law', def: 'An array of length n has legal indices 0 through n − 1; every other index throws ArrayIndexOutOfBoundsException.' },
-      { term: 'the base-case law', def: 'Every recursion needs a floor — a case that returns without recursing; without it the frames pile up until StackOverflowError.' },
+      { term: 'unit census', def: 'The recital of a unit’s lessons as one counted list — here 5 content seats plus the review, walking the spine types → control flow → strings → arrays → algorithms.' },
+      { term: 'the two worlds', def: 'Two ways of holding a thing. In the value world, a primitive variable holds its number or letter directly. In the object world, a reference variable holds the address of an object on the heap.' },
+      { term: 'short-circuit', def: 'The promise that && stops at the first false operand and || stops at the first true one — so the right-hand test may never run at all.' },
+      { term: 'the index law', def: 'An array of length n has legal indices 0 through n − 1 — no more, no less. Every other index throws ArrayIndexOutOfBoundsException.' },
+      { term: 'the base-case law', def: 'Every recursion needs a floor — a case that returns without calling itself again. Without that floor the frames pile up until StackOverflowError.' },
       { term: 'doorstep', def: 'The first threshold of the next chapter — here chapter 3’s census of constructors, equals and hashCode, records, and packages.' }
     ]
   },
@@ -93,30 +93,30 @@ export const blocks2Ra: Block[] = [
     kind: 'example',
     title: 'Illustration 1. Retell the unit as one trail with its five stations',
     steps: [
-      'Take the unit as a trek with five stations and one trail — a shape the club already knows — and retell it without looking back at the lessons.',
-      'So, station one is types (2.1): the two worlds, where a variable holds a value or the address of an object; the witnesses are the 8 primitives, the int maximum 2,147,483,647, and the wrap that turns (byte) 200 into −56.',
-      'Now, station two is control flow (2.2): the branch census of 5 selection forms and the loop census of 4 loop forms, witnessed by the fee sum 10,400 and the 15-line nested walk — and station three is strings (2.3): the immutable objects with their pool, witnessed by the lengths 8, 6 and 16 and the one interned Kalsubai.',
-      'Now, station four is arrays (2.4): the fixed-length home with its 0-based index law, witnessed by the census 1,520 / 304.0 / 412 / 154 and the trips grid totalling 23 — and station five is algorithms (2.5): the loops set to work, witnessed by the 1-probe hit, the 3 swaps and the 5-call sum.',
+      'Take the unit as a trek with five stations and one trail — a shape the club already knows. Now retell it, without looking back at the lessons.',
+      'So, station one is types (2.1): the two worlds, where a variable holds a value or the address of an object. The witnesses are the 8 primitives, the int maximum 2,147,483,647, and the wrap that turns (byte) 200 into −56.',
+      'Now, station two is control flow (2.2): the branch census of 5 selection forms and the loop census of 4 loop forms, witnessed by the fee sum 10,400 and the 15-line nested walk. And station three is strings (2.3): the immutable objects with their pool, witnessed by the lengths 8, 6 and 16 and the one interned Kalsubai.',
+      'Now, station four is arrays (2.4): the fixed-length home with its 0-based index law, witnessed by the census 1,520 / 304.0 / 412 / 154 and the trips grid totalling 23. And station five is algorithms (2.5): the loops set to work, witnessed by the 1-probe hit, the 3 swaps and the 5-call sum.',
       'Hence the retell: the roster became data, the data earned decisions, the decisions moved text and arrays, and the arrays carried the algorithms — one vocabulary, five stations, one trail that now continues into chapter 3.'
     ],
     answer: 'One trail, five stations: types → control flow → strings → arrays → algorithms, the two worlds echoing at every station.'
   },
   {
     kind: 'figure',
-    caption: 'The Unit 2 concept map: the five content seats drawn as stations on one trail — types, control flow, strings, arrays, algorithms — each station carrying its one-line law and its pinned witness, with the trail continuing onward to chapter 3.',
+    caption: 'The Unit 2 concept map: the five content seats drawn as stations on one trail — types, control flow, strings, arrays, algorithms. Each station carries its one-line law and its pinned witness. The trail walks onward to chapter 3.',
     svg: jav2RMapSvg()
   },
   {
     kind: 'heading',
-    text: 'The Concept Map, Edge by Edge'
+    text: 'The Concept Map — Station by Station'
   },
   {
     kind: 'para',
-    text: 'The map’s first edge runs types → variables → control flow. Nothing decides anything until something is held: the age needs an int, the tier needs a char, the name needs a String reference — and only then can a condition test them. That is why lesson 2.2 could open with guides and thresholds: the boolean expression tier == G is legal precisely because tier holds a char value and G is a char literal. The condition world sits on the type world, and the exam knows it — half the wrong answers in a predict-the-output question are type mistakes wearing control-flow costumes, like the integer division that quietly turns 3.5 into 3 inside a loop bound. The variables, in turn, are nothing but named slots of a chosen type, and their starting values feed the guards: the accumulator — the running total held in a variable — that starts at 0 is a type decision and a loop decision at once.'
+    text: 'The map’s first edge — the path from one station to the next — runs types → variables → control flow. Nothing decides anything until something is held. The age needs an int. The tier needs a char. The name needs a String reference. Only then can a condition test them. That is why lesson 2.2 could open with guides and thresholds: the boolean expression tier == G is legal precisely because tier holds a char value and G is a char literal. The condition world sits on the type world. And the exam knows it. In a predict-the-output question, half the wrong answers are type mistakes wearing control-flow costumes — like the integer division that quietly turns 3.5 into 3 inside a loop bound. The variables, in turn, are just named slots of a chosen type. Their starting values feed the guards. The accumulator — the running total held in a variable — starts at 0. That one choice is a type decision and a loop decision at once.'
   },
   {
     kind: 'para',
-    text: 'The second edge, control flow → strings, is where the two worlds start to bite. A condition can compare ints with == safely, because int variables hold values; the same == on strings compares references, and the pool decides whether it accidentally works. The ternary returns a value — and when that value is a string it is always a NEW object, the fact behind the mutation-ignored trap. The short-circuit gates may skip a right-hand side entirely — and if that side calls a string method, the call’s return must still be caught or it falls on the floor. Every control structure that touches a string is really a structure carrying references around, and every string it carries is immutable furniture on the heap — the loop can re-point a variable a thousand times, and not one character of any object ever moves.'
+    text: 'The second edge, control flow → strings, is where the two worlds start to bite. A condition can compare ints with == safely, because int variables hold values. The same == on strings compares references. Then the pool decides whether it accidentally works. The ternary returns a value. When that value is a string, it is always a NEW object — the fact behind the mutation-ignored trap. The short-circuit gates may skip a right-hand side entirely. If that side calls a string method, the call’s return must still be caught — or it falls on the floor. Every control structure that touches a string is really a structure carrying references around. And every string it carries is immutable furniture on the heap. The loop can re-point a variable a thousand times. Not one character of any object ever moves.'
   }
 ]
 
@@ -162,15 +162,15 @@ function jav2RWeekSvg(): string {
 export const blocks2Rb: Block[] = [
   {
     kind: 'para',
-    text: 'The third edge, strings → arrays, is the two-worlds echo at full volume. An int[] holds values: the five km cells are five independent numbers, and assignment copies the number. A String[] holds references: an array of five names is five arrows, and an unfilled slot is not an empty string but null — the null slot this unit priced. Immutability explains why such an array is safe to share: nobody can edit a name in place, because no string method can. The pool rides along inside the cells: two cells holding the same literal point at one interned object, so the == trap follows the array home. The array did not change the two worlds; it gave each world a row of slots and one honest length.'
+    text: 'The third edge, strings → arrays, is the two-worlds echo at full volume. An int[] holds values. The five km cells are five independent numbers, and assignment copies the number. A String[] holds references. An array of five names is five arrows. And an unfilled slot is not an empty string. It is null — the null slot this unit priced. Immutability explains why such an array is safe to share. Nobody can edit a name in place, because no string method can. The pool rides along inside the cells too. Two cells holding the same literal point at one interned object. So the == trap follows the array home. The array did not change the two worlds. It gave each world a row of slots — and one honest length.'
   },
   {
     kind: 'para',
-    text: 'The fourth edge, arrays → algorithms, is where the vocabulary becomes labour. Searching is a loop with an early exit; sorting is a loop that manages an invariant — a property that stays true across every pass, like the sorted prefix growing by one cell per pass; recursion is a method that calls itself on a smaller piece of the array until the base case floors it. The counts are array facts before they are algorithm facts: linear search for 388 costs 3 comparisons because 388 sits at index 2 of the unsorted ledger; binary search for 301 costs 1 probe because 301 happens to sit at the middle index 2 of the sorted ledger; the recursive sum makes 5 calls because the ledger holds 5 values. Change the array and you change the count — an algorithm is its array in motion, which is exactly why the exam names the array before it asks for the count.'
+    text: 'The fourth edge, arrays → algorithms, is where the vocabulary becomes labour. Searching is a loop with an early exit. Sorting is a loop that manages an invariant — a property that stays true across every pass, like the sorted prefix growing by one cell per pass. Recursion is a method that calls itself on a smaller piece of the array, until the base case floors it. Now a secret: the counts are array facts before they are algorithm facts. Linear search for 388 costs 3 comparisons because 388 sits at index 2 of the unsorted ledger. Binary search for 301 costs 1 probe because 301 happens to sit at the middle index 2 of the sorted ledger. The recursive sum makes 5 calls because the ledger holds 5 values. Change the array and you change the count. An algorithm is its array in motion. That is exactly why the exam names the array before it asks for the count.'
   },
   {
     kind: 'table',
-    caption: 'The concept map redrawn as a table — the law each seat taught, with its pinned witness.',
+    caption: 'The concept map redrawn as a table — the law each seat taught, with its pinned witness standing beside it.',
     head: ['Seat', 'The law it taught', 'The pinned witness'],
     rows: [
       ['2.1', 'A variable holds a value or an address — the two worlds', '8 primitives · (byte) 200 = −56 · ages 159 / 31.8'],
@@ -185,15 +185,15 @@ export const blocks2Rb: Block[] = [
     kind: 'callout',
     tone: 'theorem',
     title: 'The spine, as one law',
-    text: 'Every construct of unit 2 reduces to two facts and one verb: a variable holds either a value or a reference, the loop repeats a guarded block, and everything else is vocabulary standing on those two. Prove it on any witness — the wrap is value arithmetic, the pool is reference sharing, the index law is the address of a value, the recursion is a loop that calls itself. When an exam question looks unfamiliar, translate it into the two worlds and the loop before answering.'
+    text: 'Every construct of unit 2 reduces to two facts and one verb: a variable holds either a value or a reference, the loop repeats a guarded block, and everything else is vocabulary standing on those two. In five-year-old words: every toy in this unit runs on the same two questions — what does the box hold, and how many times do we repeat? Prove it on any witness. The wrap is value arithmetic. The pool is reference sharing. The index law is the address of a value. The recursion is a loop that calls itself. When an exam question looks unfamiliar, do not panic. Translate it into the two worlds and the loop first, then answer.'
   },
   {
     kind: 'heading',
-    text: 'The Exam Craft — the Unit’s Question Shapes'
+    text: 'The Exam Craft — the Three Question Shapes'
   },
   {
     kind: 'para',
-    text: 'This unit’s exams ask in three shapes. The **predict-the-output** question prints a program and demands its exact output; the standing traps are the int wrap, integer division, the ignored string return, the loop off-by-one and the recursion trace. The **find-the-bug** question plants one broken law — == on strings, km[5], the missing base case are this unit’s three classics — and asks you to name it and fix it. The **count-the-work** question asks how many comparisons, probes, passes or calls an algorithm makes on a named array. The AP CS A curriculum maps this unit across its Units 2, 3, 4, 6, 7 and 10 — using objects and string methods, boolean expressions and if statements, iteration, arrays including the 2D census, the ArrayList preview, and recursion — and the OCA and OCP registers ask exactly these shapes with exactly these traps. Three worked examples follow, one per shape.'
+    text: 'This unit’s exams ask in three shapes. The **predict-the-output** question prints a program and demands its exact output. The standing traps: the int wrap, integer division, the ignored string return, the loop off-by-one and the recursion trace. The **find-the-bug** question plants one broken law. This unit’s three classics are == on strings, km[5] and the missing base case. It asks you to name the law and fix it. The **count-the-work** question asks how many comparisons, probes, passes or calls an algorithm makes on a named array. The AP CS A curriculum maps this unit across its Units 2, 3, 4, 6, 7 and 10 — using objects and string methods, boolean expressions and if statements, iteration, arrays including the 2D census, the ArrayList preview, and recursion. The OCA and OCP registers ask exactly these shapes, with exactly these traps. Three worked examples follow, one per shape. Ready? Let us walk them.'
  
   },
   {
@@ -216,11 +216,11 @@ export const blocks2Rb: Block[] = [
     kind: 'example',
     title: 'Illustration 2. Walk a predict-the-output question cold',
     steps: [
-      'Take the question cold, the way an exam room demands: no running, no guessing — read every line and hunt the traps planted in it.',
-      'So, the first two lines are integer arithmetic: 7 / 2 truncates to 3, and 7 % 2 leaves the remainder 1 — the int world cuts, it never rounds.',
-      'Now, the third trap is the string mutation: the toUpperCase call does run and does return a brand-new RAJGAD object — but nobody assigns the return, so t still points at the untouched original Rajgad.',
-      'Now, the loop: i starts at 0, the test i < 3 admits 0, 1 and 2, and each pass prints one line — exactly 3 lines, the off-by-one discipline holding because the bound is strict.',
-      'Check the concatenation: the println joins 3, 1, Rajgad and the current i with spaces — the + operator strings the values together, the one overload Java sanctioned.',
+      'Take the question cold, the way an exam room demands: no running, no guessing. Read every line. Hunt the traps planted in it.',
+      'So, the first two lines are integer arithmetic. 7 / 2 truncates to 3, and 7 % 2 leaves the remainder 1 — the int world cuts, it never rounds.',
+      'Now, the third trap is the string mutation. The toUpperCase call does run. It does return a brand-new RAJGAD object. But nobody assigns the return. So t still points at the untouched original Rajgad.',
+      'Now, the loop. i starts at 0, the test i < 3 admits 0, 1 and 2, and each pass prints one line — exactly 3 lines. The off-by-one discipline holds because the bound is strict.',
+      'Check the concatenation: the println joins 3, 1, Rajgad and the current i with spaces. The + operator strings the values together — the one overload Java sanctioned.',
       'Hence the program prints 3 1 Rajgad 0, then 3 1 Rajgad 1, then 3 1 Rajgad 2 — three lines, and never RAJGAD.'
     ],
     answer: '3 1 Rajgad 0 · 3 1 Rajgad 1 · 3 1 Rajgad 2 — three lines; the ignored return keeps Rajgad lowercase forever.'
@@ -229,7 +229,7 @@ export const blocks2Rb: Block[] = [
     kind: 'callout',
     tone: 'exam',
     title: 'Why exams love the ignored return',
-    text: 'The OCA register’s most-planted string trap is a mutation call whose result is discarded: toUpperCase, trim, replace and substring all RETURN new strings, and the original variable is untouched. The predict-the-output answer is the original value — and the one-line fix is always the same: assign the return back to the variable.'
+    text: 'The OCA register’s most-planted string trap is a mutation call whose result is discarded. toUpperCase, trim, replace and substring all RETURN new strings, and the original variable is untouched. So the predict-the-output answer is the original value. And the one-line fix is always the same: assign the return back to the variable.'
   },
   {
     kind: 'list',
@@ -243,41 +243,41 @@ export const blocks2Rb: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The find-the-bug shape is won by naming laws, not by staring at characters. This unit planted three bugs worth knowing cold, and all three appeared in the seat lessons: the guide check that compared two trail names with == and failed when one name was built with new String; the ledger walk whose loop test read i <= km.length and demanded a sixth cell; and the recursive total that never checked for the empty ledger, so the calls never floored and the stack overflowed. Each of these is a broken law with a one-line fix, and the exam asks for both — the name of the law and the repair. Illustration 3 audits all three in one chain.'
+    text: 'The find-the-bug shape is won by naming laws, not by staring at characters. This unit planted three bugs worth knowing cold, and all three appeared in the seat lessons. Bug one: the guide check compared two trail names with ==, and it failed when one name was built with new String. Bug two: the ledger walk’s loop test read i <= km.length, and it demanded a sixth cell. Bug three: the recursive total never checked for the empty ledger, so the calls never floored and the stack overflowed. Each of these is a broken law with a one-line fix. And the exam asks for both — the name of the law, and the repair. Illustration 3 audits all three in one chain.'
   },
   {
     kind: 'example',
     title: 'Illustration 3. Find the bug — three one-line audits',
     steps: [
       'Take the three standing bugs one at a time: the guide check that compares two trail names with ==, the loop that walks the km ledger up to and including its length, and the recursive total that never checks for an empty ledger.',
-      'So, the first audit names the law: == compares references, and one of the two names was built with new String — the references differ even though the characters match, so the fix is equals, the content test.',
-      'Now, the second audit names the size law: the ledger has length 5 with legal indices 0 through 4, so the inclusive bound demands a sixth cell and km[5] throws ArrayIndexOutOfBoundsException — the fix is the strict test i < km.length.',
-      'Now, the third audit names the floor: a recursion without a base case never returns — the frames pile until the stack overflows with StackOverflowError, and the fix is the empty-ledger check that returns 0 without recursing.',
-      'Check the pattern across all three: each bug is a broken LAW, not a broken line — find-the-bug questions are won by naming which law each line relies on and then checking it.',
+      'So, the first audit names the law: == compares references. One of the two names was built with new String, so the references differ even though the characters match. The fix is equals, the content test.',
+      'Now, the second audit names the size law: the ledger has length 5, with legal indices 0 through 4. The inclusive bound demands a sixth cell, and km[5] throws ArrayIndexOutOfBoundsException. The fix is the strict test i < km.length.',
+      'Now, the third audit names the floor: a recursion without a base case never returns. The frames pile up until the stack overflows with StackOverflowError. The fix is the empty-ledger check that returns 0 without recursing.',
+      'Check the pattern across all three: each bug is a broken LAW, not a broken line. Find-the-bug questions are won by naming which law each line relies on — and then checking it.',
       'Hence the fixes: equals for content, the strict bound for the walk, the base case for the recursion — three laws, three one-line repairs.'
     ],
     answer: 'equals · the strict test i < km.length · the empty-ledger base case.'
   },
   {
     kind: 'para',
-    text: 'The count-the-work shape rewards the census you already own. The numbers never change: the unsorted ledger is {412, 265, 388, 154, 301}, the sorted ledger is {154, 265, 301, 388, 412}, and the counts were pinned walk by walk in lesson 2.5. What changes is the asking: a question may demand the exact count for a named target, the worst case, or the count on a differently-ordered array. Illustration 4 runs the full audit once, the way a minute of exam time should spend it.'
+    text: 'The count-the-work shape rewards the census you already own. The numbers never change. The unsorted ledger is {412, 265, 388, 154, 301}. The sorted ledger is {154, 265, 301, 388, 412}. The counts were pinned walk by walk in lesson 2.5. What changes is only the asking. A question may demand the exact count for a named target. It may demand the worst case. It may hand you a differently-ordered array. Illustration 4 runs the full audit once — the way a minute of exam time should spend it.'
   },
   {
     kind: 'example',
     title: 'Illustration 4. Count the work — the algorithmic census in one minute',
     steps: [
       'Take the counting question the way it is asked: how many comparisons, how many probes, how many passes, how many calls — with the array named and the target named.',
-      'So, the search count: hunting 388 through the unsorted ledger reads 412, then 265, then 388 — 3 comparisons to find index 2; hunting 301 on the sorted ledger probes the middle index 2 first and hits in 1.',
-      'Now, the sort count: selection sort needs 4 passes over the five values, and only 3 of them swap — pass 2 finds 265 already in place — for the sorted result {154, 265, 301, 388, 412}.',
-      'Now, the recursion count: the recursive sum makes 5 calls — four that split the ledger and one base case at the single remaining value — and the unwinds rebuild the total 1,520.',
-      'Check the honesty clause: every count must state its case — the linear 3 is a position fact, the binary 1 is a midpoint fact, and on 1,000,000 sorted entries binary search needs at most 20 probes.',
+      'So, the search count. Hunting 388 through the unsorted ledger reads 412, then 265, then 388 — 3 comparisons to find index 2. Hunting 301 on the sorted ledger probes the middle index 2 first and hits in 1.',
+      'Now, the sort count. Selection sort needs 4 passes over the five values. Only 3 of them swap — pass 2 finds 265 already in place. The sorted result is {154, 265, 301, 388, 412}.',
+      'Now, the recursion count. The recursive sum makes 5 calls — four that split the ledger and one base case at the single remaining value. The unwinds rebuild the total 1,520.',
+      'Check the honesty clause: every count must state its case. The linear 3 is a position fact. The binary 1 is a midpoint fact. And on 1,000,000 sorted entries binary search needs at most 20 probes.',
       'Hence the minute audit: 3 comparisons, 1 probe, 4 passes with 3 swaps, 5 calls — every number pinned in this unit, every number honest.'
     ],
     answer: '3 comparisons · 1 probe · 4 passes with 3 swaps · 5 calls.'
   },
   {
     kind: 'para',
-    text: 'Count-to-work questions are won on discipline, not speed. State the array before counting it — the sorted ledger and the unsorted ledger give different answers for the same target. State the case before the number — the best case for linear search is 1 comparison, the hunt for 154 costs 4, and the honest worst case walks all five cells. And state the unit’s one bound when asked about scale: binary search on 1,000,000 sorted entries needs at most 20 probes, because halving a million twenty times leaves less than one cell — the count of halvings is the logarithm, and the logarithm is the whole story binary search has to tell.'
+    text: 'Count-the-work questions are won on discipline, not speed. First, state the array before counting it. The sorted ledger and the unsorted ledger give different answers for the same target. Second, state the case before the number. The best case for linear search is 1 comparison. The hunt for 154 costs 4. The honest worst case walks all five cells. Third, state the unit’s one bound when asked about scale. Binary search on 1,000,000 sorted entries needs at most 20 probes. Why? Halving a million twenty times leaves less than one cell. The count of halvings is the logarithm — and the logarithm is the whole story binary search has to tell.'
   },
   {
     kind: 'heading',
@@ -285,16 +285,16 @@ export const blocks2Rb: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The unit closes better than it opens if the closing is scheduled. The week plan gives each content seat one day. Day 1 recites the two worlds — the 8 primitives, their widths, the wrap, the cast law and the pool. Day 2 drills the control census — 5 selection forms, 4 loop forms, the short-circuit gates and the fee-sum 10,400 traced variable by variable. Day 3 walks the strings — the lengths 8, 6 and 16, == versus equals on the pool, and the builder’s 34-character join. Day 4 rebuilds the arrays — the index law, the aggregate census 1,520 / 304.0 / 412 / 154, and the trips grid totalling 23. Day 5 runs the algorithms — the 3-comparison linear find, the 1-probe binary hit, the 3 swaps, and the 5-call sum. Day 6 is the honest test: redraw the concept map from memory, stations and witnesses, and check it against the figure — the witness that will not come back is the lesson to reopen.'
+    text: 'A unit closes better than it opens when the closing is scheduled. The week plan gives each content seat one day. Day 1 recites the two worlds: the 8 primitives, their widths, the wrap, the cast law and the pool. Day 2 drills the control census: 5 selection forms, 4 loop forms, the short-circuit gates, and the fee-sum 10,400 traced variable by variable. Day 3 walks the strings: the lengths 8, 6 and 16, == versus equals on the pool, and the builder’s 34-character join. Day 4 rebuilds the arrays: the index law, the aggregate census 1,520 / 304.0 / 412 / 154, and the trips grid totalling 23. Day 5 runs the algorithms: the 3-comparison linear find, the 1-probe binary hit, the 3 swaps, and the 5-call sum. Day 6 is the honest test. Redraw the concept map from memory — stations and witnesses — and check it against the figure. The witness that will not come back is the lesson to reopen.'
   },
   {
     kind: 'figure',
-    caption: 'The week plan: one content seat per day for five days — the two worlds, control flow, strings, arrays, algorithms — then day 6 redraws the concept map from memory; the trail ends at the doorstep, chapter 3 “Objects and Classes” with its census of four: constructors, equals and hashCode, records, packages.',
+    caption: 'The week plan: one content seat per day for five days — the two worlds, control flow, strings, arrays, algorithms. Day 6 then redraws the concept map from memory. The trail ends at the doorstep: chapter 3 “Objects and Classes”, with its census of four — constructors, equals and hashCode, records, packages.',
     svg: jav2RWeekSvg()
   },
   {
     kind: 'para',
-    text: 'The redraw is not decoration; it is the review’s one real examination. A census recited from the page feels like knowledge and tests like a slogan; a map redrawn from memory shows exactly which station is weak. Retrieval practice — the act of pulling knowledge out rather than pushing it in again — is what turns a unit from visited to owned, and the redraw is its cheapest honest form. When the map comes back whole, the unit is done, and the trail keeps going: the doorstep is chapter 3, “Objects and Classes”, and its census is four items deep — constructors, equals and hashCode, records, and packages.'
+    text: 'The redraw is not decoration. It is the review’s one real examination. A census recited from the page feels like knowledge, but it tests like a slogan. A map redrawn from memory shows exactly which station is weak. This is **retrieval practice** — the act of pulling knowledge out, rather than pushing it in again. It is what turns a unit from visited to owned, and the redraw is its cheapest honest form. When the map comes back whole, the unit is done. Then the trail keeps going. The doorstep is chapter 3, “Objects and Classes”, and its census is four items deep: constructors, equals and hashCode, records, and packages.'
   }
 ]
 
@@ -450,17 +450,17 @@ function jav2RWorkSvg(): string {
 export const blocks2Rc: Block[] = [
   {
     kind: 'para',
-    text: 'The doorstep deserves its census recited once, the way the unit recited its own. Chapter 3 is “Objects and Classes”, and its first item is the constructor census: a class names a type of object, and a constructor is the specially-named block that initialises one — new Member("Asha", 2400) builds a Member on the heap and returns its address, which is why the variable on the left is a reference and not a container. The census counts more than one way to be born: Effective Java made the static factory famous, a named class method that hands out instances instead of the constructor, and chapter 3 weighs the two against each other. The roster’s columns — name, age, city, tier, fee, km — are about to become fields, the named slots inside each object.'
+    text: 'The doorstep deserves its census recited once, the way the unit recited its own. Chapter 3 is “Objects and Classes”. Its first item is the constructor census. Home picture: a class is a cookie cutter. It names a type of object. A constructor is the specially-named block that initialises one — the oven moment when a real cookie is stamped out. new Member("Asha", 2400) builds a Member on the heap and returns its address. That is why the variable on the left is a reference, and not a container. And the census counts more than one way to be born. Effective Java made the static factory famous — a named class method that hands out instances instead of the constructor. Chapter 3 weighs the two against each other. The roster’s columns — name, age, city, tier, fee, km — are about to become fields, the named slots inside each object.'
   },
   {
     kind: 'para',
-    text: 'The second item is the pair this unit already armed you for: equals and hashCode, proved inseparable. The == versus equals split of lesson 2.3 was the preview — chapter 3 shows that overriding equals without hashCode breaks every hash-based collection, because two objects that claim to be equal must also agree on their hash code. The third item is records: the data carrier’s honest answer, a class whose fields, constructor, equals and hashCode the compiler writes — the roster as a record is a handful of honest lines instead of a page of boilerplate. The fourth item is packages and JARs: the namespace discipline that keeps classes organised on disk and ships them as one archive. Four items — constructors, equals and hashCode, records, packages — the doorstep census.'
+    text: 'The second item is the pair this unit already armed you for: equals and hashCode, proved inseparable. The == versus equals split of lesson 2.3 was the preview. Chapter 3 shows that overriding equals without hashCode breaks every hash-based collection. Why? Two objects that claim to be equal must also agree on their hash code. The third item is records — the data carrier’s honest answer. A record is a class whose fields, constructor, equals and hashCode the compiler writes for you. The roster as a record is a handful of honest lines instead of a page of boilerplate. The fourth item is packages and JARs — the namespace discipline that keeps classes organised on disk and ships them as one archive. So, four items: constructors, equals and hashCode, records, packages. That is the doorstep census.'
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The two worlds finally meet',
-    text: 'Chapter 2 gave every non-primitive value a costume — strings, arrays. Chapter 3 removes the costume: the roster becomes Member objects, the trails become Trail objects, and the arrays of references become arrays of objects with behaviour. The primitives stay exactly as they were — int, boolean, char, the value world keeps its eight citizens — while everything else becomes a class instance. That is the meeting this unit spent five lessons walking toward.'
+    text: 'Chapter 2 gave every non-primitive value a costume — strings, arrays. Chapter 3 takes the costume off. The roster becomes Member objects. The trails become Trail objects. The arrays of references become arrays of objects with behaviour. And the primitives stay exactly as they were — int, boolean, char. The value world keeps its eight citizens. Everything else becomes a class instance. That is the meeting this unit spent five lessons walking toward. You are ready for it.'
   },
   {
     kind: 'algorithm',
@@ -477,23 +477,23 @@ export const blocks2Rc: Block[] = [
   {
     kind: 'terms',
     items: [
-      { term: 'concept map', def: 'The unit drawn as stations and edges — here five stations on one trail, each with its law and witness, redrawn from memory on day 6.' },
-      { term: 'predict-the-output', def: 'The exam shape that prints a program and demands its exact output, walking every line — this chapter’s signature question.' },
-      { term: 'find-the-bug', def: 'The exam shape that plants one broken law and asks which law it is — won by naming the law each line relies on.' },
-      { term: 'count-the-work', def: 'The exam shape that asks how many comparisons, probes, passes or calls — won by stating array, case and count in that order.' },
+      { term: 'concept map', def: 'The unit drawn as stations and edges — here five stations on one trail, each with its law and its witness. You redraw it from memory on day 6.' },
+      { term: 'predict-the-output', def: 'The exam shape that prints a program and demands its exact output. You win it by walking every line — this chapter’s signature question.' },
+      { term: 'find-the-bug', def: 'The exam shape that plants one broken law and asks which law it is. You win it by naming the law each line relies on.' },
+      { term: 'count-the-work', def: 'The exam shape that asks how many comparisons, probes, passes or calls. You win it by stating array, case and count — in that order.' },
       { term: 'the doorstep', def: 'The first threshold of the next chapter: chapter 3’s census of constructors, equals and hashCode, records, and packages.' }
     ]
   },
   {
     kind: 'para',
-    text: 'The unit is now one vocabulary, one map, one craft and one plan. The quiz below checks the spine; the exercises walk every seat one more time; and the doorstep stands open. Take the quiz cold, grade yourself honestly, and let the misses tell you which station of the map to revisit before the trail continues.'
+    text: 'The unit is now one vocabulary, one map, one craft and one plan. The quiz below checks the spine. The exercises walk every seat one more time. And the doorstep stands open. Take the quiz cold. Grade yourself honestly. Then let the misses tell you which station of the map to revisit before the trail continues. You have walked far — one more small walk now.'
   },
   {
     kind: 'quiz',
     title: 'Check yourself',
     items: [
       {
-        q: 'The club stores each member’s annual fee in an int variable and each member’s name in a String variable. According to the two-worlds law of lesson 2.1, what do the two variables actually hold?',
+        q: 'The club stores each member’s annual fee in an int variable. Each member’s name goes in a String variable. According to the two-worlds law of lesson 2.1, what do the two variables actually hold?',
         options: [
           'Both variables hold their contents directly — the fee variable holds a number, the name variable holds the letters of the name.',
           'The fee variable holds the number itself; the name variable holds the address of a String object on the heap.',
@@ -502,10 +502,10 @@ export const blocks2Rc: Block[] = [
           'The fee variable holds a number; the name variable holds a char array that the program may edit in place.'
         ],
         answer: 1,
-        explain: 'The two-worlds law splits storage exactly this way: an int is a primitive, so the fee variable holds the value 2,400 itself, while a String is a reference type, so the name variable holds the address of an object living on the heap. Option 0 is the classic beginner picture and fails on the second half — no String variable ever holds letters. Option 2 inverts the two worlds. Option 3 is false for Java specifically: the 8 primitive types are not objects, which is precisely why the language has two worlds rather than one. Option 4 fails twice — the variable holds a reference rather than the characters, and strings are immutable, so nothing can edit a name in place.'
+        explain: 'The two-worlds law splits storage exactly this way. An int is a primitive, so the fee variable holds the value 2,400 itself. A String is a reference type, so the name variable holds the address of an object living on the heap. Option 0 is the classic beginner picture. It fails on the second half — no String variable ever holds letters. Option 2 inverts the two worlds. Option 3 is false for Java specifically: the 8 primitive types are not objects. That is exactly why the language has two worlds rather than one. Option 4 fails twice. The variable holds a reference, not the characters. And strings are immutable, so nothing can edit a name in place.'
       },
       {
-        q: "The condition tier == 'G' && km > 350 is tested against every roster member. Which report of the outcome and the evaluation order is honest?",
+        q: "The condition tier == 'G' && km > 350 is tested against every roster member. Which report of the outcome — and of the evaluation order — is honest?",
         options: [
           'Asha and Esha pass, because both are guides and the club only tests guides.',
           'Asha and Chetan pass, because Chetan’s 388 exceeds the 350 threshold.',
@@ -514,7 +514,7 @@ export const blocks2Rc: Block[] = [
           'Asha alone passes; Esha reaches the km test and fails it at 301, while the three non-guides fail at the tier test with the km test never evaluated.'
         ],
         answer: 4,
-        explain: 'The pinned walk found Asha alone: her tier is G and her 412 exceeds 350, so both sides of the && hold. Esha is also a guide, so her first test is true and the && must evaluate the second — 301 > 350 is false, and she is rejected at the km test, exactly as option 4 reports. Option 0 forgets that being a guide is not enough — the km test must also hold. Option 1 forgets the first test: Chetan is tier M, so the short-circuit rejects him before his 388 is ever consulted. Option 2 states the wrong meaning of &&, which demands both sides true, not false. Option 3 misreports Esha’s failure point — the short-circuit skips the right-hand side only when the left-hand side is false, and hers is true, so her 301 is very much looked at.'
+        explain: 'The pinned walk found Asha alone. Her tier is G and her 412 exceeds 350, so both sides of the && hold. Esha is also a guide, so her first test is true — and the && must evaluate the second. 301 > 350 is false. She is rejected at the km test, exactly as option 4 reports. Option 0 forgets that being a guide is not enough — the km test must also hold. Option 1 forgets the first test: Chetan is tier M, so the short-circuit rejects him before his 388 is ever consulted. Option 2 states the wrong meaning of && — it demands both sides true, not false. Option 3 misreports Esha’s failure point. The short-circuit skips the right-hand side only when the left-hand side is false. Hers is true, so her 301 is very much looked at.'
       },
       {
         q: 'In the trips matrix — 3 trails by 2 years, with rows {7, 5}, {2, 4} and {2, 3} — what is trips[0][1], and what is the grand total of all six cells?',
@@ -526,7 +526,7 @@ export const blocks2Rc: Block[] = [
           'trips[0][1] is 4 and the grand total is 23.'
         ],
         answer: 2,
-        explain: 'Row 0 is Kalsubai’s pair {7, 5}, and column index 1 is the 2026 year, so trips[0][1] is 5 — the Kalsubai 2026 count. The grand total sums all six cells: the row sums are 12, 6 and 5, or equivalently the column sums are 11 for 2025 and 12 for 2026, and both roads reach 23. Option 0 reads the wrong column — 7 is trips[0][0], the 2025 cell. Option 1 stops at the 2026 column census: 12 is one column, not the whole grid. Option 3 quotes trips[1][0] — Rajgad’s 2025 count, 2 — and the 2025 column sum, 11, mixing one cell and one column. Option 4 quotes trips[1][1], Rajgad’s 2026 count of 4, and gets the total right — but a half-right option is still a wrong answer, which is exactly how multiple-choice traps are built.'
+        explain: 'Row 0 is Kalsubai’s pair {7, 5}. Column index 1 is the 2026 year. So trips[0][1] is 5 — the Kalsubai 2026 count. The grand total sums all six cells. The row sums are 12, 6 and 5. Or, the other road: the column sums are 11 for 2025 and 12 for 2026. Both roads reach 23. Option 0 reads the wrong column — 7 is trips[0][0], the 2025 cell. Option 1 stops at the 2026 column census. 12 is one column, not the whole grid. Option 3 quotes trips[1][0] — Rajgad’s 2025 count, 2 — and the 2025 column sum, 11. It mixes one cell and one column. Option 4 quotes trips[1][1], Rajgad’s 2026 count of 4, and gets the total right. But a half-right option is still a wrong answer — that is exactly how multiple-choice traps are built.'
       },
       {
         q: 'Binary search hunts 301 on the sorted ledger {154, 265, 301, 388, 412}, and linear search hunts 388 on the unsorted ledger {412, 265, 388, 154, 301}. What are the two comparison counts?',
@@ -538,7 +538,7 @@ export const blocks2Rc: Block[] = [
           'Binary needs 1 and linear needs 1, because both targets sit at lucky positions.'
         ],
         answer: 0,
-        explain: 'The sorted ledger’s middle index is 2, and the cell there holds exactly 301, so binary search hits on its first probe — 1 comparison. Linear search reads 412, then 265, then 388 at index 2 — 3 comparisons. Option 1 borrows the 154 story: hunting 154 does cost binary search 2 probes (mid 2 reads 301, go left, mid 0 reads 154), but 301 is the lucky midpoint hit. Option 2 confuses binary search with a full walk — halving never touches every cell, which is the entire point of the precondition. Option 3 describes a linear worst case that neither hunt reaches — linear stops at the find, and 388 sits at index 2. Option 4 is half lucky: the binary hit is genuine, but only 412 at index 0 is the 1-comparison best case for linear search on this ledger.'
+        explain: 'The sorted ledger’s middle index is 2. The cell there holds exactly 301. So binary search hits on its first probe — 1 comparison. Linear search reads 412, then 265, then 388 at index 2 — 3 comparisons. Option 1 borrows the 154 story. Hunting 154 does cost binary search 2 probes (mid 2 reads 301, go left, mid 0 reads 154), but 301 is the lucky midpoint hit. Option 2 confuses binary search with a full walk. Halving never touches every cell — that is the entire point of the precondition. Option 3 describes a linear worst case that neither hunt reaches. Linear stops at the find, and 388 sits at index 2. Option 4 is half lucky: the binary hit is genuine. But only 412 at index 0 is the 1-comparison best case for linear search on this ledger.'
       },
       {
         q: 'This unit ends at a doorstep. Which census belongs to chapter 3, “Objects and Classes”, as this review hands the trail over?',
@@ -550,7 +550,7 @@ export const blocks2Rc: Block[] = [
           'The IO census: Scanner on System.in, println, and printf with its format codes.'
         ],
         answer: 2,
-        explain: 'The doorstep census is four items: constructors — with the static factory alternative — equals and hashCode proved inseparable, records as the honest data carrier, and packages with JARs; that is option 2, exactly as the week plan’s final banner states it. Option 0 recites lesson 2.1’s primitive census, which stays behind as the value world. Option 1 recites 2.2’s control census, and option 3 recites 2.5’s algorithm census — both are this unit’s property and already closed. Option 4 recites 2.4’s IO census, which chapter 3 does not reopen. The doorstep is specifically the object world’s furniture: how objects are born, how they are compared, how they are carried and how they are shipped.'
+        explain: 'The doorstep census is four items: constructors — with the static factory alternative — equals and hashCode proved inseparable, records as the honest data carrier, and packages with JARs. That is option 2, exactly as the week plan’s final banner states it. Option 0 recites lesson 2.1’s primitive census. That stays behind as the value world. Option 1 recites 2.2’s control census. Option 3 recites 2.5’s algorithm census. Both are this unit’s property, and both are already closed. Option 4 recites 2.4’s IO census, which chapter 3 does not reopen. The doorstep is specifically the object world’s furniture: how objects are born, how they are compared, how they are carried and how they are shipped.'
       }
     ]
   },
@@ -562,51 +562,51 @@ export const blocks2Rc: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'An exam paper prints four lines: the integer quotient and the remainder of 7 divided by 2, the double sum 0.1 + 0.2, and the cast (byte) 200. Predict the four printed lines, and name the law each line demonstrates.',
+            q: 'An exam paper prints four lines. Line one: the integer quotient of 7 divided by 2. Line two: the remainder. Line three: the double sum 0.1 + 0.2. Line four: the cast (byte) 200. Predict the four printed lines, and name the law each line demonstrates.',
             solution: [
-              'Take the two integer operands first: 7 and 2 are both int literals, so 7 / 2 uses integer division, which truncates toward zero and never rounds.',
-              'So, the first line prints 3 and the second prints 1, because 7 % 2 is the remainder after the quotient is taken — 3 × 2 = 6, and 7 − 6 = 1.',
-              'Now, the double world: neither 0.1 nor 0.2 has an exact binary form, so their sum prints 0.30000000000000004 — the standing reason never to test doubles with ==.',
-              'Check the cast last: (byte) 200 keeps only the low 8 bits of 200, which wraps to −56 — the same odometer law that rolls the int maximum 2,147,483,647 over to the minimum.',
+              'Take the two integer operands first. 7 and 2 are both int literals, so 7 / 2 uses integer division — it truncates toward zero, and it never rounds.',
+              'So, the first line prints 3 and the second prints 1. Why 1? 7 % 2 is the remainder after the quotient is taken — 3 × 2 = 6, and 7 − 6 = 1.',
+              'Now, the double world. Neither 0.1 nor 0.2 has an exact binary form, so their sum prints 0.30000000000000004 — the standing reason never to test doubles with ==.',
+              'Check the cast last. (byte) 200 keeps only the low 8 bits of 200, which wrap to −56 — the same odometer law that rolls the int maximum 2,147,483,647 over to the minimum.',
               'Hence the four lines are 3, 1, 0.30000000000000004 and −56 — truncation, remainder, binary honesty, the 8-bit wrap.'
             ],
             answer: '3 · 1 · 0.30000000000000004 · −56 — each line one pinned law of lesson 2.1.'
           },
           {
-            q: 'The club walks the fee ledger {2,400, 1,800, 2,000, 1,800, 2,400} through an accumulator loop that starts at 0 and adds one fee per iteration. Trace the accumulator through all five iterations and state the printed sum.',
+            q: 'The club walks the fee ledger {2,400, 1,800, 2,000, 1,800, 2,400} through an accumulator loop. The loop starts at 0 and adds one fee per iteration. Trace the accumulator through all five iterations, and state the printed sum.',
             solution: [
-              'Take the accumulator total at 0 before the loop body has ever run — the running total held in a variable.',
+              'Take the accumulator total at 0, before the loop body has ever run. It is the running total held in a variable.',
               'So, the five iterations add 2,400, then 1,800, then 2,000, then 1,800, then 2,400 — the ledger walks 0 → 2,400 → 4,200 → 6,200 → 8,000 → 10,400.',
-              'Now, check the pattern behind the numbers: the two guides Asha and Esha both pay 2,400, the two trekkers Bala and Divya both pay 1,800, and Chetan pays the 2,000 between them — the census is 2,400 + 1,800 + 2,000 + 1,800 + 2,400.',
-              'Check the shape as well: five iterations, five fees, one accumulator — the classic for with init, test and update in three slots.',
+              'Now, check the pattern behind the numbers. The two guides Asha and Esha both pay 2,400. The two trekkers Bala and Divya both pay 1,800. Chetan pays the 2,000 between them. The census is 2,400 + 1,800 + 2,000 + 1,800 + 2,400.',
+              'Check the shape as well: five iterations, five fees, one accumulator — the classic for, with init, test and update in three slots.',
               'Hence the printed sum is 10,400, traced honestly cell by cell.'
             ],
             answer: '10,400 — traced 0 → 2,400 → 4,200 → 6,200 → 8,000 → 10,400.'
           },
           {
-            q: 'A program holds the trail name Rajgad in a String variable t, calls toUpperCase on it, ignores the returned value, and prints t. What does it print, what happened to the returned object, and what one-line change prints RAJGAD instead?',
+            q: 'A program holds the trail name Rajgad in a String variable t. It calls toUpperCase on t, ignores the returned value, and prints t. What does it print? What happened to the returned object? And what one-line change prints RAJGAD instead?',
             solution: [
-              'Take the variable t pointing at the string object holding Rajgad — the original, which the immutability contract says can never change.',
-              'So, the toUpperCase call evaluates and returns a NEW string object holding RAJGAD — but the ignored return is assigned to nothing, so no variable holds it and it becomes garbage.',
-              'Now, the print asks t what it holds — and t still points at the untouched original Rajgad.',
-              'Check the fix: assign the return back, so the variable t re-points to the new RAJGAD object — exactly the side-by-side picture in the figure below.',
+              'Take the variable t pointing at the string object holding Rajgad. That is the original. The immutability contract says it can never change.',
+              'So, the toUpperCase call runs and returns a NEW string object holding RAJGAD. But the ignored return is assigned to nothing. No variable holds it, and it becomes garbage.',
+              'Now, the print asks t what it holds. t still points at the untouched original Rajgad.',
+              'Check the fix: assign the return back. Then the variable t re-points to the new RAJGAD object — exactly the side-by-side picture in the figure below.',
               'Hence the original program prints Rajgad; the fixed one prints RAJGAD.'
             ],
             answer: 'The trap prints Rajgad; only re-pointing t to the returned new string prints RAJGAD.',
             figures: [
               {
-                caption: 'The mutation-ignored trap walked: left — the ignored return creates a discarded RAJGAD object that no variable holds, so t keeps Rajgad and prints Rajgad; right — assigning the return re-points t to RAJGAD and prints RAJGAD.',
+                caption: 'The mutation-ignored trap, walked. On the left, the ignored return creates a discarded RAJGAD object that no variable holds — so t keeps Rajgad and prints Rajgad. On the right, assigning the return re-points t to RAJGAD and prints RAJGAD.',
                 svg: jav2RTraceSvg()
               }
             ]
           },
           {
-            q: 'Walk the km ledger {412, 265, 388, 154, 301} once with a single loop and report the aggregate census — the sum, the mean, the maximum and the minimum — naming which member owns each extreme.',
+            q: 'Walk the km ledger {412, 265, 388, 154, 301} once with a single loop. Report the aggregate census — the sum, the mean, the maximum and the minimum. Name which member owns each extreme.',
             solution: [
               'Take the five values in index order: 412 is Asha at index 0, 265 is Bala, 388 is Chetan, 154 is Divya at index 3, and 301 is Esha at index 4.',
               'So, the running sum climbs 412 → 677 → 1,065 → 1,219 → 1,520 — five additions on one accumulator.',
-              'Now, the mean divides by the count in the double world: 1,520 / 5 = 304.0 — the .0 only survives if the division leaves the int world.',
-              'Check the extremes: 412 is the maximum and belongs to Asha, while 154 is the minimum and belongs to Divya.',
+              'Now, the mean divides by the count in the double world: 1,520 / 5 = 304.0. The .0 only survives if the division leaves the int world.',
+              'Check the extremes: 412 is the maximum, and it belongs to Asha. 154 is the minimum, and it belongs to Divya.',
               'Hence the census is sum 1,520, mean 304.0, max 412 (Asha), min 154 (Divya).'
             ],
             answer: 'Sum 1,520 · mean 304.0 · max 412 (Asha) · min 154 (Divya).'
@@ -617,45 +617,45 @@ export const blocks2Rc: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'Read the trips matrix — 3 trails by 2 years, rows Kalsubai {7, 5}, Rajgad {2, 4}, Harishchandragad {2, 3} — and report the three row sums, the two column sums, and the grand total, showing both roads to the grand total.',
+            q: 'Read the trips matrix — 3 trails by 2 years. The rows are Kalsubai {7, 5}, Rajgad {2, 4} and Harishchandragad {2, 3}. Report the three row sums, the two column sums, and the grand total. Show both roads to the grand total.',
             solution: [
-              'Take the matrix as drawn: rows are trails, columns are years, and every cell is reached as trips[row][column].',
+              'Take the matrix as drawn. Rows are trails. Columns are years. Every cell is reached as trips[row][column].',
               'So, the row sums add each trail’s two years: Kalsubai 7 + 5 = 12, Rajgad 2 + 4 = 6, Harishchandragad 2 + 3 = 5.',
-              'Now, the column sums add down the years instead: the 2025 column is 7 + 2 + 2 = 11 and the 2026 column is 5 + 4 + 3 = 12 — the chapter 1 pin held.',
-              'Check the grand total both ways: 12 + 6 + 5 = 23 across the rows, or 11 + 12 = 23 across the columns — row-major and column-major walk the same six cells in two orders.',
+              'Now, the column sums add down the years instead. The 2025 column is 7 + 2 + 2 = 11. The 2026 column is 5 + 4 + 3 = 12. The chapter 1 pin held.',
+              'Check the grand total both ways. Across the rows: 12 + 6 + 5 = 23. Across the columns: 11 + 12 = 23. Row-major and column-major walk the same six cells in two orders.',
               'Hence rows 12, 6 and 5; columns 11 and 12; grand total 23.'
             ],
             answer: 'Row sums 12, 6, 5; column sums 11 (2025) and 12 (2026); grand total 23 either road.'
           },
           {
-            q: 'Three String variables are built: a and b both hold the literal Kalsubai, and c is built with new String from the same characters. State the verdicts of a == b, a == c and a.equals(c), and explain each verdict from the pool law.',
+            q: 'Three String variables are built. a and b both hold the literal Kalsubai. c is built with new String from the same characters. State the verdicts of a == b, a == c and a.equals(c), and explain each verdict from the pool law.',
             solution: [
-              'Take a and b first: two equal string literals intern to ONE object in the pool, so a and b hold the same address.',
+              'Take a and b first. Two equal string literals intern to ONE object in the pool. So a and b hold the same address.',
               'So, a == b is true — the reference comparison finds one address behind two names.',
-              'Now, c is different: new String always builds a fresh object off the pool, so a == c is false even though every character matches.',
-              'Check the content question: a.equals(c) compares the characters and is true — equals is the content test, == the identity test, and that split is the standing trap of the string world.',
+              'Now, c is different. new String always builds a fresh object off the pool. So a == c is false, even though every character matches.',
+              'Check the content question: a.equals(c) compares the characters, and it is true. equals is the content test. == is the identity test. That split is the standing trap of the string world.',
               'Hence a == b true, a == c false, a.equals(c) true — identity versus content, decided by the pool.'
             ],
             answer: 'a == b is true · a == c is false · a.equals(c) is true — the pool interns literals, new String does not.'
           },
           {
-            q: 'On the sorted ledger {154, 265, 301, 388, 412}, binary search hunts 301; on the unsorted ledger {412, 265, 388, 154, 301}, linear search hunts 154. Count the comparisons for each hunt, and state the precondition that separates the two searches.',
+            q: 'On the sorted ledger {154, 265, 301, 388, 412}, binary search hunts 301. On the unsorted ledger {412, 265, 388, 154, 301}, linear search hunts 154. Count the comparisons for each hunt. Then state the precondition that separates the two searches.',
             solution: [
-              'Take the sorted hunt first: the interval is the whole five cells, so the first midpoint is index 2.',
+              'Take the sorted hunt first. The interval is the whole five cells, so the first midpoint is index 2.',
               'So, the probe at index 2 reads 301 — the target itself — and the search stops after 1 comparison.',
               'Now, the linear hunt on the unsorted ledger: 154 is compared against 412, then 265, then 388, then 154 — found at index 3 after 4 comparisons.',
-              'Check the asymmetry: 412 would have been the linear best case at 1 comparison, and 154 sits one cell short of the worst — linear work grows with position, and only the find stops it.',
-              'Hence binary needs 1 comparison — the lucky midpoint hit — linear needs 4, and binary’s precondition is the sorted array: without it, the halving logic has no meaning.'
+              'Check the asymmetry. 412 would have been the linear best case at 1 comparison. 154 sits one cell short of the worst. Linear work grows with position — and only the find stops it.',
+              'Hence binary needs 1 comparison — the lucky midpoint hit — and linear needs 4. And binary’s precondition is the sorted array: without it, the halving logic has no meaning.'
             ],
             answer: 'Binary 1 comparison · linear 4 — and binary search is legal only on a sorted array.'
           },
           {
-            q: 'A club program walks the km ledger with a loop whose test reads i <= km.length and prints km[i] on each pass. Find the bug, name the exact exception and the iteration that fires it, and give the one-character fix.',
+            q: 'A club program walks the km ledger with a loop whose test reads i <= km.length. It prints km[i] on each pass. Find the bug. Name the exact exception, and the iteration that fires it. Then give the one-character fix.',
             solution: [
-              'Take the array’s honest size law: km has length 5, created fixed, with legal indices 0 through 4 — an array’s length never changes after creation.',
+              'Take the array’s honest size law. km has length 5, created fixed, with legal indices 0 through 4. An array’s length never changes after creation.',
               'So, the loop’s five correct passes print 412, 265, 388, 154 and 301 — but the inclusive test demands one more iteration at i = 5.',
-              'Now, km[5] is one step past the fence: Java checks the index against the length at every access and throws ArrayIndexOutOfBoundsException on that sixth pass.',
-              'Check the fix: the test must read i < km.length — the strict inequality walks exactly the five legal cells, the standing off-by-one cure.',
+              'Now, km[5] is one step past the fence. Java checks the index against the length at every access. It throws ArrayIndexOutOfBoundsException on that sixth pass.',
+              'Check the fix: the test must read i < km.length. The strict inequality walks exactly the five legal cells — the standing off-by-one cure.',
               'Hence the bug is the inclusive bound: five lines print, then the sixth pass throws; the fix replaces <= with <.'
             ],
             answer: 'km[5] throws ArrayIndexOutOfBoundsException on the sixth pass; the fix is the strict test i < km.length.'
@@ -666,46 +666,46 @@ export const blocks2Rc: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'Audit the algorithmic spine in one sitting: how many comparisons does linear search need to find 388, how many probes does binary search need to find 301 on the sorted ledger, how many passes and how many swaps does selection sort make on the five-value ledger, and how many calls does the recursive sum make?',
+            q: 'Audit the algorithmic spine in one sitting. How many comparisons does linear search need to find 388? How many probes does binary search need to find 301 on the sorted ledger? How many passes — and how many swaps — does selection sort make on the five-value ledger? And how many calls does the recursive sum make?',
             solution: [
-              'Take each count from its pinned walk: linear search for 388 starts at index 0 and reads 412, 265, then 388 — 3 comparisons, found at index 2.',
+              'Take each count from its pinned walk. Linear search for 388 starts at index 0 and reads 412, 265, then 388 — 3 comparisons, found at index 2.',
               'So, binary search for 301 on the sorted ledger {154, 265, 301, 388, 412} probes the midpoint index 2 first and hits immediately — 1 comparison.',
-              'Now, selection sort organises the ledger in 4 passes but only 3 of them swap: 154 swaps with 412, 301 swaps with 388, and 412 swaps with 388 — the 265 pass finds its minimum already in place.',
-              'Check the recursion: the recursive sum makes 5 calls — four that split the ledger and one base case at the single remaining value — and the unwinds rebuild 1,520.',
+              'Now, selection sort organises the ledger in 4 passes, but only 3 of them swap. 154 swaps with 412. 301 swaps with 388. 412 swaps with 388. The 265 pass finds its minimum already in place.',
+              'Check the recursion: the recursive sum makes 5 calls — four that split the ledger and one base case at the single remaining value. The unwinds rebuild 1,520.',
               'Hence the audit reads 3 comparisons, 1 probe, 4 passes with 3 swaps, 5 calls — the whole algorithmic census on one plate, drawn below.'
             ],
             answer: '3 comparisons · 1 probe · 4 passes with 3 swaps · 5 calls.',
             figures: [
               {
-                caption: 'The count-the-work plate: binary search hits 301 at midpoint index 2 in 1 comparison while linear search reads three cells for 388; selection sort finishes in 4 passes with 3 swaps; the recursive sum makes 5 calls and unwinds to 1,520.',
+                caption: 'The count-the-work plate: binary search hits 301 at midpoint index 2 in 1 comparison, while linear search reads three cells for 388. Selection sort finishes in 4 passes with 3 swaps. The recursive sum makes 5 calls and unwinds to 1,520.',
                 svg: jav2RWorkSvg()
               }
             ]
           },
           {
-            q: 'The club joins the three trail names into one line — Kalsubai, Rajgad, Harishchandragad — with a comma and a space after each of the first two names, using a loop. State the plan as five append steps, give the length of the final line, and compare what the naive + loop discards against what one StringBuilder does.',
+            q: 'The club joins the three trail names — Kalsubai, Rajgad, Harishchandragad — into one line, with a comma and a space after each of the first two names, using a loop. State the plan as five append steps. Give the length of the final line. And compare what the naive + loop discards against what one StringBuilder does.',
             solution: [
-              'Take the join plan as the builder lesson framed it: three names and two separators, appended one after another — five append steps in all.',
-              'So, the final line runs 8 + 2 + 6 + 2 + 16 = 34 characters, because Kalsubai measures 8, each separator is a comma and a space, Rajgad measures 6, and Harishchandragad measures 16.',
-              'Now, the naive + world pays the immutability price five times: every concatenation builds a NEW string and throws the previous one away — 5 discarded temporaries on the garbage rail.',
-              'Check the builder world: ONE StringBuilder takes the five appends in place — the carrier grows, nothing is discarded, and the join is the honest cure whenever concatenation lives in a loop.',
+              'Take the join plan as the builder lesson framed it. Three names and two separators, appended one after another — five append steps in all.',
+              'So, the final line runs 8 + 2 + 6 + 2 + 16 = 34 characters. Why? Kalsubai measures 8, each separator is a comma and a space, Rajgad measures 6, and Harishchandragad measures 16.',
+              'Now, the naive + world pays the immutability price five times. Every concatenation builds a NEW string and throws the previous one away — 5 discarded temporaries on the garbage rail.',
+              'Check the builder world. ONE StringBuilder takes the five appends in place. The carrier grows. Nothing is discarded. The join is the honest cure whenever concatenation lives in a loop.',
               'Hence the line Kalsubai, Rajgad, Harishchandragad is 34 characters long; the naive loop leaves five discarded temporaries, the builder leaves one growing carrier.'
             ],
             answer: '34 characters — five appends on one builder against 5 discarded temporaries in the naive + loop.'
           },
           {
-            q: 'The unit closes at a doorstep. Name the four items of chapter 3’s census, match each to a pinned witness already owned from unit 2, and state the reading strategy for each of the unit’s three exam shapes.',
+            q: 'The unit closes at a doorstep. Name the four items of chapter 3’s census. Match each to a pinned witness you already own from unit 2. And state the reading strategy for each of the unit’s three exam shapes.',
             solution: [
-              'Take the doorstep census as named: constructors, equals and hashCode as an inseparable pair, records, and packages — four items, the threshold of chapter 3.',
-              'So, match the pair first: the == versus equals split on strings is the trap chapter 3 resolves by proving equals and hashCode inseparable — two objects claiming equality must agree on their hash code.',
-              'Now, match the rest: the roster’s typed columns — name, age, city, tier, fee, km — are exactly the fields a constructor initialises and a record carries honestly, and the String[] of names is the reference array that becomes an array of Member objects; packages then give those classes their namespace.',
-              'Check the craft against the plate below: predict the output by walking every line, find the bug by naming the law each line relies on, count the work by counting probes, passes and calls honestly.',
+              'Take the doorstep census as named: constructors, equals and hashCode as an inseparable pair, records, and packages. Four items — the threshold of chapter 3.',
+              'So, match the pair first. The == versus equals split on strings is the trap chapter 3 resolves by proving equals and hashCode inseparable. Two objects claiming equality must agree on their hash code.',
+              'Now, match the rest. The roster’s typed columns — name, age, city, tier, fee, km — are exactly the fields a constructor initialises and a record carries honestly. The String[] of names is the reference array that becomes an array of Member objects. Packages then give those classes their namespace.',
+              'Check the craft against the plate below. Predict the output by walking every line. Find the bug by naming the law each line relies on. Count the work by counting probes, passes and calls — honestly.',
               'Hence the four items stand matched — constructors to the typed columns, equals and hashCode to the string trap, records to the data carrier, packages to the namespace — and each exam shape has its strategy.'
             ],
             answer: 'Constructors · equals and hashCode · records · packages — each anticipated by a pinned witness, each exam shape with its strategy.',
             figures: [
               {
-                caption: 'The exam-craft plate: the three question shapes — predict the output (walk every line), find the bug (name the law), count the work (probes, passes, calls) — each with its standing traps from this unit.',
+                caption: 'The exam-craft plate: the three question shapes — predict the output (walk every line), find the bug (name the law), count the work (probes, passes, calls). Each shape carries its standing traps from this unit.',
                 svg: jav2RCraftSvg()
               }
             ]
@@ -734,11 +734,11 @@ export const lesson2R: Lesson = {
     'the doorstep: chapter 3 Objects and Classes — the constructor census, equals and hashCode PROVED inseparable, records, packages and JARs; the roster becomes objects',
   ],
   objectives: [
-    'recite the unit census seat by seat with every pinned number',
-    'walk the concept map and name each edge’s law',
+    'recite the unit census seat by seat, with every pinned number still in place',
+    'walk the concept map and name the law on every edge',
     'solve the three exam question shapes cold (predict, find-the-bug, count-the-work)',
-    'state the two-worlds discipline and where every later surprise traces from',
-    'say what chapter 3 gives the club and why the roster becomes objects',
+    'state the two-worlds discipline and say where every later surprise traces from',
+    'say what chapter 3 gives the club, and why the roster becomes objects',
   ],
   prerequisites: [
     'jav-primitives-versus-references',

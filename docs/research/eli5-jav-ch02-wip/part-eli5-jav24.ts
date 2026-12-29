@@ -2,66 +2,66 @@ import type { Block, Lesson } from '../../src/data/library/types'
 export const blocks24a: Block[] = [
   {
     kind: 'heading',
-    text: 'One variable, five numbers',
+    text: 'One name, five numbers',
   },
   {
     kind: 'para',
-    text: 'The Sahyadri Trek Club has spent three lessons holding its numbers one at a time. Asha walked 412 kilometres this season, Bala 265, Chetan 388, Divya 154, Esha 301 — five honest values, five separate variables, each living alone. That was bearable while the questions were single-value questions: is this member past 300 kilometres, does that trail name contain the string gad. The season report asks five-value questions instead: what is the club’s total, who walked furthest, who least, and what is the mean? Answering those with loose variables means writing the same sentence five times — and rewriting all five sentences when the roster grows. The ledger wants to be one variable.',
+    text: 'For three whole lessons, the Sahyadri Trek Club has held its numbers one at a time. Asha walked 412 kilometres this season. Bala walked 265. Chetan 388, Divya 154, Esha 301. Five honest values — and five separate variables, each living alone in its own little box. That was bearable while the questions were single-value questions. Is this member past 300 kilometres? Does that trail name contain the string gad? One value, one answer, easy. But the season report asks five-value questions instead. What is the club’s total? Who walked furthest? Who walked least? What is the mean? Answering those with loose variables means writing the same sentence five times — and rewriting all five sentences when the roster grows. Can you feel the ledger wishing for one home? The ledger wants to be one variable. That wish is this lesson.',
   },
   {
     kind: 'para',
-    text: 'Java’s answer is the array: a fixed-size sequence of values of a single declared type, created once, with a length that never afterwards changes. One name — km — now addresses the whole ledger, and the five counts live inside it as its elements, each reached by an integer index. This lesson is the chapter’s payoff seat. The one-dimensional array becomes the club’s ledger, the two-dimensional array becomes the season’s trail-by-year matrix, and the input–output census reads a roster from the keyboard and formats the report line. The loops of lesson 2.2 and the strings of lesson 2.3 were training for exactly this — data worth walking.',
+    text: 'Java’s answer is the **array** — a row of boxes with one name for the whole row. The row is built once, with one declared type for every box, and a fixed size that never changes afterwards. One name — km — now addresses the whole ledger. The five counts live inside it as its **elements** — the values in the boxes. Each element is reached by an **index** — a number that says which box you mean. This lesson is the chapter’s payoff seat. The one-dimensional array becomes the club’s ledger. The two-dimensional array becomes the season’s trail-by-year matrix. And the input–output census reads a roster from the keyboard and formats the report line. The loops of lesson 2.2 and the strings of lesson 2.3 were training for exactly this — data worth walking.',
   },
   {
     kind: 'callout',
     tone: 'definition',
     title: 'Array',
-    text: 'An array is a data structure that stores a fixed number of values of one element type, chosen when the array is created. The length never changes; the values may be reassigned freely. Each element is reached by an integer index running from 0 to length − 1. An array of a primitive type holds the values themselves; an array of a reference type — of String, for instance — holds references to objects.',
+    text: 'An array is a data structure that stores a fixed number of values of one element type, chosen when the array is created. In five-year-old words: an array is a row of boxes. You pick the number of boxes once, when you build the row. After that, the number of boxes stays put — but what sits inside each box may change any time you like. The length never changes; the values may be reassigned freely. Each element is reached by an integer index running from 0 to length − 1. An array of a primitive type holds the values themselves; an array of a reference type — of String, for instance — holds references to objects.',
   },
   {
     kind: 'para',
-    text: 'Declare the ledger with the type first: int[] km. The element type int is followed by an empty bracket pair that says sequence of — the brackets belong to the type, which is why most Java programmers write int[] km rather than the C-flavoured int km[]; both are legal, but the first keeps the type and the variable name from sharing clothes. Creation then comes in two forms. The literal form counts for you: the braces hold the five counts in roster order, and the length — 5 — is fixed at that instant. The new form chooses a length and fills every slot with the element type’s default value: 0 for the numeric primitives, false for boolean, and null for the reference types — a default whose price this lesson will show honestly.',
+    text: 'Think of an egg carton before you think of code: you pick the size first, then you fill it. Declaring the ledger works the same way, type first: int[] km. The element type int is followed by an empty bracket pair that says sequence of. The brackets belong to the type. That is why most Java programmers write int[] km rather than the C-flavoured int km[]. Both are legal. The first just keeps the type and the variable name from sharing clothes. Creation then comes in two forms. The literal form counts for you: the braces hold the five counts in roster order, and the length — 5 — is stamped at that instant. The new form chooses a length and fills every slot with the element type’s **default value**. That default is what a fresh slot holds before you touch it: 0 for the numeric primitives, false for boolean, and null for the reference types. That default has a price, and this lesson will show it honestly.',
   },
   {
     kind: 'algorithm',
     title: 'the ledger becomes one variable — two creation forms',
     lines: [
       { code: 'int[] km = {412, 265, 388, 154, 301};', note: 'the literal form: five values in roster order — Asha 412 through Esha 301 — and the length 5 is counted and fixed at this instant' },
-      { code: 'int[] spare = new int[5];', note: 'the new form: five slots, every one holding the int default 0 — the length is chosen, the values are not' },
-      { code: 'System.out.println(km.length);', note: 'prints 5 — length is a field, not a method: no parentheses, ever' },
+      { code: 'int[] spare = new int[5];', note: 'the new form: five slots, each holding the int default 0 — you choose the length, not the values' },
+      { code: 'System.out.println(km.length);', note: 'prints 5 — length is a field, not a method: never write parentheses' },
       { code: 'System.out.println(Arrays.toString(km));', note: 'prints [412, 265, 388, 154, 301] — the utility bench’s one-call dumper, met properly below' },
     ],
-    note: 'both forms stamp the length forever: five slots, last index 4 — the array may be re-valued, never re-lengthened',
+    note: 'both forms stamp the length forever: five slots, last index 4 — the values may change, the length never does',
   },
   {
     kind: 'para',
-    text: 'Both forms obey the honest size law. Once the five slots exist they are five for the lifetime of the array: no assignment stretches it, no method appends a sixth member, and the length is not a suggestion the runtime re-checks politely — it is a fence it enforces with an exception. When the roster grows next season, the club has two honest moves: build a new array and copy the values across, or graduate to the collections of chapter 6 — the list that manages its own length. The fixed size is not a defect to apologise for; it is a promise. The length is knowable at creation, checkable at every index, and therefore safe under every loop this chapter writes.',
+    text: 'Both forms obey the honest size law. Once the five slots exist, they are five for the lifetime of the array. No assignment stretches the row. No method appends a sixth member. And the length is not a suggestion the runtime re-checks politely — it is a **fence**, and the runtime enforces it with an exception. So what happens when the roster grows next season? The club has two honest moves. Build a new array and copy the values across. Or graduate to the collections of chapter 6 — the list that manages its own length. And hear this kindly: the fixed size is not a defect to apologise for. It is a promise. The length is known at creation, checkable at every index, and therefore safe under every loop this chapter writes.',
   },
   {
     kind: 'para',
-    text: 'The same-type law deserves one respectful sentence before the walk begins: every element of an array shares the one declared type, so a single array cannot hold Asha’s name beside her 412. The club’s workmanlike pattern is the parallel array: a String array of the five names running beside the int array km, same length, same roster order, with the index as the join — the name at position i and the count at position i describe the same member. Every walk of the pair must keep the two positions in step; drift by one and Bala’s kilometres land on Asha’s name. Chapter 3 will fold name and number into one object — the better home — but the parallel pattern runs half the world’s working code, and you should read it fluently.',
+    text: 'One respectful sentence for the same-type law before the walk begins: every element of an array shares the one declared type. So a single array cannot hold Asha’s name beside her 412. Names and numbers need two rows. The club’s workmanlike pattern is the **parallel array** — two rows walking side by side, one for names, one for numbers. A String array of the five names runs beside the int array km. Same length. Same roster order. The index is the join: the name at position i and the count at position i describe the same member. But every walk of the pair must keep the two positions in step. Drift by one, and Bala’s kilometres land on Asha’s name. Chapter 3 will fold name and number into one object — the better home. Until then, respect the parallel pattern: it runs half the world’s working code, and you should read it fluently.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The fence — five slots, last index four',
-    text: 'The most famous crash in beginner Java is one step past the end. A five-element array’s valid indices run from 0 to 4: the length is 5, but the last index is length − 1, because counting starts at zero. Ask for km[5] and the runtime does not guess, does not wrap, and does not hand back garbage: it throws ArrayIndexOutOfBoundsException — the fence — with a message naming the illegal index and the honest length. Chapter 5 owns the exception machinery; today you meet its most faithful employee.',
+    text: 'Here is the most famous crash in beginner Java. It happens one step past the end. A five-element array’s valid indices run from 0 to 4: the length is 5, but the last index is length − 1, because counting starts at zero. Ask for km[5] and watch the runtime refuse. It does not guess. It does not wrap around. It does not hand back garbage. It throws ArrayIndexOutOfBoundsException — the fence — with a message naming the illegal index and the honest length. Chapter 5 owns the exception machinery; today you meet its most faithful employee.',
   },
   {
     kind: 'figure',
-    caption: 'The array memory map for the ledger int[] km. Five cells hold the five counts — Asha 412, Bala 265, Chetan 388, Divya 154, Esha 301 — with the index ruler 0 … 4 beneath them and the variable km as a card pointing at the whole row. The dashed sixth cell is km[5]: no such slot exists, and the card below prices it — ArrayIndexOutOfBoundsException, index 5 out of bounds for length 5. The bottom strip is the aggregate census this section computes: sum 1,520, mean 304.0, max 412, min 154.',
+    caption: 'The array memory map for the ledger int[] km. Five cells hold the five counts — Asha 412, Bala 265, Chetan 388, Divya 154, Esha 301. The index ruler 0 … 4 runs beneath them. The variable km is the card pointing at the whole row. The dashed sixth cell is km[5]: no such slot exists, and the card below prices it — ArrayIndexOutOfBoundsException, index 5 out of bounds for length 5. The bottom strip is the aggregate census this section computes: sum 1,520, mean 304.0, max 412, min 154.',
     svg: jav24ArraySvg(),
   },
   {
     kind: 'para',
-    text: 'Read the map left to right, the way the club keeps its books: slot 0 is Asha’s 412, slot 1 Bala’s 265, slot 2 Chetan’s 388, slot 3 Divya’s 154, slot 4 Esha’s 301. The index is not decoration; it is the only address a slot has. km[2] means the element of km at index 2, which is 388 — Chetan’s count fetched without mentioning his name. Indexing is also assignment’s other half: writing 400 into km[2] re-seats Chetan’s slot, and the ledger quietly owns a different number. The array is mutable in its values and immutable in its length — the two facts that together make it safe to loop over.',
+    text: 'Read the map left to right, the way the club keeps its books. Slot 0 is Asha’s 412. Slot 1 is Bala’s 265. Slot 2 is Chetan’s 388, slot 3 Divya’s 154, slot 4 Esha’s 301. The index is not decoration. It is the only address a slot has. km[2] means the element of km at index 2 — which is 388, Chetan’s count fetched without mentioning his name. And indexing is assignment’s other half. Write 400 into km[2], and Chetan’s slot is re-seated: the ledger quietly owns a different number now. So the array is mutable in its values and immutable in its length — the two facts that together make it safe to loop over.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'Array',
-        def: 'A fixed-length sequence of values of one element type. Created once with a length that never changes; the values themselves may be reassigned freely.',
+        def: 'A row of boxes holding values of one element type. The length is chosen once, at creation, and never changes; the values themselves may be reassigned freely.',
       },
       {
         term: 'Element',
@@ -77,15 +77,15 @@ export const blocks24a: Block[] = [
       },
       {
         term: 'Default value',
-        def: 'What a fresh new array holds in every slot: 0 for the numeric primitives, false for boolean, and null for every reference type.',
+        def: 'What a brand-new array holds in every slot before you touch it: 0 for the numeric primitives, false for boolean, and null for every reference type.',
       },
       {
         term: 'ArrayIndexOutOfBoundsException',
-        def: 'The runtime’s verdict on any index outside 0 … length − 1. Thrown the instant the bad index is used — never guessed around.',
+        def: 'The runtime’s verdict on any index outside 0 … length − 1. It is thrown the instant the bad index is used — the runtime never guesses around it.',
       },
       {
         term: 'Parallel arrays',
-        def: 'Two arrays of the same length and order, one holding names and one holding numbers, with the index serving as the join between them.',
+        def: 'Two arrays of the same length and order — one holds names, one holds numbers — with the index serving as the join between them.',
       },
     ],
   },
@@ -95,7 +95,7 @@ export const blocks24a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Data wants walking, and the loop census of lesson 2.2 was drilling for exactly this shape. The indexed for is the standard walker: initialize i to 0, continue while i is less than km.length, increment after each visit. The loop’s middle clause is the fence law wearing a condition — stop before the length, never at it, because index 5 does not exist. Err in either direction and the error announces itself: a less-than-or-equal walks one visit too far and throws at the sixth step; a less-than length-minus-one undercounts and silently drops Esha from the census. Between those two cliffs the walk is exact: five visits, indices 0 through 4, every member exactly once.',
+    text: 'Data wants walking, and the loop census of lesson 2.2 was drilling for exactly this shape. The indexed for is the standard walker. Initialize i to 0. Continue while i is less than km.length. Increment after each visit. The loop’s middle clause is the fence law wearing a condition: stop before the length, never at it, because index 5 does not exist. Err in either direction and the error announces itself. A less-than-or-equal walks one visit too far and throws at the sixth step. A less-than length-minus-one undercounts and silently drops Esha from the census. Between those two cliffs the walk is exact: five visits, indices 0 through 4, every member exactly once.',
   },
   {
     kind: 'algorithm',
@@ -122,7 +122,7 @@ export const blocks24a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'With the walk in hand, the season report’s four numbers are four loop shapes, not twenty variable names. The sum starts a running total at 0 and adds every visited value. The mean divides the sum by the length — the division lesson 2.1 already priced: 1,520 over 5 gives 304.0, and the mean is computed in the double world because integer division would truncate 304.0 into 304 and quietly understate the club. The maximum and minimum run a champion walk: assume the first element, then let every later element challenge the title. All four shapes share one skeleton — initialize, walk, combine — which is why arrays and loops are taught as one subject wearing two hats.',
+    text: 'With the walk in hand, the season report’s four numbers are four loop shapes, not twenty variable names. The sum starts a running total at 0 and adds every visited value. The mean divides the sum by the length — the division lesson 2.1 already priced. 1,520 over 5 gives 304.0. And the mean is computed in the double world, because integer division would truncate 304.0 into 304 and quietly understate the club. The maximum and minimum run a champion walk. Assume the first element. Then let every later element challenge the title. All four shapes share one skeleton — initialize, walk, combine — which is why arrays and loops are taught as one subject wearing two hats.',
   },
   {
     kind: 'example',
@@ -144,7 +144,7 @@ export const blocks24a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'One honest footnote before the walk continues. An array of length zero is legal — created with the length 0 — and it is not the same as having no array at all: a method that computes a set of results may honestly have zero results, and the empty array says so without saying null. And speaking of null: everything so far has lived in the value world, because int is a primitive. The two worlds of lesson 2.1 walk into the array later in this lesson, and the meeting has a price tag attached. First comes the walker that does not need an index at all.',
+    text: 'One honest footnote before the walk continues. An array of length zero is legal — created with the length 0 — and it is not the same as having no array at all. A method that computes a set of results may honestly have zero results, and the empty array says so without saying null. And speaking of null: everything so far has lived in the value world, because int is a primitive. The two worlds of lesson 2.1 walk into the array later in this lesson, and the meeting has a price tag attached. First comes the walker that does not need an index at all.',
   },
 ]
 
@@ -217,7 +217,7 @@ function jav24GridSvg(): string {
 export const blocks24b: Block[] = [
   {
     kind: 'para',
-    text: 'The enhanced for loop — the for-each of the loop census — was born for the array walk. Read for (int k : km) as for each int k in km: the loop variable holds the VALUE, never the index. The walk visits 412, 265, 388, 154, 301, always in slot order, and never once mentions a position. That absence is the whole trade. The for-each cannot overshoot the fence, because there is no i to add one to; it cannot start at the wrong index, because it starts wherever the array starts. And it cannot print positions, walk backwards, stop at the third element, or update every other slot — because the index those tasks need never exists.',
+    text: 'The enhanced for loop — the **for-each** of the loop census, the walker that carries values only — was born for the array walk. Read for (int k : km) as: for each int k in km. The loop variable holds the VALUE, never the index. The walk visits 412, 265, 388, 154, 301, always in slot order, and never once mentions a position. That absence is the whole trade. The good news first: the for-each cannot overshoot the fence, because there is no i to add one to. It cannot start at the wrong index, because it starts wherever the array starts. Now the price: it cannot print positions, walk backwards, stop at the third element, or update every other slot — because the index those tasks need never exists.',
   },
   {
     kind: 'algorithm',
@@ -231,11 +231,11 @@ export const blocks24b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Choose the walker by the question, and the club’s questions split cleanly. If the question is about values — the total, the mean, the max, the min, print them all — the for-each is the honest tool and the shorter one. If the question is about positions — print each member’s slot, walk the ledger backwards, stop after the third visit, challenge a champion by its index — the indexed for is the only tool. The census of Illustration 1 works either way, because it never asks where a value sits. The roster report that announces Asha sits at index 0 needs the index, and no for-each will ever give it one.',
+    text: 'How do you choose the walker? Ask what the question is about — the club’s questions split cleanly. Is it a values question — the total, the mean, the max, the min, print them all? Then the for-each is the honest tool, and the shorter one. Is it a positions question — print each member’s slot, walk the ledger backwards, stop after the third visit, challenge a champion by its index? Then the indexed for is the only tool. The census of Illustration 1 works either way, because it never asks where a value sits. But the roster report that announces Asha sits at index 0 needs the index — and no for-each will ever give it one.',
   },
   {
     kind: 'para',
-    text: 'Two library calls complete the one-dimensional toolkit, and both live on the utility bench: the Arrays class of java.util, imported once at the top of the file. Arrays.toString(km) returns one string holding the whole ledger — brackets, commas, all five values — which turns a debugging print from a loop into a call. Arrays.sort(km) re-seats the five values into ascending order: 154, 265, 301, 388, 412 — Divya first, Asha last. The library’s sort is a tuned quicksort, and the theory of it — the passes, the swaps, the growth-rate honesty — belongs to the Algorithms shelf; lesson 2.5 walks the club’s own sort passes on this same array. This chapter owns the call, not the proof. One warning is ours to give: sort re-seats values, it does not copy them — the roster order is gone afterwards, so sort a copy when the original order matters.',
+    text: 'Two library calls complete the one-dimensional toolkit, and both live on the utility bench: the Arrays class of java.util, imported once at the top of the file. Arrays.toString(km) returns one string holding the whole ledger — brackets, commas, all five values. It turns a debugging print from a loop into a call. Arrays.sort(km) re-seats the five values into ascending order: 154, 265, 301, 388, 412. Divya first, Asha last. The library’s sort is a tuned quicksort. The theory of it — the passes, the swaps, the growth-rate honesty — belongs to the Algorithms shelf. Lesson 2.5 walks the club’s own sort passes on this same array. This chapter owns the call, not the proof. One warning is ours to give: sort re-seats values, it does not copy them. The roster order is gone afterwards. So sort a copy when the original order matters.',
   },
   {
     kind: 'algorithm',
@@ -252,21 +252,21 @@ export const blocks24b: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'The bench and the theory shelf',
-    text: 'Java ships a bench of array utilities — toString, sort, copyOf, fill, equals, binarySearch — and this lesson uses them the way a carpenter uses a factory saw: without renegotiating metallurgy. The Algorithms shelf owns the analysis: why binary search demands a sorted array, why selection sort makes four passes on five values, why linear search walks at most n steps in the worst case. When those proofs arrive, the int[] you hold here — real slots, real indices — is the material they are about. Learn the call in this chapter; earn the analysis on the shelf. Nothing in that division of labour is laziness: it is the platform’s oldest promise — name the safe primitive, and spend the saved effort on the actual problem.',
+    text: 'Java ships a bench of array utilities — toString, sort, copyOf, fill, equals, binarySearch. And this lesson uses them the way a carpenter uses a factory saw: without renegotiating metallurgy. You do not forge the saw before sawing the plank. Why must binary search have a sorted array? Why does selection sort make four passes on five values? Why does linear search walk at most n steps in the worst case? The Algorithms shelf owns all three answers. When those proofs arrive, the int[] you hold here — real slots, real indices — is the material they are about. Learn the call in this chapter. Earn the analysis on the shelf. And nothing in that division of labour is laziness. It is the platform’s oldest promise — name the safe primitive, and spend the saved effort on the actual problem.',
   },
   {
     kind: 'para',
-    text: 'Now the two worlds walk in — the same two worlds lesson 2.1 drew at every primitive-versus-reference fork. An array is an object: the five slots live on the heap, and the variable km holds a reference to the whole row — that is the card at the left of the memory map in figure 1. But the element type decides what a SLOT holds. An array of int holds values: the number 412 sits in the slot itself, and reading km[0] copies the number out — plain arithmetic, no indirection. An array of String holds references: each slot holds an arrow aimed at a String object living elsewhere on the heap, and reading the slot copies the arrow, never the string.',
+    text: 'Now the two worlds walk in — the same two worlds lesson 2.1 drew at every primitive-versus-reference fork. An array is an object. The five slots live on the heap. The variable km holds a reference to the whole row — that is the card at the left of the memory map in figure 1. But the element type decides what a SLOT holds. An array of int holds values. The number 412 sits in the slot itself, and reading km[0] copies the number out — plain arithmetic, no indirection. An array of String holds references. Each slot holds an arrow aimed at a String object living elsewhere on the heap, and reading the slot copies the arrow, never the string.',
   },
   {
     kind: 'para',
-    text: 'The default-value law makes the difference loud at creation time. A fresh int array of five slots holds five zeros — harmless, and arithmetically even useful. A fresh String array of five slots holds five nulls — five arrows pointing at nothing. The club pays the price the moment it drafts a String array of trail names, leaves a slot unassigned, and calls a method through it: asking the unassigned slot for its length throws NullPointerException, the reference world’s fence. The fix is assignment — aim the arrow at a real string first — and the exercise set walks the whole bill with a diagram of both worlds.',
+    text: 'The default-value law makes the difference loud at creation time. A fresh int array of five slots holds five zeros. Harmless — and arithmetically even useful. A fresh String array of five slots holds five nulls — five arrows pointing at nothing. The club pays the price the moment it drafts a String array of trail names, leaves a slot unassigned, and calls a method through it. Ask the unassigned slot for its length, and you get NullPointerException — the reference world’s fence. The fix is assignment: aim the arrow at a real string first. And the exercise set walks the whole bill, with a diagram of both worlds.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'Aliasing — two names, one array',
-    text: 'Because km holds a reference, assignment copies the reference, not the row: after declaring a second int[] variable and assigning km to it, the two names share ONE array of five slots. Write 500 through the new name and km[0] reads 500 too — nothing was copied, so nothing else changed. Aliasing is a feature when two views of one ledger are wanted, and a bug the day a copy was assumed. The bench sells a real copy: Arrays.copyOf(km, km.length) builds a fresh row holding the same five values. Chapter 6’s collections will reopen this honesty at a larger scale — the growing list is still an object behind a reference.',
+    text: 'Here is the trap, quietly drawn. Because km holds a reference, assignment copies the reference, not the row. Declare a second int[] variable and assign km to it. What do you have now? Two names sharing ONE array of five slots. Write 500 through the new name, and km[0] reads 500 too — nothing was copied, so nothing else changed. **Aliasing** — two names sharing one object — is a feature when two views of one ledger are wanted, and a bug the day a copy was assumed. The bench sells a real copy: Arrays.copyOf(km, km.length) builds a fresh row holding the same five values. Chapter 6’s collections will reopen this honesty at a larger scale — the growing list is still an object behind a reference.',
   },
   {
     kind: 'heading',
@@ -274,11 +274,11 @@ export const blocks24b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The club’s history wants two directions at once. The ledger asks who; the season asks who and when: three trails, two years, six numbers of history. The two-dimensional array holds that table — three rows for the trails in the club’s standing order (Kalsubai, Rajgad, Harishchandragad), two columns for the years (2025 and 2026), the initializer written row by row: {7, 5}, then {2, 4}, then {2, 3}. Indexing takes two bracket pairs now, row first, column second, both counting from zero — trips[0][1] is row 0, column 1: Kalsubai, 2026, the value 5. The first index names the trail, the second names the year, and the pair names exactly one cell.',
+    text: 'The club’s history wants two directions at once. The ledger asks who. The season asks who and when: three trails, two years, six numbers of history. The **two-dimensional array** — a table with rows and columns — holds that. Three rows for the trails, in the club’s standing order: Kalsubai, Rajgad, Harishchandragad. Two columns for the years: 2025 and 2026. The initializer is written row by row: {7, 5}, then {2, 4}, then {2, 3}. Indexing takes two bracket pairs now, row first, column second, both counting from zero — trips[0][1] is row 0, column 1: Kalsubai, 2026, the value 5. The first index names the trail. The second names the year. And the pair names exactly one cell.',
   },
   {
     kind: 'para',
-    text: 'Java’s honest secret about two dimensions: there are no two-dimensional arrays. What the language offers is a one-dimensional array whose elements are themselves arrays — an array of arrays. trips is a 3-slot array whose slots are int[] rows; trips[r] is not a number but a whole row, an honest array with its own length, and trips[r][c] dives into that row’s slot c. The truth has consequences, and every one is useful. A row is assignable — an int[] variable can hold trips[0] alone. A row is printable — the bench’s toString dumps a row like any array. The lengths have two floors — trips.length counts the rows, trips[0].length counts row 0’s columns. And nothing in the language forces the rows to share a length — a legality called the jagged array, priced honestly in the next section.',
+    text: 'Now Java’s honest secret about two dimensions: there are no two-dimensional arrays. What the language offers is a one-dimensional array whose elements are themselves arrays — an **array of arrays**, a lunchbox that holds three smaller trays. trips is a 3-slot array whose slots are int[] rows. trips[r] is not a number. It is a whole row — an honest array with its own length — and trips[r][c] dives into that row’s slot c. The truth has consequences, and every one is useful. A row is assignable: an int[] variable can hold trips[0] alone. A row is printable: the bench’s toString dumps a row like any array. The lengths have two floors: trips.length counts the rows, trips[0].length counts row 0’s columns. And nothing in the language forces the rows to share a length. That legality is called the **jagged array** — rows with different lengths — and the next section prices it honestly.',
   },
   {
     kind: 'algorithm',
@@ -305,7 +305,7 @@ export const blocks24b: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'The trips grid with its two rails. Three trail rows cross two year columns — Kalsubai {7, 5}, Rajgad {2, 4}, Harishchandragad {2, 3} — with the 2026 column tinted emerald and trips[0][1] = 5 sitting in it. The right rail sums each row (12, 6, 5); the bottom rail sums each column (2025: 11, 2026: 12 — the ch.1 pin of 12 trips held); the corner holds the grand 23. The witness panel restates every census this section walks.',
+    caption: 'The trips grid with its two rails. Three trail rows cross two year columns — Kalsubai {7, 5}, Rajgad {2, 4}, Harishchandragad {2, 3}. The 2026 column is tinted emerald, and trips[0][1] = 5 sits in it. The right rail sums each row (12, 6, 5). The bottom rail sums each column (2025: 11, 2026: 12 — the ch.1 pin of 12 trips held). The corner holds the grand 23. The witness panel restates every census this section walks.',
     svg: jav24GridSvg(),
   },
   {
@@ -323,14 +323,14 @@ export const blocks24b: Block[] = [
   {
     kind: 'equation',
     latex: '(7 + 2 + 2) + (5 + 4 + 3) = 11 + 12 = 23 = (7 + 5) + (2 + 4) + (2 + 3)',
-    note: 'the double entry: summing by columns or by rows reaches the same grand 23 — a total that changes with the direction of the walk is not a census.',
+    note: 'the double entry: sum by columns or sum by rows — either way the grand is 23. A total that changes with the direction of the walk is not a census.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'Two-dimensional array',
-        def: 'An array whose elements are themselves arrays — a table when every row has the same length. Declared with two bracket pairs, indexed row first, column second.',
+        def: 'An array whose elements are themselves arrays — a table, when every row has the same length. Declared with two bracket pairs, and indexed row first, column second.',
       },
       {
         term: 'Row',
@@ -356,7 +356,7 @@ export const blocks24b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Two crafts remain before the lesson can close its books. The first is the order question: the same six cells support two honest traversal orders, and the examination boards care about both by name. The second is the input question — rosters do not arrive as literals in source files; they arrive at keyboards — and Java’s console reader has a census of its own, including one trap so famous it deserves its own diagram. The traversal walk comes first.',
+    text: 'Two crafts remain before the lesson can close its books. The first is the order question. The same six cells support two honest traversal orders, and the examination boards care about both by name. The second is the input question. Rosters do not arrive as literals in source files. They arrive at keyboards. And Java’s console reader has a census of its own — including one trap so famous it deserves its own diagram. The traversal walk comes first.',
   },
 ]
 
@@ -565,7 +565,7 @@ export const blocks24c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'A traversal is a deliberate order of visits to every element of a structure — the word earns its keep because a grid supports more than one honest order. The row-major walk makes rows the outer loop: it finishes row 0’s two values, steps down to row 1, then row 2 — visiting 7, 5, 2, 4, 2, 3 in that order. The column-major walk makes columns the outer loop: it finishes the whole 2025 column top to bottom, then the 2026 column — visiting 7, 2, 2, 5, 4, 3. The same six cells, the same six values, the same grand 23 — only the order of the visits changes. And the order is not decoration: a row-sum census reads naturally in row-major, because one sweep of the inner loop is one row; a column census reads naturally in column-major, for the mirrored reason.',
+    text: 'A **traversal** — a chosen order for visiting every element of a structure — earns its name because a grid supports more than one honest order. Ask the small question first: in what order shall I walk? The **row-major traversal** makes rows the outer loop. It finishes row 0’s two values, steps down to row 1, then row 2 — visiting 7, 5, 2, 4, 2, 3 in that order. The **column-major traversal** makes columns the outer loop. It finishes the whole 2025 column top to bottom, then the 2026 column — visiting 7, 2, 2, 5, 4, 3. The same six cells. The same six values. The same grand 23 — only the order of the visits changes. And the order is not decoration. A row-sum census reads naturally in row-major, because one sweep of the inner loop is one row. A column census reads naturally in column-major, for the mirrored reason.',
   },
   {
     kind: 'algorithm',
@@ -600,17 +600,17 @@ export const blocks24c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Two craft rules keep the walk honest on any grid, rectangular or not. First, the bounds have two floors: the outer loop tests r against trips.length — the number of rows — while the inner loop tests c against trips[r].length — the length of THIS row. Second, the inner test must be re-asked for every row: hard-coding row 0’s length inside the inner condition is the rectangular habit, correct only while every row matches row 0, and silently wrong on the first jagged grid it meets. The row-length form trips[r].length never lies, because it asks each row for its own length on every single sweep — the extra comparison is cheap and the honesty is not.',
+    text: 'Two craft rules keep the walk honest on any grid, rectangular or not. First, the bounds have two floors. The outer loop tests r against trips.length — the number of rows. The inner loop tests c against trips[r].length — the length of THIS row. Second, the inner test must be re-asked for every row. Hard-coding row 0’s length inside the inner condition is the rectangular habit. It is correct only while every row matches row 0 — and silently wrong on the first jagged grid it meets. The row-length form trips[r].length never lies, because it asks each row for its own length on every single sweep. The extra comparison is cheap. The honesty is not.',
   },
   {
     kind: 'para',
-    text: 'The jagged legality follows straight from the arrays-of-arrays truth: each row is a separately created array, so nothing in the language forces equal lengths. Suppose the club had logged a third year for Kalsubai only — that one row could hold three values while its siblings held two, and the array would be perfectly legal. Every walk of such a grid must ask each row its own length; every sum must accumulate row by row, never by an assumed rectangle. The examination craft loves the jagged grid for exactly this reason: the rectangular assumption compiles happily and lies quietly, while the row-length honesty costs one clause and never lies.',
+    text: 'The jagged legality follows straight from the arrays-of-arrays truth. Each row is a separately created array. So nothing in the language forces equal lengths. Suppose the club had logged a third year for Kalsubai only. That one row could hold three values while its siblings held two — and the array would be perfectly legal. Every walk of such a grid must ask each row its own length. Every sum must accumulate row by row, never by an assumed rectangle. The examination craft loves the jagged grid for exactly this reason. The rectangular assumption compiles happily and lies quietly. The row-length honesty costs one clause and never lies.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The AP craft — units 6 and 7 own this seat',
-    text: 'The AP Computer Science A units 6 and 7 examine exactly this lesson: array creation and traversal, the enhanced for, the 2D grid, the row sum, the column sum, and the out-of-bounds trap. The standing question shapes: a nested pair whose bounds must be verified floor by floor; a row-sum accumulator that must be reset OUTSIDE the inner loop; a column-sum walk with the two loops swapped; and the index-swap trap — writing the column index where the row index belongs — which on a square grid compiles and quietly reads the transpose. Predict-the-output is the signature form: walk the loops by hand, one visit at a time, exactly as the badges in the figure number them. The OCA and OCP registers add their own staple: arrays expose length as a field, String answers length(), and the exams love setting the three spellings against one another.',
+    text: 'The AP Computer Science A units 6 and 7 examine exactly this lesson. Their list: array creation and traversal, the enhanced for, the 2D grid, the row sum, the column sum, and the out-of-bounds trap. Here are the standing question shapes. A nested pair whose bounds must be verified floor by floor. A row-sum accumulator that must be reset OUTSIDE the inner loop. A column-sum walk with the two loops swapped. And the index-swap trap — writing the column index where the row index belongs — which on a square grid compiles and quietly reads the transpose. Predict-the-output is the signature form: walk the loops by hand, one visit at a time, exactly as the badges in the figure number them. The OCA and OCP registers add their own staple: arrays expose length as a field, and String answers length(). The exams love setting the three spellings against one another.',
   },
   {
     kind: 'heading',
@@ -618,7 +618,7 @@ export const blocks24c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Every array so far was born as a literal inside the source — honest, but not how clubs actually run. The roster arrives at a keyboard, one line at a time, and Java’s console reader is the Scanner class: constructed attached to the standard input stream — the keyboard — it consumes typed text token by token. The class lives in java.util, so the file’s first lines pay the import toll. The method census is short and worth memorising as a census: next() reads one whitespace-delimited word; nextInt() reads a number’s digits and converts them to an int; nextDouble() does the same for the double world; nextLine() reads everything up to the end of the line, spaces included. There are also the lookahead questions — hasNext and hasNextInt — that ask without consuming; they join the story when the club starts reading input it cannot fully trust.',
+    text: 'Every array so far was born as a literal inside the source. Honest — but not how clubs actually run. The roster arrives at a keyboard, one line at a time. Java’s console reader is the **Scanner** class — a helper that reads what a person types. It is constructed attached to the standard input stream — the keyboard — and it consumes typed text token by token. The class lives in java.util, so the file’s first lines pay the import toll. The method census is short, and worth memorising as a census. next() reads one whitespace-delimited word. nextInt() reads a number’s digits and converts them to an int. nextDouble() does the same for the double world. nextLine() reads everything up to the end of the line, spaces included. There are also the lookahead questions — hasNext and hasNextInt — that ask without consuming. They join the story when the club starts reading input it cannot fully trust.',
   },
   {
     kind: 'algorithm',
@@ -647,17 +647,17 @@ export const blocks24c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The clearing call in the algorithm is this lesson’s famous trap, paid in advance. nextInt() stops at the first character that cannot belong to a number — so the newline the member typed after 34 is left sitting in the buffer, unconsumed. If the very next call is nextLine(), that call does exactly what it promises — reads to the end of the current line — but the current line is already over: all that remains of it is the leftover newline. The call consumes that newline and returns the empty string, and the member’s city has vanished into a character nobody wanted. Nothing throws; the roster just loses a line, which is worse, because it fails quietly. Two cures are idiomatic. Spend one extra nextLine() after the number, deliberately, commented as the clearing call — the algorithm’s fifth line. Or read whole lines only and convert on the string side, the lesson 2.3 walk: hand the line to Integer.parseInt, whose NumberFormatException risk that lesson already named for text that is not a number.',
+    text: 'The clearing call in the algorithm is this lesson’s famous trap, paid in advance. Watch the buffer closely. nextInt() stops at the first character that cannot belong to a number. So the newline the member typed after 34 is left sitting in the buffer, unconsumed. Now let the very next call be nextLine(). That call does exactly what it promises — reads to the end of the current line. But the current line is already over. All that remains of it is the leftover newline. So the call consumes that newline and returns the empty string, and the member’s city has vanished into a character nobody wanted. Nothing throws. The roster just loses a line — which is worse, because it fails quietly. Two cures are idiomatic. Cure one: spend one extra nextLine() after the number, deliberately, commented as the clearing call — the algorithm’s fifth line. Cure two: read whole lines only, and convert on the string side — the lesson 2.3 walk. Hand the line to Integer.parseInt, whose NumberFormatException risk that lesson already named for text that is not a number.',
   },
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The newline trap — numbers stop before the line ends',
-    text: 'The rule in one line: number-reading methods stop before the newline; nextLine() consumes it. Mix them in the wrong order — a number read followed by a line read — and the line you wanted comes back as the empty string. The bug is silent: nothing throws, the roster simply loses a line, and the loss surfaces far from its cause. The fix is one deliberate nextLine() after any number that is followed by a line read — and the exercise set draws the buffer itself, cell by cell, so you can watch each call consume exactly its share.',
+    text: 'Here is the rule in one line: number-reading methods stop before the newline; nextLine() consumes it. Mix them in the wrong order — a number read followed by a line read — and the line you wanted comes back as the empty string. The bug is silent. Nothing throws. The roster simply loses a line, and the loss surfaces far from its cause. The fix is one deliberate nextLine() after any number that is followed by a line read. And the exercise set draws the buffer itself, cell by cell, so you can watch each call consume exactly its share.',
   },
   {
     kind: 'para',
-    text: 'The output side has two speeds, and the club has used the slow one since chapter 1: println prints its text and ends the line. The fast one is printf, which prints WITHOUT ending the line and formats while it goes. The first argument is the format string: literal text plus conversion codes that each begin with a percent sign, and every further argument replaces one code, in order. Three codes carry this club’s reports. %d carries a decimal integer — a single fetch of 412. %s carries a string — a name, a city. %.2f carries a floating-point value forced to two decimal places: the mean that printed as 304.0 in the plain world prints as 304.00 under the code — the census line the ledger always wanted. Widths and flags sit on the same bench: a width pads the field, and the comma flag groups thousands, turning the season sum into 1,520.00. And String.format is the same engine returning the string instead of printing it — the format walk lesson 2.3 already met.',
+    text: 'The output side has two speeds, and the club has used the slow one since chapter 1. println prints its text and ends the line. The fast one is **printf** — a printer that formats as it goes and does NOT end the line. The first argument is the format string: literal text plus conversion codes, each beginning with a percent sign. Every further argument replaces one code, in order. Three codes carry this club’s reports. %d carries a decimal integer — a single fetch of 412. %s carries a string — a name, a city. %.2f carries a floating-point value forced to two decimal places. The mean that printed as 304.0 in the plain world prints as 304.00 under the code — the census line the ledger always wanted. Widths and flags sit on the same bench. A width pads the field. The comma flag groups thousands, turning the season sum into 1,520.00. And String.format is the same engine returning the string instead of printing it — the format walk lesson 2.3 already met.',
   },
   {
     kind: 'table',
@@ -674,7 +674,7 @@ export const blocks24c: Block[] = [
     kind: 'callout',
     tone: 'historical',
     title: 'An heirloom from C',
-    text: 'The f in printf is older than Java: the method follows the formatting conventions of the C standard library, a lineage the ground itself calls venerable. Java inherited the little language deliberately — the codes, the flags, the field widths — in exchange for never writing a formatting loop by hand. Scanner is the younger partner, arriving with Java 5 to give the console a token reader. When you meet percent codes in C, or in another language’s standard library, you are not learning a second dialect: you are meeting a family heirloom that Java decided was too good to reinvent.',
+    text: 'The f in printf is older than Java. The method follows the formatting conventions of the C standard library — a lineage the ground itself calls venerable. Java inherited the little language deliberately: the codes, the flags, the field widths — all inherited, in exchange for never writing a formatting loop by hand. Scanner is the younger partner, arriving with Java 5 to give the console a token reader. When you meet percent codes in C, or in another language’s standard library, you are not learning a second dialect. You are meeting a family heirloom that Java decided was too good to reinvent.',
   },
   {
     kind: 'heading',
@@ -682,11 +682,11 @@ export const blocks24c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Look back at what the club now owns. One variable names five kilometres; one grid names six numbers of history; one reader accepts the roster at the keyboard; one formatter prints the mean as 304.00. This is the chapter’s promise kept — the fundamental structures are fundamental because everything later stands on them. And the home has a law stamped in its foundation: the length is fixed at creation. That honesty is about to be tested rather than abandoned. Chapter 5’s exceptions will formalize what you already met at the fence — ArrayIndexOutOfBoundsException is an exception, and the machinery behind it is a chapter of its own. Chapter 6’s collections will offer the growing list — an array wearing a growth mechanism — and the choice between fixed and growing becomes an engineering decision the club will make with open eyes.',
+    text: 'Look back at what the club now owns. One variable names five kilometres. One grid names six numbers of history. One reader accepts the roster at the keyboard. One formatter prints the mean as 304.00. This is the chapter’s promise kept — the fundamental structures are fundamental because everything later stands on them. And the home has a law stamped in its foundation: the length is fixed at creation. That honesty is about to be tested, not abandoned. Chapter 5’s exceptions will formalize what you already met at the fence — ArrayIndexOutOfBoundsException is an exception, and the machinery behind it is a chapter of its own. Chapter 6’s collections will offer the growing list — an array wearing a growth mechanism. The choice between fixed and growing becomes an engineering decision, and the club will make it with open eyes.',
   },
   {
     kind: 'para',
-    text: 'The next lesson gives this data its algorithmic spine. The linear search walks the km array probe by probe until it finds Chetan’s 388; the binary search halves the sorted ledger; the sorts re-seat it pass by pass; the recursion sums it in five calls. Every one of those algorithms is a loop you already own, aimed at an array you already know — which is why this seat came first and the spine comes second. The data home is built. The spine moves in next.',
+    text: 'The next lesson gives this data its algorithmic spine. The linear search walks the km array probe by probe until it finds Chetan’s 388. The binary search halves the sorted ledger. The sorts re-seat it pass by pass. The recursion sums it in five calls. Every one of those algorithms is a loop you already own, aimed at an array you already know. That is why this seat came first and the spine comes second. The data home is built. The spine moves in next.',
   },
   {
     kind: 'quiz',
@@ -702,7 +702,7 @@ export const blocks24c: Block[] = [
           'The length is read by calling km.length(), just as a String answers length().',
         ],
         answer: 2,
-        explain: 'Option 2 is the fence law: the array has length 5, so the valid indices run 0 … 4, and asking for slot 5 throws ArrayIndexOutOfBoundsException at run time — the fence, not a guess. Option 0 miscounts: the first element sits at index 0, and km[1] holds Bala’s 265. Option 1 violates the honest size law: the length is fixed at creation, no assignment can change it, and growth means a new array or chapter 6’s collections. Option 3 swaps the ends: km[4] holds Esha’s 301; Asha’s 412 lives at km[0]. Option 4 confuses the spellings: arrays expose length as a field — km.length, no parentheses — while length() is the method String answers.',
+        explain: 'Option 2 is the fence law. The array has length 5, so the valid indices run 0 … 4. Asking for slot 5 throws ArrayIndexOutOfBoundsException at run time — the fence, not a guess. Option 0 miscounts: the first element sits at index 0, and km[1] holds Bala’s 265. Option 1 breaks the honest size law: the length is fixed at creation, no assignment can change it, and growth means a new array or chapter 6’s collections. Option 3 swaps the ends: km[4] holds Esha’s 301; Asha’s 412 lives at km[0]. Option 4 confuses the spellings: arrays expose length as a field — km.length, no parentheses — while length() is the method String answers.',
       },
       {
         q: 'The season matrix is declared as three trail rows — Kalsubai, Rajgad, Harishchandragad — crossing two year columns, 2025 and 2026, holding {7, 5}, {2, 4}, {2, 3}. What is trips[0][1]?',
@@ -714,7 +714,7 @@ export const blocks24c: Block[] = [
           'The expression fails to compile, because a 2D array is indexed with one bracket pair, not two.',
         ],
         answer: 0,
-        explain: 'Option 0 is right: the first index names the row — 0 is Kalsubai — and the second names the column — 1 is 2026 — and that cell holds 5. Option 1 is off by a column: index 1 is the second column, 2026; the 7 for 2025 sits at trips[0][0]. Option 2 is off by a row: Rajgad is row 1, and its 2026 count is trips[1][1] = 4. Option 3 expects an aggregate, but two indexes select exactly one cell — the column total 12 is a loop’s work (5 + 4 + 3), never a single fetch. Option 4 invents a syntax error: two bracket pairs is precisely the 2D indexing form, and both indexes are required.',
+        explain: 'Option 0 is right. The first index names the row — 0 is Kalsubai. The second names the column — 1 is 2026. That cell holds 5. Option 1 is off by a column: index 1 is the second column, 2026; the 7 for 2025 sits at trips[0][0]. Option 2 is off by a row: Rajgad is row 1, and its 2026 count is trips[1][1] = 4. Option 3 expects an aggregate, but two indexes select exactly one cell — the column total 12 is a loop’s work (5 + 4 + 3), never a single fetch. Option 4 invents a syntax error: two bracket pairs is precisely the 2D indexing form, and both indexes are required.',
       },
       {
         q: 'The same matrix holds the club’s honest history. What is the 2025 column census — the sum of the first column?',
@@ -726,7 +726,7 @@ export const blocks24c: Block[] = [
           '10 — the number of trips the ledger lost.',
         ],
         answer: 3,
-        explain: 'Option 3 is the pinned census: the 2025 column holds Kalsubai’s 7, Rajgad’s 2 and Harishchandragad’s 2, and 7 + 2 + 2 = 11 trips. Option 0 names the wrong year: 12 is the 2026 column (5 + 4 + 3) — the ch.1 pin of 12 trips held for 2026, not 2025. Option 1 jumps to the whole story: 23 is the grand total, 11 + 12 across both columns. Option 2 reads sideways: 6 is Rajgad’s row sum (2 + 4), a row, not a column. Option 4 counts nothing in the ledger — no trips were lost, and the honest arithmetic gives 11.',
+        explain: 'Option 3 is the pinned census. The 2025 column holds Kalsubai’s 7, Rajgad’s 2 and Harishchandragad’s 2, and 7 + 2 + 2 = 11 trips. Option 0 names the wrong year: 12 is the 2026 column (5 + 4 + 3) — the ch.1 pin of 12 trips held for 2026, not 2025. Option 1 jumps to the whole story: 23 is the grand total, 11 + 12 across both columns. Option 2 reads sideways: 6 is Rajgad’s row sum (2 + 4), a row, not a column. Option 4 counts nothing in the ledger — no trips were lost, and the honest arithmetic gives 11.',
       },
       {
         q: 'A roster program runs a Scanner on System.in, reads a member’s age with nextInt(), and then immediately reads a city with nextLine(). The member types 34, presses Enter, then types Pune and presses Enter again. What does the nextLine() call return?',
@@ -738,7 +738,7 @@ export const blocks24c: Block[] = [
           'null — no text object was typed after the number.',
         ],
         answer: 3,
-        explain: 'Option 3 traces the buffer honestly: nextInt() stops at the first character that cannot belong to a number, leaving the newline unconsumed; the next nextLine() then reads to the end of the current line, and the current line is already over — it returns the empty string. Option 0 invents a skip the class never promised: the scanner does not look ahead past the newline on its own. Option 1 double-counts: the digits are gone once nextInt() consumed them. Option 2 overstates the damage: nothing throws — the failure is silent, which is what makes the trap famous. Option 4 mistakes an empty string for no object: nextLine() returns a real, empty String, not null. The cure is the clearing call — one deliberate nextLine() after the number — or reading whole lines and converting with the string side’s parse walk.',
+        explain: 'Option 3 traces the buffer honestly. nextInt() stops at the first character that cannot belong to a number, leaving the newline unconsumed. The next nextLine() then reads to the end of the current line — and the current line is already over — so it returns the empty string. Option 0 invents a skip the class never promised: the scanner does not look ahead past the newline on its own. Option 1 double-counts: the digits are gone once nextInt() consumed them. Option 2 overstates the damage: nothing throws — the failure is silent, which is what makes the trap famous. Option 4 mistakes an empty string for no object: nextLine() returns a real, empty String, not null. The cure is the clearing call — one deliberate nextLine() after the number — or reading whole lines and converting with the string side’s parse walk.',
       },
       {
         q: 'The season report wants the mean in fixed decimal form. What does System.out.printf with the format text "Mean km: %.2f" and the value 304.0 print?',
@@ -750,7 +750,7 @@ export const blocks24c: Block[] = [
           'Mean km: 304,00 — the group separator replaces the decimal point.',
         ],
         answer: 2,
-        explain: 'Option 2 is the pinned verdict: %.2f forces two decimal places, so 304.0 prints as 304.00 — the census line the ledger wanted. Option 0 describes plain printing, which keeps the shortest form — 304.0. Option 1 describes truncation, but the integer code %d would not even accept the double; the two-decimal code rounds the display, it never drops the fraction. Option 3 invents a switch the code does not make: scientific form needs a different conversion character, and %.2f is fixed-point by definition. Option 4 confuses the comma flag with the decimal separator: the flag groups thousands — 1,520.00 — and the decimal point stays a point.',
+        explain: 'Option 2 is the pinned verdict. %.2f forces two decimal places, so 304.0 prints as 304.00 — the census line the ledger wanted. Option 0 describes plain printing, which keeps the shortest form — 304.0. Option 1 describes truncation, but the integer code %d would not even accept the double; the two-decimal code rounds the display, it never drops the fraction. Option 3 invents a switch the code does not make: scientific form needs a different conversion character, and %.2f is fixed-point by definition. Option 4 confuses the comma flag with the decimal separator: the flag groups thousands — 1,520.00 — and the decimal point stays a point.',
       },
     ],
   },
@@ -966,11 +966,11 @@ export const lesson24: Lesson = {
     'the IO census: Scanner on System.in (nextInt, nextLine, the newline trap), println, printf with %d %s %.2f',
   ],
   objectives: [
-    'declare, fill, and read the km array without touching the fence',
-    'trace the aggregate census: sum, mean, max, min',
-    'read the trips grid both ways — row sums, then column sums, then the grand total',
-    'predict the Scanner newline trap and its fix',
-    'walk a 2D grid with nested loops and count the visits',
+    'declare, fill, and read the km array without ever touching the fence',
+    'trace the aggregate census by hand: the sum, mean, max and min',
+    'read the trips grid both ways: row sums first, then column sums, then the grand total',
+    'predict the Scanner newline trap and name its one-line fix',
+    'walk a 2D grid with nested loops and count every visit',
   ],
   prerequisites: [
     'jav-primitives-versus-references',

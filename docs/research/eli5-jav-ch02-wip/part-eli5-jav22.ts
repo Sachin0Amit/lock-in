@@ -6,25 +6,25 @@ export const blocks22a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The Sahyadri Trek Club closed its 2026 books with the data in place, and lesson 2.1 turned that data into Java: five members, each carried by an int age, a String home city, a char tier — G for guide, M for maintenance, T for trekker — an int annual fee, and an int of kilometres walked in the season. The roster is honest, but as a set of nouns it is also passive: it stores, and it does not decide. The new season asks exactly the questions storage cannot answer. Who is senior enough to lead a walk? Who needs a training winter? What does the fee column sum to when the treasurer files the season report? None of these is a declaration; each is a verb, and the verbs of a program are decisions and repetitions.',
+    text: 'The Sahyadri Trek Club closed its 2026 books. The data was all in place. Lesson 2.1 turned that data into Java: five members, each carried by an int age, a String home city, a char tier — G for guide, M for maintenance, T for trekker — an int annual fee, and an int of kilometres walked in the season. Now look closely. The roster is honest. But as a set of nouns it is also very passive. It stores. It does not decide. The new season asks exactly the questions storage cannot answer. Who is senior enough to lead a walk? Who needs a training winter? What does the fee column sum to when the treasurer files the season report? None of these is a declaration. Each is a verb. And the verbs of a program are decisions and repetitions. This lesson teaches you both verbs, one small step at a time.',
   },
   {
     kind: 'para',
-    text: 'Control flow is the answer to both verbs, and it deserves a definition at first use. Control flow is the order in which a program’s statements execute. Left alone, Java runs a method top to bottom, one statement at a time — that is the default flow, the straight line. Control statements bend the line: a selection statement chooses between paths, skipping some statements entirely; an iteration statement — a loop — walks a path again and again while a condition holds. This lesson is the control-flow census of the club: five selection forms and four loop forms, each walked on the five-member roster, and every count pinned before it was printed.',
+    text: 'Control flow is the answer to both verbs, and it deserves a definition at first use. Control flow is the order in which a program’s statements execute. In five-year-old words: control flow is who goes first, who goes next, and who waits. Left alone, Java runs a method top to bottom, one statement at a time. That is the default flow — the straight line. **Control statements** bend the line. A **selection statement** chooses between paths, skipping some statements entirely. An **iteration statement** — a loop — walks a path again and again while a condition holds. This lesson is the control-flow census of the club: five selection forms and four loop forms. Each is walked on the five-member roster. And every count is pinned before it is printed. By the end, you will have counted them all yourself.',
   },
   {
     kind: 'para',
-    text: 'The census sits exactly between two neighbours. Behind us, lesson 2.1 built the nouns — the eight primitive types, the two worlds of values and references, the operators that compare them. Ahead, lesson 2.3 makes strings the material the machine moves, and lesson 2.4 hands the loops a whole array to walk, two dimensions included. The control-flow census is also the examination spine of the book: the AP Computer Science A course numbers this ground as Unit 3 — Boolean expressions and if statements — and Unit 4 — iteration; the OCA register’s predict-the-output questions live almost entirely on these constructs. Learn to walk a loop on paper, one variable at a time, and you can walk any question an exam sets about one.',
+    text: 'The census sits exactly between two neighbours. Behind us, lesson 2.1 built the nouns — the eight primitive types, the two worlds of values and references, the operators that compare them. Ahead, lesson 2.3 makes strings the material the machine moves. And lesson 2.4 hands the loops a whole array to walk, two dimensions included. The control-flow census is also the examination spine of the book. The AP Computer Science A course numbers this ground as Unit 3 — Boolean expressions and if statements — and Unit 4 — iteration. The OCA register’s predict-the-output questions live almost entirely on these constructs. So here is a promise. Learn to walk a loop on paper, one variable at a time. Then you can walk any question an exam sets about one.',
   },
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Why a census, and not a tour',
-    text: 'A tour shows you constructs; a census counts them and visits every one. The point of counting is honesty about coverage: five selection forms — if, if/else, the else-if chain, the switch, and the ternary — and four loop forms — while, do-while, the classic for, and the for-each. When this census ends, nothing in the language’s control flow has been left unvisited, and each of the nine forms has been run on the club’s own roster with its output counted. That is what a census promises: complete, counted, witnessed.',
+    text: 'A tour shows you a few sights and skips the rest. A census counts every house and visits every single one. Counting is how we stay honest about coverage. Five selection forms — if, if/else, the else-if chain, the switch, and the ternary. Four loop forms — while, do-while, the classic for, and the for-each. When this census ends, nothing in the language’s control flow has been left unvisited. Each of the nine forms has been run on the club’s own roster, and each output was counted. That is what a census promises: complete, counted, witnessed. And you can check every count yourself.',
   },
   {
     kind: 'table',
-    caption: 'the standing roster — the trek club’s 2026 census, every example of this lesson walked on these five rows',
+    caption: 'the standing roster — the trek club’s 2026 census; every example in this lesson walks these five rows',
     head: ['Member', 'Age', 'City', 'Tier', 'Annual fee', 'km walked'],
     rows: [
       ['Asha', '34', 'Pune', 'G', '2,400', '412'],
@@ -39,37 +39,37 @@ export const blocks22a: Block[] = [
     items: [
       {
         term: 'Control flow',
-        def: 'The order in which a program’s statements execute. The default flow is the straight line — top to bottom, one statement at a time; control statements bend it by selecting and by repeating.',
+        def: 'The order in which a program’s statements execute. The default flow is the straight line — top to bottom, one statement at a time. Control statements bend that line, by choosing and by repeating.',
       },
       {
         term: 'Selection statement',
-        def: 'A control statement that chooses between paths. Java’s census: if, if/else, the else-if chain, the switch, and the ternary operator — five forms.',
+        def: 'A control statement that chooses between paths — it picks one road and skips the others. Java’s census: if, if/else, the else-if chain, the switch, and the ternary operator — five forms.',
       },
       {
         term: 'Iteration statement (loop)',
-        def: 'A control statement that repeats a body while a condition governs it. Java’s census: while, do-while, the classic for, and the for-each — four forms.',
+        def: 'A control statement that repeats a body while a condition allows it — again and again. Java’s census: while, do-while, the classic for, and the for-each — four forms.',
       },
       {
         term: 'Condition',
-        def: 'A boolean expression — an expression whose type is boolean, exactly true or false — placed in parentheses where a decision is made. Numbers never stand in as conditions in Java.',
+        def: 'A boolean expression — an expression whose type is boolean, exactly true or false — placed in parentheses where a decision is made. In Java a number can never stand in for the condition. The question must be asked out loud.',
       },
       {
         term: 'Block (compound statement)',
-        def: 'A group of statements between braces, treated as one statement by any control form. A block also defines scope: a variable declared inside it lives only to its closing brace.',
+        def: 'A group of statements between braces, treated as one single statement by any control form. A block is also a small world of its own — a variable declared inside it lives only until its closing brace.',
       },
       {
         term: 'Accumulator',
-        def: 'A variable that starts at zero (or empty) and grows by absorbing one value per pass of a loop, so that after the last pass it holds the aggregate of everything walked.',
+        def: 'A variable that starts at zero (or empty) and grows by absorbing one value per pass of a loop. After the last pass it holds the aggregate of everything the loop walked — the whole season in one number.',
       },
     ],
   },
   {
     kind: 'para',
-    text: 'Start with the question that ends the season: what does the fee column sum to? The treasurer’s five fees are pinned in roster order — Asha 2,400, Bala 1,800, Chetan 2,000, Divya 1,800, Esha 2,400 — and the sum can be written out by hand, one line per member. That program is correct, and it is already wrong in shape: it states the same pattern five times, and it grows one line for every new member the club admits. The fix is repetition stated once — a loop — and here is the whole idea in one trace before the census explains any part of it.',
+    text: 'Start with the question that ends the season: what does the fee column sum to? The treasurer’s five fees are pinned in roster order — Asha 2,400, Bala 1,800, Chetan 2,000, Divya 1,800, Esha 2,400. The sum can be written out by hand, one line per member. That program is correct. But it is already wrong in shape. It states the same pattern five times. And it grows one line for every new member the club admits. The fix is repetition stated once — a **loop**. Here is the whole idea in one trace, before the census explains any part of it.',
   },
   {
     kind: 'algorithm',
-    title: 'the fee ledger summed by hand — correct, and already the wrong shape',
+    title: 'the fee ledger summed by hand — correct, but already the wrong shape',
     lines: [
       { code: 'int total = 0;', note: 'the accumulator — a variable that grows by absorbing one fee per line' },
       { code: 'total = total + 2400;   // Asha', note: 'after the line, total holds the first fee: 2,400' },
@@ -79,36 +79,36 @@ export const blocks22a: Block[] = [
       { code: 'total = total + 2400;   // Esha', note: '8,000 + 2,400 = 10,400 — the season total' },
       { code: 'System.out.println(total);', note: 'prints 10400 — the honest number, no decoration' },
     ],
-    note: 'five additions written out by hand: the pattern is stated five times, once per member — correct, and already too long',
+    note: 'five additions written out by hand. The pattern is stated five times, once per member. Correct — and already too long',
   },
   {
     kind: 'algorithm',
-    title: 'the same sum stated once — the loop (the destination preview of section 4)',
+    title: 'the same sum, stated once — the loop (a first preview of section 4)',
     lines: [
-      { code: 'int[] fees = {2400, 1800, 2000, 1800, 2400};', note: 'the fee column as one array — the array itself is lesson 2.4’s census, borrowed here because the ledger is a list of five' },
+      { code: 'int[] fees = {2400, 1800, 2000, 1800, 2400};', note: 'the fee column as one array — arrays are lesson 2.4’s census, borrowed here because the ledger is a list of five' },
       { code: 'int total = 0;', note: 'the accumulator starts at zero, before any member is visited' },
       { code: 'for (int fee : fees) {', note: 'for each fee in the fee ledger — the for-each shape, censused properly in section 4' },
-      { code: '    total = total + fee;', note: 'the body: the ONE statement of the pattern, stated once' },
+      { code: '    total = total + fee;', note: 'the body — the ONE statement of the pattern, stated just once' },
       { code: '}', note: 'the loop closes; control continues past it' },
       { code: 'System.out.println(total);', note: 'prints 10400 — the same total, from five lines of pattern collapsed to one' },
     ],
-    note: 'the loop states the pattern once and lets the machine do the repeating — at 5 members or 500, this program is the same six lines',
+    note: 'the loop states the pattern once and lets the machine do the repeating. At 5 members or 500, this program is the same six lines',
   },
   {
     kind: 'example',
-    title: 'Illustration 1. Trace the fee-sum loop, variable by variable',
+    title: 'Illustration 1. Trace the fee-sum loop, one variable at a time',
     steps: [
-      'Take the ledger’s fee column in roster order — 2,400 · 1,800 · 2,000 · 1,800 · 2,400 — and the accumulator total, which is 0 before any member is visited. Each pass of the loop reads exactly one fee and adds it; nothing else happens anywhere in the program.',
-      'So, pass 1 reads Asha’s 2,400: total becomes $0 + 2{,}400 = 2{,}400$. After one pass, total holds the first fee — the smallest possible honest summary of what has been walked so far.',
+      'Take the ledger’s fee column in roster order — 2,400 · 1,800 · 2,000 · 1,800 · 2,400 — and the accumulator total, which is 0 before any member is visited. Each pass of the loop reads exactly one fee and adds it. Nothing else happens anywhere in the program. Really, that is all.',
+      'So, pass 1 reads Asha’s 2,400: total becomes $0 + 2{,}400 = 2{,}400$. After one pass, total holds the first fee. That is the smallest honest summary of the walk so far.',
       'Now, pass 2 reads Bala’s 1,800: total becomes $2{,}400 + 1{,}800 = 4{,}200$. Pass 3 reads Chetan’s 2,000: $4{,}200 + 2{,}000 = 6{,}200$. Pass 4 reads Divya’s 1,800: $6{,}200 + 1{,}800 = 8{,}000$.',
-      'Check pass 5, the last: it reads Esha’s 2,400, and total becomes $8{,}000 + 2{,}400 = 10{,}400$. The ledger is now exhausted, the loop’s condition finds no sixth member, and the loop leaves.',
-      'Hence the printed line is 10,400 — and the invariant held at every boundary: after pass k, total carried exactly the sum of the first k fees. That invariant, stated once, is worth more than any list of intermediate numbers.',
+      'Check pass 5, the last: it reads Esha’s 2,400, and total becomes $8{,}000 + 2{,}400 = 10{,}400$. The ledger is now exhausted. The loop’s condition finds no sixth member. And the loop leaves.',
+      'Hence the printed line is 10,400. The invariant held at every boundary: after pass k, total carried exactly the sum of the first k fees. That invariant, stated once, is worth more than any list of intermediate numbers.',
     ],
-    answer: 'The loop prints 10,400 — five passes, five additions, one accumulator, and the invariant held at every pass boundary.',
+    answer: 'The loop prints 10,400 — five passes, five additions, one accumulator, and the invariant held at every single pass boundary.',
   },
   {
     kind: 'table',
-    caption: 'the loop table — the fee-sum trace, one row per pass (the table the treasurer files)',
+    caption: 'the loop table — the fee-sum trace, one row for every pass (the table the treasurer files)',
     head: ['Pass', 'Member read', 'Fee added', 'total before', 'total after'],
     rows: [
       ['start', '—', '—', '—', '0'],
@@ -121,23 +121,23 @@ export const blocks22a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Hold the two programs side by side and the lesson’s economy is already visible. The by-hand version repeats its pattern once per member, so its length is the roster’s length. The loop version states the pattern once and hands the repetition to the machine; whether the club admits five members or five hundred, the loop body stays one line. Nothing about the arithmetic changed — the trace reaches the same 10,400 through the same five additions — only the shape of the stating changed. That trade, pattern stated once and repeated by machine, is the entire subject of the loop census later in this lesson.',
+    text: 'Hold the two programs side by side. The lesson’s economy is already visible. The by-hand version repeats its pattern once per member. So its length is the roster’s length. The loop version states the pattern once and hands the repetition to the machine. Whether the club admits five members or five hundred, the loop body stays one line. Did the arithmetic change? Not at all. The trace reaches the same 10,400 through the same five additions. Only the shape of the stating changed. That trade — pattern stated once, repeated by machine — is the entire subject of the loop census later in this lesson. That is the whole trick. Really.',
   },
   {
     kind: 'para',
-    text: 'The fee question needed repetition. The season’s other questions need decisions, and decisions are where the census begins, because every loop above already hid one decision inside itself — the loop’s own condition. Before any of that, though, the club must be able to ask a single question and branch on the answer: who leads, who trains, who is senior. That is the selection census, and it has five forms.',
+    text: 'The fee question needed repetition. The season’s other questions need decisions. Decisions are where the census begins. Why? Because every loop above already hid one decision inside itself — the loop’s own condition. Before any of that, though, the club must be able to ask a single question and branch on the answer. Who leads? Who trains? Who is senior? That is the selection census, and it has five forms. We will meet them one by one, each on the club’s own roster.',
   },
   {
     kind: 'heading',
-    text: 'The selection census: five ways to choose',
+    text: 'The selection census: five ways to pick a path',
   },
   {
     kind: 'para',
-    text: 'The smallest selection form is the if statement: the keyword if, a condition in parentheses, and a statement — usually a block — that runs only when the condition is true. The condition must be a boolean expression: an expression whose type is boolean, exactly true or false. This is a Java honesty that programmers arriving from C must relearn, and lesson 2.1 pinned it: the boolean world admits no 1/0 aliases. Writing if (age) does not compile, because age is an int and if demands a boolean; the honest form asks the question out loud — if (age >= 30) — and it is the comparison operator >= that produces the boolean the if needs.',
+    text: 'The smallest selection form is the **if statement**: the keyword if, a condition in parentheses, and a statement — usually a block — that runs only when the condition is true. Think of a door with a guard. The guard asks one question. Yes, and you may pass. No, and the door stays shut. The condition must be a **boolean expression**: an expression whose type is boolean, exactly true or false. This is a Java honesty that programmers arriving from C must relearn. Lesson 2.1 pinned it: the boolean world admits no 1/0 aliases. Writing if (age) does not compile, because age is an int and if demands a boolean. The honest form asks the question out loud — if (age >= 30). And it is the comparison operator >= that produces the boolean the if needs.',
   },
   {
     kind: 'para',
-    text: 'Walk the threshold test age >= 30 down the roster and count. Asha is 34, so 34 >= 30 is true — the if arm runs for her. Bala is 28, so the test is false — the arm is skipped. Chetan is 41 — true. Divya is 25 — false. Esha is 31 — true, because >= includes the boundary. The census of the walk: three members pass, two do not, and the count is 3 of 5. In code the same walk uses a counting accumulator — the fee trace’s idea, counting ones instead of adding fees — and it is worth noticing that a loop has already crept in to carry the walk. Selection and iteration are rarely apart for long.',
+    text: 'Picture the clerk with the ledger open, asking each member one small question. Walk the threshold test age >= 30 down the roster. Count as you go. Asha is 34, so 34 >= 30 is true — the if arm runs for her. Bala is 28, so the test is false — the arm is skipped. Chetan is 41 — true. Divya is 25 — false. Esha is 31 — true, because >= includes the boundary. Now the census of the walk: three members pass, two do not. The count is 3 of 5. In code, the same walk uses a counting accumulator — the fee trace’s idea, counting ones instead of adding fees. And notice something. A loop has already crept in to carry the walk. Selection and iteration are rarely apart for long.',
   },
   {
     kind: 'algorithm',
@@ -155,16 +155,16 @@ export const blocks22a: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'The decision tree of the threshold walk. The roster plate carries all five members with their ages; a single diamond asks one boolean question — age >= 30 — and the two labelled arrows are its only answers. The true arm collects the senior cohort (Asha 34, Chetan 41, Esha 31 — 3 of 5); the false arm collects the rest (Bala 28, Divya 25 — 2 of 5). Every member lands in exactly one arm.',
+    caption: 'The decision tree of the threshold walk. The roster plate carries all five members with their ages. A single diamond asks one boolean question — age >= 30 — and the two labelled arrows are its only answers. The true arm collects the senior cohort (Asha 34, Chetan 41, Esha 31 — 3 of 5). The false arm collects the rest (Bala 28, Divya 25 — 2 of 5). Every member lands in exactly one arm. Nobody is left over, and nobody is counted twice.',
     svg: jav22TreeSvg(),
   },
   {
     kind: 'para',
-    text: 'Read the tree once more as a rule about counting. One boolean question splits any roster into exactly two groups whose sizes must sum to the roster — here 3 and 2 summing to 5 — because every member answers the question and nobody answers it twice. That is why a census of a branch is checkable: count both arms, add, and demand the roster’s size. The two-worlds honesty of lesson 2.1 rides along: the ages are ints in the value world, compared by value, so the tree sorts on data, never on addresses.',
+    text: 'Read the tree once more as a rule about counting. One boolean question splits any roster into exactly two groups. The two sizes must sum to the roster — here 3 and 2 summing to 5. Why? Every member answers the question, and nobody answers it twice. That is why a census of a branch is checkable. Count both arms. Add them. Demand the roster’s size. The two-worlds honesty of lesson 2.1 rides along: the ages are ints in the value world, compared by value. So the tree sorts on data, never on addresses.',
   },
   {
     kind: 'para',
-    text: 'The if alone can only include or skip. When the club needs the other outcome written down — a label for those who fail as well as those who pass — the if/else form gives the second arm a home: if (condition) block else block, and exactly one of the two arms runs, never both and never neither. The club’s fitness line is the standing example: a member is fit for a lead walk when the season’s km column reads 300 or more. Walk it down the roster: Asha’s 412 passes, Bala’s 265 fails, Chetan’s 388 passes, Divya’s 154 fails, Esha’s 301 passes — three fit, two in training.',
+    text: 'The if alone can only include or skip. Sometimes the club needs the other outcome written down too — a label for those who fail, as well as for those who pass. The **if/else** form gives the second arm a home: if (condition) block else block. Exactly one of the two arms runs. Never both. Never neither. The club’s fitness line is the standing example: a member is fit for a lead walk when the season’s km column reads 300 or more. Walk it down the roster. Asha’s 412 passes. Bala’s 265 fails. Chetan’s 388 passes. Divya’s 154 fails. Esha’s 301 passes — one single kilometre over the line. Three fit, two in training. Can you see the two labels? One line of code chose each.',
   },
   {
     kind: 'algorithm',
@@ -176,11 +176,11 @@ export const blocks22a: Block[] = [
       { code: '    status = "training";', note: 'Bala (265) and Divya (154) land here' },
       { code: '}', note: 'exactly one arm ran — never both, never neither' },
     ],
-    note: 'the two-arm census: 3 fit, 2 training — the ternary later in this section collapses this exact shape into an expression',
+    note: 'the two-arm census: 3 fit, 2 training — the ternary, later in this section, collapses this exact shape into an expression',
   },
   {
     kind: 'para',
-    text: 'When a decision has more than two outcomes, chain if/else into the else-if form: a ladder of conditions read top to bottom, where the first true test claims the member and the rest of the ladder is never consulted. The club’s training groups are the standing example: age 40 and over joins the veteran group, 30 to 39 the core group, and everyone else the newcomer group. Walk it: Chetan’s 41 passes the first test — 1 veteran; Asha’s 34 and Esha’s 31 fail the first, pass the second — 2 core; Bala’s 28 and Divya’s 25 fall to the else — 2 newcomers. One plus two plus two is five: the ladder claims every member exactly once, which is the checkable law of the chain.',
+    text: 'What happens when a decision has more than two outcomes? Chain if/else into the **else-if** form: a ladder of conditions read top to bottom. The first true test claims the member. The rest of the ladder is never consulted. Think of a row of gates. You walk down the row, and the first gate that opens is your gate. The club’s training groups are the standing example. Age 40 and over joins the veteran group. Age 30 to 39 joins the core group. Everyone else joins the newcomer group. Walk it. Chetan’s 41 passes the first test — 1 veteran. Asha’s 34 and Esha’s 31 fail the first, pass the second — 2 core. Bala’s 28 and Divya’s 25 fall to the else — 2 newcomers. One plus two plus two is five. The ladder claims every member exactly once, and that is the checkable law of the chain.',
   },
   {
     kind: 'algorithm',
@@ -194,17 +194,17 @@ export const blocks22a: Block[] = [
       { code: '    group = "newcomer";', note: 'Bala (28) and Divya (25) — 2 of 5' },
       { code: '}', note: 'the chain ends: 1 + 2 + 2 = 5' },
     ],
-    note: 'the chain reads top-down and stops at the first true test — flip the first two tests and Chetan lands in core, because 41 >= 30 never bothers to ask about 40',
+    note: 'the chain reads top-down and stops at the first true test. Flip the first two tests and Chetan lands in core — because 41 >= 30 never bothers to ask about 40.',
   },
   {
     kind: 'callout',
     tone: 'warn',
-    title: 'The else belongs to the nearest if — brace everything',
-    text: 'A chain that mixes braced and unbraced arms invites the dangling-else trap: an else always groups with the closest if above it, not with the one your indentation suggests. The old exam line — if (a) if (b) x = 1; else x = 2; — puts the else with the inner if, no matter how the line is spaced. The cure is the block discipline this chapter uses everywhere: give every arm braces, even one-line arms, so the grouping is visible in the text and not merely legal in the grammar. Braces cost two lines and buy back the entire class of misreading.',
+    title: 'The else sticks to the nearest if — so brace everything',
+    text: 'A chain that mixes braced and unbraced arms invites the **dangling-else** trap: an else always groups with the closest if above it — not with the one your indentation suggests. Here is the old exam line: if (a) if (b) x = 1; else x = 2;. It puts the else with the inner if, no matter how the line is spaced. The cure is the block discipline this chapter uses everywhere. Give every arm braces, even one-line arms. Then the grouping is visible in the text, not merely legal in the grammar. Braces cost two lines. They buy back the entire class of misreading.',
   },
   {
     kind: 'para',
-    text: 'When many outcomes hang on one expression, the switch form reads better than any ladder. The club’s tier field is the standing case: one char, three values in use, and a duty for each. A switch takes the expression in parentheses — switch (tier) — and offers case labels for the values it knows: case ’G’ for the guides, case ’M’ for maintenance, case ’T’ for the trekkers, and a default for everything else — the honest else, present even when the roster promises it will never be needed, because rosters change. Since Java 14 the arrow form is the preferred dress: each arm writes case label -> statement, no break needed, no fall-through possible, one arm runs and the switch ends.',
+    text: 'When many outcomes hang on one expression, the **switch** form reads better than any ladder. Picture a mail sorter. One letter goes in. Many labelled slots wait. The letter drops into its slot, and only that slot. The club’s tier field is the standing case: one char, three values in use, and a duty for each. A switch takes the expression in parentheses — switch (tier) — and offers **case labels** for the values it knows. case ’G’ for the guides. case ’M’ for maintenance. case ’T’ for the trekkers. And a **default** for everything else — the honest else, present even when the roster promises it will never be needed, because rosters change. Since Java 14, the arrow form is the preferred dress. Each arm writes case label -> statement. No break needed. No fall-through possible. One arm runs, and the switch ends.',
   },
   {
     kind: 'algorithm',
@@ -221,7 +221,7 @@ export const blocks22a: Block[] = [
   },
   {
     kind: 'table',
-    caption: 'the switch census — who lands in which arm',
+    caption: 'the switch census — who lands in which arm, every member placed',
     head: ['Case', 'Duty', 'Members', 'Count'],
     rows: [
       ['G — the guide tier', 'guide duty', 'Asha, Esha', '2'],
@@ -232,7 +232,7 @@ export const blocks22a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The classic form of the switch — colon labels, legal since Java 1.0 and inherited from C — behaves differently, and the difference is priced honestly here because the OCA examiners love it. In the classic form, execution starts at the matching case label and continues downward until a break or the end of the switch — not just through the matched arm. Each arm must therefore end in break; omit one and execution falls through into the next arm, re-assigning the variable and moving on. The compiler can warn about it — compile with the -Xlint:fallthrough flag and it reports every arm that does not end in a break — and the warning is worth switching on, because fall-through errors are silent at run time.',
+    text: 'The classic form of the switch — colon labels, legal since Java 1.0 and inherited from C — behaves differently. The difference is priced honestly here, because the OCA examiners love it. In the classic form, execution starts at the matching case label. Then it continues downward, arm after arm, until a break or the end of the switch. Not just through the matched arm — through every arm below it. Each arm must therefore end in break. Omit one, and execution **falls through** into the next arm, re-assigning the variable and moving on. Think of a staircase with no landings: once you start down, only a wall stops you. The compiler can warn about it. Compile with the -Xlint:fallthrough flag, and it reports every arm that does not end in a break. That warning is worth switching on, because fall-through errors are silent at run time.',
   },
   {
     kind: 'algorithm',
@@ -252,11 +252,11 @@ export const blocks22a: Block[] = [
       { code: `        duty = "unassigned";`, note: 'the unknown tier’s home' },
       { code: `}`, note: 'every arm exited — the switch behaves exactly like the arrow form above' },
     ],
-    note: 'with every break present, the classic form prints what the arrow form prints — the table below prices the breaks you forget',
+    note: 'with every break present, the classic form prints exactly what the arrow form prints. The table below prices the breaks you forget.',
   },
   {
     kind: 'table',
-    caption: 'the fall-through census — the classic switch priced, one break at a time',
+    caption: 'the fall-through census — the classic switch, priced one missing break at a time',
     head: ['Walk', 'Arms entered', 'Final duty', 'The cost'],
     rows: [
       ['tier G, every break present', 'one arm — G', 'guide duty', 'the honest result'],
@@ -267,7 +267,7 @@ export const blocks22a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The fifth form is the ternary operator — the conditional operator — and it differs from the other four in one load-bearing way: it is an expression, not a statement. Where an if/else chooses which statement to run, the ternary chooses which value an expression has: condition ? first : second evaluates to first when the condition is true and to second when it is false. Because it yields a value, the ternary can sit on the right side of an assignment, inside a println, anywhere an expression is legal. The club’s fitness test collapses into it exactly: the two-arm if/else walked above and the one-line ternary below are the same decision in two dresses.',
+    text: 'The fifth form is the **ternary operator** — the conditional operator. It differs from the other four in one load-bearing way: it is an expression, not a statement. Where an if/else chooses which statement to run, the ternary chooses which value an expression has. condition ? first : second evaluates to first when the condition is true, and to second when it is false. Think of a tiny vending machine: one coin in, one item out. Because it yields a value, the ternary can sit on the right side of an assignment. Inside a println. Anywhere an expression is legal. The club’s fitness test collapses into it exactly. The two-arm if/else walked above and the one-line ternary below are the same decision in two dresses.',
   },
   {
     kind: 'algorithm',
@@ -280,7 +280,7 @@ export const blocks22a: Block[] = [
   },
   {
     kind: 'table',
-    caption: 'the ternary census — the fitness label walked over all five members',
+    caption: 'the ternary census — the fitness label walked over all five members, one row each',
     head: ['Member', 'km', 'km >= 300', 'status'],
     rows: [
       ['Asha', '412', 'true', 'fit'],
@@ -294,7 +294,7 @@ export const blocks22a: Block[] = [
     kind: 'callout',
     tone: 'warn',
     title: 'The == inside a condition — the two-worlds bridge',
-    text: 'Every condition so far compared ints and chars, which live in the value world, and == compares values there honestly: tier == ’G’ compares two char code units — 71 against 71 — and the answer is sound. Strings do not live in that world. A String variable is a reference, and == on references asks "same object?", never "same letters?". Lesson 2.1 pinned the demonstration: new String("Kalsubai") == "Kalsubai" is false — two objects, equal letters. So a condition like city == "Pune" is the wrong question wearing the right syntax, and the honest form is "Pune".equals(city) — compare the letters, and put the literal first so a null city cannot crash the test. Lesson 2.3 owns the full string census; the condition census needs only this bridge, walked again in the city count of section 5.',
+    text: 'Every condition so far compared ints and chars. Those live in the value world, and == compares values there honestly: tier == ’G’ compares two char code units — 71 against 71 — and the answer is sound. Strings do not live in that world. A String variable is a reference. And == on references asks "same object?" — never "same letters?". Lesson 2.1 pinned the demonstration: new String("Kalsubai") == "Kalsubai" is false. Two objects, equal letters. So a condition like city == "Pune" is the wrong question wearing the right syntax. The honest form is "Pune".equals(city) — compare the letters, and put the literal first, so a null city cannot crash the test. Lesson 2.3 owns the full string census. The condition census needs only this bridge, and it is walked again in the city count of section 5.',
   },
   {
     kind: 'algorithm',
@@ -312,14 +312,14 @@ export const blocks22a: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The selection census is now complete: if, if/else, the else-if chain, the switch in two dresses, and the ternary — five forms, every one walked on the roster, every count checked. But notice what every one of them turned on: a condition, a boolean expression sitting in the parentheses. The census has treated that expression as a given. The next section opens it up — because the condition is not merely the fuel of selection; it is a value with its own type, its own operators, and one behaviour — the short-circuit — that decides what your program even evaluates.',
+    text: 'The selection census is now complete: if, if/else, the else-if chain, the switch in two dresses, and the ternary. Five forms, every one walked on the roster, every count checked. But notice what every one of them turned on. A condition — a boolean expression sitting in the parentheses. So far the census has treated that expression as a given. The next section opens it up. The condition is not merely the fuel of selection. It is a value, with its own type and its own operators. And it has one behaviour — the **short-circuit** — that decides what your program even evaluates.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'if statement',
-        def: 'The one-arm selection form: if (condition) statement — the statement runs only when the condition is true; otherwise it is skipped entirely.',
+        def: 'The one-arm selection form: if (condition) statement — the statement runs only when the condition is true. Otherwise it is skipped entirely.',
       },
       {
         term: 'if/else',
@@ -327,7 +327,7 @@ export const blocks22a: Block[] = [
       },
       {
         term: 'else-if chain',
-        def: 'A ladder of if/else forms read top to bottom; the first true test claims the value and the rest of the ladder is never consulted. The arms must partition the roster — their counts sum to the whole.',
+        def: 'A ladder of if/else forms, read top to bottom. The first true test claims the value, and the rest of the ladder is never consulted. The arms must partition the roster — their counts sum to the whole.',
       },
       {
         term: 'switch statement',
@@ -449,11 +449,11 @@ function jav22LoopsSvg(): string {
 export const blocks22b: Block[] = [
   {
     kind: 'heading',
-    text: 'The boolean craft: the condition as a value',
+    text: 'The boolean craft: a condition is a value',
   },
   {
     kind: 'para',
-    text: 'Every one of the five selection forms turned on a condition, and the condition deserves to be opened. A condition is not syntax sugar — it is an expression of type boolean, and boolean is a full citizen of the type system: it has literals (true, false), it has operators, and it can be stored. The comparison age >= 30 is itself an expression whose value is true or false, which means it can sit on the right side of an assignment. Carrying a condition in a named boolean variable is the first craft move of this section, because a well-named condition reads like the question the club actually asks.',
+    text: 'Every one of the five selection forms turned on a condition. Now the condition deserves to be opened. A condition is not syntax sugar. It is an expression of type boolean, and boolean is a full citizen of the type system. It has literals (true, false). It has operators. It can be stored. Think of a light switch: on or off, never both, never in between. The comparison age >= 30 is itself an expression whose value is true or false. That means it can sit on the right side of an assignment. Carrying a condition in a named boolean variable is the first craft move of this section. Why? Because a well-named condition reads like the question the club actually asks. A good name is half the explanation.',
   },
   {
     kind: 'algorithm',
@@ -465,15 +465,15 @@ export const blocks22b: Block[] = [
       { code: '    seniors = seniors + 1;', note: 'the arm runs when the variable is true — same walk, better named' },
       { code: '}', note: 'the statement ends' },
     ],
-    note: 'never write if (isSenior == true) — comparing a boolean to true produces exactly the boolean you already had',
+    note: 'never write if (isSenior == true) — comparing a boolean to true gives you exactly the boolean you already had.',
   },
   {
     kind: 'para',
-    text: 'Two operators combine conditions, and one negates them. The logical and, written &&, is true only when both sides are true; the logical or, written ||, is false only when both sides are false; the negation, written !, flips true to false and back. The truth table is small enough to hold in one look, and the club uses it constantly — a lead walk needs a guide AND a fit guide; a season meeting happens for Pune members OR any guide. Notice that these operators work on boolean values only; the arithmetic world of lesson 2.1 is a different country, and Java will not let you mix them by accident.',
+    text: 'Two operators combine conditions, and one negates them. The **logical and**, written &&, is true only when both sides are true. The **logical or**, written ||, is false only when both sides are false. The **negation**, written !, flips true to false and back. The truth table is small enough to hold in one look. And the club uses it constantly. A lead walk needs a guide AND a fit guide. A season meeting happens for Pune members OR any guide. Notice that these operators work on boolean values only. The arithmetic world of lesson 2.1 is a different country, and Java will not let you mix them by accident.',
   },
   {
     kind: 'table',
-    caption: 'the truth table — && and || over every combination of two booleans',
+    caption: 'the truth table — && and || over every mix of two booleans',
     head: ['a', 'b', 'a && b', 'a || b'],
     rows: [
       ['true', 'true', 'true', 'true'],
@@ -484,23 +484,23 @@ export const blocks22b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The table shows values; the language adds an evaluation order, and that order is the section’s load-bearing fact. The && and || operators are short-circuit operators: && stops the moment its left side is false — the whole is already decided false, so the right side is never evaluated; || stops the moment its left side is true — the whole is already true, so the right side is never evaluated. This is not an optimisation you may ignore; it is a guarantee you can build on. The classic guard pattern exploits it directly: a test like index != length && fees[index] > 2000 can never crash, because when index equals length the left side is false and the right side — the one that would read past the array — never runs.',
+    text: 'The table shows values. The language adds an evaluation order, and that order is the section’s load-bearing fact. The && and || operators are **short-circuit operators**. Here is the rule. && stops the moment its left side is false — the whole is already decided false, so the right side is never evaluated. And || stops the moment its left side is true — the whole is already true, so the right side is never evaluated. Is this an optimisation you may ignore? No. It is a guarantee you can build on. The classic **guard** pattern exploits it directly: a test like index != length && fees[index] > 2000 can never crash. Why? When index equals length, the left side is false, and the right side — the one that would read past the array — never runs.',
   },
   {
     kind: 'example',
     title: 'Illustration 2. Walk the short-circuit on the guides census',
     steps: [
-      'Take the club’s leader test — a lead walk needs a guide who is fit: tier == ’G’ && km > 350 — and walk it over all five members, evaluating the left side first, always, because that is what && promises.',
-      'So, Asha first: her tier is G, so the left side is true and the right side must be evaluated — 412 > 350 is true. Both sides true: the whole && is true. Asha leads.',
-      'Now, the middle three. Bala’s tier is T — the left side is false, so the whole is already false and the km side is never even evaluated; his 265 sits unread. Chetan (M) and Divya (T) fall the same way, their kilometres never consulted.',
-      'Check Esha, the interesting case: her tier is G — the left side is true — so the right side does run, and 301 > 350 is false. The whole && is false: she passed the gate and failed the fitness, and both sides were honestly evaluated.',
-      'Hence the census: the whole condition is true for exactly one member — Asha — and the right-hand test actually ran exactly twice, for Asha and for Esha. Three members of this roster never have their kilometres read at all.',
+      'Take the club’s leader test — a lead walk needs a guide who is fit: tier == ’G’ && km > 350. Walk it over all five members. Evaluate the left side first. Always. That is what && promises.',
+      'So, Asha first: her tier is G, so the left side is true and the right side must be evaluated — 412 > 350 is true. Both sides true. The whole && is true. Asha leads.',
+      'Now, the middle three. Bala’s tier is T — the left side is false, so the whole is already false. The km side is never even evaluated, and his 265 sits unread. Chetan (M) and Divya (T) fall the same way, their kilometres never consulted.',
+      'Check Esha, the interesting case. Her tier is G — the left side is true — so the right side does run. And 301 > 350 is false. The whole && is false. She passed the gate and failed the fitness, and both sides were honestly evaluated.',
+      'Hence the census: the whole condition is true for exactly one member — Asha. The right-hand test actually ran exactly twice, for Asha and for Esha. Three members of this roster never have their kilometres read at all.',
     ],
     answer: 'True for Asha alone — 1 of 5; the right-hand side runs exactly twice (Asha, Esha) and never at all for Bala, Chetan or Divya.',
   },
   {
     kind: 'table',
-    caption: 'the short-circuit walk — who evaluates what, member by member',
+    caption: 'the short-circuit walk — who evaluates what, one member at a time',
     head: ['Member', 'Tier', 'tier == ’G’ ?', 'km > 350 evaluated?', 'the whole &&'],
     rows: [
       ['Asha', 'G', 'true', 'yes — 412 > 350 is true', 'true'],
@@ -512,7 +512,7 @@ export const blocks22b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The || side of the census walks the same way with the mirror rule: stop at the first true. The season-meeting invitation — a member attends if they live in Pune or hold the guide tier — evaluates city first, and any Pune member’s tier is never consulted. Walk it: Asha is Pune, so the left side is true and her tier is unread; Chetan is Pune, same; Bala is Nashik and tier T — false, false; Divya is Delhi and T — false, false; Esha is Delhi but tier G — the left side fails and the right side saves her. The union: Asha, Chetan and Esha, 3 of 5. An unlabelled union would count Asha twice — once per test — and the short-circuit, stopping at the first true, is exactly what makes the union honest.',
+    text: 'The || side of the census walks the same way, with the mirror rule: stop at the first true. The season-meeting invitation is the standing case — a member attends if they live in Pune or hold the guide tier. The condition evaluates city first, so any Pune member’s tier is never consulted. Walk it. Asha is Pune — the left side is true, and her tier is unread. Chetan is Pune — same. Bala is Nashik and tier T — false, false. Divya is Delhi and T — false, false. Esha is Delhi but tier G — the left side fails, and the right side saves her. The union: Asha, Chetan and Esha, 3 of 5. An unlabelled union would count Asha twice — once per test. The short-circuit, stopping at the first true, is exactly what makes the union honest.',
   },
   {
     kind: 'algorithm',
@@ -522,29 +522,29 @@ export const blocks22b: Block[] = [
       { code: '    invite = name;', note: 'the union: Asha, Chetan, Esha — 3 of 5, no member counted twice' },
       { code: '}', note: 'the statement ends' },
     ],
-    note: '|| stops at the first true: Asha is Pune, so her tier is never even asked — the census counts her once',
+    note: '|| stops at the first true. Asha is Pune, so her tier is never even asked — and the census counts her once.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The OCA register: side effects on the un-evaluated side',
-    text: 'The certification question-writers’ favourite short-circuit trick hides a side effect on the right-hand side: a method call that increments a counter, or a comparison that would crash. The program’s output then depends on how many times the right side actually ran — which the short-circuit decides. The defence is to walk the condition as Illustration 2 did: list each member, mark the left side’s value, and only then ask whether the right side ran at all. The AP exam leans on the same craft from the other side — given the condition, predict which evaluations happen — and the answer is always the pinned order: left first, right only if the left did not decide.',
+    text: 'The certification question-writers’ favourite short-circuit trick hides a side effect on the right-hand side. A method call that increments a counter. Or a comparison that would crash. The program’s output then depends on how many times the right side actually ran — and the short-circuit decides that. The defence is to walk the condition exactly as Illustration 2 did. List each member. Mark the left side’s value. Only then ask whether the right side ran at all. The AP exam leans on the same craft from the other side: given the condition, predict which evaluations happen. And the answer is always the pinned order. Left first. Right only if the left did not decide.',
   },
   {
     kind: 'para',
-    text: 'The negation operator ! completes the craft, and it comes with a readability law. Negating a condition is always legal: !(km >= 300) is true exactly for the members in training. But the direct comparison says the same thing without the negation — km < 300 — and the direct form is easier to read and harder to mis-type. The house rule: when a negated comparison has a direct twin, write the twin. De Morgan’s law lets you push negations through compound conditions — not (a and b) becomes (not a) or (not b) — and it is occasionally the honest way to simplify a condition; but the exam craft remains the same in every dress: evaluate the left, ask whether the right runs, and only then combine values.',
+    text: 'The negation operator ! completes the craft. It comes with a readability law. Negating a condition is always legal: !(km >= 300) is true exactly for the members in training. But the direct comparison says the same thing without the negation — km < 300. And the direct form is easier to read and harder to mis-type. So here is the house rule: when a negated comparison has a direct twin, write the twin. **De Morgan’s law** lets you push negations through compound conditions — not (a and b) becomes (not a) or (not b). That is occasionally the honest way to simplify a condition. But the exam craft stays the same in every dress. Evaluate the left. Ask whether the right runs. Only then combine the values.',
   },
   {
     kind: 'para',
-    text: 'One bridge closes the section. A boolean variable carries a condition; a condition powers a selection; and the same condition, asked again and again, powers the loop. That is the next census: four shapes of repetition, every one of which is a boolean question asked many times — asked before each pass in three of the shapes, and asked after each pass in the fourth, which changes everything.',
+    text: 'One bridge closes the section. A boolean variable carries a condition. A condition powers a selection. And the same condition, asked again and again, powers the loop. That is the next census: four shapes of repetition. Each one is a boolean question asked many times. In three of the shapes, the question is asked before each pass. In the fourth, it is asked after each pass — and that changes everything.',
   },
   {
     kind: 'heading',
-    text: 'The loop census: four shapes of repetition',
+    text: 'The loop census: four ways to repeat',
   },
   {
     kind: 'para',
-    text: 'A loop repeats a body while a condition holds, and one full execution of that body is called a pass — or an iteration, the word the exam boards prefer. The first shape is the while loop: while (condition) body, with the test at the top, before every pass including the first. The test’s position is the whole personality of the form: if the condition is false at the outset, the body runs zero times, and that is sometimes exactly right. The while also manages nothing for you — the index variable, if you use one, is initialised before the loop and updated inside the body, by hand, and the fee-sum walk shows the three jobs separated in space.',
+    text: 'A loop repeats a body while a condition holds. One full run of that body is called a **pass** — or an **iteration**, the word the exam boards prefer. The first shape is the **while** loop: while (condition) body, with the test at the top, before every pass including the first. The test’s position is the whole personality of the form. If the condition is false at the outset, the body runs zero times. And that is sometimes exactly right. The while also manages nothing for you. The **index variable**, if you use one, is initialised before the loop and updated inside the body, by hand. The fee-sum walk shows the three jobs separated in space.',
   },
   {
     kind: 'algorithm',
@@ -561,7 +561,7 @@ export const blocks22b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The second shape moves the test to the bottom, and the move changes the form’s guarantee. The do-while loop — do body while (condition); — runs the body first and only then asks the question, repeating while the answer is true. Because the first pass happens before any test, the do-while guarantees the body runs at least once, always. The club’s standing picture is the trek that starts before the weather check: the group sets out at dawn, walks one segment, and only at the checkpoint reads the sky — by then the segment is walked, whatever the sky says. Had the same dawn been checked at the top, a bad sky would have meant zero segments; the do-while walks one before it asks. Choose it exactly when the body must happen at least once — ask the user once, then re-ask while the answer is bad — and choose the while when zero passes is a legitimate outcome.',
+    text: 'The second shape moves the test to the bottom. That move changes the form’s guarantee. The **do-while** loop — do body while (condition); — runs the body first. Only then does it ask the question. And it repeats while the answer is true. Because the first pass happens before any test, the do-while guarantees the body runs at least once. Always. The club’s standing picture is the trek that starts before the weather check. The group sets out at dawn. It walks one segment. Only at the checkpoint does it read the sky. By then the segment is walked, whatever the sky says. Had the same dawn been checked at the top, a bad sky would have meant zero segments. The do-while walks one before it asks. So choose it exactly when the body must happen at least once — ask the user once, then re-ask while the answer is bad. And choose the while when zero passes is a legitimate outcome. One question, one walk — the whole difference is where the question sits.',
   },
   {
     kind: 'algorithm',
@@ -578,7 +578,7 @@ export const blocks22b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The third shape gathers the while’s three jobs into one header. The classic for loop — for (init; test; update) body — runs the init once, before anything; tests before every pass; and runs the update after every pass. Read the header as three labelled slots and the loop stops being mysterious: it is the while of the fee sum with the bookkeeping gathered where the eye finds it. The fee sum in for dress traces to the identical 10,400 — the same five additions, the same accumulator — and the declared index has a bonus honesty: a variable declared in the header lives only inside the loop, so two consecutive loops may each declare their own i without a word of complaint from the compiler.',
+    text: 'The third shape gathers the while’s three jobs into one header. The classic **for** loop — for (init; test; update) body — runs the init once, before anything. It tests before every pass. And it runs the update after every pass. Read the header as three labelled slots, and the loop stops being mysterious. It is the while of the fee sum, with the bookkeeping gathered where the eye finds it. The fee sum in for dress traces to the identical 10,400 — the same five additions, the same accumulator. And the declared index has a bonus honesty. A variable declared in the header lives only inside the loop. So two consecutive loops may each declare their own i, without a word of complaint from the compiler.',
   },
   {
     kind: 'algorithm',
@@ -594,12 +594,12 @@ export const blocks22b: Block[] = [
   },
   {
     kind: 'figure',
-    caption: 'The loop census plate: the four loop shapes side by side. The while tests at the top — the gate is checked before every pass, so the body may run zero times. The do-while runs its body before its bottom test — at least once, always. The classic for gathers init, test and update into one header — the counted walk. The for-each drops the index entirely and visits each of the five km values (412 · 265 · 388 · 154 · 301) once. Each panel carries the syntax shape above its flow glyph and its one-line honesty below.',
+    caption: 'The loop census plate: the four loop shapes, side by side. The while tests at the top — the gate is checked before every pass, so the body may run zero times. The do-while runs its body before its bottom test — at least once, always. The classic for gathers init, test and update into one header — the counted walk. The for-each drops the index entirely and visits each of the five km values (412 · 265 · 388 · 154 · 301) once. Each panel shows its syntax shape, its flow glyph, and its one-line honesty below.',
     svg: jav22LoopsSvg(),
   },
   {
     kind: 'para',
-    text: 'The fourth shape owns the walking so you can own the visiting. The for-each loop — for (type v : array) body — walks every element of an array in order, handing each to the body as v, with no index anywhere: no init, no test, no update, no off-by-one to commit. It is the natural reader of the club’s columns, and the km walk is its census: the loop visits 412, then 265, then 388, then 154, then 301 — five passes, one value per pass, and not a counter in sight. Lesson 2.4 owns arrays whole, including the two-dimensional trips matrix this form cannot reach; the census here needs only the promise that when you have no index-work to do, the form without the index is the honest choice.',
+    text: 'The fourth shape owns the walking, so you can own the visiting. The **for-each** loop — for (type v : array) body — walks every element of an array in order. It hands each one to the body as v. And there is no index anywhere. No init. No test. No update. No off-by-one to commit. It is the natural reader of the club’s columns, and the km walk is its census. The loop visits 412, then 265, then 388, then 154, then 301. Five passes, one value per pass, and not a counter in sight. Lesson 2.4 owns arrays whole, including the two-dimensional trips matrix this form cannot reach. The census here needs only the promise: when you have no index-work to do, the form without the index is the honest choice.',
   },
   {
     kind: 'algorithm',
@@ -614,7 +614,7 @@ export const blocks22b: Block[] = [
   },
   {
     kind: 'table',
-    caption: 'the loop census — the four forms compared on the honest axes',
+    caption: 'the loop census — the four forms compared on their honest axes',
     head: ['Form', 'Test position', 'Minimum runs', 'Index', 'The honest use'],
     rows: [
       ['while', 'top — before each pass', '0', 'you manage it, by hand', 'repeat while some state holds'],
@@ -625,7 +625,7 @@ export const blocks22b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Two statements interrupt a loop from inside, and both are exam favourites. The break statement exits the loop entirely — control lands on the first statement after the loop, mid-pass, no questions asked. The continue statement skips the rest of the current pass: in a while it jumps straight back to the test, and in a for it jumps to the update slot first — a small difference that changes every trace. The club’s early find shows break at work: walk the km column looking for the first member past the fitness line, and the loop stops after one test, because Asha’s 412 is first. The guides count shows continue: skip every member who is not a guide, and count the rest.',
+    text: 'Two statements interrupt a loop from inside. Both are exam favourites. The **break** statement exits the loop entirely — control lands on the first statement after the loop, mid-pass, no questions asked. The **continue** statement skips the rest of the current pass. In a while, it jumps straight back to the test. In a for, it jumps to the update slot first. A small difference, and it changes every trace. The club’s early find shows break at work. Walk the km column looking for the first member past the fitness line. The loop stops after one test, because Asha’s 412 is first. The guides count shows continue. Skip every member who is not a guide, and count the rest.',
   },
   {
     kind: 'algorithm',
@@ -657,7 +657,7 @@ export const blocks22b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Inside a nest, an unlabelled break leaves only the innermost loop, and sometimes that is not enough. Java’s answer is the labeled break: name an outer loop with an identifier and a colon, then write break with that label to leave both loops at once. The club’s pair walk — every member against every trail, the walk section 5 traces — is the standing case: the moment some pair is impossible, say a storm has closed a trail for a member, the walk is over entirely, not merely the inner pass. Chapter 1 priced the design bet behind this: goto is reserved in the grammar and never used — no jumps into blocks, ever — and the labeled break is the one sanctioned door out of a nest, one that can only jump forward and only out, never in.',
+    text: 'Inside a nest, an unlabelled break leaves only the innermost loop. Sometimes that is not enough. Java’s answer is the **labeled break**. Name an outer loop with an identifier and a colon. Then write break with that label, and you leave both loops at once. The club’s pair walk — every member against every trail, the walk section 5 traces — is the standing case. The moment some pair is impossible, say a storm has closed a trail for a member, the walk is over entirely. Not merely the inner pass. Chapter 1 priced the design bet behind this: goto is reserved in the grammar and never used. No jumps into blocks, ever. The labeled break is the one sanctioned door out of a nest. It can only jump forward, and only out — never in.',
   },
   {
     kind: 'algorithm',
@@ -678,19 +678,19 @@ export const blocks22b: Block[] = [
   {
     kind: 'callout',
     tone: 'warn',
-    title: 'The infinite loop, and the floating-point test that feeds it',
-    text: 'An infinite loop is a loop whose condition never turns false, and the commonest cause is the smallest: a forgotten update, or an update that moves the wrong variable. The second cause is subtler and pinned by lesson 2.1: testing doubles with ==. A loop written for (double x = 0; x != 10; x += 0.1) may never end, because 0.1 has no exact binary representation — the arithmetic drifts, and x never equals 10 exactly. The binary honesty is pinned: 0.1 + 0.2 evaluates to 0.30000000000000004, not 0.3 — so never test doubles with == in a loop condition. Count with ints; when you must walk with doubles, test with < or <= against a bound, and even then expect the last step to be approximate.',
+    title: 'The infinite loop — and the floating-point test that feeds it',
+    text: 'An **infinite loop** is a loop whose condition never turns false. The commonest cause is the smallest one: a forgotten update. Or an update that moves the wrong variable. The second cause is subtler, and lesson 2.1 pinned it: testing doubles with ==. A loop written for (double x = 0; x != 10; x += 0.1) may never end. Why? 0.1 has no exact binary representation — the arithmetic drifts, and x never equals 10 exactly. The binary honesty is pinned: 0.1 + 0.2 evaluates to 0.30000000000000004, not 0.3. So never test doubles with == in a loop condition. Count with ints. When you must walk with doubles, test with < or <= against a bound. And even then, expect the last step to be approximate.',
   },
   {
     kind: 'para',
-    text: 'The census is counted: four loop forms, two interruption statements, one labeled escape — and every form walked on the club’s own numbers. What remains is to run the whole spine end to end: the fee ledger traced variable by variable, the city census that puts a selection inside a loop, the pair walk that nests two loops into fifteen lines, and the two traps — off-by-one and the crash after a correct sum — that an honest chapter has to price.',
+    text: 'The census is counted. Four loop forms. Two interruption statements. One labeled escape. And every form walked on the club’s own numbers. What remains is to run the whole spine end to end. The fee ledger, traced variable by variable. The city census, which puts a selection inside a loop. The pair walk, which nests two loops into fifteen lines. And the two traps — off-by-one, and the crash after a correct sum — that an honest chapter has to price. Take a breath. You have now met every shape of repetition.',
   },
   {
     kind: 'terms',
     items: [
       {
         term: 'Short-circuit evaluation',
-        def: 'The guarantee that && stops at its first false operand and || stops at its first true operand — the remaining side is never evaluated. A promise to build guards on, not an optimisation to ignore.',
+        def: 'The guarantee that && stops at its first false operand and || stops at its first true operand — the remaining side is never evaluated. In simple words: a promise to build guards on, not an optimisation to ignore.',
       },
       {
         term: 'Guard',
@@ -848,24 +848,24 @@ function jav22GridSvg(): string {
 export const blocks22c: Block[] = [
   {
     kind: 'heading',
-    text: 'The worked spine: the census end to end',
+    text: 'The worked spine: the census, end to end',
   },
   {
     kind: 'para',
-    text: 'A census counted in pieces still has to run as one program, and this section runs the club’s whole spine end to end: the fee ledger traced variable by variable, the city census that puts a selection inside a loop, and the pair walk that nests two loops into fifteen printed lines. Each walk is small, but each is the full grammar of the lesson in motion — a loop carrying a condition, a selection inside a repetition, a repetition inside a repetition. The chapter’s standing rule applies with full force here: every number below is pinned, and every count can be checked by adding the arms.',
+    text: 'A census counted in pieces still has to run as one program. This section runs the club’s whole spine end to end. The fee ledger, traced variable by variable. The city census, which puts a selection inside a loop. And the pair walk, which nests two loops into fifteen printed lines. Each walk is small. But each is the full grammar of the lesson in motion. A loop carrying a condition. A selection inside a repetition. A repetition inside a repetition. The chapter’s standing rule applies with full force here: every number below is pinned, and every count can be checked by adding the arms. Ready? We will walk slowly, one program at a time.',
   },
   {
     kind: 'figure',
-    caption: 'The fee-sum loop traced pass by pass. The accumulator total starts at 0 before the first pass; each pass reads one fee — 2,400 · 1,800 · 2,000 · 1,800 · 2,400 — and the running total climbs 2,400 → 4,200 → 6,200 → 8,000 → 10,400, the final box highlighted. The invariant holds at every pass boundary: after pass k, total carries the sum of the first k fees.',
+    caption: 'The fee-sum loop traced pass by pass. The accumulator total starts at 0 before the first pass. Each pass reads one fee — 2,400 · 1,800 · 2,000 · 1,800 · 2,400 — and the running total climbs 2,400 → 4,200 → 6,200 → 8,000 → 10,400, with the final box highlighted. The invariant holds at every pass boundary: after pass k, total carries the sum of the first k fees.',
     svg: jav22TraceSvg(),
   },
   {
     kind: 'para',
-    text: 'The trace deserves one more reading, because it is the same walk in three costumes. The for-each version of the opening — traced in Illustration 1 — states the pattern once and lets the loop manage the walking. The while version of the loop census manages the index by hand across three separate places. The for version gathers the same three jobs into one header. All three reach the identical 10,400 through the identical five additions, because the accumulator’s invariant belongs to the walk, not to the costume: after pass k, total holds the sum of the first k fees. When an exam hands you a loop in any of the three dresses, the loop table — one row per pass, total before and after — is the trace that answers it.',
+    text: 'The trace deserves one more reading, because it is the same walk in three costumes. The for-each version of the opening — traced in Illustration 1 — states the pattern once and lets the loop manage the walking. The while version of the loop census manages the index by hand, across three separate places. The for version gathers the same three jobs into one header. All three reach the identical 10,400 through the identical five additions. Why? The accumulator’s invariant belongs to the walk, not to the costume: after pass k, total holds the sum of the first k fees. So when an exam hands you a loop in any of the three dresses, here is the tool. The loop table — one row per pass, total before and after — is the trace that answers it.',
   },
   {
     kind: 'para',
-    text: 'The city census is the spine’s next vertebra, and it is the shape that runs every honest count in the book: a selection inside an iteration. For each member, ask which city, and add one to that city’s counter. The condition carries the lesson’s bridge law — cities are strings, so the test is equals, never == — and the chain carries the else-if law: exactly one arm per member. Walk it and count: Asha is Pune and Chetan is Pune — two; Divya is Delhi and Esha is Delhi — two; Bala is Nashik — one. The three counters sum to five, the roster’s size, which is the checkable law of any census.',
+    text: 'The city census is the spine’s next vertebra. It is the shape that runs every honest count in the book: a selection inside an iteration. For each member, ask which city. Then add one to that city’s counter. The condition carries the lesson’s bridge law — cities are strings, so the test is equals, never ==. And the chain carries the else-if law: exactly one arm per member. Walk it and count. Asha is Pune and Chetan is Pune — two. Divya is Delhi and Esha is Delhi — two. Bala is Nashik — one. Now check the census: the three counters sum to five, the roster’s size. That is the checkable law of any census.',
   },
   {
     kind: 'algorithm',
@@ -882,7 +882,7 @@ export const blocks22c: Block[] = [
   },
   {
     kind: 'table',
-    caption: 'the city census — the program’s output, filed by the roster keeper',
+    caption: 'the city census — the program’s output, as filed by the roster keeper',
     head: ['City', 'Members', 'Count'],
     rows: [
       ['Pune', 'Asha, Chetan', '2'],
@@ -892,7 +892,7 @@ export const blocks22c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'The pair walk nests one loop inside another, and the census it produces is the chapter’s bridge to two dimensions. The club plans a season survey: every member rates every trail, so the program must print every member–trail pair. The outer loop fixes the member; the inner loop walks all three trails; the body prints one pair. The order is row-major — the inner loop runs to completion for each outer pass — and the count is the multiplication the census loves: 5 members × 3 trails = 15 pairs, 15 lines, the inner body running 15 times while the outer runs 5. Lesson 2.4 walks the trips matrix — three trails by two years, the 23-trip census of chapter 1 — in exactly this shape; here the walk is earned on names first.',
+    text: 'The pair walk nests one loop inside another. The census it produces is the chapter’s bridge to two dimensions. The club plans a season survey: every member rates every trail. So the program must print every member–trail pair. The outer loop fixes the member. The inner loop walks all three trails. The body prints one pair. The order is row-major — the inner loop runs to completion for each outer pass. And the count is the multiplication the census loves: 5 members × 3 trails = 15 pairs, 15 lines. The inner body runs 15 times while the outer runs 5. Lesson 2.4 walks the trips matrix — three trails by two years, the 23-trip census of chapter 1 — in exactly this shape. Here the walk is earned on names first.',
   },
   {
     kind: 'algorithm',
@@ -910,7 +910,7 @@ export const blocks22c: Block[] = [
   },
   {
     kind: 'table',
-    caption: 'the pair walk’s output — all 15 lines, row-major',
+    caption: 'the pair walk’s output — all 15 lines, in row-major order',
     head: ['Line', 'Pair', 'Line', 'Pair'],
     rows: [
       ['1', 'Asha — Kalsubai', '9', 'Chetan — Rajgad'],
@@ -925,7 +925,7 @@ export const blocks22c: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Every census must price its traps, and the loop census owns two that the exams never tire of. The first is the off-by-one: a 5-slot ledger offers exactly the indices 0 through 4, and a loop that lets the index reach 5 reads one slot past the end. Java does not guess at the sixth fee — it throws ArrayIndexOutOfBoundsException, the run-time honesty that polices the index law, and lesson 2.1’s two-worlds lecture is worth one more recitation here: the array knows its own length, and the honest loop asks it. The second trap is quieter: a semicolon placed immediately after a for header gives the loop an empty body — the header runs its full count doing nothing, and the intended body executes exactly once, after the loop is over. The compiler accepts both traps; only the reading catches them.',
+    text: 'Every census must price its traps. The loop census owns two, and the exams never tire of either. The first is the **off-by-one**. A 5-slot ledger offers exactly the indices 0 through 4. A loop that lets the index reach 5 reads one slot past the end. Java does not guess at the sixth fee. It throws **ArrayIndexOutOfBoundsException** — the run-time honesty that polices the index law. And lesson 2.1’s two-worlds lecture is worth one more recitation here: the array knows its own length, and the honest loop asks it. The second trap is quieter. A semicolon placed immediately after a for header gives the loop an empty body. The header runs its full count doing nothing. Then the intended body executes exactly once, after the loop is over. The compiler accepts both traps. Only the reading catches them. So read slowly. That is the whole defence.',
   },
   {
     kind: 'algorithm',
@@ -941,25 +941,25 @@ export const blocks22c: Block[] = [
   {
     kind: 'callout',
     tone: 'warn',
-    title: 'The trap census: how to catch an off-by-one before the machine does',
-    text: 'Walk the boundary by hand before you run the loop: what is the first index, what is the last index the test admits, and does the array offer that last one? On five slots, i < 5 admits 0 through 4 — honest; i <= 5 admits 0 through 5 — one too many, and the crash comes after the sum is already correct, which is the trap’s cruelty. The semicolon trap yields to the same discipline: read the for header aloud and ask what its body is — if the answer is "the empty statement", the brace you meant to open is being eaten by a semicolon. Both traps are invisible to the compiler and obvious on paper, which is why the exam boards love them.',
+    title: 'The trap census: catch the off-by-one before the machine does',
+    text: 'Walk the boundary by hand before you run the loop. Ask three tiny questions. What is the first index? What is the last index the test admits? Does the array offer that last one? On five slots, i < 5 admits 0 through 4 — honest. i <= 5 admits 0 through 5 — one too many. And the crash comes after the sum is already correct. That is the trap’s cruelty. The semicolon trap yields to the same discipline. Read the for header aloud, and ask what its body is. If the answer is "the empty statement", the brace you meant to open is being eaten by a semicolon. Both traps are invisible to the compiler and obvious on paper. That is why the exam boards love them.',
   },
   {
     kind: 'para',
-    text: 'The spine closes, and the club’s ledger can now do everything the season asked: it decides who guides (the switch), who trains (the ternary), who leads (the short-circuit), and it sums the fees (the loop, traced), counts the cities (the census), and prints the survey pairs (the nest). Lesson 2.3 takes the machine’s favourite material in hand: strings — the immutability law, equals against ==, the literal pool, substring and indexOf, and the builder that spares the loop its discarded temporaries. The door is already visible from here: every loop this lesson printed used string concatenation inside a println, and lesson 2.3 will show exactly what that line costs and how the builder makes the pair walk honest.',
+    text: 'The spine closes. The club’s ledger can now do everything the season asked. It decides who guides (the switch), who trains (the ternary), and who leads (the short-circuit). It sums the fees (the loop, traced), counts the cities (the census), and prints the survey pairs (the nest). Next, lesson 2.3 takes the machine’s favourite material in hand: strings. The immutability law. equals against ==. The literal pool. substring and indexOf. And the builder that spares the loop its discarded temporaries. The door is already visible from here. Every loop this lesson printed used string concatenation inside a println. Lesson 2.3 will show exactly what that line costs, and how the builder makes the pair walk honest. You are ready for it.',
   },
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The AP and OCA lens, recited for this seat',
-    text: 'AP Computer Science A rides this seat as Unit 3 — Boolean expressions and if statements — and Unit 4 — iteration: the if/else chains, the compound conditions with their short-circuit, the while and for traces, and the 2D array walks that Unit 4 hands to this chapter’s lesson 2.4. The OCA register’s predict-the-output set lives on three constructions from this lesson: the loop with the off-by-one boundary, the switch with a missing break, and the compound condition whose right-hand side never runs. The standing craft for all three: draw the loop table, one row per pass, total before and after; list the case arms in order and mark which breaks exist; evaluate the left side, then ask whether the right side even runs. The census took the trouble to pin every one of those numbers; the exam simply asks you to walk them.',
+    text: 'AP Computer Science A rides this seat as Unit 3 — Boolean expressions and if statements — and Unit 4 — iteration. That means the if/else chains, the compound conditions with their short-circuit, the while and for traces, and the 2D array walks that Unit 4 hands to this chapter’s lesson 2.4. The OCA register’s predict-the-output set lives on three constructions from this lesson. The loop with the off-by-one boundary. The switch with a missing break. And the compound condition whose right-hand side never runs. The standing craft is the same for all three. Draw the loop table — one row per pass, total before and after. List the case arms in order, and mark which breaks exist. Evaluate the left side, then ask whether the right side even runs. The census took the trouble to pin every one of those numbers. The exam simply asks you to walk them. And you have already walked every one of them in this lesson.',
   },
   {
     kind: 'quiz',
     title: 'Check yourself',
     items: [
       {
-        q: 'The clerk walks the threshold test if (age >= 30) over the roster ages 34 · 28 · 41 · 25 · 31. Which members does the if arm count, and how many are they?',
+        q: 'The clerk walks the threshold test if (age >= 30) over the roster ages 34 · 28 · 41 · 25 · 31. Which members does the if arm count? How many are they?',
         options: [
           'Asha (34), Chetan (41) and Esha (31) — 3 of 5.',
           'Asha (34) and Chetan (41) — 2 of 5, because the test reads age > 30 strictly and Esha’s 31 misses it.',
@@ -968,10 +968,10 @@ export const blocks22c: Block[] = [
           'Bala (28) and Divya (25) — 2 of 5, because these are the members the condition claims.',
         ],
         answer: 0,
-        explain: 'Option 0 is the pinned census: >= includes the boundary, so 34, 41 and 31 all pass and the if arm counts exactly 3 of 5. Option 1 misreads the operator — the test is >=, not >, so Esha’s 31 is included, not excluded. Option 2 changes the threshold: being 25 or older is not being 30 or older; Bala and Divya fail the actual test. Option 3 swaps in a different census — past 40 is the veteran band of the else-if ladder, not this condition, and Asha and Esha pass the threshold too. Option 4 counts the complement: Bala and Divya are the members the test rejects — the else arm’s population, not the if arm’s.',
+        explain: 'Option 0 is the pinned census: >= includes the boundary, so 34, 41 and 31 all pass. The if arm counts exactly 3 of 5. Option 1 misreads the operator. The test is >=, not >, so Esha’s 31 is included, not excluded. Option 2 changes the threshold. Being 25 or older is not being 30 or older; Bala and Divya fail the actual test. Option 3 swaps in a different census. Past 40 is the veteran band of the else-if ladder, not this condition — and Asha and Esha pass the threshold too. Option 4 counts the complement. Bala and Divya are the members the test rejects — the else arm’s population, not the if arm’s.',
       },
       {
-        q: 'Bala’s km is 265. What does the line String status = (km >= 300) ? "fit" : "training"; place in status, and why?',
+        q: 'Bala’s km is 265. What does the line String status = (km >= 300) ? "fit" : "training"; place in status? And why?',
         options: [
           'It places "fit", because the ternary tests km > 0 and every walker is above 0.',
           'It places "training", because 265 >= 300 is false, and a false condition yields the ternary’s second arm.',
@@ -980,7 +980,7 @@ export const blocks22c: Block[] = [
           'The line does not compile, because a ternary must sit inside an else-if chain.',
         ],
         answer: 1,
-        explain: 'Option 1 is the pinned pair: 265 fails the test and the false arm "training" becomes the value — Bala is the pinned training member. Option 0 invents a different condition: the test is km >= 300, and only that test decides. Option 2 invents rounding: comparisons never round, and 265 stays 35 short of the line. Option 3 confuses the forms: the ternary is the fifth selection form precisely because it IS an expression — it yields a value, which is exactly why the assignment works. Option 4 inverts the truth: the ternary stands alone wherever an expression is legal, and needs no else-if chain around it.',
+        explain: 'Option 1 is the pinned pair: 265 fails the test, and the false arm "training" becomes the value — Bala is the pinned training member. Option 0 invents a different condition. The test is km >= 300, and only that test decides. Option 2 invents rounding. Comparisons never round, and 265 stays 35 short of the line. Option 3 confuses the forms. The ternary is the fifth selection form precisely because it IS an expression — it yields a value, and that is exactly why the assignment works. Option 4 inverts the truth. The ternary stands alone wherever an expression is legal, and it needs no else-if chain around it.',
       },
       {
         q: 'The compound condition tier == ’G’ && km > 350 is evaluated for Bala (tier T, km 265). What does Java actually do?',
@@ -992,10 +992,10 @@ export const blocks22c: Block[] = [
           'The left side is false, so the right side is never evaluated — the whole is false, and the 265 is never even read.',
         ],
         answer: 4,
-        explain: 'Option 4 is the short-circuit guarantee: tier == ’G’ is false for Bala, && stops at the first false, and the km side never runs — the pinned walk of the guides census. Option 0 gets the value but misses the mechanism: both sides do NOT run; evaluation stops at the left, which is the entire point the examiners test. Option 1 doubles the error by inventing a comparison with 0 that appears nowhere in the condition. Option 2 misstates the left side: Bala’s tier is T, not G, so the left is false and the right side has nothing to save. Option 3 invents a rule: char is a primitive that holds its value — code 84 against 71 — and == compares it honestly.',
+        explain: 'Option 4 is the short-circuit guarantee: tier == ’G’ is false for Bala. So && stops at the first false, and the km side never runs — the pinned walk of the guides census. Option 0 gets the value but misses the mechanism. Both sides do NOT run. Evaluation stops at the left, which is the entire point the examiners test. Option 1 doubles the error by inventing a comparison with 0 that appears nowhere in the condition. Option 2 misstates the left side. Bala’s tier is T, not G, so the left is false and the right side has nothing to save. Option 3 invents a rule. char is a primitive that holds its value — code 84 against 71 — and == compares it honestly.',
       },
       {
-        q: 'Which loop form guarantees that its body runs at least once, and why?',
+        q: 'Which loop form guarantees that its body runs at least once? And why?',
         options: [
           'while — the test sits at the top and opens the gate for the body each time.',
           'for — the init slot runs before anything, and the body follows it.',
@@ -1004,7 +1004,7 @@ export const blocks22c: Block[] = [
           'All four — every Java loop runs its body at least once by law.',
         ],
         answer: 2,
-        explain: 'Option 2 is the body-first honesty: do runs the body, then while asks — one pass is guaranteed before the first question, the trek that starts before the weather check. Option 0 names the form whose honesty is the opposite: while tests first, so a false condition at the outset means zero passes. Option 1 confuses the init with the body: the init slot runs once, but the test still gates the body, which may run zero times. Option 3 invents a guarantee arrays do not make — an array can be empty, and a for-each over it runs zero passes. Option 4 contradicts the census: while, for and for-each can all run zero passes; only do-while cannot.',
+        explain: 'Option 2 is the body-first honesty: do runs the body, then while asks. One pass is guaranteed before the first question — the trek that starts before the weather check. Option 0 names the form whose honesty is the opposite. while tests first, so a false condition at the outset means zero passes. Option 1 confuses the init with the body. The init slot runs once, but the test still gates the body, which may run zero times. Option 3 invents a guarantee arrays do not make. An array can be empty, and a for-each over it runs zero passes. Option 4 contradicts the census: while, for and for-each can all run zero passes. Only do-while cannot.',
       },
       {
         q: 'The clerk traces the fee-sum loop over the ledger 2,400 · 1,800 · 2,000 · 1,800 · 2,400, starting the accumulator at 0. What is printed?',
@@ -1016,7 +1016,7 @@ export const blocks22c: Block[] = [
           '10,400 — 2,400 + 1,800 + 2,000 + 1,800 + 2,400, the five passes of the loop table.',
         ],
         answer: 4,
-        explain: 'Option 4 is the pinned sum: the accumulator absorbs all five fees in order — 2,400, then 4,200, then 6,200, then 8,000, then 10,400 — and the loop prints 10,400. Option 0 is the honest price of stopping one pass early: the first four fees sum to 8,000, robbing Esha — but the loop walks all five. Option 1 invents rounding: integer addition is exact, and no accumulator rounds anything. Option 2 assumes an even ledger: only Asha and Esha pay 2,400; the other three pay 1,800, 2,000 and 1,800. Option 3 reads the wrong column: 1,520 is the km column’s famous sum — the fee column is the one being walked here.',
+        explain: 'Option 4 is the pinned sum: the accumulator absorbs all five fees in order — 2,400, then 4,200, then 6,200, then 8,000, then 10,400 — and the loop prints 10,400. Option 0 is the honest price of stopping one pass early. The first four fees sum to 8,000, robbing Esha — but the loop walks all five. Option 1 invents rounding. Integer addition is exact, and no accumulator rounds anything. Option 2 assumes an even ledger. Only Asha and Esha pay 2,400; the other three pay 1,800, 2,000 and 1,800. Option 3 reads the wrong column. 1,520 is the km column’s famous sum — the fee column is the one being walked here.',
       },
     ],
   },
@@ -1028,24 +1028,24 @@ export const blocks22c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'Write the threshold test that decides the senior cohort (age >= 30), walk it over the roster ages 34 · 28 · 41 · 25 · 31, and give the census: who is counted, who is not, and how many of each.',
+            q: 'Write the threshold test that decides the senior cohort (age >= 30). Walk it over the roster ages 34 · 28 · 41 · 25 · 31. Then give the census: who is counted, who is not, and how many of each.',
             solution: [
               'Take the five pinned ages in roster order — Asha 34, Bala 28, Chetan 41, Divya 25, Esha 31 — with the condition a >= 30 asked once per member.',
               'So, Asha: 34 >= 30 is true — counted. Bala: 28 >= 30 is false — skipped.',
               'Now, Chetan: 41 >= 30 is true — counted. Divya: 25 >= 30 is false — skipped. Esha: 31 >= 30 is true, because >= includes the boundary — counted.',
-              'Check the two arms against each other: the if arm holds Asha, Chetan and Esha — 3 of 5; the members the test rejects, Bala and Divya, are the else arm’s population — 2 of 5.',
-              'Hence the census: 3 of 5 senior and 2 of 5 under thirty, and 3 + 2 = 5 — every member answers the question exactly once, the checkable law of a branch.',
+              'Check the two arms against each other. The if arm holds Asha, Chetan and Esha — 3 of 5. The members the test rejects, Bala and Divya, are the else arm’s population — 2 of 5.',
+              'Hence the census: 3 of 5 senior and 2 of 5 under thirty, and 3 + 2 = 5. Every member answers the question exactly once — the checkable law of a branch.',
             ],
             answer: 'The senior cohort: Asha (34), Chetan (41), Esha (31) — 3 of 5; under 30: Bala (28), Divya (25) — 2 of 5.',
           },
           {
-            q: 'The clerk labels every member with String status = (km >= 300) ? "fit" : "training";. Walk the km column 412 · 265 · 388 · 154 · 301, give each member’s label, and give the census of the two labels.',
+            q: 'The clerk labels every member with String status = (km >= 300) ? "fit" : "training";. Walk the km column 412 · 265 · 388 · 154 · 301. Give each member’s label. Then give the census of the two labels.',
             solution: [
               'Take the condition first: km >= 300 — a boolean expression, so the ternary yields its first arm ("fit") when it is true and its second arm ("training") when it is false.',
               'So, Asha: 412 >= 300 is true — "fit". Bala: 265 >= 300 is false — "training", the pinned pair.',
               'Now, Chetan: 388 >= 300 is true — "fit". Divya: 154 >= 300 is false — "training".',
               'Check Esha, the boundary case: 301 >= 300 is true — "fit", by a single kilometre over the line.',
-              'Hence the census: fit — Asha, Chetan, Esha (3 of 5); training — Bala, Divya (2 of 5); and 3 + 2 = 5 — the ternary chose an arm for every member in one expression.',
+              'Hence the census: fit — Asha, Chetan, Esha (3 of 5); training — Bala, Divya (2 of 5); and 3 + 2 = 5. The ternary chose an arm for every member in one expression.',
             ],
             answer: 'Asha fit · Bala training · Chetan fit · Divya training · Esha fit — 3 fit, 2 training.',
           },
@@ -1055,7 +1055,7 @@ export const blocks22c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'Walk the compound condition tier == ’G’ && km > 350 over all five members. For each member, say whether the right-hand side is evaluated at all; then give the census — how many members make the whole condition true, and how many times does the right-hand test actually run?',
+            q: 'Walk the compound condition tier == ’G’ && km > 350 over all five members. For each member, say whether the right-hand side is evaluated at all. Then give the census: how many members make the whole condition true, and how many times does the right-hand test actually run?',
             solution: [
               'Take the left side first, always: tier == ’G’ — a char comparison, honest for primitives — because && evaluates its left side before anything else can happen.',
               'So, Asha (G): the left side is true, so the right side RUNS — 412 > 350 is true, and the whole && is true.',
@@ -1072,13 +1072,13 @@ export const blocks22c: Block[] = [
             ],
           },
           {
-            q: 'The Rajgad walk comes in two dresses: a while version that checks the sky before setting out, and a do-while version that sets out before checking. The dawn sky is already bad — the condition is false at the start. How many trail segments does each version walk, and what does the difference teach about the two forms?',
+            q: 'The Rajgad walk comes in two dresses. The while version checks the sky before setting out. The do-while version sets out before checking. The dawn sky is already bad — the condition is false at the start. How many trail segments does each version walk? And what does the difference teach about the two forms?',
             solution: [
               'Take the two shapes honestly: the while tests at the top — the gate is checked before every pass including the first; the do-while runs the body first and tests at the bottom.',
               'So, the while version: the condition is false before the first pass, the gate never opens, and the body runs zero times — 0 segments walked.',
               'Now, the do-while version: the body runs BEFORE any test — the club sets out — so one segment is walked; only then does the bottom test see the bad sky and end the loop.',
               'Check the guarantee: the do-while’s minimum is one execution of the body, by construction — the pinned body-first honesty — while the while’s minimum is zero.',
-              'Hence: while walks 0 segments, do-while walks exactly 1 — and the lesson is the choice rule: use do-when the body must happen at least once (ask once, then re-ask), and while when zero passes is a legitimate outcome.',
+              'Hence: while walks 0 segments, do-while walks exactly 1. And the lesson is the choice rule: use do-when the body must happen at least once (ask once, then re-ask), and while when zero passes is a legitimate outcome.',
             ],
             answer: 'The while walks 0 segments; the do-while walks exactly 1 — the test’s position decides, and that is each form’s guarantee.',
           },
@@ -1088,13 +1088,13 @@ export const blocks22c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'The pair walk nests two classic for loops: the outer runs over the 5 members (Asha, Bala, Chetan, Divya, Esha), the inner over the 3 trails (Kalsubai, Harishchandragad, Rajgad), printing one line per pair. How many lines print, in what order, and which line number is Bala × Rajgad?',
+            q: 'The pair walk nests two classic for loops. The outer runs over the 5 members (Asha, Bala, Chetan, Divya, Esha). The inner runs over the 3 trails (Kalsubai, Harishchandragad, Rajgad). One line prints per pair. How many lines print, in what order, and which line number is Bala × Rajgad?',
             solution: [
               'Take the shape: for each member the inner loop walks all 3 trails before the outer loop advances — the row-major order, rows by members, columns by trails.',
               'So, the count: 5 members × 3 trails = 15 pairs = 15 lines — the inner body runs 15 times, the outer 5.',
               'Now, the order into Bala’s row: Asha’s three lines print first — Kalsubai (line 1), Harishchandragad (line 2), Rajgad (line 3) — then Bala × Kalsubai prints as line 4 and Bala × Harishchandragad as line 5.',
               'Check Bala × Rajgad: 3 lines complete Asha’s row, and Rajgad is Bala’s third trail — 3 + 3 = 6 — the 6th line printed.',
-              'Hence: 15 lines in row-major order, and the highlighted pair sits at line 6 — the same nested shape that will carry lesson 2.4’s trips matrix, 3 trails by 2 years.',
+              'Hence: 15 lines in row-major order, and the highlighted pair sits at line 6. The same nested shape will carry lesson 2.4’s trips matrix, 3 trails by 2 years.',
             ],
             answer: '15 lines, row-major; Bala × Rajgad is line 6 — 3 + 3 = 6.',
             figures: [
@@ -1105,13 +1105,13 @@ export const blocks22c: Block[] = [
             ],
           },
           {
-            q: 'A clerk sums the fee ledger with for (int i = 0; i <= 5; i++) { total = total + fees[i]; } over the 5-slot fee array (2,400 · 1,800 · 2,000 · 1,800 · 2,400), starting total at 0. What happens on the sixth pass, what is the honest fix, and what would the fixed loop print?',
+            q: 'A clerk sums the fee ledger with for (int i = 0; i <= 5; i++) { total = total + fees[i]; } over the 5-slot fee array (2,400 · 1,800 · 2,000 · 1,800 · 2,400), starting total at 0. What happens on the sixth pass? What is the honest fix? And what would the fixed loop print?',
             solution: [
               'Take the loop’s test honestly: i <= 5 lets the index reach 5 — but a 5-slot array offers exactly the indices 0 through 4, and index 5 is one past the end.',
               'So, the five honest passes run first: i = 0 through 4 read 2,400, 1,800, 2,000, 1,800, 2,400 — the total reaches 10,400 with all five fees absorbed.',
               'Now, the sixth pass: i = 5 still satisfies 5 <= 5, so the loop does not leave — it reads fees[5], and the array throws ArrayIndexOutOfBoundsException.',
               'Check the fix: stop at the last honest index — i < 5 — or, better, i < fees.length, the form that asks the array for its own size, which lesson 2.4 owns.',
-              'Hence the fixed loop prints 10,400 — the pinned sum — and the trap’s price is now named: an off-by-one is not a wrong total, it is a crash that arrives after the total is already correct.',
+              'Hence the fixed loop prints 10,400 — the pinned sum. And the trap’s price is now named: an off-by-one is not a wrong total, it is a crash that arrives after the total is already correct.',
             ],
             answer: 'The sixth pass reads fees[5] and throws ArrayIndexOutOfBoundsException; the fix is i < 5 (or i < fees.length); the fixed loop prints 10,400.',
           },
@@ -1207,11 +1207,11 @@ export const lesson22: Lesson = {
     'the switch fall-through trap in the old form and the default as the honest else',
   ],
   objectives: [
-    'walk the roster through the age-30 branch and name both arms',
-    'trace a fee-sum loop in a variable table, iteration by iteration',
-    'predict when the right side of && never runs',
-    'choose the loop shape for the trek-before-weather check and the gate-checked climb',
-    'read a nested loop and count its printed lines before running it',
+    'you can walk the roster through the age-30 branch and name both arms',
+    'you can trace a fee-sum loop in a variable table, one pass at a time',
+    'you can predict when the right side of && never runs',
+    'you can choose the loop shape for the trek-before-weather check and the gate-checked climb',
+    'you can read a nested loop and count its printed lines before running it',
   ],
   prerequisites: [
     'jav-primitives-versus-references',
