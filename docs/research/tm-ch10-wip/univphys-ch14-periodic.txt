@@ -1,0 +1,4095 @@
+
+14 Periodic Motion
+M
+
+any kinds of motion repeat themselves over and over: the vibration of a quartz
+crystal in a watch, the swinging pendulum of a grandfather clock, the sound vibrations produced by a clarinet or an organ pipe, and the back-and-forth motion of the
+pistons in a car engine. This kind of motion, called periodic motion or oscillation, is the
+subject of this chapter. Understanding periodic motion will be essential for our later study
+of waves, sound, alternating electric currents, and light.
+An object that undergoes periodic motion always has a stable equilibrium position.
+When it is moved away from this position and released, a force or torque comes into play
+to pull it back toward equilibrium. But by the time it gets there, it has picked up some kinetic energy, so it overshoots, stopping somewhere on the other side, and is again pulled
+back toward equilibrium. Picture a ball rolling back and forth in a round bowl or a pendulum that swings back and forth past its straight-down position.
+In this chapter we’ll concentrate on two simple examples of systems that can undergo
+periodic motions: spring-mass systems and pendulums. We’ll also study why oscillations
+often tend to die out with time and why some oscillations can build up to greater and
+greater displacements from equilibrium when periodically varying forces act.
+
+14.1 DESCRIBING OSCILLATION
+Figure 14.1 (next page) shows one of the simplest systems that can have periodic motion. An object with mass m rests on a frictionless horizontal guide system, such as a
+linear air track, so it can move along the x-axis only. The object is attached to a spring
+of negligible mass that can be either stretched or compressed. The left end of the spring
+is held fixed, and the right end is attached to the object. The spring force is the only
+horizontal force acting on the object; the vertical normal and gravitational forces always add to zero.
+It’s simplest to define our coordinate system so that the origin O is at the equilibrium
+position, where the spring is neither stretched nor compressed. Then x is the x-component
+of the displacement of the object from equilibrium and is also the change in the length
+of the spring. The spring exerts a force on the object with x-component Fx , and the x-­
+component of acceleration is ax = Fx >m.
+
+LEARNING OUTCOMES
+In this chapter, you’ll learn...
+14.1 How to describe oscillations in terms
+of amplitude, period, frequency, and
+­
+angular frequency.
+14.2 How to do calculations with simple
+harmonic motion, an important type of
+oscillation.
+14.3 How to use energy concepts to analyze
+simple harmonic motion.
+14.4 How to apply the ideas of simple
+­harmonic motion to different physical
+situations.
+14.5 How to analyze the motions of a simple
+pendulum.
+14.6 What a physical pendulum is, and how
+to calculate the properties of its motion.
+14.7 What determines how rapidly an
+­oscillation dies out.
+14.8 How a driving force applied to an oscillator at a particular frequency can cause a
+very large response, or resonance.
+You’ll need to review...
+ 	1.3 Time standards.
+ 	3.4 Uniform circular motion.
+ 	6.3 Hooke’s law.
+ 	7.2, 7.4 Elastic potential energy; relating
+force and potential energy.
+ 	9.3 Relating angular motion and linear
+motion.
+10.2 Newton’s second law for rotational
+motion.
+
+429
+
+430    CHAPTER 14 Periodic Motion
+Figure 14.1 A system that can have periodic motion.
+y
+
+Figure 14.2 Model for periodic motion. When
+
+the object is displaced from its equilibrium
+position at x = 0, the spring exerts a restoring
+force back toward the equilibrium position.
+(a)
+x + 0: glider displaced Fx * 0, so ax * 0:
+to the right from the
+stretched spring
+equilibrium position.
+pulls glider toward
+equilibrium position.
+
+y
+x
+
+Fx
+
+ax
+
+y
+
+x
+
+Fx
+
+n
+x
+mg
+
+(b)
+x = 0: The relaxed spring exerts no force on the
+glider, so the glider has zero acceleration.
+y
+y
+
+n
+
+O
+
+x
+
+x
+mg
+
+(c)
+x * 0: glider displaced Fx + 0, so ax + 0:
+to the left from the
+compressed spring
+equilibrium position.
+pushes glider toward
+equilibrium position.
+ax y
+
+y
+x
+
+n
+
+Fx
+
+x
+
+Fx
+
+mg
+
+BIO APPLICATION Wing
+Frequencies The ruby-throated hummingbird (Archilochus colubris) normally flaps
+its wings at about 50 Hz, producing the
+sound that gives hummingbirds their name.
+Insects can flap their wings at even faster
+rates, from 330 Hz for a house fly and
+600 Hz for a mosquito to an amazing
+1040 Hz for the tiny biting midge.
+
+Spring
+
+Equilibrium position
+(spring relaxed)
+
+O
+
+x
+
+m
+
+Figure 14.2 shows the object for three different displacements of the spring. Whenever
+the object is displaced from its equilibrium position, the spring force tends to restore it to
+the equilibrium position. We call a force with this character a restoring force. Oscillation
+can occur only when there is a restoring force tending to return the system to equilibrium.
+Let’s analyze how oscillation occurs in this system. If we displace the object to the right
+to x = A and then let go, the net force and the acceleration are to the left (Fig. 14.2a). The
+speed increases as the object approaches the equilibrium position O. When the object is at O,
+the net force acting on it is zero (Fig. 14.2b), but because of its motion it overshoots the
+equilibrium position. On the other side of the equilibrium position the object is still moving to the left, but the net force and the acceleration are to the right (Fig. 14.2c); hence the
+speed decreases until the object comes to a stop. We’ll show later that with an ideal spring,
+the stopping point is at x = -A. The object then accelerates to the right, overshoots equilibrium again, and stops at the starting point x = A, ready to repeat the whole process. The
+object is oscillating! If there is no friction or other force to remove mechanical energy from
+the system, this motion repeats forever; the restoring force perpetually draws the object
+back toward the equilibrium position, only to have the object overshoot time after time.
+In different situations the force may depend on the displacement x from equilibrium in
+different ways. But oscillation always occurs if the force is a restoring force that tends to
+return the system to equilibrium.
+
+Amplitude, Period, Frequency, and Angular Frequency
+Here are some terms that we’ll use in discussing periodic motions of all kinds:
+
+x
+
+The amplitude of the motion, denoted by A, is the maximum magnitude of displacement from equilibrium—that is, the maximum value of 0 x 0 . It is always positive. If the
+spring in Fig. 14.2 is an ideal one, the total overall range of the motion is 2A. The SI unit
+of A is the meter. A complete vibration, or cycle, is one complete round trip—say, from A
+to -A and back to A, or from O to A, back through O to -A, and back to O. Note that motion from one side to the other (say, -A to A) is a half-cycle, not a whole cycle.
+The period, T, is the time to complete one cycle. It is always positive. The SI unit is the
+second, but it is sometimes expressed as “seconds per cycle.”
+The frequency, f, is the number of cycles in a unit of time. It is always positive. The SI unit
+of frequency is the hertz, named for the 19th-century German physicist Heinrich Hertz:
+1 hertz = 1 Hz = 1 cycle>s = 1 s-1
+The angular frequency, v, is 2p times the frequency:
+v = 2pf
+We’ll learn shortly why v is a useful quantity. It represents the rate of change of an angular quantity (not necessarily related to a rotational motion) that is always measured in
+radians, so its units are rad>s. Since f is in cycle>s, we may regard the number 2p as having units rad>cycle.
+By definition, period and frequency are reciprocals of each other:
+Period
+In periodic motion
+frequency and period
+are reciprocals of each other.
+
+1
+f =
+T
+
+T =
+
+Frequency
+
+1
+f
+
+(14.1)
+
+14.2 Simple Harmonic Motion    431
+
+Also, from the definition of v,
+Angular frequency
+related to frequency
+and period
+
+v = 2pf =
+
+2p
+T
+
+Frequency
+(14.2)
+
+Period
+
+   CAUTION    One period spans a complete cycle Keep in mind that the period of an oscillation is
+the time for a complete cycle—for example, the time to travel from x = -A to x = + A and back
+again to x = - A. ❙
+
+EXAMPLE 14.1 Period, frequency, and angular frequency
+v = 2pf = 2p16.7 * 106 Hz2
+
+An ultrasonic transducer used for medical diagnosis oscillates at
+6.7 MHz = 6.7 * 106 Hz. How long does each oscillation take, and
+what is the angular frequency?
+IDENTIFY and SET UP The target variables are the period T and the
+angular frequency v. We can find these from the given frequency f in
+Eqs. (14.1) and (14.2).
+EXECUTE From Eqs. (14.1) and (14.2),
+
+T =
+
+1
+1
+=
+= 1.5 * 10-7 s = 0.15 ms
+f
+6.7 * 106 Hz
+
+= 12p rad>cycle216.7 * 106 cycle>s2 = 4.2 * 107 rad>s
+
+EVALUATE This is a very rapid vibration, with large f and v and small T.
+
+A slow vibration has small f and v and large T.
+
+KEYCONCEPT The period of an oscillation is the reciprocal of the
+oscillation frequency. The angular frequency equals the frequency multiplied by 2p.
+
+TEST YOUR UNDERSTANDING OF SECTION 14.1 An object like that shown in Fig. 14.2
+oscillates back and forth. For each of the following values of the object’s x-velocity vx and
+x-­acceleration ax , state whether its displacement x is positive, negative, or zero. (a) vx 7 0
+and ax 7 0; (b) vx 7 0 and ax 6 0; (c) vx 6 0 and ax 7 0; (d) vx 6 0 and ax 6 0; (e) vx = 0 and
+ax 6 0; (f) vx 7 0 and ax = 0.
+❙ (a) x * 0, (b) x + 0, (c) x * 0, (d) x + 0, (e) x + 0, (f) x = 0 Figure 14.2 shows that
+both the net x-component of force Fx and the x-acceleration ax are positive when x 6 0 (so the
+object is displaced to the left and the spring is compressed), while both Fx and ax are negative
+when x 7 0 (so the object is displaced to the right and the spring is stretched). Hence x and ax
+always have opposite signs. This is true whether the object is moving to the right 1vx 7 02, to
+the left 1vx 6 02, or not at all 1vx = 02, since the force exerted by the spring depends on only
+whether it is compressed or stretched and by what distance. This explains the answers to (a)
+through (e). If the acceleration is zero as in (f), the net force must also be zero and so the spring
+must be relaxed; hence x = 0.
+
+ANSWER
+
+Figure 14.3 An idealized spring exerts
+
+14.2 SIMPLE HARMONIC MOTION
+The simplest kind of oscillation occurs when the restoring force Fx is directly proportional
+to the displacement from equilibrium x. This happens if the spring in Figs. 14.1 and 14.2
+is an ideal one that obeys Hooke’s law (see Section 6.3). The constant of proportionality
+between Fx and x is the force constant k. On either side of the equilibrium position, Fx and
+x always have opposite signs. In Section 6.3 we represented the force acting on a stretched
+ideal spring as Fx = kx. The x-component of force the spring exerts on the object is the
+negative of this, so
+Restoring force
+exerted by an
+ideal spring
+
+Displacement
+
+Restoring force Fx
+x 6 0
+Fx 7 0
+Displacement x
+O
+
+x-component of force
+
+Fx = - kx
+
+a restoring force that obeys Hooke’s law,
+Fx = -kx. Oscillation with such a restoring
+force is called simple harmonic motion.
+
+(14.3)
+
+Force constant of spring
+
+This equation gives the correct magnitude and sign of the force, whether x is positive,
+negative, or zero (Fig. 14.3). The force constant k is always positive and has units of N>m
+(a useful alternative set of units is kg>s2). We are assuming that there is no friction, so
+Eq. (14.3) gives the net force on the object.
+
+x 7 0
+Fx 6 0
+
+The restoring force exerted by an idealized
+spring is directly proportional to the
+displacement (Hooke’s law, Fx = -kx):
+the graph of Fx versus x is a straight line.
+
+432    CHAPTER 14 Periodic Motion
+
+When the restoring force is directly proportional to the displacement from equilibrium, as given by Eq. (14.3), the oscillation is called simple harmonic motion (SHM).
+The acceleration ax = d 2x>dt 2 = Fx>m of an object in SHM is
+Equation for
+simple harmonic
+motion
+
+Figure 14.4 In most real oscillations
+
+k
+d 2x
+ax = 2 = - x
+m
+dt
+
+Second derivative of displacement
+
+Hooke’s law applies provided the object
+doesn’t move too far from equilibrium. In
+such a case small-amplitude oscillations
+are approximately simple harmonic.
+
+Force constant of
+restoring force
+
+(14.4)
+
+Displacement
+Mass of object
+
+The minus sign means that, in SHM, the acceleration and displacement always have opposite signs. This acceleration is not constant, so don’t even think of using the constantacceleration equations from Chapter 2. We’ll see shortly how to solve this equation to
+find the displacement x as a function of time. An object that undergoes simple harmonic
+motion is called a harmonic oscillator.
+Why is simple harmonic motion important? Not all periodic motions are simple
+harmonic; in periodic motion in general, the restoring force depends on displacement
+in a more complicated way than in Eq. (14.3). But in many systems the restoring force
+is approximately proportional to displacement if the displacement is sufficiently small
+(Fig. 14.4). That is, if the amplitude is small enough, the oscillations of such systems
+are approximately simple harmonic and therefore approximately described by Eq. (14.4).
+Thus we can use SHM as an approximate model for many different periodic motions, such
+as the vibration of a tuning fork, the electric current in an alternating-current circuit, and
+the oscillations of atoms in molecules and solids.
+
+Ideal case: The restoring force obeys Hooke’s
+law (Fx = -kx), so the graph of Fx versus x is a
+straight line.
+Restoring force Fx
+Typical real case: The
+restoring force deviates
+from Hooke’s law ...
+O
+
+x-component of acceleration
+
+Displacement x
+
+... but Fx = -kx can be a
+good approximation to the force
+if the displacement x is sufficiently small.
+
+Circular Motion and the Equations of SHM
+To explore the properties of simple harmonic motion, we must express the displacement x of the oscillating object as a function of time, x1t2. The second derivative of
+this function, d 2x>dt 2, must be equal to 1-k>m2 times the function itself, as required by
+Eq. (14.4). As we mentioned, the formulas for constant acceleration from Section 2.4
+are no help because the acceleration changes constantly as the displacement x changes.
+Instead, we’ll find x1t2 by noting that SHM is related to uniform circular motion,
+which we studied in Section 3.4.
+Figure 14.5a shows a top view of a horizontal disk of radius A with a ball attached to
+its rim at point Q. The disk rotates with constant angular speed v (measured in rad>s), so
+the ball moves in uniform circular motion. A horizontal light beam casts a shadow of the
+ball on a screen. The shadow at point P oscillates back and forth as the ball moves in a circle. We then arrange an object attached to an ideal spring, like the combination shown in
+
+Figure 14.5 (a) Relating uniform circular motion and simple harmonic motion. (b) The ball’s shadow
+moves exactly like an object oscillating on an ideal spring.
+(a) Top view of apparatus for creating the reference circle
+Illuminated
+vertical screen
+
+-A
+
+P
+
+O
+
+A
+
+(b) An abstract representation of the motion in (a)
+Shadow of ball
+on screen
+y
+
+Ball’s shadow
+While the ball Q
+on the turntable
+moves in uniform
+circular motion,
+its shadow P moves
+back and forth on
+the screen in simple
+harmonic motion.
+
+Q
+
+Ball on rotating
+turntable
+
+Q
+
+Ball moves in uniform
+circular motion.
+
+A
+
+A
+
+Shadow moves
+back and forth on
+x-axis in SHM.
+
+u P
+O
+v
+
+x = A cos u
+Illumination
+Table
+
+Light beam
+
+x
+
+14.2 Simple Harmonic Motion    433
+
+Figs. 14.1 and 14.2, so that the object oscillates parallel to the shadow. We’ll prove that the
+motions of the object and of the ball’s shadow are identical if the amplitude of the object’s
+oscillation is equal to the disk radius A, and if the angular frequency 2pf of the oscillating
+object is equal to the angular speed v of the rotating disk. That is, simple harmonic motion is the projection of uniform circular motion onto a diameter.
+We can verify this remarkable statement by finding the acceleration of the shadow at
+P and comparing it to the acceleration of an object undergoing SHM, given by Eq. (14.4).
+The circle in which the ball moves so that its projection matches the motion of the oscillating object is called the reference circle; we’ll call the point Q the reference point.
+We take the reference circle to lie in the xy-plane, with the origin O at the center of the
+circle (Fig. 14.5b). At time t the vector OQ from the origin to reference point Q makes
+an angle u with the positive x-axis. As point Q moves around the reference circle with
+constant angular speed v, vector OQ rotates with the same angular speed. Such a rotating
+vector is called a phasor. (This term was in use long before the invention of the Star Trek
+stun gun with a similar name.) We’ll use phasors again when we study alternating-current
+circuits in Chapter 31 and the interference of light in Chapters 35 and 36.
+The x-component of the phasor at time t is just the x-coordinate of the point Q:
+x = A cos u
+
+(14.5)
+
+This is also the x-coordinate of the shadow P, which is the projection of Q onto the xaxis. Hence the x-velocity of the shadow P along the x-axis is equal to the x-component
+of the velocity vector of point Q (Fig. 14.6a), and the x-acceleration of P is equal to the
+x-component of the acceleration vector of Q (Fig. 14.6b). Since point Q is in uniform cirS
+cular motion, its acceleration vector aQ is always directed toward O. Furthermore, the
+S
+magnitude of aQ is constant and given by the angular speed squared times the radius of
+the circle (see Section 9.3):
+aQ = v2A
+
+Figure 14.6 The (a) x-velocity and
+(b) x-acceleration of the ball’s shadow P
+(see Fig. 14.5) are the x-­components of
+the velocity and acceleration vectors,
+respectively, of the ball Q.
+(a) Using the reference circle to
+determine the x-velocity of point P
+y
+u
+
+S
+
+Figure 14.6b shows that the x-component of aQ is ax = -aQ cos u. Combining this with
+Eqs. (14.5) and (14.6), we get that the acceleration of point P is
+ax = -aQ cos u = -v2A cos u
+
+or
+
+	  ax = -v2x
+
+(14.7)
+
+k
+v =
+m
+
+k
+v =
+Am
+
+or
+
+v =
+
+k
+Am
+
+u
+O
+
+P
+
+x
+
+vx = -vQ sin u
+
+Force constant of restoring force
+Mass of object
+
+(b) Using the reference circle to
+determine the x-acceleration of point P
+y
+
+(14.9)
+
+We have been using the same symbol v for the angular speed of the reference point Q and
+the angular frequency of the oscillating point P. The reason is that these quantities are equal!
+If point Q makes one complete revolution in time T, then point P goes through one complete
+cycle of oscillation in the same time; hence T is the period of the oscillation. During time T
+the point Q moves through 2p radians, so its angular speed is v = 2p>T. But this is the same
+as Eq. (14.2) for the angular frequency of the point P, which verifies our statement about
+the two interpretations of v. This is why we introduced angular frequency in Section 14.1;
+this quantity makes the connection between oscillation and circular motion. So we reinterpret Eq. (14.9) as an expression for the angular frequency of simple harmonic motion:
+Angular frequency
+for simple
+harmonic motion
+
+Q
+
+(14.8)
+
+The acceleration of point P is directly proportional to the displacement x and always has
+the opposite sign. These are precisely the hallmarks of simple harmonic motion.
+Equation (14.8) is exactly the same as Eq. (14.4) for the acceleration of a harmonic oscillator, provided that the angular speed v of the reference point Q is related to the force
+constant k and mass m of the oscillating object by
+2
+
+vQ
+
+(14.6)
+
+(14.10)
+
+Q
+u
+
+O
+
+aQ
+u
+
+P
+
+ax = -aQ cos u
+
+x
+
+434    CHAPTER 14 Periodic Motion
+
+   CAUTION    Don’t confuse frequency and
+angular frequency You can run into trouble if you don’t make the distinction between frequency f and angular frequency
+v = 2pf. Frequency tells you how many
+cycles of oscillation occur per second, while
+angular frequency tells you how many radians per second this corresponds to on the
+reference circle. In solving problems, pay
+careful attention to whether the goal is to
+find f or v. ❙
+
+When you start an object oscillating in SHM, the value of v is not yours to choose; it is
+predetermined by the values of k and m. The units of k are N>m or kg>s2, so k>m is in
+1kg>s22>kg = s-2. When we take the square root in Eq. (14.10), we get s-1, or more properly rad>s because this is an angular frequency (recall that a radian is not a true unit).
+According to Eqs. (14.1) and (14.2), the frequency f and period T are
+Angular frequency
+Frequency for
+simple harmonic
+motion
+
+Period for
+simple harmonic
+T =
+motion
+Frequency
+
+Figure 14.7 The greater the mass m in a
+
+tuning fork’s tines, the lower the f­ requency
+of oscillation f = 11>2p22k>m and the
+lower the pitch of the sound that the tuning fork produces.
+Tines with large mass m:
+low frequency f = 128 Hz
+
+f =
+
+Force constant of
+restoring force
+
+1
+v
+k
+=
+2p
+2p A m
+
+(14.11)
+
+Mass of object
+
+Mass of object
+
+2p
+1
+m
+=
+= 2p
+v
+f
+Ak
+
+(14.12)
+Force constant of
+restoring force
+
+Angular frequency
+
+We see from Eq. (14.12) that a larger mass m will have less acceleration and take a longer
+time for a complete cycle (Fig. 14.7). A stiffer spring (one with a larger force constant k)
+exerts a greater force at a given deformation x, causing greater acceleration and a shorter
+time T per cycle.
+
+Period and Amplitude in SHM
+
+Tines with small mass m:
+high frequency f = 4096 Hz
+
+Equations (14.11) and (14.12) show that the period and frequency of simple harmonic motion are completely determined by the mass m and the force constant k. In simple harmonic motion the period and frequency do not depend on the amplitude A. For given
+values of m and k, the time of one complete oscillation is the same whether the amplitude
+is large or small. Equation (14.3) shows why we should expect this. Larger A means that
+the object reaches larger values of 0 x 0 and is subjected to larger restoring forces. This increases the average speed of the object over a complete cycle; this exactly compensates for
+having to travel a larger distance, so the same total time is involved.
+The oscillations of a tuning fork are essentially simple harmonic motion, so it always
+vibrates with the same frequency, independent of amplitude. This is why a tuning fork
+can be used as a standard for musical pitch. If it were not for this characteristic of simple
+harmonic motion, it would be impossible to play most musical instruments in tune. If you
+encounter an oscillating object with a period that does depend on the amplitude, the oscillation is not simple harmonic motion.
+
+EXAMPLE 14.2 Angular frequency, frequency, and period in SHM
+
+WITH
+
+ARIATION PROBLEMS
+
+A spring is mounted horizontally, with its left end fixed. A spring balance attached to the free end and pulled toward the right (Fig. 14.8a)
+indicates that the stretching force is proportional to the displacement,
+and a force of 6.0 N causes a displacement of 0.030 m. We replace the
+spring balance with a 0.50 kg glider, pull it 0.020 m to the right along
+a frictionless air track, and release it from rest (Fig. 14.8b). (a) Find the
+force constant k of the spring. (b) Find the angular frequency v, frequency f, and period T of the resulting oscillation.
+
+Figure 14.8 (a) The force exerted on the spring (shown by the vector F)
+has x-component Fx = +6.0 N. The force exerted by the spring has
+x-component Fx = -6.0 N. (b) A glider is attached to the same spring
+and allowed to oscillate.
+
+IDENTIFY and SET UP Because the spring force (equal in magnitude to
+the stretching force) is proportional to the displacement, the motion is
+simple harmonic. We find k from Hooke’s law, Eq. (14.3), and v, f, and
+T from Eqs. (14.10), (14.11), and (14.12), respectively.
+
+x = 0
+
+EXECUTE (a) When x = 0.030 m, the force the spring exerts on the
+spring balance is Fx = - 6.0 N. From Eq. (14.3),
+
+k = -
+
+Fx
+- 6.0 N
+= = 200 N>m = 200 kg>s2
+x
+0.030 m
+
+F = 6.0 N
+
+(a)
+
+x
+m
+
+(b)
+
+x = 0.030 m
+m = 0.50 kg
+
+x = 0 x = 0.020 m
+
+x
+
+14.2 Simple Harmonic Motion    435
+
+(b) From Eqs. (14.10), (14.11), and (14.12), with m = 0.50 kg,
+v =
+
+EVALUATE The amplitude of the oscillation is 0.020 m, the distance that
+we pulled the glider before releasing it. In SHM the angular frequency,
+frequency, and period are all independent of the amplitude. Note that a
+period is usually stated in “seconds” rather than “seconds per cycle.”
+
+200 kg>s2
+k
+=
+= 20 rad>s
+Am
+B 0.50 kg
+
+f =
+
+20 rad>s
+v
+=
+= 3.2 cycle>s = 3.2 Hz
+2p
+2p rad>cycle
+
+T =
+
+1
+1
+=
+= 0.31 s
+f
+3.2 cycle>s
+
+KEYCONCEPT The magnitude of the force exerted by an ideal
+spring equals the spring constant k times the distance the spring is
+stretched or compressed. An object of mass m attached to an ideal
+spring oscillates in simple harmonic motion, with its period, frequency,
+and angular frequency determined by the values of k and m.
+
+Displacement, Velocity, and Acceleration in SHM
+We still need to find the displacement x as a function of time for a harmonic oscillator.
+Equation (14.4) for an object in SHM along the x-axis is identical to Eq. (14.8) for the
+x-coordinate of the reference point in uniform circular motion with constant angular
+speed v = 2k>m . Hence Eq. (14.5), x = A cos u, describes the x-coordinate for both
+situations. If at t = 0 the phasor OQ makes an angle f (the Greek letter phi) with the
+positive x-axis, then at any later time t this angle is u = vt + f. We substitute this into
+Eq. (14.5) to obtain
+Displacement in
+simple harmonic
+motion as a
+function of time
+
+Amplitude
+
+Time
+
+Phase angle
+
+x = A cos 1vt + f2
+
+(14.13)
+
+Angular frequency = 2k>m
+
+Figure 14.9 shows a graph of Eq. (14.13) for the particular case f = 0. We could also
+have written Eq. (14.13) in terms of a sine function rather than a cosine by using the identity cos a = sin1a + p>22. In simple harmonic motion the displacement is a periodic,
+sinusoidal function of time. There are many other periodic functions, but none so simple
+as a sine or cosine function.
+The value of the cosine function is always between -1 and 1, so in Eq. (14.13), x is
+­always between -A and A. This confirms that A is the amplitude of the motion.
+The cosine function in Eq. (14.13) repeats itself whenever time t increases by one
+­period T, or when vt + f increases by 2p radians. Thus, if we start at time t = 0, the
+time T to complete one cycle is
+vT =
+
+k
+T = 2p
+Am
+
+or
+
+T = 2p
+
+Figure 14.9 Graph of x versus t [see
+
+Eq. (14.13)] for simple harmonic motion.
+The case shown has f = 0.
+
+x 1
+
+xmax = A
+
+The displacement x
+varies between A and -A.
+1
+2T
+
+2T
+
+O
+-xmax = -A
+
+m
+Ak
+
+T
+
+The period T is the time
+for one complete cycle of
+oscillation.
+
+which is just Eq. (14.12). Changing either m or k changes the period T (Figs. 14.10a and
+14.10b), but T does not depend on the amplitude A (Fig. 14.10c).
+
+Figure 14.10 Variations of simple harmonic motion. All cases shown have f = 0 [see Eq. (14.13)].
+(a) Increasing m; same A and k
+
+(b) Increasing k; same A and m
+
+Mass m increases from curve
+1 to 2 to 3. Increasing m alone
+x increases the period.
+1
+O
+
+2
+
+(c) Increasing A; same k and m
+
+Force constant k increases from
+curve 1 to 2 to 3. Increasing k alone
+x decreases the period.
+
+3
+
+Amplitude A increases from curve
+1 to 2 to 3. Changing A alone has
+x no effect on the period.
+
+3 2 1
+t
+
+O
+
+t
+
+O
+
+1
+2
+3
+
+2T
+
+t
+
+t
+
+436    CHAPTER 14 Periodic Motion
+Figure 14.11 Variations of simple ­harmonic motion:
+
+same m, k, and A but different phase angles f.
+
+These three curves show SHM with
+the same period T and amplitude A
+but with different phase angles f.
+x
+f = 0f = p
+4
+p
+A
+f =
+2
+t
+O
+-A
+T
+4
+
+T
+2
+
+3T
+4
+
+T
+
+The constant f in Eq. (14.13) is called the phase angle. It tells us at what point in
+the cycle the motion was at t = 0 (equivalent to where around the circle the point Q
+was at t = 0). We denote the displacement at t = 0 by x0 . Putting t = 0 and x = x0 in
+Eq. (14.13), we get
+x0 = A cos f
+
+(14.14)
+
+If f = 0, then x0 = A cos 0 = A, and the object starts at its maximum positive displacement. If f = p, then x0 = A cos p = -A, and the particle starts at its maximum negative
+displacement. If f = p>2, then x0 = A cos1p>22 = 0, and the particle is initially at the
+origin. Figure 14.11 shows the displacement x versus time for three different phase angles.
+We find the velocity vx and acceleration ax as functions of time for a harmonic oscillator by taking derivatives of Eq. (14.13) with respect to time:
+vx =
+Figure 14.12 Graphs of (a) x versus t,
+
+(b) vx versus t, and (c) ax versus t for an
+object in SHM. For the motion depicted
+in these graphs, f = p>3.
+(a) Displacement x as a function of time t
+x
+
+x = A cos 1vt + f2
+
+xmax = A
+O
+-xmax = -A
+
+t
+
+T
+
+2T
+T
+
+vx
+
+vx = -vA sin 1vt + f2
+t
+
+T
+
+2T
+
+The vx-t graph is shifted by
+1
+cycle from the x-t graph.
+4
+(c) Acceleration a x as a function of time t
+ax
+amax
+
+= v2A
+
+O
+-amax = -v2A
+
+ax = -v2A cos 1vt + f2
+t
+
+T
+
+2T
+
+The ax-t graph is shifted by 14 cycle from the
+vx-t graph and by 12 cycle from the x-t graph.
+
+(velocity in SHM)
+
+dvx
+d 2x
+= 2 = -v2A cos1vt + f2 (acceleration in SHM)
+dt
+dt
+
+(14.15)
+
+(14.16)
+
+The velocity vx oscillates between
+vmax = +vA and
+
+-vmax = -vA,
+
+and the acceleration ax oscillates between
+amax = +v2A and
+
+(b) Velocity vx as a function of time t
+vmax = vA
+O
+-vmax = -vA
+
+ax =
+
+dx
+= -vA sin1vt + f2
+dt
+
+-amax = -v2A
+
+(Fig. 14.12). Comparing Eq. (14.16) with Eq. (14.13) and recalling that v2 = k>m from
+Eq. (14.9), we see that
+ax = -v2x = -
+
+k
+x
+m
+
+which is just Eq. (14.4) for simple harmonic motion. This confirms that Eq. (14.13) for x as
+a function of time is correct.
+We actually derived Eq. (14.16) earlier in a geometrical way by taking the x-­component
+of the acceleration vector of the reference point Q. This was done in Fig. 14.6b and
+Eq. (14.7) (recall that u = vt + f). In the same way, we could have derived Eq. (14.15) by
+taking the x-component of the velocity vector of Q, as shown in Fig. 14.6b. We’ll leave the
+details for you to work out.
+Note that the sinusoidal graph of displacement versus time (Fig. 14.12a) is shifted by
+one-quarter period from the graph of velocity versus time (Fig. 14.12b) and by one-half
+
+14.2 Simple Harmonic Motion    437
+
+period from the graph of acceleration versus time (Fig. 14.12c). Figure 14.13 shows why
+this is so. When the object is passing through the equilibrium position so that x = 0,
+the velocity equals either vmax or -vmax (depending on which way the object is moving)
+and the acceleration is zero. When the object is at either its most positive displacement,
+x = +A, or its most negative displacement, x = -A, the velocity is zero and the object
+is instantaneously at rest. At these points, the restoring force Fx = -kx and the acceleration of the object have their maximum magnitudes. At x = +A the acceleration is
+negative and equal to -amax . At x = -A the acceleration is positive: ax = +amax .
+Here’s how we can determine the amplitude A and phase angle f for an oscillating
+­object if we are given its initial displacement x0 and initial velocity v0x . The initial velocity
+v0x is the velocity at time t = 0; putting vx = v0x and t = 0 in Eq. (14.15), we find
+v0x = -vA sin f
+
+v0x
+-vA sin f
+=
+= -v tan f
+x0
+A cos f
+v0x
+b
+vx0
+
+(phase angle in SHM)
+
+x-acceleration ax vary during one cycle
+of SHM.
+x
+
+x = -A x = 0 x = A
+-A
+
+-A>2
+
+(14.18)
+
+B
+
+x02 +
+
+v0x2
+v2
+
+(amplitude in SHM)
+
+A>2
+
+A
+
+ax = 0
+vx = -vmax
+ax
+vx
+
+x
+x
+ax = 0
+vx = vmax
+ax
+vx
+ax = -amax
+vx = 0
+
+(14.19)
+
+PROBLEM-SOLVING STRATEGY 14.1 Simple Harmonic Motion I: Describing Motion
+IDENTIFY the relevant concepts: An oscillating system undergoes
+simple harmonic motion (SHM) only if the restoring force is directly
+proportional to the displacement.
+
+EXECUTE the solution as follows:
+
+SET UP the problem using the following steps:
+
+2. To find the values of x, vx, and ax at particular times, use Eqs.
+(14.13), (14.15), and (14.16), respectively. If both the initial displacement x0 and initial velocity v0x are given, determine f and A
+from Eqs. (14.18) and (14.19). If the object has an initial positive
+displacement x0 but zero initial velocity 1v0x = 02, then the amplitude is A = x0 and the phase angle is f = 0. If it has an initial
+positive velocity v0x but no initial displacement 1x0 = 02, the amplitude is A = v0x >v and the phase angle is f = - p>2. Express
+all phase angles in radians.
+
+2. Distinguish between two kinds of quantities. Properties of the
+system include the mass m, the force constant k, and quantities
+derived from m and k, such as the period T, frequency f, and angular frequency v. These are independent of properties of the
+motion, which describe how the system behaves when it is set
+into motion in a particular way; they include the amplitude A,
+maximum velocity vmax, and phase angle f, and values of x, vx ,
+and ax at particular times.
+3. If necessary, define an x-axis as in Fig. 14.13, with the equilibrium position at x = 0.
+
+x
+
+x
+
+Note that when the object has both an initial displacement x0 and a nonzero initial velocity
+v0x , the amplitude A is not equal to the initial displacement. That’s reasonable; if you start
+the object at a positive x0 but give it a positive velocity v0x , it will go farther than x0 before
+it turns and comes back, and so A 7 x0.
+
+1. Identify the known and unknown quantities, and determine
+which are the target variables.
+
+x
+
+x
+
+ax = amax
+vx = 0
+ax
+vx
+
+It is also easy to find the amplitude A if we are given x0 and v0x . We’ll sketch the
+derivation, and you can fill in the details. Square Eq. (14.14); then divide Eq. (14.17) by v,
+square it, and add to the square of Eq. (14.14). The right side will be A21sin2 f + cos2 f2,
+which is equal to A2. The final result is
+A =
+
+0
+
+ax = -amax
+vx = 0
+ax
+vx
+
+(14.17)
+
+To find f, we divide Eq. (14.17) by Eq. (14.14). This eliminates A and gives an equation
+that we can solve for f:
+
+f = arctana -
+
+Figure 14.13 How x-velocity vx and
+
+1. Use the equations given in Sections 14.1 and 14.2 to solve for the
+target variables.
+
+EVALUATE your answer: Make sure that your results are consistent.
+For example, suppose you used x0 and v0x to find general expressions
+for x and vx at time t. If you substitute t = 0 into these expressions,
+you should get back the given values of x0 and v0x.
+
+x
+x
+x
+
+438    CHAPTER 14 Periodic Motion
+
+EXAMPLE 14.3 Describing SHM
+
+WITH
+
+We give the glider of Example 14.2 an initial displacement x0 =
++ 0.015 m and an initial velocity v0x = + 0.40 m>s. (a) Find the period,
+amplitude, and phase angle of the resulting motion. (b) Write equations
+for the displacement, velocity, and acceleration as functions of time.
+IDENTIFY and SET UP As in Example 14.2, the oscillations are SHM.
+
+We use equations from this section and the given values k = 200 N>m,
+m = 0.50 kg, x0, and v0x to calculate the target variables A and f and to
+obtain expressions for x, vx, and ax.
+EXECUTE (a) In SHM the period and angular frequency are properties
+of the system that depend on only k and m, not on the amplitude, and so
+are the same as in Example 14.2 1T = 0.31 s and v = 20 rad>s2. From
+Eq. (14.19), the amplitude is
+
+B
+
+v
+
+B
+
+10.015 m2 2 +
+
+We use Eq. (14.18) to find the phase angle:
+f = arctana = arctana -
+
+10.40 m>s2
+
+2
+
+120 rad>s2 2
+
+= 0.025 m
+
+(b) The displacement, velocity, and acceleration at any time are
+given by Eqs. (14.13), (14.15), and (14.16), respectively. We substitute
+the values of A, v, and f into these equations:
+x = 10.025 m2 cos 3120 rad>s2t - 0.93 rad4
+
+vx = - 10.50 m>s2 sin3120 rad>s2t - 0.93 rad4
+
+ax = - 110 m>s22 cos 3120 rad>s2t - 0.93 rad4
+
+EVALUATE You can check the expressions for x and vx by confirm-
+
+ing that if you substitute t = 0, they yield x = x0 = 0.015 m and
+vx = v0x = 0.40 m>s.
+
+KEYCONCEPT You can determine the amplitude and phase angle of
+a simple harmonic oscillation from the initial position, initial velocity,
+and angular frequency of the motion.
+
+v0x
+b
+vx0
+
+0.40 m>s
+b = -53° = -0.93 rad
+120 rad>s210.015 m2
+TEST YOUR UNDERSTANDING OF SECTION 14.2 A glider is attached to a spring as shown
+in Fig. 14.13. If the glider is moved to x = 0.10 m and released from rest at time t = 0, it will
+oscillate with amplitude A = 0.10 m and phase angle f = 0. (a) Suppose instead that at t = 0
+the glider is at x = 0.10 m and is moving to the right in Fig. 14.13. In this situation is the amplitude greater than, less than, or equal to 0.10 m? Is the phase angle greater than, less than, or equal
+to zero? (b) Suppose instead that at t = 0 the glider is at x = 0.10 m and is moving to the left in
+Fig. 14.13. In this situation is the amplitude greater than, less than, or equal to 0.10 m? Is the phase
+angle greater than, less than, or equal to zero?
+
+❙ (a) A + 0.10 m, F * 0; (b) A + 0.10 m, F + 0 In both situations the initial 1t = 02
+x-­velocity v0x is nonzero, so from Eq. (14.19) the amplitude A = 1x02 + 1v0x2>v 22 is greater than
+the initial x-coordinate x0 = 0.10 m. From Eq. (14.18) the phase angle is f = arctan1- v0x >vx02,
+which is positive if the quantity - v0x >vx0 (the argument of the arctangent function) is positive
+and negative if - v0x >vx0 is negative. In part (a) both x0 and v0x are positive, so -v0x >vx0 6 0 and
+f 6 0. In part (b) x0 is positive and v0x is negative, so -v0x >vx0 7 0 and f 7 0.
+
+A =
+
+v0x2
+x02 + 2 =
+
+ARIATION PROBLEMS
+
+ANSWER
+
+14.3 ENERGY IN SIMPLE HARMONIC MOTION
+We can learn even more about simple harmonic motion by using energy considerations. The only
+horizontal force on the object in SHM in Figs. 14.2 and 14.13 is the conservative force exerted by
+an ideal spring. The vertical forces do no work, so the total mechanical energy of the system is
+conserved. We also assume that the mass of the spring itself is negligible.
+The kinetic energy of the object is K = 12 mv2 and the potential energy of the spring is
+U = 12 kx2, just as in Section 7.2. There are no nonconservative forces that do work, so the
+total mechanical energy E = K + U is conserved:
+E = 12 mvx2 + 12 kx2 = constant
+
+(14.20)
+
+(Since the motion is one-dimensional, v2 = vx2.)
+The total mechanical energy E is also directly related to the amplitude A of the motion.
+When the object reaches the point x = A, its maximum displacement from equilibrium, it
+momentarily stops as it turns back toward the equilibrium position. That is, when x = A (or
+-A), vx = 0. At this point the energy is entirely potential, and E = 12 kA2. Because E is constant, it is equal to 12 kA2 at any other point. Combining this expression with Eq. (14.20), we get
+
+14.3 Energy in Simple Harmonic Motion     439
+
+Total mechanical
+energy in simple
+harmonic motion
+
+Mass
+
+Force constant of restoring force
+
+E = 12 mvx2 + 21 kx2 = 12 kA2 = constant
+Velocity
+
+Displacement
+
+(14.21)
+
+Amplitude
+
+We can verify this equation by substituting x and vx from Eqs. (14.13) and (14.15) and
+using v2 = k>m from Eq. (14.9):
+E = 12 mvx2 + 21 kx2 = 12 m 3 -vA sin1vt + f24 2 + 12 k3A cos1vt + f24 2
+= 12 kA2 sin21vt + f2 + 12 kA2 cos21vt + f2 = 12 kA2
+
+(Recall that sin2 a + cos2 a = 1.) Hence our expressions for displacement and velocity in
+SHM are consistent with energy conservation, as they must be.
+We can use Eq. (14.21) to solve for the velocity vx of the object at a given displacement x:
+k
+2A2 - x2
+Am
+
+vx = {
+
+(14.22)
+
+The { sign means that at a given value of x the object can be moving in either direction.
+For example, when x = {A>2,
+vx = {
+
+k
+A 2
+3
+k
+A2 - a { b = {
+A
+Am B
+2
+A4 Am
+
+Equation (14.22) also shows that the maximum speed vmax occurs at x = 0. Using
+Eq. (14.10), v = 2k>m , we find that
+k
+A = vA
+Am
+This agrees with Eq. (14.15): vx oscillates between -vA and +vA.
+vmax =
+
+(14.23)
+
+Interpreting E, K, and U in SHM
+
+Figure 14.14 shows the energy quantities E, K, and U at x = 0, x = {A>2, and x = {A.
+Figure 14.15 (next page) is a graphical display of Eq. (14.21); energy (kinetic, potential, and
+total) is plotted vertically and the coordinate x is plotted horizontally. The parabolic curve in
+Fig. 14.15a represents the potential energy U = 12 kx2. The horizontal line represents the total
+mechanical energy E, which is constant and does not vary with x. At any value of x between
+-A and A, the vertical distance from the x-axis to the parabola is U; since E = K + U, the
+remaining vertical distance up to the horizontal line is K. Figure 14.15b shows both K and U as
+functions of x. The horizontal line for E intersects the potential-energy curve at x = -A and
+x = A, so at these points the energy is entirely potential, the kinetic energy is zero, and the
+object comes momentarily to rest before reversing direction. As the object oscillates between
+-A and A, the energy is continuously transformed from potential to kinetic and back again.
+Figure 14.14 Graphs of E, K, and U versus displacement in SHM. The velocity of the object is not
+constant, so these images of the object at equally spaced positions are not equally spaced in time.
+ax = amax
+
+ax = 12 amax
+
+ax = - 12 amax
+
+ax = 0
+
+ax = -amax
+
+vx = 0
+
+vx = {A 34 vmax
+
+vx = {vmax
+
+vx = {A 34 vmax
+
+vx = 0
+
+-A
+
+- 12 A
+
+O
+
+1
+2A
+
+A
+
+x
+
+zero
+
+zero
+
+zero
+E = K + U
+
+E = K + U
+
+E = K + U
+
+E = K + U
+
+E = K + U
+
+E is all potential
+energy.
+
+E is partly potential,
+partly kinetic
+energy.
+
+E is all kinetic
+energy.
+
+E is partly potential,
+partly kinetic
+energy.
+
+E is all potential
+energy.
+
+440    CHAPTER 14 Periodic Motion
+Figure 14.15 Kinetic energy K, potential energy
+
+U, and total mechanical energy E as functions of
+displacement for SHM. At each value of x the sum
+of the values of K and U equals the constant value
+of E. Can you show that the energy is half kinetic
+and half potential at x = {212 A?
+
+(a) The potential energy U and total mechanical
+energy E for an object in SHM as a function of
+displacement x
+
+(b) The same graph as in (a), showing
+kinetic energy K as well
+At x = {A the energy is all potential; K = 0.
+At x = 0 the energy is
+all kinetic; U = 0.
+
+The total mechanical energy E is constant.
+
+Energy
+
+Energy
+
+E
+
+U = 12 kx2
+
+E = K + U
+
+U
+
+K
+
+K
+U
+
+-A
+
+O
+
+x
+
+A
+
+x
+
+-A
+
+O
+
+A
+
+x
+
+At these points the energy is half
+kinetic and half potential.
+
+Figure 14.15a shows the connection between the amplitude A and the corresponding
+total mechanical energy E = 12 kA2. If we tried to make x greater than A (or less than -A),
+U would be greater than E, and K would have to be negative. But K can never be negative,
+so x can’t be greater than A or less than -A.
+
+PROBLEM-SOLVING STRATEGY 14.2 Simple Harmonic Motion II: Energy
+The SHM energy equation, Eq. (14.21), is a useful relationship among
+velocity, displacement, and total mechanical energy. If a problem requires you to relate displacement, velocity, and acceleration without
+reference to time, consider using Eq. (14.4) (from Newton’s second
+law) or Eq. (14.21) (from energy conservation). Because Eq. (14.21)
+
+involves x2 and vx2, you must infer the signs of x and vx from the
+situation. For instance, if the object is moving from the equilibrium
+position toward the point of greatest positive displacement, then x is
+positive and vx is positive.
+
+EXAMPLE 14.4 Velocity, acceleration, and energy in SHM
+(a) Find the maximum and minimum velocities attained by the oscillating
+glider of Example 14.2. (b) Find the maximum and minimum accelerations. (c) Find the velocity vx and acceleration ax when the glider is halfway
+from its initial position to the equilibrium position x = 0. (d) Find the total
+mechanical energy, potential energy, and kinetic energy at this position.
+IDENTIFY and SET UP The problem concerns properties of the motion at
+
+specified positions, not at specified times, so we can use the energy relationships of this section. Figure 14.13 shows our choice of x-axis. The maximum
+displacement from equilibrium is A = 0.020 m. We use Eqs. (14.22) and
+(14.4) to find vx and ax for a given x. We then use Eq. (14.21) for given x and
+vx to find the total, potential, and kinetic energies E, U, and K.
+EXECUTE (a) From Eq. (14.22), the velocity vx at any displacement x is
+
+k
+2A2 - x2
+vx = {
+Am
+
+The glider’s maximum speed occurs when it is moving through x = 0 :
+vmax =
+
+200 N>m
+k
+10.020 m2 = 0.40 m>s
+A =
+Am
+B 0.50 kg
+
+Its maximum and minimum (most negative) velocities are + 0.40 m>s
+and - 0.40 m>s, which occur when it is moving through x = 0 to the
+right and left, respectively.
+(b) From Eq. (14.4), ax = - 1k>m2 x. The glider’s maximum (most
+positive) acceleration occurs at the most negative value of x, x = - A:
+amax = -
+
+200 N>m
+k
+1- A2 = 1- 0.020 m2 = 8.0 m>s2
+m
+0.50 kg
+
+WITH
+
+ARIATION PROBLEMS
+
+The minimum (most negative) acceleration is amin = -8.0 m>s2, which
+occurs at x = + A = + 0.020 m.
+(c) The point halfway from x = x0 = A to x = 0 is x = A>2 =
+0.010 m. From Eq. (14.22), at this point
+vx = -
+
+200 N>m
+210.020 m2 2 - 10.010 m2 2 = - 0.35 m>s
+B 0.50 kg
+
+We choose the negative square root because the glider is moving from
+x = A toward x = 0. From Eq. (14.4),
+ax = -
+
+200 N>m
+10.010 m2 = - 4.0 m>s2
+0.50 kg
+
+Figure 14.14 shows the conditions at x = 0, {A>2, and {A.
+(d) The energies are
+E = 12 kA2 = 12 1200 N>m210.020 m2 2 = 0.040 J
+
+U = 21 kx2 = 12 1200 N>m210.010 m2 2 = 0.010 J
+
+K = 21 mvx2 = 12 10.50 kg21-0.35 m>s2 2 = 0.030 J
+
+EVALUATE At x = A>2, the total mechanical energy is one-fourth potential
+energy and three-fourths kinetic energy. You can confirm this by inspecting
+Fig. 14.15b.
+
+KEYCONCEPT In simple harmonic motion, the sum of kinetic energy and elastic potential energy is conserved. You can use this to find
+the velocity of an object in SHM as a function of its displacement.
+
+14.3 Energy in Simple Harmonic Motion     441
+
+EXAMPLE 14.5 Energy and momentum in SHM
+A block of mass M attached to a horizontal spring with force constant
+k is moving in SHM with amplitude A1. As the block passes through
+its equilibrium position, a lump of putty of mass m is dropped from a
+small height and sticks to it. (a) Find the new amplitude and period of
+the motion. (b) Repeat part (a) if the putty is dropped onto the block
+when it is at one end of its path.
+
+Figure 14.16 Our sketches for this problem.
+(a)
+
+IDENTIFY and SET UP The problem involves the motion at a given po-
+
+sition, not a given time, so we can use energy methods. Figure 14.16
+shows our sketches. Before the putty falls, the total mechanical energy
+of the block–spring system is constant. In part (a), the putty–block collision is completely inelastic: The horizontal component of momentum
+is conserved, kinetic energy decreases, and the amount of mass that’s
+oscillating increases. After the collision, the total mechanical energy
+remains constant at its new value. In part (b) the oscillating mass also
+increases, but the block isn’t moving when the putty is added; there is
+effectively no collision at all, and no mechanical energy is lost. We find
+the amplitude A2 after each collision from the final energy of the system by using Eq. (14.21) and conservation of momentum. The period T2
+after the collision is the same in both parts (a) and (b) because the final
+mass is the same; we find it by using Eq. (14.12).
+EXECUTE (a) Before the collision the total mechanical energy of the
+
+block and spring is E1 = 12 kA12. The block is at x = 0, so U = 0 and
+
+(b)
+
+Since E2 = 12 kA22, where A2 is the amplitude after the collision,
+1
+2
+2 kA2 =
+
+the energy is purely kinetic (Fig. 14.16a). If we let v1 be the speed of
+the block at this point, then E1 = 12 kA12 = 21 Mv12 and
+v1 =
+
+k
+A
+AM 1
+
+so
+
+v2 =
+
+M
+v
+M + m 1
+
+The collision lasts a very short time, so the block and putty are still
+at the equilibrium position just after the collision. The energy is still
+purely kinetic but is less than before the collision:
+E2 = 12 1M + m2v22 = 12
+
+M2
+v2
+M + m 1
+
+M
+M
+=
+1 1 Mv12 2 = a
+bE
+M + m 2
+M + m 1
+
+M
+AM + m
+
+From Eq. (14.12), the period of oscillation after the collision is
+T2 = 2p
+
+M + m
+A k
+
+(b) When the putty falls, the block is instantaneously at rest
+(Fig. 14.16b). The x-component of momentum is zero both before and
+after the collision. The block and putty have zero kinetic energy just before and just after the collision. The energy is all potential energy stored
+in the spring, so adding the putty has no effect on the total mechanical energy. That is, E2 = E1 = 12 kA12, and the amplitude is unchanged:
+A2 = A1. The period is again T2 = 2p 21M + m2>k.
+
+EVALUATE Energy is lost in part (a) because the putty slides against the
+­moving block during the collision, and energy is dissipated by kinetic friction.
+No energy is lost in part (b) because there is no sliding during the collision.
+
+KEYCONCEPT You can use conservation of total mechanical energy
+in simple harmonic motion to help solve problems that involve motion
+at a given position, not at a given time.
+
+TEST YOUR UNDERSTANDING OF SECTION 14.3 (a) To double the total energy for a
+­mass-spring system oscillating in SHM, by what factor must the amplitude increase? (i) 4; (ii) 2;
+4
+(iii) 12 = 1.414; (iv) 2
+2 = 1.189. (b) By what factor will the frequency change due to this
+4
+­amplitude increase? (i) 4; (ii) 2; (iii) 12 = 1.414; (iv) 2
+2 = 1.189; (v) it does not change.
+
+1
+❙ (a) (iii), (b) (v) To increase the total energy E = 2 kA2 by a factor of 2, the amplitude A must
+­increase by a factor of 12 . Because the motion is SHM, changing the amplitude has no effect on
+the frequency.
+
+ANSWER
+
+M
+b 1 kA 2
+M + m 2 1
+
+A2 = A1
+
+During the collision the x-component of momentum of the block–putty
+system is conserved. (Why?) Just before the collision this component
+is the sum of Mv1 (for the block) and zero (for the putty). Just after the
+collision the block and putty move together with speed v2, so their combined x-component of momentum is 1M + m2v2. From conservation of
+momentum,
+Mv1 + 0 = 1M + m2v2
+
+a
+
+442    CHAPTER 14 Periodic Motion
+Figure 14.17 An object attached to a hanging spring.
+(a)
+
+(b) An object is suspended from the
+spring. It is in equilibrium when the
+upward force exerted by the stretched
+spring equals the object’s weight.
+
+l
+A hanging spring
+that obeys
+Hooke’s law
+
+(c) If the object is displaced from
+equilibrium, the net force on the object
+is proportional to its displacement.
+The oscillations are SHM.
+
+l
+
+∆l
+
+l
+∆l - x
+F = k ∆l
+
+F = k (∆l - x)
+
+x
+
+x = 0
+mg
+mg
+
+14.4 APPLICATIONS OF SIMPLE HARMONIC MOTION
+So far, we’ve looked at a grand total of one situation in which simple harmonic motion
+(SHM) occurs: an object attached to an ideal horizontal spring. But SHM can occur in
+any system in which there is a restoring force that is directly proportional to the displacement from equilibrium, as given by Eq. (14.3), Fx = -kx. The restoring force originates
+in different ways in different situations, so we must find the force constant k for each case
+by examining the net force on the system. Once this is done, it’s straightforward to find
+the angular frequency v, frequency f, and period T; we just substitute the value of k into
+Eqs. (14.10), (14.11), and (14.12), respectively. Let’s use these ideas to examine several
+­examples of simple harmonic motion.
+
+Vertical SHM
+Suppose we hang a spring with force constant k (Fig. 14.17a) and suspend from it an
+object with mass m. Oscillations will now be vertical; will they still be SHM? In
+­
+Fig. 14.17b the object hangs at rest, in equilibrium. In this position the spring is stretched
+an amount ∆l just great enough that the spring’s upward vertical force k ∆l on the object
+balances its weight mg:
+k ∆l = mg
+Figure 14.18 If the weight mg compresses
+
+the spring a distance ∆l, the force constant
+is k = mg>∆l and the angular frequency
+for vertical SHM is v = 1k>m—the same
+as if the object were suspended from the
+spring (see Fig. 14.17).
+
+An object is placed atop the spring. It is in
+equilibrium when the upward force exerted by
+the compressed spring equals the object’s weight.
+F = k∆l
+A spring
+that obeys
+Hooke’s
+law
+
+∆l
+mg
+
+Take x = 0 to be this equilibrium position and take the positive x-direction to be upward. When the object is a distance x above its equilibrium position (Fig. 14.17c), the extension of the spring is ∆l - x. The upward force it exerts on the object is then k1∆l - x2,
+and the net x-component of force on the object is
+Fnet = k1∆l - x2 + 1-mg2 = -kx
+
+that is, a net downward force of magnitude kx. Similarly, when the object is below the
+equilibrium position, there is a net upward force with magnitude kx. In either case
+there is a restoring force with magnitude kx. If the object is set in vertical motion,
+it oscillates in SHM with the same angular frequency as though it were horizontal,
+v = 2k>m . So vertical SHM doesn’t differ in any essential way from horizontal
+SHM. The only real change is that the equilibrium position x = 0 no longer corresponds to the point at which the spring is unstretched. The same ideas hold if an
+­object with weight mg is placed atop a compressible spring (Fig. 14.18) and compresses it a distance ∆l.
+
+14.4 Applications of Simple Harmonic Motion     443
+
+EXAMPLE 14.6 Vertical SHM in an old car
+The shock absorbers in an old car with mass 1000 kg are completely
+worn out. When a 980 N person climbs slowly into the car at its center
+of gravity, the car sinks 2.8 cm. The car (with the person aboard) hits
+a bump, and the car starts oscillating up and down in SHM. Model the
+car and person as a single object on a single spring, and find the period
+and frequency of the oscillation.
+IDENTIFY and SET UP The situation is like that shown in Fig. 14.18.
+
+The compression of the spring when the person’s weight is added tells
+us the force constant, which we can use to find the period and frequency
+(the target variables).
+EXECUTE When the force increases by 980 N, the spring compresses
+
+an additional 0.028 m, and the x-coordinate of the car changes by
+-0.028 m. Hence the effective force constant (including the effect of
+the entire suspension) is
+k = -
+
+The person’s mass is w>g = 1980 N2>19.8 m>s22 = 100 kg. The total
+oscillating mass is m = 1000 kg + 100 kg = 1100 kg. The period T is
+T = 2p
+
+1100 kg
+m
+= 2p
+= 1.11 s
+Ak
+B 3.5 * 104 kg>s2
+
+The frequency is f = 1>T = 1>11.11 s2 = 0.90 Hz.
+
+EVALUATE A persistent oscillation with a period of about 1 second
+makes for a very unpleasant ride. The purpose of shock absorbers is to
+make such oscillations die out (see Section 14.7).
+
+KEYCONCEPT The same equations apply to both horizontal and
+vertical simple harmonic motion. The only effect of gravity on vertical
+SHM is to change the equilibrium position of the oscillating object.   
+
+Fx
+980 N
+= = 3.5 * 104 kg>s2
+x
+-0.028 m
+
+Angular SHM
+A mechanical watch keeps time based on the oscillations of a balance wheel (Fig. 14.19).
+The wheel has a moment of inertia I about its axis. A coil spring exerts a restoring torque tz
+that is proportional to the angular displacement u from the equilibrium position. We write
+tz = -ku, where k (the Greek letter kappa) is a constant called the torsion constant. Using
+the rotational analog of Newton’s second law for a rigid body, g tz = Iaz = I d 2u>dt 2,
+Eq. (10.7), we find
+-ku = Ia
+
+or
+
+d 2u
+dt
+
+2
+
+Angular simple
+harmonic motion
+
+v =
+
+k
+AI
+
+Frequency
+
+and f =
+
+mechanical watch. The spring exerts a
+restoring torque that is proportional to the
+angular displacement u, so the motion is
+angular SHM.
+Balance wheel
+
+Spring
+
+k
+= - u
+I
+
+This equation is exactly the same as Eq. (14.4) for simple harmonic motion, with x replaced by u and k>m replaced by k>I. So we are dealing with a form of angular simple
+harmonic motion. The angular frequency v and frequency f are given by Eqs. (14.10) and
+(14.11), respectively, with the same replacement:
+Angular frequency
+
+Figure 14.19 The balance wheel of a
+
+1 k
+2p A I
+
+(14.24)
+
+Torsion constant divided by moment of inertia
+
+The angular displacement u as a function of time is given by
+u = ϴ cos1vt + f2
+where ϴ (the capital Greek letter theta) plays the role of an angular amplitude.
+It’s a good thing that the motion of a balance wheel is simple harmonic. If it weren’t,
+the frequency might depend on the amplitude, and the watch would run too fast or too
+slow as the spring ran down.
+
+Vibrations of Molecules
+The following discussion of the vibrations of molecules uses the binomial theorem. If you
+aren’t familiar with this theorem, you should read about it in the appropriate section of a
+math textbook.
+
+tz
+
+u
+
+The spring torque tz opposes
+the angular displacement u.
+
+444    CHAPTER 14 Periodic Motion
+Figure 14.20 (a) Two atoms with centers separated by r. (b) Potential energy U and (c) force Fr in the van der Waals interaction.
+(a) Two-atom system
+Distance between
+atom centers
+r
+
+(b) Potential energy U of the two-atom system as a
+function of r
+U
+2U0
+Parabola
+U(r )
+Near equilibrium, U can
+U0
+O
+
+Atoms
+Fr = the force exerted
+by the left-hand atom
+on the right-hand atom
+
+Fr
+10U0 >R0
+
+be approximated by a
+parabola.
+R0
+
+2R0
+
+1.5R0
+
+The equilibrium point is at r = R0
+(where U is minimum).
+
+Fr (r)
+
+5U0 >R0
+
+r
+
+O
+
+-5U0 >R0
+
+-U0
+-2U0
+
+(c) The force Fr on the right-hand atom as a function of r
+
+-10U0 >R0
+
+Near equilibrium, Fr can be
+approximated by a straight line.
+
+R0
+
+1.5R0
+
+2R0
+
+r
+
+The equilibrium point is at r = R0
+(where Fr is zero).
+
+When two atoms are separated by a few atomic diameters, they can exert attractive
+forces on each other. But if the atoms are so close that their electron shells overlap, the
+atoms repel each other. Between these limits, there can be an equilibrium separation distance at which two atoms form a molecule. If these atoms are displaced slightly from
+equilibrium, they will oscillate.
+Let’s consider one type of interaction between atoms called the van der Waals interaction. Our immediate task here is to study oscillations, so we won’t go into the details of
+how this interaction arises. Let the center of one atom be at the origin and let the center
+of the other atom be a distance r away (Fig. 14.20a); the equilibrium distance between
+centers is r = R0 . Experiment shows that the van der Waals interaction can be described
+by the potential-energy function
+U = U0 c a
+
+R0 12
+R0 6
+b - 2a b d
+r
+r
+
+(14.25)
+
+where U0 is a positive constant with units of joules. When the two atoms are very far
+apart, U = 0; when they are separated by the equilibrium distance r = R0 , U = -U0 .
+From Section 7.4, the force on the second atom is the negative derivative of Eq. (14.25):
+Fr = -
+
+12R012
+R0 7
+6R06
+U0 R0 13
+dU
+= U0 c 13 - 2 7 d = 12 c a b - a b d
+r
+r
+dr
+R0
+r
+r
+
+(14.26)
+
+Figures 14.20b and 14.20c plot the potential energy and force, respectively. The force is
+positive for r 6 R0 and negative for r 7 R0 , so it is a restoring force.
+Let’s examine the restoring force Fr in Eq. (14.26). We let x represent the displacement
+from equilibrium:
+x = r - R0
+so
+r = R0 + x
+In terms of x, the force Fr in Eq. (14.26) becomes
+Fr = 12
+
+13
+7
+R0
+R0
+U0
+ca
+b - a
+b d
+R0 R0 + x
+R0 + x
+
+(14.27)
+
+U0
+1
+1
+= 12 c
+d
+13
+R0 11 + x>R02
+11 + x>R02 7
+
+This looks nothing like Hooke’s law, Fx = -kx, so we might be tempted to conclude that
+molecular oscillations cannot be SHM. But let us restrict ourselves to small-amplitude oscillations so that the absolute value of the displacement x is small in comparison to R0 and
+the absolute value of the ratio x>R0 is much less than 1. We can then simplify Eq. (14.27)
+by using the binomial theorem:
+11 + u2 n = 1 + nu +
+
+n1n - 12 2
+n1n - 121n - 22 3
+u +
+u + g
+2!
+3!
+
+(14.28)
+
+14.4 Applications of Simple Harmonic Motion     445
+
+If 0 u 0 is much less than 1, each successive term in Eq. (14.28) is much smaller than the
+one it follows, and we can safely approximate 11 + u2 n by just the first two terms. In
+Eq. (14.27), u is replaced by x>R0 and n equals -13 or -7, so
+1
+
+11 + x>R02
+
+Fr ≈ 12
+
+13
+
+= 11 + x>R02 -13 ≈ 1 + 1-132
+
+x
+R0
+
+1
+x
+= 11 + x>R02 -7 ≈ 1 + 1-72
+R0
+11 + x>R02 7
+
+72U0
+U0
+x
+x
+c a 1 + 1-132 b - a 1 + 1-72 b d = - a 2 b x
+R0
+R0
+R0
+R0
+
+(14.29)
+
+This is just Hooke’s law, with force constant k = 72U0>R02. (Note that k has the correct
+units, J>m2 or N>m.) So oscillations of molecules bound by the van der Waals interaction
+can be simple harmonic motion, provided that the amplitude is small in comparison to R0
+so that the approximation 0 x>R0 0 V 1 used in the derivation of Eq. (14.29) is valid.
+You can also use the binomial theorem to show that the potential energy U in
+Eq. (14.25) can be written as U ≈ 12 kx2 + C, where C = -U0 and k is again equal to
+72U0>R0 2 . Adding a constant to the potential-energy function has no effect on the physics,
+so the system of two atoms is fundamentally no different from a mass attached to a horizontal spring for which U = 12 kx2.
+
+EXAMPLE 14.7 Molecular vibration
+Two argon atoms form the molecule Ar2 as a result of a van der Waals
+interaction with U0 = 1.68 * 10-21 J and R0 = 3.82 * 10-10 m. Find
+the frequency of small oscillations of one Ar atom about its equilibrium position.
+IDENTIFY and SET UP This is the situation shown in Fig. 14.20.
+
+Because the oscillations are small, we can use Eq. (14.29) to find the
+force constant k and Eq. (14.11) to find the frequency f of SHM.
+EXECUTE From Eq. (14.29),
+
+k =
+
+72U0
+R02
+
+=
+
+7211.68 * 10-21 J2
+13.82 * 10-10 m2 2
+
+= 0.829 J>m2 = 0.829 N>m
+
+(This force constant is comparable to that of a loose toy spring like
+a Slinky™.) From Appendix D, the average atomic mass of argon is
+139.948 u211.66 * 10-27 kg>1 u2 = 6.63 * 10-26 kg.
+From Eq. (14.11), if one atom is fixed and the other oscillates,
+f =
+
+EVALUATE Our answer for f isn’t quite right. If no net external
+force acts on the molecule, its center of mass (halfway between the
+atoms) doesn’t accelerate, so both atoms must oscillate with the
+same amplitude in opposite directions. It turns out that we can account for this by replacing m with m>2 in our expression for f .
+This makes f larger by a factor of 12, so the correct frequency is
+f = 1215.63 * 1011 Hz2 = 7.96 * 1011 Hz. What’s more, on the
+atomic scale we must use quantum mechanics rather than Newtonian
+mechanics to describe motion; happily, quantum mechanics also yields
+f = 7.96 * 1011 Hz.
+
+KEYCONCEPT Molecular vibrations, as well as the vibrations of
+many other systems, are approximately simple harmonic if the oscillation amplitude is sufficiently small.   
+
+0.829 N>m
+1
+k
+1
+=
+= 5.63 * 1011 Hz
+2p A m
+2p B 6.63 * 10-26 kg
+
+TEST YOUR UNDERSTANDING OF SECTION 14.4 A block attached to a hanging ideal
+spring oscillates up and down with a period of 10 s on earth. If you take the block and spring to
+Mars, where the acceleration due to gravity is only about 40% as large as on earth, what will be the
+new period of oscillation? (i) 10 s; (ii) more than 10 s; (iii) less than 10 s.
+ANSWER
+
+❙ (i) The oscillation period of an object of mass m attached to a hanging spring of force constant k
+is given by T = 2p 1m>k , the same expression as for an object attached to a horizontal spring.
+Neither m nor k changes when the apparatus is taken to Mars, so the period is unchanged. The only
+difference is that in equilibrium, the spring will stretch a shorter distance on Mars than on earth due
+to the weaker gravity.
+
+446    CHAPTER 14 Periodic Motion
+Figure 14.21 The dynamics of a simple
+
+pendulum.
+
+14.5 THE SIMPLE PENDULUM
+A simple pendulum is an idealized model consisting of a point mass suspended by a
+massless, unstretchable string. When the point mass is pulled to one side of its straightdown equilibrium position and released, it oscillates about the equilibrium position.
+Familiar situations such as a wrecking ball on a crane’s cable or a person on a swing
+(Fig. 14.21a) can be modeled as simple pendulums.
+The path of the point mass (sometimes called a pendulum bob) is not a straight line but
+the arc of a circle with radius L equal to the length of the string (Fig. 14.21b). We use as
+our coordinate the distance x measured along the arc. If the motion is simple harmonic,
+the restoring force must be directly proportional to x or (because x = Lu) to u. Is it?
+Figure 14.21b shows the radial and tangential components of the forces on the mass.
+The restoring force Fu is the tangential component of the net force:
+
+(a) A real pendulum
+
+(b) An idealized simple pendulum
+
+Fu = -mg sin u
+
+We assume
+the string is
+massless and
+unstretchable.
+
+u
+T
+
+We model the bob
+as a point mass.
+
+Gravity provides the restoring force Fu; the tension T merely acts to make the point mass
+move in an arc. Since Fu is proportional to sin u, not to u, the motion is not simple harmonic. However, if angle u is small, sin u is very nearly equal to u in radians (Fig. 14.22).
+(When u = 0.1 rad, about 6°, sin u = 0.0998. That’s only 0.2% different.) With this
+­approximation, Eq. (14.30) becomes
+
+L
+
+Fu = -mgu = -mg
+x
+
+m
+
+mg sin u
+The restoring force on the
+u
+bob is proportional to sin u,
+not to u. However, for small
+u, sin u ≈ u, so the motion is
+approximately simple harmonic.
+mg
+
+mg cos u
+
+Figure 14.22 For small angular
+
+displacements u, the restoring force
+Fu = -mg sin u on a simple pendulum is
+approximately equal to - mgu; that is, it
+is approximately proportional to the displacement u. Hence for small angles the
+oscillations are simple harmonic.
+Fu
+2mg
+mg
+-p>2 -p>4
+
+O
+-mg
+
+-2mg
+
+Fu = -mg sin u
+(actual)
+Fu = -mgu
+(approximate)
+u (rad)
+p>4 p>2
+
+(14.30)
+
+mg
+x
+= x
+L
+L
+
+(14.31)
+
+The restoring force is then proportional to the coordinate for small displacements, and the
+force constant is k = mg>L. From Eq. (14.10) the angular frequency v of a simple pendulum with small amplitude is
+Angular frequency
+of simple pendulum,
+small amplitude
+
+k
+mg>L
+g
+v =
+=
+=
+AL
+Am
+A m
+Pendulum mass (cancels)
+
+Acceleration
+due to gravity
+Pendulum
+length
+
+(14.32)
+
+The corresponding frequency and period relationships are
+Frequency of
+simple pendulum,
+small amplitude
+
+Angular frequency
+
+g
+1
+v
+f =
+=
+2p A L
+2p
+
+Period of
+2p
+simple pendulum,
+T =
+=
+v
+small amplitude
+Angular frequency
+
+1
+L
+= 2p
+f
+Ag
+Frequency
+
+Acceleration
+due to gravity
+Pendulum
+length
+
+Pendulum
+length
+
+(14.33)
+
+(14.34)
+
+Acceleration
+due to gravity
+
+These expressions don’t involve the mass of the particle. That’s because the gravitaS
+tional restoring force is proportional to m, so the mass appears on both sides of g F = maS
+and cancels out. (The same physics explains why objects of different masses fall with the
+same acceleration in a vacuum.) For small oscillations, the period of a pendulum for a
+given value of g is determined entirely by its length.
+Equations (14.32) through (14.34) tell us that a long pendulum (large L) has a longer period than a shorter one. Increasing g increases the restoring force, causing the frequency
+to increase and the period to decrease.
+The motion of a pendulum is only approximately simple harmonic. When the maximum angular displacement ϴ (amplitude) is not small, the departures from simple harmonic motion can be substantial. In general, the period T is given by
+T = 2p
+
+L
+12
+ϴ
+12 # 32
+ϴ
+a 1 + 2 sin2 + 2 2 sin4 + g b
+#
+Ag
+2
+2
+2
+2 4
+
+(14.35)
+
+14.6 The Physical Pendulum    447
+
+We can compute T to any desired degree of precision by taking enough terms in the series.
+You can confirm that when ϴ = 15°, the true period is longer than that given by the approximate Eq. (14.34) by less than 0.5%.
+A pendulum is a useful timekeeper because the period is very nearly independent of amplitude, provided that the amplitude is small. Thus, as a pendulum clock runs down and the
+amplitude of the swings decreases a little, the clock still keeps very nearly correct time.
+
+EXAMPLE 14.8 A simple pendulum
+Find the period and frequency of a simple pendulum 1.000 m long at a
+location where g = 9.800 m>s2.
+IDENTIFY and SET UP This is a simple pendulum, so we can use
+Eq. (14.34) to determine the pendulum’s period T from its length and
+Eq. (14.1) to find the frequency f from T.
+EXECUTE From Eqs. (14.34) and (14.1),
+
+T = 2p
+and
+
+L
+1.000 m
+= 2p
+= 2.007 s
+Ag
+A 9.800 m>s2
+
+f =
+
+ARIATION PROBLEMS
+
+WITH
+
+EVALUATE The period is almost exactly 2 s. When the metric system
+was established, the second was defined as half the period of a 1 m simple pendulum. This was a poor standard, however, because the value of
+g varies from place to place. We discussed more modern time standards
+in Section 1.3.
+
+KEYCONCEPT The period of a simple pendulum depends only on
+the length of the pendulum and the value of g, not on the mass of the
+pendulum bob.   
+
+1
+1
+=
+= 0.4982 Hz
+T
+2.007 s
+
+TEST YOUR UNDERSTANDING OF SECTION 14.5 When an object oscillating on a horizontal spring passes through its equilibrium position, its acceleration is zero (see Fig. 14.2b). When the
+bob of an oscillating simple pendulum passes from left to right through its equilibrium position, is
+its acceleration (i) zero; (ii) to the left; (iii) to the right; (iv) upward; or (v) downward?
+ANSWER
+
+Figure 14.23 Dynamics of a physical
+
+pendulum.
+
+❙ (iv) Just as for an object oscillating on a spring, at the equilibrium position the speed of a pendulum bob is instantaneously not changing (this is where the speed is maximum, so its derivative
+at this time is zero). But the direction of motion is changing because the pendulum bob follows a
+circular path. Hence the bob must have a component of acceleration perpendicular to the path and
+toward the center of the circle (see Section 3.4). To cause this acceleration at the equilibrium position when the string is vertical, the upward tension force at this position must be greater than the
+weight of the bob. This causes a net upward force on the bob and an upward acceleration toward the
+center of the circular path.
+
+Pivot
+
+14.6 THE PHYSICAL PENDULUM
+A physical pendulum is any real pendulum that uses an extended object, in contrast to
+the idealized simple pendulum with all of its mass concentrated at a point. Figure 14.23
+shows an object of irregular shape pivoted so that it can turn without friction about an axis
+through point O. In equilibrium the center of gravity (cg) is directly below the pivot; in the
+position shown, the object is displaced from equilibrium by an angle u, which we use as a
+coordinate for the system. The distance from O to the center of gravity is d, the moment
+of inertia of the object about the axis of rotation through O is I, and the total mass is m.
+When the object is displaced as shown, the weight mg causes a restoring torque
+tz = -1mg21d sin u2
+
+Irregularly
+shaped
+O
+object
+
+The object is free to rotate
+around the z-axis (perpendicular
+to the plane of the figure).
+The gravitational force
+acts on the object at
+its center of
+gravity (cg).
+
+u
+d
+d sin u
+
+cg
+mg sin u
+
+(14.36)
+
+The negative sign shows that the restoring torque is clockwise when the displacement is
+counterclockwise, and vice versa.
+When the object is released, it oscillates about its equilibrium position. The motion
+is not simple harmonic because the torque tz is proportional to sin u rather than to u itself. However, if u is small, we can approximate sin u by u in radians, just as we did in
+
+mg cos u
+The restoring
+torque on the object
+mg
+is proportional to
+sin u, not to u. However, for small u, sin u ≈ u,
+so the motion is approximately simple harmonic.
+
+448    CHAPTER 14 Periodic Motion
+
+analyzing the simple pendulum. Then the motion is approximately simple harmonic. With
+this approximation,
+tz = -1mgd2u
+From Section 10.2, the equation of motion is g tz = Iaz , so
+-1mgd2u = Iaz = I
+d 2u
+dt
+
+2
+
+= -
+
+d 2u
+dt 2
+
+mgd
+u
+I
+
+(14.37)
+
+Comparing this with Eq. (14.4), we see that the role of 1k>m2 for the spring-mass system is
+played here by the quantity 1mgd>I2. Thus the angular frequency is
+Angular frequency of
+physical pendulum,
+small amplitude
+
+Mass
+
+mgd
+v =
+A I
+
+Acceleration due to gravity
+Distance from rotation axis
+to center of gravity
+Moment of inertia
+
+(14.38)
+
+The frequency f is 1>2p times this, and the period T is 1>f :
+Period of
+physical pendulum,
+small amplitude
+
+I
+T = 2p
+A mgd
+Mass
+
+Moment of inertia
+Distance from rotation axis
+to center of gravity
+
+(14.39)
+
+Acceleration due to gravity
+
+Equation (14.39) is the basis of a common method for experimentally determining the
+moment of inertia of an object with a complicated shape. First locate the center of gravity by balancing the object. Then suspend the object so that it is free to oscillate about an
+axis, and measure the period T of small-amplitude oscillations. Finally, use Eq. (14.39) to
+calculate the moment of inertia I of the object about this axis from T, the object’s mass m,
+and the distance d from the axis to the center of gravity. Biomechanics researchers use
+this method to find the moments of inertia of an animal’s limbs. This information is important for analyzing how an animal walks, as we’ll see in the second of the two following
+examples.
+
+EXAMPLE 14.9 Physical pendulum versus simple pendulum
+
+WITH
+
+If the object in Fig. 14.23 is a uniform rod with length L, pivoted at one
+end, what is the period of its motion as a pendulum?
+IDENTIFY and SET UP Our target variable is the oscillation period T of
+a rod that acts as a physical pendulum. We find the rod’s moment of inertia in Table 9.2, and then determine T from Eq. (14.39).
+EXECUTE The moment of inertia of a uniform rod about an axis
+
+through one end is I = 13 ML2. The distance from the pivot to the
+rod’s center of gravity is d = L>2. Then from Eq. (14.39),
+1
+
+T = 2p
+
+EVALUATE If the rod is a meter stick 1L = 1.00 m2 and g = 9.80 m>s2,
+
+then
+
+T = 2p
+
+211.00 m2
+
+B 319.80 m>s22
+
+= 1.64 s
+
+The period is smaller by a factor of 223 = 0.816 than that of a
+simple pendulum of the same length (see Example 14.8). The rod’s
+moment of inertia around one end, I = 13 ML2, is one-third that of
+the simple pendulum, and the rod’s cg is half as far from the pivot
+as that of the simple pendulum. You can show that, taken together
+in Eq. (14.39), these two differences account for the factor 223 by
+which the periods differ.
+
+? KEYCONCEPT
+
+2
+
+I
+2L
+3 ML
+= 2p
+= 2p
+A mgd
+A
+3g
+MgL>2
+B
+
+ARIATION PROBLEMS
+
+The period of a physical pendulum depends on
+the value of g, the distance from the pivot to the physical pendulum’s
+center of gravity, and how the mass is distributed within the physical
+pendulum.   
+
+14.7 Damped Oscillations    449
+
+EXAMPLE 14.10 Tyrannosaurus rex and the physical pendulum
+All walking animals, including humans, have a natural walking
+pace—a number of steps per minute that is more comfortable than a
+faster or slower pace. Suppose that this pace corresponds to the oscillation of the leg as a physical pendulum. (a) How does this pace depend
+on the length L of the leg from hip to foot? Treat the leg as a uniform
+rod pivoted at the hip joint. (b) Fossil evidence shows that T. rex, a
+two-legged dinosaur that lived about 65 million years ago, had a leg
+length L = 3.1 m and a stride length S = 4.0 m (the distance from one
+footprint to the next print of the same foot; see Fig. 14.24). Estimate
+the walking speed of T. rex.
+
+Figure 14.24 The walking speed of Tyrannosaurus rex can be
+
+­estimated from leg length L and stride length S.
+
+IDENTIFY and SET UP Our target variables are (a) the relationship be-
+
+tween walking pace and leg length L and (b) the walking speed of T. rex.
+We treat the leg as a physical pendulum, with a period of oscillation as
+found in Example 14.9. We can find the walking speed from the period
+and the stride length.
+EXECUTE (a) From Example 14.9 the period of oscillation of the leg
+is T = 2p 12L>3g, which is proportional to 1L. Each step takes half of
+
+one period, so the walking pace (in steps per second) equals twice the
+oscillation frequency f = 1>T and is proportional to 1>1L. The longer
+the leg, the slower the pace.
+(b) In our model, T. rex traveled one stride length S in a time
+T = 2p
+
+2 13.1 m2
+2L
+= 2p
+= 2.9 s
+A 3g
+B 319.8 m>s22
+
+so its walking speed was
+
+S
+4.0 m
+v =
+=
+= 1.4 m>s = 5.0 km>h = 3.1 mi>h
+T
+2.9 s
+
+Stride length S
+
+Leg
+length
+L
+
+EVALUATE A uniform rod isn’t a very good model for a leg. The legs of
+many animals, including both T. rex and humans, are tapered; there is
+more mass between hip and knee than between knee and foot. The center of mass is therefore less than L>2 from the hip; a reasonable guess
+would be about L>4. The moment of inertia is therefore considerably
+less than ML2>3—say, ML2>15. Use the analysis of Example 14.9 with
+these corrections; you’ll get a shorter oscillation period and an even
+greater walking speed for T. rex.
+
+KEYCONCEPT You can apply the idea of a physical pendulum to
+many oscillating systems, including the swinging limbs of humans and
+animals.   
+
+This is roughly the walking speed of an adult human.
+
+TEST YOUR UNDERSTANDING OF SECTION 14.6 The center of gravity of a simple pendulum of mass m and length L is located at the pendulum bob, a distance L from the pivot point.
+The center of gravity of a uniform rod of the same mass m and length 2L pivoted at one end is also
+a distance L from the pivot point. Compared to the period of the simple pendulum, is the period of
+this uniform rod (i) longer; (ii) shorter; or (iii) the same?
+ANSWER
+
+❙ (i) The period of a physical pendulum is given by Eq. (14.39), T = 2p1I>mgd . The distance d = L from the pivot to the center of gravity is the same for both the rod and the simple
+pendulum, as is the mass m. Thus for any displacement angle u the same restoring torque acts
+on both the rod and the simple pendulum. However, the rod has a greater moment of inertia:
+Irod = 31 m12L2 2 = 34 mL2 and Isimple = mL2 (all the mass of the pendulum is a distance L from the
+pivot). Hence the rod has a longer period.
+
+14.7 DAMPED OSCILLATIONS
+The idealized oscillating systems we have discussed so far are frictionless. There are no
+nonconservative forces, the total mechanical energy is constant, and a system set into motion continues oscillating forever with no decrease in amplitude.
+Real-world systems always have some dissipative forces, however, and oscillations die
+out with time unless we replace the dissipated mechanical energy (Fig. 14.25). A mechanical pendulum clock continues to run because potential energy stored in the spring or a hanging weight system replaces the mechanical energy lost due to friction in the pivot and the
+gears. But eventually the spring runs down or the weights reach the bottom of their travel.
+Then no more energy is available, and the pendulum swings decrease in amplitude and stop.
+
+Figure 14.25 A swinging bell left to ­itself
+
+will eventually stop oscillating due to
+damping forces (air resistance and friction
+at the point of suspension).
+
+450    CHAPTER 14 Periodic Motion
+
+The decrease in amplitude caused by dissipative forces is called damping (not “dampening”), and the corresponding motion is called damped oscillation. The simplest case is a
+simple harmonic oscillator with a frictional damping force that is directly proportional to
+the velocity of the oscillating object. This behavior occurs in friction involving viscous fluid
+flow, such as in shock absorbers or sliding between oil-lubricated surfaces. We then have an
+additional force on the object due to friction, Fx = -bvx , where vx = dx>dt is the velocity
+and b is a constant that describes the strength of the damping force. The negative sign shows
+that the force is always opposite in direction to the velocity. The net force on the object is then
+g Fx = -kx - bvx
+
+(14.40)
+
+and Newton’s second law for the system is
+-kx - bvx = max
+
+-kx - b
+
+or
+
+dx
+d 2x
+= m 2
+dt
+dt
+
+(14.41)
+
+Equation (14.41) is a differential equation for x; it’s the same as Eq. (14.4), the equation
+for the acceleration in SHM, but with the added term -bdx>dt. We won’t go into how to
+solve this equation; we’ll just present the solution. If the damping force is relatively small,
+the motion is described by
+
+Displacement
+of oscillator,
+little damping
+
+Initial
+amplitude
+
+Damping
+constant
+
+Mass
+
+Time
+
+x = Ae-1b>2m2t cos1v′t + f2
+
+Angular frequency of damped oscillations
+
+(14.42)
+Phase angle
+
+The angular frequency of these damped oscillations is given by
+Angular frequency
+of oscillator,
+little damping
+
+Figure 14.26 Graph of displacement
+
+­versus time for an oscillator with little
+damping [see Eq. (14.42)] and with phase
+angle f = 0. The curves are for two
+­values of the damping constant b.
+x
+
+b = 0.11km (weak damping force)
+b = 0.41km (stronger damping force)
+
+A
+
+O
+
+-A
+
+Ae-(b>2m)t
+
+T0
+
+2T0 3T0
+
+4T0
+
+5T0
+
+t
+
+With stronger damping (larger b):
+• The amplitude (shown by the dashed
+curves) decreases more rapidly.
+• The period T increases
+(T0 = period with zero damping).
+
+   CAUTION    When frequencies are imaginary Note that when there is overdamping
+and b is greater than 21km , the argument
+of the square root in Eq. (14.43) is negative
+and the angular frequency of oscillation v
+is an imaginary number. This is a mathematical clue that there is no oscillation in
+this case. ❙
+
+Force constant of restoring force
+
+v′ =
+
+b2
+k
+4m2
+Bm
+
+Damping constant
+
+(14.43)
+
+Mass
+
+You can verify that Eq. (14.42) is a solution of Eq. (14.41) by calculating the first and second derivatives of x, substituting them into Eq. (14.41), and checking whether the left and
+right sides are equal.
+The motion described by Eq. (14.42) differs from the undamped case in two ways.
+First, the amplitude Ae-1b>2m2t is not constant but decreases with time because of the exponential factor e-1b>2m2t. Figure 14.26 is a graph of Eq. (14.42) for f = 0; the larger the
+value of b, the more quickly the amplitude decreases.
+Second, the angular frequency v′, given by Eq. (14.43), is no longer equal to v = 1k>m
+but is somewhat smaller. It becomes zero when b becomes so large that
+k
+b2
+= 0
+m
+4m2
+
+or
+
+b = 21km
+
+(14.44)
+
+When Eq. (14.44) is satisfied, the condition is called critical damping. The system no
+longer oscillates but returns to its equilibrium position without oscillation when it is displaced and released.
+If b is greater than 21km , the condition is called overdamping. Again there is no
+oscillation, but the system returns to equilibrium more slowly than with critical damping.
+For the overdamped case the solutions of Eq. (14.41) have the form
+x = C1e-a1t + C2e-a2 t
+where C1 and C2 are constants that depend on the initial conditions and a1 and a2 are constants determined by m, k, and b.
+When b is less than the critical value, as in Eq. (14.42), the condition is called
+­underdamping. The system oscillates with steadily decreasing amplitude.
+
+14.8 Forced Oscillations and Resonance    451
+
+In a vibrating tuning fork or guitar string, it is usually desirable to have as little damping
+as possible. By contrast, damping plays a beneficial role in the oscillations of an automobile’s
+suspension system. The shock absorbers provide a velocity-dependent damping force so that
+when the car goes over a bump, it doesn’t continue bouncing forever (Fig. 14.27). For optimal passenger comfort, the system should be critically damped or slightly underdamped. Too
+much damping would be counterproductive; if the suspension is overdamped and the car hits
+a second bump just after the first one, the springs in the suspension will still be compressed
+somewhat from the first bump and will not be able to fully absorb the impact.
+
+Figure 14.27 An automobile shock
+
+­absorber. The viscous fluid causes a
+damping force that depends on the relative
+velocity of the two ends of the unit.
+Upper cylinder
+attached to car’s
+frame; moves little.
+
+Energy in Damped Oscillations
+In damped oscillations the damping force is nonconservative; the total mechanical energy
+of the system is not constant but decreases continuously, approaching zero after a long
+time. To derive an expression for the rate of change of energy, we first write an expression
+for the total mechanical energy E at any instant:
+E = 12 mvx2 + 12 kx2
+
+Piston
+Viscous
+fluid
+
+To find the rate of change of this quantity, we take its time derivative:
+dvx
+dE
+dx
+= mvx
++ kx
+dt
+dt
+dt
+
+Lower cylinder
+attached to
+axle; moves up
+and down.
+
+But dvx>dt = ax and dx>dt = vx , so
+
+dE
+= vx 1max + kx2
+dt
+
+Pushed down
+
+From Eq. (14.41), max + kx = -b dx>dt = -bvx , so
+dE
+= vx 1-bvx2 = -bvx2
+dt
+
+(damped oscillations)
+
+(14.45)
+
+The right side of Eq. (14.45) is negative whenever the oscillating object is in motion, whether
+the x-velocity vx is positive or negative. This shows that as the object moves, the energy decreases, though not at a uniform rate. The term -bvx2 = 1-bvx2vx (force times velocity) is
+the rate at which the damping force does (negative) work on the system (that is, the damping
+power). This equals the rate of change of the total mechanical energy of the system.
+Similar behavior occurs in electric circuits containing inductance, capacitance, and
+­resistance. There is a natural frequency of oscillation, and the resistance plays the role of
+the damping constant b. We’ll study these circuits in detail in Chapters 30 and 31.
+TEST YOUR UNDERSTANDING OF SECTION 14.7 An airplane is flying in a straight line at
+a constant altitude. If a wind gust strikes and raises the nose of the airplane, the nose will bob up
+and down until the airplane eventually returns to its original attitude. Are these oscillations (i) undamped; (ii) underdamped; (iii) critically damped; or (iv) overdamped?
+ANSWER
+
+❙ (ii) The oscillations are underdamped with a decreasing amplitude on each cycle of oscillation, like those graphed in Fig. 14.26. If the oscillations were undamped, they would continue
+indefinitely with the same amplitude. If they were critically damped or overdamped, the nose
+would not bob up and down but would return smoothly to the original equilibrium attitude without
+overshooting.
+
+14.8 FORCED OSCILLATIONS AND RESONANCE
+A damped oscillator left to itself will eventually stop moving. But we can maintain a
+constant-amplitude oscillation by applying a force that varies with time in a periodic way.
+As an example, consider your cousin Throckmorton on a playground swing. You can keep
+him swinging with constant amplitude by giving him a push once each cycle. We call this
+additional force a driving force.
+
+Pushed up
+
+452    CHAPTER 14 Periodic Motion
+
+BIO APPLICATION Forced
+Oscillations This lady beetle (or “ladybug,”
+family Coccinellidae) flies by means of a
+forced oscillation. Unlike the wings of birds,
+this insect’s wings are extensions of its
+exoskeleton. Muscles attached to the inside
+of the exoskeleton apply a periodic driving
+force that deforms the exoskeleton rhythmically, causing the attached wings to beat up
+and down. The oscillation frequency of the
+wings and exoskeleton is the same as the
+frequency of the driving force.
+
+Damped Oscillation with a Periodic Driving Force
+If we apply a periodic driving force with angular frequency vd to a damped harmonic
+oscillator, the motion that results is called a forced oscillation or a driven oscillation. It
+is different from the motion that occurs when the system is simply displaced from equilibrium and then left alone, in which case the system oscillates with a natural angular
+frequency v′ determined by m, k, and b, as in Eq. (14.43). In a forced oscillation, however, the angular frequency with which the mass oscillates is equal to the driving angular
+frequency vd. This does not have to be equal to the natural angular frequency v′. If you
+grab the ropes of Throckmorton’s swing, you can force the swing to oscillate with any
+frequency you like.
+Suppose we force the oscillator to vibrate with an angular frequency vd that is nearly
+equal to the angular frequency v′ it would have with no driving force. What happens?
+The oscillator is naturally disposed to oscillate at v = v′, so we expect the amplitude
+of the resulting oscillation to be larger than when the two frequencies are very different.
+Detailed analysis and experiment show that this is just what happens. The easiest case
+to analyze is a sinusoidally varying force—say, F1t2 = Fmax cos vd t. If we vary the frequency vd of the driving force, the amplitude of the resulting forced oscillation varies in
+an interesting way (Fig. 14.28). When there is very little damping (small b), the amplitude
+goes through a sharp peak as the driving angular frequency vd nears the natural oscillation angular frequency v′. When the damping is increased (larger b), the peak becomes
+broader and smaller in height and shifts toward lower frequencies.
+Using more differential equations than we’re ready for, we could find an expression for
+the amplitude A of the forced oscillation as a function of the driving angular frequency.
+Here is the result:
+Maximum value of driving force
+Amplitude of a
+forced oscillator
+
+A =
+
+Fmax
+21k - mvd222 + b2vd2
+
+Force constant
+of restoring force
+
+Mass
+
+Damping
+constant
+
+(14.46)
+
+Driving angular frequency
+
+When k - mvd2 = 0, the first term under the radical is zero, so A has a maximum near
+vd = 1k>m . The height of the curve at this point is proportional to 1>b; the less damping, the higher the peak. At the low-frequency extreme, when vd = 0, we get A = Fmax>k.
+This corresponds to a constant force Fmax and a constant displacement A = Fmax>k from
+equilibrium, as we might expect.
+Figure 14.28 Graph of the amplitude A
+
+of forced oscillation as a function of the
+angular frequency vd of the driving force.
+The horizontal axis shows the ratio of vd
+to the angular frequency v = 1k>m of an
+undamped oscillator. Each curve has a different value of the damping constant b.
+
+Each curve shows the amplitude A for an oscillator subjected to a driving force
+at various angular frequencies vd. Successive curves from blue (top) to gold (bottom)
+A represent successively greater damping.
+5Fmax >k
+
+b = 0.21km
+A lightly damped oscillator exhibits a sharp
+resonance peak when vd is close to v (the
+natural angular frequency of an undamped
+oscillator).
+
+4Fmax >k
+3Fmax >k
+
+b = 0.41km
+
+2Fmax >k
+Fmax >k
+0
+
+Stronger damping reduces and broadens the
+peak and shifts it to lower frequencies.
+
+b = 0.71km
+b = 1.01km
+b = 2.01km
+0.5
+
+1.0
+
+1.5
+
+2.0
+
+If b Ú 12km, the peak disappears completely.
+
+vd >v
+
+Driving frequency vd equals natural angular frequency v of an undamped oscillator.
+
+Summary    453
+
+Resonance and Its Consequences
+The peaking of the amplitude at driving frequencies close to the natural frequency of the
+system is called resonance. Physics is full of examples of resonance; building up the oscillations of a child on a swing by pushing with a frequency equal to the swing’s natural
+frequency is one. A vibrating rattle in a car that occurs only at a certain engine speed is
+another example. Inexpensive loudspeakers often have an annoying boom or buzz when
+a musical note coincides with the natural frequency of the speaker cone or housing. In
+Chapter 16 we’ll study examples of resonance that involve sound. Resonance also occurs
+in electric circuits, as we’ll see in Chapter 31; a tuned circuit in a radio receiver responds
+strongly to waves with frequencies near its natural frequency. This phenomenon lets us
+select one radio station and reject other stations.
+Resonance in mechanical systems can be destructive. A company of soldiers once destroyed a bridge by marching across it in step; the frequency of their steps was close to a
+natural frequency of the bridge, and the resulting oscillation had large enough amplitude
+to tear the bridge apart. Ever since, marching soldiers have been ordered to break step
+before crossing a bridge. Some years ago, vibrations of the engines of a particular type of
+airplane had just the right frequency to resonate with the natural frequencies of its wings.
+Large oscillations built up, and occasionally the wings fell off.
+
+BIO APPLICATION Canine
+Resonance Unlike humans, dogs have no
+sweat glands and so must pant in order to
+cool down. The frequency at which a dog
+pants is very close to the resonant frequency
+of its respiratory system. This causes the
+maximum amount of air inflow and outflow
+and so minimizes the effort that the dog
+must exert to cool itself.
+
+TEST YOUR UNDERSTANDING OF SECTION 14.8 When driven at a frequency near its
+natural frequency, an oscillator with very little damping has a much greater response than the same
+oscillator with more damping. When driven at a frequency that is much higher or lower than the
+natural frequency, which oscillator will have the greater response: (i) the one with very little damping or (ii) the one with more damping?
+ANSWER
+
+❙ (i) Figure 14.28 shows that the curve of amplitude versus driving frequency moves upward at all
+frequencies as the value of the damping constant b is decreased. Hence for fixed values of k and m,
+the oscillator with the least damping (smallest value of b) will have the greatest response at any
+­driving frequency.
+
+CHAPTER 14
+
+SUMMARY
+
+Periodic motion: Periodic motion is motion that repeats
+­itself in a definite cycle. It occurs whenever an object has
+a stable equilibrium position and a restoring force that
+acts when the object is displaced from equilibrium.
+Period T is the time for one cycle. Frequency f is the
+­number of cycles per unit time. Angular frequency v is 2p
+times the frequency. (See Example 14.1.)
+
+f =
+
+1
+T
+
+T =
+
+v = 2pf =
+
+1
+
+f
+
+2p
+
+T
+
+x
+
+(14.1)
+
+x = -A
+x = 0
+x = A
+x 6 0
+x 7 0
+y
+y ax
+
+(14.2)
+
+ax y
+
+n
+
+Fx
+
+n
+x
+
+x
+
+mg
+
+Simple harmonic motion: If the restoring force Fx in
+periodic motion is directly proportional to the dis­
+placement x, the motion is called simple harmonic
+­motion (SHM). In many cases this condition is satisfied if the displacement from equilibrium is small.
+The ­angular frequency, frequency, and period in SHM
+do not ­depend on the amplitude but on only the mass m
+and force constant k. The displacement, velocity, and
+­acceleration in SHM are sinusoidal functions of time;
+the amplitude A and phase angle f of the oscillation are
+determined by the initial displacement and velocity of
+the object. (See Examples 14.2, 14.3, 14.6, and 14.7.)
+
+(14.3)
+
+Fx = - kx
+ax =
+v =
+f =
+T =
+
+Fx
+m
+
+= -
+
+k
+x
+m
+
+k
+
+Am
+
+v
+1
+k
+=
+
+2p
+2p A m
+1
+m
+= 2p
+
+f
+Ak
+
+x = A cos1vt + f2
+
+n
+
+Fx
+
+x
+mg
+
+mg
+
+x
+A
+
+(14.4)
+(14.10)
+(14.11)
+(14.12)
+(14.13)
+
+O
+-A
+
+T
+
+2T
+
+t
+
+454    CHAPTER 14 Periodic Motion
+
+Energy in simple harmonic motion: Energy is conserved
+in SHM. The total energy can be expressed in terms of
+the force constant k and amplitude A. (See Examples 14.4
+and 14.5.)
+
+E = 12 mvx2 + 12 kx2
+
+U
+K
+-A
+
+Angular simple harmonic motion: In angular SHM, the
+­frequency and angular frequency are related to the moment of inertia I and the torsion constant k.
+
+Simple pendulum: A simple pendulum consists of a
+point mass m at the end of a massless string of length L.
+Its motion is approximately simple harmonic for sufficiently small amplitude; the angular frequency, frequency,
+and period then depend on only g and L, not on the mass
+or amplitude. (See Example 14.8.)
+
+Physical pendulum: A physical pendulum is any
+object suspended from an axis of rotation. The angular
+frequency and period for small-amplitude oscillations are
+­independent of amplitude but depend on the mass m, distance d from the axis of rotation to the center of gravity,
+and moment of inertia I about the axis. (See Examples 14.9
+and 14.10.)
+
+Damped oscillations: When a force Fx = - bvx is added
+to a simple harmonic oscillator, the motion is called a
+damped oscillation. If b 6 21km (called underdamping), the system oscillates with a decaying amplitude and
+an angular frequency v′ that is lower than it would be
+without damping. If b = 21km (called critical damping)
+or b 7 21km (called overdamping), when the system is
+­displaced it returns to equilibrium without oscillating.
+
+Forced oscillations and resonance: When a sinusoidally
+varying driving force is added to a damped harmonic
+­oscillator, the resulting motion is called a forced oscillation or driven oscillation. The amplitude is a function of
+the driving frequency vd and reaches a peak at a driving
+­frequency close to the natural frequency of the system.
+This behavior is called resonance.
+
+v =
+
+k
+AI
+
+g
+AL
+
+
+
+(14.32)
+L
+(14.33)
+u
+T
+
+2p
+1
+L
+T =
+=
+= 2p
+
+v
+f
+Ag
+
+mgd
+
+x
+
+tz
+u
+Spring torque tz opposes
+angular displacement u.
+
+
+
+B I
+
+A
+
+(14.24)
+
+g
+v
+1
+f =
+=
+
+2p
+2p A L
+
+v =
+
+O
+
+Balance wheel Spring
+
+and
+
+1
+k
+f =
+2p A I
+
+v =
+
+E = K + U
+
+Energy
+
+(14.21)
+
+= 12 kA2 = constant
+
+(14.34)
+
+O
+
+(14.38)
+
+
+
+u d
+
+d sinu
+
+I
+T = 2p
+
+A mgd
+
+(14.39)
+
+mg cos u
+
+mg sin u
+mg
+
+cg
+
+mg sinu
+
+mg cos u
+mg
+
+x = Ae-1b>2m2t cos 1v′t + f2
+
+(14.42)
+
+v′ =
+
+(14.43)
+
+k
+b2
+
+B m 4m2
+
+A
+
+x
+
+Ae-1b>2m2t
+
+O
+
+T0
+
+2T0
+
+3T0
+
+4T0
+
+5T0
+
+t
+
+b = 0.12km
+-A
+
+A =
+
+Fmax
+21k - mvd22 2 + b2vd2
+
+
+
+(14.46)
+
+b = 0.42km
+
+A
+5Fmax>k
+4Fmax>k
+3Fmax>k
+2Fmax>k
+Fmax>k
+0
+
+b = 0.22km
+b = 0.42km
+b = 0.72km
+b = 1.02km
+b = 2.02km
+
+0.5 1.0 1.5 2.0 vd >v
+
+Guided Practice    455
+Chapter 14 Media Assets
+
+GUIDED PRACTICE
+
+For assigned homework and other learning materials, go to Mastering Physics.
+
+KEY EXAMPLE ARIATION PROBLEMS
+Be sure to review EXAMPLES 14.2 and 14.3 (Section 14.2) before
+attempting these problems.
+VP14.3.1 A glider of mass 0.400 kg is placed on a frictionless, horizontal air track. One end of a horizontal spring is attached to the glider,
+and the other end is attached to the end of the track. When released, the
+glider oscillates in SHM with frequency 4.15 Hz. (a) Find the period
+and angular frequency of the motion. (b) Find the force constant k of the
+spring. (c) Find the magnitude of the force that the spring exerts on the
+glider when the spring is stretched by 0.0200 m.
+VP14.3.2 A hockey puck attached to a horizontal spring oscillates on a
+frictionless, horizontal surface. The spring has force constant 4.50 N>m
+and the oscillation period is 1.20 s. (a) What is the mass of the puck?
+(b) During an oscillation, the acceleration of the puck has maximum
+magnitude 1.20 m>s2. What is the amplitude of the oscillation?
+VP14.3.3 The piston of a gasoline engine oscillates in SHM with frequency 50.0 Hz. At one point in the cycle the piston is 0.0300 m from equilibrium and moving at 12.4 m>s. (a) What is the amplitude of the motion?
+(b) What is the maximum speed the piston attains during its oscillation?
+VP14.3.4 A cat is sleeping on a platform that oscillates from side to
+side in SHM. The combined mass of the cat and platform is 5.00 kg,
+and the force constant of the horizontal spring attached to the platform that makes it oscillate is 185 N>m. Ignore friction. (a) What is
+the frequency of the oscillation? (b) The cat will wake up if the acceleration of the platform is greater than 1.52 m>s2. What is the maximum amplitude of oscillation that will allow the cat to stay asleep?
+Be sure to review EXAMPLE 14.4 (Section 14.3) before attempting
+these problems.
+VP14.4.1 A hockey puck oscillates on a frictionless, horizontal track
+while attached to a horizontal spring. The puck has mass 0.150 kg and
+the spring has force constant 8.00 N>m. The maximum speed of the
+puck during its oscillation is 0.350 m>s. (a) What is the amplitude of the
+oscillation? (b) What is the total mechanical energy of the oscillation?
+
+(c) What are the potential energy and the kinetic energy of the puck
+when the displacement of the glider is 0.0300 m?
+VP14.4.2 A block of mass 0.300 kg attached to a horizontal spring
+oscillates on a frictionless surface. The oscillation has amplitude
+0.0440 m, and total mechanical energy E = 6.00 * 10 - 2 J. Find (a) the
+force constant of the spring and (b) the block’s speed when the potential
+energy equals exactly E>2.
+VP14.4.3 A glider attached to a horizontal spring oscillates on a
+horizontal air track. The total mechanical energy of the oscillation is
+4.00 * 10 - 3 J, the amplitude of the oscillation is 0.0300 m, and the
+maximum speed of the glider is 0.125 m>s. (a) What are the force constant of the spring and the mass of the glider? (b) What is the maximum
+acceleration of the glider? (c) What is the magnitude of the glider’s acceleration when the potential energy equals 3.00 * 10 - 3 J?
+VP14.4.4 An object is undergoing SHM with amplitude A. For what
+values of the displacement is the kinetic energy equal to (a) 13 of the total
+mechanical energy; (b) 45 of the total mechanical energy?
+Be sure to review EXAMPLES 14.8 and 14.9 (Sections 14.5 and 14.6)
+before attempting these problems.
+VP14.9.1 On an alien planet, a simple pendulum of length 0.500 m has
+oscillation frequency 0.609 Hz. Find (a) the period of the pendulum and
+(b) the acceleration due to gravity on this planet’s surface.
+VP14.9.2 What must be the length of a simple pendulum if its oscillation frequency is to be equal to that of an air-track glider of mass 0.350 kg
+attached to a spring of force constant 8.75 N>m?
+VP14.9.3 At a bicycle repair shop, a bicycle tire of mass M and
+r­ adius R is suspended from a peg on the wall. The moment of inertia
+of the tire around the peg is 2MR2. If the tire is displaced from equilibrium and starts swinging back and forth, what will be its frequency of
+oscillation?
+VP14.9.4 A rod has length 0.900 m and mass 0.600 kg and is pivoted at
+one end. The rod is not uniform; the center of mass of the rod is not at its
+center but is 0.500 m from the pivot. The period of the rod’s motion as a pendulum is 1.59 s. What is the moment of inertia of the rod around the pivot?
+
+BRIDGING PROBLEM Oscillating and Rolling
+Two uniform, solid cylinders of radius R and total mass M are connected
+along their common axis by a short, light rod and rest on a horizontal
+tabletop (Fig. 14.29). A frictionless ring at the rod’s center is attached to
+a spring of force constant k; the spring’s other end is fixed. The cylinders
+are pulled to the left a distance x, stretching the spring, then released
+from rest. Due to friction between the tabletop and the cylinders, the cylinders roll without slipping as they oscillate. Show that the motion of the
+center of mass of the cylinders is simple harmonic, and find its period.
+SOLUTION GUIDE
+
+IDENTIFY and SET UP
+1. What condition must be satisfied for the motion of the center of
+mass of the cylinders to be simple harmonic?
+2. Which equations should you use to describe (a) the translational
+and rotational motions of the cylinders; (b) Which equation
+should you use to describe the condition that the cylinders roll
+without slipping? (Hint: See Section 10.3.)
+3. Sketch the situation and choose a coordinate system. List the
+unknown quantities and decide which is the target variable.
+
+Figure 14.29
+
+Rolling cylinders
+attached to a
+spring.
+
+M
+x
+R
+
+k
+
+EXECUTE
+4. Draw a free-body diagram for the cylinders when they are displaced a distance x from equilibrium.
+5. Solve the equations to find an expression for the acceleration of the
+center of mass of the cylinders. What does this expression tell you?
+6. Use your result from step 5 to find the period of oscillation of
+the center of mass of the cylinders.
+EVALUATE
+7. What would be the period of oscillation if there were no friction
+and the cylinders didn’t roll? Is this period larger or smaller than
+your result from step 6? Is this reasonable?
+
+456    CHAPTER 14 Periodic Motion
+
+PROBLEMS
+•, ••, •••: Difficulty levels. CP: Cumulative problems incorporating material from earlier chapters. CALC: Problems requiring calculus.
+DATA: Problems involving real data, scientific evidence, experimental design, and>or statistical reasoning. BIO: Biosciences problems.
+
+DISCUSSION QUESTIONS
+Q14.1 An object is moving with SHM of amplitude A on the end of a
+
+spring. If the amplitude is doubled, what happens to the total distance the
+object travels in one period? What happens to the period? What happens to
+the maximum speed of the object? Discuss how these answers are related.
+Q14.2 Think of several examples in everyday life of motions that are,
+at least approximately, simple harmonic. In what respects does each differ from SHM?
+Q14.3 Does a tuning fork or similar tuning instrument undergo SHM?
+Why is this a crucial question for musicians?
+Q14.4 A box containing a pebble is attached to an ideal horizontal
+spring and is oscillating on a friction-free air table. When the box has
+reached its maximum distance from the equilibrium point, the pebble
+is suddenly lifted out vertically without disturbing the box. Will the
+­following characteristics of the motion increase, decrease, or remain
+the same in the subsequent motion of the box? Justify each answer.
+(a) Frequency; (b) period; (c) amplitude; (d) the maximum kinetic energy of the box; (e) the maximum speed of the box.
+Q14.5 If a uniform spring is cut in half, what is the force constant of
+each half? Justify your answer. How would the frequency of SHM using
+a half-spring differ from the frequency using the same mass and the entire spring?
+Q14.6 A glider is attached to a fixed ideal spring and oscillates on a
+horizontal, friction-free air track. A coin rests atop the glider and oscillates with it. At what points in the motion is the friction force on the
+coin greatest? The least? Justify your answers.
+Q14.7 Two identical gliders on an air track are connected by an ideal
+spring. Could such a system undergo SHM? Explain. How would the
+period compare with that of a single glider attached to a spring whose
+other end is rigidly attached to a stationary object? Explain.
+Q14.8 You are captured by Martians, taken into their ship, and put to
+sleep. You awake some time later and find yourself locked in a small
+room with no windows. All the Martians have left you with is your
+digital watch, your school ring, and your long silver-chain necklace.
+Explain how you can determine whether you are still on earth or have
+been transported to Mars.
+Q14.9 The system shown in Fig. 14.17 is mounted in an elevator.
+What happens to the period of the motion (does it increase, decrease,
+or remain the same) if the elevator (a) accelerates upward at 5.0 m>s2;
+(b) moves upward at a steady 5.0 m>s; (c) accelerates downward at
+5.0 m>s2 ? Justify your answers.
+Q14.10 If a pendulum has a period of 2.5 s on earth, what would be its
+period in a space station orbiting the earth? If a mass hung from a vertical spring has a period of 5.0 s on earth, what would its period be in the
+space station? Justify your answers.
+Q14.11 A simple pendulum is mounted in an elevator. What happens
+to the period of the pendulum (does it increase, decrease, or remain
+the same) if the elevator (a) accelerates upward at 5.0 m>s2 ; (b) moves
+­upward at a steady 5.0 m>s ; (c) accelerates downward at 5.0 m>s2 ;
+(d) accelerates downward at 9.8 m>s2 ? Justify your answers.
+Q14.12 What should you do to the length of the string of a simple pendulum to (a) double its frequency; (b) double its period; (c) double its
+angular frequency?
+
+Q14.13 If a pendulum clock is taken to a mountaintop, does it gain or
+
+lose time, assuming it is correct at a lower elevation? Explain.
+Q14.14 When the amplitude of a simple pendulum increases, should
+
+its period increase or decrease? Give a qualitative argument; do
+not rely on Eq. (14.35). Is your argument also valid for a physical
+pendulum?
+Q14.15 Why do short dogs (like Chihuahuas) walk with quicker strides
+than do tall dogs (like Great Danes)?
+Q14.16 At what point in the motion of a simple pendulum is the string
+tension greatest? Least? In each case give the reasoning behind your
+answer.
+Q14.17 Could a standard of time be based on the period of a certain
+standard pendulum? What advantages and disadvantages would such a
+standard have compared to the actual present-day standard discussed in
+Section 1.3?
+Q14.18 For a simple pendulum, clearly distinguish between v (the
+angular speed) and v (the angular frequency). Which is constant and
+which is variable?
+Q14.19 In designing structures in an earthquake-prone region, how
+should the natural frequencies of oscillation of a structure relate to typical earthquake frequencies? Why? Should the structure have a large or
+small amount of damping?
+
+EXERCISES
+Section 14.1 Describing Oscillation
+14.1 • BIO (a) Music. When a person sings, his or her vocal cords
+
+vibrate in a repetitive pattern that has the same frequency as the note
+that is sung. If someone sings the note B flat, which has a frequency
+of 466 Hz, how much time does it take the person’s vocal cords to vibrate through one complete cycle, and what is the angular frequency
+of the cords? (b) Hearing. When sound waves strike the eardrum, this
+membrane vibrates with the same frequency as the sound. The highest
+pitch that young humans can hear has a period of 50.0 ms. What are
+the frequency and angular frequency of the vibrating eardrum for this
+sound? (c) Vision. When light having vibrations with angular frequency
+ranging from 2.7 * 1015 rad>s to 4.7 * 1015 rad>s strikes the retina of
+the eye, it stimulates the receptor cells there and is perceived as visible light. What are the limits of the period and frequency of this light?
+(d) Ultrasound. High-frequency sound waves (ultrasound) are used to
+probe the interior of the body, much as x rays do. To detect small objects such as tumors, a frequency of around 5.0 MHz is used. What are
+the period and angular frequency of the molecular vibrations caused by
+this pulse of sound?
+14.2 • If an object on a horizontal, frictionless surface is attached
+to a spring, displaced, and then released, it will oscillate. If it is
+displaced 0.120 m from its equilibrium position and released with
+zero initial speed, then after 0.800 s its displacement is found to be
+0.120 m on the opposite side, and it has passed the equilibrium position once during this interval. Find (a) the amplitude; (b) the period;
+(c) the frequency.
+14.3 • The tip of a tuning fork goes through 440 complete vibrations
+in 0.500 s. Find the angular frequency and the period of the motion.
+
+Problems    457
+
+14.4 • The displacement of an oscillating object as a function of time
+
+is shown in Fig. E14.4. What are (a) the frequency; (b) the amplitude;
+(c) the period; (d) the angular frequency of this motion?
+14.5 •• A machine part is undergoing SHM with a frequency of
+4.00 Hz and amplitude 1.80 cm. How long does it take the part to go
+from x = 0 to x = -1.80 cm ?
+Figure E14.4
+x (cm)
+10.0
+
+O
+
+5.0
+
+10.0
+
+15.0
+
+t (s)
+
+-10.0
+
+Section 14.2 Simple Harmonic Motion
+14.6 • You are pushing your nephew on a playground swing. The
+
+swing seat is suspended from a horizontal bar by two light chains. Based
+on your experience with swings, estimate the length of each chain. Treat
+the motion of the child as that of a simple pendulum and assume that for
+safety the amplitude of the motion is kept small. You give your nephew
+a light push each time he reaches his closest distance from you. How
+much time elapses between your pushes?
+14.7 • A 2.40 kg ball is attached to an unknown spring and allowed
+to oscillate. Figure E14.7 shows a graph of the ball’s position x as a
+function of time t. What are the oscillation’s (a) period, (b) frequency,
+(c) angular frequency, and (d) amplitude? (e) What is the force constant
+of the spring?
+Figure E14.7
+x (cm)
+3.0
+2.0
+1.0
+O
+
+-1.0
+-2.0
+-3.0
+
+0.50
+
+1.0
+
+t (s)
+
+14.8 •• In a physics lab, you attach a 0.200 kg air-track glider to the
+
+end of an ideal spring of negligible mass and start it oscillating. The
+elapsed time from when the glider first moves through the equilibrium
+point to the second time it moves through that point is 2.60 s. Find the
+spring’s force constant.
+14.9 • When an object of unknown mass is attached to an ideal spring
+with force constant 120 N>m, it is found to vibrate with a frequency of
+6.00 Hz. Find (a) the period of the motion; (b) the angular frequency;
+(c) the mass of the object.
+14.10 • When a 0.750 kg mass oscillates on an ideal spring, the
+frequency is 1.75 Hz. What will the frequency be if 0.220 kg are
+(a) added to the original mass and (b) subtracted from the original
+mass? Try to solve this problem without finding the force constant
+of the spring.
+14.11 •• An object is undergoing SHM with period 0.900 s and
+amplitude 0.320 m. At t = 0 the object is at x = 0.320 m and is instantaneously at rest. Calculate the time it takes the object to go
+(a) from x = 0.320 m to x = 0.160 m and (b) from x = 0.160 m to
+x = 0.
+
+14.12 • A small block is attached to an ideal spring and is moving
+
+in SHM on a horizontal, frictionless surface. When the block is at
+x = 0.280 m, the acceleration of the block is - 5.30 m>s2. What is the
+frequency of the motion?
+14.13 • A 2.00 kg, frictionless block is attached to an ideal spring
+with force constant 300 N>m. At t = 0 the spring is neither stretched
+nor compressed and the block is moving in the negative direction at
+12.0 m>s. Find (a) the amplitude and (b) the phase angle. (c) Write an
+equation for the position as a function of time.
+14.14 •• Repeat Exercise 14.13, but assume that at t = 0 the block has
+velocity - 4.00 m>s and displacement +0.200 m away from equilibrium.
+14.15 •• A block of mass m is undergoing SHM on a horizontal, frictionless surface while attached to a light, horizontal spring. The spring
+has force constant k, and the amplitude of the SHM is A. The block
+has v = 0, and x = + A at t = 0. It first reaches x = 0 when t = T>4,
+where T is the period of the motion. (a) In terms of T, what is the time
+t when the block first reaches x = A>2? (b) The block has its maximum speed when t = T>4. What is the value of t when the speed of
+the block first reaches the value vmax>2? (c) Does v = vmax>2 when
+x = A>2?
+14.16 •• A small block is attached to an ideal spring and is moving
+in SHM on a horizontal, frictionless surface. When the amplitude of the
+motion is 0.090 m, it takes the block 2.70 s to travel from x = 0.090 m
+to x = -0.090 m. If the amplitude is doubled, to 0.180 m, how long
+does it take the block to travel (a) from x = 0.180 m to x = - 0.180 m
+and (b) from x = 0.090 m to x = -0.090 m?
+14.17 • BIO Weighing Astronauts. This procedure has been used to
+“weigh” astronauts in space: A 42.5 kg chair is attached to a spring and
+allowed to oscillate. When it is empty, the chair takes 1.30 s to make one
+complete vibration. But with an astronaut sitting in it, with her feet off the
+floor, the chair takes 2.54 s for one cycle. What is the mass of the astronaut?
+14.18 • A 0.400 kg object undergoing SHM has ax = -1.80 m>s2
+when x = 0.300 m. What is the time for one oscillation?
+14.19 • On a frictionless, horizontal air track, a glider oscillates at the end
+of an ideal spring of force constant 2.50 N>cm. The graph in Fig. E14.19
+shows the acceleration of the glider as a function of time. Find (a) the mass
+of the glider; (b) the maximum displacement of the glider from the equilibrium point; (c) the maximum force the spring ­exerts on the glider.
+Figure E14.19
+ax (m>s2)
+12.0
+6.0
+O
+
+- 6.0
+-12.0
+
+t (s)
+0.10 0.20 0.30 0.40
+
+14.20 • A 0.500 kg mass on a spring has velocity as a function of time
+
+given by vx1t2 = - 13.60 cm>s2 sin314.71 rad>s2t - 1p>224. What are
+(a) the period; (b) the amplitude; (c) the maximum acceleration of the
+mass; (d) the force constant of the spring?
+14.21 • A 1.50 kg mass on a spring has displacement as a function of
+time given by
+x1t2 = 17.40 cm2 cos 314.16 rad>s2t - 2.424
+
+Find (a) the time for one complete vibration; (b) the force constant of
+the spring; (c) the maximum speed of the mass; (d) the maximum force
+on the mass; (e) the position, speed, and acceleration of the mass at
+t = 1.00 s; (f) the force on the mass at that time.
+
+458    CHAPTER 14 Periodic Motion
+14.22 • BIO Weighing a Virus. In February 2004, scientists at
+
+Purdue University used a highly sensitive technique to measure the
+mass of a vaccinia virus (the kind used in smallpox vaccine). The
+procedure involved measuring the frequency of oscillation of a tiny
+sliver of silicon (just 30 nm long) with a laser, first without the virus
+and then after the virus had attached itself to the silicon. The difference in mass caused a change in the frequency. We can model such a
+process as a mass on a spring. (a) Show that the ratio of the frequency
+with the virus attached 1 fS + V2 to the frequency without the virus 1fS2
+is given by fS + V>fS = 1>11 + 1mV>mS2, where mV is the mass of the
+virus and mS is the mass of the silicon sliver. Notice that it is not necessary to know or measure the force constant of the spring. (b) In some
+data, the silicon sliver has a mass of 2.10 * 10-16 g and a frequency of
+2.00 * 1015 Hz without the virus and 2.87 * 1014 Hz with the virus.
+What is the mass of the virus, in grams and in femtograms?
+14.23 •• CALC The jerk is defined to be the time rate of change of
+the acceleration. (a) If the velocity of an object undergoing SHM is
+given by vx = - vA sin(vt), what is the equation for the x-component
+of the jerk as a function of time? (b) What is the value of x for the object when the x-component of the jerk has its largest positive value?
+(c) What is x when the x-component of the jerk is most negative?
+(d) When it is zero? (e) If vx equals -0.040 s2 times the x-component of
+the jerk for all t, what is the period of the motion?
+Section 14.3 Energy in Simple Harmonic Motion
+14.24 •• For the oscillating object in Fig. E14.4, what are (a) its max-
+
+imum speed and (b) its maximum acceleration?
+14.25 • A small block is attached to an ideal spring and is moving in
+SHM on a horizontal, frictionless surface. The amplitude of the motion
+is 0.165 m. The maximum speed of the block is 3.90 m>s. What is the
+maximum magnitude of the acceleration of the block?
+14.26 • A small block is attached to an ideal spring and is moving in
+SHM on a horizontal, frictionless surface. The amplitude of the motion
+is 0.250 m and the period is 3.20 s. What are the speed and acceleration
+of the block when x = 0.160 m?
+14.27 • A 0.150 kg toy is undergoing SHM on the end of a horizontal spring with force constant k = 300 N>m. When the toy is 0.0120 m
+from its equilibrium position, it is observed to have a speed of
+0.400 m>s. What are the toy’s (a) total energy at any point of its motion;
+(b) amplitude of motion; (c) maximum speed during its motion?
+14.28 •• A harmonic oscillator has angular frequency v and ampli­
+tude A. (a) What are the magnitudes of the displacement and velocity when the elastic potential energy is equal to the kinetic energy?
+(Assume that U = 0 at equilibrium.) (b) How often does this occur in
+each cycle? What is the time between occurrences? (c) At an instant
+when the displacement is equal to A>2, what fraction of the total energy
+of the system is kinetic and what fraction is potential?
+14.29 • A 0.500 kg glider, attached to the end of an ideal spring with
+force constant k = 450 N>m, undergoes SHM with an amplitude of
+0.040 m. Compute (a) the maximum speed of the glider; (b) the speed
+of the glider when it is at x = - 0.015 m; (c) the magnitude of the
+maximum acceleration of the glider; (d) the acceleration of the glider
+at x = -0.015 m; (e) the total mechanical energy of the glider at any
+point in its motion.
+14.30 •• A block of mass m is undergoing SHM on a horizontal, frictionless surface while attached to a light, horizontal spring. The spring has
+force constant k, and the amplitude of the motion of the block is A. (a) The
+average speed is the total distance traveled by the block divided by the time
+it takes it to travel this distance. Calculate the average speed for one cycle
+of the SHM. (b) How does the average speed for one cycle compare to the
+maximum speed vmax? (c) Is the average speed more or less than half the
+
+maximum speed? Based on your answer, does the block spend more time
+while traveling at speeds greater than vmax>2 or less than vmax>2?
+14.31 •• A block of mass m is undergoing SHM on a horizontal, frictionless surface while it is attached to a light, horizontal spring that has
+force constant k. The amplitude of the SHM of the block is A. What
+is the distance  x  of the block from its equilibrium position when
+its speed v is half its maximum speed vmax? Is this distance larger or
+smaller than A>2?
+14.32 •• A block with mass m = 0.300 kg is attached to one end
+of an ideal spring and moves on a horizontal frictionless surface.
+The other end of the spring is attached to a wall. When the block is
+at x = + 0.240 m, its acceleration is ax = -12.0 m>s2 and its velocity
+is vx = + 4.00 m>s. What are (a) the spring’s force constant k; (b) the
+amplitude of the motion; (c) the maximum speed of the block during
+its motion; and (d) the maximum magnitude of the block’s acceleration
+during its motion?
+14.33 •• You are watching an object that is moving in SHM. When
+the object is displaced 0.600 m to the right of its equilibrium position, it
+has a velocity of 2.20 m>s to the right and an acceleration of 8.40 m>s2
+to the left. How much farther from this point will the object move before it stops momentarily and then starts to move back to the left?
+14.34 •• A mass is oscillating with amplitude A at the end of a
+spring. How far (in terms of A) is this mass from the equilibrium
+position of the spring when the elastic potential energy equals the
+kinetic energy?
+14.35 • A 2.00 kg frictionless block attached to an ideal spring with
+force constant 315 N>m is undergoing simple harmonic motion. When
+the block has displacement +0.200 m, it is moving in the negative x-­
+direction with a speed of 4.00 m>s. Find (a) the amplitude of the ­motion;
+(b) the block’s maximum acceleration; and (c) the maximum force the
+spring exerts on the block.
+Section 14.4 Applications of Simple Harmonic Motion
+14.36 • A proud deep-sea fisherman hangs a 65.0 kg fish from an ideal
+
+spring having negligible mass. The fish stretches the spring 0.180 m.
+(a) Find the force constant of the spring. The fish is now pulled down
+5.00 cm and released. (b) What is the period of oscillation of the fish?
+(c) What is the maximum speed it will reach?
+14.37 • A 175 g glider on a horizontal, frictionless air track is attached
+to a fixed ideal spring with force constant 155 N>m. At the instant you
+make measurements on the glider, it is moving at 0.815 m>s and is 3.00 cm
+from its equilibrium point. Use energy conservation to find (a) the amplitude of the motion and (b) the maximum speed of the glider. (c) What
+is the angular frequency of the oscillations?
+14.38 •• A uniform, solid metal disk of mass 6.50 kg and diameter
+24.0 cm hangs in a horizontal plane, supported at its center by a vertical
+metal wire. You find that it requires a horizontal force of 4.23 N tangent
+to the rim of the disk to turn it by 3.34°, thus twisting the wire. You now
+remove this force and release the disk from rest. (a) What is the torsion
+constant for the metal wire? (b) What are the frequency and period of
+the torsional oscillations of the disk? (c) Write the equation of motion
+for u1t2 for the disk.
+14.39 • A thrill-seeking cat with mass 4.00 kg is attached by a harness
+to an ideal spring of negligible mass and oscillates vertically in SHM.
+The amplitude is 0.050 m, and at the highest point of the motion the
+spring has its natural unstretched length. Calculate the elastic potential
+energy of the spring (take it to be zero for the unstretched spring), the
+kinetic energy of the cat, the gravitational potential energy of the system
+relative to the lowest point of the motion, and the sum of these three
+energies when the cat is (a) at its highest point; (b) at its lowest point;
+(c) at its equilibrium position.
+
+Problems    459
+
+14.40 • A thin metal disk with mass 2.00 * 10-3 kg and radius
+
+2.20 cm is attached at its center to a long fiber (Fig. E14.40). The disk,
+when twisted and released, oscillates with a period of 1.00 s. Find the
+torsion constant of the fiber.
+Figure E14.40
+
+14.49 •• A small sphere with mass m is attached to a massless rod
+
+of length L that is pivoted at the top, forming a simple pendulum.
+The pendulum is pulled to one side so that the rod is at an angle u
+from the vertical, and released from rest. (a) In a diagram, show
+the pendulum just after it is released. Draw vectors representing the
+forces acting on the small sphere and the acceleration of the sphere.
+Accuracy counts! At this point, what is the linear acceleration of the
+sphere? (b) Repeat part (a) for the instant when the pendulum rod is
+at an angle u>2 from the vertical. (c) Repeat part (a) for the instant
+when the pendulum rod is vertical. At this point, what is the linear
+speed of the sphere?
+
+R
+
+14.41 •• A certain alarm clock ticks four times each second, with
+
+each tick representing half a period. The b­ alance wheel consists of a
+thin rim with radius 0.55 cm, connected to the balance shaft by thin
+spokes of negligible mass. The total mass of the balance wheel is 0.90 g.
+(a) What is the moment of inertia of the balance wheel about its shaft?
+(b) What is the torsion constant of the coil spring (Fig. 14.19)?
+14.42 •• You want to find the ­moment of inertia of a complicated machine part about an axis through its center of mass. You suspend it from a
+wire along this axis. The wire has a torsion constant of 0.450 N # m>rad.
+You twist the part a small amount about this axis and let it go, timing
+165 oscillations in 265 s. What is its moment of inertia?
+Section 14.5 The Simple Pendulum
+14.43 •• You pull a simple pendulum 0.240 m long to the side through
+
+an angle of 3.50° and release it. (a) How much time does it take the pendulum bob to reach its highest speed? (b) How much time does it take if
+the pendulum is released at an angle of 1.75° instead of 3.50°?
+14.44 •• Equation (14.35) shows that the equation T = 2p1L>g for
+the period of a simple pendulum is an approximation that is accurate
+only when the angular displacement ϴ of the pendulum is small. For
+what value of ϴ is T = 2p1L>g in error by 2.0%? In your calculation
+consider only the first correction term in Eq. (14.35).
+14.45 • A building in San Francisco has light fixtures consisting of
+small 2.35 kg bulbs with shades hanging from the ceiling at the end of
+light, thin cords 1.50 m long. If a minor earthquake occurs, how many
+swings per second will these fixtures make?
+14.46 • A Pendulum on Mars. A certain simple pendulum has a period on the earth of 1.60 s. What is its period on the surface of Mars,
+where g = 3.71 m>s2 ?
+14.47 • After landing on an unfamiliar planet, a space explorer constructs
+a simple pendulum of length 50.0 cm. She finds that the pendulum makes
+100 complete swings in 136 s. What is the value of g on this planet?
+14.48 •• In the laboratory, a student studies a pendulum by graphing
+the angle u that the string makes with the vertical as a function of time t,
+obtaining the graph shown in Fig. E14.48. (a) What are the period, frequency, angular frequency, and amplitude of the pendulum’s motion?
+(b) How long is the pendulum? (c) Is it possible to determine the mass
+of the bob?
+Figure E14.48
+u 1degrees2
+O
+
+the hoop make one complete small-angle oscillation each 2.0 s. What
+must the hoop’s radius be?
+14.51 • Two pendulums have the same dimensions (length L) and
+total mass 1m2. Pendulum A is a very small ball swinging at the end of
+a uniform massless bar. In pendulum B, half the mass is in the ball and
+half is in the uniform bar. Find the period of each pendulum for small
+oscillations. Which one takes longer for a swing?
+14.52 •• A 1.80 kg monkey wrench is pivoted 0.250 m from its center
+of mass and allowed to swing as a physical pendulum. The period for
+small-angle oscillations is 0.940 s. (a) What is the moment of inertia of
+the wrench about an axis through the pivot? (b) If the wrench is initially
+displaced 0.400 rad from its equilibrium position, what is the angular
+speed of the wrench as it passes through the equilibrium position?
+14.53 •• The two pendulums shown in Fig. E14.53 each consist of
+a uniform solid ball of mass M supported by a rigid massless rod, but
+the ball for pendulum A is very tiny while the ball for pendulum B is
+much larger. Find the period of each pendulum for small displacements.
+Which ball takes longer to complete a swing?
+Figure E14.53
+A
+
+B
+L>2
+
+L
+
+L
+
+M
+M
+
+14.54 •• CP A holiday ornament in the shape of a hollow sphere with
+mass M = 0.015 kg and radius R = 0.050 m is hung from a tree limb
+by a small loop of wire attached to the surface of the sphere. If the ornament is displaced a small distance and released, it swings back and forth
+as a physical pendulum with negligible friction. Calculate its period.
+(Hint: Use the parallel-axis theorem to find the moment of inertia of the
+sphere about the pivot at the tree limb.)
+Section 14.7 Damped Oscillations
+14.55 • An object is moving in damped SHM, and the damping con-
+
+6
+4
+2
+
+-2
+-4
+-6
+
+Section 14.6 The Physical Pendulum
+14.50 •• We want to hang a thin hoop on a horizontal nail and have
+
+1.0
+
+2.0
+
+3.0
+
+t 1s2
+
+stant can be varied. If the angular frequency of the motion is v when the
+damping constant is zero, what is the angular frequency, expressed in
+terms of v, when the damping constant is one-half the critical damping
+value?
+
+460    CHAPTER 14 Periodic Motion
+14.56 •• A 50.0 g hard-boiled egg moves on the end of a spring with
+force constant k = 25.0 N>m. Its initial displacement is 0.300 m. A
+damping force Fx = -bvx acts on the egg, and the amplitude of the
+motion decreases to 0.100 m in 5.00 s. Calculate the magnitude of the
+damping constant b.
+14.57 • An unhappy 0.300 kg rodent, moving on the end of a spring
+with force constant k = 2.50 N>m, is acted on by a damping force
+Fx = -bvx. (a) If the constant b has the value 0.900 kg>s, what is the
+frequency of oscillation of the rodent? (b) For what value of the constant b will the motion be critically damped?
+14.58 •• A mass is vibrating at Figure E14.58
+the end of a spring of force conx (cm)
+stant 225 N>m. Figure E14.58
+shows a graph of its position x as
+5
+a function of time t. (a) At what
+times is the mass not moving?
+t (s)
+(b) How much energy did this sysO
+1
+2
+3
+4
+tem originally contain? (c) How
+-5
+much energy did the system lose
+between t = 1.0 s and t = 4.0 s?
+Where did this energy go?
+Section 14.8 Forced Oscillations and Resonance
+14.59 • A sinusoidally varying driving force is applied to a damped
+
+harmonic oscillator of force constant k and mass m. If the damping
+constant has a value b1, the amplitude is A1 when the driving angular
+frequency equals 1k>m. In terms of A1, what is the amplitude for the
+same driving frequency and the same driving force amplitude Fmax, if
+the damping constant is (a) 3b1 and (b) b1>2?
+14.60 •• Equation (14.46) and Fig.14.28 describe a damped and driven
+oscillator. (a) For a damping constant b = 0.201km, confirm that the
+amplitude A is 5Fmax>k when vd = v, where v = 1k>m is the natural
+angular frequency. (b) Repeat part (a) for b = 0.401km, and confirm that
+the amplitude A is 2.5Fmax>k when vd = v. (c) As a measure of the width
+of the resonance peak, calculate A when vd = v>2 for b = 0.201km
+and for b = 0.401km. In each case, what is the ratio of the amplitude for
+vd = v to the amplitude for vd = v>2? For which value of the damping
+constant does the amplitude increase by the larger factor?
+
+PROBLEMS
+14.61 •• Object A has mass mA and is in SHM on the end of a spring
+
+with force constant kA. Object B has mass mB and is in SHM on the
+end of a spring with force constant kB. The amplitude AA for object A
+is twice the amplitude AB for the motion of object B. Also, mB = 4mA
+and kA = 9kB. (a) What is the ratio of the maximum speeds of the two
+objects, vmax,A>vmax,B? (b) What is the ratio of their maximum accelerations, amax,A>amax,B?
+14.62 ••• An object is undergoing SHM with period 0.300 s and amplitude 6.00 cm. At t = 0 the object is instantaneously at rest at x = 6.00 cm.
+Calculate the time it takes the object to go from x = 6.00 cm to
+x = - 1.50 cm.
+14.63 •• An object is undergoing SHM with period 1.200 s and amplitude 0.600 m. At t = 0 the object is at x = 0 and is moving in the negative x-direction. How far is the object from the equilibrium position when
+t = 0.480 s ?
+14.64 • Four passengers with combined mass 250 kg compress the
+springs of a car with worn-out shock absorbers by 4.00 cm when they
+get in. Model the car and passengers as a single object on a single ideal
+spring. If the loaded car has a period of vibration of 1.92 s, what is the
+period of vibration of the empty car?
+
+14.65 •• An object with mass m is moving in SHM. It has amplitude
+
+A1 and total mechanical energy E1 when the spring has force constant k1.
+You want to quadruple the total mechanical energy, so E2 = 4E1, and
+halve the amplitude, so A2 = A1>2, by using a different spring, one with
+force constant k2. (a) How is k2 related to k1? (b) What effect will the
+change in spring constant and amplitude have on the maximum speed of
+the moving object?
+14.66 •• CP A block with mass M rests on a frictionless surface and
+is connected to a horizontal spring of force constant k. The other end
+of the spring is attached to a wall (Fig. P14.66). A second block with
+mass m rests on top of the first block. The coefficient of static friction
+between the blocks is ms. Find the maximum amplitude of oscillation
+such that the top block will not slip on the bottom block.
+Figure P14.66
+ms
+k
+
+m
+M
+
+14.67 •• A block with mass m is undergoing SHM on a horizontal,
+
+frictionless surface while attached to a light, horizontal spring that
+has force constant k. You use motion sensor equipment to measure the
+maximum speed of the block during its oscillations. You repeat the

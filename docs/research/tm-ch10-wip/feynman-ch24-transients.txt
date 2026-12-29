@@ -1,0 +1,843 @@
+Transients
+
+24-1 The energy of an oscillator
+Although this chapter is entitled “transients,” certain parts of it are, in a
+way, part of the last chapter on forced oscillation. One of the features of a forced
+oscillation which we have not yet discussed is the energy in the oscillation. Let
+us now consider that energy.
+In a mechanical oscillator, how much kinetic energy is there? It is proportional
+to the square of the velocity. Now we come to an important point. Consider an
+arbitrary quantity A, which may be the velocity or something else that we want
+to discuss. When we write A = Âeiωt , a complex number, the true and honest
+A, in the physical world, is only the real part; therefore if, for some reason, we
+want to use the square of A, it is not right to square the complex number and
+then take the real part, because the real part of the square of a complex number
+is not just the square of the real part, but also involves the imaginary part. So
+when we wish to find the energy we have to get away from the complex notation
+for a while to see what the inner workings are.
+Now the true physical A is the real part of A0 ei(ωt+∆) , that is, A = A0 cos (ωt+
+∆), where Â, the complex number, is written as A0 ei∆ . Now the square of this
+real physical quantity is A2 = A20 cos2 (ωt + ∆). The square of the quantity, then,
+goes up and down from a maximum to zero, like the square of the cosine. The
+square of the cosine has a maximum of 1 and a minimum of 0, and its average
+value is 1/2.
+In many circumstances we are not interested in the energy at any specific
+moment during the oscillation; for a large number of applications we merely
+want the average of A2 , the mean of the square of A over a period of time large
+compared with the period of oscillation. In those circumstances, the average
+of the cosine squared may be used, so we have the following theorem: if A is
+represented by a complex number, then the mean of A2 is equal to 12 A20 . Now A20
+24-1
+
+is the square of the magnitude of the complex Â. (This can be written in many
+ways—some people like to write |Â|2 ; others write, ÂÂ∗ , Â times its complex
+conjugate.) We shall use this theorem several times.
+Now let us consider the energy in a forced oscillator. The equation for the
+forced oscillator is
+m d2 x/dt2 + γm dx/dt + mω02 x = F (t).
+
+(24.1)
+
+In our problem, of course, F (t) is a cosine function of t. Now let us analyze the
+situation: how much work is done by the outside force F ? The work done by the
+force per second, i.e., the power, is the force times the velocity. (We know that
+the differential work in a time dt is F dx, and the power is F dx/dt.) Thus
+dx
+=m
+P =F
+dt
+
+
+
+dx
+dt
+
+ 2 
+ 2
+ 
+d x
+dx
+dx
+2
++ γm
+.
++ ω0 x
+dt2
+dt
+dt
+
+(24.2)
+
+But the first two terms on the right can also be written as d/dt[ 12 m(dx/dt)2 +
+1
+2 2
+2 mω0 x ], as is immediately verified by differentiating. That is to say, the term in
+brackets is a pure derivative of two terms that are easy to understand—one is the
+kinetic energy of motion, and the other is the potential energy of the spring. Let
+us call this quantity the stored energy, that is, the energy stored in the oscillation.
+Suppose that we want the average power over many cycles when the oscillator is
+being forced and has been running for a long time. In the long run, the stored
+energy does not change—its derivative gives zero average effect. In other words,
+if we average the power in the long run, all the energy ultimately ends up in the
+resistive term γm(dx/dt)2 . There is some energy stored in the oscillation, but
+that does not change with time, if we average over many cycles. Therefore the
+mean power hP i is
+hP i = hγm(dx/dt)2 i.
+(24.3)
+Using our method of writing complex numbers, and our theorem that hA2 i =
+Thus if x = x̂eiωt , then dx/dt = iωx̂eiωt .
+Therefore, in these circumstances, the average power could be written as
+1 2
+2 A0 , we may find this mean power.
+
+hP i = 12 γmω 2 x20 .
+
+(24.4)
+
+In the notation for electrical circuits, dx/dt is replaced by the current I (I is
+dq/dt, where q corresponds to x), and mγ corresponds to the resistance R. Thus
+24-2
+
+the rate of the energy loss—the power used up by the forcing function—is the
+resistance in the circuit times the average square of the current:
+hP i = RhI 2 i = R · 12 I02 .
+
+(24.5)
+
+This energy, of course, goes into heating the resistor; it is sometimes called the
+heating loss or the Joule heating.
+Another interesting feature to discuss is how much energy is stored. That is
+not the same as the power, because although power was at first used to store up
+some energy, after that the system keeps on absorbing power, insofar as there
+are any heating (resistive) losses. At any moment there is a certain amount of
+stored energy, so we would like to calculate the mean stored energy hEi also. We
+have already calculated what the average of (dx/dt)2 is, so we find
+hEi = 12 mh(dx/dt)2 i + 21 mω02 hx2 i
+= 12 m(ω 2 + ω02 ) 12 x20 .
+
+(24.6)
+
+Now, when an oscillator is very efficient, and if ω is near ω0 , so that |x̂| is large,
+the stored energy is very high—we can get a large stored energy from a relatively
+small force. The force does a great deal of work in getting the oscillation going,
+but then to keep it steady, all it has to do is to fight the friction. The oscillator
+can have a great deal of energy if the friction is very low, and even though it is
+oscillating strongly, not much energy is being lost. The efficiency of an oscillator
+can be measured by how much energy is stored, compared with how much work
+the force does per oscillation.
+How does the stored energy compare with the amount of work that is done in
+one cycle? This is called the Q of the system, and Q is defined as 2π times the
+mean stored energy, divided by the work done per cycle. (If we were to say the
+work done per radian instead of per cycle, then the 2π disappears.)
+1
+m(ω 2 + ω02 ) · hx2 i
+ω 2 + ω02
+=
+.
+Q = 2π 2
+γmω 2 hx2 i · 2π/ω
+2γω
+
+(24.7)
+
+Q is not a very useful number unless it is very large. When it is relatively large,
+it gives a measure of how good the oscillator is. People have tried to define Q
+in the simplest and most useful way; various definitions differ a bit from one
+another, but if Q is very large, all definitions are in agreement. The most generally
+accepted definition is Eq. (24.7), which depends on ω. For a good oscillator, close
+24-3
+
+to resonance, we can simplify (24.7) a little by setting ω = ω0 , and we then have
+Q = ω0 /γ, which is the definition of Q that we used before.
+What is Q for an electrical circuit? To find out, we merely have to translate
+L for m, R for mγ, and 1/C for mω02 (see Table 23-1). The Q at resonance is
+Lω/R, where ω is the resonance frequency. If we consider a circuit with a high
+Q, that means that the amount of energy stored in the oscillation is very large
+compared with the amount of work done per cycle by the machinery that drives
+the oscillations.
+24-2 Damped oscillations
+We now turn to our main topic of discussion: transients. By a transient is
+meant a solution of the differential equation when there is no force present, but
+when the system is not simply at rest. (Of course, if it is standing still at the
+origin with no force acting, that is a nice problem—it stays there!) Suppose the
+oscillation starts another way: say it was driven by a force for a while, and then
+we turn off the force. What happens then? Let us first get a rough idea of what
+will happen for a very high Q system. So long as a force is acting, the stored
+energy stays the same, and there is a certain amount of work done to maintain
+it. Now suppose we turn off the force, and no more work is being done; then the
+losses which are eating up the energy of the supply are no longer eating up its
+energy—there is no more driver. The losses will have to consume, so to speak,
+the energy that is stored. Let us suppose that Q/2π = 1000. Then the work
+done per cycle is 1/1000 of the stored energy. Is it not reasonable, since it is
+oscillating with no driving force, that in one cycle the system will still lose a
+thousandth of its energy E, which ordinarily would have been supplied from the
+outside, and that it will continue oscillating, always losing 1/1000 of its energy
+per cycle? So, as a guess, for a relatively high Q system, we would suppose that
+the following equation might be roughly right (we will later do it exactly, and it
+will turn out that it was right!):
+dE/dt = −ωE/Q.
+
+(24.8)
+
+This is rough because it is true only for large Q. In each radian the system loses a
+fraction 1/Q of the stored energy E. Thus in a given amount of time dt the energy
+will change by an amount ω dt/Q, since the number of radians associated with
+the time dt is ω dt. What is the frequency? Let us suppose that the system moves
+24-4
+
+so nicely, with hardly any force, that if we let go it will oscillate at essentially the
+same frequency all by itself. So we will guess that ω is the resonant frequency ω0 .
+Then we deduce from Eq. (24.8) that the stored energy will vary as
+E = E0 e−ω0 t/Q = E0 e−γt .
+
+(24.9)
+
+This would be the measure of the energy at any moment. What would the
+formula be, roughly, for the amplitude of the oscillation as a function of the
+time? The same? No! The amount of energy in a spring, say, goes as the square
+of the displacement; the kinetic energy goes as the square of the velocity; so
+the total energy goes as the square of the displacement. Thus the displacement,
+the amplitude of oscillation, will decrease half as fast because of the square. In
+other words, we guess that the solution for the damped transient motion will
+be an oscillation of frequency close to the resonance frequency ω0 , in which the
+amplitude of the sine-wave motion will diminish as e−γt/2 :
+x = A0 e−γt/2 cos ω0 t.
+
+(24.10)
+
+This equation and Fig. 24-1 give us an idea of what we should expect; now let
+us try to analyze the motion precisely by solving the differential equation of the
+motion itself.
+x
+e −γt/2
+e −γt/2 cos ω0 t
+
+t
+
+Fig. 24-1. A damped cosine oscillation.
+
+So, starting with Eq. (24.1), with no outside force, how do we solve it? Being
+physicists, we do not have to worry about the method as much as we do about
+what the solution is. Armed with our previous experience, let us try as a solution
+an exponential curve, x = Aeiαt . (Why do we try this? It is the easiest thing to
+differentiate!) We put this into (24.1) (with F (t) = 0), using the rule that each
+24-5
+
+time we differentiate x with respect to time, we multiply by iα. So it is really
+quite simple to substitute. Thus our equation looks like this:
+(−α2 + iγα + ω02 )Aeiαt = 0.
+
+(24.11)
+
+The net result must be zero for all times, which is impossible unless (a) A = 0,
+which is no solution at all—it stands still, or (b)
+− α2 + iαγ + ω02 = 0.
+
+(24.12)
+
+If we can solve this and find an α, then we will have a solution in which A need
+not be zero!
+q
+α = iγ/2 ±
+
+ω02 − γ 2 /4.
+
+(24.13)
+
+For a while we shall assume that γ is fairly small compared with ω0 , so that
+ω02 − γ 2 /4 is definitely positive, and there is nothing the matter with taking the
+square root. The only bothersome thing is that we get two solutions! Thus
+q
+α1 = iγ/2 + ω02 − γ 2 /4 = iγ/2 + ωγ
+(24.14)
+and
+q
+α2 = iγ/2 −
+
+ω02 − γ 2 /4 = iγ/2 − ωγ .
+
+(24.15)
+
+Let us consider the first one, supposing that we had not noticed that the square
+root has two possible values. Then we know that a solution for x is x1 = Aeiα1 t ,
+where A is any constant whatever. Now, in substituting α1 , because
+it is going to
+p
+come so many times and it takes so long to write, we shall call ω02 − γ 2 /4 = ωγ .
+Thus iα1 = −γ/2 + iωγ , and we get x = Ae(−γ/2+iωγ )t , or what is the same,
+because of the wonderful properties of an exponential,
+x1 = Ae−γt/2 eiωγ t .
+
+(24.16)
+
+First, we recognize this as an oscillation, an oscillation at a frequency ωγ , which
+is not exactly the frequency ω0 , but is rather close to ω0 if it is a good system.
+Second, the amplitude of the oscillation is decreasing exponentially! If we take,
+for instance, the real part of (24.16), we get
+x1 = Ae−γt/2 cos ωγ t.
+24-6
+
+(24.17)
+
+This is very much like our guessed-at solution (24.10), except that the frequency
+really is ωγ . This is the only error, so it is the same thing—we have the right
+idea. But everything is not all right! What is not all right is that there is another
+solution.
+The other solution is α2 , and we see that the difference is only that the sign
+of ωγ is reversed:
+x2 = Be−γt/2 e−iωγ t .
+(24.18)
+What does this mean? We shall soon prove that if x1 and x2 are each a possible
+solution of Eq. (24.1) with F = 0, then x1 + x2 is also a solution of the same
+equation! So the general solution x is of the mathematical form
+x = e−γt/2 (Aeiωγ t + Be−iωγ t ).
+
+(24.19)
+
+Now we may wonder why we bother to give this other solution, since we were
+so happy with the first one all by itself. What is the extra one for, because
+of course we know we should only take the real part? We know that we must
+take the real part, but how did the mathematics know that we only wanted the
+real part? When we had a nonzero driving force F (t), we put in an artificial
+force to go with it, and the imaginary part of the equation, so to speak, was
+driven in a definite way. But when we put F (t) ≡ 0, our convention that x
+should be only the real part of whatever we write down is purely our own, and
+the mathematical equations do not know it yet. The physical world has a real
+solution, but the answer that we were so happy with before is not real, it is
+complex. The equation does not know that we are arbitrarily going to take the
+real part, so it has to present us, so to speak, with a complex conjugate type of
+solution, so that by putting them together we can make a truly real solution;
+that is what α2 is doing for us. In order for x to be real, Be−ωγ t will have to be
+the complex conjugate of Aeωγ t that the imaginary parts disappear. So it turns
+out that B is the complex conjugate of A, and our real solution is
+x = e−γt/2 (Aeiωγ t + A∗ e−iωγ t ).
+(24.20)
+So our real solution is an oscillation with a phase shift and a damping—just as
+advertised.
+24-3 Electrical transients
+Now let us see if the above really works. We construct the electrical circuit
+shown in Fig. 24-2, in which we apply to an oscilloscope the voltage across the
+24-7
+
+C
+r
+
+L
+S
+R
+
+Fig. 24-2. An electrical circuit for demonstrating transients.
+
+inductance L after we suddenly turn on a voltage by closing the switch S. It is an
+oscillatory circuit, and it generates a transient of some kind. It corresponds to a
+circumstance in which we suddenly apply a force and the system starts to oscillate.
+It is the electrical analog of a damped mechanical oscillator, and we watch the
+oscillation on an oscilloscope, where we should see the curves that we were trying
+to analyze. (The horizontal motion of the oscilloscope is driven at a uniform speed,
+while the vertical motion is the voltage across the inductor. The rest of the circuit
+is only a technical detail. We would like to repeat the experiment many, many
+times, since the persistence of vision is not good enough to see only one trace
+on the screen. So we do the experiment again and again by closing the switch
+60 times a second; each time we close the switch, we also start the oscilloscope
+horizontal sweep, and it draws the curve over and over.) In Figs. 24-3 to 24-6 we
+see examples of damped oscillations, actually photographed on an oscilloscope
+screen. Figure 24-3 shows a damped oscillation in a circuit which has a high Q, a
+small γ. It does not die out very fast; it oscillates many times on the way down.
+But let us see what happens as we decrease Q, so that the oscillation dies out
+more rapidly. We can decrease Q by increasing the resistance R in the circuit.
+When we increase the resistance in the circuit, it dies out faster (Fig. 24-4).
+Then if we increase the resistance in the circuit still more, it dies out faster still
+(Fig. 24-5). But when we put in more than a certain amount, we cannot see any
+oscillation at all! The question is, is this because our eyes are not good enough?
+If we increase the resistance still more, we get a curve like that of Fig. 24-6, which
+does not appear to have any oscillations, except perhaps one. Now, how can we
+explain that by mathematics?
+The resistance is, of course, proportional to the γ term in the mechanical
+device. Specifically, γ is R/L. Now if we increase the γ in the solutions (24.14)
+and (24.15) that we were so happy with before, chaos sets in when γ/2 exceeds
+ω0 ; we must write it a different way, as
+q
+q
+iγ/2 + i γ 2 /4 − ω02
+and
+iγ/2 − i γ 2 /4 − ω02 .
+24-8
+
+Figure 24-3
+
+Figure 24-4
+
+Figure 24-5
+
+Figure 24-6
+
+24-9
+
+Those are now the two solutions and, following the same line of mathematical
+reasoning as previously, we again find two solutions: eiα1 t and eiα2 t . If we now
+substitute for α1 , we get
+√ 2
+2
+x = Ae−(γ/2+ γ /4−ω0 )t ,
+a nice exponential decay with no oscillations. Likewise, the other solution is
+√ 2
+2
+x = Be−(γ/2− γ /4−ω0 )t .
+Note that the square root cannot exceed γ/2, because even if ω0 = 0, one term
+just equals the other. But ω02 is taken away from γ 2 /4, so the square root is less
+than γ/2, and the term in parentheses is, therefore, always a positive number.
+Thank goodness! Why? Because if it were negative, we would find e raised to a
+positive factor times t, which would mean it was exploding! In putting more and
+more resistance into the circuit, we know it is not going to explode—quite the
+contrary. So now we have two solutions, each one by itself a dying exponential,
+but one having a much faster “dying rate” than the other. The general solution is
+of course a combination of the two; the coefficients in the combination depending
+upon how the motion starts—what the initial conditions of the problem are. In
+the particular way this circuit happens to be starting, the A is negative and the
+B is positive, so we get the difference of two exponential curves.
+Now let us discuss how we can find the two coefficients A and B (or A and A∗ ),
+if we know how the motion was started.
+Suppose that at t = 0 we know that x = x0 , and dx/dt = v0 . If we put t = 0,
+x = x0 , and dx/dt = v0 into the expressions
+x = e−γt/2 (Aeiωγ t + A∗ e−iωγ t ),
+dx/dt = e−γt/2 [(−γ/2 + iωγ )Aeiωγ t + (−γ/2 − iωγ )A∗ e−iωγ t ],
+we find, since e0 = ei0 = 1,
+x0 = A + A∗ = 2AR ,
+v = −(γ/2)(A + A∗ ) + iω (A − A∗ )
+γ
+
+0
+
+= −γx0 /2 + iωγ (2iAI ),
+where A = AR + iAI , and A∗ = AR − iAI . Thus we find
+AR = x0 /2
+24-10
+
+and
+AI = −(v0 + γx0 /2)/2ωγ .
+
+(24.21)
+
+This completely determines A and A∗ , and therefore the complete curve of the
+transient solution, in terms of how it begins. Incidentally, we can write the
+solution another way if we note that
+eiθ + e−iθ = 2 cos θ
+
+and
+
+eiθ − e−iθ = 2i sin θ.
+
+We may then write the complete solution as
+
+
+v0 + γx0 /2
+−γt/2
+x=e
+x0 cos ωγ t +
+sin ωγ t ,
+(24.22)
+ωγ
+p
+where ωγ = + ω02 − γ 2 /4. This is the mathematical expression for the way an
+oscillation dies out. We shall not make direct use of it, but there are a number
+of points we should like to emphasize that are true in more general cases.
+First of all the behavior of such a system with no external force is expressed by a
+sum, or superposition, of pure exponentials in time (which we wrote as eiαt ). This
+is a good solution to try in such circumstances. The values of α may be complex
+in general, the imaginary parts representing damping. Finally the intimate
+mathematical relation of the sinusoidal and exponential function discussed in
+Chapter 22 often appears physically as a change from oscillatory to exponential
+behavior when some physical parameter (in this case resistance, γ) exceeds some
+critical value.
+
+24-11
+
+25
+Linear Systems and Review
+
+25-1 Linear differential equations
+In this chapter we shall discuss certain aspects of oscillating systems that are
+found somewhat more generally than just in the particular systems we have been
+discussing. For our particular system, the differential equation that we have been
+solving is
+dx
+d2 x
++ mω02 x = F (t).
+(25.1)
+m 2 + γm
+dt
+dt
+Now this particular combination of “operations” on the variable x has the
+interesting property that if we substitute (x + y) for x, then we get the sum of the
+same operations on x and y; or, if we multiply x by a, then we get just a times
+the same combination. This is easy to prove. Just as a “shorthand” notation,
+because we get tired of writing down all those letters in (25.1), we shall use the
+symbol L(x) instead. When we see this, it means the left-hand side of (25.1),
+with x substituted in. With this system of writing, L(x + y) would mean the
+following:
+L(x + y) = m
+
+d2 (x + y)
+d(x + y)
++ mω02 (x + y).
++ γm
+dt2
+dt
+
+(25.2)
+
+(We underline the L so as to remind ourselves that it is not an ordinary function.)
+We sometimes call this an operator notation, but it makes no difference what we
+call it, it is just “shorthand.”
+Our first statement was that
+L(x + y) = L(x) + L(y),
+
+(25.3)
+
+which of course follows from the fact that a(x + y) = ax + ay, d(x + y)/dt =
+dx/dt + dy/dt, etc.
+25-1
+
+Our second statement was, for constant a,
+L(ax) = aL(x).
+
+(25.4)
+
+[Actually, (25.3) and (25.4) are very closely related, because if we put x + x
+into (25.3), this is the same as setting a = 2 in (25.4), and so on.]
+In more complicated problems, there may be more derivatives, and more
+terms in L; the question of interest is whether the two equations (25.3) and (25.4)
+are maintained or not. If they are, we call such a problem a linear problem. In
+this chapter we shall discuss some of the properties that exist because the system
+is linear, to appreciate the generality of some of the results that we have obtained
+in our special analysis of a special equation.
+Now let us study some of the properties of linear differential equations, having
+illustrated them already with the specific equation (25.1) that we have studied
+so closely. The first property of interest is this: suppose that we have to solve
+the differential equation for a transient, the free oscillation with no driving force.
+That is, we want to solve
+L(x) = 0.
+(25.5)
+Suppose that, by some hook or crook, we have found a particular solution, which
+we shall call x1 . That is, we have an x1 for which L(x1 ) = 0. Now we notice
+that ax1 , is also a solution to the same equation; we can multiply this special
+solution by any constant whatever, and get a new solution. In other words, if we
+had a motion of a certain “size,” then a motion twice as “big” is again a solution.
+Proof: L(ax1 ) = aL(x1 ) = a · 0 = 0.
+Next, suppose that, by hook or by crook, we have not only found one solution x1 , but also another solution, x2 . (Remember that when we substituted
+x = eiαt for finding the transients, we found two values for α, that is, two solutions,
+x1 and x2 .) Now let us show that the combination (x1 + x2 ) is also a solution. In
+other words, if we put x = x1 + x2 , x is again a solution of the equation. Why?
+Because, if L(x1 ) = 0 and L(x2 ) = 0, then L(x1 +x2 ) = L(x1 )+L(x2 ) = 0+0 = 0.
+So if we have found a number of solutions for the motion of a linear system we
+can add them together.
+Combining these two ideas, we see, of course, that we can also add six of
+one and two of the other: if x1 is a solution, so is αx1 . Therefore any sum of
+these two solutions, such as (αx1 + βx2 ), is also a solution. If we happen to
+be able to find three solutions, then we find that any combination of the three
+solutions is again a solution, and so on. It turns out that the number of what
+25-2
+
+we call independent solutions* that we have obtained for our oscillator problem
+is only two. The number of independent solutions that one finds in the general
+case depends upon what is called the number of degrees of freedom. We shall
+not discuss this in detail now, but if we have a second-order differential equation,
+there are only two independent solutions, and we have found both of them; so
+we have the most general solution.
+Now let us go on to another proposition, which applies to the situation in
+which the system is subjected to an outside force. Suppose the equation is
+L(x) = F (t),
+
+(25.6)
+
+and suppose that we have found a special solution of it. Let us say that Joe’s
+solution is xJ , and that L(xJ ) = F (t). Suppose we want to find yet another
+solution; suppose we add to Joe’s solution one of those that was a solution of the
+free equation (25.5), say x1 . Then we see by (25.3) that
+L(xJ + x1 ) = L(xJ ) + L(x1 ) = F (t) + 0 = F (t).
+
+(25.7)
+
+Therefore, to the “forced” solution we can add any “free” solution, and we still
+have a solution. The free solution is called a transient solution.
+When we have no force acting, and suddenly turn one on, we do not immediately get the steady solution that we solved for with the sine wave solution,
+but for a while there is a transient which sooner or later dies out, if we wait long
+enough. The “forced” solution does not die out, since it keeps on being driven
+by the force. Ultimately, for long periods of time, the solution is unique, but
+initially the motions are different for different circumstances, depending on how
+the system was started.
+25-2 Superposition of solutions
+Now we come to another interesting proposition. Suppose that we have a
+certain particular driving force Fa (let us say an oscillatory one with a certain
+ω = ωa , but our conclusions will be true for any functional form of Fa ) and we
+have solved for the forced motion (with or without the transients; it makes no
+difference). Now suppose some other force is acting, let us say Fb , and we solve
+* Solutions which cannot be expressed as linear combinations of each other are called
+independent.
+
+25-3
+
+the same problem, but for this different force. Then suppose someone comes
+along and says, “I have a new problem for you to solve; I have the force Fa + Fb .”
+Can we do it? Of course we can do it, because the solution is the sum of the
+two solutions xa and xb for the forces taken separately—a most remarkable
+circumstance indeed. If we use (25.3), we see that
+L(xa + xb ) = L(xa ) + L(xb ) = Fa (t) + Fb (t).
+
+(25.8)
+
+This is an example of what is called the principle of superposition for linear
+systems, and it is very important. It means the following: if we have a complicated
+force which can be broken up in any convenient manner into a sum of separate
+pieces, each of which is in some way simple, in the sense that for each special
+piece into which we have divided the force we can solve the equation, then the
+answer is available for the whole force, because we may simply add the pieces of
+the solution back together, in the same manner as the total force is compounded
+out of pieces (Fig. 25-1).
+Fa + Fb
+
+Fa
+
+Fb
+
+xa + xb
+
+xa
+xb
+
+Fig. 25-1. An example of the principle of superposition for linear
+systems.
+25-4
+
+Let us give another example of the principle of superposition. In Chapter 12
+we said that it was one of the great facts of the laws of electricity that if we have
+a certain distribution of charges qa and calculate the electric field E a arising from
+these charges at a certain place P , and if, on the other hand, we have another
+set of charges qb and we calculate the field E b due to these at the corresponding
+place, then if both charge distributions are present at the same time, the field E
+at P is the sum of E a due to one set plus E b due to the other. In other words,
+if we know the field due to a certain charge, then the field due to many charges
+is merely the vector sum of the fields of these charges taken individually. This
+is exactly analogous to the above proposition that if we know the result of two
+given forces taken at one time, then if the force is considered as a sum of them,
+the response is a sum of the corresponding individual responses.
+Ea
+
+Eb
+
+qa
+E
+
+qb
+
+Fig. 25-2. The principle of superposition in electrostatics.
+
+The reason why this is true in electricity is that the great laws of electricity,
+Maxwell’s equations, which determine the electric field, turn out to be differential
+equations which are linear, i.e., which have the property (25.3). What corresponds
+to the force is the charge generating the electric field, and the equation which
+determines the electric field in terms of the charge is linear.
+As another interesting example of this proposition, let us ask how it is possible
+to “tune in” to a particular radio station at the same time as all the radio stations
+are broadcasting. The radio station transmits, fundamentally, an oscillating
+electric field of very high frequency which acts on our radio antenna. It is true
+that the amplitude of the oscillation of the field is changed, modulated, to carry
+the signal of the voice, but that is very slow, and we are not going to worry about
+it. When one hears “This station is broadcasting at a frequency of 780 kilocycles,”
+this indicates that 780,000 oscillations per second is the frequency of the electric
+field of the station antenna, and this drives the electrons up and down at that
+frequency in our antenna. Now at the same time we may have another radio
+station in the same town radiating at a different frequency, say 550 kilocycles per
+second; then the electrons in our antenna are also being driven by that frequency.
+Now the question is, how is it that we can separate the signals coming into the
+25-5
+
+one radio at 780 kilocycles from those coming in at 550 kilocycles? We certainly
+do not hear both stations at the same time.
+By the principle of superposition, the response of the electric circuit in the
+radio, the first part of which is a linear circuit, to the forces that are acting due
+to the electric field Fa + Fb , is xa + xb . It therefore looks as though we will never
+disentangle them. In fact, the very proposition of superposition seems to insist
+that we cannot avoid having both of them in our system. But remember, for a
+resonant circuit, the response curve, the amount of x per unit F , as a function of
+the frequency, looks like Fig. 25-3. If it were a very high Q circuit, the response
+would show a very sharp maximum. Now suppose that the two stations are
+comparable in strength, that is, the two forces are of the same magnitude. The
+response that we get is the sum of xa and xb . But, in Fig. 25-3, xa is tremendous,
+while xb is small. So, in spite of the fact that the two signals are equal in strength,
+when they go through the sharp resonant circuit of the radio tuned for ωa , the
+frequency of the transmission of one station, then the response to this station
+is much greater than to the other. Therefore the complete response, with both
+signals acting, is almost all made up of ωa , and we have selected the station we
+want.
+xa
+
+|x|
+
+xb
+ωb
+
+ωc
+
+ωa
+
+ω
+
+Fig. 25-3. A sharply tuned resonance curve.
+
+Now what about the tuning? How do we tune it? We change ω0 by changing
+the L or the C of the circuit, because the frequency of the circuit has to do with
+the combination of L and C. In particular, most radios are built so that one can
+change the capacitance. When we retune the radio, we can make a new setting
+of the dial, so that the natural frequency of the circuit is shifted, say, to ωc . In
+those circumstances we hear neither one station nor the other; we get silence,
+provided there is no other station at frequency ωc . If we keep on changing the
+25-6
+
+capacitance until the resonance curve is at ωb , then of course we hear the other
+station. That is how radio tuning works; it is again the principle of superposition,
+combined with a resonant response.*
+To conclude this discussion, let us describe qualitatively what happens if we
+proceed further in analyzing a linear problem with a given force, when the force is
+quite complicated. Out of the many possible procedures, there are two especially
+useful general ways that we can solve the problem. One is this: suppose that we
+can solve it for special known forces, such as sine waves of different frequencies.
+We know it is child’s play to solve it for sine waves. So we have the so-called
+“child’s play” cases. Now the question is whether our very complicated force
+can be represented as the sum of two or more “child’s play” forces. In Fig. 25-1
+we already had a fairly complicated curve, and of course we can make it more
+complicated still if we add in more sine waves. So it is certainly possible to
+obtain very complicated curves. And, in fact, the reverse is also true: practically
+every curve can be obtained by adding together infinite numbers of sine waves of
+different wavelengths (or frequencies) for each one of which we know the answer.
+We just have to know how much of each sine wave to put in to make the given F ,
+and then our answer, x, is the corresponding sum of the F sine waves, each
+multiplied by its effective ratio of x to F . This method of solution is called
+the method of Fourier transforms or Fourier analysis. We are not going to
+actually carry out such an analysis just now; we only wish to describe the idea
+involved.
+Another way in which our complicated problem can be solved is the following
+very interesting one. Suppose that, by some tremendous mental effort, it were
+possible to solve our problem for a special force, namely an impulse. The force is
+quickly turned on and then off; it is all over. Actually we need only solve for an
+impulse of some unit strength, any other strength can be gotten by multiplication
+by an appropriate factor. We know that the response x for an impulse is a
+damped oscillation. Now what can we say about some other force, for instance a
+force like that of Fig. 25-4?
+Such a force can be likened to a succession of blows with a hammer. First there
+is no force, and all of a sudden there is a steady force—impulse, impulse, impulse,
+* In modern superheterodyne receivers the actual operation is more complex. The amplifiers
+are all tuned to a fixed frequency (called IF frequency) and an oscillator of variable tunable
+frequency is combined with the input signal in a nonlinear circuit to produce a new frequency
+(the difference of signal and oscillator frequency) equal to the IF frequency, which is then
+amplified. This will be discussed in Chapter 50.
+
+25-7
+
+F
+
+t
+
+Fig. 25-4. A complicated force may be treated as a succession of
+sharp impulses.
+
+impulse, . . . and then it stops. In other words, we imagine the continuous force
+to be a series of impulses, very close together. Now, we know the result for an
+impulse, so the result for a whole series of impulses will be a whole series of
+damped oscillations: it will be the curve for the first impulse, and then (slightly
+later) we add to that the curve for the second impulse, and the curve for the
+third impulse, and so on. Thus we can represent, mathematically, the complete
+solution for arbitrary functions if we know the answer for an impulse. We get
+the answer for any other force simply by integrating. This method is called the
+Green’s function method. A Green’s function is a response to an impulse, and
+the method of analyzing any force by putting together the response of impulses
+is called the Green’s function method.
+The physical principles involved in both of these schemes are so simple,
+involving just the linear equation, that they can be readily understood, but the
+mathematical problems that are involved, the complicated integrations and so on,
+are a little too advanced for us to attack right now. You will most likely return
+to this some day when you have had more practice in mathematics. But the idea
+is very simple indeed.
+Finally, we make some remarks on why linear systems are so important. The
+answer is simple: because we can solve them! So most of the time we solve linear
+problems. Second (and most important), it turns out that the fundamental laws
+of physics are often linear. The Maxwell equations for the laws of electricity are
+linear, for example. The great laws of quantum mechanics turn out, so far as
+we know, to be linear equations. That is why we spend so much time on linear
+equations: because if we understand linear equations, we are ready, in principle,
+to understand a lot of things.
+We mention another situation where linear equations are found. When
+displacements are small, many functions can be approximated linearly. For
+25-8
+
+example, if we have a simple pendulum, the correct equation for its motion is
+d2 θ/dt2 = −(g/L) sin θ.
+
+(25.9)
+
+This equation can be solved by elliptic functions, but the easiest way to solve it is
+numerically, as was shown in Chapter 9 on Newton’s Laws of Motion. A nonlinear
+equation cannot be solved, ordinarily, any other way but numerically. Now for
+small θ, sin θ is practically equal to θ, and we have a linear equation. It turns
+out that there are many circumstances where small effects are linear: for the
+example here the swing of a pendulum through small arcs. As another example,
+if we pull a little bit on a spring, the force is proportional to the extension. If we
+pull hard, we break the spring, and the force is a completely different function of
+the distance! Linear equations are important. In fact they are so important that
+perhaps fifty percent of the time we are solving linear equations in physics and
+in engineering.
+25-3 Oscillations in linear systems
+Let us now review the things we have been talking about in the past few
+chapters. It is very easy for the physics of oscillators to become obscured by
+the mathematics. The physics is actually very simple, and if we may forget the
+mathematics for a moment we shall see that we can understand almost everything
+that happens in an oscillating system. First, if we have only the spring and the
+weight, it is easy to understand why the system oscillates—it is a consequence
+of inertia. We pull the mass down and the force pulls it back up; as it passes
+zero, which is the place it likes to be, it cannot just suddenly stop; because of its
+momentum it keeps on going and swings to the other side, and back and forth.
+So, if there were no friction, we would surely expect an oscillatory motion, and
+indeed we get one. But if there is even a little bit of friction, then on the return
+cycle, the swing will not be quite as high as it was the first time.
+Now what happens, cycle by cycle? That depends on the kind and amount
+of friction. Suppose that we could concoct a kind of friction force that always
+remains in the same proportion to the other forces, of inertia and in the spring,
+as the amplitude of oscillation varies. In other words, for smaller oscillations
+the friction should be weaker than for big oscillations. Ordinary friction does
+not have this property, so a special kind of friction must be carefully invented
+for the very purpose of creating a friction that is directly proportional to the
+25-9
+
+velocity—so that for big oscillations it is stronger and for small oscillations it
+is weaker. If we happen to have that kind of friction, then at the end of each
+successive cycle the system is in the same condition as it was at the start, except
+a little bit smaller. All the forces are smaller in the same proportion: the spring
+force is reduced, the inertial effects are lower because the accelerations are now
+weaker, and the friction is less too, by our careful design. When we actually
+have that kind of friction, we find that each oscillation is exactly the same as the
+first one, except reduced in amplitude. If the first cycle dropped the amplitude,
+say, to 90 percent of what it was at the start, the next will drop it to 90 percent
+of 90 percent, and so on: the sizes of the oscillations are reduced by the same
+fraction of themselves in every cycle. An exponential function is a curve which
+does just that. It changes by the same factor in each equal interval of time. That
+is to say, if the amplitude of one cycle, relative to the preceding one, is called a,
+then the amplitude of the next is a2 , and of the next, a3 . So the amplitude is
+some constant raised to a power equal to the number of cycles traversed:
+A = A0 an .
+
+(25.10)
+
+But of course n ∝ t, so it is perfectly clear that the general solution will be some
+kind of an oscillation, sine or cosine ωt, times an amplitude which goes as bt
+more or less. But b can be written as e−c , if b is positive and less than 1. So this
+is why the solution looks like e−ct cos ω0 t. It is very simple.
+What happens if the friction is not so artificial; for example, ordinary rubbing
+on a table, so that the friction force is a certain constant amount, and is independent of the size of the oscillation that reverses its direction each half-cycle? Then
+the equation is no longer linear, it becomes hard to solve, and must be solved
+by the numerical method given in Chapter 9, or by considering each half-cycle
+separately. The numerical method is the most powerful method of all, and can
+solve any equation. It is only when we have a simple problem that we can use
+mathematical analysis.
+Mathematical analysis is not the grand thing it is said to be; it solves only
+the simplest possible equations. As soon as the equations get a little more
+complicated, just a shade—they cannot be solved analytically. But the numerical

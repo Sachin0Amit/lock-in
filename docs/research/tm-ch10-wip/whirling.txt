@@ -1,0 +1,129 @@
+351
+f f ro.2be substituted fot
+CHAPT ER
+
+WHIRLING
+
+I5
+
+OF SHAT'TS
+
+kEIo
+in equation (15.1), this becomcs
+1y1"
+c-
+
+l5.l
+Whirling of shafts. Let the eccentricity of the centre of gravify
+G of a disc of weight W attached to a shaft be e, measured from the
+disc centre O, Fig. 15.1, and let ybe the deflection of the shaft axis
+at the fisc, measured from the static deflection position, when rotatins
+at a speed at rad/s.
+static deflection curv'e
+
+(D"e
+, ,
+
+u)c-
+
+'Jlhis gives the deflection of the shaft from the static deflection
+lxrsition at any speed c,,rin terms of the critical speed.
+When c,,r1@r, U and e have the same sign, i.e. G lies to the outside
+ol'O. When al )> @c,!/ and e are of opposite sign, i.e. G lies between
+l,hc centre ofthe rotating shaft and the static deflection curve. As tht:
+xlrccd increases beyond @c, !/ + -e, v'hich means that G finallv
+r,oincideswith the static deflection curve.x Fig. 15.2 shov's the posi-
+
+(!t
+
+---A-
+
+tr'rc. 15.1
+
+static deflection
+curye
+
+b"titoo
+Then centrifugal force on the shaft : Y rr@ f
+pull exerted by the shaft :
+
+abov e
+whirling
+
+whirling
+
+e) and the inward
+
+A
+
+WJ .
+r,where ft dependsupon the position
+
+I
+
+s
+
+(r5.3)
+
+uJ-
+
+ofthe load and the end fixing conditions.
+Equatingtheseforees,
+' gY rur(y+ q :Y
+'
+
+lr
+
+A
+e
+
+kEIs
+Wa2l3
+Ithl fn
+Wh"n 'ff4r-
+
+(1 5 . r)
+-l
+
+l, the deflectiony becomes infinite and whirling
+
+takes place. The whirling or critical speed is therefore
+ls
+t":nl lkEls
+wt":^,1;rno/s
+whered denotesthe static deflectionof the shaft at the disc,
+60 ls
+187.3
+: :- l"-:
+or
+lV"
+whered is in inches (15.11
+I
+)^ rev/min,
+"
+'
+Znttl d
+\/d
+This is the same as the frequency of transverse vibration of the sanrt:
+shaft, and similarly, tire rvhirling speedofthe shaft for any other systenl
+of loading is identica,l rvith the frequency of transverse vibration of ilr.
+same shaft and loading.
+350
+
+Qc
+
+o)-'l
+
+Fre. 15.2
+
+l,iorrsof O and G relative to the static deflection eurve and also tho
+vrlr'itl,ion in the nunxericalvalue of a as (0 varies from zero to above
+llrrr whirling speed.
+r A full treatment of the problem shows that at the whirling speed the radii
+l,o l,lro oontre of gravity of the disc and the centre of the rotating shaft are perlnrrrlicular and, as tho speed increases beyond ro,, the centre of gravity of the disc
+See I'heorry
+frfo\,osthrough a further 90'until it is again in the plano ofbending.
+ttl J/ibrations, E. B. Colc, p. 316, or Appli,ed Meclnn'ics Jor Engineers, Prof. Sir
+{'l ttrtl rrsl ngl i s, p. 325.
+
+
