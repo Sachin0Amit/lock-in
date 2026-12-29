@@ -19,3 +19,13 @@ ENG RUN 51 authored on the ch.8 reference ground BANKED at the RUN 50 pre-prose 
 - Book ground: Moore's The Developing Human + Langman's registers as cited in the chapter header (cited as ground,
   reproduced nowhere); the MRC Vitamin Study 1991 (Lancet, the 72% recurrence figure) and the CDC folic-acid register
   (400 ug/day) as named in the lesson sources; the thalidomide-trust register (withdrawn 1961, ~10,000 affected).
+
+
+## eng-tm-ch09-gyro-ground (ENG RUN 52, 2026-12-29)
+- Mustansiriya University lecture PDF "Gyroscopic couple and Precession Motion" (uomustansiriyah.edu.iq, 10 pp, fetched live 2026-12-29) — the Khurmi-lineage register: active vs reactive force/couple distinction, the α_t/α_c decomposition (α_c = ω·ω_p gyroscopic acceleration), the C = I·ω·ω_p derivation via δθ, the disc-on-arm example family. Banked: docs/research/tm-ch09-wip/mustansiriya-gyro-ref.txt. STUDY-NEVER-REPRODUCE honored.
+
+## eng-tm-ch09-gyro-feynman-book (ENG RUN 52, 2026-12-29)
+- Feynman Lectures on Physics Vol. I, section 20-3 "The gyroscope" (REAL BOOK — the Drive reference library copy, downloaded via scripts/download_drive_file.sh, text-extracted) — the τ = Ω × L precession law, the swivel-chair conservation demo, the physical particle-path explanation, and the honesty that uniform precession is A solution with nutation riding on top ("it moves sidewise instead of falling"). Banked: docs/research/tm-ch09-wip/feynman-vol1-ch20-gyro-ref.txt (503 lines). Goldstein 3e also pulled (Drive) but is a scan with no text layer — Feynman carries the book pole.
+
+## eng-tm-ch09-vehicle-register (ENG RUN 52, 2026-12-29)
+- Coventry University Arncademy "Gyroscopic Effects" page (arn.coventry.domains, live 2026-12-29) — C_g = IωΩ_p, the ship pitching/rolling register, the aircraft register, the four-wheel/two-wheel vehicle treatments and worked numerical ARCHETYPES. All numbers re-created from OUR registers (R9c/R9d/R9e/R9f) — no Coventry example or number appears in the chapter.

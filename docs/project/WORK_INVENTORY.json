@@ -2,11 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-<<<<<<< HEAD
-  "generated": "2026-12-29 07:09:35 (Asia/Kolkata)",
-=======
-  "generated": "2026-12-29 07:09:17 (Asia/Kolkata)",
->>>>>>> 7c31960e (eli5 retrofit lane: RUN 7 — data-structures ch.1 'The Organisation of Data' CLOSED COMPLETE 4/4 — ds11 agent first-try (+236), ds12/ds13/ds1R orchestrator direct-write on 7 empty launches (the degraded-gateway law); the seat-checker instruments born (eli5_ds_check_seat.py + eli5_ds_seat_census.ts, live-census vs banked pins) ALL PASS x4; chapter census ZERO DRIFT +427 words (33,430->33,857, every lesson grew); scoped tsc 0 + eslint 0; lib:pack v5 9,002,196 words (+427 exact) + lib:check PASS; routes 200 x3 fresh-content proof; the per-lesson-boot battery scripts/e2e-eli5-ds1-perlesson.sh 8/8 PASS (quiz 5/5 on the seated keys x4, KaTeX 26-164, overflow 0 at 1280+390, console 0) + VLM 1.1 light+dark PASS; the banked grounds for ALL 9 ds chapters staged (census/pins/specs/splits per chapter, eli5_ds.py splitter verified byte-exact 9/9); STEP-0 stale-head pull lossless (HEAD 741 behind, blob-classified, ds ground tar-banked + restored, hard-sync fe9bdaf7); ledgers + pointer -> ch.2-9 DEBT-FIRST (the gateway wall held all fire; RUN 8 finishes the book))
+  "generated": "2026-12-29 09:16:28 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -32962,7 +32958,7 @@
             "number": 2,
             "slug": "arrays-and-strings",
             "title": "Arrays and Strings",
-            "summary": "The contiguous contract (O(1) indexing priced against the shifting cost), one- and two-dimensional arrays with the address arithmetic, the row-major and column-major census, and strings as structures (the classic null-terminated and length-prefixed designs with their trade-offs).",
+            "summary": "Berths sit side by side. That is the contiguous contract. It buys O(1) indexing. It pays with the shifting cost. The chapter walks one-row and two-grid arrays with the address arithmetic. It counts the row-major and column-major ways to flatten a grid. Then it meets strings as structures. The null-terminated and length-prefixed designs each pay their own price. The chapter names both prices.",
             "status": "complete",
             "lessonsWritten": 4,
             "plannedLessons": [],
@@ -32974,8 +32970,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 8929,
-                "readMins": 45,
+                "words": 9180,
+                "readMins": 46,
                 "concepts": [
                   "The contiguous contract: berth i+1 immediately after berth i",
                   "The fixed capacity: 72 declared at build time, no growth mid-journey",
@@ -33036,8 +33032,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 9919,
-                "readMins": 50,
+                "words": 10228,
+                "readMins": 51,
                 "concepts": [
                   "Memory as a numbered byte street: base, offset, element width w",
                   "The 1D law: LOC(A[i]) = base + w·(i−1)",
@@ -33046,11 +33042,11 @@
                   "The w-trap and the 3D extension"
                 ],
                 "objectives": [
-                  "Price the roster as memory: Indrayani at position 9 sits at base + 32",
-                  "Census the reservation grid: 576 cells, 2,304 bytes",
-                  "Walk berth (3,25) both ways: 168 elements = 672 bytes row-major, 194 = 776 column-major",
-                  "Name the two formula families and the same-berth witness at byte 672",
-                  "Extend to three dimensions: the 1,728-cell bay stack with the 744 offset"
+                  "After this lesson you can price the roster as memory — Indrayani at position 9 sits at base + 32",
+                  "After this lesson you can census the reservation grid — 576 cells, 2,304 bytes",
+                  "After this lesson you can walk berth (3,25) both ways — 168 elements = 672 bytes row-major, 194 = 776 column-major",
+                  "After this lesson you can name the two formula families and the same-berth witness at byte 672",
+                  "After this lesson you can extend to three dimensions — the 1,728-cell bay stack with the 744 offset"
                 ],
                 "prerequisites": [
                   "ds-arrays-contiguous-contract"
@@ -33098,8 +33094,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10244,
-                "readMins": 51,
+                "words": 10493,
+                "readMins": 52,
                 "concepts": [
                   "The length question: where does a string end?",
                   "The NUL sentinel: len + 1 bytes, the O(n) walk",
@@ -33159,8 +33155,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 10429,
-                "readMins": 52,
+                "words": 10807,
+                "readMins": 54,
                 "concepts": [
                   "The unit recited: the contract, the arithmetic, the bytes",
                   "The concept map: three stations, three named edges",
@@ -33214,7 +33210,7 @@
                 "termsDefined": 10
               }
             ],
-            "words": 39521
+            "words": 40708
           },
           {
             "number": 3,
@@ -53825,8 +53821,8 @@
         "level": "Second-year theory of machines and vibrations → machine design readiness",
         "description": "The dynamics of engineered links: kinematic pairs, chains and inversions with degrees of freedom; velocity analysis by the instantaneous-centre and relative-velocity methods; acceleration analysis including the Coriolis engine; cams and followers designed against displacement diagrams; toothed gearing from the law of gearing to tooth interference; gear trains — simple, compound and the epicyclic craft; flywheels against turning-moment diagrams and the governor family; balancing of rotating and reciprocating masses; the gyroscopic couple priced on vehicles; and the vibrations arc — free and forced vibration of single-degree-of-freedom systems, damping and resonance, vibration isolation, whirling and critical speeds of shafts. Cross-references Engineering Mechanics (the kinetics engine), Machine Design (gears and brakes at design level) and hands off to Machine Design and Robotics and Automation.",
         "status": "in-progress",
-        "chaptersPlanned": 10,
-        "chaptersWritten": 8,
+        "chaptersPlanned": 11,
+        "chaptersWritten": 9,
         "chapters": [
           {
             "number": 1,
@@ -55447,6 +55443,192 @@
               }
             ],
             "words": 20947
+          },
+          {
+            "number": 9,
+            "slug": "gyroscopic-couple",
+            "title": "The Gyroscopic Couple",
+            "summary": "Angular momentum of a spinning body; the gyroscopic couple and precessional motion derived; priced on ships (pitching and rolling), aircraft (turning) and motorcycles and cars in a turn — the effects students meet in GATE numericals; and the stability of four-wheel versus two-wheel vehicles under gyroscopic action.",
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "tom-gyroscopic-couple-derived",
+                "number": "9.1",
+                "title": "The Couple Derived",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6274,
+                "readMins": 31,
+                "concepts": [
+                  "the axis of spin",
+                  "the axis of precession",
+                  "the gyroscopic acceleration",
+                  "the gyroscopic couple",
+                  "the active couple",
+                  "the reactive couple",
+                  "the direction rules",
+                  "the fat-spin law"
+                ],
+                "objectives": [
+                  "Name the three axes of a precessing rotor and read each angular velocity off a figure so you can set up any gyroscopic problem.",
+                  "Derive the gyroscopic couple C = I·ω·ωₚ from the angular-momentum walk so you can show the examiner where the formula lives.",
+                  "Apply the direction table (spin + precession → couple) so you can predict which way a spinning body shoves its frame.",
+                  "Price the fat-spin law so you can say, with numbers, why fast heavy rotors are lazy walkers."
+                ],
+                "prerequisites": [
+                  "tom-partial-balancing-honest-residue"
+                ],
+                "sources": [
+                  "eng-tm-ch09-gyro-ground",
+                  "feynman-vol1-ch20-gyro",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 16,
+                  "figure": 6,
+                  "heading": 6,
+                  "callout": 2,
+                  "example": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              },
+              {
+                "id": "tom-ships-aircraft-turning-vehicles",
+                "number": "9.2",
+                "title": "Ships, Aircraft and Turning Vehicles",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6013,
+                "readMins": 30,
+                "concepts": [
+                  "the ship register",
+                  "the roll-zero law",
+                  "the pitching couple",
+                  "the aircraft register",
+                  "the gyroscopic couple of the wheels",
+                  "the engine-sense cancellation",
+                  "the inner and outer wheel loads",
+                  "the tip-limit speed"
+                ],
+                "objectives": [
+                  "Read the ship and aircraft registers off the axis law so you can name the direction of every reactive couple.",
+                  "Price a ship stabilizer and an aircraft rotor with C = I·ω·ωₚ so you can solve any register numerical.",
+                  "Build the four-wheel load ledger — wheels, engine sense, centrifugal couple — so you can compute inner and outer wheel loads.",
+                  "Locate the tip-limit speed v_tip = √(g·b·R/(2h)) so you can say exactly where a vehicle stops being safe."
+                ],
+                "prerequisites": [
+                  "tom-gyroscopic-couple-derived"
+                ],
+                "sources": [
+                  "eng-tm-ch09-gyro-ground",
+                  "eng-tm-ch09-vehicle-register",
+                  "gate-2026-me-syllabus"
+                ],
+                "blockCounts": {
+                  "para": 15,
+                  "figure": 6,
+                  "heading": 6,
+                  "callout": 1,
+                  "example": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              },
+              {
+                "id": "tom-gyroscopic-stability-priced",
+                "number": "9.3",
+                "title": "Gyroscopic Stability Priced",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6008,
+                "readMins": 30,
+                "concepts": [
+                  "the disc on an arm",
+                  "the gravity couple",
+                  "the precession rate",
+                  "the spin-doubling law",
+                  "the forged-rotor law",
+                  "the two-wheeler lean",
+                  "the gyro share",
+                  "the nutation honesty"
+                ],
+                "objectives": [
+                  "Solve the disc-on-arm toy for its walk rate ωₚ = C/(I·ω) so you can price any top-heavy gyroscope.",
+                  "Apply the spin-doubling and forged-rotor laws so you can predict walk rates without recomputing from scratch.",
+                  "Build the two-wheeler lean balance — exact and textbook — so you can compute the lean angle of any corner.",
+                  "Price a stabilizer ask across rotors so you can say which wallet walks which walk, and name the nutation honesty."
+                ],
+                "prerequisites": [
+                  "tom-ships-aircraft-turning-vehicles"
+                ],
+                "sources": [
+                  "eng-tm-ch09-gyro-ground",
+                  "feynman-vol1-ch20-gyro",
+                  "eng-tm-ch09-vehicle-register"
+                ],
+                "blockCounts": {
+                  "para": 17,
+                  "figure": 6,
+                  "heading": 8,
+                  "callout": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              }
+            ],
+            "words": 18295
           },
           {
             "number": 9,
@@ -113581,14 +113763,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 742,
-      "totalLines": 924516,
+      "srcFilesTracked": 743,
+      "totalLines": 926771,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 879621,
+        "src/data/library (content model + books)": 881876,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -113824,12 +114006,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -220986,7 +221530,6 @@
           "del": 427
         }
       ]
-<<<<<<< HEAD
     },
     {
       "sha": "926834e55ee45482dbf199f71904ae2e73111e22",
@@ -221133,43 +221676,1290 @@
           "del": 0
         }
       ]
-=======
->>>>>>> 7c31960e (eli5 retrofit lane: RUN 7 — data-structures ch.1 'The Organisation of Data' CLOSED COMPLETE 4/4 — ds11 agent first-try (+236), ds12/ds13/ds1R orchestrator direct-write on 7 empty launches (the degraded-gateway law); the seat-checker instruments born (eli5_ds_check_seat.py + eli5_ds_seat_census.ts, live-census vs banked pins) ALL PASS x4; chapter census ZERO DRIFT +427 words (33,430->33,857, every lesson grew); scoped tsc 0 + eslint 0; lib:pack v5 9,002,196 words (+427 exact) + lib:check PASS; routes 200 x3 fresh-content proof; the per-lesson-boot battery scripts/e2e-eli5-ds1-perlesson.sh 8/8 PASS (quiz 5/5 on the seated keys x4, KaTeX 26-164, overflow 0 at 1280+390, console 0) + VLM 1.1 light+dark PASS; the banked grounds for ALL 9 ds chapters staged (census/pins/specs/splits per chapter, eli5_ds.py splitter verified byte-exact 9/9); STEP-0 stale-head pull lossless (HEAD 741 behind, blob-classified, ds ground tar-banked + restored, hard-sync fe9bdaf7); ledgers + pointer -> ch.2-9 DEBT-FIRST (the gateway wall held all fire; RUN 8 finishes the book))
+    },
+    {
+      "sha": "6e8d893113012238b6514555492ce833d42ed3c8",
+      "short": "6e8d8931",
+      "date": "2026-12-29 01:39",
+      "message": "exam-gap RUN 58 run-end: medical-sciences anatomy ch.7 'The Embryology for the Clinic' CLOSED COMPLETE 4 of 4 — the ALL-SUBJECTS rotation slot 3's medical-sciences visit (25,630 words: A 7,552 staged whole twice by the swarm wave / B 6,003 / C 6,030 / D 6,045 orchestrator-written per the empty-death ladder); pin_check_anat7.py 103/103 GREEN pre-prose; verify-anat-ch07.ts 37/37; scoped tsc 0 NEW (118 pre-existing in the untouched ch-02.ts); lint 0 NEW; pack 1,179 (+4 exactly) + lib:check PASS; routes 200 x4; SVG audit 0 issues x4 lessons (23 SVGs, ~45 source fixes across 3 cycles); E2E 180 PASS / 0 FAIL (quiz 5/5 LIVE x 4 lessons x desktop/mobile/dark on the pinned keys [1,3,0,0,2]/[0,4,2,0,1]/[4,3,0,1,3]/[2,3,4,1,4], whole-book 29 distinct, library-fresh); a MID-FIRE SANDBOX RECYCLE ridden (ground re-derived + re-committed per-file); the OOM wall broken by the node-capped standalone; LEDGER REPAIR: examGapRun51-57 union-restored from the stray-backup stash + run-55 reconstructed honestly from the WORKLOG (lost downstream in the sibling-lane PROGRESS rebuilds); RESEARCH: the usmle-step1 row upgraded add-only from the OFFICIAL usmle.org content outline (Human Development 1-3%, Gross Anatomy & Embryology 10-20% verbatim); the pointer -> RUN 59 slot 4 macroeconomics ch.5 'Aggregate Demand and Supply' WHOLE; no token in any file",
+      "filesChanged": 23,
+      "insertions": 3796,
+      "deletions": 93,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 193,
+          "del": 1
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 13,
+          "del": 6
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 193,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 469,
+          "del": 32
+        },
+        {
+          "path": "docs/research/anatomy-ch07-wip/part-anat701.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/anatomy-ch07-wip/part-anat702.ts",
+          "add": 16,
+          "del": 13
+        },
+        {
+          "path": "docs/research/anatomy-ch07-wip/part-anat703.ts",
+          "add": 11,
+          "del": 11
+        },
+        {
+          "path": "docs/research/anatomy-ch07-wip/part-anat704.ts",
+          "add": 15,
+          "del": 15
+        },
+        {
+          "path": "scripts/assemble_anat7.py",
+          "add": 200,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat7-lesson.page.js",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat7.sh",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-anat-ch07.ts",
+          "add": 197,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/medical-sciences/anatomy/book.ts",
+          "add": 8,
+          "del": 10
+        },
+        {
+          "path": "src/data/library/books/medical-sciences/anatomy/ch-07.ts",
+          "add": 2251,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.anat-ch07.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "cf21845d9917f1c0374f8d819a957950a2b8c06e",
+      "short": "cf21845d",
+      "date": "2026-12-29 01:40",
+      "message": "exam-gap RUN 58 push record — fe9bdaf7..6e8d8931 synced first-try (ls-remote == HEAD == 6e8d8931; no token)",
+      "filesChanged": 2,
+      "insertions": 6,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 3,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "07170e9d67217b8e4a7b064d224818d9f705ff26",
+      "short": "07170e9d",
+      "date": "2026-12-29 01:40",
+      "message": "eli5 retrofit lane: RUN 7 — data-structures ch.1 'The Organisation of Data' CLOSED COMPLETE 4/4 — ds11 agent first-try (+236), ds12/ds13/ds1R orchestrator direct-write on 7 empty launches (the degraded-gateway law); the seat-checker instruments born (eli5_ds_check_seat.py + eli5_ds_seat_census.ts, live-census vs banked pins) ALL PASS x4; chapter census ZERO DRIFT +427 words (33,430->33,857, every lesson grew); scoped tsc 0 + eslint 0; lib:pack v5 9,002,196 words (+427 exact) + lib:check PASS; routes 200 x3 fresh-content proof; the per-lesson-boot battery scripts/e2e-eli5-ds1-perlesson.sh 8/8 PASS (quiz 5/5 on the seated keys x4, KaTeX 26-164, overflow 0 at 1280+390, console 0) + VLM 1.1 light+dark PASS; the banked grounds for ALL 9 ds chapters staged (census/pins/specs/splits per chapter, eli5_ds.py splitter verified byte-exact 9/9); STEP-0 stale-head pull lossless (HEAD 741 behind, blob-classified, ds ground tar-banked + restored, hard-sync fe9bdaf7); ledgers + pointer -> ch.2-9 DEBT-FIRST (the gateway wall held all fire; RUN 8 finishes the book)",
+      "filesChanged": 190,
+      "insertions": 50482,
+      "deletions": 275,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "PROGRESS.json",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ELI5_RETROFIT_POINTER.json",
+          "add": 8,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 25,
+          "del": 10
+        },
+        {
+          "path": "docs/research/eli5-ds-ch01-wip/SPEC-CORE.md",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch01-wip/census-after.json",
+          "add": 376,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch01-wip/census-before.json",
+          "add": 376,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch01-wip/header.txt",
+          "add": 36,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch01-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch01-wip/part-eli5-ds11.ts",
+          "add": 864,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch01-wip/part-eli5-ds12.ts",
+          "add": 762,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch01-wip/part-eli5-ds13.ts",
+          "add": 660,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch01-wip/part-eli5-ds1R.ts",
+          "add": 450,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch01-wip/pins-ds11.txt",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch01-wip/pins-ds12.txt",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch01-wip/pins-ds13.txt",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch01-wip/pins-ds1R.txt",
+          "add": 110,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch01-wip/spec-seat-ds11.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch01-wip/spec-seat-ds12.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch01-wip/spec-seat-ds13.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch01-wip/spec-seat-ds1R.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch01-wip/tail.txt",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/SPEC-CORE.md",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/census-after.json",
+          "add": 379,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/census-before.json",
+          "add": 379,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/header.txt",
+          "add": 34,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/part-eli5-ds21.ts",
+          "add": 900,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/part-eli5-ds22.ts",
+          "add": 1026,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/part-eli5-ds23.ts",
+          "add": 915,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/part-eli5-ds2R.ts",
+          "add": 458,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/pins-ds21.txt",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/pins-ds22.txt",
+          "add": 96,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/pins-ds23.txt",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/pins-ds2R.txt",
+          "add": 101,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/spec-seat-ds21.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/spec-seat-ds22.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/spec-seat-ds23.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/spec-seat-ds2R.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/tail.txt",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/SPEC-CORE.md",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/census-before.json",
+          "add": 367,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/header.txt",
+          "add": 28,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/part-eli5-ds31.ts",
+          "add": 1013,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/part-eli5-ds32.ts",
+          "add": 1052,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/part-eli5-ds33.ts",
+          "add": 1079,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/part-eli5-ds3R.ts",
+          "add": 902,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/pins-ds31.txt",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/pins-ds32.txt",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/pins-ds33.txt",
+          "add": 96,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/pins-ds3R.txt",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/spec-seat-ds31.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/spec-seat-ds32.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/spec-seat-ds33.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/spec-seat-ds3R.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch03-wip/tail.txt",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/SPEC-CORE.md",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/census-before.json",
+          "add": 417,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/header.txt",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/part-eli5-ds41.ts",
+          "add": 1014,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/part-eli5-ds42.ts",
+          "add": 1139,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/part-eli5-ds43.ts",
+          "add": 1119,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/part-eli5-ds4R.ts",
+          "add": 1013,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/pins-ds41.txt",
+          "add": 101,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/pins-ds42.txt",
+          "add": 112,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/pins-ds43.txt",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/pins-ds4R.txt",
+          "add": 109,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/spec-seat-ds41.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/spec-seat-ds42.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/spec-seat-ds43.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/spec-seat-ds4R.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch04-wip/tail.txt",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/SPEC-CORE.md",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/census-before.json",
+          "add": 641,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/header.txt",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/manifest.txt",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/part-eli5-ds51.ts",
+          "add": 910,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/part-eli5-ds52.ts",
+          "add": 918,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/part-eli5-ds53.ts",
+          "add": 1241,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/part-eli5-ds54.ts",
+          "add": 851,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/part-eli5-ds55.ts",
+          "add": 1042,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/part-eli5-ds56.ts",
+          "add": 1024,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/part-eli5-ds5R.ts",
+          "add": 1101,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/pins-ds51.txt",
+          "add": 82,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/pins-ds52.txt",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/pins-ds53.txt",
+          "add": 106,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/pins-ds54.txt",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/pins-ds55.txt",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/pins-ds56.txt",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/pins-ds5R.txt",
+          "add": 96,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/spec-seat-ds51.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/spec-seat-ds52.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/spec-seat-ds53.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/spec-seat-ds54.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/spec-seat-ds55.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/spec-seat-ds56.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/spec-seat-ds5R.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch05-wip/tail.txt",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/SPEC-CORE.md",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/census-before.json",
+          "add": 377,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/header.txt",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/part-eli5-ds61.ts",
+          "add": 920,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/part-eli5-ds62.ts",
+          "add": 1082,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/part-eli5-ds63.ts",
+          "add": 917,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/part-eli5-ds6R.ts",
+          "add": 1222,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/pins-ds61.txt",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/pins-ds62.txt",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/pins-ds63.txt",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/pins-ds6R.txt",
+          "add": 109,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/spec-seat-ds61.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/spec-seat-ds62.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/spec-seat-ds63.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/spec-seat-ds6R.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch06-wip/tail.txt",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/SPEC-CORE.md",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/census-before.json",
+          "add": 374,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/header.txt",
+          "add": 27,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/part-eli5-ds71.ts",
+          "add": 892,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/part-eli5-ds72.ts",
+          "add": 1063,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/part-eli5-ds73.ts",
+          "add": 932,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/part-eli5-ds7R.ts",
+          "add": 1201,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/pins-ds71.txt",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/pins-ds72.txt",
+          "add": 94,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/pins-ds73.txt",
+          "add": 80,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/pins-ds7R.txt",
+          "add": 108,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/spec-seat-ds71.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/spec-seat-ds72.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/spec-seat-ds73.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/spec-seat-ds7R.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch07-wip/tail.txt",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/SPEC-CORE.md",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/census-before.json",
+          "add": 466,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/header.txt",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/manifest.txt",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/part-eli5-ds81.ts",
+          "add": 1120,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/part-eli5-ds82.ts",
+          "add": 1083,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/part-eli5-ds83.ts",
+          "add": 1039,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/part-eli5-ds84.ts",
+          "add": 1120,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/part-eli5-ds8R.ts",
+          "add": 1182,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/pins-ds81.txt",
+          "add": 94,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/pins-ds82.txt",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/pins-ds83.txt",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/pins-ds84.txt",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/pins-ds8R.txt",
+          "add": 116,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/spec-seat-ds81.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/spec-seat-ds82.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/spec-seat-ds83.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/spec-seat-ds84.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/spec-seat-ds8R.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch08-wip/tail.txt",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/SPEC-CORE.md",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/census-before.json",
+          "add": 341,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/header.txt",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/manifest.txt",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/part-eli5-ds91.ts",
+          "add": 1029,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/part-eli5-ds92.ts",
+          "add": 964,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/part-eli5-ds93.ts",
+          "add": 853,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/part-eli5-ds9R.ts",
+          "add": 1021,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/pins-ds91.txt",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/pins-ds92.txt",
+          "add": 76,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/pins-ds93.txt",
+          "add": 73,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/pins-ds9R.txt",
+          "add": 104,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/spec-seat-ds91.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/spec-seat-ds92.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/spec-seat-ds93.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/spec-seat-ds9R.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/eli5-ds-ch09-wip/tail.txt",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eli5-ds1-perlesson.sh",
+          "add": 100,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_ds.py",
+          "add": 136,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_ds_check_seat.py",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "scripts/eli5_ds_seat_census.ts",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/ch-01.ts",
+          "add": 260,
+          "del": 260
+        },
+        {
+          "path": "tsconfig.eli5-ds01.json",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.eli5-ds02.json",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.eli5-ds03.json",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.eli5-ds04.json",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.eli5-ds05.json",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.eli5-ds06.json",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.eli5-ds07.json",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.eli5-ds08.json",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.eli5-ds09.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4c360ab0ec87addf2aca1f42358cf515bdf81e3e",
+      "short": "4c360ab0",
+      "date": "2026-12-29 01:41",
+      "message": "eli5 retrofit lane: RUN 7 push record — attempt 1 rejected by exam-gap RUN 58 mid-fire -> FIRST-SHIPPED-STANDS rebase (ledgers union-resolved on the remote base, pack v6 re-gated 1,179 written + lib:check PASS) -> retry synced cf21845d..07170e9d; ls-remote == HEAD == 07170e9d; no token",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "690c3141b2c803790f05b5b626657bdfc0d0ca16",
+      "short": "690c3141",
+      "date": "2026-12-29 01:54",
+      "message": "eli5 retrofit lane: AMENDMENT 20 (owner directive 2026-12-29, verbatim: 'make change in corn job while finishing one books push to github after each chapter is finisehd , and first step is pull for chnages from github') — the eli5 CHAPTER-PUSH law, protocol v9.10: a chapter gated is a chapter SHIPPED (commit + push ALL unpushed commits IMMEDIATELY at every gated chapter, one retry then log-without-token and continue); pull-first re-confirmed as the absolute first step of every fire; the eli5 cron payload recreated to carry it (job 589225 -> 590404, same name + schedule); every other lane law unchanged; no token",
+      "filesChanged": 1,
+      "insertions": 9,
+      "deletions": 2,
+      "files": [
+        {
+          "path": "docs/project/RUN_PROTOCOL.md",
+          "add": 9,
+          "del": 2
+        }
+      ]
+    },
+    {
+      "sha": "08f9666ebcb6145187cbc7ec3022841ee593a055",
+      "short": "08f9666e",
+      "date": "2026-12-29 02:16",
+      "message": "eli5 retrofit lane: RUN 8 ch.2 'Arrays and Strings' CLOSED COMPLETE 4/4 — the chapter-push law's first checkpoint (amendment 20) — ds21/ds22/ds23/ds2R ALL agents first-try 4-for-4 (+251/+309/+249/+378); seat checkers ALL CHECKS PASS x4; chapter census ZERO DRIFT +1,187 words (39,521->40,708, every lesson grew); scoped tsc 0 + eslint 0; lib:pack v7 + lib:check PASS; the per-lesson-boot battery scripts/e2e-eli5-ds2-perlesson.sh 8/8 PASS (quiz 5/5 on the seated keys x4, KaTeX 39-180, overflow 0 at 1280+390, console 0) + VLM 2.1 light+dark PASS (math renders, dark legible, no defects); chapter summary re-voiced; pushed at the chapter checkpoint per the owner's 2026-12-29 directive; no token",
+      "filesChanged": 8,
+      "insertions": 964,
+      "deletions": 864,
+      "files": [
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/census-after.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/part-eli5-ds21.ts",
+          "add": 75,
+          "del": 75
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/part-eli5-ds22.ts",
+          "add": 81,
+          "del": 81
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/part-eli5-ds23.ts",
+          "add": 121,
+          "del": 121
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/part-eli5-ds2R.ts",
+          "add": 152,
+          "del": 152
+        },
+        {
+          "path": "docs/research/eli5-ds-ch02-wip/tail.txt",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/e2e-eli5-ds2-perlesson.sh",
+          "add": 100,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/ch-02.ts",
+          "add": 430,
+          "del": 430
+        }
+      ]
+    },
+    {
+      "sha": "ce72dc20736140dccf6770a32f714ad186163165",
+      "short": "ce72dc20",
+      "date": "2026-12-29 02:26",
+      "message": "eng lane: RUN 52 bank-first ground — theory-of-machines ch.9 'The Gyroscopic Couple': pin engine scripts/pin_check_tm9.py 134/134 ALL GREEN (registers R9a the spun disc G=32*pi EXACT at wp=2 EXACT, R9d aircraft 2261.946710, R9c ship stabilizer 1742.4*pi EXACT, R9e four-wheel ledger outer 4290.5/inner 1595.5 with the engine-sense net -7.5 EXACT and tip-limit 22.147690 m/s, R9b disc-on-arm wp=3.238273 with the exact spin-doubling and forged-rotor 9/16 laws, R9f two-wheeler lean theta_exact 15.105601 vs textbook 15.077764, share 2/37 EXACT, the S1b/S2e direction and axis laws as engine cross products) before any prose; 3 keys seated FREE vs the fresh LIVE census 1179 lessons/831 distinct (tom901 [4,0,3,1,1], tom902 [3,1,3,4,2], tom903 [1,4,0,3,3], pairwise >=3, disjoint from live+tm banks and all chs 1-8 seated keys — the probe's prev-key spread constraint added after ch.8 key 2 caught a Hamming-2 collision); reference ground banked (mustansiriya-gyro-ref 10pp, feynman-vol1-ch20-gyro REAL BOOK extract, the vehicle-register web pole) + TM_CH09_MASTER_PLAN.md + 3 born-ELI5 seat specs; no token",
+      "filesChanged": 10,
+      "insertions": 1844,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/tm-ch09-wip/TM_CH09_MASTER_PLAN.md",
+          "add": 129,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch09-wip/feynman-vol1-ch20-gyro-ref.txt",
+          "add": 503,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch09-wip/mustansiriya-gyro-ref.txt",
+          "add": 381,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch09-wip/quiz_census.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch09-wip/seated_keys.json",
+          "add": 28,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch09-wip/spec-tom901.md",
+          "add": 139,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch09-wip/spec-tom902.md",
+          "add": 141,
+          "del": 0
+        },
+        {
+          "path": "docs/research/tm-ch09-wip/spec-tom903.md",
+          "add": 142,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_tm9.py",
+          "add": 304,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_tm9_keys.py",
+          "add": 76,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 264,
+    "chaptersWritten": 265,
     "chaptersInProgress": 0,
-<<<<<<< HEAD
-    "lessonsWritten": 1179,
-    "wordsAuthored": 9027399,
-    "termsDefined": 10457,
-    "quizItems": 5895,
-    "exerciseQuestions": 13659,
-=======
-    "lessonsWritten": 1175,
-    "wordsAuthored": 9002196,
-    "termsDefined": 10421,
-    "quizItems": 5875,
-    "exerciseQuestions": 13599,
->>>>>>> 7c31960e (eli5 retrofit lane: RUN 7 — data-structures ch.1 'The Organisation of Data' CLOSED COMPLETE 4/4 — ds11 agent first-try (+236), ds12/ds13/ds1R orchestrator direct-write on 7 empty launches (the degraded-gateway law); the seat-checker instruments born (eli5_ds_check_seat.py + eli5_ds_seat_census.ts, live-census vs banked pins) ALL PASS x4; chapter census ZERO DRIFT +427 words (33,430->33,857, every lesson grew); scoped tsc 0 + eslint 0; lib:pack v5 9,002,196 words (+427 exact) + lib:check PASS; routes 200 x3 fresh-content proof; the per-lesson-boot battery scripts/e2e-eli5-ds1-perlesson.sh 8/8 PASS (quiz 5/5 on the seated keys x4, KaTeX 26-164, overflow 0 at 1280+390, console 0) + VLM 1.1 light+dark PASS; the banked grounds for ALL 9 ds chapters staged (census/pins/specs/splits per chapter, eli5_ds.py splitter verified byte-exact 9/9); STEP-0 stale-head pull lossless (HEAD 741 behind, blob-classified, ds ground tar-banked + restored, hard-sync fe9bdaf7); ledgers + pointer -> ch.2-9 DEBT-FIRST (the gateway wall held all fire; RUN 8 finishes the book))
+    "lessonsWritten": 1182,
+    "wordsAuthored": 9047308,
+    "termsDefined": 10478,
+    "quizItems": 5910,
+    "exerciseQuestions": 13704,
     "blockTotals": {
-      "para": 27454,
-      "callout": 7303,
-      "heading": 7829,
+      "para": 27502,
+      "callout": 7307,
+      "heading": 7849,
       "list": 1015,
-      "terms": 1498,
+      "terms": 1501,
       "image": 157,
       "equation": 1337,
-      "figure": 4470,
+      "figure": 4488,
       "derivation": 1833,
       "table": 2389,
-      "example": 3952,
-      "quiz": 1179,
-      "exercises": 1183,
+      "example": 3954,
+      "quiz": 1182,
+      "exercises": 1186,
       "formula": 3279,
       "algorithm": 587,
       "definition": 3,
