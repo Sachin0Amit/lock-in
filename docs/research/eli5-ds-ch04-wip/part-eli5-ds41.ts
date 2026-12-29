@@ -111,34 +111,34 @@ function ds41DispenserSvg(): string {
 }
 
 export const blocks41a: Block[] = [
-  { kind: 'heading', text: 'The discipline named — one open end' },
+  { kind: 'heading', text: 'The rule gets a name — one open end' },
 
   {
     kind: 'para',
-    text: 'Unit 3 closed with two structures and a cost table. Chapter 2 poured the array — the contiguous coach whose seventy-two berths could be read in one computed stride, berth 37 at $\\mathrm{base} + 4 \\cdot (37 - 1) = \\mathrm{base} + 144$ — and charged the ripple for rearrangement: sixty-seven shifts to seat a late booking at berth 5 of a full coach. Chapter 3 uncoupled the record from the address and gave the railway the linked rake — the two-write insert, the walking read. Unit 3’s review then stood at its signed door and named what was coming: the first structures in this book whose power is not a layout at all but a rule. This chapter walks through that door, and the stack walks first.',
+    text: 'Unit 3 closed with two structures and one cost table. Take one breath — a new door is opening. Chapter 2 poured the array. That was the contiguous coach — seventy-two berths, and any berth readable in one computed stride: berth 37 at $\\mathrm{base} + 4 \\cdot (37 - 1) = \\mathrm{base} + 144$. But rearrangement cost a ripple: sixty-seven shifts to seat a late booking at berth 5 of a full coach. Chapter 3 uncoupled the record from the address. It gave the railway the linked rake — the two-write insert, the walking read. Then Unit 3’s review stood at its signed door and named what was coming: the first structures in this book whose power is not a layout at all. Their power is a rule. This chapter walks through that door, and the stack walks first.',
   },
 
   {
     kind: 'para',
-    text: 'The rule has been standing on the platform since chapter 1; what chapter 1 lacked was the machinery to build it. Lesson 1.2 walked three contracts in the wild — the buffet coach’s plate dispenser, the tea stall’s line, the guard’s manifest — and the dispenser was the most disciplined of the three: four verbs, push(x), pop(), peek() and isEmpty(), every one of them acting at a single place, the top. Lesson 1.2 ended on a promise: an implementer may keep the dispenser with berths, with coupled pages, or with a spring and a column of steel — chapter 4 prices those doors. This lesson keeps the promise. The plate dispenser returns as a real structure with two priced implementations, and the last-in-first-out behaviour chapter 1 observed as a curiosity of steel becomes the entire engineering argument.',
+    text: 'The rule is an old friend. It has been standing on the platform since chapter 1 — what chapter 1 lacked was the machinery to build it. Lesson 1.2 walked three contracts in the wild. Can you name them? The buffet coach’s plate dispenser, the tea stall’s line, and the guard’s manifest. The dispenser was the most disciplined of the three. It carried four verbs — push(x), pop(), peek() and isEmpty() — and every one of them acted at a single place, the **top**. Lesson 1.2 ended on a promise: an implementer may keep the dispenser with berths, with coupled pages, or with a spring and a column of steel. Chapter 4 prices those doors. This lesson keeps the promise. The plate dispenser returns as a real structure with two priced implementations. And the last-in-first-out behaviour chapter 1 observed as a curiosity of steel? That becomes the entire engineering argument. From here on, the rule does the work.',
   },
 
   {
     kind: 'para',
-    text: 'Define the structure precisely, because the definition is one sentence long. A **stack** is a linear collection in which all insertion and all removal happen at one end — the top — so that the element removed is always the element most recently inserted: last in, first out, the LIFO law. Nothing else is promised. The stack does not reach its middle, does not read its bottom, does not search, and does not let anything enter or leave except across the top. Chapter 1 named that behaviour a contract; this chapter builds the machinery that keeps it, and the machinery is almost embarrassingly small — on the array door, the whole dynamic state of a stack is one integer.',
+    text: 'Now define the structure precisely. The definition is one sentence long, so hold onto it. A **stack** is a linear collection in which all insertion and all removal happen at one end — the top — so that the element removed is always the element most recently inserted: last in, first out, the **LIFO** law. In five-year-old words: the last plate you put in is the first plate you take out. Nothing else is promised. The stack does not reach its middle. It does not read its bottom. It does not search. Nothing enters or leaves except across the top. Chapter 1 named that behaviour a contract. This chapter builds the machinery that keeps it — and the machinery is almost embarrassingly small. On the array door, the whole dynamic state of a stack is one integer. One!',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'stack', def: 'A linear collection with exactly one open end: every push and every pop acts at the top, so the most recently inserted element is always the one served — the plate dispenser made a structure.' },
-      { term: 'top', def: 'The one open end of the stack, and in the array implementation also the name of the index that counts the stored elements: the stored thalis are exactly cells 1 through top.' },
-      { term: 'push(x)', def: 'The insert verb: make x the new top. On the array door, top ← top + 1 and the newly opened cell takes x.' },
-      { term: 'pop()', def: 'The delete verb: remove the top element and hand it back. On the array door, read cells[top], then top ← top − 1.' },
-      { term: 'peek()', def: 'The read verb: report the top element without removing it — the honest way to ask who is next.' },
-      { term: 'isEmpty()', def: 'The test the other verbs lean on: true exactly when the stack holds nothing — on the array door, top = 0.' },
-      { term: 'LIFO (last in, first out)', def: 'The stack’s behavioural law: the served order is always the pushed order reversed, because only the top is ever reachable.' },
-      { term: 'capacity', def: 'The fixed number of cells the array door is built with — the six-cell dispenser of this lesson; the ceiling the push verb must respect.' },
+      { term: 'stack', def: 'A line of things with exactly one open end. Every push and every pop works at the top, so the plate you put in last is always the plate served first — the plate dispenser made a structure.' },
+      { term: 'top', def: 'The one open end of the stack. On the array door it is also the name of the index that counts the stored elements: the stored thalis are exactly cells 1 through top.' },
+      { term: 'push(x)', def: 'The insert verb: make x the new top. On the array door, top ← top + 1, and the newly opened cell takes x.' },
+      { term: 'pop()', def: 'The delete verb: take off the top element and hand it back. On the array door, read cells[top], then top ← top − 1.' },
+      { term: 'peek()', def: 'The read verb: report the top element without taking it off — the honest way to ask who is next.' },
+      { term: 'isEmpty()', def: 'The test the other verbs lean on. It is true exactly when the stack holds nothing — on the array door, top = 0.' },
+      { term: 'LIFO (last in, first out)', def: 'The stack’s behavioural law: the served order is always the pushed order reversed, because only the top can ever be reached.' },
+      { term: 'capacity', def: 'The fixed number of cells the array door is built with — this lesson’s six-cell dispenser. It is the ceiling the push verb must respect.' },
     ],
   },
 
@@ -146,42 +146,42 @@ export const blocks41a: Block[] = [
     kind: 'callout',
     tone: 'definition',
     title: 'The contract of the stack — one open end',
-    text: 'Four verbs, one address. push(x) makes x the new top and touches nothing deeper; pop() removes and returns the top; peek() reads the top without removing it; isEmpty() is true exactly when nothing is stored. The contract says not one word about cells, springs, couplings or addresses — it is a promise about behaviour, and any machinery that keeps the promise is a stack. Chapter 1 priced this contract on steel; this lesson builds it twice, once on chapter 2’s slab and once on chapter 3’s couplings, and the punchline is that the two builds behave identically — because the power was never in the layout. It is in the rule.',
+    text: 'Four verbs, one address. push(x) makes x the new top and touches nothing deeper; pop() removes and returns the top; peek() reads the top without removing it; isEmpty() is true exactly when nothing is stored. In five-year-old words: the stack promises how it will behave — the last one in is the first one out — and it says nothing at all about how it is built inside. The contract says not one word about cells, springs, couplings or addresses. It is a promise about behaviour, and any machinery that keeps the promise is a stack. Chapter 1 priced this contract on steel. This lesson builds it twice: once on chapter 2’s slab, once on chapter 3’s couplings. The punchline is that the two builds behave identically. Why? Because the power was never in the layout. It is in the rule. Hold onto that line — the whole chapter hangs on it.',
   },
 
   {
     kind: 'para',
-    text: 'Notice what the stack removed, because the removal is the entire design. Lesson 1.2’s List contract carried five verbs — access, length, search, insert, delete — and left both ends open; chapters 2 and 3 spent two chapters pricing that freedom and found it expensive on every door: the slab shifts to insert, the rake walks to read. The stack’s designers asked a different question: what if a structure simply refused to touch anywhere but one end? The refusal reads like a loss until you price it. Chapter 2’s insert ripple existed because an insert at berth 5 had to make room among the records behind it; at an open end, room never needs making — the new record lands beyond the last one, and nothing behind it moves. The discipline is not a limitation on the array’s power. It is a fence around exactly the part of that power nobody wanted to pay for.',
+    text: 'Notice what the stack threw away, because the throwing-away is the entire design. Lesson 1.2’s List contract carried five verbs — access, length, search, insert, delete — and left both ends open. Chapters 2 and 3 spent two whole chapters pricing that freedom. It was expensive on every door: the slab shifts to insert, the rake walks to read. The stack’s designers asked a different question. What if a structure simply refused to touch anywhere but one end? The refusal looks like a loss — until you price it. Chapter 2’s insert ripple existed because an insert at berth 5 had to make room among the records behind it. At an open end, room never needs making. The new record lands beyond the last one, and nothing behind it moves. That is the whole trick. Really. So the discipline is not a limitation on the array’s power. It is a fence around exactly the part of that power nobody wanted to pay for. A fence that small is a gift.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 1. Walk the plate dispenser',
     steps: [
-      'Take the buffet coach’s dispenser empty before the 8:05 service — isEmpty reports true, top = 0, and no thali is reachable.',
-      'So, the attendant loads four: push(t1), push(t2), push(t3), push(t4) — each lands on the current top, so the column reads t1 at the bottom, then t2, then t3, with t4 on top; top = 4.',
-      'Now, peek first: peek() reports thali-4 — and removes nothing. Top stays 4 and the length still reads 4.',
-      'Then serve: pop() hands thali-4, pop() hands thali-3, pop() hands thali-2, pop() hands thali-1 — four pops, and after each one top steps down: 3, then 2, then 1, then 0.',
-      'Check the two orders against each other: pushed t1 t2 t3 t4 — served t4 t3 t2 t1. The served order is exactly the pushed order reversed.',
-      'Hence the law chapter 1 observed on steel now stands witnessed on a real structure: last in, first out — and after the fourth pop isEmpty reports true again, for top = 0 and the column is empty.',
+      'Take the buffet coach’s dispenser empty before the 8:05 service. isEmpty reports true. top = 0. And no thali is reachable. Empty means empty — not even a peek has anything to report.',
+      'So, the attendant loads four: push(t1), push(t2), push(t3), push(t4). Each lands on the current top, so the column reads t1 at the bottom, then t2, then t3, with t4 on top; top = 4.',
+      'Now, peek first: peek() reports thali-4 — and removes nothing. Top stays 4. The length still reads 4.',
+      'Then serve: pop() hands thali-4, pop() hands thali-3, pop() hands thali-2, pop() hands thali-1 — four pops. And after each one, top steps down: 3, then 2, then 1, then 0.',
+      'Check the two orders against each other: pushed t1 t2 t3 t4 — served t4 t3 t2 t1. The served order is exactly the pushed order reversed. Do you see it?',
+      'Hence the law chapter 1 saw on steel now stands witnessed on a real structure: last in, first out. And after the fourth pop, isEmpty reports true again — top = 0, and the column is empty.',
     ],
     answer: 'The pops serve t4, then t3, then t2, then t1 — the pushed order reversed: LIFO, witnessed operation by operation.',
   },
 
   {
     kind: 'figure',
-    caption: 'The plate dispenser as a stack: six cells with thali-1 through thali-4 loaded and cells 5 and 6 free; the top index marked at 4 and closed by the dashed boundary; push landing on the top, peek reading thali-4 without removing it, pop serving thali-4 first; the spring base at the foot — the underflow witness. The panels pin the one-index state (top = 4 after four pushes, top = 2 after two pops, capacity 6), the plate-walk trace and the four-verb census.',
+    caption: 'The plate dispenser as a stack: six cells, thali-1 through thali-4 loaded, and cells 5 and 6 free. The top index is marked at 4 and closed by the dashed boundary. push lands on the top, peek reads thali-4 without removing it, and pop serves thali-4 first; the spring base sits at the foot — the underflow witness. The panels pin the one-index state (top = 4 after four pushes, top = 2 after two pops, capacity 6), the plate-walk trace, and the four-verb census.',
     svg: ds41DispenserSvg(),
   },
 
   {
     kind: 'para',
-    text: 'Read the figure the way chapter 2 taught you to read a structure drawing — state first, machinery second. The state is the amber gutter: top = 4. Everything the system knows about the dispenser is that one integer plus the cells themselves: the four loaded thalis are cells 1 through 4, the free cells 5 and 6 are simply cells the index has not reached, and the dashed amber line is not a physical object at all — it is where the index says the column ends. The peek arrow stops at the plate and takes nothing; the pop arrow is the only one that leaves with steel. And the spring at the foot is not decoration: it is the machine’s honest refusal, the part that has nothing to give when a pop arrives at an empty column.',
+    text: 'Read the figure the way chapter 2 taught you: state first, machinery second. The state is the amber gutter: top = 4. Everything the system knows about the dispenser is that one integer plus the cells themselves. The four loaded thalis are cells 1 through 4. The free cells 5 and 6 are simply cells the index has not reached yet. And the dashed amber line is not a physical object at all. It is just where the index says the column ends. Watch the arrows next. Can you find all three? The peek arrow stops at the plate and takes nothing. The pop arrow is the only one that leaves with steel. And the spring at the foot is not decoration. It is the machine’s honest refusal — the part that has nothing to give when a pop arrives at an empty column.',
   },
 
   {
     kind: 'table',
-    caption: 'The plate walk as a state trace — the dispenser’s full contents, the top index and the length after every operation. The peek row changes nothing; the four pops step top down 4 → 3 → 2 → 1 → 0.',
+    caption: 'The plate walk as a state trace — the dispenser’s full contents, the top index, and the length after every operation. The peek row changes nothing. The four pops step top down 4 → 3 → 2 → 1 → 0. Watch the top column climb, then fall.',
     head: ['Step', 'Operation', 'The dispenser after (bottom → top)', 'top', 'Length'],
     rows: [
       ['0', '— the start', '(empty)', '0', '0'],
@@ -199,19 +199,19 @@ export const blocks41a: Block[] = [
 
   {
     kind: 'para',
-    text: 'The column worth staring at is the top column, because on the array door it is the whole implementation. After the four pushes top = 4; after two pops top = 2 — and notice that no verb ever consults anything but that index and the one cell it names. The length is not even a verb in the contract: it is top itself, readable at no charge, because in this convention the stored elements are exactly cells 1 through top and nothing else counts. Chapter 2 needed a ledger of offsets to say where a record was; the stack says it in one integer. This is the smallest dynamic state any structure in this book will ever carry, and it is fair to ask what such a small state can possibly buy. The next two sections answer: speed at every verb, and reversal for free.',
+    text: 'Which column is worth staring at? The top column — because on the array door it is the whole implementation. After the four pushes, top = 4. After two pops, top = 2. And notice: no verb ever asks anything of the world except that index and the one cell it names. The length is not even a verb in the contract. It is top itself, readable at no charge. Why? Because in this convention the stored elements are exactly cells 1 through top, and nothing else counts. Chapter 2 needed a ledger of offsets to say where a record was. The stack says it in one integer. One number, the whole stack. This is the smallest dynamic state any structure in this book will ever carry. And it is fair to ask: what can such a small state possibly buy? The next two sections answer: speed at every verb, and reversal for free.',
   },
 
   {
     kind: 'para',
-    text: 'The peek deserves its own paragraph, because it is the verb examinations love to blur. peek() reads the top — thali-4, when top = 4 — and removes nothing: the top index does not move, the length does not change, and the dispenser after the peek is cell-for-cell the dispenser before it. The proof that nothing was taken is the pop that follows: pop the same dispenser and thali-4 is still the plate served. A peek that removed would be a pop wearing a different name; a peek that read deeper would break the one-open-end law; the honest peek is exactly one read of exactly one cell. When an exercise asks what changed after a peek, the answer is always the same: nothing.',
+    text: 'The peek gets its own paragraph, because examinations love to blur this verb. peek() reads the top — thali-4, when top = 4 — and removes nothing. The top index does not move. The length does not change. The dispenser after the peek is cell-for-cell the dispenser before it. How can you prove nothing was taken? Pop the same dispenser. thali-4 is still the plate served — that pop is the proof. A peek that removed would be a pop wearing a different name. A peek that read deeper would break the one-open-end law. The honest peek is exactly one read of exactly one cell. When an exercise asks what changed after a peek, the answer is always the same: nothing.',
   },
 
-  { kind: 'heading', text: 'The operation census — four verbs and two refusals' },
+  { kind: 'heading', text: 'The verb census — four verbs and two refusals' },
 
   {
     kind: 'para',
-    text: 'Now build the machinery. The array door — chapter 2’s slab cut down to the dispenser’s proportions — is a block of six cells, cells[1..6], each able to hold one thali’s record, plus one integer, top, the index of the topmost stored cell. The convention is pinned once and used everywhere: the stored elements are exactly cells[1..top]; top = 0 means empty; top = 6 means full, because the six-cell dispenser has no cell 7. On this door the four verbs are four tiny pieces of code, and it is worth printing them together, because their shared smallness is the point.',
+    text: 'Now build the machinery. A census is just a careful count — and we are about to count what each verb costs. The array door is chapter 2’s slab cut down to the dispenser’s size: a block of six cells, cells[1..6], each able to hold one thali’s record. Plus one integer, top — the index of the topmost stored cell. The convention is pinned once and used everywhere. Ready? Say it with me: the stored elements are exactly cells[1..top]. top = 0 means empty. top = 6 means full, because the six-cell dispenser has no cell 7. On this door the four verbs are four tiny pieces of code. It is worth printing them together, because their shared smallness is the point.',
   },
 
   {
@@ -238,17 +238,17 @@ export const blocks41a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Walk the code once, verb by verb. push(t5) on top = 4 is two machine steps: top ← top + 1 moves the index to 5, and cells[5] ← t5 writes the new thali into the cell the index just opened — nothing else in the block is touched. pop() is three: the guard, one read of cells[top], and top ← top − 1. peek() is the guard and one read, with no decrement anywhere; that is the code behind the paragraph above. And one honesty is worth naming now, because it surprises everyone the first time: after a pop, the cell below the new top still physically holds the served thali’s record — the label sits there like a nameplate on an empty room. That is not a bug. The stack is defined by the index — the stored elements are exactly cells[1..top] — so the cell at top + 1 is dead storage until the next push overwrites it, and the pop is correct to leave the nameplate behind.',
+    text: 'Walk the code once, verb by verb. Read the lines out loud — there are almost none. push(t5) on top = 4 is two machine steps. First, top ← top + 1 moves the index to 5. Then cells[5] ← t5 writes the new thali into the cell the index just opened. Nothing else in the block is touched. pop() is three steps: the guard, one read of cells[top], and top ← top − 1. peek() is the guard and one read, with no decrement anywhere — that is the code behind the paragraph above. Now one honesty, because it surprises everyone the first time. After a pop, the cell below the new top still physically holds the served thali’s record. The label sits there like a nameplate on an empty room. Is that a bug? No. The stack is defined by the index — the stored elements are exactly cells[1..top]. So the cell at top + 1 is dead storage until the next push overwrites it. The pop is correct to leave the nameplate behind.',
   },
 
   {
     kind: 'para',
-    text: 'One paragraph of machine view, in the spirit of the ground texts, because the array door is a real object in memory. The six cells sit contiguously, cell k one fixed record-size stride from cell k − 1 — the same address arithmetic chapter 2 poured for the berth slab, where the 4-byte record put berth 37 at $\\mathrm{base} + 4 \\cdot (37 - 1) = \\mathrm{base} + 144$ — so cells[top] is one computed stride from the base, and the top index rides in a register. The discipline even collects a locality bonus the systems ground text would be the first to claim: every verb touches the top, the top is one or two cells, and those cells are therefore the hottest bytes in the structure — the machine’s cache keeps the working end of a stack warm without ever being asked.',
+    text: 'One paragraph of machine view, in the spirit of the ground texts — because the array door is a real object in memory. The six cells sit contiguously. Cell k sits one fixed record-size stride from cell k − 1. That is the same address arithmetic chapter 2 poured for the berth slab, where the 4-byte record put berth 37 at $\\mathrm{base} + 4 \\cdot (37 - 1) = \\mathrm{base} + 144$. So cells[top] is one computed stride from the base, and the top index rides in a register — the machine’s fastest pocket, always in hand. The discipline even collects a locality bonus. (The systems ground text would be the first to claim it.) Every verb touches the top. The top is one or two cells. Those cells are therefore the hottest bytes in the structure. The machine’s cache keeps the working end of a stack warm — without ever being asked.',
   },
 
   {
     kind: 'para',
-    text: 'Two honest refusals remain, and they are the boundary of the whole design. What happens when a push arrives and top = 6 — when all six cells are full and the column can take no seventh thali? And what happens when a pop arrives and top = 0 — when the column is empty and the spring has nothing left to raise? These are the overflow and the underflow — the fixed capacity and the empty base made visible — and each gets a witness in the paragraphs ahead. The discipline chapter insists on them because this is precisely where beginners’ stacks die: an unguarded pop at top = 0 reads below the cells — memory that belongs to somebody else — and the refusal is the only honest answer.',
+    text: 'Two honest refusals remain. They are the boundary of the whole design. First question: what happens when a push arrives and top = 6 — all six cells full, no room for a seventh thali? Second question: what happens when a pop arrives and top = 0 — the column empty, the spring with nothing left to raise? These are the **overflow** and the **underflow**. They are the fixed capacity and the empty base made visible. Each one gets a witness in the paragraphs ahead. The discipline chapter insists on them, and here is why: this is exactly where beginners’ stacks die. An unguarded pop at top = 0 reads below the cells — memory that belongs to somebody else. The refusal is the only honest answer. We meet both refusals face to face now.',
   },
 ]
 
@@ -346,17 +346,17 @@ function ds41SidingReversalSvg(): string {
 export const blocks41b: Block[] = [
   {
     kind: 'para',
-    text: 'The array door inherits one thing from chapter 2 it cannot shed: a fixed capacity, decided at build time. The depot’s dispenser was built with six cells the way chapter 2’s coach was poured with seventy-two berths — a number chosen once, at construction, and never revisited. Everything about the stack’s speed flows from that fixed block of cells; everything about its refusals flows from it too. A structure that promises $O(1)$ pushes on a slab of finite size must eventually be asked for a cell it does not have, and the honest structure says so out loud. This section walks both refusals as witnesses, because they are the two boundary conditions every push and pop in the field is tested against.',
+    text: 'The array door inherits one thing from chapter 2, and it cannot shed it: a fixed **capacity**, decided at build time. The depot’s dispenser was built with six cells, the same way chapter 2’s coach was poured with seventy-two berths. The number was chosen once, at construction, and never revisited. Everything about the stack’s speed flows from that fixed block of cells. Everything about its refusals flows from it too. Think about it. A structure that promises $O(1)$ pushes on a slab of finite size must eventually be asked for a cell it does not have. The honest structure says so out loud. Saying no is a feature, not a failure. This section walks both refusals as witnesses. They are the two boundary conditions every push and pop in the field is tested against.',
   },
 
   {
     kind: 'para',
-    text: 'The first witness is the overflow. Load the dispenser from empty: push(t1), push(t2), push(t3), push(t4), push(t5), push(t6) — and the index climbs 1, 2, 3, 4, 5, 6. Six pushes on six cells: top = 6, capacity = 6, full. Now the attendant reaches for a seventh thali and pushes — and the guard fires: the push is refused, top stays 6, and nothing anywhere is overwritten. The refusal is the whole point. The alternative — let the push silently spill into whatever bytes sit after cell 6 — is not a stack behaving badly; it is memory corruption wearing a stack’s uniform. The one-step law is worth pinning: the overflow fires exactly when a push arrives while top = capacity, because the only cell a push may write is cell top + 1, and there is no cell 7.',
+    text: 'The first witness is the overflow. Load the dispenser from empty: push(t1), push(t2), push(t3), push(t4), push(t5), push(t6). The index climbs 1, 2, 3, 4, 5, 6. Six pushes on six cells: top = 6, capacity = 6, full. Now the attendant reaches for a seventh thali and pushes. The guard fires! The push is refused. top stays 6. Nothing anywhere is overwritten. Nobody crashed, and nothing was lost. The refusal is the whole point. The alternative — letting the push silently spill into whatever bytes sit after cell 6 — is not a stack behaving badly. It is memory corruption wearing a stack’s uniform. The one-step law is worth pinning: the overflow fires exactly when a push arrives while top = capacity. Why? Because the only cell a push may write is cell top + 1, and there is no cell 7.',
   },
 
   {
     kind: 'table',
-    caption: 'The overflow witness as a state trace — six accepted pushes, one refused seventh, and the pop that re-opens the door. The refusal is per attempt: the structure’s answer to a refused push is always the same — serve one, then try again.',
+    caption: 'The overflow witness as a state trace — six accepted pushes, one refused seventh, and the pop that re-opens the door. The refusal is per attempt. The structure’s answer to a refused push is always the same: serve one, then try again.',
     head: ['Attempt', 'The state before', 'The verdict', 'top after'],
     rows: [
       ['load t1 … t6', 'top climbs 1 through 6 — six pushes', 'accepted — the six cells fill exactly', '6'],
@@ -368,41 +368,41 @@ export const blocks41b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the table down the verdict column first: one refusal between two acceptances — the structure does not refuse the seventh thali forever, it refuses it now. Then down the index column: the refused push leaves top exactly where the guard found it. The third row is the one to sit with: a single pop moves top from 6 to 5, and the very push that was refused a moment ago becomes lawful — capacity is a fact about cells, not a verdict about the future, and a full stack is one pop away from not being full.',
+    text: 'Read the table down the verdict column first. One refusal sits between two acceptances. The structure does not refuse the seventh thali forever — it refuses it now. Then read down the index column. The refused push leaves top exactly where the guard found it. The third row is the one to sit with. A single pop moves top from 6 to 5. And the very push that was refused a moment ago becomes lawful. So capacity is a fact about cells, not a verdict about the future. A full stack is one pop away from not being full. That small fact is worth remembering.',
   },
 
   {
     kind: 'para',
-    text: 'The second witness is the underflow, the mirror image: pop() arrives while top = 0. The column is empty, the spring has raised its last thali, and the next hand downward meets the spring base itself — the attendant’s fingers on steel, the physical picture being exactly the honest one. The code is the guard: if top = 0, refuse, and never read below cell 1. The danger is not decorative — cell 0 does not exist in the block, and the bytes at the address cells[0] would name belong to whatever the machine keeps beside the dispenser; an unguarded pop at top = 0 reads somebody else’s memory and then decrements the index into the negatives. The same guard protects peek(), which must also refuse on the empty column, for there is no top to read. The underflow is the one-open-end rule facing the wrong way — the structure would rather hand you the spring than lie to you.',
+    text: 'The second witness is the underflow — the mirror image. pop() arrives while top = 0. The column is empty. The spring has raised its last thali. The next hand downward meets the spring base itself: the attendant’s fingers on steel. The physical picture is exactly the honest one. The code is the guard: if top = 0, refuse, and never read below cell 1. The danger is not decorative. Cell 0 does not exist in the block. The bytes at the address cells[0] would name belong to whatever the machine keeps beside the dispenser. An unguarded pop at top = 0 reads somebody else’s memory, and then decrements the index into the negatives. The same guard protects peek(), which must also refuse on the empty column — there is no top to read. The underflow is the one-open-end rule facing the wrong way. The structure would rather hand you the spring than lie to you. That is a good friend to have in a machine.',
   },
 
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The two refusals — the honest bounds',
-    text: 'Overflow: a push refused because top = capacity and the write would land outside the cells — top stays put. Underflow: a pop (or a peek) refused because top = 0 and the read would name a cell that does not exist — the spring base, handed to the attendant, and nothing read. These are not exceptions bolted onto the contract; they are the contract’s honesty. A fixed-capacity structure must say no sometimes, and a structure that serves anyway — by overwriting cell 6’s neighbour or reading below cell 1 — is not a lenient stack but a corrupt one. Every push and pop you write from now on carries these two guards, and the standing examination trap is the sequence that forgets one of them.',
+    text: 'Overflow: a push refused because top = capacity, and the write would land outside the cells — top stays put. Underflow: a pop (or a peek) refused because top = 0, and the read would name a cell that does not exist — the spring base, handed to the attendant, and nothing read. These are not exceptions bolted onto the contract. They are the contract’s honesty. A fixed-capacity structure must say no sometimes. And a structure that serves anyway — by overwriting cell 6’s neighbour or reading below cell 1 — is not a lenient stack. It is a corrupt one. Every push and pop you write from now on carries these two guards. And the standing examination trap is the sequence that forgets one of them.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'overflow', def: 'The refusal a push meets when top = capacity: the only lawful target, cell top + 1, does not exist — the six-cell dispenser refusing a seventh thali while top = 6.' },
-      { term: 'underflow', def: 'The refusal a pop (or peek) meets when top = 0: there is no top to serve, and reading below cell 1 would take memory that is not the stack’s — the spring base handed to the attendant.' },
-      { term: 'the array door', def: 'The implementation that keeps the stack in a fixed block of cells with one index: fastest per verb, honest about its fixed capacity.' },
-      { term: 'the linked door', def: 'The implementation that keeps the stack as a chain of nodes with the top at the head: grows without a declared capacity, pays a node per element.' },
+      { term: 'overflow', def: 'The refusal a push meets when top = capacity: the only lawful target, cell top + 1, does not exist. It is the six-cell dispenser refusing a seventh thali while top = 6.' },
+      { term: 'underflow', def: 'The refusal a pop (or peek) meets when top = 0: there is no top to serve, and reading below cell 1 would take memory that is not the stack’s — the spring base, handed to the attendant.' },
+      { term: 'the array door', def: 'The build that keeps the stack in a fixed block of cells with one index: fastest per verb, and honest about its fixed capacity.' },
+      { term: 'the linked door', def: 'The build that keeps the stack as a chain of nodes with the top at the head: it grows without a declared capacity, and pays a node per element.' },
     ],
   },
 
-  { kind: 'heading', text: 'The O(1) census — the discipline pays' },
+  { kind: 'heading', text: 'The O(1) census — the rule pays' },
 
   {
     kind: 'para',
-    text: 'Now collect the bill, because it is the smallest bill in the book. push touches the top and one cell: one index move, one write. pop touches the top and one cell: one read, one index move. peek reads one cell and moves nothing. isEmpty tests one integer. There is no verb on the door that consults a second element, and therefore no verb whose cost can grow with the number of thalis stored: every verb is $O(1)$, on a column of six or a column of six thousand. Chapter 2’s insert ripple — sixty-seven shifts to seat a record at berth 5 of the full seventy-two-berth coach, $72 - 5 = 67$ — cannot happen here, and it is worth saying why in one sentence: the ripple was the price of making room in the middle, and at an open end room never needs making. The stack is the array with its one expensive verb amputated by rule.',
+    text: 'Now collect the bill. It is the smallest bill in the book. push touches the top and one cell: one index move, one write. pop touches the top and one cell: one read, one index move. peek reads one cell and moves nothing. isEmpty tests one integer. That is the whole census. No verb on the door ever consults a second element. So no verb’s cost can grow with the number of thalis stored. Every verb is $O(1)$ — on a column of six or a column of six thousand. Chapter 2’s insert ripple cannot happen here. That ripple was sixty-seven shifts to seat a record at berth 5 of the full seventy-two-berth coach, $72 - 5 = 67$. Why can it not happen here? One sentence: the ripple was the price of making room in the middle, and at an open end room never needs making. So here is the stack in one line: the array with its one expensive verb amputated by rule.',
   },
 
   {
     kind: 'para',
-    text: 'The same census holds on the linked door, and chapter 3 already wrote the code. Coupling a newcomer directly behind the engine — the head insert — is exactly a stack push: the new node’s coupling is aimed at the old first node, and the head is re-aimed at the new node; two pointer writes, no walk, because the head is by definition always in hand. Lesson 3.1 named the natural customer of that insert at the time: a stack of dirty plates, a feed of incoming bookings. The stack keeps its top at the head of the chain, and the pop is the head delete — the head re-aimed one node along. The whole stack on this door is one pointer deep of state: the head, aimed at the top node.',
+    text: 'The same census holds on the linked door — and chapter 3 already wrote the code. Coupling a newcomer directly behind the engine is the head insert. That is exactly a stack push. The new node’s coupling is aimed at the old first node. The head is re-aimed at the new node. Two pointer writes, no walk — because the head is by definition always in hand. Lesson 3.1 named the natural customer of that insert at the time. Can you guess? A stack of dirty plates, a feed of incoming bookings. The stack keeps its top at the head of the chain. The pop is the head delete: the head re-aimed one node along. And the whole stack on this door is one pointer deep of state — the head, aimed at the top node.',
   },
 
   {
@@ -424,19 +424,19 @@ export const blocks41b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the two listings side by side and the chapter’s thesis comes off the page. On the array door, push is an index move and a write; on the linked door, two pointer writes — different machinery, identical census. On the array door, pop is a read and an index move; on the linked door, one re-aim. peek and isEmpty have their mirrors too: read the head’s data; test head = null. The four verbs stay $O(1)$ whichever door you build, because the verbs were designed around a rule — one open end — and not around a layout. That is what an abstract data type means, said plainly: the stack is its four verbs; the array and the chain are two implementations of the same promise, and nothing in the promise can tell them apart.',
+    text: 'Read the two listings side by side, and the chapter’s thesis walks off the page. On the array door, push is an index move and a write. On the linked door, push is two pointer writes. Different machinery, identical census. On the array door, pop is a read and an index move. On the linked door, one re-aim. peek and isEmpty have their mirrors too: read the head’s data; test head = null. The four verbs stay $O(1)$ whichever door you build. Why? Because the verbs were designed around a rule — one open end — and not around a layout. That is what an **abstract data type** means, said plainly: the stack is its four verbs. The array and the chain are two builds of the same promise, and nothing in the promise can tell them apart. Two builders, one promise.',
   },
 
   {
     kind: 'callout',
     tone: 'theorem',
     title: 'The O(1) census — every stack verb, both doors',
-    text: 'push, pop, peek and isEmpty are each $O(1)$ on the array door and on the linked door alike. The witnesses: push — one index move and one cell write, against two pointer writes at the head; pop — one read and one index move, against one head re-aim; peek — one read, no move; isEmpty — one test, top = 0 against head = null. And the standing contrast: the same array charged $O(n)$, sixty-seven shifts, for an insert at berth 5 — the price of making room, which an open end never pays.',
+    text: 'push, pop, peek and isEmpty are each $O(1)$ on the array door and on the linked door alike. The witnesses: push — one index move and one cell write, against two pointer writes at the head; pop — one read and one index move, against one head re-aim; peek — one read, no move; isEmpty — one test, top = 0 against head = null. And the standing contrast: the same array charged $O(n)$ — sixty-seven shifts — for an insert at berth 5. That was the price of making room. An open end never pays it.',
   },
 
   {
     kind: 'table',
-    caption: 'The cost table’s stack rows — every verb constant on both doors, each cell carrying its witness, and the contrast row that explains why: the ripple cannot happen at an open end.',
+    caption: 'The cost table’s stack rows — every verb costs the same on both doors, each cell carrying its witness, and the contrast row that explains why: the ripple cannot happen at an open end.',
     head: ['Verb', 'The array door', 'The linked door', 'The witness'],
     rows: [
       ['push(x)', '$O(1)$', '$O(1)$', 'top ← top + 1 and one cell write — against two pointer writes at the head'],
@@ -449,29 +449,29 @@ export const blocks41b: Block[] = [
 
   {
     kind: 'para',
-    text: 'So which door does the depot build? The trade chapter 3 priced returns unchanged. The array door is the faster door per verb — the cells sit together, the working end stays warm in the machine’s cache, no node is ever claimed — but it was built with six cells and will refuse a seventh forever. The linked door grows one node at a time until the free store itself runs dry, and pays for the freedom with a node and a pointer per thali. A dispenser with a known rush-hour peak belongs on the array door; a bookings feed that grows all day belongs on the linked one. The choice is a capacity question, exactly as it was in chapter 3 — and notice what it is not: a behavioural question. Both doors serve the last-in thali first, because the power was never in the layout.',
+    text: 'So which door does the depot build? The trade chapter 3 priced returns unchanged. The array door is the faster door per verb. The cells sit together. The working end stays warm in the machine’s cache. No node is ever claimed. But it was built with six cells, and it will refuse a seventh forever. The linked door grows one node at a time, until the free store itself runs dry. It pays for that freedom with a node and a pointer per thali. A dispenser with a known rush-hour peak belongs on the array door. A bookings feed that grows all day belongs on the linked one. Both choices are honest; they just pay in different coins. So the choice is a capacity question, exactly as it was in chapter 3. And notice what it is not: a behavioural question. Both doors serve the last-in thali first. The power was never in the layout.',
   },
 
   {
     kind: 'para',
-    text: 'One question is now owed an answer: what is a rule this strict actually for? A structure that refuses to reach its own middle had better be good for something, and the stack is good for three things at once. It reverses sequences, because pop hands back the mirror of push. It nests work, because the most recent task begun is the first task that can finish. And it matches pairs, because the most recent opener is the one the next closer must meet. The rest of this lesson walks all three jobs on the valley’s own railway — the siding, the clipboard and the ticket gate — and every one of them is the one-open-end rule doing the only thing it knows how to do.',
+    text: 'One question is now owed an answer. What is a rule this strict actually for? A structure that refuses to reach its own middle had better be good for something. Good news: the stack is good for three things at once. It reverses sequences, because pop hands back the mirror of push. It nests work, because the most recent task begun is the first task that can finish. And it matches pairs, because the most recent opener is the one the next closer must meet. The rest of this lesson walks all three jobs on the valley’s own railway — the siding, the clipboard and the ticket gate. Every one of them is the one-open-end rule doing the only thing it knows how to do.',
   },
 
-  { kind: 'heading', text: 'The application census I — the siding reversal' },
+  { kind: 'heading', text: 'The first job — the siding reversal' },
 
   {
     kind: 'para',
-    text: 'The maintenance rake arrives at the depot facing the wrong way: the coaches roll in as M1 M2 M3 M4, and the works need them out as M4 M3 M2 M1. Lesson 3.2 solved this with pointer craft — the in-place reversal that re-directed four couplings and one head without touching a siding. The depot also owns a simpler machine for the same job: a dead-end siding. And a dead-end siding is a stack as literally as the buffet dispenser is — coaches enter at one end only, the buffer stop closes the other, and the coach that entered last is the coach nearest the exit, the first one that can leave. Run the rake through it, and the rake reverses as a consequence of the geometry alone.',
+    text: 'The maintenance rake arrives at the depot facing the wrong way. The coaches roll in as M1 M2 M3 M4. The works need them out as M4 M3 M2 M1 — same four coaches, the other way around. Lesson 3.2 solved this with pointer craft — the in-place reversal that re-directed four couplings and one head, without touching a siding. But the depot also owns a simpler machine for the same job: a dead-end siding. And a dead-end siding is a stack, just as literally as the buffet dispenser is. Coaches enter at one end only. The buffer stop closes the other end. The coach that entered last is the coach nearest the exit — the first one that can leave. Run the rake through it, and the rake reverses. Nobody does anything clever. The geometry alone does it.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 2. Walk the siding reversal',
     steps: [
-      'Take the siding empty and the rake on the arrival road, M1 first at the switch — nothing stored, the buffer stop down the far end.',
-      'So, push the coaches through one at a time, in arrival order: push(M1) rolls to the far end, push(M2) couples behind it, push(M3) behind that, push(M4) last of all — the siding now reads M1 M2 M3 M4 from the buffer out, M4 at the open end.',
-      'Now, pop the siding out: the first coach out is M4, the one that went in last; then M3, then M2, and M1 last of all.',
-      'Check the move count: four coaches entered, four left — 4 pushes + 4 pops = 8 moves on 4 coaches, and every move was one coach crossing one door.',
+      'Take the siding empty and the rake on the arrival road, M1 first at the switch. Nothing is stored. The buffer stop waits down the far end — the same empty as the dispenser’s top = 0.',
+      'So, push the coaches through one at a time, in arrival order. push(M1) rolls to the far end. push(M2) couples behind it. push(M3) behind that. push(M4) last of all. The siding now reads M1 M2 M3 M4 from the buffer out, M4 at the open end.',
+      'Now, pop the siding out. The first coach out is M4 — the one that went in last. Then M3, then M2, and M1 last of all.',
+      'Check the move count: four coaches entered, four left. 4 pushes + 4 pops = 8 moves on 4 coaches. And every move was one coach crossing one door.',
       'Check the release order against the arrival order: arrived M1 M2 M3 M4 — released M4 M3 M2 M1. Reversed, exactly.',
       'Hence the siding did with geometry what lesson 3.2 did with craft: the stack reverses any sequence, because pop always hands back the mirror of push.',
     ],
@@ -480,18 +480,18 @@ export const blocks41b: Block[] = [
 
   {
     kind: 'figure',
-    caption: 'The siding reversal: the arrival road delivers M1 M2 M3 M4 with M1 first at the switch; the dead-end siding is drawn as a stack track — M1 deepest at the buffer stop, M4 the top at the open end, each slot naming its push and its pop; the one open end is the same door in and out; the departure road carries M4 M3 M2 M1 away. The census strip: 4 pushes + 4 pops = 8 moves on 4 coaches.',
+    caption: 'The siding reversal: the arrival road delivers M1 M2 M3 M4, M1 first at the switch. The dead-end siding is drawn as a stack track — M1 deepest at the buffer stop, M4 the top at the open end, and each slot naming its push and its pop. The one open end is the same door in and out. The departure road carries M4 M3 M2 M1 away. The census strip: 4 pushes + 4 pops = 8 moves on 4 coaches.',
     svg: ds41SidingReversalSvg(),
   },
 
   {
     kind: 'para',
-    text: 'Read the figure with the siding held sideways — it is the dispenser rotated ninety degrees, and the mapping is exact. The buffer stop is the spring base: the closed end, the thing the structure must never read past. The open end is the top: every push enters there, every pop leaves there, and it is the same door, which is the whole point of a dead end. M4 went in last and stands at the door; M1 went in first and sleeps against the buffer. The slot labels carry the trace in miniature: M1’s slot says push 1, pop 8 — first in, last out; M4’s says push 4, pop 5 — last in, first out; and no coach reaches the departure road except across the top slot, exactly as no thali leaves the dispenser except across the top.',
+    text: 'Read the figure with the siding held sideways. It is the dispenser rotated ninety degrees, and the mapping is exact. The buffer stop is the spring base — the closed end, the thing the structure must never read past. The open end is the top. Every push enters there. Every pop leaves there. And it is the same door, which is the whole point of a dead end. M4 went in last and stands at the door. M1 went in first and sleeps against the buffer. The slot labels carry the trace in miniature. M1’s slot says push 1, pop 8 — first in, last out. M4’s says push 4, pop 5 — last in, first out. And no coach reaches the departure road except across the top slot, exactly as no thali leaves the dispenser except across the top.',
   },
 
   {
     kind: 'table',
-    caption: 'The siding reversal as a state trace — the siding’s contents and its top index after every one of the 8 moves. The trace is Illustration 2 pinned to one axis: the stored column and the index move together.',
+    caption: 'The siding reversal as a state trace — the siding’s contents and its top index after every one of the 8 moves. The trace is Illustration 2 pinned to one axis: the stored column and the index move together. Every move crosses the same open end.',
     head: ['Move', 'Operation', 'The siding after (buffer → open end)', 'top'],
     rows: [
       ['1', 'push(M1) — rolls to the buffer', 'M1', '1'],
@@ -507,12 +507,12 @@ export const blocks41b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Now state the general law, because four coaches are only a witness and the law is the purchase. Any sequence of n items, run through a stack, comes out reversed — in exactly n pushes and n pops, 2n moves, each move one item crossing the one open end; on four coaches that is 8 moves, on a hundred, 200. And the reversal is not a side effect — it is the stack’s identity: pop hands back the mirror of push because there is no other door. Compare honestly with lesson 3.2’s in-place reversal, because the trade is instructive: the pointer reversal spent 4 re-directions and one head write, zero extra track, and real craft; the siding spends 8 moves and zero craft, and needs the dead end to stand there at all. The stack delegates the order work to the structure’s rule — that is what buying a discipline means.',
+    text: 'Now state the general law, because four coaches are only a witness and the law is the purchase. Any sequence of n items, run through a stack, comes out reversed. Exactly n pushes and n pops — 2n moves — and each move is one item crossing the one open end. On four coaches that is 8 moves. On a hundred, 200. The rule does not care how long the train is. And the reversal is not a side effect. It is the stack’s identity: pop hands back the mirror of push, because there is no other door. Compare honestly with lesson 3.2’s in-place reversal, because the trade is instructive. The pointer reversal spent 4 re-directions and one head write, zero extra track, and real craft. The siding spends 8 moves and zero craft — and it needs the dead end to stand there at all. The stack delegates the order work to the structure’s rule. That is what buying a discipline means.',
   },
 
   {
     kind: 'para',
-    text: 'The reversal was the first job. The remaining two are subtler, for in them the stack is not the visible machine but the discipline underneath one: the guard’s clipboard turns out to be the shape of every program you have ever run, and the ticket gate the shape of every expression you have ever written. Both reduce to the same four verbs on the same one index.',
+    text: 'The reversal was job one. The remaining two jobs are subtler. In them the stack is not the visible machine — it is the discipline hiding underneath one. The guard’s clipboard turns out to be the shape of every program you have ever run. The ticket gate is the shape of every expression you have ever written. And both reduce to the same four verbs on the same one index — the same little machine, wearing three uniforms.',
   },
 ]
 
@@ -678,36 +678,36 @@ function ds41ClipboardSvg(): string {
 }
 
 export const blocks41c: Block[] = [
-  { kind: 'heading', text: 'The application census II — the clipboard and the gate' },
+  { kind: 'heading', text: 'The second and third jobs — the clipboard and the gate' },
 
   {
     kind: 'para',
-    text: 'The second job of the discipline is the subtlest, and the guard of the 8:05 has been doing it all book long without our naming it. Ride the up-valley service with the guard and watch the clipboard. At each station the day’s work adds one set of checks — the platform lamp count at the halt, the ticket reconciliation at the junction, the catering stock at the terminus — and each set is clipped on as a single slip, on top of whatever is already there. That is a push, three times over: by the time the guard steps off at the terminus, the clipboard reads c1, then c2, then c3 from the board out, top = 3, and only the top slip — the terminus catering count — is writable, because the clip holds the rest of the column down.',
+    text: 'The second job of the discipline is the subtlest — and the guard of the 8:05 has been doing it all book long without our naming it. Ride the up-valley service with the guard. Watch the clipboard. At each station the day’s work adds one set of checks. The halt adds the platform lamp count. The junction adds the ticket reconciliation. The terminus adds the catering stock. Each set is clipped on as a single slip, on top of whatever is already there. That is a push, three times over — three stations, three pushes. By the time the guard steps off at the terminus, the clipboard reads c1, then c2, then c3 from the board out, top = 3. And only the top slip — the terminus catering count — is writable. Why? Because the clip holds the rest of the column down.',
   },
 
   {
     kind: 'para',
-    text: 'The return service pops. It passes the stations in reverse — the terminus first — and at each one the guard lifts the top slip, completes it, files it, and the next slip becomes the top: the checks close c3 first, then c2, then c1, the exact reverse of the boarding order, and no other order is even reachable, because the clip below the top cannot be written until the top is lifted. Now the cancellation witness. One evening the mid-journey return leg is cancelled — the guard rides the last stretch home by road — and the checks must be closed at the depot in one sitting. The only lawful order there is still top-first: c3, then c2, then c1. The discipline does not care why the unwind starts; it only knows one end. Interrupt the journey anywhere, and the clipboard hands its work back in exactly the reverse of the order it took it on.',
+    text: 'The return service pops. It passes the stations in reverse — the terminus first. At each one the guard lifts the top slip, completes it, files it, and the next slip becomes the top. The checks close c3 first, then c2, then c1 — the exact reverse of the boarding order. And no other order is even reachable, because the clip below the top cannot be written until the top is lifted. Now the cancellation witness. One evening the mid-journey return leg is cancelled — the guard rides the last stretch home by road — and the checks must be closed at the depot in one sitting. The only lawful order there is still top-first: c3, then c2, then c1. The discipline does not care why the **unwind** starts. It only knows one end. A rule with one door never asks which door to use. Interrupt the journey anywhere, and the clipboard hands its work back in exactly the reverse of the order it took it on.',
   },
 
   {
     kind: 'para',
-    text: 'Say the mapping plainly, because it is not an analogy — it is an identity, and it is the most important paragraph in this lesson. In every program you have ever run, each function call is a push: the machine clips one frame onto a stack — the record of where to return and what the call was working on. Each return is a pop: the frame is lifted, the work filed, and the caller’s frame becomes the top again. The clip is the stack pointer. Nesting forces this shape and no other: a called function must finish before its caller resumes, so the most recent call begun is always the first call that can complete — the innermost frame is always the next one that may lawfully leave. Recursion is nothing but this discipline repeated, one frame per level of the recursion. And an exception is the cancelled return leg: when something goes wrong mid-journey, the machine unwinds the frames innermost-first, top-first, in reverse — however the plan intended to end. Six moves in the guard’s evening: three pushes on the outbound, three pops at the depot, the pushed order served back mirrored.',
+    text: 'Say the mapping plainly, because it is not an analogy. It is an identity — and it is the most important paragraph in this lesson. In every program you have ever run, each function call is a push. The machine clips one **frame** onto a stack — the **call stack**. A frame is the record of where to return and what the call was working on. Each return is a pop: the frame is lifted, the work filed, and the caller’s frame becomes the top again. The clip is the stack pointer — the machine’s name for its top index. Nesting forces this shape and no other. A called function must finish before its caller resumes. So the most recent call begun is always the first call that can complete — the innermost frame is always the next one that may lawfully leave. Recursion is nothing but this discipline repeated, one frame per level of the recursion. And an exception is the cancelled return leg. When something goes wrong mid-journey, the machine unwinds the frames innermost-first, top-first, in reverse — however the plan intended to end. Count the guard’s evening: six moves. Three pushes on the outbound, three pops at the depot, the pushed order served back mirrored.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'call stack', def: 'The stack a program runs on: each function call pushes a frame, each return pops one, and the innermost call is always the first that can complete — the guard’s clipboard is this, on a board.' },
+      { term: 'call stack', def: 'The stack a program runs on: each function call pushes a frame, each return pops one, and the innermost call is always the first that can complete. The guard’s clipboard is this, on a board.' },
       { term: 'frame', def: 'The record one running call keeps — where to return, what it was working on. On the clipboard: one slip, writable only while it is the top.' },
-      { term: 'unwind', def: 'Popping a stack of frames because the plan is over — a return unwinds one frame; an exception, like the cancelled return leg, unwinds them all top-first in reverse.' },
-      { term: 'bracket matching', def: 'The ticket gate’s discipline: every opener pushed, every closer must match the popped opener, and the ticket is accepted only if the gate ends empty.' },
+      { term: 'unwind', def: 'Popping a stack of frames because the plan is over. A return unwinds one frame; an exception, like the cancelled return leg, unwinds them all top-first in reverse.' },
+      { term: 'bracket matching', def: 'The ticket gate’s discipline: every opener is pushed, every closer must match the popped opener, and the ticket is accepted only if the gate ends empty.' },
     ],
   },
 
   {
     kind: 'para',
-    text: 'The third job wears a uniform, and it is the one this chapter returns to in lesson 4.3. The fare tickets carry tokens in two families — openers, ( [ { , and closers, ) ] } — and a ticket is well formed only if every opener is closed by the right closer in the right place: ( [ { } ] ) is well formed; ( [ ) ] is not, and neither is ( ( ). The gate’s rule is pure stack. Every opener is pushed as it is read. Every closer must be matched against the popped opener — lift the top of the gate’s stack, and the opener that comes up must be the one the closer pairs with. Why a stack, and not a counter? Because the most recent unclosed opener must be the next one closed: when ) arrives, the opener it must satisfy is the most recent ( still open — the one nearest the top. Nesting is a stack shape in symbols, exactly as it was in calls.',
+    text: 'The third job wears a uniform — and it is the one this chapter returns to in lesson 4.3. The fare tickets carry tokens in two families: openers, ( [ { , and closers, ) ] } . A ticket is well formed only if every opener is closed by the right closer in the right place. ( [ { } ] ) is well formed. ( [ ) ] is not. Neither is ( ( ). You can check each one with a finger. The gate’s rule is pure stack, and the job has a name: **bracket matching**. Every opener is pushed as it is read. Every closer must be matched against the popped opener — lift the top of the gate’s stack, and the opener that comes up must be the one the closer pairs with. Why a stack, and not a counter? Because the most recent unclosed opener must be the next one closed. When ) arrives, the opener it must satisfy is the most recent ( still open — the one nearest the top. Nesting is a stack shape in symbols, exactly as it was in calls.',
   },
 
   {
@@ -730,7 +730,7 @@ export const blocks41c: Block[] = [
 
   {
     kind: 'table',
-    caption: 'The well-formed ticket ( [ { } ] ) walked through the gate — the gate stack after each token, the act at each step, and the verdict. The closer never enters the stack: it interrogates it.',
+    caption: 'The well-formed ticket ( [ { } ] ) walked through the gate — the gate stack after each token, the act at each step, and the verdict. The closer never enters the stack. It interrogates it.',
     head: ['Token', 'The gate after (bottom → top)', 'The act', 'Verdict so far'],
     rows: [
       ['(', '(', 'push the opener', 'open'],
@@ -745,31 +745,31 @@ export const blocks41c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the trace once for the acceptance and once for the refusals. The acceptance needs two things at once: every closer matched the opener it popped, and the gate ended empty — the ) at the end found the ( because [ and { had already been popped by their own closers; the deepest opener closes last, which is LIFO again. The refusals are three. The mismatch: a closer arrives and the popped opener is the wrong one — in ( [ ) ] the ) pops [ , and [ does not pair with ) — refused on the spot, with ( still buried and unreachable. The leftover opener: the ticket runs out with the gate still holding an opener — in ( ( ) the second ( is popped and matched, but the first ( is left standing at the end — refused at the last step. And the third face is the underflow again: a closer at an empty gate pops top = 0 — the spring base, in brackets. No counter of openers against closers can catch the mismatch, because counting sees ( [ ) ] as three openers and three closers and calls it balanced; position is the whole law, and position is what the stack stores.',
+    text: 'Read the trace twice: once for the acceptance, once for the refusals. The acceptance needs two things at once. Every closer matched the opener it popped. And the gate ended empty. The ) at the end found the ( because [ and { had already been popped by their own closers. The deepest opener closes last — which is LIFO again. The refusals are three. First, the mismatch: a closer arrives and the popped opener is the wrong one. In ( [ ) ] the ) pops [ , and [ does not pair with ) — refused on the spot, with ( still buried and unreachable. Second, the leftover opener: the ticket runs out with the gate still holding an opener. In ( ( ) the second ( is popped and matched, but the first ( is left standing at the end — refused at the last step. And third, the underflow again: a closer at an empty gate pops top = 0 — the spring base, in brackets. Could a plain counter of openers against closers catch the mismatch? No. Counting sees ( [ ) ] as three openers and three closers, and calls it balanced. Position is the whole law, and position is what the stack stores.',
   },
 
   {
     kind: 'para',
-    text: 'Hold onto this gate, because it does not stay a gate. Lesson 4.3 runs whole fare expressions through exactly this discipline — the same open-and-close structure wearing arithmetic’s clothes, with operators waiting on a stack for their operands, and the parentheses that decide whether (40 + 12) × 2 charges 104 or 64 resolved by this same popped-opener matching. The stack’s third job is the doorway to the chapter’s last lesson; its second is the doorway to every program; its first turned a rake around. One rule, three doors — that is the census of this lesson, and it is time to close it.',
+    text: 'Hold onto this gate, because it does not stay a gate. Lesson 4.3 runs whole fare expressions through exactly this discipline — the same open-and-close structure wearing arithmetic’s clothes. Operators wait on a stack for their operands. And the parentheses that decide whether (40 + 12) × 2 charges 104 or 64? Resolved by this same popped-opener matching. The stack’s third job is the doorway to the chapter’s last lesson. Its second is the doorway to every program. Its first turned a rake around. One rule, three doors — that is the census of this lesson, and it is time to close it.',
   },
 
   { kind: 'heading', text: 'The close — the discipline, the lens, the door' },
 
   {
     kind: 'para',
-    text: 'Set the whole lesson on one plate. The stack is the List with its reach amputated: one open end, four verbs, and a whole state of one integer on the array door. The amputation is the purchase — no verb ever makes room, so no verb ever shifts, so every verb is $O(1)$ on both doors the book owns. The same refusal that amputated the verbs powers the applications: pop hands back the mirror of push, which reverses any sequence in n pushes and n pops; the top is the only place work can be, which makes nested work a stack; and the most recent opener is the only one a closer may meet, which makes matching a stack. Chapter 1 walked the dispenser as a contract and promised this chapter would price the doors; the doors are priced, and they turn out to be the same door twice — the power was never in the layout, it was in the rule.',
+    text: 'Set the whole lesson on one plate. The stack is the List with its reach amputated: one open end, four verbs, and a whole state of one integer on the array door. The amputation is the purchase. No verb ever makes room. So no verb ever shifts. So every verb is $O(1)$ on both doors the book owns. And the same refusal that cut off the verbs powers the applications. Pop hands back the mirror of push — that reverses any sequence in n pushes and n pops. The top is the only place work can be — that makes nested work a stack. The most recent opener is the only one a closer may meet — that makes matching a stack. Chapter 1 walked the dispenser as a contract, and promised this chapter would price the doors. The doors are priced. They turn out to be the same door twice. The power was never in the layout. It was in the rule.',
   },
 
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The GATE S4 lens — the after-state family',
-    text: 'Push/pop traces and the after-state of a push-pop sequence are a standing GATE CSE family, and the examination’s favourite shapes are all in this lesson. The after-state: given a sequence of pushes and pops, what does the stack hold when the dust settles — answered by one table row per operation, never by staring at the whole sequence at once. The served order: read the pop column in order, and it must be the mirror of the pushes. The traps: the peek that changes nothing (top and length both hold), the overflow at top = capacity (top stays put), and the underflow at top = 0 (the pop serves nothing at all). Trace one row at a time, and the family is free marks; skip a row in your head, and the traps are waiting.',
+    text: 'Push/pop traces and the after-state of a push-pop sequence are a standing GATE CSE family, and the examination’s favourite shapes are all in this lesson. The after-state: given a sequence of pushes and pops, what does the stack hold when the dust settles? Answer with one table row per operation — never by staring at the whole sequence at once. The served order: read the pop column in order. It must be the mirror of the pushes. The traps: the peek that changes nothing (top and length both hold), the overflow at top = capacity (top stays put), and the underflow at top = 0 (the pop serves nothing at all). Trace one row at a time, and the family is free marks. Slow is fast here. Skip a row in your head, and the traps are waiting.',
   },
 
   {
     kind: 'table',
-    caption: 'An after-state drill in the examination’s own shape — one row per operation, the stack after each, and the served column read in order. The served order q, r, p is the answer the sequence hands back.',
+    caption: 'An after-state drill in the examination’s own shape — one row per operation, the stack after each, and the served column read in order. The served order q, r, p is the answer the sequence hands back. Trace it with a finger, row by row.',
     head: ['Step', 'Operation', 'The stack after (bottom → top)', 'top', 'Served'],
     rows: [
       ['0', '— the start', '(empty)', '0', '—'],
@@ -784,12 +784,12 @@ export const blocks41c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Watch how the drill answers itself when you refuse to rush. Row by row: two climbs, a step down, a climb, two steps down — and the top column ends at 0, which is itself an answer, for the next operation’s lawfulness is already decided: a pop now would underflow, a push is lawful while top is below capacity. The served column, read in order, is q, then r, then p — the last push served first at every pop, and the oldest element waiting until everything above it had gone. That patience of the bottom element is LIFO seen from the other end, and it is the sentence to write when the examination asks what the family really tests.',
+    text: 'Watch how the drill answers itself when you refuse to rush. Row by row: two climbs, a step down, a climb, two steps down. The top column ends at 0 — and that is itself an answer. The next operation’s lawfulness is already decided: a pop now would underflow; a push is lawful while top is below capacity. The served column, read in order, is q, then r, then p. The last push is served first at every pop. The oldest element waits until everything above it has gone — it cannot leave a moment sooner. That patience of the bottom element is LIFO seen from the other end — and it is the sentence to write when the examination asks what the family really tests.',
   },
 
   {
     kind: 'para',
-    text: 'And so to the door this lesson signs. Everything here obeyed one law: one open end, in and out the same door. Lesson 4.2 asks the next question in the discipline chapter’s sequence: what changes when both ends live? The answer is the tea-stall line — the queue, first in, first served, where the structure’s job is not recency but fairness, and the entry door and the exit door are different doors. Two ends bring two indices instead of one, and on the array door those indices will wrap a ring of slots with arithmetic of their own — the wrap step (rear + 1) mod 8 that moves the entry from the last slot back to the first. The stack was the array and the chain disciplined into recency; the queue is the same material disciplined into order; and once both stand, the chapter’s last lesson sets them working together on the fare expressions. The second structure is at the tea stall, and the line is already moving.',
+    text: 'And so to the door this lesson signs. Everything here obeyed one law: one open end, in and out the same door. Lesson 4.2 asks the next question in the discipline chapter’s sequence. What changes when both ends live? The answer is the tea-stall line — the queue, first in, first served. There the structure’s job is not recency but fairness, and the entry door and the exit door are different doors. Two ends bring two indices instead of one. On the array door those indices will wrap a ring of slots with arithmetic of their own — the wrap step (rear + 1) mod 8 that moves the entry from the last slot back to the first. So: the stack was the array and the chain disciplined into recency. The queue is the same material disciplined into order. And once both stand, the chapter’s last lesson sets them working together on the fare expressions. The second structure is at the tea stall, and the line is already moving.',
   },
 
   {
@@ -797,7 +797,7 @@ export const blocks41c: Block[] = [
     title: 'Check yourself',
     items: [
       {
-        q: 'The dispenser is loaded in four pushes — t1, then t2, then t3, then t4 — and then two pops are served. The attendant now pushes one fresh thali, t5. What does the dispenser hold, bottom to top, and what does the next pop serve?',
+        q: 'The dispenser is loaded in four pushes — t1, then t2, then t3, then t4 — and then two pops are served. Now the attendant pushes one fresh thali, t5. What does the dispenser hold, bottom to top? And what does the next pop serve?',
         options: [
           't1, t2, t3, t4, t5 from bottom to top — the fresh push lands above thali-4, and the next pop serves t5',
           't1, t2, t5 from bottom to top, but the next pop serves t1 — the bottom plate, because the column flips as it empties',
@@ -807,10 +807,10 @@ export const blocks41c: Block[] = [
         ],
         answer: 2,
         explain:
-          'Trace it one row at a time: after four pushes top = 4; the two pops serve t4 and then t3, moving top to 2, so the column holds t1 and t2 in cells 1 and 2. A push always lands in the first free cell above the top — cell 3 — so t5 joins as the new top and top = 3: the column reads t1 t2 t5, and the next pop serves t5 — option 2. Option 0 forgets the pops: t3 and t4 have already been served and no push can land above a plate that is gone. Option 1 invents a flip: the column never flips, and the bottom plate is never reachable until everything above it has been popped. Option 3 has the pops remove from the bottom — the exact inversion of LIFO; pop always serves the top. Option 4 misplaces the overflow: the refusal fires at top = capacity, and top = 2 on a six-cell dispenser leaves four free cells — t5 is accepted without question.',
+          'Trace it one row at a time. After four pushes, top = 4. The two pops serve t4 and then t3, moving top to 2. So the column holds t1 and t2 in cells 1 and 2. A push always lands in the first free cell above the top — cell 3. So t5 joins as the new top, and top = 3: the column reads t1 t2 t5, and the next pop serves t5 — option 2. Option 0 forgets the pops: t3 and t4 have already been served, and no push can land above a plate that is gone. Option 1 invents a flip: the column never flips, and the bottom plate is never reachable until everything above it has been popped. Option 3 has the pops remove from the bottom — the exact inversion of LIFO; pop always serves the top. Option 4 misplaces the overflow: the refusal fires at top = capacity, and top = 2 on a six-cell dispenser leaves four free cells — t5 is accepted without question.',
       },
       {
-        q: 'The dispenser holds four thalis — t1 t2 t3 t4, top = 4, length 4. The attendant peeks, and then pops once. What happened, exactly?',
+        q: 'The dispenser holds four thalis — t1 t2 t3 t4, top = 4, length 4. The attendant peeks, then pops once. What happened, exactly?',
         options: [
           'peek() removed thali-4 and handed it back; the pop that followed served thali-3',
           'peek() read thali-1 — the bottom plate is the safest to read — and the pop served thali-4',
@@ -820,10 +820,10 @@ export const blocks41c: Block[] = [
         ],
         answer: 4,
         explain:
-          'The peek law: peek() reads cells[top] and moves nothing — top stays 4, the length stays 4, and the proof that nothing was taken is that the very next pop still serves thali-4, moving top to 3 and the length to 3 — option 4. Option 0 makes peek a pop wearing another name; if peek removed anything it would be a delete verb, and the contract keeps them separate precisely so “who is next?” costs nothing. Option 1 breaks the one-open-end law: the bottom plate is unreachable in both directions — no verb reads it and no verb serves it while anything rides above. Option 2 invents a reservation: peek consults exactly one cell and writes none; nothing moves, so nothing needs reserving. Option 3 half-remembers the law and then breaks it — the peek consumes no turn, and the pop after a peek serves the same thali the peek reported, every time.',
+          'The peek law: peek() reads cells[top] and moves nothing. Top stays 4. The length stays 4. And the proof that nothing was taken? The very next pop still serves thali-4, moving top to 3 and the length to 3 — option 4. Option 0 makes peek a pop wearing another name. If peek removed anything it would be a delete verb, and the contract keeps them separate precisely so “who is next?” costs nothing. Option 1 breaks the one-open-end law: the bottom plate is unreachable in both directions — no verb reads it and no verb serves it while anything rides above. Option 2 invents a reservation: peek consults exactly one cell and writes none; nothing moves, so nothing needs reserving. Option 3 half-remembers the law and then breaks it — the peek consumes no turn, and the pop after a peek serves the same thali the peek reported, every time.',
       },
       {
-        q: 'Two attempts on the six-cell dispenser: a seventh thali is pushed while top = 6, and a pop is attempted while top = 0. What are the honest outcomes?',
+        q: 'Two attempts on the six-cell dispenser. A seventh thali is pushed while top = 6. And a pop is attempted while top = 0. What are the honest outcomes?',
         options: [
           'The seventh push is refused — overflow, the fixed capacity inherited from the array, and top stays 6; the empty pop is refused — underflow, the spring base — and top stays 0 with no cell read',
           'The seventh push silently overwrites cell 6 — the oldest thali leaves to make room, and top stays 6; the empty pop returns the spring base as if it were a thali',
@@ -833,10 +833,10 @@ export const blocks41c: Block[] = [
         ],
         answer: 0,
         explain:
-          'The two guards are the boundary of the whole design: a push fires the overflow when top = capacity, because its only lawful target, cell 7, does not exist — top stays 6; a pop fires the underflow when top = 0, because there is no top to serve, and the guard refuses before any cell is read — option 0. Option 1 describes the silent overwrite — the corruption the guard exists to prevent — and then hands back the spring base as a value, when the base is a refusal, not a thali. Option 2 contradicts the build: the block was poured at six cells at construction, and stretching is not a stack verb — growth belongs to the linked door, which pays a node per element. Option 3 names cell 0, which does not exist: the pop must not read below cell 1, and the bytes below the block belong to somebody else. Option 5 is queue thinking on both counts — the stack refuses rather than waits, and nothing in its contract holds a line.',
+          'The two guards are the boundary of the whole design. A push fires the overflow when top = capacity, because its only lawful target, cell 7, does not exist — top stays 6. A pop fires the underflow when top = 0, because there is no top to serve, and the guard refuses before any cell is read — option 0. Option 1 describes the silent overwrite — the corruption the guard exists to prevent — and then hands back the spring base as a value, when the base is a refusal, not a thali. Option 2 contradicts the build: the block was poured at six cells at construction, and stretching is not a stack verb — growth belongs to the linked door, which pays a node per element. Option 3 names cell 0, which does not exist: the pop must not read below cell 1, and the bytes below the block belong to somebody else. Option 5 is queue thinking on both counts — the stack refuses rather than waits, and nothing in its contract holds a line.',
       },
       {
-        q: 'The maintenance rake M1 M2 M3 M4 must be reversed through the dead-end siding. Count the stack operations, and name the order the siding hands the coaches back.',
+        q: 'The maintenance rake M1 M2 M3 M4 must be reversed through the dead-end siding. Count the stack operations. And name the order the siding hands the coaches back.',
         options: [
           '4 moves — one push per coach, and the siding releases them in the arrival order M1 M2 M3 M4',
           '8 moves — 4 pushes and 4 pops — but the release order is M1 M2 M3 M4: the siding is a queue, first coach in is first coach out',
@@ -846,7 +846,7 @@ export const blocks41c: Block[] = [
         ],
         answer: 3,
         explain:
-          'Every coach crosses the one open end exactly twice — once in, once out: 4 pushes + 4 pops = 8 moves, and because the last coach in stands at the door, the pops hand back M4, then M3, then M2, then M1 — option 3. Option 0 forgets that storage and release are separate moves, and that a coach cannot leave a dead end without a pop; four pushes alone leave the whole rake stored against the buffer. Option 1 counts correctly and then breaks the geometry: a dead end is one open end, so the first coach in is the last coach out — the release order is the arrival order mirrored, never preserved. Option 2 stops the trace early: after two pops M2 and M1 are indeed still stored, but the job is a reversal, and the trace runs until the siding is empty — 8 moves, not 6. Option 4 double-charges every coach: entering and leaving are the only two crossings a reversal needs, and no coach turns inside a stack.',
+          'Every coach crosses the one open end exactly twice — once in, once out: 4 pushes + 4 pops = 8 moves. And because the last coach in stands at the door, the pops hand back M4, then M3, then M2, then M1 — option 3. Option 0 forgets that storage and release are separate moves, and that a coach cannot leave a dead end without a pop; four pushes alone leave the whole rake stored against the buffer. Option 1 counts correctly and then breaks the geometry: a dead end is one open end, so the first coach in is the last coach out — the release order is the arrival order mirrored, never preserved. Option 2 stops the trace early: after two pops M2 and M1 are indeed still stored, but the job is a reversal, and the trace runs until the siding is empty — 8 moves, not 6. Option 4 double-charges every coach: entering and leaving are the only two crossings a reversal needs, and no coach turns inside a stack.',
       },
       {
         q: 'The ticket gate reads the six tokens ( [ { } ] ). Which trace is honest?',
@@ -872,10 +872,10 @@ export const blocks41c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'The after-state drill. The dispenser is loaded with four pushes — t1, then t2, then t3, then t4 — then peeked once, then two pops are served, then one fresh thali t5 is pushed. Give the dispenser’s contents (bottom to top), the top index and the length after each stage, and say what a further pop would serve.',
+            q: 'The after-state drill. The dispenser is loaded with four pushes — t1, then t2, then t3, then t4 — then peeked once, then two pops are served, then one fresh thali t5 is pushed. Give the dispenser’s contents (bottom to top), the top index and the length after each stage. And say what a further pop would serve.',
             solution: [
               'Take the four pushes first: t1 lands in cell 1, t2 in cell 2, t3 in cell 3, t4 in cell 4 — the column reads t1 t2 t3 t4 bottom to top, top = 4, length 4.',
-              'So, the peek: peek() reads thali-4 and removes nothing — top stays 4, the length stays 4, and not one cell changes.',
+              'So, the peek: peek() reads thali-4 and removes nothing. Top stays 4, the length stays 4, and not one cell changes.',
               'Now, the two pops: the first serves thali-4 and moves top to 3; the second serves thali-3 and moves top to 2 — the column reads t1 t2, length 2.',
               'Check the fresh push: push(t5) opens cell 3, the first free cell above the top, writes t5 there, and top moves to 3 — the column reads t1 t2 t5, length 3.',
               'Hence a further pop would serve thali-5, the last-in thali — and the ladder of top across the eight operations reads 1, 2, 3, 4, 4, 3, 2, 3.',
@@ -885,13 +885,13 @@ export const blocks41c: Block[] = [
             figures: [
               {
                 caption:
-                  'The top-index ladder for this solution: the index climbs 1, 2, 3, 4 on the pushes, holds flat at 4 across the peek, steps down to 3 and 2 on the pops, and climbs back to 3 on the fresh push — with the capacity-6 overflow ceiling and the top = 0 underflow floor drawn as the two refused lines.',
+                  'The top-index ladder for this solution: the index climbs 1, 2, 3, 4 on the pushes, holds flat at 4 across the peek, steps down to 3 and 2 on the pops, and climbs back to 3 on the fresh push. The capacity-6 overflow ceiling and the top = 0 underflow floor are drawn as the two refused lines.',
                 svg: ds41TopIndexLadderSvg(),
               },
             ],
           },
           {
-            q: 'The peek law, twice. The dispenser holds t1 t2 t3 t4 with top = 4. The attendant peeks, pops once, peeks again, and pops twice more. What does each peek report, what does each pop serve, and what is the length after each operation?',
+            q: 'The peek law, twice. The dispenser holds t1 t2 t3 t4 with top = 4. The attendant peeks, pops once, peeks again, and pops twice more. What does each peek report? What does each pop serve? And what is the length after each operation?',
             solution: [
               'Take the first peek: it reports thali-4, the cell top names, and removes nothing — top = 4, length 4, exactly as before.',
               'So, the first pop: it serves thali-4 and moves top to 3, length 3 — the pop after a peek still serves the peeked thali, which is the proof the peek took nothing.',
@@ -908,7 +908,7 @@ export const blocks41c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'The boundary walk. The empty six-cell dispenser is loaded with six pushes, a seventh thali is attempted, one pop is served, and the same seventh thali is pushed again. Give top and the verdict after each stage, and state the exact guard tests for the overflow and the underflow.',
+            q: 'The boundary walk. The empty six-cell dispenser is loaded with six pushes, a seventh thali is attempted, one pop is served, and the same seventh thali is pushed again. Give top and the verdict after each stage. Then state the exact guard tests for the overflow and the underflow.',
             solution: [
               'Take the six pushes: top climbs 1, 2, 3, 4, 5, 6 — six cells, six thalis, and the dispenser is exactly full: top = 6 = capacity.',
               'So, the seventh push: its only lawful target is cell top + 1 = 7, which does not exist — the guard fires, the push is refused as overflow, and top stays 6.',
@@ -920,9 +920,9 @@ export const blocks41c: Block[] = [
               'top after the four stages: 6, then 6 (the seventh refused — overflow), then 5 (the pop accepted), then 6 (the re-push accepted); the guards are top = capacity before a push and top = 0 before a pop or peek.',
           },
           {
-            q: 'The census, priced against the ripple. Chapter 2 charged 67 shifts to insert at berth 5 of the full 72-berth coach ($72 - 5 = 67$). Explain in one sentence why no stack verb can ever shift a record; price push and pop on both doors — the array door and the linked door — naming the writes each spends; and say when the depot prefers the linked door.',
+            q: 'The census, priced against the ripple. Chapter 2 charged 67 shifts to insert at berth 5 of the full 72-berth coach ($72 - 5 = 67$). Explain in one sentence why no stack verb can ever shift a record. Price push and pop on both doors — the array door and the linked door — naming the writes each spends. And say when the depot prefers the linked door.',
             solution: [
-              'Take the ripple’s cause: an insert at berth 5 had to make room among the records behind it, so 67 records re-seated — but at a stack’s one open end the new record lands beyond the last, and room never needs making: that one sentence is the whole immunity.',
+              'Take the ripple’s cause: an insert at berth 5 had to make room among the records behind it, so 67 records re-seated. But at a stack’s one open end the new record lands beyond the last, and room never needs making — that one sentence is the whole immunity.',
               'So, the array door: push spends one index move (top ← top + 1) and one cell write; pop spends one read and one index move (top ← top − 1) — both $O(1)$, zero shifts ever.',
               'Now, the linked door: push spends two pointer writes — node.next ← head, then head ← node; pop spends one re-aim, head ← head.next, plus its read — the same $O(1)$ census at the head.',
               'Check the shared reason: every verb touches only the top, one index or one pointer, so no verb’s cost can grow with the number stored — the census follows from the rule, not from either layout.',
@@ -949,7 +949,7 @@ export const blocks41c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'The reversal, priced in moves. The rake M1 M2 M3 M4 must leave the depot as M4 M3 M2 M1. Count the siding’s moves exactly, generalize to n coaches, and compare with lesson 3.2’s in-place pointer reversal — what does each method spend, what does each refuse to spend, and what must each have to work at all?',
+            q: 'The reversal, priced in moves. The rake M1 M2 M3 M4 must leave the depot as M4 M3 M2 M1. Count the siding’s moves exactly. Generalize to n coaches. Then compare with lesson 3.2’s in-place pointer reversal: what does each method spend, what does each refuse to spend, and what must each have to work at all?',
             solution: [
               'Take the pushes: each coach crosses the one open end in — M1 first, rolling to the buffer, then M2, M3, M4 last: 4 moves, the siding reading M1 M2 M3 M4 from the closed end out, M4 at the door.',
               'So, the pops: each coach crosses the same door out — M4 first, last in first out, then M3, M2, M1: 4 more moves, 8 in all on 4 coaches.',
@@ -961,7 +961,7 @@ export const blocks41c: Block[] = [
               '8 moves — 4 pushes + 4 pops — and 2n in general; the pointer reversal paid 4 re-directions + 1 head write with no siding: the siding spends moves and storage, the craft spends care, and both release M4 M3 M2 M1.',
           },
           {
-            q: 'The clipboard, unwound. The guard pushes three checks on the outbound — c1 at the halt, c2 at the junction, c3 at the terminus — and the mid-journey return leg is cancelled, so the checks close at the depot that evening. Give the clipboard’s state after each push, the depot’s closing order, and the count of moves; then name the machine structure the clipboard shares, and say why nesting forces that structure and no other.',
+            q: 'The clipboard, unwound. The guard pushes three checks on the outbound — c1 at the halt, c2 at the junction, c3 at the terminus — and the mid-journey return leg is cancelled, so the checks close at the depot that evening. Give the clipboard’s state after each push, the depot’s closing order, and the count of moves. Then name the machine structure the clipboard shares, and say why nesting forces that structure and no other.',
             solution: [
               'Take the pushes in boarding order: c1 is clipped — the column reads c1, top = 1; then c2 — c1 c2, top = 2; then c3 — c1 c2 c3, top = 3 — and only the top slip is writable at the clip.',
               'So, the cancellation: with the mid-journey return leg cancelled, the station-by-station closing is broken, and the whole clipboard closes at the depot in one sitting.',
@@ -998,11 +998,11 @@ export const lesson41: Lesson = {
           'The application census: the reversal, the call stack, the bracket gate',
   ],
   objectives: [
-          'Walk the plate dispenser: push t1 t2 t3 t4, pop four serves t4 first',
-          'Read the peek law: t4 without removing, the length unchanged',
-          'Price the top-index arithmetic: 4 after four pushes, 2 after two pops',
-          'Name the refusals: the 7th plate on a 6-plate dispenser, the empty pop',
-          'Re-run the siding reversal: the rake M1-M4 reversed in 8 moves',
+          'After this lesson you can walk the plate dispenser: push t1 t2 t3 t4, pop four serves t4 first',
+          'After this lesson you can read the peek law: t4 without removing, the length unchanged',
+          'After this lesson you can price the top-index arithmetic: 4 after four pushes, 2 after two pops',
+          'After this lesson you can name the refusals: the 7th plate on a 6-plate dispenser, the empty pop',
+          'After this lesson you can re-run the siding reversal: the rake M1-M4 reversed in 8 moves',
   ],
   prerequisites: ['ds-the-linked-idea', 'ds-unit-3-completion-review'],
   sources: ['cs-ds-clrs3e', 'cs-ds-skiena3e', 'cs-ds-gate-s4'],

@@ -139,34 +139,34 @@ function ds41DispenserSvg(): string {
 }
 
 export const blocks41a: Block[] = [
-  { kind: 'heading', text: 'The discipline named — one open end' },
+  { kind: 'heading', text: 'The rule gets a name — one open end' },
 
   {
     kind: 'para',
-    text: 'Unit 3 closed with two structures and a cost table. Chapter 2 poured the array — the contiguous coach whose seventy-two berths could be read in one computed stride, berth 37 at $\\mathrm{base} + 4 \\cdot (37 - 1) = \\mathrm{base} + 144$ — and charged the ripple for rearrangement: sixty-seven shifts to seat a late booking at berth 5 of a full coach. Chapter 3 uncoupled the record from the address and gave the railway the linked rake — the two-write insert, the walking read. Unit 3’s review then stood at its signed door and named what was coming: the first structures in this book whose power is not a layout at all but a rule. This chapter walks through that door, and the stack walks first.',
+    text: 'Unit 3 closed with two structures and one cost table. Take one breath — a new door is opening. Chapter 2 poured the array. That was the contiguous coach — seventy-two berths, and any berth readable in one computed stride: berth 37 at $\\mathrm{base} + 4 \\cdot (37 - 1) = \\mathrm{base} + 144$. But rearrangement cost a ripple: sixty-seven shifts to seat a late booking at berth 5 of a full coach. Chapter 3 uncoupled the record from the address. It gave the railway the linked rake — the two-write insert, the walking read. Then Unit 3’s review stood at its signed door and named what was coming: the first structures in this book whose power is not a layout at all. Their power is a rule. This chapter walks through that door, and the stack walks first.',
   },
 
   {
     kind: 'para',
-    text: 'The rule has been standing on the platform since chapter 1; what chapter 1 lacked was the machinery to build it. Lesson 1.2 walked three contracts in the wild — the buffet coach’s plate dispenser, the tea stall’s line, the guard’s manifest — and the dispenser was the most disciplined of the three: four verbs, push(x), pop(), peek() and isEmpty(), every one of them acting at a single place, the top. Lesson 1.2 ended on a promise: an implementer may keep the dispenser with berths, with coupled pages, or with a spring and a column of steel — chapter 4 prices those doors. This lesson keeps the promise. The plate dispenser returns as a real structure with two priced implementations, and the last-in-first-out behaviour chapter 1 observed as a curiosity of steel becomes the entire engineering argument.',
+    text: 'The rule is an old friend. It has been standing on the platform since chapter 1 — what chapter 1 lacked was the machinery to build it. Lesson 1.2 walked three contracts in the wild. Can you name them? The buffet coach’s plate dispenser, the tea stall’s line, and the guard’s manifest. The dispenser was the most disciplined of the three. It carried four verbs — push(x), pop(), peek() and isEmpty() — and every one of them acted at a single place, the **top**. Lesson 1.2 ended on a promise: an implementer may keep the dispenser with berths, with coupled pages, or with a spring and a column of steel. Chapter 4 prices those doors. This lesson keeps the promise. The plate dispenser returns as a real structure with two priced implementations. And the last-in-first-out behaviour chapter 1 observed as a curiosity of steel? That becomes the entire engineering argument. From here on, the rule does the work.',
   },
 
   {
     kind: 'para',
-    text: 'Define the structure precisely, because the definition is one sentence long. A **stack** is a linear collection in which all insertion and all removal happen at one end — the top — so that the element removed is always the element most recently inserted: last in, first out, the LIFO law. Nothing else is promised. The stack does not reach its middle, does not read its bottom, does not search, and does not let anything enter or leave except across the top. Chapter 1 named that behaviour a contract; this chapter builds the machinery that keeps it, and the machinery is almost embarrassingly small — on the array door, the whole dynamic state of a stack is one integer.',
+    text: 'Now define the structure precisely. The definition is one sentence long, so hold onto it. A **stack** is a linear collection in which all insertion and all removal happen at one end — the top — so that the element removed is always the element most recently inserted: last in, first out, the **LIFO** law. In five-year-old words: the last plate you put in is the first plate you take out. Nothing else is promised. The stack does not reach its middle. It does not read its bottom. It does not search. Nothing enters or leaves except across the top. Chapter 1 named that behaviour a contract. This chapter builds the machinery that keeps it — and the machinery is almost embarrassingly small. On the array door, the whole dynamic state of a stack is one integer. One!',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'stack', def: 'A linear collection with exactly one open end: every push and every pop acts at the top, so the most recently inserted element is always the one served — the plate dispenser made a structure.' },
-      { term: 'top', def: 'The one open end of the stack, and in the array implementation also the name of the index that counts the stored elements: the stored thalis are exactly cells 1 through top.' },
-      { term: 'push(x)', def: 'The insert verb: make x the new top. On the array door, top ← top + 1 and the newly opened cell takes x.' },
-      { term: 'pop()', def: 'The delete verb: remove the top element and hand it back. On the array door, read cells[top], then top ← top − 1.' },
-      { term: 'peek()', def: 'The read verb: report the top element without removing it — the honest way to ask who is next.' },
-      { term: 'isEmpty()', def: 'The test the other verbs lean on: true exactly when the stack holds nothing — on the array door, top = 0.' },
-      { term: 'LIFO (last in, first out)', def: 'The stack’s behavioural law: the served order is always the pushed order reversed, because only the top is ever reachable.' },
-      { term: 'capacity', def: 'The fixed number of cells the array door is built with — the six-cell dispenser of this lesson; the ceiling the push verb must respect.' },
+      { term: 'stack', def: 'A line of things with exactly one open end. Every push and every pop works at the top, so the plate you put in last is always the plate served first — the plate dispenser made a structure.' },
+      { term: 'top', def: 'The one open end of the stack. On the array door it is also the name of the index that counts the stored elements: the stored thalis are exactly cells 1 through top.' },
+      { term: 'push(x)', def: 'The insert verb: make x the new top. On the array door, top ← top + 1, and the newly opened cell takes x.' },
+      { term: 'pop()', def: 'The delete verb: take off the top element and hand it back. On the array door, read cells[top], then top ← top − 1.' },
+      { term: 'peek()', def: 'The read verb: report the top element without taking it off — the honest way to ask who is next.' },
+      { term: 'isEmpty()', def: 'The test the other verbs lean on. It is true exactly when the stack holds nothing — on the array door, top = 0.' },
+      { term: 'LIFO (last in, first out)', def: 'The stack’s behavioural law: the served order is always the pushed order reversed, because only the top can ever be reached.' },
+      { term: 'capacity', def: 'The fixed number of cells the array door is built with — this lesson’s six-cell dispenser. It is the ceiling the push verb must respect.' },
     ],
   },
 
@@ -174,42 +174,42 @@ export const blocks41a: Block[] = [
     kind: 'callout',
     tone: 'definition',
     title: 'The contract of the stack — one open end',
-    text: 'Four verbs, one address. push(x) makes x the new top and touches nothing deeper; pop() removes and returns the top; peek() reads the top without removing it; isEmpty() is true exactly when nothing is stored. The contract says not one word about cells, springs, couplings or addresses — it is a promise about behaviour, and any machinery that keeps the promise is a stack. Chapter 1 priced this contract on steel; this lesson builds it twice, once on chapter 2’s slab and once on chapter 3’s couplings, and the punchline is that the two builds behave identically — because the power was never in the layout. It is in the rule.',
+    text: 'Four verbs, one address. push(x) makes x the new top and touches nothing deeper; pop() removes and returns the top; peek() reads the top without removing it; isEmpty() is true exactly when nothing is stored. In five-year-old words: the stack promises how it will behave — the last one in is the first one out — and it says nothing at all about how it is built inside. The contract says not one word about cells, springs, couplings or addresses. It is a promise about behaviour, and any machinery that keeps the promise is a stack. Chapter 1 priced this contract on steel. This lesson builds it twice: once on chapter 2’s slab, once on chapter 3’s couplings. The punchline is that the two builds behave identically. Why? Because the power was never in the layout. It is in the rule. Hold onto that line — the whole chapter hangs on it.',
   },
 
   {
     kind: 'para',
-    text: 'Notice what the stack removed, because the removal is the entire design. Lesson 1.2’s List contract carried five verbs — access, length, search, insert, delete — and left both ends open; chapters 2 and 3 spent two chapters pricing that freedom and found it expensive on every door: the slab shifts to insert, the rake walks to read. The stack’s designers asked a different question: what if a structure simply refused to touch anywhere but one end? The refusal reads like a loss until you price it. Chapter 2’s insert ripple existed because an insert at berth 5 had to make room among the records behind it; at an open end, room never needs making — the new record lands beyond the last one, and nothing behind it moves. The discipline is not a limitation on the array’s power. It is a fence around exactly the part of that power nobody wanted to pay for.',
+    text: 'Notice what the stack threw away, because the throwing-away is the entire design. Lesson 1.2’s List contract carried five verbs — access, length, search, insert, delete — and left both ends open. Chapters 2 and 3 spent two whole chapters pricing that freedom. It was expensive on every door: the slab shifts to insert, the rake walks to read. The stack’s designers asked a different question. What if a structure simply refused to touch anywhere but one end? The refusal looks like a loss — until you price it. Chapter 2’s insert ripple existed because an insert at berth 5 had to make room among the records behind it. At an open end, room never needs making. The new record lands beyond the last one, and nothing behind it moves. That is the whole trick. Really. So the discipline is not a limitation on the array’s power. It is a fence around exactly the part of that power nobody wanted to pay for. A fence that small is a gift.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 1. Walk the plate dispenser',
     steps: [
-      'Take the buffet coach’s dispenser empty before the 8:05 service — isEmpty reports true, top = 0, and no thali is reachable.',
-      'So, the attendant loads four: push(t1), push(t2), push(t3), push(t4) — each lands on the current top, so the column reads t1 at the bottom, then t2, then t3, with t4 on top; top = 4.',
-      'Now, peek first: peek() reports thali-4 — and removes nothing. Top stays 4 and the length still reads 4.',
-      'Then serve: pop() hands thali-4, pop() hands thali-3, pop() hands thali-2, pop() hands thali-1 — four pops, and after each one top steps down: 3, then 2, then 1, then 0.',
-      'Check the two orders against each other: pushed t1 t2 t3 t4 — served t4 t3 t2 t1. The served order is exactly the pushed order reversed.',
-      'Hence the law chapter 1 observed on steel now stands witnessed on a real structure: last in, first out — and after the fourth pop isEmpty reports true again, for top = 0 and the column is empty.',
+      'Take the buffet coach’s dispenser empty before the 8:05 service. isEmpty reports true. top = 0. And no thali is reachable. Empty means empty — not even a peek has anything to report.',
+      'So, the attendant loads four: push(t1), push(t2), push(t3), push(t4). Each lands on the current top, so the column reads t1 at the bottom, then t2, then t3, with t4 on top; top = 4.',
+      'Now, peek first: peek() reports thali-4 — and removes nothing. Top stays 4. The length still reads 4.',
+      'Then serve: pop() hands thali-4, pop() hands thali-3, pop() hands thali-2, pop() hands thali-1 — four pops. And after each one, top steps down: 3, then 2, then 1, then 0.',
+      'Check the two orders against each other: pushed t1 t2 t3 t4 — served t4 t3 t2 t1. The served order is exactly the pushed order reversed. Do you see it?',
+      'Hence the law chapter 1 saw on steel now stands witnessed on a real structure: last in, first out. And after the fourth pop, isEmpty reports true again — top = 0, and the column is empty.',
     ],
     answer: 'The pops serve t4, then t3, then t2, then t1 — the pushed order reversed: LIFO, witnessed operation by operation.',
   },
 
   {
     kind: 'figure',
-    caption: 'The plate dispenser as a stack: six cells with thali-1 through thali-4 loaded and cells 5 and 6 free; the top index marked at 4 and closed by the dashed boundary; push landing on the top, peek reading thali-4 without removing it, pop serving thali-4 first; the spring base at the foot — the underflow witness. The panels pin the one-index state (top = 4 after four pushes, top = 2 after two pops, capacity 6), the plate-walk trace and the four-verb census.',
+    caption: 'The plate dispenser as a stack: six cells, thali-1 through thali-4 loaded, and cells 5 and 6 free. The top index is marked at 4 and closed by the dashed boundary. push lands on the top, peek reads thali-4 without removing it, and pop serves thali-4 first; the spring base sits at the foot — the underflow witness. The panels pin the one-index state (top = 4 after four pushes, top = 2 after two pops, capacity 6), the plate-walk trace, and the four-verb census.',
     svg: ds41DispenserSvg(),
   },
 
   {
     kind: 'para',
-    text: 'Read the figure the way chapter 2 taught you to read a structure drawing — state first, machinery second. The state is the amber gutter: top = 4. Everything the system knows about the dispenser is that one integer plus the cells themselves: the four loaded thalis are cells 1 through 4, the free cells 5 and 6 are simply cells the index has not reached, and the dashed amber line is not a physical object at all — it is where the index says the column ends. The peek arrow stops at the plate and takes nothing; the pop arrow is the only one that leaves with steel. And the spring at the foot is not decoration: it is the machine’s honest refusal, the part that has nothing to give when a pop arrives at an empty column.',
+    text: 'Read the figure the way chapter 2 taught you: state first, machinery second. The state is the amber gutter: top = 4. Everything the system knows about the dispenser is that one integer plus the cells themselves. The four loaded thalis are cells 1 through 4. The free cells 5 and 6 are simply cells the index has not reached yet. And the dashed amber line is not a physical object at all. It is just where the index says the column ends. Watch the arrows next. Can you find all three? The peek arrow stops at the plate and takes nothing. The pop arrow is the only one that leaves with steel. And the spring at the foot is not decoration. It is the machine’s honest refusal — the part that has nothing to give when a pop arrives at an empty column.',
   },
 
   {
     kind: 'table',
-    caption: 'The plate walk as a state trace — the dispenser’s full contents, the top index and the length after every operation. The peek row changes nothing; the four pops step top down 4 → 3 → 2 → 1 → 0.',
+    caption: 'The plate walk as a state trace — the dispenser’s full contents, the top index, and the length after every operation. The peek row changes nothing. The four pops step top down 4 → 3 → 2 → 1 → 0. Watch the top column climb, then fall.',
     head: ['Step', 'Operation', 'The dispenser after (bottom → top)', 'top', 'Length'],
     rows: [
       ['0', '— the start', '(empty)', '0', '0'],
@@ -227,19 +227,19 @@ export const blocks41a: Block[] = [
 
   {
     kind: 'para',
-    text: 'The column worth staring at is the top column, because on the array door it is the whole implementation. After the four pushes top = 4; after two pops top = 2 — and notice that no verb ever consults anything but that index and the one cell it names. The length is not even a verb in the contract: it is top itself, readable at no charge, because in this convention the stored elements are exactly cells 1 through top and nothing else counts. Chapter 2 needed a ledger of offsets to say where a record was; the stack says it in one integer. This is the smallest dynamic state any structure in this book will ever carry, and it is fair to ask what such a small state can possibly buy. The next two sections answer: speed at every verb, and reversal for free.',
+    text: 'Which column is worth staring at? The top column — because on the array door it is the whole implementation. After the four pushes, top = 4. After two pops, top = 2. And notice: no verb ever asks anything of the world except that index and the one cell it names. The length is not even a verb in the contract. It is top itself, readable at no charge. Why? Because in this convention the stored elements are exactly cells 1 through top, and nothing else counts. Chapter 2 needed a ledger of offsets to say where a record was. The stack says it in one integer. One number, the whole stack. This is the smallest dynamic state any structure in this book will ever carry. And it is fair to ask: what can such a small state possibly buy? The next two sections answer: speed at every verb, and reversal for free.',
   },
 
   {
     kind: 'para',
-    text: 'The peek deserves its own paragraph, because it is the verb examinations love to blur. peek() reads the top — thali-4, when top = 4 — and removes nothing: the top index does not move, the length does not change, and the dispenser after the peek is cell-for-cell the dispenser before it. The proof that nothing was taken is the pop that follows: pop the same dispenser and thali-4 is still the plate served. A peek that removed would be a pop wearing a different name; a peek that read deeper would break the one-open-end law; the honest peek is exactly one read of exactly one cell. When an exercise asks what changed after a peek, the answer is always the same: nothing.',
+    text: 'The peek gets its own paragraph, because examinations love to blur this verb. peek() reads the top — thali-4, when top = 4 — and removes nothing. The top index does not move. The length does not change. The dispenser after the peek is cell-for-cell the dispenser before it. How can you prove nothing was taken? Pop the same dispenser. thali-4 is still the plate served — that pop is the proof. A peek that removed would be a pop wearing a different name. A peek that read deeper would break the one-open-end law. The honest peek is exactly one read of exactly one cell. When an exercise asks what changed after a peek, the answer is always the same: nothing.',
   },
 
-  { kind: 'heading', text: 'The operation census — four verbs and two refusals' },
+  { kind: 'heading', text: 'The verb census — four verbs and two refusals' },
 
   {
     kind: 'para',
-    text: 'Now build the machinery. The array door — chapter 2’s slab cut down to the dispenser’s proportions — is a block of six cells, cells[1..6], each able to hold one thali’s record, plus one integer, top, the index of the topmost stored cell. The convention is pinned once and used everywhere: the stored elements are exactly cells[1..top]; top = 0 means empty; top = 6 means full, because the six-cell dispenser has no cell 7. On this door the four verbs are four tiny pieces of code, and it is worth printing them together, because their shared smallness is the point.',
+    text: 'Now build the machinery. A census is just a careful count — and we are about to count what each verb costs. The array door is chapter 2’s slab cut down to the dispenser’s size: a block of six cells, cells[1..6], each able to hold one thali’s record. Plus one integer, top — the index of the topmost stored cell. The convention is pinned once and used everywhere. Ready? Say it with me: the stored elements are exactly cells[1..top]. top = 0 means empty. top = 6 means full, because the six-cell dispenser has no cell 7. On this door the four verbs are four tiny pieces of code. It is worth printing them together, because their shared smallness is the point.',
   },
 
   {
@@ -266,17 +266,17 @@ export const blocks41a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Walk the code once, verb by verb. push(t5) on top = 4 is two machine steps: top ← top + 1 moves the index to 5, and cells[5] ← t5 writes the new thali into the cell the index just opened — nothing else in the block is touched. pop() is three: the guard, one read of cells[top], and top ← top − 1. peek() is the guard and one read, with no decrement anywhere; that is the code behind the paragraph above. And one honesty is worth naming now, because it surprises everyone the first time: after a pop, the cell below the new top still physically holds the served thali’s record — the label sits there like a nameplate on an empty room. That is not a bug. The stack is defined by the index — the stored elements are exactly cells[1..top] — so the cell at top + 1 is dead storage until the next push overwrites it, and the pop is correct to leave the nameplate behind.',
+    text: 'Walk the code once, verb by verb. Read the lines out loud — there are almost none. push(t5) on top = 4 is two machine steps. First, top ← top + 1 moves the index to 5. Then cells[5] ← t5 writes the new thali into the cell the index just opened. Nothing else in the block is touched. pop() is three steps: the guard, one read of cells[top], and top ← top − 1. peek() is the guard and one read, with no decrement anywhere — that is the code behind the paragraph above. Now one honesty, because it surprises everyone the first time. After a pop, the cell below the new top still physically holds the served thali’s record. The label sits there like a nameplate on an empty room. Is that a bug? No. The stack is defined by the index — the stored elements are exactly cells[1..top]. So the cell at top + 1 is dead storage until the next push overwrites it. The pop is correct to leave the nameplate behind.',
   },
 
   {
     kind: 'para',
-    text: 'One paragraph of machine view, in the spirit of the ground texts, because the array door is a real object in memory. The six cells sit contiguously, cell k one fixed record-size stride from cell k − 1 — the same address arithmetic chapter 2 poured for the berth slab, where the 4-byte record put berth 37 at $\\mathrm{base} + 4 \\cdot (37 - 1) = \\mathrm{base} + 144$ — so cells[top] is one computed stride from the base, and the top index rides in a register. The discipline even collects a locality bonus the systems ground text would be the first to claim: every verb touches the top, the top is one or two cells, and those cells are therefore the hottest bytes in the structure — the machine’s cache keeps the working end of a stack warm without ever being asked.',
+    text: 'One paragraph of machine view, in the spirit of the ground texts — because the array door is a real object in memory. The six cells sit contiguously. Cell k sits one fixed record-size stride from cell k − 1. That is the same address arithmetic chapter 2 poured for the berth slab, where the 4-byte record put berth 37 at $\\mathrm{base} + 4 \\cdot (37 - 1) = \\mathrm{base} + 144$. So cells[top] is one computed stride from the base, and the top index rides in a register — the machine’s fastest pocket, always in hand. The discipline even collects a locality bonus. (The systems ground text would be the first to claim it.) Every verb touches the top. The top is one or two cells. Those cells are therefore the hottest bytes in the structure. The machine’s cache keeps the working end of a stack warm — without ever being asked.',
   },
 
   {
     kind: 'para',
-    text: 'Two honest refusals remain, and they are the boundary of the whole design. What happens when a push arrives and top = 6 — when all six cells are full and the column can take no seventh thali? And what happens when a pop arrives and top = 0 — when the column is empty and the spring has nothing left to raise? These are the overflow and the underflow — the fixed capacity and the empty base made visible — and each gets a witness in the paragraphs ahead. The discipline chapter insists on them because this is precisely where beginners’ stacks die: an unguarded pop at top = 0 reads below the cells — memory that belongs to somebody else — and the refusal is the only honest answer.',
+    text: 'Two honest refusals remain. They are the boundary of the whole design. First question: what happens when a push arrives and top = 6 — all six cells full, no room for a seventh thali? Second question: what happens when a pop arrives and top = 0 — the column empty, the spring with nothing left to raise? These are the **overflow** and the **underflow**. They are the fixed capacity and the empty base made visible. Each one gets a witness in the paragraphs ahead. The discipline chapter insists on them, and here is why: this is exactly where beginners’ stacks die. An unguarded pop at top = 0 reads below the cells — memory that belongs to somebody else. The refusal is the only honest answer. We meet both refusals face to face now.',
   },
 ]
 
@@ -374,17 +374,17 @@ function ds41SidingReversalSvg(): string {
 export const blocks41b: Block[] = [
   {
     kind: 'para',
-    text: 'The array door inherits one thing from chapter 2 it cannot shed: a fixed capacity, decided at build time. The depot’s dispenser was built with six cells the way chapter 2’s coach was poured with seventy-two berths — a number chosen once, at construction, and never revisited. Everything about the stack’s speed flows from that fixed block of cells; everything about its refusals flows from it too. A structure that promises $O(1)$ pushes on a slab of finite size must eventually be asked for a cell it does not have, and the honest structure says so out loud. This section walks both refusals as witnesses, because they are the two boundary conditions every push and pop in the field is tested against.',
+    text: 'The array door inherits one thing from chapter 2, and it cannot shed it: a fixed **capacity**, decided at build time. The depot’s dispenser was built with six cells, the same way chapter 2’s coach was poured with seventy-two berths. The number was chosen once, at construction, and never revisited. Everything about the stack’s speed flows from that fixed block of cells. Everything about its refusals flows from it too. Think about it. A structure that promises $O(1)$ pushes on a slab of finite size must eventually be asked for a cell it does not have. The honest structure says so out loud. Saying no is a feature, not a failure. This section walks both refusals as witnesses. They are the two boundary conditions every push and pop in the field is tested against.',
   },
 
   {
     kind: 'para',
-    text: 'The first witness is the overflow. Load the dispenser from empty: push(t1), push(t2), push(t3), push(t4), push(t5), push(t6) — and the index climbs 1, 2, 3, 4, 5, 6. Six pushes on six cells: top = 6, capacity = 6, full. Now the attendant reaches for a seventh thali and pushes — and the guard fires: the push is refused, top stays 6, and nothing anywhere is overwritten. The refusal is the whole point. The alternative — let the push silently spill into whatever bytes sit after cell 6 — is not a stack behaving badly; it is memory corruption wearing a stack’s uniform. The one-step law is worth pinning: the overflow fires exactly when a push arrives while top = capacity, because the only cell a push may write is cell top + 1, and there is no cell 7.',
+    text: 'The first witness is the overflow. Load the dispenser from empty: push(t1), push(t2), push(t3), push(t4), push(t5), push(t6). The index climbs 1, 2, 3, 4, 5, 6. Six pushes on six cells: top = 6, capacity = 6, full. Now the attendant reaches for a seventh thali and pushes. The guard fires! The push is refused. top stays 6. Nothing anywhere is overwritten. Nobody crashed, and nothing was lost. The refusal is the whole point. The alternative — letting the push silently spill into whatever bytes sit after cell 6 — is not a stack behaving badly. It is memory corruption wearing a stack’s uniform. The one-step law is worth pinning: the overflow fires exactly when a push arrives while top = capacity. Why? Because the only cell a push may write is cell top + 1, and there is no cell 7.',
   },
 
   {
     kind: 'table',
-    caption: 'The overflow witness as a state trace — six accepted pushes, one refused seventh, and the pop that re-opens the door. The refusal is per attempt: the structure’s answer to a refused push is always the same — serve one, then try again.',
+    caption: 'The overflow witness as a state trace — six accepted pushes, one refused seventh, and the pop that re-opens the door. The refusal is per attempt. The structure’s answer to a refused push is always the same: serve one, then try again.',
     head: ['Attempt', 'The state before', 'The verdict', 'top after'],
     rows: [
       ['load t1 … t6', 'top climbs 1 through 6 — six pushes', 'accepted — the six cells fill exactly', '6'],
@@ -396,41 +396,41 @@ export const blocks41b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the table down the verdict column first: one refusal between two acceptances — the structure does not refuse the seventh thali forever, it refuses it now. Then down the index column: the refused push leaves top exactly where the guard found it. The third row is the one to sit with: a single pop moves top from 6 to 5, and the very push that was refused a moment ago becomes lawful — capacity is a fact about cells, not a verdict about the future, and a full stack is one pop away from not being full.',
+    text: 'Read the table down the verdict column first. One refusal sits between two acceptances. The structure does not refuse the seventh thali forever — it refuses it now. Then read down the index column. The refused push leaves top exactly where the guard found it. The third row is the one to sit with. A single pop moves top from 6 to 5. And the very push that was refused a moment ago becomes lawful. So capacity is a fact about cells, not a verdict about the future. A full stack is one pop away from not being full. That small fact is worth remembering.',
   },
 
   {
     kind: 'para',
-    text: 'The second witness is the underflow, the mirror image: pop() arrives while top = 0. The column is empty, the spring has raised its last thali, and the next hand downward meets the spring base itself — the attendant’s fingers on steel, the physical picture being exactly the honest one. The code is the guard: if top = 0, refuse, and never read below cell 1. The danger is not decorative — cell 0 does not exist in the block, and the bytes at the address cells[0] would name belong to whatever the machine keeps beside the dispenser; an unguarded pop at top = 0 reads somebody else’s memory and then decrements the index into the negatives. The same guard protects peek(), which must also refuse on the empty column, for there is no top to read. The underflow is the one-open-end rule facing the wrong way — the structure would rather hand you the spring than lie to you.',
+    text: 'The second witness is the underflow — the mirror image. pop() arrives while top = 0. The column is empty. The spring has raised its last thali. The next hand downward meets the spring base itself: the attendant’s fingers on steel. The physical picture is exactly the honest one. The code is the guard: if top = 0, refuse, and never read below cell 1. The danger is not decorative. Cell 0 does not exist in the block. The bytes at the address cells[0] would name belong to whatever the machine keeps beside the dispenser. An unguarded pop at top = 0 reads somebody else’s memory, and then decrements the index into the negatives. The same guard protects peek(), which must also refuse on the empty column — there is no top to read. The underflow is the one-open-end rule facing the wrong way. The structure would rather hand you the spring than lie to you. That is a good friend to have in a machine.',
   },
 
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The two refusals — the honest bounds',
-    text: 'Overflow: a push refused because top = capacity and the write would land outside the cells — top stays put. Underflow: a pop (or a peek) refused because top = 0 and the read would name a cell that does not exist — the spring base, handed to the attendant, and nothing read. These are not exceptions bolted onto the contract; they are the contract’s honesty. A fixed-capacity structure must say no sometimes, and a structure that serves anyway — by overwriting cell 6’s neighbour or reading below cell 1 — is not a lenient stack but a corrupt one. Every push and pop you write from now on carries these two guards, and the standing examination trap is the sequence that forgets one of them.',
+    text: 'Overflow: a push refused because top = capacity, and the write would land outside the cells — top stays put. Underflow: a pop (or a peek) refused because top = 0, and the read would name a cell that does not exist — the spring base, handed to the attendant, and nothing read. These are not exceptions bolted onto the contract. They are the contract’s honesty. A fixed-capacity structure must say no sometimes. And a structure that serves anyway — by overwriting cell 6’s neighbour or reading below cell 1 — is not a lenient stack. It is a corrupt one. Every push and pop you write from now on carries these two guards. And the standing examination trap is the sequence that forgets one of them.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'overflow', def: 'The refusal a push meets when top = capacity: the only lawful target, cell top + 1, does not exist — the six-cell dispenser refusing a seventh thali while top = 6.' },
-      { term: 'underflow', def: 'The refusal a pop (or peek) meets when top = 0: there is no top to serve, and reading below cell 1 would take memory that is not the stack’s — the spring base handed to the attendant.' },
-      { term: 'the array door', def: 'The implementation that keeps the stack in a fixed block of cells with one index: fastest per verb, honest about its fixed capacity.' },
-      { term: 'the linked door', def: 'The implementation that keeps the stack as a chain of nodes with the top at the head: grows without a declared capacity, pays a node per element.' },
+      { term: 'overflow', def: 'The refusal a push meets when top = capacity: the only lawful target, cell top + 1, does not exist. It is the six-cell dispenser refusing a seventh thali while top = 6.' },
+      { term: 'underflow', def: 'The refusal a pop (or peek) meets when top = 0: there is no top to serve, and reading below cell 1 would take memory that is not the stack’s — the spring base, handed to the attendant.' },
+      { term: 'the array door', def: 'The build that keeps the stack in a fixed block of cells with one index: fastest per verb, and honest about its fixed capacity.' },
+      { term: 'the linked door', def: 'The build that keeps the stack as a chain of nodes with the top at the head: it grows without a declared capacity, and pays a node per element.' },
     ],
   },
 
-  { kind: 'heading', text: 'The O(1) census — the discipline pays' },
+  { kind: 'heading', text: 'The O(1) census — the rule pays' },
 
   {
     kind: 'para',
-    text: 'Now collect the bill, because it is the smallest bill in the book. push touches the top and one cell: one index move, one write. pop touches the top and one cell: one read, one index move. peek reads one cell and moves nothing. isEmpty tests one integer. There is no verb on the door that consults a second element, and therefore no verb whose cost can grow with the number of thalis stored: every verb is $O(1)$, on a column of six or a column of six thousand. Chapter 2’s insert ripple — sixty-seven shifts to seat a record at berth 5 of the full seventy-two-berth coach, $72 - 5 = 67$ — cannot happen here, and it is worth saying why in one sentence: the ripple was the price of making room in the middle, and at an open end room never needs making. The stack is the array with its one expensive verb amputated by rule.',
+    text: 'Now collect the bill. It is the smallest bill in the book. push touches the top and one cell: one index move, one write. pop touches the top and one cell: one read, one index move. peek reads one cell and moves nothing. isEmpty tests one integer. That is the whole census. No verb on the door ever consults a second element. So no verb’s cost can grow with the number of thalis stored. Every verb is $O(1)$ — on a column of six or a column of six thousand. Chapter 2’s insert ripple cannot happen here. That ripple was sixty-seven shifts to seat a record at berth 5 of the full seventy-two-berth coach, $72 - 5 = 67$. Why can it not happen here? One sentence: the ripple was the price of making room in the middle, and at an open end room never needs making. So here is the stack in one line: the array with its one expensive verb amputated by rule.',
   },
 
   {
     kind: 'para',
-    text: 'The same census holds on the linked door, and chapter 3 already wrote the code. Coupling a newcomer directly behind the engine — the head insert — is exactly a stack push: the new node’s coupling is aimed at the old first node, and the head is re-aimed at the new node; two pointer writes, no walk, because the head is by definition always in hand. Lesson 3.1 named the natural customer of that insert at the time: a stack of dirty plates, a feed of incoming bookings. The stack keeps its top at the head of the chain, and the pop is the head delete — the head re-aimed one node along. The whole stack on this door is one pointer deep of state: the head, aimed at the top node.',
+    text: 'The same census holds on the linked door — and chapter 3 already wrote the code. Coupling a newcomer directly behind the engine is the head insert. That is exactly a stack push. The new node’s coupling is aimed at the old first node. The head is re-aimed at the new node. Two pointer writes, no walk — because the head is by definition always in hand. Lesson 3.1 named the natural customer of that insert at the time. Can you guess? A stack of dirty plates, a feed of incoming bookings. The stack keeps its top at the head of the chain. The pop is the head delete: the head re-aimed one node along. And the whole stack on this door is one pointer deep of state — the head, aimed at the top node.',
   },
 
   {
@@ -452,19 +452,19 @@ export const blocks41b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the two listings side by side and the chapter’s thesis comes off the page. On the array door, push is an index move and a write; on the linked door, two pointer writes — different machinery, identical census. On the array door, pop is a read and an index move; on the linked door, one re-aim. peek and isEmpty have their mirrors too: read the head’s data; test head = null. The four verbs stay $O(1)$ whichever door you build, because the verbs were designed around a rule — one open end — and not around a layout. That is what an abstract data type means, said plainly: the stack is its four verbs; the array and the chain are two implementations of the same promise, and nothing in the promise can tell them apart.',
+    text: 'Read the two listings side by side, and the chapter’s thesis walks off the page. On the array door, push is an index move and a write. On the linked door, push is two pointer writes. Different machinery, identical census. On the array door, pop is a read and an index move. On the linked door, one re-aim. peek and isEmpty have their mirrors too: read the head’s data; test head = null. The four verbs stay $O(1)$ whichever door you build. Why? Because the verbs were designed around a rule — one open end — and not around a layout. That is what an **abstract data type** means, said plainly: the stack is its four verbs. The array and the chain are two builds of the same promise, and nothing in the promise can tell them apart. Two builders, one promise.',
   },
 
   {
     kind: 'callout',
     tone: 'theorem',
     title: 'The O(1) census — every stack verb, both doors',
-    text: 'push, pop, peek and isEmpty are each $O(1)$ on the array door and on the linked door alike. The witnesses: push — one index move and one cell write, against two pointer writes at the head; pop — one read and one index move, against one head re-aim; peek — one read, no move; isEmpty — one test, top = 0 against head = null. And the standing contrast: the same array charged $O(n)$, sixty-seven shifts, for an insert at berth 5 — the price of making room, which an open end never pays.',
+    text: 'push, pop, peek and isEmpty are each $O(1)$ on the array door and on the linked door alike. The witnesses: push — one index move and one cell write, against two pointer writes at the head; pop — one read and one index move, against one head re-aim; peek — one read, no move; isEmpty — one test, top = 0 against head = null. And the standing contrast: the same array charged $O(n)$ — sixty-seven shifts — for an insert at berth 5. That was the price of making room. An open end never pays it.',
   },
 
   {
     kind: 'table',
-    caption: 'The cost table’s stack rows — every verb constant on both doors, each cell carrying its witness, and the contrast row that explains why: the ripple cannot happen at an open end.',
+    caption: 'The cost table’s stack rows — every verb costs the same on both doors, each cell carrying its witness, and the contrast row that explains why: the ripple cannot happen at an open end.',
     head: ['Verb', 'The array door', 'The linked door', 'The witness'],
     rows: [
       ['push(x)', '$O(1)$', '$O(1)$', 'top ← top + 1 and one cell write — against two pointer writes at the head'],
@@ -477,29 +477,29 @@ export const blocks41b: Block[] = [
 
   {
     kind: 'para',
-    text: 'So which door does the depot build? The trade chapter 3 priced returns unchanged. The array door is the faster door per verb — the cells sit together, the working end stays warm in the machine’s cache, no node is ever claimed — but it was built with six cells and will refuse a seventh forever. The linked door grows one node at a time until the free store itself runs dry, and pays for the freedom with a node and a pointer per thali. A dispenser with a known rush-hour peak belongs on the array door; a bookings feed that grows all day belongs on the linked one. The choice is a capacity question, exactly as it was in chapter 3 — and notice what it is not: a behavioural question. Both doors serve the last-in thali first, because the power was never in the layout.',
+    text: 'So which door does the depot build? The trade chapter 3 priced returns unchanged. The array door is the faster door per verb. The cells sit together. The working end stays warm in the machine’s cache. No node is ever claimed. But it was built with six cells, and it will refuse a seventh forever. The linked door grows one node at a time, until the free store itself runs dry. It pays for that freedom with a node and a pointer per thali. A dispenser with a known rush-hour peak belongs on the array door. A bookings feed that grows all day belongs on the linked one. Both choices are honest; they just pay in different coins. So the choice is a capacity question, exactly as it was in chapter 3. And notice what it is not: a behavioural question. Both doors serve the last-in thali first. The power was never in the layout.',
   },
 
   {
     kind: 'para',
-    text: 'One question is now owed an answer: what is a rule this strict actually for? A structure that refuses to reach its own middle had better be good for something, and the stack is good for three things at once. It reverses sequences, because pop hands back the mirror of push. It nests work, because the most recent task begun is the first task that can finish. And it matches pairs, because the most recent opener is the one the next closer must meet. The rest of this lesson walks all three jobs on the valley’s own railway — the siding, the clipboard and the ticket gate — and every one of them is the one-open-end rule doing the only thing it knows how to do.',
+    text: 'One question is now owed an answer. What is a rule this strict actually for? A structure that refuses to reach its own middle had better be good for something. Good news: the stack is good for three things at once. It reverses sequences, because pop hands back the mirror of push. It nests work, because the most recent task begun is the first task that can finish. And it matches pairs, because the most recent opener is the one the next closer must meet. The rest of this lesson walks all three jobs on the valley’s own railway — the siding, the clipboard and the ticket gate. Every one of them is the one-open-end rule doing the only thing it knows how to do.',
   },
 
-  { kind: 'heading', text: 'The application census I — the siding reversal' },
+  { kind: 'heading', text: 'The first job — the siding reversal' },
 
   {
     kind: 'para',
-    text: 'The maintenance rake arrives at the depot facing the wrong way: the coaches roll in as M1 M2 M3 M4, and the works need them out as M4 M3 M2 M1. Lesson 3.2 solved this with pointer craft — the in-place reversal that re-directed four couplings and one head without touching a siding. The depot also owns a simpler machine for the same job: a dead-end siding. And a dead-end siding is a stack as literally as the buffet dispenser is — coaches enter at one end only, the buffer stop closes the other, and the coach that entered last is the coach nearest the exit, the first one that can leave. Run the rake through it, and the rake reverses as a consequence of the geometry alone.',
+    text: 'The maintenance rake arrives at the depot facing the wrong way. The coaches roll in as M1 M2 M3 M4. The works need them out as M4 M3 M2 M1 — same four coaches, the other way around. Lesson 3.2 solved this with pointer craft — the in-place reversal that re-directed four couplings and one head, without touching a siding. But the depot also owns a simpler machine for the same job: a dead-end siding. And a dead-end siding is a stack, just as literally as the buffet dispenser is. Coaches enter at one end only. The buffer stop closes the other end. The coach that entered last is the coach nearest the exit — the first one that can leave. Run the rake through it, and the rake reverses. Nobody does anything clever. The geometry alone does it.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 2. Walk the siding reversal',
     steps: [
-      'Take the siding empty and the rake on the arrival road, M1 first at the switch — nothing stored, the buffer stop down the far end.',
-      'So, push the coaches through one at a time, in arrival order: push(M1) rolls to the far end, push(M2) couples behind it, push(M3) behind that, push(M4) last of all — the siding now reads M1 M2 M3 M4 from the buffer out, M4 at the open end.',
-      'Now, pop the siding out: the first coach out is M4, the one that went in last; then M3, then M2, and M1 last of all.',
-      'Check the move count: four coaches entered, four left — 4 pushes + 4 pops = 8 moves on 4 coaches, and every move was one coach crossing one door.',
+      'Take the siding empty and the rake on the arrival road, M1 first at the switch. Nothing is stored. The buffer stop waits down the far end — the same empty as the dispenser’s top = 0.',
+      'So, push the coaches through one at a time, in arrival order. push(M1) rolls to the far end. push(M2) couples behind it. push(M3) behind that. push(M4) last of all. The siding now reads M1 M2 M3 M4 from the buffer out, M4 at the open end.',
+      'Now, pop the siding out. The first coach out is M4 — the one that went in last. Then M3, then M2, and M1 last of all.',
+      'Check the move count: four coaches entered, four left. 4 pushes + 4 pops = 8 moves on 4 coaches. And every move was one coach crossing one door.',
       'Check the release order against the arrival order: arrived M1 M2 M3 M4 — released M4 M3 M2 M1. Reversed, exactly.',
       'Hence the siding did with geometry what lesson 3.2 did with craft: the stack reverses any sequence, because pop always hands back the mirror of push.',
     ],
@@ -508,18 +508,18 @@ export const blocks41b: Block[] = [
 
   {
     kind: 'figure',
-    caption: 'The siding reversal: the arrival road delivers M1 M2 M3 M4 with M1 first at the switch; the dead-end siding is drawn as a stack track — M1 deepest at the buffer stop, M4 the top at the open end, each slot naming its push and its pop; the one open end is the same door in and out; the departure road carries M4 M3 M2 M1 away. The census strip: 4 pushes + 4 pops = 8 moves on 4 coaches.',
+    caption: 'The siding reversal: the arrival road delivers M1 M2 M3 M4, M1 first at the switch. The dead-end siding is drawn as a stack track — M1 deepest at the buffer stop, M4 the top at the open end, and each slot naming its push and its pop. The one open end is the same door in and out. The departure road carries M4 M3 M2 M1 away. The census strip: 4 pushes + 4 pops = 8 moves on 4 coaches.',
     svg: ds41SidingReversalSvg(),
   },
 
   {
     kind: 'para',
-    text: 'Read the figure with the siding held sideways — it is the dispenser rotated ninety degrees, and the mapping is exact. The buffer stop is the spring base: the closed end, the thing the structure must never read past. The open end is the top: every push enters there, every pop leaves there, and it is the same door, which is the whole point of a dead end. M4 went in last and stands at the door; M1 went in first and sleeps against the buffer. The slot labels carry the trace in miniature: M1’s slot says push 1, pop 8 — first in, last out; M4’s says push 4, pop 5 — last in, first out; and no coach reaches the departure road except across the top slot, exactly as no thali leaves the dispenser except across the top.',
+    text: 'Read the figure with the siding held sideways. It is the dispenser rotated ninety degrees, and the mapping is exact. The buffer stop is the spring base — the closed end, the thing the structure must never read past. The open end is the top. Every push enters there. Every pop leaves there. And it is the same door, which is the whole point of a dead end. M4 went in last and stands at the door. M1 went in first and sleeps against the buffer. The slot labels carry the trace in miniature. M1’s slot says push 1, pop 8 — first in, last out. M4’s says push 4, pop 5 — last in, first out. And no coach reaches the departure road except across the top slot, exactly as no thali leaves the dispenser except across the top.',
   },
 
   {
     kind: 'table',
-    caption: 'The siding reversal as a state trace — the siding’s contents and its top index after every one of the 8 moves. The trace is Illustration 2 pinned to one axis: the stored column and the index move together.',
+    caption: 'The siding reversal as a state trace — the siding’s contents and its top index after every one of the 8 moves. The trace is Illustration 2 pinned to one axis: the stored column and the index move together. Every move crosses the same open end.',
     head: ['Move', 'Operation', 'The siding after (buffer → open end)', 'top'],
     rows: [
       ['1', 'push(M1) — rolls to the buffer', 'M1', '1'],
@@ -535,12 +535,12 @@ export const blocks41b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Now state the general law, because four coaches are only a witness and the law is the purchase. Any sequence of n items, run through a stack, comes out reversed — in exactly n pushes and n pops, 2n moves, each move one item crossing the one open end; on four coaches that is 8 moves, on a hundred, 200. And the reversal is not a side effect — it is the stack’s identity: pop hands back the mirror of push because there is no other door. Compare honestly with lesson 3.2’s in-place reversal, because the trade is instructive: the pointer reversal spent 4 re-directions and one head write, zero extra track, and real craft; the siding spends 8 moves and zero craft, and needs the dead end to stand there at all. The stack delegates the order work to the structure’s rule — that is what buying a discipline means.',
+    text: 'Now state the general law, because four coaches are only a witness and the law is the purchase. Any sequence of n items, run through a stack, comes out reversed. Exactly n pushes and n pops — 2n moves — and each move is one item crossing the one open end. On four coaches that is 8 moves. On a hundred, 200. The rule does not care how long the train is. And the reversal is not a side effect. It is the stack’s identity: pop hands back the mirror of push, because there is no other door. Compare honestly with lesson 3.2’s in-place reversal, because the trade is instructive. The pointer reversal spent 4 re-directions and one head write, zero extra track, and real craft. The siding spends 8 moves and zero craft — and it needs the dead end to stand there at all. The stack delegates the order work to the structure’s rule. That is what buying a discipline means.',
   },
 
   {
     kind: 'para',
-    text: 'The reversal was the first job. The remaining two are subtler, for in them the stack is not the visible machine but the discipline underneath one: the guard’s clipboard turns out to be the shape of every program you have ever run, and the ticket gate the shape of every expression you have ever written. Both reduce to the same four verbs on the same one index.',
+    text: 'The reversal was job one. The remaining two jobs are subtler. In them the stack is not the visible machine — it is the discipline hiding underneath one. The guard’s clipboard turns out to be the shape of every program you have ever run. The ticket gate is the shape of every expression you have ever written. And both reduce to the same four verbs on the same one index — the same little machine, wearing three uniforms.',
   },
 ]
 
@@ -706,36 +706,36 @@ function ds41ClipboardSvg(): string {
 }
 
 export const blocks41c: Block[] = [
-  { kind: 'heading', text: 'The application census II — the clipboard and the gate' },
+  { kind: 'heading', text: 'The second and third jobs — the clipboard and the gate' },
 
   {
     kind: 'para',
-    text: 'The second job of the discipline is the subtlest, and the guard of the 8:05 has been doing it all book long without our naming it. Ride the up-valley service with the guard and watch the clipboard. At each station the day’s work adds one set of checks — the platform lamp count at the halt, the ticket reconciliation at the junction, the catering stock at the terminus — and each set is clipped on as a single slip, on top of whatever is already there. That is a push, three times over: by the time the guard steps off at the terminus, the clipboard reads c1, then c2, then c3 from the board out, top = 3, and only the top slip — the terminus catering count — is writable, because the clip holds the rest of the column down.',
+    text: 'The second job of the discipline is the subtlest — and the guard of the 8:05 has been doing it all book long without our naming it. Ride the up-valley service with the guard. Watch the clipboard. At each station the day’s work adds one set of checks. The halt adds the platform lamp count. The junction adds the ticket reconciliation. The terminus adds the catering stock. Each set is clipped on as a single slip, on top of whatever is already there. That is a push, three times over — three stations, three pushes. By the time the guard steps off at the terminus, the clipboard reads c1, then c2, then c3 from the board out, top = 3. And only the top slip — the terminus catering count — is writable. Why? Because the clip holds the rest of the column down.',
   },
 
   {
     kind: 'para',
-    text: 'The return service pops. It passes the stations in reverse — the terminus first — and at each one the guard lifts the top slip, completes it, files it, and the next slip becomes the top: the checks close c3 first, then c2, then c1, the exact reverse of the boarding order, and no other order is even reachable, because the clip below the top cannot be written until the top is lifted. Now the cancellation witness. One evening the mid-journey return leg is cancelled — the guard rides the last stretch home by road — and the checks must be closed at the depot in one sitting. The only lawful order there is still top-first: c3, then c2, then c1. The discipline does not care why the unwind starts; it only knows one end. Interrupt the journey anywhere, and the clipboard hands its work back in exactly the reverse of the order it took it on.',
+    text: 'The return service pops. It passes the stations in reverse — the terminus first. At each one the guard lifts the top slip, completes it, files it, and the next slip becomes the top. The checks close c3 first, then c2, then c1 — the exact reverse of the boarding order. And no other order is even reachable, because the clip below the top cannot be written until the top is lifted. Now the cancellation witness. One evening the mid-journey return leg is cancelled — the guard rides the last stretch home by road — and the checks must be closed at the depot in one sitting. The only lawful order there is still top-first: c3, then c2, then c1. The discipline does not care why the **unwind** starts. It only knows one end. A rule with one door never asks which door to use. Interrupt the journey anywhere, and the clipboard hands its work back in exactly the reverse of the order it took it on.',
   },
 
   {
     kind: 'para',
-    text: 'Say the mapping plainly, because it is not an analogy — it is an identity, and it is the most important paragraph in this lesson. In every program you have ever run, each function call is a push: the machine clips one frame onto a stack — the record of where to return and what the call was working on. Each return is a pop: the frame is lifted, the work filed, and the caller’s frame becomes the top again. The clip is the stack pointer. Nesting forces this shape and no other: a called function must finish before its caller resumes, so the most recent call begun is always the first call that can complete — the innermost frame is always the next one that may lawfully leave. Recursion is nothing but this discipline repeated, one frame per level of the recursion. And an exception is the cancelled return leg: when something goes wrong mid-journey, the machine unwinds the frames innermost-first, top-first, in reverse — however the plan intended to end. Six moves in the guard’s evening: three pushes on the outbound, three pops at the depot, the pushed order served back mirrored.',
+    text: 'Say the mapping plainly, because it is not an analogy. It is an identity — and it is the most important paragraph in this lesson. In every program you have ever run, each function call is a push. The machine clips one **frame** onto a stack — the **call stack**. A frame is the record of where to return and what the call was working on. Each return is a pop: the frame is lifted, the work filed, and the caller’s frame becomes the top again. The clip is the stack pointer — the machine’s name for its top index. Nesting forces this shape and no other. A called function must finish before its caller resumes. So the most recent call begun is always the first call that can complete — the innermost frame is always the next one that may lawfully leave. Recursion is nothing but this discipline repeated, one frame per level of the recursion. And an exception is the cancelled return leg. When something goes wrong mid-journey, the machine unwinds the frames innermost-first, top-first, in reverse — however the plan intended to end. Count the guard’s evening: six moves. Three pushes on the outbound, three pops at the depot, the pushed order served back mirrored.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'call stack', def: 'The stack a program runs on: each function call pushes a frame, each return pops one, and the innermost call is always the first that can complete — the guard’s clipboard is this, on a board.' },
+      { term: 'call stack', def: 'The stack a program runs on: each function call pushes a frame, each return pops one, and the innermost call is always the first that can complete. The guard’s clipboard is this, on a board.' },
       { term: 'frame', def: 'The record one running call keeps — where to return, what it was working on. On the clipboard: one slip, writable only while it is the top.' },
-      { term: 'unwind', def: 'Popping a stack of frames because the plan is over — a return unwinds one frame; an exception, like the cancelled return leg, unwinds them all top-first in reverse.' },
-      { term: 'bracket matching', def: 'The ticket gate’s discipline: every opener pushed, every closer must match the popped opener, and the ticket is accepted only if the gate ends empty.' },
+      { term: 'unwind', def: 'Popping a stack of frames because the plan is over. A return unwinds one frame; an exception, like the cancelled return leg, unwinds them all top-first in reverse.' },
+      { term: 'bracket matching', def: 'The ticket gate’s discipline: every opener is pushed, every closer must match the popped opener, and the ticket is accepted only if the gate ends empty.' },
     ],
   },
 
   {
     kind: 'para',
-    text: 'The third job wears a uniform, and it is the one this chapter returns to in lesson 4.3. The fare tickets carry tokens in two families — openers, ( [ { , and closers, ) ] } — and a ticket is well formed only if every opener is closed by the right closer in the right place: ( [ { } ] ) is well formed; ( [ ) ] is not, and neither is ( ( ). The gate’s rule is pure stack. Every opener is pushed as it is read. Every closer must be matched against the popped opener — lift the top of the gate’s stack, and the opener that comes up must be the one the closer pairs with. Why a stack, and not a counter? Because the most recent unclosed opener must be the next one closed: when ) arrives, the opener it must satisfy is the most recent ( still open — the one nearest the top. Nesting is a stack shape in symbols, exactly as it was in calls.',
+    text: 'The third job wears a uniform — and it is the one this chapter returns to in lesson 4.3. The fare tickets carry tokens in two families: openers, ( [ { , and closers, ) ] } . A ticket is well formed only if every opener is closed by the right closer in the right place. ( [ { } ] ) is well formed. ( [ ) ] is not. Neither is ( ( ). You can check each one with a finger. The gate’s rule is pure stack, and the job has a name: **bracket matching**. Every opener is pushed as it is read. Every closer must be matched against the popped opener — lift the top of the gate’s stack, and the opener that comes up must be the one the closer pairs with. Why a stack, and not a counter? Because the most recent unclosed opener must be the next one closed. When ) arrives, the opener it must satisfy is the most recent ( still open — the one nearest the top. Nesting is a stack shape in symbols, exactly as it was in calls.',
   },
 
   {
@@ -758,7 +758,7 @@ export const blocks41c: Block[] = [
 
   {
     kind: 'table',
-    caption: 'The well-formed ticket ( [ { } ] ) walked through the gate — the gate stack after each token, the act at each step, and the verdict. The closer never enters the stack: it interrogates it.',
+    caption: 'The well-formed ticket ( [ { } ] ) walked through the gate — the gate stack after each token, the act at each step, and the verdict. The closer never enters the stack. It interrogates it.',
     head: ['Token', 'The gate after (bottom → top)', 'The act', 'Verdict so far'],
     rows: [
       ['(', '(', 'push the opener', 'open'],
@@ -773,31 +773,31 @@ export const blocks41c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the trace once for the acceptance and once for the refusals. The acceptance needs two things at once: every closer matched the opener it popped, and the gate ended empty — the ) at the end found the ( because [ and { had already been popped by their own closers; the deepest opener closes last, which is LIFO again. The refusals are three. The mismatch: a closer arrives and the popped opener is the wrong one — in ( [ ) ] the ) pops [ , and [ does not pair with ) — refused on the spot, with ( still buried and unreachable. The leftover opener: the ticket runs out with the gate still holding an opener — in ( ( ) the second ( is popped and matched, but the first ( is left standing at the end — refused at the last step. And the third face is the underflow again: a closer at an empty gate pops top = 0 — the spring base, in brackets. No counter of openers against closers can catch the mismatch, because counting sees ( [ ) ] as three openers and three closers and calls it balanced; position is the whole law, and position is what the stack stores.',
+    text: 'Read the trace twice: once for the acceptance, once for the refusals. The acceptance needs two things at once. Every closer matched the opener it popped. And the gate ended empty. The ) at the end found the ( because [ and { had already been popped by their own closers. The deepest opener closes last — which is LIFO again. The refusals are three. First, the mismatch: a closer arrives and the popped opener is the wrong one. In ( [ ) ] the ) pops [ , and [ does not pair with ) — refused on the spot, with ( still buried and unreachable. Second, the leftover opener: the ticket runs out with the gate still holding an opener. In ( ( ) the second ( is popped and matched, but the first ( is left standing at the end — refused at the last step. And third, the underflow again: a closer at an empty gate pops top = 0 — the spring base, in brackets. Could a plain counter of openers against closers catch the mismatch? No. Counting sees ( [ ) ] as three openers and three closers, and calls it balanced. Position is the whole law, and position is what the stack stores.',
   },
 
   {
     kind: 'para',
-    text: 'Hold onto this gate, because it does not stay a gate. Lesson 4.3 runs whole fare expressions through exactly this discipline — the same open-and-close structure wearing arithmetic’s clothes, with operators waiting on a stack for their operands, and the parentheses that decide whether (40 + 12) × 2 charges 104 or 64 resolved by this same popped-opener matching. The stack’s third job is the doorway to the chapter’s last lesson; its second is the doorway to every program; its first turned a rake around. One rule, three doors — that is the census of this lesson, and it is time to close it.',
+    text: 'Hold onto this gate, because it does not stay a gate. Lesson 4.3 runs whole fare expressions through exactly this discipline — the same open-and-close structure wearing arithmetic’s clothes. Operators wait on a stack for their operands. And the parentheses that decide whether (40 + 12) × 2 charges 104 or 64? Resolved by this same popped-opener matching. The stack’s third job is the doorway to the chapter’s last lesson. Its second is the doorway to every program. Its first turned a rake around. One rule, three doors — that is the census of this lesson, and it is time to close it.',
   },
 
   { kind: 'heading', text: 'The close — the discipline, the lens, the door' },
 
   {
     kind: 'para',
-    text: 'Set the whole lesson on one plate. The stack is the List with its reach amputated: one open end, four verbs, and a whole state of one integer on the array door. The amputation is the purchase — no verb ever makes room, so no verb ever shifts, so every verb is $O(1)$ on both doors the book owns. The same refusal that amputated the verbs powers the applications: pop hands back the mirror of push, which reverses any sequence in n pushes and n pops; the top is the only place work can be, which makes nested work a stack; and the most recent opener is the only one a closer may meet, which makes matching a stack. Chapter 1 walked the dispenser as a contract and promised this chapter would price the doors; the doors are priced, and they turn out to be the same door twice — the power was never in the layout, it was in the rule.',
+    text: 'Set the whole lesson on one plate. The stack is the List with its reach amputated: one open end, four verbs, and a whole state of one integer on the array door. The amputation is the purchase. No verb ever makes room. So no verb ever shifts. So every verb is $O(1)$ on both doors the book owns. And the same refusal that cut off the verbs powers the applications. Pop hands back the mirror of push — that reverses any sequence in n pushes and n pops. The top is the only place work can be — that makes nested work a stack. The most recent opener is the only one a closer may meet — that makes matching a stack. Chapter 1 walked the dispenser as a contract, and promised this chapter would price the doors. The doors are priced. They turn out to be the same door twice. The power was never in the layout. It was in the rule.',
   },
 
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The GATE S4 lens — the after-state family',
-    text: 'Push/pop traces and the after-state of a push-pop sequence are a standing GATE CSE family, and the examination’s favourite shapes are all in this lesson. The after-state: given a sequence of pushes and pops, what does the stack hold when the dust settles — answered by one table row per operation, never by staring at the whole sequence at once. The served order: read the pop column in order, and it must be the mirror of the pushes. The traps: the peek that changes nothing (top and length both hold), the overflow at top = capacity (top stays put), and the underflow at top = 0 (the pop serves nothing at all). Trace one row at a time, and the family is free marks; skip a row in your head, and the traps are waiting.',
+    text: 'Push/pop traces and the after-state of a push-pop sequence are a standing GATE CSE family, and the examination’s favourite shapes are all in this lesson. The after-state: given a sequence of pushes and pops, what does the stack hold when the dust settles? Answer with one table row per operation — never by staring at the whole sequence at once. The served order: read the pop column in order. It must be the mirror of the pushes. The traps: the peek that changes nothing (top and length both hold), the overflow at top = capacity (top stays put), and the underflow at top = 0 (the pop serves nothing at all). Trace one row at a time, and the family is free marks. Slow is fast here. Skip a row in your head, and the traps are waiting.',
   },
 
   {
     kind: 'table',
-    caption: 'An after-state drill in the examination’s own shape — one row per operation, the stack after each, and the served column read in order. The served order q, r, p is the answer the sequence hands back.',
+    caption: 'An after-state drill in the examination’s own shape — one row per operation, the stack after each, and the served column read in order. The served order q, r, p is the answer the sequence hands back. Trace it with a finger, row by row.',
     head: ['Step', 'Operation', 'The stack after (bottom → top)', 'top', 'Served'],
     rows: [
       ['0', '— the start', '(empty)', '0', '—'],
@@ -812,12 +812,12 @@ export const blocks41c: Block[] = [
 
   {
     kind: 'para',
-    text: 'Watch how the drill answers itself when you refuse to rush. Row by row: two climbs, a step down, a climb, two steps down — and the top column ends at 0, which is itself an answer, for the next operation’s lawfulness is already decided: a pop now would underflow, a push is lawful while top is below capacity. The served column, read in order, is q, then r, then p — the last push served first at every pop, and the oldest element waiting until everything above it had gone. That patience of the bottom element is LIFO seen from the other end, and it is the sentence to write when the examination asks what the family really tests.',
+    text: 'Watch how the drill answers itself when you refuse to rush. Row by row: two climbs, a step down, a climb, two steps down. The top column ends at 0 — and that is itself an answer. The next operation’s lawfulness is already decided: a pop now would underflow; a push is lawful while top is below capacity. The served column, read in order, is q, then r, then p. The last push is served first at every pop. The oldest element waits until everything above it has gone — it cannot leave a moment sooner. That patience of the bottom element is LIFO seen from the other end — and it is the sentence to write when the examination asks what the family really tests.',
   },
 
   {
     kind: 'para',
-    text: 'And so to the door this lesson signs. Everything here obeyed one law: one open end, in and out the same door. Lesson 4.2 asks the next question in the discipline chapter’s sequence: what changes when both ends live? The answer is the tea-stall line — the queue, first in, first served, where the structure’s job is not recency but fairness, and the entry door and the exit door are different doors. Two ends bring two indices instead of one, and on the array door those indices will wrap a ring of slots with arithmetic of their own — the wrap step (rear + 1) mod 8 that moves the entry from the last slot back to the first. The stack was the array and the chain disciplined into recency; the queue is the same material disciplined into order; and once both stand, the chapter’s last lesson sets them working together on the fare expressions. The second structure is at the tea stall, and the line is already moving.',
+    text: 'And so to the door this lesson signs. Everything here obeyed one law: one open end, in and out the same door. Lesson 4.2 asks the next question in the discipline chapter’s sequence. What changes when both ends live? The answer is the tea-stall line — the queue, first in, first served. There the structure’s job is not recency but fairness, and the entry door and the exit door are different doors. Two ends bring two indices instead of one. On the array door those indices will wrap a ring of slots with arithmetic of their own — the wrap step (rear + 1) mod 8 that moves the entry from the last slot back to the first. So: the stack was the array and the chain disciplined into recency. The queue is the same material disciplined into order. And once both stand, the chapter’s last lesson sets them working together on the fare expressions. The second structure is at the tea stall, and the line is already moving.',
   },
 
   {
@@ -825,7 +825,7 @@ export const blocks41c: Block[] = [
     title: 'Check yourself',
     items: [
       {
-        q: 'The dispenser is loaded in four pushes — t1, then t2, then t3, then t4 — and then two pops are served. The attendant now pushes one fresh thali, t5. What does the dispenser hold, bottom to top, and what does the next pop serve?',
+        q: 'The dispenser is loaded in four pushes — t1, then t2, then t3, then t4 — and then two pops are served. Now the attendant pushes one fresh thali, t5. What does the dispenser hold, bottom to top? And what does the next pop serve?',
         options: [
           't1, t2, t3, t4, t5 from bottom to top — the fresh push lands above thali-4, and the next pop serves t5',
           't1, t2, t5 from bottom to top, but the next pop serves t1 — the bottom plate, because the column flips as it empties',
@@ -835,10 +835,10 @@ export const blocks41c: Block[] = [
         ],
         answer: 2,
         explain:
-          'Trace it one row at a time: after four pushes top = 4; the two pops serve t4 and then t3, moving top to 2, so the column holds t1 and t2 in cells 1 and 2. A push always lands in the first free cell above the top — cell 3 — so t5 joins as the new top and top = 3: the column reads t1 t2 t5, and the next pop serves t5 — option 2. Option 0 forgets the pops: t3 and t4 have already been served and no push can land above a plate that is gone. Option 1 invents a flip: the column never flips, and the bottom plate is never reachable until everything above it has been popped. Option 3 has the pops remove from the bottom — the exact inversion of LIFO; pop always serves the top. Option 4 misplaces the overflow: the refusal fires at top = capacity, and top = 2 on a six-cell dispenser leaves four free cells — t5 is accepted without question.',
+          'Trace it one row at a time. After four pushes, top = 4. The two pops serve t4 and then t3, moving top to 2. So the column holds t1 and t2 in cells 1 and 2. A push always lands in the first free cell above the top — cell 3. So t5 joins as the new top, and top = 3: the column reads t1 t2 t5, and the next pop serves t5 — option 2. Option 0 forgets the pops: t3 and t4 have already been served, and no push can land above a plate that is gone. Option 1 invents a flip: the column never flips, and the bottom plate is never reachable until everything above it has been popped. Option 3 has the pops remove from the bottom — the exact inversion of LIFO; pop always serves the top. Option 4 misplaces the overflow: the refusal fires at top = capacity, and top = 2 on a six-cell dispenser leaves four free cells — t5 is accepted without question.',
       },
       {
-        q: 'The dispenser holds four thalis — t1 t2 t3 t4, top = 4, length 4. The attendant peeks, and then pops once. What happened, exactly?',
+        q: 'The dispenser holds four thalis — t1 t2 t3 t4, top = 4, length 4. The attendant peeks, then pops once. What happened, exactly?',
         options: [
           'peek() removed thali-4 and handed it back; the pop that followed served thali-3',
           'peek() read thali-1 — the bottom plate is the safest to read — and the pop served thali-4',
@@ -848,10 +848,10 @@ export const blocks41c: Block[] = [
         ],
         answer: 4,
         explain:
-          'The peek law: peek() reads cells[top] and moves nothing — top stays 4, the length stays 4, and the proof that nothing was taken is that the very next pop still serves thali-4, moving top to 3 and the length to 3 — option 4. Option 0 makes peek a pop wearing another name; if peek removed anything it would be a delete verb, and the contract keeps them separate precisely so “who is next?” costs nothing. Option 1 breaks the one-open-end law: the bottom plate is unreachable in both directions — no verb reads it and no verb serves it while anything rides above. Option 2 invents a reservation: peek consults exactly one cell and writes none; nothing moves, so nothing needs reserving. Option 3 half-remembers the law and then breaks it — the peek consumes no turn, and the pop after a peek serves the same thali the peek reported, every time.',
+          'The peek law: peek() reads cells[top] and moves nothing. Top stays 4. The length stays 4. And the proof that nothing was taken? The very next pop still serves thali-4, moving top to 3 and the length to 3 — option 4. Option 0 makes peek a pop wearing another name. If peek removed anything it would be a delete verb, and the contract keeps them separate precisely so “who is next?” costs nothing. Option 1 breaks the one-open-end law: the bottom plate is unreachable in both directions — no verb reads it and no verb serves it while anything rides above. Option 2 invents a reservation: peek consults exactly one cell and writes none; nothing moves, so nothing needs reserving. Option 3 half-remembers the law and then breaks it — the peek consumes no turn, and the pop after a peek serves the same thali the peek reported, every time.',
       },
       {
-        q: 'Two attempts on the six-cell dispenser: a seventh thali is pushed while top = 6, and a pop is attempted while top = 0. What are the honest outcomes?',
+        q: 'Two attempts on the six-cell dispenser. A seventh thali is pushed while top = 6. And a pop is attempted while top = 0. What are the honest outcomes?',
         options: [
           'The seventh push is refused — overflow, the fixed capacity inherited from the array, and top stays 6; the empty pop is refused — underflow, the spring base — and top stays 0 with no cell read',
           'The seventh push silently overwrites cell 6 — the oldest thali leaves to make room, and top stays 6; the empty pop returns the spring base as if it were a thali',
@@ -861,10 +861,10 @@ export const blocks41c: Block[] = [
         ],
         answer: 0,
         explain:
-          'The two guards are the boundary of the whole design: a push fires the overflow when top = capacity, because its only lawful target, cell 7, does not exist — top stays 6; a pop fires the underflow when top = 0, because there is no top to serve, and the guard refuses before any cell is read — option 0. Option 1 describes the silent overwrite — the corruption the guard exists to prevent — and then hands back the spring base as a value, when the base is a refusal, not a thali. Option 2 contradicts the build: the block was poured at six cells at construction, and stretching is not a stack verb — growth belongs to the linked door, which pays a node per element. Option 3 names cell 0, which does not exist: the pop must not read below cell 1, and the bytes below the block belong to somebody else. Option 5 is queue thinking on both counts — the stack refuses rather than waits, and nothing in its contract holds a line.',
+          'The two guards are the boundary of the whole design. A push fires the overflow when top = capacity, because its only lawful target, cell 7, does not exist — top stays 6. A pop fires the underflow when top = 0, because there is no top to serve, and the guard refuses before any cell is read — option 0. Option 1 describes the silent overwrite — the corruption the guard exists to prevent — and then hands back the spring base as a value, when the base is a refusal, not a thali. Option 2 contradicts the build: the block was poured at six cells at construction, and stretching is not a stack verb — growth belongs to the linked door, which pays a node per element. Option 3 names cell 0, which does not exist: the pop must not read below cell 1, and the bytes below the block belong to somebody else. Option 5 is queue thinking on both counts — the stack refuses rather than waits, and nothing in its contract holds a line.',
       },
       {
-        q: 'The maintenance rake M1 M2 M3 M4 must be reversed through the dead-end siding. Count the stack operations, and name the order the siding hands the coaches back.',
+        q: 'The maintenance rake M1 M2 M3 M4 must be reversed through the dead-end siding. Count the stack operations. And name the order the siding hands the coaches back.',
         options: [
           '4 moves — one push per coach, and the siding releases them in the arrival order M1 M2 M3 M4',
           '8 moves — 4 pushes and 4 pops — but the release order is M1 M2 M3 M4: the siding is a queue, first coach in is first coach out',
@@ -874,7 +874,7 @@ export const blocks41c: Block[] = [
         ],
         answer: 3,
         explain:
-          'Every coach crosses the one open end exactly twice — once in, once out: 4 pushes + 4 pops = 8 moves, and because the last coach in stands at the door, the pops hand back M4, then M3, then M2, then M1 — option 3. Option 0 forgets that storage and release are separate moves, and that a coach cannot leave a dead end without a pop; four pushes alone leave the whole rake stored against the buffer. Option 1 counts correctly and then breaks the geometry: a dead end is one open end, so the first coach in is the last coach out — the release order is the arrival order mirrored, never preserved. Option 2 stops the trace early: after two pops M2 and M1 are indeed still stored, but the job is a reversal, and the trace runs until the siding is empty — 8 moves, not 6. Option 4 double-charges every coach: entering and leaving are the only two crossings a reversal needs, and no coach turns inside a stack.',
+          'Every coach crosses the one open end exactly twice — once in, once out: 4 pushes + 4 pops = 8 moves. And because the last coach in stands at the door, the pops hand back M4, then M3, then M2, then M1 — option 3. Option 0 forgets that storage and release are separate moves, and that a coach cannot leave a dead end without a pop; four pushes alone leave the whole rake stored against the buffer. Option 1 counts correctly and then breaks the geometry: a dead end is one open end, so the first coach in is the last coach out — the release order is the arrival order mirrored, never preserved. Option 2 stops the trace early: after two pops M2 and M1 are indeed still stored, but the job is a reversal, and the trace runs until the siding is empty — 8 moves, not 6. Option 4 double-charges every coach: entering and leaving are the only two crossings a reversal needs, and no coach turns inside a stack.',
       },
       {
         q: 'The ticket gate reads the six tokens ( [ { } ] ). Which trace is honest?',
@@ -900,10 +900,10 @@ export const blocks41c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'The after-state drill. The dispenser is loaded with four pushes — t1, then t2, then t3, then t4 — then peeked once, then two pops are served, then one fresh thali t5 is pushed. Give the dispenser’s contents (bottom to top), the top index and the length after each stage, and say what a further pop would serve.',
+            q: 'The after-state drill. The dispenser is loaded with four pushes — t1, then t2, then t3, then t4 — then peeked once, then two pops are served, then one fresh thali t5 is pushed. Give the dispenser’s contents (bottom to top), the top index and the length after each stage. And say what a further pop would serve.',
             solution: [
               'Take the four pushes first: t1 lands in cell 1, t2 in cell 2, t3 in cell 3, t4 in cell 4 — the column reads t1 t2 t3 t4 bottom to top, top = 4, length 4.',
-              'So, the peek: peek() reads thali-4 and removes nothing — top stays 4, the length stays 4, and not one cell changes.',
+              'So, the peek: peek() reads thali-4 and removes nothing. Top stays 4, the length stays 4, and not one cell changes.',
               'Now, the two pops: the first serves thali-4 and moves top to 3; the second serves thali-3 and moves top to 2 — the column reads t1 t2, length 2.',
               'Check the fresh push: push(t5) opens cell 3, the first free cell above the top, writes t5 there, and top moves to 3 — the column reads t1 t2 t5, length 3.',
               'Hence a further pop would serve thali-5, the last-in thali — and the ladder of top across the eight operations reads 1, 2, 3, 4, 4, 3, 2, 3.',
@@ -913,13 +913,13 @@ export const blocks41c: Block[] = [
             figures: [
               {
                 caption:
-                  'The top-index ladder for this solution: the index climbs 1, 2, 3, 4 on the pushes, holds flat at 4 across the peek, steps down to 3 and 2 on the pops, and climbs back to 3 on the fresh push — with the capacity-6 overflow ceiling and the top = 0 underflow floor drawn as the two refused lines.',
+                  'The top-index ladder for this solution: the index climbs 1, 2, 3, 4 on the pushes, holds flat at 4 across the peek, steps down to 3 and 2 on the pops, and climbs back to 3 on the fresh push. The capacity-6 overflow ceiling and the top = 0 underflow floor are drawn as the two refused lines.',
                 svg: ds41TopIndexLadderSvg(),
               },
             ],
           },
           {
-            q: 'The peek law, twice. The dispenser holds t1 t2 t3 t4 with top = 4. The attendant peeks, pops once, peeks again, and pops twice more. What does each peek report, what does each pop serve, and what is the length after each operation?',
+            q: 'The peek law, twice. The dispenser holds t1 t2 t3 t4 with top = 4. The attendant peeks, pops once, peeks again, and pops twice more. What does each peek report? What does each pop serve? And what is the length after each operation?',
             solution: [
               'Take the first peek: it reports thali-4, the cell top names, and removes nothing — top = 4, length 4, exactly as before.',
               'So, the first pop: it serves thali-4 and moves top to 3, length 3 — the pop after a peek still serves the peeked thali, which is the proof the peek took nothing.',
@@ -936,7 +936,7 @@ export const blocks41c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'The boundary walk. The empty six-cell dispenser is loaded with six pushes, a seventh thali is attempted, one pop is served, and the same seventh thali is pushed again. Give top and the verdict after each stage, and state the exact guard tests for the overflow and the underflow.',
+            q: 'The boundary walk. The empty six-cell dispenser is loaded with six pushes, a seventh thali is attempted, one pop is served, and the same seventh thali is pushed again. Give top and the verdict after each stage. Then state the exact guard tests for the overflow and the underflow.',
             solution: [
               'Take the six pushes: top climbs 1, 2, 3, 4, 5, 6 — six cells, six thalis, and the dispenser is exactly full: top = 6 = capacity.',
               'So, the seventh push: its only lawful target is cell top + 1 = 7, which does not exist — the guard fires, the push is refused as overflow, and top stays 6.',
@@ -948,9 +948,9 @@ export const blocks41c: Block[] = [
               'top after the four stages: 6, then 6 (the seventh refused — overflow), then 5 (the pop accepted), then 6 (the re-push accepted); the guards are top = capacity before a push and top = 0 before a pop or peek.',
           },
           {
-            q: 'The census, priced against the ripple. Chapter 2 charged 67 shifts to insert at berth 5 of the full 72-berth coach ($72 - 5 = 67$). Explain in one sentence why no stack verb can ever shift a record; price push and pop on both doors — the array door and the linked door — naming the writes each spends; and say when the depot prefers the linked door.',
+            q: 'The census, priced against the ripple. Chapter 2 charged 67 shifts to insert at berth 5 of the full 72-berth coach ($72 - 5 = 67$). Explain in one sentence why no stack verb can ever shift a record. Price push and pop on both doors — the array door and the linked door — naming the writes each spends. And say when the depot prefers the linked door.',
             solution: [
-              'Take the ripple’s cause: an insert at berth 5 had to make room among the records behind it, so 67 records re-seated — but at a stack’s one open end the new record lands beyond the last, and room never needs making: that one sentence is the whole immunity.',
+              'Take the ripple’s cause: an insert at berth 5 had to make room among the records behind it, so 67 records re-seated. But at a stack’s one open end the new record lands beyond the last, and room never needs making — that one sentence is the whole immunity.',
               'So, the array door: push spends one index move (top ← top + 1) and one cell write; pop spends one read and one index move (top ← top − 1) — both $O(1)$, zero shifts ever.',
               'Now, the linked door: push spends two pointer writes — node.next ← head, then head ← node; pop spends one re-aim, head ← head.next, plus its read — the same $O(1)$ census at the head.',
               'Check the shared reason: every verb touches only the top, one index or one pointer, so no verb’s cost can grow with the number stored — the census follows from the rule, not from either layout.',
@@ -977,7 +977,7 @@ export const blocks41c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'The reversal, priced in moves. The rake M1 M2 M3 M4 must leave the depot as M4 M3 M2 M1. Count the siding’s moves exactly, generalize to n coaches, and compare with lesson 3.2’s in-place pointer reversal — what does each method spend, what does each refuse to spend, and what must each have to work at all?',
+            q: 'The reversal, priced in moves. The rake M1 M2 M3 M4 must leave the depot as M4 M3 M2 M1. Count the siding’s moves exactly. Generalize to n coaches. Then compare with lesson 3.2’s in-place pointer reversal: what does each method spend, what does each refuse to spend, and what must each have to work at all?',
             solution: [
               'Take the pushes: each coach crosses the one open end in — M1 first, rolling to the buffer, then M2, M3, M4 last: 4 moves, the siding reading M1 M2 M3 M4 from the closed end out, M4 at the door.',
               'So, the pops: each coach crosses the same door out — M4 first, last in first out, then M3, M2, M1: 4 more moves, 8 in all on 4 coaches.',
@@ -989,7 +989,7 @@ export const blocks41c: Block[] = [
               '8 moves — 4 pushes + 4 pops — and 2n in general; the pointer reversal paid 4 re-directions + 1 head write with no siding: the siding spends moves and storage, the craft spends care, and both release M4 M3 M2 M1.',
           },
           {
-            q: 'The clipboard, unwound. The guard pushes three checks on the outbound — c1 at the halt, c2 at the junction, c3 at the terminus — and the mid-journey return leg is cancelled, so the checks close at the depot that evening. Give the clipboard’s state after each push, the depot’s closing order, and the count of moves; then name the machine structure the clipboard shares, and say why nesting forces that structure and no other.',
+            q: 'The clipboard, unwound. The guard pushes three checks on the outbound — c1 at the halt, c2 at the junction, c3 at the terminus — and the mid-journey return leg is cancelled, so the checks close at the depot that evening. Give the clipboard’s state after each push, the depot’s closing order, and the count of moves. Then name the machine structure the clipboard shares, and say why nesting forces that structure and no other.',
             solution: [
               'Take the pushes in boarding order: c1 is clipped — the column reads c1, top = 1; then c2 — c1 c2, top = 2; then c3 — c1 c2 c3, top = 3 — and only the top slip is writable at the clip.',
               'So, the cancellation: with the mid-journey return leg cancelled, the station-by-station closing is broken, and the whole clipboard closes at the depot in one sitting.',
@@ -1026,11 +1026,11 @@ const lesson41: Lesson = {
           'The application census: the reversal, the call stack, the bracket gate',
   ],
   objectives: [
-          'Walk the plate dispenser: push t1 t2 t3 t4, pop four serves t4 first',
-          'Read the peek law: t4 without removing, the length unchanged',
-          'Price the top-index arithmetic: 4 after four pushes, 2 after two pops',
-          'Name the refusals: the 7th plate on a 6-plate dispenser, the empty pop',
-          'Re-run the siding reversal: the rake M1-M4 reversed in 8 moves',
+          'After this lesson you can walk the plate dispenser: push t1 t2 t3 t4, pop four serves t4 first',
+          'After this lesson you can read the peek law: t4 without removing, the length unchanged',
+          'After this lesson you can price the top-index arithmetic: 4 after four pushes, 2 after two pops',
+          'After this lesson you can name the refusals: the 7th plate on a 6-plate dispenser, the empty pop',
+          'After this lesson you can re-run the siding reversal: the rake M1-M4 reversed in 8 moves',
   ],
   prerequisites: ['ds-the-linked-idea', 'ds-unit-3-completion-review'],
   sources: ['cs-ds-clrs3e', 'cs-ds-skiena3e', 'cs-ds-gate-s4'],
@@ -1168,29 +1168,29 @@ export const blocks42a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Lesson 4.1 met a structure whose whole character lived in a refusal: the buffet plate dispenser opened at exactly one end, and because it did, the last plate in was always the first plate out. That is the LIFO discipline — last in, first out — and the stack’s entire behaviour followed from a single decision about doors. This lesson makes the other decision. The queue keeps two ends and gives each end exactly one direction: riders board at the rear and are served at the front, and no operation is ever allowed to cross. The discipline is called FIFO — first in, first out — and it is the second great behavioural law of this book. The stack asked *which end is open?*; the queue asks *which way does each end point?*',
+    text: 'Lesson 4.1 met a structure whose whole character lived in a refusal. The buffet plate dispenser opened at exactly one end. Because it did, the last plate in was always the first plate out. That is the LIFO discipline — last in, first out. The stack’s entire behaviour followed from that single decision about doors. This lesson makes the other decision. You already make it every time you stand in a line. The queue keeps two ends and gives each end exactly one direction. Riders board at the rear. Riders are served at the front. No operation is ever allowed to cross. This discipline is called FIFO — first in, first out. It is the second great behavioural law of this book. The stack asked *which end is open?* The queue asks *which way does each end point?* Ready? It is the friendliest rule in this book.',
   },
 
   {
     kind: 'para',
-    text: 'The valley has kept the example on the platform since chapter 1. The morning rake pulls in, the tea stall does its brisk trade, and in front of the counter stands the line. Anaya reaches the stall first and takes her place at the head of it; Bhaskar arrives a minute later and stands behind her; Chinmay behind him; Divya behind Chinmay. The attendant has one rule and keeps it perfectly: serve the line from the front, in arrival order, and let every new arrival join at the back. Nobody queues in the middle, nobody is served from the middle, and nobody who arrived later is ever served earlier. The line at the tea stall is the queue, almost embarrassingly literally — the structure is named after the thing itself.',
+    text: 'The valley has kept the example on the platform since chapter 1. The morning rake pulls in. The tea stall does its brisk trade. In front of the counter stands the line. Anaya reaches the stall first and takes her place at the head of it. Bhaskar arrives a minute later and stands behind her. Chinmay stands behind him. Divya stands behind Chinmay. The attendant has one rule and keeps it perfectly. Serve the line from the front, in arrival order. Let every new arrival join at the back. Nobody queues in the middle. Nobody is served from the middle. And nobody who arrived later is ever served earlier. The line at the tea stall is the queue — almost embarrassingly literally. The structure is named after the thing itself. You have queued like this your whole life. Now you will build it.',
   },
 
   {
     kind: 'para',
-    text: 'Walk the morning as the structure sees it, because this lesson’s pinned census rides on these four names. Each arrival is one **enqueue** — the insertion verb, *join at the rear*: enqueue(Anaya), then enqueue(Bhaskar), then enqueue(Chinmay), then enqueue(Divya). The first service is one **dequeue** — the deletion verb, *serve at the front* — and it serves Anaya, because she arrived first: the queue hands back exactly the rider who has waited longest. After that dequeue, the **front** query reads Bhaskar without removing him — he now stands at the head of the line — and the **length** query returns 3: Bhaskar, Chinmay and Divya remain. Four names, four verbs, and the FIFO law already visible in the after-states: the dequeue order will be Anaya, then Bhaskar, then Chinmay, then Divya — the arrival order, played back in full.',
+    text: 'Walk the morning as the structure sees it. This lesson’s pinned census rides on these four names. Each arrival is one **enqueue** — the insertion verb, *join at the rear*. The calls run in order: enqueue(Anaya), then enqueue(Bhaskar), then enqueue(Chinmay), then enqueue(Divya). The first service is one **dequeue** — the deletion verb, *serve at the front*. It serves Anaya, because she arrived first. The queue hands back exactly the rider who has waited longest. After that dequeue, the **front** query reads Bhaskar without removing him. He now stands at the head of the line. And the **length** query returns 3: Bhaskar, Chinmay and Divya remain. Four names, four verbs — and the FIFO law is already visible in the after-states. The dequeue order will be Anaya, then Bhaskar, then Chinmay, then Divya. The arrival order, played back in full. Say the four names out loud once — they are the whole toolbox.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'queue', def: 'The container with two one-way ends: insertion only at the rear, deletion only at the front — the tea-stall line itself, discipline and all.' },
-      { term: 'FIFO — first in, first out', def: 'The retrieval law of the queue: the element deleted is always the one that has been in the queue the longest; arrival order is service order.' },
-      { term: 'enqueue', def: 'The queue’s insertion verb: a rider joins at the rear. In the stall’s line, an arrival takes their place at the back — never anywhere else.' },
-      { term: 'dequeue', def: 'The queue’s deletion verb: the rider at the front is served and leaves. It takes no element argument — the structure alone decides who goes: the longest waiter.' },
-      { term: 'front (the head)', def: 'The read-only query: who stands at the head of the line — returned without removal, the queue’s peek. After the walk above it reads Bhaskar.' },
-      { term: 'rear (the tail)', def: 'The boarding end of the queue, where every enqueue lands — the back of the line, where Divya joined last.' },
-      { term: 'length', def: 'The census query: how many riders the queue holds — 3 after the walk above, once Anaya has been served.' },
+      { term: 'queue', def: 'The container with two one-way ends. Insertion happens only at the rear; deletion happens only at the front. It is the tea-stall line itself, discipline and all.' },
+      { term: 'FIFO — first in, first out', def: 'The queue’s retrieval law. The element deleted is always the one that has been in the queue the longest. Arrival order is service order.' },
+      { term: 'enqueue', def: 'The queue’s insertion verb: a rider joins at the rear. In the stall’s line, a new arrival takes a place at the back — never anywhere else.' },
+      { term: 'dequeue', def: 'The queue’s deletion verb: the rider at the front is served and leaves. It takes no element argument. The structure alone decides who goes: the longest waiter.' },
+      { term: 'front (the head)', def: 'The read-only query: who stands at the head of the line. The answer comes back without removal — the queue’s peek. After the walk above it reads Bhaskar.' },
+      { term: 'rear (the tail)', def: 'The boarding end of the queue, where every enqueue lands. It is the back of the line — where Divya joined last.' },
+      { term: 'length', def: 'The census query: how many riders the queue holds. It reads 3 after the walk above, once Anaya has been served.' },
     ],
   },
 
@@ -1198,7 +1198,7 @@ export const blocks42a: Block[] = [
     kind: 'callout',
     tone: 'definition',
     title: 'The contract of the queue — four clauses',
-    text: 'A queue is an abstract data type with exactly two editing verbs and two queries. ONE DOOR IN: enqueue(x) inserts at the rear and nowhere else. ONE DOOR OUT: dequeue() deletes at the front and nowhere else, taking no argument — the structure, not the caller, chooses who leaves: the rider who has waited longest. THE QUERIES: front() reads the head without removing it, and length() counts the riders. THE FIFO LAW: the sequence of dequeues is always a prefix of the sequence of enqueues — arrival order is service order, exactly. Chapter 1 drew the List contract with five free verbs; the queue is that contract with the doors welded shut: access to the middle is not merely expensive here, it is meaningless.',
+    text: 'A queue is an abstract data type with exactly two editing verbs and two queries. In five-year-old words: it is a line with a front door and a back door, and each door opens only one way. ONE DOOR IN: enqueue(x) inserts at the rear and nowhere else. ONE DOOR OUT: dequeue() deletes at the front and nowhere else, taking no argument — the structure, not the caller, chooses who leaves: the rider who has waited longest. THE QUERIES: front() reads the head without removing it, and length() counts the riders. THE FIFO LAW: the sequence of dequeues is always a prefix of the sequence of enqueues — arrival order is service order, exactly. Chapter 1 drew the List contract with five free verbs. The queue is that contract with the doors welded shut. Access to the middle is not merely expensive here. It is meaningless.',
   },
 
   {
@@ -1217,43 +1217,43 @@ export const blocks42a: Block[] = [
 
   {
     kind: 'para',
-    text: 'The contract is honest about what it does not say: not one clause mentions memory. The queue is defined by its verbs — chapter 1’s ADT discipline, holding exactly as it held for the stack — and any substrate that honours the four clauses is a queue. Chapter 2’s slab can do it, chapter 3’s couplings can do it, and this lesson prices both, because the prices now differ in a way the stack’s never did. The plan runs in four stops. First the ring: the eight-seat platform bench, the array queue’s one honest layout, and the wrap arithmetic that makes it work. Then the census: why the ring’s verbs are $O(1)$ while a naive layout’s dequeue is not, and what the linked queue’s tail pointer charges for the same service. Then the two generalisations that share the family name: the deque, the platform’s two-ended gate, and the priority queue, the waitlist that breaks the line on purpose.',
+    text: 'The contract is honest about what it does not say. Not one clause mentions memory. The queue is defined by its verbs — chapter 1’s ADT discipline, holding exactly as it held for the stack. Any substrate that honours the four clauses is a queue. Chapter 2’s slab can do it. Chapter 3’s couplings can do it. This lesson prices both, because the prices now differ in a way the stack’s never did. The plan runs in four stops. First the ring: the eight-seat platform bench, the array queue’s one honest layout, and the wrap arithmetic that makes it work. Then the census: why the ring’s verbs are $O(1)$ while a naive layout’s dequeue is not, and what the linked queue’s tail pointer charges for the same service. Then the two generalisations that share the family name. One is the deque, the platform’s two-ended gate. The other is the priority queue, the waitlist that breaks the line on purpose. Keep the four stops in view as you walk them.',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'Why FIFO? The fairness census',
-    text: 'The line looks like kindness, but it is better: it is a guarantee. Among all service orders, FIFO minimises the maximum wait — no rider can be passed by a later arrival, so the worst-served rider waits no longer than everyone who arrived before them. The average wait, notice, comes out the same under any service order whatsoever; what FIFO buys is the worst case, and the worst case is what the stranded commuter and the operating system both actually fear. When an examination asks why schedulers and print spoolers run queues rather than stacks, this is the answer: the discipline bounds the damage.',
+    text: 'The line looks like kindness. It is better than that: it is a guarantee. Among all service orders, FIFO minimises the maximum wait. No rider can be passed by a later arrival. So the worst-served rider waits no longer than everyone who arrived before them. The average wait, notice, comes out the same under any service order whatsoever. What FIFO buys is the worst case. And the worst case is what the stranded commuter and the operating system both actually fear. When an examination asks why schedulers and print spoolers run queues rather than stacks, this is the answer: the discipline bounds the damage. Fairness here is not politeness. It is arithmetic.',
   },
 
   {
     kind: 'callout',
     tone: 'historical',
     title: 'The structure that came in from the street',
-    text: 'The ground texts record, almost apologetically, that nobody knows who invented the stack or the queue — the notions were already lying around in mathematics and in the paper-based queues of ordinary life when computing arrived. That is worth a pause. The queue is one of the rare structures whose everyday name is not a metaphor but a description: the data structure inherited the ticketed line’s law wholesale, first come first served, and the invigilator, the print spool and the scheduler all enforce the same clause the tea stall does. When a structure is named after a social arrangement, learn the arrangement and you have learned the structure.',
+    text: 'The ground texts record, almost apologetically, that nobody knows who invented the stack or the queue. The notions were already lying around. They waited in mathematics and in the paper-based queues of ordinary life when computing arrived. That is worth a pause. The queue is one of the rare structures whose everyday name is not a metaphor but a description. The data structure inherited the ticketed line’s law wholesale: first come first served. The invigilator, the print spool and the scheduler all enforce the same clause the tea stall does. When a structure is named after a social arrangement, learn the arrangement. Then you have learned the structure. The queue was not invented so much as noticed.',
   },
 
   { kind: 'heading', text: 'The ring — the eight-seat platform bench' },
 
   {
     kind: 'para',
-    text: 'The implementation question comes first, because the queue is where the plain array fights back. Lay the line along a plain array with the front pinned at index 0, the way chapter 2 laid its rosters: Anaya takes seat 0, Bhaskar seat 1, and so on down the bench. The enqueue is easy — one write at the next free seat. But the dequeue is a small disaster: Anaya leaves seat 0, and every rider behind her must shift one seat forward to keep the front pinned at index 0. On a bench holding eight riders, one dequeue re-seats the remaining seven. Meet the **shifting dequeue** — the naive linear queue — and name it now, because it is this lesson’s standing counter-witness: an $O(n)$ deletion smuggled into a structure that promised to be cheap. The stack never had this problem; its one open end happened to be the array’s cheap end. The queue’s front is wherever the riders are, and the naive layout pays for it on every single serve.',
+    text: 'The implementation question comes first, because the queue is where the plain array fights back. Lay the line along a plain array with the front pinned at index 0, the way chapter 2 laid its rosters. Anaya takes seat 0. Bhaskar takes seat 1. And so on down the bench. The enqueue is easy — one write at the next free seat. But the dequeue is a small disaster. Anaya leaves seat 0, and every rider behind her must shift one seat forward to keep the front pinned at index 0. On a bench holding eight riders, one dequeue re-seats the remaining seven. That is a lot of shuffling for one served rider. Meet the **shifting dequeue** — the naive linear queue. Name it now, because it is this lesson’s standing counter-witness: an $O(n)$ deletion smuggled into a structure that promised to be cheap. The stack never had this problem. Its one open end happened to be the array’s cheap end. The queue’s front is wherever the riders are. The naive layout pays for that on every single serve. One cup of tea should not cost seven seat moves.',
   },
 
   {
     kind: 'para',
-    text: 'The cure is one of the great small ideas of the craft: **move the index, not the riders**. The riders stay seated exactly where they boarded; what moves is the *name* of the front. The platform’s waiting bench does this physically — eight seats numbered 0 through 7 — and the booking clerk keeps two counters running along them. The **front index** is the seat number of the next rider to be served. The **rear index** is the seat number where the next arrival will sit — note the precision, because it matters all lesson: rear names the next *free* seat, one seat beyond the last rider, not the last rider’s own seat. When Anaya is served, nobody shuffles: the clerk simply adds one to front. Underneath, the bench is still chapter 2’s slab, byte for byte — the queue lives in two indices riding on top of the array, and the riders never move again.',
+    text: 'The cure is one of the great small ideas of the craft: **move the index, not the riders**. The riders stay seated exactly where they boarded. What moves is the *name* of the front. The platform’s waiting bench does this physically — eight seats numbered 0 through 7 — and the booking clerk keeps two counters running along them. The **front index** is the seat number of the next rider to be served. The **rear index** is the seat number where the next arrival will sit. Note the precision, because it matters all lesson: rear names the next *free* seat, one seat beyond the last rider — not the last rider’s own seat. When Anaya is served, nobody shuffles. The clerk simply adds one to front. Underneath, the bench is still chapter 2’s slab, byte for byte. The queue lives in two indices riding on top of the array. And the riders never move again. That is the whole trick. Really.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'the ring (the circular queue)', def: 'An array queue whose front and rear indices advance around the seats with wrap-around arithmetic — the eight-seat platform bench; also called a circular buffer or circular array.' },
-      { term: 'the front index', def: 'The seat number of the next rider to be served; dequeue reads it, then advances it.' },
-      { term: 'the rear index', def: 'The seat number of the next free seat — where the next enqueue will land. It is not the last rider; it is one seat beyond, and it is empty by definition.' },
-      { term: 'wrap-around', def: 'The arithmetic that treats seat 7’s successor as seat 0 — the bench’s two ends joined into a circle, so no index ever runs off the array.' },
-      { term: 'modular arithmetic (mod)', def: 'The remainder operation: (7 + 1) mod 8 = 0, because 8 divided by 8 leaves remainder 0 — the mod makes any index cycle through the seats instead of climbing off the bench.' },
+      { term: 'the ring (the circular queue)', def: 'An array queue whose front and rear indices advance around the seats with wrap-around arithmetic. It is the eight-seat platform bench — also called a circular buffer or circular array.' },
+      { term: 'the front index', def: 'The seat number of the next rider to be served. The dequeue verb reads it, then advances it.' },
+      { term: 'the rear index', def: 'The seat number of the next free seat — where the next enqueue will land. It is not the last rider. It is one seat beyond, and it is empty by definition.' },
+      { term: 'wrap-around', def: 'The arithmetic that treats seat 7’s successor as seat 0. The bench’s two ends are joined into a circle, so no index ever runs off the array.' },
+      { term: 'modular arithmetic (mod)', def: 'The remainder operation: (7 + 1) mod 8 = 0, because 8 divided by 8 leaves remainder 0. The mod makes any index cycle through the seats instead of climbing off the bench.' },
     ],
   },
 
@@ -1261,12 +1261,12 @@ export const blocks42a: Block[] = [
     kind: 'formula',
     name: 'The wrap law — the ring’s two advances',
     latex: '\\text{rear} \\leftarrow (\\text{rear} + 1) \\bmod 8 \\qquad \\text{front} \\leftarrow (\\text{front} + 1) \\bmod 8',
-    note: 'Both indices advance the same way: one step forward, then the mod folds the result back into 0 through 7. From seat 7 the next step lands on seat 0 — $(7 + 1) \\bmod 8 = 0$ — which is why the structure is drawn as a circle. The riders never move; only the indices travel, and they travel around a bench whose ends are joined.',
+    note: 'Both indices advance the same way. One step forward first, then the mod folds the result back into 0 through 7. From seat 7 the next step lands on seat 0 — $(7 + 1) \\bmod 8 = 0$ — which is why the structure is drawn as a circle. The riders never move. Only the indices travel, and they travel around a bench whose ends are joined.',
   },
 
   {
     kind: 'para',
-    text: 'Watch the arithmetic do its work at the joint, because the joint is where the naive layout died. The evening rake is due, the bench is crowded, and the rear index has climbed to seat 7: the next arrival will sit in seat 7, and the arrival after that must go somewhere. The wrap law answers. Once that rider boards seat 7, the rear advances to $(7 + 1) \\bmod 8 = 0$ — the next enqueue lands at seat 0, the very seat Anaya vacated at dawn, empty again for hours. The mod is doing precisely what a remainder does: after the last seat, the counting starts over. And this is the whole difference between the naive bench and the ring — not a different memory, only indices that are allowed to lap the circle instead of running off its right-hand end. One caution before the first trace: the rear index names the next *free* seat, so every seated rider sits strictly between front and rear, travelling forward around the circle.',
+    text: 'Watch the arithmetic do its work at the joint. The joint is where the naive layout died. The evening rake is due. The bench is crowded. The rear index has climbed to seat 7. The next arrival will sit in seat 7 — and the arrival after that must go somewhere. The wrap law answers. Once that rider boards seat 7, the rear advances to $(7 + 1) \\bmod 8 = 0$. The next enqueue lands at seat 0 — the very seat Anaya vacated at dawn, empty again for hours. The mod is doing precisely what a remainder does. After the last seat, the counting starts over. A clock does the same thing: after the last hour, the counting starts over again from the top. And this is the whole difference between the naive bench and the ring. Not a different memory. Only indices that are allowed to lap the circle instead of running off its right-hand end. One caution before the first trace: the rear index names the next *free* seat. So every seated rider sits strictly between front and rear, travelling forward around the circle.',
   },
 
   {
@@ -1311,25 +1311,25 @@ export const blocks42a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the figure the way the examination will make you read it: as three numbers and a law. The state drawn is front = 2, rear = 1, count = 7 — and those three numbers are the entire state of the structure, exactly as the stack’s whole state was one number, its top index. Chinmay sits at seat 2, so he is next to be served; seat 1 is empty, so it is where the next enqueue lands; and the wrap arrow is not decoration but law — whenever any index stands at seat 7, its next advance computes $(7 + 1) \\bmod 8 = 0$ and re-enters the bench at the top. The road that produced this particular posture is walked step by step in the next section; hold the state itself in view, because what it hides is the most examined trap in this chapter.',
+    text: 'Read the figure the way the examination will make you read it: as three numbers and a law. The state drawn is front = 2, rear = 1, count = 7. Those three numbers are the entire state of the structure — exactly as the stack’s whole state was one number, its top index. Chinmay sits at seat 2, so he is next to be served. Seat 1 is empty, so it is where the next enqueue lands. And the wrap arrow is not decoration but law. Whenever any index stands at seat 7, its next advance computes $(7 + 1) \\bmod 8 = 0$ and re-enters the bench at the top. The road that produced this posture is walked step by step in the next section. Hold the state itself in view. What it hides is the most examined trap in this chapter. No secret drawer, no hidden rider list — the three numbers carry the whole state.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 1. Walk the ring — read the drawn state',
     steps: [
-      'Take the drawn bench strictly on its own terms: front = 2, rear = 1, count = 7 — three numbers, nothing else, and every question anyone can ask about this ring is answered from them.',
-      'So, the next service: the front index names seat 2, and Chinmay sits there — dequeue() would serve Chinmay next, and front would then advance to $(2 + 1) \\bmod 8 = 3$, naming Divya.',
-      'Now, the next boarding: the rear index names seat 1 — the one empty seat — so enqueue(Jatin) would write Jatin into seat 1 and advance rear to $(1 + 1) \\bmod 8 = 2$.',
-      'Check the census: the seated riders run from front forward around the circle, stopping just before rear — seats 2, 3, 4, 5, 6, 7, 0 — which is exactly 7 riders, agreeing with the count: Chinmay, Divya, Elango, Farida, Gauri, Harish, Isha.',
-      'Hence the strange posture hiding in the arithmetic: after that enqueue, rear would stand at 2 — and front is already 2 — so rear = front. An innocent-looking equality; the next section shows why it is the whole trouble with rings.',
+      'Take the drawn bench strictly on its own terms: front = 2, rear = 1, count = 7. Three numbers, nothing else. Every question anyone can ask about this ring is answered from them.',
+      'So, the next service: the front index names seat 2, and Chinmay sits there. dequeue() would serve Chinmay next, and front would then advance to $(2 + 1) \\bmod 8 = 3$, naming Divya.',
+      'Now, the next boarding: the rear index names seat 1 — the one empty seat. So enqueue(Jatin) would write Jatin into seat 1 and advance rear to $(1 + 1) \\bmod 8 = 2$.',
+      'Check the census: the seated riders run from front forward around the circle, stopping just before rear — seats 2, 3, 4, 5, 6, 7, 0. That is exactly 7 riders, agreeing with the count: Chinmay, Divya, Elango, Farida, Gauri, Harish, Isha.',
+      'Hence the strange posture hiding in the arithmetic: after that enqueue, rear would stand at 2 — and front is already 2 — so rear = front. An innocent-looking equality. The next section shows why it is the whole trouble with rings.',
     ],
     answer: 'front = 2 means Chinmay is served next; rear = 1 means the next rider boards seat 1; the census run — seats 2 through 0, forward — holds exactly the 7 seated riders; and the invited enqueue would set rear = front = 2.',
   },
 
   {
     kind: 'para',
-    text: 'That equality deserves its own paragraph, because it is the trap the ring sets for every implementer. On the empty bench, front = rear = 0 — both indices at seat 0, nobody seated anywhere. Now suppose the bench fills completely, eight riders in eight seats: the rear index, advancing one seat past the last rider, wraps all the way around the circle and lands on… front. The full ring and the empty ring wear the same face. Two indices alone cannot tell *nobody is seated* from *every seat is taken*, and a structure that cannot tell its own emptiness from its own fullness is not yet honest. The next section walks the exact road to that posture and the two honest dialects that resolve it — one pays a seat, one pays a count.',
+    text: 'That equality deserves its own paragraph. It is the trap the ring sets for every implementer. On the empty bench, front = rear = 0 — both indices at seat 0, nobody seated anywhere. Now suppose the bench fills completely: eight riders in eight seats. The rear index, advancing one seat past the last rider, wraps all the way around the circle and lands on… front. The full ring and the empty ring wear the same face. Two indices alone cannot tell *nobody is seated* from *every seat is taken*. And a structure that cannot tell its own emptiness from its own fullness is not yet honest. The next section walks the exact road to that posture, and the two honest dialects that resolve it. One pays a seat. One pays a count. Both repairs are honest. Neither is free.',
   },
 ]
 
@@ -1457,7 +1457,7 @@ export const blocks42b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Walk the road to the trapped state, because every index on the way is a step the examination loves. The morning stands where the tea-stall walk left it: Bhaskar at the front, three riders seated, front = 1, rear = 4, count = 3. The evening rush now arrives in order — Elango, Farida, Gauri, Harish — four enqueues that walk rear from seat 4 up to seat 7 and then through the joint: Harish takes seat 7, and rear computes $(7 + 1) \\bmod 8 = 0$, the wrap, live and pinned. Isha is next and lands in seat 0, the very seat Anaya vacated at dawn; rear advances to 1, and the count reaches 8 — every seat taken, the honest full, and look at the indices: front = rear = 1, wearing the empty ring’s face on the fullest bench of the day. One more dequeue serves Bhaskar from seat 1; front advances to $(1 + 1) \\bmod 8 = 2$; the count falls to 7. The bench now sits exactly as the figure drew it: front = 2, rear = 1, seven riders, one empty seat — and the trap armed.',
+    text: 'Walk the road to the trapped state. Every index on the way is a step the examination loves. The morning stands where the tea-stall walk left it: Bhaskar at the front, three riders seated, front = 1, rear = 4, count = 3. The evening rush now arrives in order — Elango, Farida, Gauri, Harish. Four enqueues walk rear from seat 4 up to seat 7 and then through the joint. Harish takes seat 7, and rear computes $(7 + 1) \\bmod 8 = 0$ — the wrap, live and pinned. Isha is next and lands in seat 0, the very seat Anaya vacated at dawn. Rear advances to 1, and the count reaches 8. Every seat taken — the honest full — and look at the indices: front = rear = 1, wearing the empty ring’s face on the fullest bench of the day. One more dequeue serves Bhaskar from seat 1. Front advances to $(1 + 1) \\bmod 8 = 2$. The count falls to 7. The bench now sits exactly as the figure drew it: front = 2, rear = 1, seven riders, one empty seat — and the trap armed. Walk the road once more yourself, slowly. Every number on it is a step the examination loves.',
   },
 
   {
@@ -1476,31 +1476,31 @@ export const blocks42b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Now look at what the arithmetic was hiding. Seven riders sit in eight seats; seat 1 stands empty; the next enqueue would legally write a rider there. Yet the ring *looks* full, and the looking is the trap. The empty bench was front = rear; step 10 above showed that the honestly full bench is front = rear too — the two indices collapse onto each other at both extremes, and the lazy fullness test *are the indices equal?* answers the same word for both. Two numbers that cannot tell zero riders from eight are two numbers short of a structure. So every honest implementation must answer the fullness question some other way, and there are exactly two honest answers — two dialects, as this chapter calls them. Both are right; they pay different prices, and the examination asks about both.',
+    text: 'Now look at what the arithmetic was hiding. Seven riders sit in eight seats. Seat 1 stands empty. The next enqueue would legally write a rider there. Yet the ring *looks* full — and the looking is the trap. The empty bench was front = rear. Step 10 above showed that the honestly full bench is front = rear too. The two indices collapse onto each other at both extremes, and the lazy fullness test *are the indices equal?* answers the same word for both. Two numbers that cannot tell zero riders from eight are two numbers short of a structure. So every honest implementation must answer the fullness question some other way. There are exactly two honest answers — two dialects, as this chapter calls them. Both are right. They pay different prices, and the examination asks about both. Say it plainly: the same ring can honestly say full and not full, depending on its law.',
   },
 
   {
     kind: 'callout',
     tone: 'warn',
     title: 'THE FALSE-FULL TRAP — front = 2, rear = 1, count = 7',
-    text: 'The pinned state of this chapter: seven riders in eight seats, and the ring *looks* full — because in the one-slot-sacrifice dialect it is declared full: $(1 + 1) \\bmod 8 = 2 = \\text{front}$, the fullness condition fires with a seat physically empty. The name is honest: the fullness is false as a fact about seats, true as a fact about the dialect’s law. Two repairs exist and both are examinable: refuse the eighth rider forever — full when $(\\text{rear} + 1) \\bmod 8 = \\text{front}$ — or carry a count and call the ring full only at count = 8, in which dialect this state is NOT full and the next rider boards seat 1. Never answer a fullness question about a circular queue without first asking *which dialect?*',
+    text: 'The pinned state of this chapter: seven riders in eight seats, and the ring *looks* full — because in the one-slot-sacrifice dialect it is declared full. $(1 + 1) \\bmod 8 = 2 = \\text{front}$: the fullness condition fires with a seat physically empty. The name is honest. The fullness is false as a fact about seats, true as a fact about the dialect’s law. Two repairs exist, and both are examinable. One: refuse the eighth rider forever — full when $(\\text{rear} + 1) \\bmod 8 = \\text{front}$. Two: carry a count and call the ring full only at count = 8 — in that dialect this state is NOT full, and the next rider boards seat 1. Never answer a fullness question about a circular queue without first asking *which dialect?*',
   },
 
   {
     kind: 'para',
-    text: 'The first dialect refuses to ever fill the bench. Declare the ring full when $(\\text{rear} + 1) \\bmod 8 = \\text{front}$ — that is, when exactly one free seat remains, the seat the rear is pointing at — and refuse the enqueue that would take it. The cost is printed on the bench for everyone to read: an eight-seat ring serves at most 7 riders, one seat sacrificed for the life of the structure, standing empty even in the evening rush. The purchase is an unambiguous emptiness: because the eighth rider is never admitted, the rear can never lap all the way around onto the front, so front = rear means empty and only empty. Both tests the structure needs — empty and full — collapse into single comparisons of the two indices, and no census rides along on every verb. This is the dialect most shipped implementations actually run, and its verdict at the pinned state is FULL, with seat 1 empty: the sacrificed seat, doing its job.',
+    text: 'The first dialect refuses to ever fill the bench. Declare the ring full when $(\\text{rear} + 1) \\bmod 8 = \\text{front}$ — that is, when exactly one free seat remains, the seat the rear is pointing at — and refuse the enqueue that would take it. The cost is printed on the bench for everyone to read. An eight-seat ring serves at most 7 riders. One seat is sacrificed for the life of the structure, standing empty even in the evening rush. The purchase is an unambiguous emptiness. Because the eighth rider is never admitted, the rear can never lap all the way around onto the front. So front = rear means empty, and only empty. Both tests the structure needs — empty and full — collapse into single comparisons of the two indices, and no census rides along on every verb. This is the dialect most shipped implementations actually run. Its verdict at the pinned state is FULL, with seat 1 empty: the sacrificed seat, doing its job. One seat always rests, so the two numbers never lie.',
   },
 
   {
     kind: 'para',
-    text: 'The second dialect pays in bookkeeping instead of seating. Carry a third number — the count, the census — maintained on every verb: enqueue adds one, dequeue subtracts one. Empty is count = 0; full is count = 8; and the indices are free to lap each other, because the count alone tells the two faces of front = rear apart. At the pinned state the two dialects give opposite verdicts on the same rider. The sacrifice dialect has already declared the ring full — $(1 + 1) \\bmod 8 = 2 = \\text{front}$, the test fires — while the count dialect looks at count = 7, sees that full means count = 8, and seats the next rider in seat 1 without a murmur. The count-carrying ring serves all eight seats — that is its whole point — and its honest full state, all eight riders seated, sits at front = rear with count = 8: a posture the sacrifice dialect cannot ever reach, readable only because the count is carried.',
+    text: 'The second dialect pays in bookkeeping instead of seating. Carry a third number — the count, the census — and maintain it on every verb. Enqueue adds one. Dequeue subtracts one. Empty is count = 0. Full is count = 8. And the indices are free to lap each other, because the count alone tells the two faces of front = rear apart. At the pinned state the two dialects give opposite verdicts on the same rider. The sacrifice dialect has already declared the ring full — $(1 + 1) \\bmod 8 = 2 = \\text{front}$, the test fires. The count dialect looks at count = 7, sees that full means count = 8, and seats the next rider in seat 1 without a murmur. The count-carrying ring serves all eight seats — that is its whole point. And its honest full state, all eight riders seated, sits at front = rear with count = 8: a posture the sacrifice dialect cannot ever reach, readable only because the count is carried. Three numbers, all eight seats, no ambiguity — that is the deal this dialect signs.',
   },
 
   {
     kind: 'formula',
     name: 'The two fullness verdicts — the dialect laws',
     latex: '\\text{sacrifice: full} \\iff (\\text{rear} + 1) \\bmod 8 = \\text{front} \\qquad \\text{count: full} \\iff \\text{count} = 8',
-    note: 'At front = 2, rear = 1, count = 7 the sacrifice dialect says full — $(1 + 1) \\bmod 8 = 2 = \\text{front}$, the test fires with a seat empty — while the count dialect says count = 7 is not full, since full means 8: one empty seat, two honest verdicts. The emptiness tests agree everywhere: front = rear (sacrifice) and count = 0 (count).',
+    note: 'At front = 2, rear = 1, count = 7 the sacrifice dialect says full — $(1 + 1) \\bmod 8 = 2 = \\text{front}$, the test firing with a seat empty — while the count dialect says count = 7 is not full, since full means 8. One empty seat, two honest verdicts. The emptiness tests agree everywhere: front = rear (sacrifice) and count = 0 (count).',
   },
 
   {
@@ -1525,22 +1525,22 @@ export const blocks42b: Block[] = [
       {
         label: 'The seated run',
         formula: '\\text{seated} = \\text{front}, \\, \\text{front}+1, \\, \\ldots, \\, \\text{rear}-1 \\pmod 8',
-        explanation: 'the riders run from the front index forward, seat by seat around the circle, stopping just before the rear index — the seat the rear names is the next to fill, never a seated one.',
+        explanation: 'The riders run from the front index forward, seat by seat around the circle, stopping just before the rear index. The seat the rear names is the next to fill — never a seated one.',
       },
       {
         label: 'Count the run',
         formula: '\\text{count} = (\\text{rear} - \\text{front} + 8) \\bmod 8',
-        explanation: 'walking from front up to rear crosses (rear − front) seats, and the + 8 before the mod repairs the arithmetic whenever rear has wrapped around behind front.',
+        explanation: 'Walking from front up to rear crosses (rear − front) seats. The + 8 before the mod repairs the arithmetic whenever rear has wrapped around behind front.',
       },
       {
         label: 'Check the pinned state',
         formula: '(1 - 2 + 8) \\bmod 8 = 7',
-        explanation: 'front = 2, rear = 1: the formula returns 7 — seats 2, 3, 4, 5, 6, 7 and 0 seated, agreeing exactly with the carried count and with the figure.',
+        explanation: 'Front = 2, rear = 1: the formula returns 7. Seats 2, 3, 4, 5, 6, 7 and 0 are seated — agreeing exactly with the carried count and with the figure.',
       },
       {
         label: 'Now check the honest full',
         formula: '(2 - 2 + 8) \\bmod 8 = 0',
-        explanation: 'the count dialect at count = 8 sits at front = rear = 2, and the formula returns 0, not 8 — the mod arithmetic cannot tell zero riders from eight; it answers 0 for both faces of the collapsed indices.',
+        explanation: 'The count dialect at count = 8 sits at front = rear = 2, and the formula returns 0, not 8. The mod arithmetic cannot tell zero riders from eight. It answers 0 for both faces of the collapsed indices.',
       },
     ],
     result: 'The census formula is honest for every count from 0 through 7, and exactly at the full ring it goes blind: **the indices alone can never distinguish empty from full** — which is the false-full trap’s entire cause, and the reason one dialect buys a count and the other declines the eighth seat.',
@@ -1560,19 +1560,19 @@ export const blocks42b: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'The trade named — a seat against a count',
-    text: 'There is no free dialect. The sacrifice ring spends one seat of capacity to keep its whole state in two indices; the count ring spends a third number, written on every single operation, to use every seat. Neither is wrong — they are two answers to *what is cheaper here, space or bookkeeping?* — and the discipline is to name the price before shipping the code. The examination’s version of this trade: given a fullness test, say which dialect it belongs to; given a capacity, say which dialect caps it there. 7 of 8 or all 8 — the number names the dialect every single time.',
+    text: 'There is no free dialect. The sacrifice ring spends one seat of capacity to keep its whole state in two indices. The count ring spends a third number — written on every single operation — to use every seat. Neither is wrong. They are two answers to *what is cheaper here, space or bookkeeping?* The discipline is to name the price before shipping the code. The examination’s version of this trade: given a fullness test, say which dialect it belongs to. Given a capacity, say which dialect caps it there. 7 of 8 or all 8 — the number names the dialect every single time. Read the capacity, name the law. That is the whole trade.',
   },
 
   { kind: 'heading', text: 'The census — two index moves against seven shifts' },
 
   {
     kind: 'para',
-    text: 'With the dialects named, the census can be taken honestly. The ring’s enqueue is one test, one write and one advance: bench[rear] ← rider, rear ← (rear + 1) mod 8, count ← count + 1. The ring’s dequeue is one read and one advance. Nothing in either verb depends on how many riders are seated — 3 riders, 7 riders, the full 8, the work is the same constant handful of arithmetic — so both verbs are $O(1)$, and the ring keeps the promise the naive layout broke. Set the counter-witness beside it: the shifting dequeue on the full bench re-seats 7 riders to keep the front pinned at index 0, while the ring’s dequeue re-seats nobody and moves front instead — the same slab of chapter 2, the same seats, and the entire difference is *who moves*: the riders or the numbers. The naive layout’s sin was not the array; it was making the array’s contents do the bookkeeping.',
+    text: 'With the dialects named, the census can be taken honestly. The ring’s enqueue is one test, one write and one advance: bench[rear] ← rider, rear ← (rear + 1) mod 8, count ← count + 1. The ring’s dequeue is one read and one advance. Nothing in either verb depends on how many riders are seated. 3 riders, 7 riders, the full 8 — the work is the same constant handful of arithmetic. So both verbs are $O(1)$, and the ring keeps the promise the naive layout broke. Set the counter-witness beside it. The shifting dequeue on the full bench re-seats 7 riders to keep the front pinned at index 0. The ring’s dequeue re-seats nobody and moves front instead. The same slab of chapter 2, the same seats — and the entire difference is *who moves*: the riders or the numbers. The naive layout’s sin was not the array. It was making the array’s contents do the bookkeeping. Let the numbers move. Let the riders sit. That is the whole design.',
   },
 
   {
     kind: 'para',
-    text: 'The naive layout has a second face worth naming, because it explains why the ring is *circular* rather than merely two-indexed. Refuse the shifting and simply let front advance: the served seats at the head of the array are left empty, rear climbs toward the last seat — and the layout dies at the right end. Rear stands at seat 7 with seats 0 through 6 half-empty behind it, and in a plain array the next enqueue has no legal seat: the bench is not full, it is merely *shaped wrong*, its free seats stranded on the wrong side of the array’s end. The wrap is the cure, and it is nothing more than the arithmetic already pinned: $(7 + 1) \\bmod 8 = 0$ sends rear around to reuse seat 0 — the array’s ends are joined into a circle, the stranded head becomes the filling tail, and the bench never runs out of legal seats while the count is honest. The ring is not a fancier array; it is the same array with the topology of its indices repaired.',
+    text: 'The naive layout has a second face worth naming. It explains why the ring is *circular* rather than merely two-indexed. Refuse the shifting and simply let front advance. The served seats at the head of the array are left empty. Rear climbs toward the last seat — and the layout dies at the right end. Rear stands at seat 7 with seats 0 through 6 half-empty behind it. In a plain array the next enqueue has no legal seat. The bench is not full; it is merely *shaped wrong* — its free seats stranded on the wrong side of the array’s end. The wrap is the cure, and it is nothing more than the arithmetic already pinned: $(7 + 1) \\bmod 8 = 0$ sends rear around to reuse seat 0. The array’s ends are joined into a circle. The stranded head becomes the filling tail. And the bench never runs out of legal seats while the count is honest. The ring is not a fancier array. It is the same array with the topology of its indices repaired. Same seats, new shape — and the shape is what makes it a circle.',
   },
 
   {
@@ -1589,37 +1589,37 @@ export const blocks42b: Block[] = [
 
   {
     kind: 'para',
-    text: 'And the couplings of chapter 3 price the same contract differently — worth its own paragraph, because the comparison completes the census. A linked queue keeps a head pointer at the front, where dequeue is the head’s single re-direction: $O(1)$, exactly the list’s delete-at-known-node. Enqueue is the reason the **tail pointer** exists at all. On a bare linked list, finding the last node costs the whole traversal, $O(n)$ — the walk from the engine to the van, every time a rider joined. The tail pointer holds the van’s address permanently, and the enqueue becomes: claim one node, write its payload, aim the old tail’s coupling at it, re-aim tail — two pointer writes, $O(1)$, *without the walk*. The tail pointer is a purchase, one stored pointer, whose entire job is to buy the enqueue off the traversal. So priced, the two substrates split the bill the same way: the ring pays its fixed capacity and its dialect arithmetic; the linked queue pays one pointer field per rider and the free store’s limits, but never refuses a rider for capacity’s sake — the overflow honesty chapter 3 earned, standing beside the ring’s honest refusal.',
+    text: 'And the couplings of chapter 3 price the same contract differently. That is worth its own paragraph, because the comparison completes the census. A linked queue keeps a head pointer at the front, where dequeue is the head’s single re-direction: $O(1)$, exactly the list’s delete-at-known-node. Enqueue is the reason the **tail pointer** exists at all. On a bare linked list, finding the last node costs the whole traversal, $O(n)$ — the walk from the engine to the van, every time a rider joined. The tail pointer holds the van’s address permanently. The enqueue becomes: claim one node, write its payload, aim the old tail’s coupling at it, re-aim tail. Two pointer writes, $O(1)$, *without the walk*. The tail pointer is a purchase — one stored pointer whose entire job is to buy the enqueue off the traversal. So priced, the two substrates split the bill the same way. The ring pays its fixed capacity and its dialect arithmetic. The linked queue pays one pointer field per rider and the free store’s limits — but it never refuses a rider for capacity’s sake: the overflow honesty chapter 3 earned, standing beside the ring’s honest refusal. Two substrates, one contract, two bills — and both bills are cheap at the verbs that matter.',
   },
 
   {
     kind: 'callout',
     tone: 'theorem',
     title: 'The O(1) census, pinned',
-    text: 'The ring’s enqueue and dequeue are both $O(1)$ — two index moves and one write or read, no rider ever re-seated, whatever the bench holds. The counter-witness stands named: the naive linear queue’s dequeue shifts the block behind the served seat — 7 re-seatings on the full eight-seat bench, $n - 1$ in general — chapter 2’s ripple reborn inside a queue. The linked queue matches the ring verb for verb at $O(1)$ by paying a pointer per node, and its tail pointer is the specific purchase that keeps the enqueue off the $O(n)$ walk. FIFO does not require slowness anywhere: the discipline and the census are independent choices.',
+    text: 'The ring’s enqueue and dequeue are both $O(1)$ — two index moves and one write or read, no rider ever re-seated, whatever the bench holds. The counter-witness stands named: the naive linear queue’s dequeue shifts the block behind the served seat — 7 re-seatings on the full eight-seat bench, $n - 1$ in general. That is chapter 2’s ripple reborn inside a queue. The linked queue matches the ring verb for verb at $O(1)$, paying a pointer per node. Its tail pointer is the specific purchase that keeps the enqueue off the $O(n)$ walk. FIFO does not require slowness anywhere. The discipline and the census are independent choices.',
   },
 
   { kind: 'heading', text: 'The deque — the platform’s two-ended gate' },
 
   {
     kind: 'para',
-    text: 'The platform’s boarding gate, at rush hour, runs a different discipline from the tea stall: it opens at *both* ends. A rider late for the front carriage boards through the near end; a rider whose coach sits at the rear boards through the far end; and either end will let a rider alight. The structure this demands is the **deque** — the double-ended queue, and the name is plain spelling: DEQUE, Double-Ended QUEue. Its contract is the queue’s with one clause reversed: insertion and deletion are permitted at *either* end. The four verbs are the family’s most-named quartet. **pushFront** and **pushBack** board a rider at the front or the rear; **popFront** and **popBack** alight a rider at either end. On the ring, all four are the wrap law running forward or backward, and all four stay $O(1)$.',
+    text: 'The platform’s boarding gate, at rush hour, runs a different discipline from the tea stall: it opens at *both* ends. A rider late for the front carriage boards through the near end. A rider whose coach sits at the rear boards through the far end. And either end will let a rider alight. The structure this demands is the **deque** — the double-ended queue. The name is plain spelling: DEQUE, Double-Ended QUEue. Its contract is the queue’s with one clause reversed: insertion and deletion are permitted at *either* end. The four verbs are the family’s most-named quartet. **pushFront** and **pushBack** board a rider at the front or the rear. **popFront** and **popBack** alight a rider at either end. On the ring, all four are the wrap law running forward or backward, and all four stay $O(1)$. Two doors, four verbs — and not one of them costs more than the queue’s two.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'deque', def: 'The double-ended queue: insertion and deletion permitted at both ends — the platform gate that opens on both sides; the stack and the queue are both two-verb restrictions of it.' },
-      { term: 'pushFront', def: 'Board at the front end — on the ring, the front index retreats one seat and the rider takes it: $(\\text{front} + 8 - 1) \\bmod 8$.' },
-      { term: 'pushBack', def: 'Board at the rear end — the queue’s own enqueue, unchanged: write the seat rear names, advance rear.' },
-      { term: 'popFront', def: 'Alight at the front end — the queue’s own dequeue, unchanged: read the seat front names, advance front.' },
-      { term: 'popBack', def: 'Alight at the rear end — on the ring, the rear index retreats one seat past the last rider, who then leaves: $(\\text{rear} + 8 - 1) \\bmod 8$.' },
+      { term: 'deque', def: 'The double-ended queue: insertion and deletion permitted at both ends — the platform gate that opens on both sides. The stack and the queue are both two-verb restrictions of it.' },
+      { term: 'pushFront', def: 'Board at the front end. On the ring, the front index retreats one seat and the rider takes it: $(\\text{front} + 8 - 1) \\bmod 8$.' },
+      { term: 'pushBack', def: 'Board at the rear end. This is the queue’s own enqueue, unchanged: write the seat rear names, advance rear.' },
+      { term: 'popFront', def: 'Alight at the front end. This is the queue’s own dequeue, unchanged: read the seat front names, advance front.' },
+      { term: 'popBack', def: 'Alight at the rear end. On the ring, the rear index retreats one seat past the last rider, who then leaves: $(\\text{rear} + 8 - 1) \\bmod 8$.' },
     ],
   },
 
   {
     kind: 'para',
-    text: 'Now the census the examination phrases as a trap: a deque is **not** a stack glued to a queue. The tempting picture — LIFO at one end, FIFO at the other, two disciplines sharing one bench — is exactly wrong, because it fixes each end into a single role: this end boards, that end serves. In a true deque both ends live fully: the *same* rider set can take a pushFront in one breath and a popBack in the next, and either end will do either job at any moment. What the glued picture nearly notices is the restriction family, and that family is worth naming precisely, because it is the family tree of this whole chapter. Close the deque’s front end for boarding and you have the queue: pushBack in, popFront out. Close the rear end for alighting and you have the stack: pushBack in, popBack out, last in first out — 4.1’s entire lesson lives inside this gate as a two-verb subset. The deque is the generalisation both disciplines live within: four first-class verbs, no fixed roles, both ends alive.',
+    text: 'Now the census the examination phrases as a trap: a deque is **not** a stack glued to a queue. The tempting picture is LIFO at one end, FIFO at the other, two disciplines sharing one bench. That picture is exactly wrong, because it fixes each end into a single role: this end boards, that end serves. In a true deque both ends live fully. The *same* rider set can take a pushFront in one breath and a popBack in the next. Either end will do either job at any moment. What the glued picture nearly notices is the restriction family, and that family is worth naming precisely — it is the family tree of this whole chapter. Close the deque’s front end for boarding and you have the queue: pushBack in, popFront out. Close the rear end for alighting and you have the stack: pushBack in, popBack out, last in first out. 4.1’s entire lesson lives inside this gate as a two-verb subset. The deque is the generalisation both disciplines live within: four first-class verbs, no fixed roles, both ends alive. Learn the one gate, and you own the queue and the stack inside it.',
   },
 
   {
@@ -1654,7 +1654,7 @@ export const blocks42b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the trace once more at the level of the arithmetic, because that is where the honesty lives. pushFront computed $(\\text{front} + 8 - 1) \\bmod 8$ — the front index *retreating* — and popBack computed the same retreat for rear, while pushBack and popFront are the queue’s own advances, unchanged from the start of this lesson. Nothing new was bought to run the gate: the ring already owned both directions of both indices, and the deque simply uses them. The one real cost is bookkeeping — with two indices moving in two directions, the fullness question sharpens rather than dulls, and most implementations carry the count dialect here, because a sacrifice rule at two independently moving boundaries is a subtlety few care to defend in an examination hall. The census stays clean: four verbs, all constant arithmetic, $O(1)$ each — the family’s most flexible member prices not one unit more than its strictest sibling.',
+    text: 'Read the trace once more at the level of the arithmetic. That is where the honesty lives. pushFront computed $(\\text{front} + 8 - 1) \\bmod 8$ — the front index *retreating*. popBack computed the same retreat for rear. And pushBack and popFront are the queue’s own advances, unchanged from the start of this lesson. Nothing new was bought to run the gate. The ring already owned both directions of both indices, and the deque simply uses them. The one real cost is bookkeeping. With two indices moving in two directions, the fullness question sharpens rather than dulls. Most implementations carry the count dialect here, because a sacrifice rule at two independently moving boundaries is a subtlety few care to defend in an examination hall. The census stays clean: four verbs, all constant arithmetic, $O(1)$ each. The family’s most flexible member prices not one unit more than its strictest sibling. Flexibility, it turns out, can be free.',
   },
 
   {
@@ -1665,25 +1665,25 @@ export const blocks42b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the three panels as one family tree rather than three structures. The left panel is the discipline of this lesson’s first half: two ends, one direction each, arrival order sacred — the line that minimises the worst wait. The middle panel keeps the two ends and frees the directions: the generalisation, flexible at both ends and still $O(1)$ everywhere. The right panel breaks arrival order *on purpose*: each rider carries a priority, and the serve verb consults the ladder before it consults the clock. That third discipline has its own name, its own contract and its own honest price, and it is the last section’s whole subject — the priority queue, the waitlist that jumps the line.',
+    text: 'Read the three panels as one family tree rather than three structures. The left panel is the discipline of this lesson’s first half: two ends, one direction each, arrival order sacred — the line that minimises the worst wait. The middle panel keeps the two ends and frees the directions: the generalisation, flexible at both ends and still $O(1)$ everywhere. The right panel breaks arrival order *on purpose*. Each rider carries a priority, and the serve verb consults the ladder before it consults the clock. That third discipline has its own name, its own contract and its own honest price. It is the last section’s whole subject — the priority queue, the waitlist that jumps the line. The plate is the family portrait. Read it left to right and you have read the lesson.',
   },
 
   {
     kind: 'example',
     title: 'Illustration 2. Walk the family plate — three disciplines, one platform',
     steps: [
-      'Take the left panel first: the FIFO line — dequeue serves only the front, where Bhaskar waits; enqueue only boards at the rear, behind Divya; and the after-state of every operation is still the arrival order with its front removed: Bhaskar → Chinmay → Divya, length 3.',
-      'So, the middle panel: the two-ended gate — the same bench, but all four verbs live; pushFront boards Chinmay at the near end in one $O(1)$ retreat of the front index, and popBack alights Gauri at the far end in one $O(1)$ retreat of rear — either end boards, either end alights.',
-      'Now, the right panel: the ladder — a rider’s tier, not their arrival, decides the boarding order; tier 1’s VIP quota boards first whenever it joined the list, the elderly second, and only inside tier 3 does arrival order rule at all, as the tiebreak.',
-      'Check the family census: the queue is pushBack + popFront with the front sealed for boarding; the stack is pushBack + popBack with the front sealed entirely — 4.1’s discipline is a two-verb subset of the middle panel, not a component glued beside it.',
-      'Hence the plate’s one-line law: the queue fixes the doors and the directions; the deque frees the directions; the priority queue replaces the clock with a key — three contracts on one bench, every member $O(1)$ per verb except the ladder’s honest $O(n)$ scan.',
+      'Take the left panel first: the FIFO line. dequeue serves only the front, where Bhaskar waits. enqueue only boards at the rear, behind Divya. And the after-state of every operation is still the arrival order with its front removed: Bhaskar → Chinmay → Divya, length 3.',
+      'So, the middle panel: the two-ended gate. The same bench, but all four verbs live. pushFront boards Chinmay at the near end in one $O(1)$ retreat of the front index. popBack alights Gauri at the far end in one $O(1)$ retreat of rear. Either end boards; either end alights.',
+      'Now, the right panel: the ladder. A rider’s tier, not their arrival, decides the boarding order. Tier 1’s VIP quota boards first whenever it joined the list. The elderly board second. And only inside tier 3 does arrival order rule at all, as the tiebreak.',
+      'Check the family census: the queue is pushBack + popFront with the front sealed for boarding. The stack is pushBack + popBack with the front sealed entirely. 4.1’s discipline is a two-verb subset of the middle panel — not a component glued beside it.',
+      'Hence the plate’s one-line law: the queue fixes the doors and the directions. The deque frees the directions. The priority queue replaces the clock with a key. Three contracts on one bench, every member $O(1)$ per verb — except the ladder’s honest $O(n)$ scan.',
     ],
     answer: 'The queue: one door in, one door out, FIFO sacred — front = Bhaskar, length 3. The deque: both doors, both directions, four first-class verbs, all $O(1)$. The priority queue: the tier outranks the clock, and arrival order survives only as the tiebreak.',
   },
 
   {
     kind: 'para',
-    text: 'The ladder’s price is the one number in the family left unpinned, and it deserves a section rather than a caption: how much does it cost to always serve the most important rider first? The answer is this chapter’s last honesty — and the doorstep to chapter 6.',
+    text: 'The ladder’s price is the one number in the family left unpinned. It deserves a section rather than a caption. How much does it cost to always serve the most important rider first? The answer is this chapter’s last honesty — and the doorstep to chapter 6. Let us price it.',
   },
 ]
 
@@ -1851,27 +1851,27 @@ export const blocks42c: Block[] = [
 
   {
     kind: 'para',
-    text: 'The last member of the family breaks the line on purpose. The 17:40 to the junction is full; the booking clerk opens the waitlist; and the railway’s rules are not FIFO. The riders on the **VIP quota** board first — whenever they joined the list. The elderly board next, again regardless of arrival hour. Only inside the plain FIFO line does arrival order decide anything, and even there it is a tiebreak: it ranks riders of equal standing, nothing more. The structure is the **priority queue**, and its discipline inverts the queue’s one law: it is not the longest-waiting rider who is served, but the **highest-priority** one. Arrival order, sacred since the tea stall, is demoted from law to footnote — and the demotion is the entire point of the structure.',
+    text: 'The last member of the family breaks the line on purpose. The 17:40 to the junction is full. The booking clerk opens the waitlist. And the railway’s rules are not FIFO. The riders on the **VIP quota** board first — whenever they joined the list. The elderly board next, again regardless of arrival hour. Only inside the plain FIFO line does arrival order decide anything. And even there it is a tiebreak: it ranks riders of equal standing, nothing more. The structure is the **priority queue**, and its discipline inverts the queue’s one law. It is not the longest-waiting rider who is served. It is the **highest-priority** one. Arrival order, sacred since the tea stall, is demoted from law to footnote — and the demotion is the entire point of the structure. Is that unfair? The railway thinks it is fair — by its own rules.',
   },
 
   {
     kind: 'para',
-    text: 'Name the contract, because it is the family’s third and the examination’s favourite confusion. A priority queue inserts each rider together with a **priority** — a key carried with the item; in the valley, the tier, with 1 outranking 2 and 2 outranking 3. Its verbs are **insert-with-priority** and **serve-the-highest**: insert(rider, tier) adds a rider, and serve() removes and returns the rider currently at the top of the ladder, taking no argument — the structure, not the caller, chooses who leaves, exactly as dequeue did. A peek verb reads the highest without removing, the family’s front-query in a new dress. Note carefully what the contract does *not* promise: no positional access, no search by content — the priority queue commits to exactly one rider at a time, the best one, and deliberately says nothing about the order of the rest.',
+    text: 'Name the contract, because it is the family’s third and the examination’s favourite confusion. A priority queue inserts each rider together with a **priority** — a key carried with the item. In the valley, that key is the tier, with 1 outranking 2 and 2 outranking 3. Its verbs are **insert-with-priority** and **serve-the-highest**. insert(rider, tier) adds a rider. serve() removes and returns the rider currently at the top of the ladder, taking no argument — the structure, not the caller, chooses who leaves, exactly as dequeue did. A peek verb reads the highest without removing: the family’s front-query in a new dress. Note carefully what the contract does *not* promise. No positional access. No search by content. The priority queue commits to exactly one rider at a time — the best one — and deliberately says nothing about the order of the rest. One promise, kept exactly. That is the whole contract.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'priority queue', def: 'The container whose serve verb always retires the highest-priority rider — the waitlist where the VIP quota and the elderly board before the FIFO line, whenever they arrived.' },
-      { term: 'priority (the tier)', def: 'The key each rider carries into the waitlist — tier 1 the VIP quota, tier 2 the elderly, tier 3 the plain line; the smaller the number, the earlier the boarding.' },
-      { term: 'serve-the-highest', def: 'The priority queue’s deletion law: the verb takes no argument — the structure alone chooses who leaves, and it chooses the top of the ladder.' },
+      { term: 'priority queue', def: 'The container whose serve verb always retires the highest-priority rider. It is the waitlist where the VIP quota and the elderly board before the FIFO line, whenever they arrived.' },
+      { term: 'priority (the tier)', def: 'The key each rider carries into the waitlist: tier 1 the VIP quota, tier 2 the elderly, tier 3 the plain line. The smaller the number, the earlier the boarding.' },
+      { term: 'serve-the-highest', def: 'The priority queue’s deletion law: the verb takes no argument. The structure alone chooses who leaves, and it chooses the top of the ladder.' },
       { term: 'the heap (ch.6’s promise)', def: 'The tree-backed implementation that will serve the highest in $O(\\log n)$ — named here as a doorstep, delivered in chapter 6, never early.' },
     ],
   },
 
   {
     kind: 'para',
-    text: 'Price the naive implementation honestly, because the naive one is exactly what a plain array hands you. Keep the waitlist unsorted, in arrival order: Anaya (tier 3), then Bhaskar (tier 3), then Chinmay (tier 2, elderly), then Divya (tier 1, the VIP quota). Every insert is one write at the end — $O(1)$, no order kept, which is precisely the problem. Serve-the-highest must *find* the highest, and an unsorted array stores no order at all: any unvisited rider might be the one wanted, so the scan must visit every remaining rider. The first serve visits 4 riders to find Divya; the second visits 3 to find Chinmay; the third visits 2 for Anaya; and Bhaskar, alone at the last, is served after a scan of 1. The pattern is the whole bill: one serve costs the full scan, $O(n)$, every time — and draining all $n$ riders costs $1 + 2 + \\cdots + n$ visits, quadratic across the drain. Note the service *order* the scans produced: Divya, Chinmay, Anaya, Bhaskar — the ladder, not the clock, exactly as the railway promised.',
+    text: 'Price the naive implementation honestly, because the naive one is exactly what a plain array hands you. Keep the waitlist unsorted, in arrival order: Anaya (tier 3), then Bhaskar (tier 3), then Chinmay (tier 2, elderly), then Divya (tier 1, the VIP quota). Every insert is one write at the end — $O(1)$, no order kept. That is precisely the problem. Serve-the-highest must *find* the highest, and an unsorted array stores no order at all. Any unvisited rider might be the one wanted. So the scan must visit every remaining rider. The first serve visits 4 riders to find Divya. The second visits 3 to find Chinmay. The third visits 2 for Anaya. And Bhaskar, alone at the last, is served after a scan of 1. The pattern is the whole bill. One serve costs the full scan, $O(n)$, every time. And draining all $n$ riders costs $1 + 2 + \\cdots + n$ visits — quadratic across the drain. Note the service *order* the scans produced: Divya, Chinmay, Anaya, Bhaskar. The ladder, not the clock — exactly as the railway promised. Ten visits for four riders — count them yourself.',
   },
 
   {
@@ -1904,26 +1904,26 @@ export const blocks42c: Block[] = [
 
   {
     kind: 'para',
-    text: 'The mirror trick is one paragraph old and worth naming now: keep the waitlist *sorted* by tier, and the two prices trade places. Serve becomes $O(1)$ — the front of the sorted list is by construction the highest — but every insert must find its place in the order, and chapter 2’s shifting ripple returns to collect its fee, an $O(n)$ insert. Unsorted: cheap arrival, dear service. Sorted: dear arrival, cheap service. The trade looks forced — and this is precisely the door chapter 6 walks through. The **heap** is a tree-backed layout that stores *just enough* order to retire the highest in $O(\\log n)$ while inserting in $O(\\log n)$ too: both verbs logarithmic, the trade escaped. This lesson stops honestly at the doorstep — the heap is named, promised, and not delivered early. Chapter 5’s trees build the geometry; chapter 6’s heaps cash the promise.',
+    text: 'The mirror trick is one paragraph old and worth naming now. Keep the waitlist *sorted* by tier, and the two prices trade places. Serve becomes $O(1)$ — the front of the sorted list is by construction the highest. But every insert must find its place in the order, and chapter 2’s shifting ripple returns to collect its fee: an $O(n)$ insert. Unsorted: cheap arrival, dear service. Sorted: dear arrival, cheap service. The trade looks forced — and this is precisely the door chapter 6 walks through. The **heap** is a tree-backed layout that stores *just enough* order to retire the highest in $O(\\log n)$ while inserting in $O(\\log n)$ too. Both verbs logarithmic; the trade escaped. This lesson stops honestly at the doorstep. The heap is named, promised, and not delivered early. Chapter 5’s trees build the geometry. Chapter 6’s heaps cash the promise. The doorstep is honest: nothing here is delivered early.',
   },
 
   {
     kind: 'formula',
     name: 'The honest price — the scan against the heap’s promise',
     latex: 'T_{\\text{serve}} = O(n) \\text{ (unsorted scan)} \\qquad T_{\\text{heap serve}} = O(\\log n) \\ \\text{(ch.6)}',
-    note: 'Serving the highest from an unsorted array costs the full scan, $O(n)$, every serve — the price of storing no order. The heap’s promise is $O(\\log n)$ per serve with $O(\\log n)$ inserts: named here as the doorstep to chapter 6, delivered there and not one page early.',
+    note: 'Serving the highest from an unsorted array costs the full scan, $O(n)$, every serve — the price of storing no order. The heap’s promise is $O(\\log n)$ per serve with $O(\\log n)$ inserts. It is named here as the doorstep to chapter 6, delivered there and not one page early.',
   },
 
   {
     kind: 'callout',
     tone: 'warn',
     title: 'A priority queue is not a queue',
-    text: 'The family name misleads, and the examination profits from the confusion. A queue’s law is arrival: the longest waiter leaves first. A priority queue’s law is the key: the strongest rider leaves first, and the longest waiter may wait forever. The two structures agree in exactly one case — when every rider carries the same priority, the tiebreak becomes the whole law and the priority queue degenerates into the FIFO line. That is the sentence to carry into the hall: a priority queue with equal keys behaves as a queue, and only then. Every other time, ask first *whose key wins*, and only then *who arrived first*.',
+    text: 'The family name misleads, and the examination profits from the confusion. A queue’s law is arrival: the longest waiter leaves first. A priority queue’s law is the key: the strongest rider leaves first, and the longest waiter may wait forever. The two structures agree in exactly one case. When every rider carries the same priority, the tiebreak becomes the whole law, and the priority queue degenerates into the FIFO line. That is the sentence to carry into the hall: a priority queue with equal keys behaves as a queue, and only then. Every other time, ask first *whose key wins*. Only then ask *who arrived first*.',
   },
 
   {
     kind: 'para',
-    text: 'With the ladder priced, the census can widen from the valley to the machine itself, because the family’s disciplines run it. The **printer spool** is the purest FIFO in the building: print jobs queue in submission order, the printer drains the front, and first submitted is first printed — no job jumps, because no job has a reason to. The operating system’s **ready queue** is the FIFO line with a scoreboard: the runnable processes wait for a processor core, the scheduler dispatches the front, and arrival order governs within each class — but the classes are priorities, which is why real schedulers are priority queues wearing a queue’s clothes: the interactive tier is served before the batch tier, whenever its processes arrived. The two structures of this lesson are not alternatives inside a scheduler; they are layers of it.',
+    text: 'With the ladder priced, the census can widen from the valley to the machine itself, because the family’s disciplines run it. The **printer spool** is the purest FIFO in the building. Print jobs queue in submission order. The printer drains the front. First submitted is first printed — no job jumps, because no job has a reason to. The operating system’s **ready queue** is the FIFO line with a scoreboard. The runnable processes wait for a processor core. The scheduler dispatches the front. Arrival order governs within each class — but the classes are priorities. That is why real schedulers are priority queues wearing a queue’s clothes: the interactive tier is served before the batch tier, whenever its processes arrived. The two structures of this lesson are not alternatives inside a scheduler. They are layers of it. One line for turns, one ladder for importance — stacked, not swapped.',
   },
 
   {
@@ -1938,24 +1938,24 @@ export const blocks42c: Block[] = [
 
   {
     kind: 'para',
-    text: 'And the third census point crosses a chapter boundary worth naming now. Chapter 8’s graph walk — **breadth-first search** — *rides a queue*: the walk keeps a frontier of discovered-but-not-yet-visited vertices, every newly discovered vertex enqueues at the rear, and the vertex served at the front is the next visited. The frontier’s FIFO is not an implementation detail; it is the algorithm’s character. Serving the frontier in arrival order is what makes BFS explore in levels — everything one edge away, then everything two edges away, tier by tier like the waitlist’s ladder drawn over a graph. Chapter 8 will lean on exactly the mechanics this lesson built: the wrap, the two indices, the $O(1)$ verbs. When you meet the frontier again, it will be wearing this lesson’s bench.',
+    text: 'And the third census point crosses a chapter boundary worth naming now. Chapter 8’s graph walk — **breadth-first search** — *rides a queue*. The walk keeps a frontier of discovered-but-not-yet-visited vertices. Every newly discovered vertex enqueues at the rear. The vertex served at the front is the next visited. The frontier’s FIFO is not an implementation detail; it is the algorithm’s character. Serving the frontier in arrival order is what makes BFS explore in levels — everything one edge away, then everything two edges away, tier by tier like the waitlist’s ladder drawn over a graph. Chapter 8 will lean on exactly the mechanics this lesson built: the wrap, the two indices, the $O(1)$ verbs. When you meet the frontier again, it will be wearing this lesson’s bench. The frontier is just the tea-stall line, drawn over a graph.',
   },
 
   {
     kind: 'para',
-    text: 'Set the two disciplines side by side one last time, because the machine runs both and chooses between them every millisecond. The call stack of lesson 4.1 — the guard’s clipboard — pops in reverse order: the most recent check closes first, and that is *correct*, because a return leg belongs to the journey it most recently extended. The print spool and the ready queue serve in arrival order, and that is *correct*, because a job’s wait should not depend on when it happened to be born relative to its neighbours. LIFO for nesting, FIFO for fairness: recursion and queueing are not competing answers but answers to different questions — *what is most recent?* against *what has waited longest?* The craft is matching the discipline to the question, and the machine asks both, constantly.',
+    text: 'Set the two disciplines side by side one last time. The machine runs both and chooses between them every millisecond. The call stack of lesson 4.1 — the guard’s clipboard — pops in reverse order. The most recent check closes first, and that is *correct*, because a return leg belongs to the journey it most recently extended. The print spool and the ready queue serve in arrival order, and that is *correct*, because a job’s wait should not depend on when it happened to be born relative to its neighbours. LIFO for nesting, FIFO for fairness. Recursion and queueing are not competing answers; they are answers to different questions — *what is most recent?* against *what has waited longest?* The craft is matching the discipline to the question. And the machine asks both, constantly. Match the question, choose the structure. That is the craft, and you now own it.',
   },
 
   {
     kind: 'callout',
     tone: 'exam',
     title: 'The GATE lens — circular-queue index traces',
-    text: 'GATE CSE Section 4 examines this lesson’s furniture as a standing family: the circular-queue index trace. The question shows a ring with front and rear — and sometimes a count — runs a sequence of enqueues and dequeues past it, and asks for the after-state: the indices, the count, the seat of a named rider, or the verdict on a fullness test. The attack is always the same three moves. Apply the wrap law on every operation — rear ← (rear + 1) mod 8 on each enqueue, front ← (front + 1) mod 8 on each dequeue. Keep the count honest: down on dequeue, up on enqueue. And test fullness *in the named dialect* — the one-slot sacrifice’s (rear + 1) mod 8 = front against the count dialect’s count = 8. Trace every operation; never answer a wrap question by eyeballing the circle. And when two options disagree only on whether the ring is full, the question is really asking: which dialect?',
+    text: 'GATE CSE Section 4 examines this lesson’s furniture as a standing family: the circular-queue index trace. The question shows a ring with front and rear — and sometimes a count — runs a sequence of enqueues and dequeues past it, and asks for the after-state: the indices, the count, the seat of a named rider, or the verdict on a fullness test. The attack is always the same three moves. Apply the wrap law on every operation — rear ← (rear + 1) mod 8 on each enqueue, front ← (front + 1) mod 8 on each dequeue. Keep the count honest: down on dequeue, up on enqueue. And test fullness *in the named dialect* — the one-slot sacrifice’s (rear + 1) mod 8 = front against the count dialect’s count = 8. Trace every operation. Never answer a wrap question by eyeballing the circle. And when two options disagree only on whether the ring is full, the question is really asking: which dialect?',
   },
 
   {
     kind: 'para',
-    text: 'The queue family is now priced end to end. The line: FIFO, the two one-way ends, $O(1)$ verbs on the ring or on the linked tail. The gate: the deque, both ends live, still $O(1)$. The ladder: the priority queue, the clock demoted to tiebreak — an honest $O(n)$ scan today, and chapter 6’s $O(\\log n)$ promise standing at the door. One thread of chapter 4 remains, and it belongs to the other half of the family: the stack, at work. Lesson 4.3 takes the valley’s fares — the same three numbers arranged two ways, 104 against 64 — and shows the LIFO discipline doing arithmetic no queue can: converting and evaluating expressions in a single pass of one stack. The line boards in order; the stack computes in reverse; the chapter needs both, and now you own the line.',
+    text: 'The queue family is now priced end to end. The line: FIFO, the two one-way ends, $O(1)$ verbs on the ring or on the linked tail. The gate: the deque, both ends live, still $O(1)$. The ladder: the priority queue, the clock demoted to tiebreak — an honest $O(n)$ scan today, and chapter 6’s $O(\\log n)$ promise standing at the door. One thread of chapter 4 remains, and it belongs to the other half of the family: the stack, at work. Lesson 4.3 takes the valley’s fares — the same three numbers arranged two ways, 104 against 64 — and shows the LIFO discipline doing arithmetic no queue can: converting and evaluating expressions in a single pass of one stack. The line boards in order. The stack computes in reverse. The chapter needs both — and now you own the line. Next stop: the stack, at work.',
   },
 
   {
@@ -1973,7 +1973,7 @@ export const blocks42c: Block[] = [
         ],
         answer: 3,
         explain:
-          'The wrap law folds the seat numbers into a circle: after the rider boards seat 7, rear advances by $(7 + 1) \\bmod 8 = 0$, so the next enqueue lands in seat 0, the bench’s first seat — the very join the figure’s wrap arrow draws — option 3. Option 0 forgets the fixed capacity: the array was poured at eight seats and grows nothing; the ring’s whole trick is reusing the seats it already owns. Option 1 freezes the index: the rear advances on every enqueue regardless of fullness — it is the fullness test, not the arithmetic, that would refuse a rider. Option 2 invents a jump: the rear advances exactly one seat, and seat 0 — not seat 1 — is seat 7’s successor; whether that seat is free is the count’s business, never the wrap’s. Option 4 conflates a position with a verdict: rear at 7 says where the next rider would sit; only a dialect’s full test — the sacrifice’s $(\\text{rear} + 1) \\bmod 8 = \\text{front}$ or the count’s count = 8 — says whether the rider may board at all.',
+          'The wrap law folds the seat numbers into a circle. After the rider boards seat 7, rear advances by $(7 + 1) \\bmod 8 = 0$. So the next enqueue lands in seat 0, the bench’s first seat — the very join the figure’s wrap arrow draws — option 3. Option 0 forgets the fixed capacity. The array was poured at eight seats and grows nothing; the ring’s whole trick is reusing the seats it already owns. Option 1 freezes the index. The rear advances on every enqueue regardless of fullness — it is the fullness test, not the arithmetic, that would refuse a rider. Option 2 invents a jump. The rear advances exactly one seat, and seat 0 — not seat 1 — is seat 7’s successor; whether that seat is free is the count’s business, never the wrap’s. Option 4 conflates a position with a verdict. Rear at 7 says where the next rider would sit; only a dialect’s full test — the sacrifice’s $(\\text{rear} + 1) \\bmod 8 = \\text{front}$ or the count’s count = 8 — says whether the rider may board at all.',
       },
       {
         q: 'The ring sits at the pinned state: front = 2, rear = 1, count = 7 — seven riders, seat 1 empty. Which statement is true?',
@@ -1986,7 +1986,7 @@ export const blocks42c: Block[] = [
         ],
         answer: 0,
         explain:
-          'The two fullness tests disagree at exactly this state, and both are internally honest: the sacrifice test fires — $(1 + 1) \\bmod 8 = 2 = \\text{front}$ — so that dialect refuses the next rider with seat 1 standing empty, its sacrificed seat; the count dialect reads count = 7 against full = 8 and seats the rider in seat 1 — option 0. Option 1 promotes one dialect’s price into a law of benches: only the sacrifice dialect caps the ring at 7; the count dialect serves all 8. Option 2 ignores the dialects entirely — fullness is a test an implementation runs, not a fact about seats, and the sacrifice test deliberately fires while a seat is empty. Option 3 invents a lapping rule: rear behind front is the ring’s ordinary wrapped posture — the seated run travels forward from front around to rear — not a fullness condition; the count dialect’s only full test is count = 8. Option 4 inverts the signature: the sacrifice dialect’s emptiness signature is front = rear, indices agreeing; disagreement is precisely what a seated ring looks like.',
+          'The two fullness tests disagree at exactly this state, and both are internally honest. The sacrifice test fires — $(1 + 1) \\bmod 8 = 2 = \\text{front}$ — so that dialect refuses the next rider with seat 1 standing empty: its sacrificed seat. The count dialect reads count = 7 against full = 8 and seats the rider in seat 1 — option 0. Option 1 promotes one dialect’s price into a law of benches. Only the sacrifice dialect caps the ring at 7; the count dialect serves all 8. Option 2 ignores the dialects entirely. Fullness is a test an implementation runs, not a fact about seats — and the sacrifice test deliberately fires while a seat is empty. Option 3 invents a lapping rule. Rear behind front is the ring’s ordinary wrapped posture — the seated run travels forward from front around to rear — not a fullness condition; the count dialect’s only full test is count = 8. Option 4 inverts the signature. The sacrifice dialect’s emptiness signature is front = rear, indices agreeing; disagreement is precisely what a seated ring looks like.',
       },
       {
         q: 'Why is a deque not “a stack glued to a queue”?',
@@ -1999,7 +1999,7 @@ export const blocks42c: Block[] = [
         ],
         answer: 2,
         explain:
-          'A deque’s contract gives every verb to every end: the same bench accepts a pushFront in one breath and a popBack in the next, no end ever anyone’s exclusive property — option 2. Option 0 is the glued picture this lesson dismantled: it fixes each end into one role, one end only boarding and the other only serving, while the true deque lets either end do either job in any order, all four verbs $O(1)$. Option 1 describes a workload, not a structure — using only one end is a choice a caller may make; the contract never seals anything. Option 3 imports the priority queue, the family’s third cousin: its serve consults a key, while the deque’s verbs consult only position. Option 4 mistakes the wrap for a fusion: the indices may hold equal values at empty and at the honest full, but front and rear remain two independent indices guarding two distinct ends throughout.',
+          'A deque’s contract gives every verb to every end. The same bench accepts a pushFront in one breath and a popBack in the next. No end is ever anyone’s exclusive property — option 2. Option 0 is the glued picture this lesson dismantled. It fixes each end into one role, one end only boarding and the other only serving, while the true deque lets either end do either job in any order, all four verbs $O(1)$. Option 1 describes a workload, not a structure. Using only one end is a choice a caller may make; the contract never seals anything. Option 3 imports the priority queue, the family’s third cousin: its serve consults a key, while the deque’s verbs consult only position. Option 4 mistakes the wrap for a fusion. The indices may hold equal values at empty and at the honest full, but front and rear remain two independent indices guarding two distinct ends throughout.',
       },
       {
         q: 'The valley waitlist is kept as an unsorted array of riders, each carrying a tier. What does one serve-the-highest cost, and what does chapter 6 promise instead?',
@@ -2012,7 +2012,7 @@ export const blocks42c: Block[] = [
         ],
         answer: 1,
         explain:
-          'An unsorted array stores no order, and serve-the-highest needs the top of the ladder: any unvisited rider might be the one wanted, so the scan must visit every remaining rider — the full scan, $O(n)$, every serve. Chapter 6’s heap stores just enough order to retire the top in $O(\\log n)$ — option 1. Option 0 invents a convention: an *unsorted* array by definition guarantees nothing about where the top rider sits; and the heap’s contribution is speed, not memory. Option 2 borrows binary search’s price, but halving requires knowing the middle’s rank — sortedness — and the waitlist has none; no comparison can guide a jump into an unsorted layout. Option 3 prices a different strategy — re-sorting per serve — which is not what the naive serve does at all: the scan is one $O(n)$ pass, and the heap’s promise is $O(\\log n)$ per serve, not $O(n \\log n)$. Option 4 describes a cache of the maximum — real, but it survives exactly one serve: after the cached rider leaves, the next serve must rescan, and maintaining such a pointer on every insert is precisely the order-keeping the unsorted array refused.',
+          'An unsorted array stores no order, and serve-the-highest needs the top of the ladder. Any unvisited rider might be the one wanted. So the scan must visit every remaining rider — the full scan, $O(n)$, every serve. Chapter 6’s heap stores just enough order to retire the top in $O(\\log n)$ — option 1. Option 0 invents a convention. An *unsorted* array by definition guarantees nothing about where the top rider sits; and the heap’s contribution is speed, not memory. Option 2 borrows binary search’s price, but halving requires knowing the middle’s rank — sortedness — and the waitlist has none. No comparison can guide a jump into an unsorted layout. Option 3 prices a different strategy — re-sorting per serve — which is not what the naive serve does at all. The scan is one $O(n)$ pass, and the heap’s promise is $O(\\log n)$ per serve, not $O(n \\log n)$. Option 4 describes a cache of the maximum — real, but it survives exactly one serve. After the cached rider leaves, the next serve must rescan, and maintaining such a pointer on every insert is precisely the order-keeping the unsorted array refused.',
       },
       {
         q: 'The ring sits at the pinned state — front = 2, rear = 1, count = 7 — in the count dialect. One dequeue runs, then one enqueue(Jatin). What is the after-state?',
@@ -2025,7 +2025,7 @@ export const blocks42c: Block[] = [
         ],
         answer: 3,
         explain:
-          'Trace the three moves. The dequeue serves the rider at front — seat 2, Chinmay — and advances front to $(2 + 1) \\bmod 8 = 3$. The enqueue then finds count = 6, well under 8, so Jatin boards at seat rear = 1 and rear advances to $(1 + 1) \\bmod 8 = 2$. The count goes 7 → 6 → 7: front = 3, rear = 2, count = 7 — option 3. Option 0 borrows the sacrifice dialect’s capacity: in the count dialect full means count = 8, and seven riders leave one legal seat — the enqueue is not refused. Option 1 sends the enqueue to the wrong seat: enqueues land at rear, seat 1, the empty one — never at the freshly freed seat 2, which rejoins the pool only when rear wraps around to it. Option 2 reverses the dequeue: front advances forward around the circle, $(2 + 1) \\bmod 8 = 3$, never backward — indices rewind only in a deque’s pushFront and popBack. Option 4 gets both indices right and then breaks the census law: the count is maintained on every verb — down on dequeue, up on enqueue — so it ends at 7, not 6.',
+          'Trace the three moves. The dequeue serves the rider at front — seat 2, Chinmay — and advances front to $(2 + 1) \\bmod 8 = 3$. The enqueue then finds count = 6, well under 8. So Jatin boards at seat rear = 1, and rear advances to $(1 + 1) \\bmod 8 = 2$. The count goes 7 → 6 → 7: front = 3, rear = 2, count = 7 — option 3. Option 0 borrows the sacrifice dialect’s capacity. In the count dialect full means count = 8, and seven riders leave one legal seat — the enqueue is not refused. Option 1 sends the enqueue to the wrong seat. Enqueues land at rear, seat 1, the empty one — never at the freshly freed seat 2, which rejoins the pool only when rear wraps around to it. Option 2 reverses the dequeue. Front advances forward around the circle, $(2 + 1) \\bmod 8 = 3$, never backward — indices rewind only in a deque’s pushFront and popBack. Option 4 gets both indices right and then breaks the census law. The count is maintained on every verb — down on dequeue, up on enqueue — so it ends at 7, not 6.',
       },
     ],
   },
@@ -2038,24 +2038,24 @@ export const blocks42c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'The walk, censused. At the tea stall: enqueue(Anaya), enqueue(Bhaskar), enqueue(Chinmay), enqueue(Divya), then one dequeue. Name the rider served, the rider the front query now reads, and the length; then say who the next dequeue serves, and why the FIFO law guarantees it.',
+            q: 'The walk, censused. At the tea stall: enqueue(Anaya), enqueue(Bhaskar), enqueue(Chinmay), enqueue(Divya), then one dequeue. Name the rider served. Name the rider the front query now reads, and the length. Then say who the next dequeue serves — and why the FIFO law guarantees it.',
             solution: [
-              'Take the walk in arrival order: Anaya boards first, then Bhaskar behind her, then Chinmay, then Divya — four enqueues, and the line is the arrival order itself: Anaya → Bhaskar → Chinmay → Divya.',
+              'Take the walk in arrival order. Anaya boards first, then Bhaskar behind her, then Chinmay, then Divya — four enqueues. The line is the arrival order itself: Anaya → Bhaskar → Chinmay → Divya.',
               'So, the dequeue serves the front: Anaya arrived first, has waited longest, and leaves first — the FIFO law in a single move.',
-              'Now, read the state: the front query returns Bhaskar without removing him, and the length query returns 3 — Bhaskar, Chinmay and Divya remain, in arrival order.',
-              'Check the next service: the second dequeue serves Bhaskar — the front always names the longest-waiting rider, and nobody behind him can be served first.',
-              'Hence the census: Anaya served; front reads Bhaskar; length 3; next served Bhaskar — and the line’s whole future is already fixed: Chinmay, then Divya, the arrival order played back to the end.',
+              'Now, read the state: the front query returns Bhaskar without removing him. The length query returns 3 — Bhaskar, Chinmay and Divya remain, in arrival order.',
+              'Check the next service: the second dequeue serves Bhaskar. The front always names the longest-waiting rider, and nobody behind him can be served first.',
+              'Hence the census: Anaya served; front reads Bhaskar; length 3; next served Bhaskar. And the line’s whole future is already fixed: Chinmay, then Divya, the arrival order played back to the end.',
             ],
             answer:
               'Anaya is served; the front reads Bhaskar; the length is 3 — and the next dequeue serves Bhaskar, then Chinmay, then Divya: arrival order is service order.',
           },
           {
-            q: 'The wrap drill. The ring’s rear index stands at seat 7 — the rider for seat 7 has just boarded. Where does the next enqueue land, and what arithmetic sent it there? Then the same question for the front: front = 2 and a dequeue runs — where does front stand after?',
+            q: 'The wrap drill. The ring’s rear index stands at seat 7 — the rider for seat 7 has just boarded. Where does the next enqueue land, and what arithmetic sent it there? Then the same question for the front. front = 2, and a dequeue runs — where does front stand after?',
             solution: [
-              'Take the ring’s one law: every index advance is one step forward, then the mod folds it back — rear ← (rear + 1) mod 8 and front ← (front + 1) mod 8, always.',
-              'So, the next enqueue: rear = 7 gives (7 + 1) mod 8 = 0 — the rider lands in seat 0, the bench’s first seat: the seat after the last seat is the first seat.',
-              'Now, the front’s mirror: front = 2 gives (2 + 1) mod 8 = 3 — after the dequeue, front stands at seat 3, and the rider there is the next served.',
-              'Check the joint: nothing in the wrap depends on who sits where — the arithmetic moves indices, never riders, and it would send rear to seat 0 even if seat 0 were still occupied; the fullness dialects, not the wrap, decide whether a rider may board.',
+              'Take the ring’s one law: every index advance is one step forward, then the mod folds it back. rear ← (rear + 1) mod 8 and front ← (front + 1) mod 8, always.',
+              'So, the next enqueue: rear = 7 gives (7 + 1) mod 8 = 0. The rider lands in seat 0, the bench’s first seat — the seat after the last seat is the first seat.',
+              'Now, the front’s mirror: front = 2 gives (2 + 1) mod 8 = 3. After the dequeue, front stands at seat 3 — and the rider there is the next served.',
+              'Check the joint: nothing in the wrap depends on who sits where. The arithmetic moves indices, never riders — it would send rear to seat 0 even if seat 0 were still occupied. The fullness dialects, not the wrap, decide whether a rider may board.',
               'Hence the two answers: the next enqueue lands at seat 0 by (7 + 1) mod 8 = 0; after a dequeue from front = 2, the front index stands at seat 3 by (2 + 1) mod 8 = 3.',
             ],
             answer:
@@ -2067,25 +2067,25 @@ export const blocks42c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'A fresh ring trace (exam-style). The ring sits at the pinned state — front = 2, rear = 1, count = 7, in the count dialect — with Chinmay at seat 2, Divya at 3, Elango at 4, Farida at 5, Gauri at 6, Harish at 7 and Isha at seat 0. Run: dequeue, dequeue, enqueue(Jatin), enqueue(Kiran). Give front, rear and count after each operation, the seat each named rider takes, and the sacrifice dialect’s verdict on the final state.',
+            q: 'A fresh ring trace (exam-style). The ring sits at the pinned state — front = 2, rear = 1, count = 7, in the count dialect — with Chinmay at seat 2, Divya at 3, Elango at 4, Farida at 5, Gauri at 6, Harish at 7 and Isha at seat 0. Run: dequeue, dequeue, enqueue(Jatin), enqueue(Kiran). Give front, rear and count after each operation. Give the seat each named rider takes. And give the sacrifice dialect’s verdict on the final state.',
             solution: [
-              'Take the starting posture: front = 2, rear = 1, count = 7 — the seated run covers seats 2, 3, 4, 5, 6, 7 and 0, and seat 1 is the one free seat.',
-              'So, the first dequeue serves Chinmay at seat 2: front ← (2 + 1) mod 8 = 3 and count falls to 6 — Divya is now the front, at seat 3.',
-              'Now, the second dequeue serves Divya: front ← (3 + 1) mod 8 = 4, count 5 — the seated run is seats 4, 5, 6, 7, 0: Elango, Farida, Gauri, Harish, Isha.',
-              'Check the enqueues: Jatin boards at rear = 1 — rear ← (1 + 1) mod 8 = 2, count 6 — and Kiran boards at seat 2 — rear ← (2 + 1) mod 8 = 3, count 7.',
-              'Hence the final state: front = 4, rear = 3, count = 7, seat 3 free — Elango (4), Farida (5), Gauri (6), Harish (7), Isha (0), Jatin (1), Kiran (2) — and the sacrifice dialect declares it full once more: (3 + 1) mod 8 = 4 = front, the same posture with a different empty seat.',
+              'Take the starting posture: front = 2, rear = 1, count = 7. The seated run covers seats 2, 3, 4, 5, 6, 7 and 0, and seat 1 is the one free seat.',
+              'So, the first dequeue serves Chinmay at seat 2: front ← (2 + 1) mod 8 = 3 and count falls to 6. Divya is now the front, at seat 3.',
+              'Now, the second dequeue serves Divya: front ← (3 + 1) mod 8 = 4, count 5. The seated run is seats 4, 5, 6, 7, 0: Elango, Farida, Gauri, Harish, Isha.',
+              'Check the enqueues: Jatin boards at rear = 1 — rear ← (1 + 1) mod 8 = 2, count 6. And Kiran boards at seat 2 — rear ← (2 + 1) mod 8 = 3, count 7.',
+              'Hence the final state: front = 4, rear = 3, count = 7, seat 3 free — Elango (4), Farida (5), Gauri (6), Harish (7), Isha (0), Jatin (1), Kiran (2). And the sacrifice dialect declares it full once more: (3 + 1) mod 8 = 4 = front — the same posture with a different empty seat.',
             ],
             answer:
               'After the four operations: front = 4, rear = 3, count = 7, seat 3 free — Jatin at seat 1, Kiran at seat 2 — and the sacrifice test (3 + 1) mod 8 = 4 = front fires FULL again.',
           },
           {
-            q: 'The dialect duel. The ring sits at the pinned state — front = 2, rear = 1, count = 7 — and the rider Jatin steps up to board. Give the one-slot-sacrifice dialect’s verdict with its full arithmetic, and the count dialect’s after-state with its own; then explain why the count dialect’s final posture would be unreadable without the count.',
+            q: 'The dialect duel. The ring sits at the pinned state — front = 2, rear = 1, count = 7 — and the rider Jatin steps up to board. Give the one-slot-sacrifice dialect’s verdict, with its full arithmetic. Give the count dialect’s after-state, with its own. Then explain why the count dialect’s final posture would be unreadable without the count.',
             solution: [
               'Take the arrival once: Jatin waits to board, and the ring’s state is front = 2, rear = 1, count = 7 — seven riders seated, seat 1 empty.',
-              'So, the sacrifice dialect runs its test: full when (rear + 1) mod 8 = front — here (1 + 1) mod 8 = 2, and front = 2 — the test fires, the verdict is FULL, and Jatin is refused with seat 1 standing empty: the sacrificed seat is the price of unambiguous emptiness.',
-              'Now, the count dialect runs its own test: full only when count = 8, and count = 7 — room remains — so Jatin boards: bench[1] ← Jatin, rear ← (1 + 1) mod 8 = 2, count ← 8.',
-              'Check the posture: front = 2, rear = 2, count = 8 — all eight seats served, the ring’s honest full — and front = rear, the very signature of the empty ring.',
-              'Hence the unreadability: with the indices alone, front = rear = 2 could mean zero riders or eight; only the carried count says 8 — the count dialect reaches the sacrifice dialect’s forbidden state precisely because it paid a number to tell the two faces apart.',
+              'So, the sacrifice dialect runs its test: full when (rear + 1) mod 8 = front. Here (1 + 1) mod 8 = 2, and front = 2. The test fires, the verdict is FULL, and Jatin is refused with seat 1 standing empty. The sacrificed seat is the price of unambiguous emptiness.',
+              'Now, the count dialect runs its own test: full only when count = 8, and count = 7 — room remains. So Jatin boards: bench[1] ← Jatin, rear ← (1 + 1) mod 8 = 2, count ← 8.',
+              'Check the posture: front = 2, rear = 2, count = 8 — all eight seats served, the ring’s honest full. And front = rear, the very signature of the empty ring.',
+              'Hence the unreadability: with the indices alone, front = rear = 2 could mean zero riders or eight. Only the carried count says 8. The count dialect reaches the sacrifice dialect’s forbidden state precisely because it paid a number to tell the two faces apart.',
             ],
             answer:
               'Sacrifice: FULL by (1 + 1) mod 8 = 2 = front — Jatin refused, seat 1 empty. Count: Jatin boards seat 1 — front = 2, rear = 2, count = 8, the honest full — a posture the indices alone cannot tell from empty.',
@@ -2098,13 +2098,13 @@ export const blocks42c: Block[] = [
             ],
           },
           {
-            q: 'The waitlist priced. The waitlist holds, in arrival order: Anaya (tier 3), Bhaskar (tier 3), Chinmay (tier 2 — the elderly), Divya (tier 1 — the VIP quota). Serve the waitlist dry from the unsorted array. Give each serve’s scan length, the rider served, the visit total, and the general cost of one serve and of draining n riders.',
+            q: 'The waitlist priced. The waitlist holds, in arrival order: Anaya (tier 3), Bhaskar (tier 3), Chinmay (tier 2 — the elderly), Divya (tier 1 — the VIP quota). Serve the waitlist dry from the unsorted array. Give each serve’s scan length and the rider served. Give the visit total. And give the general cost of one serve and of draining n riders.',
             solution: [
-              'Take the unsorted array’s one guarantee: arrival order and nothing else — no tier order is stored anywhere, so every serve must hunt the top of the ladder by scanning.',
-              'So, serve 1: the scan visits all 4 riders to find tier 1 — Divya is served first, whenever she arrived: the VIP quota boards before the FIFO line.',
-              'Now, serve 2: 3 riders remain — the scan visits 3 and finds tier 2, Chinmay: the elderly board next, still ahead of the line.',
-              'Check serves 3 and 4: 2 visits find Anaya — arrival order breaks the tier-3 tie, since she joined before Bhaskar — and the last rider, Bhaskar, sits alone: 1 visit.',
-              'Hence the total: 4 + 3 + 2 + 1 = 10 visits to drain 4 riders — one serve costs the full scan, $O(n)$, and draining all $n$ riders costs $1 + 2 + \\cdots + n$ visits, quadratic across the drain; chapter 6’s heap will serve each rider in $O(\\log n)$ instead.',
+              'Take the unsorted array’s one guarantee: arrival order and nothing else. No tier order is stored anywhere, so every serve must hunt the top of the ladder by scanning.',
+              'So, serve 1: the scan visits all 4 riders to find tier 1. Divya is served first, whenever she arrived — the VIP quota boards before the FIFO line.',
+              'Now, serve 2: 3 riders remain. The scan visits 3 and finds tier 2, Chinmay — the elderly board next, still ahead of the line.',
+              'Check serves 3 and 4: 2 visits find Anaya — arrival order breaks the tier-3 tie, since she joined before Bhaskar. And the last rider, Bhaskar, sits alone: 1 visit.',
+              'Hence the total: 4 + 3 + 2 + 1 = 10 visits to drain 4 riders. One serve costs the full scan, $O(n)$. Draining all $n$ riders costs $1 + 2 + \\cdots + n$ visits — quadratic across the drain. Chapter 6’s heap will serve each rider in $O(\\log n)$ instead.',
             ],
             answer:
               'Scans 4, 3, 2, 1 — Divya, Chinmay, Anaya, Bhaskar — 10 visits in all; one serve costs $O(n)$, the whole drain is quadratic, and the heap’s promise is $O(\\log n)$ per serve.',
@@ -2115,25 +2115,25 @@ export const blocks42c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'The counter-witness and the census. Price the dequeue three ways at the full bench of eight riders: the naive linear array with front pinned at index 0, the ring, and the linked queue with its tail pointer. Name the counter-witness’s general law, and say what the wrap cured in the drifting layout.',
+            q: 'The counter-witness and the census. Price the dequeue three ways at the full bench of eight riders: the naive linear array with front pinned at index 0, the ring, and the linked queue with its tail pointer. Name the counter-witness’s general law. And say what the wrap cured in the drifting layout.',
             solution: [
-              'Take the naive linear dequeue: the rider at index 0 is served, and the block behind must close ranks — on the full bench of 8 riders, 7 riders are re-seated one seat forward, and in general $n - 1$ shift on every single dequeue: $O(n)$, the shifting-dequeue counter-witness, chapter 2’s ripple reborn inside a queue.',
-              'So, the ring’s dequeue: the rider at front is served and only the index moves — front ← (front + 1) mod 8 — no rider re-seats, whether 3 riders or 8 sit on the bench: $O(1)$, the wrap’s whole gift.',
-              'Now, the drifting layout’s death: refuse the shifting and let front advance, and the array’s head empties while rear climbs — at rear = 7, with seats behind it half-empty, the next enqueue has no legal seat in a plain array; the wrap (7 + 1) mod 8 = 0 cures exactly this, sending rear around to reuse the vacated seats.',
-              'Check the linked queue: the tail pointer holds the rear without a walk — enqueue is two pointer writes, $O(1)$; dequeue is one re-direction at the head, $O(1)$ — the same census as the ring, paid for in a pointer field per rider instead of a fixed capacity.',
-              'Hence the census: naive shifting — $O(n)$ per dequeue, 7 re-seatings at the full bench; ring — $O(1)$ per verb, one read or write plus one index advance; linked — $O(1)$ per verb, a tail pointer buying the enqueue’s freedom from the $O(n)$ walk.',
+              'Take the naive linear dequeue: the rider at index 0 is served, and the block behind must close ranks. On the full bench of 8 riders, 7 riders are re-seated one seat forward — and in general $n - 1$ shift on every single dequeue: $O(n)$, the shifting-dequeue counter-witness, chapter 2’s ripple reborn inside a queue.',
+              'So, the ring’s dequeue: the rider at front is served and only the index moves — front ← (front + 1) mod 8. No rider re-seats, whether 3 riders or 8 sit on the bench: $O(1)$, the wrap’s whole gift.',
+              'Now, the drifting layout’s death: refuse the shifting and let front advance, and the array’s head empties while rear climbs. At rear = 7, with seats behind it half-empty, the next enqueue has no legal seat in a plain array. The wrap (7 + 1) mod 8 = 0 cures exactly this — sending rear around to reuse the vacated seats.',
+              'Check the linked queue: the tail pointer holds the rear without a walk. Enqueue is two pointer writes, $O(1)$. Dequeue is one re-direction at the head, $O(1)$. The same census as the ring — paid for in a pointer field per rider instead of a fixed capacity.',
+              'Hence the census: naive shifting — $O(n)$ per dequeue, 7 re-seatings at the full bench. Ring — $O(1)$ per verb, one read or write plus one index advance. Linked — $O(1)$ per verb, a tail pointer buying the enqueue’s freedom from the $O(n)$ walk.',
             ],
             answer:
               'Naive: 7 shifts, $O(n)$ — the counter-witness, $n - 1$ in general. Ring: one read plus one wrap advance, $O(1)$. Linked: one re-direction at the head and two writes at the tail, $O(1)$ — and the wrap is what cures the drift by reusing the vacated head.',
           },
           {
-            q: 'The machine’s lines. Name the census points where this lesson’s structures run the machine — the printer spool, the operating system’s ready queue, and chapter 8’s graph walk — and for each say which discipline it is and why that discipline is the right one; close by naming the structure lesson 4.1 built that the machine runs against all of them, and the chapter that owns the improvement promised for the waitlist.',
+            q: 'The machine’s lines. Name the census points where this lesson’s structures run the machine — the printer spool, the operating system’s ready queue, and chapter 8’s graph walk. For each, say which discipline it is and why that discipline is the right one. Close by naming the structure lesson 4.1 built that the machine runs against all of them, and the chapter that owns the improvement promised for the waitlist.',
             solution: [
-              'Take the printer spool: pure FIFO — jobs queue in submission order and the printer drains the front; first submitted is first printed, no job jumps, because no job has a reason to.',
-              'So, the ready queue: the runnable processes wait for a core and the scheduler dispatches the front — FIFO within each class, but the classes are priorities, so the real scheduler is a priority queue wearing a queue’s clothes: the interactive tier before the batch tier, whenever its processes arrived.',
-              'Now, chapter 8’s walk: breadth-first search rides a queue — every newly discovered vertex enqueues at the rear, the front vertex is the next visited, and serving the frontier in arrival order is what explores the graph in levels: the level order is the queue’s own order made visible.',
-              'Check the disciplines: the spool wants bounded worst-case waits — FIFO’s guarantee; the scheduler wants importance to outrank arrival — the priority ladder; the graph walk wants discovery order preserved — the plain queue again: one structure per question, none of them interchangeable.',
-              'Hence the standing opposite: the call stack of lesson 4.1 — the guard’s clipboard — pops in reverse order, LIFO for nesting, against these lines’ FIFO for fairness; and the waitlist’s promised improvement, the $O(\\log n)$ heap, is chapter 6’s to deliver, with chapter 5’s trees building the geometry beneath it.',
+              'Take the printer spool: pure FIFO. Jobs queue in submission order and the printer drains the front. First submitted is first printed — no job jumps, because no job has a reason to.',
+              'So, the ready queue: the runnable processes wait for a core and the scheduler dispatches the front. FIFO holds within each class, but the classes are priorities — so the real scheduler is a priority queue wearing a queue’s clothes: the interactive tier before the batch tier, whenever its processes arrived.',
+              'Now, chapter 8’s walk: breadth-first search rides a queue. Every newly discovered vertex enqueues at the rear, and the front vertex is the next visited. Serving the frontier in arrival order is what explores the graph in levels — the level order is the queue’s own order made visible.',
+              'Check the disciplines: the spool wants bounded worst-case waits — FIFO’s guarantee. The scheduler wants importance to outrank arrival — the priority ladder. The graph walk wants discovery order preserved — the plain queue again. One structure per question; none of them interchangeable.',
+              'Hence the standing opposite: the call stack of lesson 4.1 — the guard’s clipboard — pops in reverse order: LIFO for nesting, against these lines’ FIFO for fairness. And the waitlist’s promised improvement, the $O(\\log n)$ heap, is chapter 6’s to deliver — with chapter 5’s trees building the geometry beneath it.',
             ],
             answer:
               'The spool — FIFO for fairness; the ready queue — a priority ladder layered over FIFO classes; chapter 8’s BFS frontier — a plain queue whose order is the level order; against all three stands 4.1’s LIFO call stack, and the heap belongs to chapter 6.',
@@ -2354,40 +2354,40 @@ export const blocks43a: Block[] = [
 
   {
     kind: 'para',
-    text: 'The excursion desk at Amba Valley Junction prices the same hill run twice a week, and twice a week the same three numbers walk across the ticket: the base fare of 40, the ghat-section surcharge of 12, and the two travellers the quote covers. The desk’s board writes the fare two ways, and the two ways are not a style choice. The first reads $(40 + 12) \\times 2$ — the surcharge folded into the base fare per traveller, the whole pair then doubled. The second reads $40 + 12 \\times 2$ — the base fare quoted once for the booking, the surcharge doubled inside it. The same three numbers, and two different fares come out of the window: 104 against 64.',
+    text: 'Let me take you to the excursion desk at Amba Valley Junction. The desk prices the same hill run twice a week. And twice a week, the same three numbers walk across the ticket. What are the three? The base fare of 40. The ghat-section surcharge of 12. And the two travellers the quote covers. The desk’s board writes the fare two ways. The two ways are not a style choice. The first reads $(40 + 12) \\times 2$ — the surcharge folded into the base fare per traveller, and the whole pair then doubled. The second reads $40 + 12 \\times 2$ — the base fare quoted once for the booking, with the surcharge doubled inside it. Same three numbers. Yet two different fares come out of the window: 104 against 64. Can you spot the only difference on the paper? Keep that question in your pocket for one more paragraph.',
   },
 
   {
     kind: 'para',
-    text: 'Walk the arithmetic and the difference is exact. In the first fare the parentheses force the pair: $40 + 12 = 52$, and $52 \\times 2 = 104$. In the second fare the multiplication takes its pair first — the convention we are about to census makes $\\times$ bind before $+$ — so $12 \\times 2 = 24$, and $40 + 24 = 64$. The gap between the two quotes is $104 - 64 = 40$, which is the base fare itself: one pair of curved marks on the paper, worth exactly 40 at this desk. That is the whole lesson in miniature. An expression is not just the numbers it contains; it is the numbers plus a discipline that says which pair forms first. Get the discipline wrong, and the ticket is wrong by the base fare.',
+    text: 'Now walk the arithmetic with me, and watch the difference become exact. In the first fare, the parentheses force the pair: $40 + 12 = 52$, and then $52 \\times 2 = 104$. In the second fare, the multiplication takes its pair first. Why? The convention we are about to census makes $\\times$ bind before $+$. So $12 \\times 2 = 24$, and then $40 + 24 = 64$. Now measure the gap between the two quotes: $104 - 64 = 40$. That gap is the base fare itself! One pair of curved marks on the paper, worth exactly 40 at this desk. That is the whole lesson in miniature. An expression is not just the numbers it holds. It is the numbers plus a discipline — a rule for which pair forms first. Get that rule wrong, and the ticket is wrong by the base fare.',
   },
 
   {
     kind: 'equation',
     latex: '(40 + 12) \\times 2 = 104 \\qquad \\text{against} \\qquad 40 + 12 \\times 2 = 64',
-    note: 'The same three numbers — 40, 12, 2 — and two fares exactly 40 apart. The parentheses are the only difference on the paper.',
+    note: 'The same three numbers — 40, 12, 2 — and two fares exactly 40 apart. Look closely at the two writings: the parentheses are the only difference on the paper.',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The parentheses decide',
-    text: 'Two quotes, one family, three numbers. The expression $(40 + 12) \\times 2$ prices the journey at 104; the expression $40 + 12 \\times 2$ prices it at 64; the difference is 40 — the base fare again. Nothing about the numbers changed between the quotes. What changed was the pairing discipline, and the parentheses are that discipline made visible. A notation is a machine for saying which operation claims which values, and this lesson is about the three machines the craft has built for that job.',
+    text: 'Two quotes, one family, three numbers. The expression $(40 + 12) \\times 2$ prices the journey at 104. The expression $40 + 12 \\times 2$ prices it at 64. The difference is 40 — the base fare again. And here is the strange part: nothing about the numbers changed between the quotes. What changed? The pairing discipline. The parentheses are that discipline made visible. A **notation** — a way of writing a sum that fixes the pairing — is a machine for saying which operation claims which values. This lesson is about the three machines the craft has built for that job.',
   },
 
   {
     kind: 'para',
-    text: 'The form the desk writes on the ticket is called infix notation: the operator — the symbol standing for the operation, such as $+$ or $\\times$ — is written between its two operands, the values it combines. Infix is the human form. It reads the way arithmetic is spoken — “forty plus twelve, all times two” — and it fits a line of handwriting. But the two fares have already shown the form’s honesty: read strictly left to right with no convention, $40 + 12 \\times 2$ could pair either way, 104 or 64, and the paper by itself does not say which. The form is not broken; it is simply unfinished. Every infix reader — a person, a desk clerk, a machine — carries a rulebook that finishes it, and the rulebook has two parts: a precedence table that ranks the operators, and the parentheses that override the table.',
+    text: 'The form the desk writes on the ticket has a name, and two little words come with it. Meet the **operator** — the symbol standing for the operation, such as $+$ or $\\times$. And meet its two **operands** — the values it combines. When the operator is written between its two operands, that form is called **infix notation**. That is the desk’s form: infix. Infix is the human form. It reads the way arithmetic is spoken — “forty plus twelve, all times two” — and it fits a line of handwriting. But the two fares have already shown the form’s weak spot. Read strictly left to right with no convention, $40 + 12 \\times 2$ could pair either way — 104 or 64 — and the paper by itself does not say which. Is the form broken then? No. It is simply unfinished. Every infix reader — a person, a desk clerk, a machine — carries a rulebook that finishes it. The rulebook has two parts: a **precedence** table, which ranks the operators, and the parentheses, which override the table.',
   },
 
   {
     kind: 'para',
-    text: 'A machine could carry the rulebook everywhere, consulting it for every token. The engineers who build arithmetic engines chose a sharper strategy instead: convert the expression once into a form where the order of the tokens alone carries the pairing — no parentheses to match, no table to consult — and then evaluate that form in one straight scan. The order-first form is postfix notation, the operator after its operands; its mirror is prefix notation, the operator before them. The conversion is done by a stack, the evaluation is done by a stack, and this chapter’s law is the trace law: both walks will be drawn as state traces, the stack’s contents named at every step, exactly as lesson 4.1 drew the plate dispenser’s top index and lesson 4.2 drew the ring’s front and rear.',
+    text: 'Could a machine simply carry the rulebook everywhere, consulting it for every **token** — every indivisible piece of the expression: a number, an operator, or a parenthesis? It could. But the engineers who build arithmetic engines chose a sharper strategy. Convert the expression once, into a form where the order of the tokens alone carries the pairing. No parentheses to match. No table to consult. Then evaluate that form in one straight scan. The order-first form is **postfix notation** — the operator rides after its operands. Its mirror is **prefix notation** — the operator rides before them. And who does the work? The conversion is done by a stack. The evaluation is done by a stack too. This chapter’s law is the **trace law**: both walks will be drawn as state traces, with the stack’s contents named at every step — exactly as lesson 4.1 drew the plate dispenser’s top index, and lesson 4.2 drew the ring’s front and rear.',
   },
 
   {
     kind: 'para',
-    text: 'The seat of this lesson inside the chapter is exact. Lesson 4.1 built the stack as a structure: the buffet plate dispenser, one open end, push and pop both $O(1)$, the last-in-first-out discipline the siding reversal and the bracket gate already exercised. Lesson 4.2 built the queue family: the ring, the deque and the waitlist, where the discipline is two ends rather than one. This lesson is the payoff — the stack at work. Nothing new is built here. The whole lesson is the existing discipline exercised on real cargo: the same dispenser from 4.1 now earns a day’s wage converting the desk’s fares and evaluating them. That is why the chapter opened by calling the stack and the queue the first structures whose power is a discipline: here the discipline alone — one open end, last plate served first — turns a human notation into a machine one and a machine one into a fare.',
+    text: 'Where does this lesson sit inside the chapter? The answer is exact. Lesson 4.1 built the stack as a structure: the buffet **plate dispenser** — remember it? One open end. Push and pop both $O(1)$. The last-in-first-out discipline, already exercised by the siding reversal and the bracket gate. Lesson 4.2 built the queue family: the ring, the deque and the waitlist, where the discipline is two ends rather than one. And this lesson is the payoff — the stack at work. Nothing new is built here. The whole lesson is the existing discipline exercised on real cargo: the same dispenser from 4.1 now earns a day’s wage converting the desk’s fares and evaluating them. That is why the chapter opened by calling the stack and the queue the first structures whose power is a discipline. Here the discipline alone — one open end, last plate served first — turns a human notation into a machine one, and a machine one into a fare.',
   },
 
   {
@@ -2395,27 +2395,27 @@ export const blocks43a: Block[] = [
     items: [
       {
         term: 'token',
-        def: 'The expression cut into its indivisible pieces: an operand (a number such as 40), an operator (a symbol such as $+$), or a parenthesis. Every walk in this lesson — conversion and evaluation alike — moves token by token, left to right.',
+        def: 'The expression cut into its smallest indivisible pieces: an operand (a number such as 40), an operator (a symbol such as $+$), or a parenthesis. Every walk in this lesson — conversion and evaluation alike — moves token by token, left to right, one piece at a time.',
       },
       {
         term: 'infix notation',
-        def: 'The operator written between its operands: $40 + 12$. The human form — readable, but ambiguous until a precedence table or a pair of parentheses says which pair forms first.',
+        def: 'The operator written between its two operands: $40 + 12$. The human form — easy to read, but unfinished until a precedence table or a pair of parentheses says which pair forms first.',
       },
       {
         term: 'postfix notation',
-        def: 'The operator written after its operands: $40~12~+$. The machine form — no parentheses needed, because the token order alone fixes the pairing.',
+        def: 'The operator written after its operands: $40~12~+$. The machine form — no parentheses needed, ever, because the token order alone fixes the pairing.',
       },
       {
         term: 'prefix notation',
-        def: 'The operator written before its operands: $+~40~12$. The recursive form — read from the right, or by expanding each operator outward over the two expressions that follow it.',
+        def: 'The operator written before its operands: $+~40~12$. The recursive form — read from the right, or by letting each operator reach outward over the two expressions that follow it.',
       },
       {
         term: 'precedence',
-        def: 'The tier ranking of operators: $+$ and $-$ the low tier, $\\times$ and $\\div$ the high tier, the exponent tier above both. A higher tier binds its pair first; parentheses override every tier.',
+        def: 'The ranking of operators in tiers: $+$ and $-$ the low tier, $\\times$ and $\\div$ the high tier, the exponent tier above both. A higher tier binds its pair first; parentheses override every tier.',
       },
       {
         term: 'associativity',
-        def: 'The tiebreak when two operators share a tier: left to right — $40 - 12 + 2$ pairs as $(40 - 12) + 2$, never as $40 - (12 + 2)$. The exponent tier is the one right-to-right exception: it associates from the right.',
+        def: 'The tiebreak when two operators share a tier: left to right — $40 - 12 + 2$ pairs as $(40 - 12) + 2$, never as $40 - (12 + 2)$. The exponent tier is the one exception that runs the other way: it associates from the right.',
       },
     ],
   },
@@ -2424,12 +2424,12 @@ export const blocks43a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Write the 104 fare all three ways and read each writing on its own terms. Infix: $(40 + 12) \\times 2$ — the parentheses force the pair $40 + 12 = 52$, and the $\\times$ then claims the 52 and the 2 to land 104. Postfix: $40~12~+~2~\\times$ — read left to right, the 40 and the 12 wait, the $+$ claims the two values immediately before it and leaves 52 in their place, the 2 waits, and the $\\times$ claims the whole pair before it, the 52 and the 2, to land 104. Prefix: $\\times~+~40~12~2$ — the operator rides first, so the reading starts at the right or expands by recursion: the inner $+$ claims the 40 and the 12 to make 52, and the outer $\\times$ claims that result and the 2 to land 104. Three writings, one fare, and — this is the point — only the first writing needed a parenthesis.',
+    text: 'Write the 104 fare all three ways, and read each writing on its own terms. Infix: $(40 + 12) \\times 2$. The parentheses force the pair $40 + 12 = 52$, and the $\\times$ then claims the 52 and the 2 to land 104. Postfix: $40~12~+~2~\\times$. Read it left to right. The 40 and the 12 wait. The $+$ claims the two values immediately before it, and leaves 52 in their place. The 2 waits. And the $\\times$ claims the whole pair before it — the 52 and the 2 — to land 104. Prefix: $\\times~+~40~12~2$. Here the operator rides first, so the reading starts at the right, or expands by recursion. The inner $+$ claims the 40 and the 12 to make 52. The outer $\\times$ claims that result and the 2 to land 104. Three writings. One fare. And — this is the whole point — only the first writing needed a parenthesis.',
   },
 
   {
     kind: 'para',
-    text: 'Notice what the machine form leaves out, and why it may. In postfix, no parentheses are ever needed — not for this fare, not for any expression. The order of the tokens alone fixes every pairing, because an operator always claims the two values immediately before it, and nested claims nest naturally: the $+$’s result is one of the $\\times$’s operands. The two fares that differ by 40 in infix are simply two different token orders in postfix: $40~12~+~2~\\times$ against $40~12~2~\\times~+$, the pairing difference flattened into a word-order difference. The prefix form carries the same freedom on its side of the mirror: the 104 fare is $\\times~+~40~12~2$, and the second fare’s mirror writes the $+$ outermost and the $\\times$ before its own pair, $+~40~\\times~12~2$. Two fares that needed a rulebook in infix are two different arrangements of the same five tokens in the machine forms.',
+    text: 'Notice what the machine form leaves out — and why it may. In postfix, no parentheses are ever needed. Not for this fare. Not for any expression, ever. The order of the tokens alone fixes every pairing. Why does that work? Because an operator always claims the two values immediately before it, and nested claims nest naturally: the $+$’s result is one of the $\\times$’s operands. The two fares that differ by 40 in infix are simply two different token orders in postfix. Set them side by side: $40~12~+~2~\\times$ against $40~12~2~\\times~+$. The pairing difference has been flattened into a word-order difference. The prefix form carries the same freedom on its side of the mirror. The 104 fare is $\\times~+~40~12~2$. The second fare’s mirror writes the $+$ outermost and the $\\times$ before its own pair: $+~40~\\times~12~2$. Two fares that needed a rulebook in infix are just two different arrangements of the same five tokens in the machine forms.',
   },
 
   {
@@ -2441,19 +2441,19 @@ export const blocks43a: Block[] = [
 
   {
     kind: 'para',
-    text: 'Why do the machine forms exist at all, when infix reads so naturally? Because reading naturally is not the machine’s task; executing a fixed sequence of cheap moves is. Postfix asks the machine for exactly two behaviours — push an operand, or pop two operands, apply and push the result — and it asks for them in the order the tokens arrive, left to right, the way every input stream is read. Prefix asks for the mirror: a right-to-left scan, or an outside-in recursion — each operator expands over the two expressions that follow it, which is why the form is called the recursive form and why it will return in chapter 5, where expressions become trees. The habit of the craft is to let humans write infix and let machines work postfix, with one conversion in between; that conversion — the shunting yard — is the next section’s whole business.',
+    text: 'Why do the machine forms exist at all, when infix reads so naturally? Because reading naturally is not the machine’s task. Executing a fixed sequence of cheap moves — that is its task. Postfix asks the machine for exactly two behaviours. Push an operand. Or pop two operands, apply the operator, and push the result. And it asks for them in the order the tokens arrive — left to right, the way every input stream is read. Prefix asks for the mirror: a right-to-left scan, or an outside-in recursion — each operator expands over the two expressions that follow it. That is why the form is called the recursive form, and why it will return in chapter 5, where expressions become trees. The habit of the craft is simple. Let humans write infix. Let machines work postfix. Put one conversion in between. That conversion — the **shunting yard** — is the next section’s whole business.',
   },
 
   {
     kind: 'callout',
     tone: 'definition',
     title: 'One definition under the three forms',
-    text: 'An expression is either a single operand, or an operator applied to two expressions. That is the whole grammar — and it is already a tree: every operator is a fork with two branches, and the three notations are only three ways of walking that same fork. Infix walks it between the branches, postfix after both branches, prefix before both branches. Chapter 5 will meet these three walks again under their formal names — the in-order, post-order and pre-order traversals — and this lesson is that census’s close cousin, met early.',
+    text: 'An expression is either a single operand, or an operator applied to two expressions. That is the whole grammar. In five-year-old words: an expression is either one number standing alone, or a joining symbol gluing two smaller expressions together — a fork with two branches. And that fork is already a tiny tree: every operator a fork, every operand a leaf. The three notations are only three ways of walking that same fork. Infix walks it between the branches. Postfix walks it after both branches. Prefix walks it before both branches. Chapter 5 will meet these three walks again under their formal names — the in-order, post-order and pre-order traversals — and this lesson is that census’s close cousin, met early.',
   },
 
   {
     kind: 'para',
-    text: 'Before any walk can happen, the rulebook itself must be on the table. The precedence census ranks the arithmetic operators in tiers. Tier one, the low tier: $+$ and $-$, addition and subtraction — the last to bind. Tier two, the high tier: $\\times$ and $\\div$, multiplication and division — each binds before the low tier. Tier three, above both: the exponent tier, written $a^b$ — it binds first of all, and when exponents stack it associates from the right, the one place the tiebreak runs backwards. This lesson keeps the exponent tier light — named for the census, priced in the algebra book — because the fare desk’s walks never leave the bottom two tiers, and the discipline to be learned is already whole within them.',
+    text: 'Before any walk can happen, the rulebook itself must be on the table. The precedence census — the full count of who outranks whom — ranks the arithmetic operators in tiers. Tier one, the low tier: $+$ and $-$, addition and subtraction. They bind last. Tier two, the high tier: $\\times$ and $\\div$, multiplication and division. Each of them binds before the low tier. Tier three, above both: the exponent tier, written $a^b$. It binds first of all — and when exponents stack, it associates from the right, the one place the tiebreak runs backwards. This lesson keeps the exponent tier light: named for the census, priced in the algebra book. Why so light here? Because the fare desk’s walks never leave the bottom two tiers, and the discipline to be learned is already whole within them.',
   },
 
   {
@@ -2470,24 +2470,24 @@ export const blocks43a: Block[] = [
 
   {
     kind: 'para',
-    text: 'The tiebreak deserves one honest sentence of its own, because it is where the table is silent and readers guess. When two operators share a tier, the left one claims its pair first: $40 - 12 + 2$ is $(40 - 12) + 2$. The guess — that the right pairs first, $40 - (12 + 2)$ — is not a rounding error but a different answer, because subtraction and division are asymmetric: the two orders agree for $+$ and $\\times$, which is precisely why the fare desk’s all-friendly numbers hide the rule until the tiers collide. Division shows the same asymmetry: $40 \\div 2 \\times 12$ pairs left first, $(40 \\div 2) \\times 12$ — never $40 \\div (2 \\times 12)$. The machine forms carry the tiebreak into their token order too, so nothing is lost in conversion: whichever way infix pairs, postfix records it.',
+    text: 'The tiebreak deserves one honest sentence of its own. Why a whole paragraph for it? Because the tier table is silent there, and readers guess. When two operators share a tier, the left one claims its pair first: $40 - 12 + 2$ is $(40 - 12) + 2$. That tiebreak rule has a name — **associativity** — and for these operators it points left to right. The guess — that the right pairs first, $40 - (12 + 2)$ — is not a rounding error. It is a different answer, because subtraction and division are asymmetric: swap the order and the result moves. The two orders agree for $+$ and $\\times$, which is precisely why the fare desk’s all-friendly numbers hide the rule until the tiers collide. Division shows the same asymmetry: $40 \\div 2 \\times 12$ pairs left first, $(40 \\div 2) \\times 12$ — never $40 \\div (2 \\times 12)$. And the machine forms carry the tiebreak into their token order too, so nothing is lost in conversion. Whichever way infix pairs, postfix records it.',
   },
 
   {
     kind: 'para',
-    text: 'Now the second fare’s honesty can be stated precisely. In $40 + 12 \\times 2$ the multiplication binds first — $12 \\times 2 = 24$, then $40 + 24 = 64$ — not because the $\\times$ sits nearer the right, but because its tier is higher. Move the operators and the tier verdict is unchanged; that is what a tier means. So the parentheses in the first fare were never decoration: they were an override, raising the low-tier $+$ above the high-tier $\\times$ for one pairing, and the override has a price on the board — 104 against 64, the base fare 40.',
+    text: 'Now the second fare’s honesty can be stated precisely. In $40 + 12 \\times 2$, the multiplication binds first — $12 \\times 2 = 24$, then $40 + 24 = 64$. Why? Not because the $\\times$ sits nearer the right. Because its tier is higher. Move the operators anywhere you like; the tier verdict is unchanged. That is what a tier means. So the parentheses in the first fare were never decoration. They were an override — raising the low-tier $+$ above the high-tier $\\times$ for one pairing. And the override has a price on the board: 104 against 64, the base fare 40.',
   },
 
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The parentheses were an override, not a decoration',
-    text: 'It is tempting to read $(40 + 12) \\times 2$ as “the natural grouping, made neat with marks”. It is the opposite. The natural grouping — the tier table’s own verdict — is the $\\times$ first: $40 + 12 \\times 2 = 64$. The parentheses exist to overrule the table for one pair, and the overrule costs 40 at this desk. Remove them and the fare is not “unclear”; it is 64, decisively, by the table. What is unclear is only the reader who has not learned the table.',
+    text: 'It is tempting to read $(40 + 12) \\times 2$ as “the natural grouping, made neat with marks”. It is the opposite. The natural grouping — the tier table’s own verdict — is the $\\times$ first: $40 + 12 \\times 2 = 64$. The parentheses exist to overrule the table for one pair. And the overrule costs 40 at this desk. Remove the marks. Is the fare “unclear” then? No. It is 64, decisively, by the table. What is unclear is only the reader who has not learned the table yet.',
   },
 
   {
     kind: 'para',
-    text: 'So the ticket carries numbers, operators and marks that override a table, and a machine reading infix must manage all three at once: which pair, which tier, which parenthesis matches which opener — the very bracket-matching discipline of lesson 4.1’s ticket gate, where every opener was pushed and every closer had to match the popped opener. The craft’s answer is to stop managing at run time. Convert once, into the machine form where the order itself answers every pairing question; then evaluate with no table, no matching, one stack. The converter is called the shunting yard — a railway name, and the valley owns a real one — and it is the next section’s whole business. The evaluator is a single stack walk after that, and together they are this chapter’s argument, made wage-earning: the stack’s discipline, bought in 4.1 for two $O(1)$ verbs, now converts and evaluates the desk’s fares in one pass each.',
+    text: 'So the ticket carries three kinds of things: numbers, operators, and marks that override a table. A machine reading infix must manage all three at once. Which pair? Which tier? Which parenthesis matches which opener? That last question is the very bracket-matching discipline of lesson 4.1’s ticket gate — every opener pushed, every closer forced to match the popped opener. The craft’s answer is to stop managing at run time. Convert once, into the machine form where the order itself answers every pairing question. Then evaluate with no table, no matching, one stack. The converter is called the shunting yard — a railway name, and the valley owns a real one. It is the next section’s whole business. The evaluator is a single stack walk after that. Together they are this chapter’s argument, made wage-earning: the stack’s discipline, bought in 4.1 for two $O(1)$ verbs, now converts and evaluates the desk’s fares in one pass each.',
   },
 ]
 
@@ -2620,12 +2620,12 @@ export const blocks43b: Block[] = [
 
   {
     kind: 'para',
-    text: 'A railway that owns hills owns sidings, and the valley’s junction has a small shunting yard: a stretch of track where an incoming train is re-formed into the order the hill climb demands. The metaphor is exact, so we keep the yard’s name for the algorithm. The incoming train is the infix token stream, read left to right exactly once. The departing train is the output — the postfix form, token by token. And the siding is the operator stack: one open end, last operator in is the first operator out, the plate dispenser of lesson 4.1 hired out to the yard for the day. An operator that cannot leave yet waits on the siding; the whole art of the yard is deciding, at each token, who leaves and who waits.',
+    text: 'A railway that owns hills owns sidings, and the valley’s junction has a small shunting yard. What is a shunting yard? A stretch of track where an incoming train is re-formed into the order the hill climb demands. The metaphor is exact, so we keep the yard’s name for the algorithm. The incoming train is the infix token stream, read left to right exactly once. The departing train is the output — the postfix form, token by token. And the siding is the **operator stack**: one open end, and the last operator in is the first operator out — the plate dispenser of lesson 4.1, hired out to the yard for the day. An operator that cannot leave yet waits on the siding. So the whole art of the yard is deciding, at each token, who leaves and who waits.',
   },
 
   {
     kind: 'para',
-    text: 'The rules are four, and each is one sentence. An operand never waits: numbers go straight from the incoming train to the departing one. An operator waits on the siding — but before it parks, it clears the siding’s top: every waiting operator whose tier is greater than or equal to the incoming tier is popped to the output first, which is exactly how the equal-tier left-to-right tiebreak becomes mechanics. An opener is a wall: it is pushed, and no tier question ever pops it. A closer is the wall’s clock: it pops operators to the output until its own opener surfaces, then discards the pair of marks. And at the end of the input, the siding flushes — top first — onto the departing train. That is the entire algorithm; everything else in this section is watching it work.',
+    text: 'The rules are four, and each is one sentence. Rule one: an operand never waits. Numbers go straight from the incoming train to the departing one. Rule two: an operator waits on the siding — but before it parks, it clears the siding’s top. Every waiting operator whose tier is greater than or equal to the incoming tier is popped to the output first. That is exactly how the equal-tier left-to-right tiebreak becomes mechanics. Rule three: an opener is a wall. It is pushed, and no tier question ever pops it. Rule four: a closer is the wall’s clock. It pops operators to the output until its own opener surfaces, then discards the pair of marks. And at the end of the input, the siding flushes — top first — onto the departing train. That is the entire algorithm. Everything else in this section is just watching it work.',
   },
 
   {
@@ -2647,14 +2647,14 @@ export const blocks43b: Block[] = [
 
   {
     kind: 'example',
-    title: 'Illustration 1. Walk the conversion — (40 + 12) × 2 through the yard',
+    title: 'Illustration 1. Through the yard — (40 + 12) × 2, move by move',
     steps: [
-      'Take the token stream left to right: $(~40~+~12~)~\\times~2$ — an opener, the base fare, a plus, the surcharge, a closer, the multiplier, the travellers: seven tokens.',
-      'So, the opener is pushed to the siding — a wall that will hold the yard open — and the 40, an operand, never waits: the siding holds $(~$, the output train departs with 40.',
-      'Now, the $+$ arrives; beneath it on the siding sits only the opener, and an opener never pops for a tier question, so the $+$ parks: siding $(~+$, while the 12 leaves straight away — output 40 12.',
-      'Check the closer: the $)$ pops the waiting $+$ to the output and discards the opener — siding empty, output 40 12 +. The override has done its work: the pair is on the departing train already.',
-      'Now, the $\\times$ arrives to an empty siding and parks — nothing outranks it, and nothing is waiting to be cleared; the 2 leaves: output 40 12 + 2, siding $\\times$.',
-      'Hence, at the end of the input, the siding flushes top first — the $\\times$ rides to the very end of the train: the departing postfix form is $40~12~+~2~\\times$, the machine form of the 104 fare.',
+      'Take the token stream left to right: $(~40~+~12~)~\\times~2$. Seven tokens in all — an opener, the base fare, a plus, the surcharge, a closer, the multiplier, the travellers.',
+      'So, the opener is pushed to the siding — a wall that will hold the yard open. And the 40, an operand, never waits: the siding holds $(~$, the output train departs with 40.',
+      'Now, the $+$ arrives. Beneath it on the siding sits only the opener, and an opener never pops for a tier question — so the $+$ parks: siding $(~+$. Meanwhile the 12 leaves straight away: output 40 12.',
+      'Check the closer. The $)$ pops the waiting $+$ to the output and discards the opener — siding empty, output 40 12 +. The override has done its work: the pair is already on the departing train.',
+      'Now, the $\\times$ arrives to an empty siding and parks. Nothing outranks it, and nothing is waiting to be cleared. The 2 leaves: output 40 12 + 2, siding $\\times$.',
+      'Hence, at the end of the input, the siding flushes top first. The $\\times$ rides to the very end of the train: the departing postfix form is $40~12~+~2~\\times$, the machine form of the 104 fare.',
     ],
     answer: 'The 104 fare converts as $(40 + 12) \\times 2 \\rightarrow 40~12~+~2~\\times$ — the closer popping the held $+$ is the walk’s pivot.',
   },
@@ -2677,12 +2677,12 @@ export const blocks43b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Read the trace the way the trace law wants: stack by stack, move by move. The $+$ rides the siding for three consecutive moves — pushed at move 3 over the opener, held there through the 12’s departure, released only when the closer arrives at move 5. That is what the pin means by the operator stack holding the low-precedence $+$ open: the opener was a wall, the $+$ waited behind it, and no tier question could touch either. Meanwhile the $\\times$ parks at move 6 and never moves again until the flush — it rides to the end of the train because nothing after it ever asks the siding to clear, and the flush is top-first. The two facts together are the whole conversion: an operator leaves the siding either because a tier question evicts it, or because a closer or the end-flush releases it. There is no third way.',
+    text: 'Read the trace the way the trace law wants: stack by stack, move by move. Watch the $+$ first. It rides the siding for three consecutive moves — pushed at move 3 over the opener, held there through the 12’s departure, released only when the closer arrives at move 5. That is what it means for the operator stack to hold the low-precedence $+$ open: the opener was a wall, the $+$ waited behind it, and no tier question could touch either. Now watch the $\\times$. It parks at move 6 and never moves again until the flush. It rides to the end of the train because nothing after it ever asks the siding to clear — and the flush is top-first. Put the two facts together and you have the whole conversion. An operator leaves the siding for one of two reasons: a tier question evicts it, or a closer or the end-flush releases it. There is no third way.',
   },
 
   {
     kind: 'para',
-    text: 'Now run the same yard on the second fare, the one without parentheses: $40 + 12 \\times 2$. The 40 leaves; the $+$ parks on the empty siding; the 12 leaves — siding $+$, output 40 12, identical so far to its sibling. Then the $\\times$ arrives, and the tier check finally has real work: the siding’s top is the $+$, whose tier is the low tier; the incoming $\\times$ is the high tier. The rule pops waiting operators of tier greater than or equal to the incoming tier — the waiting $+$ is strictly lower — so nothing is evicted, and the $\\times$ parks above it: siding $+~\\times$. The 2 leaves, the input ends, and the flush pops the siding top first: the $\\times$ departs before the $+$. The output train is $40~12~2~\\times~+$ — the machine form of the 64 fare, and the multiply-now-add-late pairing the tier table promised, now baked into token order.',
+    text: 'Now run the same yard on the second fare, the one without parentheses: $40 + 12 \\times 2$. The 40 leaves. The $+$ parks on the empty siding. The 12 leaves. Siding $+$, output 40 12 — identical so far to its sibling. Then the $\\times$ arrives, and the tier check finally has real work. The siding’s top is the $+$, whose tier is the low tier. The incoming $\\times$ is the high tier. And the rule pops waiting operators of tier greater than or equal to the incoming tier. The waiting $+$ is strictly lower — so nothing is evicted, and the $\\times$ parks above it: siding $+~\\times$. The 2 leaves. The input ends. The flush pops the siding top first, and the $\\times$ departs before the $+$. The output train is $40~12~2~\\times~+$ — the machine form of the 64 fare. There it is: the multiply-now-add-late pairing the tier table promised, now baked into token order.',
   },
 
   {
@@ -2703,14 +2703,14 @@ export const blocks43b: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'One pop’s timing, forty rupees',
-    text: 'Put the two traces side by side and the parentheses’ entire work is visible as a single move. In the 104 fare, the closer pops the $+$ early — move 5 — so the $+$ departs before the $\\times$ even arrives. In the 64 fare, no closer exists, so the $+$ waits behind the $\\times$ and departs last. Same three numbers, same yard, same rules; the fares differ by 40 because one pop happened early instead of late. The override never argues with the table — it just re-clocks one pop.',
+    text: 'Put the two traces side by side, and the parentheses’ entire work becomes visible as a single move. In the 104 fare, the closer pops the $+$ early — move 5 — so the $+$ departs before the $\\times$ even arrives. In the 64 fare, no closer exists. So the $+$ waits behind the $\\times$ and departs last. Same three numbers. Same yard. Same rules. Why do the fares differ by 40? Because one pop happened early instead of late. That is all the override ever does — it never argues with the table; it just re-clocks one pop.',
   },
 
   { kind: 'heading', text: 'The evaluation walk — one stack, one scan' },
 
   {
     kind: 'para',
-    text: 'The departing train is now the machine’s input, and the evaluation rule is two sentences long. An operand is pushed onto the operand stack. An operator pops two plates — the first pop is the right operand, the second pop is the left — applies itself, and pushes the one result. That is all. There is no precedence table in this rule, no parentheses to match, no look-ahead: the yard already answered every pairing question, and the postfix order hands the answers over in exactly the sequence the stack wants them. The order-first form and the last-in-first-out stack were made for each other — an operator always arrives immediately after the two values it claims, and those two values are always the two freshest plates.',
+    text: 'The departing train is now the machine’s input. What is the evaluation rule? It is two sentences long. An operand is pushed onto the **operand stack**. An operator pops two plates — the first pop is the right operand, the second pop is the left — applies itself, and pushes the one result. That is all. Now look at what is missing from this rule. No precedence table. No parentheses to match. No look-ahead. The yard already answered every pairing question, and the postfix order hands the answers over in exactly the sequence the stack wants them. The order-first form and the last-in-first-out stack were made for each other. An operator always arrives immediately after the two values it claims — and those two values are always the two freshest plates.',
   },
 
   {
@@ -2728,13 +2728,13 @@ export const blocks43b: Block[] = [
 
   {
     kind: 'example',
-    title: 'Illustration 2. Walk the evaluation — 40 12 + 2 × on the operand stack',
+    title: 'Illustration 2. On the plate stack — 40 12 + 2 ×, token by token',
     steps: [
-      'Take the departing train left to right: $40~12~+~2~\\times$ — three operands and two operators, five tokens, no parentheses anywhere.',
-      'So, the 40 is pushed; the 12 is pushed — the dispenser holds two plates, 40 below, 12 on top, the top index at the second plate.',
-      'Now, the $+$ fires: it pops 12 (the first pop, the right operand) and 40 (the second, the left) and pushes $40 + 12 = 52$ — one plate stands where two stood.',
-      'Check the $\\times$: the 2 is pushed — 52 below, 2 on top — and the $\\times$ pops 2 (right) and 52 (left), pushing $52 \\times 2 = 104$.',
-      'Hence the walk ends with exactly one plate standing: 104 — the same fare the desk’s parentheses priced, reached with no table, no marks to match, one token at a time.',
+      'Take the departing train left to right: $40~12~+~2~\\times$. Three operands and two operators — five tokens, no parentheses anywhere.',
+      'So, the 40 is pushed; the 12 is pushed. The dispenser holds two plates now — 40 below, 12 on top, the top index at the second plate.',
+      'Now, the $+$ fires. It pops 12 (the first pop, the right operand) and 40 (the second, the left) and pushes $40 + 12 = 52$ — one plate stands where two stood.',
+      'Check the $\\times$. The 2 is pushed — 52 below, 2 on top — and the $\\times$ pops 2 (right) and 52 (left), pushing $52 \\times 2 = 104$.',
+      'Hence the walk ends with exactly one plate standing: 104. The same fare the desk’s parentheses priced — reached with no table, no marks to match, one token at a time.',
     ],
     answer: '$40~12~+~2~\\times$ evaluates to 104 — the $+$ collapse to 52 first, the $\\times$ collapse to 104 second, five tokens, one scan.',
   },
@@ -2761,7 +2761,7 @@ export const blocks43b: Block[] = [
 
   {
     kind: 'para',
-    text: 'Now the sibling train, the 64 fare’s machine form: $40~12~2~\\times~+$. The reading is the same two sentences, and the first half is a straight push: 40, then 12, then 2 — three plates standing, 40 at the bottom, 2 at the top, the deepest the dispenser is asked to go in either fare. Then the $\\times$ fires first in this train: it pops 2 (right) and 12 (left) and pushes $12 \\times 2 = 24$ — the stack falls to two plates, 40 below, 24 above. Then the $+$ closes the walk: it pops 24 (right) and 40 (left) and pushes $40 + 24 = 64$. The fare is 64, and the multiply-first pairing that the tier table promised in infix, and the yard baked into token order, has now been executed by a machine that never once consulted a tier.',
+    text: 'Now the sibling train — the 64 fare’s machine form: $40~12~2~\\times~+$. The reading is the same two sentences, and the first half is a straight push. 40, then 12, then 2. Three plates standing: 40 at the bottom, 2 at the top. That is the deepest the dispenser is asked to go in either fare. Then the $\\times$ fires first in this train. It pops 2 (right) and 12 (left) and pushes $12 \\times 2 = 24$ — the stack falls to two plates, 40 below, 24 above. Then the $+$ closes the walk: it pops 24 (right) and 40 (left) and pushes $40 + 24 = 64$. The fare is 64. And notice what just happened: the multiply-first pairing that the tier table promised in infix, and that the yard baked into token order, has been executed by a machine that never once consulted a tier.',
   },
 
   {
@@ -2781,12 +2781,12 @@ export const blocks43b: Block[] = [
     kind: 'callout',
     tone: 'theorem',
     title: 'Postfix needs no parentheses — the two fares are the proof',
-    text: 'The pairing information that infix carries in curved marks, postfix carries in token order, and the two traces just walked are the demonstration. The same three numbers — 40, 12, 2 — pair as “add first, then double” in $40~12~+~2~\\times$ and as “double the surcharge, then add” in $40~12~2~\\times~+$. Two token orders, two fares, 104 against 64. No parentheses appear in either train, and none are needed: for any infix expression whatever, the yard produces exactly one postfix train, and that train pairs exactly as the infix — parentheses included — was meant to. The notation has absorbed the rulebook.',
+    text: 'The pairing information that infix carries in curved marks, postfix carries in token order — and the two traces just walked are the demonstration. The same three numbers — 40, 12, 2 — pair as “add first, then double” in $40~12~+~2~\\times$, and as “double the surcharge, then add” in $40~12~2~\\times~+$. Two token orders. Two fares. 104 against 64. No parentheses appear in either train, and none are needed. For any infix expression whatever, the yard produces exactly one postfix train, and that train pairs exactly as the infix — parentheses included — was meant to. The notation has absorbed the rulebook. That is the whole proof — and you just walked it twice.',
   },
 
   {
     kind: 'para',
-    text: 'The guards close the section honestly. The underflow guard is the 4.1 refusal: a malformed train that asks an operator for plates that are not there — $40~12~+~+$ would have its second $+$ find only the 52 — gets the spring base handed back and the walk stopped; the yard’s output is guaranteed well-formed, so the guard is a fence against bad input, not a daily cost. The overflow guard is the 4.1 capacity: the buffet dispenser holds six plates, and the deepest any fare of this lesson goes is three — the fixed-capacity honesty of chapter 2’s array is priced here in plates, and the desk’s arithmetic does not come close to the ceiling. What the two walks cost in scans is the next section’s census, and it is the chapter’s cleanest number.',
+    text: 'The guards close the section honestly. First guard: underflow — the 4.1 refusal. A malformed train that asks an operator for plates that are not there gets the spring base handed back and the walk stopped. Take $40~12~+~+$: its second $+$ would find only the 52 standing. But the yard’s output is guaranteed well-formed, so this guard is a fence against bad input, not a daily cost. Second guard: overflow — the 4.1 capacity. The buffet dispenser holds six plates, and the deepest any fare of this lesson goes is three. The fixed-capacity honesty of chapter 2’s array is priced here in plates, and the desk’s arithmetic does not come close to the ceiling. What the two walks cost in scans is the next section’s census, and it is the chapter’s cleanest number.',
   },
 ]
 
@@ -3013,12 +3013,12 @@ export const blocks43c: Block[] = [
 
   {
     kind: 'para',
-    text: 'What did the two walks cost? The census is the chapter’s cleanest number. Take the 104 fare’s train, $40~12~+~2~\\times$, and count: five tokens, and every one of them is touched exactly once. The 40 is read and pushed; the 12 is read and pushed; the $+$ is read, pops twice and pushes once; the 2 is read and pushed; the $\\times$ is read, pops twice and pushes once; the walk ends. No token is ever re-read, no token is skipped, no look-ahead peers past the current token, and nothing scans backwards to find a mark it passed. One pass, $n$ tokens, $O(n)$ — and this is not a property of the fare but of the form: any well-formed postfix train, of any length, evaluates in exactly one single scan.',
+    text: 'What did the two walks cost? The census is the chapter’s cleanest number. Take the 104 fare’s train, $40~12~+~2~\\times$, and count with me. Five tokens — and every one of them is touched exactly once. The 40 is read and pushed. The 12 is read and pushed. The $+$ is read, pops twice and pushes once. The 2 is read and pushed. The $\\times$ is read, pops twice and pushes once. The walk ends. No token is ever re-read. No token is skipped. No look-ahead peers past the current token. Nothing scans backwards to find a mark it passed. One pass, $n$ tokens, $O(n)$. And this is not a property of the fare — it is a property of the form. Any well-formed postfix train, of any length, evaluates in exactly one single scan.',
   },
 
   {
     kind: 'para',
-    text: 'The discipline is what removes the re-scan, and it is worth saying precisely how. A machine handed raw infix faces two questions at every operator: which pair do I claim, and where is my matching parenthesis if I have one — and both questions, answered by scanning, cost look-ahead or a second pass: find the highest-tier operator, evaluate its pair, then hunt the next, or dive to the innermost bracket and climb back out. Postfix has already answered both questions before the machine starts, because the yard wrote the answers into the order of the tokens: the pair is always the two freshest plates, and there are no brackets to match because none exist. What carries the memory of unfinished work is the stack — the pending left operand waits on a plate while the right operand is still being read, and last-in-first-out serving is exactly the order the pending work must be resumed in. The notation pays the bookkeeping cost up front, at conversion time, and the evaluation collects it as a single pass.',
+    text: 'The discipline is what removes the re-scan, and it is worth saying precisely how. Picture a machine handed raw infix. At every operator it faces two questions. Which pair do I claim? And where is my matching parenthesis, if I have one? Answering either question by scanning costs look-ahead or a second pass. Find the highest-tier operator, evaluate its pair, then hunt the next. Or dive to the innermost bracket and climb back out. Postfix has already answered both questions before the machine starts. How? The yard wrote the answers into the order of the tokens. The pair is always the two freshest plates. And there are no brackets to match, because none exist. So who carries the memory of unfinished work? The stack. The pending left operand waits on a plate while the right operand is still being read — and last-in-first-out serving is exactly the order the pending work must be resumed in. The notation pays the bookkeeping cost up front, at conversion time, and the evaluation collects it as a single pass.',
   },
 
   {
@@ -3029,22 +3029,22 @@ export const blocks43c: Block[] = [
       {
         label: 'The token census',
         formula: 'n = 3 + 2 = 5',
-        explanation: 'Three operands (40, 12, 2) and two operators ($+$, $\\times$): five tokens, each touched exactly once — the pass is single by construction.',
+        explanation: 'Three operands (40, 12, 2) and two operators ($+$, $\\times$). Five tokens in all, and each is touched exactly once — the pass is single by construction.',
       },
       {
         label: 'The push census',
         formula: '3 + 2 = 5 \\text{ pushes}',
-        explanation: 'Three operand pushes — the 40, the 12 and the 2 — plus one result push per operator: the 52 and the 104. Every push is one $O(1)$ verb.',
+        explanation: 'Three operand pushes — the 40, the 12 and the 2 — plus one result push per operator: the 52 and the 104. Every push is one $O(1)$ verb, one small move of the open end.',
       },
       {
         label: 'The pop census',
         formula: '2 \\times 2 = 4 \\text{ pops}',
-        explanation: 'Each operator pops exactly two plates: the $+$ pops 12 and 40, the $\\times$ pops 2 and 52. Four pops, each $O(1)$, never reaching the spring base.',
+        explanation: 'Each operator pops exactly two plates. The $+$ pops 12 and 40; the $\\times$ pops 2 and 52. Four pops in all, each $O(1)$ — and never once reaching the spring base.',
       },
       {
         label: 'The census total',
         formula: '5 + 4 = 9 \\text{ stack moves}',
-        explanation: 'Nine moves of the open end for five tokens — and the general law is visible in the counting: $k$ operands mean $k - 1$ operators, so the plates fall from $k$ to exactly one, the fare.',
+        explanation: 'Nine moves of the open end for five tokens. And the general law is visible right in the counting: $k$ operands mean $k - 1$ operators, so the plates fall from $k$ to exactly one — the fare.',
       },
     ],
     result: 'One pass, five tokens, nine $O(1)$ stack moves — the evaluation is $O(n)$, and no token is ever re-read: the single-scan census.',
@@ -3054,41 +3054,41 @@ export const blocks43c: Block[] = [
     kind: 'formula',
     name: 'The single-scan law',
     latex: '\\text{one pass} \\; = \\; n \\text{ tokens} \\times 1 \\text{ touch each} \\; = \\; O(n)',
-    note: 'The evaluation reads the train once, left to right: one push per operand, two pops and one push per operator. The census counts touches, and the touches never outnumber the tokens.',
+    note: 'The evaluation reads the train once, left to right. One push per operand. Two pops and one push per operator. The census counts touches — and the touches never outnumber the tokens.',
   },
 
   {
     kind: 'para',
-    text: 'The same census prices the conversion. The shunting yard reads the infix stream once, left to right, one siding push or one output append per token — plus, for each operator, the tier-clearing pops whose total still never exceeds the number of operators pushed, since every operator is popped exactly once wherever it goes. One pass in, one pass out: the whole discipline — parentheses, tiers, tiebreaks — is settled between two linear scans, and the fare is priced after $O(n)$ work end to end. This is the quiet argument of the chapter at its loudest: the stack’s two verbs, bought for $O(1)$ apiece in lesson 4.1, here assemble into a full notation pipeline that never once needs the array’s shift or the list’s walk — the open end alone carries an entire grammar.',
+    text: 'The same census prices the conversion. The shunting yard reads the infix stream once, left to right. One siding push or one output append per token — plus, for each operator, the tier-clearing pops. And the total of those pops still never exceeds the number of operators pushed, since every operator is popped exactly once wherever it goes. One pass in, one pass out. The whole discipline — parentheses, tiers, tiebreaks — is settled between two linear scans, and the fare is priced after $O(n)$ work end to end. This is the quiet argument of the chapter at its loudest. The stack’s two verbs, bought for $O(1)$ apiece in lesson 4.1, here assemble into a full notation pipeline — one that never once needs the array’s shift or the list’s walk. The open end alone carries an entire grammar.',
   },
 
   {
     kind: 'callout',
     tone: 'exam',
     title: 'Examination style — the convert-and-evaluate families',
-    text: 'Under the CSE Section 4 line — Programming and Data Structures — the expression families are standing, and they come in three shapes. Shape one, the conversion trace: given an infix expression, the siding (operator stack) is asked for after a named token — the exam’s favourite moment is just after a closer, when a held operator has just been popped to the output. Shape two, the evaluation trace: given a postfix train, the plate stack is asked for after each token, and the freshest collapses — 52, then 104 — are the expected working. Shape three, the state question: which form results, or what the output reads at the end — the two fare trains 40 12 + 2 × and 40 12 2 × + are the two answers between which every distractor is built. The habit this lesson drills is the one the chapter has drilled throughout: draw the trace, move by move; the eye that trusts adjacency instead of the stack’s after-state is the exam’s prey.',
+    text: 'Under the CSE Section 4 line — Programming and Data Structures — the expression families are standing, and they come in three shapes. Shape one, the conversion trace: given an infix expression, the exam asks for the siding (operator stack) after a named token. The exam’s favourite moment is just after a closer, when a held operator has just been popped to the output. Shape two, the evaluation trace: given a postfix train, the exam asks for the plate stack after each token, and the freshest collapses — 52, then 104 — are the expected working. Shape three, the state question: which form results, or what the output reads at the end. The two fare trains 40 12 + 2 × and 40 12 2 × + are the two answers between which every distractor is built. The habit this lesson drills is the one the chapter has drilled throughout: draw the trace, move by move. The eye that trusts adjacency instead of the stack’s after-state is the exam’s prey.',
   },
 
   {
     kind: 'para',
-    text: 'The expressions seat also closes a set of cousins that chapter 4 has been quietly assembling. The bracket gate of lesson 4.1 — every opener pushed, every closer forced to match the popped opener — is the yard’s closer in miniature: the same push-opener, pop-at-closer discipline, minus the tiers. The call stack — the guard’s clipboard, each boarding check pushed and popped in reverse order on the return leg — is the recursion that the prefix form invites and chapter 5 will formalise. The siding reversal — four coaches pushed M1 M2 M3 M4 and popped M4 M3 M2 M1, eight moves — is the LIFO law in its barest form, the law that both this lesson’s stacks have now put on wages. And the language libraries that the C and Java books catalog ship a stack near the front of every collection hierarchy for exactly this reason: expression work is the oldest wage the stack earns.',
+    text: 'The expressions seat also closes a set of cousins that chapter 4 has been quietly assembling. First cousin: the bracket gate of lesson 4.1 — every opener pushed, every closer forced to match the popped opener. That is the yard’s closer in miniature: the same push-opener, pop-at-closer discipline, minus the tiers. Second cousin: the call stack — the guard’s clipboard, each boarding check pushed and popped in reverse order on the return leg. That is the recursion the prefix form invites, and chapter 5 will formalise it. Third cousin: the siding reversal — four coaches pushed M1 M2 M3 M4 and popped M4 M3 M2 M1, eight moves. That is the LIFO law in its barest form, the law that both this lesson’s stacks have now put on wages. And why do the language libraries that the C and Java books catalog ship a stack near the front of every collection hierarchy? For exactly this reason: expression work is the oldest wage the stack earns.',
   },
 
   {
     kind: 'para',
-    text: 'The deepest cousin is still ahead, and it deserves naming forward. Return to the recursive definition the lesson opened with: an expression is an operand, or an operator applied to two expressions. Draw that definition — every operator a fork, every operand a leaf — and the 104 fare becomes a small tree: $+$ over 40 and 12, $\\times$ over that fork and the 2. Walk the tree with the operator between its branches and you write infix; with the operator after both branches, postfix; before both branches, prefix. Chapter 5 will give these three walks their formal names — the in-order, post-order and pre-order traversals — and will find the same census waiting there: one walk, each node touched once. The traversal census is this lesson’s close cousin, and the expression tree is the door: what this chapter converted with a stack, the next chapter will simply see as a shape.',
+    text: 'The deepest cousin is still ahead, and it deserves naming forward. Return to the recursive definition the lesson opened with: an expression is an operand, or an operator applied to two expressions. Now draw that definition — every operator a fork, every operand a leaf. The 104 fare becomes a small tree: $+$ over 40 and 12, $\\times$ over that fork and the 2. Walk the tree with the operator between its branches, and you write infix. With the operator after both branches — postfix. Before both branches — prefix. Chapter 5 will give these three walks their formal names — the in-order, post-order and pre-order traversals. And it will find the same census waiting there: one walk, each node touched once. The traversal census is this lesson’s close cousin, and the expression tree is the door. What this chapter converted with a stack, the next chapter will simply see as a shape.',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The doorstep to chapter 5',
-    text: 'This is the last content lesson of the unit, and it ends one step from a bigger structure. The three notations of this lesson are the three traversals of one expression tree; the shunting yard is a stack walking that tree’s infix shadow; the evaluation is a stack walking its postfix shadow. Chapter 5 builds the tree itself — the hierarchy the valley’s station map has hinted at all along — and its traversal census will price the walks this chapter has already run. The reader who can trace the siding and the plate stack has, without noticing, learned to trace a tree.',
+    text: 'This is the last content lesson of the unit, and it ends one step from a bigger structure. The three notations of this lesson are the three traversals of one expression tree. The shunting yard is a stack walking that tree’s infix shadow. The evaluation is a stack walking its postfix shadow. Chapter 5 builds the tree itself — the hierarchy the valley’s station map has hinted at all along — and its traversal census will price the walks this chapter has already run. Here is the quiet surprise: the reader who can trace the siding and the plate stack has, without noticing, learned to trace a tree.',
   },
 
   {
     kind: 'para',
-    text: 'So the unit closes. Three stations, three named edges: lesson 4.1 gave the stack — the plate dispenser, the LIFO discipline, one open end at $O(1)$; lesson 4.2 gave the queue family — the ring, the deque and the waitlist, the discipline of two ends; this lesson gave the stack at work — the fare expressions converted and evaluated in one pass each, the precedence of a table turned into the order of a train. The next lesson is the unit review, which re-runs every witness on one plate: the plate walk and the ring wrap, the overflow and underflow refusals, the fares 104 and 64, and the traces this lesson has pinned. Beyond the review waits chapter 5 and the trees — the structure that both stacks of this chapter have been walking all along without saying so.',
+    text: 'So the unit closes. Three stations, three named edges. Lesson 4.1 gave the stack — the plate dispenser, the LIFO discipline, one open end at $O(1)$. Lesson 4.2 gave the queue family — the ring, the deque and the waitlist, the discipline of two ends. And this lesson gave the stack at work — the fare expressions converted and evaluated in one pass each, the precedence of a table turned into the order of a train. The next lesson is the unit review, which re-runs every witness on one plate: the plate walk and the ring wrap, the overflow and underflow refusals, the fares 104 and 64, and the traces this lesson has pinned. Beyond the review waits chapter 5 and the trees — the structure that both stacks of this chapter have been walking all along, without saying so.',
   },
 
   {
@@ -3096,7 +3096,7 @@ export const blocks43c: Block[] = [
     title: 'Check yourself',
     items: [
       {
-        q: 'The fare desk feeds ( 40 + 12 ) × 2 through the shunting yard. What leaves the yard, and what does the siding hold at the moment the closer ) arrives?',
+        q: 'The fare desk feeds ( 40 + 12 ) × 2 through the shunting yard. What train leaves the yard — and what does the siding hold at the moment the closer ) arrives?',
         options: [
           'The output is 40 12 + 2 × — at the closer the siding holds ( +, and the closer pops the + to the output before discarding the opener',
           'The output is 40 12 2 × + — the yard re-orders by tier alone, so the high-tier × always departs first, parentheses or not',
@@ -3106,10 +3106,10 @@ export const blocks43c: Block[] = [
         ],
         answer: 0,
         explain:
-          'The trace is pinned move by move: the opener is pushed, the 40 leaves, the $+$ parks over the opener, the 12 leaves, and at the closer the siding reads $(~+$ — the closer pops the $+$ to the output and discards the opener; the $\\times$ then parks on the empty siding and rides to the end at the flush, so the departing train is $40~12~+~2~\\times$. Option 1 quotes the no-parentheses fare’s output — in $40 + 12 \\times 2$ there is no closer at all, and the $+$ waits behind the $\\times$ to the very flush; the closer’s early pop is precisely what the parentheses buy. Option 2 quotes the prefix form — the yard emits an operator only after the operands it claims have already left, never before; the operator-first form is a different walk altogether. Option 3 has the right output but the wrong siding: the token order is $(~40~+~12~)~\\times~2$, so at the closer the $\\times$ has not even arrived — the siding holds only the $(~+$ pair. Option 4 leaves the $+$ where infix keeps it — the whole point of the yard is that waiting is done on the siding and departure is done in order, so an operator never re-enters the middle of the output.',
+          'The trace is pinned move by move, so read it like a story. The opener is pushed. The 40 leaves. The $+$ parks over the opener. The 12 leaves. And at the closer, the siding reads $(~+$ — the closer pops the $+$ to the output and discards the opener. The $\\times$ then parks on the empty siding and rides to the end at the flush. So the departing train is $40~12~+~2~\\times$. Option 1 quotes the no-parentheses fare’s output — but in $40 + 12 \\times 2$ there is no closer at all, and the $+$ waits behind the $\\times$ to the very flush. The closer’s early pop is precisely what the parentheses buy. Option 2 quotes the prefix form — a different walk altogether. The yard emits an operator only after the operands it claims have already left, never before. Option 3 has the right output but the wrong siding: the token order is $(~40~+~12~)~\\times~2$, so at the closer the $\\times$ has not even arrived — the siding holds only the $(~+$ pair. Option 4 leaves the $+$ where infix keeps it. But the whole point of the yard is this: waiting is done on the siding, and departure is done in order. An operator never re-enters the middle of the output.',
       },
       {
-        q: 'The machine runs 40 12 2 × + on the operand stack. Which trace is the honest one?',
+        q: 'The machine runs 40 12 2 × + on the operand stack. Which trace tells the truth?',
         options: [
           'Push 40, push 12, push 2; the leftmost operator + fires first, popping 12 and 40 and pushing 52; then × pops 2 and 52 and pushes 104 — the fare 104',
           'Read right to left: the + is met first, on an empty stack, and its pops hit the spring base — the 4.1 underflow refusal; the fare never lands',
@@ -3119,10 +3119,10 @@ export const blocks43c: Block[] = [
         ],
         answer: 2,
         explain:
-          'Postfix is scanned left to right, and an operator fires the moment it is read: the $\\times$ is read before the $+$ in this train, so it fires first, popping its two freshest plates — 2 and 12 — and pushing $12 \\times 2 = 24$; the $+$ then pops 24 and 40 and pushes $40 + 24 = 64$. Option 0 is the infix reflex — evaluating operators in their left-to-right written order — but the $+$ is written after the $\\times$ here, and that trace lands 104, the other fare’s value on the wrong train. Option 1 names the right refusal for the wrong form: the right-to-left scan belongs to prefix, and run on a postfix train backwards it meets the $+$ first on an empty stack — the underflow the 4.1 dispenser refuses, which is why direction is part of the form. Option 3 denies the form’s whole sale — the pairing is already in the order, which is exactly why postfix needs no parentheses; refusing would be the infix machine’s predicament, not the postfix machine’s. Option 4 double-spends plates: the 12 was consumed by the $\\times$’s pop — popped plates leave the stack — so at the $+$ the siding holds 40 and 24, not 40 and 12, and the honest close is $40 + 24 = 64$.',
+          'Postfix is scanned left to right, and an operator fires the moment it is read. In this train the $\\times$ is read before the $+$, so it fires first. It pops its two freshest plates — 2 and 12 — and pushes $12 \\times 2 = 24$. The $+$ then pops 24 and 40 and pushes $40 + 24 = 64$. Option 0 is the infix reflex — evaluating operators in their written left-to-right order. But here the $+$ is written after the $\\times$, and that trace lands 104 — the other fare’s value, on the wrong train. Option 1 names the right refusal for the wrong form. The right-to-left scan belongs to prefix. Run backwards on a postfix train, it meets the $+$ first on an empty stack — the underflow the 4.1 dispenser refuses. That is why direction is part of the form. Option 3 denies the form’s whole sale. The pairing is already in the order — exactly why postfix needs no parentheses; refusing would be the infix machine’s predicament, not the postfix machine’s. Option 4 double-spends plates. The 12 was consumed by the $\\times$’s pop — popped plates leave the stack — so at the $+$ the siding holds 40 and 24, not 40 and 12. The honest close is $40 + 24 = 64$.',
       },
       {
-        q: 'The desk prices 40 + 12 × 2 — no parentheses. What does the expression mean, and what were the parentheses doing in the sibling fare (40 + 12) × 2?',
+        q: 'The desk prices 40 + 12 × 2 — no parentheses this time. What does the expression mean? And what were the parentheses doing in the sibling fare (40 + 12) × 2?',
         options: [
           'It means (40 + 12) × 2 = 104 — the leftmost pair binds first, and the parentheses merely confirmed what left-to-right reading already does',
           'It means 104 as well — the same three numbers must price the same journey; the parentheses were a style choice on the board',
@@ -3132,10 +3132,10 @@ export const blocks43c: Block[] = [
         ],
         answer: 4,
         explain:
-          'The tier table is decisive: $\\times$ is the high tier and $+$ the low, so $12 \\times 2 = 24$ pairs first and $40 + 24 = 64$; the parentheses in $(40 + 12) \\times 2$ were an override raising the $+$ above the $\\times$ for one pairing, worth exactly $104 - 64 = 40$ at this desk. Option 0 invokes a left-to-right law that does not exist across tiers — the tiebreak only applies within one tier, and precedence outranks position between tiers, which is why $40 - 12 + 2$ pairs left but $40 + 12 \\times 2$ does not. Option 1 denies the board’s own arithmetic: the same three numbers price two different pairings, 104 and 64 — the gap is the lesson’s opening witness, not a bookkeeping error. Option 2 lands the right value by the wrong law — position is irrelevant: written $12 \\times 2 + 40$, the $\\times$ still binds first, because the tier, not the seat, decides. Option 3 is self-defeating — if the tier table paired both writings the same way, the parentheses would have nothing to override and both fares would read 64; the 104 on the board proves the override worked.',
+          'The tier table is decisive. $\\times$ is the high tier, $+$ the low tier, so $12 \\times 2 = 24$ pairs first and $40 + 24 = 64$. The parentheses in $(40 + 12) \\times 2$ were an override — raising the $+$ above the $\\times$ for one pairing — and the override is worth exactly $104 - 64 = 40$ at this desk. Option 0 invokes a left-to-right law that does not exist across tiers. The tiebreak only applies within one tier, and precedence outranks position between tiers. That is why $40 - 12 + 2$ pairs left but $40 + 12 \\times 2$ does not. Option 1 denies the board’s own arithmetic. The same three numbers price two different pairings, 104 and 64. The gap is the lesson’s opening witness, not a bookkeeping error. Option 2 lands the right value by the wrong law — position is irrelevant. Written $12 \\times 2 + 40$, the $\\times$ still binds first, because the tier, not the seat, decides. Option 3 is self-defeating: if the tier table paired both writings the same way, the parentheses would have nothing to override, and both fares would read 64. The 104 on the board proves the override worked.',
       },
       {
-        q: 'During the evaluation of 40 12 + 2 ×, how deep does the operand stack get, and when?',
+        q: 'During the evaluation of 40 12 + 2 ×, how deep does the plate stack get — and exactly when?',
         options: [
           'Three plates — all three numbers are pushed before any operator fires, the same shape as the sibling train',
           'One plate — the stack only ever holds the running result, each operator consuming both plates the moment it arrives',
@@ -3145,10 +3145,10 @@ export const blocks43c: Block[] = [
         ],
         answer: 4,
         explain:
-          'The trace prices the ceiling exactly: push 40, push 12 — depth 2 — the $+$ collapses them into one plate, 52; push 2 — depth 2 again — the $\\times$ collapses into 104. The ceiling is two plates, touched at two distinct moments, because an operator must find both its plates already standing when it arrives. Option 0 describes the sibling train $40~12~2~\\times~+$, where all three operands genuinely wait before the $\\times$ fires — in this train the $+$ fires after only two pushes. Option 1 denies the holding: between an operator’s arrival and its left operand’s use, the pending value must sit somewhere, and that somewhere is the plate under the top — depth 2 is structural, not incidental. Option 2 has the census half right and forgets the second visit: after the collapse to 52, the 52 waits on the stack while the 2 is pushed on top of it. Option 3 confuses the stack with the stream — five tokens are read one at a time, and operators are verbs, not plates; they take no berth at all.',
+          'The trace prices the ceiling exactly. Push 40, push 12 — depth 2. The $+$ collapses them into one plate, 52. Push 2 — depth 2 again. The $\\times$ collapses into 104. So the ceiling is two plates, touched at two distinct moments — because an operator must find both its plates already standing when it arrives. Option 0 describes the sibling train $40~12~2~\\times~+$, where all three operands genuinely wait before the $\\times$ fires. In this train the $+$ fires after only two pushes. Option 1 denies the holding. Between an operator’s arrival and its left operand’s use, the pending value must sit somewhere — and that somewhere is the plate under the top. Depth 2 is structural, not incidental. Option 2 has the census half right and forgets the second visit: after the collapse to 52, the 52 waits on the stack while the 2 is pushed on top of it. Option 3 confuses the stack with the stream — five tokens are read one at a time, and operators are verbs, not plates. They take no berth at all.',
       },
       {
-        q: 'The single-scan census: why is postfix evaluation one pass, O(n), with no token re-read?',
+        q: 'The single-scan census: why does postfix evaluation take one pass, O(n), and never re-read a token?',
         options: [
           'Because push and pop are O(1) — the top index moves one step per operation, so even a method that re-read tokens would stay fast',
           'Because the pairing is pre-computed into the token order — each of the five tokens is touched exactly once, an operand one push, an operator two pops and one push; the stack holds the pending work so the scan never looks back',
@@ -3158,7 +3158,7 @@ export const blocks43c: Block[] = [
         ],
         answer: 1,
         explain:
-          'The order-first form is the whole trick: an operator always arrives immediately after the two values it claims, so the machine needs no look-ahead to find a pair and no re-scan to match a parenthesis — infix’s two expensive questions are both already answered, and the stack remembers the pending left values between answers. So the five tokens cost five touches — three operand pushes, and two operators at two pops and one push each — one pass, $O(n)$. Option 0 states a true half: the $O(1)$ verbs make each move cheap, but cheap moves do not make a census — a method that re-read its tokens would take many cheap steps per token, and the pass count is precisely what the census measures. Option 2 misreads a general law as a small-number accident — the single scan holds for a train of any length, a hundred tokens or a million; the fare is only the illustration. Option 3 invents a direction the walk never uses — postfix reads left to right, and the right-to-left discipline belongs to the prefix form. Option 4 double-counts nothing into free: the yard is itself one $O(n)$ pass and the evaluation another — each walk is cheap because each is single-scan, not because either is free.',
+          'The order-first form is the whole trick. An operator always arrives immediately after the two values it claims. So the machine needs no look-ahead to find a pair, and no re-scan to match a parenthesis. Infix’s two expensive questions are both already answered — and the stack remembers the pending left values between answers. Count the cost: the five tokens cost five touches. Three operand pushes. Two operators at two pops and one push each. One pass, $O(n)$. Option 0 states a true half: the $O(1)$ verbs make each move cheap. But cheap moves do not make a census. A method that re-read its tokens would take many cheap steps per token — and the pass count is precisely what the census measures. Option 2 misreads a general law as a small-number accident. The single scan holds for a train of any length — a hundred tokens or a million; the fare is only the illustration. Option 3 invents a direction the walk never uses: postfix reads left to right, and the right-to-left discipline belongs to the prefix form. Option 4 turns two walks into one free one. But the yard is itself one $O(n)$ pass, and the evaluation another — each walk is cheap because each is single-scan, not because either is free.',
       },
     ],
   },
@@ -3171,14 +3171,14 @@ export const blocks43c: Block[] = [
         level: 'L1',
         questions: [
           {
-            q: 'Walk (40 + 12) × 2 through the shunting yard: name the siding and the output after every move, and write the machine form that leaves the yard.',
+            q: 'Walk (40 + 12) × 2 through the shunting yard. Name the siding and the output after every move, and write down the machine form that leaves the yard.',
             solution: [
-              'Take the token stream left to right: $(~40~+~12~)~\\times~2$ — seven tokens: the opener, three operands, two operators and a closer, in that arrival order.',
-              'So, the opener is pushed — a wall holding the yard open — and the 40, an operand, never waits: siding $(~$, output 40.',
-              'Now, the $+$ arrives with only the opener beneath it, and an opener never pops for a tier question, so it parks; the 12 leaves straight away: siding $(~+$, output 40 12.',
-              'Check the closer: the $)$ pops the held $+$ to the output and discards the opener — siding empty, output 40 12 +, the override’s work done.',
-              'Now the tail: the $\\times$ parks on the empty siding, the 2 leaves — output 40 12 + 2 — and the end-flush pops the $\\times$ to the end of the train.',
-              'Hence the departing form is $40~12~+~2~\\times$ — the $+$ held open for three moves, the $\\times$ riding to the very end.',
+              'Take the token stream left to right: $(~40~+~12~)~\\times~2$. Seven tokens in all — the opener, three operands, two operators and a closer, in that arrival order.',
+              'So, the opener is pushed — a wall holding the yard open. And the 40, an operand, never waits: siding $(~$, output 40.',
+              'Now, the $+$ arrives with only the opener beneath it. An opener never pops for a tier question, so the $+$ parks; and the 12 leaves straight away: siding $(~+$, output 40 12.',
+              'Check the closer. The $)$ pops the held $+$ to the output and discards the opener — siding empty, output 40 12 +. The override’s work is done.',
+              'Now the tail. The $\\times$ parks on the empty siding; the 2 leaves — output 40 12 + 2 — and the end-flush pops the $\\times$ to the end of the train.',
+              'Hence the departing form is $40~12~+~2~\\times$ — the $+$ held open for three moves, and the $\\times$ riding to the very end.',
             ],
             answer: 'The siding and output after each move: ( /(, 40 /((, + /(( +, 12 /( +, ) /empty — 40 12 +, × /×, 2 /× — 40 12 + 2, end /empty — 40 12 + 2 ×.',
             figures: [
@@ -3190,13 +3190,13 @@ export const blocks43c: Block[] = [
             ],
           },
           {
-            q: 'Run the machine form 40 12 + 2 × on the operand stack: name every push and every pop, and land the fare.',
+            q: 'Run the machine form 40 12 + 2 × on the operand stack. Name every push and every pop — and land the fare.',
             solution: [
-              'Take the departing train left to right: $40~12~+~2~\\times$ — three operands and two operators, five tokens, no parentheses anywhere.',
+              'Take the departing train left to right: $40~12~+~2~\\times$. Three operands and two operators — five tokens, no parentheses anywhere.',
               'So, the 40 is pushed; the 12 is pushed — two plates standing, 40 below, 12 on top.',
-              'Now, the $+$ fires: it pops 12 (the first pop, the right operand) and 40 (the second, the left) and pushes $40 + 12 = 52$ — one plate stands.',
-              'Check the $\\times$: the 2 is pushed — 52 below, 2 on top — and the $\\times$ pops 2 (right) and 52 (left), pushing $52 \\times 2 = 104$.',
-              'Hence the walk ends with exactly one plate standing: 104 — the fare the desk’s parentheses priced, landed without a table or a mark.',
+              'Now, the $+$ fires. It pops 12 (the first pop, the right operand) and 40 (the second, the left) and pushes $40 + 12 = 52$ — one plate stands.',
+              'Check the $\\times$. The 2 is pushed — 52 below, 2 on top — and the $\\times$ pops 2 (right) and 52 (left), pushing $52 \\times 2 = 104$.',
+              'Hence the walk ends with exactly one plate standing: 104 — the fare the desk’s parentheses priced, landed with no table and no mark to match.',
             ],
             answer: 'push 40; push 12; + pops 12 and 40, pushes 52; push 2; × pops 2 and 52, pushes 104 — the fare 104.',
           },
@@ -3206,14 +3206,14 @@ export const blocks43c: Block[] = [
         level: 'L2',
         questions: [
           {
-            q: 'Convert 40 + 12 × 2 at the yard and evaluate the result: show why the × leaves the siding before the +, and land the fare.',
+            q: 'Convert 40 + 12 × 2 at the yard, then evaluate the result. Show why the × leaves the siding before the + — and land the fare.',
             solution: [
-              'Take the stream: $40 + 12 \\times 2$ — no parentheses this time, so the tier table alone decides every pairing.',
-              'So, the 40 leaves, the $+$ parks on the empty siding, and the 12 leaves: siding $+$, output 40 12 — identical so far to its sibling’s walk.',
-              'Now, the $\\times$ arrives, and the tier check has real work: the siding’s top is the $+$, the LOW tier, and the rule clears only waiting operators of greater-or-equal tier — so nothing is evicted and the $\\times$ parks above: siding $+~\\times$, output 40 12 2 once the 2 leaves.',
-              'Check the end-flush: the siding pops top first, $\\times$ before $+$, so the departing train is $40~12~2~\\times~+$ — not the sibling’s $40~12~+~2~\\times$; the bind order left with the tokens.',
-              'Now evaluate: push 40, push 12, push 2 — three plates, the deepest moment; the $\\times$ pops 2 (right) and 12 (left) and pushes $12 \\times 2 = 24$; the $+$ pops 24 (right) and 40 (left) and pushes $40 + 24 = 64$.',
-              'Hence the fare is 64 — the $\\times$ bound first because the yard had already moved it first: the precedence baked into the order, and priced 40 below the sibling fare.',
+              'Take the stream: $40 + 12 \\times 2$. No parentheses this time — so the tier table alone decides every pairing.',
+              'So, the 40 leaves; the $+$ parks on the empty siding; the 12 leaves. Siding $+$, output 40 12 — identical so far to its sibling’s walk.',
+              'Now, the $\\times$ arrives, and the tier check has real work. The siding’s top is the $+$ — the LOW tier — and the rule clears only waiting operators of greater-or-equal tier. Nothing is evicted; the $\\times$ parks above: siding $+~\\times$, output 40 12 2 once the 2 leaves.',
+              'Check the end-flush. The siding pops top first, $\\times$ before $+$, so the departing train is $40~12~2~\\times~+$ — not the sibling’s $40~12~+~2~\\times$. The bind order left with the tokens.',
+              'Now evaluate. Push 40, push 12, push 2 — three plates, the deepest moment. The $\\times$ pops 2 (right) and 12 (left) and pushes $12 \\times 2 = 24$. The $+$ pops 24 (right) and 40 (left) and pushes $40 + 24 = 64$.',
+              'Hence the fare is 64. The $\\times$ bound first because the yard had already moved it first — the precedence baked into the order, and priced 40 below the sibling fare.',
             ],
             answer: '40 + 12 × 2 → 40 12 2 × +; the × pops 2 and 12 and pushes 24, the + pops 24 and 40 and pushes 64 — the fare 64.',
             figures: [
@@ -3225,14 +3225,14 @@ export const blocks43c: Block[] = [
             ],
           },
           {
-            q: 'A fresh fare at the same desk: (24 + 18) × 3. Convert it at the yard, write the machine form, and evaluate it to the fare.',
+            q: 'A fresh fare at the same desk: (24 + 18) × 3. Convert it at the yard, write the machine form — and evaluate it to the fare.',
             solution: [
-              'Take the fresh stream: $(~24~+~18~)~\\times~3$ — the same shape as the 104 walk, three new numbers riding the same discipline.',
-              'So, the opener is pushed, the 24 leaves, the $+$ parks over the opener, and the 18 leaves: siding $(~+$, output 24 18.',
-              'Now, the closer pops the held $+$ to the output and discards the opener — output 24 18 + — and the $\\times$ parks on the empty siding while the 3 leaves: output 24 18 + 3, siding $\\times$.',
-              'Check the end-flush: the $\\times$ pops to the end of the train — the machine form is $24~18~+~3~\\times$, the 104 walk’s shape with new numbers.',
-              'Now evaluate: push 24, push 18; the $+$ pops 18 and 24 and pushes $24 + 18 = 42$; push 3; the $\\times$ pops 3 and 42 and pushes $42 \\times 3 = 126$.',
-              'Hence the fare is 126 — the fresh numbers landed by the very same moves, the discipline unchanged by the cargo.',
+              'Take the fresh stream: $(~24~+~18~)~\\times~3$ — the same shape as the 104 walk, with three new numbers riding the same discipline.',
+              'So, the opener is pushed; the 24 leaves; the $+$ parks over the opener; and the 18 leaves. Siding $(~+$, output 24 18.',
+              'Now, the closer pops the held $+$ to the output and discards the opener — output 24 18 +. The $\\times$ parks on the empty siding while the 3 leaves: output 24 18 + 3, siding $\\times$.',
+              'Check the end-flush. The $\\times$ pops to the end of the train — the machine form is $24~18~+~3~\\times$, the 104 walk’s shape with new numbers.',
+              'Now evaluate. Push 24, push 18; the $+$ pops 18 and 24 and pushes $24 + 18 = 42$. Push 3; the $\\times$ pops 3 and 42 and pushes $42 \\times 3 = 126$.',
+              'Hence the fare is 126 — fresh numbers, very same moves. The discipline is unchanged by the cargo.',
             ],
             answer: '(24 + 18) × 3 → 24 18 + 3 ×; the + collapse 42, the × collapse 126 — the fare 126.',
           },
@@ -3242,24 +3242,24 @@ export const blocks43c: Block[] = [
         level: 'L3',
         questions: [
           {
-            q: 'The prefix form × + 40 12 2: read it right to left on the operand stack and land the fare; then say what the walk shares with the postfix evaluation and what it mirrors.',
+            q: 'The prefix form × + 40 12 2: read it right to left on the operand stack and land the fare. Then say what the walk shares with the postfix evaluation — and what it mirrors.',
             solution: [
-              'Take the prefix train right to left: $2, 12, 40, +, \\times$ — the operands arrive before their operators, the exact mirror of the postfix reading.',
+              'Take the prefix train right to left: $2, 12, 40, +, \\times$. The operands arrive before their operators — the exact mirror of the postfix reading.',
               'So, push 2, push 12, push 40 — three plates standing, the same deepest moment the sibling postfix fare shows.',
-              'Now, the $+$ fires: the first pop is now the LEFT operand — 40 — and the second is the right, 12, and it pushes $40 + 12 = 52$.',
-              'Check the $\\times$: it pops 52 (left) and 2 (right) and pushes $52 \\times 2 = 104$ — the fare the postfix form also lands.',
-              'Hence $\\times~+~40~12~2 \\rightarrow 104$: the same fare and the same plate census, with the pop roles mirrored — prefix reads right to left because its operators ride before their operands, where postfix reads left to right because its operators ride after.',
+              'Now, the $+$ fires. The first pop is now the LEFT operand — 40 — and the second is the right, 12; it pushes $40 + 12 = 52$.',
+              'Check the $\\times$. It pops 52 (left) and 2 (right) and pushes $52 \\times 2 = 104$ — the fare the postfix form also lands.',
+              'Hence $\\times~+~40~12~2 \\rightarrow 104$: the same fare and the same plate census, with the pop roles mirrored. Prefix reads right to left because its operators ride before their operands; postfix reads left to right because its operators ride after.',
             ],
             answer: '× + 40 12 2, read right to left: push 2, 12, 40; the + pops 40 and 12, pushes 52; the × pops 52 and 2, pushes 104 — the same fare as the postfix walk, mirrored.',
           },
           {
-            q: 'The desk must size the dispenser before the day’s walks: for the two machine forms 40 12 + 2 × and 40 12 2 × +, census the tokens, the stack moves and the deepest reach of the stack, and say which walk needs the wider dispenser.',
+            q: 'The desk must size the dispenser before the day’s walks. For the two machine forms 40 12 + 2 × and 40 12 2 × +: census the tokens, the stack moves and the deepest reach of the stack — then say which walk needs the wider dispenser.',
             solution: [
-              'Take the token census first: both trains carry five tokens — three operands and two operators — so both walks are single scans, each token touched once, $O(n)$ apiece.',
-              'So, the move census is shared too: five pushes apiece (the three operands 40, 12 and 2, plus the two results) and four pops apiece (two operators × two pops) — nine stack moves each, every one $O(1)$.',
+              'Take the token census first. Both trains carry five tokens — three operands and two operators — so both walks are single scans, each token touched once, $O(n)$ apiece.',
+              'So, the move census is shared too. Five pushes apiece (the three operands 40, 12 and 2, plus the two results) and four pops apiece (two operators × two pops) — nine stack moves each, every one $O(1)$.',
               'Now, the depth census for $40~12~+~2~\\times$: the stack peaks at two plates — 40 under 12 before the $+$, then 52 under 2 before the $\\times$.',
               'Check the sibling $40~12~2~\\times~+$: all three operands wait before the $\\times$ fires, so the stack peaks at three plates — the walk’s deepest moment.',
-              'Hence the sibling needs the wider dispenser — three plates against two — while the moves stay nine apiece: dropping the parentheses changed nothing in the move census and paid one plate of depth, the honest price of the order-first form.',
+              'Hence the sibling needs the wider dispenser — three plates against two — while the moves stay nine apiece. Dropping the parentheses changed nothing in the move census, and paid one plate of depth: the honest price of the order-first form.',
             ],
             answer: 'Both walks: 5 tokens, 9 stack moves, one pass each; the depth peaks at 2 plates for 40 12 + 2 × and 3 plates for 40 12 2 × + — the parenthesis-free train needs the wider dispenser.',
           },
@@ -3371,85 +3371,85 @@ function ds4RConceptMapSvg(): string {
 }
 
 export const blocks4Ra: Block[] = [
-  { kind: 'heading', text: 'A unit recited, a discipline closed' },
+  { kind: 'heading', text: 'Saying the unit out loud, and closing its door' },
 
   {
     kind: 'para',
-    text: 'A unit of a data-structures book closes the way a guard closes a shift at the valley’s terminus: every sheet back in its slot, every count re-checked, and one last walk along the platform to be sure nothing — and no one — was left behind. Unit 4 held three content lessons — 4.1 The Stack, 4.2 The Queue Family and 4.3 The Expressions — and this completion review is the fourth: 3 content seats + 1 review = 4 lessons, the unit census pinned at this lesson’s head. The chapter carried a thesis unlike any before it in this book. Chapters 2 and 3 were about layouts — the contiguous coach and the coupled rake, two ways of laying data down — whereas chapter 4 is the discipline chapter: the stack and the queue are the first structures whose power is a discipline rather than a layout, one open end or two ends each living one direction. The third seat then showed the discipline at work, converting and evaluating the valley’s fare arithmetic in a single pass of one stack.',
+    text: 'Picture a guard closing a shift at the valley’s terminus. Every sheet goes back in its slot. Every count is re-checked. Then comes one last walk along the platform, to be sure nothing — and no one — was left behind. A unit of a data-structures book closes the same careful way. Unit 4 held three content lessons — 4.1 The Stack, 4.2 The Queue Family and 4.3 The Expressions — and this completion review is the fourth: 3 content seats + 1 review = 4 lessons, the unit census pinned at this lesson’s head. The chapter carried a thesis unlike any before it in this book. Chapters 2 and 3 were about layouts — the contiguous coach and the coupled rake, two ways of laying data down. Chapter 4 is the discipline chapter instead. The stack and the queue are the first structures whose power is a **discipline** — a rule about which end you may touch — rather than a layout. One open end, or two ends each living one direction. The third seat then showed the discipline at work. It converted and evaluated the valley’s fare arithmetic in a single pass of one stack. Ready to say it all back? Let us walk.',
   },
 
   {
     kind: 'para',
-    text: 'The world that carried the unit deserves its own recitation, because every witness in this review lives inside it. The Amba Valley Railway gave the unit the buffet coach’s plate dispenser — a spring-loaded column of thali plates where the last plate stacked is the first plate served. It gave the platform bench ring — the 8-slot circular bench whose front and rear indices chase each other around the slots, wrapping from slot 7 to slot 0 as though the bench were round. It gave the waitlist — the priority queue where the VIP quota and the elderly board before the FIFO line regardless of when they arrived. And it gave the fare expressions — $(40 + 12) \\times 2$ and $40 + 12 \\times 2$, the same three numbers producing two different fares, 104 against 64. Four props, three seats, and every one of the unit’s numbers lived on one of them.',
+    text: 'The world that carried the unit deserves its own recitation, because every witness in this review lives inside it. The Amba Valley Railway gave the unit four props. First, the buffet coach’s plate dispenser — a spring-loaded column of thali plates. The last plate stacked is the first plate served. Second, the platform bench ring — the 8-slot circular bench. Its front and rear indices chase each other around the slots. The rear wraps from slot 7 to slot 0, as though the bench were round. Third, the waitlist — the priority queue. The VIP quota and the elderly board before the FIFO line, regardless of when they arrived. Fourth, the fare expressions — $(40 + 12) \\times 2$ and $40 + 12 \\times 2$, the same three numbers producing two different fares, 104 against 64. Four props, three seats — and every one of the unit’s numbers lived on one of them. Can you name the four? You will, by the end.',
   },
 
   {
     kind: 'para',
-    text: 'The seats chained, and the chain is worth reciting because examinations test the links as often as the endpoints. Lesson 4.1 took the list contract of chapter 1 — push and pop were always hiding inside insert-at-the-front and delete-at-the-front — and closed every end but one: the stack, LIFO, the plate dispenser made a structure. Lesson 4.2 opened the second end and priced the whole family that follows: the plain FIFO line, the ring that serves it on a fixed array, the deque whose both ends live, and the priority queue that serves by rank rather than by arrival. Lesson 4.3 then put the one-ended discipline to work: the shunting-yard conversion and the stack evaluation that read a fare expression once, token by token, with no parentheses and no re-scan. Each seat’s witnesses are a pipeline — the one open end makes the family’s contrast sharp, and the family’s discipline makes the expression machine-readable.',
+    text: 'The seats chained together, and the chain is worth reciting, because examinations test the links as often as the endpoints. Lesson 4.1 took the list contract of chapter 1 — push and pop were always hiding inside insert-at-the-front and delete-at-the-front — and closed every end but one. That is the stack: LIFO, the plate dispenser made a structure. Lesson 4.2 opened the second end and priced the whole family that follows. The plain FIFO line. The ring that serves it on a fixed array. The deque whose both ends live. The priority queue that serves by rank rather than by arrival. Lesson 4.3 then put the one-ended discipline to work: the shunting-yard conversion and the stack evaluation that read a fare expression once, token by token, with no parentheses and no re-scan. And the seats feed each other, like a pipeline. The one open end makes the family’s contrast sharp. The family’s discipline makes the expression machine-readable. Each link holds — and you will re-walk every one of them here.',
   },
 
   {
     kind: 'para',
-    text: 'A completion review is not new material, and it does not pretend to be. Its first job is recitation: to re-run every pinned witness exactly — the plate walk t4-first, the peek that leaves the length at 4, the top-index arithmetic 4 → 2, the wrap $(7 + 1) \\bmod 8 = 0$, the false-full state with its 7 riders, the fares 104 and 64 with their two postfix forms — so that the numbers land a second time and stay landed. Its second job is synthesis: to lay the unit out as one map, three stations joined by three named edges, so the shape of the argument is visible at a glance instead of assembled from three separate lessons. Its third job is orientation: to drill the examination register — push and pop after-states, ring index traces, infix-to-postfix conversions and their evaluations — to set a week plan for consolidation, and to sign the doorstep into chapter 5. Read this lesson with a pencil; every number in it was walked at least once before, and the review is where the second walking happens.',
+    text: 'A completion review is not new material, and it does not pretend to be. It has three jobs. Job one is recitation: re-run every pinned **witness** — a number pinned to an event — exactly as it first landed. The plate walk t4-first. The peek that leaves the length at 4. The top-index arithmetic 4 → 2. The wrap $(7 + 1) \\bmod 8 = 0$. The false-full state with its 7 riders. The fares 104 and 64 with their two postfix forms. Each number lands a second time — and stays landed. Job two is synthesis: lay the unit out as one map, three stations joined by three named edges, so the shape of the argument is visible at a glance instead of assembled from three separate lessons. Job three is orientation: drill the examination register — push and pop after-states, ring index traces, infix-to-postfix conversions and their evaluations — set a week plan for consolidation, and sign the doorstep into chapter 5. So read this lesson with a pencil. Every number in it was walked at least once before. The review is where the second walking happens — and the second walking is the one that makes it yours.',
   },
 
   {
     kind: 'para',
-    text: 'The standing references ride underneath everything this review recites, and naming them once more is part of the recitation. Chapter 1 priced the probe walks and wrote the ADT contract — the berth arithmetic WAS the $O(1)$ witness — and the stack and the queue are that contract’s two most disciplined clients. Chapter 2 priced the contiguous coach: access in one stride to berth 37, insertion at a 67-shift ripple on the full 72-berth coach, and the fixed capacity that the plate dispenser inherited honestly. Chapter 3 priced the coupling: two re-couplings to insert at a known node, 4 hops to reach C5, and the head discipline that the linked stack and the linked queue both re-use. Beyond this shelf, the C Programming and Java volumes own the language-level collection libraries, and the Algorithms book owns the sorting families; chapter 6 holds the heap that will one day serve the waitlist in $O(\\log n)$, and chapter 8’s graph walk will ride a queue as its frontier. Forward, the doorstep is signed: chapter 5’s Trees, named properly at this lesson’s close.',
+    text: 'The standing references ride underneath everything this review recites, and naming them once more is part of the recitation. Chapter 1 priced the probe walks and wrote the ADT contract — the berth arithmetic WAS the $O(1)$ witness — and the stack and the queue are that contract’s two most disciplined clients. Chapter 2 priced the contiguous coach. Access costs one stride to berth 37. Insertion pays a 67-shift ripple on the full 72-berth coach. And its fixed capacity is the one the plate dispenser inherited, honestly. Chapter 3 priced the coupling. Two re-couplings to insert at a known node. 4 hops to reach C5. And the head discipline that the linked stack and the linked queue both re-use. Beyond this shelf, the C Programming and Java volumes own the language-level collection libraries, and the Algorithms book owns the sorting families. Chapter 6 holds the heap that will one day serve the waitlist in $O(\\log n)$. Chapter 8’s graph walk will ride a queue as its frontier. And forward, the doorstep is signed: chapter 5’s Trees, named properly at this lesson’s close.',
   },
 
   {
     kind: 'callout',
     tone: 'insight',
     title: 'The unit in one sentence',
-    text: 'Restrict a list to its ends — one end for the stack, two ends each living one direction for the queue — and every end-touching operation prices at $O(1)$, because no shift ever happens at an open end and no walk is ever charged at a visited end. The expressions seat is the receipt: a fare expression converts and evaluates in one stack pass precisely because the discipline never asks the structure to touch its middle.',
+    text: 'Here is the unit in one sentence. Restrict a list to its ends — one end for the stack, two ends each living one direction for the queue — and every end-touching operation prices at $O(1)$. Why so cheap? Because no shift ever happens at an open end, and no walk is ever charged at a visited end. The expressions seat is the receipt. A fare expression converts and evaluates in one stack pass precisely because the discipline never asks the structure to touch its middle. That is the whole trick. Really.',
   },
 
   {
     kind: 'terms',
     items: [
-      { term: 'the LIFO discipline', def: 'Last in, first out — the stack’s one law. The only open end is the top: the plate walk pushes t1 t2 t3 t4 and the pops serve t4 t3 t2 t1, the last plate in serving first.' },
-      { term: 'the top index', def: 'The array implementation’s whole state, one number: after 4 pushes top = 4, after 2 pops top = 2, and the peek reads plates[top] without moving it, leaving the length at 4.' },
-      { term: 'the ring', def: 'The circular array queue: a front index where the next dequeue serves, a rear index where the line ends, and the wrap arithmetic rear = (rear + 1) mod 8 that lands the next rider at slot 0 when the rear leaves slot 7.' },
-      { term: 'the false-full trap', def: 'The 8-slot ring at front = 2, rear = 1 holds 7 riders and looks full. The sacrifice dialect declares full when (rear + 1) mod 8 = front; the count dialect carries a rider count and calls only count = 8 full — so 7 riders is not full.' },
-      { term: 'the deque', def: 'The platform’s two-ended gate: pushFront, pushBack, popFront and popBack — four verbs, both ends live. A deque is not a stack glued to a queue; either end may serve at any moment.' },
-      { term: 'the priority queue', def: 'The waitlist: insert with a priority, serve the highest — the VIP quota and the elderly board before the FIFO line regardless of arrival. On an unsorted array the serve costs the full O(n) scan; chapter 6’s heap promises O(log n).' },
-      { term: 'postfix form', def: 'The operator rides after its operands: $(40 + 12) \\times 2$ becomes 40 12 + 2 ×, and $40 + 12 \\times 2$ becomes 40 12 2 × +. No parentheses are needed — the order carries the structure.' },
-      { term: 'the single-scan census', def: 'Postfix evaluation is one pass, $O(n)$, each token touched once — the stack’s discipline is what removes the re-scan that parentheses and precedence would otherwise force.' },
+      { term: 'the LIFO discipline', def: 'Last in, first out — the stack’s one law. The only open end is the top. The plate walk pushes t1 t2 t3 t4, and the pops serve t4 t3 t2 t1 — the last plate in serves first.' },
+      { term: 'the top index', def: 'One number holds the array implementation’s whole state. After 4 pushes, top = 4. After 2 pops, top = 2. And a peek reads plates[top] without moving it, leaving the length at 4.' },
+      { term: 'the ring', def: 'The queue drawn on a circular array. A front index says where the next dequeue serves. A rear index says where the line ends. And the wrap arithmetic rear = (rear + 1) mod 8 lands the next rider at slot 0 when the rear leaves slot 7 — the row behaves like a circle.' },
+      { term: 'the false-full trap', def: 'The 8-slot ring at front = 2, rear = 1 holds 7 riders and looks full — but looks can lie. The sacrifice dialect declares full when (rear + 1) mod 8 = front. The count dialect carries a rider count and calls only count = 8 full — so 7 riders is not full. A ring must say which dialect it speaks.' },
+      { term: 'the deque', def: 'The platform’s two-ended gate. Its four verbs: pushFront, pushBack, popFront and popBack — both ends live. And mind the census: a deque is not a stack glued to a queue; either end may serve at any moment.' },
+      { term: 'the priority queue', def: 'The waitlist. You insert with a priority, and you serve the highest — the VIP quota and the elderly board before the FIFO line, whenever they arrived. On an unsorted array the serve costs the full O(n) scan; chapter 6’s heap promises O(log n).' },
+      { term: 'postfix form', def: 'The operator rides after its operands. So $(40 + 12) \\times 2$ becomes 40 12 + 2 ×, and $40 + 12 \\times 2$ becomes 40 12 2 × +. No parentheses are needed — the order itself carries the structure.' },
+      { term: 'the single-scan census', def: 'Postfix evaluation is one pass, $O(n)$, each token touched once. The stack’s discipline is what removes the re-scan that parentheses and precedence would otherwise force.' },
     ],
   },
 
-  { kind: 'heading', text: 'The concept map — three stations, three named edges' },
+  { kind: 'heading', text: 'One map of the unit — three stations, three named edges' },
 
   {
     kind: 'para',
-    text: 'A unit of three seats plus a review is small enough to memorise and large enough to misremember, which is exactly the condition a concept map is for. This unit’s map has three stations — the LIFO discipline, the FIFO family and the stack at work — one per content seat, laid in the order the unit walked them, and a smaller plate standing before the first: the door of chapters 1 through 3, the two layouts the disciplines ride. The door is priced honestly on both faces: the array’s one-stride reach at berth 37 against its 67-shift ripple, and the coupling’s two-re-coupling insert against its 4-hop walk. The three edges that join the plates are named, and each carries the question its seat asked, because a map that carries no questions is decoration. Drawn so, the unit is not a pile of three lessons but one argument: a restriction, a family, and a proof of work.',
+    text: 'Three seats plus one review — small enough to memorise, big enough to misremember. That is exactly when you need a **concept map** — one picture that shows how the ideas connect. This unit’s map has three stations — the LIFO discipline, the FIFO family and the stack at work — one per content seat, laid in the order the unit walked them. A smaller plate stands before the first: the door of chapters 1 through 3, the two layouts the disciplines ride. The door is priced honestly on both faces. The array’s one-stride reach at berth 37, against its 67-shift ripple. The coupling’s two-re-coupling insert, against its 4-hop walk. The three edges that join the plates are named, and each carries the question its seat asked. Why must a map carry questions? Because a map that carries no questions is decoration. Drawn this way, the unit is not a pile of three lessons. It is one argument: a restriction, a family, and a proof of work.',
   },
 
   {
     kind: 'para',
-    text: 'Station by station, the map carries this. THE LIFO DISCIPLINE, lesson 4.1, holds the plate walk — four pushes, and the pops serve t4 t3 t2 t1 — the peek law that reads thali-4 while the length stays 4, the top-index arithmetic 4 → 2, the two refusals at top = 6 and top = 0, and the siding reversal M4-M3-M2-M1 in 8 moves. THE FIFO FAMILY, lesson 4.2, holds the tea-stall walk that serves Anaya first with Bhaskar at the front and length 3, the ring’s wrap $(7 + 1) \\bmod 8 = 0$, the false-full state front = 2, rear = 1 with 7 riders, the deque’s four verbs, and the waitlist’s honest $O(n)$ scan. THE STACK AT WORK, lesson 4.3, holds the fares 104 and 64 with their 40-fare difference, the postfix forms 40 12 + 2 × and 40 12 2 × +, the prefix form × + 40 12 2, and the single-scan census that prices the whole craft at one pass. The figure below draws the line on one plate — questions on the edges, witnesses in the chips, the world in the strip at the bottom.',
+    text: 'Let us walk the map station by station. THE LIFO DISCIPLINE, lesson 4.1, holds the plate walk — four pushes, and the pops serve t4 t3 t2 t1. It holds the peek law that reads thali-4 while the length stays 4, the top-index arithmetic 4 → 2, the two refusals at top = 6 and top = 0, and the siding reversal M4-M3-M2-M1 in 8 moves. THE FIFO FAMILY, lesson 4.2, holds the tea-stall walk that serves Anaya first with Bhaskar at the front and length 3. It holds the ring’s wrap $(7 + 1) \\bmod 8 = 0$, the false-full state front = 2, rear = 1 with 7 riders, the deque’s four verbs, and the waitlist’s honest $O(n)$ scan. THE STACK AT WORK, lesson 4.3, holds the fares 104 and 64 with their 40-fare difference, the postfix forms 40 12 + 2 × and 40 12 2 × +, the prefix form × + 40 12 2, and the single-scan census that prices the whole craft at one pass. The figure below draws the whole line on one plate. Questions sit on the edges. Witnesses sit in the chips. The world sits in the strip at the bottom. Now cover a chip — can you recite what hides under it?',
   },
 
   {
     kind: 'figure',
-    caption: 'The concept map of unit 4. The chapters 1-3 door stands at the left — the array’s one-stride reach at berth 37 against its 67-shift ripple, the coupling’s two re-couplings against its 4-hop walk — and the three stations that follow are the unit’s seats: the LIFO discipline (4.1), the FIFO family (4.2) and the stack at work (4.3), joined by three named edges, each carrying its question. The strip at the bottom recites the unit census — 3 content seats + this review = 4 lessons — and the world that carried them.',
+    caption: 'The concept map of unit 4, drawn as one line. At the left stands the chapters 1-3 door — the array’s one-stride reach at berth 37 against its 67-shift ripple, the coupling’s two re-couplings against its 4-hop walk. Then come the three stations, which are the unit’s seats: the LIFO discipline (4.1), the FIFO family (4.2) and the stack at work (4.3), joined by three named edges, each carrying its question. The strip at the bottom recites the unit census — 3 content seats + this review = 4 lessons — and the world that carried them.',
     svg: ds4RConceptMapSvg(),
   },
 
   {
     kind: 'para',
-    text: 'Read the map left to right, the way the unit was written, and each edge is a question with a priced answer. The first edge, the one-open-end restriction, asks what a list becomes when only one end ever answers — and what the restriction buys; the stack’s answer is that push and pop touch only the top, so the 67-shift ripple never happens and both verbs price at $O(1)$. The second edge, the second end opens, asks what changes when both ends live and how a fixed array serves a moving line; the family’s answer is the ring, whose two indices chase each other around 8 slots, plus the deque and the waitlist at the platform’s two-ended gate. The third edge, the discipline earns its keep, asks what one open end buys when real arithmetic must be machine-read; the expressions seat answers with the single-scan census. Three questions, three answers, and the whole unit standing between them.',
+    text: 'Read the map left to right — the way the unit was written — and each edge is a question with a priced answer. The first edge, the one-open-end restriction, asks: what does a list become when only one end ever answers, and what does the restriction buy? The stack’s answer: push and pop touch only the top. So the 67-shift ripple never happens, and both verbs price at $O(1)$. The second edge, the second end opens, asks: what changes when both ends live, and how does a fixed array serve a moving line? The family’s answer is the ring — its two indices chase each other around 8 slots — plus the deque and the waitlist at the platform’s two-ended gate. The third edge, the discipline earns its keep, asks: what does one open end buy when real arithmetic must be machine-read? The expressions seat answers with the single-scan census. Three questions, three answers — and the whole unit standing between them. Do you see the shape now? Good.',
   },
 
   {
     kind: 'para',
-    text: 'A map earns its keep in revision by being self-testable. Cover the plate and recite the stations: the LIFO discipline, the FIFO family, the stack at work — then uncover and check. Cover the edges and recite the questions: the one-open-end restriction, the second end opens, the discipline earns its keep. Cover the chips and recite the witnesses: t4 t3 t2 t1 served in reverse order of landing, the length staying 4 under a peek, the wrap to slot 0, seven riders in a looking-full ring, the postfix strings and their collapsed values 52 and 24 on the way to 104 and 64. The unit fits on a page this way, and the page fits in a pocket — which is the point of drawing it at all.',
+    text: 'A map earns its keep in revision by being self-testable — you can quiz yourself with it. Cover the plate and recite the stations: the LIFO discipline, the FIFO family, the stack at work. Now uncover and check. Cover the edges and recite the questions: the one-open-end restriction, the second end opens, the discipline earns its keep. Uncover and check again. Cover the chips and recite the witnesses: t4 t3 t2 t1 served in reverse order of landing. The length staying 4 under a peek. The wrap to slot 0. Seven riders in a looking-full ring. The postfix strings, and their collapsed values 52 and 24 on the way to 104 and 64. All covered and recited? Then the unit fits on a page, and the page fits in a pocket. That is the point of drawing it at all.',
   },
 
   {
     kind: 'para',
-    text: 'This review then proceeds in three movements that mirror the map. First it walks the map edge by edge, reciting each question and the answer the unit banked, with the witnesses pinned to them. Second it re-runs the witnesses themselves — every number the unit counted, re-walked exactly as it first appeared — and closes the movement with the structure family priced on one plate: the array, the linked list, the stack and the queue, all four standing side by side. Third comes the craft census: the examination register drilled on the unit’s own witnesses, the week plan for consolidation set out day by day, and the doorstep into chapter 5 named and signed.',
+    text: 'This review then moves in three steps, and the steps mirror the map. Step one: walk the map edge by edge. Recite each question, and the answer the unit banked, with the witnesses pinned to them. Step two: re-run the witnesses themselves — every number the unit counted, re-walked exactly as it first appeared — then close with the structure family priced on one plate: the array, the linked list, the stack and the queue, all four standing side by side. Step three is the craft census. The examination register, drilled on the unit’s own witnesses. The week plan for consolidation, set out day by day. And the doorstep into chapter 5, named and signed. Three steps — and you can take each one.',
   },
 
   {
@@ -3467,7 +3467,7 @@ export const blocks4Ra: Block[] = [
 
   {
     kind: 'para',
-    text: 'The next section takes the first movement and walks the map’s edges one at a time, each with its question recited in full. The witnesses named here in passing are re-run properly in the section after, exactly as the unit first counted them. Nothing new is introduced anywhere in the process; the review trusts the unit’s own material, and its only added value is order.',
+    text: 'The next section takes the first step. It walks the map’s edges one at a time, each with its question recited in full. And the witnesses named here only in passing? They are re-run properly in the section after, exactly as the unit first counted them. Nothing new is introduced anywhere in this process. The review trusts the unit’s own material. Its only added value is order — and the second walking.',
   },
 ]
 
@@ -3589,21 +3589,21 @@ function ds4RFamilyPlateSvg(): string {
 }
 
 export const blocks4Rb: Block[] = [
-  { kind: 'heading', text: 'Edge by edge — the questions the unit asked' },
+  { kind: 'heading', text: 'One edge at a time — the questions the unit asked' },
 
   {
     kind: 'para',
-    text: 'Edge one runs from the chapters’ door to the first station, and its name is the one-open-end restriction. The question it carries: the list contract of chapter 1 already allowed inserts and deletes anywhere — what does the structure become when only ONE end ever answers, and what is the restriction worth? Lesson 4.1 answered by taking the array’s honest edge, its open end, and refusing to touch anywhere else. The buffet coach’s plate dispenser became a real structure: push t1 t2 t3 t4, and the pops serve t4 t3 t2 t1, the last plate in serving first. The price was the unit’s first census: push and pop touch ONLY the top, one index move each, so the 67-shift ripple that an insert at berth 5 of a full 72-berth coach must pay never happens at an open end — and the linked implementation prices the same $O(1)$ at the head, where each new plate couples in with two re-directions and no walk is charged. The restriction buys speed by giving up the middle; that is the whole trade, and the stack signs it willingly.',
+    text: 'Edge one runs from the chapters’ door to the first station, and its name is the one-open-end restriction. Here is the question it carries. The list contract of chapter 1 already allowed inserts and deletes anywhere. So what does the structure become when only ONE end ever answers? And what is the restriction worth? Lesson 4.1 answered by taking the array’s honest edge — its open end — and refusing to touch anywhere else. The buffet coach’s plate dispenser became a real structure. Push t1 t2 t3 t4, and the pops serve t4 t3 t2 t1 — the last plate in serving first. The price was the unit’s first census: push and pop touch ONLY the top, one index move each. So the 67-shift ripple that an insert at berth 5 of a full 72-berth coach must pay never happens at an open end. And the linked implementation prices the same $O(1)$ at the head, where each new plate couples in with two re-directions and no walk is charged. So what did the restriction buy? Speed. And what did it cost? The middle. That is the whole trade — and the stack signs it willingly.',
   },
 
   {
     kind: 'para',
-    text: 'Edge two runs from the LIFO discipline to the FIFO family, and its name is the second end opens. The question: what changes when BOTH ends live — and how does a fixed array serve a line that moves? Lesson 4.2 answered with the family in four voices. The plain queue is FIFO — first in, first served — and the tea-stall line walked it: enqueue Anaya, Bhaskar, Chinmay and Divya; the dequeue serves Anaya, the front now reads Bhaskar, and the length is 3. On a fixed array the line rides the ring: 8 slots, a front index and a rear index, and the wrap arithmetic $\\text{rear} = (\\text{rear} + 1) \\bmod 8$ that lands the next rider at slot 0 when the rear leaves slot 7 — the bench behaving as though it were round. The fixed capacity bit back honestly in the false-full trap — front = 2, rear = 1, 7 riders in 8 slots, a ring that looks full until the count dialect says otherwise — and the family closed with the deque, whose four verbs let both ends live, and the waitlist, whose priority service costs an $O(n)$ scan today against the $O(\\log n)$ that chapter 6’s heap has promised.',
+    text: 'Edge two runs from the LIFO discipline to the FIFO family, and its name is the second end opens. The question: what changes when BOTH ends live? And how does a fixed array serve a line that moves? Lesson 4.2 answered with the family in four voices. The plain queue is FIFO — first in, first served — and the tea-stall line walked it. Enqueue Anaya, Bhaskar, Chinmay and Divya. The dequeue serves Anaya. The front now reads Bhaskar, and the length is 3. On a fixed array the line rides the ring: 8 slots, a front index and a rear index, and the wrap arithmetic $\\text{rear} = (\\text{rear} + 1) \\bmod 8$ that lands the next rider at slot 0 when the rear leaves slot 7 — the bench behaving as though it were round. The fixed capacity bit back honestly, in the false-full trap — front = 2, rear = 1, 7 riders in 8 slots — a ring that looks full until the count dialect — the one that simply counts its riders — says otherwise. And the family closed with two more voices. The deque, whose four verbs let both ends live. The waitlist, whose priority service costs an $O(n)$ scan today, against the $O(\\log n)$ that chapter 6’s heap has promised.',
   },
 
   {
     kind: 'para',
-    text: 'Edge three runs from the family to the third station, and its name is the discipline earns its keep. The question: what does one open end actually buy when real arithmetic must be read by a machine? Lesson 4.3 answered with the fares: the same three numbers 40, 12 and 2 written two ways — $(40 + 12) \\times 2$ and $40 + 12 \\times 2$ — produce 104 and 64, a 40-fare difference decided entirely by the parentheses, because the multiply’s tier is higher and the parentheses are a precedence override, not decoration. Postfix form removes the ambiguity by carrying the structure in the order: 40 12 + 2 × and 40 12 2 × +, the operator riding after its operands, no parentheses needed. The conversion rides an operator stack that holds the low-precedence plus open until its closing parenthesis pops it; the evaluation rides an operand stack where each operator pops two values and pushes one; and the whole craft is priced by the single-scan census — one pass, $O(n)$, each token touched once. The stack was not taxed by its restriction; it was empowered by it.',
+    text: 'Edge three runs from the family to the third station, and its name is the discipline earns its keep. The question: what does one open end actually buy when real arithmetic must be read by a machine? Lesson 4.3 answered with the fares. The same three numbers — 40, 12 and 2 — written two ways: $(40 + 12) \\times 2$ and $40 + 12 \\times 2$. They produce 104 and 64 — a 40-fare difference decided entirely by the parentheses, because the multiply’s tier is higher and the parentheses are a precedence override, not decoration. Postfix form removes the ambiguity by carrying the structure in the order: 40 12 + 2 × and 40 12 2 × +, the operator riding after its operands, no parentheses needed. The conversion rides an operator stack that holds the low-precedence plus open until its closing parenthesis pops it. The evaluation rides an operand stack where each operator pops two values and pushes one. And the whole craft is priced by the single-scan census — one pass, $O(n)$, each token touched once. So here is the sweet ending. The stack was not taxed by its restriction; it was empowered by it.',
   },
 
   {
@@ -3619,19 +3619,19 @@ export const blocks4Rb: Block[] = [
     kind: 'callout',
     tone: 'definition',
     title: 'The two dialects of full',
-    text: 'An 8-slot ring at front = 2 and rear = 1 holds 7 riders and can look full. The sacrifice dialect declares fullness structurally — full when $(\\text{rear} + 1) \\bmod 8 = \\text{front}$, which holds here, since $(1 + 1) \\bmod 8 = 2$ — at the price of one slot never seated: at most 7 riders in 8 slots. The count dialect carries a rider count and declares fullness numerically — full only when count = 8, so front = 2, rear = 1, count = 7 is NOT full, and all 8 slots may serve. Both are honest; a ring must pick one and say which.',
+    text: 'A ring is said to be full under the **sacrifice dialect** if $(\\text{rear} + 1) \\bmod 8 = \\text{front}$ — fullness declared structurally, at the price of one slot never seated: at most 7 riders in 8 slots. A ring is said to be full under the **count dialect** if its rider count reaches the slot count — full only when count = 8 — so all 8 slots may serve. In five-year-old words: the 8-slot ring at front = 2 and rear = 1 holds 7 riders and looks full. The sacrifice dialect says yes — full — because $(1 + 1) \\bmod 8 = 2$, which is the front. The count dialect says not yet, because front = 2, rear = 1, count = 7 is NOT full until count = 8. Both are honest; a ring must pick one and say which.',
   },
 
-  { kind: 'heading', text: 'The witnesses re-run' },
+  { kind: 'heading', text: 'The witnesses re-run — every number walked again' },
 
   {
     kind: 'para',
-    text: 'A witness, in this book’s sense, is a number pinned to an event — a plate served, an index moved, a fare collapsed — always in the structure’s own units. The unit banked more than a dozen of them, and a review earns its keep by re-running each exactly: not approximately, not from a memory of the idea, but the number itself, in the order the seats pinned them. Walk them seat by seat, and let each landing be checked against the concept map’s chips: the map names the witness, this section re-walks it.',
+    text: 'What is a witness, in this book’s sense? A number pinned to an event. A plate served. An index moved. A fare collapsed. Always in the structure’s own units. The unit banked more than a dozen of them. And a review earns its keep by re-running each one exactly. Not approximately. Not from a memory of the idea. The number itself, in the order the seats pinned them. So walk them seat by seat, and check each landing against the concept map’s chips. The map names the witness; this section re-walks it. Ready? Start with the plates.',
   },
 
   {
     kind: 'para',
-    text: 'The plate walk, first. The attendant pushes t1, then t2, then t3, then t4; four pushes, and the top index reads 4. The pops then serve t4 first, then t3, then t2, then t1 — the last-in plate serving first, which is the whole LIFO law in one line of service. Chapter 1 used this walk as an exemplar of an idea; lesson 4.1 made it a structure, and the structure’s honesty is that the order of service was decided the moment the plates landed. The trace law wants the state named at every step, and the table gives it.',
+    text: 'The plate walk comes first. The attendant pushes t1, then t2, then t3, then t4. Four pushes — and the top index reads 4. Then the pops serve t4 first, then t3, then t2, then t1. The last plate in serves first. That is the whole LIFO law in one line of service. Chapter 1 used this walk as an exemplar of an idea. Lesson 4.1 made it a structure. And the structure’s honesty is this: the order of service was decided the moment the plates landed. The trace law wants the state named at every step, and the table below gives it, step by step.',
   },
 
   {
@@ -3652,7 +3652,7 @@ export const blocks4Rb: Block[] = [
 
   {
     kind: 'para',
-    text: 'The peek law, next. A peek reads the top plate without removing it: the read is thali-4, the top index reads 4, and the length stays 4 — the dispenser’s column is untouched, and the pop that follows still serves thali-4. The top-index arithmetic is the array implementation’s whole state in one number: after 4 pushes top = 4, and after 2 pops top = 2, because each push steps the index up by one and each pop steps it down by one. There is no second variable, no length ledger, no shift — one index, moving at most one step per operation, and nothing else in the structure ever touched. That economy is what the examination’s after-state questions are really testing.',
+    text: 'The peek law comes next. A peek reads the top plate without removing it. The read is thali-4. The top index reads 4. And the length stays 4 — the dispenser’s column is untouched, so the pop that follows still serves thali-4. Now the top-index arithmetic: it is the array implementation’s whole state in one number. After 4 pushes top = 4. After 2 pops top = 2. Why? Each push steps the index up by one, and each pop steps it down by one. There is no second variable. No length ledger. No shift. One index, moving at most one step per operation — and nothing else in the structure is ever touched. That economy is what the examination’s after-state questions are really testing.',
   },
 
   {
@@ -3668,19 +3668,19 @@ export const blocks4Rb: Block[] = [
 
   {
     kind: 'para',
-    text: 'The two refusals re-run with the arithmetic. The overflow witness: the 6-plate dispenser stands at top = 6, capacity 6, and a 7th push is refused — the fixed capacity inherited from the array, arriving honestly at the stack’s door. The underflow witness: a pop on the empty dispenser, top = 0, must not read below the spring base, and the structure’s honest answer is the refusal itself — the attendant’s hand meets the base, and no plate is invented. Both refusals are the ADT contract keeping its word. A structure that silently overwrote a plate, or invented one out of an empty column, would be a bug wearing a uniform, and the unit’s discipline will not have it.',
+    text: 'The two refusals re-run with their arithmetic. The overflow witness: the 6-plate dispenser stands at top = 6 — capacity 6 — and a 7th push is refused. That fixed capacity was inherited from the array, and it arrives honestly at the stack’s door. The underflow witness: a pop on the empty dispenser, top = 0, must not read below the spring base. The structure’s honest answer is the refusal itself. The attendant’s hand meets the base, and no plate is invented. Both refusals are the ADT contract keeping its word. A structure that silently overwrote a plate — or invented one out of an empty column — would be a bug wearing a uniform. The unit’s discipline will not have it.',
   },
 
   {
     kind: 'callout',
     tone: 'warn',
     title: 'The two refusals',
-    text: 'The overflow refusal — top = 6 on the 6-plate dispenser, and the 7th push is turned away: the fixed capacity chapter 2 priced, inherited without apology. The underflow refusal — a pop on the empty dispenser hands the attendant the spring base, and the pop must not read below it. The refusals are not failures of the structure; they are its edges drawn in ink, and every implementation must carry them.',
+    text: 'The overflow refusal — top = 6 on the 6-plate dispenser, and the 7th push is turned away. That is the fixed capacity chapter 2 priced, inherited without apology. The underflow refusal — a pop on the empty dispenser hands the attendant the spring base, and the pop must not read below it. And hear this kindly: the refusals are not failures of the structure. They are its edges drawn in ink — and every implementation must carry them.',
   },
 
   {
     kind: 'para',
-    text: 'The siding reversal, the first application witness. The maintenance rake M1-M2-M3-M4 must leave the siding with M4 first, and the siding is a stack: the shunter pushes M1, M2, M3 and M4 onto it one at a time, then pops — and the pops deliver M4, M3, M2, M1. The census is 8 moves on 4 coaches: four pushes and four pops, no coupling ever re-directed, no coach ever moved — chapter 3’s pointer craft re-imagined, because a stack reverses any sequence in exactly n pushes plus n pops. The same law served the guard’s clipboard through the unit — each station’s checks pushed at boarding, popped on the return leg, so a cancelled mid-journey return unwinds in REVERSE order, the LIFO discipline the function call stack shares — and the ticket gate’s bracket check, where the string ( [ { } ] ) passes because every opener is pushed and every closer matches the popped opener, with the mismatch and the leftover opener both refused.',
+    text: 'The siding reversal is the first application witness. The maintenance rake M1-M2-M3-M4 must leave the siding with M4 first. The siding is a stack. So the shunter pushes M1, M2, M3 and M4 onto it one at a time, then pops. The pops deliver M4, M3, M2, M1 — reversed, exactly as asked. The census is 8 moves on 4 coaches: four pushes and four pops. No coupling ever re-directed. No coach ever moved. Chapter 3’s pointer craft, re-imagined — because a stack reverses any sequence in exactly n pushes plus n pops. The same law served the guard’s clipboard through the unit. Each station’s checks were pushed at boarding and popped on the return leg. So a cancelled mid-journey return unwinds in REVERSE order — the LIFO discipline the function call stack shares. And the same law runs the ticket gate’s bracket check. The string ( [ { } ] ) passes, because every opener is pushed and every closer matches the popped opener. The mismatch and the leftover opener are both refused. One law, three jobs — that is what an application looks like.',
   },
 
   {
@@ -3701,7 +3701,7 @@ export const blocks4Rb: Block[] = [
 
   {
     kind: 'para',
-    text: 'The tea-stall walk opens the queue seat. Four passengers enqueue at the stall — Anaya, Bhaskar, Chinmay and Divya — and the first dequeue serves Anaya, who arrived first: first in, first served. The front now reads Bhaskar and the length is 3, and those two numbers are the queue’s whole public state after the move. The discipline is the mirror of the dispenser’s: where the stack’s pops served the newest plate, the queue’s dequeues serve the oldest rider — and the entire family of lesson 4.2 is built on that one inversion of service.',
+    text: 'The tea-stall walk opens the queue seat. Four passengers enqueue at the stall — Anaya, Bhaskar, Chinmay and Divya. The first dequeue serves Anaya, who arrived first: first in, first served. The front now reads Bhaskar, and the length is 3. Those two numbers are the queue’s whole public state after the move. Now notice the mirror. The stack’s pops served the newest plate. The queue’s dequeues serve the oldest rider. The entire family of lesson 4.2 is built on that one inversion of service — and it is the whole difference between the two structures.',
   },
 
   {
@@ -3719,40 +3719,40 @@ export const blocks4Rb: Block[] = [
 
   {
     kind: 'para',
-    text: 'The ring is the fixed array’s answer to a moving line. Eight slots, a front index where the next dequeue will serve, and a rear index where the line ends — with the wrap arithmetic turning the row of slots into a circle: when the rear leaves slot 7, the next rider lands at slot 0, because $(7 + 1) \\bmod 8 = 0$. Enqueue and dequeue are both $O(1)$ — two index moves, no shifting — where a naive linear array queue pays a 7-rider shift on every dequeue, sliding the whole line forward; the ring erases exactly that counter-witness. The linked queue prices the same census with a tail pointer: the enqueue couples at the tail in $O(1)$ without the walk, the coupling’s cheap insert doing the work it was bought for.',
+    text: 'The ring is the fixed array’s answer to a moving line. Eight slots. A front index, where the next dequeue will serve. A rear index, where the line ends. And the wrap arithmetic turns the row of slots into a circle: when the rear leaves slot 7, the next rider lands at slot 0, because $(7 + 1) \\bmod 8 = 0$. Now the price. Enqueue and dequeue are both $O(1)$ — two index moves, no shifting. A naive linear array queue would pay a 7-rider shift on every dequeue, sliding the whole line forward. The ring erases exactly that counter-witness. And the linked queue prices the same census with a tail pointer: the enqueue couples at the tail in $O(1)$, without the walk — the coupling’s cheap insert doing the work it was bought for.',
   },
 
   {
     kind: 'formula',
     name: 'The ring’s wrap law',
     latex: '\\text{rear} \\gets (\\text{rear} + 1) \\bmod 8',
-    note: 'The 8-slot bench’s one law: from slot 7 the next enqueue lands at slot 0, since (7 + 1) mod 8 = 0 — and the same arithmetic runs the fresh 6-slot drill below, (2 + 1) mod 6 = 3 and (4 + 1) mod 6 = 5.',
+    note: 'The 8-slot bench’s one law. From slot 7, the next enqueue lands at slot 0, since (7 + 1) mod 8 = 0. And the same arithmetic runs the fresh 6-slot drill below: (2 + 1) mod 6 = 3, and (4 + 1) mod 6 = 5. One small sum, one small cut — that is the whole wrap.',
   },
 
   {
     kind: 'para',
-    text: 'The false-full trap re-runs with the ring. With front = 2 and rear = 1 the ring holds 7 riders in 8 slots — and it looks full, because the indices have met around the circle. The unit named two honest ways out, and both are worth reciting word for word. The sacrifice dialect gives one slot to the gods: the ring is declared full when $(\\text{rear} + 1) \\bmod 8 = \\text{front}$ — which holds here, since $(1 + 1) \\bmod 8 = 2$ — and the price is that at most 7 riders ever sit in 8 slots. The count dialect carries a rider count and trusts it: full only when count = 8, so front = 2, rear = 1, count = 7 is NOT full, and the last slot may serve a rider. Both dialects answer the same question honestly; the examination’s index traces usually test whether you know which dialect the ring is speaking.',
+    text: 'The false-full trap re-runs with the ring. With front = 2 and rear = 1, the ring holds 7 riders in 8 slots — and it looks full. Why? The indices have met around the circle. The unit named two honest ways out, and both are worth reciting word for word. The sacrifice dialect gives one slot to the gods: the ring is declared full when $(\\text{rear} + 1) \\bmod 8 = \\text{front}$ — which holds here, since $(1 + 1) \\bmod 8 = 2$. The price: at most 7 riders ever sit in 8 slots. The count dialect carries a rider count and trusts it. Full only when count = 8. So front = 2, rear = 1, count = 7 is NOT full — and the last slot may serve a rider. Both dialects answer the same question honestly. And the examination’s index traces usually test one thing: do you know which dialect the ring is speaking?',
   },
 
   {
     kind: 'para',
-    text: 'The family’s last two members re-run in a breath. The deque is the platform’s two-ended gate: board at the front or at the rear, alight at either end — the four verbs pushFront, pushBack, popFront and popBack — and the census that matters is that a deque is NOT a stack glued to a queue: both ends live, and each verb is priced $O(1)$ on the same ring machinery. The priority queue is the waitlist: the VIP quota and the elderly board BEFORE the FIFO line regardless of arrival — insert with a priority, serve the highest — and the honest price on an unsorted array is the full scan, $O(n)$ per serve, with chapter 6’s heap promising $O(\\log n)$ as a doorstep, never delivered early. The application census rides along: the printer spool and the OS ready queue are queues, chapter 8’s BFS frontier will ride a queue, and the call stack is a stack — the clipboard’s LIFO against the line’s FIFO, two disciplines that never touch the middle.',
+    text: 'The family’s last two members re-run in one breath each. The deque is the platform’s two-ended gate. Board at the front or at the rear; alight at either end. Its four verbs: pushFront, pushBack, popFront and popBack. And the census that matters: a deque is NOT a stack glued to a queue. Both ends live, and each verb is priced $O(1)$ on the same ring machinery. The priority queue is the waitlist. The VIP quota and the elderly board BEFORE the FIFO line, regardless of arrival — insert with a priority, serve the highest. The honest price on an unsorted array is the full scan, $O(n)$ per serve, with chapter 6’s heap promising $O(\\log n)$ as a doorstep, never delivered early. And the application census rides along. The printer spool and the OS ready queue are queues. Chapter 8’s BFS frontier will ride a queue. The call stack is a stack. The clipboard’s LIFO against the line’s FIFO — two disciplines that never touch the middle.',
   },
 
   {
     kind: 'para',
-    text: 'The expressions seat re-runs on its two fares. The same three numbers — 40, 12 and 2 — written two ways: $(40 + 12) \\times 2$ prices at 104, and $40 + 12 \\times 2$ prices at 64, the 40-fare difference decided by nothing but the parentheses. The precedence census explains why: plus and minus sit in the low tier, the multiply and the divide in the high tier, the exponent highest and right-associative, with an equal-tier left-to-right tiebreak — so in $40 + 12 \\times 2$ the multiply binds first because its tier is higher, and the parentheses in the first fare were a precedence override. Two forms of one arithmetic, two fares, and the entire motivation for a notation that cannot be misread.',
+    text: 'The expressions seat re-runs on its two fares. The same three numbers — 40, 12 and 2 — written two ways. $(40 + 12) \\times 2$ prices at 104. $40 + 12 \\times 2$ prices at 64. The 40-fare difference is decided by nothing but the parentheses. The precedence census explains why. Plus and minus sit in the low tier. The multiply and the divide sit in the high tier. The exponent sits highest, and it is right-associative. An equal tier breaks left to right. So in $40 + 12 \\times 2$ the multiply binds first, because its tier is higher — and the parentheses in the first fare were a precedence override. Two forms of one arithmetic. Two fares. And the entire motivation for a notation that cannot be misread.',
   },
 
   {
     kind: 'equation',
     latex: '(40 + 12) \\times 2 = 104 \\qquad 40 + 12 \\times 2 = 64',
-    note: 'The same three numbers, two fares — the 40-fare difference; the parentheses are a precedence override, not decoration.',
+    note: 'The same three numbers, two fares — the 40-fare difference. The parentheses are a precedence override, not decoration.',
   },
 
   {
     kind: 'para',
-    text: 'The conversion discipline — the shunting yard — re-runs on the first fare. The infix $(40 + 12) \\times 2$ walks left to right, one token at a time, with an operator stack holding what cannot yet be printed: output 40; push the plus, held open because the open parenthesis sits beneath it; output 12; the closing parenthesis pops the plus to the output; output 2; and the multiply, meeting an empty stack, rides to the end. The output reads 40 12 + 2 × — the operator riding after its operands, and no parenthesis anywhere in the string, because the order now carries the structure. The second fare needs no yard walk to make its point: $40 + 12 \\times 2$ converts to 40 12 2 × + because the multiply’s higher tier promotes it out first.',
+    text: 'The conversion discipline — the shunting yard — re-runs on the first fare. The infix $(40 + 12) \\times 2$ walks left to right, one token at a time, with an operator stack holding what cannot yet be printed. Output 40. Push the plus — held open, because the open parenthesis sits beneath it. Output 12. The closing parenthesis pops the plus to the output. Output 2. And the multiply, meeting an empty stack, rides to the end. The output reads 40 12 + 2 × — the operator riding after its operands, and no parenthesis anywhere in the string, because the order now carries the structure. The second fare needs no yard walk to make its point. $40 + 12 \\times 2$ converts to 40 12 2 × +, because the multiply’s higher tier promotes it out first.',
   },
 
   {
@@ -3773,7 +3773,7 @@ export const blocks4Rb: Block[] = [
 
   {
     kind: 'para',
-    text: 'The evaluation walks re-run on the operand stack, one pass each. The first: 40 12 + 2 × pushes 40, pushes 12; the plus pops 12 and 40 and pushes 52; push 2; the multiply pops 2 and 52 and pushes 104 — the fare 104. The second: 40 12 2 × + pushes 40, 12 and 2; the multiply pops 2 and 12 and pushes 24; the plus pops 24 and 40 and pushes 64 — the fare 64, with the precedence baked into the order, exactly the override the parentheses performed in the first fare. The prefix form completes the family — × + 40 12 2, the operator riding before its operands — and the single-scan census prices the whole craft: one pass, $O(n)$, each token touched once, because the stack’s discipline removes the re-scan.',
+    text: 'The evaluation walks re-run on the operand stack, one pass each. The first: 40 12 + 2 ×. Push 40, push 12. The plus pops 12 and 40 and pushes 52. Push 2. The multiply pops 2 and 52 and pushes 104 — the fare 104. The second: 40 12 2 × +. Push 40, 12 and 2. The multiply pops 2 and 12 and pushes 24. The plus pops 24 and 40 and pushes 64 — the fare 64. The precedence is baked into the order — exactly the override the parentheses performed in the first fare. The prefix form completes the family: × + 40 12 2, the operator riding before its operands. And the single-scan census prices the whole craft: one pass, $O(n)$, each token touched once — because the stack’s discipline removes the re-scan.',
   },
 
   {
@@ -3813,13 +3813,13 @@ export const blocks4Rb: Block[] = [
 
   {
     kind: 'figure',
-    caption: 'The structure family priced on one plate. The array sells the stride and charges the ripple; the linked list sells the edit and charges the walk; the stack and the queue price every end-touching verb at O(1) by never touching the middle. Each panel carries its witnesses — berth 37, the 67 shifts at berth 5 of 72, the two re-couplings, the 4-hop walk to C5, the top plate t3 with its one open end, the ring’s front and rear with the wrap that closes the row into a circle.',
+    caption: 'The structure family priced on one plate. The array sells the stride and charges the ripple. The linked list sells the edit and charges the walk. The stack and the queue price every end-touching verb at O(1), by never touching the middle. Each panel carries its witnesses: berth 37; the 67 shifts at berth 5 of 72; the two re-couplings; the 4-hop walk to C5; the top plate t3 with its one open end; and the ring’s front and rear, with the wrap that closes the row into a circle.',
     svg: ds4RFamilyPlateSvg(),
   },
 
   {
     kind: 'para',
-    text: 'And so the four structures stand on one plate, as the chapter promised at its opening. The array sells the stride and charges the ripple; the coupling sells the edit and charges the walk; and the discipline structures — the stack with its one open end, the queue with its two — price every end-touching verb at $O(1)$ by never touching the middle. The unit’s honesty is that this is a trade, not a miracle: ask the stack for its middle and it has no answer, and ask the ring for the k-th rider and it walks. What remains is the craft census — how the examination actually tests this unit, how a week of consolidation should be spent, and the door into chapter 5.',
+    text: 'And so the four structures stand on one plate, just as the chapter promised at its opening. The array sells the stride and charges the ripple. The coupling sells the edit and charges the walk. And the discipline structures — the stack with its one open end, the queue with its two — price every end-touching verb at $O(1)$, by never touching the middle. The unit’s honesty is that this is a trade, not a miracle. Ask the stack for its middle, and it has no answer. Ask the ring for the k-th rider, and it walks. What remains is the craft census: how the examination actually tests this unit, how a week of consolidation should be spent, and the door into chapter 5. On to the craft, then — you have earned it.',
   },
 ]
 
@@ -3957,12 +3957,12 @@ export const blocks4Rc: Block[] = [
 
   {
     kind: 'para',
-    text: 'The GATE CSE Section 4 syllabus — Programming and Data Structures — tests this unit through standing families, and the review’s last craft job is to name them plainly. Push and pop after-states: given a sequence of pushes and pops, what does the dispenser read afterwards — which plate serves next, and what does the top index say. Circular-queue index traces: given front, rear and a sequence of enqueues and dequeues, name the indices after each move, with the wrap arithmetic doing the deciding. And the expression family, in two halves: infix-to-postfix conversions walked through the operator stack, and postfix evaluations walked through the operand stack, each operator’s two pops and one push named. Every family is answered by a witness this unit already re-ran; the register drills recognition, not new material.',
+    text: 'The GATE CSE Section 4 syllabus — Programming and Data Structures — tests this unit through standing families, and the review’s last craft job is to name them plainly. Family one: push and pop after-states. Given a sequence of pushes and pops, what does the dispenser read afterwards? Which plate serves next? What does the top index say? Family two: circular-queue index traces. Given front, rear and a sequence of enqueues and dequeues, name the indices after each move — the wrap arithmetic does the deciding. Family three: the expression family, in two halves. Infix-to-postfix conversions, walked through the operator stack. Postfix evaluations, walked through the operand stack, each operator’s two pops and one push named. And here is the kind part. Every family is answered by a witness this unit already re-ran. The register drills recognition, not new material.',
   },
 
   {
     kind: 'para',
-    text: 'An after-state trace is answered with a table in the head, the columns the register keeps: the step, the operation, the state after. Take the composite the register loves — the fresh 6-slot ring drill. The ring stands at front = 4, rear = 2, count = 5, with slots 4, 5, 0, 1 and 2 seated and slot 3 free. Two enqueues arrive: the first lands its rider at $(2 + 1) \\bmod 6 = 3$, the rear moves to 3, and the count rises to 6 — the ring is FULL, and the second enqueue is refused, the count dialect’s honest refusal. Then a dequeue serves the rider at front = 4 and moves the front to $(4 + 1) \\bmod 6 = 5$, the count falling to 5. The after-state: slots 5, 0, 1, 2 and 3 seated, slot 4 free, front = 5, rear = 3 — one rider served, one admitted, and every index move was one arithmetic step.',
+    text: 'An after-state trace is answered with a table in the head — the columns the register keeps: the step, the operation, the state after. Now take the composite the register loves: the fresh 6-slot ring drill. The ring stands at front = 4, rear = 2, count = 5, with slots 4, 5, 0, 1 and 2 seated and slot 3 free. Two enqueues arrive. The first lands its rider at $(2 + 1) \\bmod 6 = 3$; the rear moves to 3; the count rises to 6. The ring is FULL — so the second enqueue is refused, the count dialect’s honest refusal. Then a dequeue serves the rider at front = 4 and moves the front to $(4 + 1) \\bmod 6 = 5$, the count falling to 5. And the after-state: slots 5, 0, 1, 2 and 3 seated, slot 4 free, front = 5, rear = 3. One rider served, one admitted — and every index move was one arithmetic step.',
   },
 
   {
@@ -3981,12 +3981,12 @@ export const blocks4Rc: Block[] = [
     kind: 'callout',
     tone: 'exam',
     title: 'The register, drilled',
-    text: 'Four families, one drill set. After-state traces — re-run the plate walk and the top-index arithmetic until top = 4 falling to 2 is a reflex, and the two refusals at top = 6 and top = 0 with it. Ring index traces — the wrap (7 + 1) mod 8 = 0, both dialects’ full tests on front = 2, rear = 1 with 7 riders, and the fresh drill’s (2 + 1) mod 6 = 3 and (4 + 1) mod 6 = 5. Conversions — the yard walk to 40 12 + 2 × and the fresh 24 18 + 3 ×, the operator stack named at every step. Evaluations — 52 then 104, 24 then 64, and the fresh 42 then 126, each operator’s two pops and one push named. The examination recycles witnesses, not surprises.',
+    text: 'Four families, one drill set — here it is, plainly. After-state traces: re-run the plate walk and the top-index arithmetic until top = 4 falling to 2 is a reflex, and the two refusals at top = 6 and top = 0 with it. Ring index traces: the wrap (7 + 1) mod 8 = 0; both dialects’ full tests on front = 2, rear = 1 with 7 riders; and the fresh drill’s (2 + 1) mod 6 = 3 and (4 + 1) mod 6 = 5. Conversions: the yard walk to 40 12 + 2 ×, and the fresh 24 18 + 3 ×, the operator stack named at every step. Evaluations: 52 then 104, 24 then 64, and the fresh 42 then 126 — each operator’s two pops and one push named. And take heart: the examination recycles witnesses, not surprises.',
   },
 
   {
     kind: 'para',
-    text: 'The cost table is the unit’s final recitation, because the examination prices structures exactly this way. Reach the k-th berth or coach: the array answers in one stride — berth 37 — the linked rake walks 4 hops to C5, and the discipline structures refuse the question outright, because their discipline never touches the middle. Edit at a known place: the array ripples 67 shifts at berth 5 of 72, the coupling pays two re-couplings, and the discipline structures answer with push and pop instead — one index move at the one open end, $O(1)$. Enqueue and dequeue on the ring: two index moves each, $O(1)$, with the linked queue’s tail pointer pricing the same census without the walk. And serve the highest priority: the waitlist’s honest $O(n)$ scan today, with chapter 6’s heap promising $O(\\log n)$ — the doorstep named, never delivered early.',
+    text: 'The cost table is the unit’s final recitation, because the examination prices structures exactly this way. Question one: reach the k-th berth or coach. The array answers in one stride — berth 37. The linked rake walks 4 hops to C5. And the discipline structures refuse the question outright, because their discipline never touches the middle. Question two: edit at a known place. The array ripples 67 shifts at berth 5 of 72. The coupling pays two re-couplings. The discipline structures answer with push and pop instead — one index move at the one open end, $O(1)$. Question three: enqueue and dequeue on the ring. Two index moves each, $O(1)$ — with the linked queue’s tail pointer pricing the same census without the walk. Question four: serve the highest priority. The waitlist’s honest $O(n)$ scan today, with chapter 6’s heap promising $O(\\log n)$ — the doorstep named, never delivered early. Read the table row by row, and hear each price as it lands.',
   },
 
   {
@@ -4004,7 +4004,7 @@ export const blocks4Rc: Block[] = [
 
   {
     kind: 'para',
-    text: 'A unit closes better on a schedule than on a mood, so the review sets one: a consolidation week, one sitting per day, every day re-running witnesses rather than re-reading prose. The plan assumes the hour a day this book has asked for throughout; halve everything before you skip a day, because spacing beats cramming on every census of learning this author trusts. Each day names its seat, its witnesses, and its drill — and the last day is this review itself.',
+    text: 'A unit closes better on a schedule than on a mood. So the review sets one: a consolidation week, one sitting per day, and every day re-runs witnesses rather than re-reading prose. The plan assumes the hour a day this book has asked for throughout. If you must skip a day, halve everything first — because spacing beats cramming on every census of learning this author trusts. Each day names its seat, its witnesses, and its drill. And the last day is this review itself. Ready? Here is your week.',
   },
 
   {
@@ -4025,17 +4025,17 @@ export const blocks4Rc: Block[] = [
 
   {
     kind: 'para',
-    text: 'Every unit of this book ends at a signed door, and unit 4’s reads: chapter 5, Trees. The valley’s station map has hinted at a hierarchy all along — one station serving many branch lines — and chapter 5 makes the hint a structure: one node, many children, the list’s single coupling opened into a family of couplings. The change is dimensional. Chapter 3’s rake gave every coach exactly one next, and every structure so far — array, list, stack, queue — has been a line with ends; a tree lets a node own several nexts, and the moment it does, the two disciplines of this unit meet their generalisation: the traversal census. A tree walked preorder visits the node before its children, inorder between them, postorder after them — and those three walks are none other than the expression chapter’s three forms, prefix, infix and postfix, grown from a line of tokens into a shape. The traversal census is the expression chapter’s close cousin, named forward here so the kinship lands when chapter 5 walks it.',
+    text: 'Every unit of this book ends at a signed door, and unit 4’s reads: chapter 5, Trees. The valley’s station map has hinted at a hierarchy all along — one station serving many branch lines. Chapter 5 makes the hint a structure: one node, many children, the list’s single coupling opened into a family of couplings. The change is dimensional. Chapter 3’s rake gave every coach exactly one next. And every structure so far — array, list, stack, queue — has been a line with ends. A tree lets a node own several nexts. The moment it does, the two disciplines of this unit meet their generalisation: the traversal census. A tree walked preorder visits the node before its children. Inorder visits between them. Postorder visits after them. And those three walks are none other than the expression chapter’s three forms — prefix, infix and postfix — grown from a line of tokens into a shape. The traversal census is the expression chapter’s close cousin, named forward here so the kinship lands when chapter 5 walks it. You are already friends with it. Truly.',
   },
 
   {
     kind: 'para',
-    text: 'The unit’s trade does not close at this door; it becomes the choosing. Chapter 4 built its disciplines on BOTH layouts the book owns — the stack on the array’s top index and equally on the linked head, the queue on the ring’s two indices and equally on the linked tail — and chapter 5 will grow its trees on the same two columns, the array of slots and the coupled node alike. The ends-only discipline even survives the crossing: a tree’s depth-first walk will push and pop on a stack, and its breadth-first walk will enqueue and dequeue on a queue, the frontier chapter 8 has already booked. What the trees add is the hierarchy — a middle at last worth touching — and with it the searching question that this unit’s structures honestly refused. The discipline chapter taught restriction; the tree chapter teaches organisation.',
+    text: 'The unit’s trade does not close at this door; it becomes the choosing. Chapter 4 built its disciplines on BOTH layouts the book owns. The stack on the array’s top index — and equally on the linked head. The queue on the ring’s two indices — and equally on the linked tail. Chapter 5 will grow its trees on the same two columns: the array of slots and the coupled node alike. And the ends-only discipline even survives the crossing. A tree’s depth-first walk will push and pop on a stack. Its breadth-first walk will enqueue and dequeue on a queue — the frontier chapter 8 has already booked. What the trees add is the hierarchy: a middle at last worth touching. And with it comes the searching question that this unit’s structures honestly refused. So hold the two chapters side by side. The discipline chapter taught restriction; the tree chapter teaches organisation.',
   },
 
   {
     kind: 'para',
-    text: 'The unit closes as it opened, on a count. Four lessons: the stack that declared the one open end, the queue family that priced the second, the expressions that put the discipline to work, and this review that recited all three. The GATE S4 lens, recited whole for the unit: push and pop after-states, circular-queue index traces, and infix-to-postfix conversions with their evaluations are the standing families, and every one of them is answered by a witness this unit pinned — the top-index arithmetic, the wrap arithmetic, the two full dialects, the two fares. The railway rests: the dispenser stands at its last-served plate, the bench ring holds its seven honest riders, the waitlist keeps its rank, and the fares are filed at 104 and 64. Chapter 5 boards: the station map’s hierarchy is about to become a structure, and the valley’s trains will run on time.',
+    text: 'The unit closes as it opened, on a count. Four lessons. The stack, which declared the one open end. The queue family, which priced the second. The expressions, which put the discipline to work. And this review, which recited all three. The GATE S4 lens, recited whole for the unit: push and pop after-states, circular-queue index traces, and infix-to-postfix conversions with their evaluations are the standing families — and every one of them is answered by a witness this unit pinned. The top-index arithmetic. The wrap arithmetic. The two full dialects. The two fares. Now let the railway rest. The dispenser stands at its last-served plate. The bench ring holds its seven honest riders. The waitlist keeps its rank. The fares are filed at 104 and 64. And chapter 5 boards: the station map’s hierarchy is about to become a structure, and the valley’s trains will run on time. Well walked, reader. Well walked.',
   },
 
   {
@@ -4055,7 +4055,7 @@ export const blocks4Rc: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'Why this unit mattered',
-    text: 'Chapter 2 priced the stride, chapter 3 priced the coupling — and chapter 4 priced the discipline. The stack and the queue are the first structures whose power is a restriction: by touching only the ends they make every verb $O(1)$, and by refusing the middle they make the refusal honest. The expressions seat is the receipt in the unit’s own hand: a fare converts and evaluates in one stack pass because the discipline never asks the structure for anything it refused to give.',
+    text: 'Chapter 2 priced the stride. Chapter 3 priced the coupling. Chapter 4 priced the discipline. The stack and the queue are the first structures whose power is a restriction: by touching only the ends, they make every verb $O(1)$; by refusing the middle, they make the refusal honest. And the expressions seat is the receipt, in the unit’s own hand. A fare converts and evaluates in one stack pass, because the discipline never asks the structure for anything it refused to give. Keep that receipt. It is good for chapter 5 too.',
   },
 
   {
@@ -4072,7 +4072,7 @@ export const blocks4Rc: Block[] = [
           't2 and t1 are served; top reads 2 — the pop reads the bottom of the column.',
         ],
         answer: 2,
-        explain: 'The plate walk pins it: four pushes leave top = 4, and the pops serve the newest plates first — t4, then t3 — leaving t1 and t2 in the column with top = 2, exactly the top-index arithmetic the unit drilled. Option 0 recites the queue’s discipline, first in first served — that is the tea-stall line, not the dispenser; the stack is LIFO, last in first out. Option 1 has the plates right but freezes the index: the pops DO step the top down, one per pop, because the array implementation’s whole state is that one index. Option 3 oversteps: two pops from top = 4 land at top = 2, not 0 — top = 0 is the underflow state of the empty dispenser, reached only after all four plates are served. Option 4 reads the bottom of the column, which no pop can do — the bottom plate t1 is the last served, and a structure that reached past its top would be reading below the spring base.',
+        explain: 'The plate walk pins it. Four pushes leave top = 4. The pops serve the newest plates first — t4, then t3 — leaving t1 and t2 in the column with top = 2. That is exactly the top-index arithmetic the unit drilled. Option 0 recites the queue’s discipline, first in first served. That is the tea-stall line, not the dispenser — the stack is LIFO, last in first out. Option 1 has the plates right but freezes the index. The pops DO step the top down, one per pop, because the array implementation’s whole state is that one index. Option 3 oversteps. Two pops from top = 4 land at top = 2, not 0 — top = 0 is the underflow state of the empty dispenser, reached only after all four plates are served. Option 4 reads the bottom of the column, which no pop can do. The bottom plate t1 is the last served, and a structure that reached past its top would be reading below the spring base.',
       },
       {
         q: 'A 6-slot ring stands at front = 4, rear = 2, count = 5, with slot 3 free. One enqueue arrives. Where does the rider land, and what is the state?',
@@ -4084,7 +4084,7 @@ export const blocks4Rc: Block[] = [
           'The rider lands at (2 + 1) mod 6 = 3, and the count stays 5 — the landing spot is not counted until it is served.',
         ],
         answer: 3,
-        explain: 'The wrap arithmetic decides: the rear stands at 2, the last seated rider’s slot, and the next landing is $(2 + 1) \\bmod 6 = 3$ — the one free slot — so the rider is seated at slot 3, the rear moves to 3, and the count rises from 5 to 6, which the count dialect calls full; the next enqueue is refused, the honest refusal. Option 0 lands the rider on the rear itself, ignoring the arithmetic — the landing is always computed, never assumed. Option 1 lands the rider at the front, which is the dequeue’s territory: the front is where service happens, never where boarding happens. Option 2 has the landing right but the fullness wrong: count = 6 is the capacity of a 6-slot ring in the count dialect, so the second enqueue is refused — the same honesty the 6-plate dispenser showed at top = 6. Option 4 forgets that the count is the rider census: a seated rider counts immediately, 5 rising to 6.',
+        explain: 'The wrap arithmetic decides. The rear stands at 2, the last seated rider’s slot, and the next landing is $(2 + 1) \\bmod 6 = 3$ — the one free slot. So the rider is seated at slot 3, the rear moves to 3, and the count rises from 5 to 6, which the count dialect calls full. The next enqueue is refused — the honest refusal. Option 0 lands the rider on the rear itself, ignoring the arithmetic. The landing is always computed, never assumed. Option 1 lands the rider at the front, which is the dequeue’s territory: the front is where service happens, never where boarding happens. Option 2 has the landing right but the fullness wrong. Count = 6 is the capacity of a 6-slot ring in the count dialect, so the second enqueue is refused — the same honesty the 6-plate dispenser showed at top = 6. Option 4 forgets that the count is the rider census: a seated rider counts immediately, 5 rising to 6.',
       },
       {
         q: 'Convert the fresh fare expression $(24 + 18) \\times 3$ to postfix form.',
@@ -4096,7 +4096,7 @@ export const blocks4Rc: Block[] = [
           '24 18 + 3 ×',
         ],
         answer: 4,
-        explain: 'The shunting yard walks it: output 24; push the plus, held open by the parenthesis; output 18; the closer pops the plus to the output; output 3; the multiply rides to the end — the postfix form reads 24 18 + 3 ×, which evaluates as 42 then 126, the fare the parentheses demanded. Option 0 hands the 3 to the plus: the plus has exactly two operands, 24 and 18, and the 3 belongs to the multiply — this string would add 18 and 3 instead. Option 1 is the prefix form, the operator riding before its operands — a legitimate notation, but not the one asked for. Option 2 multiplies 24 and 18 first, the grouping the parentheses were bought to override — the order in postfix must carry the structure, and here it would destroy it. Option 3 keeps an operator between its operands, an infix habit: in postfix the operator always rides after its operands, never between them.',
+        explain: 'The shunting yard walks it. Output 24; push the plus, held open by the parenthesis; output 18; the closer pops the plus to the output; output 3; the multiply rides to the end — the postfix form reads 24 18 + 3 ×, which evaluates as 42 then 126, the fare the parentheses demanded. Option 0 hands the 3 to the plus. The plus has exactly two operands, 24 and 18, and the 3 belongs to the multiply — this string would add 18 and 3 instead. Option 1 is the prefix form, the operator riding before its operands — a legitimate notation, but not the one asked for. Option 2 multiplies 24 and 18 first, the grouping the parentheses were bought to override — the order in postfix must carry the structure, and here it would destroy it. Option 3 keeps an operator between its operands, an infix habit: in postfix the operator always rides after its operands, never between them.',
       },
       {
         q: 'An 8-slot ring stands at front = 2, rear = 1 with 7 riders seated. Which dialect calls the ring full, and why?',
@@ -4108,7 +4108,7 @@ export const blocks4Rc: Block[] = [
           'The sacrifice dialect calls it full — (rear + 1) mod 8 = 3 — and the count dialect must follow, since the indices agree.',
         ],
         answer: 0,
-        explain: 'This is the false-full trap with both dialects recited. The sacrifice dialect declares fullness structurally: full when $(\\text{rear} + 1) \\bmod 8 = \\text{front}$, and here $(1 + 1) \\bmod 8 = 2 = \\text{front}$, so the trap closes — at the price of one slot never seated, at most 7 riders in 8 slots. The count dialect carries the rider count: full only when count = 8, so count = 7 is NOT full and the last slot may serve. Option 1 erases the count dialect’s whole point — 7 riders in 8 slots is exactly the state where the two dialects disagree, which is why the trap is named false-full. Option 2 is half right: the count dialect does admit one more rider, but the sacrifice dialect’s test hits exactly — one slot has been given to the gods, and the test knows it. Option 3 reverses the dialects and invents a rounding rule — counts do not round, they compare against the capacity. Option 4 slips the arithmetic — $(1 + 1) \\bmod 8 = 2$, not 3 — and treats the dialects as one following the other, when they are two independent honesties.',
+        explain: 'This is the false-full trap with both dialects recited. The sacrifice dialect declares fullness structurally: full when $(\\text{rear} + 1) \\bmod 8 = \\text{front}$. And here $(1 + 1) \\bmod 8 = 2 = \\text{front}$, so the trap closes — at the price of one slot never seated, at most 7 riders in 8 slots. The count dialect carries the rider count: full only when count = 8. So count = 7 is NOT full, and the last slot may serve. Option 1 erases the count dialect’s whole point. Seven riders in 8 slots is exactly the state where the two dialects disagree, which is why the trap is named false-full. Option 2 is half right: the count dialect does admit one more rider, but the sacrifice dialect’s test hits exactly — one slot has been given to the gods, and the test knows it. Option 3 reverses the dialects and invents a rounding rule — counts do not round, they compare against the capacity. Option 4 slips the arithmetic — $(1 + 1) \\bmod 8 = 2$, not 3 — and treats the dialects as one following the other, when they are two independent honesties.',
       },
       {
         q: 'Evaluate the postfix fare 40 12 2 × + on the operand stack, and name its difference from $(40 + 12) \\times 2$.',
@@ -4120,7 +4120,7 @@ export const blocks4Rc: Block[] = [
           'Push 40, 12, 2; the × pops 2 and 12 and pushes 24; the + pops 24 and 40 and pushes 64 — the fare 64, forty below the 104 fare.',
         ],
         answer: 4,
-        explain: 'The evaluation walk runs one pass: push 40, push 12, push 2; the multiply pops 2 and 12 and pushes 24; the plus pops 24 and 40 and pushes 64 — the fare 64, with the precedence baked into the order. The parenthesised fare is 104 — the plus collapses 12 and 40 to 52, then the multiply gives 104 — so the difference is the 40-fare difference the unit priced. Option 0 fires the operators in arrival order instead of tier order, the exact confusion postfix exists to prevent: in 40 12 2 × + the multiply sits before the plus because it must fire first. Option 1 has the fare right but the difference wrong: 24 is the multiply’s collapse value, an intermediate — the difference between the fares is 104 − 64 = 40. Option 2 quotes 52, the intermediate of the OTHER walk: here the plus fires last, on 24 and 40, giving 64. Option 3 stops after one operator, leaving 40 and 24 on the stack — every operator must fire, and the walk ends only when one value remains.',
+        explain: 'The evaluation walk runs one pass. Push 40, push 12, push 2. The multiply pops 2 and 12 and pushes 24. The plus pops 24 and 40 and pushes 64 — the fare 64, with the precedence baked into the order. The parenthesised fare is 104 — the plus collapses 12 and 40 to 52, then the multiply gives 104 — so the difference is the 40-fare difference the unit priced. Option 0 fires the operators in arrival order instead of tier order, the exact confusion postfix exists to prevent: in 40 12 2 × + the multiply sits before the plus because it must fire first. Option 1 has the fare right but the difference wrong. 24 is the multiply’s collapse value, an intermediate — the difference between the fares is 104 − 64 = 40. Option 2 quotes 52, the intermediate of the OTHER walk: here the plus fires last, on 24 and 40, giving 64. Option 3 stops after one operator, leaving 40 and 24 on the stack — every operator must fire, and the walk ends only when one value remains.',
       },
     ],
   },
@@ -4144,7 +4144,7 @@ export const blocks4Rc: Block[] = [
             answer: 'The peek reads t4 with the length staying 4; the pops serve t4 and t3; the top index ends at 2.',
           },
           {
-            q: 'The 6-plate dispenser is filled to its capacity, and one more push is attempted; then the column is emptied and one more pop is attempted. Recite both refusals with their indices.',
+            q: 'Fill the 6-plate dispenser to its capacity, then try one more push. Then empty the column, and try one more pop. Recite both refusals with their indices.',
             solution: [
               'Take the dispenser’s capacity as 6 plates — the fixed capacity inherited from the array — and fill it: t1 through t6.',
               'So, after the sixth push the top index reads 6, and the column holds exactly its capacity: top = 6 of 6.',
@@ -4313,7 +4313,7 @@ export const chapter4: Chapter = {
   number: 4,
   slug: 'stacks-and-queues',
   title: 'Stacks and Queues',
-  summary: 'The last-in-first-out discipline (LIFO — push, pop, the peek) and the first-in-first-out family (FIFO — the linear queue, the circular ring, the deque, the priority queue), each priced on its honest cost table, and the application census — infix, prefix and postfix expressions converted and evaluated on a stack, function calls, parsing, and BFS’s frontier.',
+  summary: 'One door in, the same door out. That is the stack: last in, first out. Push, pop, peek. Then the other family: first in, first out. The plain queue, the ring, the two-ended deque, the priority line. Each gets an honest price table. Then the chapter puts stacks to work. Infix, prefix and postfix expressions get converted and solved on a stack. Function calls, parsing and BFS ride the same law.',
   status: 'complete',
   lessons: [
   lesson41,
